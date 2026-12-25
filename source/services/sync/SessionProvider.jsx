@@ -9,7 +9,7 @@ import {
   DEFAULT_MEMORY_SETTINGS,
 } from "../../features/agents/MemoryCommandRuntime.js";
 import { useLingui } from "@lingui/react";
-import { keyboardShortcuts as ChatUtilities_keyboardShortcuts } from "../../features/settings/settingsDefaults.js";
+import { keyboardShortcuts as defaultKeyboardShortcuts } from "../../features/settings/settingsDefaults.js";
 import { defaultModelId, suggestedModelIds } from "../../features/models/modelDefaults.js";
 import { defaultSystemPrompt, chatTitlePrompt } from "../../features/chat/generation/prompts.js";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../../features/chat/history/chatList.js";
@@ -134,15 +134,13 @@ export function SessionProvider({ children }) {
   const [userMcpConnections, setUserMcpConnections] = useUserMcpConnections();
   const { setUserMemories } = useUserMemories(EMPTY_MEMORIES);
   const [memorySettings, setMemorySettings] = useMemorySettings(DEFAULT_MEMORY_SETTINGS);
-  const ref = useRef(null);
+  const syncTimerRef = useRef(null);
   const syncQueueRef = useRef(null);
   const rerunRequestedRef = useRef(false);
   const { i18n } = useLingui();
   const appliedRemoteSettingsRef = useRef({});
   const queuedSyncOptionsRef = useRef(null);
-  const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
-    ChatUtilities_keyboardShortcuts,
-  );
+  const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
   const [defaultSystemMessage, setDefaultSystemMessage] =
     useDefaultSystemMessage(defaultSystemPrompt);
@@ -344,17 +342,17 @@ export function SessionProvider({ children }) {
   }, []);
   useEffect(
     () => () => {
-      clearTimeout(ref.current);
+      clearTimeout(syncTimerRef.current);
     },
     [],
   );
   const scheduleSync = useCallback(
     ({ debounceMs = 3e3 } = {}) => {
       if (Cookies.get("typingmindcloud_token")) {
-        if (ref.current) {
-          clearTimeout(ref.current);
+        if (syncTimerRef.current) {
+          clearTimeout(syncTimerRef.current);
         }
-        ref.current = setTimeout(() => {
+        syncTimerRef.current = setTimeout(() => {
           if (
             !startOrQueueSync({
               syncQueueRef,
@@ -398,7 +396,7 @@ export function SessionProvider({ children }) {
       }),
     [setFolderList],
   );
-  const sync2 = useCallback(
+  const runSync = useCallback(
     (...args) =>
       sync(
         {
@@ -482,7 +480,7 @@ export function SessionProvider({ children }) {
         syncQueueRef,
         rerunRequestedRef,
         runSync: () =>
-          sync2(new Date(0), {
+          runSync(new Date(0), {
             resync: true,
           }),
         onSettled: ({ rerunRequested }) => {
@@ -493,16 +491,16 @@ export function SessionProvider({ children }) {
         },
         startEvenIfRunning: true,
       }),
-    [sync2, scheduleSync],
+    [runSync, scheduleSync],
   );
-  const sync3 = useCallback(
+  const syncSinceLast = useCallback(
     () =>
-      sync2(syncStats?.lastSyncAt || new Date(0), {
+      runSync(syncStats?.lastSyncAt || new Date(0), {
         lastSyncBySections: syncStats?.lastSyncBySections,
       }),
-    [syncStats, sync2],
+    [syncStats, runSync],
   );
-  const resetUserSettings2 = useCallback(
+  const resetSettings = useCallback(
     () =>
       resetUserSettings({
         updater,
@@ -606,36 +604,36 @@ export function SessionProvider({ children }) {
     ],
   );
   useEffect(() => {
-    window.__SYNC_WITH_LATEST_VALUES = sync3;
-  }, [sync3]);
+    window.__SYNC_WITH_LATEST_VALUES = syncSinceLast;
+  }, [syncSinceLast]);
   const sessionContextValue = useMemo(
     () => ({
       syncLoading,
       syncError,
       syncStats,
       setSyncStats,
-      sync: sync3,
+      sync: syncSinceLast,
       reSyncEverything,
       scheduleSync,
       syncStatus,
       syncDetails,
       lastVerifiedToken,
       syncEventRef: eventEmitterRef,
-      resetUserSettings: resetUserSettings2,
+      resetUserSettings: resetSettings,
     }),
     [
       syncLoading,
       syncError,
       syncStats,
       setSyncStats,
-      sync3,
+      syncSinceLast,
       reSyncEverything,
       scheduleSync,
       syncStatus,
       syncDetails,
       lastVerifiedToken,
       eventEmitterRef,
-      resetUserSettings2,
+      resetSettings,
     ],
   );
   return <SessionContext.Provider value={sessionContextValue}>{children}</SessionContext.Provider>;

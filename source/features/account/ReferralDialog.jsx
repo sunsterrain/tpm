@@ -1,7 +1,9 @@
+import { ReferralShareButtons } from "./ReferralShareButtons.jsx";
 import { CopyIcon } from "../../shared/icons/CopyIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { useRef, useState } from "react";
-import { MailIcon, GiftIcon, LinkedInShareIcon, XLogoIcon } from "./AccountIconsAndCards.jsx";
+import { GiftIcon } from "../../shared/icons/GiftIcon.jsx";
+
 import { trackVercelEvent } from "./accountHelpers.js";
 import { i18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
@@ -10,11 +12,11 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
+
 import { Box } from "../../shared/ui/Box.jsx";
 import { DialogIconTile } from "../../shared/ui/layout/DialogIconTile.jsx";
 import {
-  Gb0EarnedRow,
+  ReferralEarnedRow,
   ReferralDialogDescription,
   ReferralDialogHeading,
   ReferralPopupCopyLink,
@@ -28,23 +30,23 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
   const [isLinkCopied, setIsLinkCopied] = useState(false);
   const inputRef = useRef(null);
   const { link, friendsPurchased, totalGBEarned } = referral;
-  const encodeURIComponentResult = encodeURIComponent(
+  const encodedMessage = encodeURIComponent(
     i18n._({
       id: "H9aPbU" /* Try TypingMind — a BYOK chat app for AI power users. Use my invite link and we both get 0.... */,
     }),
   );
-  const encodeURIComponentResult2 = encodeURIComponent(link);
-  const encodeURIComponentResult3 = encodeURIComponent(
+  const encodedLink = encodeURIComponent(link);
+  const encodedTitle = encodeURIComponent(
     i18n._({
       id: "CXegmm" /* Try TypingMind */,
     }),
   );
   const shareLinks = {
-    email: `mailto:?subject=${encodeURIComponentResult3}&body=${encodeURIComponentResult}%20${encodeURIComponentResult2}`,
-    x: `https://twitter.com/intent/tweet?text=${encodeURIComponentResult}&url=${encodeURIComponentResult2}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponentResult2}`,
+    email: `mailto:?subject=${encodedTitle}&body=${encodedMessage}%20${encodedLink}`,
+    x: `https://twitter.com/intent/tweet?text=${encodedMessage}&url=${encodedLink}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedLink}`,
   };
-  const handleClick = async () => {
+  const copyReferralLink = async () => {
     try {
       await navigator.clipboard.writeText(link);
       setIsLinkCopied(true);
@@ -116,7 +118,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             <ReferralPopupCopyLink
               data-element-id="referral-popup-copy-link-button"
               type="button"
-              onClick={handleClick}
+              onClick={copyReferralLink}
             >
               <CopyIcon className="w-3.5 h-3.5" />
               <Text ms="1.5" scale="xs" weight="semibold">
@@ -130,57 +132,8 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               </Text>
             </ReferralPopupCopyLink>
           </Stack>
-          <ResponsiveGrid columns={3} gap={2} mt="3">
-            <button
-              data-element-id="referral-popup-share-email-button"
-              type="button"
-              className={buttonClassName}
-              onClick={() => {
-                trackVercelEvent("referral-link-shared", {
-                  channel: "email",
-                });
-                window.open(shareLinks.email, "_blank", "noopener,noreferrer");
-              }}
-            >
-              <MailIcon className="w-3.5 h-3.5" />
-              <span>
-                <Trans id="O3oNi5" /* Email */ />
-              </span>
-            </button>
-            <button
-              data-element-id="referral-popup-share-x-button"
-              type="button"
-              className={buttonClassName}
-              onClick={() => {
-                trackVercelEvent("referral-link-shared", {
-                  channel: "x",
-                });
-                window.open(shareLinks.x, "_blank", "noopener,noreferrer");
-              }}
-            >
-              <XLogoIcon className="w-3.5 h-3.5" />
-              <span>
-                <Trans id="0gv-T2" /* X */ />
-              </span>
-            </button>
-            <button
-              data-element-id="referral-popup-share-linkedin-button"
-              type="button"
-              className={buttonClassName}
-              onClick={() => {
-                trackVercelEvent("referral-link-shared", {
-                  channel: "linkedin",
-                });
-                window.open(shareLinks.linkedin, "_blank", "noopener,noreferrer");
-              }}
-            >
-              <LinkedInShareIcon className="w-3.5 h-3.5" />
-              <span>
-                <Trans id="gggTBm" /* LinkedIn */ />
-              </span>
-            </button>
-          </ResponsiveGrid>
-          <Gb0EarnedRow>
+          <ReferralShareButtons buttonClassName={buttonClassName} shareLinks={shareLinks} />
+          <ReferralEarnedRow>
             <Box tone="soft">
               <Trans
                 id="_bZKOT"
@@ -201,7 +154,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             >
               <Trans id="VbN7mk" /* Don't show again */ />
             </ReferralPopupDismissButton>
-          </Gb0EarnedRow>
+          </ReferralEarnedRow>
         </Stack>
       </ReferralPopupDialog>
     </Transition>

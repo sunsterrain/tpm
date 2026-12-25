@@ -3,22 +3,22 @@ import { getLocalStorage } from "../Storage.js";
 
 export const migrateSearchKeyToPlugin = async () => {
   try {
-    const tryParseJsonResult = tryParseJson(
+    const searchEngineAPIKey = tryParseJson(
       getLocalStorage().getItem("TM_useCustomSearchAPIKey"),
     );
     const searchEngineID = tryParseJson(
       getLocalStorage().getItem("TM_useCustomSearchEngineID"),
     );
     const storedValue = getLocalStorage().getItem("TM_useUserPluginSettings");
-    const tryParseJsonResult3 = tryParseJson(storedValue);
-    if (tryParseJsonResult && searchEngineID && tryParseJsonResult3) {
+    const pluginSettings = tryParseJson(storedValue);
+    if (searchEngineAPIKey && searchEngineID && pluginSettings) {
       getLocalStorage().setItem(
         "TM_useUserPluginSettings",
         JSON.stringify({
-          ...tryParseJsonResult3,
+          ...pluginSettings,
           get_web_search_results: {
             searchEngineID,
-            searchEngineAPIKey: tryParseJsonResult,
+            searchEngineAPIKey,
           },
         }),
       );

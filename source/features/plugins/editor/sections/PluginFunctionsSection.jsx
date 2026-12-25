@@ -21,7 +21,7 @@ export function PluginFunctionsSection({
   runTestHttpAction,
   pluginFunctionID,
   pluginFunctions,
-  setPluginFunctions,
+  setDraftFunctions,
   setPluginFunctionID,
 }) {
   return (
@@ -56,20 +56,20 @@ export function PluginFunctionsSection({
                     (pluginFunction) => pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
                   )
                 ) {
-                  setPluginFunctions((previousPluginFunctions) =>
+                  setDraftFunctions((previousPluginFunctions) =>
                     previousPluginFunctions.map((existingItem) =>
                       existingItem.id === event.id ? event : existingItem,
                     ),
                   );
                 } else {
-                  setPluginFunctions((previousPluginFunctions) => [
+                  setDraftFunctions((previousPluginFunctions) => [
                     ...previousPluginFunctions,
                     event,
                   ]);
                 }
               }}
               onDelete={() => {
-                setPluginFunctions((previousPluginFunctions) =>
+                setDraftFunctions((previousPluginFunctions) =>
                   previousPluginFunctions.filter(
                     (candidateFunction) => candidateFunction.id !== pluginFunction.id,
                   ),
@@ -86,7 +86,7 @@ export function PluginFunctionsSection({
           onClick={() => {
             const newFunction = createNewFunction();
             setPluginFunctionID(newFunction.id);
-            setPluginFunctions((previousPluginFunctions) => [
+            setDraftFunctions((previousPluginFunctions) => [
               ...previousPluginFunctions,
               newFunction,
             ]);

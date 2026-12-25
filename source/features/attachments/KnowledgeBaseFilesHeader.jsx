@@ -1,0 +1,103 @@
+import { Column } from "../../shared/ui/Column.jsx";
+import { ResponsiveTitleBar } from "../../shared/ui/layout/ResponsiveTitleBar.jsx";
+import { KnowledgeBaseHeading, CloudLoginPrompt } from "./FilesElements.jsx";
+import { Trans } from "@lingui/react";
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { Text } from "../../shared/ui/Text.jsx";
+import { CenteredDialogText } from "../../shared/ui/layout/CenteredDialogText.jsx";
+import { TextLink } from "../../shared/ui/TextLink.jsx";
+
+export function KnowledgeBaseFilesHeader({
+  setIsOpen,
+  cloudTokenPayload,
+  connectorsFrameURL,
+  isLoading,
+  errorMessage,
+  onLoginCloudSync,
+}) {
+  return (
+    <Column fullWidth fullHeight>
+      <ResponsiveTitleBar padding="6">
+        <div>
+          <KnowledgeBaseHeading>
+            <span>
+              <Trans id="yWH3P0" /* Knowledge Base */ />{" "}
+            </span>
+          </KnowledgeBaseHeading>
+          <Stack tone="captionGray" textSize="sm" mt="2">
+            <Trans
+              id="qgyLhK" /* Connect data sources to create a knowledge base for your AI agents */
+            />
+          </Stack>
+        </div>
+        <ThemedButton
+          data-element-id="kb-files-guide-button"
+          onClick={() => setIsOpen(true)}
+          theme="blue"
+          nowrap
+        >
+          <span>
+            <Trans id="8AULTO" /* How it works */ />
+          </span>
+        </ThemedButton>
+      </ResponsiveTitleBar>
+      {cloudTokenPayload ? (
+        <>
+          {connectorsFrameURL ? (
+            <iframe className="flex-grow border-t border-gray-200" src={connectorsFrameURL} />
+          ) : (
+            <CenteredRow fullWidth fullHeight>
+              {isLoading ? <LoadingSpinner /> : null}
+              {errorMessage ? (
+                <Text as="div" tone="error">
+                  {errorMessage}
+                </Text>
+              ) : null}
+            </CenteredRow>
+          )}
+        </>
+      ) : (
+        <Column align="center" justify="center" growWide>
+          <img
+            src="/assets/kb-connections-small.png"
+            className="w-full max-w-[467px] aspect-[895/467]"
+          />
+          <CenteredDialogText>
+            <Stack my="4" tone="captionGray" space="2">
+              <div>
+                <Trans
+                  id="XviHNU" /* Upload or connect your data. AI agents can lookup documents from your knowledge base when... */
+                />
+              </div>
+            </Stack>
+            <CloudLoginPrompt>
+              <Trans id="Oal4RA" /* Login to TypingMind Cloud to get started */ />
+            </CloudLoginPrompt>
+            <ThemedButton data-element-id="kb-files-enable-cloud-button" onClick={onLoginCloudSync}>
+              →
+              <span>
+                <Trans id="CYhTmg" /* Enable TypingMind Cloud */ />
+              </span>
+            </ThemedButton>
+            <Stack textSize="sm" tone="captionGray" my="4">
+              <TextLink
+                data-element-id="kb-files-docs-link"
+                href="https://docs.typingmind.com/knowledge-base-(rag)"
+                variant="link"
+                weight="semibold"
+                target="_blank"
+              >
+                {" "}
+                {"→ "}
+                <Trans id="BpKSYw" /* Learn more about Knowledge Base */ />
+              </TextLink>
+            </Stack>
+          </CenteredDialogText>
+        </Column>
+      )}
+    </Column>
+  );
+}

@@ -25,7 +25,7 @@ export const mapOpenRouterModel = (openRouterModel) => {
   const visionSupported =
     openRouterModel.architecture?.input_modalities?.includes("image");
   const output_modalities = openRouterModel.architecture?.output_modalities;
-  const matches =
+  const canGenerateImages =
     openRouterModel.id !== "openrouter/auto" &&
     output_modalities?.includes("image");
   const pluginSupported =
@@ -38,8 +38,10 @@ export const mapOpenRouterModel = (openRouterModel) => {
     openRouterModel.supported_parameters?.includes("include_reasoning");
   if (openRouterModel.pricing) {
     const getFixed = (completion) => {
-      const NumberResult = Number(completion || 0);
-      return NumberResult === -1 ? -1 : Number((1e6 * NumberResult).toFixed(4));
+      const completionPrice = Number(completion || 0);
+      return completionPrice === -1
+        ? -1
+        : Number((1e6 * completionPrice).toFixed(4));
     };
     pricePerMillionTokens = {
       prompt: getFixed(openRouterModel.pricing?.prompt),
@@ -79,7 +81,7 @@ export const mapOpenRouterModel = (openRouterModel) => {
       new Date(openRouterModel.expiration_date) < new Date(),
     knowledgeCutoffDate: openRouterModel.knowledge_cutoff,
     supportedParameters: [],
-    bodyRows: matches
+    bodyRows: canGenerateImages
       ? [
           {
             key: "modalities",

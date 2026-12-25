@@ -3,8 +3,8 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
-import { CloudSyncBillingPortalLink } from "../CloudSyncPaddleSubscriptionItemElements.jsx";
-import { ExternalLinkIcon } from "../../../shared/icons/ReactIconsSevenGlyphPack.js";
+import { CloudSyncBillingPortalLink } from "../PaddleSubscriptionCardElements.jsx";
+import { ExternalLinkLineIcon } from "../../../shared/icons/ExternalLinkLineIcon.jsx";
 
 /** Links to the billing portal once its address has loaded. */
 export function BillingPortalDialog({ billingPortalURL, setBillingPortalURL }) {
@@ -20,7 +20,7 @@ export function BillingPortalDialog({ billingPortalURL, setBillingPortalURL }) {
       title={CoreI18n._({
         id: "xKhPkt" /* Billing Portal Ready */,
       })}
-      wide={true}
+      size="lg"
     >
       <Stack mt="3" space="4">
         <Paragraph tone="grayLight" scale="sm">
@@ -37,7 +37,7 @@ export function BillingPortalDialog({ billingPortalURL, setBillingPortalURL }) {
           <span>
             <Trans id="psul7F" /* Open Billing Portal */ />
           </span>
-          <ExternalLinkIcon className="h-4 w-4" />
+          <ExternalLinkLineIcon className="h-4 w-4" />
         </CloudSyncBillingPortalLink>
       </Stack>
     </AppDialog>

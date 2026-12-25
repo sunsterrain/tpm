@@ -13,7 +13,7 @@ export function CloudLoginPrompt(props) {
   return <Stack my="4" mb="2" textSize="sm" weight="medium" {...props} />;
 }
 
-export function EnableSearchKnowledgeBaseDemoCard(props) {
+export function KnowledgeBaseDemoFrame(props) {
   return (
     <Box
       line="slate"

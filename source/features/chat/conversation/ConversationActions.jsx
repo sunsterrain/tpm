@@ -2,7 +2,7 @@ import { memo } from "react";
 import { useShortcutRenderer } from "../useShortcutRenderer.js";
 import { messageActionLabels } from "./messageActionLabels.js";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.js";
-import { compactMessageActions } from "../ChatPage.jsx";
+import { messageActions } from "../chatActions.jsx";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { keyboardShortcuts } from "../../settings/settingsDefaults.js";
@@ -18,6 +18,10 @@ import {
   MessageActionsRow,
 } from "./ConversationActionsElements.jsx";
 
+const compactMessageActions = messageActions.filter((messageAction) =>
+  ["regenerate", "new-chat", "list-more"].includes(messageAction.id),
+);
+
 function checkHasListItems(text) {
   if (!text) return false;
   const listItemPattern = /^((\d+\. )|([\*-] )).+/gm;
@@ -32,13 +36,13 @@ export const ConversationActions = memo(function ConversationActions({
   onNewChatRequested,
   appendReplyAndSubmit,
 }) {
-  const [keyboardShortcuts4] = useKeyboardShortcuts(keyboardShortcuts);
+  const [savedShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
   const { i18n } = useLingui();
   const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
   const { renderShortcut } = useShortcutRenderer();
   const options = {
     ...keyboardShortcuts,
-    ...keyboardShortcuts4,
+    ...savedShortcuts,
   };
   const shortcutNames = {
     "new-chat": "newChat",

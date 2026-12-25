@@ -89,7 +89,7 @@ export class EventStreamParser extends EventEmitter {
   }
   _processBuffer() {
     let match = this.buffer.match(SSE_DATA_REGEX);
-    for (; match; ) {
+    while (match) {
       const [pendingLinePart, ...items] = match[1].split("\n");
       const pendingLineParts = this.pendingLineParts;
       pendingLineParts.push(pendingLinePart);
@@ -100,13 +100,13 @@ export class EventStreamParser extends EventEmitter {
       ].filter((item) => item.some((linePart) => linePart.trim() !== ""));
       for (let index = 0; index < filtered.length; index++) {
         const pendingLineParts = filtered[index];
-        const matches = index === filtered.length - 1;
+        const isLastLine = index === filtered.length - 1;
         const parsedLine =
-          !matches || isCompleteJson(pendingLineParts)
+          !isLastLine || isCompleteJson(pendingLineParts)
             ? this._parseOrNull(pendingLineParts.join(""))
             : null;
         if (parsedLine !== null) this.emit("data", parsedLine);
-        else if (matches) this.pendingLineParts = pendingLineParts;
+        else if (isLastLine) this.pendingLineParts = pendingLineParts;
         else {
           console.error(
             "Failed to parse item:",

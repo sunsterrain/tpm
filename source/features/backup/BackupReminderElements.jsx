@@ -1,7 +1,7 @@
 import { Button } from "../../shared/ui/Button.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
-import { WarningTriangleIcon } from "../../shared/icons/ReactIconsFiveGlyphPack.js";
+import { WarningTriangleSolidIcon } from "../../shared/icons/WarningTriangleSolidIcon.jsx";
 
 export function KeepYourDataSafeHeading(props) {
   return (
@@ -21,7 +21,7 @@ export function KeepYourDataSafeHeading(props) {
 
 export function BackupWarningIcon(props) {
   return (
-    <WarningTriangleIcon
+    <WarningTriangleSolidIcon
       className="w-5 h-5 text-orange-500 me-2 inline-block"
       {...props}
     />

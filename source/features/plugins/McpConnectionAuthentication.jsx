@@ -1,32 +1,49 @@
-import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.jsx";
-import { SidebarIconButton, SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
-import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
-import { ArrowUpRightIcon } from "../../shared/icons/ArrowUpRightIcon.jsx";
-import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { Popover } from "@headlessui/react";
-import { useLingui, Trans } from "@lingui/react";
+import { McpAuthorizationButtons } from "./McpAuthorizationButtons.jsx";
+
+import { McpConnectedAccount } from "./McpConnectedAccount.jsx";
+import { McpConnectionActions } from "./McpConnectionActions.jsx";
+
+import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
-import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
+
 import { handleRemoveItem } from "../chat/generation/handleRemoveItem.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { TokenExpirationStatus } from "./TokenExpirationStatus.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
+
 import { Row } from "../../shared/ui/Row.jsx";
-import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { Text } from "../../shared/ui/Text.jsx";
-import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { Box } from "../../shared/ui/Box.jsx";
+
 import { ConnectionStatusRow } from "./ui/ConnectionStatusRow.jsx";
-import { IconPopoverTrigger } from "../../shared/ui/buttons/IconPopoverTrigger.jsx";
-import { SpinningRefreshIcon } from "./ui/SpinningRefreshIcon.jsx";
-import {
-  McpAccountPicture,
-  McpConnectionConnectorButton,
-  McpConnectionMoreMenu,
-} from "./McpConnectionAuthenticationElements.jsx";
+
+import { McpAccountPicture } from "./McpConnectionAuthenticationElements.jsx";
+
+function formatTimeUntilExpiry({ diffDays, _, diffHours, diffMinutes, diffSeconds }) {
+  if (diffDays > 0)
+    return _({
+      id: "-wcF9q" /* {diffDays} days */,
+      values: {
+        diffDays,
+      },
+    });
+  if (diffHours > 0)
+    return _({
+      id: "JWtoDd" /* {diffHours} hours */,
+      values: {
+        diffHours,
+      },
+    });
+  if (diffMinutes > 0)
+    return _({
+      id: "OVa5p3" /* {diffMinutes} minutes */,
+      values: {
+        diffMinutes,
+      },
+    });
+  return _({
+    id: "YwrWkS" /* {diffSeconds} seconds */,
+    values: {
+      diffSeconds,
+    },
+  });
+}
 
 export function McpConnectionAuthentication({
   connection,
@@ -37,8 +54,8 @@ export function McpConnectionAuthentication({
   onConnect,
   onDisconnect,
   onAuthURLUsed,
-  via,
-  onViaTextClicked,
+  connectorName,
+  onSelectConnector,
 }) {
   const { _ } = useLingui();
   const [isAuthorizing, setIsAuthorizing] = useState(false);
@@ -55,57 +72,30 @@ export function McpConnectionAuthentication({
   const expirationInfo = useMemo(() => {
     if (!connection.accessExpiredAt) return null;
     const amount = new Date(connection.accessExpiredAt).getTime() - date.getTime();
-    const matches = amount <= 0;
+    const isExpired = amount <= 0;
     let remainingTime = _({
       id: "M1RnFv" /* Expired */,
     });
-    if (!matches) {
+    if (!isExpired) {
       const diffSeconds = Math.floor(amount / 1e3);
       const diffMinutes = Math.floor(diffSeconds / 60);
       const diffHours = Math.floor(diffMinutes / 60);
       const diffDays = Math.floor(diffHours / 24);
-      remainingTime =
-        diffDays > 0
-          ? _({
-              id: "-wcF9q" /* {diffDays} days */,
-              values: {
-                diffDays,
-              },
-            })
-          : diffHours > 0
-            ? _({
-                id: "JWtoDd" /* {diffHours} hours */,
-                values: {
-                  diffHours,
-                },
-              })
-            : diffMinutes > 0
-              ? _({
-                  id: "OVa5p3" /* {diffMinutes} minutes */,
-                  values: {
-                    diffMinutes,
-                  },
-                })
-              : _({
-                  id: "YwrWkS" /* {diffSeconds} seconds */,
-                  values: {
-                    diffSeconds,
-                  },
-                });
+      remainingTime = formatTimeUntilExpiry({ diffDays, _, diffHours, diffMinutes, diffSeconds });
     }
     return {
-      isExpired: matches,
+      isExpired,
       remainingTime,
     };
   }, [connection.accessExpiredAt, date, _]);
-  const viaLabel =
-    via ||
+  const connectorLabel =
+    connectorName ||
     _({
       id: "ojBKr2" /* Select Connector */,
     });
   const { connectedAccountName } = connection;
   const { name, email, preferred_username, sub } = connection.openID || {};
-  const handleClick = async () => {
+  const authorize = async () => {
     if (authURL && !isAuthorizing) {
       setIsAuthorizing(true);
       try {
@@ -141,7 +131,7 @@ export function McpConnectionAuthentication({
       }
     }
   };
-  const handleClick2 = async (event) => {
+  const connect = async (event) => {
     event.stopPropagation();
     if (onConnect && !isConnecting && !disabled) {
       try {
@@ -169,104 +159,18 @@ export function McpConnectionAuthentication({
   return (
     <>
       {!isConnected || authURL ? (
-        <SplitRow
-          gap="4"
-          padding="4"
-          rounded="xl"
-          className={joinClassNames(
-            authURL ? "bg-yellow-50 dark:bg-yellow-400/20" : "bg-blue-50 dark:bg-blue-400/20",
-          )}
-        >
-          <Stack grow>
-            {authURL ? (
-              <Stack textSize="sm">
-                <p className="text-yellow-900 dark:text-yellow-200 font-medium">
-                  <Trans id="TOWTDS" /* Authentication Required */ />
-                </p>
-                <Paragraph tone="warningInk" scale="xs" mt="1">
-                  <Trans id="zoFe7D" /* This connection requires OAuth authentication. */ />
-                </Paragraph>
-              </Stack>
-            ) : isConnected ? null : (
-              <Stack textSize="sm">
-                <Paragraph tone="heading" weight="medium">
-                  {onViaTextClicked ? (
-                    <Trans
-                      id="3Q-hC7"
-                      /* Connection Required via <0>{viaLabel}</0> */ values={{
-                        viaLabel,
-                      }}
-                      components={{
-                        0: (
-                          <McpConnectionConnectorButton
-                            data-element-id="mcp-connection-connector-button"
-                            onClick={onViaTextClicked}
-                          />
-                        ),
-                      }}
-                    />
-                  ) : via ? (
-                    <Trans
-                      id="rkB_2V"
-                      /* Connection Required via <0>{via}</0> */ values={{
-                        via,
-                      }}
-                      components={{
-                        0: <Text tone="heading" weight="medium" />,
-                      }}
-                    />
-                  ) : (
-                    <Trans id="uy_Hat" /* Connection Required */ />
-                  )}
-                </Paragraph>
-                <Paragraph tone="heading" scale="xs" mt="1">
-                  <Trans id="iF3hpY" /* Connect to discover available tools. */ />
-                </Paragraph>
-              </Stack>
-            )}
-          </Stack>
-          {authURL ? (
-            <ThemedButton
-              data-element-id="mcp-connection-authenticate-button"
-              onClick={handleClick}
-              disabled={isAuthorizing || disabled}
-              theme="slate"
-              nowrap
-            >
-              {isAuthorizing ? (
-                <>
-                  <SpinningRefreshIcon />
-                  <Trans id="2FwEm8" /* Authenticating... */ />
-                </>
-              ) : (
-                <>
-                  <ArrowUpRightIcon className="w-5 h-5" />
-                  <Trans id="OX6vme" /* Authenticate */ />
-                </>
-              )}
-            </ThemedButton>
-          ) : isConnected ? null : (
-            <ThemedButton
-              data-element-id="mcp-connection-refresh-button"
-              onClick={handleClick2}
-              disabled={isConnecting || disabled}
-              theme="slate"
-              nowrap
-            >
-              {isConnecting ? (
-                <>
-                  <SpinningRefreshIcon />
-                  <Trans id="J28zul" /* Connecting... */ />
-                </>
-              ) : (
-                <>
-                  <ArrowRightIcon className="w-5 h-5" />
-                  <Trans id="iSLIjg" /* Connect */ />
-                </>
-              )}
-            </ThemedButton>
-          )}
-        </SplitRow>
+        <McpAuthorizationButtons
+          authURL={authURL}
+          isConnected={isConnected}
+          onSelectConnector={onSelectConnector}
+          connectorLabel={connectorLabel}
+          connectorName={connectorName}
+          authorize={authorize}
+          isAuthorizing={isAuthorizing}
+          disabled={disabled}
+          connect={connect}
+          isConnecting={isConnecting}
+        />
       ) : null}
       {isConnected ? (
         <ConnectionStatusRow>
@@ -285,188 +189,25 @@ export function McpConnectionAuthentication({
                 }}
               />
             ) : null}
-            <Box tone="heading" grow textSize="sm">
-              <Paragraph layout="row" gap="1">
-                <SidebarIconButton className="w-4 h-4 text-green-600 dark:text-green-400" />
-                {via ? (
-                  onViaTextClicked ? (
-                    <Trans
-                      id="34Ytzl"
-                      /* Connected via <0>{via}</0> */ values={{
-                        via,
-                      }}
-                      components={{
-                        0: (
-                          <LinkButton
-                            data-element-id="mcp-connection-connector-button"
-                            onClick={onViaTextClicked}
-                            variant="linkSoft"
-                            weight="medium"
-                            cursor="pointer"
-                          />
-                        ),
-                      }}
-                    />
-                  ) : (
-                    <Trans
-                      id="34Ytzl"
-                      /* Connected via <0>{via}</0> */ values={{
-                        via,
-                      }}
-                      components={{
-                        0: <Text tone="link" weight="medium" />,
-                      }}
-                    />
-                  )
-                ) : (
-                  <Trans id="QHcLEN" /* Connected */ />
-                )}
-              </Paragraph>
-              {connection.openID ? (
-                <Paragraph scale="xs" mt="1">
-                  {[
-                    connection.openID.name && (
-                      <span key="name">
-                        <Trans
-                          id="Cm4XhN"
-                          /* Name: <0>{openIDName}</0> */ values={{
-                            openIDName: name,
-                          }}
-                          components={{
-                            0: <Text weight="medium" />,
-                          }}
-                        />
-                      </span>
-                    ),
-                    connection.openID.email && (
-                      <span key="email">
-                        <Trans
-                          id="ZTjkx1"
-                          /* Email: {openIDEmail} */ values={{
-                            openIDEmail: email,
-                          }}
-                        />
-                      </span>
-                    ),
-                    connection.openID.preferred_username && (
-                      <span key="username">
-                        <Trans
-                          id="mylc__"
-                          /* Username: <0>{openIDUsername}</0> */ values={{
-                            openIDUsername: preferred_username,
-                          }}
-                          components={{
-                            0: <Text weight="medium" />,
-                          }}
-                        />
-                      </span>
-                    ),
-                    connection.openID.sub && (
-                      <span key="id">
-                        <Trans
-                          id="InpekH"
-                          /* ID: <0>{openIDSub}</0> */ values={{
-                            openIDSub: sub,
-                          }}
-                          components={{
-                            0: <Text weight="medium" />,
-                          }}
-                        />
-                      </span>
-                    ),
-                  ]
-                    .filter(Boolean)
-                    .map((item, index, list) => (
-                      <span key={item.key || index}>
-                        {item}
-                        {index < list.length - 1 ? " • " : null}
-                      </span>
-                    ))}
-                  <TokenExpirationStatus expirationInfo={expirationInfo} />
-                </Paragraph>
-              ) : connection.connectedAccountName ? (
-                <Paragraph scale="xs" mt="1">
-                  <Trans
-                    id="HWWO9J"
-                    /* Access ID: ...{connectedAccountName} */ values={{
-                      connectedAccountName,
-                    }}
-                  />
-                  <TokenExpirationStatus expirationInfo={expirationInfo} />
-                </Paragraph>
-              ) : null}
-            </Box>
-          </Row>
-          <Row gap="2">
-            <SidebarThemedIconButton
-              data-element-id="mcp-connection-refresh-button"
-              onClick={handleClick2}
-              disabled={isConnecting || disabled}
-              icon={RefreshIcon}
-              tooltipContent={_({
-                id: "sEw0Tv" /* Refresh connection */,
-              })}
-              size="medium"
-              iconClassName={isConnecting && "animate-spin"}
-              followSidebarTheme={false}
+            <McpConnectedAccount
+              via={connectorName}
+              onViaTextClicked={onSelectConnector}
+              connection={connection}
+              name={name}
+              email={email}
+              preferred_username={preferred_username}
+              sub={sub}
+              expirationInfo={expirationInfo}
+              connectedAccountName={connectedAccountName}
             />
-            <Popover className="relative">
-              {({ open, close }) => (
-                <>
-                  <IconPopoverTrigger
-                    data-element-id="mcp-connection-more-button"
-                    variant="sidebarStrong"
-                    mutedText="sidebarStrong"
-                    disabled={disabled}
-                    aria-label={_({
-                      id: "JcD7qf" /* More actions */,
-                    })}
-                  >
-                    <MoreVerticalIcon className="w-5 h-5" />
-                  </IconPopoverTrigger>
-                  <McpConnectionMoreMenu
-                    data-element-id="mcp-connection-more-menu"
-                    anchor="bottom end"
-                  >
-                    <Stack px="1">
-                      <ConfirmationButton
-                        data-element-id="mcp-connection-disconnect-button"
-                        onConfirmed={() => {
-                          disconnect();
-                          close();
-                        }}
-                        disabled={isDisconnecting || disabled}
-                        layout="row"
-                        padding="md"
-                        tone="danger"
-                        hoverFill="danger"
-                        rounded="md"
-                        gap="2"
-                        fullWidth
-                        scale="sm"
-                        align="start"
-                        cursor={isDisconnecting || disabled ? "notAllowed" : undefined}
-                        opacity={isDisconnecting || disabled ? "half" : undefined}
-                      >
-                        {isDisconnecting ? (
-                          <>
-                            <RefreshIcon className="w-4 h-4 animate-spin" />
-                            <span>
-                              <Trans id="P1i39T" /* Disconnecting... */ />
-                            </span>
-                          </>
-                        ) : (
-                          <span>
-                            <Trans id="-K0AvT" /* Disconnect */ />
-                          </span>
-                        )}
-                      </ConfirmationButton>
-                    </Stack>
-                  </McpConnectionMoreMenu>
-                </>
-              )}
-            </Popover>
           </Row>
+          <McpConnectionActions
+            connect={connect}
+            isConnecting={isConnecting}
+            disabled={disabled}
+            disconnect={disconnect}
+            isDisconnecting={isDisconnecting}
+          />
         </ConnectionStatusRow>
       ) : null}
     </>

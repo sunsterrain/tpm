@@ -10,15 +10,15 @@ export function LazyRenderInView({ children, className, style, forceRender }) {
   });
   useLayoutEffect(() => {
     let resizeObserver;
-    const element = divRef.current?.children?.[0];
-    if (inView && element) {
+    const contentElement = divRef.current?.children?.[0];
+    if (inView && contentElement) {
       resizeObserver = new ResizeObserver((list) => {
         if (list && list.length > 0) {
           setHeight(Math.round(list[0].contentRect.height));
         }
       });
-      resizeObserver.observe(element);
-      const elementHeight = Math.round(element.offsetHeight);
+      resizeObserver.observe(contentElement);
+      const elementHeight = Math.round(contentElement.offsetHeight);
       setHeight((previousCount) => {
         if (!previousCount) return elementHeight;
       });
@@ -27,10 +27,10 @@ export function LazyRenderInView({ children, className, style, forceRender }) {
       resizeObserver?.disconnect();
     };
   }, [inView, children]);
-  const inView2 = inView || height === 0 || forceRender;
+  const shouldRender = inView || height === 0 || forceRender;
   return (
     <div ref={inViewRef} style={style} className={className}>
-      {inView2 ? (
+      {shouldRender ? (
         <div
           style={
             height

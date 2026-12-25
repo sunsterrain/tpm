@@ -16,7 +16,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
   if (!pastDelay) return null;
   const isGridTab = ["agents", "prompts", "plugins"].includes(tab);
   const isFormTab = ["settings", "test"].includes(tab);
-  const matches = tab === "teams";
+  const isTeamsTab = tab === "teams";
   return (
     <WorkspaceTabSkeletonSection aria-busy="true" data-element-id="workspace-tab-skeleton">
       <div
@@ -25,7 +25,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
       >
         <div
           className={
-            matches
+            isTeamsTab
               ? "mx-auto flex max-w-xl flex-col items-center gap-4 py-8"
               : "flex flex-wrap items-start justify-between gap-4"
           }
@@ -33,14 +33,14 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
           <Stack
             space="3"
             fullWidth
-            className={`max-w-md ${matches ? "flex flex-col items-center" : ""}`}
+            className={`max-w-md ${isTeamsTab ? "flex flex-col items-center" : ""}`}
           >
             <div className={`${skeletonBlockClasses} h-8 w-40`} />
             <div className={`${skeletonBlockClasses} h-3 w-full`} />
           </Stack>
           <div className={`${skeletonBlockClasses} h-9 w-28 shrink-0`} />
         </div>
-        {matches ? (
+        {isTeamsTab ? (
           <ResponsiveGrid
             columns={{
               sm: 3,

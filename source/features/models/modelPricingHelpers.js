@@ -2,7 +2,7 @@
 /** @typedef {import("../../shared/types").TokenUsage} TokenUsage */
 /** @typedef {import("../../shared/types").UsageRecord} UsageRecord */
 
-import { modelPricing } from "../providers/ProviderCatalog.js";
+import { modelPricing } from "./catalog/modelPricingTable.js";
 import { roundTokenUsage } from "../chat/generation/tokenUsageHelpers.js";
 
 /** Works out what one request cost. @param {UsageRecord} usage @returns {TokenUsage & { totalCachedTokens: number, totalReasoningTokens: number }} */

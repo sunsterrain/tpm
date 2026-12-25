@@ -7,15 +7,15 @@ import { AuthenticationSettingsGroup } from "../PluginsEditorModeTabElements.jsx
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
 import { MUTED_TEXT_CLASS, WARNING_NOTICE_CLASS } from "../../../../shared/ui/AccountFormStyles.js";
-import { PluginsOauthDocsLink } from "../../PluginsOauthDocsLink.jsx";
+import { PluginOAuthConfiguration } from "../../PluginOAuthConfiguration.jsx";
 import { InlineLink } from "../../../../shared/ui/InlineLink.jsx";
 
 /** How the plugin signs in: nothing, an API key or OAuth. */
 export function PluginAuthenticationSection({
-  mapped,
+  authenticationTypeOptions,
   authenticationType,
   _,
-  setAuthenticationType,
+  setDraftAuthenticationType,
   loading,
   readOnly,
   links,
@@ -30,7 +30,7 @@ export function PluginAuthenticationSection({
   return (
     <PluginsEditorSectionItem data-element-key="authentication">
       <SettingsSectionSummary title={<Trans id="P8fBlG" /* Authentication */ />}>
-        {mapped.find((item) => item.value === authenticationType)?.label ||
+        {authenticationTypeOptions.find((item) => item.value === authenticationType)?.label ||
           _({
             id: "EdQY6l" /* None */,
           })}
@@ -39,9 +39,9 @@ export function PluginAuthenticationSection({
         <PrefixedSelect
           data-element-id="plugins-editor-auth-type-select"
           value={authenticationType}
-          onChange={(event) => setAuthenticationType(event.target.value)}
+          onChange={(event) => setDraftAuthenticationType(event.target.value)}
           disabled={loading || readOnly}
-          options={mapped}
+          options={authenticationTypeOptions}
         />
         {authenticationType === "AUTH_TYPE_NONE" ? null : (
           <AuthenticationSettingsGroup>
@@ -52,7 +52,7 @@ export function PluginAuthenticationSection({
                     id="p_gs19" /* Set up your OAuth connection for this plugin. The user will need to authenticate before us... */
                   />
                 </Stack>
-                <PluginsOauthDocsLink
+                <PluginOAuthConfiguration
                   links={links}
                   oauthConfig={oauthConfig}
                   onUpdated={(event, sharedOAuthConnectionID) => {

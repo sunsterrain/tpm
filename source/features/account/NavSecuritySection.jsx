@@ -6,25 +6,18 @@ import { ShieldIcon } from "../../shared/icons/ShieldIcon.jsx";
 import { Trans } from "@lingui/react";
 import { NavSecurityButton } from "./NavSecurityButton.jsx";
 
-export function NavSecuritySection({
-  hostConfig,
-  onOpen,
-  isAlwaysDark = false,
-}) {
+export function NavSecuritySection({ hostConfig, onOpen, isAlwaysDark = false }) {
   const { user } = useHostedUser();
-  const user2 = user || hostConfig?.currentUser;
+  const currentUser = user || hostConfig?.currentUser;
   const managed =
     hostConfig?.managed &&
     !hostConfig.allowGuests &&
-    !!user2 &&
-    user2.externalUserID !== "anonymous";
+    !!currentUser &&
+    currentUser.externalUserID !== "anonymous";
   const mfaVerificationStatus = useMfaVerificationStatus({
     enabled: managed,
   });
-  if (
-    managed &&
-    (mfaVerificationStatus?.available || mfaVerificationStatus?.enabled)
-  ) {
+  if (managed && (mfaVerificationStatus?.available || mfaVerificationStatus?.enabled)) {
     return (
       <Stack data-element-id="nav-security-section" px="2" pb="2">
         <NavSecurityButton

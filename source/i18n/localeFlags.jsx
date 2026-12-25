@@ -167,3 +167,7 @@ export const localeFlags = {
     );
   },
 };
+
+export function getLocaleFlag(locale) {
+  return localeFlags[locale] || null;
+}

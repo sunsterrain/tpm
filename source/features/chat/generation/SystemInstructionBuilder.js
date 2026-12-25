@@ -120,10 +120,10 @@ export const SystemInstructionBuilderView = async (
     text += ["\n", buildUserProfilePrompt(currentProfile), ""].join("\n");
   }
   if (plugins?.length) {
-    const filtered = plugins.filter((plugin) => plugin.dynamicContextEndpoints?.length);
+    const matchingPlugins = plugins.filter((plugin) => plugin.dynamicContextEndpoints?.length);
     text += (
       await Promise.all(
-        filtered.map(async (item) => {
+        matchingPlugins.map(async (item) => {
           let options = {};
           if (getPluginSettingValuesByUUID) {
             try {
@@ -220,8 +220,8 @@ export const SystemInstructionBuilderView = async (
   }
   const date = new Date();
   if (timezoneOffset !== undefined) {
-    const timezoneOffset2 = date.getTimezoneOffset();
-    date.setTime(date.getTime() + (timezoneOffset2 - timezoneOffset) * 6e4);
+    const currentTimezoneOffset = date.getTimezoneOffset();
+    date.setTime(date.getTime() + (currentTimezoneOffset - timezoneOffset) * 6e4);
   }
   text = (text || "")
     .replaceAll("{local_date}", format(date, "eee MMM dd yyyy"))

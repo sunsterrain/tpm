@@ -1,7 +1,6 @@
-import { createBuiltInModels } from "../models/createBuiltInModels.js";
+import { builtInModels } from "../models/builtInModels.js";
 import { providerModels } from "./providerModels.js";
 
-export const builtInModels = createBuiltInModels();
 export const MODEL_CATALOG = [
   "gpt-6.2-astra",
   "gpt-6.2-sol",

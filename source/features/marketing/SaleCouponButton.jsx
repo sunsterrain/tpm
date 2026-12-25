@@ -18,7 +18,7 @@ export function CouponCodeCopyButton({ code }) {
     const timeoutID = setTimeout(() => setIsCopied(false), 1500);
     return () => clearTimeout(timeoutID);
   }, [isCopied]);
-  const handleClick = async () => {
+  const copyCouponCode = async () => {
     try {
       await navigator.clipboard.writeText(code);
       setIsCopied(true);
@@ -30,7 +30,7 @@ export function CouponCodeCopyButton({ code }) {
     <PricingSaleCopyCodeButton
       type="button"
       data-element-id="pricing-sale-copy-code-button"
-      onClick={handleClick}
+      onClick={copyCouponCode}
       aria-label={_({
         id: "jbB6y5" /* Copy code {code} */,
         values: {

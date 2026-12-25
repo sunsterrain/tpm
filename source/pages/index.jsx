@@ -1,3 +1,4 @@
+import "../application/startup/runStartupMigrations.js";
 import { ChatWorkspace } from "../features/workspace/ChatWorkspace.jsx";
 import { PublicChatGate } from "../features/chat/sharing/PublicChatGate.jsx";
 import { SuspendedOrganization } from "../features/organization/SuspendedOrganization.jsx";

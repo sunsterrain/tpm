@@ -1,0 +1,231 @@
+import {
+  MarketingFooterFrame,
+  MarketingFooterContent,
+  FooterWordmark,
+  FooterLogoFrame,
+  PageFooterSocialLink,
+  FooterBadgeSprite,
+  FooterLinkGrid,
+  CopyrightAllRigColumn,
+  FooterStatusDot,
+} from "./MarketingFooterElements.jsx";
+import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
+import { Column } from "../../shared/ui/Column.jsx";
+import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+import { Trans, useLingui } from "@lingui/react";
+import { Row } from "../../shared/ui/Row.jsx";
+import { socialLinks } from "./socialLinks.js";
+import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
+import { COMPLIANCE_BADGES } from "../../shared/constants/ApplicationConstants.js";
+import { Text } from "../../shared/ui/Text.jsx";
+import { StarIcon } from "../../shared/icons/StarIcon.jsx";
+import { REVIEW_SITE_BADGES } from "./reviewSiteBadges.js";
+import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
+import { PageFooterLink } from "./PageFooterLink.jsx";
+import { footerProductLinks } from "./footerProductLinks.jsx";
+import { footerCompanyLinks } from "./footerCompanyLinks.js";
+import { footerBlogLinks } from "./footerBlogLinks.js";
+import { footerLegalLinks } from "./footerLegalLinks.js";
+import { teamExamples } from "./teamExamples.jsx";
+import { industryExamples } from "./industryExamples.jsx";
+import { footerCaseStudyLinks } from "./footerCaseStudyLinks.js";
+import { footerToolLinks } from "./footerToolLinks.js";
+import { guideLinks } from "./guideLinks.js";
+import { MarketingLanguageSwitcher } from "./MarketingLanguageSwitcher.jsx";
+import { currentYear } from "./currentYear.js";
+import { Anchor } from "../../shared/ui/Anchor.jsx";
+import { PingRing } from "../../shared/ui/text/PingRing.jsx";
+
+export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
+  const { _, i18n } = useLingui();
+  return (
+    <MarketingFooterFrame>
+      <MarketingFooterContent>
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            md: 4,
+            xl: 5,
+          }}
+          gap={8}
+        >
+          <Column className="col-span-1" gap="6">
+            <Column gap="2">
+              <FooterWordmark>
+                <FooterLogoFrame>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src="/logo.png"
+                    alt="TypingMind"
+                    className="w-10 h-10 shrink-0"
+                  />
+                </FooterLogoFrame>
+                <span>
+                  Typing<span className="text-blue-500">Mind</span>
+                </span>
+              </FooterWordmark>
+              <Paragraph layout="start" tone="grayPale" scale="sm">
+                <Trans id="Y5Q-jJ" /* Your personal AI workspace */ />
+              </Paragraph>
+            </Column>
+            <Row as="ul" position="relative" layer="10" extraClassName="flex-row">
+              {socialLinks.map((socialLink) => (
+                <li className="-ms-2" key={socialLink.name}>
+                  <PageFooterSocialLink
+                    data-element-id="page-footer-social-link"
+                    data-element-key={socialLink.link}
+                    href={socialLink.link}
+                    target="_blank"
+                  >
+                    <socialLink.icon className="h-5 w-5" />
+                  </PageFooterSocialLink>
+                  <ScreenReaderText>{socialLink.name}</ScreenReaderText>
+                </li>
+              ))}
+            </Row>
+            <Row as="ul" gap="2">
+              {COMPLIANCE_BADGES.map((item) => (
+                <li className="h-14 w-14 aspect-square" key={item.name}>
+                  <FooterBadgeSprite alt={item.name} src={item.link} />
+                </li>
+              ))}
+            </Row>
+            <Column as="ul" gap="4">
+              <li>
+                <Text layout="rowStart" className="text-yellow-400">
+                  {[...[, , , , ,].keys()].map((item) => (
+                    <StarIcon className="h-4 w-4 shrink-0" key={item} />
+                  ))}
+                </Text>
+              </li>
+              {REVIEW_SITE_BADGES.map(({ name, stars, smallLogo }) => (
+                <Row as="li" gap="2" textSize="sm" cursor="default" key={name}>
+                  <Text block w="5" noShrink>
+                    <FullSizeSprite src={smallLogo} />
+                  </Text>
+                  <p>
+                    <Trans
+                      id="uTy7Fp"
+                      /* {stars} on {name} */ values={{
+                        stars,
+                        name,
+                      }}
+                    />
+                  </p>
+                </Row>
+              ))}
+            </Column>
+          </Column>
+          <FooterLinkGrid>
+            {PageFooterLink({
+              name: _({
+                id: "N0qXpE" /* Products */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: footerProductLinks,
+            })}
+            <br className="sm:hidden block" />
+            {PageFooterLink({
+              name: _({
+                id: "uyJsf6" /* About */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: footerCompanyLinks,
+            })}
+            <br className="sm:hidden block" />
+            {PageFooterLink({
+              name: _({
+                id: "s-MGs7" /* Resources */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: footerBlogLinks,
+            })}
+            <br className="sm:hidden block" />
+            {PageFooterLink({
+              name: _({
+                id: "Q_eZYF" /* Legal & Security */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: footerLegalLinks,
+            })}
+            <br className="sm:hidden block" />
+            {PageFooterLink({
+              name: _({
+                id: "FvET-4" /* Use cases */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: [...teamExamples, ...industryExamples],
+            })}
+            <br className="sm:hidden block" />
+            {PageFooterLink({
+              name: _({
+                id: "5xK1jE" /* Customer stories */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: footerCaseStudyLinks,
+            })}
+            <br className="sm:hidden block" />
+            {PageFooterLink({
+              name: _({
+                id: "9d6Ymc" /* Free tools */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: footerToolLinks,
+            })}
+            <br className="sm:hidden block" />
+            {PageFooterLink({
+              name: _({
+                id: "KkOthv" /* Guide */,
+              }),
+              i18n,
+              localizeHref,
+              rememberPageLocale,
+              data: guideLinks,
+            })}
+          </FooterLinkGrid>
+        </ResponsiveGrid>
+        <CopyrightAllRigColumn>
+          <MarketingLanguageSwitcher tone="dark" anchor="top start" />
+          <Paragraph tone="grayPale" scale="sm">
+            <Trans
+              id="M3uJX7"
+              /* Copyright © {currentYear}, All Rights Reserved */ values={{
+                currentYear,
+              }}
+            />
+          </Paragraph>
+          <Anchor
+            data-element-id="page-footer-status-link"
+            target="_blank"
+            href="https://status.typingmind.ai/"
+            layout="row"
+            gap="2"
+          >
+            <Text position="relative" flex box="2">
+              <PingRing className="bg-green-400" />
+              <FooterStatusDot />
+            </Text>
+            <Text tone="grayPale" scale="sm">
+              <Trans id="UQbwrz" /* All systems operational */ />
+            </Text>
+          </Anchor>
+        </CopyrightAllRigColumn>
+      </MarketingFooterContent>
+    </MarketingFooterFrame>
+  );
+}

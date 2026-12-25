@@ -1,7 +1,7 @@
 import { Column } from "../../shared/ui/Column.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-export function ITestedSoManyColumn(props) {
+export function TestimonialColumn(props) {
   return (
     <Column
       align="center"
@@ -31,7 +31,7 @@ export function BackdropLogo(props) {
   );
 }
 
-export function CoFounderNextaseeAndAnticipalColumn(props) {
+export function TestimonialAuthor(props) {
   return (
     <Column
       textSize="sm"

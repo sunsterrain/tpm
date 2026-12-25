@@ -8,14 +8,14 @@ import { Text } from "../../../shared/ui/Text.jsx";
 import { RegenerateTitleButton } from "../ui/RegenerateTitleButton.jsx";
 
 export function ChatTitleRegeneration({ chatTitle, onRegenerateTitleClicked, containerClassName }) {
-  const [isDisabled, setIsDisabled] = useState(false);
-  const handleClick = async () => {
-    if (!isDisabled && onRegenerateTitleClicked) {
-      setIsDisabled(true);
+  const [isRegenerating, setIsRegenerating] = useState(false);
+  const regenerateTitle = async () => {
+    if (!isRegenerating && onRegenerateTitleClicked) {
+      setIsRegenerating(true);
       try {
         await onRegenerateTitleClicked();
       } finally {
-        setIsDisabled(false);
+        setIsRegenerating(false);
       }
     }
   };
@@ -27,8 +27,8 @@ export function ChatTitleRegeneration({ chatTitle, onRegenerateTitleClicked, con
       )}
     >
       <Text
-        opacity={isDisabled ? "half" : undefined}
-        pulse={isDisabled}
+        opacity={isRegenerating ? "half" : undefined}
+        pulse={isRegenerating}
         className="[unicode-bidi:plaintext]"
       >
         {chatTitle || (
@@ -46,11 +46,15 @@ export function ChatTitleRegeneration({ chatTitle, onRegenerateTitleClicked, con
         data-tooltip-content={i18n._({
           id: "X6WaFo" /* Regenerate title */,
         })}
-        onClick={handleClick}
-        disabled={isDisabled}
-        aria-busy={isDisabled}
+        onClick={regenerateTitle}
+        disabled={isRegenerating}
+        aria-busy={isRegenerating}
       >
-        {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : <RefreshIcon className="w-4 h-4" />}
+        {isRegenerating ? (
+          <LoadingSpinner className="w-4 h-4" />
+        ) : (
+          <RefreshIcon className="w-4 h-4" />
+        )}
       </RegenerateTitleButton>
     </div>
   );

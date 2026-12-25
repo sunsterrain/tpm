@@ -38,13 +38,11 @@ export function createModelResponseStreamDecoder() {
     if (streamEvent.event === "streamTextChunk") {
       lastValue = streamEvent.data;
     }
-    return streamEvent.event !== "d"
-      ? streamEvent
-      : {
-          event: "streamTextChunk",
-          data: {
-            ...(lastValue = streamEvent.data.reduce(applyOperation, lastValue)),
-          },
-        };
+    if (streamEvent.event !== "d") return streamEvent;
+    lastValue = streamEvent.data.reduce(applyOperation, lastValue);
+    return {
+      event: "streamTextChunk",
+      data: { ...lastValue },
+    };
   };
 }

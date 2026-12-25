@@ -9,11 +9,11 @@ export async function generateAgentFields(
     getSimpleCompletion,
     i18n,
     availableModels,
-    setAgentEditorStateFlag,
+    setIsGeneratingFields,
     setCharacterDescription,
     setInstruction,
     setWelcomeMessage,
-    state,
+    agentTitle,
     characterDescription,
     instruction,
     welcomeMessage,
@@ -30,13 +30,13 @@ export async function generateAgentFields(
     );
     return;
   }
-  setAgentEditorStateFlag(true);
+  setIsGeneratingFields(true);
   try {
     const modelID = getModelToAutoFillCharacter || availableModels[0]?.id;
     const messages = [
       {
         role: "user",
-        content: `Only respond in JSON object as plain text without code block syntax around it. Please provide a JSON object for the character "${state}".
+        content: `Only respond in JSON object as plain text without code block syntax around it. Please provide a JSON object for the character "${agentTitle}".
 ${characterDescription ? `Here is the description about that character: "${characterDescription}"` : ""}
 
 The JSON object contains these fields:
@@ -72,30 +72,24 @@ Only output the JSON object for the new character. Your answer must be a strictl
       modelID,
       messages,
     });
-    const tryParseJsonResult = tryParseJson(
-      getMessageText(simpleCompletion.content),
-    );
-    if (!tryParseJsonResult) {
+    const parsedJson = tryParseJson(getMessageText(simpleCompletion.content));
+    if (!parsedJson) {
       console.error("Error on auto-filling content", simpleCompletion.content);
       throw Error("Error on auto-filling content");
     }
     if (fieldName === "description") {
-      setCharacterDescription(
-        characterDescription || tryParseJsonResult.description || "",
-      );
+      setCharacterDescription(characterDescription || parsedJson.description || "");
     }
     if (fieldName === "system-instruction") {
-      setInstruction(instruction || tryParseJsonResult.instruction || "");
+      setInstruction(instruction || parsedJson.instruction || "");
     }
     if (fieldName === "welcome-message") {
-      setWelcomeMessage(
-        welcomeMessage || tryParseJsonResult.welcomeMessage || "",
-      );
+      setWelcomeMessage(welcomeMessage || parsedJson.welcomeMessage || "");
     }
   } catch (error) {
     console.error(error);
     toast.error(i18n._(networkTroubleMessage));
   } finally {
-    setAgentEditorStateFlag(false);
+    setIsGeneratingFields(false);
   }
 }

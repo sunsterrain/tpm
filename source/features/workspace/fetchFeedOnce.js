@@ -1,4 +1,4 @@
-import { pendingFeeds } from "../chat/ChatPage.jsx";
+const pendingFeeds = new Map();
 
 export const fetchFeedOnce = ({ feedURL, fetchFeed }) => {
   if (!pendingFeeds.has(feedURL)) {

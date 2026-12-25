@@ -40,7 +40,7 @@ export const claudeParameterDefinitions = [
 
 function extractClaudeProviderToolCalls({ content }) {
   if (!Array.isArray(content)) return null;
-  const mapped = content
+  const toolCalls = content
     .filter(
       (item) =>
         item?.type === "server_tool_use" &&
@@ -70,10 +70,10 @@ function extractClaudeProviderToolCalls({ content }) {
           : {}),
       };
     });
-  return mapped.length > 0
+  return toolCalls.length > 0
     ? {
         version: 1,
-        calls: mapped,
+        calls: toolCalls,
       }
     : null;
 }

@@ -16,7 +16,7 @@ export function ConfirmationButton({
   ...rest
 } = {}) {
   const { _ } = useLingui();
-  const confirmText2 =
+  const confirmContent =
     confirmText ||
     (() => (
       <Text
@@ -31,15 +31,15 @@ export function ConfirmationButton({
       </Text>
     ));
   const [isConfirming, setIsConfirming] = useState(false);
-  const ref = useRef(null);
+  const resetTimerRef = useRef(null);
   useEffect(() => {
     if (isConfirming) {
-      clearTimeout(ref.current);
-      ref.current = setTimeout(() => {
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = setTimeout(() => {
         setIsConfirming(false);
       }, 2e3);
     }
-    return () => clearTimeout(ref.current);
+    return () => clearTimeout(resetTimerRef.current);
   }, [isConfirming]);
   return (
     <Button
@@ -60,7 +60,7 @@ export function ConfirmationButton({
       {...rest}
     >
       {isConfirming
-        ? confirmText2({
+        ? confirmContent({
             disabled,
             loading,
           })

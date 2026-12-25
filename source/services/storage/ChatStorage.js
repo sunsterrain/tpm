@@ -75,8 +75,9 @@ function findMatchingResponse({ message, searchRegex }) {
   const responses = message.responses || [];
   const handleMatchesPattern = (found) =>
     matchesPattern(joinMessageTexts(found?.messages || []), searchRegex);
-  const found = responses.find((response) => response?.id === message.primaryResponseID);
-  if (!(found && handleMatchesPattern(found))) return responses.find(handleMatchesPattern);
+  const matchingResponse = responses.find((response) => response?.id === message.primaryResponseID);
+  if (!(matchingResponse && handleMatchesPattern(matchingResponse)))
+    return responses.find(handleMatchesPattern);
 }
 
 export const findSearchMatchInChat = (chat, searchRegex) => {
@@ -118,8 +119,8 @@ const runNextLockedTask = async (chatID) => {
     const { asyncFn, resolve, reject } = chatLock.queue.shift();
     chatLock.isLocked = true;
     try {
-      const asyncFnResult = await asyncFn();
-      resolve(asyncFnResult);
+      const result = await asyncFn();
+      resolve(result);
     } catch (error) {
       reject(error);
     } finally {
@@ -132,16 +133,16 @@ const runNextLockedTask = async (chatID) => {
 class InvalidBlobPathError extends Error {}
 
 const getTargetAtPath = (chat, duplicateBlobPath) => {
-  let chat2 = chat;
+  let value = chat;
   for (let index = 0; index < duplicateBlobPath.length; index++) {
     const duplicateBlobPathEntry = duplicateBlobPath[index];
-    if (!chat2?.[duplicateBlobPathEntry])
+    if (!value?.[duplicateBlobPathEntry])
       throw new InvalidBlobPathError(
         "Invalid blobPath, cannot find target at path:" + duplicateBlobPath.slice(0, index + 1),
       );
-    chat2 = chat2[duplicateBlobPathEntry];
+    value = value[duplicateBlobPathEntry];
   }
-  return chat2;
+  return value;
 };
 
 export const recordBlobUploadOnChat = ({
@@ -152,21 +153,21 @@ export const recordBlobUploadOnChat = ({
   blobID,
   blobURL,
 }) => {
-  let callback11Result;
+  let blobHolder;
   if (!chat || !blobPath?.length || !localBlobID || !blobURL) return false;
   try {
-    callback11Result = getTargetAtPath(chat, blobPath);
+    blobHolder = getTargetAtPath(chat, blobPath);
   } catch (error) {
     if (error instanceof InvalidBlobPathError) {
       console.error(error.message, localBlobID, chat.chatID);
-      callback11Result = null;
+      blobHolder = null;
     } else throw error;
   }
-  if (!callback11Result || !callback11Result.metadata) {
+  if (!blobHolder || !blobHolder.metadata) {
     console.error("Invalid blobPath or target has no metadata:", blobPath, chat.chatID);
     return false;
   }
-  if (callback11Result.metadata.localBlobID !== localBlobID) {
+  if (blobHolder.metadata.localBlobID !== localBlobID) {
     console.error(
       "Invalid blobPath or localBlobID mismatch:",
       "path:",
@@ -174,7 +175,7 @@ export const recordBlobUploadOnChat = ({
       "expected localBlobID:",
       localBlobID,
       "found:",
-      callback11Result?.metadata?.localBlobID,
+      blobHolder?.metadata?.localBlobID,
     );
     return false;
   }
@@ -183,8 +184,8 @@ export const recordBlobUploadOnChat = ({
     blobID,
     url: blobURL,
   };
-  callback11Result.metadata.localBlobID = undefined;
-  callback11Result.sync = sync;
+  blobHolder.metadata.localBlobID = undefined;
+  blobHolder.sync = sync;
   if (Array.isArray(duplicateBlobPath) && duplicateBlobPath.length) {
     const targetAtPath = getTargetAtPath(chat, duplicateBlobPath);
     if (targetAtPath?.metadata?.localBlobID === localBlobID) {
@@ -316,7 +317,7 @@ export const MAX_DELTA_UPLOADS_BEFORE_FULL = 50;
 function getKeepMessages({ messageHashes, baseMessageHashes }) {
   const sharedLength = Math.min(messageHashes.length, baseMessageHashes.length);
   let count = 0;
-  for (; count < sharedLength && messageHashes[count] === baseMessageHashes[count]; ) count++;
+  while (count < sharedLength && messageHashes[count] === baseMessageHashes[count]) count++;
   return count;
 }
 
@@ -407,10 +408,10 @@ export const chatStorage = new (class {
       await withChatLock(key, async () => {
         const storedChat = await getAppStorage().get("CHAT_" + key);
         if (!storedChat) return;
-        const callback7Result = typeof update == "function" ? await update(storedChat) : update;
+        const chatChanges = typeof update == "function" ? await update(storedChat) : update;
         const options = {
           ...storedChat,
-          ...callback7Result,
+          ...chatChanges,
         };
         await getAppStorage().set("CHAT_" + key, options);
         result[key] = options;

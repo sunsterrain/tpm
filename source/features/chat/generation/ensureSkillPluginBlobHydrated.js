@@ -13,16 +13,15 @@ export const ensureSkillPluginBlobHydrated = async (skillPlugin) => {
   if (inflightHydration) return inflightHydration;
   const hydration = (async () => {
     try {
-      const hydrateSkillPluginBlobResult =
-        await hydrateSkillPluginBlob(skillPlugin);
-      const localBlobID = hydrateSkillPluginBlobResult?.skill?.localBlobID;
+      const hydratedPlugin = await hydrateSkillPluginBlob(skillPlugin);
+      const localBlobID = hydratedPlugin?.skill?.localBlobID;
       if (localBlobID && localBlobID !== skillPlugin?.skill?.localBlobID) {
         await persistHydratedBlobID({
           pluginUUID: skillPlugin.uuid,
           localBlobID,
         });
       }
-      return hydrateSkillPluginBlobResult;
+      return hydratedPlugin;
     } catch (error) {
       console.error("Skill blob hydration failed", skillPlugin?.uuid, error);
       captureException(error, {

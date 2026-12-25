@@ -1,11 +1,11 @@
-import { RawContentPreview } from "../icons/ReactIconsSingleGlyph.jsx";
+import { RawContentPreview } from "./RawContentPreview.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import ReactMarkdown from "react-markdown";
 import { useEffect, useMemo, useState } from "react";
 import { joinClassNames } from "../utils/joinClassNames.js";
-import { EyeIcon } from "../icons/ReactIconsMediumPack.js";
-import { CodeSlashIcon } from "../icons/ReactIconsThreeGlyphPack.js";
-import { CopyIcon } from "../icons/ReactIconsLargeSolidPack.js";
+import { EyeFlatIcon } from "../icons/EyeFlatIcon.jsx";
+import { CodeSlashIcon } from "../icons/CodeSlashIcon.jsx";
+import { CopySolidIcon } from "../icons/CopySolidIcon.jsx";
 import { MarkdownMathDetector } from "../utils/MarkdownMathDetector.js";
 import { Stack } from "./Stack.jsx";
 import { CodeBlockButton } from "./buttons/CodeBlockButton.jsx";
@@ -96,11 +96,11 @@ export const MathRenderer = (props) => {
   });
   const [isCopied, setIsCopied] = useState(false);
   const [isRawShown, setIsRawShown] = useState(false);
-  const renderReactMarkdownReactMarkdown = useMemo(
+  const renderedMarkdown = useMemo(
     () => <ReactMarkdown {...markdownProps} components={components} />,
     [markdownProps, components],
   );
-  const renderRawContentPreview = useMemo(
+  const rawContentPreview = useMemo(
     () => (
       <RawContentPreview
         style={{
@@ -126,7 +126,7 @@ export const MathRenderer = (props) => {
             }
             onClick={() => setIsRawShown(false)}
           >
-            <EyeIcon className="w-4 h-4" />
+            <EyeFlatIcon className="w-4 h-4" />
             <span>
               <Trans id="rdUucN" /* Preview */ />
             </span>
@@ -167,7 +167,7 @@ export const MathRenderer = (props) => {
             )}
             data-tooltip-place="top"
           >
-            <CopyIcon className="w-4 h-4" />
+            <CopySolidIcon className="w-4 h-4" />
           </CodeBlockButton>
           {onPinArtifact ? (
             <CodeBlockButton
@@ -204,13 +204,13 @@ export const MathRenderer = (props) => {
       </MathBlockColumn>
       <div>
         {isRawShown ? (
-          renderRawContentPreview
+          rawContentPreview
         ) : (
-          <div className={markdownClassName}>{renderReactMarkdownReactMarkdown}</div>
+          <div className={markdownClassName}>{renderedMarkdown}</div>
         )}
       </div>
     </Stack>
   ) : (
-    renderReactMarkdownReactMarkdown
+    renderedMarkdown
   );
 };

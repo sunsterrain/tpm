@@ -7,7 +7,7 @@ import { importModelJson } from "./importModelJson.js";
 export function useCustomModelTesting({
   _,
   getParameterGroup,
-  el,
+  modelTitle,
   enabled: useTypingMindProxy,
   capabilitiesAutoCheck,
   error,
@@ -37,7 +37,7 @@ export function useCustomModelTesting({
   filteredHeaderRows,
   bodyRows,
   authType,
-  filtered,
+  authHeaderRows,
   pluginSupported,
   customModelDescription,
   contextLength,
@@ -77,7 +77,7 @@ export function useCustomModelTesting({
       ? null
       : Number(completion);
   const customModelTestingOptions = {
-    title: el,
+    title: modelTitle,
     description: customModelDescription,
     iconUrl: src,
     endpoint,
@@ -89,7 +89,7 @@ export function useCustomModelTesting({
       authType === "no-auth"
         ? filteredHeaderRows
         : [
-            ...filtered
+            ...authHeaderRows
               .filter((item) => item.key && item.value)
               .map((item) => ({
                 ...item,
@@ -159,7 +159,7 @@ export function useCustomModelTesting({
     apiType,
     contextLength,
     authType,
-    filtered,
+    authHeaderRows,
     filteredHeaderRows,
     bodyRows,
     useTypingMindProxy,
@@ -190,12 +190,12 @@ export function useCustomModelTesting({
         }),
       });
       if (!response.ok) {
-        const ErrorResult = Error(
+        const testError = Error(
           (await response.json()).userMessage ||
             i18n._(somethingWentWrongMessage),
         );
-        ErrorResult.status = response.status;
-        throw ErrorResult;
+        testError.status = response.status;
+        throw testError;
       }
       return await response.json();
     }

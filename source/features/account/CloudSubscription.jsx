@@ -2,7 +2,7 @@ import { PlanSelectionStep } from "./cloud-subscription/PlanSelectionStep.jsx";
 import { PlanChangePreviewStep } from "./cloud-subscription/PlanChangePreviewStep.jsx";
 import { SubscriptionPlanSummary } from "./cloud-subscription/SubscriptionPlanSummary.jsx";
 import { BillingPortalDialog } from "./cloud-subscription/BillingPortalDialog.jsx";
-import { CloudSyncPaddleSubscriptionItem } from "./CloudSyncPaddleSubscriptionItem.jsx";
+import { PaddleSubscriptionCard } from "./PaddleSubscriptionCard.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import {
   resolveI18nLocale,
@@ -51,10 +51,10 @@ export function CloudSubscription({ subscription }) {
   const item = subscriptionItems[0] || null;
   const currentPriceID = item?.price?.id;
   const quantity = item?.quantity || 1;
-  const status = subscription?.status;
+  const subscriptionStatus = subscription?.status;
   const isScheduledToCancel = subscription?.scheduledChange?.action === "cancel";
-  const isActive = status === "active" && !isScheduledToCancel;
-  const isCanceled = status === "canceled" || isScheduledToCancel;
+  const isActive = subscriptionStatus === "active" && !isScheduledToCancel;
+  const isCanceled = subscriptionStatus === "canceled" || isScheduledToCancel;
   const availablePlans = CLOUD_STORAGE_ADDON_OPTIONS.filter((plan) => plan.priceId);
   const isCurrentPlanSelected = selectedPriceID === currentPriceID && selectedQuantity === quantity;
   const billingCycle = subscription?.billingCycle;
@@ -65,7 +65,7 @@ export function CloudSubscription({ subscription }) {
         count: billingCycle.frequency,
       })
     : "";
-  const total = subscriptionItems.reduce(
+  const subscriptionTotal = subscriptionItems.reduce(
     (sum, subscriptionItem) =>
       sum +
       Number(subscriptionItem?.price?.unitPrice?.amount || 0) * (subscriptionItem?.quantity || 1),
@@ -310,13 +310,13 @@ export function CloudSubscription({ subscription }) {
     );
   }
   return (
-    <CloudSyncPaddleSubscriptionItem
+    <PaddleSubscriptionCard
       subscription={subscription}
       isCancelled={isCanceled}
       isActive={isActive}
       i18n={i18n}
       i18nLocale={i18nLocale}
-      status={status}
+      subscriptionStatus={subscriptionStatus}
       onTogglePlanEditor={togglePlanEditor}
       onManageBilling={openBillingPortal}
       isOpeningBillingPortal={isOpeningBillingPortal}
@@ -326,7 +326,7 @@ export function CloudSubscription({ subscription }) {
           <SubscriptionPlanSummary
             subscriptionItems={subscriptionItems}
             currencyCode={currencyCode}
-            total={total}
+            subscriptionTotal={subscriptionTotal}
             billingIntervalLabel={billingIntervalLabel}
           />
         ) : null

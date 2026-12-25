@@ -33,6 +33,22 @@ function getUserRolloutBucket(userID) {
   return (number >>> 0) % 100;
 }
 
+function getRolledOutDedicatedEndpoint() {
+  if (IS_SELF_HOSTED_BUILD) return "";
+  const dedicatedEndpoint = getDedicatedEndpoint(
+    SharedEnvironment.sharedEnv.NEXT_PUBLIC_DEDICATED_SYNC_ENDPOINT,
+  );
+  if (!dedicatedEndpoint) return "";
+  const cloudUserFromCookie = readCloudUserFromCookie("typingmindcloud_token");
+  if (!cloudUserFromCookie) return "";
+  const rolloutPercentage = getRolloutPercentage(cloudUserFromCookie);
+  if (rolloutPercentage <= 0) return "";
+  if (getUserRolloutBucket(cloudUserFromCookie.id) < rolloutPercentage) {
+    return dedicatedEndpoint;
+  }
+  return "";
+}
+
 export const getSyncEndpoint = () => {
   if (isAnonymousCloudUser())
     return {
@@ -51,21 +67,7 @@ export const getSyncEndpoint = () => {
       endpoint: SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_ENDPOINT,
       canFallBack: false,
     };
-  const endpoint = (() => {
-    if (IS_SELF_HOSTED_BUILD) return "";
-    const dedicatedEndpoint = getDedicatedEndpoint(
-      SharedEnvironment.sharedEnv.NEXT_PUBLIC_DEDICATED_SYNC_ENDPOINT,
-    );
-    if (!dedicatedEndpoint) return "";
-    const cloudUserFromCookie = readCloudUserFromCookie("typingmindcloud_token");
-    if (!cloudUserFromCookie) return "";
-    const rolloutPercentage = getRolloutPercentage(cloudUserFromCookie);
-    if (rolloutPercentage <= 0) return "";
-    if (getUserRolloutBucket(cloudUserFromCookie.id) < rolloutPercentage) {
-      return dedicatedEndpoint;
-    }
-    return "";
-  })();
+  const endpoint = getRolledOutDedicatedEndpoint();
   return {
     endpoint,
     canFallBack: !!endpoint,

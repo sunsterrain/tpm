@@ -50,7 +50,7 @@ export function useChatWorkspaceHandleExportChats({
     },
     [clearFirstMessageQuery, remindUnlicensedUse],
   );
-  const updateFlag = () => {
+  const openAdminAuthDialog = () => {
     setIsAdminAuthDialogOpen(true);
   };
   const handleOpenManageSharedLinks = (shareType) => {
@@ -118,7 +118,7 @@ export function useChatWorkspaceHandleExportChats({
           systemCharacter.id === hostConfig.defaultCharacterID,
       )
     : undefined;
-  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+  const isWorkspaceBarEnabled = isChatFeatureEnabled(
     "showWorkspaceBar",
     hostConfig.chatFeatures,
   );
@@ -142,8 +142,8 @@ export function useChatWorkspaceHandleExportChats({
   return {
     handleExportChats,
     handleOpenManageSharedLinks,
-    helper: updateFlag,
-    isChatFeatureEnabledResult,
+    openAdminAuthDialog,
+    isChatFeatureEnabledResult: isWorkspaceBarEnabled,
     handleElapsedTime,
     updateChatID,
     handleSearchChats,

@@ -1,10 +1,11 @@
-import { ChatUploadError } from "../ChatPage.jsx";
 import { handleUrlBlob } from "../../attachments/PresignedResourceFetch.js";
 import { getBlobAsFile } from "../../../services/storage/ChatStorage.js";
 import { dataUrlToFile } from "../../attachments/AttachmentContentBuilders.js";
 import { createTextFile } from "../../../shared/utils/files.js";
 import { uploadChatFile } from "../../attachments/attachmentUploads.js";
 import PQueue from "p-queue";
+
+class ChatUploadError extends Error {}
 
 export class ChatUploads {
   constructor({ chatID, uploadEndpoint }) {

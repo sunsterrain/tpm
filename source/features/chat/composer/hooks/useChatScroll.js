@@ -1,6 +1,14 @@
 import { useCallback, useMemo } from "react";
 import * as Lodash from "lodash";
 
+function isInsideIframe() {
+  try {
+    return window.self !== window.top;
+  } catch (error) {
+    return true;
+  }
+}
+
 export function useChatScroll({
   getModelDefaults,
   getInitialChatParams,
@@ -19,16 +27,7 @@ export function useChatScroll({
     }
     chatMessagesScrollerRef.current.scrollTo({
       top: scrollHeight,
-      behavior:
-        (function () {
-          try {
-            return window.self !== window.top;
-          } catch (error) {
-            return true;
-          }
-        })() || !isSmooth
-          ? undefined
-          : "smooth",
+      behavior: isInsideIframe() || !isSmooth ? undefined : "smooth",
     });
   }, []);
   const scrollChatInstantly = useCallback(
@@ -39,12 +38,13 @@ export function useChatScroll({
   );
   const scrollToFirstResponse = useCallback(
     (position = "end", force) => {
-      const element = document.querySelectorAll(".response-block")[0];
+      const firstResponseElement =
+        document.querySelectorAll(".response-block")[0];
       scrollChatTo(
         Math.max(
-          element?.offsetTop -
+          firstResponseElement?.offsetTop -
             100 +
-            (position === "end" ? element?.offsetHeight : 0),
+            (position === "end" ? firstResponseElement?.offsetHeight : 0),
           0,
         ),
         true,

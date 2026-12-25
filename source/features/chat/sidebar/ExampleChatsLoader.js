@@ -38,7 +38,7 @@ export function ExampleChatsLoader({ onLoaded }) {
               })),
             );
           }
-          const mapped = (
+          const preparedChats = (
             exampleChats?.length ? exampleChats : ExampleChatData.chats
           ).map((exampleChat) => ({
             ...exampleChat,
@@ -47,7 +47,7 @@ export function ExampleChatsLoader({ onLoaded }) {
             folderID: examplesFolderId,
           }));
           await getAppStorage().setMany(
-            mapped.map((item) => ["CHAT_" + item.chatID, item]),
+            preparedChats.map((item) => ["CHAT_" + item.chatID, item]),
           );
           setExampleFilled(true);
           if (onLoaded) {

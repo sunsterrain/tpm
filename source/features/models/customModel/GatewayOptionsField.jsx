@@ -1,0 +1,104 @@
+import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
+import { Trans } from "@lingui/react";
+import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
+import { Stack } from "../../../shared/ui/Stack.jsx";
+import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
+import { Box } from "../../../shared/ui/Box.jsx";
+import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
+import { Row } from "../../../shared/ui/Row.jsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { modelInputClasses } from "../modelsHelpers.js";
+import { Text } from "../../../shared/ui/Text.jsx";
+
+export function GatewayOptionsField({
+  enabled,
+  setEnabled,
+  _,
+  proxyExpiryHours,
+  setProxyExpiryHours,
+  locked,
+}) {
+  return (
+    <section>
+      <ModelSectionHeading>
+        <Trans id="JXMFn1" /* TypingMind AI Gateway Options */ />
+      </ModelSectionHeading>
+      <Paragraph mt="0.5" scale="xs" tone="soft">
+        <Trans
+          id="4iAz2V" /* Route requests through TypingMind's server to bypass browser CORS restrictions. */
+        />
+      </Paragraph>
+      <Stack mt="3" space="3">
+        <LabeledToggleSwitch
+          data-element-id="custom-model-proxy-checkbox"
+          enabled={enabled}
+          setEnabled={setEnabled}
+          label={_({
+            id: "7aE5UL" /* Route requests via TypingMind Cloud */,
+          })}
+        />
+        {enabled ? (
+          <Box space="2" ps="1" ms="12">
+            <ModelFieldLabel>
+              <Trans id="1x1o1C" /* TypingMind AI Gateway Expiration */ />
+            </ModelFieldLabel>
+            <Row gap="2" wrapItems>
+              <select
+                data-element-id="custom-model-proxy-expiration-select"
+                className={joinClassNames(modelInputClasses, "!w-auto !pe-8")}
+                value={proxyExpiryHours === null ? "never" : "custom"}
+                onChange={(event) =>
+                  setProxyExpiryHours(event.target.value === "never" ? null : 24)
+                }
+                disabled={locked}
+              >
+                <option value="never">
+                  {_({
+                    id: "O1Aswy" /* Never expires */,
+                  })}
+                </option>
+                <option value="custom">
+                  {_({
+                    id: "80MShm" /* Custom duration */,
+                  })}
+                </option>
+              </select>
+              {proxyExpiryHours !== null ? (
+                <>
+                  <input
+                    data-element-id="custom-model-proxy-expiration-hours-input"
+                    type="number"
+                    min="1"
+                    max="720"
+                    className={joinClassNames(modelInputClasses, "!w-24")}
+                    value={proxyExpiryHours}
+                    onChange={(event) =>
+                      setProxyExpiryHours(
+                        Math.max(1, Math.min(720, Number(event.target.value) || 1)),
+                      )
+                    }
+                    disabled={locked}
+                  />
+                  <Text scale="sm" tone="body">
+                    <Trans id="Wdy_AY" /* hours */ />
+                  </Text>
+                </>
+              ) : null}
+            </Row>
+            <Paragraph scale="xs" tone="soft">
+              {proxyExpiryHours !== null ? (
+                <Trans
+                  id="YRSh_F" /* TypingMind AI Gateway will be automatically disabled after this time (1-720 hours). */
+                />
+              ) : (
+                <Trans
+                  id="XwEYI2" /* TypingMind AI Gateway will stay enabled until you manually disable it. */
+                />
+              )}
+            </Paragraph>
+          </Box>
+        ) : null}
+      </Stack>
+    </section>
+  );
+}

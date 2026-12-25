@@ -1,7 +1,8 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { LocalOnlyModeStep } from "./LocalOnlyModeStep.jsx";
+
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
-import { DevicesIcon } from "../../shared/ui/Dialog.jsx";
-import { CloudIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
+import { DevicesIcon } from "../../shared/icons/DevicesIcon.jsx";
+import { CloudIcon } from "../../shared/icons/CloudIcon.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
@@ -9,10 +10,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { BulletList } from "./ui/BulletList.jsx";
-import { RedStrong } from "./ui/RedStrong.jsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
-import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { LicenseKeyDisplay } from "../../shared/ui/layout/LicenseKeyDisplay.jsx";
+
 import {
   AvailableOnThisDeviceText,
   DataModeCheckIcon,
@@ -63,8 +61,8 @@ export function DataModeSelection({
     },
   ];
   const [dataMode, setDataMode] = useState(items[0]);
-  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
+  const [isContinuing, setIsContinuing] = useState(false);
+  const [hasConfirmed, setHasConfirmed] = useState(false);
   const [availableBytes, setAvailableBytes] = useState(null);
   useEffect(() => {
     try {
@@ -174,106 +172,14 @@ export function DataModeSelection({
           </BulletList>
         </Stack>
       ) : dataMode?.id === "local" ? (
-        <Stack padding="4">
-          <Stack weight="semibold" my="2">
-            <Trans id="rXS98F" /* Local Only Mode */ />
-          </Stack>
-          <BulletList>
-            <li>
-              <Trans
-                id="ib3_yS"
-                /* <0>Stored on device</0>: Your data is stored only on this device, no one else can see your... */ components={{
-                  0: <b />,
-                }}
-              />
-            </li>
-            <li>
-              <Trans
-                id="G8VkJu"
-                /* <0>Unlimited storage</0>: You can store as much data as your device can handle. There is n... */ components={{
-                  0: <b />,
-                }}
-              />
-            </li>
-            <li>
-              <Trans
-                id="reZ4Yn"
-                /* <0>Login with License Key</0>: Use your license key to activate the app on a new device. I... */ components={{
-                  0: <b />,
-                }}
-              />
-            </li>
-            <li>
-              <Trans
-                id="Wk4fQl"
-                /* <0>Data lost risk</0>: If you lose your device or your browser cache/storage/cookies is cl... */ components={{
-                  0: <RedStrong />,
-                }}
-              />
-            </li>
-          </BulletList>
-          <div>
-            <Stack my="2">
-              <Trans
-                id="LFGDRf"
-                /* Here is your <0>License Key</0>. <1>Please save this key in a safe place.</1> */ components={{
-                  0: <b />,
-                  1: <RedStrong />,
-                }}
-              />
-            </Stack>
-            <LicenseKeyDisplay
-              data-element-id="data-mode-copy-license-key-button"
-              fill="grayMist"
-              onClick={() => navigator.clipboard.writeText(savedLicenseKey)}
-            >
-              {savedLicenseKey}
-            </LicenseKeyDisplay>
-            <Stack my="2">
-              <Trans
-                id="d_uOLs"
-                /* You will need this license key when you use TypingMind on another device. You will also re... */ components={{
-                  0: <b />,
-                }}
-              />
-            </Stack>
-          </div>
-          <Stack my="4">
-            <FieldLabel layout="rowStart" gap="1" className="text-red-500">
-              <input
-                data-element-id="data-mode-understood-checkbox"
-                type="checkbox"
-                className="me-2"
-                checked={isChecked}
-                onChange={(event) => {
-                  setIsChecked(event.target.checked);
-                }}
-              />
-              <Text scale="sm">
-                <Trans
-                  id="24Fs8p" /* I understand that all of my data (chat messages, agents, prompts, etc.) will be lost if my... */
-                />
-              </Text>
-            </FieldLabel>
-          </Stack>
-          <Stack my="2" textAlign="center">
-            <ActionButton
-              data-element-id="data-mode-local-confirm-button"
-              onClick={() => {
-                handleDeleteSearchParams();
-                onLocalOnlyModeConfirmed();
-              }}
-              type="submit"
-              gap="2"
-              disabled={!isChecked}
-            >
-              {showLoadingSpinner ? <LoadingSpinner /> : "→"}
-              <span>
-                <Trans id="xGVfLh" /* Continue */ />
-              </span>
-            </ActionButton>
-          </Stack>
-        </Stack>
+        <LocalOnlyModeStep
+          savedLicenseKey={savedLicenseKey}
+          hasConfirmed={hasConfirmed}
+          setHasConfirmed={setHasConfirmed}
+          handleDeleteSearchParams={handleDeleteSearchParams}
+          onLocalOnlyModeConfirmed={onLocalOnlyModeConfirmed}
+          isContinuing={isContinuing}
+        />
       ) : (
         <Stack padding="4" textAlign="center" tone="captionGray">
           <Trans id="uvUq-_" /* Select a mode to continue */ />

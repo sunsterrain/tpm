@@ -3,56 +3,54 @@ import { getLocalStorage } from "../Storage.js";
 
 export const migrateProviderSettings = async () => {
   if (tryParseJson(getLocalStorage().getItem("TM_useProviderSettings"))) return;
-  const tryParseJsonResult = tryParseJson(
-    getLocalStorage().getItem("TM_useAPIKey"),
-  );
-  const tryParseJsonResult2 = tryParseJson(
+  const openAIAPIKey = tryParseJson(getLocalStorage().getItem("TM_useAPIKey"));
+  const completionEndpoint = tryParseJson(
     getLocalStorage().getItem("TM_useCurrentCompletionEndpoint"),
   );
-  const tryParseJsonResult3 = tryParseJson(
+  const whisperEndpoint = tryParseJson(
     getLocalStorage().getItem("TM_useCurrentWhisperEndpoint"),
   );
   const openAIOrgID = tryParseJson(
     getLocalStorage().getItem("TM_useOpenAIOrgID"),
   );
-  const apiKey = tryParseJson(
+  const anthropicAPIKey = tryParseJson(
     getLocalStorage().getItem("TM_useAnthropicAPIKey"),
   );
-  const tryParseJsonResult6 = tryParseJson(
+  const anthropicEndpoint = tryParseJson(
     getLocalStorage().getItem("TM_useCurrentAnthropicEndpoint"),
   );
-  const tryParseJsonResult7 = tryParseJson(
+  const geminiAPIKey = tryParseJson(
     getLocalStorage().getItem("TM_useGeminiAPIKey"),
   );
-  if (!tryParseJsonResult && !apiKey && !tryParseJsonResult7) return;
+  if (!openAIAPIKey && !anthropicAPIKey && !geminiAPIKey) return;
   const providerSettings = {
-    ...(tryParseJsonResult
+    ...(openAIAPIKey
       ? {
           openai: {
-            apiKey: tryParseJsonResult,
+            apiKey: openAIAPIKey,
             endpoint:
-              tryParseJsonResult2 ||
+              completionEndpoint ||
               "https://api.openai.com/v1/chat/completions",
             openAIOrgID,
             whisperEndpoint:
-              tryParseJsonResult3 ||
+              whisperEndpoint ||
               "https://api.openai.com/v1/audio/transcriptions",
           },
         }
       : {}),
-    ...(apiKey
+    ...(anthropicAPIKey
       ? {
           anthropic: {
-            apiKey,
+            apiKey: anthropicAPIKey,
             endpoint:
-              tryParseJsonResult6 || "https://api.anthropic.com/v1/messages",
+              anthropicEndpoint || "https://api.anthropic.com/v1/messages",
           },
         }
       : {}),
-    ...(tryParseJsonResult7
+    ...(geminiAPIKey
       ? {
           google: {
-            apiKey: tryParseJsonResult7,
+            apiKey: geminiAPIKey,
           },
         }
       : {}),

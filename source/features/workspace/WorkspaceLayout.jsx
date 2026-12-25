@@ -1,6 +1,7 @@
+import { FirstMessageSuccessCard } from "./FirstMessageSuccessCard.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+
 import { PageMetadata } from "../marketing/PageMetadata.jsx";
 import { Navigation } from "../marketing/Navigation.jsx";
 import { ChatSidebar } from "../chat/sidebar/ChatSidebar.jsx";
@@ -11,7 +12,6 @@ import { SpeechSettingsDialog } from "../settings/SpeechSettingsDialog.jsx";
 import { setPendingInstallSkillUrl } from "../agents/setPendingInstallSkillUrl.js";
 import { parseGithubSkillUrl } from "../agents/parseGithubSkillUrl.js";
 import {
-  ChatController,
   LazyAgents,
   LazyModels,
   LazyPlugins,
@@ -20,8 +20,9 @@ import {
   LazyTeams,
   LazyTestPanel,
   LazySettingsPanel,
-  LazySettings,
-} from "../chat/ChatPage.jsx";
+  LazyPromptsPage,
+} from "./lazyWorkspaceTabs.jsx";
+import { ChatController } from "../chat/generation/ChatController.js";
 import { PluginImportDialog } from "../plugins/PluginImportDialog.jsx";
 import { SkillArchiveUploader } from "../agents/SkillArchiveUploader.jsx";
 import { LinkedDeviceManagement } from "../account/LinkedDeviceManagement.jsx";
@@ -33,7 +34,7 @@ import { WorkspaceBar } from "./WorkspaceBar.jsx";
 import { MfaRequiredBanner } from "../authentication/MfaRequiredBanner.jsx";
 import { SharedChatMessages } from "../chat/sharing/SharedChatMessages.js";
 import { ChatComposer } from "../chat/composer/ChatComposer.jsx";
-import { DelayedTransition } from "../../shared/ui/DelayedTransition.jsx";
+
 import { LandingPage } from "../marketing/LandingPage.jsx";
 import { PurchaseConfirmation } from "../account/PurchaseConfirmation.jsx";
 import { CustomLicenseBuyDialog } from "../account/CustomLicenseBuyDialog.jsx";
@@ -52,17 +53,10 @@ import { ProfileSettings } from "../account/ProfileSettings.jsx";
 import { SidebarColorDialog } from "../settings/SidebarColorDialog.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
-import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.jsx";
-import {
-  ActionRequiredThisServerLicenCard,
-  ChangelogSection,
-  ContinueWorkspaceSetupGrid,
-  WellDoneCard,
-  WellDoneHeading,
-  WorkspaceLoadingLogo,
-} from "./WorkspaceLayoutElements.jsx";
+
+import { ServerLicenseWarningBar, ChangelogSection } from "./WorkspaceLayoutElements.jsx";
 
 export function WorkspaceLayout({ workspace }) {
   const {
@@ -74,7 +68,7 @@ export function WorkspaceLayout({ workspace }) {
     isWorkspaceReady,
     workspaceSession,
     chatID,
-    setOpenBackupSync,
+    setIsBackupSyncDialogOpen,
     setOpenCloudLoginPopup,
     setTarget,
     setOpenBuy,
@@ -105,23 +99,23 @@ export function WorkspaceLayout({ workspace }) {
     setShowNotification,
     defaultEditingIndex,
     user,
-    ref: chatWorkspaceViewRef,
-    getChatController,
+    mountedChatsRef,
+    getChatStore,
     createGenerator,
     getModelInfo,
-    chatControllersRef,
+    temporaryChatStoreRef,
     setText,
     setGlobalLoading,
     showFirstMsgTooltip,
     setShowFirstMsgTooltip,
     initialChatSystemMessage,
-    setKBWelcomePopup,
+    setIsKbWelcomeDialogOpen,
     setData,
     setCharacter,
     isLazySettingsPanelOpen,
     setIsLazySettingsPanelOpen,
     setImportedData,
-    setOpenSidebarColorPopup,
+    setIsSidebarColorDialogOpen,
     licenseError,
     list: chatWorkspaceViewList,
     isWellDoneCardVisible,
@@ -130,9 +124,9 @@ export function WorkspaceLayout({ workspace }) {
     setIsLandingPageOpen,
     setIsSkillUploaderOpen,
     setIsDataModeDialogOpen,
-    setOpenLicenseKey,
+    setIsLicenseKeyDialogOpen,
     openBuy,
-    isAppDialogOpen,
+    isLicenseKeyDialogOpen,
     isLicenseReminderDialogOpen,
     setIsLicenseReminderDialogOpen,
     isManageSharedLinksOpen,
@@ -210,7 +204,7 @@ export function WorkspaceLayout({ workspace }) {
                   onClickMemories={() => workspaceSession.chatActions.updateCurrentTab("memories")}
                   onClickSettings={() => workspaceSession.chatActions.updateCurrentTab("settings")}
                   hostConfig={hostConfig}
-                  setOpenBackupSync={setOpenBackupSync}
+                  setIsBackupSyncDialogOpen={setIsBackupSyncDialogOpen}
                   setOpenCloudLoginPopup={setOpenCloudLoginPopup}
                   setOpenAccountPopup={setTarget}
                   setOpenBuy={setOpenBuy}
@@ -299,11 +293,11 @@ export function WorkspaceLayout({ workspace }) {
               />
             ) : null}
             {isServerLicenseExpired ? (
-              <ActionRequiredThisServerLicenCard>
+              <ServerLicenseWarningBar>
                 <Trans
                   id="PXyZ44" /* Action Required: This server license has expired. Please contact your server administrator... */
                 />
-              </ActionRequiredThisServerLicenCard>
+              </ServerLicenseWarningBar>
             ) : null}
             {isWorkspaceReady ? (
               currentTab === "chat" ? (
@@ -315,26 +309,32 @@ export function WorkspaceLayout({ workspace }) {
                   key={`${chatID}-${characterFromLink?.id || ""}`}
                 >
                   {({ preloadChatData, preloadUserData, searchTarget }) => {
-                    const getOrCreateChatController = ({ chatID: chatID2, preloadChatData }) => {
-                      chatWorkspaceViewRef.current = chatWorkspaceViewRef.current || {};
-                      let chatController = chatWorkspaceViewRef.current[chatID2];
+                    const getOrCreateChatController = ({
+                      chatID: requestedChatID,
+                      preloadChatData,
+                    }) => {
+                      mountedChatsRef.current = mountedChatsRef.current || {};
+                      let chatController = mountedChatsRef.current[requestedChatID];
                       if (!chatController) {
                         chatController = new ChatController({
-                          chatID: chatID2,
+                          chatID: requestedChatID,
                           saveChatData: workspaceSession.chatActions.updateChatFields,
                           getLatestChatWithLock: (readChat) =>
-                            getChatController(chatID2).getChatDataWithLock(chatID2, readChat),
+                            getChatStore(requestedChatID).getChatDataWithLock(
+                              requestedChatID,
+                              readChat,
+                            ),
                           createGenerator,
                           getModelInfo,
                           updateMemory: workspaceSession.recordResult.handleMemoryAction,
                           attachmentRegistry: preloadChatData?.attachmentRegistry,
                         });
                         chatController.on("destroyed", () => {
-                          delete chatWorkspaceViewRef.current[chatID2];
-                          chatControllersRef.current.deleteChatsByIDs([chatID2]);
+                          delete mountedChatsRef.current[requestedChatID];
+                          temporaryChatStoreRef.current.deleteChatsByIDs([requestedChatID]);
                         });
                         chatController.on("titleUpdated", (titleUpdatedEvent) => {
-                          if (chatID2 === chatID) {
+                          if (requestedChatID === chatID) {
                             setText(titleUpdatedEvent);
                           }
                         });
@@ -343,13 +343,13 @@ export function WorkspaceLayout({ workspace }) {
                             if (loadingStateUpdatedEvent)
                               return {
                                 ...previousGlobalLoading,
-                                [chatID2]: true,
+                                [requestedChatID]: true,
                               };
                             {
                               const result = {
                                 ...previousGlobalLoading,
                               };
-                              delete result[chatID2];
+                              delete result[requestedChatID];
                               return result;
                             }
                           });
@@ -357,7 +357,7 @@ export function WorkspaceLayout({ workspace }) {
                         if (preloadChatData?.savedControllerState) {
                           chatController.restore(preloadChatData.savedControllerState);
                         }
-                        chatWorkspaceViewRef.current[chatID2] = chatController;
+                        mountedChatsRef.current[requestedChatID] = chatController;
                       }
                       return chatController;
                     };
@@ -371,7 +371,7 @@ export function WorkspaceLayout({ workspace }) {
                         }
                         onUnauthorized={
                           hostConfig?.managed && !hostConfig?.allowGuests
-                            ? workspaceActions.helper
+                            ? workspaceActions.openAdminAuthDialog
                             : null
                         }
                         setOpenBuy={setOpenBuy}
@@ -444,7 +444,7 @@ export function WorkspaceLayout({ workspace }) {
                         searchTarget={searchTarget}
                         onUserProfileClick={
                           isChatFeatureEnabled("yourProfile", hostConfig.chatFeatures)
-                            ? part.partValue
+                            ? part.openProfileSettings
                             : undefined
                         }
                         defaultSelectedCharacter={
@@ -478,7 +478,7 @@ export function WorkspaceLayout({ workspace }) {
                         showFirstMsgTooltip={showFirstMsgTooltip}
                         setShowFirstMsgTooltip={setShowFirstMsgTooltip}
                         initialChatSystemMessage={initialChatSystemMessage}
-                        setKBWelcomePopup={setKBWelcomePopup}
+                        setIsKbWelcomeDialogOpen={setIsKbWelcomeDialogOpen}
                         onRequestCloudLogin={() => setOpenCloudLoginPopup(true)}
                         onRestoreToNewChat={workspaceSession.chatActions.handleRestoreChatSnapshot}
                         onOpenProjectSettings={setCurrentOpenProjectSettingsPopup}
@@ -541,7 +541,7 @@ export function WorkspaceLayout({ workspace }) {
                     setIsLazySettingsPanelOpen(false);
                     setImportedData(event);
                   }}
-                  setOpenSidebarColorPopup={setOpenSidebarColorPopup}
+                  setIsSidebarColorDialogOpen={setIsSidebarColorDialogOpen}
                   onOpenManageSharedLinks={() => {
                     setIsLazySettingsPanelOpen(false);
                     workspaceActions.handleOpenManageSharedLinks();
@@ -570,7 +570,7 @@ export function WorkspaceLayout({ workspace }) {
                   onNavigateToKB={() => workspaceSession.chatActions.updateCurrentTab("files")}
                 />
               ) : currentTab === "prompts" ? (
-                <LazySettings
+                <LazyPromptsPage
                   usePrompt={(prompt) => {
                     workspaceSession.chatActions.updateCurrentTab("chat");
                     chatWorkspaceViewList.replace(
@@ -601,56 +601,7 @@ export function WorkspaceLayout({ workspace }) {
         )}
       </Navigation>
       {isWellDoneCardVisible ? (
-        <DelayedTransition
-          delay={2e3}
-          enter="ease-out duration-300"
-          enterFrom="opacity-0 translate-y-4"
-          enterTo="opacity-100 translate-y-0"
-          leave="ease-in duration-200"
-          leaveFrom="opacity-100 translate-y-0"
-          leaveTo="opacity-0 translate-y-4 h-0"
-        >
-          <WellDoneCard>
-            <div
-              className="relative h-36 bg-cover bg-center"
-              style={{
-                backgroundImage: "url('/assets/onboarding/sky-background.webp')",
-              }}
-            >
-              <WorkspaceLoadingLogo src="/assets/onboarding/starred-chat-icon.webp" alt={""} />
-            </div>
-            <Stack padding="4">
-              <Stack space="0.5" textAlign="center">
-                <WellDoneHeading>
-                  <Trans id="-6l2KU" /* Well done! */ />
-                </WellDoneHeading>
-                <Paragraph scale="sm" tone="captionSlate">
-                  <Trans id="KwEfQq" /* You have sent your first chat message */ />
-                </Paragraph>
-              </Stack>
-              <ContinueWorkspaceSetupGrid>
-                <ThemedButton
-                  data-element-id="first-message-continue-setup-button"
-                  as="a"
-                  text="sm"
-                  href="/admin/get-started"
-                >
-                  <Trans id="_FK_Xm" /* Continue workspace setup */ />
-                  <SmallArrowRight />
-                </ThemedButton>
-                <ThemedButton
-                  data-element-id="first-message-stay-button"
-                  onClick={() => setIsWellDoneCardVisible(false)}
-                  text="sm"
-                  className="border-slate-300 text-slate-900 dark:border-slate-300 dark:text-slate-900"
-                  theme="outline"
-                >
-                  <Trans id="DxPu_A" /* Stay here to explore */ />
-                </ThemedButton>
-              </ContinueWorkspaceSetupGrid>
-            </Stack>
-          </WellDoneCard>
-        </DelayedTransition>
+        <FirstMessageSuccessCard setIsWellDoneCardVisible={setIsWellDoneCardVisible} />
       ) : null}
       <LandingPage
         withBanner={true}
@@ -679,14 +630,14 @@ export function WorkspaceLayout({ workspace }) {
       {serverHostConfig.requireLicenseKey ? (
         <CustomLicenseBuyDialog
           licensePayload={licensePayload}
-          setOpenLicenseKey={setOpenLicenseKey}
+          setIsLicenseKeyDialogOpen={setIsLicenseKeyDialogOpen}
           open={openBuy}
           setOpen={setOpenBuy}
         />
       ) : (
         <BuyLicenseDialogView
           licensePayload={licensePayload}
-          setOpenLicenseKey={setOpenLicenseKey}
+          setIsLicenseKeyDialogOpen={setIsLicenseKeyDialogOpen}
           open={openBuy}
           setOpen={setOpenBuy}
           showAlreadyHasLicense={true}
@@ -694,25 +645,25 @@ export function WorkspaceLayout({ workspace }) {
       )}
       <AppDialog
         data-element-id="license-key-dialog"
-        open={isAppDialogOpen}
-        setOpen={setOpenLicenseKey}
+        open={isLicenseKeyDialogOpen}
+        setOpen={setIsLicenseKeyDialogOpen}
         showCloseButton={false}
         customZ="z-[110]"
       >
         <Heading scale="xl" weight="semibold" tone="strong">
           <Trans id="x2eJEV" /* License key */ />
         </Heading>
-        {isAppDialogOpen ? (
+        {isLicenseKeyDialogOpen ? (
           <LinkedDeviceManagement
             licenseError={licenseError}
             verifyLicenseKey={workspaceSession.interval}
             licensePayload={licensePayload}
             onActivated={() => {
-              setOpenLicenseKey(false);
+              setIsLicenseKeyDialogOpen(false);
               setIsLandingPageOpen(false);
             }}
             onBuyOrUpgrade={() => {
-              setOpenLicenseKey(false);
+              setIsLicenseKeyDialogOpen(false);
               setTimeout(() => {
                 setOpenBuy(true);
               }, 500);
@@ -724,14 +675,14 @@ export function WorkspaceLayout({ workspace }) {
         <CustomLicenseReminderDialog
           open={isLicenseReminderDialogOpen}
           setOpen={setIsLicenseReminderDialogOpen}
-          setOpenLicenseKey={setOpenLicenseKey}
+          setIsLicenseKeyDialogOpen={setIsLicenseKeyDialogOpen}
           setOpenBuy={setOpenBuy}
         />
       ) : (
         <LicenseReminderDialog
           open={isLicenseReminderDialogOpen}
           setOpen={setIsLicenseReminderDialogOpen}
-          setOpenLicenseKey={setOpenLicenseKey}
+          setIsLicenseKeyDialogOpen={setIsLicenseKeyDialogOpen}
           setOpenBuy={setOpenBuy}
         />
       )}
@@ -757,10 +708,10 @@ export function WorkspaceLayout({ workspace }) {
           !hostConfig.managed || hostConfig?.externalAuthConfig?.type === "setapp"
         }
         open={isBackupSyncDialogOpen}
-        setOpen={setOpenBackupSync}
+        setOpen={setIsBackupSyncDialogOpen}
         licensePayload={licensePayload}
         onNavigateToKB={() => {
-          setOpenBackupSync(false);
+          setIsBackupSyncDialogOpen(false);
           workspaceSession.chatActions.updateCurrentTab("files");
         }}
       />
@@ -768,7 +719,7 @@ export function WorkspaceLayout({ workspace }) {
         data={data}
         setData={setData}
         onReviewStorage={() => {
-          setOpenBackupSync(true);
+          setIsBackupSyncDialogOpen(true);
         }}
       />
       {isChatFeatureEnabled("textToSpeech", hostConfig.chatFeatures) ? (
@@ -817,7 +768,7 @@ export function WorkspaceLayout({ workspace }) {
       <UnsupportedBrowserDialog />
       <AppDialog
         data-element-id="changelog-dialog"
-        extraWide={true}
+        size="xl"
         open={isChangelogOpen}
         setOpen={setIsChangelogOpen}
       >
@@ -852,14 +803,14 @@ export function WorkspaceLayout({ workspace }) {
       </AppDialog>
       <AppDialog
         data-element-id="profile-picture-dialog"
-        extraWide={true}
+        size="xl"
         open={isProfileSettingsOpen}
         setOpen={setIsProfileSettingsOpen}
         showCloseButton={false}
       >
         <ProfileSettings hostConfig={hostConfig} onDone={() => setIsProfileSettingsOpen(false)} />
       </AppDialog>
-      <SidebarColorDialog open={isSidebarColorDialogOpen} setOpen={setOpenSidebarColorPopup} />
+      <SidebarColorDialog open={isSidebarColorDialogOpen} setOpen={setIsSidebarColorDialogOpen} />
     </div>
   );
 }

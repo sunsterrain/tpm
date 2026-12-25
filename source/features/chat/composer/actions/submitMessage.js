@@ -58,7 +58,7 @@ export async function submitMessage({
   }
   let queuedMessages = [];
   let callback36ResultContent = content;
-  const mapped = draftAttachments.map((block) =>
+  const attachmentBlocks = draftAttachments.map((block) =>
     createMessageBlock({
       block,
       source: {
@@ -66,10 +66,10 @@ export async function submitMessage({
       },
     }),
   );
-  const mapped2 = mapped.map(toAttachmentReference);
-  const splitQueuedContentResult = splitQueuedContent(content);
-  if (isMessageSplitEnabled && splitQueuedContentResult.queueItems.length) {
-    queuedMessages = splitQueuedContentResult.queueItems.map((queueItem) => ({
+  const attachmentReferences = attachmentBlocks.map(toAttachmentReference);
+  const queuedContentParts = splitQueuedContent(content);
+  if (isMessageSplitEnabled && queuedContentParts.queueItems.length) {
+    queuedMessages = queuedContentParts.queueItems.map((queueItem) => ({
       content: [
         {
           type: "text",
@@ -83,12 +83,12 @@ export async function submitMessage({
       content: [
         {
           type: "text",
-          text: splitQueuedContentResult.content,
+          text: queuedContentParts.content,
         },
-        ...mapped2,
+        ...attachmentReferences,
       ],
     };
-    callback36ResultContent = splitQueuedContentResult.content;
+    callback36ResultContent = queuedContentParts.content;
   } else
     message = {
       role: "user",
@@ -97,20 +97,20 @@ export async function submitMessage({
           type: "text",
           text: content,
         },
-        ...mapped2,
+        ...attachmentReferences,
       ],
     };
   const mentionedTitle = callback36ResultContent.match(/@\[([^\]]+)\]/)?.[1];
-  const callback22Result = mentionedTitle ? findCharacterByTitle(mentionedTitle) : character;
-  if (callback22Result) {
+  const messageCharacter = mentionedTitle ? findCharacterByTitle(mentionedTitle) : character;
+  if (messageCharacter) {
     message.inlineCharacterInfo = {
-      id: callback22Result.id,
-      title: callback22Result.title,
+      id: messageCharacter.id,
+      title: messageCharacter.title,
     };
   }
   appendReplyAndSubmit(message, {
     queuedMessages,
-    attachments: mapped,
+    attachments: attachmentBlocks,
   });
   if (isDraftEditorOpen) {
     closePanelAndFocus();
@@ -119,7 +119,7 @@ export async function submitMessage({
   setDraftAttachments([]);
   setShowFirstMsgTooltip?.(false);
   trackVercelEvent("send-message");
-  if (callback22Result) {
+  if (messageCharacter) {
     trackVercelEvent("inline-agent-message-sent");
   }
   if (enableBackgroundMode) {

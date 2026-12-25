@@ -32,20 +32,21 @@ function getPathWithPageNumber(url) {
     url,
     PublicSiteRouting.FIRST_PARTY_URL,
   );
-  const NumberResult = Number(searchParams.get("page"));
-  return NumberResult > 1 ? `${pathname}?page=${NumberResult}` : pathname;
+  const pageNumber = Number(searchParams.get("page"));
+  return pageNumber > 1 ? `${pathname}?page=${pageNumber}` : pathname;
 }
 
 function getLocalizedPageLinks({
-  path: path2,
-  canonicalURL: canonicalURL2,
+  path: localizedPath,
+  canonicalURL: canonicalOverride,
   siteLocale,
 }) {
   const canonicalURL =
-    canonicalURL2 ||
-    PublicSiteRouting.FIRST_PARTY_URL + getPathWithPageNumber(path2);
+    canonicalOverride ||
+    PublicSiteRouting.FIRST_PARTY_URL + getPathWithPageNumber(localizedPath);
   const localizedUrl = buildLocalizedUrl(canonicalURL, siteLocale);
-  const path = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(path2);
+  const path =
+    SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(localizedPath);
   const items =
     path &&
     guidePagePatterns.some((guidePagePattern) =>
@@ -58,7 +59,7 @@ function getLocalizedPageLinks({
           (item) => item === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
         )
       : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES;
-  const mapped = items.map((item) => (
+  const alternateLinks = items.map((item) => (
     <link
       rel="alternate"
       hrefLang={item}
@@ -70,7 +71,7 @@ function getLocalizedPageLinks({
     selfURL: localizedUrl,
     tags: [
       <link rel="canonical" href={localizedUrl} key="canonical" />,
-      ...mapped,
+      ...alternateLinks,
       <link
         rel="alternate"
         hrefLang="x-default"
@@ -122,16 +123,16 @@ export function PageMetadata({
     : _({
         id: "dHGVsO" /* TypingMind — Advanced chat UI for AI models */,
       });
-  const content = (showNotification ? "(*) " : "") + (title || amount);
-  const content2 = hostConfig
+  const pageTitle = (showNotification ? "(*) " : "") + (title || amount);
+  const siteURL = hostConfig
     ? hostConfig.hostname
       ? "https://" + hostConfig.hostname + "/"
       : `https://${hostConfig.subdomain}.${getInstanceBaseHostname()}/`
     : canonicalLinks?.selfURL || "https://www.typingmind.com";
   const text =
     hostConfig &&
-    `${content2}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`;
-  const content3 =
+    `${siteURL}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`;
+  const posterURL =
     overridePosterURL ||
     hostConfig?.posterURL ||
     text ||
@@ -139,26 +140,26 @@ export function PageMetadata({
   const defaultDescription = _({
     id: "_hh0en" /* Chat with AI using your API keys. Pay only for what you use. ChatGPT, Gemini, Claude, and... */,
   });
-  const description2 =
+  const pageDescription =
     hostConfig?.description ||
     (description === undefined ? defaultDescription : description);
   const href = hostConfig ? "/api/manifest" : "/manifest.json";
   const logoURL = hostConfig?.logoURL;
   return (
     <NextHead.default>
-      <title>{content}</title>
-      <meta name="title" content={content} />
-      <meta name="description" content={description2} />
+      <title>{pageTitle}</title>
+      <meta name="title" content={pageTitle} />
+      <meta name="description" content={pageDescription} />
       <meta property="og:type" content="website" />
-      <meta property="og:url" content={content2} key="og:url" />
-      <meta property="og:title" content={content} />
-      <meta property="og:description" content={description2} />
-      <meta property="og:image" content={content3} />
+      <meta property="og:url" content={siteURL} key="og:url" />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={pageDescription} />
+      <meta property="og:image" content={posterURL} />
       <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content={content2} />
-      <meta property="twitter:title" content={content} />
-      <meta property="twitter:description" content={description2} />
-      <meta property="twitter:image" content={content3} />
+      <meta property="twitter:url" content={siteURL} />
+      <meta property="twitter:title" content={pageTitle} />
+      <meta property="twitter:description" content={pageDescription} />
+      <meta property="twitter:image" content={posterURL} />
       <meta name="viewport" content="initial-scale=1, viewport-fit=cover" />
       {canonicalLinks ? canonicalLinks.tags : null}
       <meta name="mobile-web-app-capable" content="yes" />

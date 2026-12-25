@@ -32,10 +32,8 @@ const SSE_DATA_REGEX = /^data\: (.*)(?:\n\n|\r\r|\r\n\r\n)/;
 const buildGroundingToolCalls = (groundingMetadata) => {
   try {
     if (!groundingMetadata || typeof groundingMetadata != "object") return null;
-    const mapped = (
-      Array.isArray(groundingMetadata.webSearchQueries)
-        ? groundingMetadata.webSearchQueries
-        : []
+    const functionCalls = (
+      Array.isArray(groundingMetadata.webSearchQueries) ? groundingMetadata.webSearchQueries : []
     ).map((webSearchQuery, index) => {
       const id = `gws_call_${md5Hash(`gemini:${index}:${webSearchQuery}`)}`;
       const formatSearchLabelResult = webSearchQuery
@@ -52,10 +50,10 @@ const buildGroundingToolCalls = (groundingMetadata) => {
           : {}),
       };
     });
-    return mapped.length > 0
+    return functionCalls.length > 0
       ? {
           version: 1,
-          calls: mapped,
+          calls: functionCalls,
         }
       : null;
   } catch (error) {
@@ -100,6 +98,18 @@ const items = [
   },
 ];
 
+function getThinkingBudget({ reasoningEffort, maxTokens, modelInfo }) {
+  const effortRatio = reasoningEffort ? REASONING_EFFORT_RATIOS[reasoningEffort] : 0;
+  if (effortRatio === 0) return 0;
+  const maxOutputTokens = parseInt(maxTokens) || modelInfo.maxOutputTokens;
+  return maxOutputTokens && effortRatio
+    ? Math.max(
+        Math.min(parseInt(effortRatio * maxOutputTokens), GEMINI_MAX_THINKING_BUDGET),
+        GEMINI_MIN_THINKING_BUDGET,
+      )
+    : null;
+}
+
 export async function requestGeminiCompletion({
   endpoint = "https://generativelanguage.googleapis.com/v1beta/models",
   model,
@@ -142,12 +152,9 @@ export async function requestGeminiCompletion({
   let systemInstruction;
   const allowedRoles = ["system", "user", "assistant", "function", "tool"];
   const { contextMessages, skipped } = truncateMessagesToContext({
-    model,
     messages: messages.filter((message) => allowedRoles.includes(message.role)),
     contextLimit,
-    allowedContextLength: reserveContextHeadroom(
-      contextLengthOverride || modelInfo?.contextLength,
-    ),
+    allowedContextLength: reserveContextHeadroom(contextLengthOverride || modelInfo?.contextLength),
     dependencies: {
       getEstimatedTokens: estimateTokenCountMemoized,
       getUncachedEstimatedTokens: estimateTokenCount,
@@ -173,8 +180,8 @@ export async function requestGeminiCompletion({
       error: error.message || text,
     };
   }
-  const el = modelInfo.modelID !== "gemini-pro";
-  if (!el && systemInstruction) {
+  const supportsSystemInstruction = modelInfo.modelID !== "gemini-pro";
+  if (!supportsSystemInstruction && systemInstruction) {
     contents.unshift(
       {
         role: "user",
@@ -190,14 +197,11 @@ export async function requestGeminiCompletion({
       },
     );
   }
-  const systemInstruction2 = el ? systemInstruction : undefined;
-  const tryParseJsonResult =
-    (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
+  const systemInstructionOrNone = supportsSystemInstruction ? systemInstruction : undefined;
+  const parsedJson = (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   const body = {
     system_instruction:
-      modelInfo.systemMessageSupported !== false
-        ? systemInstruction2
-        : undefined,
+      modelInfo.systemMessageSupported !== false ? systemInstructionOrNone : undefined,
     contents,
     tools,
     toolConfig:
@@ -226,7 +230,7 @@ export async function requestGeminiCompletion({
           threshold: safetySetting,
         }))
       : undefined,
-    ...tryParseJsonResult,
+    ...parsedJson,
     ...extras,
   };
   applyModelParameters({
@@ -242,22 +246,7 @@ export async function requestGeminiCompletion({
     parameterDefinitions: mergeByName(items, parameterDefinitions),
     parameterTransformers: {
       geminiThinkingBugdet: ({ parameterDefinition }) => {
-        const number = (() => {
-          const REASONING_EFFORT_RATIOSEntry = reasoningEffort
-            ? REASONING_EFFORT_RATIOS[reasoningEffort]
-            : 0;
-          if (REASONING_EFFORT_RATIOSEntry === 0) return 0;
-          const int = parseInt(maxTokens) || modelInfo.maxOutputTokens;
-          return int && REASONING_EFFORT_RATIOSEntry
-            ? Math.max(
-                Math.min(
-                  parseInt(REASONING_EFFORT_RATIOSEntry * int),
-                  GEMINI_MAX_THINKING_BUDGET,
-                ),
-                GEMINI_MIN_THINKING_BUDGET,
-              )
-            : null;
-        })();
+        const number = getThinkingBudget({ reasoningEffort, maxTokens, modelInfo });
         return typeof number == "number"
           ? {
               keyName:
@@ -272,7 +261,7 @@ export async function requestGeminiCompletion({
   try {
     const { apiKey, ...rest } = headers;
     const endpointPath = `${modelInfo.modelID}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`;
-    const headers2 = {
+    const requestHeaders = {
       "Content-Type": "application/json",
       ...rest,
       ...(apiKey
@@ -281,32 +270,30 @@ export async function requestGeminiCompletion({
           }
         : {}),
     };
-    let endpoint2 = endpoint;
-    if (proxyEnabled && headers2["x-target-endpoint"]) {
-      headers2["x-target-endpoint"] = headers2["x-target-endpoint"].endsWith(
-        "/",
-      )
-        ? headers2["x-target-endpoint"] + endpointPath
-        : headers2["x-target-endpoint"] + "/" + endpointPath;
+    let requestURL = endpoint;
+    if (proxyEnabled && requestHeaders["x-target-endpoint"]) {
+      requestHeaders["x-target-endpoint"] = requestHeaders["x-target-endpoint"].endsWith("/")
+        ? requestHeaders["x-target-endpoint"] + endpointPath
+        : requestHeaders["x-target-endpoint"] + "/" + endpointPath;
     } else {
-      endpoint2 = endpoint2.endsWith("/")
-        ? endpoint2 + endpointPath
-        : endpoint2 + "/" + endpointPath;
+      requestURL = requestURL.endsWith("/")
+        ? requestURL + endpointPath
+        : requestURL + "/" + endpointPath;
     }
     if (onRequestPrepared) {
       onRequestPrepared({
-        endpoint: endpoint2,
-        headers: headers2,
+        endpoint: requestURL,
+        headers: requestHeaders,
         body,
       });
     }
     performance.now();
     try {
-      response = await fetchUrl(endpoint2, {
+      response = await fetchUrl(requestURL, {
         method: "POST",
         signal,
         body: JSON.stringify(body),
-        headers: headers2,
+        headers: requestHeaders,
       });
     } catch (error) {
       if (error instanceof TypeError)
@@ -335,10 +322,7 @@ export async function requestGeminiCompletion({
     try {
       responseData = (await response.clone().json()) || {};
     } catch {
-      console.error(
-        "Could not parse JSON response from Gemini API, status",
-        response.status,
-      );
+      console.error("Could not parse JSON response from Gemini API, status", response.status);
       return {
         status: response.status,
         error:
@@ -355,10 +339,8 @@ export async function requestGeminiCompletion({
         status: response.status,
         error: "Your session has expired. Please reload the app and try again.",
       };
-    const message =
-      responseData.error?.message || responseData[0]?.error?.message;
-    return typeof message == "string" &&
-      message.includes("not supported for StreamGenerateContent")
+    const message = responseData.error?.message || responseData[0]?.error?.message;
+    return typeof message == "string" && message.includes("not supported for StreamGenerateContent")
       ? {
           status: response.status,
           error: `Sorry, your API Key does not have access to the model ${modelInfo.title} (${modelInfo.id}). Please select another model.`,
@@ -389,8 +371,9 @@ export async function requestGeminiCompletion({
       for (;;) {
         const { value: chunk, done } = await reader.read();
         if (done) break;
-        let match = (pendingText += chunk).match(SSE_DATA_REGEX);
-        for (; match; ) {
+        pendingText += chunk;
+        let match = pendingText.match(SSE_DATA_REGEX);
+        while (match) {
           let parsed;
           try {
             parsed = JSON.parse(match[1]);
@@ -409,13 +392,12 @@ export async function requestGeminiCompletion({
             otherGeminiOutputs,
             geminiOutputOrder,
           } = parseGeminiCandidates(parsed);
-          const groundingMetadata2 =
-            groundingMetadata || message?.groundingMetadata;
+          const activeGroundingMetadata = groundingMetadata || message?.groundingMetadata;
           const list = addGroundingCitations({
             groundingMetadata,
             textContent: getMessageText(content),
           });
-          const mapped = mergeAdjacentTextParts(
+          const responseParts = mergeAdjacentTextParts(
             (message?.content || []).concat(content || []),
             "",
           ).map((adjacentTextPart) =>
@@ -426,16 +408,14 @@ export async function requestGeminiCompletion({
                 }
               : adjacentTextPart,
           );
-          const groundingToolCalls =
-            buildGroundingToolCalls(groundingMetadata2);
+          const groundingToolCalls = buildGroundingToolCalls(activeGroundingMetadata);
           message = {
             ...message,
             finish,
             usage,
             role: "assistant",
-            content: mapped,
-            reasoning_content:
-              (message?.reasoning_content || "") + (reasoning_content || ""),
+            content: responseParts,
+            reasoning_content: (message?.reasoning_content || "") + (reasoning_content || ""),
             ...(tool_calls
               ? {
                   tool_calls: (message?.tool_calls || []).concat(tool_calls),
@@ -443,9 +423,9 @@ export async function requestGeminiCompletion({
               : {}),
             ...(otherGeminiOutputs?.length
               ? {
-                  otherGeminiOutputs: (
-                    message?.otherGeminiOutputs || []
-                  ).concat(otherGeminiOutputs),
+                  otherGeminiOutputs: (message?.otherGeminiOutputs || []).concat(
+                    otherGeminiOutputs,
+                  ),
                 }
               : {}),
             ...(geminiOutputOrder?.length
@@ -453,8 +433,7 @@ export async function requestGeminiCompletion({
                   geminiOutputOrder: (message?.geminiOutputOrder || []).concat(
                     geminiOutputOrder.map((item) => ({
                       ...item,
-                      index:
-                        (message?.geminiOutputOrder?.length || 0) + item.index,
+                      index: (message?.geminiOutputOrder?.length || 0) + item.index,
                     })),
                   ),
                 }
@@ -464,9 +443,9 @@ export async function requestGeminiCompletion({
                   metaBlobs: (message?.metaBlobs || []).concat(metaBlobs),
                 }
               : {}),
-            ...(groundingMetadata2
+            ...(activeGroundingMetadata
               ? {
-                  groundingMetadata: groundingMetadata2,
+                  groundingMetadata: activeGroundingMetadata,
                 }
               : {}),
             ...(groundingToolCalls
@@ -478,13 +457,7 @@ export async function requestGeminiCompletion({
           if (reasoning_content && !message._reasoning_start) {
             message._reasoning_start = Date.now();
           }
-          if (
-            !(
-              !message._reasoning_start ||
-              reasoning_content ||
-              message._reasoning_finish
-            )
-          ) {
+          if (!(!message._reasoning_start || reasoning_content || message._reasoning_finish)) {
             message._reasoning_finish = Date.now();
           }
           onStreamTextChunk(message);
@@ -512,9 +485,7 @@ export async function requestGeminiCompletion({
             .map((item) => item?.id)
             .filter(Boolean),
         );
-        const filtered = message.geminiOutputOrder.filter(
-          (item) => item?.id && set.has(item.id),
-        );
+        const filtered = message.geminiOutputOrder.filter((item) => item?.id && set.has(item.id));
         if (filtered.length) {
           message.geminiOutputOrder = filtered;
         } else {
@@ -543,22 +514,20 @@ export async function requestGeminiCompletion({
         : item,
     );
   }
-  const callbackResult = buildGroundingToolCalls(message?.groundingMetadata);
-  if (callbackResult) {
-    message.webSearch = callbackResult;
+  const groundingToolCalls = buildGroundingToolCalls(message?.groundingMetadata);
+  if (groundingToolCalls) {
+    message.webSearch = groundingToolCalls;
   }
   let usage = message?.usage;
   if (!usage) {
-    const estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
-      message?.content,
-    );
+    const estimatedTokenCount = estimateTokenCountMemoized(message?.content);
     const promptTokens = estimateTokenCountMemoized(
       messages.map((message) => message.content).join("\n"),
     );
     usage = {
-      completion_tokens: estimateTokenCountMemoizedResult,
+      completion_tokens: estimatedTokenCount,
       prompt_tokens: promptTokens,
-      total_tokens: estimateTokenCountMemoizedResult + promptTokens,
+      total_tokens: estimatedTokenCount + promptTokens,
     };
   }
   return {

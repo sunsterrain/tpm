@@ -1,22 +1,18 @@
 import { PuzzlePieceIcon } from "../../shared/icons/PuzzlePieceIcon.jsx";
-import {
-  QuotationAndChatIcons,
-  ChatSparkleIcon,
-} from "../../shared/icons/QuotationAndChatIcons.jsx";
+import { ChatSparkleIcon } from "../../shared/icons/ChatSparkleIcon.jsx";
+import { QuoteBubbleIcon } from "../../shared/icons/QuoteBubbleIcon.jsx";
 import { ModelContextProtocolIcon } from "../../shared/icons/ModelContextProtocolIcon.jsx";
 import { MicrophoneIcon } from "../../shared/icons/MicrophoneIcon.jsx";
 import { CommandKeyIcon } from "../../shared/icons/CommandKeyIcon.jsx";
 import { PaletteIcon } from "../../shared/icons/PaletteIcon.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
-import { LockIcon } from "../../shared/icons/LockIcon.jsx";
+import { UnlockIcon } from "../../shared/icons/UnlockIcon.jsx";
 import { SunIcon } from "../../shared/icons/SunIcon.jsx";
 import { CloudOutlineIcon } from "../../shared/icons/CloudOutlineIcon.jsx";
 import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.jsx";
 import { DatabaseIcon } from "../../shared/icons/DatabaseIcon.jsx";
-import {
-  DocumentSpeakerIcon,
-  SettingsPanelIcon,
-} from "./SettingsPanelElements.jsx";
+import { SettingsPanelIcon } from "./SettingsPanelElements.jsx";
+import { DocumentSpeakerIcon } from "../../shared/icons/DocumentSpeakerIcon.jsx";
 import { Recording } from "../speech/Recording.jsx";
 import { SpeechVolumeSettings } from "../speech/SpeechVolumeSettings.jsx";
 import { LinkedDeviceManagement } from "../account/LinkedDeviceManagement.jsx";
@@ -30,15 +26,15 @@ import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { SettingsNavigation } from "./SettingsNavigation.jsx";
 import { DataSettings } from "./DataSettings.jsx";
-import { StorageStatsReportToggleButton } from "./StorageStatsReportToggleButton.jsx";
+import { StorageStats } from "./StorageStats.jsx";
 import { UsageLimitProgress } from "./UsageLimitProgress.jsx";
-import { SettingsGeneralSoundNotificationsToggle } from "./SettingsGeneralSoundNotificationsToggle.jsx";
-import { SettingsDisplayStreamToggle } from "./SettingsDisplayStreamToggle.jsx";
-import { SettingsAppearanceThemeSelect } from "./SettingsAppearanceThemeSelect.jsx";
-import { SettingsShortcutsKeySelect } from "./SettingsShortcutsKeySelect.jsx";
-import { SettingsMcpSetupButton } from "./SettingsMcpSetupButton.jsx";
+import { GeneralPreferences } from "./GeneralPreferences.jsx";
+import { ResponseDisplaySettings } from "./ResponseDisplaySettings.jsx";
+import { AppearanceSettings } from "./AppearanceSettings.jsx";
+import { ShortcutSettings } from "./ShortcutSettings.jsx";
+import { McpSettings } from "./McpSettings.jsx";
 import { SettingsPanelView } from "./SettingsPanelView.jsx";
-import { SettingsExtensionsLearnMoreLink } from "./SettingsExtensionsLearnMoreLink.jsx";
+import { ExtensionSettings } from "./ExtensionSettings.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
@@ -52,7 +48,7 @@ export function SettingsPanelContent({
   onStartChangeApparanceSettings,
   hostConfig,
   onImportData,
-  setOpenSidebarColorPopup,
+  setIsSidebarColorDialogOpen,
   onOpenManageSharedLinks,
   showManageSharedLinks,
   licensePayload,
@@ -66,12 +62,12 @@ export function SettingsPanelContent({
 }) {
   const { showLicenseKeyButton } = getApiKeyButtonVisibility(hostConfig);
   const { user } = useHostedUser();
-  const user2 = user || hostConfig.currentUser;
+  const currentUser = user || hostConfig.currentUser;
   const isMissing =
     !!hostConfig.managed &&
     !hostConfig.allowGuests &&
-    !!user2 &&
-    user2.externalUserID !== "anonymous";
+    !!currentUser &&
+    currentUser.externalUserID !== "anonymous";
   return (
     <Box textSize="sm" maxWidth="4xl">
       <SettingsNavigation
@@ -117,7 +113,7 @@ export function SettingsPanelContent({
                     </SettingsDataManageSharedLinksButton>
                   </Stack>
                 ) : null}
-                <StorageStatsReportToggleButton />
+                <StorageStats />
               </div>
             ),
           },
@@ -130,10 +126,7 @@ export function SettingsPanelContent({
                   }),
                   icon: UserOutlineIcon,
                   renderSection: () => (
-                    <AccountSecuritySection
-                      showSecurity={true}
-                      key={user?.id || ""}
-                    />
+                    <AccountSecuritySection showSecurity={true} key={user?.id || ""} />
                   ),
                 },
               ]
@@ -172,7 +165,7 @@ export function SettingsPanelContent({
                   label: i18n._({
                     id: "x2eJEV" /* License key */,
                   }),
-                  icon: LockIcon,
+                  icon: UnlockIcon,
                   renderSection: () => (
                     <LinkedDeviceManagement
                       licenseError={licenseError}
@@ -204,7 +197,7 @@ export function SettingsPanelContent({
             }),
             icon: SettingsGearIcon,
             renderSection: () => (
-              <SettingsGeneralSoundNotificationsToggle
+              <GeneralPreferences
                 showSuggestKeywords={isChatFeatureEnabled(
                   "useAutoSuggestKeywords",
                   hostConfig.chatFeatures,
@@ -218,7 +211,7 @@ export function SettingsPanelContent({
               id: "_pAZpF" /* Message Display */,
             }),
             icon: ChatSparkleIcon,
-            renderSection: () => <SettingsDisplayStreamToggle />,
+            renderSection: () => <ResponseDisplaySettings />,
           },
           {
             id: "appearance",
@@ -227,12 +220,12 @@ export function SettingsPanelContent({
             }),
             icon: PaletteIcon,
             renderSection: () => (
-              <SettingsAppearanceThemeSelect
+              <AppearanceSettings
                 isOrg={hostConfig.managed}
                 onClickChangeSidebarColor={() => {
                   onStartChangeApparanceSettings?.();
                   setTimeout(() => {
-                    setOpenSidebarColorPopup(true);
+                    setIsSidebarColorDialogOpen(true);
                   }, 400);
                 }}
               />
@@ -244,7 +237,7 @@ export function SettingsPanelContent({
               id: "h7MgpO" /* Keyboard Shortcuts */,
             }),
             icon: CommandKeyIcon,
-            renderSection: () => <SettingsShortcutsKeySelect />,
+            renderSection: () => <ShortcutSettings />,
           },
           ...(isChatFeatureEnabled("textToSpeech", hostConfig.chatFeatures)
             ? [
@@ -258,17 +251,11 @@ export function SettingsPanelContent({
                     <SpeechVolumeSettings
                       showOpenAI={
                         !hostConfig?.managed ||
-                        isChatFeatureEnabled(
-                          "useOpenAITextToSpeech",
-                          hostConfig?.chatFeatures,
-                        )
+                        isChatFeatureEnabled("useOpenAITextToSpeech", hostConfig?.chatFeatures)
                       }
                       showElevenLabs={
                         !hostConfig?.managed ||
-                        isChatFeatureEnabled(
-                          "useElevenLabsTextToSpeech",
-                          hostConfig?.chatFeatures,
-                        )
+                        isChatFeatureEnabled("useElevenLabsTextToSpeech", hostConfig?.chatFeatures)
                       }
                     />
                   ),
@@ -283,9 +270,7 @@ export function SettingsPanelContent({
                     id: "8YQMY4" /* Voice Input */,
                   }),
                   icon: MicrophoneIcon,
-                  renderSection: () => (
-                    <Recording showTitle={false} showRecord={false} />
-                  ),
+                  renderSection: () => <Recording showTitle={false} showRecord={false} />,
                 },
               ]
             : []),
@@ -305,9 +290,7 @@ export function SettingsPanelContent({
                     }),
                     icon: ModelContextProtocolIcon,
                     renderSection: () => (
-                      <SettingsMcpSetupButton
-                        onPluginShortcutClick={onPluginShortcutClick}
-                      />
+                      <McpSettings onPluginShortcutClick={onPluginShortcutClick} />
                     ),
                   },
                   {
@@ -315,7 +298,7 @@ export function SettingsPanelContent({
                     label: i18n._({
                       id: "jciWez" /* Internal prompts */,
                     }),
-                    icon: QuotationAndChatIcons,
+                    icon: QuoteBubbleIcon,
                     renderSection: () => <SettingsPanelView />,
                   },
                   {
@@ -324,7 +307,7 @@ export function SettingsPanelContent({
                       id: "COlIpI" /* Extensions */,
                     }),
                     icon: SettingsPanelIcon,
-                    renderSection: () => <SettingsExtensionsLearnMoreLink />,
+                    renderSection: () => <ExtensionSettings />,
                   },
                 ]
               : []
@@ -342,9 +325,7 @@ export function SettingsPanelContent({
                   }),
                   icon: ModelContextProtocolIcon,
                   renderSection: () => (
-                    <SettingsMcpSetupButton
-                      onPluginShortcutClick={onPluginShortcutClick}
-                    />
+                    <McpSettings onPluginShortcutClick={onPluginShortcutClick} />
                   ),
                 },
                 {
@@ -352,7 +333,7 @@ export function SettingsPanelContent({
                   label: i18n._({
                     id: "jciWez" /* Internal prompts */,
                   }),
-                  icon: QuotationAndChatIcons,
+                  icon: QuoteBubbleIcon,
                   renderSection: () => <SettingsPanelView />,
                 },
                 {
@@ -361,7 +342,7 @@ export function SettingsPanelContent({
                     id: "COlIpI" /* Extensions */,
                   }),
                   icon: PuzzlePieceIcon,
-                  renderSection: () => <SettingsExtensionsLearnMoreLink />,
+                  renderSection: () => <ExtensionSettings />,
                 },
               ]),
         ]}

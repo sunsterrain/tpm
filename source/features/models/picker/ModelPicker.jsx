@@ -8,11 +8,7 @@ import { ModelPickerMenu } from "./ModelPickerElements.jsx";
 import { ModelPickerSettingsItem } from "./ModelPickerSettingsItem.jsx";
 import { ModelPickerTrigger } from "./ModelPickerTrigger.jsx";
 import { useDismissedNewModelIDs } from "../modelPreferences.js";
-import {
-  dismissModelID,
-  getNewModels,
-  uninstallModelID,
-} from "../modelSelection.js";
+import { dismissModelID, getNewModels, uninstallModelID } from "../modelSelection.js";
 import { SelectedModelsSection } from "./SelectedModelsSection.jsx";
 import { useModelPresetList } from "./useModelPresetList.js";
 
@@ -25,25 +21,16 @@ export const ModelPicker = memo(function ModelPicker({
   isNewChat,
   onModelSettingsClick,
   onGlobalModelSettingsClick,
-  selectedMultimodelIDs: selectedModelIDs = NO_MODEL_IDS,
+  selectedModelIDs = NO_MODEL_IDS,
   showMultiModelSelection = false,
   onModelsSelected,
 }) {
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [dismissedNewModelIDs, setDismissedNewModelIDs] =
-    useDismissedNewModelIDs([]);
+  const [dismissedNewModelIDs, setDismissedNewModelIDs] = useDismissedNewModelIDs([]);
   const { allModels, setUserInstalledModelIDs } = useInstalledModels();
-  const {
-    presets,
-    activePreset,
-    saveSelectionAsPreset,
-    renameActivePreset,
-    deletePreset,
-  } = useModelPresetList(selectedModelIDs);
-  const installedModels = useMemo(
-    () => allModels.filter((model) => model.installed),
-    [allModels],
-  );
+  const { presets, activePreset, saveSelectionAsPreset, renameActivePreset, deletePreset } =
+    useModelPresetList(selectedModelIDs);
+  const installedModels = useMemo(() => allModels.filter((model) => model.installed), [allModels]);
   const newModels = useMemo(
     () => getNewModels(allModels, dismissedNewModelIDs),
     [allModels, dismissedNewModelIDs],
@@ -61,9 +48,7 @@ export const ModelPicker = memo(function ModelPicker({
       setDismissedNewModelIDs((modelIDs) => dismissModelID(modelIDs, model.id));
     }
     if (model.installed) {
-      setUserInstalledModelIDs((modelIDs) =>
-        uninstallModelID(modelIDs, model.id),
-      );
+      setUserInstalledModelIDs((modelIDs) => uninstallModelID(modelIDs, model.id));
     }
   };
 
@@ -94,11 +79,7 @@ export const ModelPicker = memo(function ModelPicker({
                     onSavePreset={saveSelectionAsPreset}
                     onRenamePreset={renameActivePreset}
                     onRemove={(modelID) =>
-                      selectModels(
-                        selectedModelIDs.filter(
-                          (selectedID) => selectedID !== modelID,
-                        ),
-                      )
+                      selectModels(selectedModelIDs.filter((selectedID) => selectedID !== modelID))
                     }
                   />
                 ) : null}
@@ -121,11 +102,7 @@ export const ModelPicker = memo(function ModelPicker({
                 ) : null}
                 <ModelPickerSettingsItem
                   isNewChat={isNewChat}
-                  onClick={
-                    isNewChat
-                      ? onGlobalModelSettingsClick
-                      : onModelSettingsClick
-                  }
+                  onClick={isNewChat ? onGlobalModelSettingsClick : onModelSettingsClick}
                 />
               </Column>
             </ModelPickerMenu>

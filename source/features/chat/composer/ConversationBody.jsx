@@ -1,3 +1,4 @@
+import { ConversationErrorActions } from "./ConversationErrorActions.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import {
   useWorkspaceOptions,
@@ -9,18 +10,18 @@ import {
   useMessageSelection,
   useChatPanels,
 } from "./context/composerContexts.js";
-import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
+
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { TypingMindLogoHeading } from "../ui/TypingMindLogoHeading.jsx";
 import { GoogleSearchIcon } from "../../plugins/GoogleSearchIcon.jsx";
 import { DuckDuckGoSearchIcon } from "../../plugins/DuckDuckGoSearchIcon.jsx";
 import { BraveSearchIcon } from "../../plugins/BraveSearchIcon.jsx";
-import { MemoizedMessageHistory } from "../ChatPage.jsx";
-import { GiftIcon } from "../../../shared/icons/ReactIconsMediumPack.js";
-import { RefreshIcon } from "../../../shared/icons/ReactIconsSevenGlyphPack.js";
+import { MessageHistory } from "../conversation/MessageHistory.jsx";
+import { GiftFlatIcon } from "../../../shared/icons/GiftFlatIcon.jsx";
+
 import { PluginOAuthAuthentication } from "../../plugins/PluginOAuthAuthentication.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
-import { CloseIcon as ReactIconsFiveGlyphPack_t } from "../../../shared/icons/ReactIconsFiveGlyphPack.js";
+import { CloseSolidIcon } from "../../../shared/icons/CloseSolidIcon.jsx";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 import { getToolCallsFromMessage } from "../conversation/messages.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
@@ -34,13 +35,13 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { PinnedCharacters } from "../../agents/PinnedCharacters.jsx";
 import { CurrentCharacter } from "../../agents/CurrentCharacter.jsx";
-import { DynamicContextResultsExpandButton } from "../../agents/DynamicContextResultsExpandButton.jsx";
+import { DynamicContextResults } from "../../agents/DynamicContextResults.jsx";
 import { ContextLengthLimitButton } from "../../models/ContextLengthLimitButton.jsx";
 import { BingSearchIcon } from "../../plugins/BingSearchIcon.jsx";
 import { FallbackSearchIcon } from "../../plugins/FallbackSearchIcon.jsx";
 import { ApiKeyProviders } from "../../providers/ApiKeyProviders.jsx";
 import * as Lodash from "lodash";
-import { CorsErrorEnableProxyButton } from "../../providers/CorsErrorEnableProxyButton.jsx";
+
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
@@ -58,6 +59,22 @@ import {
   TemporaryChatSection,
   WelcomeMessageColumn,
 } from "./ConversationBodyElements.jsx";
+
+function SearchEngineIcon({ searchEngine }) {
+  if (searchEngine === "google") return <GoogleSearchIcon className="w-4 h-4" />;
+  if (searchEngine === "ddg") return <DuckDuckGoSearchIcon className="w-4 h-4" />;
+  if (searchEngine === "bing") return <BingSearchIcon className="w-4 h-4" />;
+  if (searchEngine === "brave") return <BraveSearchIcon className="w-4 h-4" />;
+  return <FallbackSearchIcon className="w-4 h-4" />;
+}
+
+function getSearchEngineURL(searchEngine) {
+  if (searchEngine === "ddg") return "https://duckduckgo.com";
+  if (searchEngine === "bing") return "https://www.bing.com/search";
+  if (searchEngine === "brave") return "https://search.brave.com/search";
+  if (searchEngine === "google") return "https://www.google.com/search";
+  return searchEngine;
+}
 
 export function ConversationBody() {
   const {
@@ -295,7 +312,7 @@ export function ConversationBody() {
               maxWidth: contentWidth,
             }}
           >
-            <DynamicContextResultsExpandButton results={contextResults} />
+            <DynamicContextResults results={contextResults} />
           </Stack>
         ) : null}
         {messages.length === 0 && getWelcomeMessages().length
@@ -328,7 +345,7 @@ export function ConversationBody() {
               </Stack>
             ))
           : null}
-        <MemoizedMessageHistory
+        <MessageHistory
           ref={messageHistoryRef}
           messages={messages}
           loading={loading}
@@ -403,7 +420,7 @@ export function ConversationBody() {
                 })}
                 onClick={() => setPluginNeedingSignIn(null)}
               >
-                <ReactIconsFiveGlyphPack_t className="w-6 h-6 text-gray-500 hover:opacity-50" />
+                <CloseSolidIcon className="w-6 h-6 text-gray-500 hover:opacity-50" />
               </button>
               <Row justify="start" gap="4" mb="2">
                 <PluginIcon size="regular" plugin={pluginNeedingSignIn} />
@@ -458,17 +475,7 @@ export function ConversationBody() {
                   data-element-id="chat-search-keyword-button"
                   data-element-key={keyword}
                   onClick={(event) => {
-                    const uRL = new URL(
-                      searchEngine === "ddg"
-                        ? "https://duckduckgo.com"
-                        : searchEngine === "bing"
-                          ? "https://www.bing.com/search"
-                          : searchEngine === "brave"
-                            ? "https://search.brave.com/search"
-                            : searchEngine === "google"
-                              ? "https://www.google.com/search"
-                              : searchEngine,
-                    );
+                    const uRL = new URL(getSearchEngineURL(searchEngine));
                     uRL.searchParams.append("q", keyword);
                     const screenX = event.screenX;
                     const screenY = event.screenY;
@@ -480,17 +487,7 @@ export function ConversationBody() {
                   }}
                   key={index}
                 >
-                  {searchEngine === "google" ? (
-                    <GoogleSearchIcon className="w-4 h-4" />
-                  ) : searchEngine === "ddg" ? (
-                    <DuckDuckGoSearchIcon className="w-4 h-4" />
-                  ) : searchEngine === "bing" ? (
-                    <BingSearchIcon className="w-4 h-4" />
-                  ) : searchEngine === "brave" ? (
-                    <BraveSearchIcon className="w-4 h-4" />
-                  ) : (
-                    <FallbackSearchIcon className="w-4 h-4" />
-                  )}
+                  <SearchEngineIcon searchEngine={searchEngine} />
                   <span>{keyword}</span>
                 </ChatSearchKeywordButton>
               ))}
@@ -586,59 +583,19 @@ export function ConversationBody() {
               {agentErrorText}
             </BoldCenteredError>
             {messages.length && isProviderConfigured && !isLicenseRequired ? (
-              <Stack textAlign="center" my="4">
-                {!usesManagedKeysOnly && agentError ? (
-                  <CorsErrorEnableProxyButton modelID={agentError?.modelID} modelInfo={modelInfo} />
-                ) : null}
-                {agentErrorType === "max_execution_reached" ? (
-                  <PrimaryPillButton
-                    data-element-id="chat-error-continue-button"
-                    onClick={() => {
-                      getMainResponse(messages);
-                    }}
-                    type="submit"
-                    disabled={loading}
-                  >
-                    {"→ "}
-                    <span>
-                      <Trans id="xGVfLh" /* Continue */ />
-                    </span>
-                  </PrimaryPillButton>
-                ) : agentErrorType === "agent_not_found" ? (
-                  <PrimaryPillButton
-                    data-element-id="chat-error-remove-agent-button"
-                    onClick={() => {
-                      clearErrors();
-                      clearCharacter();
-                    }}
-                    type="submit"
-                    variant="danger"
-                    disabled={loading}
-                  >
-                    <CloseIcon className="w-4 h-4" />
-                    <span>
-                      <Trans
-                        id="V69Ifk"
-                        /* Remove "{0}" from chat */ values={{
-                          0: fallbackCharacter?.title,
-                        }}
-                      />
-                    </span>
-                  </PrimaryPillButton>
-                ) : (
-                  <PrimaryPillButton
-                    data-element-id="chat-error-regenerate-button"
-                    onClick={regenerateLastMessage}
-                    type="submit"
-                    disabled={loading}
-                  >
-                    <RefreshIcon className="w-4 h-4" />
-                    <span>
-                      <Trans id="6exX-8" /* Regenerate */ />
-                    </span>
-                  </PrimaryPillButton>
-                )}
-              </Stack>
+              <ConversationErrorActions
+                usesManagedKeysOnly={usesManagedKeysOnly}
+                agentError={agentError}
+                modelInfo={modelInfo}
+                agentErrorType={agentErrorType}
+                getMainResponse={getMainResponse}
+                messages={messages}
+                loading={loading}
+                clearErrors={clearErrors}
+                clearCharacter={clearCharacter}
+                fallbackCharacter={fallbackCharacter}
+                regenerateLastMessage={regenerateLastMessage}
+              />
             ) : null}
             {isLicenseRequired ? (
               <Stack textAlign="center" my="4">
@@ -647,7 +604,7 @@ export function ConversationBody() {
                   onClick={() => setOpenBuy(true)}
                   type="submit"
                 >
-                  <GiftIcon className="w-4 h-4" />
+                  <GiftFlatIcon className="w-4 h-4" />
                   <span>
                     <Trans id="ldcOo7" /* Buy / Upgrade License */ />
                   </span>

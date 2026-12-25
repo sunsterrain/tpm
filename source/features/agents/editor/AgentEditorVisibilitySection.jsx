@@ -1,19 +1,19 @@
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
-import { AdminLimitsAssignedLimitItem } from "../AdminLimitsAssignedLimitItem.jsx";
+import { AssignedLimits } from "../AssignedLimits.jsx";
 import { LIMIT_BY } from "../../account/UsageLimitUtilities.js";
-import { AgentsWidgetDirectUrlLink } from "../AgentsWidgetDirectUrlLink.jsx";
-import { AgentsEditorVisibilitySelect } from "./AgentsEditorVisibilitySelect.jsx";
+import { AgentEmbedOptions } from "../AgentEmbedOptions.jsx";
+import { AgentVisibilityFields } from "./AgentVisibilityFields.jsx";
 import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
 import { VisibilityLoadingText } from "./VisibilityLoadingText.jsx";
 
 export function AgentEditorVisibilitySection({
   _,
-  renderSpan,
+  renderBadgeLabel,
   agentEditorRenderers,
   character,
-  agentEditorStateFlag,
+  isGeneratingFields,
   isLoadingLimits,
   instanceBaseURL,
   isOrgAdmin,
@@ -44,7 +44,7 @@ export function AgentEditorVisibilitySection({
             }),
             dataElementId: "ai-characters-visibility",
             indicator: () =>
-              renderSpan(
+              renderBadgeLabel(
                 isLimitedToTags
                   ? isExcludedForUserTags
                     ? _({
@@ -58,7 +58,7 @@ export function AgentEditorVisibilitySection({
                     }),
               ),
             children: (
-              <AgentsEditorVisibilitySelect
+              <AgentVisibilityFields
                 _={_}
                 orgUserGroups={orgUserGroups}
                 setIsExcludedForUserTags={setIsExcludedForUserTags}
@@ -85,18 +85,18 @@ export function AgentEditorVisibilitySection({
                     <LoadingSpinner className="h-4 w-4" />
                   </VisibilityLoadingText>
                 ) : null}
-                {limits?.length > 0 ? renderSpan(limits.length) : null}
+                {limits?.length > 0 ? renderBadgeLabel(limits.length) : null}
               </>
             ),
             children: (
-              <AdminLimitsAssignedLimitItem
+              <AssignedLimits
                 limits={limits}
                 setLimits={setLimits}
                 orgUserGroups={orgUserGroups}
                 entity={LIMIT_BY.CHARACTER}
                 entityID={character?.id}
                 isNewEntity={!character}
-                disabled={agentEditorStateFlag || isUpdating}
+                disabled={isGeneratingFields || isUpdating}
                 onLimitsFetching={() => {
                   setIsLoadingLimits(true);
                 }}
@@ -118,7 +118,7 @@ export function AgentEditorVisibilitySection({
             }),
             dataElementId: "ai-characters-open-chat-with-this-ai-agent",
             children: (
-              <AgentsWidgetDirectUrlLink
+              <AgentEmbedOptions
                 isOrgAdmin={isOrgAdmin}
                 character={character}
                 instanceBaseURL={instanceBaseURL}

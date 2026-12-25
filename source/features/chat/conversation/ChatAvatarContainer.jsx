@@ -1,8 +1,5 @@
 import { Fragment, useMemo, useState } from "react";
-import {
-  appendDeltaToDisplayPlan,
-  buildDisplayPlan,
-} from "./MessageContent.jsx";
+import { appendDeltaToDisplayPlan, buildDisplayPlan } from "./MessageContent.jsx";
 import { ActivityGroup } from "./ActivityGroup.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
@@ -41,19 +38,18 @@ export function ChatAvatarContainer({
     [displayPlan, loading, deltaMessage],
   );
   const [expandedGroups, setExpandedGroups] = useState({});
-  const isInVisibleRange = ({ index }) =>
-    index >= visibleRange.start && index <= visibleRange.end;
+  const isInVisibleRange = ({ index }) => index >= visibleRange.start && index <= visibleRange.end;
   const isActivityGroup = (group) =>
     group?.kind === "activity-group" ||
     group?.renderOnly === "content" ||
     group?.message?.type === "tm_multi_responses";
-  const renderFragment = (group, callback2Result) => {
+  const renderFragment = (group, areBothActivityGroups) => {
     const { index, renderOnly } = group;
     return (
       <Fragment key={`${index}-${renderOnly || "all"}`}>
         {renderMessage({
           ...group,
-          suppressAvatar: callback2Result,
+          suppressAvatar: areBothActivityGroups,
         })}
       </Fragment>
     );
@@ -61,34 +57,33 @@ export function ChatAvatarContainer({
   let group = null;
   return (
     <>
-      {items.map((group2) => {
+      {items.map((itemGroup) => {
         if (
           !showThinkingBlock &&
-          group2.kind === "activity-group" &&
-          !group2.active &&
-          group2.parts.every((part) => part.renderOnly === "thinking")
+          itemGroup.kind === "activity-group" &&
+          !itemGroup.active &&
+          itemGroup.parts.every((part) => part.renderOnly === "thinking")
         )
           return null;
-        const callback2Result =
-          isActivityGroup(group2) && isActivityGroup(group);
-        group = group2;
-        if (group2.kind === "message")
-          return isInVisibleRange(group2)
-            ? renderFragment(group2, callback2Result)
+        const areBothActivityGroups = isActivityGroup(itemGroup) && isActivityGroup(group);
+        group = itemGroup;
+        if (itemGroup.kind === "message")
+          return isInVisibleRange(itemGroup)
+            ? renderFragment(itemGroup, areBothActivityGroups)
             : null;
-        const index = group2.index;
+        const index = itemGroup.index;
         if (
-          (group2.parts.at(-1)?.index ?? index) < visibleRange.start ||
+          (itemGroup.parts.at(-1)?.index ?? index) < visibleRange.start ||
           index > visibleRange.end
         )
           return null;
-        const expanded = expandAllActivityGroups || !!expandedGroups[group2.id];
-        const error = group2.parts[0];
+        const expanded = expandAllActivityGroups || !!expandedGroups[itemGroup.id];
+        const error = itemGroup.parts[0];
         const isMissing = !error || !!error.streaming;
         return (
-          <Fragment key={group2.id}>
+          <Fragment key={itemGroup.id}>
             <div
-              data-activity-message-uuids={group2.parts
+              data-activity-message-uuids={itemGroup.parts
                 .map((part) => part.message.uuid)
                 .filter(Boolean)
                 .join(" ")}
@@ -102,7 +97,7 @@ export function ChatAvatarContainer({
                   maxWidth: contentWidth,
                 }}
               >
-                {showAvatar && !callback2Result && renderAvatar ? (
+                {showAvatar && !areBothActivityGroups && renderAvatar ? (
                   <Box
                     data-element-id="chat-avatar-container"
                     position="absolute"
@@ -113,34 +108,29 @@ export function ChatAvatarContainer({
                   </Box>
                 ) : null}
                 <ActivityGroup
-                  group={group2}
+                  group={itemGroup}
                   showThinkingBlock={showThinkingBlock}
                   expanded={expanded}
                   onToggle={() =>
                     setExpandedGroups((previousRecord) => ({
                       ...previousRecord,
-                      [group2.id]: !(
-                        expandAllActivityGroups || previousRecord[group2.id]
-                      ),
+                      [itemGroup.id]: !(expandAllActivityGroups || previousRecord[itemGroup.id]),
                     }))
                   }
                   lookupPluginByCallParam={lookupPluginByCallParam}
                 />
               </Stack>
             </div>
-            {group2.parts.map((part) => {
-              if (
-                (!showThinkingBlock && part.renderOnly === "thinking") ||
-                !isInVisibleRange(part)
-              )
+            {itemGroup.parts.map((part) => {
+              if ((!showThinkingBlock && part.renderOnly === "thinking") || !isInVisibleRange(part))
                 return null;
               const { message } = part;
-              const matches =
+              const isPluginResponse =
                 (message.role === "tool" ||
                   message.role === "function" ||
                   message.type === "tool-response") &&
                 message.pluginResponse?.type !== "respond_to_ai";
-              return expanded || matches ? renderFragment(part, true) : null;
+              return expanded || isPluginResponse ? renderFragment(part, true) : null;
             })}
           </Fragment>
         );

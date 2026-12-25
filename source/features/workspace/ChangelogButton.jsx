@@ -2,7 +2,7 @@ import { LAST_VERSION_DATE_KEY } from "./changelogConstants.js";
 import { CHANGELOG_URL } from "./changelogFeed.js";
 import { NewVersionAlert } from "./NewVersionAlert.jsx";
 import { fetchChangelogFeed } from "./fetchChangelogFeed.js";
-import { RocketIcon } from "../account/AccountIconsAndCards.jsx";
+import { RocketIcon } from "../../shared/icons/RocketIcon.jsx";
 import { isWideViewport } from "../../shared/utils/browser.js";
 import { isStaleVersion, onStaleVersionBanner } from "../chat/generation/ChatGenerationEvents.js";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
@@ -79,24 +79,24 @@ function useChangelogUpdates({ limit, locale }) {
   const [changelog, setChangelog] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const ref = useRef(null);
+  const loadedUpdatesRef = useRef(null);
   const shouldReloadUpdates = useRef(false);
   const loadUpdates = useCallback(() => {
-    if (ref.current !== null && ref.current.locale === locale) return;
+    if (loadedUpdatesRef.current !== null && loadedUpdatesRef.current.locale === locale) return;
     shouldReloadUpdates.current = true;
     setLoading(true);
     setError(false);
     const options = {
       locale,
     };
-    ref.current = options;
+    loadedUpdatesRef.current = options;
     fetchChangelogFeed({
       locale,
     }).then(
       (result) => {
-        if (ref.current === options) {
+        if (loadedUpdatesRef.current === options) {
           if (result.isFallback) {
-            ref.current = null;
+            loadedUpdatesRef.current = null;
           }
           setUpdates(result.updates.slice(0, limit));
           setChangelog({
@@ -107,8 +107,8 @@ function useChangelogUpdates({ limit, locale }) {
         }
       },
       () => {
-        if (ref.current === options) {
-          ref.current = null;
+        if (loadedUpdatesRef.current === options) {
+          loadedUpdatesRef.current = null;
           setError(true);
           setLoading(false);
         }
@@ -120,9 +120,9 @@ function useChangelogUpdates({ limit, locale }) {
       loadUpdates();
     }
   }, [loadUpdates]);
-  const matches = changelog !== null && changelog.locale === locale;
+  const isChangelogInLocale = changelog !== null && changelog.locale === locale;
   let homeURL = null;
-  if (matches) {
+  if (isChangelogInLocale) {
     homeURL = changelog.homeURL;
   } else if (error) {
     homeURL = CHANGELOG_URL;

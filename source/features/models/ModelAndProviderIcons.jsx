@@ -21,28 +21,55 @@ function AnthropicModelIcon({ className }) {
   );
 }
 
+const COMPACT_ICON_SIZE_CLASS_NAMES = {
+  "rounded-medium": "w-8 h-8 rounded-full",
+  "extra-small": "w-4 h-4 rounded-sm",
+  medium: "w-9 h-9 rounded-md",
+  small: "w-5 h-5  rounded-sm",
+  "rounded-small": "w-7 h-7 rounded-full",
+  size6: "w-6 h-6 rounded-full",
+};
+
 function SetappIcon({ size }) {
   return (
     <img
       src="/assets/setapp-144x144.png"
       className={joinClassNames(
-        size === "rounded-medium"
-          ? "w-8 h-8 rounded-full"
-          : size === "extra-small"
-            ? "w-4 h-4 rounded-sm"
-            : size === "medium"
-              ? "w-9 h-9 rounded-md"
-              : size === "small"
-                ? "w-5 h-5  rounded-sm"
-                : size === "rounded-small"
-                  ? "w-7 h-7 rounded-full"
-                  : size === "size6"
-                    ? "w-6 h-6 rounded-full"
-                    : "w-6 h-6  rounded-sm",
+        COMPACT_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6  rounded-sm",
       )}
     />
   );
 }
+
+const TILE_ICON_SIZE_CLASS_NAMES = {
+  medium: "w-9 h-9 rounded-md p-1",
+  "rounded-medium": "p-1 w-8 h-8 rounded-full",
+  "extra-small": "w-4 h-4 rounded-full",
+  small: "w-5 h-5 rounded-sm",
+  "rounded-small": "w-7 h-7 rounded-full p-1",
+  size6: "w-6 h-6 rounded-full p-[3.5px]",
+  size4: "w-4 h-4 rounded-full",
+};
+
+const PROVIDER_ICON_SIZE_CLASS_NAMES = {
+  "rounded-medium": "w-8 h-8 rounded-full",
+  medium: "w-9 h-9 rounded-md",
+  "extra-small": "w-4 h-4 rounded-full",
+  small: "w-5 h-5  rounded-sm",
+  "rounded-small": "w-7 h-7 rounded-full",
+  size6: "w-6 h-6 rounded-full",
+  size4: "w-4 h-4 rounded-full",
+};
+
+const PADDED_ICON_SIZE_CLASS_NAMES = {
+  "rounded-medium": "w-8 h-8 rounded-full p-[6px]",
+  medium: "w-9 h-9 rounded-md",
+  "extra-small": "w-4 h-4 rounded-full",
+  small: "w-5 h-5 rounded-sm",
+  "rounded-small": "w-7 h-7 rounded-full p-[5px]",
+  size6: "w-6 h-6 rounded-full p-[5px]",
+  size4: "w-4 h-4 rounded-full p-[3px]",
+};
 
 export function ModelAndProviderIcons({ model, size, defaultURL }) {
   if (model?.startsWith("claude")) {
@@ -50,21 +77,7 @@ export function ModelAndProviderIcons({ model, size, defaultURL }) {
       <AnthropicModelIcon
         className={joinClassNames(
           "bg-[#c49d7f] flex items-center justify-center p-0.5 flex-shrink-0",
-          size === "rounded-medium"
-            ? "w-8 h-8 rounded-full p-[6px]"
-            : size === "medium"
-              ? "w-9 h-9 rounded-md"
-              : size === "extra-small"
-                ? "w-4 h-4 rounded-full"
-                : size === "small"
-                  ? "w-5 h-5 rounded-sm"
-                  : size === "rounded-small"
-                    ? "w-7 h-7 rounded-full p-[5px]"
-                    : size === "size6"
-                      ? "w-6 h-6 rounded-full p-[5px]"
-                      : size === "size4"
-                        ? "w-4 h-4 rounded-full p-[3px]"
-                        : "w-6 h-6 rounded-sm",
+          PADDED_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6 rounded-sm",
         )}
       />
     );
@@ -77,21 +90,7 @@ export function ModelAndProviderIcons({ model, size, defaultURL }) {
       <ProviderLogoTile
         className={joinClassNames(
           "dark:bg-zinc-600",
-          size === "rounded-medium"
-            ? "w-8 h-8 rounded-full"
-            : size === "medium"
-              ? "w-9 h-9 rounded-md"
-              : size === "extra-small"
-                ? "w-4 h-4 rounded-full"
-                : size === "small"
-                  ? "w-5 h-5  rounded-sm"
-                  : size === "rounded-small"
-                    ? "w-7 h-7 rounded-full"
-                    : size === "size6"
-                      ? "w-6 h-6 rounded-full"
-                      : size === "size4"
-                        ? "w-4 h-4 rounded-full"
-                        : "w-6 h-6 rounded-sm",
+          PROVIDER_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6 rounded-sm",
         )}
       >
         <img
@@ -152,21 +151,7 @@ export function ModelAndProviderIcons({ model, size, defaultURL }) {
         src={defaultURL}
         className={joinClassNames(
           "flex-none flex-shrink-0 bg-white",
-          size === "rounded-medium"
-            ? "w-8 h-8 rounded-full"
-            : size === "extra-small"
-              ? "w-4 h-4 rounded-full"
-              : size === "medium"
-                ? "w-9 h-9 rounded-md"
-                : size === "small"
-                  ? "w-5 h-5  rounded-sm"
-                  : size === "rounded-small"
-                    ? "w-7 h-7 rounded-full"
-                    : size === "size6"
-                      ? "w-6 h-6 rounded-full"
-                      : size === "size4"
-                        ? "w-4 h-4 rounded-full"
-                        : "w-6 h-6 rounded-sm",
+          PROVIDER_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6 rounded-sm",
         )}
       />
     );
@@ -175,21 +160,7 @@ export function ModelAndProviderIcons({ model, size, defaultURL }) {
     <ChipIcon
       className={joinClassNames(
         "text-slate-500 bg-slate-200 flex-shrink-0",
-        size === "medium"
-          ? "w-9 h-9 rounded-md p-1"
-          : size === "rounded-medium"
-            ? "p-1 w-8 h-8 rounded-full"
-            : size === "extra-small"
-              ? "w-4 h-4 rounded-full"
-              : size === "small"
-                ? "w-5 h-5 rounded-sm"
-                : size === "rounded-small"
-                  ? "w-7 h-7 rounded-full p-1"
-                  : size === "size6"
-                    ? "w-6 h-6 rounded-full p-[3.5px]"
-                    : size === "size4"
-                      ? "w-4 h-4 rounded-full"
-                      : "p-0.5 w-6 h-6 rounded-sm",
+        TILE_ICON_SIZE_CLASS_NAMES[size] ?? "p-0.5 w-6 h-6 rounded-sm",
       )}
     />
   );

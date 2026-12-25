@@ -26,11 +26,11 @@ export const calculateTokenCost = ({
     model.startsWith("gemini-4-argon")
   ) {
     const date = new Date("2026-12-01");
-    const matches = new Date() < date;
+    const isBeforePriceChange = new Date() < date;
     return (
-      ((matches ? 2 : 4) * promptTokens +
-        (matches ? 10 : 20) * (completionTokens + thinkingTokens) +
-        (matches ? 0.1 : 0.2) * cacheReadTokens) /
+      ((isBeforePriceChange ? 2 : 4) * promptTokens +
+        (isBeforePriceChange ? 10 : 20) * (completionTokens + thinkingTokens) +
+        (isBeforePriceChange ? 0.1 : 0.2) * cacheReadTokens) /
       1e6
     );
   }
@@ -39,12 +39,12 @@ export const calculateTokenCost = ({
     model.startsWith("gemini-3.8-flash")
   ) {
     const date = new Date("2027-01-01");
-    const matches = new Date() < date;
+    const isBeforePriceChange = new Date() < date;
     return (
-      ((matches ? 0.75 : 1.5) * promptTokens +
-        (matches ? 3.75 : 7.5) * completionTokens +
-        (matches ? 0.075 : 0.15) * cacheReadTokens +
-        (matches ? 0.5 : 1) * cacheCreationTokens) /
+      ((isBeforePriceChange ? 0.75 : 1.5) * promptTokens +
+        (isBeforePriceChange ? 3.75 : 7.5) * completionTokens +
+        (isBeforePriceChange ? 0.075 : 0.15) * cacheReadTokens +
+        (isBeforePriceChange ? 0.5 : 1) * cacheCreationTokens) /
       1e6
     );
   }

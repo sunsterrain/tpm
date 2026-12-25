@@ -1,0 +1,15 @@
+import { Box } from "../../shared/ui/Box.jsx";
+
+export function AssignedLimitsFrame(props) {
+  return (
+    <Box
+      line="grayStrong"
+      padding="4"
+      rounded="md"
+      bordered
+      fill="white"
+      className="dark:bg-zinc-700 shadow"
+      {...props}
+    />
+  );
+}

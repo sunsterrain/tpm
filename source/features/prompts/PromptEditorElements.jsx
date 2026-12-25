@@ -1,4 +1,4 @@
-import { PencilSparkleIcon } from "./promptLibraryExamples.jsx";
+import { PencilSparkleIcon } from "../../shared/icons/PencilSparkleIcon.jsx";
 
 export function PromptEditIcon(props) {
   return (

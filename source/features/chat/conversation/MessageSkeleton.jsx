@@ -7,7 +7,7 @@ import { Text } from "../../../shared/ui/Text.jsx";
 import { ChangelogSkeletonList } from "./ChangelogSkeletonList.jsx";
 
 export function MessageSkeleton({ visible, className }) {
-  const joinClassNamesResult = joinClassNames(
+  const combinedClassName = joinClassNames(
     "rounded-full bg-slate-900/[0.08] dark:bg-white/[0.08]",
     visible ? "animate-skeleton-shimmer" : "",
   );
@@ -22,15 +22,12 @@ export function MessageSkeleton({ visible, className }) {
           <SplitRow align="start" gap="3">
             <Stack minZero grow>
               <Row className="h-5">
-                <Text
-                  fullWidth
-                  className={joinClassNames("h-3", joinClassNamesResult)}
-                />
+                <Text fullWidth className={joinClassNames("h-3", combinedClassName)} />
               </Row>
               <Row className="h-5">
                 <span
                   className={joinClassNames(
-                    joinClassNamesResult,
+                    combinedClassName,
                     "h-3",
                     changelogSkeletonRow.titleWidth,
                   )}
@@ -38,20 +35,14 @@ export function MessageSkeleton({ visible, className }) {
               </Row>
             </Stack>
             <Row className="h-5" noShrink>
-              <span
-                className={joinClassNames(joinClassNamesResult, "h-2.5 w-9")}
-              />
+              <span className={joinClassNames(combinedClassName, "h-2.5 w-9")} />
             </Row>
           </SplitRow>
           <Row mt="0.5" className="h-[18px]" gap="1.5">
-            <Text
-              noShrink
-              w="12"
-              className={joinClassNames("h-4", joinClassNamesResult)}
-            />
+            <Text noShrink w="12" className={joinClassNames("h-4", combinedClassName)} />
             <span
               className={joinClassNames(
-                joinClassNamesResult,
+                combinedClassName,
                 "h-2",
                 changelogSkeletonRow.summaryWidth,
               )}

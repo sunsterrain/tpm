@@ -1,4 +1,4 @@
-import { PluginsNavMenuButton } from "./PluginsNavMenuButton.jsx";
+import { PluginsMenu } from "./PluginsMenu.jsx";
 import { getEnabledPlugins } from "./getEnabledPlugins.js";
 import { getPresetPlugins } from "./getPresetPlugins.js";
 import { handleEnabledPluginsMapPluginIDs } from "../agents/handleEnabledPluginsMapPluginIDs.js";
@@ -18,32 +18,34 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { OverlappingIconBadge } from "./ui/OverlappingIconBadge.jsx";
 
 function isPresetActive({ preset, allPlugins, enabledPluginsMap }) {
-  const mapped = getPresetPlugins({
+  const presetPluginUUIDs = getPresetPlugins({
     preset,
     allPlugins,
   }).map((presetPlugin) => presetPlugin.uuid);
-  const mapped3 = getEnabledPlugins({
+  const enabledPluginUUIDs = getEnabledPlugins({
     allPlugins,
     enabledPluginsMap,
   }).map((plugin) => plugin.uuid);
   return (
-    mapped.length > 0 &&
-    mapped.length === mapped3.length &&
-    mapped.every((item) => mapped3.includes(item))
+    presetPluginUUIDs.length > 0 &&
+    presetPluginUUIDs.length === enabledPluginUUIDs.length &&
+    presetPluginUUIDs.every((item) => enabledPluginUUIDs.includes(item))
   );
 }
 
 function getNextPresetTitle(presets) {
   const set = new Set(presets.map((preset) => preset.title));
   let amount = presets.length + 1;
-  for (; set.has(`Preset ${amount}`); ) amount += 1;
+  while (set.has(`Preset ${amount}`)) amount += 1;
   return `Preset ${amount}`;
 }
 
 function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = [] } = {}) {
   const [pluginPresets, setPluginPresets] = usePluginPresets([]);
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
-  const filtered = allPlugins.filter((plugin) => !unavailablePluginUUIDs.includes(plugin.uuid));
+  const matchingPlugins = allPlugins.filter(
+    (plugin) => !unavailablePluginUUIDs.includes(plugin.uuid),
+  );
   return {
     pluginPresets,
     enabledPluginUUIDs: getEnabledPlugins({
@@ -70,14 +72,14 @@ function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = []
       );
     },
     applyPreset: (preset) => {
-      const mapped = getPresetPlugins({
+      const presetPluginIDs = getPresetPlugins({
         preset,
-        allPlugins: filtered,
+        allPlugins: matchingPlugins,
       }).map((presetPlugin) => presetPlugin.id);
       setEnabledPluginsMap((enabledPluginsMap) =>
         handleEnabledPluginsMapPluginIDs({
           enabledPluginsMap,
-          pluginIDs: mapped,
+          pluginIDs: presetPluginIDs,
         }),
       );
     },
@@ -94,16 +96,16 @@ function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = []
         preset,
         allPlugins,
       });
-      const presetPlugins2 = getPresetPlugins({
+      const enabledPresetPlugins = getPresetPlugins({
         preset,
-        allPlugins: filtered,
+        allPlugins: matchingPlugins,
       });
       const disabledReason =
         presetPlugins.length === 0
           ? i18n._({
               id: "CBTBO3" /* No installed plugins in this preset */,
             })
-          : presetPlugins2.length === 0
+          : enabledPresetPlugins.length === 0
             ? i18n._({
                 id: "U0O0Es" /* Not supported by the selected model */,
               })
@@ -113,7 +115,7 @@ function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = []
         disabledReason,
         active: isPresetActive({
           preset,
-          allPlugins: filtered,
+          allPlugins: matchingPlugins,
           enabledPluginsMap,
         }),
       };
@@ -142,10 +144,10 @@ export function EnabledPlugins({
   } = useAvailablePlugins();
   const [searchKeyword, setSearchKeyword] = useState("");
   const [enabledPluginsOnOpen, setEnabledPluginsOnOpen] = useState(enabledPluginsMap);
-  const ref = useRef(null);
-  const [keyboardShortcuts5] = useKeyboardShortcuts(keyboardShortcuts);
+  const searchInputRef = useRef(null);
+  const [savedShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
   const [preset, setPreset] = useState(null);
-  const _ = useMemo(
+  const matchingPlugins = useMemo(
     () =>
       [...filterByTitleOrDescription(allPlugins, searchKeyword)].sort(
         (left, right) => Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
@@ -153,12 +155,12 @@ export function EnabledPlugins({
     [allPlugins, searchKeyword],
   );
   const enabledPlugins = useMemo(
-    () => _.filter((item) => enabledPluginsOnOpen[item.id]?.enabled),
-    [_, enabledPluginsOnOpen],
+    () => matchingPlugins.filter((item) => enabledPluginsOnOpen[item.id]?.enabled),
+    [matchingPlugins, enabledPluginsOnOpen],
   );
   const items = useMemo(
-    () => _.filter((item) => !enabledPluginsOnOpen[item.id]?.enabled),
-    [_, enabledPluginsOnOpen],
+    () => matchingPlugins.filter((item) => !enabledPluginsOnOpen[item.id]?.enabled),
+    [matchingPlugins, enabledPluginsOnOpen],
   );
   const providerPlugins = useMemo(
     () => items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
@@ -184,7 +186,7 @@ export function EnabledPlugins({
           )
           .map((item) => item.title || item.id)
       : [];
-  const mapped = allPlugins
+  const unavailablePluginUUIDs = allPlugins
     .filter(
       (plugin) =>
         plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
@@ -202,14 +204,14 @@ export function EnabledPlugins({
     getPresetState,
   } = usePluginPresetSelection({
     allPlugins,
-    unavailablePluginUUIDs: mapped,
+    unavailablePluginUUIDs,
   });
-  const handleGlobal = () =>
+  const startNewPreset = () =>
     setPreset({
       title: nextPresetTitle,
       pluginUUIDs: enabledPluginUUIDs,
     });
-  const getPluginPresets = useMemo(() => {
+  const matchingPluginPresets = useMemo(() => {
     const lowerCased = searchKeyword.trim().toLowerCase();
     return pluginPresets.filter((pluginPreset) =>
       pluginPreset.title.toLowerCase().includes(lowerCased),
@@ -240,15 +242,15 @@ export function EnabledPlugins({
   );
   const shortcuts = {
     ...keyboardShortcuts,
-    ...keyboardShortcuts5,
+    ...savedShortcuts,
   };
-  const Component = (props) => {
+  const renderPluginGroup = (props) => {
     const reversed = props.slice(0, 3).reverse();
     return (
       <Row data-element="enabled-plugins-indicator" gapX="1.5" grayscale={inactive}>
         <OverlapRow>
           {reversed.map((plugin) => {
-            const matches =
+            const isUnsupportedProviderTool =
               plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
               plugin.providerToolID &&
               !availableToolIDs.has(plugin.providerToolID);
@@ -256,7 +258,7 @@ export function EnabledPlugins({
               <OverlappingIconBadge
                 data-element-id="enabled-plugin-icon"
                 data-element-key={plugin.uuid}
-                opacity={matches ? "half" : undefined}
+                opacity={isUnsupportedProviderTool ? "half" : undefined}
                 key={plugin.uuid}
               >
                 <PluginIcon plugin={plugin} size="extra-small" />
@@ -298,11 +300,11 @@ export function EnabledPlugins({
       />
     );
   };
-  const filtered = (characterAssignedPlugins ? Object.values(characterAssignedPlugins) : [])
+  const assignedPlugins = (characterAssignedPlugins ? Object.values(characterAssignedPlugins) : [])
     .filter(Boolean)
     .filter((item) => item.id);
   return (
-    <PluginsNavMenuButton
+    <PluginsMenu
       hidePluginsOnMobile={hidePluginsOnMobile}
       preset={preset}
       setPreset={setPreset}
@@ -310,20 +312,20 @@ export function EnabledPlugins({
       savePreset={savePreset}
       deletePreset={deletePreset}
       activatePlugins={activatePlugins}
-      filtered={filtered}
-      renderPluginGroup={Component}
+      assignedPlugins={assignedPlugins}
+      renderPluginGroup={renderPluginGroup}
       readyToUsePlugins={readyToUsePlugins}
       setEnabledPluginsOnOpen={setEnabledPluginsOnOpen}
       enabledPluginsMap={enabledPluginsMap}
-      y={ref}
+      searchInputRef={searchInputRef}
       allowModifyPlugins={allowModifyPlugins}
       searchKeyword={searchKeyword}
-      setText={setSearchKeyword}
+      setSearchKeyword={setSearchKeyword}
       enabledPluginUUIDs={enabledPluginUUIDs}
       disableAllPlugins={disableAllPlugins}
-      handleGlobal={handleGlobal}
+      startNewPreset={startNewPreset}
       pluginPresets={pluginPresets}
-      getPluginPresets={getPluginPresets}
+      matchingPluginPresets={matchingPluginPresets}
       getPresetState={getPresetState}
       applyPreset={applyPreset}
       enabledPlugins={enabledPlugins}
@@ -332,7 +334,7 @@ export function EnabledPlugins({
       mcpPlugins={mcpPlugins}
       skillPlugins={skillPlugins}
       providerPlugins={providerPlugins}
-      plugins={_}
+      plugins={matchingPlugins}
       inactive={inactive}
       onOpenPluginSettings={onOpenPluginSettings}
       shortcuts={shortcuts}

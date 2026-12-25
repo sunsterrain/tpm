@@ -1,0 +1,209 @@
+import { SettingsSmallButton } from "./ui/SettingsSmallButton.jsx";
+import { i18n as CoreI18n } from "@lingui/core";
+import {
+  exportSectionDataGroups,
+  ZipBatchWriter,
+  collectBlobEntries,
+} from "./settingsPanelHelpers.js";
+import { IS_TYPINGMIND_MAC_APP } from "../../shared/utils/browser.js";
+import { format } from "date-fns";
+import { getAllBlobIDs, getBlob } from "../../services/storage/ChatStorage.js";
+import { fetchPresignedBlob } from "../attachments/PresignedResourceFetch.js";
+import { ObjectPathPatcher } from "../../shared/utils/ObjectPathPatcher.js";
+import { splitIntoExportParts } from "./splitIntoExportParts.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { SaveDownloadIcon } from "../../shared/icons/SaveDownloadIcon.jsx";
+import { Trans } from "@lingui/react";
+
+export function ExportSelectionPanel({
+  setIsProcessing,
+  setItems,
+  setErrorMessage,
+  setProgressText,
+  countStoredData,
+  exportSelections,
+  setExportedData,
+  chatRuntimeContext,
+  i18n,
+  isProcessing,
+}) {
+  return (
+    <SettingsSmallButton
+      data-element-id="settings-data-download-button"
+      onClick={() => {
+        setIsProcessing(true);
+        setItems([]);
+        setErrorMessage("");
+        setProgressText(
+          CoreI18n._({
+            id: "lWjDDe" /* Preparing export... */,
+          }),
+        );
+        setTimeout(async () => {
+          try {
+            const eT2Result = await countStoredData();
+            const selectedData = {};
+            exportSectionDataGroups.forEach((exportSectionDataGroup) => {
+              if (exportSelections[exportSectionDataGroup.section]) {
+                exportSectionDataGroup.data.forEach((item) => {
+                  selectedData[item] = eT2Result[item];
+                });
+              }
+            });
+            if (
+              !Object.keys(selectedData).some((item) =>
+                Array.isArray(selectedData[item])
+                  ? selectedData[item].length > 0
+                  : !!selectedData[item],
+              )
+            ) {
+              setErrorMessage(
+                CoreI18n._({
+                  id: "Amd0C9" /* Nothing to export. */,
+                }),
+              );
+              return;
+            }
+            const exportPayload = {
+              data: selectedData,
+            };
+            if (IS_TYPINGMIND_MAC_APP) setExportedData(exportPayload);
+            else {
+              const date = new Date();
+              const text =
+                chatRuntimeContext.serverHostConfig?.displayBrand === "TypingMind" ||
+                chatRuntimeContext.serverHostConfig?.displayBrand === "Typing Mind"
+                  ? "_typingmind"
+                  : chatRuntimeContext.serverHostConfig?.subdomain
+                    ? "_" + chatRuntimeContext.serverHostConfig?.subdomain
+                    : "";
+              const filename = `${format(date, "yyyyMMdd_HHmmss")}${text}_export.zip`;
+              const zipBatchWriter = new ZipBatchWriter();
+              if (exportSelections.attachments) {
+                setProgressText(
+                  CoreI18n._({
+                    id: "HSySZo" /* Preparing attachments... */,
+                  }),
+                );
+                for (const item of await getAllBlobIDs())
+                  zipBatchWriter.queueFile(
+                    `attachments/${item}.blob`,
+                    async () => await getBlob(item),
+                  );
+                const blobEntries = await collectBlobEntries(exportPayload.data);
+                for (let index = 0; index < blobEntries.length; index += 10) {
+                  const length = blobEntries.length;
+                  setProgressText(
+                    CoreI18n._({
+                      id: "EZadyq" /* Downloading synced files {batchStart}/{syncedAttachmentCount}... */,
+                      values: {
+                        batchStart: index,
+                        syncedAttachmentCount: length,
+                      },
+                    }),
+                  );
+                  const sliced = blobEntries.slice(index, index + 10);
+                  await Promise.all(
+                    sliced.map(async (item) => {
+                      if (!item.sync?.url) {
+                        console.warn(
+                          "Skipping synced attachment export because access URL is missing:",
+                          item,
+                        );
+                        return;
+                      }
+                      try {
+                        const presignedBlob = await fetchPresignedBlob(item.sync.url);
+                        const { localBlobID, metadata, blobPaths } = item;
+                        for (const blobPath of blobPaths)
+                          ObjectPathPatcher({
+                            object: exportPayload.data,
+                            path: blobPath,
+                            patch: () => ({
+                              metadata: {
+                                ...(metadata || {}),
+                                localBlobID,
+                              },
+                              sync: null,
+                            }),
+                          });
+                        zipBatchWriter.queueFile(
+                          `attachments/${item.localBlobID}.blob`,
+                          async () => presignedBlob,
+                          {
+                            mimeType: item.metadata?.type || "application/octet-stream",
+                          },
+                        );
+                      } catch (error) {
+                        console.warn(
+                          "Skipping synced attachment export because download failed:",
+                          item,
+                          error,
+                        );
+                      }
+                    }),
+                  );
+                }
+              }
+              if (Array.isArray(exportPayload.data.chats)) {
+                const items = splitIntoExportParts(exportPayload.data.chats);
+                if (items.length > 1) {
+                  exportPayload.data.chats = {
+                    chunks: [],
+                  };
+                  items.forEach((item, index) => {
+                    const chunk = `chunks/chats_part_${index + 1}.json`;
+                    zipBatchWriter.queueFile(chunk, async () => JSON.stringify(item, null, 2));
+                    exportPayload.data.chats.chunks.push(chunk);
+                  });
+                }
+              }
+              zipBatchWriter.queueFile("data.json", async () =>
+                JSON.stringify(exportPayload, null, 2),
+              );
+              await zipBatchWriter.download({
+                filename,
+                onProgress: (progressEvent) => {
+                  const { processed, total, percentage } = progressEvent;
+                  if (progressEvent.phase === "processing") {
+                    setProgressText(
+                      CoreI18n._({
+                        id: "C8nTYz" /* Preparing export files {processed}/{total}... */,
+                        values: {
+                          processed,
+                          total,
+                        },
+                      }),
+                    );
+                  } else {
+                    setProgressText(
+                      CoreI18n._({
+                        id: "9SHEAF" /* Building zip file {percentage}%... */,
+                        values: {
+                          percentage,
+                        },
+                      }),
+                    );
+                  }
+                },
+              });
+            }
+          } catch (error) {
+            console.error(error);
+            setErrorMessage(i18n._(somethingWentWrongMessage));
+          } finally {
+            setProgressText("");
+            setIsProcessing(false);
+          }
+        }, 100);
+      }}
+      type="button"
+      disabled={isProcessing}
+    >
+      <SaveDownloadIcon className="w-4 h-4 me-2" />
+      <span>
+        <Trans id="IFNYKF" /* Download File */ />
+      </span>
+    </SettingsSmallButton>
+  );
+}

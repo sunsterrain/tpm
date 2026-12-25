@@ -9,7 +9,7 @@ import {
 import { serialQueue } from "./Session.js";
 
 export const useUserMemories = (initialMemories = EMPTY_MEMORIES) => {
-  const [userMemories, setState] = useState(initialMemories);
+  const [userMemories, setMemoriesState] = useState(initialMemories);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const handleSerialQueue = () =>
@@ -17,7 +17,7 @@ export const useUserMemories = (initialMemories = EMPTY_MEMORIES) => {
         const storedMemories = await getAppStorage().get(
           USER_MEMORIES_STORAGE_KEY,
         );
-        setState(
+        setMemoriesState(
           Array.isArray(storedMemories) ? storedMemories : EMPTY_MEMORIES,
         );
         setLoaded(true);
@@ -41,7 +41,7 @@ export const useUserMemories = (initialMemories = EMPTY_MEMORIES) => {
           typeof memoriesOrUpdater == "function"
             ? memoriesOrUpdater(currentMemories)
             : memoriesOrUpdater;
-        setState(nextMemories);
+        setMemoriesState(nextMemories);
         await getAppStorage().set(USER_MEMORIES_STORAGE_KEY, nextMemories);
         window.dispatchEvent(new Event(UPDATE_USER_MEMORIES_EVENT));
       }),

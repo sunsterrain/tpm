@@ -24,12 +24,12 @@ const SharedLocaleCookieUtilities = {
     typeof hostname == "string" &&
     (hostname === text || hostname.endsWith(`.${text}`)),
   resolveLocaleChoice: ({ sharedLocale, hostLocale }) => {
-    const toSharedLocaleResult = toSharedLocale(sharedLocale);
-    const callbackResult2 = toSharedLocale(hostLocale);
-    const hostLocale2 = callbackResult2 ? hostLocale : undefined;
-    return toSharedLocaleResult && callbackResult2 !== toSharedLocaleResult
-      ? toSharedLocaleResult
-      : hostLocale2;
+    const resolvedSharedLocale = toSharedLocale(sharedLocale);
+    const resolvedHostLocale = toSharedLocale(hostLocale);
+    const supportedHostLocale = resolvedHostLocale ? hostLocale : undefined;
+    return resolvedSharedLocale && resolvedHostLocale !== resolvedSharedLocale
+      ? resolvedSharedLocale
+      : supportedHostLocale;
   },
   toSharedLocale,
 };

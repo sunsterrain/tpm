@@ -2,9 +2,9 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
 import { AgentHeader } from "./editor/AgentHeader.jsx";
 import { AgentIdentity } from "./editor/AgentIdentity.jsx";
-import { AgentsEditorAssignPluginsCheckbox } from "./editor/AgentsEditorAssignPluginsCheckbox.jsx";
+import { AgentToolsAndSkills } from "./editor/AgentToolsAndSkills.jsx";
 import { AgentMemory } from "./editor/AgentMemory.jsx";
-import { UserIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
+import { UserIcon } from "../../shared/icons/UserIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -13,7 +13,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { AgentEditorStack } from "./editor/AgentEditorStack.jsx";
-import { AgentsEditorConversationStarterAddButton } from "./editor/AgentsEditorConversationStarterAddButton.jsx";
+import { ConversationStarterFields } from "./editor/ConversationStarterFields.jsx";
 import { AgentEditorVisibilitySection } from "./editor/AgentEditorVisibilitySection.jsx";
 import { createAgentEditorRenderers } from "./editor/createAgentEditorRenderers.jsx";
 import { useAgentEditorState } from "./editor/useAgentEditorState.js";
@@ -77,18 +77,17 @@ export function AgentEditor({
     isEnforceModelParameters,
     memoryEnabled,
     temporaryChatByDefault,
-    agentEditorStateFlag: isCreating,
+    isGeneratingFields,
     isAvatarUploading,
     isAvatarShuffling,
     isLoadingLimits,
     handleKeyDown,
     inputRef,
     isExistingCharacter,
-    agentEditorActionsItems: agentEditorStateItems,
     limits,
-    mapped,
+    tagSuggestions,
     modelParameters,
-    ref: agentEditorStateRef,
+    welcomeMessageRef,
     setDynamicContextEndpoints,
     setEnabled,
     setIsEnforceDefaultModel,
@@ -103,7 +102,7 @@ export function AgentEditor({
     setLimits,
     setModelParameters,
     setSpeechSettings,
-    setState,
+    setAgentTitle,
     setIsExcludedForUserTags,
     setDefaultModel,
     setAssignedPlugins,
@@ -116,12 +115,12 @@ export function AgentEditor({
     setConversationStarters,
     setTrainingFiles,
     setIsLimitedToTags,
-    setState9,
+    setUserTags,
     setTags,
-    setTags2,
+    setTrainingDataTags,
     setWelcomeMessage,
     speechSettings,
-    state: characterTitle,
+    agentTitle,
     isExcludedForUserTags,
     defaultModel,
     assignedPlugins,
@@ -134,14 +133,14 @@ export function AgentEditor({
     conversationStarters,
     trainingFiles,
     isLimitedToTags,
-    agentEditorState11: agentEditorState14,
+    userTags,
     tags,
-    tags2,
+    trainingDataTags,
     textareaRef,
-    agentEditorStateValue,
-    agentEditorStateValue2,
+    welcomeMessage,
+    assignedPluginList,
     pluginChoices,
-    agentEditorStateValue4,
+    hasModelSection,
   } = useAgentEditorState({
     allPlugins,
     allowSelectModelAutoFill,
@@ -155,9 +154,9 @@ export function AgentEditor({
     showUserTags,
     userCategories,
   });
-  const renderSpan = () => <EditorSectionDivider />;
-  const renderSpan2 = (label) => <EditorBadgeLabel>{label}</EditorBadgeLabel>;
-  const { component, agentEditorRenderers } = createAgentEditorRenderers({
+  const renderDivider = () => <EditorSectionDivider />;
+  const renderBadgeLabel = (label) => <EditorBadgeLabel>{label}</EditorBadgeLabel>;
+  const { renderPluginChoice, agentEditorRenderers } = createAgentEditorRenderers({
     setAssignedPlugins,
     assignedPlugins,
   });
@@ -169,7 +168,7 @@ export function AgentEditor({
             <AgentEditorTitleRow>
               <UserIcon className="w-4 h-4" />
               <span>
-                {characterTitle ||
+                {agentTitle ||
                   _({
                     id: "abiI8L" /* Your character title */,
                   })}
@@ -192,16 +191,16 @@ export function AgentEditor({
         <AgentHeader
           editorHeaderClassName={editorHeaderClassName}
           avatarURL={avatarURL}
-          characterTitle={characterTitle}
+          agentTitle={agentTitle}
           _={_}
-          setState={setPinned}
+          setPinned={setPinned}
           pinned={pinned}
           isExistingCharacter={isExistingCharacter}
           showUpdateHistory={showUpdateHistory}
           historyVersions={historyVersions}
           onSelectHistoryVersion={onSelectHistoryVersion}
-          handleThemedButtonClick={handleUpdate}
-          agentEditorStateFlag={isCreating}
+          handleUpdate={handleUpdate}
+          isGeneratingFields={isGeneratingFields}
           isUpdating={isUpdating}
           isAvatarUploading={isAvatarUploading}
           isLoadingLimits={isLoadingLimits}
@@ -219,26 +218,26 @@ export function AgentEditor({
               inputRef={inputRef}
               _={_}
               handleKeyDown={handleKeyDown}
-              characterTitle={characterTitle}
-              setState={setState}
-              agentEditorStateFlag={isCreating}
+              agentTitle={agentTitle}
+              setAgentTitle={setAgentTitle}
+              isGeneratingFields={isGeneratingFields}
               isUpdating={isUpdating}
               renderFieldset={renderFieldset}
               characterDescription={characterDescription}
               setCharacterDescription={setCharacterDescription}
               tags={tags}
               setTags={setTags}
-              suggestions={mapped}
+              suggestions={tagSuggestions}
               avatarURL={avatarURL}
               isAvatarUploading={isAvatarUploading}
               isAvatarShuffling={isAvatarShuffling}
               setIsAvatarShuffling={setIsAvatarShuffling}
               setAvatarURL={setAvatarURL}
-              handleLoadingStateChanged={setIsAvatarUploading}
+              setIsAvatarUploading={setIsAvatarUploading}
               uploadAvatarAsPublic={uploadAvatarAsPublic}
               textareaRef={textareaRef}
               instruction={instruction}
-              renderSpan={renderSpan2}
+              renderBadgeLabel={renderBadgeLabel}
               showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
               setInstruction={setInstruction}
               isOrgAdmin={isOrgAdmin}
@@ -252,11 +251,11 @@ export function AgentEditor({
                     <AgentEditorStack
                       _={_}
                       allowSettingModelParameters={allowSettingModelParameters}
-                      renderSpan={renderSpan2}
+                      renderBadgeLabel={renderBadgeLabel}
                       agentEditorRenderers={agentEditorRenderers}
                       isEnforceDefaultModel={isEnforceDefaultModel}
                       isEnforceModelParameters={isEnforceModelParameters}
-                      agentEditorStateItems={agentEditorStateItems}
+                      availableModels={availableModels}
                       modelParameters={modelParameters}
                       setIsEnforceDefaultModel={setIsEnforceDefaultModel}
                       setIsEnforceModelParameters={setIsEnforceModelParameters}
@@ -264,20 +263,20 @@ export function AgentEditor({
                       setDefaultModel={setDefaultModel}
                       defaultModel={defaultModel}
                     />
-                    {renderSpan()}
+                    {renderDivider()}
                   </>
                 ) : null}
-                <AgentsEditorAssignPluginsCheckbox
+                <AgentToolsAndSkills
                   agentEditorRenderers={agentEditorRenderers}
                   _={_}
                   isEnforceAssignedPlugins={isEnforceAssignedPlugins}
-                  renderSpan={renderSpan2}
+                  renderBadgeLabel={renderBadgeLabel}
                   assignedPlugins={assignedPlugins}
                   setIsEnforceAssignedPlugins={setIsEnforceAssignedPlugins}
-                  setState={setAssignedPlugins}
-                  agentEditorStateValue={agentEditorStateValue2}
+                  setAssignedPlugins={setAssignedPlugins}
+                  assignedPluginList={assignedPluginList}
                   allPlugins={allPlugins}
-                  component={component}
+                  renderPluginChoice={renderPluginChoice}
                   pluginChoices={pluginChoices}
                   isEnforceSpeechSettings={isEnforceSpeechSettings}
                   speechSettings={speechSettings}
@@ -285,30 +284,30 @@ export function AgentEditor({
                   isOrgAdmin={isOrgAdmin}
                   setSpeechSettings={setSpeechSettings}
                 />
-                {renderSpan()}
+                {renderDivider()}
                 <AgentMemory
                   showMemorySection={showMemorySection}
                   agentEditorRenderers={agentEditorRenderers}
                   _={_}
                   memoryEnabled={memoryEnabled}
-                  renderSpan={renderSpan2}
+                  renderBadgeLabel={renderBadgeLabel}
                   setMemoryEnabled={setMemoryEnabled}
                   showMemoryDisabledWarning={showMemoryDisabledWarning}
-                  agentEditorStateValue={agentEditorStateValue4}
+                  hasModelSection={hasModelSection}
                   trainingFiles={trainingFiles}
                   showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
                   defaultModel={defaultModel}
                   isEnforceDefaultModel={isEnforceDefaultModel}
                   shouldSyncTrainingFiles={shouldSyncTrainingFiles}
                   amount={amount}
-                  setState={setTrainingFiles}
-                  tG={addTrainingFiles}
+                  setTrainingFiles={setTrainingFiles}
+                  addTrainingFiles={addTrainingFiles}
                   knowledgeBaseTags={knowledgeBaseTags}
                   showKnowledgeBaseSection={showKnowledgeBaseSection}
                   trainingDataAcessibility={trainingDataAcessibility}
                   setTrainingDataAcessibility={setTrainingDataAcessibility}
-                  setTags={setTags2}
-                  tags={tags2}
+                  setTags={setTrainingDataTags}
+                  tags={trainingDataTags}
                   showDynamicContextSection={showDynamicContextSection}
                   dynamicContextEndpoints={dynamicContextEndpoints}
                   setDynamicContextEndpoints={setDynamicContextEndpoints}
@@ -316,10 +315,10 @@ export function AgentEditor({
                   isOrgAdmin={isOrgAdmin}
                   trainingExamples={trainingExamples}
                   setTrainingExamples={setTrainingExamples}
-                  agentEditorStateFlag={isCreating}
+                  isGeneratingFields={isGeneratingFields}
                   handleTextAreaFieldKeyDown={handleKeyDown}
                 />
-                {renderSpan()}
+                {renderDivider()}
                 <Column gap="1">
                   <FormGroupCaption>
                     <Trans id="TFf1iY" /* Chat experience */ />
@@ -332,7 +331,7 @@ export function AgentEditor({
                         }),
                         indicator: () => {
                           if (temporaryChatByDefault)
-                            return renderSpan2(
+                            return renderBadgeLabel(
                               _({
                                 id: "RxzN1M" /* Enabled */,
                               }),
@@ -359,14 +358,14 @@ export function AgentEditor({
                     title: _({
                       id: "_IAPcI" /* Welcome message */,
                     }),
-                    autoFocusedRef: agentEditorStateRef,
+                    autoFocusedRef: welcomeMessageRef,
                     indicator: () => {
-                      if (agentEditorStateValue?.length > 0)
-                        return renderSpan2(
+                      if (welcomeMessage?.length > 0)
+                        return renderBadgeLabel(
                           _({
                             id: "0s2GxV" /* {welcomeMessageLength} characters */,
                             values: {
-                              welcomeMessageLength: agentEditorStateValue.length,
+                              welcomeMessageLength: welcomeMessage.length,
                             },
                           }),
                         );
@@ -382,14 +381,14 @@ export function AgentEditor({
                           {renderFieldset("welcome-message")}
                         </SplitRow>
                         <AgentTextArea
-                          ref={agentEditorStateRef}
+                          ref={welcomeMessageRef}
                           data-element-id="ai-characters-welcome-message-input"
-                          disabled={isCreating || isUpdating}
+                          disabled={isGeneratingFields || isUpdating}
                           rows={3}
                           placeholder={_({
                             id: "C9r-t2" /* Hello, I'm a life coach. How can I help you today? */,
                           })}
-                          value={agentEditorStateValue}
+                          value={welcomeMessage}
                           onChange={(event) => setWelcomeMessage(event.target.value)}
                           onKeyDown={handleKeyDown}
                         />
@@ -403,7 +402,7 @@ export function AgentEditor({
                     }),
                     indicator: () => {
                       if (conversationStarters?.length > 0)
-                        return renderSpan2(conversationStarters.length);
+                        return renderBadgeLabel(conversationStarters.length);
                     },
                     dataElementId: "ai-characters-conversation-starters",
                     children: (
@@ -413,9 +412,9 @@ export function AgentEditor({
                             id="yAyOUJ" /* Suggest some first messages for the user to select from in the beginning of the conversati... */
                           />
                         </Text>
-                        <AgentsEditorConversationStarterAddButton
+                        <ConversationStarterFields
                           _={_}
-                          agentEditorStateFlag={isCreating}
+                          isGeneratingFields={isGeneratingFields}
                           isUpdating={isUpdating}
                           setConversationStarters={setConversationStarters}
                           conversationStarters={conversationStarters}
@@ -429,13 +428,13 @@ export function AgentEditor({
                 (character?.id && instanceBaseURL) ||
                 historyVersions?.length > 0 ? (
                   <>
-                    {renderSpan()}
+                    {renderDivider()}
                     <AgentEditorVisibilitySection
                       _={_}
-                      renderSpan={renderSpan2}
+                      renderBadgeLabel={renderBadgeLabel}
                       agentEditorRenderers={agentEditorRenderers}
                       character={character}
-                      agentEditorStateFlag={isCreating}
+                      isGeneratingFields={isGeneratingFields}
                       isLoadingLimits={isLoadingLimits}
                       instanceBaseURL={instanceBaseURL}
                       isOrgAdmin={isOrgAdmin}
@@ -446,12 +445,12 @@ export function AgentEditor({
                       setLimits={setLimits}
                       setIsExcludedForUserTags={setIsExcludedForUserTags}
                       setIsLimitedToTags={setIsLimitedToTags}
-                      setTags={setState9}
+                      setTags={setUserTags}
                       showUsageLimits={showUsageLimits}
                       showUserTags={showUserTags}
                       isExcludedForUserTags={isExcludedForUserTags}
                       isLimitedToTags={isLimitedToTags}
-                      tags={agentEditorState14}
+                      tags={userTags}
                     />
                   </>
                 ) : null}

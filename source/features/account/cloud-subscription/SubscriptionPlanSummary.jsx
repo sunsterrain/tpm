@@ -1,5 +1,5 @@
 import { Column } from "../../../shared/ui/Column.jsx";
-import { PlansText, PaddleTotalRow } from "../CloudSyncPaddleSubscriptionItemElements.jsx";
+import { PlansText, PaddleTotalRow } from "../PaddleSubscriptionCardElements.jsx";
 import { Trans } from "@lingui/react";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -9,7 +9,7 @@ import { formatPaddleAmount } from "../accountHelpers.js";
 export function SubscriptionPlanSummary({
   subscriptionItems,
   currencyCode,
-  total,
+  subscriptionTotal,
   billingIntervalLabel,
 }) {
   return (
@@ -44,7 +44,7 @@ export function SubscriptionPlanSummary({
             <Trans id="72c5Qo" /* Total */ />
           </span>
           <span className="tabular-nums">
-            {formatPaddleAmount(total, currencyCode)}
+            {formatPaddleAmount(subscriptionTotal, currencyCode)}
             <Text tone="soft" weight="normal">
               {billingIntervalLabel}
             </Text>

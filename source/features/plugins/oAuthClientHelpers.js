@@ -123,7 +123,7 @@ export class OAuthFlowClient {
     const source = new Uint8Array(32);
     getCrypto().getRandomValues(source);
     const codeVerifier = toBase64Url(source);
-    const callback3Result = await sha256Digest(codeVerifier);
+    const codeVerifierDigest = await sha256Digest(codeVerifier);
     const redirectURI =
       oauthClient.redirect_uris?.[0] ?? clientInfo.redirectURI;
     const oauthConfig = {
@@ -140,7 +140,7 @@ export class OAuthFlowClient {
       state: uuidv4(),
       oauthInfo,
     };
-    const matches =
+    const isGoogleOAuth =
       new URL(authorization_endpoint).hostname === "accounts.google.com";
     const authorizationParams = {
       response_type: "code",
@@ -151,10 +151,10 @@ export class OAuthFlowClient {
             resource,
           }
         : {}),
-      code_challenge: callback3Result,
+      code_challenge: codeVerifierDigest,
       code_challenge_method: "S256",
       state: oauthConfig.state,
-      ...(matches
+      ...(isGoogleOAuth
         ? {
             access_type: "offline",
             prompt: "consent",

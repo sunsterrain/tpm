@@ -31,12 +31,12 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   const { getProviderInfoByID, getProviderSettingsByID } = useProviders();
   const [autoFocus, setAutoFocus] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [showCenteredRow, setShowCenteredRow] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [hasJustSaved, setHasJustSaved] = useState(false);
   const [draftSettings, setDraftSettings] = useState({});
   const { createGenerator } = useGenerator();
   const providerInfoByID = getProviderInfoByID(providerID);
-  const handleClick = async () => {
+  const resetDraft = async () => {
     setDraftSettings({});
     setErrorMessage("");
     setAutoFocus(true);
@@ -44,7 +44,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   const [providerSettings, setProviderSettings] = useProviderSettings({});
   const saveApiKeys = async () => {
     setErrorMessage("");
-    setIsDisabled(true);
+    setIsSaving(true);
     try {
       const providerEndpoints = resolveProviderEndpoints({
         providerInfo: providerInfoByID,
@@ -57,15 +57,15 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
         }),
       });
       const generator = createGenerator({
-        getProviderWithSettingsByID: (providerID2) => {
+        getProviderWithSettingsByID: (requestedProviderID) => {
           const providerInfo =
-            providerID2 === providerID
+            requestedProviderID === providerID
               ? providerInfoByID
-              : getProviderInfoByID(providerID2);
+              : getProviderInfoByID(requestedProviderID);
           if (!providerInfo) return null;
-          if (providerID2 === providerID) return providerEndpoints;
+          if (requestedProviderID === providerID) return providerEndpoints;
           const providerSettingsByID =
-            getProviderSettingsByID(providerID2) || {};
+            getProviderSettingsByID(requestedProviderID) || {};
           return resolveProviderEndpoints({
             providerInfo,
             settingValues: providerSettingsByID,
@@ -85,7 +85,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             ],
           }),
       });
-      setIsDisabled(false);
+      setIsSaving(false);
       return true;
     } catch (error) {
       setErrorMessage(
@@ -95,7 +95,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           }),
       );
       console.error(error);
-      setIsDisabled(false);
+      setIsSaving(false);
       return false;
     }
   };
@@ -110,9 +110,9 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
         },
       }));
       setAutoFocus(false);
-      setShowCenteredRow(true);
+      setHasJustSaved(true);
       setTimeout(() => {
-        setShowCenteredRow(false);
+        setHasJustSaved(false);
       }, 5e3);
       if (onCompleted) {
         onCompleted();
@@ -127,7 +127,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   if (providerInfoByID) {
     return (
       <>
-        {showCenteredRow ? (
+        {hasJustSaved ? (
           <CenteredRow>
             <BoldErrorMessage tone="successLight">
               <Trans id="f0rbKh" /* Awesome! You can start chatting now! */ />
@@ -139,7 +139,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           data-element-id="api-keys-provider-open-button"
           id="enter-api-key-btn"
           className="hidden"
-          onClick={handleClick}
+          onClick={resetDraft}
         />
         <AppDialog
           data-element-id="api-keys-provider-dialog"
@@ -212,7 +212,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                     }));
                   }
                 }}
-                disabled={isDisabled}
+                disabled={isSaving}
                 showCancelEditButton={false}
                 autoFocus={autoFocus}
               />
@@ -223,10 +223,10 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             <CenteredActions mt="4" spaceX="2">
               <ActionButton
                 data-element-id="api-keys-provider-save-button"
-                disabled={isDisabled}
+                disabled={isSaving}
                 gap="space1"
               >
-                {isDisabled ? (
+                {isSaving ? (
                   <LoadingSpinner />
                 ) : (
                   <CheckIcon className="w-4 h-4" />
@@ -238,7 +238,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               <ApiKeysProviderCancelButton
                 data-element-id="api-keys-provider-cancel-button"
                 type="button"
-                disabled={isDisabled}
+                disabled={isSaving}
                 onClick={setOpen}
               >
                 <span>

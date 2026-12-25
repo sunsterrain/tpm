@@ -5,10 +5,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useInstalledPlugins } from "../plugins/useInstalledPlugins.js";
 import { useMemo } from "react";
 import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
-import {
-  parseSkillFrontmatter,
-  validateSkillFrontmatter,
-} from "./skillBundles.js";
+import { parseSkillFrontmatter, validateSkillFrontmatter } from "./skillBundles.js";
 import { buildSkillCatalogueEntry, isSkillPlugin } from "./skills.js";
 import { mapServerPlugins } from "../plugins/pluginDefinitions.js";
 import { getProviderTools } from "../providers/providerTools.js";
@@ -22,15 +19,12 @@ import {
 } from "../plugins/pluginPreferences.js";
 
 export const readSkillMarkdownFile = async ({ file }) => {
-  if (!file || typeof file.text != "function")
-    throw Error("Please select a SKILL.md file.");
+  if (!file || typeof file.text != "function") throw Error("Please select a SKILL.md file.");
   const text = await file.text();
   const { frontmatter, body } = parseSkillFrontmatter(text);
-  const validateSkillFrontmatterResult = validateSkillFrontmatter(frontmatter);
-  if (!validateSkillFrontmatterResult.ok)
-    throw Error(
-      `SKILL.md is invalid: ${validateSkillFrontmatterResult.errors.join(" ")}`,
-    );
+  const frontmatterCheck = validateSkillFrontmatter(frontmatter);
+  if (!frontmatterCheck.ok)
+    throw Error(`SKILL.md is invalid: ${frontmatterCheck.errors.join(" ")}`);
   return {
     catalogueEntry: buildSkillCatalogueEntry({
       frontmatter,
@@ -54,9 +48,7 @@ const BUILT_IN_PLUGIN_TITLES = {
   },
 };
 
-export const useAvailablePlugins = ({
-  preloadedInstalledPlugins = null,
-} = {}) => {
+export const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const hasManaged = !!chatRuntimeContext?.serverHostConfig?.managed;
@@ -70,9 +62,7 @@ export const useAvailablePlugins = ({
   const enabledProviderTools =
     chatRuntimeContext?.serverHostConfig?.managed &&
     !chatRuntimeContext?.serverHostConfig?.allowUserAPIKey
-      ? Array.isArray(
-          chatRuntimeContext?.serverHostConfig?.metadata?.enabledProviderTools,
-        )
+      ? Array.isArray(chatRuntimeContext?.serverHostConfig?.metadata?.enabledProviderTools)
         ? chatRuntimeContext.serverHostConfig.metadata.enabledProviderTools
         : noPlugins
       : null;
@@ -106,8 +96,7 @@ export const useAvailablePlugins = ({
           };
         const found = BuiltInPluginCatalog.find(
           (builtInPlugin) =>
-            builtInPlugin.uuid === item.sourceUUID ||
-            builtInPlugin.uuid === item.uuid,
+            builtInPlugin.uuid === item.sourceUUID || builtInPlugin.uuid === item.uuid,
         );
         return found
           ? {
@@ -152,30 +141,28 @@ export const useAvailablePlugins = ({
     setActivatePlugins,
     pluginsLoaded,
     installBuiltInPlugins: async (pluginUUIDs) => {
-      const filtered = BuiltInPluginCatalog.filter((item) =>
+      const selectedPlugins = BuiltInPluginCatalog.filter((item) =>
         pluginUUIDs.includes(item.uuid),
       );
-      const filtered2 = filtered.filter((item) => isSkillPlugin(item));
-      for (const item of filtered2) {
+      const selectedSkills = selectedPlugins.filter((item) => isSkillPlugin(item));
+      for (const item of selectedSkills) {
         if (!item.skill?.sourceURL)
-          throw Error(
-            `Built-in skill "${item.title || item.uuid}" has no sourceURL.`,
-          );
+          throw Error(`Built-in skill "${item.title || item.uuid}" has no sourceURL.`);
       }
-      const mapped = filtered2.map((item) => ({
+      const skillSources = selectedSkills.map((item) => ({
         sourceURL: item.skill.sourceURL,
         sourceUUID: item.uuid,
       }));
       const handleItemsResult =
-        mapped.length > 0
+        skillSources.length > 0
           ? await updateSkillsFromSource({
-              items: mapped,
+              items: skillSources,
             })
           : [];
       const map = new Map(
-        filtered2.map((item, index) => [item.uuid, handleItemsResult[index]]),
+        selectedSkills.map((item, index) => [item.uuid, handleItemsResult[index]]),
       );
-      const mapped2 = filtered.map((item) =>
+      const installedEntries = selectedPlugins.map((item) =>
         isSkillPlugin(item)
           ? map.get(item.uuid)
           : {
@@ -186,21 +173,15 @@ export const useAvailablePlugins = ({
             },
       );
       setInstalledPlugins((previousInstalledPlugins) => {
-        const installedPluginUUIDs = previousInstalledPlugins.flatMap(
-          (previousInstalledPlugin) =>
-            [
-              previousInstalledPlugin.uuid,
-              previousInstalledPlugin.sourceUUID,
-            ].filter(Boolean),
+        const installedPluginUUIDs = previousInstalledPlugins.flatMap((previousInstalledPlugin) =>
+          [previousInstalledPlugin.uuid, previousInstalledPlugin.sourceUUID].filter(Boolean),
         );
         return [
           ...previousInstalledPlugins,
-          ...mapped2.filter(
-            (item) => !installedPluginUUIDs.includes(item.sourceUUID),
-          ),
+          ...installedEntries.filter((item) => !installedPluginUUIDs.includes(item.sourceUUID)),
         ];
       });
-      return mapped2;
+      return installedEntries;
     },
   };
 };

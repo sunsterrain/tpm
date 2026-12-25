@@ -1,5 +1,5 @@
 export function MarkdownMathDetector({ onMath } = {}) {
-  return function t(parameters) {
+  return function visitNode(parameters) {
     const className = parameters.properties?.className;
     if (
       parameters.type === "element" &&
@@ -8,7 +8,7 @@ export function MarkdownMathDetector({ onMath } = {}) {
     ) {
       onMath?.();
     } else {
-      parameters.children?.forEach(t);
+      parameters.children?.forEach(visitNode);
     }
   };
 }

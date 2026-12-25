@@ -107,7 +107,7 @@ export class ZipBatchWriter {
   async generateZipStreaming(onProgress) {
     const length = this.pendingFiles.length;
     let processed = 0;
-    for (; this.pendingFiles.length > 0; ) {
+    while (this.pendingFiles.length > 0) {
       processed += await this._processBatch();
       if (onProgress) {
         onProgress({
@@ -154,12 +154,12 @@ export class ZipBatchWriter {
   async download({ filename, onProgress }) {
     const blob = await this.generateZipStreaming(onProgress);
     const objectUrl = URL.createObjectURL(blob);
-    const element = document.createElement("a");
-    element.href = objectUrl;
-    element.download = filename || this.filename;
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
+    const downloadLink = document.createElement("a");
+    downloadLink.href = objectUrl;
+    downloadLink.download = filename || this.filename;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
     setTimeout(() => URL.revokeObjectURL(objectUrl), 1e3);
   }
   _isCompressedType(mimeType) {

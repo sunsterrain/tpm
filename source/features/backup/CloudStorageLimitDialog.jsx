@@ -1,11 +1,9 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 import { useDontShowStorageLimitPopup } from "../account/accountPreferences.js";
-import { CloudStorageTitleButton } from "../account/CloudStorageTitleButton.jsx";
-import {
-  SmallWarningTriangleIcon,
-  StorageUsageSummary,
-} from "../account/AccountIconsAndCards.jsx";
+import { CloudStoragePlans } from "../account/CloudStoragePlans.jsx";
+import { StorageUsageSummary } from "../account/StorageUsageSummary.jsx";
+import { SmallWarningTriangleIcon } from "../../shared/icons/SmallWarningTriangleIcon.jsx";
 import { formatBytes } from "../../shared/utils/text.js";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useSession } from "../../services/sync/Session.js";
@@ -27,12 +25,7 @@ import {
   StorageWarningTile,
 } from "./CloudStorageLimitDialogElements.jsx";
 
-export function CloudStorageLimitDialog({
-  data,
-  setData,
-  onReviewStorage,
-  onContinueWithoutSync,
-}) {
+export function CloudStorageLimitDialog({ data, setData, onReviewStorage, onContinueWithoutSync }) {
   const { syncStats, syncLoading } = useSession();
   const [wide, setWide] = useState(false);
   const [dontShowStorageLimitPopup, setDontShowStorageLimitPopup] =
@@ -53,8 +46,7 @@ export function CloudStorageLimitDialog({
       data-element-id="cloud-storage-limit-dialog"
       open={!!data && !dontShowStorageLimitPopup}
       setOpen={setOpen}
-      wide={!wide}
-      wide3={wide}
+      size={wide ? "2xl" : "lg"}
       showCloseButton={false}
     >
       {wide ? (
@@ -66,7 +58,7 @@ export function CloudStorageLimitDialog({
             <ChevronLeftIcon className="w-4 h-4" />
             <Trans id="iH8pgl" /* Back */ />
           </CloudStorageLimitBackButton>
-          <CloudStorageTitleButton showExpandControl={false} />
+          <CloudStoragePlans showExpandControl={false} />
         </Column>
       ) : (
         <Column gap="4">
@@ -156,9 +148,7 @@ export function CloudStorageLimitDialog({
               data-element-id="cloud-storage-limit-dont-show-again-checkbox"
               type="checkbox"
               checked={dontShowStorageLimitPopup}
-              onChange={(event) =>
-                setDontShowStorageLimitPopup(event.target.checked)
-              }
+              onChange={(event) => setDontShowStorageLimitPopup(event.target.checked)}
             />
             <Trans id="ymq9qt" /* Don't show this again */ />
           </DontShowThisAgainLabel>

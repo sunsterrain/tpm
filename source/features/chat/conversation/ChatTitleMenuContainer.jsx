@@ -2,7 +2,7 @@ import { TrashIcon } from "../../../shared/icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
 import { DocumentExportIcon } from "../../../shared/icons/DocumentExportIcon.jsx";
-import { ShareIcon } from "../../../shared/icons/ClockSearchAndUtilityIcons.jsx";
+import { ShareNodesIcon } from "../../../shared/icons/ShareNodesIcon.jsx";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { MenuItem } from "@headlessui/react";
@@ -65,7 +65,7 @@ export function ChatTitleMenuContainer({
                   onShareChat?.();
                 }}
               >
-                <ShareIcon className="w-[18px] h-[18px]" />
+                <ShareNodesIcon className="w-[18px] h-[18px]" />
                 <span>
                   <Trans id="Z8lGw6" /* Share */ />
                 </span>

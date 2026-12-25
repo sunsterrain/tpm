@@ -1,6 +1,7 @@
+import { ArtifactPublicLink } from "./ArtifactPublicLink.jsx";
 import { LinkIcon } from "../../../shared/icons/LinkIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
-import { CopyIcon } from "../../../shared/icons/CopyIcon.jsx";
+
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { useState } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
@@ -17,18 +18,15 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import Cookies from "js-cookie";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { Row } from "../../../shared/ui/Row.jsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
-import { Text } from "../../../shared/ui/Text.jsx";
+
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { FieldLabel } from "../../../shared/ui/FieldLabel.jsx";
+
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { ShareFieldLabel } from "../ui/ShareFieldLabel.jsx";
 import {
   ShareArtifactDescriptionText,
   ShareArtifactHeading,
-  ShareArtifactLink,
   ShareArtifactNameInput,
   ShareArtifactWarning,
 } from "./ShareArtifactElements.jsx";
@@ -36,11 +34,11 @@ import {
 export function ShareArtifact({
   source,
   inputParams,
-  title: title2,
+  chatTitle,
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [warningText, setWarningText] = useState("");
   const [isStorageLimitReached, setIsStorageLimitReached] = useState(false);
@@ -50,21 +48,21 @@ export function ShareArtifact({
   const [shareURL, setShareURL] = useState("");
   const [isCopied, setIsCopied] = useState(false);
   const [title, setTitle] = useState(
-    title2 ||
+    chatTitle ||
       CoreI18n._({
         id: "xdkqLV" /* Artifact */,
       }),
   );
   const [description, setDescription] = useState("");
   const isMissing = !chatRuntimeContext.userCanUse?.("share");
-  const handleClick = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT);
-  const handleClick2 = () => {
+  const openManageSharedLinks = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT);
+  const copyShareURL = () => {
     navigator.clipboard?.writeText(shareURL);
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2e3);
   };
-  const handleClick3 = async () => {
-    setShowLoadingSpinner(true);
+  const shareArtifact = async () => {
+    setIsSharing(true);
     setErrorMessage("");
     setIsStorageLimitReached(false);
     setWarningText("");
@@ -125,7 +123,7 @@ export function ShareArtifact({
             source,
             attachmentRegistry: options,
             inputParams,
-            title: title.trim() || title2 || "Artifact",
+            title: title.trim() || chatTitle || "Artifact",
             description: description.trim(),
           }),
           headers: {
@@ -145,13 +143,13 @@ export function ShareArtifact({
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        const NumberResult = Number(responseData.maxShares);
-        if (responseData.error === "artifact_share_daily_limit" && NumberResult > 0) {
+        const maxShareCount = Number(responseData.maxShares);
+        if (responseData.error === "artifact_share_daily_limit" && maxShareCount > 0) {
           setErrorMessage(
             CoreI18n._({
               id: "Uf_P20" /* You can share up to {maxShares} artifacts in 24 hours. Try again later. */,
               values: {
-                maxShares: NumberResult,
+                maxShares: maxShareCount,
               },
             }),
           );
@@ -184,14 +182,14 @@ export function ShareArtifact({
         if (responseData.error === "artifact_storage_limit") {
           setIsStorageLimitReached(true);
         }
-        const NumberResult2 = Number(responseData.maxBytes);
-        if (responseData.error === "artifact_storage_limit" && NumberResult2 > 0) {
-          const formatBytesResult = formatBytes(NumberResult2);
+        const maxBytes = Number(responseData.maxBytes);
+        if (responseData.error === "artifact_storage_limit" && maxBytes > 0) {
+          const formattedBytes = formatBytes(maxBytes);
           setErrorMessage(
             CoreI18n._({
               id: "9Y8dnm" /* This artifact doesn't fit in the {storageLimit} of storage for shared artifacts. Delete so... */,
               values: {
-                storageLimit: formatBytesResult,
+                storageLimit: formattedBytes,
               },
             }),
           );
@@ -212,7 +210,7 @@ export function ShareArtifact({
       setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     } finally {
-      setShowLoadingSpinner(false);
+      setIsSharing(false);
     }
   };
   return (
@@ -253,7 +251,7 @@ export function ShareArtifact({
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
-              disabled={showLoadingSpinner || isMissing}
+              disabled={isSharing || isMissing}
             />
           </div>
           <div>
@@ -266,7 +264,7 @@ export function ShareArtifact({
               onChange={(event) => setDescription(event.target.value)}
               maxLength={500}
               rows={3}
-              disabled={showLoadingSpinner || isMissing}
+              disabled={isSharing || isMissing}
               placeholder={CoreI18n._({
                 id: "IsDQOH" /* Optional. Shown on the public page. */,
               })}
@@ -275,70 +273,27 @@ export function ShareArtifact({
         </Stack>
       )}
       {shareURL ? (
-        <Stack space="4">
-          <div>
-            <SplitRow mb="1.5">
-              <FieldLabel scale="sm" weight="medium">
-                <Trans id="UmPgGd" /* Public link */ />
-              </FieldLabel>
-              {isCopied ? (
-                <Text scale="xs" tone="success" className="dark:text-green-400">
-                  <Trans id="6V3Ea3" /* Copied */ />
-                </Text>
-              ) : null}
-            </SplitRow>
-            <Row gap="2" align="none">
-              <ShareArtifactLink
-                data-element-id="share-artifact-link-input"
-                onClick={handleClick2}
-                value={shareURL}
-                readOnly={true}
-              />
-              <ThemedButton
-                data-element-id="share-artifact-copy-button"
-                noShrink
-                className="h-10"
-                onClick={handleClick2}
-              >
-                <CopyIcon className="w-4 h-4" width="16px" height="16px" />
-                <span>
-                  <Trans id="he3ygx" /* Copy */ />
-                </span>
-              </ThemedButton>
-            </Row>
-          </div>
-          {showManageSharedLinks ? (
-            <Paragraph scale="sm" tone="grayMuted">
-              <Trans
-                id="n6LZjg"
-                /* Remove this share later in <0>Manage Shared Links</0>. */ components={{
-                  0: (
-                    <LinkButton
-                      data-element-id="share-artifact-manage-shared-links-button"
-                      type="button"
-                      onClick={handleClick}
-                      weight="semibold"
-                    />
-                  ),
-                }}
-              />
-            </Paragraph>
-          ) : null}
-        </Stack>
+        <ArtifactPublicLink
+          isCopied={isCopied}
+          copyShareURL={copyShareURL}
+          shareURL={shareURL}
+          showManageSharedLinks={showManageSharedLinks}
+          openManageSharedLinks={openManageSharedLinks}
+        />
       ) : (
         <ThemedButton
           data-element-id="share-artifact-create-link-button"
           fullWidth
-          disabled={showLoadingSpinner || isMissing}
-          onClick={handleClick3}
+          disabled={isSharing || isMissing}
+          onClick={shareArtifact}
         >
-          {showLoadingSpinner ? (
+          {isSharing ? (
             <LoadingSpinner />
           ) : (
             <LinkIcon className="w-4 h-4" width="16px" height="16px" />
           )}
           <span>
-            {showLoadingSpinner
+            {isSharing
               ? CoreI18n._({
                   id: "EFE1f0" /* Creating link… */,
                 })
@@ -363,7 +318,7 @@ export function ShareArtifact({
               <LinkButton
                 type="button"
                 data-element-id="share-artifact-error-manage-shared-links-button"
-                onClick={handleClick}
+                onClick={openManageSharedLinks}
                 variant="linkSoft"
                 weight="semibold"
               >

@@ -51,15 +51,15 @@ export function useDraftActions({
     (content) => {
       if (typeof content == "function")
         setContent((previousContent) => {
-          const content2 = content(previousContent);
-          if (!(typeof content2 != "string" || editingIndex !== -1 || isTemporaryChat)) {
+          const nextContent = content(previousContent);
+          if (!(typeof nextContent != "string" || editingIndex !== -1 || isTemporaryChat)) {
             setDraftContent((previousDraftContent) =>
               mergeIntoMessageField(previousDraftContent, draftKey, {
-                content: content2,
+                content: nextContent,
               }),
             );
           }
-          return content2;
+          return nextContent;
         });
       else {
         setContent(content);

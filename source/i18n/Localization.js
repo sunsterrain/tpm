@@ -11,6 +11,17 @@ const options = {
   lb: "de-LU",
 };
 
+function readReferrerHost() {
+  try {
+    const hostname = window.document.referrer
+      ? new URL(window.document.referrer).hostname
+      : "";
+    return hostname && hostname !== window.location.hostname ? hostname : null;
+  } catch {
+    return null;
+  }
+}
+
 export const resolveLocaleAlias = (locale) => options[locale] || locale || "en";
 function createCatalogLoader(entries) {
   return {
@@ -288,6 +299,63 @@ const readStoredParam = (paramName) =>
   })?.[paramName];
 
 const map = new Map();
+function readFirstTouchLanding() {
+  try {
+    const parsed = JSON.parse(
+      window.localStorage.getItem(FIRST_TOUCH_STORAGE_KEY),
+    );
+    if (!parsed || typeof parsed != "object") return {};
+    const date = new Date(parsed.ts);
+    const hasValidTimestamp =
+      typeof parsed.ts == "number" && !Number.isNaN(date.getTime());
+    return {
+      landing_page: toTrackedPath(parsed.landingPath),
+      landing_referrer: parsed.referrerHost,
+      ...(hasValidTimestamp
+        ? {
+            landing_at: date.toISOString().slice(0, 10),
+          }
+        : {}),
+    };
+  } catch {
+    return {};
+  }
+}
+
+function storeFirstTouchLanding() {
+  try {
+    if (window.localStorage.getItem(FIRST_TOUCH_STORAGE_KEY)) return;
+    const referrerHost = readReferrerHost();
+    window.localStorage.setItem(
+      FIRST_TOUCH_STORAGE_KEY,
+      JSON.stringify({
+        landingPath: toTrackedPath(window.location.pathname),
+        ts: Date.now(),
+        ...(referrerHost
+          ? {
+              referrerHost,
+            }
+          : {}),
+      }),
+    );
+  } catch {
+    return;
+  }
+}
+
+function storeExternalReferrer() {
+  try {
+    if (
+      window.document.referrer &&
+      window.document.referrer !== window.location.origin + "/"
+    ) {
+      window.localStorage.setItem("referrer", window.document.referrer);
+    }
+  } catch {
+    return;
+  }
+}
+
 export const getAttributionParams = () => {
   if (!isTrackedOrigin()) return {};
   const uRLSearchParams = new URLSearchParams(window.location.search);
@@ -298,7 +366,7 @@ export const getAttributionParams = () => {
     ),
     keys: UTM_KEYS,
   });
-  const attribution2 =
+  const newAttribution =
     (attribution && JSON.stringify(attribution) !== JSON.stringify(storedUtm)
       ? attribution
       : storedUtm) ||
@@ -306,7 +374,7 @@ export const getAttributionParams = () => {
       searchParams: uRLSearchParams,
       keys: UTM_KEYS,
     });
-  const callback10Result =
+  const referralCode =
     readStoredParam("ref") ||
     attributionFromSearchParams({
       searchParams: uRLSearchParams,
@@ -315,10 +383,10 @@ export const getAttributionParams = () => {
   const storedParam = readStoredParam(FIRST_TOUCH_REF_KEY);
   return (
     sanitizeAttribution({
-      ...attribution2,
-      ...(callback10Result
+      ...newAttribution,
+      ...(referralCode
         ? {
-            ref: callback10Result,
+            ref: referralCode,
           }
         : {}),
       ...Object.fromEntries(
@@ -331,28 +399,7 @@ export const getAttributionParams = () => {
             [FIRST_TOUCH_REF_KEY]: storedParam,
           }
         : {}),
-      ...(() => {
-        try {
-          const parsed = JSON.parse(
-            window.localStorage.getItem(FIRST_TOUCH_STORAGE_KEY),
-          );
-          if (!parsed || typeof parsed != "object") return {};
-          const date = new Date(parsed.ts);
-          const matches =
-            typeof parsed.ts == "number" && !Number.isNaN(date.getTime());
-          return {
-            landing_page: toTrackedPath(parsed.landingPath),
-            landing_referrer: parsed.referrerHost,
-            ...(matches
-              ? {
-                  landing_at: date.toISOString().slice(0, 10),
-                }
-              : {}),
-          };
-        } catch {
-          return {};
-        }
-      })(),
+      ...readFirstTouchLanding(),
     }) || {}
   );
 };
@@ -384,19 +431,19 @@ export const captureAttributionFromUrl = () => {
   const { search } = window.location;
   if (map.has(search)) return map.get(search);
   const uRLSearchParams = new URLSearchParams(search);
-  const attributionFromSearchParamsResult = attributionFromSearchParams({
+  const attribution = attributionFromSearchParams({
     searchParams: uRLSearchParams,
     keys: UTM_KEYS,
   });
-  const callback5Result = attributionFromSearchParams({
+  const referralParams = attributionFromSearchParams({
     searchParams: uRLSearchParams,
     keys: ["ref"],
   });
-  if (attributionFromSearchParamsResult) {
-    saveLastAttribution(attributionFromSearchParamsResult);
+  if (attribution) {
+    saveLastAttribution(attribution);
   }
-  if (callback5Result) {
-    json = callback5Result.ref;
+  if (referralParams) {
+    json = referralParams.ref;
     writeStorage({
       key: "ref",
       json,
@@ -408,52 +455,11 @@ export const captureAttributionFromUrl = () => {
       });
     }
   }
-  (() => {
-    try {
-      if (window.localStorage.getItem(FIRST_TOUCH_STORAGE_KEY)) return;
-      const referrerHost = (() => {
-        try {
-          const hostname = window.document.referrer
-            ? new URL(window.document.referrer).hostname
-            : "";
-          return hostname && hostname !== window.location.hostname
-            ? hostname
-            : null;
-        } catch {
-          return null;
-        }
-      })();
-      window.localStorage.setItem(
-        FIRST_TOUCH_STORAGE_KEY,
-        JSON.stringify({
-          landingPath: toTrackedPath(window.location.pathname),
-          ts: Date.now(),
-          ...(referrerHost
-            ? {
-                referrerHost,
-              }
-            : {}),
-        }),
-      );
-    } catch {
-      return;
-    }
-  })();
-  (() => {
-    try {
-      if (
-        window.document.referrer &&
-        window.document.referrer !== window.location.origin + "/"
-      ) {
-        window.localStorage.setItem("referrer", window.document.referrer);
-      }
-    } catch {
-      return;
-    }
-  })();
+  storeFirstTouchLanding();
+  storeExternalReferrer();
   const sanitizedAttribution = sanitizeAttribution({
-    ...attributionFromSearchParamsResult,
-    ...callback5Result,
+    ...attribution,
+    ...referralParams,
   });
   map.set(search, sanitizedAttribution);
   return sanitizedAttribution;

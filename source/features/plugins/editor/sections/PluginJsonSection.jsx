@@ -1,4 +1,4 @@
-import { PluginsJsonDocsLink } from "../../PluginsJsonDocsLink.jsx";
+import { PluginJsonEditor } from "../../PluginJsonEditor.jsx";
 
 /** Edits the whole plugin as JSON. */
 export function PluginJsonSection({
@@ -10,7 +10,7 @@ export function PluginJsonSection({
   runTestHttpAction,
 }) {
   return (
-    <PluginsJsonDocsLink
+    <PluginJsonEditor
       json={pluginJSON}
       setValue={setPluginJSON}
       error={error}

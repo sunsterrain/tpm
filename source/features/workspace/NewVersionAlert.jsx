@@ -9,7 +9,7 @@ import { RoundedIconSlot } from "../../shared/ui/text/RoundedIconSlot.jsx";
 import { NewVersionAlertSection } from "./NewVersionAlertSection.jsx";
 
 export function NewVersionAlert({ children }) {
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isReloading, setIsReloading] = useState(false);
   return (
     <NewVersionAlertSection data-element-id="new-version-alert">
       <RoundedIconSlot tone="white" fill="accent">
@@ -23,9 +23,9 @@ export function NewVersionAlert({ children }) {
       </Stack>
       <ThemedButton
         data-element-id="new-version-reload-button"
-        disabled={isDisabled}
+        disabled={isReloading}
         onClick={() => {
-          setIsDisabled(true);
+          setIsReloading(true);
           setTimeout(() => {
             window.location.reload();
           }, 100);
@@ -36,7 +36,7 @@ export function NewVersionAlert({ children }) {
         px="3"
         noShrink
       >
-        {isDisabled ? <LoadingSpinner className="h-3.5 w-3.5" /> : null}
+        {isReloading ? <LoadingSpinner className="h-3.5 w-3.5" /> : null}
         <Trans id="9OQ7v2" /* Update Now */ />
       </ThemedButton>
     </NewVersionAlertSection>

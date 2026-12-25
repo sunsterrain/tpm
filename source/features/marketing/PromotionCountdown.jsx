@@ -7,8 +7,9 @@ import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Text } from "../../shared/ui/Text.jsx";
 
+const padTwoDigits = (amount) => String(amount).padStart(2, "0");
+
 export function PromotionCountdown({ className, promotion = null }) {
-  let handlePadStart;
   const { _ } = useLingui();
   const [remainingMs, setRemainingMs] = useState(null);
   const endsAt = promotion?.endsAt;
@@ -32,14 +33,10 @@ export function PromotionCountdown({ className, promotion = null }) {
   }, [endsAt, advertisedEndDate]);
   if (remainingMs === null) return null;
   const totalSeconds = Math.max(0, Math.floor(remainingMs / 1e3));
-  const { days, hours, minutes, seconds } = {
-    days: Math.floor(totalSeconds / 86400),
-    hours: (handlePadStart = (amount) => String(amount).padStart(2, "0"))(
-      Math.floor((totalSeconds % 86400) / 3600),
-    ),
-    minutes: handlePadStart(Math.floor((totalSeconds % 3600) / 60)),
-    seconds: handlePadStart(totalSeconds % 60),
-  };
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = padTwoDigits(Math.floor((totalSeconds % 86400) / 3600));
+  const minutes = padTwoDigits(Math.floor((totalSeconds % 3600) / 60));
+  const seconds = padTwoDigits(totalSeconds % 60);
   return (
     <div
       className={joinClassNames(

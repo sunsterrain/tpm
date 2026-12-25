@@ -50,9 +50,9 @@ export function useMessageEditing({ composer, page, settings, guards, loading })
   );
   const regenerateMessage = useCallback(
     (chatMessage) => {
-      const index = messages.findIndex((message) => message.uuid === chatMessage.uuid);
-      if (index !== -1) {
-        regenerateFromMessage({ index });
+      const messageIndex = messages.findIndex((message) => message.uuid === chatMessage.uuid);
+      if (messageIndex !== -1) {
+        regenerateFromMessage({ index: messageIndex });
       }
     },
     [regenerateFromMessage, messages],

@@ -93,6 +93,17 @@ function removeForeignProviderMetadata({ messages, providerID, modelID }) {
     : messages;
 }
 
+function pickCompletionRequest(apiType) {
+  if (apiType === "claude" || apiType === "bedrock-claude")
+    return requestClaudeCompletion;
+  if (apiType === "gemini") return requestGeminiCompletion;
+  if (apiType === "openai" || apiType === "setapp")
+    return requestOpenAICompletion;
+  if (apiType === "openai-response-api")
+    return requestOpenAIResponsesCompletion;
+  return null;
+}
+
 export const requestModelCompletion = async ({
   model,
   modelInfo,
@@ -106,32 +117,23 @@ export const requestModelCompletion = async ({
     providerInfo,
     apiType: modelInfo.apiType,
   });
-  const _ = modelInfo.apiType || providerApiType?.type;
-  const requestClaudeCompletion2 =
-    _ === "claude" || _ === "bedrock-claude"
-      ? requestClaudeCompletion
-      : _ === "gemini"
-        ? requestGeminiCompletion
-        : _ === "openai" || _ === "setapp"
-          ? requestOpenAICompletion
-          : _ === "openai-response-api"
-            ? requestOpenAIResponsesCompletion
-            : null;
-  if (!requestClaudeCompletion2) throw Error("Unsupported API Type");
+  const apiType = modelInfo.apiType || providerApiType?.type;
+  const requestCompletion = pickCompletionRequest(apiType);
+  if (!requestCompletion) throw Error("Unsupported API Type");
   const storedValue =
     window.localStorage.getItem("__OVERRIDE_HOSTED_COMPLETION_ENDPOINT__") ||
     proxyEndpoint ||
     modelInfo.endpoint ||
     providerApiType?.endpoint ||
-    (_ === "bedrock-claude" ? "tm_internal_bedrock_sdk://" : "");
+    (apiType === "bedrock-claude" ? "tm_internal_bedrock_sdk://" : "");
   if (!storedValue) throw Error("No target API endpoint found");
   const useTypingMindProxy =
     modelInfo?.useTypingMindProxy &&
     (modelInfo?.expireTypingMindProxyAt === null ||
       Date.now() < modelInfo?.expireTypingMindProxyAt);
   const proxyEnabled = providerInfo?.useTypingMindProxy || useTypingMindProxy;
-  const corsProxyPath2 = proxyEnabled ? corsProxyPath : storedValue;
-  const headers2 = Object.fromEntries(
+  const activeProxyPath = proxyEnabled ? corsProxyPath : storedValue;
+  const customHeaders = Object.fromEntries(
     [...(providerInfo?.headerRows || []), ...(modelInfo?.headerRows || [])]
       .map((item) => [item.key, item.value])
       .concat(proxyEnabled ? [["x-target-endpoint", storedValue]] : []),
@@ -149,17 +151,17 @@ export const requestModelCompletion = async ({
     return {
       error: `The model you are using (${modelInfo.title}) doesn't support image input. Please select a different model and try again.`,
     };
-  const filtered = messages.filter(
+  const validRoleMessages = messages.filter(
     (message) => message.type !== "clear-context",
   );
-  if (filtered.length !== messages.length) {
+  if (validRoleMessages.length !== messages.length) {
     console.warn("Some messages have been filtered out due to invalid role.");
   }
-  const items = filtered.filter(
+  const items = validRoleMessages.filter(
     (item) =>
       (item.role !== "tool" || !!item.tool_call_id) &&
       (!item.tool_call_id ||
-        filtered.some(
+        validRoleMessages.some(
           (message) =>
             message.tool_calls &&
             message.tool_calls.some(
@@ -167,19 +169,19 @@ export const requestModelCompletion = async ({
             ),
         )),
   );
-  const filtered2 = items
+  const validMessages = items
     .map((item) => {
       const { tool_calls, ...rest } = item;
       if (tool_calls && tool_calls.length > 0) {
-        const filtered = tool_calls.filter(
+        const matchingToolCalls = tool_calls.filter(
           (tool_call) =>
             tool_call &&
             items.some((message) => message.tool_call_id === tool_call.id),
         );
-        if (filtered.length > 0) {
+        if (matchingToolCalls.length > 0) {
           return {
             ...rest,
-            tool_calls: filtered,
+            tool_calls: matchingToolCalls,
           };
         }
         if (
@@ -194,10 +196,10 @@ export const requestModelCompletion = async ({
       return item;
     })
     .filter(Boolean);
-  if (filtered2.length !== filtered.length) {
+  if (validMessages.length !== validRoleMessages.length) {
     console.warn(
       "Some messages have been filtered out due to having invalid format.",
-      messages.filter((message) => !filtered2.includes(message)).length,
+      messages.filter((message) => !validMessages.includes(message)).length,
     );
   }
   const {
@@ -216,15 +218,15 @@ export const requestModelCompletion = async ({
     functions,
     endpoint,
     headers,
-    proxyEndpoint: proxyEndpoint2,
+    proxyEndpoint: requestProxyEndpoint,
     ...rest
   } = options;
   const supportedParameters =
     modelInfo.supportedParameters ||
     providerApiType?.supportedParameters ||
-    parameterGroups[_] ||
+    parameterGroups[apiType] ||
     parameterGroups.global;
-  const pickAllowedParametersResult = pickAllowedParameters(
+  const allowedParameters = pickAllowedParameters(
     {
       contextLimit,
       temperature,
@@ -240,26 +242,26 @@ export const requestModelCompletion = async ({
     },
     supportedParameters,
   );
-  return await requestClaudeCompletion2({
+  return await requestCompletion({
     ...rest,
-    ...pickAllowedParametersResult,
+    ...allowedParameters,
     functions: sortToolDefinitions(functions),
     model,
     modelInfo,
     runInBackground: options.runInBackground && modelInfo.backgroundSupported,
     messages: removeForeignProviderMetadata({
-      messages: filtered2,
+      messages: validMessages,
       providerID: providerInfo?.id || CUSTOM_PROVIDER.id,
       modelID: modelInfo?.id,
     }),
-    endpoint: corsProxyPath2,
-    headers: headers2,
+    endpoint: activeProxyPath,
+    headers: customHeaders,
     proxyEnabled,
     orgID: modelInfo.connectionParams?.openAIOrgID,
     parameterDefinitions: mergeByName(
       getReasoningEffortParameters({
         providerInfo,
-        apiType: _,
+        apiType,
       }),
       providerApiType?.supportedParameters || [],
       modelInfo.supportedParameters || [],

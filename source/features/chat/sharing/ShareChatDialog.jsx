@@ -1,16 +1,11 @@
 import { useRouter } from "next/router";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
-import { ShareChatLink } from "./ShareChatLink.jsx";
+import { ShareChatPanel } from "./ShareChatPanel.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { Button } from "../../../shared/ui/Button.jsx";
 
-export function ShareChatDialog({
-  chatID,
-  onOpenManageSharedLinks,
-  open,
-  setOpen,
-}) {
+export function ShareChatDialog({ chatID, onOpenManageSharedLinks, open, setOpen }) {
   const router = useRouter();
   return (
     <AppDialog
@@ -18,9 +13,9 @@ export function ShareChatDialog({
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
-      wide={true}
+      size="lg"
     >
-      <ShareChatLink
+      <ShareChatPanel
         onPrint={() => {
           setOpen(false);
           router.push("/share-pdf?id=" + chatID);

@@ -1,5 +1,5 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { ProviderSettingsCardEditButton } from "../providers/ProviderSettingsCardEditButton.jsx";
+import { ProviderSettingsCard } from "../providers/ProviderSettingsCard.jsx";
 import { translateApiSettingText } from "../providers/translateApiSettingText.js";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import {
@@ -33,13 +33,13 @@ export const ProviderSettingsDialog = ({
     }
   }, [open]);
   const editing = Object.keys(draftSettings).length > 0;
-  const draftSettings2 = normalizeDraftSettings({
+  const normalizedDraft = normalizeDraftSettings({
     provider,
     draftSettings,
   });
   const shouldTest =
     !!(provider?.testModelID || provider?.testAPIKeyEndpoint) &&
-    Object.values(draftSettings2).some(Boolean);
+    Object.values(normalizedDraft).some(Boolean);
   const handleSettingFieldChange = useCallback((fieldName, fieldValue) => {
     setError("");
     if (fieldValue === null) {
@@ -78,7 +78,7 @@ export const ProviderSettingsDialog = ({
       );
       return;
     }
-    if (!Object.keys(draftSettings2).length) {
+    if (!Object.keys(normalizedDraft).length) {
       setError(
         _({
           id: "uqMh5_" /* Please enter a value before saving. */,
@@ -89,7 +89,7 @@ export const ProviderSettingsDialog = ({
     setLoading(true);
     try {
       await onPatchSettings({
-        settings: draftSettings2,
+        settings: normalizedDraft,
         shouldTest,
       });
       setDraftSettings({});
@@ -146,7 +146,7 @@ export const ProviderSettingsDialog = ({
     setLoading(true);
     try {
       await onTestSettings({
-        settings: draftSettings2,
+        settings: normalizedDraft,
       });
       toast.success(
         _({
@@ -164,15 +164,14 @@ export const ProviderSettingsDialog = ({
       setLoading(false);
     }
   };
-  const { optionalSettings, requiredSettings } =
-    splitProviderSettings(provider);
+  const { optionalSettings, requiredSettings } = splitProviderSettings(provider);
   return (
     <AppDialog
       data-element-id="provider-settings-dialog"
       position="top"
       open={open}
       setOpen={onClose}
-      extraWide={true}
+      size="xl"
       showCloseButton={false}
     >
       <Column gap="4">
@@ -183,7 +182,7 @@ export const ProviderSettingsDialog = ({
           })}
         </DialogHeading>
         {provider ? (
-          <ProviderSettingsCardEditButton
+          <ProviderSettingsCard
             provider={provider}
             settings={settings}
             draftSettings={draftSettings}

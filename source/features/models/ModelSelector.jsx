@@ -1,3 +1,4 @@
+import { ChevronUpDownIcon } from "../../shared/icons/ChevronUpDownIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { Combobox } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
@@ -7,7 +8,6 @@ import { filterByTitleSearch } from "../../shared/utils/text.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { FieldLeadingOverlay } from "../../shared/ui/layout/FieldLeadingOverlay.jsx";
 import { OptionHoverBar } from "../../shared/ui/text/OptionHoverBar.jsx";
@@ -18,42 +18,6 @@ import { SelectorOpenButton } from "../../shared/ui/buttons/SelectorOpenButton.j
 import { SelectorOption } from "../../shared/ui/menus/SelectorOption.jsx";
 import { SelectorOptionList } from "../../shared/ui/menus/SelectorOptionList.jsx";
 import { SelectorSearchField } from "../../shared/ui/fields/SelectorSearchField.jsx";
-
-export function ChevronUpDownIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
-  return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
-      <g fill="currentColor">
-        <polyline
-          points="12.5 6.25 9 2.75 5.5 6.25"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <polyline
-          points="12.5 11.75 9 15.25 5.5 11.75"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-      </g>
-    </SvgIcon>
-  );
-}
 
 export function ModelSelector({
   model,

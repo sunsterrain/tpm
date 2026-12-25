@@ -1,4 +1,4 @@
-import { ClockSearchAndUtilityIcons } from "../../shared/icons/ClockSearchAndUtilityIcons.jsx";
+import { ClockDottedIcon } from "../../shared/icons/ClockDottedIcon.jsx";
 import { ClockHistoryIcon } from "../../shared/icons/ClockHistoryIcon.jsx";
 import { useNewBackgroundBadgeClosed } from "../settings/appearancePreferences.js";
 import { i18n } from "@lingui/core";
@@ -51,9 +51,7 @@ export function BackgroundModeButton({
       {enableBackgroundMode ? (
         <ClockHistoryIcon className={joinClassNames("w-5 h-5 flex-shrink-0")} />
       ) : (
-        <ClockSearchAndUtilityIcons
-          className={joinClassNames("w-5 h-5 flex-shrink-0")}
-        />
+        <ClockDottedIcon className={joinClassNames("w-5 h-5 flex-shrink-0")} />
       )}
     </ComposerToggleButton>
   );

@@ -24,14 +24,14 @@ import {
   HeroGradientLayer,
   LandingHeroBuyLicenseButton,
   LandingHeroTitle,
-  OffToday014DayColumn,
-  TheBest0FrontendForAi0Section,
+  LandingHeroOffer,
+  LandingHeroFrame,
 } from "./LandingHeroElements.jsx";
 
 export function LandingHero({ title, description, intro, ctaText, benefits, onBuyLicense }) {
   const { i18n, _ } = useLingui();
   return (
-    <TheBest0FrontendForAi0Section as="section">
+    <LandingHeroFrame as="section">
       <HeroBackground aria-hidden="true">
         <HeroGradientLayer />
         <HeroDotPattern />
@@ -77,7 +77,7 @@ export function LandingHero({ title, description, intro, ctaText, benefits, onBu
             </HeroDescription>
           )}
         </Stack>
-        <OffToday014DayColumn>
+        <LandingHeroOffer>
           <LandingHeroBuyLicenseButton
             data-element-id="landing-hero-buy-license-button"
             id="main-buy-license-button"
@@ -102,7 +102,7 @@ export function LandingHero({ title, description, intro, ctaText, benefits, onBu
               }}
             />
           </Paragraph>
-        </OffToday014DayColumn>
+        </LandingHeroOffer>
         <ResponsiveCenteredRow mt="8" gapSm="3">
           <img
             decoding="async"
@@ -146,6 +146,6 @@ export function LandingHero({ title, description, intro, ctaText, benefits, onBu
         <ReviewSiteBadgeRow />
       </Stack>
       <GradientBackdrop className="mt-10 sm:mt-14" />
-    </TheBest0FrontendForAi0Section>
+    </LandingHeroFrame>
   );
 }

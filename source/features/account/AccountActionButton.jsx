@@ -1,6 +1,13 @@
 import { RadialSpinnerIcon } from "../../shared/icons/RadialSpinnerIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 
+function getAccountActionButtonClassName({ isActive, options, loading, isDisabled }) {
+  if (isActive) return options.active;
+  if (loading) return options.loading;
+  if (isDisabled) return options.isDisabled;
+  return options.default;
+}
+
 export function AccountActionButton({
   text,
   size = "small",
@@ -16,8 +23,7 @@ export function AccountActionButton({
   const options =
     mode === "dark"
       ? {
-          default:
-            "border-slate-600 text-white hover:bg-white/20 active:bg-white/25",
+          default: "border-slate-600 text-white hover:bg-white/20 active:bg-white/25",
           active: "text-white bg-white/25",
           loading: "border-slate-600 text-white bg-white/25",
           isDisabled:
@@ -27,16 +33,14 @@ export function AccountActionButton({
         ? {
             default:
               "border-slate-400 dark:border-slate-600 text-slate-900 dark:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25",
-            active:
-              "text-slate-900 dark:text-white bg-slate-900/25 dark:bg-white/25",
+            active: "text-slate-900 dark:text-white bg-slate-900/25 dark:bg-white/25",
             loading:
               "border-slate-400 dark:border-slate-600 text-slate-900 dark:text-white bg-slate-900/25 dark:bg-white/25",
             isDisabled:
               "border-neutral-300 dark:border-neutral-600 text-neutral-400 dark:text-neutral-500 disabled:border-neutral-300 disabled:dark:border-neutral-600 disabled:text-neutral-400 disabled:dark:text-neutral-500 disabled:cursor-not-allowed",
           }
         : {
-            default:
-              "border-slate-400 text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25",
+            default: "border-slate-400 text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25",
             active: "text-slate-900 bg-slate-900/25",
             loading: "text-slate-900 bg-slate-900/25",
             isDisabled: "border-neutral-300 text-neutral-400",
@@ -52,13 +56,7 @@ export function AccountActionButton({
           : size === "medium"
             ? "text-center text-slate-900 text-base font-semibold rounded-xl"
             : "",
-        isActive
-          ? options.active
-          : loading
-            ? options.loading
-            : isDisabled
-              ? options.isDisabled
-              : options.default,
+        getAccountActionButtonClassName({ isActive, options, loading, isDisabled }),
       )}
       onClick={onClick}
       {...rest}

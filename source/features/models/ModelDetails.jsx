@@ -7,15 +7,26 @@ import { EyeIcon } from "../../shared/icons/EyeIcon.jsx";
 import { PuzzlePieceIcon } from "../../shared/icons/PuzzlePieceIcon.jsx";
 import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.jsx";
 import { ArrowUpIcon } from "../../shared/icons/ArrowUpIcon.jsx";
-import { ModelsDetailEditButton } from "./ModelsDetailEditButton.jsx";
-import { AddCircleDashedIcon } from "./ModelsIcons.jsx";
+import { ModelDetailsCard } from "./ModelDetailsCard.jsx";
+import { AddCircleDashedIcon } from "../../shared/icons/AddCircleDashedIcon.jsx";
 import { providerToolDefinitions } from "../providers/providerTools.js";
-import { modelPricing } from "../providers/ProviderCatalog.js";
+import { modelPricing } from "./catalog/modelPricingTable.js";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { ModelDetailsBackIcon } from "./ModelDetailsBackIcon.jsx";
+
+function ModelPriceIcon({ id }) {
+  if (id === "input_price") return <ModelDetailsBackIcon />;
+  if (id === "output_price")
+    return <ArrowUpIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />;
+  if (id === "cache_read_price")
+    return <HistoryRefreshIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />;
+  if (id === "cache_creation_price")
+    return <AddCircleDashedIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />;
+  return null;
+}
 
 export function ModelDetails({
   onEdit,
@@ -51,33 +62,23 @@ export function ModelDetails({
   const [showMore, setShowMore] = useState(false);
   const [isDuplicating, setIsDuplicating] = useState(false);
   if (!modelInfo) return null;
-  const handleGlobal = async () => {
+  const duplicateModel = async () => {
     setIsDuplicating(true);
     await onDuplicate();
     setIsDuplicating(false);
   };
   const modelPricingEntry = modelPricing[modelInfo?.id] || {};
-  const Component = ({ price, label, tooltip, id }) => (
+  const renderPrice = ({ price, label, tooltip, id }) => (
     <InlineRow
       gap="1"
       cursor="default"
       className={
-        tooltip
-          ? "underline underline-offset-2 decoration-dashed decoration-slate-400"
-          : ""
+        tooltip ? "underline underline-offset-2 decoration-dashed decoration-slate-400" : ""
       }
       data-tooltip-id="global"
       data-tooltip-content={label + (tooltip ? ` (${tooltip})` : "")}
     >
-      {id === "input_price" ? (
-        <ModelDetailsBackIcon />
-      ) : id === "output_price" ? (
-        <ArrowUpIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-      ) : id === "cache_read_price" ? (
-        <HistoryRefreshIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-      ) : id === "cache_creation_price" ? (
-        <AddCircleDashedIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-      ) : null}
+      <ModelPriceIcon id={id} />
       <span>${price}</span>
     </InlineRow>
   );
@@ -132,7 +133,7 @@ export function ModelDetails({
       icon: ClockHistoryIcon,
     },
   ];
-  const filtered = (modelInfo?.providerTools || [])
+  const providerToolDetails = (modelInfo?.providerTools || [])
     .map((providerTool) =>
       providerToolDefinitions.find(
         (providerToolDefinition) => providerToolDefinition.id === providerTool,
@@ -145,17 +146,16 @@ export function ModelDetails({
         <LoadingSpinner />
       </CenteredRow>
     );
-  const canSetAsDefault =
-    !enforceDefaultModel && !(isDefault && !multiModelsSelected);
+  const canSetAsDefault = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
   return (
-    <ModelsDetailEditButton
+    <ModelDetailsCard
       modelInfo={modelInfo}
       isDefault={isDefault}
       onEdit={onEdit}
       translate={_}
       isDuplicating={isDuplicating}
       updateModelSettingLoading={updateModelSettingLoading}
-      handleGlobal={handleGlobal}
+      duplicateModel={duplicateModel}
       onDelete={onDelete}
       canSetAsDefault={canSetAsDefault}
       onSetDefault={onSetDefault}
@@ -167,13 +167,13 @@ export function ModelDetails({
       setSelectedTab={setSelectedTab}
       showModelPricing={showModelPricing}
       modelPricingEntry={modelPricingEntry}
-      renderPrice={Component}
+      renderPrice={renderPrice}
       capabilities={capabilities}
-      filtered={filtered}
+      providerToolDetails={providerToolDetails}
       setShowMore={setShowMore}
       showMore={showMore}
       setIsCopied={setIsCopied}
-      N10={isCopied}
+      isCopied={isCopied}
       extraTabs={extraTabs}
     />
   );

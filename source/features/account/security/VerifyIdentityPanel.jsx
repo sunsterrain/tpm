@@ -5,7 +5,7 @@ import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { ERROR_NOTICE_CLASS } from "../../../shared/ui/AccountFormStyles.js";
 import { MutedText } from "../../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
-import { MfaProofCancelButton } from "../MfaProofCancelButton.jsx";
+import { MfaProofFields } from "../MfaProofFields.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
 import { useLingui } from "@lingui/react";
@@ -77,7 +77,7 @@ export function VerifyIdentityPanel({
           </ThemedButton>
         </WrappingRow>
       ) : (
-        <MfaProofCancelButton
+        <MfaProofFields
           data-element-id="user-security-verify-form"
           submitLabel={
             isRequestingCodes

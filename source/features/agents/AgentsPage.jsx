@@ -29,37 +29,3 @@ function Agents({ onCharacterSelected, systemCharacters, onShare }) {
 export const AgentsApi = {
   default: Agents,
 };
-
-export {
-  ChevronRightIcon,
-  GradientMagicWandIcon,
-  UsedByLimitsNote,
-  FolderSearchIcon,
-  LockFilledIcon,
-  AgentsStoreDialogView,
-  emptyCreateButtonOptions,
-} from "./AgentsPageElements.jsx";
-export {
-  handleTagsOrgUserGroups,
-  isRuleMissingUserTags,
-  resetEmptyExcludeRule,
-  limitTimeUnits,
-  limitRuleTypeOptions,
-  ADD_NEW_LIMIT_GROUP_OPTION,
-  pickRandomAvatarUrl,
-  emptyAgentDefaults,
-} from "./agentsPageHelpers.js";
-export { useModelToAutoFillCharacter } from "../models/modelPreferences.js";
-export {
-  useDeletedCharacterIDs,
-  useCharacterSettings,
-  useCharacterListSortBy,
-  usePinnedCharacterOrder,
-  useCharacterListLayout,
-  useMemorySettings,
-} from "./agentPreferences.js";
-export { useSyncSettingsEnabledMap } from "../backup/syncPreferences.js";
-export {
-  somethingWentWrongMessage,
-  networkTroubleMessage,
-} from "../../shared/constants/errorMessages.js";

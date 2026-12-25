@@ -1,7 +1,7 @@
+import { ProjectInfoSummary } from "./ProjectInfoSummary.jsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
 import { MemoryDetailDialog } from "../../agents/MemoryDetailDialog.jsx";
-import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
+
 import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
 import { getMemoryTitleAndDescription } from "../../agents/memoryCommandRuntimeHelpers.js";
@@ -13,26 +13,21 @@ import { Popover } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
-import { Text } from "../../../shared/ui/Text.jsx";
-import { Stack } from "../../../shared/ui/Stack.jsx";
+
 import { Column } from "../../../shared/ui/Column.jsx";
-import { Row } from "../../../shared/ui/Row.jsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
+
 import { ChatTitleMenuItem } from "../ui/ChatTitleMenuItem.jsx";
 import { ChatTitleText } from "../ui/ChatTitleText.jsx";
 import { ItemsPopoverCard } from "../../../shared/ui/menus/ItemsPopoverCard.jsx";
-import { OverflowCountChip } from "../ui/OverflowCountChip.jsx";
+
 import { PopoverEmptyNote } from "../../../shared/ui/text/PopoverEmptyNote.jsx";
-import { PopoverItemButton } from "../../../shared/ui/buttons/PopoverItemButton.jsx";
-import { ProjectItemChip } from "../ui/ProjectItemChip.jsx";
-import { SmallSectionHeading } from "../ui/SmallSectionHeading.jsx";
+
 import {
   DetailsText,
   ProjectFolderIcon,
   ProjectFolderOpenIcon,
   ProjectInfoButton,
   ProjectInfoDivider,
-  ProjectInfoHint,
 } from "./ProjectInfoElements.jsx";
 
 export function ProjectInfo({
@@ -45,7 +40,7 @@ export function ProjectInfo({
 }) {
   const { getModelInfo } = useInstalledModels();
   const chatRuntimeContext = useChatRuntimeContext();
-  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+  const isModelSettingsEnabled = isChatFeatureEnabled(
     "modelSettings",
     chatRuntimeContext.serverHostConfig?.chatFeatures,
   );
@@ -66,20 +61,20 @@ export function ProjectInfo({
   );
   const settings = folder.settings || {};
   const systemMessage = settings.systemMessage || "";
-  const model = isChatFeatureEnabledResult ? settings.model : null;
+  const model = isModelSettingsEnabled ? settings.model : null;
   const assignedAgentID = settings.assignedAgentID;
   const files = settings.files || [];
   const dynamicContextEndpoints = settings.dynamicContextEndpoints || [];
   const modelInfo = model ? getModelInfo(model) : null;
   const character = assignedAgentID ? findCharacterByID(assignedAgentID) : null;
-  const systemMessage2 =
+  const projectInstructions =
     systemMessage ||
     model ||
     assignedAgentID ||
     files.length > 0 ||
     dynamicContextEndpoints.length > 0;
-  const items = showMemories ? projectMemories : [];
-  const _ = systemMessage2 || items.length > 0;
+  const visibleMemories = showMemories ? projectMemories : [];
+  const hasProjectContext = projectInstructions || visibleMemories.length > 0;
   return (
     <>
       <Popover className="relative">
@@ -138,132 +133,17 @@ export function ProjectInfo({
                   <DetailsText>
                     <Trans id="URmyfc" /* Details */ />
                   </DetailsText>
-                  {_ ? (
-                    <Column gap="3" padding="2">
-                      {systemMessage ? (
-                        <Column cursor="default" gap="1.5">
-                          <Text scale="xs" weight="semibold" tone="label">
-                            <Trans id="XC1WDF" /* Project context & instructions */ />
-                          </Text>
-                          <ProjectInfoHint>
-                            <span className="line-clamp-3">{systemMessage}</span>
-                          </ProjectInfoHint>
-                        </Column>
-                      ) : null}
-                      {model ? (
-                        <Column gap="1.5">
-                          <Text scale="xs" weight="semibold" tone="label">
-                            <Trans id="473JrP" /* Starting model */ />
-                          </Text>
-                          <Row gap="2" tone="label" textSize="xs">
-                            <ModelAndProviderIcons model={model} size="size4" />
-                            <Text truncate>{modelInfo?.title || model}</Text>
-                          </Row>
-                        </Column>
-                      ) : null}
-                      {character ? (
-                        <Column gap="1.5">
-                          <Text scale="xs" weight="semibold" tone="label">
-                            <Trans id="c8gY9W" /* Assigned AI agent */ />
-                          </Text>
-                          <Row gap="2" tone="label" textSize="xs">
-                            <ResolvedImageAndCharacterAvatar character={character} size="size4" />
-                            <Text truncate>
-                              {character.title ||
-                                character.name ||
-                                i18n._({
-                                  id: "NXcIL1" /* Unnamed agent */,
-                                })}
-                            </Text>
-                          </Row>
-                        </Column>
-                      ) : null}
-                      {files.length > 0 ? (
-                        <div>
-                          <SmallSectionHeading>
-                            <Text scale="xs" weight="semibold" tone="label">
-                              <Trans id="IK1rrU" /* Project documents */ />
-                            </Text>
-                            <Text tone="faint">({files.length})</Text>
-                          </SmallSectionHeading>
-                          <WrappingRow gap="1">
-                            {files.slice(0, 3).map((file, index) => (
-                              <ProjectItemChip key={file.id || index}>
-                                {file.metadata?.name ||
-                                  file.title ||
-                                  i18n._({
-                                    id: "9RmWt0" /* Unnamed file */,
-                                  })}
-                              </ProjectItemChip>
-                            ))}
-                            {files.length > 3 ? (
-                              <OverflowCountChip px="1">+{files.length - 3}</OverflowCountChip>
-                            ) : null}
-                          </WrappingRow>
-                        </div>
-                      ) : null}
-                      {items.length > 0 ? (
-                        <div>
-                          <SmallSectionHeading>
-                            <span>
-                              <Trans id="QCEzof" /* Memories */ />
-                            </span>
-                            <Text tone="faint">({items.length})</Text>
-                          </SmallSectionHeading>
-                          <Stack
-                            as="ul"
-                            data-element-id="project-info-memory-list"
-                            scrollbar
-                            className="max-h-[7.5rem]"
-                            overflow="yAuto"
-                          >
-                            {items.map(({ memory, metadata }) => (
-                              <li
-                                data-element-id="project-info-memory-item"
-                                data-element-key={memory.id}
-                                key={memory.id}
-                              >
-                                <PopoverItemButton
-                                  data-element-id="project-info-memory-button"
-                                  type="button"
-                                  title={metadata.title}
-                                  onClick={() => setMemory(memory)}
-                                >
-                                  {metadata.title}
-                                </PopoverItemButton>
-                              </li>
-                            ))}
-                          </Stack>
-                        </div>
-                      ) : null}
-                      {dynamicContextEndpoints.length > 0 ? (
-                        <div>
-                          <SmallSectionHeading>
-                            <Text scale="xs" weight="semibold" tone="label">
-                              <Trans id="tonI3H" /* Dynamic context */ />
-                            </Text>
-                            <Text tone="faint">({dynamicContextEndpoints.length})</Text>
-                          </SmallSectionHeading>
-                          <WrappingRow gap="1">
-                            {dynamicContextEndpoints
-                              .slice(0, 3)
-                              .map((dynamicContextEndpoint, index) => (
-                                <ProjectItemChip key={dynamicContextEndpoint.id || index}>
-                                  {dynamicContextEndpoint.name ||
-                                    i18n._({
-                                      id: "mz1DOd" /* Unnamed endpoint */,
-                                    })}
-                                </ProjectItemChip>
-                              ))}
-                            {dynamicContextEndpoints.length > 3 ? (
-                              <OverflowCountChip px="2">
-                                +{dynamicContextEndpoints.length - 3}
-                              </OverflowCountChip>
-                            ) : null}
-                          </WrappingRow>
-                        </div>
-                      ) : null}
-                    </Column>
+                  {hasProjectContext ? (
+                    <ProjectInfoSummary
+                      systemMessage={systemMessage}
+                      model={model}
+                      modelInfo={modelInfo}
+                      character={character}
+                      files={files}
+                      visibleMemories={visibleMemories}
+                      setMemory={setMemory}
+                      dynamicContextEndpoints={dynamicContextEndpoints}
+                    />
                   ) : (
                     <PopoverEmptyNote>
                       <Trans id="notA-r" /* No project settings configured */ />

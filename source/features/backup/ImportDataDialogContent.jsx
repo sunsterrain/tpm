@@ -10,7 +10,7 @@ import {
   IMPORT_STEP_ERROR,
   IMPORT_STEP_CONFIRM,
 } from "./importSteps.js";
-import { UploadIcon } from "../attachments/ImageUploader.jsx";
+import { UploadIcon } from "../../shared/icons/UploadIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -31,10 +31,106 @@ import {
   WarningTriangleIconRow,
 } from "./ImportDataDialogContentElements.jsx";
 
+function ImportStatusNotice({ importStep, statusMessage }) {
+  if (!statusMessage) return null;
+  let StatusIcon = null;
+  let className = "";
+  if (importStep === IMPORT_STEP_COMPLETED) {
+    StatusIcon = SidebarIconButton;
+    className = "text-green-600 dark:text-green-400";
+  } else if (importStep === IMPORT_STEP_ERROR) {
+    StatusIcon = AlertCircleIcon;
+    className = "text-red-600 dark:text-red-400";
+  }
+  return (
+    <ImportNotice>
+      {StatusIcon ? (
+        <StatusIcon className={`w-5 h-5 mt-0.5 flex-shrink-0 ${className}`} aria-hidden="true" />
+      ) : null}
+      <Paragraph minZero breakWords>
+        {statusMessage}
+      </Paragraph>
+    </ImportNotice>
+  );
+}
+
+function ImportStepActions({
+  importStep,
+  isImporting,
+  onClose,
+  onImport,
+  containerClassName,
+  themedButtonClassName,
+}) {
+  switch (importStep) {
+    case IMPORT_STEP_COMPLETED:
+      return (
+        <div className={containerClassName}>
+          <ThemedButton
+            data-element-id="import-data-done-button"
+            theme="slate"
+            className={themedButtonClassName}
+            disabled={isImporting}
+            onClick={() => {
+              window.location.reload();
+              onClose();
+            }}
+          >
+            <Trans id="zga9sT" /* OK */ />
+          </ThemedButton>
+        </div>
+      );
+    case IMPORT_STEP_ERROR:
+      return (
+        <div className={containerClassName}>
+          <ThemedButton
+            data-element-id="import-data-close-button"
+            theme="slate"
+            className={themedButtonClassName}
+            disabled={isImporting}
+            onClick={onClose}
+          >
+            <Trans id="zga9sT" /* OK */ />
+          </ThemedButton>
+        </div>
+      );
+    case IMPORT_STEP_CONFIRM:
+      return (
+        <div className={containerClassName}>
+          <ThemedButton
+            data-element-id="import-data-cancel-button"
+            theme="transparent"
+            className={themedButtonClassName}
+            disabled={isImporting}
+            onClick={onClose}
+          >
+            <Trans id="dEgA5A" /* Cancel */ />
+          </ThemedButton>
+          <ThemedButton
+            data-element-id="import-data-confirm-button"
+            theme="slate"
+            className={themedButtonClassName}
+            disabled={isImporting}
+            onClick={onImport}
+          >
+            {isImporting ? (
+              <LoadingSpinner width={16} height={16} />
+            ) : (
+              <UploadIcon width={16} height={16} />
+            )}
+            <Trans id="l3s5ri" /* Import */ />
+          </ThemedButton>
+        </div>
+      );
+    default:
+      return null;
+  }
+}
+
 export function ImportDataDialogContent({
   open,
   setOpen,
-  matches,
+  isConfirmStep,
   importStep,
   isImporting,
   statusMessage,
@@ -44,12 +140,12 @@ export function ImportDataDialogContent({
   showFailedItems,
   containerClassName,
   themedButtonClassName,
-  handleThemedButtonClick,
+  importAllData,
 }) {
   return (
     <AppDialog
       data-element-id="import-data-dialog"
-      wide={true}
+      size="lg"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
@@ -63,7 +159,7 @@ export function ImportDataDialogContent({
           <Heading scale="lg" weight="semibold" tone="strong">
             <Trans id="FhMhTR" /* Import Data */ />
           </Heading>
-          {matches ? (
+          {isConfirmStep ? (
             <Paragraph scale="sm" tone="soft">
               <Trans id="AmBtT_" /* This file contains the following data. */ />
             </Paragraph>
@@ -76,32 +172,8 @@ export function ImportDataDialogContent({
             <LoadingSpinner />
           </Row>
         ) : null}
-        {(() => {
-          if (!statusMessage) return null;
-          let StatusIcon = null;
-          let className = "";
-          if (importStep === IMPORT_STEP_COMPLETED) {
-            StatusIcon = SidebarIconButton;
-            className = "text-green-600 dark:text-green-400";
-          } else if (importStep === IMPORT_STEP_ERROR) {
-            StatusIcon = AlertCircleIcon;
-            className = "text-red-600 dark:text-red-400";
-          }
-          return (
-            <ImportNotice>
-              {StatusIcon ? (
-                <StatusIcon
-                  className={`w-5 h-5 mt-0.5 flex-shrink-0 ${className}`}
-                  aria-hidden="true"
-                />
-              ) : null}
-              <Paragraph minZero breakWords>
-                {statusMessage}
-              </Paragraph>
-            </ImportNotice>
-          );
-        })()}
-        {matches ? (
+        <ImportStatusNotice importStep={importStep} statusMessage={statusMessage} />
+        {isConfirmStep ? (
           <ResponsiveGrid
             as="ul"
             columns={{
@@ -129,7 +201,7 @@ export function ImportDataDialogContent({
             })}
           </ResponsiveGrid>
         ) : null}
-        {matches ? (
+        {isConfirmStep ? (
           <WarningTriangleIconRow role="note">
             <WarningTriangleIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
             <p>
@@ -181,71 +253,14 @@ export function ImportDataDialogContent({
             </Stack>
           </details>
         )}
-        {(() => {
-          switch (importStep) {
-            case IMPORT_STEP_COMPLETED:
-              return (
-                <div className={containerClassName}>
-                  <ThemedButton
-                    data-element-id="import-data-done-button"
-                    theme="slate"
-                    className={themedButtonClassName}
-                    disabled={isImporting}
-                    onClick={() => {
-                      window.location.reload();
-                      setOpen(false);
-                    }}
-                  >
-                    <Trans id="zga9sT" /* OK */ />
-                  </ThemedButton>
-                </div>
-              );
-            case IMPORT_STEP_ERROR:
-              return (
-                <div className={containerClassName}>
-                  <ThemedButton
-                    data-element-id="import-data-close-button"
-                    theme="slate"
-                    className={themedButtonClassName}
-                    disabled={isImporting}
-                    onClick={() => setOpen(false)}
-                  >
-                    <Trans id="zga9sT" /* OK */ />
-                  </ThemedButton>
-                </div>
-              );
-            case IMPORT_STEP_CONFIRM:
-              return (
-                <div className={containerClassName}>
-                  <ThemedButton
-                    data-element-id="import-data-cancel-button"
-                    theme="transparent"
-                    className={themedButtonClassName}
-                    disabled={isImporting}
-                    onClick={() => setOpen(false)}
-                  >
-                    <Trans id="dEgA5A" /* Cancel */ />
-                  </ThemedButton>
-                  <ThemedButton
-                    data-element-id="import-data-confirm-button"
-                    theme="slate"
-                    className={themedButtonClassName}
-                    disabled={isImporting}
-                    onClick={() => handleThemedButtonClick()}
-                  >
-                    {isImporting ? (
-                      <LoadingSpinner width={16} height={16} />
-                    ) : (
-                      <UploadIcon width={16} height={16} />
-                    )}
-                    <Trans id="l3s5ri" /* Import */ />
-                  </ThemedButton>
-                </div>
-              );
-            default:
-              return null;
-          }
-        })()}
+        <ImportStepActions
+          importStep={importStep}
+          isImporting={isImporting}
+          onClose={() => setOpen(false)}
+          onImport={() => importAllData()}
+          containerClassName={containerClassName}
+          themedButtonClassName={themedButtonClassName}
+        />
       </Stack>
     </AppDialog>
   );

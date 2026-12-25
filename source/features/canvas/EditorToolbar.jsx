@@ -1,44 +1,19 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.jsx";
-import { ReplyIcon } from "../../shared/icons/ReplyIcon.jsx";
+import { EditorToolbarButtons } from "./EditorToolbarButtons.jsx";
+
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import {
-  $getSelection,
-  $isRangeSelection,
-  $createRangeSelection,
-  $setSelection,
-  UNDO_COMMAND,
-  REDO_COMMAND,
-  $getRoot,
-} from "lexical";
+import { $getSelection, $isRangeSelection, $createRangeSelection, $setSelection } from "lexical";
 import { $convertToMarkdownString, $convertFromMarkdownString } from "@lexical/markdown";
-import { $generateHtmlFromNodes } from "@lexical/html";
-import { ToolbarFormatButton } from "./ToolbarFormatButton.jsx";
+
 import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react";
-import { MenuItem } from "@headlessui/react";
+
 import { useState } from "react";
 import { CanvasSelectionToolbar } from "./CanvasSelectionToolbar.jsx";
 import { CanvasRewriteActions } from "./CanvasRewriteActions.jsx";
-import { CanvasFormattingToolbar } from "./CanvasFormattingToolbar.jsx";
-import { CanvasCustomPromptForm } from "./CanvasCustomPromptForm.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
-import { VerticalRule } from "./ui/VerticalRule.jsx";
-import { MenuTrigger } from "../../shared/ui/MenuTrigger.jsx";
-import { PopTransition } from "../../shared/ui/PopTransition.jsx";
-import { EditorDropdown } from "./ui/EditorDropdown.jsx";
-import {
-  CopyMarkdownMenu,
-  DoneButton,
-  EditorOptionButton,
-  RewriteSection,
-  RichEditorButton,
-  RichEditorSection,
-  ToolbarFieldset,
-} from "./EditorToolbarElements.jsx";
+
+import { ToolbarFieldset } from "./EditorToolbarElements.jsx";
 
 export function EditorToolbar({
   onClose,
@@ -54,30 +29,30 @@ export function EditorToolbar({
   const [loading, setLoading] = useState(false);
   const requestRewrite = ({ prompt, fullyRewrite = true } = {}) => {
     lexicalComposerContext.update(async () => {
-      const node = $getSelection();
-      if ($isRangeSelection(node)) {
-        const textContent = node.getTextContent();
+      const selection = $getSelection();
+      if ($isRangeSelection(selection)) {
+        const textContent = selection.getTextContent();
         try {
-          const anchor = node.anchor;
-          const focus = node.focus;
+          const anchor = selection.anchor;
+          const focus = selection.focus;
           setLoading(true);
           lexicalComposerContext.setEditable(false);
-          const onRewriteResult = await onRewrite({
+          const rewrittenText = await onRewrite({
             prompt,
             selectedText: fullyRewrite ? undefined : textContent,
             content: $convertToMarkdownString(canvasMarkdownTransformers),
           });
           if (fullyRewrite) {
             lexicalComposerContext.update(() => {
-              $convertFromMarkdownString(onRewriteResult, canvasMarkdownTransformers);
+              $convertFromMarkdownString(rewrittenText, canvasMarkdownTransformers);
             });
           } else {
             lexicalComposerContext.update(() => {
-              const element = $createRangeSelection();
-              element.anchor.set(anchor.key, anchor.offset, anchor.type);
-              element.focus.set(focus.key, focus.offset, focus.type);
-              $setSelection(element);
-              $getSelection().insertText(onRewriteResult);
+              const rangeSelection = $createRangeSelection();
+              rangeSelection.anchor.set(anchor.key, anchor.offset, anchor.type);
+              rangeSelection.focus.set(focus.key, focus.offset, focus.type);
+              $setSelection(rangeSelection);
+              $getSelection().insertText(rewrittenText);
             });
           }
         } catch (error) {
@@ -101,7 +76,7 @@ export function EditorToolbar({
           .getEditorState()
           .read(() => $convertToMarkdownString(canvasMarkdownTransformers));
   const [rewriteTarget, setRewriteTarget] = useState(null);
-  const _ = [
+  const toolbarActions = [
     {
       label: i18n._({
         id: "xTY2A5" /* Make shorter */,
@@ -176,245 +151,21 @@ export function EditorToolbar({
           )}
         </CanvasSelectionToolbar>
       )}
-      <RewriteSection>
-        <div className={rewriteTarget ? "invisible" : undefined}>
-          <CanvasFormattingToolbar
-            disabled={loading || isRaw}
-            rewriteActions={
-              onRewrite
-                ? [
-                    {
-                      label: i18n._({
-                        id: "HLaotW" /* Rewrite */,
-                      }),
-                      onClick: () => requestRewrite(),
-                    },
-                    ..._.map((item) => ({
-                      label: item.label,
-                      onClick: () =>
-                        requestRewrite({
-                          prompt: item.prompt,
-                        }),
-                    })),
-                    {
-                      label: i18n._({
-                        id: "9oAIYm" /* Enter your prompt */,
-                      }),
-                      onClick: () =>
-                        setRewriteTarget({
-                          fullyRewrite: true,
-                        }),
-                    },
-                  ]
-                : []
-            }
-            extraFormatting={
-              onRewrite ? (
-                <>
-                  <CanvasRewriteActions
-                    loading={loading || isRaw}
-                    onRewrite={(event) =>
-                      requestRewrite({
-                        prompt: event,
-                      })
-                    }
-                    onEnterCustomPrompt={() =>
-                      setRewriteTarget({
-                        fullyRewrite: true,
-                      })
-                    }
-                    actions={_}
-                  />
-                </>
-              ) : null
-            }
-          >
-            <Row noShrink>
-              <ToolbarFormatButton
-                label={i18n._({
-                  id: "hgNOt7" /* Undo changes */,
-                })}
-                disabled={loading}
-                onClick={() => {
-                  if (isRaw) {
-                    onRawUndo();
-                  } else {
-                    lexicalComposerContext.dispatchCommand(UNDO_COMMAND);
-                  }
-                }}
-              >
-                <ReplyIcon className="h-4 w-4" />
-              </ToolbarFormatButton>
-              <ToolbarFormatButton
-                label={i18n._({
-                  id: "lJLwnC" /* Redo changes */,
-                })}
-                disabled={loading}
-                onClick={() => {
-                  if (isRaw) {
-                    onRawRedo();
-                  } else {
-                    lexicalComposerContext.dispatchCommand(REDO_COMMAND);
-                  }
-                }}
-              >
-                <ReplyIcon className="h-4 w-4 -scale-x-100" />
-              </ToolbarFormatButton>
-            </Row>
-            <RichEditorSection>
-              <RichEditorButton type="button" onClick={onToggleEditor} disabled={loading}>
-                {isRaw ? (
-                  <Trans id="31U9gv" /* Rich Editor */ />
-                ) : (
-                  <Trans id="-VGsS5" /* Raw Editor */ />
-                )}
-              </RichEditorButton>
-              <VerticalRule />
-              <EditorDropdown>
-                <MenuTrigger
-                  disabled={loading}
-                  aria-label={i18n._({
-                    id: "xAKWtG" /* Editor options */,
-                  })}
-                  hoverFill="toolbar"
-                  padding="chip"
-                  fadedWhenDisabled
-                >
-                  <MoreVerticalIcon className="w-4 h-4" />
-                </MenuTrigger>
-                <PopTransition>
-                  <CopyMarkdownMenu
-                    modal={false}
-                    portal={true}
-                    anchor="bottom center"
-                    className="dark:divide-gray-700"
-                  >
-                    <div className="inline-flex flex-col">
-                      {[
-                        {
-                          label: i18n._({
-                            id: "p3ndmE" /* Copy Markdown */,
-                          }),
-                          onClick: () => {
-                            const callback2Result = getRawContent();
-                            navigator.clipboard
-                              .writeText(callback2Result)
-                              .then(() => {
-                                toast.success(
-                                  i18n._({
-                                    id: "s4b7mG" /* Markdown copied to clipboard */,
-                                  }),
-                                );
-                              })
-                              .catch((error) => {
-                                console.error(error);
-                                toast.error(
-                                  i18n._({
-                                    id: "Lgnubj" /* Failed to copy markdown */,
-                                  }),
-                                );
-                              });
-                          },
-                        },
-                        {
-                          label: i18n._({
-                            id: "XH5xdq" /* Copy Formatted Text */,
-                          }),
-                          onClick: () => {
-                            lexicalComposerContext.read(() => {
-                              const node = $getRoot();
-                              const $generateHtmlFromNodesResult =
-                                $generateHtmlFromNodes(lexicalComposerContext);
-                              const textContent = node.getTextContent();
-                              const clipboardItem = new ClipboardItem({
-                                "text/html": new Blob([$generateHtmlFromNodesResult], {
-                                  type: "text/html",
-                                }),
-                                "text/plain": new Blob([textContent], {
-                                  type: "text/plain",
-                                }),
-                              });
-                              navigator.clipboard
-                                .write([clipboardItem])
-                                .then(() => {
-                                  toast.success(
-                                    i18n._({
-                                      id: "1KhOvx" /* Formatted text copied to clipboard */,
-                                    }),
-                                  );
-                                })
-                                .catch((error) => {
-                                  console.error(error);
-                                  toast.error(
-                                    i18n._({
-                                      id: "bUwdFY" /* Failed to copy formatted text */,
-                                    }),
-                                  );
-                                });
-                            });
-                          },
-                          disabled: isRaw,
-                        },
-                        {
-                          label: i18n._({
-                            id: "Lp1xU1" /* Download Markdown */,
-                          }),
-                          onClick: () => {
-                            const blob = new Blob([getRawContent()], {
-                              type: "text/markdown",
-                            });
-                            const objectUrl = URL.createObjectURL(blob);
-                            const element = document.createElement("a");
-                            element.href = objectUrl;
-                            element.download = `message-${Date.now()}.md`;
-                            element.click();
-                            URL.revokeObjectURL(objectUrl);
-                          },
-                        },
-                      ].map((item) => (
-                        <MenuItem disabled={item.disabled} key={item.label}>
-                          <EditorOptionButton
-                            onClick={item.onClick}
-                            disabled={item.disabled}
-                            className={joinClassNames(item.className)}
-                            key={item.label}
-                          >
-                            {item.label}
-                          </EditorOptionButton>
-                        </MenuItem>
-                      ))}
-                    </div>
-                  </CopyMarkdownMenu>
-                </PopTransition>
-              </EditorDropdown>
-              <VerticalRule />
-              {loading ? (
-                <Row px="2">
-                  <LoadingSpinner />
-                </Row>
-              ) : (
-                <DoneButton type="button" onClick={onClose}>
-                  <Trans id="DPfwMq" /* Done */ />
-                </DoneButton>
-              )}
-            </RichEditorSection>
-          </CanvasFormattingToolbar>
-        </div>
-        {rewriteTarget ? (
-          <Row position="absolute" edges="all" py="2">
-            <CanvasCustomPromptForm
-              onSubmit={(event) => {
-                requestRewrite({
-                  prompt: event,
-                  fullyRewrite: rewriteTarget.fullyRewrite,
-                });
-                setRewriteTarget(null);
-              }}
-              onCancel={() => setRewriteTarget(null)}
-            />
-          </Row>
-        ) : null}
-      </RewriteSection>
+      <EditorToolbarButtons
+        rewriteTarget={rewriteTarget}
+        loading={loading}
+        isRaw={isRaw}
+        onRewrite={onRewrite}
+        requestRewrite={requestRewrite}
+        toolbarActions={toolbarActions}
+        setRewriteTarget={setRewriteTarget}
+        onRawUndo={onRawUndo}
+        lexicalComposerContext={lexicalComposerContext}
+        onRawRedo={onRawRedo}
+        onToggleEditor={onToggleEditor}
+        getRawContent={getRawContent}
+        onClose={onClose}
+      />
     </ToolbarFieldset>
   );
 }

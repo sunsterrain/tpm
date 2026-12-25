@@ -1,0 +1,58 @@
+import { Text } from "../../shared/ui/Text.jsx";
+import { WifiIcon } from "../../shared/icons/WifiIcon.jsx";
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { McpSetupPanel } from "../plugins/McpSetupPanel.jsx";
+import { AppDialog } from "../../shared/ui/Dialog.jsx";
+import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
+import { Trans } from "@lingui/react";
+import { useState } from "react";
+import { McpServerSettings } from "./McpServerSettings.jsx";
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { GraySmallNoteColumn, SetupMcpConnectorSection } from "./McpSettingsElements.jsx";
+
+export function McpSettings({ onPluginShortcutClick }) {
+  const { savedMCPConnectorDetails } = useMcpConnector();
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <GraySmallNoteColumn>
+      <Text as="div" scale="sm" tone="captionGray">
+        <Trans id="cBimSo" /* MCP enables LLMs to access custom tools and services. */ />
+      </Text>
+      {savedMCPConnectorDetails ? (
+        <Stack fullWidth>
+          <McpServerSettings
+            onSetupConnector={() => setIsOpen(true)}
+            onPluginShortcutClick={onPluginShortcutClick}
+          />
+        </Stack>
+      ) : (
+        <SetupMcpConnectorSection>
+          <ThemedButton
+            data-element-id="settings-mcp-setup-button"
+            onClick={() => {
+              setIsOpen(true);
+            }}
+          >
+            <WifiIcon className="w-4 h-4" />
+            <span>
+              <Trans id="8jseD1" /* Setup MCP Connector */ />
+            </span>
+          </ThemedButton>
+        </SetupMcpConnectorSection>
+      )}
+      <AppDialog
+        data-element-id="settings-mcp-setup-dialog"
+        size="xl"
+        open={isOpen}
+        setOpen={setIsOpen}
+        showCloseButton={false}
+      >
+        <McpSetupPanel
+          onDoneClick={() => {
+            setIsOpen(false);
+          }}
+        />
+      </AppDialog>
+    </GraySmallNoteColumn>
+  );
+}

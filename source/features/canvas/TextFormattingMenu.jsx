@@ -11,7 +11,7 @@ import {
   InsertMenuSectionLabel,
   InsertMenuSymbol,
   TextFormattingMenuButton,
-} from "./MarkdownEditor$Elements.jsx";
+} from "./TextFormattingMenuElements.jsx";
 
 export function TextFormattingMenu({ disabled, symbol, sections }) {
   return (

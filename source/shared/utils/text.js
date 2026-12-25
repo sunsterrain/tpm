@@ -1,11 +1,11 @@
-import { NanoIdAndIcon } from "../icons/NanoIdAndIcon.jsx";
+import { generateNanoId } from "./generateNanoId.js";
 
 const normalizeForSearch = (text) =>
   text.toLowerCase().replace(/[\s-()]+/g, "");
 
 export const filterByTitleSearch = (items, text) => {
   if (!items?.length || !text?.trim()) return items;
-  const mapped = text
+  const searchTerms = text
     .trim()
     .split(/\s+/)
     .filter(Boolean)
@@ -13,8 +13,10 @@ export const filterByTitleSearch = (items, text) => {
   const normalizedForSearch = normalizeForSearch(text);
   return items
     .filter((item) => {
-      const callback4Result = normalizeForSearch(item.title || "");
-      return mapped.every((searchTerm) => callback4Result.includes(searchTerm));
+      const normalizedTitle = normalizeForSearch(item.title || "");
+      return searchTerms.every((searchTerm) =>
+        normalizedTitle.includes(searchTerm),
+      );
     })
     .map((item) => {
       const score = +!!normalizeForSearch(item.title || "").includes(
@@ -31,7 +33,7 @@ export const filterByTitleSearch = (items, text) => {
 
 export const filterByTitleOrDescription = (items, text) => {
   if (!items?.length || !text?.trim()) return items;
-  const mapped = text
+  const searchTerms = text
     .trim()
     .split(/\s+/)
     .filter(Boolean)
@@ -39,12 +41,12 @@ export const filterByTitleOrDescription = (items, text) => {
   const normalizedForSearch = normalizeForSearch(text);
   return items
     .filter((item) => {
-      const callback4Result = normalizeForSearch(item.title || "");
+      const normalizedTitle = normalizeForSearch(item.title || "");
       const forSearch = normalizeForSearch(item.description || "");
       const callback4Result4 = normalizeForSearch(item.id || "");
-      return mapped.every(
+      return searchTerms.every(
         (searchWord) =>
-          callback4Result.includes(searchWord) ||
+          normalizedTitle.includes(searchWord) ||
           forSearch.includes(searchWord) ||
           callback4Result4.includes(searchWord),
       );
@@ -108,4 +110,4 @@ export const formatTokenCount = (contextLength) =>
       ? `${(contextLength / 1e3).toFixed(0)}K`
       : contextLength;
 
-export const createShortId = () => NanoIdAndIcon(10);
+export const createShortId = () => generateNanoId(10);

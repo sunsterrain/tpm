@@ -13,19 +13,19 @@ import {
 
 export function useQueuedSend({ isReady, isBusy, send }) {
   const [isQueued, setIsQueued] = useState(false);
-  const ref = useRef(false);
-  const updateFlag = (isQueued) => {
-    ref.current = isQueued;
+  const isQueuedRef = useRef(false);
+  const updateIsQueued = (isQueued) => {
+    isQueuedRef.current = isQueued;
     setIsQueued(isQueued);
   };
   const handleUpdateFlag = useEffectEvent((event) => {
     const handleIsQueuedIsReadyResult = reduceQueuedSend({
-      isQueued: ref.current,
+      isQueued: isQueuedRef.current,
       isReady,
       isBusy,
       event,
     });
-    updateFlag(handleIsQueuedIsReadyResult.isQueued);
+    updateIsQueued(handleIsQueuedIsReadyResult.isQueued);
     if (handleIsQueuedIsReadyResult.shouldSend) {
       send();
     }
@@ -37,18 +37,18 @@ export function useQueuedSend({ isReady, isBusy, send }) {
     isQueued,
     requestSend: () => {
       const handleIsQueuedIsReadyResult = reduceQueuedSend({
-        isQueued: ref.current,
+        isQueued: isQueuedRef.current,
         isReady,
         isBusy,
         event: LOGIN_EVENT_REQUEST,
       });
-      updateFlag(handleIsQueuedIsReadyResult.isQueued);
+      updateIsQueued(handleIsQueuedIsReadyResult.isQueued);
       if (handleIsQueuedIsReadyResult.shouldSend) {
         send();
       }
     },
     cancelQueuedSend: useCallback(() => {
-      ref.current = false;
+      isQueuedRef.current = false;
       setIsQueued(false);
     }, []),
   };

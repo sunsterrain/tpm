@@ -18,32 +18,32 @@ import {
 } from "./UsageLimitRuleRowElements.jsx";
 
 function getMetricLabel({ rule, entity, i18n }) {
-  return rule.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME
-    ? entity === LIMIT_BY.PLUGIN
+  if (rule.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME)
+    return entity === LIMIT_BY.PLUGIN
       ? i18n._({
           id: "9rnFEa" /* Calls */,
         })
       : i18n._({
           id: "PWfg7v" /* Requests */,
-        })
-    : rule.limitBy === LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME
-      ? i18n._({
-          id: "wQoVcC" /* Characters */,
-        })
-      : rule.limitBy === LIMIT_RULE_TYPE.TOKENS_BY_TIME
-        ? i18n._({
-            id: "6RDwJM" /* Tokens */,
-          })
-        : undefined;
+        });
+  if (rule.limitBy === LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME)
+    return i18n._({
+      id: "wQoVcC" /* Characters */,
+    });
+  if (rule.limitBy === LIMIT_RULE_TYPE.TOKENS_BY_TIME)
+    return i18n._({
+      id: "6RDwJM" /* Tokens */,
+    });
+  return undefined;
 }
 
 function formatRulePeriod({ rule, i18n }) {
-  const NumberResult = Number(rule.timeValue);
+  const numericTimeValue = Number(rule.timeValue);
   if (rule.timeUnit === LIMIT_TIME_UNIT.HOUR) {
     return i18n._({
       id: "I2Ti3-" /* every {timeValue} hours */,
       values: {
-        timeValue: NumberResult,
+        timeValue: numericTimeValue,
       },
     });
   }
@@ -51,14 +51,14 @@ function formatRulePeriod({ rule, i18n }) {
     return i18n._({
       id: "yV35ro" /* every {timeValue} days */,
       values: {
-        timeValue: NumberResult,
+        timeValue: numericTimeValue,
       },
     });
   }
   return i18n._({
     id: "Mj0b8S" /* every {timeValue} months */,
     values: {
-      timeValue: NumberResult,
+      timeValue: numericTimeValue,
     },
   });
 }

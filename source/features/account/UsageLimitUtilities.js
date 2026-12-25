@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
 
-export const UsageLimitUtilities_w = 1e10;
+export const REFERRAL_BONUS_CAP_TOKENS = 1e10;
 export const REFERRAL_FRIENDS_PURCHASED_THRESHOLD = 3;
 export const TWO_WEEKS_MS = 12096e5;
 export function roundToBillions(amount) {
@@ -46,7 +46,7 @@ export const LIMIT_TIME_UNIT = {
   MONTH: "month",
 };
 
-export const UsageLimitReachedError = class e extends Error {
+export const UsageLimitReachedError = class UsageLimitReachedError extends Error {
   constructor() {
     super("You have reached the limit of this chat. Please try again later.");
   }
@@ -91,12 +91,12 @@ export const buildLimitGroupOptions = ({ limitGroups, limit, i18n }) =>
     }));
 
 export const getNextRulesetName = (items) => {
-  const mapped = items
+  const existingNames = items
     .filter(isNamedLimitGroup)
     .map((item) => item.name.trim().toLowerCase());
-  let amount = mapped.length + 1;
-  for (; mapped.includes(`ruleset ${amount}`); ) amount += 1;
-  return `Ruleset ${amount}`;
+  let suffixNumber = existingNames.length + 1;
+  while (existingNames.includes(`ruleset ${suffixNumber}`)) suffixNumber += 1;
+  return `Ruleset ${suffixNumber}`;
 };
 
 export const normalizeRuleNumbers = (items) =>

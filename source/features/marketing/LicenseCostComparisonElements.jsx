@@ -21,7 +21,7 @@ export function TypingMindRow(props) {
   return <Row gap="2" mx="auto" px="5" py="4" {...props} />;
 }
 
-export function ChatGptPlusClaudeProSection(props) {
+export function OtherPlansHeading(props) {
   return (
     <Stack
       mx="auto"
@@ -87,7 +87,7 @@ export function TypingMindCard(props) {
   );
 }
 
-export function ChatGptPlusClaudeProRow(props) {
+export function OtherPlansRow(props) {
   return (
     <Row gap="1.5" textSize="base" weight="semibold" tone="label" {...props} />
   );

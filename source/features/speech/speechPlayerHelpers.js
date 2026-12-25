@@ -7,9 +7,9 @@ export const speechRequestQueue = new PQueue({
 
 export function useClampedSpeechVolume() {
   const [speechVolume, setSpeechVolume] = useSpeechVolume(1);
-  const NumberResult = Number(speechVolume);
+  const numericVolume = Number(speechVolume);
   return [
-    Number.isFinite(NumberResult) ? Math.min(1, Math.max(0, NumberResult)) : 1,
+    Number.isFinite(numericVolume) ? Math.min(1, Math.max(0, numericVolume)) : 1,
     setSpeechVolume,
   ];
 }

@@ -33,7 +33,7 @@ export const useGenerator = () => {
       pluginsUserSettings = {},
       getChatAttachmentRegistry,
       saveChatAttachments,
-      getProviderWithSettingsByID: getProviderWithSettingsByID2 = getProviderWithSettingsByID,
+      getProviderWithSettingsByID: lookUpProvider = getProviderWithSettingsByID,
     } = {}) => {
       const uuid = uuidv4();
       return usesServerKeys
@@ -51,7 +51,7 @@ export const useGenerator = () => {
               uploadFileToCurrentUserStorage,
             },
             blobStorageController: {
-              getBlobAsFile: getBlobAsFile,
+              getBlobAsFile,
             },
           })
         : new ModelResponseGenerator({
@@ -61,7 +61,7 @@ export const useGenerator = () => {
             getSystemPrompt: () => "",
             getModelByID: (modelID) => getModelInfo(modelID),
             getProviderWithSettingsByID: (ownProviderID) =>
-              getProviderWithSettingsByID2(ownProviderID, {
+              lookUpProvider(ownProviderID, {
                 chatID: chatID || uuid,
               }),
             getContextSummarySettings: async () => ({

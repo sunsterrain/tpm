@@ -11,15 +11,12 @@ import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useState } from "react";
-import { AdminLimitsRuleItem } from "./AdminLimitsRuleItem.jsx";
+import { AdminLimitRules } from "./AdminLimitRules.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import {
-  LIMIT_RULE_TYPE,
-  normalizeRuleNumbers,
-} from "../account/UsageLimitUtilities.js";
+import { LIMIT_RULE_TYPE, normalizeRuleNumbers } from "../account/UsageLimitUtilities.js";
 import {
   AdminLimitsRulesetFormSection,
   RulesetFormTitle,
@@ -44,12 +41,12 @@ export const AdminLimitsRulesetForm = ({
   const [groupName, setGroupName] = useState(group.name);
   const [rules, setRules] = useState(group.rules || []);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isDisabled, setIsDisabled] = useState("");
+  const [isSaving, setIsSaving] = useState("");
   const [showUsedByLimits, setShowUsedByLimits] = useState(false);
   const length = usedByLimits.length;
   const handleSavingChange = async () => {
     try {
-      setIsDisabled("save");
+      setIsSaving("save");
       onSavingChange?.(true);
       setErrorMessage("");
       if (!groupName.trim()) return;
@@ -97,7 +94,7 @@ export const AdminLimitsRulesetForm = ({
     } catch (error) {
       setErrorMessage(i18n._(somethingWentWrongMessage));
     } finally {
-      setIsDisabled("");
+      setIsSaving("");
       onSavingChange?.(false);
     }
   };
@@ -140,9 +137,7 @@ export const AdminLimitsRulesetForm = ({
               type="button"
               aria-expanded={showUsedByLimits}
               onClick={() =>
-                setShowUsedByLimits(
-                  (previousShowUsedByLimits) => !previousShowUsedByLimits,
-                )
+                setShowUsedByLimits((previousShowUsedByLimits) => !previousShowUsedByLimits)
               }
             >
               {showUsedByLimits
@@ -154,20 +149,18 @@ export const AdminLimitsRulesetForm = ({
                   })}
             </TextLinkButton>
           </MutedText>
-          {showUsedByLimits ? (
-            <UsedByLimitsNote usedByLimits={usedByLimits} />
-          ) : null}
+          {showUsedByLimits ? <UsedByLimitsNote usedByLimits={usedByLimits} /> : null}
         </Stack>
       ) : null}
       <Stack space="2">
         <FormTitle as="div">
           <Trans id="4EZrJN" /* Rules */ />
         </FormTitle>
-        <AdminLimitsRuleItem
+        <AdminLimitRules
           rules={rules}
           setRules={setRules}
           supportedLimitTypes={supportedLimitTypes}
-          disabled={!!isDisabled}
+          disabled={!!isSaving}
         />
       </Stack>
       <WrappingRow align="center" justify="end" gap="2">
@@ -178,7 +171,7 @@ export const AdminLimitsRulesetForm = ({
         ) : null}
         <ThemedButton
           data-element-id="admin-limits-ruleset-form-cancel-button"
-          disabled={!!isDisabled}
+          disabled={!!isSaving}
           onClick={onCancel}
           theme="light-slate"
         >
@@ -189,9 +182,9 @@ export const AdminLimitsRulesetForm = ({
         <ThemedButton
           data-element-id="admin-limits-ruleset-form-save-button"
           type="submit"
-          disabled={isDisabled}
+          disabled={isSaving}
         >
-          {isDisabled === "save" ? <LoadingSpinner /> : null}
+          {isSaving === "save" ? <LoadingSpinner /> : null}
           {group.id ? (
             <span>
               <Trans id="EkH9pt" /* Update */ />

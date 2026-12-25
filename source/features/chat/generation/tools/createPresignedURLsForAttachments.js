@@ -7,18 +7,18 @@ export async function createPresignedURLsForAttachments(
 ) {
   if (!this.createPresignedBlobURLs || !presignedURLs.length)
     return presignedURLs;
-  const filtered = presignedURLs.filter(
+  const matchingPresignedURLs = presignedURLs.filter(
     (presignedURL) =>
       SYNCABLE_BLOCK_TYPES.includes(presignedURL.type) &&
       presignedURL.sync?.url &&
       presignedURL.sync?.blobID,
   );
-  const mapped = filtered.map((item) => item.sync.blobID);
-  if (!mapped.length) return presignedURLs;
+  const blobIDs = matchingPresignedURLs.map((item) => item.sync.blobID);
+  if (!blobIDs.length) return presignedURLs;
   try {
     const presignedBlobURLs = await this.createPresignedBlobURLs({
-      blobIDs: mapped,
-      syncedAttachments: filtered,
+      blobIDs,
+      syncedAttachments: matchingPresignedURLs,
       blobSource,
     });
     const map = new Map(

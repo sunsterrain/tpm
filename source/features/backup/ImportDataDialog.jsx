@@ -67,9 +67,9 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const { i18n } = useLingui();
   const [storedUserPrompts, setStoredUserPrompts] = useStoredUserPrompts([]);
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
-  const [folderList3, setFolderList] = useFolderList([]);
+  const [currentFolders, setFolderList] = useFolderList([]);
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
-  const [keyboardShortcuts7, setKeyboardShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
+  const [currentShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
   const [defaultSystemMessage, setDefaultSystemMessage] =
     useDefaultSystemMessage(defaultSystemPrompt);
@@ -78,8 +78,8 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
   const [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true);
   const [searchEngine, setSearchEngine] = useSearchEngine("google");
-  const [userProfiles3, setUserProfiles] = useUserProfiles([]);
-  const [customModels3, setCustomModels] = useCustomModels([]);
+  const [currentProfiles, setUserProfiles] = useUserProfiles([]);
+  const [currentCustomModels, setCustomModels] = useCustomModels([]);
   const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
   const [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true);
   const [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID("");
@@ -95,7 +95,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const [importStep, setImportStep] = useState(IMPORT_STEP_PREPARING);
   const [showFailedItems, setShowFailedItems] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
-  const handleThemedButtonClick = async () => {
+  const importAllData = async () => {
     try {
       const success = data?.success;
       const allData = cloneValue(
@@ -113,10 +113,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       const blobIDs = new Map();
       const getNewBlobID = (localBlobID, restoredBlobIDs) => {
         if (!restoredBlobIDs.has(localBlobID)) {
-          const uuidv4Result = uuidv4();
-          restoredBlobIDs.set(localBlobID, uuidv4Result);
+          const restoredBlobID = uuidv4();
+          restoredBlobIDs.set(localBlobID, restoredBlobID);
           const blobID = blobIDs.get(localBlobID) || [];
-          blobID.push(uuidv4Result);
+          blobID.push(restoredBlobID);
           blobIDs.set(localBlobID, blobID);
         }
         return restoredBlobIDs.get(localBlobID);
@@ -136,23 +136,23 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         delete userCharacter.deletedAt;
       });
       allData.folders?.forEach((folder) => {
-        const uuidv4Result = uuidv4();
-        folderIDs.set(folder.id, uuidv4Result);
-        folder.id = uuidv4Result;
+        const newFolderID = uuidv4();
+        folderIDs.set(folder.id, newFolderID);
+        folder.id = newFolderID;
         folder.syncedAt = null;
         delete folder.deletedAt;
       });
       allData.installedPlugins?.forEach((installedPlugin) => {
-        const uuidv4Result = uuidv4();
-        pluginUUIDs.set(installedPlugin.uuid, uuidv4Result);
-        pluginIDs.set(installedPlugin.id, uuidv4Result);
+        const newChatID = uuidv4();
+        pluginUUIDs.set(installedPlugin.uuid, newChatID);
+        pluginIDs.set(installedPlugin.id, newChatID);
         if (
           !installedPlugin.sourceUUID &&
           BuiltInPluginCatalog.some((item) => item.uuid === installedPlugin.uuid)
         ) {
           installedPlugin.sourceUUID = installedPlugin.uuid;
         }
-        installedPlugin.uuid = uuidv4Result;
+        installedPlugin.uuid = newChatID;
         installedPlugin.syncedAt = null;
         delete installedPlugin.deletedAt;
         if (data?.attachmentsFile && installedPlugin.skill?.localBlobID) {
@@ -307,7 +307,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       let folderList = [];
       if (allData.folders?.length) {
         const foldersByID = {};
-        folderList3.forEach((folder) => {
+        currentFolders.forEach((folder) => {
           foldersByID[folder.id] = folder;
         });
         allData.folders.forEach((folder) => {
@@ -316,7 +316,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         folderList = Object.values(foldersByID);
         setFolderList(folderList);
       }
-      let storedUserPrompts2 = [];
+      let mergedPrompts = [];
       if (allData.userPrompts?.length) {
         const promptsByID = {};
         storedUserPrompts.forEach((storedUserPrompt) => {
@@ -325,10 +325,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         allData.userPrompts.forEach((userPrompt) => {
           promptsByID[userPrompt.id] = userPrompt;
         });
-        storedUserPrompts2 = Object.values(promptsByID);
-        setStoredUserPrompts(storedUserPrompts2);
+        mergedPrompts = Object.values(promptsByID);
+        setStoredUserPrompts(mergedPrompts);
       }
-      let userCharacters2 = [];
+      let mergedCharacters = [];
       if (allData.userCharacters?.length) {
         const charactersByID = {};
         userCharacters.forEach((userCharacter) => {
@@ -337,10 +337,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         allData.userCharacters.forEach((userCharacter) => {
           charactersByID[userCharacter.id] = userCharacter;
         });
-        userCharacters2 = Object.values(charactersByID);
-        setUserCharacters(userCharacters2);
+        mergedCharacters = Object.values(charactersByID);
+        setUserCharacters(mergedCharacters);
       }
-      let installedPlugins2 = [];
+      let mergedPlugins = [];
       if (allData.installedPlugins?.length) {
         const pluginsByUUID = {};
         installedPlugins.forEach((installedPlugin) => {
@@ -349,40 +349,40 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         allData.installedPlugins.forEach((installedPlugin) => {
           pluginsByUUID[installedPlugin.uuid] = installedPlugin;
         });
-        installedPlugins2 = Object.values(pluginsByUUID);
-        setInstalledPlugins(installedPlugins2);
+        mergedPlugins = Object.values(pluginsByUUID);
+        setInstalledPlugins(mergedPlugins);
       }
-      let customModels = [];
+      let mergedCustomModels = [];
       if (allData.customModels?.length) {
         const modelsByID = {};
-        customModels3.forEach((customModel) => {
+        currentCustomModels.forEach((customModel) => {
           modelsByID[customModel.id] = customModel;
         });
         allData.customModels.forEach((customModel) => {
           modelsByID[customModel.id] = customModel;
         });
-        customModels = Object.values(modelsByID);
-        setCustomModels(customModels);
+        mergedCustomModels = Object.values(modelsByID);
+        setCustomModels(mergedCustomModels);
       }
-      let userProfiles2 = [];
+      let mergedProfiles = [];
       if (allData.userProfiles?.length) {
-        let userProfile;
+        let currentProfile;
         const { userProfiles } = migrateUserProfileAPIKeys(allData.userProfiles);
         const profilesByID = {};
-        userProfiles3.forEach((userProfile2) => {
-          profilesByID[userProfile2.id] = userProfile2;
-          if (userProfile2.isCurrent) {
-            userProfile = userProfile2;
+        currentProfiles.forEach((existingProfile) => {
+          profilesByID[existingProfile.id] = existingProfile;
+          if (existingProfile.isCurrent) {
+            currentProfile = existingProfile;
           }
         });
         userProfiles.forEach((userProfile) => {
           profilesByID[userProfile.id] = userProfile;
         });
-        if (userProfile) {
-          profilesByID[userProfile.id].isCurrent = true;
+        if (currentProfile) {
+          profilesByID[currentProfile.id].isCurrent = true;
         }
-        userProfiles2 = Object.values(profilesByID);
-        setUserProfiles(userProfiles2);
+        mergedProfiles = Object.values(profilesByID);
+        setUserProfiles(mergedProfiles);
       }
       const options = {
         customSearchEngineID: setCustomSearchEngineID,
@@ -626,10 +626,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   }, [open]);
   useEffect(() => {
     if (open) {
-      updateFlag();
+      validateArchive();
     }
   }, [open]);
-  const updateFlag = async () => {
+  const validateArchive = async () => {
     const success = data?.success;
     if (!success || !(success.data || success.chats)) {
       setStatusMessage(
@@ -735,12 +735,12 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   };
   const className = "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end";
   const themedButtonClassName = "w-full sm:w-auto";
-  const matches = importStep === IMPORT_STEP_CONFIRM;
+  const isConfirmStep = importStep === IMPORT_STEP_CONFIRM;
   return (
     <ImportDataDialogContent
       open={open}
       setOpen={setOpen}
-      matches={matches}
+      isConfirmStep={isConfirmStep}
       importStep={importStep}
       isImporting={isImporting}
       statusMessage={statusMessage}
@@ -750,7 +750,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       showFailedItems={showFailedItems}
       containerClassName={className}
       themedButtonClassName={themedButtonClassName}
-      handleThemedButtonClick={handleThemedButtonClick}
+      importAllData={importAllData}
     />
   );
 }

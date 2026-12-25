@@ -1,3 +1,4 @@
+import { UserPanelLinks } from "./UserPanelLinks.jsx";
 import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -5,23 +6,24 @@ import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { UserSummary } from "./UserSummary.jsx";
 import { WorkspaceQuickSyncButton } from "../backup/WorkspaceQuickSyncButton.jsx";
 import { SyncStatusIndicator } from "../backup/SyncStatusIndicator.jsx";
-import { AdminSupportButton } from "../organization/AdminSupportButton.jsx";
-import { SendFeedbackButton } from "../workspace/SendFeedbackButton.jsx";
-import { DarkModeButton } from "../settings/DarkModeButton.jsx";
-import { AppDialog, InstallDesktopIcon } from "../../shared/ui/Dialog.jsx";
-import { InfoCircleIcon } from "../../shared/icons/ReactIconsFiveGlyphPack.js";
-import { KeyIcon } from "./Account.jsx";
-import { UnlockIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
-import { SignInIcon } from "../../shared/icons/ReactIconsStrokePack.js";
+import { AdminSupportMenu } from "../organization/AdminSupportMenu.jsx";
+import { FeedbackMenu } from "../workspace/FeedbackMenu.jsx";
+
+import { AppDialog } from "../../shared/ui/Dialog.jsx";
+import { InstallDesktopIcon } from "../../shared/icons/InstallDesktopIcon.jsx";
+import { InfoCircleSolidIcon } from "../../shared/icons/InfoCircleSolidIcon.jsx";
+import { KeyFilledIcon } from "../../shared/icons/KeyFilledIcon.jsx";
+import { UnlockSolidIcon } from "../../shared/icons/UnlockSolidIcon.jsx";
+import { SignInIcon } from "../../shared/icons/SignInIcon.jsx";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { getApiKeyButtonVisibility } from "../providers/providerTools.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useMemo, useState } from "react";
 import { UserProfileImage } from "./UserProfileImage.jsx";
-import { LicenseUserUpgradeButton } from "./LicenseUserUpgradeButton.jsx";
-import { LanguageButton } from "../settings/LanguageButton.jsx";
+import { LicensePlanCard } from "./LicensePlanCard.jsx";
+
 import { OrganizationLogin } from "../organization/OrganizationLogin.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -32,7 +34,7 @@ import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
-import { TextLink } from "../../shared/ui/TextLink.jsx";
+
 import { SyncedCloudIcon } from "./ui/SyncedCloudIcon.jsx";
 import { UserPanelLink } from "./ui/UserPanelLink.jsx";
 import {
@@ -45,7 +47,7 @@ import {
 
 export function UserPanel({
   hostConfig,
-  setOpenBackupSync,
+  setIsBackupSyncDialogOpen,
   setOpenCloudLoginPopup,
   setOpenAccountPopup,
   setOpenBuy,
@@ -60,12 +62,13 @@ export function UserPanel({
   const [isOrganizationLoginOpen, setIsOrganizationLoginOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const managed = hostConfig?.managed && !hostConfig.allowGuests;
-  const _ = !user || (user?.externalUserID === "anonymous" && hostConfig?.publicModeAllowLogin);
+  const canLogIn =
+    !user || (user?.externalUserID === "anonymous" && hostConfig?.publicModeAllowLogin);
   const isMissing = !managed || cloudTokenPayload?.user;
-  const user2 = user || hostConfig?.currentUser;
+  const currentUser = user || hostConfig?.currentUser;
   const hasUser = useMemo(
-    () => !!cloudTokenPayload?.user || (!!user2 && !hostConfig.allowGuests),
-    [cloudTokenPayload, user2, hostConfig],
+    () => !!cloudTokenPayload?.user || (!!currentUser && !hostConfig.allowGuests),
+    [cloudTokenPayload, currentUser, hostConfig],
   );
   useMountEffect(() => {
     if (managed) {
@@ -75,7 +78,7 @@ export function UserPanel({
   const handleConfirmed = async () => {
     setIsLoggingOut(true);
     logoutCloudSyncOnly();
-    if (user2) {
+    if (currentUser) {
       logout();
     } else {
       setIsOpen(true);
@@ -95,9 +98,9 @@ export function UserPanel({
                 </ScreenReaderText>
               </UserPanelAvatarButton>
               {managed ? (
-                <UserSummary user={user2} />
+                <UserSummary user={currentUser} />
               ) : (
-                <LicenseUserUpgradeButton
+                <LicensePlanCard
                   licensePayload={licensePayload}
                   cloudTokenPayload={cloudTokenPayload}
                   onUpgradeClick={() => setOpenBuy(true)}
@@ -130,7 +133,7 @@ export function UserPanel({
           </SplitRow>
           <Stack space="2" mt="4">
             {managed ? (
-              user2 ? (
+              currentUser ? (
                 <GlassMenuButton
                   data-element-id="user-panel-account-button"
                   onClick={() => setOpenAccountPopup("profile")}
@@ -144,7 +147,7 @@ export function UserPanel({
                     </span>
                   </Text>
                 </GlassMenuButton>
-              ) : _ ? (
+              ) : canLogIn ? (
                 <GlassMenuButton
                   data-element-id="user-panel-org-login-button"
                   onClick={() => setIsOrganizationLoginOpen(true)}
@@ -170,7 +173,7 @@ export function UserPanel({
                 <ManageCloudSyncRow>
                   <UserPanelBackupSyncButton
                     data-element-id="user-panel-backup-sync-button"
-                    onClick={() => setOpenBackupSync(true)}
+                    onClick={() => setIsBackupSyncDialogOpen(true)}
                   >
                     <SyncedCloudIcon />
                     <span>
@@ -207,7 +210,7 @@ export function UserPanel({
                     onClick={() => setOpenBuy(true)}
                     gap="2"
                   >
-                    <UnlockIcon className="h-4 w-4 text-orange-500" />
+                    <UnlockSolidIcon className="h-4 w-4 text-orange-500" />
                     <span>
                       <Trans id="4o_F78" /* License Key */ />
                     </span>
@@ -219,7 +222,7 @@ export function UserPanel({
                     onClick={() => setOpenAPIKeysPopup(true)}
                     gap="2"
                   >
-                    <KeyIcon className="h-4 w-4 text-yellow-500" />
+                    <KeyFilledIcon className="h-4 w-4 text-yellow-500" />
                     <span>
                       <Trans id="FfSJ1Y" /* API Keys */ />
                     </span>
@@ -234,7 +237,7 @@ export function UserPanel({
                   onClick={() => setOpenSupportPopup(true)}
                   gap="2"
                 >
-                  <InfoCircleIcon className="h-4 w-4 text-gray-300 shrink-0" />
+                  <InfoCircleSolidIcon className="h-4 w-4 text-gray-300 shrink-0" />
                   <span>
                     {licensePayload?.payload?.plan ? (
                       <Trans id="UyvU3-" /* Help & Info */ />
@@ -271,177 +274,15 @@ export function UserPanel({
             )}
             {hostConfig.hosted ? (
               hostConfig?.links?.supportIframeURL ? (
-                <AdminSupportButton link={hostConfig?.links?.supportIframeURL} />
+                <AdminSupportMenu link={hostConfig?.links?.supportIframeURL} />
               ) : hostConfig?.links?.feedback ? (
-                <SendFeedbackButton link={hostConfig?.links?.feedback} />
+                <FeedbackMenu link={hostConfig?.links?.feedback} />
               ) : null
             ) : null}
           </Stack>
         </Stack>
         <hr className="border-white/20" />
-        <Stack padding="4">
-          <SplitRow gap="2">
-            <div className="text-[11px] leading-4">
-              <Stack tone="whiteFaint" weight="normal" textAlign="start">
-                {hostConfig.hosted ? (
-                  hostConfig.brand
-                ) : (
-                  <a data-element-id="user-panel-home-link" href="https://typingmind.com">
-                    TypingMind.com
-                  </a>
-                )}{" "}
-                {"© "}
-                <span>{new Date().getFullYear()}</span>
-                {hostConfig.hosted ? null : (
-                  <>
-                    {" | "}
-                    <TextLink
-                      data-element-id="user-panel-contact-link"
-                      variant="hoverUnderline"
-                      className="font-normal"
-                      href="/contact"
-                      target="_blank"
-                    >
-                      <Trans id="jfC_xh" /* Contact */ />
-                    </TextLink>
-                  </>
-                )}
-              </Stack>
-              {hostConfig.hosted ? (
-                <div className="text-white/50">
-                  <TextLink
-                    data-element-id="user-panel-privacy-link"
-                    variant="hoverUnderline"
-                    href={hostConfig?.links?.privacy || "#"}
-                    target="_blank"
-                  >
-                    <Trans id="rjGI_Q" /* Privacy */ />
-                  </TextLink>
-                  {" | "}
-                  <TextLink
-                    data-element-id="user-panel-terms-link"
-                    variant="hoverUnderline"
-                    href={hostConfig?.links?.terms || "#"}
-                    target="_blank"
-                  >
-                    <Trans id="4Y5H-g" /* Terms */ />
-                  </TextLink>
-                  {hostConfig?.links?.faqs ? (
-                    <>
-                      {" | "}
-                      <TextLink
-                        data-element-id="user-panel-faqs-link"
-                        variant="hoverUnderline"
-                        href={hostConfig?.links?.faqs || "#"}
-                        target="_blank"
-                      >
-                        <Trans id="aJ4pMe" /* FAQs */ />
-                      </TextLink>
-                    </>
-                  ) : null}
-                  {hostConfig?.links?.docs ? (
-                    <>
-                      {" | "}
-                      <TextLink
-                        data-element-id="user-panel-docs-link"
-                        variant="hoverUnderline"
-                        href={hostConfig?.links?.docs || "#"}
-                        target="_blank"
-                      >
-                        <Trans id="TbjyhA" /* Docs */ />
-                      </TextLink>
-                    </>
-                  ) : null}
-                  {hostConfig?.links?.contact ? (
-                    <>
-                      {" | "}
-                      <TextLink
-                        data-element-id="user-panel-contact-link"
-                        variant="hoverUnderline"
-                        href={hostConfig?.links?.contact || "#"}
-                        target="_blank"
-                      >
-                        <Trans id="jfC_xh" /* Contact */ />
-                      </TextLink>
-                    </>
-                  ) : null}
-                  {hostConfig?.links?.about ? (
-                    <>
-                      {" | "}
-                      <TextLink
-                        data-element-id="user-panel-about-link"
-                        variant="hoverUnderline"
-                        href={hostConfig?.links?.about || "#"}
-                        target="_blank"
-                      >
-                        <Trans id="uyJsf6" /* About */ />
-                      </TextLink>
-                    </>
-                  ) : null}
-                  {hostConfig.managed ? (
-                    hostConfig?.links?.admin === false ? null : (
-                      <>
-                        {" | "}
-                        <TextLink
-                          data-element-id="user-panel-admin-link"
-                          variant="hoverUnderline"
-                          href="/admin"
-                          target="_blank"
-                        >
-                          <Trans id="U3pytU" /* Admin */ />
-                        </TextLink>
-                      </>
-                    )
-                  ) : null}
-                </div>
-              ) : (
-                <Stack tone="whiteFaint" textAlign="start" weight="normal">
-                  <TextLink
-                    data-element-id="user-panel-privacy-link"
-                    variant="hoverUnderline"
-                    href="/privacy"
-                    target="_blank"
-                  >
-                    <Trans id="rjGI_Q" /* Privacy */ />
-                  </TextLink>
-                  {" | "}
-                  <TextLink
-                    data-element-id="user-panel-terms-link"
-                    variant="hoverUnderline"
-                    href="/terms"
-                    target="_blank"
-                  >
-                    <Trans id="4Y5H-g" /* Terms */ />
-                  </TextLink>
-                  {" | "}
-                  <TextLink
-                    data-element-id="user-panel-faqs-link"
-                    variant="hoverUnderline"
-                    href="/faqs"
-                    target="_blank"
-                  >
-                    <Trans id="aJ4pMe" /* FAQs */ />
-                  </TextLink>
-                  {" | "}
-                  <TextLink
-                    data-element-id="user-panel-docs-link"
-                    variant="hoverUnderline"
-                    href="https://docs.typingmind.com"
-                    target="_blank"
-                  >
-                    <Trans id="TbjyhA" /* Docs */ />
-                  </TextLink>
-                </Stack>
-              )}
-            </div>
-            <CenteredRow gap="2">
-              {isChatFeatureEnabled("changeUILanguage", hostConfig.chatFeatures) ? (
-                <LanguageButton />
-              ) : null}
-              <DarkModeButton />
-            </CenteredRow>
-          </SplitRow>
-        </Stack>
+        <UserPanelLinks hostConfig={hostConfig} />
         <AppDialog
           data-element-id="user-panel-clear-data-dialog"
           open={isOpen}

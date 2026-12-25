@@ -15,7 +15,7 @@ export const UploadDocumentButtonView = memo(
     forwardedRef,
   ) {
     const { i18n, _ } = useLingui();
-    const [isDisabled, setIsDisabled] = useState(false);
+    const [isUploading, setIsUploading] = useState(false);
     const inputRef = useRef(null);
     useImperativeHandle(forwardedRef, () => ({
       click: () => {
@@ -23,20 +23,22 @@ export const UploadDocumentButtonView = memo(
       },
     }));
     const handleChange = async (event) => {
-      setIsDisabled(true);
+      setIsUploading(true);
       try {
         const array = Array.from(event.target.files);
         const items = await filesToAttachments(array, {
-          saveBlob: saveBlob,
+          saveBlob,
         });
-        const mapped = items.filter((item) => item instanceof Error).map((item) => item.message);
-        if (mapped.length) {
-          const joined = mapped.join(", ");
+        const errorMessages = items
+          .filter((item) => item instanceof Error)
+          .map((item) => item.message);
+        if (errorMessages.length) {
+          const errorText = errorMessages.join(", ");
           toast.error(
             _({
               id: "n8MJ9m" /* Unsupported files: {unsupportedFileNames} */,
               values: {
-                unsupportedFileNames: joined,
+                unsupportedFileNames: errorText,
               },
             }),
           );
@@ -57,7 +59,7 @@ export const UploadDocumentButtonView = memo(
           }),
         );
       } finally {
-        setIsDisabled(false);
+        setIsUploading(false);
         event.target.value = "";
       }
     };
@@ -71,7 +73,7 @@ export const UploadDocumentButtonView = memo(
         className={joinClassNames(
           className ||
             "rounded-md py-1 px-1 flex items-center justify-center transition-all space-x-2 shrink-0 text-gray-500 hover:text-gray-900 dark:hover:text-white",
-          isDisabled ? "cursor-default" : "cursor-pointer",
+          isUploading ? "cursor-default" : "cursor-pointer",
         )}
         onClick={() => {
           onTrack?.();
@@ -82,7 +84,7 @@ export const UploadDocumentButtonView = memo(
         })}
         data-tooltip-id="global"
       >
-        {isDisabled ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
+        {isUploading ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
         <HiddenInput
           data-element-id="upload-document-file-input"
           ref={inputRef}
@@ -90,7 +92,7 @@ export const UploadDocumentButtonView = memo(
           name="file-upload"
           type="file"
           tabIndex={-1}
-          disabled={isDisabled}
+          disabled={isUploading}
           onChange={handleChange}
           multiple={true}
         />

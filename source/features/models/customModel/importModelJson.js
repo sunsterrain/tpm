@@ -92,7 +92,8 @@ export async function importModelJson({
         );
       return parsedJson;
     };
-    (modelInfo = parseModelJSON(jsonText)).id = uuidv4();
+    modelInfo = parseModelJSON(jsonText);
+    modelInfo.id = uuidv4();
     modelInfo.skipAPIKey = true;
     if (!showPricingInput) {
       delete modelInfo.pricePerMillionTokens;
@@ -118,7 +119,7 @@ export async function importModelJson({
         id: "KtsNzw" /* "awsAccessKey", "awsSecretKey", "awsRegion" properties are required for Bedrock Claude mod... */,
       }),
     );
-  const runModelTestResult = await runModelTest({
+  const testOutcome = await runModelTest({
     modelInfo,
     messages: [
       {
@@ -127,13 +128,9 @@ export async function importModelJson({
       },
     ],
   });
-  if (runModelTestResult && runModelTestResult.response?.content)
-    return modelInfo;
+  if (testOutcome && testOutcome.response?.content) return modelInfo;
   const endpoint = modelInfo.endpoint;
-  if (
-    runModelTestResult?.serverError?.code === "endpoint_not_allowed" &&
-    endpoint
-  )
+  if (testOutcome?.serverError?.code === "endpoint_not_allowed" && endpoint)
     throw Error(
       _({
         id: "68WwLM" /* Sorry, TypingMind AI Gateway does not support the endpoint "{endpointToCheck}" yet. Please... */,
@@ -164,7 +161,7 @@ export async function importModelJson({
     );
   }
   throw Error(
-    runModelTestResult?.error ||
+    testOutcome?.error ||
       _({
         id: "Yyo7E4" /* Unable to use the API. Check console logs and network requests for more information. */,
       }),

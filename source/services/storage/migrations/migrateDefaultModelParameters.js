@@ -17,11 +17,11 @@ export const migrateDefaultModelParameters = async () => {
     reasoningEffort: "TM_useDefaultReasoningEffort",
     contextLimit: "TM_useDefaultContextLimit",
   }).forEach(([key, parameterStorageKey]) => {
-    const tryParseJsonResult = getLocalStorage().getItem(parameterStorageKey)
+    const parsedJson = getLocalStorage().getItem(parameterStorageKey)
       ? tryParseJson(getLocalStorage().getItem(parameterStorageKey))
       : undefined;
-    if (tryParseJsonResult !== undefined) {
-      modelParameters[key] = tryParseJsonResult;
+    if (parsedJson !== undefined) {
+      modelParameters[key] = parsedJson;
     }
   });
   getLocalStorage().setItem(

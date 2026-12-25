@@ -7,7 +7,7 @@ import { ModelSelectionIconButton } from "../ui/ModelSelectionIconButton.jsx";
 import { ModelAndProviderIcons } from "../ModelAndProviderIcons.jsx";
 import { ModelCapabilityIndicators } from "../ModelCapabilityIndicators.jsx";
 import { SelectedModelList, SelectedModelRow, SelectedModelTitle } from "./ModelPickerElements.jsx";
-import { ModelSettingsPresetNameInput } from "./ModelSettingsPresetNameInput.jsx";
+import { ModelPresetNameEditor } from "./ModelPresetNameEditor.jsx";
 
 export function SelectedModelsSection({
   selectedModels,
@@ -21,7 +21,7 @@ export function SelectedModelsSection({
     <SelectedModelList>
       {showPresetName ? (
         <Stack px="2">
-          <ModelSettingsPresetNameInput
+          <ModelPresetNameEditor
             existingPreset={activePreset}
             onSave={onSavePreset}
             onRename={onRenamePreset}

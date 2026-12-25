@@ -22,14 +22,11 @@ export function PluginsDialog({ open, setOpen, plugin }) {
   const [showNotAllowed, setShowNotAllowed] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const internalPlugin = plugin?.internalPlugin && !plugin.userSettings?.length;
-  const isPluginAllowedResult = isPluginAllowed(
-    plugin,
-    chatRuntimeContext.userCanUse("unlimitedPlugins"),
-  );
+  const isAllowed = isPluginAllowed(plugin, chatRuntimeContext.userCanUse("unlimitedPlugins"));
   return (
     <AppDialog
       data-element-id="plugins-dialog"
-      max={true}
+      size="3xl"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
@@ -43,7 +40,7 @@ export function PluginsDialog({ open, setOpen, plugin }) {
             allowShrink={true}
             enabled={!!enabledPluginsMap[plugin.id]?.enabled}
             setEnabled={(enabled) => {
-              if (!isPluginAllowedResult && enabled) setShowNotAllowed(true);
+              if (!isAllowed && enabled) setShowNotAllowed(true);
               else {
                 setShowNotAllowed(false);
                 setEnabledPluginsMap((previousEnabledPluginsMap) => ({
@@ -71,7 +68,7 @@ export function PluginsDialog({ open, setOpen, plugin }) {
             }
             labelOrder="last"
           />
-          {!isPluginAllowedResult && showNotAllowed ? (
+          {!isAllowed && showNotAllowed ? (
             <Stack my="4">
               <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
             </Stack>
@@ -79,7 +76,7 @@ export function PluginsDialog({ open, setOpen, plugin }) {
           {internalPlugin ? (
             <PluginOverview plugin={plugin} />
           ) : isSkillPlugin(plugin) ? (
-            <SkillResourcesTree plugin={plugin} key={plugin?.uuid} />
+            <SkillResourcesTree openedSkill={plugin} key={plugin?.uuid} />
           ) : (
             <PluginDetailsAndSettings plugin={plugin} key={plugin?.uuid} />
           )}

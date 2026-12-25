@@ -18,13 +18,13 @@ export const CanvasRewriteActions = ({
   actions,
   variant = "default",
 }) => {
-  const matches = variant === "black";
+  const isBlackVariant = variant === "black";
   return (
     <>
       <fieldset
         className={joinClassNames(
           "flex h-7 shrink-0 rounded-md border disabled:opacity-50",
-          matches
+          isBlackVariant
             ? "border-slate-900 bg-slate-900 text-white shadow-sm dark:border-white/20"
             : "border-gray-200 bg-white text-gray-700 dark:border-gray-500 dark:bg-zinc-900 dark:text-gray-200",
         )}
@@ -36,7 +36,7 @@ export const CanvasRewriteActions = ({
           onClick={() => onRewrite()}
           className={joinClassNames(
             "rounded-s-md focus-visible:z-10",
-            matches
+            isBlackVariant
               ? "enabled:hover:bg-white/10"
               : "enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700",
           )}
@@ -52,7 +52,7 @@ export const CanvasRewriteActions = ({
             })}
             className={joinClassNames(
               "w-6 rounded-e-md focus-visible:z-10",
-              matches
+              isBlackVariant
                 ? "border-white/20 enabled:hover:bg-white/10 data-[open]:bg-white/10"
                 : "border-gray-200 dark:border-gray-500 enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 data-[open]:bg-gray-100 dark:data-[open]:bg-zinc-700",
             )}

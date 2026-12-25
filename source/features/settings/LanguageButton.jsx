@@ -1,11 +1,9 @@
 import { LocaleFlag } from "../../i18n/LocaleFlag.jsx";
-import { localeNativeNames, getLocaleFlag } from "../chat/ChatPage.jsx";
+import { localeNativeNames } from "../../i18n/SupportedLocaleCatalog.js";
+import { getLocaleFlag } from "../../i18n/localeFlags.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { isOwnAppUrl } from "../../services/browser/RuntimeEnvironment.js";
-import {
-  setLocaleCookie,
-  _ as AccountLocaleAndAuthIcons__,
-} from "../../i18n/AccountLocaleAndAuthIcons.jsx";
+import { setLocaleCookie, saveAccountLocale } from "../../i18n/accountLocale.js";
 import SupportedLocaleCatalog from "../../i18n/SupportedLocaleCatalog.js";
 import { resolveStoredLocale } from "../../i18n/LocaleCookie.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -21,26 +19,26 @@ import { LanguageButtonFrame } from "./LanguageButtonFrame.jsx";
 export function LanguageButton({ languages, renderTrigger }) {
   const { _ } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
-  const [localeCookie, setState] = useState(null);
+  const [pendingLocale, setPendingLocale] = useState(null);
   const { enabledLanguages } = useChatRuntimeContext().serverHostConfig || {};
   const storedLocale = resolveStoredLocale() || "en";
-  const mapped = (languages || enabledLanguages || SupportedLocaleCatalog).map(
+  const localeOptions = (languages || enabledLanguages || SupportedLocaleCatalog).map(
     (language) => ({
       nativeName: localeNativeNames[language.locale],
       ...language,
     }),
   );
-  const filtered = mapped.filter((item) => !item.hidden);
-  const found = mapped.find((item) => item.locale === storedLocale);
+  const visibleLocaleOptions = localeOptions.filter((item) => !item.hidden);
+  const selectedLocaleOption = localeOptions.find((item) => item.locale === storedLocale);
   const setOpen = (isOpen) => {
     setIsOpen(isOpen);
     if (!isOpen) {
-      setState(null);
+      setPendingLocale(null);
     }
   };
   const handleSaveAccountLocale = async (localeCookie) => {
     setLocaleCookie(localeCookie);
-    await AccountLocaleAndAuthIcons__(localeCookie);
+    await saveAccountLocale(localeCookie);
   };
   const handleSelect = async (localeCookie) => {
     if (localeCookie === storedLocale) {
@@ -48,10 +46,10 @@ export function LanguageButton({ languages, renderTrigger }) {
       if (isOwnAppUrl(window.location.origin)) {
         setLocaleCookie(localeCookie);
       }
-      await AccountLocaleAndAuthIcons__(localeCookie);
+      await saveAccountLocale(localeCookie);
       return;
     }
-    setState(localeCookie);
+    setPendingLocale(localeCookie);
     await handleSaveAccountLocale(localeCookie);
     window.location.reload();
   };
@@ -59,7 +57,7 @@ export function LanguageButton({ languages, renderTrigger }) {
     <>
       {renderTrigger ? (
         renderTrigger({
-          currentLanguage: found,
+          currentLanguage: selectedLocaleOption,
           openPopup: () => setIsOpen(true),
         })
       ) : (
@@ -71,14 +69,14 @@ export function LanguageButton({ languages, renderTrigger }) {
           data-element-id="language-button"
           aria-haspopup="dialog"
         >
-          {getLocaleFlag(found?.locale) ? (
-            <LocaleFlag locale={found.locale} size="small" />
+          {getLocaleFlag(selectedLocaleOption?.locale) ? (
+            <LocaleFlag locale={selectedLocaleOption.locale} size="small" />
           ) : (
             <SmallGlobeIcon aria-hidden="true" />
           )}
-          <Text lang={found?.locale} truncate>
-            {found?.nativeName ||
-              found?.name ||
+          <Text lang={selectedLocaleOption?.locale} truncate>
+            {selectedLocaleOption?.nativeName ||
+              selectedLocaleOption?.name ||
               _({
                 id: "vXIe7J" /* Language */,
               })}
@@ -92,7 +90,7 @@ export function LanguageButton({ languages, renderTrigger }) {
         title={_({
           id: "MHm_fc" /* Select Language */,
         })}
-        extraWide={true}
+        size="xl"
       >
         <ContainerBox mt="5">
           <ResponsiveGrid
@@ -103,11 +101,11 @@ export function LanguageButton({ languages, renderTrigger }) {
             }}
             gap={2}
           >
-            {filtered.map((language) => (
+            {visibleLocaleOptions.map((language) => (
               <LanguageOption
                 language={language}
                 selected={language.locale === storedLocale}
-                switching={language.locale === localeCookie}
+                switching={language.locale === pendingLocale}
                 onSelect={handleSelect}
                 key={language.locale}
               />

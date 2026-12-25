@@ -1,7 +1,9 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { ClockIcon } from "../../shared/icons/ClockIcon.jsx";
 import { useReviewMetrics } from "../account/accountPreferences.js";
-import { CloseThinIcon, SmileIcon, FrownIcon } from "../../shared/icons/ReactIconsMediumPack.js";
+import { CloseThinIcon } from "../../shared/icons/CloseThinIcon.jsx";
+import { SmileIcon } from "../../shared/icons/SmileIcon.jsx";
+import { FrownIcon } from "../../shared/icons/FrownIcon.jsx";
 import { trackVercelEvent } from "../account/accountHelpers.js";
 import { countUserChats } from "../chat/history/chatList.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
@@ -45,10 +47,10 @@ function canAskForReview(reviewState) {
 export const ReviewWidget = ({ requestShowTip }) => {
   const chatRuntimeContext = useChatRuntimeContext();
   const [reviewMetrics, setReviewMetrics] = useReviewMetrics({});
-  const [src, setSrc] = useState(null);
+  const [reviewLinkURL, setReviewLinkURL] = useState(null);
   const [isFrameLoaded, setIsFrameLoaded] = useState(false);
   const [showHeading, setShowHeading] = useState(false);
-  const [showColumn, setShowColumn] = useState(false);
+  const [hasBadExperience, setHasBadExperience] = useState(false);
   const serverHostConfig = useServerHostConfig();
   const managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
   useMountEffect(() => {
@@ -88,7 +90,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
             }));
           }
           if (!reviewLink || (requestShowTip && !requestShowTip("TIP_REVIEW_APP"))) return;
-          setSrc(reviewLink);
+          setReviewLinkURL(reviewLink);
         } catch (error) {
           if (error.name === "AbortError") {
             console.log("Fetch aborted");
@@ -104,12 +106,12 @@ export const ReviewWidget = ({ requestShowTip }) => {
   });
   if (!chatRuntimeContext?.lastVerifiedToken || managed) return null;
   return (
-    <Transition show={!!src}>
+    <Transition show={!!reviewLinkURL}>
       <ReviewWidgetPanel
         data-element-id="review-widget-panel"
         className={joinClassNames(
           "sm:pb-6 sm:pe-6 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
-          !isFrameLoaded && src && "!duration-0 opacity-0 pointer-events-none",
+          !isFrameLoaded && reviewLinkURL && "!duration-0 opacity-0 pointer-events-none",
           showHeading ? "w-[550px]" : "w-[400px]",
         )}
       >
@@ -140,8 +142,8 @@ export const ReviewWidget = ({ requestShowTip }) => {
             <ReviewWidgetCloseButton
               data-element-id="review-widget-close-button"
               onClick={() => {
-                setSrc(null);
-                if (!(showHeading || showColumn)) {
+                setReviewLinkURL(null);
+                if (!(showHeading || hasBadExperience)) {
                   trackVercelEvent("close-review-widget");
                 }
               }}
@@ -159,7 +161,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
             className={joinClassNames(!showHeading && "w-[1px] h-[1px] opacity-0")}
           >
             <iframe
-              src={src}
+              src={reviewLinkURL}
               width="100%"
               height={400}
               className="h-[950px] max-h-[calc(100vh-200px)]"
@@ -176,7 +178,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                       ...previousReviewMetrics,
                       snoozedAt: new Date().toISOString(),
                     }));
-                    setSrc(null);
+                    setReviewLinkURL(null);
                     trackVercelEvent("snooze-review-widget");
                   }}
                   type="button"
@@ -189,7 +191,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
               </Row>
             )}
           </Stack>
-          {showHeading || showColumn ? null : (
+          {showHeading || hasBadExperience ? null : (
             <Stack textAlign="center">
               <Paragraph scale="sm" opacity="dim">
                 <Trans id="kIKiOK" /* Your sastifaction is our top priority! */ />
@@ -216,7 +218,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   <ExperienceRatingButton
                     data-element-id="review-widget-bad-experience-button"
                     onClick={() => {
-                      setShowColumn(true);
+                      setHasBadExperience(true);
                       trackVercelEvent("bad-experience-feedback");
                     }}
                   >
@@ -229,7 +231,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
               </GoodRow>
             </Stack>
           )}
-          {showColumn ? (
+          {hasBadExperience ? (
             <Column textAlign="center" align="center">
               <Heading level={3} scale="lg" weight="medium">
                 <Trans id="n8BVEC" /* Thanks for sharing! */ />
@@ -240,7 +242,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
               <ReviewWidgetIdeasLink
                 data-element-id="review-widget-ideas-link"
                 onClick={() => {
-                  setSrc(null);
+                  setReviewLinkURL(null);
                 }}
                 href="https://typingmind.com/ideas"
                 target="_blank"

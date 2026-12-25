@@ -15,7 +15,7 @@ import { PaperclipIcon } from "../../../shared/icons/PaperclipIcon.jsx";
 import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { FolderFilledIcon } from "../../agents/MemoryDetailDialog.jsx";
+import { FolderFilledIcon } from "../../../shared/icons/FolderFilledIcon.jsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.js";
@@ -61,14 +61,14 @@ export const ChatFolder = ({
   setOpen,
   compactStyle,
 }) => {
-  const [showCenteredRow, setShowCenteredRow] = useState(false);
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [inputText, setInputText] = useState(
     folder?.title ||
       i18n._({
         id: "-VXUp8" /* New Project */,
       }),
   );
-  const ref = useRef(null);
+  const titleInputRef = useRef(null);
   const spanRef = useRef(null);
   const hasAutoStartedEditRef = useRef(false);
   const [isTitleTruncated, setIsTitleTruncated] = useState(false);
@@ -80,7 +80,7 @@ export const ChatFolder = ({
     ? folder.settings?.model
     : null;
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
-  const handleClick = () => {
+  const saveFolderTitle = () => {
     onEdit({
       ...folder,
       title: inputText,
@@ -88,34 +88,34 @@ export const ChatFolder = ({
       syncedAt: null,
     });
     setInputText(undefined);
-    setShowCenteredRow(false);
+    setIsEditingTitle(false);
   };
-  const handleClick2 = () => {
+  const cancelEditing = () => {
     setInputText(undefined);
-    setShowCenteredRow(false);
+    setIsEditingTitle(false);
   };
   const startEditing = useCallback(() => {
-    setShowCenteredRow(true);
+    setIsEditingTitle(true);
     setInputText(folder.title);
     setTimeout(() => {
-      ref.current.focus();
-      ref.current.setSelectionRange(0, folder.title?.length || 0);
+      titleInputRef.current.focus();
+      titleInputRef.current.setSelectionRange(0, folder.title?.length || 0);
     }, 100);
   }, [folder.title]);
   useEffect(() => {
-    if (!(!isNewlyCreated || hasAutoStartedEditRef.current || showCenteredRow)) {
+    if (!(!isNewlyCreated || hasAutoStartedEditRef.current || isEditingTitle)) {
       hasAutoStartedEditRef.current = true;
       startEditing();
       onEditStarted?.();
     }
-  }, [isNewlyCreated, showCenteredRow, onEditStarted, startEditing]);
-  const localizeExamplesFolderTitleResult = localizeExamplesFolderTitle(folder);
+  }, [isNewlyCreated, isEditingTitle, onEditStarted, startEditing]);
+  const folderTitle = localizeExamplesFolderTitle(folder);
   useEffect(() => {
     if (spanRef.current) {
       const current = spanRef.current;
       setIsTitleTruncated(current.scrollWidth > current.clientWidth);
     }
-  }, [localizeExamplesFolderTitleResult]);
+  }, [folderTitle]);
   return (
     <Stack
       data-element-id="chat-folder-item"
@@ -133,10 +133,10 @@ export const ChatFolder = ({
           resolvedSidebarTheme === "always-dark"
             ? "text-white sm:hover:bg-white/10"
             : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
-          showCenteredRow ? null : "select-none touch-manipulation [-webkit-touch-callout:none]",
+          isEditingTitle ? null : "select-none touch-manipulation [-webkit-touch-callout:none]",
           "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
         )}
-        {...(showCenteredRow
+        {...(isEditingTitle
           ? undefined
           : {
               ...dragHandle?.attributes,
@@ -146,7 +146,7 @@ export const ChatFolder = ({
         <ChatFolderToggle
           data-element-id="chat-folder-toggle-button"
           onClick={() => {
-            if (!showCenteredRow) {
+            if (!isEditingTitle) {
               setOpen(!open);
             }
           }}
@@ -157,21 +157,21 @@ export const ChatFolder = ({
             <FolderFilledIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
           )}
           <UntitledRow>
-            {showCenteredRow ? (
+            {isEditingTitle ? (
               <InlineTitleTextArea
                 data-element-id="chat-folder-title-textarea"
                 dir="auto"
                 type="text"
-                ref={ref}
+                ref={titleInputRef}
                 value={inputText === undefined ? folder.title : inputText}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
                     event.preventDefault();
-                    handleClick();
+                    saveFolderTitle();
                   }
                   if (event.key === "Escape") {
                     event.preventDefault();
-                    handleClick2();
+                    cancelEditing();
                   }
                 }}
                 onChange={(event) => setInputText(event.target.value)}
@@ -191,14 +191,14 @@ export const ChatFolder = ({
                     ? {
                         "data-tooltip-id": "global",
                         "data-tooltip-content":
-                          localizeExamplesFolderTitleResult ||
+                          folderTitle ||
                           i18n._({
                             id: "e43Ana" /* (Untitled) */,
                           }),
                       }
                     : {})}
                 >
-                  {localizeExamplesFolderTitleResult ||
+                  {folderTitle ||
                     i18n._({
                       id: "e43Ana" /* (Untitled) */,
                     })}
@@ -247,11 +247,11 @@ export const ChatFolder = ({
           </UntitledRow>
         </ChatFolderToggle>
         <div>
-          {showCenteredRow ? (
+          {isEditingTitle ? (
             <CenteredRow gapX="0" gapXSm="0.5" pe="2">
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-confirm-button"
-                onClick={handleClick}
+                onClick={saveFolderTitle}
                 icon={CheckIcon}
                 aria-label={i18n._({
                   id: "WADQsp" /* Confirm changes */,
@@ -260,7 +260,7 @@ export const ChatFolder = ({
               />
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-cancel-button"
-                onClick={handleClick2}
+                onClick={cancelEditing}
                 icon={CloseIcon}
                 aria-label={i18n._({
                   id: "ifkrYE" /* Cancel changes */,

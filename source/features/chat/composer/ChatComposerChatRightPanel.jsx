@@ -1,3 +1,5 @@
+import dynamic from "next/dynamic";
+import { DynamicImportReloadButton } from "../../workspace/DynamicImportReloadButton.jsx";
 import {
   useWorkspaceOptions,
   useChatPageActions,
@@ -9,12 +11,34 @@ import {
   useChatPanels,
 } from "./context/composerContexts.js";
 import { ChatRightPanel } from "../conversation/ChatRightPanel.jsx";
-import {
-  LazyCanvas,
-  LazyDocumentPreview,
-  LazyArtifactsPanel,
-  LazyChatFilesPanel,
-} from "../ChatPage.jsx";
+
+const LazyCanvas = dynamic(
+  () => import("../../canvas/Canvas.jsx").then((module) => module.CanvasApi),
+  {
+    loading: DynamicImportReloadButton,
+  },
+);
+
+const LazyDocumentPreview = dynamic(
+  () => import("../../attachments/DocumentPreview.jsx").then((module) => module.DocumentPreviewApi),
+  {
+    loading: DynamicImportReloadButton,
+  },
+);
+
+const LazyArtifactsPanel = dynamic(
+  () => import("../../artifacts/ArtifactsPanel.jsx").then((module) => module.ArtifactsPanelApi),
+  {
+    loading: DynamicImportReloadButton,
+  },
+);
+
+const LazyChatFilesPanel = dynamic(
+  () => import("../conversation/ChatFilesPanel.jsx").then((module) => module.ChatFilesPanelApi),
+  {
+    loading: DynamicImportReloadButton,
+  },
+);
 
 export function ChatComposerChatRightPanel() {
   const { allowToShowCostEstimation, isAnonymousUser } = useWorkspaceOptions();

@@ -1,9 +1,6 @@
+import { PluginBulkActionsBar } from "./PluginBulkActionsBar.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
-import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
-import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { ProhibitedAndGridIcons } from "../../shared/icons/ProhibitedAndGridIcons.jsx";
-import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
+
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
@@ -16,28 +13,43 @@ import { PluginsListItem } from "./PluginsListItem.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { Text } from "../../shared/ui/Text.jsx";
-import { InlineRow } from "../../shared/ui/InlineRow.jsx";
+
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { ListSectionToggle } from "./ui/ListSectionToggle.jsx";
+import { PluginSectionToggle } from "./ui/PluginSectionToggle.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
-import { BulkActionsTrigger } from "../../shared/ui/buttons/BulkActionsTrigger.jsx";
+
 import { ListActionMenuItem } from "../../shared/ui/buttons/ListActionMenuItem.jsx";
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.jsx";
 import { MoreActionsPanel } from "../../shared/ui/menus/MoreActionsPanel.jsx";
 import { MoreActionsTrigger } from "../../shared/ui/buttons/MoreActionsTrigger.jsx";
 import { PluginDisclosurePanel } from "./ui/PluginDisclosurePanel.jsx";
-import { ScrollingMenuPanel } from "../../shared/ui/menus/ScrollingMenuPanel.jsx";
-import { SelectionCountBadge } from "../../shared/ui/text/SelectionCountBadge.jsx";
+
 import { StoreEmptyNote } from "./ui/StoreEmptyNote.jsx";
 import {
   NoInstalledPluginsSection,
   PluginsManagerStoreTabFrame,
   StoreColumn,
-  SureRow,
-  UninstallRow,
 } from "./PluginsManagerStoreTabElements.jsx";
+
+function PluginListSection({ elementId, title, plugins, renderPlugin }) {
+  return (
+    <Disclosure defaultOpen={true}>
+      {({ open }) => (
+        <>
+          <PluginSectionToggle
+            variant="list"
+            data-element-id={elementId}
+            title={title}
+            count={plugins.length}
+            open={open}
+          />
+          <PluginDisclosurePanel>{plugins.map(renderPlugin)}</PluginDisclosurePanel>
+        </>
+      )}
+    </Disclosure>
+  );
+}
 
 export function PluginsManagerStoreTab({
   selectedUUID,
@@ -47,12 +59,12 @@ export function PluginsManagerStoreTab({
   tabs,
   setSelectedUUID,
   searchText,
-  setText,
+  setSearchText,
   setIsBulkActionMode,
   isBulkActionMode,
   filtered,
   selectedPluginIDs,
-  setState,
+  setSelectedPluginIDs,
   allPlugins,
   setEnabledPluginsMap,
   stopBulkAction,
@@ -70,6 +82,22 @@ export function PluginsManagerStoreTab({
   skillPlugins,
   providerPlugins,
 }) {
+  const renderPluginListItem = (plugin) => (
+    <PluginsListItem
+      plugin={plugin}
+      isEditMode={isEditMode}
+      selectedUUID={selectedUUID}
+      onSelect={setSelectedUUID}
+      enabledPluginsMap={enabledPluginsMap}
+      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
+      userPluginSettings={userPluginSettings}
+      isBulkActionMode={isBulkActionMode}
+      isSelected={selectedPluginIDs.has(plugin.uuid)}
+      onToggleSelection={handleToggleSelection}
+      key={plugin.uuid}
+    />
+  );
+
   return (
     <Column
       fullWidth
@@ -115,7 +143,7 @@ export function PluginsManagerStoreTab({
             <SearchInput
               data-element-id="plugins-manager-search-input"
               value={searchText}
-              onChange={(event) => setText(event.target.value)}
+              onChange={(event) => setSearchText(event.target.value)}
               placeholder={i18n._({
                 id: "YIix5Y" /* Search... */,
               })}
@@ -147,108 +175,23 @@ export function PluginsManagerStoreTab({
               checked={filtered.length > 0 && selectedPluginIDs.size === filtered.length}
               onChange={(event) => {
                 if (event.target.checked) {
-                  setState(new Set(filtered.map((item) => item.uuid)));
+                  setSelectedPluginIDs(new Set(filtered.map((item) => item.uuid)));
                 } else {
-                  setState(new Set());
+                  setSelectedPluginIDs(new Set());
                 }
               }}
             />
-            <Dropdown position="relative" grow="fill" fullWidth key="bulk-action-menu">
-              <BulkActionsTrigger
-                data-element-id="plugins-manager-bulk-actions-menu-button"
-                disabled={!selectedPluginIDs.size}
-              >
-                <InlineRow gap="2" px="2">
-                  <Trans id="knMzjB" /* Bulk action */ />
-                  <SelectionCountBadge>
-                    <span>{selectedPluginIDs.size}</span>
-                  </SelectionCountBadge>
-                </InlineRow>
-                <Text padding="0.5">
-                  <ChevronDownIcon className="w-5 h-5" />
-                </Text>
-              </BulkActionsTrigger>
-              <ScrollingMenuPanel data-element-id="plugins-manager-bulk-actions-menu" gap="1">
-                <MenuItem>
-                  <ListActionMenuItem
-                    data-element-id="plugins-manager-bulk-enable-menu-item"
-                    onClick={() => {
-                      const filtered = allPlugins.filter((plugin) =>
-                        selectedPluginIDs.has(plugin.uuid),
-                      );
-                      setEnabledPluginsMap((previousEnabledPluginsMap) => {
-                        const result = {
-                          ...previousEnabledPluginsMap,
-                        };
-                        filtered.forEach((item) => {
-                          result[item.id] = {
-                            enabled: true,
-                          };
-                        });
-                        return result;
-                      });
-                      stopBulkAction();
-                      scheduleSync();
-                    }}
-                  >
-                    <CheckIcon className="w-4 h-4" />
-                    <Trans id="PaQ3df" /* Enable */ />
-                  </ListActionMenuItem>
-                </MenuItem>
-                <MenuItem>
-                  <ListActionMenuItem
-                    data-element-id="plugins-manager-bulk-disable-menu-item"
-                    onClick={() => {
-                      const filtered = allPlugins.filter((plugin) =>
-                        selectedPluginIDs.has(plugin.uuid),
-                      );
-                      setEnabledPluginsMap((previousEnabledPluginsMap) => {
-                        const result = {
-                          ...previousEnabledPluginsMap,
-                        };
-                        filtered.forEach((item) => {
-                          result[item.id] = {
-                            enabled: false,
-                          };
-                        });
-                        return result;
-                      });
-                      stopBulkAction();
-                      scheduleSync();
-                    }}
-                  >
-                    <ProhibitedAndGridIcons className="w-4 h-4" />
-                    <Trans id="cO9-2L" /* Disable */ />
-                  </ListActionMenuItem>
-                </MenuItem>
-                {managed ||
-                isBulkUpdating ||
-                !allPlugins.some(
-                  (plugin) =>
-                    selectedPluginIDs.has(plugin.uuid) &&
-                    !plugin.internalPlugin &&
-                    plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
-                ) ? null : (
-                  <ConfirmationButton
-                    data-element-id="plugins-manager-bulk-uninstall-menu-item"
-                    as="div"
-                    onConfirmed={handleConfirmed}
-                    fullWidth
-                    confirmText={() => (
-                      <SureRow>
-                        <TrashIcon className="w-4 h-4" />
-                        <Trans id="Aqw8Kb" /* Sure? */ />
-                      </SureRow>
-                    )}
-                  >
-                    <UninstallRow>
-                      <TrashIcon className="w-4 h-4" />
-                      <Trans id="fo0VXg" /* Uninstall */ />
-                    </UninstallRow>
-                  </ConfirmationButton>
-                )}
-              </ScrollingMenuPanel>
-            </Dropdown>
+            <PluginBulkActionsBar
+              key="bulk-action-menu"
+              selectedPluginIDs={selectedPluginIDs}
+              allPlugins={allPlugins}
+              setEnabledPluginsMap={setEnabledPluginsMap}
+              stopBulkAction={stopBulkAction}
+              scheduleSync={scheduleSync}
+              managed={managed}
+              isBulkUpdating={isBulkUpdating}
+              handleConfirmed={handleConfirmed}
+            />
             <SidebarThemedIconButton
               data-element-id="plugins-manager-exit-bulk-mode-button"
               onClick={stopBulkAction}
@@ -271,128 +214,36 @@ export function PluginsManagerStoreTab({
           </StoreEmptyNote>
         ) : null}
         {otherPlugins.length > 0 ? (
-          <Disclosure defaultOpen={true}>
-            {({ open }) => (
-              <>
-                <ListSectionToggle
-                  data-element-id="plugins-manager-plugins-section-button"
-                  title={<Trans id="ohUJJM" /* Plugins */ />}
-                  count={otherPlugins.length}
-                  open={open}
-                />
-                <PluginDisclosurePanel>
-                  {otherPlugins.map((plugin) => (
-                    <PluginsListItem
-                      plugin={plugin}
-                      isEditMode={isEditMode}
-                      selectedUUID={selectedUUID}
-                      onSelect={setSelectedUUID}
-                      enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
-                      userPluginSettings={userPluginSettings}
-                      isBulkActionMode={isBulkActionMode}
-                      isSelected={selectedPluginIDs.has(plugin.uuid)}
-                      onToggleSelection={handleToggleSelection}
-                      key={plugin.uuid}
-                    />
-                  ))}
-                </PluginDisclosurePanel>
-              </>
-            )}
-          </Disclosure>
+          <PluginListSection
+            elementId="plugins-manager-plugins-section-button"
+            title={<Trans id="ohUJJM" /* Plugins */ />}
+            plugins={otherPlugins}
+            renderPlugin={renderPluginListItem}
+          />
         ) : null}
         {mcpPlugins.length > 0 ? (
-          <Disclosure defaultOpen={true}>
-            {({ open }) => (
-              <>
-                <ListSectionToggle
-                  data-element-id="plugins-manager-mcp-section-button"
-                  title={<Trans id="nA8kxD" /* MCP */ />}
-                  count={mcpPlugins.length}
-                  open={open}
-                />
-                <PluginDisclosurePanel>
-                  {mcpPlugins.map((plugin) => (
-                    <PluginsListItem
-                      plugin={plugin}
-                      isEditMode={isEditMode}
-                      selectedUUID={selectedUUID}
-                      onSelect={setSelectedUUID}
-                      enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
-                      userPluginSettings={userPluginSettings}
-                      isBulkActionMode={isBulkActionMode}
-                      isSelected={selectedPluginIDs.has(plugin.uuid)}
-                      onToggleSelection={handleToggleSelection}
-                      key={plugin.uuid}
-                    />
-                  ))}
-                </PluginDisclosurePanel>
-              </>
-            )}
-          </Disclosure>
+          <PluginListSection
+            elementId="plugins-manager-mcp-section-button"
+            title={<Trans id="nA8kxD" /* MCP */ />}
+            plugins={mcpPlugins}
+            renderPlugin={renderPluginListItem}
+          />
         ) : null}
         {skillPlugins.length > 0 ? (
-          <Disclosure defaultOpen={true}>
-            {({ open }) => (
-              <>
-                <ListSectionToggle
-                  data-element-id="plugins-manager-skills-section-button"
-                  title={<Trans id="PCSkw2" /* Skills */ />}
-                  count={skillPlugins.length}
-                  open={open}
-                />
-                <PluginDisclosurePanel>
-                  {skillPlugins.map((plugin) => (
-                    <PluginsListItem
-                      plugin={plugin}
-                      isEditMode={isEditMode}
-                      selectedUUID={selectedUUID}
-                      onSelect={setSelectedUUID}
-                      enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
-                      userPluginSettings={userPluginSettings}
-                      isBulkActionMode={isBulkActionMode}
-                      isSelected={selectedPluginIDs.has(plugin.uuid)}
-                      onToggleSelection={handleToggleSelection}
-                      key={plugin.uuid}
-                    />
-                  ))}
-                </PluginDisclosurePanel>
-              </>
-            )}
-          </Disclosure>
+          <PluginListSection
+            elementId="plugins-manager-skills-section-button"
+            title={<Trans id="PCSkw2" /* Skills */ />}
+            plugins={skillPlugins}
+            renderPlugin={renderPluginListItem}
+          />
         ) : null}
         {providerPlugins.length > 0 ? (
-          <Disclosure defaultOpen={true}>
-            {({ open }) => (
-              <>
-                <ListSectionToggle
-                  data-element-id="plugins-manager-model-tools-section-button"
-                  title={<Trans id="7vG7kF" /* Model tools */ />}
-                  count={providerPlugins.length}
-                  open={open}
-                />
-                <PluginDisclosurePanel>
-                  {providerPlugins.map((plugin) => (
-                    <PluginsListItem
-                      plugin={plugin}
-                      isEditMode={isEditMode}
-                      selectedUUID={selectedUUID}
-                      onSelect={setSelectedUUID}
-                      enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
-                      userPluginSettings={userPluginSettings}
-                      isBulkActionMode={isBulkActionMode}
-                      isSelected={selectedPluginIDs.has(plugin.uuid)}
-                      onToggleSelection={handleToggleSelection}
-                      key={plugin.uuid}
-                    />
-                  ))}
-                </PluginDisclosurePanel>
-              </>
-            )}
-          </Disclosure>
+          <PluginListSection
+            elementId="plugins-manager-model-tools-section-button"
+            title={<Trans id="7vG7kF" /* Model tools */ />}
+            plugins={providerPlugins}
+            renderPlugin={renderPluginListItem}
+          />
         ) : null}
       </NoInstalledPluginsSection>
     </Column>

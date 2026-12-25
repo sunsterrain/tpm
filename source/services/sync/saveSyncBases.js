@@ -9,7 +9,7 @@ import {
 
 export const saveSyncBases = async ({ epoch, updatedChats }) => {
   if (!isValidSyncEpoch(epoch) || !updatedChats?.length) return;
-  const matches = updatedChats.length <= MAX_CHATS_PER_DELTA_UPLOAD;
+  const isSmallUpload = updatedChats.length <= MAX_CHATS_PER_DELTA_UPLOAD;
   const options = {};
   const items = [];
   for (const updatedChat of updatedChats) {
@@ -17,7 +17,7 @@ export const saveSyncBases = async ({ epoch, updatedChats }) => {
     const chatID = data && getChatId(data);
     if (chatID) {
       if (
-        matches &&
+        isSmallUpload &&
         !updatedChat.deletedAt &&
         isRevisionDerivedFrom(updatedChat.revision, epoch) &&
         Array.isArray(data.messages)

@@ -447,7 +447,7 @@ export function LandingCheckRow(props) {
   );
 }
 
-export function PrivacyFirst0AiWorkspace0Heading(props) {
+export function LandingPrivacyHeading(props) {
   return (
     <Heading
       layout="start"

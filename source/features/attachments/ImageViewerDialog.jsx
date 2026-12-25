@@ -19,10 +19,10 @@ export function ImageViewerDialogView({
   onClose,
   handleDialogClose,
   imageName,
-  d: translate,
+  translate,
   zoomBy,
   imageStatus,
-  matches,
+  isZoomed,
   buttonClassName,
   loadingSpinnerClassName,
   view,
@@ -47,7 +47,7 @@ export function ImageViewerDialogView({
   handlePointerCancel,
   isImageUnavailable,
   alt,
-  setText: $10,
+  setImageStatus,
   isAnimating,
   imageClassName,
   isDragging,
@@ -68,7 +68,7 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-zoom-out-button"
                 type="button"
                 onClick={() => zoomBy(1 / 1.5)}
-                disabled={imageStatus !== "loaded" || !matches}
+                disabled={imageStatus !== "loaded" || !isZoomed}
                 aria-label={translate({
                   id: "FjkaiT" /* Zoom out */,
                 })}
@@ -92,7 +92,7 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-reset-zoom-button"
                 type="button"
                 onClick={resetView}
-                disabled={imageStatus !== "loaded" || !matches}
+                disabled={imageStatus !== "loaded" || !isZoomed}
                 aria-label={translate({
                   id: "1xdJD7" /* Fit to screen */,
                 })}
@@ -147,9 +147,9 @@ export function ImageViewerDialogView({
               const stagePoint = getStagePoint(event);
               pointersRef.current.set(event.pointerId, stagePoint);
               startGesture();
-              const matches = pointersRef.current.size === 1;
+              const isSinglePointer = pointersRef.current.size === 1;
               if (gestureRef.current) {
-                gestureRef.current.tap = matches
+                gestureRef.current.tap = isSinglePointer
                   ? {
                       point: stagePoint,
                       moved: false,
@@ -184,7 +184,7 @@ export function ImageViewerDialogView({
                   });
                 } else if (current.type === "pinch" && list.length === 2) {
                   const U10Result = getMidpoint(list[0], list[1]);
-                  const zoomAtPointResult = zoomAtPoint({
+                  const nextView = zoomAtPoint({
                     view: current.startView,
                     scale:
                       (current.startView.scale * getDistance(list[0], list[1])) /
@@ -193,9 +193,9 @@ export function ImageViewerDialogView({
                   });
                   applyView({
                     nextView: {
-                      ...zoomAtPointResult,
-                      x: zoomAtPointResult.x + U10Result.x - current.startMidpoint.x,
-                      y: zoomAtPointResult.y + U10Result.y - current.startMidpoint.y,
+                      ...nextView,
+                      x: nextView.x + U10Result.x - current.startMidpoint.x,
+                      y: nextView.y + U10Result.y - current.startMidpoint.y,
                     },
                     animated: false,
                   });
@@ -215,8 +215,8 @@ export function ImageViewerDialogView({
                 src={src}
                 alt={alt || name || ""}
                 draggable={false}
-                onLoad={() => $10("loaded")}
-                onError={() => $10("error")}
+                onLoad={() => setImageStatus("loaded")}
+                onError={() => setImageStatus("error")}
                 style={{
                   transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
                   transition: isAnimating ? "transform 150ms ease-out" : "none",
@@ -225,7 +225,7 @@ export function ImageViewerDialogView({
                   "max-h-full max-w-full object-contain",
                   imageClassName,
                   imageStatus === "loaded" ? "" : "opacity-0",
-                  matches ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
+                  isZoomed ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
                 )}
               />
             )}

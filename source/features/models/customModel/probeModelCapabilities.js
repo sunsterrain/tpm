@@ -9,30 +9,26 @@ export async function probeModelCapabilities(
   const checkSupport = async ({ modelInfo, messages, options = {} }) => {
     try {
       let status;
-      const runModelTestResult = await runModelTest({
+      const testOutcome = await runModelTest({
         modelInfo,
         messages,
         options,
       });
-      if (runModelTestResult?.status) {
-        status = runModelTestResult.status;
+      if (testOutcome?.status) {
+        status = testOutcome.status;
         if ([401, 403, 429].includes(status) || status >= 500) {
-          console.warn("Capability probe failed", runModelTestResult);
+          console.warn("Capability probe failed", testOutcome);
           return;
         }
       }
-      return !!(
-        runModelTestResult &&
-        runModelTestResult.response &&
-        !runModelTestResult.error
-      );
+      return !!(testOutcome && testOutcome.response && !testOutcome.error);
     } catch (error) {
       console.warn("Capability probe failed", error);
       return;
     }
   };
   const parameterGroup = getParameterGroup(modelInfo.apiType);
-  const callback8Result = parameterGroup.includes("promptCachingEnabled")
+  const promptCachingProbe = parameterGroup.includes("promptCachingEnabled")
     ? checkSupport({
         modelInfo: {
           ...modelInfo,
@@ -223,9 +219,9 @@ export async function probeModelCapabilities(
         },
       }),
     ],
-    ["promptCachingSupported", callback8Result],
+    ["promptCachingSupported", promptCachingProbe],
   ];
-  const modelInfo2 = Object.fromEntries(
+  const capabilityResults = Object.fromEntries(
     await Promise.all(
       capabilityChecks.map(async ([capability, promise]) => [
         capability,
@@ -233,16 +229,16 @@ export async function probeModelCapabilities(
       ]),
     ),
   );
-  const hasProviderToolsResult = hasProviderTools(modelInfo.apiType);
+  const supportsProviderTools = hasProviderTools(modelInfo.apiType);
   const providerToolResults = Object.fromEntries(
     providerToolDefinitions.map((providerToolDefinition) => [
       providerToolDefinition.id,
-      !!hasProviderToolsResult &&
-        modelInfo2.pluginSupported === undefined &&
+      !!supportsProviderTools &&
+        capabilityResults.pluginSupported === undefined &&
         undefined,
     ]),
   );
-  if (modelInfo2.pluginSupported && hasProviderToolsResult) {
+  if (capabilityResults.pluginSupported && supportsProviderTools) {
     for (const [providerToolID, isToolSupported] of await Promise.all(
       providerToolDefinitions.map(async (providerToolDefinition) => [
         providerToolDefinition.id,
@@ -265,7 +261,7 @@ export async function probeModelCapabilities(
     ))
       providerToolResults[providerToolID] = isToolSupported;
   }
-  const mapped = Object.entries(providerToolResults)
+  const supportedProviderTools = Object.entries(providerToolResults)
     .filter(([, providerToolResult]) => providerToolResult)
     .map(([toolName]) => toolName);
   const supportedParameters = [];
@@ -277,22 +273,23 @@ export async function probeModelCapabilities(
     modelParameters.contextLimit = true;
   }
   if (
-    modelInfo2.promptCachingSupported &&
+    capabilityResults.promptCachingSupported &&
     parameterGroup.includes("promptCachingEnabled")
   ) {
     supportedParameters.push("promptCachingEnabled");
   }
   if (parameterGroup.includes("promptCachingEnabled")) {
-    modelParameters.promptCachingEnabled = modelInfo2.promptCachingSupported;
+    modelParameters.promptCachingEnabled =
+      capabilityResults.promptCachingSupported;
   }
   if (
-    modelInfo2.thinkingSupported &&
+    capabilityResults.thinkingSupported &&
     parameterGroup.includes("reasoningEffort")
   ) {
     supportedParameters.push("reasoningEffort");
   }
   if (parameterGroup.includes("reasoningEffort")) {
-    modelParameters.reasoningEffort = modelInfo2.thinkingSupported;
+    modelParameters.reasoningEffort = capabilityResults.thinkingSupported;
   }
   const testParameters = {
     temperature: 0.5,
@@ -341,22 +338,22 @@ export async function probeModelCapabilities(
     status: "completed",
     result: {
       features: {
-        systemMessageSupported: modelInfo2.systemMessageSupported,
-        streamOutputSupported: modelInfo2.streamOutputSupported,
-        pluginSupported: modelInfo2.pluginSupported,
-        visionSupported: modelInfo2.visionSupported,
-        pdfSupported: modelInfo2.pdfSupported,
-        externalImageURLSupported: modelInfo2.externalImageURLSupported,
-        thinkingSupported: modelInfo2.thinkingSupported,
-        promptCachingSupported: modelInfo2.promptCachingSupported,
+        systemMessageSupported: capabilityResults.systemMessageSupported,
+        streamOutputSupported: capabilityResults.streamOutputSupported,
+        pluginSupported: capabilityResults.pluginSupported,
+        visionSupported: capabilityResults.visionSupported,
+        pdfSupported: capabilityResults.pdfSupported,
+        externalImageURLSupported: capabilityResults.externalImageURLSupported,
+        thinkingSupported: capabilityResults.thinkingSupported,
+        promptCachingSupported: capabilityResults.promptCachingSupported,
       },
       providerTools: providerToolResults,
       supportedParameters: modelParameters,
     },
   });
   return {
-    ...modelInfo2,
-    providerTools: mapped,
+    ...capabilityResults,
+    providerTools: supportedProviderTools,
     providerToolResults,
     supportedParameters,
     supportedParameterResults: modelParameters,

@@ -30,41 +30,41 @@ export const handleMessagesIsHiddenToolCall = ({
         ? []
         : [message];
     }
-    let message2 = message;
+    let visibleMessage = message;
     if (Array.isArray(message.tool_calls)) {
-      const filtered = message.tool_calls.filter((tool_call) => {
+      const visibleToolCalls = message.tool_calls.filter((tool_call) => {
         if (!isHiddenToolCall(tool_call)) return true;
         if (tool_call?.id) {
           set.add(tool_call.id);
         }
         return false;
       });
-      if (filtered.length !== message.tool_calls.length) {
-        let message3;
-        message2 = filtered.length
+      if (visibleToolCalls.length !== message.tool_calls.length) {
+        let strippedMessage;
+        visibleMessage = visibleToolCalls.length
           ? {
               ...message,
-              tool_calls: filtered,
+              tool_calls: visibleToolCalls,
             }
           : omit(message, "tool_calls");
-        if (!filtered.length) {
-          message3 = message2;
+        if (!visibleToolCalls.length) {
+          strippedMessage = visibleMessage;
           if (
             !(
-              hasVisibleContent(message3) ||
-              hasReasoningContent(message3) ||
-              hasProviderToolCalls(message3) ||
-              isMessageIncomplete(message3)
+              hasVisibleContent(strippedMessage) ||
+              hasReasoningContent(strippedMessage) ||
+              hasProviderToolCalls(strippedMessage) ||
+              isMessageIncomplete(strippedMessage)
             )
           )
             return [];
         }
       }
     }
-    if (Array.isArray(message2.threads)) {
-      message2 = {
-        ...message2,
-        threads: message2.threads.map((thread) =>
+    if (Array.isArray(visibleMessage.threads)) {
+      visibleMessage = {
+        ...visibleMessage,
+        threads: visibleMessage.threads.map((thread) =>
           thread
             ? {
                 ...thread,
@@ -77,10 +77,10 @@ export const handleMessagesIsHiddenToolCall = ({
         ),
       };
     }
-    if (Array.isArray(message2.responses)) {
-      message2 = {
-        ...message2,
-        responses: message2.responses.map((response) =>
+    if (Array.isArray(visibleMessage.responses)) {
+      visibleMessage = {
+        ...visibleMessage,
+        responses: visibleMessage.responses.map((response) =>
           response
             ? {
                 ...response,
@@ -93,6 +93,6 @@ export const handleMessagesIsHiddenToolCall = ({
         ),
       };
     }
-    return [message2];
+    return [visibleMessage];
   });
 };

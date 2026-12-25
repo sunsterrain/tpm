@@ -10,15 +10,20 @@ import {
   SettingsNavigationHeading,
 } from "./SettingsNavigationElements.jsx";
 
+function getSettingsSectionClassName({ isMobile, openSections, section, activeSection }) {
+  if (isMobile && openSections[section.label]) return "bg-slate-900/15 dark:bg-white/20";
+  if (isMobile) return "bg-slate-900/5 dark:bg-white/5";
+  if (section.label === activeSection.label) return "dark:bg-white/20 bg-slate-900/15";
+  return "dark:hover:bg-white/10 dark:active:bg-white/20 hover:bg-slate-900/10 active:bg-slate-900/15";
+}
+
 export function SettingsNavigation({ sections = [] }) {
   const [activeSection, setActiveSection] = useState(
     sections.filter((section) => !section.type)[0],
   );
   const [isMobile, setIsMobile] = useState(false);
   const [openSections, setOpenSections] = useState({});
-  const found =
-    sections.find((section) => section.id === activeSection?.id) ||
-    activeSection;
+  const found = sections.find((section) => section.id === activeSection?.id) || activeSection;
   useEffect(() => {
     function handleResize() {
       setIsMobile(window.innerWidth < 768);
@@ -34,9 +39,7 @@ export function SettingsNavigation({ sections = [] }) {
         data-element-id="settings-nav-list"
         shrinkNone
         className={joinClassNames(
-          isMobile
-            ? "w-full"
-            : "w-[220px] bg-white dark:bg-[--main-dark-color]",
+          isMobile ? "w-full" : "w-[220px] bg-white dark:bg-[--main-dark-color]",
         )}
         aria-label={i18n._({
           id: "KNbXtB" /* Settings navigation */,
@@ -44,10 +47,7 @@ export function SettingsNavigation({ sections = [] }) {
       >
         {sections.map((section, index) =>
           section.type === "group-header" ? (
-            <SettingsNavigationHeading
-              mt={index > 0 ? "4" : undefined}
-              key={section.label}
-            >
+            <SettingsNavigationHeading mt={index > 0 ? "4" : undefined} key={section.label}>
               {section.label}
             </SettingsNavigationHeading>
           ) : (
@@ -57,13 +57,7 @@ export function SettingsNavigation({ sections = [] }) {
                 data-element-key={section.id}
                 className={joinClassNames(
                   "my-1",
-                  isMobile && openSections[section.label]
-                    ? "bg-slate-900/15 dark:bg-white/20"
-                    : isMobile
-                      ? "bg-slate-900/5 dark:bg-white/5"
-                      : section.label === activeSection.label
-                        ? "dark:bg-white/20 bg-slate-900/15"
-                        : "dark:hover:bg-white/10 dark:active:bg-white/20 hover:bg-slate-900/10 active:bg-slate-900/15",
+                  getSettingsSectionClassName({ isMobile, openSections, section, activeSection }),
                 )}
                 onClick={() => {
                   if (isMobile) {
@@ -75,18 +69,12 @@ export function SettingsNavigation({ sections = [] }) {
                     setActiveSection(section);
                   }
                 }}
-                aria-expanded={
-                  isMobile ? openSections[section.label] : undefined
-                }
+                aria-expanded={isMobile ? openSections[section.label] : undefined}
                 aria-current={
-                  isMobile || section.label !== activeSection.label
-                    ? undefined
-                    : "page"
+                  isMobile || section.label !== activeSection.label ? undefined : "page"
                 }
               >
-                {section.icon ? (
-                  <section.icon className="w-4 h-4" aria-hidden="true" />
-                ) : null}
+                {section.icon ? <section.icon className="w-4 h-4" aria-hidden="true" /> : null}
                 <span>{section.label}</span>
                 {isMobile ? (
                   openSections[section.label] ? (
@@ -113,13 +101,8 @@ export function SettingsNavigation({ sections = [] }) {
       </Stack>
       {isMobile ? null : (
         <Stack fullWidth minZero>
-          {found?.hideLabel ? null : (
-            <h1 className="text-xl font-bold mb-2">{found?.label}</h1>
-          )}
-          <div
-            data-element-id="settings-section-panel"
-            data-element-key={found?.id}
-          >
+          {found?.hideLabel ? null : <h1 className="text-xl font-bold mb-2">{found?.label}</h1>}
+          <div data-element-id="settings-section-panel" data-element-key={found?.id}>
             {found?.renderSection?.()}
           </div>
         </Stack>

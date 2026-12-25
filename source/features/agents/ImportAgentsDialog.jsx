@@ -1,26 +1,19 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { ImportAgentsDialogView } from "./ImportAgentsDialogView.jsx";
+
 import { unableToImportAiAgentMessage } from "./unableToImportAiAgentMessage.js";
-import { SaveIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
-import { AppDialog } from "../../shared/ui/Dialog.jsx";
+
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { uploadAttachment } from "../attachments/attachmentUploads.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+
 import { getApiOrigin } from "../../services/api/appUrls.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useUserCharacters } from "./useUserCharacters.js";
-import { useLingui, Trans } from "@lingui/react";
+import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import Cookies from "js-cookie";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { CurrentCharacter } from "./CurrentCharacter.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
-import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { ImportErrorHeading } from "../../shared/ui/text/ImportErrorHeading.jsx";
-import { ImportLoadingHeading } from "../../shared/ui/text/ImportLoadingHeading.jsx";
 
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
@@ -54,8 +47,8 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   const uploadTrainingFiles = async (items = []) => {
     const uploadedFiles = [];
     for (const item of items) {
-      const uploadAttachmentResult = await uploadAttachment(item);
-      if (!uploadAttachmentResult)
+      const uploadedAttachment = await uploadAttachment(item);
+      if (!uploadedAttachment)
         throw {
           userMessage: CoreI18n._({
             id: "Q_XZU2" /* Failed to import, some of the training files are not available: {0} */,
@@ -64,7 +57,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             },
           }),
         };
-      uploadedFiles.push(uploadAttachmentResult);
+      uploadedFiles.push(uploadedAttachment);
     }
     return uploadedFiles;
   };
@@ -78,10 +71,10 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     );
     try {
       const data = responseData.data;
-      const uploadTrainingFilesResult = await uploadTrainingFiles(
+      const uploadedTrainingFiles = await uploadTrainingFiles(
         data.trainingFiles || [],
       );
-      data.trainingFiles = uploadTrainingFilesResult;
+      data.trainingFiles = uploadedTrainingFiles;
       data.lastUsedAt = new Date();
       if (saveForLater) {
         setUserCharacters((previousUserCharacters) => [
@@ -147,90 +140,16 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     }
   };
   return (
-    <AppDialog
-      data-element-id="agents-import-dialog"
-      wide={true}
-      showCloseButton={false}
+    <ImportAgentsDialogView
       open={open}
-      setOpen={(open) => {
-        setOpen(open);
-        if (!open) {
-          clearImportQuery();
-        }
-      }}
-    >
-      <Stack padding="4">
-        {showHeading ? (
-          <ImportLoadingHeading>
-            <LoadingSpinner />
-            <span>
-              <Trans id="JcNZht" /* Loading AI agent... */ />
-            </span>
-          </ImportLoadingHeading>
-        ) : null}
-        {errorText ? (
-          <ImportErrorHeading>{errorText}</ImportErrorHeading>
-        ) : null}
-        {responseData ? (
-          <Stack textSize="lg" textAlign="center">
-            <CurrentCharacter
-              character={responseData?.data}
-              showResetButtons={false}
-              allowChange={false}
-              checkPluginsAvailable={false}
-              showPlugins={isChatFeatureEnabled(
-                "usePlugins",
-                chatRuntimeContext.serverHostConfig?.chatFeatures,
-              )}
-            />
-            <Stack my="4" textSize="sm" textAlign="center">
-              <TextLink
-                data-element-id="agents-import-view-link"
-                variant="link"
-                href={
-                  getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-                  `/characters/${responseData?.id}`
-                }
-                target="_blank"
-              >
-                <Trans id="SZw9tS" /* View Details */ />
-              </TextLink>
-            </Stack>
-            <CenteredActions wrapItems gap="2">
-              <ActionButton
-                data-element-id="agents-import-use-button"
-                onClick={() =>
-                  importAgents({
-                    saveForLater: false,
-                  })
-                }
-                variant="success"
-                gap="2"
-                scale="base"
-                disabled={showHeading || isImporting}
-              >
-                <Trans id="a_CfFR" /* → Use AI agent */ />
-              </ActionButton>
-              <ActionButton
-                data-element-id="agents-import-save-button"
-                onClick={() =>
-                  importAgents({
-                    saveForLater: true,
-                  })
-                }
-                gap="2"
-                scale="base"
-                disabled={showHeading || isImporting}
-              >
-                <SaveIcon className="w-4 h-4" />
-                <span>
-                  <Trans id="n89h5a" /* Save for later */ />
-                </span>
-              </ActionButton>
-            </CenteredActions>
-          </Stack>
-        ) : null}
-      </Stack>
-    </AppDialog>
+      setOpen={setOpen}
+      clearImportQuery={clearImportQuery}
+      showHeading={showHeading}
+      errorText={errorText}
+      responseData={responseData}
+      chatRuntimeContext={chatRuntimeContext}
+      importAgents={importAgents}
+      isImporting={isImporting}
+    />
   );
 }

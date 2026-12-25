@@ -28,7 +28,7 @@ export function PluginDetailsSection({
   iconURL,
   setIconURL,
   overviewMarkdown,
-  setOverviewMarkdown,
+  setDraftOverview,
 }) {
   return (
     <PluginsEditorSectionItem data-element-key="name-description" open={true}>
@@ -124,7 +124,7 @@ export function PluginDetailsSection({
             })}
             autoComplete="off"
             value={overviewMarkdown}
-            onChange={(event) => setOverviewMarkdown(event.target.value)}
+            onChange={(event) => setDraftOverview(event.target.value)}
             rows={5}
           />
         </Stack>

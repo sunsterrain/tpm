@@ -1,10 +1,10 @@
 import { tryParseJson } from "../../shared/utils/data.js";
 
 export const buildKnowledgeSourceCards = ({ query, data }) => {
-  const tryParseJsonResult = tryParseJson(
+  const parsedJson = tryParseJson(
     data.match(/<KB_QUERY_RESULT>([\s\S]*?)<\/KB_QUERY_RESULT>/)?.[1],
   );
-  const sources = tryParseJsonResult?.sources || [];
+  const sources = parsedJson?.sources || [];
   return sources?.length
     ? {
         data: {
@@ -39,7 +39,7 @@ export const getTrainingDataQuery = (character) => {
       shouldQueryTrainingData: false,
       tags: [],
     };
-  const matches =
+  const usesTags =
     character.trainingDataAcessibility ===
     TRAINING_DATA_ACCESSIBILITY.WITH_TAGS;
   const list = Array.isArray(character.trainingDataTags)
@@ -48,12 +48,12 @@ export const getTrainingDataQuery = (character) => {
         .map((trainingDataTag) => trainingDataTag.trim())
         .filter(Boolean)
     : [];
-  const tags = matches ? list : undefined;
-  const matches2 = list.length === 0;
+  const tags = usesTags ? list : undefined;
+  const hasNoTags = list.length === 0;
   return {
     shouldQueryTrainingData:
       character.trainingDataAcessibility !== TRAINING_DATA_ACCESSIBILITY.NONE &&
-      !(matches && matches2),
+      !(usesTags && hasNoTags),
     tags,
   };
 };

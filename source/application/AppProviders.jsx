@@ -40,7 +40,7 @@ function AppShellProviders({ children }) {
   return <Provider dir={direction}>{children}</Provider>;
 }
 
-const element = {
+const interFont = {
   className: Font.default.className,
   style: {
     fontFamily: "'Inter', 'Inter Fallback'",
@@ -49,7 +49,7 @@ const element = {
 };
 
 if (Font.default.variable != null) {
-  element.variable = Font.default.variable;
+  interFont.variable = Font.default.variable;
 }
 
 polyfillFindLastIndex();
@@ -89,8 +89,8 @@ function App({ Component, pageProps = {} } = {}) {
   const chatRuntimeContext = pageProps._superjson ? superjson.deserialize(pageProps) : pageProps;
   const { siteLocale, siteMessages, appLocale } = pageProps;
   const hasSiteLocale = !!siteLocale;
-  const isMissing = !hasSiteLocale && !!appLocale;
-  const isMissing3 = !hasSiteLocale && !isMissing;
+  const isAppLocaleOnly = !hasSiteLocale && !!appLocale;
+  const usesDefaultLocale = !hasSiteLocale && !isAppLocaleOnly;
   useEffect(() => {
     captureAttributionFromUrl();
   }, []);
@@ -99,11 +99,11 @@ function App({ Component, pageProps = {} } = {}) {
     const unsubscribe = i18n.on("change", () => {
       applyLocaleToDocument(i18n.locale);
     });
-    if (isMissing3) {
+    if (usesDefaultLocale) {
       loadStoredLocale();
     }
     return unsubscribe;
-  }, [isMissing3]);
+  }, [usesDefaultLocale]);
   if (!hasSiteLocale && !isServiceWorkerSetUp) {
     isServiceWorkerSetUp = true;
     i18n.load("en", English.messages);
@@ -118,11 +118,11 @@ function App({ Component, pageProps = {} } = {}) {
       i18n.activate(siteLocale, resolveLocaleAlias(siteLocale));
     }
   }
-  if (isMissing) {
+  if (isAppLocaleOnly) {
     activateLocale(appLocale);
   }
   const siteI18n = useMemo(() => null, [hasSiteLocale, siteLocale, siteMessages]);
-  const appI18n = useMemo(() => null, [isMissing, appLocale]);
+  const appI18n = useMemo(() => null, [isAppLocaleOnly, appLocale]);
   const loadStoredLocale = async () => {
     const storedLocale = resolveStoredLocale();
     if (storedLocale && storedLocale !== "en") {
@@ -132,7 +132,7 @@ function App({ Component, pageProps = {} } = {}) {
   const uRL = useRouter();
   if (uRL.query?.debugMode === "storage") return <StorageDebug />;
   const hasOrg = !!chatRuntimeContext?.org;
-  const isMissing5 = !IS_SELF_HOSTED_BUILD && !hasOrg && isMarketingRoute(uRL.pathname);
+  const isPublicMarketingPage = !IS_SELF_HOSTED_BUILD && !hasOrg && isMarketingRoute(uRL.pathname);
   return uRL.pathname === "/sandbox" ? (
     <Component {...chatRuntimeContext} />
   ) : (
@@ -140,7 +140,7 @@ function App({ Component, pageProps = {} } = {}) {
       <ServerHostConfigProvider serverHostConfig={chatRuntimeContext.serverHostConfig}>
         <SiteLocationProvider siteLocale={siteLocale}>
           <I18nProvider i18n={siteI18n || appI18n || i18n}>
-            {isMissing ? <LocaleMessagesLoader locale={appLocale} /> : null}
+            {isAppLocaleOnly ? <LocaleMessagesLoader locale={appLocale} /> : null}
             <AppShellProviders>
               <SessionProvider>
                 <McpConnectorProvider>
@@ -148,15 +148,15 @@ function App({ Component, pageProps = {} } = {}) {
                     <PopupStackProvider>
                       <StyledJsxStyle.default
                         id="76792b7607d818f0"
-                        dynamic={[element.style.fontFamily]}
-                      >{`body{--font-inter:${element.style.fontFamily}}`}</StyledJsxStyle.default>
-                      {isMissing5 ? (
+                        dynamic={[interFont.style.fontFamily]}
+                      >{`body{--font-inter:${interFont.style.fontFamily}}`}</StyledJsxStyle.default>
+                      {isPublicMarketingPage ? (
                         <>
                           <LazySaleBanner />
                           <div
                             className={
                               StyledJsxStyle.default.dynamic([
-                                ["76792b7607d818f0", [element.style.fontFamily]],
+                                ["76792b7607d818f0", [interFont.style.fontFamily]],
                               ]) + " relative flow-root"
                             }
                           >
@@ -164,7 +164,7 @@ function App({ Component, pageProps = {} } = {}) {
                               {...chatRuntimeContext}
                               className={
                                 StyledJsxStyle.default.dynamic([
-                                  ["76792b7607d818f0", [element.style.fontFamily]],
+                                  ["76792b7607d818f0", [interFont.style.fontFamily]],
                                 ]) +
                                 " " +
                                 ((chatRuntimeContext &&
@@ -180,7 +180,7 @@ function App({ Component, pageProps = {} } = {}) {
                           {...chatRuntimeContext}
                           className={
                             StyledJsxStyle.default.dynamic([
-                              ["76792b7607d818f0", [element.style.fontFamily]],
+                              ["76792b7607d818f0", [interFont.style.fontFamily]],
                             ]) +
                             " " +
                             ((chatRuntimeContext &&

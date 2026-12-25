@@ -28,14 +28,14 @@ function convertGeminiPartToToolBlock({ part, id: callID }) {
         : {}),
     };
   if (part.codeExecutionResult) {
-    const matches = part.codeExecutionResult.outcome === "OUTCOME_OK";
+    const hasSucceeded = part.codeExecutionResult.outcome === "OUTCOME_OK";
     return {
       type: PROVIDER_TOOL_CALL_RESULT_TYPE,
       callID,
       name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
       output: {
-        stdout: (matches && part.codeExecutionResult.output) || "",
-        stderr: matches ? "" : part.codeExecutionResult.output || "",
+        stdout: (hasSucceeded && part.codeExecutionResult.output) || "",
+        stderr: hasSucceeded ? "" : part.codeExecutionResult.output || "",
       },
       originalResult: part,
     };
@@ -43,8 +43,19 @@ function convertGeminiPartToToolBlock({ part, id: callID }) {
   return null;
 }
 
+function getGeminiPartType(part) {
+  if (part.functionCall) return "functionCall";
+  if (part.text) return "text";
+  if (part.inlineData) return "inlineData";
+  if (part.toolCall) return "toolCall";
+  if (part.toolResponse) return "toolResponse";
+  if (part.executableCode) return "executableCode";
+  if (part.codeExecutionResult) return "codeExecutionResult";
+  return Object.keys(part).find((partKey) => partKey !== "thoughtSignature") || "unknown";
+}
+
 export const parseGeminiCandidates = (parsed) => {
-  let finishReason;
+  const finishReason = parsed.candidates?.[0]?.finishReason;
   const metaBlobs = [];
   const parts = parsed.candidates?.[0]?.content?.parts || [];
   const toolCalls = [];
@@ -58,29 +69,11 @@ export const parseGeminiCandidates = (parsed) => {
         part.functionCall?.id ||
         part.toolCall?.id ||
         part.toolResponse?.id ||
-        (part.executableCode || part.codeExecutionResult
-          ? parsed.responseId
-          : uuidv4());
+        (part.executableCode || part.codeExecutionResult ? parsed.responseId : uuidv4());
       geminiOutputOrder.push({
         index,
         id,
-        type: part.functionCall
-          ? "functionCall"
-          : part.text
-            ? "text"
-            : part.inlineData
-              ? "inlineData"
-              : part.toolCall
-                ? "toolCall"
-                : part.toolResponse
-                  ? "toolResponse"
-                  : part.executableCode
-                    ? "executableCode"
-                    : part.codeExecutionResult
-                      ? "codeExecutionResult"
-                      : Object.keys(part).find(
-                          (partKey) => partKey !== "thoughtSignature",
-                        ) || "unknown",
+        type: getGeminiPartType(part),
       });
       if (part.functionCall) {
         const options = {
@@ -165,13 +158,10 @@ export const parseGeminiCandidates = (parsed) => {
       }
     });
   toolCalls.concat(otherGeminiOutputs).forEach((toolCall) => {
-    if (
-      toolCall.thoughtSignature &&
-      toolCall.thoughtSignature.length > ApplicationConstants
-    ) {
-      const uuidv4Result = uuidv4();
+    if (toolCall.thoughtSignature && toolCall.thoughtSignature.length > ApplicationConstants) {
+      const metaBlobID = uuidv4();
       metaBlobs.push({
-        id: uuidv4Result,
+        id: metaBlobID,
         type: "tm_blob_file",
         internalBlob: true,
         text: "[Gemini thought signature]",
@@ -183,7 +173,7 @@ export const parseGeminiCandidates = (parsed) => {
         },
       });
       toolCall.thoughtSignature = {
-        metaBlobID: uuidv4Result,
+        metaBlobID,
       };
     }
   });
@@ -192,9 +182,9 @@ export const parseGeminiCandidates = (parsed) => {
       item.metadata?.thoughtSignature &&
       item.metadata?.thoughtSignature.length > ApplicationConstants
     ) {
-      const uuidv4Result = uuidv4();
+      const toolCallID = uuidv4();
       metaBlobs.push({
-        id: uuidv4Result,
+        id: toolCallID,
         type: "tm_blob_file",
         text: "[Gemini thought signature]",
         internalBlob: true,
@@ -206,7 +196,7 @@ export const parseGeminiCandidates = (parsed) => {
         },
       });
       item.metadata.thoughtSignature = {
-        metaBlobID: uuidv4Result,
+        metaBlobID: toolCallID,
       };
     }
   });
@@ -216,9 +206,8 @@ export const parseGeminiCandidates = (parsed) => {
     .join("\n\n");
   const groundingMetadata = parsed.candidates?.[0]?.groundingMetadata;
   const promptTokenCount = parsed.usageMetadata?.promptTokenCount || 0;
-  const _ = parsed.usageMetadata?.candidatesTokenCount || 0;
-  const cachedContentTokenCount =
-    parsed.usageMetadata?.cachedContentTokenCount || 0;
+  const candidatesTokenCount = parsed.usageMetadata?.candidatesTokenCount || 0;
+  const cachedContentTokenCount = parsed.usageMetadata?.cachedContentTokenCount || 0;
   const tokenCount =
     parsed.usageMetadata?.candidatesTokensDetails?.find(
       (candidatesTokensDetail) => candidatesTokensDetail.modality === "IMAGE",
@@ -242,7 +231,7 @@ export const parseGeminiCandidates = (parsed) => {
       : {}),
     usage: parsed.usageMetadata
       ? {
-          completion_tokens: _ - tokenCount,
+          completion_tokens: candidatesTokenCount - tokenCount,
           prompt_tokens: promptTokenCount - cachedContentTokenCount,
           total_tokens: parsed.usageMetadata?.totalTokenCount,
           cache_read_input_tokens: cachedContentTokenCount,
@@ -251,7 +240,7 @@ export const parseGeminiCandidates = (parsed) => {
         }
       : undefined,
     finish:
-      (finishReason = parsed.candidates?.[0]?.finishReason) === "MAX_TOKENS"
+      finishReason === "MAX_TOKENS"
         ? "length"
         : ["SAFETY", "PROHIBITED_CONTENT"].includes(finishReason)
           ? "incomplete"

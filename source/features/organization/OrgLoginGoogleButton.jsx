@@ -32,7 +32,7 @@ function getGoogleSignInErrorMessage(errorCode) {
 
 export function OrgLoginGoogleButton() {
   const { i18n, _ } = useLingui();
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
     const uRL = new URL(window.location.href);
@@ -46,15 +46,15 @@ export function OrgLoginGoogleButton() {
   useEffect(() => {
     const handlePageshow = (event) => {
       if (event.persisted) {
-        setIsDisabled(false);
+        setIsRedirecting(false);
       }
     };
     window.addEventListener("pageshow", handlePageshow);
     return () => window.removeEventListener("pageshow", handlePageshow);
   }, []);
-  const handleClick = async () => {
+  const startGoogleLogin = async () => {
     try {
-      setIsDisabled(true);
+      setIsRedirecting(true);
       setErrorMessage("");
       const response = await fetch("/api/hosted-users/start-google-login", {
         method: "POST",
@@ -62,12 +62,12 @@ export function OrgLoginGoogleButton() {
       if (response.status >= 400) {
         const responseData = await response.json();
         setErrorMessage(responseData.userMessage || loginFailedMessage);
-        setIsDisabled(false);
+        setIsRedirecting(false);
         return;
       }
       if (!response.ok) {
         setErrorMessage(loginFailedMessage);
-        setIsDisabled(false);
+        setIsRedirecting(false);
         return;
       }
       const { authorizationURL } = await response.json();
@@ -75,7 +75,7 @@ export function OrgLoginGoogleButton() {
     } catch (error) {
       console.error(error);
       setErrorMessage(loginFailedMessage);
-      setIsDisabled(false);
+      setIsRedirecting(false);
     }
   };
   return (
@@ -86,10 +86,10 @@ export function OrgLoginGoogleButton() {
         text="sm"
         height="11"
         theme="outline"
-        onClick={handleClick}
-        disabled={isDisabled}
+        onClick={startGoogleLogin}
+        disabled={isRedirecting}
       >
-        {isDisabled ? (
+        {isRedirecting ? (
           <LoadingSpinner />
         ) : (
           <img className="h-5 w-5" src="/assets/oauth-logos/google.svg" alt={""} />

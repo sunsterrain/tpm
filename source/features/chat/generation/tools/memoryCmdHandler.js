@@ -7,7 +7,7 @@ import { tryParseJson } from "../../../../shared/utils/data.js";
 
 export async function memoryCmdHandler({ callID, params }) {
   try {
-    const runMemoryCommandResult = runMemoryCommand({
+    const commandResult = runMemoryCommand({
       store: await this._getMemoryStore(),
       params,
       scopes: this._memoryScopes,
@@ -16,17 +16,17 @@ export async function memoryCmdHandler({ callID, params }) {
       projectID: this._memoryProjectID,
       allowedScopes: this._memoryAllowedScopes,
     });
-    if (runMemoryCommandResult.store) {
-      this._memoryStore = runMemoryCommandResult.store;
+    if (commandResult.store) {
+      this._memoryStore = commandResult.store;
       this._sendEvent("memoryUpdated", {
-        action: runMemoryCommandResult.action,
-        memory: runMemoryCommandResult.memory,
+        action: commandResult.action,
+        memory: commandResult.memory,
       });
     }
     return this._toolMessage({
       name: MEMORY_COMMAND_FUNCTION_ID,
       callID,
-      content: runMemoryCommandResult.content,
+      content: commandResult.content,
       pluginUUID: MEMORY_PLUGIN_UUID,
       pluginResponse: {
         type: "respond_to_ai",

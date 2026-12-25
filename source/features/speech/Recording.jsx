@@ -1,3 +1,4 @@
+import { WhisperPromptField } from "./WhisperPromptField.jsx";
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { Trans } from "@lingui/react";
@@ -8,15 +9,13 @@ import { useProviders } from "../providers/useProviders.js";
 import { speechRecognitionProviders } from "../settings/settingsDefaults.js";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
 import { VoiceRecorder } from "./VoiceRecorder.jsx";
-import { WhisperRecorderDownloadLink } from "./WhisperRecorderDownloadLink.jsx";
-import { SettingsAzureWhisperAdvancedButton } from "./SettingsAzureWhisperAdvancedButton.jsx";
-import { SettingsGroqWhisperRegisterLink } from "./SettingsGroqWhisperRegisterLink.jsx";
+import { WhisperRecorder } from "./WhisperRecorder.jsx";
+import { AzureWhisperSettings } from "./AzureWhisperSettings.jsx";
+import { GroqWhisperSettings } from "./GroqWhisperSettings.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { TrailingLinkButton } from "./ui/TrailingLinkButton.jsx";
-import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { HintedField } from "./ui/HintedField.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
-import { AudioInputSection, AutoStartRecordingWhenOpenColumn } from "./RecordingElements.jsx";
+import { AudioInputSection, RecordingOptionsColumn } from "./RecordingElements.jsx";
 import { useVoiceAutoSend } from "../chat/chatPreferences.js";
 import { useWhisperPrompt, useTranscribeService, useAutoStartRecord } from "./speechPreferences.js";
 
@@ -90,37 +89,18 @@ export function Recording({ onTextAvailable, onCancel, showRecord = true, showTi
         </TrailingLinkButton>
       )}
       {transcribeService === speechRecognitionProviders.OPENAI_WHISPER && showAdvanced && (
-        <HintedField
+        <WhisperPromptField
           label={<Trans id="t8fFLT" /* OpenAI Whisper Prompt: */ />}
-          data-element-id="voice-input-prompt-input"
-          placeholder={i18n._({
-            id: "ZMHXQC" /* Enter your prompt here... */,
-          })}
+          elementId="voice-input-prompt-input"
+          guideElementId="voice-input-prompt-help-link"
+          guideUrl="https://platform.openai.com/docs/guides/speech-to-text/prompting"
           value={whisperPrompt}
-          onChange={(event) => setWhisperPrompt(event.target.value)}
-        >
-          <Trans
-            id="PyaHIt"
-            /* * Find more information about the prompt <0>here</0> */ components={{
-              0: (
-                <TextLink
-                  data-element-id="voice-input-prompt-help-link"
-                  href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
-                  variant="link"
-                  target="_blank"
-                />
-              ),
-            }}
-          />
-        </HintedField>
+          onChangeValue={setWhisperPrompt}
+        />
       )}
-      {transcribeService === speechRecognitionProviders.GROQ_WHISPER && (
-        <SettingsGroqWhisperRegisterLink />
-      )}
-      {transcribeService === speechRecognitionProviders.AZURE_WHISPER && (
-        <SettingsAzureWhisperAdvancedButton />
-      )}
-      <AutoStartRecordingWhenOpenColumn>
+      {transcribeService === speechRecognitionProviders.GROQ_WHISPER && <GroqWhisperSettings />}
+      {transcribeService === speechRecognitionProviders.AZURE_WHISPER && <AzureWhisperSettings />}
+      <RecordingOptionsColumn>
         <LabeledToggleSwitch
           data-element-id="voice-input-auto-start-toggle"
           enabled={autoStartRecord}
@@ -137,7 +117,7 @@ export function Recording({ onTextAvailable, onCancel, showRecord = true, showTi
             id: "bE4siw" /* Auto send the message after speaking */,
           })}
         />
-      </AutoStartRecordingWhenOpenColumn>
+      </RecordingOptionsColumn>
       {showRecord ? (
         <>
           {[
@@ -145,7 +125,7 @@ export function Recording({ onTextAvailable, onCancel, showRecord = true, showTi
             speechRecognitionProviders.GROQ_WHISPER,
             speechRecognitionProviders.AZURE_WHISPER,
           ].includes(transcribeService) ? (
-            <WhisperRecorderDownloadLink
+            <WhisperRecorder
               openAIAPIKey={apiKey}
               onTextAvailable={onTextAvailable}
               startRecordOnMount={autoStartRecord}

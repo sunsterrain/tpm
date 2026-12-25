@@ -101,3 +101,11 @@ export const defaultExportSelections = {
   attachments: true,
   apiKeys: true,
 };
+
+/** Public page of a shared chat, agent, artifact or plugin. */
+export function getSharedResourceURL(shareType, item) {
+  if (shareType === shareTypes.CHAT) return `/share/${item.id}`;
+  if (shareType === shareTypes.CHARACTER) return `/characters/${item.id}`;
+  if (shareType === shareTypes.ARTIFACT) return `/artifacts/${item.id}`;
+  return `/plugins/${item.id}`;
+}

@@ -1,0 +1,88 @@
+import { McpsStoreItem, McpStoreItemTitle } from "./McpStoreElements.jsx";
+import { SplitRow } from "../../shared/ui/SplitRow.jsx";
+import { Row } from "../../shared/ui/Row.jsx";
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { getPluginIconUrl } from "./pluginsHelpers.js";
+import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
+import { StoreInstallButton } from "./ui/StoreInstallButton.jsx";
+import { Trans } from "@lingui/react";
+
+export function McpStoreItem({
+  server,
+  setSelectedServer,
+  onDetailChange,
+  isSelectingMultiple,
+  selectedTools,
+  setSelectedTools,
+  addServer,
+  isDisabled,
+}) {
+  return (
+    <McpsStoreItem
+      data-element-id="mcps-store-item"
+      data-element-key={server.url}
+      onClick={() => {
+        setSelectedServer(server);
+        onDetailChange?.(true);
+      }}
+      key={server.url}
+    >
+      <SplitRow overflow="hidden" gap="4">
+        <Row justify="start" gap="4" fullWidth>
+          <Stack shrinkNone>
+            {getPluginIconUrl(server) ? (
+              <img
+                src={getPluginIconUrl(server)}
+                alt={server.name}
+                className="w-10 h-10 rounded-lg object-contain"
+                onError={(event) => {
+                  event.target.style.display = "none";
+                }}
+              />
+            ) : null}
+          </Stack>
+          <Stack fullWidth space="1">
+            <McpStoreItemTitle>{server.name}</McpStoreItemTitle>
+            <Paragraph scale="xs" tone="soft" lineClamp="2">
+              {server.oneLiner}
+            </Paragraph>
+          </Stack>
+        </Row>
+      </SplitRow>
+      {isSelectingMultiple ? (
+        <div
+          data-element-id="mcps-store-item-select-panel"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <LabeledCheckbox
+            data-element-id="mcps-store-item-checkbox"
+            checked={selectedTools.includes(server.url)}
+            onChange={() => {
+              const url = server.url;
+              setSelectedTools((previousItems) =>
+                previousItems.includes(url)
+                  ? previousItems.filter((previousItem) => previousItem !== url)
+                  : [...previousItems, url],
+              );
+            }}
+          />
+        </div>
+      ) : (
+        <div>
+          <StoreInstallButton
+            data-element-id="mcps-store-item-install-button"
+            onClick={(event) => {
+              event.stopPropagation();
+              addServer(server);
+            }}
+            disabled={isDisabled}
+            wrap="nowrap"
+          >
+            <Trans id="TKQ7K-" /* Install */ />
+          </StoreInstallButton>
+        </div>
+      )}
+    </McpsStoreItem>
+  );
+}

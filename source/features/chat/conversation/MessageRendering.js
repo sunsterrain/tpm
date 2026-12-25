@@ -40,7 +40,7 @@ export const REMARK_PLUGINS = [
             if (childNode.type === "html") {
               const parts = childNode.value.split(/(<br\s*\/?>)/gi);
               if (parts.length > 1) {
-                const mapped = parts.filter(Boolean).map((part) =>
+                const replacementNodes = parts.filter(Boolean).map((part) =>
                   /<br\s*\/?>/i.test(part)
                     ? {
                         type: "break",
@@ -50,7 +50,7 @@ export const REMARK_PLUGINS = [
                         value: part,
                       },
                 );
-                node.children.splice(index, 1, ...mapped);
+                node.children.splice(index, 1, ...replacementNodes);
               }
             }
           }

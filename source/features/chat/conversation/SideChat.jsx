@@ -31,7 +31,7 @@ export function SideChat({
   });
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
-  const ref = useRef({
+  const dragOffsetRef = useRef({
     x: 0,
     y: 0,
   });
@@ -51,8 +51,8 @@ export function SideChat({
     if (!isDragging) return;
     const handleMousemove = (event) => {
       setPanelPosition({
-        x: event.clientX - ref.current.x,
-        y: event.clientY - ref.current.y,
+        x: event.clientX - dragOffsetRef.current.x,
+        y: event.clientY - dragOffsetRef.current.y,
       });
     };
     const handleMouseup = () => {
@@ -101,7 +101,7 @@ export function SideChat({
       <CloseSection
         onMouseDown={(event) => {
           setIsDragging(true);
-          ref.current = {
+          dragOffsetRef.current = {
             x: event.clientX - panelPosition.x,
             y: event.clientY - panelPosition.y,
           };

@@ -19,9 +19,9 @@ export function translateApiSettingText({ i18n, text }) {
       },
     });
   }
-  const match2 = text.match(API_ENDPOINT_USED_FOR_PATTERN);
-  if (match2) {
-    const [, service] = match2;
+  const endpointMatch = text.match(API_ENDPOINT_USED_FOR_PATTERN);
+  if (endpointMatch) {
+    const [, service] = endpointMatch;
     return i18n._({
       id: "5GTzet" /* API endpoint used for {service} requests. */,
       values: {
@@ -29,9 +29,9 @@ export function translateApiSettingText({ i18n, text }) {
       },
     });
   }
-  const match3 = text.match(ROUTE_THROUGH_TYPINGMIND_PATTERN);
-  if (match3) {
-    const [, providerName] = match3;
+  const routeMatch = text.match(ROUTE_THROUGH_TYPINGMIND_PATTERN);
+  if (routeMatch) {
+    const [, providerName] = routeMatch;
     return i18n._({
       id: "D7tACg" /* Route {providerName} requests through TypingMind. Turn this off if your custom endpoint al... */,
       values: {

@@ -108,13 +108,11 @@ export const migrateInstalledPluginsToIndexedDB = async () => {
 };
 
 export const migrateDarkThemeToThemeMode = async () => {
-  const tryParseJsonResult = tryParseJson(
-    getLocalStorage().getItem("TM_useDarkTheme"),
-  );
-  if (tryParseJsonResult !== null) {
+  const parsedJson = tryParseJson(getLocalStorage().getItem("TM_useDarkTheme"));
+  if (parsedJson !== null) {
     getLocalStorage().setItem(
       "TM_useThemeMode",
-      JSON.stringify(tryParseJsonResult ? "dark" : "light"),
+      JSON.stringify(parsedJson ? "dark" : "light"),
     );
     getLocalStorage().removeItem("TM_useDarkTheme");
   }

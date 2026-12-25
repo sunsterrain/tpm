@@ -10,13 +10,13 @@ export function BuyLicenseDialogView({
   open,
   licensePayload,
   setOpen,
-  setOpenLicenseKey,
+  setIsLicenseKeyDialogOpen,
   showAlreadyHasLicense,
 }) {
   return (
     <AppDialog
       data-element-id="buy-license-dialog"
-      max={true}
+      size="3xl"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
@@ -29,7 +29,7 @@ export function BuyLicenseDialogView({
         onChangeLicenseKey={() => {
           setOpen(false);
           setTimeout(() => {
-            setOpenLicenseKey(true);
+            setIsLicenseKeyDialogOpen(true);
           }, 500);
         }}
       />
@@ -73,7 +73,7 @@ export function BuyLicensePage({
         ctaText={ctaText}
       />
       <BuyLicenseDialogView
-        setOpenLicenseKey={() => {
+        setIsLicenseKeyDialogOpen={() => {
           window.location.href = "/#show-license";
         }}
         open={isBuyLicenseDialogOpen}

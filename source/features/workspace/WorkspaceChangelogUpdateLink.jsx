@@ -20,11 +20,11 @@ export function WorkspaceChangelogUpdateLink({ update }) {
     ? i18n._(changelogLabelMessages[tag])
     : tagLabel;
   const date = new Date(update.publishedAt);
-  const matches = date.getFullYear() === new Date().getFullYear();
+  const isCurrentYear = date.getFullYear() === new Date().getFullYear();
   const dateLabel = i18n.date(date, {
     month: "short",
     day: "numeric",
-    year: matches ? undefined : "numeric",
+    year: isCurrentYear ? undefined : "numeric",
   });
   return (
     <WorkspaceChangelogUpdateLinkFrame

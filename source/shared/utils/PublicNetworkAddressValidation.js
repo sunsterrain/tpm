@@ -1,4 +1,3 @@
-
 const options = {};
 const isPrivateIPv = ([firstOctet, secondOctet, thirdOctet]) =>
   firstOctet === 0 ||
@@ -34,22 +33,22 @@ function getIpv6Bytes(ipv6Address) {
   }
   const parts = expandedAddress.split("::");
   if (parts.length > 2) return null;
-  const partParts = parts[0] ? parts[0].split(":") : [];
-  const partParts2 = parts.length === 2 && parts[1] ? parts[1].split(":") : [];
-  const partParts3 =
+  const headGroups = parts[0] ? parts[0].split(":") : [];
+  const tailGroups = parts.length === 2 && parts[1] ? parts[1].split(":") : [];
+  const groups =
     parts.length === 2
       ? [
-          ...partParts,
-          ...Array(8 - partParts.length - partParts2.length).fill("0"),
-          ...partParts2,
+          ...headGroups,
+          ...Array(8 - headGroups.length - tailGroups.length).fill("0"),
+          ...tailGroups,
         ]
-      : partParts;
-  if (partParts3.length !== 8) return null;
+      : headGroups;
+  if (groups.length !== 8) return null;
   const addressBytes = [];
-  for (const partPart of partParts3) {
-    const int = parseInt(partPart, 16);
-    if (Number.isNaN(int)) return null;
-    addressBytes.push((int >> 8) & 255, 255 & int);
+  for (const partPart of groups) {
+    const groupValue = parseInt(partPart, 16);
+    if (Number.isNaN(groupValue)) return null;
+    addressBytes.push((groupValue >> 8) & 255, 255 & groupValue);
   }
   return addressBytes;
 }
@@ -102,11 +101,11 @@ export const isPublicUrl = async (url) => true;
 const publicAddressLookup = (hostname, lookupOptions, onLookupDone) => {
   lookupPublicAddress(hostname, lookupOptions).then((result) => {
     if (!result) {
-      const ErrorResult = Error(
+      const addressError = Error(
         `Blocked connection to ${hostname}: it does not resolve to a public address`,
       );
-      ErrorResult.code = "EBLOCKEDADDRESS";
-      onLookupDone(ErrorResult);
+      addressError.code = "EBLOCKEDADDRESS";
+      onLookupDone(addressError);
       return;
     }
     if (lookupOptions.all) {

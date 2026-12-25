@@ -2,7 +2,7 @@ import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquares
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { useLingui } from "@lingui/react";
 import { useRef, useState } from "react";
-import { ExpandDiagonalIcon } from "./CodeBlock.jsx";
+import { ExpandDiagonalIcon } from "../../../shared/icons/ExpandDiagonalIcon.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { TableViewerDialogView } from "./TableViewerDialogView.jsx";
 import { TableActionButtons, TableActionsRow } from "./TableViewerDialogElements.jsx";
@@ -11,7 +11,7 @@ import { useCopyTable } from "./tableViewerDialogHelpers.js";
 const buttonClassName =
   "inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white";
 
-const className2 = "h-3.5 w-3.5";
+const ICON_CLASS_NAME = "h-3.5 w-3.5";
 export function TableViewerDialog({ className, children, ...rest }) {
   const { _ } = useLingui();
   const tableRef = useRef(null);
@@ -40,9 +40,9 @@ export function TableViewerDialog({ className, children, ...rest }) {
             className={buttonClassName}
           >
             {copied ? (
-              <CheckIcon className={className2} />
+              <CheckIcon className={ICON_CLASS_NAME} />
             ) : (
-              <OverlappingSquaresIcon className={className2} />
+              <OverlappingSquaresIcon className={ICON_CLASS_NAME} />
             )}
           </button>
           <button
@@ -59,7 +59,7 @@ export function TableViewerDialog({ className, children, ...rest }) {
             })}
             className={buttonClassName}
           >
-            <ExpandDiagonalIcon className={className2} />
+            <ExpandDiagonalIcon className={ICON_CLASS_NAME} />
           </button>
         </TableActionButtons>
       </TableActionsRow>

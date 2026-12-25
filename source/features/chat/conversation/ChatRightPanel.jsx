@@ -21,7 +21,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
   const [availableWidth, setAvailableWidth] = useState(0);
   const [width, setWidth] = useState(null);
   const [panelElement, setPanelElement] = useState(null);
-  const ref = useRef(null);
+  const resizeStartRef = useRef(null);
   if (
     open &&
     (panelContent?.children !== children ||
@@ -36,7 +36,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
   }
   useEffect(() => {
     if (!open) {
-      ref.current = null;
+      resizeStartRef.current = null;
       setWidth(null);
     }
   }, [open]);
@@ -57,14 +57,16 @@ export function ChatRightPanel({ open, children, maxWidth }) {
   const minWidth = Math.min(320, number);
   const clampWidth = (width) =>
     Math.round(Math.max(minWidth, Math.min(number, width)));
-  const width2 = panelContent?.width;
+  const requestedWidth = panelContent?.width;
   const amount =
-    Number.isFinite(width2) && width2 > 0 ? width2 : availableWidth / 2;
-  const clampWidthResult = clampWidth(width ?? amount);
+    Number.isFinite(requestedWidth) && requestedWidth > 0
+      ? requestedWidth
+      : availableWidth / 2;
+  const clampedWidth = clampWidth(width ?? amount);
   const handleLostPointerCapture = (event) => {
-    const current = ref.current;
+    const current = resizeStartRef.current;
     if (current && current.pointerId === event.pointerId) {
-      ref.current = null;
+      resizeStartRef.current = null;
       setWidth(null);
       if (event.type === "pointerup" && current.width !== current.startWidth) {
         setChatRightPanelWidth(clampWidth(current.width));
@@ -83,7 +85,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
               ? "100cqw"
               : `${panelContent.maxWidth}px`,
           "--panel-width": availableWidth
-            ? `${clampWidthResult}px`
+            ? `${clampedWidth}px`
             : "min(50cqw,var(--panel-max-width))",
         }}
         className={joinClassNames(
@@ -100,7 +102,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           aria-orientation="vertical"
           aria-valuemin={minWidth}
           aria-valuemax={Math.round(number)}
-          aria-valuenow={clampWidthResult}
+          aria-valuenow={clampedWidth}
           tabIndex={open ? 0 : -1}
           onPointerDown={(event) => {
             if (event.button !== 0) return;
@@ -110,7 +112,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             });
             event.currentTarget.setPointerCapture(event.pointerId);
             const width = panelElement.getBoundingClientRect().width;
-            ref.current = {
+            resizeStartRef.current = {
               pointerId: event.pointerId,
               startX: event.clientX,
               startWidth: width,
@@ -119,14 +121,12 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             setWidth(width);
           }}
           onPointerMove={(event) => {
-            const current = ref.current;
+            const current = resizeStartRef.current;
             if (!current || current.pointerId !== event.pointerId) return;
-            const RightToLeftLayoutUtilitiesResult = RightToLeftLayoutUtilities(
+            const dragDistance = RightToLeftLayoutUtilities(
               event.clientX - current.startX,
             );
-            current.width = clampWidth(
-              current.startWidth - RightToLeftLayoutUtilitiesResult,
-            );
+            current.width = clampWidth(current.startWidth - dragDistance);
             setWidth(current.width);
           }}
           onPointerUp={handleLostPointerCapture}
@@ -135,19 +135,18 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           onDoubleClick={() => setChatRightPanelWidth(null)}
           onKeyDown={(event) => {
             let width;
-            if (event.key === "Escape" && ref.current) {
-              ref.current = null;
+            if (event.key === "Escape" && resizeStartRef.current) {
+              resizeStartRef.current = null;
               setWidth(null);
               event.preventDefault();
               return;
             }
-            if (ref.current) return;
-            const callbackResult = event.shiftKey ? 50 : 10;
+            if (resizeStartRef.current) return;
+            const resizeStep = event.shiftKey ? 50 : 10;
             const text = isRtlDocument() ? "ArrowRight" : "ArrowLeft";
             const shrinkKey = isRtlDocument() ? "ArrowLeft" : "ArrowRight";
-            if (event.key === text) width = clampWidthResult + callbackResult;
-            else if (event.key === shrinkKey)
-              width = clampWidthResult - callbackResult;
+            if (event.key === text) width = clampedWidth + resizeStep;
+            else if (event.key === shrinkKey) width = clampedWidth - resizeStep;
             else if (event.key === "Home") width = minWidth;
             else {
               if (event.key !== "End") return;

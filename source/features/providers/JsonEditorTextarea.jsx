@@ -5,27 +5,27 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { JsonEditorText } from "./JsonEditorText.jsx";
 
+function isJsonObjectText(text) {
+  try {
+    const parsed = JSON.parse(text);
+    if (typeof parsed != "object" || Array.isArray(parsed)) return false;
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 export function JsonEditorTextarea({
   defaultValue,
   onChange,
   jsonObjectOnly = false,
 }) {
   const [inputText, setInputText] = useState(defaultValue);
-  const matches = inputText !== defaultValue;
-  const isMissing =
-    !jsonObjectOnly ||
-    (() => {
-      try {
-        const parsed = JSON.parse(inputText);
-        if (typeof parsed != "object" || Array.isArray(parsed)) return false;
-        return true;
-      } catch (error) {
-        return false;
-      }
-    })();
+  const hasChanges = inputText !== defaultValue;
+  const isMissing = !jsonObjectOnly || isJsonObjectText(inputText);
   return (
     <div>
-      {matches ? (
+      {hasChanges ? (
         <Stack textSize="xs" tone="warning" mb="1">
           <Trans id="ICsA6P" /* You have unsaved changes */ />
         </Stack>
@@ -40,7 +40,7 @@ export function JsonEditorTextarea({
         type="text"
         placeholder={'{ "max_tokens": 1000 }'}
         className={
-          matches
+          hasChanges
             ? "border-orange-500 dark:border-orange-900/20 focus:ring-orange-500 focus:border-orange-500 "
             : "border-gray-300 dark:border-white/20 focus:ring-blue-500 focus:border-blue-500 "
         }
@@ -48,7 +48,7 @@ export function JsonEditorTextarea({
         autoComplete="off"
         onChange={(event) => setInputText(event.target.value)}
       />
-      {matches ? (
+      {hasChanges ? (
         <Row justify="start" gap="2" my="2">
           <ActionButton
             data-element-id="json-editor-save-button"

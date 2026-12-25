@@ -17,7 +17,7 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
       data-element-id="first-sync-dialog"
       open={open}
       setOpen={onClose}
-      wide={true}
+      size="lg"
       showCloseButton={false}
       padding={false}
     >

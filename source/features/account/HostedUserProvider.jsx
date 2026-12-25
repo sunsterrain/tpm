@@ -63,7 +63,7 @@ export function HostedUserProvider({ children }) {
     setLoading(false);
     return null;
   }, [logout]);
-  const handleTypingmindcloud_token_changed = useCallback(() => {
+  const loadCloudTokenFromCookie = useCallback(() => {
     const cloudToken = Cookies.get("typingmindcloud_token");
     try {
       const jwtOrNull = decodeJwtOrNull(cloudToken);
@@ -77,13 +77,10 @@ export function HostedUserProvider({ children }) {
     setCloudTokenPayload(null);
   }, []);
   useMountEffect(() => {
-    handleTypingmindcloud_token_changed();
-    window.addEventListener("typingmindcloud_token_changed", handleTypingmindcloud_token_changed);
+    loadCloudTokenFromCookie();
+    window.addEventListener("typingmindcloud_token_changed", loadCloudTokenFromCookie);
     return () => {
-      window.removeEventListener(
-        "typingmindcloud_token_changed",
-        handleTypingmindcloud_token_changed,
-      );
+      window.removeEventListener("typingmindcloud_token_changed", loadCloudTokenFromCookie);
     };
   });
   const contextValue = useMemo(
@@ -94,7 +91,7 @@ export function HostedUserProvider({ children }) {
       logout,
       setUser,
       cloudTokenPayload,
-      loadCloudSyncTokenFromCookie: handleTypingmindcloud_token_changed,
+      loadCloudSyncTokenFromCookie: loadCloudTokenFromCookie,
       logoutCloudSyncOnly,
       clearAllLocalData,
     }),
@@ -105,7 +102,7 @@ export function HostedUserProvider({ children }) {
       logout,
       setUser,
       cloudTokenPayload,
-      handleTypingmindcloud_token_changed,
+      loadCloudTokenFromCookie,
       logoutCloudSyncOnly,
       clearAllLocalData,
     ],

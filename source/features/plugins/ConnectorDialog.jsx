@@ -1,10 +1,12 @@
+import { AvailableConnectorList } from "./AvailableConnectorList.jsx";
+
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
-import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
-import { CloudIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+
+import { CloudIcon } from "../../shared/icons/CloudIcon.jsx";
+
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
 import { McpSetupPanel } from "./McpSetupPanel.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
@@ -22,36 +24,171 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { GreenBanner } from "./ui/GreenBanner.jsx";
-import { Box } from "../../shared/ui/Box.jsx";
+
 import { ConnectorArrowEnd } from "./ui/ConnectorArrowEnd.jsx";
 import { ConnectorArrowStart } from "./ui/ConnectorArrowStart.jsx";
 import { ConnectorDeviceColumn } from "./ui/ConnectorDeviceColumn.jsx";
 import { ConnectorDeviceLabel } from "./ui/ConnectorDeviceLabel.jsx";
 import { ConnectorDeviceTile } from "./ui/ConnectorDeviceTile.jsx";
 import { ConnectorLinkLine } from "./ui/ConnectorLinkLine.jsx";
-import { ConnectorToolButton } from "./ui/ConnectorToolButton.jsx";
+
 import {
-  CheckingColumn,
-  CloudConnectorIcon,
-  ConnectedTo0PrivateConnectorAText,
+  ConnectorConnectedText,
   ConnectorIcon,
   ConnectorLoginNote,
-  ConnectorOptionRadio,
   ConnectorTile,
   DeviceIcon,
   LoginRequiredCard,
   LoginRequiredText,
-  McpConnectorItem,
   McpConnectorLoginBackButton,
   McpConnectorPrivateSetupLink,
-  OnlineText,
-  PrivateConnectorIcon,
   PrivateConnectorNote,
   ServerConnectorLine,
   ServerIconLarge,
-  SetupRequiredText,
   YourDeviceRow,
 } from "./ConnectorDialogElements.jsx";
+
+function getPrivateConnectorAddress(savedMCPConnectorDetails) {
+  if (!savedMCPConnectorDetails?.url) return null;
+  try {
+    const uRL = new URL(savedMCPConnectorDetails.url);
+    const hostname = uRL.hostname;
+    const port = uRL.port || (uRL.protocol === "https:" ? "443" : "80");
+    return `${hostname}:${port}`;
+  } catch {
+    return savedMCPConnectorDetails.url;
+  }
+}
+
+function ConnectorDetails({
+  availableConnectorID,
+  statusByConnectorID,
+  cloudTokenPayload,
+  email,
+  savedMCPConnectorDetails,
+  privateConnectorAddress,
+  setShowMcpSetupPanel,
+  setIsLoading,
+}) {
+  if (
+    availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" &&
+    statusByConnectorID[availableConnectorID] === "ready" &&
+    cloudTokenPayload?.user?.email
+  )
+    return (
+      <GreenBanner>
+        <div>
+          <ConnectorConnectedText>
+            <Trans
+              id="jm8fwM"
+              /* Logged in as <0>{cloudUserEmail}</0> */ values={{
+                cloudUserEmail: email,
+              }}
+              components={{
+                0: <span className="font-mono" />,
+              }}
+            />
+          </ConnectorConnectedText>
+          <PrivateConnectorNote>
+            <Trans id="yiqGVh" /* Your MCP requests will be routed through TypingMind Cloud. */ />
+          </PrivateConnectorNote>
+        </div>
+      </GreenBanner>
+    );
+  if (
+    availableConnectorID === "MCP_CONNECTOR_PRIVATE" &&
+    statusByConnectorID[availableConnectorID] === "ready" &&
+    savedMCPConnectorDetails?.url
+  )
+    return (
+      <GreenBanner>
+        <div>
+          <ConnectorConnectedText>
+            <Trans
+              id="esxpva"
+              /* Connected to <0>{privateConnectorAddress}</0> */ values={{
+                privateConnectorAddress,
+              }}
+              components={{
+                0: (
+                  <McpConnectorPrivateSetupLink
+                    data-element-id="mcp-connector-private-setup-link-button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setShowMcpSetupPanel(true);
+                    }}
+                  />
+                ),
+              }}
+            />
+          </ConnectorConnectedText>
+          <PrivateConnectorNote>
+            <Trans
+              id="Z2tX7W" /* Your MCP requests will be routed through your private connector. */
+            />
+          </PrivateConnectorNote>
+        </div>
+      </GreenBanner>
+    );
+  if (availableConnectorID && statusByConnectorID[availableConnectorID] === "not-ready")
+    return (
+      <LoginRequiredCard>
+        <SplitRow gap="4">
+          <Stack grow>
+            <LoginRequiredText>
+              {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
+                ? i18n._({
+                    id: "SYIxS6" /* Login Required */,
+                  })
+                : i18n._({
+                    id: "rrvhQC" /* Setup Required */,
+                  })}
+            </LoginRequiredText>
+            <ConnectorLoginNote>
+              {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
+                ? i18n._({
+                    id: "D1RVvv" /* Please login to use TypingMind Cloud connector. */,
+                  })
+                : i18n._({
+                    id: "iGmdso" /* Please setup your private MCP connector before connecting. */,
+                  })}
+            </ConnectorLoginNote>
+          </Stack>
+          {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" ? (
+            <ThemedButton
+              data-element-id="mcp-connector-login-button"
+              theme="blue"
+              onClick={(event) => {
+                event.stopPropagation();
+                setIsLoading(true);
+              }}
+              className="px-6"
+            >
+              <Row gap="2">
+                <CloudIcon className="w-4 h-4" />
+                <span>
+                  <Trans id="z0t9bb" /* Login */ />
+                </span>
+              </Row>
+            </ThemedButton>
+          ) : availableConnectorID === "MCP_CONNECTOR_PRIVATE" ? (
+            <ThemedButton
+              data-element-id="mcp-connector-private-setup-button"
+              theme="slate"
+              onClick={(event) => {
+                event.stopPropagation();
+                setShowMcpSetupPanel(true);
+              }}
+              className="px-6"
+            >
+              <Trans id="RDjuBN" /* Setup */ />
+            </ThemedButton>
+          ) : null}
+        </SplitRow>
+      </LoginRequiredCard>
+    );
+  return null;
+}
 
 export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID }) {
   const { getAvailableConnectors } = useMcpClients();
@@ -59,7 +196,7 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
   const { cloudTokenPayload } = useCloudToken();
   const availableConnectors = getAvailableConnectors();
   const [availableConnectorID, setAvailableConnectorID] = useState(currentConnectorID || null);
-  const [isChecked, setIsChecked] = useState(false);
+  const [rememberChoice, setRememberChoice] = useState(false);
   const [statusByConnectorID, setStatusByConnectorID] = useState({});
   const [checkingByConnectorID, setCheckingByConnectorID] = useState({});
   const [showMcpSetupPanel, setShowMcpSetupPanel] = useState(false);
@@ -110,7 +247,7 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
   useEffect(() => {
     if (open) {
       setAvailableConnectorID(currentConnectorID || null);
-      setIsChecked(false);
+      setRememberChoice(false);
       setShowMcpSetupPanel(false);
       setIsLoading(false);
       loadConnectors();
@@ -140,40 +277,30 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
     }));
   };
   const email = cloudTokenPayload?.user?.email;
-  const privateConnectorAddress = (() => {
-    if (!savedMCPConnectorDetails?.url) return null;
-    try {
-      const uRL = new URL(savedMCPConnectorDetails.url);
-      const hostname = uRL.hostname;
-      const port = uRL.port || (uRL.protocol === "https:" ? "443" : "80");
-      return `${hostname}:${port}`;
-    } catch {
-      return savedMCPConnectorDetails.url;
-    }
-  })();
-  const setOpen2 = () => {
+  const privateConnectorAddress = getPrivateConnectorAddress(savedMCPConnectorDetails);
+  const closeDialog = () => {
     setOpen(false);
     setAvailableConnectorID(null);
-    setIsChecked(false);
+    setRememberChoice(false);
   };
   return (
     <AppDialog
       data-element-id="mcp-connector-dialog"
       position="top"
       open={open}
-      setOpen={setOpen2}
-      extraWide={true}
+      setOpen={closeDialog}
+      size="xl"
       showCloseButton={false}
     >
       {showMcpSetupPanel ? (
         <McpSetupPanel
           onDoneClick={async () => {
             setShowMcpSetupPanel(false);
-            const found = availableConnectors.find(
+            const matchingConnector = availableConnectors.find(
               (availableConnector) => availableConnector.id === "MCP_CONNECTOR_PRIVATE",
             );
-            if (found) {
-              await checkConnectorStatus(found);
+            if (matchingConnector) {
+              await checkConnectorStatus(matchingConnector);
             }
           }}
         />
@@ -192,11 +319,11 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
             <CloudLoginForm
               onLoggedIn={async () => {
                 setIsLoading(false);
-                const found = availableConnectors.find(
+                const matchingConnector = availableConnectors.find(
                   (availableConnector) => availableConnector.id === "MCP_CONNECTOR_TM_CLOUD",
                 );
-                if (found) {
-                  await checkConnectorStatus(found);
+                if (matchingConnector) {
+                  await checkConnectorStatus(matchingConnector);
                 }
               }}
             />
@@ -249,234 +376,29 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
               </ConnectorDeviceColumn>
             </YourDeviceRow>
           </Stack>
-          <Stack space="3" mb="6">
-            {availableConnectors.map((availableConnector) => (
-              <McpConnectorItem
-                data-element-id="mcp-connector-item"
-                data-element-key={availableConnector.id}
-                onClick={() => setAvailableConnectorID(availableConnector.id)}
-                className={joinClassNames(
-                  "border-2",
-                  availableConnectorID === availableConnector.id
-                    ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-                    : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600",
-                )}
-                key={availableConnector.id}
-              >
-                <Column responsiveRow className="sm:items-start" gap="3">
-                  <ConnectorOptionRadio
-                    className={
-                      availableConnectorID === availableConnector.id
-                        ? "border-blue-500 bg-blue-500"
-                        : "border-gray-400 dark:border-gray-500"
-                    }
-                  >
-                    {availableConnectorID === availableConnector.id ? (
-                      <Box box="2" rounded="full" fill="white" />
-                    ) : null}
-                  </ConnectorOptionRadio>
-                  <CheckingColumn>
-                    <Stack grow>
-                      <Row gap="2" weight="semibold" tone="grayStrong">
-                        {availableConnector.id === "MCP_CONNECTOR_TM_CLOUD" ? (
-                          <CloudConnectorIcon />
-                        ) : availableConnector.id === "MCP_CONNECTOR_PRIVATE" ? (
-                          <PrivateConnectorIcon />
-                        ) : null}
-                        <span>{availableConnector.name}</span>
-                      </Row>
-                      {availableConnector.description ? (
-                        <Box tone="gray" textSize="xs" mt="1">
-                          {availableConnector.description}
-                        </Box>
-                      ) : null}
-                    </Stack>
-                    {statusByConnectorID[availableConnector.id] ? (
-                      <Row gap="2" shrinkNone>
-                        {statusByConnectorID[availableConnector.id] === "checking" ? (
-                          <>
-                            <LoadingSpinner className="w-3 h-3 text-gray-400" />
-                            <Text tone="gray" scale="xs">
-                              <Trans id="pWT04I" /* Checking... */ />
-                            </Text>
-                          </>
-                        ) : statusByConnectorID[availableConnector.id] === "ready" ? (
-                          <>
-                            <ConnectorToolButton
-                              data-element-id="mcp-connector-refresh-button"
-                              onClick={(event) => recheckConnector(event, availableConnector)}
-                              disabled={checkingByConnectorID[availableConnector.id]}
-                              className={joinClassNames(
-                                "hover:text-gray-600 dark:hover:text-gray-300",
-                                checkingByConnectorID[availableConnector.id] &&
-                                  "opacity-50 cursor-not-allowed",
-                              )}
-                              title={i18n._({
-                                id: "pTGa_J" /* Refresh status */,
-                              })}
-                            >
-                              <RefreshIcon
-                                className={joinClassNames(
-                                  "w-3 h-3",
-                                  checkingByConnectorID[availableConnector.id] && "animate-spin",
-                                )}
-                              />
-                            </ConnectorToolButton>
-                            <Box box="3" rounded="full" fill="green" />
-                            <OnlineText>
-                              <Trans id="oXOSPE" /* Online */ />
-                            </OnlineText>
-                          </>
-                        ) : statusByConnectorID[availableConnector.id] === "not-ready" ? (
-                          <>
-                            <ConnectorToolButton
-                              data-element-id="mcp-connector-refresh-button"
-                              onClick={(event) => recheckConnector(event, availableConnector)}
-                              disabled={checkingByConnectorID[availableConnector.id]}
-                              className={joinClassNames(
-                                "hover:text-gray-600 dark:hover:text-gray-300",
-                                checkingByConnectorID[availableConnector.id] &&
-                                  "opacity-50 cursor-not-allowed",
-                              )}
-                              title={i18n._({
-                                id: "pTGa_J" /* Refresh status */,
-                              })}
-                            >
-                              <RefreshIcon
-                                className={joinClassNames(
-                                  "w-3 h-3",
-                                  checkingByConnectorID[availableConnector.id] && "animate-spin",
-                                )}
-                              />
-                            </ConnectorToolButton>
-                            <Box box="3" rounded="full" className="bg-gray-400" />
-                            <SetupRequiredText>
-                              <Trans id="rrvhQC" /* Setup Required */ />
-                            </SetupRequiredText>
-                          </>
-                        ) : null}
-                      </Row>
-                    ) : null}
-                  </CheckingColumn>
-                </Column>
-              </McpConnectorItem>
-            ))}
-          </Stack>
-          {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" &&
-          statusByConnectorID[availableConnectorID] === "ready" &&
-          cloudTokenPayload?.user?.email ? (
-            <GreenBanner>
-              <div>
-                <ConnectedTo0PrivateConnectorAText>
-                  <Trans
-                    id="jm8fwM"
-                    /* Logged in as <0>{cloudUserEmail}</0> */ values={{
-                      cloudUserEmail: email,
-                    }}
-                    components={{
-                      0: <span className="font-mono" />,
-                    }}
-                  />
-                </ConnectedTo0PrivateConnectorAText>
-                <PrivateConnectorNote>
-                  <Trans
-                    id="yiqGVh" /* Your MCP requests will be routed through TypingMind Cloud. */
-                  />
-                </PrivateConnectorNote>
-              </div>
-            </GreenBanner>
-          ) : availableConnectorID === "MCP_CONNECTOR_PRIVATE" &&
-            statusByConnectorID[availableConnectorID] === "ready" &&
-            savedMCPConnectorDetails?.url ? (
-            <GreenBanner>
-              <div>
-                <ConnectedTo0PrivateConnectorAText>
-                  <Trans
-                    id="esxpva"
-                    /* Connected to <0>{privateConnectorAddress}</0> */ values={{
-                      privateConnectorAddress,
-                    }}
-                    components={{
-                      0: (
-                        <McpConnectorPrivateSetupLink
-                          data-element-id="mcp-connector-private-setup-link-button"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            setShowMcpSetupPanel(true);
-                          }}
-                        />
-                      ),
-                    }}
-                  />
-                </ConnectedTo0PrivateConnectorAText>
-                <PrivateConnectorNote>
-                  <Trans
-                    id="Z2tX7W" /* Your MCP requests will be routed through your private connector. */
-                  />
-                </PrivateConnectorNote>
-              </div>
-            </GreenBanner>
-          ) : availableConnectorID && statusByConnectorID[availableConnectorID] === "not-ready" ? (
-            <LoginRequiredCard>
-              <SplitRow gap="4">
-                <Stack grow>
-                  <LoginRequiredText>
-                    {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
-                      ? i18n._({
-                          id: "SYIxS6" /* Login Required */,
-                        })
-                      : i18n._({
-                          id: "rrvhQC" /* Setup Required */,
-                        })}
-                  </LoginRequiredText>
-                  <ConnectorLoginNote>
-                    {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
-                      ? i18n._({
-                          id: "D1RVvv" /* Please login to use TypingMind Cloud connector. */,
-                        })
-                      : i18n._({
-                          id: "iGmdso" /* Please setup your private MCP connector before connecting. */,
-                        })}
-                  </ConnectorLoginNote>
-                </Stack>
-                {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" ? (
-                  <ThemedButton
-                    data-element-id="mcp-connector-login-button"
-                    theme="blue"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setIsLoading(true);
-                    }}
-                    className="px-6"
-                  >
-                    <Row gap="2">
-                      <CloudIcon className="w-4 h-4" />
-                      <span>
-                        <Trans id="z0t9bb" /* Login */ />
-                      </span>
-                    </Row>
-                  </ThemedButton>
-                ) : availableConnectorID === "MCP_CONNECTOR_PRIVATE" ? (
-                  <ThemedButton
-                    data-element-id="mcp-connector-private-setup-button"
-                    theme="slate"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setShowMcpSetupPanel(true);
-                    }}
-                    className="px-6"
-                  >
-                    <Trans id="RDjuBN" /* Setup */ />
-                  </ThemedButton>
-                ) : null}
-              </SplitRow>
-            </LoginRequiredCard>
-          ) : null}
+          <AvailableConnectorList
+            availableConnectors={availableConnectors}
+            setAvailableConnectorID={setAvailableConnectorID}
+            availableConnectorID={availableConnectorID}
+            statusByConnectorID={statusByConnectorID}
+            recheckConnector={recheckConnector}
+            checkingByConnectorID={checkingByConnectorID}
+          />
+          <ConnectorDetails
+            availableConnectorID={availableConnectorID}
+            statusByConnectorID={statusByConnectorID}
+            cloudTokenPayload={cloudTokenPayload}
+            email={email}
+            savedMCPConnectorDetails={savedMCPConnectorDetails}
+            privateConnectorAddress={privateConnectorAddress}
+            setShowMcpSetupPanel={setShowMcpSetupPanel}
+            setIsLoading={setIsLoading}
+          />
           <Stack mb="6">
             <LabeledCheckbox
               data-element-id="mcp-connector-remember-checkbox"
-              checked={isChecked}
-              onChange={(event) => setIsChecked(event.target.checked)}
+              checked={rememberChoice}
+              onChange={(event) => setRememberChoice(event.target.checked)}
               label={i18n._({
                 id: "18_9zf" /* Remember this choice for all future connections */,
               })}
@@ -487,7 +409,7 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
             <ThemedButton
               data-element-id="mcp-connector-cancel-button"
               theme="slate"
-              onClick={setOpen2}
+              onClick={closeDialog}
               className="px-6"
             >
               <Trans id="dEgA5A" /* Cancel */ />
@@ -499,11 +421,11 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
                 if (availableConnectorID) {
                   onSelect({
                     connectorID: availableConnectorID,
-                    rememberChoice: isChecked,
+                    rememberChoice,
                   });
                   setOpen(false);
                   setAvailableConnectorID(null);
-                  setIsChecked(false);
+                  setRememberChoice(false);
                 }
               }}
               disabled={

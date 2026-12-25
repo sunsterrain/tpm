@@ -1,7 +1,6 @@
 import { ThemedButton } from "./ThemedButton.jsx";
 import { useLingui } from "@lingui/react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
-import { GenIcon } from "react-icons";
 import {
   DialogPanel,
   Dialog,
@@ -21,149 +20,23 @@ import {
   TransitionChildSection,
 } from "./DialogElements.jsx";
 
-export function DevicesIcon(props) {
-  return GenIcon({
-    tag: "svg",
-    attr: {
-      viewBox: "0 0 24 24",
-    },
-    child: [
-      {
-        tag: "path",
-        attr: {
-          fill: "none",
-          d: "M0 0h24v24H0z",
-        },
-        child: [],
-      },
-      {
-        tag: "path",
-        attr: {
-          d: "M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z",
-        },
-        child: [],
-      },
-    ],
-  })(props);
-}
-
-export function DownloadIcon(props) {
-  return GenIcon({
-    tag: "svg",
-    attr: {
-      viewBox: "0 0 24 24",
-    },
-    child: [
-      {
-        tag: "path",
-        attr: {
-          fill: "none",
-          d: "M0 0h24v24H0z",
-        },
-        child: [],
-      },
-      {
-        tag: "path",
-        attr: {
-          d: "M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z",
-        },
-        child: [],
-      },
-    ],
-  })(props);
-}
-
-export function FeedbackIcon(props) {
-  return GenIcon({
-    tag: "svg",
-    attr: {
-      viewBox: "0 0 24 24",
-    },
-    child: [
-      {
-        tag: "path",
-        attr: {
-          fill: "none",
-          d: "M0 0h24v24H0z",
-        },
-        child: [],
-      },
-      {
-        tag: "path",
-        attr: {
-          d: "M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z",
-        },
-        child: [],
-      },
-    ],
-  })(props);
-}
-
-export function InstallDesktopIcon(props) {
-  return GenIcon({
-    tag: "svg",
-    attr: {
-      viewBox: "0 0 24 24",
-    },
-    child: [
-      {
-        tag: "path",
-        attr: {
-          fill: "none",
-          d: "M0 0h24v24H0z",
-        },
-        child: [],
-      },
-      {
-        tag: "path",
-        attr: {
-          d: "M20 17H4V5h8V3H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h4v2h8v-2h4c1.1 0 2-.9 2-2v-3h-2v3z",
-        },
-        child: [],
-      },
-      {
-        tag: "path",
-        attr: {
-          d: "m17 14 5-5-1.41-1.41L18 10.17V3h-2v7.17l-2.59-2.58L12 9z",
-        },
-        child: [],
-      },
-    ],
-  })(props);
-}
-
-export function MoreVerticalIcon(props) {
-  return GenIcon({
-    tag: "svg",
-    attr: {
-      viewBox: "0 0 24 24",
-    },
-    child: [
-      {
-        tag: "path",
-        attr: {
-          fill: "none",
-          d: "M0 0h24v24H0V0z",
-        },
-        child: [],
-      },
-      {
-        tag: "path",
-        attr: {
-          d: "M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z",
-        },
-        child: [],
-      },
-    ],
-  })(props);
-}
-
 const FreezeView = ({ children, freeze }) => {
   const childrenRef = useRef(children);
   if (!freeze) {
     childrenRef.current = children;
   }
   return <>{freeze ? childrenRef.current : children}</>;
+};
+
+/** Widest a dialog grows on screens larger than a phone. */
+const DIALOG_WIDTH_CLASS_NAMES = {
+  sm: "sm:max-w-sm",
+  lg: "sm:max-w-lg",
+  xl: "sm:max-w-xl",
+  "2xl": "sm:max-w-2xl",
+  "3xl": "sm:max-w-3xl",
+  "5xl": "sm:max-w-5xl",
+  "7xl": "sm:max-w-7xl",
 };
 
 export function AppDialog({
@@ -175,12 +48,7 @@ export function AppDialog({
   setOpen,
   hideOverflow = true,
   children,
-  wide,
-  extraWide,
-  wide3,
-  max,
-  fiveXlWide,
-  sevenXlWide,
+  size = "sm",
   customZ,
   closeButtonClassName,
   draggable = false,
@@ -212,7 +80,7 @@ export function AppDialog({
       );
     };
   }, [open, id, setOpeningPopupIDs]);
-  const _ = (
+  const dialogPanel = (
     <TransitionChild
       as={Fragment}
       enter="ease-out duration-300"
@@ -230,19 +98,7 @@ export function AppDialog({
           position === "top" ? " sm:align-top" : " sm:align-middle",
           hideOverflow ? "overflow-hidden" : "",
           padding ? " sm:p-6 p-4" : "",
-          wide
-            ? " sm:max-w-lg"
-            : extraWide
-              ? "sm:max-w-xl"
-              : wide3
-                ? "sm:max-w-2xl"
-                : max
-                  ? "sm:max-w-3xl"
-                  : fiveXlWide
-                    ? "sm:max-w-5xl"
-                    : sevenXlWide
-                      ? "sm:max-w-7xl"
-                      : " sm:max-w-sm",
+          DIALOG_WIDTH_CLASS_NAMES[size],
         )}
       >
         {draggable ? (
@@ -326,10 +182,10 @@ export function AppDialog({
                   setOpenDialogCount((previousCount) => previousCount - 1);
                 }}
               >
-                {_}
+                {dialogPanel}
               </ReactDraggable.default>
             ) : (
-              _
+              dialogPanel
             )}
           </FreezeView>
         </TransitionChildSection>

@@ -1,3 +1,4 @@
+import { EstimatedCostPanel } from "./EstimatedCostPanel.jsx";
 import { formatTokenCount } from "../generation/formatTokenCount.js";
 import { formatBytes } from "../../../shared/utils/text.js";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
@@ -5,15 +6,11 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { Panel } from "../ui/Panel.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Heading } from "../../../shared/ui/Heading.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { StatPanel } from "../ui/StatPanel.jsx";
-import { MutedHintIcon } from "../ui/MutedHintIcon.jsx";
-import { StatHeadingRow } from "../ui/StatHeadingRow.jsx";
-import { StatLabel } from "../../../shared/ui/text/StatLabel.jsx";
 
 export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCostEstimation }) {
   const tokenUsage = response?.tokenUsage || {};
@@ -21,7 +18,7 @@ export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCo
   const createdAt =
     messages.filter((message) => message.role === "user")[0]?.createdAt || messages[0]?.createdAt;
   const message = messages.filter((message) => message.role === "assistant").slice(-1)[0];
-  const createdAt2 = message?.createdAt || messages[messages.length - 1]?.createdAt;
+  const messageCreatedAt = message?.createdAt || messages[messages.length - 1]?.createdAt;
   const title = response?.combined
     ? i18n._({
         id: "C5ATQG" /* Finalized response */,
@@ -32,7 +29,7 @@ export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCo
       data-element-id="multi-response-stats-dialog"
       open={open}
       setOpen={setOpen}
-      extraWide={true}
+      size="xl"
       position="top"
     >
       <Stack space="4">
@@ -49,13 +46,13 @@ export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCo
                 </Text>
               </Row>
             ) : null}
-            {createdAt2 ? (
+            {messageCreatedAt ? (
               <Row tone="soft" gap="2">
                 <span className="min-w-[71px]">
                   <Trans id="JGvwnU" /* Last used */ />:
                 </span>
                 <Text weight="medium" tone="strong">
-                  {new Date(createdAt2).toLocaleString()}
+                  {new Date(messageCreatedAt).toLocaleString()}
                 </Text>
               </Row>
             ) : null}
@@ -92,20 +89,7 @@ export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCo
                 {formatBytes(JSON.stringify(response || {}).length)}
               </StatPanel>
               {showCostEstimation && tokenUsage.totalCostUSD > 0 ? (
-                <Panel layout="column" gap="2">
-                  <StatLabel>
-                    <Trans id="OPndva" /* Estimated cost */ />
-                  </StatLabel>
-                  <StatHeadingRow
-                    data-tooltip-id="global"
-                    data-tooltip-content={i18n._({
-                      id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
-                    })}
-                  >
-                    <Text tone="strong">{`$${(tokenUsage.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
-                    <MutedHintIcon />
-                  </StatHeadingRow>
-                </Panel>
+                <EstimatedCostPanel totalCostUSD={tokenUsage.totalCostUSD} />
               ) : null}
             </ResponsiveGrid>
           </Stack>

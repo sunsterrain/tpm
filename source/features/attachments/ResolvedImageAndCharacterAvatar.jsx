@@ -37,7 +37,7 @@ function isTrustedSyncBlobURL(url) {
 }
 
 export function ResolvedImage({ src, className, ...rest }) {
-  const [src2, setSrc] = useState(src);
+  const [resolvedSrc, setResolvedSrc] = useState(src);
   useEffect(() => {
     let isCancelled = false;
     if (isTrustedSyncBlobURL(src)) {
@@ -49,11 +49,11 @@ export function ResolvedImage({ src, className, ...rest }) {
             },
           ]);
           if (isCancelled) return;
-          setSrc(blobPresignTokens?.[0]?.url || src);
+          setResolvedSrc(blobPresignTokens?.[0]?.url || src);
         } catch (error) {
           console.error("Failed to resolve image URL", error);
           if (!isCancelled) {
-            setSrc(src);
+            setResolvedSrc(src);
           }
         }
       })();
@@ -61,13 +61,13 @@ export function ResolvedImage({ src, className, ...rest }) {
         isCancelled = true;
       };
     }
-    setSrc(removePresignParameters(src));
+    setResolvedSrc(removePresignParameters(src));
     return;
   }, [src]);
   return (
     <img
       {...rest}
-      src={src2}
+      src={resolvedSrc}
       className={joinClassNames("error-fallback-gray", className)}
     />
   );

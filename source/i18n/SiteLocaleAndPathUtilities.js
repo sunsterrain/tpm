@@ -2,12 +2,12 @@ import SupportedLocaleCatalog, {
   SupportedLocaleCatalogApi,
 } from "./SupportedLocaleCatalog.js";
 
-const filtered = (SupportedLocaleCatalog ?? SupportedLocaleCatalogApi).filter(
-  (item) => !item.hidden,
-);
+const siteLanguages = (
+  SupportedLocaleCatalog ?? SupportedLocaleCatalogApi
+).filter((item) => !item.hidden);
 
-const mapped = filtered.map((item) => item.locale);
-const filtered2 = mapped.filter((item) => item !== "en");
+const siteLocales = siteLanguages.map((item) => item.locale);
+const prefixedLocales = siteLocales.filter((item) => item !== "en");
 const items = [
   "/apikey",
   "/apps",
@@ -36,7 +36,7 @@ const isLocalizedMarketingPath = (pathname) => {
   return matches || isListedPath || isInLocalizedSection;
 };
 
-const isSiteLocale = (locale) => mapped.includes(locale);
+const isSiteLocale = (locale) => siteLocales.includes(locale);
 const splitPathAndSuffix = (pathWithSuffix) => {
   const suffixIndex = pathWithSuffix.search(/[?#]/);
   return suffixIndex === -1
@@ -47,7 +47,7 @@ const splitPathAndSuffix = (pathWithSuffix) => {
 const getSiteLocaleFromPath = (pathWithSuffix) => {
   const [pathname] = splitPathAndSuffix(pathWithSuffix || "");
   const [, firstSegment] = pathname.split("/");
-  return filtered2.includes(firstSegment) ? firstSegment : "en";
+  return prefixedLocales.includes(firstSegment) ? firstSegment : "en";
 };
 
 const removeSiteLocaleFromPath = (pathWithSuffix) => {
@@ -58,29 +58,29 @@ const removeSiteLocaleFromPath = (pathWithSuffix) => {
     : (pathname.slice(siteLocaleFromPath.length + 1) || text) + suffix;
 };
 
-const _ = "siteLocale";
+const SITE_LOCALE_QUERY_PARAM = "siteLocale";
 const SiteLocaleAndPathUtilities = {
-  SITE_LOCALE_QUERY_PARAM: _,
+  SITE_LOCALE_QUERY_PARAM,
   getPathWithQuery: ({ pathname, query }) => {
-    const uRLSearchParams = new URLSearchParams();
+    const searchParams = new URLSearchParams();
     Object.entries(query || {})
-      .filter(([key]) => key !== _)
+      .filter(([key]) => key !== SITE_LOCALE_QUERY_PARAM)
       .forEach(([queryKey, queryValue]) => {
         []
           .concat(queryValue)
-          .forEach((item) => uRLSearchParams.append(queryKey, item));
+          .forEach((item) => searchParams.append(queryKey, item));
       });
-    const uRLSearchParams2 = uRLSearchParams.toString();
-    return uRLSearchParams2 ? `${pathname}?${uRLSearchParams2}` : pathname;
+    const queryString = searchParams.toString();
+    return queryString ? `${pathname}?${queryString}` : pathname;
   },
   DEFAULT_SITE_LOCALE: "en",
-  INDEXABLE_LOCALES: mapped,
+  INDEXABLE_LOCALES: siteLocales,
   LOCALE_HOME_PAGE: text,
   LOCALIZED_MARKETING_PAGES: items,
   LOCALIZED_MARKETING_SECTIONS: LOCALIZED_SECTION_PATHS,
-  PREFIXED_SITE_LOCALES: filtered2,
-  SITE_LANGUAGES: filtered,
-  SITE_LOCALES: mapped,
+  PREFIXED_SITE_LOCALES: prefixedLocales,
+  SITE_LANGUAGES: siteLanguages,
+  SITE_LOCALES: siteLocales,
   SITE_LOCALE_COOKIE: "locale",
   SITE_LOCALE_COOKIE_DAYS: 30,
   getLocalizedPath: (pathWithSuffix, targetLocale) => {

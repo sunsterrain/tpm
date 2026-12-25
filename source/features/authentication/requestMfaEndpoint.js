@@ -11,9 +11,9 @@ export async function requestMfaEndpoint({ path, body, method = "POST" }) {
       credentials: "include",
     });
     const responseData = await response.json().catch(() => ({}));
-    const NumberResult = Number(response.headers.get("Retry-After"));
-    if (responseData && NumberResult > 0) {
-      responseData.retryAfterSeconds = NumberResult;
+    const retryAfterSeconds = Number(response.headers.get("Retry-After"));
+    if (responseData && retryAfterSeconds > 0) {
+      responseData.retryAfterSeconds = retryAfterSeconds;
     }
     return {
       ok: response.ok,

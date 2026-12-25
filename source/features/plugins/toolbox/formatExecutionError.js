@@ -15,7 +15,7 @@ export async function formatExecutionError({
     line: cause?.line,
     column: cause?.column,
   };
-  const matches =
+  const hasSourceLocation =
     source === "submitted code" &&
     Number.isInteger(line) &&
     line > 0 &&
@@ -30,7 +30,7 @@ export async function formatExecutionError({
   }
   if (source && line && column) {
     items.push(`Source: ${source}, line ${line}, column ${column}`);
-    if (matches && typeof code == "string") {
+    if (hasSourceLocation && typeof code == "string") {
       items.push(
         handleCodeLine({
           code,
@@ -44,7 +44,7 @@ export async function formatExecutionError({
     language === "javascript" &&
     name === "SyntaxError" &&
     stage === "code compilation" &&
-    !matches &&
+    !hasSourceLocation &&
     typeof code == "string"
   ) {
     try {

@@ -22,7 +22,7 @@ export function RenamePasskeyPanel({ name, loading, error, onSubmit, onCancel })
         cancelLabel={translate({
           id: "dEgA5A" /* Cancel */,
         })}
-        loading={loading}
+        readOnly={loading}
         error={error}
         onSubmit={onSubmit}
         onCancel={onCancel}

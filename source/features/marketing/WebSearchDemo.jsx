@@ -196,7 +196,7 @@ export function WebSearchDemo() {
       imageSrc: "/assets/landing-page/plugins/render-html-plugin.webp",
     },
   ];
-  const renderStack = ({ plugin }) => (
+  const renderPluginDemo = ({ plugin }) => (
     <WebSearchDemoCard>
       <Row gap="3">
         <WebSearchDemoLogo>
@@ -235,7 +235,7 @@ export function WebSearchDemo() {
         <Row gapX="4">
           {items.slice(0, 10).map((plugin) => (
             <CenteredRow key={plugin.name}>
-              {renderStack({
+              {renderPluginDemo({
                 plugin,
               })}
             </CenteredRow>
@@ -250,7 +250,7 @@ export function WebSearchDemo() {
         <Row gapX="4">
           {items.slice(10, 20).map((plugin) => (
             <CenteredRow key={plugin.name}>
-              {renderStack({
+              {renderPluginDemo({
                 plugin,
               })}
             </CenteredRow>

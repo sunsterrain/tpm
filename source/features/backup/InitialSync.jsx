@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
-import { initialSyncProgress, syncPhaseOrder, visibleSyncPhases } from "../chat/ChatPage.jsx";
+import { initialSyncProgress, syncPhaseOrder, visibleSyncPhases } from "./syncPhases.js";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import {
   appendProgressSample,
@@ -30,6 +30,51 @@ import {
   SyncPercentText,
   SyncStepCircle,
 } from "./InitialSyncElements.jsx";
+
+function SyncTimeRemaining({ isFinishing, hasProgress, secondsRemaining }) {
+  if (isFinishing) return <Trans id="e8n_SQ" /* Opening your workspace… */ />;
+  if (!hasProgress) return <Trans id="JD3In6" /* Starting… */ />;
+  if (secondsRemaining === null) return <Trans id="eqG_ck" /* Estimating time left… */ />;
+  if (secondsRemaining < 10) return <Trans id="SA5YVz" /* A few seconds left */ />;
+  if (secondsRemaining < 55) {
+    const roundedSeconds = 5 * Math.round(secondsRemaining / 5);
+    return (
+      <Trans
+        id="hJHiET"
+        /* About {roundedSeconds} seconds left */ values={{
+          roundedSeconds,
+        }}
+      />
+    );
+  }
+  const roundedMinutes = Math.round(secondsRemaining / 60);
+  return (
+    <Trans
+      id="qCF04z"
+      /* About {roundedMinutes} minutes left */ values={{
+        roundedMinutes,
+      }}
+    />
+  );
+}
+
+function SyncedChatCount({ progress }) {
+  const { i18n } = useLingui();
+  const completedChats = i18n.number(progress.completedChats);
+  if (progress.totalChats > 0) {
+    const totalChats = i18n.number(progress.totalChats);
+    return (
+      <Trans
+        id="JzdlLe"
+        /* {completedChats} of {totalChats} */ values={{
+          completedChats,
+          totalChats,
+        }}
+      />
+    );
+  }
+  return progress.totalChats === null && progress.completedChats > 0 ? completedChats : null;
+}
 
 function getStepStatus({ stepIndex, currentPhaseIndex }) {
   return stepIndex < currentPhaseIndex
@@ -99,9 +144,9 @@ export function InitialSync({ active, failedHint, footer }) {
     syncEventRef,
     enabled: active,
   });
-  const matches = progress.phase === SYNC_PHASE.finishing;
-  const matches2 = progress.fraction !== null;
-  const progressPercent = matches2 ? Math.floor(100 * progress.fraction) : null;
+  const isFinishing = progress.phase === SYNC_PHASE.finishing;
+  const hasProgress = progress.fraction !== null;
+  const progressPercent = hasProgress ? Math.floor(100 * progress.fraction) : null;
   const index = syncPhaseOrder.indexOf(progress.phase);
   return (
     <>
@@ -157,40 +202,18 @@ export function InitialSync({ active, failedHint, footer }) {
           <Stack mt="8">
             <SplitRow className="min-h-[30px]" align="end" gap="4">
               <SyncPercentText>
-                {matches2
+                {hasProgress
                   ? i18n.number(progressPercent / 100, {
                       style: "percent",
                     })
                   : null}
               </SyncPercentText>
               <Text align="end" scale="sm" tone="grayMuted">
-                {(() => {
-                  if (matches) return <Trans id="e8n_SQ" /* Opening your workspace… */ />;
-                  if (!matches2) return <Trans id="JD3In6" /* Starting… */ />;
-                  if (secondsRemaining === null)
-                    return <Trans id="eqG_ck" /* Estimating time left… */ />;
-                  if (secondsRemaining < 10) return <Trans id="SA5YVz" /* A few seconds left */ />;
-                  if (secondsRemaining < 55) {
-                    const roundedSeconds = 5 * Math.round(secondsRemaining / 5);
-                    return (
-                      <Trans
-                        id="hJHiET"
-                        /* About {roundedSeconds} seconds left */ values={{
-                          roundedSeconds,
-                        }}
-                      />
-                    );
-                  }
-                  const roundedMinutes = Math.round(secondsRemaining / 60);
-                  return (
-                    <Trans
-                      id="qCF04z"
-                      /* About {roundedMinutes} minutes left */ values={{
-                        roundedMinutes,
-                      }}
-                    />
-                  );
-                })()}
+                <SyncTimeRemaining
+                  isFinishing={isFinishing}
+                  hasProgress={hasProgress}
+                  secondsRemaining={secondsRemaining}
+                />
               </Text>
             </SplitRow>
             <FirstSyncProgressBar
@@ -200,10 +223,10 @@ export function InitialSync({ active, failedHint, footer }) {
               })}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={matches2 ? progressPercent : undefined}
+              aria-valuenow={hasProgress ? progressPercent : undefined}
               data-element-id="first-sync-progress-bar"
             >
-              {matches2 ? (
+              {hasProgress ? (
                 <Box
                   rounded="full"
                   fullHeight
@@ -257,31 +280,14 @@ export function InitialSync({ active, failedHint, footer }) {
                   </Text>
                   {stepStatus === "active" ? (
                     <Text tabular tone="grayMuted">
-                      {(() => {
-                        const completedChats = i18n.number(progress.completedChats);
-                        if (progress.totalChats > 0) {
-                          const totalChats = i18n.number(progress.totalChats);
-                          return (
-                            <Trans
-                              id="JzdlLe"
-                              /* {completedChats} of {totalChats} */ values={{
-                                completedChats,
-                                totalChats,
-                              }}
-                            />
-                          );
-                        }
-                        return progress.totalChats === null && progress.completedChats > 0
-                          ? completedChats
-                          : null;
-                      })()}
+                      <SyncedChatCount progress={progress} />
                     </Text>
                   ) : null}
                 </Row>
               );
             })}
           </ol>
-          {isStalled && !matches ? (
+          {isStalled && !isFinishing ? (
             <SlowSyncNotice>
               <Trans id="6vhi7n" /* This is taking longer than usual. */ />{" "}
               <button

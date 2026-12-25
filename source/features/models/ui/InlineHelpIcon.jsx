@@ -1,4 +1,4 @@
-import { HelpCircleOutlineIcon } from "../../../shared/icons/ReactIconsLargeSolidPack.js";
+import { HelpCircleOutlineIcon } from "../../../shared/icons/HelpCircleOutlineIcon.jsx";
 
 export function InlineHelpIcon(props) {
   return <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" {...props} />;

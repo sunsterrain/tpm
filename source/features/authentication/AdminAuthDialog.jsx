@@ -8,10 +8,41 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.jsx";
-import {
-  AdminAuthHeading,
-  AdminAuthPanel,
-} from "./AdminAuthDialogElements.jsx";
+import { AdminAuthHeading, AdminAuthPanel } from "./AdminAuthDialogElements.jsx";
+
+function TrialExplanation({ hasOrgHadTrial, hostConfig }) {
+  if (hasOrgHadTrial && hostConfig.currentUserCanStartTrial)
+    return (
+      <Paragraph mt="2" scale="sm" tone="captionSlate">
+        {"You currently do not have access to "}
+        <b>{hostConfig.name}</b>. Choose a plan to continue using your AI workspace.
+      </Paragraph>
+    );
+  if (hasOrgHadTrial)
+    return (
+      <Paragraph mt="2" scale="sm" tone="captionSlate">
+        {"You currently do not have access to "}
+        <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan to continue using your AI
+        workspace.
+      </Paragraph>
+    );
+  if (hostConfig.currentUserCanStartTrial)
+    return (
+      <Paragraph mt="2" scale="sm" tone="captionSlate">
+        {"Please start your "}
+        <b>14-day free trial</b>
+        {" to continue using"} <b>{hostConfig.name}</b>.
+      </Paragraph>
+    );
+  return (
+    <Paragraph mt="2" scale="sm" tone="captionSlate">
+      {"Ask a workspace admin to start the "}
+      <b>14-day free trial</b>
+      {" to continue using "}
+      <b>{hostConfig.name}</b>.
+    </Paragraph>
+  );
+}
 
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   const { user } = useHostedUser();
@@ -36,7 +67,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   return (
     <AppDialog
       data-element-id="admin-unauth-dialog"
-      wide={true}
+      size="lg"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
@@ -44,9 +75,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
       {orgActive ? (
         user ? (
           <div>
-            <DialogHeading weight="bold">
-              ⛔ Server License Expired
-            </DialogHeading>
+            <DialogHeading weight="bold">⛔ Server License Expired</DialogHeading>
             <Paragraph my="4" scale="sm" layout="center">
               {"Action Required: "}
               <b>{hostConfig.name}</b>
@@ -104,32 +133,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
           </AdminAuthHeading>
-          {hasOrgHadTrial && hostConfig.currentUserCanStartTrial ? (
-            <Paragraph mt="2" scale="sm" tone="captionSlate">
-              {"You currently do not have access to "}
-              <b>{hostConfig.name}</b>. Choose a plan to continue using your AI
-              workspace.
-            </Paragraph>
-          ) : hasOrgHadTrial ? (
-            <Paragraph mt="2" scale="sm" tone="captionSlate">
-              {"You currently do not have access to "}
-              <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan
-              to continue using your AI workspace.
-            </Paragraph>
-          ) : hostConfig.currentUserCanStartTrial ? (
-            <Paragraph mt="2" scale="sm" tone="captionSlate">
-              {"Please start your "}
-              <b>14-day free trial</b>
-              {" to continue using"} <b>{hostConfig.name}</b>.
-            </Paragraph>
-          ) : (
-            <Paragraph mt="2" scale="sm" tone="captionSlate">
-              {"Ask a workspace admin to start the "}
-              <b>14-day free trial</b>
-              {" to continue using "}
-              <b>{hostConfig.name}</b>.
-            </Paragraph>
-          )}
+          <TrialExplanation hasOrgHadTrial={hasOrgHadTrial} hostConfig={hostConfig} />
           {hostConfig.currentUserCanStartTrial ? (
             <ThemedButton
               data-element-id="admin-unauth-subscribe-link"

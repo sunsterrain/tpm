@@ -11,12 +11,7 @@ import { useMfaVerificationStatus } from "../authentication/useMfaVerificationSt
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { DialogTitleText } from "../../shared/ui/DialogTitleText.jsx";
 
-export function AccountDialog({
-  target,
-  setTarget,
-  showSecurity = true,
-  opensAfterLogin = false,
-}) {
+export function AccountDialog({ target, setTarget, showSecurity = true, opensAfterLogin = false }) {
   const { _ } = useLingui();
   const [isBusy, setIsBusy] = useState(false);
   const { user } = useHostedUser();
@@ -25,7 +20,7 @@ export function AccountDialog({
     enabled: showSecurity && isMissing,
   });
   const hasTarget = !!target;
-  const [target2, setTarget2] = useState(target);
+  const [lastTarget, setLastTarget] = useState(target);
   const [dialogKey, setDialogKey] = useState(0);
   const [hadTarget, setHadTarget] = useState(hasTarget);
   if (hasTarget !== hadTarget) {
@@ -34,14 +29,12 @@ export function AccountDialog({
       setDialogKey((previousCount) => previousCount + 1);
     }
   }
-  if (target && target !== target2) {
-    setTarget2(target);
+  if (target && target !== lastTarget) {
+    setLastTarget(target);
   }
   useMountEffect(() => {
     if (!opensAfterLogin) return;
-    const storedValue = window.sessionStorage.getItem(
-      MFA_OPEN_SECURITY_SESSION_KEY,
-    );
+    const storedValue = window.sessionStorage.getItem(MFA_OPEN_SECURITY_SESSION_KEY);
     if (storedValue) {
       window.sessionStorage.removeItem(MFA_OPEN_SECURITY_SESSION_KEY);
       setTarget(storedValue === "newCodes" ? "newCodes" : "security");
@@ -56,7 +49,7 @@ export function AccountDialog({
   return (
     <AppDialog
       data-element-id="account-dialog"
-      wide={true}
+      size="lg"
       position="top"
       open={hasTarget}
       setOpen={setOpen}
@@ -81,11 +74,11 @@ export function AccountDialog({
           </ThemedButton>
         )}
       </SplitRow>
-      {target2 ? (
+      {lastTarget ? (
         <AccountSecuritySection
           showSecurity={showSecurity}
-          focusSection={target2 === "profile" ? "profile" : "security"}
-          initialSecurityView={target2 === "newCodes" ? "newCodes" : "overview"}
+          focusSection={lastTarget === "profile" ? "profile" : "security"}
+          initialSecurityView={lastTarget === "newCodes" ? "newCodes" : "overview"}
           onBusyChange={handleBusyChange}
           key={`${dialogKey}-${user?.id || ""}`}
         />

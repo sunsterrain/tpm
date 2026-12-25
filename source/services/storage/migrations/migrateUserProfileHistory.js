@@ -13,12 +13,12 @@ export const migrateUserProfileHistory = async () => {
       "TM_useUserProfiles",
       JSON.stringify(userProfiles),
     );
-    const tryParseJsonResult =
+    const parsedJson =
       tryParseJson(getLocalStorage().getItem("TM_useStateUpdateHistory")) || {};
     getLocalStorage().setItem(
       "TM_useStateUpdateHistory",
       JSON.stringify({
-        ...tryParseJsonResult,
+        ...parsedJson,
         userProfiles: new Date().toISOString(),
       }),
     );

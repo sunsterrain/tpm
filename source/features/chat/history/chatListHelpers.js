@@ -5,6 +5,21 @@
 import { getLastMessageDate, latestDate } from "../conversation/messages.js";
 import { getMessageText } from "../conversation/messageText.js";
 
+function getChatPreview(messages) {
+  try {
+    const message = messages
+      .filter((message) => message.role === "assistant" || message.role === "user")
+      .slice(-1)[0];
+    if (!message) return "";
+    const messageText = getMessageText(message.content);
+    if (messageText) return messageText.substring(0, 100);
+    const name = message.tool_calls?.[0]?.function?.name;
+    return name ? `Using ${name}...` : "";
+  } catch (error) {
+    return "";
+  }
+}
+
 /** Reduces saved chats to what the lists need. @param {Array<Chat | null>} items @returns {ChatListItem[]} */
 export const normalizeChats = (items) =>
   /** @type {ChatListItem[]} */ (
@@ -13,7 +28,7 @@ export const normalizeChats = (items) =>
         if (!item) return null;
         try {
           const messages = item.messages || [];
-          const filtered = messages.filter(
+          const matchingMessages = messages.filter(
             (message) => message.role === "user" || message.role === "assistant",
           );
           let lastMessageCreatedAt = messages.length
@@ -23,10 +38,10 @@ export const normalizeChats = (items) =>
             lastMessageCreatedAt =
               item.lastMessageCreatedAt ?? item.updatedAt ?? new Date("2024-05-01");
           }
-          const mapped = messages
+          const messageDates = messages
             .filter((message) => message?.type === "tm_multi_responses")
             .map((message) => getLastMessageDate(message));
-          lastMessageCreatedAt = latestDate([lastMessageCreatedAt, ...mapped]);
+          lastMessageCreatedAt = latestDate([lastMessageCreatedAt, ...messageDates]);
           return {
             id: item.id || item.chatID,
             chatID: item.id || item.chatID,
@@ -41,20 +56,7 @@ export const normalizeChats = (items) =>
             syncedAt: item.syncedAt,
             favoritedAt: item.favoritedAt,
             archivedAt: item.archivedAt,
-            preview: (() => {
-              try {
-                const message = filtered
-                  .filter((message) => message.role === "assistant" || message.role === "user")
-                  .slice(-1)[0];
-                if (!message) return "";
-                const messageText = getMessageText(message.content);
-                if (messageText) return messageText.substring(0, 100);
-                const name = message.tool_calls?.[0]?.function?.name;
-                return name ? `Using ${name}...` : "";
-              } catch (error) {
-                return "";
-              }
-            })(),
+            preview: getChatPreview(matchingMessages),
             title: item.chatTitle,
             chatTitle: item.chatTitle,
             character: item.character

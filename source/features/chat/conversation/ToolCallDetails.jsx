@@ -12,7 +12,7 @@ import { getMessageText } from "./messageText.js";
 import { tryParseJson } from "../../../shared/utils/data.js";
 import { getPluginFunctions } from "../../../services/storage/ChatStorage.js";
 import { useLingui, Trans } from "@lingui/react";
-import { ToolboxCodeInput } from "../../plugins/ToolboxCodeInput.jsx";
+import { ToolboxInputDetails } from "../../plugins/ToolboxInputDetails.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
@@ -33,6 +33,49 @@ import {
   ToolCallTitle,
 } from "./ToolCallDetailsElements.jsx";
 
+function ToolCallResultContent({
+  hasError,
+  toolResultMessage,
+  hasFiles,
+  outputFiles,
+  messageText,
+  codeClassName,
+  getJson,
+}) {
+  if (hasError || !toolResultMessage)
+    return (
+      <ToolCallMessage>
+        {hasError ? (
+          <Trans id="bj7dDK" /* No output. See error details below. */ />
+        ) : (
+          <Trans id="Du-Agp" /* Waiting for tool output… */ />
+        )}
+      </ToolCallMessage>
+    );
+  if (hasFiles)
+    return (
+      <ToolResultScrollArea>
+        {outputFiles.map((block) => (
+          <ContentBlock block={block} key={block.id} />
+        ))}
+      </ToolResultScrollArea>
+    );
+  if (Array.isArray(toolResultMessage.content))
+    return (
+      <ToolResultScrollArea>
+        {toolResultMessage.content.map((block, index) => (
+          <ContentBlock block={block} key={index} />
+        ))}
+      </ToolResultScrollArea>
+    );
+  if (messageText) return <pre className={codeClassName}>{getJson(messageText)}</pre>;
+  return (
+    <Paragraph padding="4" scale="xs" tone="captionGray">
+      <Trans id="3wtgHN" /* No output returned. */ />
+    </Paragraph>
+  );
+}
+
 export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResultMessage }) {
   const { i18n, _: translate } = useLingui();
   if (!toolCall) return null;
@@ -43,12 +86,12 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
       )
     : null;
   const toolResultMessage = getToolResultMessage?.(toolCall);
-  const matches = toolResultMessage?.format === "error";
+  const hasError = toolResultMessage?.format === "error";
   const startedAt = toolResultMessage?.toolExecution?.startedAt;
   const finishedAt = toolResultMessage?.toolExecution?.finishedAt;
-  const matches2 =
+  const hasDuration =
     Number.isFinite(startedAt) && Number.isFinite(finishedAt) && finishedAt >= startedAt;
-  const durationSeconds = matches2
+  const durationSeconds = hasDuration
     ? i18n.number((finishedAt - startedAt) / 1e3, {
         maximumFractionDigits: 3,
       })
@@ -57,14 +100,14 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
   const isPluginOutput = [TM_PLUGIN_OUTPUT_TYPE, PLUGIN_OUTPUT_TYPE].some((item) =>
     (messageText || "").startsWith(`<${item}`),
   );
-  const items = isPluginOutput
+  const outputFiles = isPluginOutput
     ? (toolResultMessage?.pluginResponse?.files || []).filter(
         (file) => file?.type === ATTACHMENT_REF_TYPE && file.id,
       )
     : [];
-  const matches3 = items.length > 0;
-  const arguments2 = toolCall.function?.arguments || "{}";
-  const input = tryParseJson(arguments2);
+  const hasFiles = outputFiles.length > 0;
+  const argumentsText = toolCall.function?.arguments || "{}";
+  const input = tryParseJson(argumentsText);
   const language =
     plugin?.uuid === TOOLBOX_PLUGIN.uuid
       ? {
@@ -76,15 +119,15 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
     const parsedJson = tryParseJson(messageText);
     return parsedJson != null ? JSON.stringify(parsedJson, null, 2) : messageText;
   };
-  const json = getJson(arguments2);
-  const content = matches
+  const json = getJson(argumentsText);
+  const resultText = hasError
     ? messageText ||
       JSON.stringify(toolResultMessage.content, null, 2) ||
       translate({
         id: "OvFVjH" /* Tool execution failed */,
       })
     : "";
-  const _ = !matches && !isPluginOutput && !!messageText;
+  const hasTextOutput = !hasError && !isPluginOutput && !!messageText;
   const title = toolCall.annotations?.title || pluginFunction?.name || toolCall.function?.name;
   const sectionClassName = "overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700";
   const containerClassName =
@@ -112,21 +155,21 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
           </Stack>
         </Row>
         <FailedText
-          className={`ms-auto h-6 items-center ${matches ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
+          className={`ms-auto h-6 items-center ${hasError ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
         >
-          {matches ? (
+          {hasError ? (
             <AlertCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
           ) : toolResultMessage ? (
             <CheckIcon className="h-3.5 w-3.5" aria-hidden="true" />
           ) : null}
-          {matches ? (
+          {hasError ? (
             <Trans id="7Bj3x9" /* Failed */ />
           ) : toolResultMessage ? (
             <Trans id="qqWcBV" /* Completed */ />
           ) : (
             <Trans id="UbRKMZ" /* Pending */ />
           )}
-          {matches2 ? (
+          {hasDuration ? (
             <>
               <Text aria-hidden="true" tone="faint">
                 ·
@@ -162,12 +205,12 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
           <CopyContentButton data-element-id="tool-call-input-copy-button" content={json} />
         </div>
         {language && typeof input?.code == "string" ? (
-          <ToolboxCodeInput input={input} language={language} />
+          <ToolboxInputDetails input={input} language={language} />
         ) : (
           <pre className={codeClassName}>{json}</pre>
         )}
       </section>
-      {!isPluginOutput || matches3 ? (
+      {!isPluginOutput || hasFiles ? (
         <section
           className={sectionClassName}
           aria-label={translate({
@@ -178,43 +221,25 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
             <Heading level={4} scale="sm" weight="medium">
               <Trans id="gh06VD" /* Output */ />
             </Heading>
-            {_ ? (
+            {hasTextOutput ? (
               <CopyContentButton
                 data-element-id="tool-call-output-copy-button"
                 content={messageText}
               />
             ) : null}
           </div>
-          {matches || !toolResultMessage ? (
-            <ToolCallMessage>
-              {matches ? (
-                <Trans id="bj7dDK" /* No output. See error details below. */ />
-              ) : (
-                <Trans id="Du-Agp" /* Waiting for tool output… */ />
-              )}
-            </ToolCallMessage>
-          ) : matches3 ? (
-            <ToolResultScrollArea>
-              {items.map((block) => (
-                <ContentBlock block={block} key={block.id} />
-              ))}
-            </ToolResultScrollArea>
-          ) : Array.isArray(toolResultMessage.content) ? (
-            <ToolResultScrollArea>
-              {toolResultMessage.content.map((block, index) => (
-                <ContentBlock block={block} key={index} />
-              ))}
-            </ToolResultScrollArea>
-          ) : messageText ? (
-            <pre className={codeClassName}>{getJson(messageText)}</pre>
-          ) : (
-            <Paragraph padding="4" scale="xs" tone="captionGray">
-              <Trans id="3wtgHN" /* No output returned. */ />
-            </Paragraph>
-          )}
+          <ToolCallResultContent
+            hasError={hasError}
+            toolResultMessage={toolResultMessage}
+            hasFiles={hasFiles}
+            outputFiles={outputFiles}
+            messageText={messageText}
+            codeClassName={codeClassName}
+            getJson={getJson}
+          />
         </section>
       ) : null}
-      {matches && !isPluginOutput ? (
+      {hasError && !isPluginOutput ? (
         <ErrorSection
           as="section"
           aria-label={translate({
@@ -226,9 +251,9 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
               <AlertCircleIcon className="w-4 h-4" />
               <Trans id="SlfejT" /* Error */ />
             </ErrorHeading>
-            <CopyContentButton data-element-id="tool-call-error-copy-button" content={content} />
+            <CopyContentButton data-element-id="tool-call-error-copy-button" content={resultText} />
           </ErrorRow>
-          <pre className={`${codeClassName} text-red-700 dark:text-red-300`}>{content}</pre>
+          <pre className={`${codeClassName} text-red-700 dark:text-red-300`}>{resultText}</pre>
         </ErrorSection>
       ) : null}
     </Stack>

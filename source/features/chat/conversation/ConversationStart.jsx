@@ -13,7 +13,8 @@ import { useShortcutRenderer } from "../useShortcutRenderer.js";
 import { useHiddenButtons } from "../../settings/appearancePreferences.js";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.js";
 import { useShowEstimatedCost, useShowContextLengthIndicator } from "../chatPreferences.js";
-import { conversationStartActions } from "../ChatPage.jsx";
+import { messageActions } from "../chatActions.jsx";
+import { CHAT_TOOLBAR_ACTIONS } from "../composer/CHAT_TOOLBAR_ACTIONS.js";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
@@ -46,9 +47,18 @@ import {
   HeaderActionLabel,
   HeaderCountBadge,
   HeaderInfoBadge,
-  ItemDataElementIdItemIdSection,
+  HeaderActionItem,
   PinnedMessageCount,
 } from "./ConversationStartElements.jsx";
+
+const conversationStartActions = messageActions
+  .filter((messageAction) => CHAT_TOOLBAR_ACTIONS.includes(messageAction.id))
+  .concat({
+    id: "chat-info",
+    label: "About this chat",
+    icon: CommentAlertIcon,
+    dataElementID: "chat-info-button",
+  });
 
 export const ConversationStart = memo(function ConversationStart({
   modelInfo,
@@ -77,7 +87,7 @@ export const ConversationStart = memo(function ConversationStart({
   isChatInfoOpen,
   onToggleChatInfo,
 }) {
-  const [keyboardShortcuts2] = useKeyboardShortcuts(keyboardShortcuts);
+  const [savedShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
   const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
   const chatRuntimeContext = useChatRuntimeContext();
   const { chatFeatures } = chatRuntimeContext.serverHostConfig || {};
@@ -88,10 +98,10 @@ export const ConversationStart = memo(function ConversationStart({
   const [showChatMinimap, setShowChatMinimap] = useState(false);
   const options = {
     ...keyboardShortcuts,
-    ...keyboardShortcuts2,
+    ...savedShortcuts,
   };
   const buttonRef = useRef(null);
-  const updateFlag = useCallback((event) => {
+  const toggleChatMinimap = useCallback((event) => {
     event.preventDefault();
     event.stopPropagation();
     setShowChatMinimap((previousFlag) => !previousFlag);
@@ -105,15 +115,16 @@ export const ConversationStart = memo(function ConversationStart({
     selectedMultimodelIDs,
   });
   const isMissing = !persisted && messages.length === 0 && !currentFolder;
-  const isChatFeatureEnabledResult = isChatFeatureEnabled("actionButtons", chatFeatures);
+  const areActionButtonsEnabled = isChatFeatureEnabled("actionButtons", chatFeatures);
   const isChatInfoEnabled = isChatFeatureEnabled("showChatInfo", chatFeatures);
-  const filtered = conversationStartActions.filter((conversationStartAction) =>
-    conversationStartAction.id === "chat-info"
-      ? isChatInfoEnabled
-      : conversationStartAction.id === "select-mode"
-        ? onToggleSelectMode != null
-        : !!isChatFeatureEnabledResult &&
-          !!isChatFeatureEnabled(`actionButtons.${conversationStartAction.id}`, chatFeatures),
+  const matchingConversationStartActions = conversationStartActions.filter(
+    (conversationStartAction) =>
+      conversationStartAction.id === "chat-info"
+        ? isChatInfoEnabled
+        : conversationStartAction.id === "select-mode"
+          ? onToggleSelectMode != null
+          : !!areActionButtonsEnabled &&
+            !!isChatFeatureEnabled(`actionButtons.${conversationStartAction.id}`, chatFeatures),
   );
   const runAction = (id, event) => {
     if (id === "share") {
@@ -138,7 +149,7 @@ export const ConversationStart = memo(function ConversationStart({
       trackVercelEvent("action-buttons", {
         type: "minimap",
       });
-      return updateFlag(event);
+      return toggleChatMinimap(event);
     }
     if (id === "chat-info") {
       trackVercelEvent("action-buttons", {
@@ -257,9 +268,9 @@ export const ConversationStart = memo(function ConversationStart({
               <PinnedMessageCount>{pinnedMessages.length}</PinnedMessageCount>
             </PinnedMessageButton>
           )}
-          {filtered.length > 0 && messages?.length > 0 ? (
+          {matchingConversationStartActions.length > 0 && messages?.length > 0 ? (
             <>
-              {filtered
+              {matchingConversationStartActions
                 .filter((item) => !hiddenButtons.includes(item.id))
                 .map((item) =>
                   item.id === "chat-info" ? (
@@ -363,9 +374,9 @@ export const ConversationStart = memo(function ConversationStart({
                         offset="2"
                         width="64"
                       >
-                        {filtered.map((item) => (
+                        {matchingConversationStartActions.map((item) => (
                           <MenuItem key={item.id}>
-                            <ItemDataElementIdItemIdSection
+                            <HeaderActionItem
                               onClick={(event) => {
                                 runAction(item.id, event);
                                 if (item.id === "minimap") {
@@ -426,7 +437,7 @@ export const ConversationStart = memo(function ConversationStart({
                                   )}
                                 </PinActionButton>
                               </Row>
-                            </ItemDataElementIdItemIdSection>
+                            </HeaderActionItem>
                           </MenuItem>
                         ))}
                       </ChatHeaderMenuPanel>

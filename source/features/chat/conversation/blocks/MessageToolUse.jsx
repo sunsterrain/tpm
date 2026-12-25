@@ -1,8 +1,8 @@
 import { PluginIcon } from "../../../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
-import { ToolUseDetailsButton } from "./ToolUseDetailsButton.jsx";
+import { ToolCallSummary } from "./ToolCallSummary.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { PluginResultTile, Using00Row, Using00Section } from "./ResponseBlockElements.jsx";
+import { PluginResultTile, PluginUsageRow, PluginUsageText } from "./ResponseBlockElements.jsx";
 
 /** The tools the reply called, each opening its details. */
 export function MessageToolUse({
@@ -17,11 +17,11 @@ export function MessageToolUse({
   return (
     <>
       {message.function_call ? (
-        <Using00Row>
+        <PluginUsageRow>
           <PluginResultTile>
             <PluginIcon size="regular" plugin={functionInfo} />
           </PluginResultTile>
-          <Using00Section>
+          <PluginUsageText>
             <div>
               <Trans
                 id="fgipLP"
@@ -36,8 +36,8 @@ export function MessageToolUse({
             <Stack fullWidth truncate>
               <i>{toolArgumentsText}</i>
             </Stack>
-          </Using00Section>
-        </Using00Row>
+          </PluginUsageText>
+        </PluginUsageRow>
       ) : null}
       {message.tool_calls && Array.isArray(message.tool_calls)
         ? message.tool_calls
@@ -46,7 +46,7 @@ export function MessageToolUse({
               const toolResultMessage = getToolResultMessage?.(toolCall);
               const hasError = toolResultMessage?.format === "error";
               return (
-                <ToolUseDetailsButton
+                <ToolCallSummary
                   toolCall={toolCall}
                   hasError={hasError}
                   lookupPluginByCallParam={lookupPluginByCallParam}

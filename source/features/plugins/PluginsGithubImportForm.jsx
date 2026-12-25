@@ -12,12 +12,12 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
   const { _ } = useLingui();
   const [githubURL, setGithubURL] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
       setErrorMessage("");
-      setIsDisabled(true);
+      setIsImporting(true);
       const plugin =
         await PluginImportAndValidation.fetchPluginFromGithub(githubURL);
       onSuccess(plugin);
@@ -29,7 +29,7 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
         }),
       );
     } finally {
-      setIsDisabled(false);
+      setIsImporting(false);
     }
   };
   return (
@@ -51,15 +51,15 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
           })}
           value={githubURL}
           onChange={(event) => setGithubURL(event.target.value)}
-          disabled={isDisabled}
+          disabled={isImporting}
         />
         <ThemedButton
           type="submit"
-          disabled={isDisabled}
+          disabled={isImporting}
           data-element-id="continue-import-plugin-button"
           noShrink
         >
-          {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
+          {isImporting ? <LoadingSpinner className="w-4 h-4" /> : null}
           <span>
             <Trans id="KhmHXQ" /* Load plugin */ />
           </span>

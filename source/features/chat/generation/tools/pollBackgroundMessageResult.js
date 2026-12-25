@@ -15,7 +15,7 @@ export async function pollBackgroundMessageResult() {
       return;
     }
     try {
-      let setTimeoutResult;
+      let timeoutID;
       const {
         modelID,
         characterID,
@@ -35,7 +35,7 @@ export async function pollBackgroundMessageResult() {
         modelInfo.providerID,
       );
       const promise = new Promise((resolve, reject) => {
-        setTimeoutResult = setTimeout(() => {
+        timeoutID = setTimeout(() => {
           reject(new BackgroundRequestTimeoutError());
           this.abortController.abort();
         }, this.backgroundRequestTimeout);
@@ -51,7 +51,7 @@ export async function pollBackgroundMessageResult() {
           },
         }),
         promise,
-      ]).finally(() => clearTimeout(setTimeoutResult));
+      ]).finally(() => clearTimeout(timeoutID));
       if (!pollResult) {
         this._sendEvent("aborted");
         return;

@@ -1,7 +1,7 @@
 import { RadialIndicatorIcon } from "../../shared/icons/RadialIndicatorIcon.jsx";
 import { thinkingEffortOptions } from "./thinkingEffortOptions.js";
 import { CountIcon } from "./ReasoningEffortIcons.jsx";
-import { LightbulbIcon } from "../../shared/icons/ClockSearchAndUtilityIcons.jsx";
+import { LightbulbIcon } from "../../shared/icons/LightbulbIcon.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Menu, MenuItem } from "@headlessui/react";

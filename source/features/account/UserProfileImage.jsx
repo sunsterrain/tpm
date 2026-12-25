@@ -12,7 +12,9 @@ import { AvatarFrame } from "../../shared/ui/layout/AvatarFrame.jsx";
 export function UserProfileImage({ className }) {
   const [isMounted, setIsMounted] = useState(false);
   const [userProfiles] = useUserProfiles([]);
-  const found = userProfiles?.find?.((userProfile) => userProfile.isCurrent);
+  const matchingUserProfile = userProfiles?.find?.(
+    (userProfile) => userProfile.isCurrent,
+  );
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const { cloudTokenPayload } = useHostedUser();
   const chatRuntimeContext = useChatRuntimeContext();
@@ -21,19 +23,20 @@ export function UserProfileImage({ className }) {
     setIsMounted(true);
   }, []);
   if (!isMounted) return null;
-  const text = (found?.name ||
+  const text = (matchingUserProfile?.name ||
     currentUser?.profile?.firstName ||
     currentUser?.email ||
     cloudTokenPayload?.user?.email ||
     currentUser?.externalUserID ||
     "")[0];
-  const nameToHexColorResult = nameToHexColor(
+  const avatarColor = nameToHexColor(
     currentUser?.email ||
       currentUser?.externalUserID ||
       cloudTokenPayload?.user?.email ||
       "",
   );
-  const picURL = found?.picURL || currentUser?.profile?.profilePictureURL;
+  const picURL =
+    matchingUserProfile?.picURL || currentUser?.profile?.profilePictureURL;
   if (picURL) {
     return (
       <img
@@ -50,7 +53,7 @@ export function UserProfileImage({ className }) {
     return (
       <AvatarFrame
         style={{
-          backgroundColor: nameToHexColorResult,
+          backgroundColor: avatarColor,
         }}
         tone="white"
         className={joinClassNames(

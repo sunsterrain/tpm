@@ -1,7 +1,7 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { MfaProofCancelButton } from "../account/MfaProofCancelButton.jsx";
+import { MfaProofFields } from "../account/MfaProofFields.jsx";
 import { MfaProofForm } from "./MfaProofForm.jsx";
 import {
   MfaRecoveryCodesPanel,
@@ -36,24 +36,24 @@ export function MfaRequired({
   logoutClearsLocalData = false,
 }) {
   const { _: translate } = useLingui();
-  const matches = requirement?.state === "verify_required";
-  const [step, setStep] = useState(matches ? "verify" : "intro");
+  const mustVerify = requirement?.state === "verify_required";
+  const [step, setStep] = useState(mustVerify ? "verify" : "intro");
   const [codes, setCodes] = useState(null);
   const [entryName, setEntryName] = useState(null);
   const [isVerifying, setIsVerifying] = useState(false);
   const [error, setError] = useState(null);
   const [remainingCodes, setRemainingCodes] = useState(null);
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [isDisabled2, setIsDisabled2] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [_, setSelectedMethod] = useState(null);
+  const [selectedMethod, setSelectedMethod] = useState(null);
   const [json, setJson] = useState(null);
   const [hasAuthenticator, setHasAuthenticator] = useState(false);
   const [passkeysSupported, setPasskeysSupported] = useState(false);
   useEffect(() => {
     setIsOpen(true);
   }, []);
-  const updateFlag = async () => {
+  const loadMfaStatus = async () => {
     setHasAuthenticator(false);
     const { ok, json } = await requestMfaEndpoint({
       path: "",
@@ -67,26 +67,27 @@ export function MfaRequired({
   };
   useMountEffect(() => {
     setPasskeysSupported(isPasskeySupported());
-    updateFlag();
+    loadMfaStatus();
   });
   const hasTotp = !!json?.totp;
   const canUsePasskey =
     passkeysSupported && (hasAuthenticator || getUsablePasskeys(json).length > 0);
-  const isMissing = !!json && !hasTotp && (json.passkeys?.items || []).length > 0 && !canUsePasskey;
-  const isMissing3 = passkeysSupported && !!json?.passkeys?.canAddHere;
-  const isMissing4 = !!json || hasAuthenticator;
+  const passkeyIsOnAnotherDevice =
+    !!json && !hasTotp && (json.passkeys?.items || []).length > 0 && !canUsePasskey;
+  const canAddPasskeyHere = passkeysSupported && !!json?.passkeys?.canAddHere;
+  const hasLoadedStatus = !!json || hasAuthenticator;
   const showRecoveryCodes = ({ codes, name }) => {
     if (codes) {
       setEntryName(name);
       setCodes(codes);
       setStep("codes");
-    } else handleThemedButtonClick();
+    } else reloadPage();
   };
-  const handleThemedButtonClick = () => {
-    setIsDisabled(true);
+  const reloadPage = () => {
+    setIsBusy(true);
     window.location.reload();
   };
-  const handleClick = async () => {
+  const signOut = async () => {
     if (
       !logoutClearsLocalData ||
       window.confirm(
@@ -95,7 +96,7 @@ export function MfaRequired({
         }),
       )
     ) {
-      setIsDisabled2(true);
+      setIsSigningOut(true);
       await onLogout();
     }
   };
@@ -122,11 +123,12 @@ export function MfaRequired({
       setStep("codesLeft");
       return;
     }
-    handleThemedButtonClick();
+    reloadPage();
   };
   const workspaceLabel = workspaceName || "TypingMind";
   const method =
-    _ || (canUsePasskey ? "passkey" : hasTotp || hasAuthenticator ? "totp" : "recovery_code");
+    selectedMethod ||
+    (canUsePasskey ? "passkey" : hasTotp || hasAuthenticator ? "totp" : "recovery_code");
   const message = workspaceName ? (
     <Trans
       id="3hDrj-"
@@ -142,10 +144,10 @@ export function MfaRequired({
       type="button"
       data-element-id="mfa-required-log-out-button"
       className="-my-2.5 py-2.5"
-      disabled={isDisabled2}
-      onClick={handleClick}
+      disabled={isSigningOut}
+      onClick={signOut}
     >
-      {isDisabled2 ? <LoadingSpinner /> : null}
+      {isSigningOut ? <LoadingSpinner /> : null}
       <Trans id="FgAxTj" /* Log out */ />
     </TextLinkButton>
   );
@@ -156,7 +158,7 @@ export function MfaRequired({
     >
       <AppDialog
         data-element-id="mfa-required-dialog"
-        wide={true}
+        size="lg"
         open={isOpen}
         setOpen={() => {}}
         showCloseButton={false}
@@ -166,7 +168,7 @@ export function MfaRequired({
             <MfaShieldIcon aria-hidden="true" />
             <WrappingDialogTitle as="h2">{message}</WrappingDialogTitle>
             <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-              {isMissing3 ? (
+              {canAddPasskeyHere ? (
                 <Trans
                   id="uiB1qy"
                   /* Set it up to keep using {workspaceLabel}. Use a passkey or an authenticator app. It takes... */ values={{
@@ -186,8 +188,8 @@ export function MfaRequired({
               data-element-id="mfa-required-set-up-button"
               fullWidth
               mt="5"
-              disabled={!isMissing4}
-              onClick={() => setStep(isMissing3 ? "choose" : "setup")}
+              disabled={!hasLoadedStatus}
+              onClick={() => setStep(canAddPasskeyHere ? "choose" : "setup")}
             >
               <Trans id="TqD3H5" /* Set up 2FA */ />
             </ThemedButton>
@@ -239,7 +241,7 @@ export function MfaRequired({
             inDialog={true}
             codes={codes}
             entryName={entryName}
-            onDone={handleThemedButtonClick}
+            onDone={reloadPage}
           />
         ) : null}
         {step === "verify" ? (
@@ -247,7 +249,7 @@ export function MfaRequired({
             <MfaShieldIcon aria-hidden="true" />
             <WrappingDialogTitle as="h2">{message}</WrappingDialogTitle>
             <Paragraph mb="4" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-              {isMissing4 ? (
+              {hasLoadedStatus ? (
                 method === "passkey" ? (
                   <Trans id="hxKpuw" /* Use your passkey to continue. */ />
                 ) : method === "recovery_code" ? (
@@ -259,8 +261,8 @@ export function MfaRequired({
                 )
               ) : null}
             </Paragraph>
-            {isMissing4 ? (
-              <MfaProofCancelButton
+            {hasLoadedStatus ? (
+              <MfaProofFields
                 data-element-id="mfa-required-verify-form"
                 submitLabel={translate({
                   id: "xGVfLh" /* Continue */,
@@ -271,7 +273,7 @@ export function MfaRequired({
                 onMethodChange={setSelectedMethod}
                 fullWidthSubmit={true}
                 onSubmit={handleSubmit}
-                loading={isVerifying || isDisabled}
+                loading={isVerifying || isBusy}
                 error={error}
               />
             ) : (
@@ -285,7 +287,7 @@ export function MfaRequired({
                 <LoadingSpinner />
               </CenteredRow>
             )}
-            {isMissing ? (
+            {passkeyIsOnAnotherDevice ? (
               <Paragraph
                 data-element-id="mfa-required-passkey-elsewhere-note"
                 mt="4"
@@ -308,7 +310,7 @@ export function MfaRequired({
                 )}
               </Paragraph>
             ) : null}
-            {isMissing4 && method === "recovery_code" ? (
+            {hasLoadedStatus && method === "recovery_code" ? (
               <TransMutedText as="p">
                 <Trans
                   id="BQbOTn"
@@ -350,10 +352,10 @@ export function MfaRequired({
               data-element-id="mfa-required-continue-button"
               fullWidth
               mt="5"
-              disabled={isDisabled}
-              onClick={handleThemedButtonClick}
+              disabled={isBusy}
+              onClick={reloadPage}
             >
-              {isDisabled ? <LoadingSpinner /> : null}
+              {isBusy ? <LoadingSpinner /> : null}
               <Trans id="xGVfLh" /* Continue */ />
             </ThemedButton>
           </div>

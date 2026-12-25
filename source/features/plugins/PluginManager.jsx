@@ -2,14 +2,14 @@ import { SparkleHexagonIcon } from "../../shared/icons/SparkleHexagonIcon.jsx";
 import { ModelContextProtocolIcon } from "../../shared/icons/ModelContextProtocolIcon.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { PluginsManagerStoreTab } from "./PluginsManagerStoreTab.jsx";
-import { PluginsManagerBackButton } from "./PluginsManagerBackButton.jsx";
+import { InstalledPluginPanel } from "./InstalledPluginPanel.jsx";
 import {
   useEnabledPluginsMap,
   useDeletedPluginIDs,
   useUserPluginSettings,
 } from "./pluginPreferences.js";
 import { SkillArchiveUploader } from "../agents/SkillArchiveUploader.jsx";
-import { AppsIcon } from "../../shared/icons/ProhibitedAndGridIcons.jsx";
+import { AppsIcon } from "../../shared/icons/AppsIcon.jsx";
 import { SIGN_IN_REQUIRED_CODE } from "../agents/skillArchiveUtilitiesHelpers.js";
 import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.js";
 import BuiltInPluginCatalog from "./catalog/BuiltInPluginCatalog.js";
@@ -27,10 +27,7 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 import { Column } from "../../shared/ui/Column.jsx";
-import {
-  PluginManagerColumns,
-  PluginsManagerSkillSignInButton,
-} from "./PluginManagerElements.jsx";
+import { PluginManagerColumns, PluginsManagerSkillSignInButton } from "./PluginManagerElements.jsx";
 
 function showPluginInstallError({ error, loadingToastID, onSignInRequired }) {
   const userMessage =
@@ -39,16 +36,13 @@ function showPluginInstallError({ error, loadingToastID, onSignInRequired }) {
     i18n._({
       id: "ruPS0I" /* Failed to install. Please try again. */,
     });
-  if (
-    error?.code !== SIGN_IN_REQUIRED_CODE ||
-    typeof onSignInRequired != "function"
-  )
+  if (error?.code !== SIGN_IN_REQUIRED_CODE || typeof onSignInRequired != "function")
     return loadingToastID
       ? toast.error(userMessage, {
           id: loadingToastID,
         })
       : toast.error(userMessage);
-  const loadingToastID2 = loadingToastID || "skill-install-sign-in-required";
+  const toastID = loadingToastID || "skill-install-sign-in-required";
   toast.error(
     <Column align="start" gap="3">
       <div>{userMessage}</div>
@@ -56,7 +50,7 @@ function showPluginInstallError({ error, loadingToastID, onSignInRequired }) {
         data-element-id="plugins-manager-skill-sign-in-button"
         type="button"
         onClick={() => {
-          toast.dismiss(loadingToastID2);
+          toast.dismiss(toastID);
           onSignInRequired();
         }}
       >
@@ -64,7 +58,7 @@ function showPluginInstallError({ error, loadingToastID, onSignInRequired }) {
       </PluginsManagerSkillSignInButton>
     </Column>,
     {
-      id: loadingToastID2,
+      id: toastID,
       duration: 1e4,
     },
   );
@@ -96,46 +90,35 @@ export function PluginManager({
   const [isBulkActionMode, setIsBulkActionMode] = useState(false);
   const [selectedPluginIDs, setSelectedPluginIDs] = useState(new Set());
   const [showUpgradeNotice, setShowUpgradeNotice] = useState(false);
-  const [isSkillArchiveUploaderOpen, setIsSkillArchiveUploaderOpen] =
-    useState(false);
+  const [isSkillArchiveUploaderOpen, setIsSkillArchiveUploaderOpen] = useState(false);
   const [isBulkUpdating, setIsBulkUpdating] = useState(false);
   const filteredPlugins = useMemo(
     () =>
       filterByTitleOrDescription(allPlugins, searchText).sort((left, right) => {
-        const amount =
-          Number(!!right.internalPlugin) - Number(!!left.internalPlugin);
+        const amount = Number(!!right.internalPlugin) - Number(!!left.internalPlugin);
         if (amount) return amount;
         const number = left.createdAt ? new Date(left.createdAt).getTime() : 0;
-        return (
-          (right.createdAt ? new Date(right.createdAt).getTime() : 0) - number
-        );
+        return (right.createdAt ? new Date(right.createdAt).getTime() : 0) - number;
       }),
     [allPlugins, searchText],
   );
   const providerPlugins = useMemo(
-    () =>
-      filteredPlugins.filter(
-        (plugin) => plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
-      ),
+    () => filteredPlugins.filter((plugin) => plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
     [filteredPlugins],
   );
   const mcpPlugins = useMemo(
     () =>
       filteredPlugins.filter(
         (plugin) =>
-          plugin.pluginType === "PLUGIN_TYPE_MCP" ||
-          plugin.pluginType === "PLUGIN_TYPE_MCP_HTTP",
+          plugin.pluginType === "PLUGIN_TYPE_MCP" || plugin.pluginType === "PLUGIN_TYPE_MCP_HTTP",
       ),
     [filteredPlugins],
   );
   const skillPlugins = useMemo(
-    () =>
-      filteredPlugins.filter(
-        (plugin) => plugin.pluginType === PLUGIN_TYPE_SKILL,
-      ),
+    () => filteredPlugins.filter((plugin) => plugin.pluginType === PLUGIN_TYPE_SKILL),
     [filteredPlugins],
   );
-  const el = useMemo(
+  const otherPlugins = useMemo(
     () =>
       filteredPlugins.filter(
         (plugin) =>
@@ -147,10 +130,7 @@ export function PluginManager({
     [filteredPlugins],
   );
   useEffect(() => {
-    if (
-      preSelectedPlugin &&
-      allPlugins.find((plugin) => plugin.uuid === preSelectedPlugin.uuid)
-    ) {
+    if (preSelectedPlugin && allPlugins.find((plugin) => plugin.uuid === preSelectedPlugin.uuid)) {
       setSelectedUUID(preSelectedPlugin.uuid);
     }
   }, [preSelectedPlugin, allPlugins]);
@@ -169,29 +149,27 @@ export function PluginManager({
   const handleConfirmed = async () => {
     setIsBulkUpdating(true);
     try {
-      if (found) {
+      if (matchingPlugin) {
         await deleteSkillPluginBlobs({
-          plugin: found,
+          plugin: matchingPlugin,
         });
       }
       setUserMcpConnections((previousUserMcpConnections) =>
         previousUserMcpConnections.filter(
-          (previousUserMcpConnection) =>
-            previousUserMcpConnection.id !== selectedUUID,
+          (previousUserMcpConnection) => previousUserMcpConnection.id !== selectedUUID,
         ),
       );
       setInstalledPlugins((previousInstalledPlugins) =>
         previousInstalledPlugins.filter(
-          (previousInstalledPlugin) =>
-            previousInstalledPlugin.uuid !== selectedUUID,
+          (previousInstalledPlugin) => previousInstalledPlugin.uuid !== selectedUUID,
         ),
       );
-      if (found?.id || found?.uuid) {
+      if (matchingPlugin?.id || matchingPlugin?.uuid) {
         setUserPluginSettings((previousUserPluginSettings = {}) => {
           const result = {
             ...previousUserPluginSettings,
           };
-          [found.id, found.uuid].filter(Boolean).forEach((item) => {
+          [matchingPlugin.id, matchingPlugin.uuid].filter(Boolean).forEach((item) => {
             delete result[item];
           });
           return result;
@@ -200,7 +178,7 @@ export function PluginManager({
           const result = {
             ...previousEnabledPluginsMap,
           };
-          [found.id, found.uuid].filter(Boolean).forEach((item) => {
+          [matchingPlugin.id, matchingPlugin.uuid].filter(Boolean).forEach((item) => {
             delete result[item];
           });
           return result;
@@ -210,23 +188,18 @@ export function PluginManager({
         ...previousDeletedPluginIDs,
         selectedUUID,
       ]);
-      handleThemedButtonClick();
+      returnToStore();
       setIsEditMode(false);
       scheduleSync();
     } finally {
       setIsBulkUpdating(false);
     }
   };
-  const found = allPlugins.find((plugin) => plugin.uuid === selectedUUID);
-  const Component = async (props, installOptions = {}) => {
-    const {
-      openSettings = false,
-      onSignInRequired,
-      throwOnError = false,
-    } = installOptions;
+  const matchingPlugin = allPlugins.find((plugin) => plugin.uuid === selectedUUID);
+  const installOrOpenPlugin = async (props, installOptions = {}) => {
+    const { openSettings = false, onSignInRequired, throwOnError = false } = installOptions;
     const length = BuiltInPluginCatalog.filter(
-      (item) =>
-        props.includes(item.uuid) && item.pluginType === PLUGIN_TYPE_SKILL,
+      (item) => props.includes(item.uuid) && item.pluginType === PLUGIN_TYPE_SKILL,
     ).length;
     const loadingToastID =
       length > 0
@@ -278,7 +251,7 @@ export function PluginManager({
     }
     scheduleSync();
   };
-  const handleThemedButtonClick = () => {
+  const returnToStore = () => {
     if (isWideViewport()) {
       setSelectedUUID("STORE");
     } else {
@@ -298,40 +271,38 @@ export function PluginManager({
       return previousStateSet;
     });
   };
-  const filtered = filteredPlugins.filter(
+  const matchingPlugins = filteredPlugins.filter(
     (plugin) => plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
   );
-  const handleConfirmed2 = async () => {
+  const confirmBulkUpdate = async () => {
     setIsBulkUpdating(true);
     try {
       const array = Array.from(selectedPluginIDs);
-      const filtered = allPlugins.filter(
+      const matchingPlugins = allPlugins.filter(
         (plugin) =>
           array.includes(plugin.uuid) &&
           !plugin.internalPlugin &&
           plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
       );
-      const mapped = filtered.map((item) => item.uuid);
+      const importedUUIDs = matchingPlugins.map((item) => item.uuid);
       await deleteSkillPluginBlobsForPlugins({
-        plugins: filtered,
+        plugins: matchingPlugins,
       });
       setUserMcpConnections((previousUserMcpConnections) =>
         previousUserMcpConnections.filter(
-          (previousUserMcpConnection) =>
-            !mapped.includes(previousUserMcpConnection.id),
+          (previousUserMcpConnection) => !importedUUIDs.includes(previousUserMcpConnection.id),
         ),
       );
       setInstalledPlugins((previousInstalledPlugins) =>
         previousInstalledPlugins.filter(
-          (previousInstalledPlugin) =>
-            !mapped.includes(previousInstalledPlugin.uuid),
+          (previousInstalledPlugin) => !importedUUIDs.includes(previousInstalledPlugin.uuid),
         ),
       );
       setUserPluginSettings((previousUserPluginSettings = {}) => {
         const result = {
           ...previousUserPluginSettings,
         };
-        filtered.forEach((item) => {
+        matchingPlugins.forEach((item) => {
           [item.id, item.uuid].filter(Boolean).forEach((pluginKey) => {
             delete result[pluginKey];
           });
@@ -342,7 +313,7 @@ export function PluginManager({
         const result = {
           ...previousEnabledPluginsMap,
         };
-        filtered.forEach((item) => {
+        matchingPlugins.forEach((item) => {
           [item.id, item.uuid].filter(Boolean).forEach((pluginKey) => {
             delete result[pluginKey];
           });
@@ -351,7 +322,7 @@ export function PluginManager({
       });
       setDeletedPluginIDs((previousDeletedPluginIDs = []) => [
         ...previousDeletedPluginIDs,
-        ...mapped,
+        ...importedUUIDs,
       ]);
       stopBulkAction();
       scheduleSync();
@@ -396,21 +367,21 @@ export function PluginManager({
         tabs={tabs}
         setSelectedUUID={setSelectedUUID}
         searchText={searchText}
-        setText={setSearchText}
+        setSearchText={setSearchText}
         setIsBulkActionMode={setIsBulkActionMode}
         isBulkActionMode={isBulkActionMode}
-        filtered={filtered}
+        filtered={matchingPlugins}
         selectedPluginIDs={selectedPluginIDs}
-        setState={setSelectedPluginIDs}
+        setSelectedPluginIDs={setSelectedPluginIDs}
         allPlugins={allPlugins}
         setEnabledPluginsMap={setEnabledPluginsMap}
         stopBulkAction={stopBulkAction}
         scheduleSync={scheduleSync}
         managed={managed}
         isBulkUpdating={isBulkUpdating}
-        handleConfirmed={handleConfirmed2}
+        handleConfirmed={confirmBulkUpdate}
         filteredPlugins={filteredPlugins}
-        otherPlugins={el}
+        otherPlugins={otherPlugins}
         enabledPluginsMap={enabledPluginsMap}
         getMCPConnectionByPluginID={getMCPConnectionByPluginID}
         userPluginSettings={userPluginSettings}
@@ -419,13 +390,13 @@ export function PluginManager({
         skillPlugins={skillPlugins}
         providerPlugins={providerPlugins}
       />
-      <PluginsManagerBackButton
+      <InstalledPluginPanel
         selectedUUID={selectedUUID}
         isEditMode={isEditMode}
         preSelectedPlugin={preSelectedPlugin}
-        handleThemedButtonClick={handleThemedButtonClick}
+        returnToStore={returnToStore}
         showPluginsStore={showPluginsStore}
-        handleSelected={Component}
+        installOrOpenPlugin={installOrOpenPlugin}
         allPlugins={allPlugins}
         setSelectedUUID={setSelectedUUID}
         onCreatePlugin={onCreatePlugin}
@@ -433,7 +404,7 @@ export function PluginManager({
         setIsOpen={setIsSkillArchiveUploaderOpen}
         onLoginCloudSync={onLoginCloudSync}
         setUserMcpConnections={setUserMcpConnections}
-        plugin={found}
+        plugin={matchingPlugin}
         setInstalledPlugins={setInstalledPlugins}
         setIsEditMode={setIsEditMode}
         scheduleSync={scheduleSync}
@@ -445,7 +416,7 @@ export function PluginManager({
         onShare={onShare}
         isBulkUpdating={isBulkUpdating}
         handleConfirmed={handleConfirmed}
-        value={showUpgradeNotice}
+        showUpgradeNotice={showUpgradeNotice}
       />
       <SkillArchiveUploader
         open={isSkillArchiveUploaderOpen}

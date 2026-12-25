@@ -7,7 +7,7 @@ import { getAppStorage } from "../../../services/storage/Storage.js";
 export async function interval(
   {
     refreshLicenseStatus,
-    setOpenLicenseKey,
+    setIsLicenseKeyDialogOpen,
     setLastVerifiedToken,
     setLicenseError,
     setLicenseKey,
@@ -36,14 +36,14 @@ export async function interval(
         setLicenseVerified(false);
         setLicensePayload(null);
         setTimeout(() => {
-          setOpenLicenseKey(true);
+          setIsLicenseKeyDialogOpen(true);
         }, 1e3);
       } else if (responseData.deviceUnlinked) {
         setLicenseVerified(false);
         setLicensePayload(null);
         setLastVerifiedToken("");
         setTimeout(() => {
-          setOpenLicenseKey(true);
+          setIsLicenseKeyDialogOpen(true);
           setLicenseKey("");
           getAppStorage().del("INSTANCE_ID");
         }, 1e3);

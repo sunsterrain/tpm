@@ -1,7 +1,7 @@
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { CloudIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
+import { CloudIcon } from "../../shared/icons/CloudIcon.jsx";
 import { CloudOutlineIcon } from "../../shared/icons/CloudOutlineIcon.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { DisconnectedPlugIcon } from "../../shared/icons/DisconnectedPlugIcon.jsx";
@@ -164,7 +164,7 @@ export function SetupRequiredText(props) {
   );
 }
 
-export function ConnectedTo0PrivateConnectorAText(props) {
+export function ConnectorConnectedText(props) {
   return (
     <Paragraph
       scale="sm"

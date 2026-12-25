@@ -1,33 +1,19 @@
-import { StatusDot } from "../../../shared/ui/StatusDot.jsx";
+import { OutputSettingLabel } from "./OutputSettingLabel.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
-import { NameFieldLabel } from "../ui/NameFieldLabel.jsx";
 import { DarkSelectField } from "../ui/DarkSelectField.jsx";
 
 export function OutputToneSettingContainer({ outputTone, setOutputTone }) {
   return (
     <Column data-element-id="output-tone-setting-container" gapY="1">
-      <NameFieldLabel
-        data-element-id="output-tone-setting-title"
+      <OutputSettingLabel
+        elementIdPrefix="output-tone-setting"
         label={<Trans id="uAQyzk" /* Tone */ />}
-      >
-        {outputTone !== "" ? (
-          <>
-            <StatusDot tone="attention" />
-            <LinkButton
-              data-element-id="output-tone-setting-reset-button"
-              onClick={() => {
-                setOutputTone("");
-              }}
-              weight="semibold"
-              scale="sm"
-            >
-              <Trans id="OfhWJH" /* Reset */ />
-            </LinkButton>
-          </>
-        ) : null}
-      </NameFieldLabel>
+        isChanged={outputTone !== ""}
+        onReset={() => {
+          setOutputTone("");
+        }}
+      />
       <DarkSelectField
         data-element-id="output-tone-setting-options"
         value={outputTone}

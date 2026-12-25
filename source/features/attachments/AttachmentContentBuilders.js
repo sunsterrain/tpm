@@ -35,16 +35,16 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
   try {
     let localBlobID;
     let fileAsDataURL;
-    const uuidv4Result = uuidv4();
+    const attachmentID = uuidv4();
     if (saveBlob) {
-      const blob2 = new Blob([blob], {
+      const typedBlob = new Blob([blob], {
         type: blob.type,
       });
       await saveBlob({
-        id: uuidv4Result,
-        blob: blob2,
+        id: attachmentID,
+        blob: typedBlob,
       });
-      localBlobID = uuidv4Result;
+      localBlobID = attachmentID;
     } else {
       console.warn(
         "DEPRECATED: Base64 conversion is deprecated, please use saveBlob instead.",
@@ -52,7 +52,7 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
       fileAsDataURL = await readFileAsDataURL(blob);
     }
     const options = {
-      id: uuidv4Result,
+      id: attachmentID,
       includeFullText: true,
       name: blob.name,
       type: blob.type,
@@ -94,11 +94,11 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
         height: rect?.height,
       });
     }
-    const detectFileFormatResult = detectFileFormat({
+    const detectedFormat = detectFileFormat({
       mimeType: blob.type,
       name: blob.name,
     });
-    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.PDF) {
+    if (detectedFormat === DOCUMENT_FILE_FORMAT.PDF) {
       const pdfText = await extractPdfText(blob);
       if (pdfText.state === "success") {
         const content = pdfText.content;
@@ -119,18 +119,18 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
         numPages: pdfText.numPages,
       });
     }
-    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.PPTX) {
+    if (detectedFormat === DOCUMENT_FILE_FORMAT.PPTX) {
       const { pptxToText } = await import("./pptxToText.js");
       const list = await pptxToText(await blob.arrayBuffer());
       return buildFileAttachment({
         ...options,
-        fileFormat: detectFileFormatResult,
+        fileFormat: detectedFormat,
         characters: list.length,
         totalLines: splitLines(list).length,
         estimatedTokens: estimateTokenCountMemoized(list),
       });
     }
-    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.DOCX) {
+    if (detectedFormat === DOCUMENT_FILE_FORMAT.DOCX) {
       try {
         const { extractRawText } = await import("mammoth/mammoth.browser");
         const buffer = await blob.arrayBuffer();
@@ -153,14 +153,14 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
         throw Error("Could not read the file.");
       }
     }
-    if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.XLSX) {
+    if (detectedFormat === DOCUMENT_FILE_FORMAT.XLSX) {
       try {
         const { read, utils } = await import("xlsx");
         const buffer = await blob.arrayBuffer();
-        const readResult = read(buffer);
+        const workbook = read(buffer);
         let list = "";
-        readResult.SheetNames.forEach((sheetName) => {
-          const sheet = readResult.Sheets[sheetName];
+        workbook.SheetNames.forEach((sheetName) => {
+          const sheet = workbook.Sheets[sheetName];
           const sheetText = utils.sheet_to_txt(sheet);
           list += sheetText;
         });
@@ -216,11 +216,11 @@ export async function readFileContent(dataUrlToFileResult) {
       : (resolveFile) => {
           const fileReader = new FileReader();
           fileReader.onload = function (event) {
-            const targetResult = event.target.result;
+            const fileContent = event.target.result;
             try {
               const decoded = new TextDecoder("utf-8", {
                 fatal: true,
-              }).decode(targetResult);
+              }).decode(fileContent);
               resolveFile(decoded);
             } catch (error) {
               console.error(error);

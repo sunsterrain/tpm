@@ -3,7 +3,7 @@ import { hasProviderToolCalls } from "./ProviderToolConstants.js";
 
 export const createProviderToolTimer = () => {
   let result;
-  let messageText2 = "";
+  let previousText = "";
   return {
     trackStream(message) {
       const now = Date.now();
@@ -13,14 +13,14 @@ export const createProviderToolTimer = () => {
           startedAt: now,
         };
       }
-      const isMissing = !!messageText.trim() && messageText !== messageText2;
+      const isMissing = !!messageText.trim() && messageText !== previousText;
       if (result && result.finishedAt == null && isMissing) {
         result = {
           ...result,
           finishedAt: now,
         };
       }
-      messageText2 = messageText;
+      previousText = messageText;
       return result;
     },
     finish() {

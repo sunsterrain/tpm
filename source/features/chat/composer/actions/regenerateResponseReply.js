@@ -4,21 +4,23 @@ export function regenerateResponseReply(
   { persistMessages, generateMultiResponse, chatController, messages, finalizeResponsePrompt },
   { messageUUID, responseID, responseMessageUUID },
 ) {
-  const found = messages
+  const matchingResponse = messages
     .find((message) => message.uuid === messageUUID)
     ?.responses.find((response) => response.id === responseID);
-  if (!found) return;
-  const index = (found.messages || []).findIndex((message) => message.uuid === responseMessageUUID);
-  if (index === -1) return;
+  if (!matchingResponse) return;
+  const messageIndex = (matchingResponse.messages || []).findIndex(
+    (message) => message.uuid === responseMessageUUID,
+  );
+  if (messageIndex === -1) return;
   chatController.setLoading(true);
-  const mapped = messages.map((message) =>
+  const updatedMessages = messages.map((message) =>
     message.uuid === messageUUID
       ? {
           ...message,
           responses: message.responses?.map((response) => {
             if (response.id === responseID) {
-              const sliced = (response.messages || []).slice(0, index + 1);
-              for (; sliced.length > 0 && sliced[sliced.length - 1].role !== "user"; ) sliced.pop();
+              const sliced = (response.messages || []).slice(0, messageIndex + 1);
+              while (sliced.length > 0 && sliced[sliced.length - 1].role !== "user") sliced.pop();
               return {
                 ...response,
                 messages: sliced,
@@ -30,21 +32,21 @@ export function regenerateResponseReply(
         }
       : message,
   );
-  persistMessages(mapped);
-  const messages2 =
-    mapped
+  persistMessages(updatedMessages);
+  const responseThread =
+    updatedMessages
       .find((item) => item.uuid === messageUUID)
       ?.responses.find((response) => response.id === responseID)?.messages || [];
   const historyMessages =
-    found.combined && !messages2.some((message) => message.role === "user")
+    matchingResponse.combined && !responseThread.some((message) => message.role === "user")
       ? buildFinalizeMessages({
-          messages: mapped,
+          messages: updatedMessages,
           messageUUID,
-          finalizePrompt: found.finalizePrompt?.trim() || finalizeResponsePrompt,
+          finalizePrompt: matchingResponse.finalizePrompt?.trim() || finalizeResponsePrompt,
         })
       : [];
   if (!historyMessages.length) {
-    for (const item of mapped) {
+    for (const item of updatedMessages) {
       if (item.uuid === messageUUID) {
         historyMessages.push(
           ...(item.responses?.find((response) => response.id === responseID)?.messages || []),
@@ -55,9 +57,9 @@ export function regenerateResponseReply(
     }
   }
   generateMultiResponse({
-    response: found,
+    response: matchingResponse,
     messageUUID,
     historyMessages,
   });
-  return found;
+  return matchingResponse;
 }

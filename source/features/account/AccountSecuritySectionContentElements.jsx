@@ -2,7 +2,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 
-export function AuthenticatorAppdl(props) {
+export function SecurityMethodList(props) {
   return (
     <dl
       className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm"

@@ -18,7 +18,7 @@ export function StorageDebugSpinner(props) {
   );
 }
 
-export function ErrorLoadingLocalStorageDataCard(props) {
+export function StorageDebugError(props) {
   return (
     <Box
       tone="dangerInk"
@@ -52,11 +52,11 @@ export function BrowserInfoRow(props) {
   );
 }
 
-export function Top15LocalStorageItemsCard(props) {
+export function LargestStorageItemsCard(props) {
   return <Box rounded="base" fill="white" shadow="sm" className="dark:bg-gray-900" {...props} />;
 }
 
-export function Top15LocalStorageItemsRow(props) {
+export function LargestStorageItemsHeader(props) {
   return (
     <SplitRow
       px="3"

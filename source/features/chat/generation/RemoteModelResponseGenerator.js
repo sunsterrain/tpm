@@ -57,7 +57,7 @@ export class RemoteModelResponseGenerator extends EventEmitter {
       const clientPluginsData = await this.getClientPluginsData?.();
       const clientAttachmentRegistry =
         (await this.getChatAttachmentRegistry?.()) || {};
-      const _ = await this._prepareBlobData({
+      const clientBlobData = await this._prepareBlobData({
         messages: request.historyMessages,
         attachmentRegistry: clientAttachmentRegistry,
       });
@@ -70,7 +70,7 @@ export class RemoteModelResponseGenerator extends EventEmitter {
         clientPluginCredentials,
         clientPluginsData,
         clientAttachmentRegistry,
-        clientBlobData: _,
+        clientBlobData,
         clientTimezoneOffset: new Date().getTimezoneOffset(),
         streamTextDeltaVersion: MODEL_RESPONSE_STREAM_DELTA_VERSION,
       };
@@ -179,15 +179,15 @@ export class RemoteModelResponseGenerator extends EventEmitter {
             }, 6e3);
           }
           if (decodedEvent.event === "closed" && this.pendingRestart) return;
-          const matches =
+          const hasReceivedAssistantReply =
             decodedEvent.event === "messagesAdded" &&
             this.lastIncompleteMessage &&
             decodedEvent.data.some((item) => item.role === "assistant");
-          if (matches) {
+          if (hasReceivedAssistantReply) {
             this.lastIncompleteMessage = null;
           }
           this.emit(decodedEvent.event, decodedEvent.data);
-          if (matches) {
+          if (hasReceivedAssistantReply) {
             this.emit("streamTextChunk", null);
           }
         } else

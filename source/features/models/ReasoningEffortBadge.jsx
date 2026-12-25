@@ -1,6 +1,6 @@
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.jsx";
-import { FillSecondaryfillView5 } from "./ReasoningEffortIcons.jsx";
-import { UndoArrowIcon } from "../providers/ProviderSettingsIcons.jsx";
+import { BoltPlusIcon } from "../../shared/icons/BoltPlusIcon.jsx";
+import { LightningBoltIcon } from "../../shared/icons/LightningBoltIcon.jsx";
 import { EffortBadgeBars } from "./EffortBadgeBars.jsx";
 
 export function ReasoningEffortBadge({ effort }) {
@@ -8,13 +8,13 @@ export function ReasoningEffortBadge({ effort }) {
   if (effort === "xhigh")
     return (
       <EffortBadgeBars>
-        <UndoArrowIcon width="12px" height="12px" />
+        <LightningBoltIcon width="12px" height="12px" />
       </EffortBadgeBars>
     );
   if (effort === "max")
     return (
       <EffortBadgeBars>
-        <FillSecondaryfillView5 width="12px" height="12px" />
+        <BoltPlusIcon width="12px" height="12px" />
       </EffortBadgeBars>
     );
   const length = {

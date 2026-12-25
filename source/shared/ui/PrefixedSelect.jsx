@@ -15,6 +15,11 @@ export function PrefixedSelect({
   ...rest
 }) {
   const text = prefix ? `${prefix}: ` : "";
+  const optionElements = options.map((option, index) => (
+    <option value={option.value} key={option.value + "-" + index}>
+      {option.label}
+    </option>
+  ));
   return text ? (
     <Label
       fill="slate"
@@ -53,11 +58,7 @@ export function PrefixedSelect({
         disabled={disabled}
         {...rest}
       >
-        {options.map((option, index) => (
-          <option value={option.value} key={option.value + "-" + index}>
-            {option.label}
-          </option>
-        ))}
+        {optionElements}
       </select>
     </Label>
   ) : (
@@ -73,11 +74,7 @@ export function PrefixedSelect({
         disabled={disabled}
         {...rest}
       >
-        {options.map((option, index) => (
-          <option value={option.value} key={option.value + "-" + index}>
-            {option.label}
-          </option>
-        ))}
+        {optionElements}
       </select>
     </SelectSection>
   );

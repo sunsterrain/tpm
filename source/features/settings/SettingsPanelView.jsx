@@ -1,4 +1,4 @@
-import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
+import { CompactSettingToggle } from "../../shared/ui/CompactSettingToggle.jsx";
 import {
   useAutomaticTitle,
   useTitleGenerationSettings,
@@ -15,10 +15,10 @@ import {
 import { chatTitlePrompt } from "../chat/generation/prompts.js";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
 import { i18n } from "@lingui/core";
-import { SettingsTitleGenerationModelSelect } from "./SettingsTitleGenerationModelSelect.jsx";
-import { SettingsContextSummaryResetButton } from "./SettingsContextSummaryResetButton.jsx";
-import { SettingsFinalizeResponseResetButton } from "./SettingsFinalizeResponseResetButton.jsx";
-import { SettingsInternalPromptsSideChatModelSelect } from "./SettingsInternalPromptsSideChatModelSelect.jsx";
+import { TitleGenerationSettings } from "./TitleGenerationSettings.jsx";
+import { ContextSummarySettings } from "./ContextSummarySettings.jsx";
+import { FinalizeInstructionField } from "./FinalizeInstructionField.jsx";
+import { SideChatModelField } from "./SideChatModelField.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -60,11 +60,8 @@ export function SettingsPanelView() {
         chatRuntimeContext.serverHostConfig?.chatFeatures,
       ) ? (
         <div>
-          <ConfigurableToggleSwitch
+          <CompactSettingToggle
             data-element-id="settings-internal-prompts-title-generation-toggle"
-            labelOrder="last"
-            size="small"
-            labelClassName="text-sm font-medium"
             label={i18n._({
               id: "2Pa8mz" /* Auto generate title for new chats */,
             })}
@@ -78,7 +75,7 @@ export function SettingsPanelView() {
           />
           {automaticTitle && !chatRuntimeContext.serverHostConfig?.managed ? (
             <NestedNote>
-              <SettingsTitleGenerationModelSelect
+              <TitleGenerationSettings
                 modelOptions={installedModels}
                 initialValues={titleGenerationSettings}
                 onUpdate={(event, fieldValue) =>
@@ -94,11 +91,8 @@ export function SettingsPanelView() {
       ) : null}
       {chatRuntimeContext.serverHostConfig?.managed ? null : (
         <div>
-          <ConfigurableToggleSwitch
+          <CompactSettingToggle
             data-element-id="settings-internal-prompts-context-summary-toggle"
-            labelOrder="last"
-            size="small"
-            labelClassName="text-sm font-medium"
             label={i18n._({
               id: "-GD4_-" /* Auto summarize long conversations */,
             })}
@@ -117,7 +111,7 @@ export function SettingsPanelView() {
           />
           {contextSummarySettings?.enabled ? (
             <NestedNote>
-              <SettingsContextSummaryResetButton
+              <ContextSummarySettings
                 initialValues={contextSummarySettings}
                 onUpdate={(event, fieldValue) =>
                   setContextSummarySettings((previousContextSummarySettings) => ({
@@ -155,7 +149,7 @@ export function SettingsPanelView() {
             </Row>
           </summary>
           <NestedNote>
-            <SettingsFinalizeResponseResetButton
+            <FinalizeInstructionField
               initialValues={finalizeResponseSettings}
               onUpdate={(event, fieldValue) =>
                 setFinalizeResponseSettings((previousFinalizeResponseSettings) => ({
@@ -169,7 +163,7 @@ export function SettingsPanelView() {
           </NestedNote>
         </DisclosureGroup>
       ) : null}
-      <SettingsInternalPromptsSideChatModelSelect
+      <SideChatModelField
         modelOptions={installedModels}
         initialValues={sideChatSettings}
         onUpdate={(event, fieldValue) =>

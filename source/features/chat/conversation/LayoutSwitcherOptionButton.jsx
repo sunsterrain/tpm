@@ -9,7 +9,7 @@ export function LayoutSwitcherOptionButton({
   defaultLayout = "list",
   className,
 }) {
-  const [id, setId] = useState(defaultLayout);
+  const [selectedLayoutID, setSelectedLayoutID] = useState(defaultLayout);
   return (
     <Row
       gap="1"
@@ -25,11 +25,11 @@ export function LayoutSwitcherOptionButton({
           data-element-key={item.id}
           onClick={() => {
             const id = item.id;
-            setId(id);
+            setSelectedLayoutID(id);
             onLayoutChange?.(id);
           }}
           className={joinClassNames(
-            id === item.id
+            selectedLayoutID === item.id
               ? "bg-slate-900/25 dark:bg-white/25 text-slate-900 dark:text-white"
               : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
           )}

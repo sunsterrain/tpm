@@ -13,8 +13,10 @@ export async function createPresignedURLsForAgentTrainingFiles(presignedURLs) {
       !trainingFile.sync?.blobID &&
       trainingFile.blobID;
     const isHostedBlobURL = (url) => url?.includes("/hosted/blobs/");
-    const filtered = (presignedURLs.trainingFiles || []).filter(isSyncableLink);
-    hostedFiles = filtered
+    const matchingTrainingFiles = (presignedURLs.trainingFiles || []).filter(
+      isSyncableLink,
+    );
+    hostedFiles = matchingTrainingFiles
       .filter((item) => isHostedBlobURL(item.sync.url))
       .map((item) => ({
         ...item,
@@ -23,7 +25,7 @@ export async function createPresignedURLsForAgentTrainingFiles(presignedURLs) {
           blobID: item.blobID,
         },
       }));
-    items = filtered
+    items = matchingTrainingFiles
       .filter((item) => !isHostedBlobURL(item.sync.url))
       .map((item) => ({
         ...item,

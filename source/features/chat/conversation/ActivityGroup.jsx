@@ -16,12 +16,9 @@ export function ActivityGroup({
   const { _ } = useLingui();
   const timestamp = new Date(group.startedAt).getTime();
   const amount = new Date(group.finishedAt).getTime() - timestamp;
-  const matches =
-    group.startedAt != null &&
-    group.finishedAt != null &&
-    Number.isFinite(amount) &&
-    amount > 0;
-  const number = matches ? Math.floor(amount / 1e3) : 0;
+  const hasDuration =
+    group.startedAt != null && group.finishedAt != null && Number.isFinite(amount) && amount > 0;
+  const number = hasDuration ? Math.floor(amount / 1e3) : 0;
   if (number === 0)
     duration = _({
       id: "PMi4a3" /* less than 1s */,
@@ -32,35 +29,28 @@ export function ActivityGroup({
     duration = `${minutes}m ${number % 60}s`;
   }
   const hasNoParts = group.parts.length === 0;
-  const isMissing =
-    !hasNoParts && group.parts.every((part) => part.renderOnly === "thinking");
+  const isMissing = !hasNoParts && group.parts.every((part) => part.renderOnly === "thinking");
   const part = group.parts.at(-1);
   const isThinking = part?.renderOnly === "thinking";
   const active =
-    group.active &&
-    !isThinking &&
-    !hasNoParts &&
-    part?.renderOnly !== "provider-tools";
+    group.active && !isThinking && !hasNoParts && part?.renderOnly !== "provider-tools";
   let toolCall = null;
   if (active) {
     const part = group.parts.findLast((part) => part.renderOnly === "tools");
     toolCall = getToolCalls(part?.message).at(-1);
   }
-  const lookupPluginByCallParamResult =
-    toolCall && lookupPluginByCallParam?.(toolCall);
+  const lookupPluginByCallParamResult = toolCall && lookupPluginByCallParam?.(toolCall);
   const title = lookupPluginByCallParamResult?.title;
-  const tryParseJsonResult = tryParseJson(toolCall?.function?.arguments);
-  const task_description =
-    tryParseJsonResult?.task_description ||
-    tryParseJsonResult?.[EXPLANATION_ARG_KEY];
-  const matches4 =
+  const parsedJson = tryParseJson(toolCall?.function?.arguments);
+  const task_description = parsedJson?.task_description || parsedJson?.[EXPLANATION_ARG_KEY];
+  const hasTaskDescription =
     typeof task_description == "string" && task_description.trim().length > 0;
   const activityTitle = group.active
     ? hasNoParts || isThinking
       ? _({
           id: "-VqsyR" /* Thinking… */,
         })
-      : matches4
+      : hasTaskDescription
         ? task_description.trim()
         : _(
             title
@@ -75,7 +65,7 @@ export function ActivityGroup({
                 },
           )
     : _(
-        matches
+        hasDuration
           ? isMissing
             ? {
                 id: "21AypO" /* Thought for {duration} */,
@@ -106,10 +96,7 @@ export function ActivityGroup({
       data-element-id="assistant-activity-status"
       className="flex items-center gap-2 min-w-0 max-w-full h-12 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
     >
-      <Text
-        truncate
-        className={`${group.active ? "animate-activity-text" : ""}`}
-      >
+      <Text truncate className={`${group.active ? "animate-activity-text" : ""}`}>
         {activityTitle}
       </Text>
       <ChevronRightIcon

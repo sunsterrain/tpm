@@ -36,10 +36,10 @@ function getInitialMessage(dataURL) {
   const [, header, payload] = match;
   const [mimeType, ...items] = header.split(";").map((item) => item.trim());
   if (!(mimeType === "" || TEXT_MIME_PATTERN.test(mimeType))) return null;
-  const matches = items.at(-1)?.toLowerCase() === "base64";
+  const isBase64 = items.at(-1)?.toLowerCase() === "base64";
   try {
     const payloadBytes = getPayloadBytes(payload);
-    const decodedBytes = matches
+    const decodedBytes = isBase64
       ? Uint8Array.from(
           atob(new TextDecoder().decode(payloadBytes).replaceAll(" ", "+")),
           (character) => character.charCodeAt(0),
@@ -62,16 +62,20 @@ export function InitialContextErrorDialog({
 }) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const ref = useRef(null);
+  const loadedContextURLRef = useRef(null);
   const { query } = router;
   useEffect(() => {
     const { initialContextURL, agent, chatTitle } = query;
     if (!initialContextURL) {
-      ref.current = null;
+      loadedContextURLRef.current = null;
       return;
     }
-    if (ref.current === initialContextURL || !userCharactersLoaded) return;
-    ref.current = initialContextURL;
+    if (
+      loadedContextURLRef.current === initialContextURL ||
+      !userCharactersLoaded
+    )
+      return;
+    loadedContextURLRef.current = initialContextURL;
     const initialMessage = getInitialMessage(initialContextURL);
     if (initialMessage === null) {
       console.error(
@@ -119,7 +123,7 @@ export function InitialContextErrorDialog({
         open={isOpen}
         setOpen={setIsOpen}
         showCloseButton={false}
-        wide={true}
+        size="lg"
       >
         <CenteredTitle>
           <Trans id="O7Pt9v" /* Unable to Load Context */ />

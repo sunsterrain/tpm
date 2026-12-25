@@ -11,8 +11,8 @@ export function useMfaVerificationStatus({ enabled }) {
   useEffect(() => {
     if (!enabled) return;
     let isCancelled = false;
-    const updateState = (event) => setStoredValue(event.detail);
-    window.addEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
+    const handleStatusChange = (event) => setStoredValue(event.detail);
+    window.addEventListener(MFA_STATUS_CHANGED_EVENT, handleStatusChange);
     requestMfaEndpoint({
       path: "",
       method: "GET",
@@ -24,7 +24,7 @@ export function useMfaVerificationStatus({ enabled }) {
     });
     return () => {
       isCancelled = true;
-      window.removeEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
+      window.removeEventListener(MFA_STATUS_CHANGED_EVENT, handleStatusChange);
     };
   }, [enabled]);
   return storedValue;

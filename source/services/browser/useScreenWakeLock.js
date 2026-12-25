@@ -10,14 +10,14 @@ export function useScreenWakeLock(props) {
       if (isActive && !isRequesting && !wakeLock && document.visibilityState === "visible") {
         isRequesting = true;
         try {
-          const element = await navigator.wakeLock.request("screen");
+          const wakeLockSentinel = await navigator.wakeLock.request("screen");
           if (!isActive) {
-            await element.release();
+            await wakeLockSentinel.release();
             return;
           }
-          wakeLock = element;
-          element.addEventListener("release", () => {
-            if (wakeLock === element) {
+          wakeLock = wakeLockSentinel;
+          wakeLockSentinel.addEventListener("release", () => {
+            if (wakeLock === wakeLockSentinel) {
               wakeLock = null;
             }
           });

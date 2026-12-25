@@ -1,6 +1,7 @@
+import { McpCustomHeadersFields } from "./McpCustomHeadersFields.jsx";
+import { McpOAuthClientFields } from "./McpOAuthClientFields.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { CopyContentButton } from "../../shared/ui/CopyContentButton.jsx";
-import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
+
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { ImageUploader } from "../attachments/ImageUploader.jsx";
@@ -8,15 +9,14 @@ import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { Column } from "../../shared/ui/Column.jsx";
+
 import { Row } from "../../shared/ui/Row.jsx";
-import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+
 import { ConnectionField } from "./ui/ConnectionField.jsx";
-import { ConnectionSecretInput } from "./ui/ConnectionSecretInput.jsx";
+
 import { FormFieldLabel } from "./ui/FormFieldLabel.jsx";
 import { RemoveTextButton } from "../../shared/ui/buttons/RemoveTextButton.jsx";
 import {
-  CallbackUrlText,
   McpConnectionActions,
   McpConnectionFields,
   McpFormError,
@@ -25,7 +25,6 @@ import {
   McpIconPreview,
   McpNewAdvancedToggle,
   McpNewDescriptionText,
-  McpNewHeaderAddButton,
 } from "./McpConnectionFormElements.jsx";
 
 export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }) {
@@ -34,7 +33,7 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
   const [url, setUrl] = useState("");
   const [connectionName, setConnectionName] = useState("");
   const [connectionDescription, setConnectionDescription] = useState("");
-  const [src, setSrc] = useState("");
+  const [iconURL, setIconURL] = useState("");
   const [showChevronDownIcon, setShowChevronDownIcon] = useState(false);
   const [hasCustomHeaders, setHasCustomHeaders] = useState(false);
   const [hasCustomOAuth, setHasCustomOAuth] = useState(false);
@@ -54,7 +53,7 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
       setUrl(connection.url || "");
       setConnectionName(connection.name || "");
       setConnectionDescription(connection.description || "");
-      setSrc(connection.iconURL || "");
+      setIconURL(connection.iconURL || "");
       const userHeaderEntries = Object.entries(connection.userHeaders || {});
       if (userHeaderEntries.length > 0) {
         setHeaderRows(
@@ -128,7 +127,7 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
       userOauthClient,
       name: connectionName.trim() || url.trim() || undefined,
       description: connectionDescription.trim() || undefined,
-      iconURL: src || undefined,
+      iconURL: iconURL || undefined,
     };
     if (hasConnection && connection?.id) {
       connectionInput.id = connection.id;
@@ -164,9 +163,9 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
       <Stack as="form" data-element-id="mcp-new-connection-form" onSubmit={handleSubmit} space="4">
         <Row className="flex-row" gap="2">
           <Row gap="4">
-            {src ? (
+            {iconURL ? (
               <McpIconPreview
-                src={src}
+                src={iconURL}
                 alt={translate({
                   id: "pt2SOV" /* Connection icon */,
                 })}
@@ -177,14 +176,14 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
               </McpIconLabel>
             )}
             <ImageUploader
-              onUploaded={(event) => setSrc(event)}
+              onUploaded={(event) => setIconURL(event)}
               onLoadingStateChanged={(event) => {}}
             />
-            {src && (
+            {iconURL && (
               <RemoveTextButton
                 data-element-id="mcp-new-icon-remove-button"
                 type="button"
-                onClick={() => setSrc("")}
+                onClick={() => setIconURL("")}
                 disabled={locked}
               >
                 <Trans id="t_YqKh" /* Remove */ />
@@ -237,9 +236,9 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
             onKeyDown={(event) => {
               if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();
-                const element = event.target.closest("form");
-                if (element) {
-                  element.requestSubmit();
+                const formElement = event.target.closest("form");
+                if (formElement) {
+                  formElement.requestSubmit();
                 }
               }
             }}
@@ -267,155 +266,24 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
           </McpNewAdvancedToggle>
           {showChevronDownIcon && (
             <Stack mt="3" space="6" ps="7">
-              <Stack space="3">
-                <ConfigurableToggleSwitch
-                  data-element-id="mcp-new-headers-toggle"
-                  enabled={hasCustomHeaders}
-                  setEnabled={setHasCustomHeaders}
-                  label={translate({
-                    id: "rH18EA" /* Custom HTTP headers */,
-                  })}
-                  description={translate({
-                    id: "OxTGZu" /* Add custom HTTP headers to send with requests to the MCP server. */,
-                  })}
-                  locked={locked}
-                  labelOrder="last"
-                />
-                {hasCustomHeaders && (
-                  <Stack space="2">
-                    {headerRows.map((headerRow, index) => (
-                      <Column
-                        data-element-id="mcp-new-header-item"
-                        data-element-key={headerRow.id}
-                        responsiveRow
-                        gap="2"
-                        alignSm="center"
-                        key={headerRow.id}
-                      >
-                        <ConnectionField
-                          data-element-id="mcp-new-header-name-input"
-                          type="text"
-                          value={headerRow.key}
-                          onChange={(event) => updateItems(index, "key", event.target.value)}
-                          placeholder={translate({
-                            id: "HUk3sK" /* Header name */,
-                          })}
-                          disabled={locked}
-                        />
-                        <ConnectionSecretInput
-                          data-element-id="mcp-new-header-value-input"
-                          type="text"
-                          value={headerRow.value}
-                          onChange={(event) => updateItems(index, "value", event)}
-                          placeholder={translate({
-                            id: "odaos8" /* Header value */,
-                          })}
-                          disabled={locked}
-                        />
-                        {headerRows.length > 1 && (
-                          <RemoveTextButton
-                            data-element-id="mcp-new-header-remove-button"
-                            type="button"
-                            onClick={() => {
-                              setHeaderRows(
-                                headerRows.filter((row, rowIndex) => rowIndex !== index),
-                              );
-                            }}
-                            padding="cozy"
-                            className="self-start sm:self-auto"
-                            disabled={locked}
-                          >
-                            <Trans id="t_YqKh" /* Remove */ />
-                          </RemoveTextButton>
-                        )}
-                      </Column>
-                    ))}
-                    <McpNewHeaderAddButton
-                      data-element-id="mcp-new-header-add-button"
-                      type="button"
-                      onClick={() => {
-                        setHeaderRows([
-                          ...headerRows,
-                          {
-                            id: uuidv4(),
-                            key: "",
-                            value: "",
-                          },
-                        ]);
-                      }}
-                      disabled={locked}
-                    >
-                      <Trans id="zB4Ej1" /* + Add header */ />
-                    </McpNewHeaderAddButton>
-                  </Stack>
-                )}
-              </Stack>
-              <Stack space="3">
-                <ConfigurableToggleSwitch
-                  data-element-id="mcp-new-oauth-toggle"
-                  enabled={hasCustomOAuth}
-                  setEnabled={setHasCustomOAuth}
-                  label={translate({
-                    id: "UBjp3P" /* OAuth Client */,
-                  })}
-                  description={translate({
-                    id: "kSDYjO" /* Some MCP connections require OAuth client credentials to connect. */,
-                  })}
-                  locked={locked}
-                  labelOrder="last"
-                />
-                {hasCustomOAuth && (
-                  <Stack space="3">
-                    {callbackURL ? (
-                      <>
-                        <Paragraph scale="sm" tone="body">
-                          <Trans
-                            id="QXR8CD" /* To use a custom oauth client, enter your oauth client id/secret here. Here is your workspa... */
-                          />
-                        </Paragraph>
-                        <Row gap="2">
-                          <CallbackUrlText>{callbackURL}</CallbackUrlText>
-                          <CopyContentButton content={callbackURL} />
-                        </Row>
-                      </>
-                    ) : null}
-                    <div>
-                      <FormFieldLabel htmlFor="oauth-client-id">
-                        <Trans id="FHJMtd" /* OAuth Client ID */ />
-                      </FormFieldLabel>
-                      <ConnectionField
-                        data-element-id="mcp-new-oauth-client-id-input"
-                        id="oauth-client-id"
-                        type="text"
-                        value={clientID}
-                        onChange={(event) => setClientID(event.target.value)}
-                        placeholder={translate({
-                          id: "b9Y4up" /* Client ID */,
-                        })}
-                        disabled={locked}
-                        data-1p-ignore={true}
-                        data-lpignore="true"
-                        autoComplete="new-password"
-                      />
-                    </div>
-                    <div>
-                      <FormFieldLabel htmlFor="oauth-client-secret">
-                        <Trans id="EAEmSC" /* OAuth Client Secret */ />
-                      </FormFieldLabel>
-                      <ConnectionSecretInput
-                        data-element-id="mcp-new-oauth-client-secret-input"
-                        id="oauth-client-secret"
-                        value={clientSecret}
-                        onChange={setClientSecret}
-                        placeholder={translate({
-                          id: "Bdj4LI" /* Client Secret */,
-                        })}
-                        disabled={locked}
-                      />
-                    </div>
-                  </Stack>
-                )}
-              </Stack>
+              <McpCustomHeadersFields
+                hasCustomHeaders={hasCustomHeaders}
+                setHasCustomHeaders={setHasCustomHeaders}
+                locked={locked}
+                headerRows={headerRows}
+                updateItems={updateItems}
+                setHeaderRows={setHeaderRows}
+              />
+              <McpOAuthClientFields
+                hasCustomOAuth={hasCustomOAuth}
+                setHasCustomOAuth={setHasCustomOAuth}
+                locked={locked}
+                callbackURL={callbackURL}
+                clientID={clientID}
+                setClientID={setClientID}
+                clientSecret={clientSecret}
+                setClientSecret={setClientSecret}
+              />
             </Stack>
           )}
         </div>

@@ -2812,3 +2812,11 @@ Traced every first difference. One was a fault in the rebuild: the orange dot in
 User: here is the result from the "npm run test-editors" command, it looks like there is a failure/difference (plugins different at the start, agents 10 steps match), and here is the result from the "npm run test-editors -- --sweep" command (61 buttons on 8 tabs, 8 different)
 
 All nine had one cause: the test clicked "Try for free" while the welcome dialog was still sliding in, and the dialog stayed on the screen. The original does this too in the owner's results. Added `scripts/welcome.mjs` and used it in every test that clicks the button. The sweep now opens the chat sidebar, so 11 cases that tested nothing really press their button. `source/` did not change. Ran single sweep cases and `test-send`; started the other changed tests briefly. Packaged as `tpm-rebuild-15.zip`. Next: the owner's results, then HANDOFF section 9.
+
+User: the other test commands are fine, including the sweep passed completely. so anyway, keep going.
+
+Every test passed on `tpm-rebuild-15.zip`. Went through the screens again: moved more than 130 blocks into components, merged repeated fields, sliders, dialogs and headers into shared ones with parameters, gave every icon its own file, split `ChatPage.jsx` and the model lists, and renamed props, state, handlers and locals after what they hold. Added `check-calls`, which compares the names used on both sides of a call and reports doubled props. Ran the quick checks only.
+
+User: okay continue with the next step like you said.
+
+Before packaging, compared the props no component use passes with the earlier trees. One had been lost in this round: the "Add custom model" button would have disappeared. Fixed it and added `check-missing-props`. Older rounds lost none this way. Updated HANDOFF, README and the evidence record, added `docs/RENAMES.md`, and packaged `tpm-rebuild-16.zip`. Not built and not tested in a browser. Next: the owner's results, then HANDOFF section 9.

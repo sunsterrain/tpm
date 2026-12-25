@@ -7,12 +7,12 @@ export function useKeyboardShortcut(
   handler,
   { enabled = true, preventDefault = true, enableOnFormTags = false } = {},
 ) {
-  const ref = useRef(handler);
+  const handlerRef = useRef(handler);
   useEffect(() => {
-    ref.current = handler;
+    handlerRef.current = handler;
   }, [handler]);
   useEffect(() => {
-    if (!enabled || !ref.current) return;
+    if (!enabled || !handlerRef.current) return;
     const handleKeydown = (event) => {
       try {
         let eventCode;
@@ -48,7 +48,7 @@ export function useKeyboardShortcut(
           if (preventDefault) {
             event.preventDefault();
           }
-          ref.current(event);
+          handlerRef.current(event);
         }
       } catch (error) {
         console.error(error, event);

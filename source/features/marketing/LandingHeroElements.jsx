@@ -7,7 +7,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 
-export function TheBest0FrontendForAi0Section(props) {
+export function LandingHeroFrame(props) {
   return (
     <Stack
       position="relative"
@@ -118,7 +118,7 @@ export function HeroDescription(props) {
   );
 }
 
-export function OffToday014DayColumn(props) {
+export function LandingHeroOffer(props) {
   return <Column mt="8" mtSm="10" align="center" gap="3" {...props} />;
 }
 

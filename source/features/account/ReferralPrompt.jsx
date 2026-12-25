@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReferralModalState } from "./accountPreferences.js";
 import { trackVercelEvent } from "./accountHelpers.js";
-import {
-  REFERRAL_FRIENDS_PURCHASED_THRESHOLD,
-  TWO_WEEKS_MS,
-} from "./UsageLimitUtilities.js";
+import { REFERRAL_FRIENDS_PURCHASED_THRESHOLD, TWO_WEEKS_MS } from "./UsageLimitUtilities.js";
 import { isAnonymousCloudUser } from "../plugins/toolboxHelpers.js";
 import { ReferralDialog } from "./ReferralDialog.jsx";
 
@@ -26,12 +23,11 @@ function shouldShowReferralModal({
     referral.friendsPurchased >= REFERRAL_FRIENDS_PURCHASED_THRESHOLD
   )
     return false;
-  const modalState2 = modalState || {};
+  const savedState = modalState || {};
   return (
-    !modalState2.dismissedForever &&
-    (!modalState2.snoozeUntil || !(modalState2.snoozeUntil > now)) &&
-    (!modalState2.lastShownAt ||
-      !(now - modalState2.lastShownAt < TWO_WEEKS_MS))
+    !savedState.dismissedForever &&
+    (!savedState.snoozeUntil || !(savedState.snoozeUntil > now)) &&
+    (!savedState.lastShownAt || !(now - savedState.lastShownAt < TWO_WEEKS_MS))
   );
 }
 
@@ -46,17 +42,17 @@ export function ReferralPrompt({
   const [show, setShow] = useState(false);
   const [referralModalState, setReferralModalState] = useReferralModalState({});
   const [isReferralDismissed, setIsReferralDismissed] = useState(false);
-  const ref = useRef(null);
+  const checkedCloudUserIDRef = useRef(null);
   const timerRef = useRef(null);
   useEffect(() => {
     if (!cloudUserID) {
       setReferral(null);
       setIsReferralDismissed(false);
-      ref.current = null;
+      checkedCloudUserIDRef.current = null;
       return;
     }
-    if (ref.current === cloudUserID || isAnonymousCloudUser()) return;
-    ref.current = cloudUserID;
+    if (checkedCloudUserIDRef.current === cloudUserID || isAnonymousCloudUser()) return;
+    checkedCloudUserIDRef.current = cloudUserID;
     let isCancelled = false;
     (async () => {
       try {

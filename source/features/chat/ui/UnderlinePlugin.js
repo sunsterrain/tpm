@@ -1,5 +1,5 @@
 export function UnderlinePlugin() {
-  return function e(tree) {
+  return function visitNode(tree) {
     if (!tree.children) return;
     const items = [];
     const nodeStack = [items];
@@ -14,11 +14,11 @@ export function UnderlinePlugin() {
           children: last,
         });
       } else {
-        e(item);
+        visitNode(item);
         nodeStack[nodeStack.length - 1].push(item);
       }
     }
-    for (; nodeStack.length > 1; ) {
+    while (nodeStack.length > 1) {
       const last = nodeStack.pop();
       nodeStack[nodeStack.length - 1].push(
         {

@@ -16,8 +16,6 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { GreenCard } from "./ui/GreenCard.jsx";
-import { StrokePath } from "../../shared/ui/StrokePath.jsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { ClampedItemDescription } from "../../shared/ui/text/ClampedItemDescription.jsx";
 import { SkillSelectionLink } from "./ui/SkillSelectionLink.jsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.jsx";
@@ -47,7 +45,7 @@ export function SkillInstallationDialog({
   onInstall,
   onSignIn,
 }) {
-  const matches = totalCount > 1;
+  const hasMultipleSkills = totalCount > 1;
   const installCurrent = Math.min((completedCount || 0) + 1, installCount);
   return (
     <SkillInstallActions>
@@ -82,7 +80,7 @@ export function SkillInstallationDialog({
           {installing ? <LoadingSpinner className="text-white" /> : <SmallPlusIcon />}
           <Text nowrap>
             {installing ? (
-              matches ? (
+              hasMultipleSkills ? (
                 <Trans
                   id="3yMqUG"
                   /* Installing {installCurrent} of {installCount}… */ values={{
@@ -93,7 +91,7 @@ export function SkillInstallationDialog({
               ) : (
                 <Trans id="ETSnTt" /* Installing skill… */ />
               )
-            ) : matches ? (
+            ) : hasMultipleSkills ? (
               <Trans
                 id="nGrYXR"
                 /* Install {installCount} skills */ values={{
@@ -206,6 +204,58 @@ export function SkillPreview({ preview }) {
   );
 }
 
+function SkillInstallationControl({
+  isInstalled,
+  translate,
+  isInstalling,
+  hasFailed,
+  isChecked,
+  skill,
+  setSelectedNames,
+  disabled,
+}) {
+  if (isInstalled)
+    return (
+      <SidebarIconButton
+        className="w-5 h-5 text-green-600 dark:text-green-400"
+        data-tooltip-id="global"
+        data-tooltip-content={translate({
+          id: "eQkgKV" /* Installed */,
+        })}
+      />
+    );
+  if (isInstalling) return <LoadingSpinner className="text-blue-600 dark:text-blue-400" />;
+  if (hasFailed)
+    return (
+      <AlertCircleIcon
+        className="w-5 h-5 text-red-600 dark:text-red-400"
+        data-tooltip-id="global"
+        data-tooltip-content={translate({
+          id: "Eje-qh" /* Install failed */,
+        })}
+      />
+    );
+  return (
+    <LabeledCheckbox
+      data-element-id="skills-selection-item-checkbox"
+      checked={isChecked}
+      onChange={() => {
+        const name = skill.name;
+        setSelectedNames((previousSelectedNames) => {
+          const previousSelectedNamesSet = new Set(previousSelectedNames);
+          if (previousSelectedNamesSet.has(name)) {
+            previousSelectedNamesSet.delete(name);
+          } else {
+            previousSelectedNamesSet.add(name);
+          }
+          return previousSelectedNamesSet;
+        });
+      }}
+      disabled={disabled}
+    />
+  );
+}
+
 export function SkillPreviewList({
   previews,
   selectedNames,
@@ -216,9 +266,10 @@ export function SkillPreviewList({
   failedName,
 }) {
   const { _: translate } = useLingui();
-  const completedNames2 = completedNames || new Set();
+  const finishedNames = completedNames || new Set();
   const filtered = previews.map((preview) => preview.catalogueEntry?.skill?.name).filter(Boolean);
-  const matches = filtered.length > 0 && filtered.every((item) => selectedNames.has(item));
+  const areAllFilteredSelected =
+    filtered.length > 0 && filtered.every((item) => selectedNames.has(item));
   const allFilteredMatch = filtered.every((item) => !selectedNames.has(item));
   return (
     <GreenCard>
@@ -236,7 +287,7 @@ export function SkillPreviewList({
           data-element-id="skills-selection-toggle-all-button"
           type="button"
           onClick={() => {
-            if (matches) {
+            if (areAllFilteredSelected) {
               setSelectedNames(new Set());
             } else {
               setSelectedNames(new Set(filtered));
@@ -245,7 +296,7 @@ export function SkillPreviewList({
           disabled={disabled}
           noShrink
         >
-          {matches ? (
+          {areAllFilteredSelected ? (
             <Trans id="U-R4tW" /* Deselect all */ />
           ) : (
             <Trans id="wgNoIs" /* Select all */ />
@@ -258,9 +309,9 @@ export function SkillPreviewList({
           const skill = catalogueEntry?.skill || {};
           const size = Number.isFinite(resourceZipSize) ? resourceZipSize : repackagedBlob?.size;
           const isChecked = selectedNames.has(skill.name);
-          const name = skill.name && installingName === skill.name;
-          const _ = skill.name && completedNames2.has(skill.name);
-          const name2 = skill.name && failedName === skill.name;
+          const isInstalling = skill.name && installingName === skill.name;
+          const isInstalled = skill.name && finishedNames.has(skill.name);
+          const hasFailed = skill.name && failedName === skill.name;
           return (
             <SkillsSelectionItem
               as="li"
@@ -269,43 +320,16 @@ export function SkillPreviewList({
               key={skill.name || catalogueEntry.id}
             >
               <CenteredRow pt="0.5" box="6" noShrink>
-                {_ ? (
-                  <SidebarIconButton
-                    className="w-5 h-5 text-green-600 dark:text-green-400"
-                    data-tooltip-id="global"
-                    data-tooltip-content={translate({
-                      id: "eQkgKV" /* Installed */,
-                    })}
-                  />
-                ) : name ? (
-                  <LoadingSpinner className="text-blue-600 dark:text-blue-400" />
-                ) : name2 ? (
-                  <AlertCircleIcon
-                    className="w-5 h-5 text-red-600 dark:text-red-400"
-                    data-tooltip-id="global"
-                    data-tooltip-content={translate({
-                      id: "Eje-qh" /* Install failed */,
-                    })}
-                  />
-                ) : (
-                  <LabeledCheckbox
-                    data-element-id="skills-selection-item-checkbox"
-                    checked={isChecked}
-                    onChange={() => {
-                      const name = skill.name;
-                      setSelectedNames((previousSelectedNames) => {
-                        const previousSelectedNamesSet = new Set(previousSelectedNames);
-                        if (previousSelectedNamesSet.has(name)) {
-                          previousSelectedNamesSet.delete(name);
-                        } else {
-                          previousSelectedNamesSet.add(name);
-                        }
-                        return previousSelectedNamesSet;
-                      });
-                    }}
-                    disabled={disabled}
-                  />
-                )}
+                <SkillInstallationControl
+                  isInstalled={isInstalled}
+                  translate={translate}
+                  isInstalling={isInstalling}
+                  hasFailed={hasFailed}
+                  isChecked={isChecked}
+                  skill={skill}
+                  setSelectedNames={setSelectedNames}
+                  disabled={disabled}
+                />
               </CenteredRow>
               <SkillListIcon />
               <Stack minZero grow space="1">
@@ -338,48 +362,5 @@ export function SkillPreviewList({
         </SkillSelectionError>
       ) : null}
     </GreenCard>
-  );
-}
-
-export function ArchiveDownloadIcon({ className = "", width = "18px", height = "18px", ...rest }) {
-  return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
-      <g fill="currentColor">
-        <StrokePath d="m14.75,6.75v6.5c0,1.105-.895,2-2,2h-7.5c-1.105,0-2-.895-2-2v-7" />
-        <rect
-          height="3.5"
-          width="14.5"
-          fill="none"
-          rx="1"
-          ry="1"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          transform="translate(-.4164 1.3332) rotate(-8.6003)"
-          x="1.4068"
-          y="1.6855"
-        />
-        <polyline
-          fill="none"
-          points="11.25 10 9 12.25 6.75 10"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <line
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          x1="9"
-          x2="9"
-          y1="12"
-          y2="7.75"
-        />
-      </g>
-    </SvgIcon>
   );
 }

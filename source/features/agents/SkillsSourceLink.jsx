@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { GitHubIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
+import { GitHubIcon } from "../../shared/icons/GitHubIcon.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 
 function isWebURL(url) {

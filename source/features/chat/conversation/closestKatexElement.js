@@ -1,7 +1,5 @@
 export function closestKatexElement(startContainer) {
-  const element =
-    startContainer.nodeType === Node.ELEMENT_NODE
-      ? startContainer
-      : startContainer.parentElement;
-  return element?.closest(".katex-display") || element?.closest(".katex");
+  const startElement =
+    startContainer.nodeType === Node.ELEMENT_NODE ? startContainer : startContainer.parentElement;
+  return startElement?.closest(".katex-display") || startElement?.closest(".katex");
 }

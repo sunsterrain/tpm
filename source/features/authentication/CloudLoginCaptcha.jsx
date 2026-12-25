@@ -86,10 +86,10 @@ export function CloudLoginCaptcha({
     return () => window.removeEventListener("message", handleMessage);
   }, [captchaURL, onError, onOff, onVerify]);
   if (!captchaURL || captchaStatus === "off") return null;
-  const matches = height > 4 && captchaStatus !== "error";
+  const isCaptchaVisible = height > 4 && captchaStatus !== "error";
   return (
     <Stack fullWidth minZero data-element-id="cloud-login-captcha">
-      {matches ? (
+      {isCaptchaVisible ? (
         <Paragraph role="status" mb="2" scale="sm" tone="body">
           <Trans id="-_yPwB" /* Complete the check below to continue. */ />
         </Paragraph>

@@ -24,7 +24,7 @@ import {
 
 export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
   const { i18n } = useLingui();
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [typedConfirmation, setTypedConfirmation] = useState("");
   const confirmationValue = useMemo(
@@ -35,11 +35,11 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
     if (open) {
       setTypedConfirmation("");
       setErrorMessage(null);
-      setIsDisabled(false);
+      setIsDeleting(false);
     }
   }, [open]);
-  const handleClick = async () => {
-    setIsDisabled(true);
+  const deleteAccount = async () => {
+    setIsDeleting(true);
     setErrorMessage("");
     try {
       const response = await fetch(resolveApiOrigin() + "/api/cloud/account", {
@@ -57,12 +57,12 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
             message: responseData.userMessage,
           }) || i18n._(somethingWentWrongMessage),
         );
-        setIsDisabled(false);
+        setIsDeleting(false);
         return;
       }
       if (!response.ok) {
         setErrorMessage(i18n._(somethingWentWrongMessage));
-        setIsDisabled(false);
+        setIsDeleting(false);
         return;
       }
       Cookies.remove("typingmindcloud_token");
@@ -72,11 +72,11 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
           id: "P5e3Xu" /* Cloud Sync account deleted. */,
         }),
       );
-      setIsDisabled(false);
+      setIsDeleting(false);
       setOpen(false);
     } catch (error) {
       setErrorMessage(i18n._(somethingWentWrongMessage));
-      setIsDisabled(false);
+      setIsDeleting(false);
       console.error(error);
       captureException(error);
     }
@@ -84,7 +84,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
   return (
     <AppDialog
       data-element-id="delete-cloud-sync-account-dialog"
-      wide={true}
+      size="lg"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
@@ -124,7 +124,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
         </p>
         <DeleteCloudSyncAccountConfirmInput
           data-element-id="delete-cloud-sync-account-confirm-input"
-          disabled={isDisabled}
+          disabled={isDeleting}
           type="text"
           value={typedConfirmation}
           onChange={(event) => {
@@ -141,14 +141,14 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
       <DeleteColumn>
         <DeleteCloudSyncAccountConfirmButton
           data-element-id="delete-cloud-sync-account-confirm-button"
-          onClick={handleClick}
+          onClick={deleteAccount}
           disabled={
-            isDisabled ||
+            isDeleting ||
             !confirmationValue ||
             typedConfirmation !== confirmationValue
           }
         >
-          {isDisabled ? (
+          {isDeleting ? (
             <>
               <LoadingSpinner />
               <span>
@@ -164,7 +164,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
         <DialogFooterButton
           data-element-id="delete-cloud-sync-account-cancel-button"
           onClick={() => setOpen(false)}
-          disabled={isDisabled}
+          disabled={isDeleting}
           className="disabled:text-white"
         >
           <Trans id="dEgA5A" /* Cancel */ />

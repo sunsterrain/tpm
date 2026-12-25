@@ -1,29 +1,17 @@
-import { UserFilledIcon } from "../../../shared/icons/UserFilledIcon.jsx";
-import { LazyRenderContainer } from "../../../shared/ui/LazyRenderContainer.jsx";
+import { ChatMinimapMessages } from "./ChatMinimapMessages.jsx";
+
 import { useDebouncedState } from "../../../shared/hooks/useDebouncedState.js";
-import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.js";
-import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
+
 import { ChatTitleRegeneration } from "../history/ChatTitleRegeneration.jsx";
 import { getMessageText } from "./messageText.js";
-import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.js";
+
 import { useInstalledModels } from "../../models/useInstalledModels.js";
 import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { ItalicEmptyNote } from "../ui/ItalicEmptyNote.jsx";
-import {
-  ChatMinimapContent,
-  ChatMinimapMessage,
-  ChatMinimapSearchInput,
-  ChatMinimapUserProfileImage,
-  MinimapDate,
-  MinimapOverlay,
-  MinimapPanel,
-  UserProfileRow,
-} from "./ChatMinimapElements.jsx";
+
+import { ChatMinimapSearchInput, MinimapOverlay, MinimapPanel } from "./ChatMinimapElements.jsx";
 
 function highlightQuery(excerpt, query) {
   if (!query) return excerpt || "";
@@ -56,8 +44,8 @@ export function ChatMinimap({
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
-  const items = useMemo(() => {
-    const getMessageText2 = (message) =>
+  const minimapItems = useMemo(() => {
+    const getMinimapText = (message) =>
       (message.type === "tm_multi_responses"
         ? getMessageText(
             message.responses.find(
@@ -74,11 +62,11 @@ export function ChatMinimap({
           message.type !== "character-welcome-message" &&
           message.type !== "training-message" &&
           (!debouncedState ||
-            getMessageText2(message)?.toLowerCase().includes(debouncedState.toLowerCase())),
+            getMinimapText(message)?.toLowerCase().includes(debouncedState.toLowerCase())),
       )
       .map((message) => {
         let amount;
-        const messageText = getMessageText2(message);
+        const messageText = getMinimapText(message);
         if (debouncedState) {
           const excerptStart = Math.max(
             0,
@@ -152,71 +140,13 @@ export function ChatMinimap({
             autoFocus={true}
           />
         </Stack>
-        <ChatMinimapContent
-          data-element-id="chat-minimap-content"
-          style={{
-            maxHeight: "400px",
-          }}
-        >
-          {items.length === 0 ? (
-            <ItalicEmptyNote>
-              <Trans id="NaaEPI" /* No messages to display. */ />{" "}
-            </ItalicEmptyNote>
-          ) : (
-            items.map((item) => (
-              <LazyRenderContainer disabled={items.length < 100} minHeight={56} key={item.uuid}>
-                <ChatMinimapMessage
-                  data-element-id="chat-minimap-message-button"
-                  data-element-key={item.uuid}
-                  onClick={() => {
-                    onMessageSelected(item.uuid);
-                    if (window.matchMedia("(max-width: 640px)").matches) {
-                      onClose();
-                    }
-                  }}
-                  type="button"
-                >
-                  <UserProfileRow>
-                    {item.role === "user" ? (
-                      userProfilePicURL ? (
-                        <ChatMinimapUserProfileImage
-                          src={userProfilePicURL}
-                          alt={i18n._({
-                            id: "fVja9T" /* User profile */,
-                          })}
-                        />
-                      ) : (
-                        <>
-                          <UserFilledIcon className={joinClassNames("w-4 h-4 inline-block")} />
-                        </>
-                      )
-                    ) : (
-                      <ModelAndProviderIcons
-                        size="size6"
-                        model={item.model}
-                        defaultURL={getModelInfo(item.model)?.iconUrl || DEFAULT_FAVICON_URL}
-                      />
-                    )}
-                  </UserProfileRow>
-                  <Paragraph minZero truncate growToFill>
-                    {item.highlightedContent}
-                  </Paragraph>
-                  {item.updatedAt || item.createdAt ? (
-                    <MinimapDate
-                      data-tooltip-id="global"
-                      data-tooltip-content={formatLocalizedDate(
-                        new Date(item.updatedAt || item.createdAt),
-                        "dd MMM yyyy, HH:mm:ss",
-                      )}
-                    >
-                      {formatLocalizedDate(new Date(item.updatedAt || item.createdAt), "HH:mm")}
-                    </MinimapDate>
-                  ) : null}
-                </ChatMinimapMessage>
-              </LazyRenderContainer>
-            ))
-          )}
-        </ChatMinimapContent>
+        <ChatMinimapMessages
+          minimapItems={minimapItems}
+          onMessageSelected={onMessageSelected}
+          onClose={onClose}
+          userProfilePicURL={userProfilePicURL}
+          getModelInfo={getModelInfo}
+        />
       </MinimapPanel>
     </MinimapOverlay>
   );

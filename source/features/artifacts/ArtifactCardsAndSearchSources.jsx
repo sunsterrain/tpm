@@ -89,36 +89,36 @@ export function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
 }
 
 export function ResponseTruncatedNotice({ message, reason = "answer" }) {
-  let message2;
-  let message3;
+  let headline;
+  let explanation;
   let items;
-  const liElement = (
+  const raiseMaxTokensTip = (
     <li key="raise-max-tokens">
       <Trans
         id="cCnpv8" /* If you set Max tokens in the model settings, raise it or reset it to default. */
       />
     </li>
   );
-  const liElement2 = (
+  const splitTaskTip = (
     <li key="split-task">
       <Trans id="u2ZV2Q" /* Ask for a shorter answer, or split the task into smaller steps. */ />
     </li>
   );
-  const liElement3 = (
+  const lowerThinkingEffortTip = (
     <li key="lower-thinking-effort">
       <Trans
         id="F1aTJW" /* Choose a lower thinking effort, so the model thinks less before it answers. */
       />
     </li>
   );
-  const liElement4 = (
+  const shortenChatTip = (
     <li key="shorten-chat">
       <Trans
         id="y7CPvF" /* Delete some old messages from this chat, or continue in a new chat. */
       />
     </li>
   );
-  const liElement5 = (
+  const checkCustomModelTip = (
     <li key="check-custom-model">
       <Trans
         id="mYZR41" /* If you are using a custom model, make sure to set a correct Context Length and set the "ma... */
@@ -126,24 +126,24 @@ export function ResponseTruncatedNotice({ message, reason = "answer" }) {
     </li>
   );
   if (reason === "thinking") {
-    message2 = (
+    headline = (
       <Trans
         id="g-iCag" /* The model used up its output limit while thinking, before it wrote an answer. */
       />
     );
-    message3 = (
+    explanation = (
       <Trans
         id="XhadCl" /* Thinking counts toward the max tokens limit of a response. If the model went on to write a... */
       />
     );
-    items = [liElement3, liElement2, liElement];
+    items = [lowerThinkingEffortTip, splitTaskTip, raiseMaxTokensTip];
   } else if (reason === "no-answer") {
-    message2 = (
+    headline = (
       <Trans
         id="zmpPL5" /* The model reached its maximum output length before it wrote any answer. */
       />
     );
-    message3 = (
+    explanation = (
       <Trans
         id="9UdA2t" /* It was cut off while writing a long tool call, such as a whole program for a plugin to run... */
       />
@@ -154,28 +154,28 @@ export function ResponseTruncatedNotice({ message, reason = "answer" }) {
           id="rTxxHg" /* Ask the model to do the task in smaller steps, for example to write a long program in seve... */
         />
       </li>,
-      liElement,
-      liElement3,
+      raiseMaxTokensTip,
+      lowerThinkingEffortTip,
     ];
   } else if (reason === "context-window") {
-    message2 = (
+    headline = (
       <Trans
         id="G7m68n" /* This response was cut off: the chat filled the model's context window. */
       />
     );
-    message3 = (
+    explanation = (
       <Trans
         id="THWO8g" /* The context window holds the whole chat and the response being written. */
       />
     );
-    items = [liElement4, liElement5];
+    items = [shortenChatTip, checkCustomModelTip];
   } else {
-    message2 = (
+    headline = (
       <Trans
         id="N0L0Vs" /* This response was cut off: it reached the model's maximum output length. */
       />
     );
-    message3 = (
+    explanation = (
       <Trans
         id="4vYsz2" /* The model stopped at the max tokens limit for a single response. The limit is the model's... */
       />
@@ -186,14 +186,14 @@ export function ResponseTruncatedNotice({ message, reason = "answer" }) {
           id="AfZ3Pv" /* Ask the model to continue where it stopped, for example by sending "Continue". */
         />
       </li>,
-      liElement,
-      liElement2,
+      raiseMaxTokensTip,
+      splitTaskTip,
       <li key="long-chat">
         <Trans
           id="lLfLic" /* If this chat is very long, it may have filled the model's context window: delete some old... */
         />
       </li>,
-      liElement5,
+      checkCustomModelTip,
     ];
   }
   return (
@@ -205,9 +205,9 @@ export function ResponseTruncatedNotice({ message, reason = "answer" }) {
       ) : null}
       <Stack weight="semibold" my="2">
         <InlineAlertIcon />
-        {message2}
+        {headline}
       </Stack>
-      <div>{message3}</div>
+      <div>{explanation}</div>
       <div>
         <Stack weight="semibold" my="2">
           <Trans id="PfQA36" /* Possible workarounds */ />:
@@ -254,7 +254,7 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
     file: null,
     popupType: null,
   });
-  const ref = useRef(null);
+  const closeTimerRef = useRef(null);
   const handleMouseLeave = useCallback(() => {
     setPopoverState((previousRecord) => ({
       ...previousRecord,
@@ -262,23 +262,23 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
     }));
   }, []);
   const scheduleHide = useCallback(() => {
-    if (ref.current) {
-      clearTimeout(ref.current);
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
     }
-    ref.current = setTimeout(() => {
+    closeTimerRef.current = setTimeout(() => {
       handleMouseLeave();
     }, 150);
   }, [handleMouseLeave]);
   const handleMouseEnter = useCallback(() => {
-    if (ref.current) {
-      clearTimeout(ref.current);
-      ref.current = null;
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
     }
   }, []);
   useEffect(
     () => () => {
-      if (ref.current) {
-        clearTimeout(ref.current);
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
       }
     },
     [],
@@ -296,21 +296,21 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
     }
     const amount = innerHeight - rect.bottom;
     const top = rect.top;
-    const matches = amount < 280 && top > amount;
+    const isPlacedBelow = amount < 280 && top > amount;
     return {
       x: left,
-      y: matches ? rect.top : rect.bottom + 4,
-      openAbove: matches,
+      y: isPlacedBelow ? rect.top : rect.bottom + 4,
+      openAbove: isPlacedBelow,
     };
   }, []);
   useEffect(() => {
     const current = containerRef.current;
     if (!current) return;
     const handleMouseover = (event) => {
-      const element = event.target.closest("[data-source-indices]");
-      if (element) {
+      const sourceBadgeElement = event.target.closest("[data-source-indices]");
+      if (sourceBadgeElement) {
         handleMouseEnter();
-        const filtered = element
+        const filtered = sourceBadgeElement
           .getAttribute("data-source-indices")
           .split(",")
           .map((attributePart) => parseInt(attributePart, 10))
@@ -318,7 +318,7 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
           .map((item) => webSearchSources[item])
           .filter(Boolean);
         if (filtered.length) {
-          const { x: popoverX, y: popoverY, openAbove } = getPopoverPosition(element);
+          const { x: popoverX, y: popoverY, openAbove } = getPopoverPosition(sourceBadgeElement);
           setPopoverState({
             visible: true,
             x: popoverX,
@@ -334,9 +334,9 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
       const fileElement = event.target.closest("[data-file-index]");
       if (fileElement) {
         handleMouseEnter();
-        const int = parseInt(fileElement.getAttribute("data-file-index"), 10);
+        const fileIndex = parseInt(fileElement.getAttribute("data-file-index"), 10);
         const items = Array.isArray(fileAttachments) ? fileAttachments : [];
-        const item = !isNaN(int) && int >= 0 ? items[int] : null;
+        const item = !isNaN(fileIndex) && fileIndex >= 0 ? items[fileIndex] : null;
         if (item) {
           const { x: popoverX, y: popoverY, openAbove } = getPopoverPosition(fileElement);
           setPopoverState({
@@ -352,9 +352,9 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
       }
     };
     const handleMouseout = (event) => {
-      const element = event.target.closest("[data-source-indices]");
+      const sourceBadgeElement = event.target.closest("[data-source-indices]");
       const fileElement = event.target.closest("[data-file-index]");
-      if (element || fileElement) {
+      if (sourceBadgeElement || fileElement) {
         scheduleHide();
       }
     };
@@ -439,7 +439,7 @@ export function ArtifactCards({ cards, title }) {
   const { attachmentRegistry } = useAttachmentViewer();
   const { getImageProps } = useViewableImageProps();
   const filtered = cards.map((card) => resolveStoredCard(card, attachmentRegistry)).filter(Boolean);
-  const getImageProps2 = ({ card, src }) =>
+  const getCardImageProps = ({ card, src }) =>
     getImageProps({
       src,
       alt: card.image?.alt,
@@ -458,7 +458,7 @@ export function ArtifactCards({ cards, title }) {
                 src={card.image?.url}
                 alt={card.image?.alt}
                 data-element-id="plugin-response-card-image"
-                {...getImageProps2({
+                {...getCardImageProps({
                   card,
                   src: card.image?.url,
                 })}
@@ -471,7 +471,7 @@ export function ArtifactCards({ cards, title }) {
                       src={blobURL || card.metadata?.base64}
                       alt={card.image?.alt}
                       data-element-id="plugin-response-card-image"
-                      {...getImageProps2({
+                      {...getCardImageProps({
                         card,
                         src: blobURL || card.metadata?.base64,
                       })}
@@ -528,7 +528,7 @@ export function ArtifactCards({ cards, title }) {
 }
 
 const RUNNING_STATUS = "running";
-function Component({ status }) {
+function ArtifactStatusIcon({ status }) {
   if (status === "running") {
     return <LoadingSpinner className="w-3 h-3 text-blue-500" />;
   }
@@ -585,7 +585,7 @@ export function ToolCodeBlock({ block, content }) {
         <ToolCallSummaryRow>
           <InlineRow weight="semibold" gap="1">
             {found?.title || <Trans id="tyxkc0" /* Code Execution */ />}
-            <Component status={status} />
+            <ArtifactStatusIcon status={status} />
           </InlineRow>
           {isExpanded ? null : (
             <CodeText

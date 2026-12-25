@@ -11,9 +11,9 @@ export async function restoreChatSnapshot(
   },
   snapshot,
 ) {
-  let setTimeoutResult;
+  let timeoutID;
   try {
-    setTimeoutResult = setTimeout(() => {
+    timeoutID = setTimeout(() => {
       setIsForkingChat(true);
     }, 150);
     const chatTitle =
@@ -21,7 +21,7 @@ export async function restoreChatSnapshot(
       i18n._({
         id: "q2-WzE" /* New Chat */,
       });
-    const callback12Result = await handleSaveSharedChatCopy({
+    const savedCopy = await handleSaveSharedChatCopy({
       ...snapshot,
       chatTitle: i18n._({
         id: "gxplCC" /* (Restored) {restoredChatTitle} */,
@@ -34,7 +34,7 @@ export async function restoreChatSnapshot(
       syncedAt: null,
     });
     handleNewChatRequested({
-      clonedChat: callback12Result,
+      clonedChat: savedCopy,
     });
     setIsForkingChat(false);
   } catch (error) {
@@ -48,6 +48,6 @@ export async function restoreChatSnapshot(
     setForkError(error);
     setIsForkingChat(true);
   } finally {
-    clearTimeout(setTimeoutResult);
+    clearTimeout(timeoutID);
   }
 }

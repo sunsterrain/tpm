@@ -5,19 +5,13 @@ import { decodeJwtOrNull } from "../plugins/toolboxHelpers.js";
 export const useCloudToken = () => {
   const [cloudTokenPayload, setCloudTokenPayload] = useState(null);
   useEffect(() => {
-    handleTypingmindcloud_token_changed();
-    window.addEventListener(
-      "typingmindcloud_token_changed",
-      handleTypingmindcloud_token_changed,
-    );
+    loadCloudTokenFromCookie();
+    window.addEventListener("typingmindcloud_token_changed", loadCloudTokenFromCookie);
     return () => {
-      window.removeEventListener(
-        "typingmindcloud_token_changed",
-        handleTypingmindcloud_token_changed,
-      );
+      window.removeEventListener("typingmindcloud_token_changed", loadCloudTokenFromCookie);
     };
   }, []);
-  const handleTypingmindcloud_token_changed = () => {
+  const loadCloudTokenFromCookie = () => {
     try {
       const cloudToken = Cookies.get("typingmindcloud_token");
       const jwtOrNull = decodeJwtOrNull(cloudToken);

@@ -17,15 +17,25 @@ import { Button } from "../../shared/ui/Button.jsx";
 import { TableCell } from "../../shared/ui/TableCell.jsx";
 import {
   BrowserInfoRow,
-  ErrorLoadingLocalStorageDataCard,
+  StorageDebugError,
   StorageDebugLoading,
   StorageDebugPage,
   StorageDebugSpinner,
   StorageKeyLabel,
   StorageKeyText,
-  Top15LocalStorageItemsCard,
-  Top15LocalStorageItemsRow,
+  LargestStorageItemsCard,
+  LargestStorageItemsHeader,
 } from "./StorageDebugElements.jsx";
+
+function isLocalStorageAvailable() {
+  try {
+    localStorage.setItem("__test__", "__test__");
+    localStorage.removeItem("__test__");
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
 
 export const StorageDebug = () => {
   const [storageReport, setStorageReport] = useState(null);
@@ -58,16 +68,8 @@ export const StorageDebug = () => {
         version,
         platform: navigator.platform,
       };
-      const localStorageAvailable = (() => {
-        try {
-          localStorage.setItem("__test__", "__test__");
-          localStorage.removeItem("__test__");
-          return true;
-        } catch (error) {
-          return false;
-        }
-      })();
-      const isIndexedDbAvailableResult = await isIndexedDbAvailable();
+      const localStorageAvailable = isLocalStorageAvailable();
+      const canUseIndexedDb = await isIndexedDbAvailable();
       setURL({
         browser: `${browserInfo.browser} ${browserInfo.version}`,
         platform: browserInfo.platform,
@@ -75,7 +77,7 @@ export const StorageDebug = () => {
         port: window.location.port,
         protocol: window.location.protocol,
         localStorageAvailable,
-        indexedDBAvailable: isIndexedDbAvailableResult,
+        indexedDBAvailable: canUseIndexedDb,
       });
       let localItems = [];
       if (localStorageAvailable) {
@@ -84,16 +86,16 @@ export const StorageDebug = () => {
           const size = new Blob([storedValue]).size;
           const startsWithPrefix = key.startsWith("CHAT_");
           const isBlobKey = key.startsWith("BLOB_");
-          const tryParseJsonResult = startsWithPrefix ? tryParseJson(storedValue) : null;
+          const parsedJson = startsWithPrefix ? tryParseJson(storedValue) : null;
           localItems.push({
             key,
             sizeInBytes: size,
             isChatKey: startsWithPrefix,
             isBlobKey,
-            data: tryParseJsonResult,
+            data: parsedJson,
             label: startsWithPrefix
-              ? tryParseJsonResult?.chatTitle ||
-                tryParseJsonResult?.title ||
+              ? parsedJson?.chatTitle ||
+                parsedJson?.title ||
                 i18n._({
                   id: "Ds-arr" /* Untitled chat */,
                 })
@@ -139,12 +141,12 @@ export const StorageDebug = () => {
       },
     );
     const objectUrl = URL.createObjectURL(blob);
-    const element = document.createElement("a");
-    element.setAttribute("href", objectUrl);
-    element.setAttribute("download", fileName);
-    document.body.appendChild(element);
-    element.click();
-    element.remove();
+    const downloadLink = document.createElement("a");
+    downloadLink.setAttribute("href", objectUrl);
+    downloadLink.setAttribute("download", fileName);
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
     URL.revokeObjectURL(objectUrl);
   }, []);
   const handleDownload = useCallback(
@@ -184,15 +186,13 @@ export const StorageDebug = () => {
     );
   if (!storageReport)
     return (
-      <ErrorLoadingLocalStorageDataCard>
+      <StorageDebugError>
         {i18n._({
           id: "3Smluc" /* Error loading localStorage data */,
         })}
-      </ErrorLoadingLocalStorageDataCard>
+      </StorageDebugError>
     );
-  const LocalizedFileSizeFormatterResult = LocalizedFileSizeFormatter(
-    storageReport.totalLocalBytes,
-  );
+  const localSizeLabel = LocalizedFileSizeFormatter(storageReport.totalLocalBytes);
   const length = storageReport.localItems.length;
   return (
     <StorageDebugPage>
@@ -245,8 +245,8 @@ export const StorageDebug = () => {
           </span>
         </BrowserInfoRow>
       ) : null}
-      <Top15LocalStorageItemsCard>
-        <Top15LocalStorageItemsRow>
+      <LargestStorageItemsCard>
+        <LargestStorageItemsHeader>
           <div>
             <Heading scale="sm" weight="medium" tone="grayBody">
               {i18n._({
@@ -257,7 +257,7 @@ export const StorageDebug = () => {
               {i18n._({
                 id: "AJZP4o" /* Total: {totalLocalSize} */,
                 values: {
-                  totalLocalSize: LocalizedFileSizeFormatterResult,
+                  totalLocalSize: localSizeLabel,
                 },
               })}
             </Paragraph>
@@ -270,7 +270,7 @@ export const StorageDebug = () => {
               },
             })}
           </Box>
-        </Top15LocalStorageItemsRow>
+        </LargestStorageItemsHeader>
         <Stack overflow="xAuto">
           <table className="w-full text-xs">
             <thead>
@@ -354,7 +354,7 @@ export const StorageDebug = () => {
             </tbody>
           </table>
         </Stack>
-      </Top15LocalStorageItemsCard>
+      </LargestStorageItemsCard>
     </StorageDebugPage>
   );
 };

@@ -13,11 +13,10 @@ import {
 } from "./createAgentEditorRenderersElements.jsx";
 
 export function createAgentEditorRenderers({ setAssignedPlugins, assignedPlugins }) {
-  const Component = (plugin) => {
-    const agentEditorStateEntry = assignedPlugins[plugin.id];
+  const renderAssignedPlugin = (plugin) => {
+    const assignedPlugin = assignedPlugins[plugin.id];
     const enabled =
-      !!agentEditorStateEntry &&
-      (!agentEditorStateEntry.uuid || agentEditorStateEntry.uuid === plugin.uuid);
+      !!assignedPlugin && (!assignedPlugin.uuid || assignedPlugin.uuid === plugin.uuid);
     return (
       <LabeledToggleSwitch
         data-element-id="agents-editor-plugin-checkbox"
@@ -54,14 +53,14 @@ export function createAgentEditorRenderers({ setAssignedPlugins, assignedPlugins
       />
     );
   };
-  const getStackNode = ({ title, plugins }) =>
+  const renderPluginChoice = ({ title, plugins }) =>
     plugins?.length ? (
       <Stack space="2">
         <EditorSectionCount>
           {title}
           <InstalledPluginCount>({plugins.length})</InstalledPluginCount>
         </EditorSectionCount>
-        <Stack space="2">{plugins.map(Component)}</Stack>
+        <Stack space="2">{plugins.map(renderAssignedPlugin)}</Stack>
       </Stack>
     ) : null;
   const renderSpacedDisclosure = ({
@@ -100,7 +99,7 @@ export function createAgentEditorRenderers({ setAssignedPlugins, assignedPlugins
     </SpacedDisclosure>
   );
   return {
-    component: getStackNode,
+    renderPluginChoice,
     agentEditorRenderers: renderSpacedDisclosure,
   };
 }

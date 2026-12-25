@@ -27,16 +27,15 @@ export function OutputSettingsDialog({
   setOutputCustomInstructions,
   customInstructionsMaxLength,
 }) {
-  const [outputCustomInstructions2, setOutputCustomInstructions2] =
-    useState(outputCustomInstructions);
+  const [draftInstructions, setDraftInstructions] = useState(outputCustomInstructions);
   useEffect(() => {
     if (open) {
-      setOutputCustomInstructions2(outputCustomInstructions);
+      setDraftInstructions(outputCustomInstructions);
     }
   }, [open, outputCustomInstructions]);
-  const setOpen2 = (open) => {
+  const handleOpenChange = (open) => {
     if (!open) {
-      setOutputCustomInstructions(outputCustomInstructions2.trim());
+      setOutputCustomInstructions(draftInstructions.trim());
     }
     setOpen(open);
   };
@@ -44,7 +43,7 @@ export function OutputSettingsDialog({
     <AppDialog
       data-element-id="output-settings-dialog"
       open={open}
-      setOpen={setOpen2}
+      setOpen={handleOpenChange}
       title={i18n._({
         id: "WKm6XW" /* Style & Instructions */,
       })}
@@ -67,8 +66,8 @@ export function OutputSettingsDialog({
           setOutputLanguage={setOutputLanguage}
         />
         <OutputCustomInstructionsSettingContainer
-          outputCustomInstructions={outputCustomInstructions2}
-          setOutputCustomInstructions={setOutputCustomInstructions2}
+          outputCustomInstructions={draftInstructions}
+          setOutputCustomInstructions={setDraftInstructions}
           maxLength={customInstructionsMaxLength}
         />
         <ClearOutputSettingsButton
@@ -76,12 +75,12 @@ export function OutputSettingsDialog({
           setOutputLanguage={setOutputLanguage}
           setOutputStyle={setOutputStyle}
           setOutputFormat={setOutputFormat}
-          setOutputCustomInstructions={setOutputCustomInstructions2}
+          setOutputCustomInstructions={setDraftInstructions}
         />
         <ThemedButton
           data-element-id="output-settings-done-button"
           fullWidth
-          onClick={() => setOpen2(false)}
+          onClick={() => handleOpenChange(false)}
         >
           <Trans id="DPfwMq" /* Done */ />
         </ThemedButton>

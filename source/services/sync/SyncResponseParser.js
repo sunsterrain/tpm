@@ -37,8 +37,8 @@ export const parseSyncResponse = async (response, { onItem } = {}) => {
     }
     onItem?.(dataEvent);
   });
-  eventStreamParser.on("fast-response", (fastResponseEvent2) => {
-    fastResponseEvent = fastResponseEvent2;
+  eventStreamParser.on("fast-response", (event) => {
+    fastResponseEvent = event;
   });
   eventStreamParser.on("error", (parserError) => {
     error = parserError;
@@ -64,6 +64,50 @@ const clampProgress = (number) => Math.min(Math.max(number, 0), 1);
 export const appendProgressSample = (items, listEntry) =>
   [...items, listEntry].filter((item) => listEntry.at - item.at <= 1e4);
 
+function formatSyncProgress({
+  preparing,
+  chatsToDownload,
+  totalBytes,
+  number,
+  totalChats,
+  completedChats,
+}) {
+  if (preparing === SYNC_PHASE.downloading)
+    return {
+      phase: preparing,
+      fraction: chatsToDownload
+        ? 0.85 *
+          (chatsToDownload.totalBytes > 0
+            ? clampProgress(totalBytes / chatsToDownload.totalBytes)
+            : chatsToDownload.count > 0
+              ? clampProgress(number / chatsToDownload.count)
+              : 1)
+        : null,
+      completedChats: number,
+      totalChats: chatsToDownload ? chatsToDownload.count : null,
+    };
+  if (preparing === SYNC_PHASE.saving)
+    return {
+      phase: preparing,
+      fraction: 0.85 + 0.1 * (totalChats > 0 ? clampProgress(completedChats / totalChats) : 1),
+      completedChats,
+      totalChats,
+    };
+  if (preparing === SYNC_PHASE.finishing)
+    return {
+      phase: preparing,
+      fraction: 1,
+      completedChats,
+      totalChats,
+    };
+  return {
+    phase: preparing,
+    fraction: null,
+    completedChats: 0,
+    totalChats: null,
+  };
+}
+
 export const createSyncProgressReporter = ({ onProgress }) => {
   let preparing = SYNC_PHASE.preparing;
   let chatsToDownload = null;
@@ -71,51 +115,20 @@ export const createSyncProgressReporter = ({ onProgress }) => {
   let totalBytes = 0;
   let totalChats = 0;
   let completedChats = 0;
-  let now2 = 0;
+  let lastReportedAt = 0;
   const reportProgress = ({ force = false } = {}) => {
     const now = Date.now();
-    if (force || !(now - now2 < 200)) {
-      now2 = now;
+    if (force || !(now - lastReportedAt < 200)) {
+      lastReportedAt = now;
       onProgress(
-        preparing === SYNC_PHASE.downloading
-          ? {
-              phase: preparing,
-              fraction: chatsToDownload
-                ? 0.85 *
-                  (chatsToDownload.totalBytes > 0
-                    ? clampProgress(totalBytes / chatsToDownload.totalBytes)
-                    : chatsToDownload.count > 0
-                      ? clampProgress(number / chatsToDownload.count)
-                      : 1)
-                : null,
-              completedChats: number,
-              totalChats: chatsToDownload ? chatsToDownload.count : null,
-            }
-          : preparing === SYNC_PHASE.saving
-            ? {
-                phase: preparing,
-                fraction:
-                  0.85 +
-                  0.1 *
-                    (totalChats > 0
-                      ? clampProgress(completedChats / totalChats)
-                      : 1),
-                completedChats,
-                totalChats,
-              }
-            : preparing === SYNC_PHASE.finishing
-              ? {
-                  phase: preparing,
-                  fraction: 1,
-                  completedChats,
-                  totalChats,
-                }
-              : {
-                  phase: preparing,
-                  fraction: null,
-                  completedChats: 0,
-                  totalChats: null,
-                },
+        formatSyncProgress({
+          preparing,
+          chatsToDownload,
+          totalBytes,
+          number,
+          totalChats,
+          completedChats,
+        }),
       );
     }
   };
@@ -155,13 +168,13 @@ export const createSyncProgressReporter = ({ onProgress }) => {
 
 export const estimateSyncEta = (list) => {
   if (list.length < 2) return null;
-  const listEntry = list[0];
-  const listEntry2 = list[list.length - 1];
-  const amount = listEntry2.at - listEntry.at;
-  const fractionGained = listEntry2.fraction - listEntry.fraction;
+  const firstSample = list[0];
+  const lastSample = list[list.length - 1];
+  const amount = lastSample.at - firstSample.at;
+  const fractionGained = lastSample.fraction - firstSample.fraction;
   return amount < 2e3 || fractionGained <= 0
     ? null
-    : ((1 - listEntry2.fraction) * amount) / fractionGained / 1e3;
+    : ((1 - lastSample.fraction) * amount) / fractionGained / 1e3;
 };
 
 export const useStoredUserPrompts = (initialPrompts = []) => {
@@ -179,8 +192,7 @@ export const useStoredUserPrompts = (initialPrompts = []) => {
   return [
     userPrompts,
     useCallback(async (promptsOrUpdater) => {
-      const storedUserPrompts =
-        (await getAppStorage().get("TM_useUserPrompts")) || [];
+      const storedUserPrompts = (await getAppStorage().get("TM_useUserPrompts")) || [];
       const nextPrompts =
         typeof promptsOrUpdater == "function"
           ? promptsOrUpdater(storedUserPrompts)

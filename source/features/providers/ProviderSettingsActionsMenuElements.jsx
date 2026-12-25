@@ -1,4 +1,4 @@
-import { UndoArrowIcon } from "./ProviderSettingsIcons.jsx";
+import { LightningBoltIcon } from "../../shared/icons/LightningBoltIcon.jsx";
 import { MenuPanel } from "../../shared/ui/MenuPanel.jsx";
 
 export function ProviderSettingsActionsMenuList(props) {
@@ -17,9 +17,6 @@ export function ProviderSettingsActionsMenuList(props) {
 
 export function ProviderActionsIcon(props) {
   return (
-    <UndoArrowIcon
-      className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400"
-      {...props}
-    />
+    <LightningBoltIcon className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400" {...props} />
   );
 }

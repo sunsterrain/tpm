@@ -42,7 +42,7 @@ const handleStartsAtEndsAt = ({
   ),
 });
 
-const mapped = [
+const promotions = [
   {
     id: "black-friday-2026",
     startsAt: "2026-11-18T00:00:00-08:00",
@@ -96,16 +96,20 @@ function isPromotionRunning({ startsAt, endsAt }, timestamp) {
 }
 
 export const getActivePromotion = (startsAt = Date.now()) => {
-  const found = mapped.find((item) => isPromotionRunning(item, startsAt));
-  if (!found)
+  const matchingPromotion = promotions.find((item) =>
+    isPromotionRunning(item, startsAt),
+  );
+  if (!matchingPromotion)
     return {
       ...startsAtEndsAt,
       phase: null,
     };
-  const filtered = found.phases.filter((phase) => phase.startsAt <= startsAt);
-  const filteredEntry = filtered[filtered.length - 1] || null;
+  const matchingPhases = matchingPromotion.phases.filter(
+    (phase) => phase.startsAt <= startsAt,
+  );
+  const filteredEntry = matchingPhases[matchingPhases.length - 1] || null;
   return {
-    ...found,
+    ...matchingPromotion,
     phase: filteredEntry,
   };
 };
@@ -143,7 +147,7 @@ export const formatPrice = (price) =>
 
 export const getNextPromotionChangeTime = (startsAt = Date.now()) => {
   const activePromotion = getActivePromotion(startsAt);
-  const items = mapped.flatMap((item) => [
+  const items = promotions.flatMap((item) => [
     item.startsAt,
     item.endsAt + 1,
     ...item.phases.map((phase) => phase.startsAt),
@@ -160,9 +164,13 @@ export const getPromotionUpgradePrice = ({ promotion, plan }) =>
 
 export const getNextWeeklyPromotionDate = (fromTimestamp = Date.now()) => {
   const date = new Date(fromTimestamp);
-  const date2 = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  const matches = date2.getDay() === 0;
-  const amount = (8 - date2.getDay()) % 7 || 7;
-  date2.setDate(date2.getDate() + amount + +!!matches);
-  return date2;
+  const startOfDay = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
+  const startsOnSunday = startOfDay.getDay() === 0;
+  const amount = (8 - startOfDay.getDay()) % 7 || 7;
+  startOfDay.setDate(startOfDay.getDate() + amount + +!!startsOnSunday);
+  return startOfDay;
 };

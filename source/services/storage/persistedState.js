@@ -8,23 +8,23 @@ export function useEventListener(eventName, event, element, listenerOptions) {
   if (listenerOptions === undefined) {
     listenerOptions = {};
   }
-  const ref = useRef();
+  const handlerRef = useRef();
   const capture = listenerOptions.capture;
   const passive = listenerOptions.passive;
   const once = listenerOptions.once;
   useEffect(
     function () {
-      ref.current = event;
+      handlerRef.current = event;
     },
     [event],
   );
   useEffect(
     function () {
       if (element && element.addEventListener) {
-        var handleEvent = function (storageEvent) {
-          return ref.current(storageEvent);
+        const handleEvent = function (storageEvent) {
+          return handlerRef.current(storageEvent);
         };
-        var options = {
+        const options = {
           capture,
           passive,
           once,
@@ -41,16 +41,15 @@ export function useEventListener(eventName, event, element, listenerOptions) {
 
 const sharedStates = {};
 const initialStates = {};
-const getLocalStorage = () =>
-  globalThis.localStorage
-    ? globalThis.localStorage
-    : typeof globalThis !== "undefined" && globalThis.localStorage
-      ? globalThis.localStorage
-      : typeof window !== "undefined" && window.localStorage
-        ? window.localStorage
-        : typeof localStorage !== "undefined"
-          ? localStorage
-          : null;
+const getLocalStorage = () => {
+  if (globalThis.localStorage) return globalThis.localStorage;
+  if (typeof globalThis !== "undefined" && globalThis.localStorage)
+    return globalThis.localStorage;
+  if (typeof window !== "undefined" && window.localStorage)
+    return window.localStorage;
+  if (typeof localStorage !== "undefined") return localStorage;
+  return null;
+};
 
 function registerInitialState(registeredKey, initialValue) {
   if (!(registeredKey in initialStates)) {
@@ -72,7 +71,7 @@ function registerInitialState(registeredKey, initialValue) {
 }
 
 function useSharedPersistedState(initialValue, sharedStateKey, { get, set }) {
-  const ref = useRef(null);
+  const storeRef = useRef(null);
   const [sharedValue, setSharedValue] = useState(() =>
     get(sharedStateKey, initialValue),
   );
@@ -99,12 +98,12 @@ function useSharedPersistedState(initialValue, sharedStateKey, { get, set }) {
       };
     }
     sharedStates[sharedStateKey].callbacks.push(setSharedValue);
-    ref.current = {
+    storeRef.current = {
       deregister() {
         const callbacks = sharedStates[sharedStateKey].callbacks;
-        const index = callbacks.indexOf(setSharedValue);
-        if (index > -1) {
-          callbacks.splice(index, 1);
+        const callbackIndex = callbacks.indexOf(setSharedValue);
+        if (callbackIndex > -1) {
+          callbacks.splice(callbackIndex, 1);
         }
       },
       emit(nextValue) {
@@ -125,12 +124,13 @@ function useSharedPersistedState(initialValue, sharedStateKey, { get, set }) {
         console.warn(
           "usePersistedState is unmounting with pending updates, flushing to storage",
         );
-        let getResult = get(sharedStateKey, initialValue);
-        for (const item of subscriptionRef.current) getResult = item(getResult);
-        set(sharedStateKey, getResult);
-        ref.current.emit(getResult);
+        let storedValue = get(sharedStateKey, initialValue);
+        for (const item of subscriptionRef.current)
+          storedValue = item(storedValue);
+        set(sharedStateKey, storedValue);
+        storeRef.current.emit(storedValue);
       }
-      ref.current.deregister();
+      storeRef.current.deregister();
     };
   }, [sharedStateKey]);
   return [
@@ -146,22 +146,19 @@ function useSharedPersistedState(initialValue, sharedStateKey, { get, set }) {
           subscriptionRef.current.push(nextStateOrUpdater);
           setSharedValue((previousState) => {
             try {
-              let nextStateOrUpdaterResult = nextStateOrUpdater(previousState);
-              if (
-                nextStateOrUpdaterResult === null &&
-                initialValue !== undefined
-              ) {
+              let nextValue = nextStateOrUpdater(previousState);
+              if (nextValue === null && initialValue !== undefined) {
                 if (initialValue !== null) {
                   console.warn(
                     `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${sharedStateKey} is now set to:`,
                     initialValue,
                   );
                 }
-                nextStateOrUpdaterResult = initialValue;
+                nextValue = initialValue;
               }
-              set(sharedStateKey, nextStateOrUpdaterResult);
-              ref.current.emit(nextStateOrUpdaterResult);
-              return nextStateOrUpdaterResult;
+              set(sharedStateKey, nextValue);
+              storeRef.current.emit(nextValue);
+              return nextValue;
             } finally {
               const index = subscriptionRef.current.findIndex(
                 (item) => item === nextStateOrUpdater,
@@ -184,7 +181,7 @@ function useSharedPersistedState(initialValue, sharedStateKey, { get, set }) {
           }
           set(sharedStateKey, nextState);
           setSharedValue(nextState);
-          ref.current.emit(nextState);
+          storeRef.current.emit(nextState);
         }
       },
       [initialValue, set, sharedStateKey],
@@ -205,7 +202,7 @@ function createStorageStateHook(storageKey, storage = getLocalStorage()) {
     const options = {
       get(itemKey, getDefaultValue) {
         const storedValue = storage.getItem(itemKey);
-        const callback2Result =
+        const defaultValue =
           typeof getDefaultValue == "function"
             ? getDefaultValue()
             : getDefaultValue;
@@ -216,9 +213,9 @@ function createStorageStateHook(storageKey, storage = getLocalStorage()) {
           storedValue === "null" ||
           storedValue === undefined
         ) {
-          return callback2Result;
+          return defaultValue;
         }
-        return parseJSONWithFallback(storedValue, callback2Result);
+        return parseJSONWithFallback(storedValue, defaultValue);
       },
       set(itemKey, newValue) {
         storage.setItem(itemKey, JSON.stringify(newValue));

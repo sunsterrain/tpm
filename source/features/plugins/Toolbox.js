@@ -118,10 +118,10 @@ export const truncateTextsToBudget = (items) => {
 
 export const joinTextsWithinBudget = (props) => {
   const filtered = props.filter((prop) => prop?.type === "text");
-  const mapped = filtered.map((item) => String(item.text ?? ""));
-  const truncateTextsToBudgetResult = truncateTextsToBudget(mapped);
-  if (truncateTextsToBudgetResult === mapped) return props;
-  const map = new Map(filtered.map((item, index) => [item, truncateTextsToBudgetResult[index]]));
+  const resultTexts = filtered.map((item) => String(item.text ?? ""));
+  const truncatedTexts = truncateTextsToBudget(resultTexts);
+  if (truncatedTexts === resultTexts) return props;
+  const map = new Map(filtered.map((item, index) => [item, truncatedTexts[index]]));
   return props.map((prop) => {
     const truncatedText = map.get(prop);
     return truncatedText === undefined || truncatedText === prop.text
@@ -691,9 +691,9 @@ const PLUGIN_OAUTH_CREDENTIAL_FIELDS = [
 
 export const resolveVariableDefaults = (pluginSettingValues, userSettings = []) => {
   const result = {};
-  const mapped = PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name);
+  const credentialFieldNames = PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name);
   for (const item of [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS].filter(
-    (field) => !mapped.includes(field?.name),
+    (field) => !credentialFieldNames.includes(field?.name),
   )) {
     if (item.name in pluginSettingValues && pluginSettingValues[item.name] !== "") {
       result[item.name] = pluginSettingValues[item.name];
@@ -767,23 +767,23 @@ export const fetchSyncEndpoint = async ({ path, init = {} }) => {
       const signal = init.signal;
       let isSettled = false;
       let timer = null;
-      let timer2 = null;
+      let maxWaitTimer = null;
       const settle = (reject, requestFailureError) => {
         if (!isSettled) {
           isSettled = true;
           clearTimeout(timer);
-          clearTimeout(timer2);
-          signal?.removeEventListener("abort", handleEvent);
+          clearTimeout(maxWaitTimer);
+          signal?.removeEventListener("abort", forwardAbort);
           reject(requestFailureError);
         }
       };
-      function handleEvent() {
+      function forwardAbort() {
         abortController.abort(signal.reason);
       }
       if (signal?.aborted) {
         abortController.abort(signal.reason);
       } else {
-        signal?.addEventListener("abort", handleEvent);
+        signal?.addEventListener("abort", forwardAbort);
       }
       const handleAbortAbortController = (settleReason) => {
         settle(reject, new RequestFailureError(settleReason));
@@ -791,9 +791,9 @@ export const fetchSyncEndpoint = async ({ path, init = {} }) => {
       };
       const schedulePing = () => {
         timer = setTimeout(async () => {
-          const pingMcpServerResult = await pingMcpServer(endpoint);
+          const pingResult = await pingMcpServer(endpoint);
           if (!isSettled) {
-            if (pingMcpServerResult) {
+            if (pingResult) {
               schedulePing();
               return;
             }
@@ -802,7 +802,7 @@ export const fetchSyncEndpoint = async ({ path, init = {} }) => {
         }, 2e4);
       };
       schedulePing();
-      timer2 = setTimeout(() => handleAbortAbortController("max_wait"), 6e5);
+      maxWaitTimer = setTimeout(() => handleAbortAbortController("max_wait"), 6e5);
       fetch(endpoint + path, {
         ...init,
         signal: abortController.signal,

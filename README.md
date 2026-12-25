@@ -76,6 +76,8 @@ npm run typecheck
 npm run audit-source
 npm run check-architecture
 npm run check-props     # no component is given a prop it ignores
+npm run check-calls     # results and options have the names the code uses
+npm run check-missing-props   # no component waits for a prop nobody passes
 npm run build           # before the rest: they test the built app
 npm run test-unit
 npm test                # landing, trial, editor and mobile views against the original
@@ -98,6 +100,7 @@ With `npm start` running in another terminal, `npm run test-start` checks startu
 - [HANDOFF.md](HANDOFF.md): current state, code map, checks, remaining work, and the history of the recovery.
 - [docs/BASELINE.md](docs/BASELINE.md): the frozen recovery result. `npm run recover` rebuilds that baseline into a new folder; never write it over `source/`.
 - [docs/EVIDENCE.md](docs/EVIDENCE.md): digests and test results per tree.
+- [docs/RENAMES.md](docs/RENAMES.md): old and new names of components, icons and files since `tpm-rebuild-15.zip`.
 - [worklogchat.md](worklogchat.md): session log.
 - The module ledger, export names, component survey and native analysis in `docs/`, and [the reconstruction plan](RECONSTRUCTION-PLAN.md), describe the recovery and use the old `source/modules` paths.
 

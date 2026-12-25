@@ -1,4 +1,4 @@
-# Reconstruction evidence record (updated 2026-12-22)
+# Reconstruction evidence record (updated 2026-12-25)
 
 This record separates what was **matched**, what **did not match or was changed on purpose**, and what is **unverified**. It does not claim the recovered source is identical to the original build. The original export (`../src`) is a Next.js production build; the recovered tree is a readable reconstruction that builds to a working app.
 
@@ -300,3 +300,9 @@ Digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`. Run o
 ## Welcome dialog in the tests (2026-12-25)
 
 Same digest as above: only `scripts/` and documents changed. The owner's run of `tpm-rebuild-14.zip` had 9 differences, all from the welcome dialog staying open in one app; `plugins-switch-disabled` matched. After the fix, 14 short sweep cases match and `test-send` passed, on a build from before the dot fix. The full runs go to the owner with `tpm-rebuild-15.zip`. Cause and details are in HANDOFF section 24.
+
+The owner then ran all tests on `tpm-rebuild-15.zip`, the button sweep included, and reported that they passed.
+
+## Components and names (2026-12-25)
+
+Digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c`. Run on this tree: `typecheck`, `audit-source` 2618 files and 0 issues, orphans 0, `check-architecture` (0 violations, 0 loops, widest call 62 props), `check-calls` 45272 names and 0 lost, `check-props` 38190 props and 0 lost, `check-missing-props` 3296 components and 0 missing (154 known optional), and the home page code bundled and loaded once without a browser. Not run on this tree: build, unit tests, every browser comparison, `recover`. They go to the owner with `tpm-rebuild-16.zip`. The passed results above belong to the previous digest.

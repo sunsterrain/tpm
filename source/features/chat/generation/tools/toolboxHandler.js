@@ -49,7 +49,7 @@ export async function toolboxHandler({
       params: inputParams,
     });
     const { libraries } = handleFunctionNameParamsResult;
-    const estimateExecutionPayloadLengthResult = estimateExecutionPayloadLength(
+    const estimatedExecutionPayloadLength = estimateExecutionPayloadLength(
       handleFunctionNameParamsResult,
     );
     const maxInlinePayloadLength = getMaxInlinePayloadLength({
@@ -62,11 +62,11 @@ export async function toolboxHandler({
       validateInlineContentLength: (attachmentsLength) =>
         assertInlineContentFits({
           attachmentsLength,
-          executionLength: estimateExecutionPayloadLengthResult,
+          executionLength: estimatedExecutionPayloadLength,
           maxRequestLength: maxInlinePayloadLength,
         }),
     });
-    const _ = await this.pluginRunner.runPlugin({
+    const runResult = await this.pluginRunner.runPlugin({
       id: callID,
       name: targetPluginFunction.openaiSpec.name,
       code: handleFunctionNameParamsResult.code,
@@ -90,22 +90,22 @@ export async function toolboxHandler({
       timeout: this.pluginExecutionTimeout,
     });
     describeToolboxSessionResult = describeToolboxSession({
-      session: _?.session,
-      response: _?.response,
+      session: runResult?.session,
+      response: runResult?.response,
       language: handleFunctionNameParamsResult.language,
     });
-    if (_?.error)
+    if (runResult?.error)
       throw (
-        _.errorDetails || {
-          name: _.error.name || "Error",
-          message: _.error.message || String(_.error),
+        runResult.errorDetails || {
+          name: runResult.error.name || "Error",
+          message: runResult.error.message || String(runResult.error),
         }
       );
-    if (_?.response?.error) throw _.response.error;
-    if (!Array.isArray(_?.response?.content))
+    if (runResult?.response?.error) throw runResult.response.error;
+    if (!Array.isArray(runResult?.response?.content))
       throw Error("Toolbox returned invalid content.");
     const items = await this._processToolContentBlocks({
-      content: joinTextsWithinBudget(_.response.content),
+      content: joinTextsWithinBudget(runResult.response.content),
       callID,
       pluginItem: TOOLBOX_PLUGIN,
       source: {

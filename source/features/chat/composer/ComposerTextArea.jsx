@@ -30,7 +30,7 @@ import {
   ChatInputTextboxText,
   ChatSearchPopup,
   InlineCharacterLabel,
-  TalkingTo00Row,
+  ActiveAgentRow,
 } from "./ComposerTextAreaElements.jsx";
 
 export function ComposerTextArea() {
@@ -100,7 +100,7 @@ export function ComposerTextArea() {
     <Stack fullWidth opacity={inert ? "half" : undefined} grayscale={inert} inert={inert}>
       {character ? (
         <InlineCharacterLabel data-element-id="inline-character-label">
-          <TalkingTo00Row>
+          <ActiveAgentRow>
             <ResolvedImageAndCharacterAvatar character={character} size="rounded-small" />
             <span>
               <Trans
@@ -113,7 +113,7 @@ export function ComposerTextArea() {
                 }}
               />
             </span>
-          </TalkingTo00Row>
+          </ActiveAgentRow>
           <Button
             data-element-id="chat-input-remove-agent-button"
             aria-label={i18n._({
@@ -177,14 +177,14 @@ export function ComposerTextArea() {
                   "toggle-thinking": {
                     enabled: activeThinkingOptions?.enabled || false,
                     setEnabled: function (enabled) {
-                      const found = supportedReasoningEfforts?.find(
+                      const matchingSupportedReasoningEffort = supportedReasoningEfforts?.find(
                         (supportedReasoningEffort) => supportedReasoningEffort !== "none",
                       );
                       updateThinkingOptions(
-                        enabled && found
+                        enabled && matchingSupportedReasoningEffort
                           ? {
                               enabled: true,
-                              reasoningEffort: found,
+                              reasoningEffort: matchingSupportedReasoningEffort,
                             }
                           : null,
                       );
@@ -313,7 +313,7 @@ export function ComposerTextArea() {
                       ...(await Promise.all(
                         Array.from(event.clipboardData.files).map((file) =>
                           fileToAttachment(file, {
-                            saveBlob: saveBlob,
+                            saveBlob,
                           }),
                         ),
                       )),

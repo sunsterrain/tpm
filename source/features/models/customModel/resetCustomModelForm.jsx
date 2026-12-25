@@ -27,7 +27,7 @@ export function resetCustomModelForm(
     setFilteredHeaderRows,
     setBodyRows,
     setAuthType,
-    setFiltered,
+    setAuthHeaderRows,
     setText,
     setSelectedTabID,
     setCustomModelDescription,
@@ -71,7 +71,7 @@ export function resetCustomModelForm(
         setEnabled(false);
         setProxyExpiryHours(null);
         setAuthType("no-auth");
-        setFiltered([
+        setAuthHeaderRows([
           {
             id: uuidv4(),
             key: "Authorization",

@@ -114,30 +114,30 @@ export function useActiveChatSettings({
     [fallbackCharacter?.avatarURL, modelInfo.iconUrl, overrideBotAvatarURL],
   );
   const messageCharacterLimit = useMemo(() => {
-    const mapped = charactersByMessageLimits
+    const modelLimits = charactersByMessageLimits
       .filter(
         (charactersByMessageLimit) =>
           charactersByMessageLimit.entity === LIMIT_BY.MODEL &&
           charactersByMessageLimit.entityID === modelInfo.id,
       )
       .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity);
-    const mapped2 = charactersByMessageLimits
+    const agentLimits = charactersByMessageLimits
       .filter(
         (charactersByMessageLimit) =>
           charactersByMessageLimit.entity === LIMIT_BY.CHARACTER &&
           charactersByMessageLimit.entityID === fallbackCharacter?.id,
       )
       .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity);
-    const mapped3 = charactersByMessageLimits
+    const userLimits = charactersByMessageLimits
       .filter((charactersByMessageLimit) => charactersByMessageLimit.entity === LIMIT_BY.USER)
       .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity);
     const list = [
-      ...mapped,
-      ...mapped2,
+      ...modelLimits,
+      ...agentLimits,
       ...charactersByMessageLimits
         .filter((charactersByMessageLimit) => charactersByMessageLimit.entity === LIMIT_BY.ORG)
         .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity),
-      ...mapped3,
+      ...userLimits,
     ];
     return list.length ? Math.min(...list) : 0;
   }, [fallbackCharacter, charactersByMessageLimits, modelInfo]);

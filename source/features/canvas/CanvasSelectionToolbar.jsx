@@ -13,21 +13,21 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
     lexicalComposerContext.getEditorState().read(() => {
       setIsVisible(false);
       if (lexicalComposerContext.isComposing()) return;
-      const node = $getSelection();
+      const currentSelection = $getSelection();
       const selection = window.getSelection();
       const rootElement = lexicalComposerContext.getRootElement();
       if (
         selection !== null &&
-        (!$isRangeSelection(node) ||
+        (!$isRangeSelection(currentSelection) ||
           rootElement === null ||
           !rootElement.contains(selection.anchorNode))
       ) {
         setIsVisible(false);
         return;
       }
-      if (!$isRangeSelection(node)) return;
-      const replaced = node.getTextContent().replace(/\n/g, "");
-      if (!(node.isCollapsed() || replaced === "")) {
+      if (!$isRangeSelection(currentSelection)) return;
+      const replaced = currentSelection.getTextContent().replace(/\n/g, "");
+      if (!(currentSelection.isCollapsed() || replaced === "")) {
         setIsVisible(true);
       }
     });
@@ -37,7 +37,7 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
       lexicalComposerContext.read(() => {
         const isBackward = $getSelection().isBackward();
         const rect = editorRef.current.getBoundingClientRect();
-        const rect2 = divRef.current.getBoundingClientRect();
+        const toolbarRect = divRef.current.getBoundingClientRect();
         const selection = window.getSelection();
         if (!selection || selection.rangeCount === 0) return;
         const clientRects = selection.getRangeAt(0).getClientRects();
@@ -51,11 +51,11 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
         let height = isBackward
           ? listEntry.top - rect.top - 30
           : listEntry.bottom - rect.top + 10;
-        if (amount + rect2.width > rect.width) {
-          amount = rect.width - rect2.width;
+        if (amount + toolbarRect.width > rect.width) {
+          amount = rect.width - toolbarRect.width;
         }
-        if (height + rect2.height > rect.height) {
-          height = listEntry.top - rect.top - rect2.height;
+        if (height + toolbarRect.height > rect.height) {
+          height = listEntry.top - rect.top - toolbarRect.height;
         }
         if (height < 0) {
           height = 40;
@@ -102,8 +102,8 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
       ) {
         const clientX = event.clientX;
         const clientY = event.clientY;
-        const element = document.elementFromPoint(clientX, clientY);
-        if (!divRef.current.contains(element)) {
+        const elementAtPointer = document.elementFromPoint(clientX, clientY);
+        if (!divRef.current.contains(elementAtPointer)) {
           divRef.current.style.pointerEvents = "none";
         }
       }

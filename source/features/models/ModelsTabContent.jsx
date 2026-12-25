@@ -1,7 +1,8 @@
+import { ModelProviderColumn } from "./ModelProviderColumn.jsx";
 import { TabBar } from "../../shared/ui/TabBar.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ProviderSettingsProviderList } from "./ProviderSettingsProviderList.jsx";
-import { ModelList } from "./ModelList.jsx";
+
 import { ModelDetails } from "./ModelDetails.jsx";
 import { GlobalModelSettings } from "./GlobalModelSettings.jsx";
 import { CustomModelEditor } from "./CustomModelEditor.jsx";
@@ -30,8 +31,8 @@ import {
 } from "./ModelsTabContentElements.jsx";
 
 export function ModelsTabContent({
-  isChatFeatureEnabledResult,
-  setIsAppDialogOpen: _,
+  areCustomModelsEnabled,
+  setIsAddModelDialogOpen,
   tabList,
   selectedTab,
   setSelectedTab,
@@ -48,7 +49,7 @@ export function ModelsTabContent({
   handlePatchSettings,
   handleTestSettings,
   defaultModel,
-  getTotal,
+  modelsByProvider,
   setUserInstalledModelIDs,
   setCustomModels,
   modelsWithCustomParams,
@@ -63,7 +64,7 @@ export function ModelsTabContent({
   ModelInfoView,
   getModelInfo,
   serverHostConfig,
-  isAppDialogOpen,
+  isAddModelDialogOpen,
   customModel,
 }) {
   return (
@@ -78,9 +79,9 @@ export function ModelsTabContent({
                 </Heading>
               </div>
               <div>
-                {isChatFeatureEnabledResult ? (
+                {areCustomModelsEnabled ? (
                   <ThemedButton
-                    onClick={() => _(true)}
+                    onClick={() => setIsAddModelDialogOpen(true)}
                     data-element-id="add-custom-model-button"
                     nowrap
                   >
@@ -147,55 +148,17 @@ export function ModelsTabContent({
               </aside>
             )}
             <ParametersRow>
-              <Column
-                fullWidth
-                fullHeight
-                shrinkNone
-                className={joinClassNames(
-                  "@[780px]:w-[320px]",
-                  selectedModelID ? "@[780px]:flex hidden" : "",
-                )}
-              >
-                <ModelList
-                  selectedModelID={selectedModelID}
-                  onModelSelected={(event) => setSelectedModelID(event.id)}
-                  defaultModel={defaultModel}
-                  allModels={getTotal[selectedProviderID] || []}
-                  onUpdateInstalledModelsOrder={(event) => {
-                    setUserInstalledModelIDs(event);
-                  }}
-                  onToggleModelInstalled={({ modelID, enabled }) => {
-                    setUserInstalledModelIDs(
-                      (previousUserInstalledModelIDs) => {
-                        const filtered = previousUserInstalledModelIDs.filter(
-                          (previousUserInstalledModelID) =>
-                            previousUserInstalledModelID !== modelID,
-                        );
-                        return enabled ? [modelID, ...filtered] : filtered;
-                      },
-                    );
-                  }}
-                  onDeleteModels={(event) => {
-                    const set = new Set(event);
-                    setCustomModels((previousCustomModels) =>
-                      previousCustomModels.filter(
-                        (previousCustomModel) =>
-                          !set.has(previousCustomModel.id),
-                      ),
-                    );
-                    if (set.has(selectedModelID)) {
-                      setSelectedModelID(null);
-                    }
-                  }}
-                  showMoreActionButtons={
-                    !managed && selectedProviderID === "all"
-                  }
-                  showToggleInstalled={!managed}
-                  showModelSettingIndicators={true}
-                  modelsWithCustomParams={modelsWithCustomParams}
-                  key={selectedProviderID}
-                />
-              </Column>
+              <ModelProviderColumn
+                selectedModelID={selectedModelID}
+                setSelectedModelID={setSelectedModelID}
+                defaultModel={defaultModel}
+                modelsByProvider={modelsByProvider}
+                selectedProviderID={selectedProviderID}
+                setUserInstalledModelIDs={setUserInstalledModelIDs}
+                setCustomModels={setCustomModels}
+                managed={managed}
+                modelsWithCustomParams={modelsWithCustomParams}
+              />
               {selectedModelID ? (
                 <ModelDetails
                   modelID={selectedModelID}
@@ -275,10 +238,10 @@ export function ModelsTabContent({
                     Array.isArray(defaultModel) && defaultModel.length > 1
                   }
                   onDuplicate={() => {
-                    const found = customModels.find(
+                    const matchingCustomModel = customModels.find(
                       (customModel) => customModel.id === selectedModelID,
                     );
-                    const replaced = found.title.replace(
+                    const replaced = matchingCustomModel.title.replace(
                       / copy( \(\d+\))?$/,
                       "",
                     );
@@ -300,17 +263,17 @@ export function ModelsTabContent({
                         ? `${replaced} copy`
                         : `${replaced} copy (${lastCopyNumber + 1})`;
                     const options = {
-                      ...cloneValue(found),
+                      ...cloneValue(matchingCustomModel),
                       title: text,
                       id: uuidv4(),
                     };
                     setCustomModels([...customModels, options]);
                     setSelectedModelID(options.id);
-                    if (modelsSettings[found.id]) {
+                    if (modelsSettings[matchingCustomModel.id]) {
                       setModelsSettings((previousModelsSettings) => ({
                         ...previousModelsSettings,
                         [options.id]: {
-                          ...previousModelsSettings?.[found.id],
+                          ...previousModelsSettings?.[matchingCustomModel.id],
                         },
                       }));
                     }
@@ -372,10 +335,10 @@ export function ModelsTabContent({
       <AppDialog
         data-element-id="models-add-custom-model-dialog"
         position="top"
-        open={isAppDialogOpen}
-        setOpen={_}
+        open={isAddModelDialogOpen}
+        setOpen={setIsAddModelDialogOpen}
         showCloseButton={false}
-        fiveXlWide={true}
+        size="5xl"
       >
         <CustomModelEditor
           onAdd={(event) => {
@@ -386,7 +349,7 @@ export function ModelsTabContent({
             ]);
           }}
           links={serverHostConfig?.links}
-          onClose={() => _(false)}
+          onClose={() => setIsAddModelDialogOpen(false)}
           showIconInput={true}
           showPricingInput={true}
           showClaudeBedrockOption={false}
@@ -398,7 +361,7 @@ export function ModelsTabContent({
         open={customModel !== null}
         setOpen={() => setCustomModel(null)}
         showCloseButton={false}
-        fiveXlWide={true}
+        size="5xl"
       >
         {customModel ? (
           <div>

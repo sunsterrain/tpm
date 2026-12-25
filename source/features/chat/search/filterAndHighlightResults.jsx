@@ -1,30 +1,25 @@
 import { Text } from "../../../shared/ui/Text.jsx";
 
-export const filterAndHighlightResults = (
-  items,
-  text,
-  limit = 50,
-  minLength = 2,
-) => {
+export const filterAndHighlightResults = (items, text, limit = 50, minLength = 2) => {
   if (text.trim().length < minLength)
     return {
       filteredList: [],
       highlighted: {},
     };
   const highlighted = {};
-  const lowerCased = text.toLowerCase();
+  const lowerCasedQuery = text.toLowerCase();
   return {
     filteredList: items
       .map((item) => {
-        const lowerCased2 = (item.title || "").toLowerCase();
-        const lowerCased3 = (item.description || "").toLowerCase();
-        const isTitleMatch = lowerCased2.includes(lowerCased);
-        const isDescriptionMatch = lowerCased3.includes(lowerCased);
+        const lowerCasedTitle = (item.title || "").toLowerCase();
+        const lowerCasedDescription = (item.description || "").toLowerCase();
+        const isTitleMatch = lowerCasedTitle.includes(lowerCasedQuery);
+        const isDescriptionMatch = lowerCasedDescription.includes(lowerCasedQuery);
         if (!isTitleMatch && !isDescriptionMatch) return null;
         highlighted[item.id] = {};
         if (isTitleMatch) {
           const titleParts = [];
-          const index = lowerCased2.indexOf(lowerCased);
+          const index = lowerCasedTitle.indexOf(lowerCasedQuery);
           titleParts.push(
             item.title.substring(0, index),
             <Text tone="blackPlain" fill="yellow">
@@ -36,7 +31,7 @@ export const filterAndHighlightResults = (
         }
         if (isDescriptionMatch) {
           const descriptionParts = [];
-          const index = lowerCased3.indexOf(lowerCased);
+          const index = lowerCasedDescription.indexOf(lowerCasedQuery);
           descriptionParts.push(
             index > 50
               ? "..." + item.description.substring(index - 20, index)

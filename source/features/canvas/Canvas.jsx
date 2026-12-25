@@ -11,7 +11,7 @@ const Canvas = ({ onMessageContentUpdate, onGetAIResponse, onClose, value, maxLe
     },
   ] = useCanvasPrompts({});
   const handleRewrite = async ({ prompt, selectedText, content }) => {
-    const onGetAIResponseResult = await onGetAIResponse({
+    const aiResponse = await onGetAIResponse({
       content,
       prompt: [
         selectedText ? partialRewrite.replace("{selectedText}", selectedText) : fullRewrite,
@@ -20,7 +20,7 @@ const Canvas = ({ onMessageContentUpdate, onGetAIResponse, onClose, value, maxLe
         .filter(Boolean)
         .join(" "),
     });
-    if (onGetAIResponseResult?.content) return getMessageText(onGetAIResponseResult.content);
+    if (aiResponse?.content) return getMessageText(aiResponse.content);
     throw Error("Failed to get AI response");
   };
   return (

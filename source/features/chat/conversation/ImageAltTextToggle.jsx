@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { useRef, useState } from "react";
-import { ReactIconsPair } from "../../../shared/icons/ReactIconsPair.js";
+import { ErrorCircleIcon } from "../../../shared/icons/ErrorCircleIcon.jsx";
 import { IsHttpUrl } from "../../../shared/utils/IsHttpUrl.js";
 import { Text } from "../../../shared/ui/Text.jsx";
 import {
@@ -33,7 +33,7 @@ export function ImageAltTextToggle({ ...rest }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <ReactIconsPair className="w-4 h-4 text-red-500" />
+          <ErrorCircleIcon className="w-4 h-4 text-red-500" />
           <span>
             <Trans id="nL-HHD" /* Image failed to load */ />
           </span>

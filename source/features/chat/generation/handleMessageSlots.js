@@ -53,15 +53,15 @@ ${truncationNotice}`
   const filtered = message.content
     .map((item, index) => {
       if (!slotByID.has(index)) return item;
-      const StringResult = String(item.text ?? "");
+      const slotText = String(item.text ?? "");
       const keptLength = slotByID.get(index);
-      if (keptLength === StringResult.length) {
+      if (keptLength === slotText.length) {
         return item;
       }
       if (keptLength > 0) {
         return {
           ...item,
-          text: StringResult.slice(0, keptLength),
+          text: slotText.slice(0, keptLength),
         };
       }
       return null;

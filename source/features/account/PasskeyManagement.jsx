@@ -32,14 +32,14 @@ export function PasskeyManagement({
   onRemove,
 }) {
   const { i18n, _ } = useLingui();
-  const items = passkeys.items || [];
-  const matches = items.length >= passkeys.max;
-  const matches2 = items.length === 0 && canUsePasskeysHere;
+  const registeredPasskeys = passkeys.items || [];
+  const hasReachedLimit = registeredPasskeys.length >= passkeys.max;
+  const showEmptyState = registeredPasskeys.length === 0 && canUsePasskeysHere;
   const formatDate = (createdAt) => i18n.date(new Date(createdAt), options);
   let addPasskeyHint = null;
   if (canUsePasskeysHere) {
     if (passkeys.canAddHere) {
-      if (matches) {
+      if (hasReachedLimit) {
         addPasskeyHint = _({
           id: "0pSIGv" /* You can have up to {max} passkeys. Remove one to add another. */,
           values: {
@@ -63,16 +63,16 @@ export function PasskeyManagement({
         <Trans id="UZKLEA" /* Passkeys */ />
       </TermLabel>
       <TermValue>
-        {matches2 ? (
+        {showEmptyState ? (
           <p>
             <Trans
               id="tEyAdG" /* When you log in, use your fingerprint, face or screen lock instead of a code from your aut... */
             />
           </p>
         ) : null}
-        {items.length > 0 ? (
+        {registeredPasskeys.length > 0 ? (
           <List data-element-id="user-security-passkey-list" divide="glass">
-            {items.map((item) => (
+            {registeredPasskeys.map((item) => (
               <SecuritySettingRow
                 as="li"
                 data-element-id="user-security-passkey-item"

@@ -195,12 +195,12 @@ export function connectChatController({
     };
     let resizeObserver = null;
     const debounce = function (delay, task) {
-      let setTimeoutResult;
+      let timeoutID;
       return function () {
-        clearTimeout(setTimeoutResult);
+        clearTimeout(timeoutID);
         const items = Array.prototype.slice.call(arguments);
         items.unshift(this);
-        setTimeoutResult = setTimeout(task.bind.apply(task, items), delay);
+        timeoutID = setTimeout(task.bind.apply(task, items), delay);
       };
     };
     const timeoutID = setTimeout(() => {
@@ -226,8 +226,8 @@ export function connectChatController({
   exec(() => {
     const { messageId } = parseChatHash(window.location.href);
     if (messageId) {
-      const index = messages.findIndex((message) => message.uuid === messageId);
-      const message = messages[index];
+      const messageIndex = messages.findIndex((message) => message.uuid === messageId);
+      const message = messages[messageIndex];
       if (message) {
         messageHistoryRef.current?.scrollToMessageUUID(message.uuid);
       }

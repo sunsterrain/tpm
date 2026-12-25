@@ -97,14 +97,14 @@ const handleAttachmentParams = async ({
   cacheController,
   blobStorageController,
 }) => {
-  const matches = params.command === ATTACHMENT_COMMANDS.GREP;
+  const isGrepCommand = params.command === ATTACHMENT_COMMANDS.GREP;
   const {
-    startLine = matches ? 1 : undefined,
+    startLine = isGrepCommand ? 1 : undefined,
     endLine,
     startColumn = 1,
     pattern,
     includeLineNumbers = false,
-  } = (matches ? params.grepParams : params.readLinesParams) || {};
+  } = (isGrepCommand ? params.grepParams : params.readLinesParams) || {};
   if (
     !Number.isSafeInteger(startLine) ||
     startLine < 1 ||
@@ -113,14 +113,14 @@ const handleAttachmentParams = async ({
   )
     throw new AttachmentCommandError("startLine and startColumn must be positive integers.");
   if (
-    (!matches || endLine !== undefined) &&
+    (!isGrepCommand || endLine !== undefined) &&
     (!Number.isSafeInteger(endLine) || endLine < startLine)
   )
     throw new AttachmentCommandError(
       "endLine must be an integer greater than or equal to startLine.",
     );
   if (
-    matches &&
+    isGrepCommand &&
     (typeof pattern != "string" ||
       !pattern.length ||
       pattern.length > 1e3 ||
@@ -149,8 +149,8 @@ const handleAttachmentParams = async ({
         startLine,
         endLine,
         startColumn,
-        maxLines: matches ? 50 : 1 / 0,
-        ...(matches
+        maxLines: isGrepCommand ? 50 : 1 / 0,
+        ...(isGrepCommand
           ? {
               pattern,
             }
@@ -187,9 +187,9 @@ export const handleParamsGetAttachmentsByIDs = async ({
   const { command, attachmentID } = parsedParams;
   if (typeof command != "string") throw new AttachmentCommandError("command must be a string.");
   if (command === ATTACHMENT_COMMANDS.HELP) return text;
-  const _ =
+  const commandHandler =
     Object.hasOwn(ATTACHMENT_COMMAND_HANDLERS, command) && ATTACHMENT_COMMAND_HANDLERS[command];
-  if (!_)
+  if (!commandHandler)
     throw new AttachmentCommandError(
       `Unknown command "${command}". Supported commands: ${Object.values(ATTACHMENT_COMMANDS).join(", ")}.`,
     );
@@ -221,7 +221,7 @@ export const handleParamsGetAttachmentsByIDs = async ({
     throw new AttachmentCommandError(
       `Attachment not found: ${attachmentID}. Use an id from the <CHAT_ATTACHMENTS> list.`,
     );
-  return await _({
+  return await commandHandler({
     attachment,
     params: parsedParams,
     modelInfo,

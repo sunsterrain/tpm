@@ -19,7 +19,7 @@ export function TeamPromotionContent(props) {
   );
 }
 
-export function IntroducingTypingMindForTeamsColumn(props) {
+export function TeamIntroductionColumn(props) {
   return <Column px="4" pxSm="6" align="center" gap="5" mx="auto" {...props} />;
 }
 

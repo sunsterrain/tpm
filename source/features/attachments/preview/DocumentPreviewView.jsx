@@ -12,7 +12,7 @@ import {
   VIEWER_LOADED_EVENT,
   toPositivePageCount,
   VIEWER_PAGE_EVENT,
-  renderCountFormatCache,
+  countFormatCache,
   COUNT_VALUE_PLACEHOLDER,
   handleLocaleRenderCount,
 } from "../documentPreviewHelpers.js";
@@ -98,14 +98,12 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
       let labels;
       if (!isCancelled) {
         try {
-          var locale2;
-
           const items = [i18n.locale || "en", "en"];
           const locale = new Intl.PluralRules(items).resolvedOptions().locale;
           const text = `${i18n.locale}:${locale}`;
-          if (!renderCountFormatCache.has(text)) {
-            renderCountFormatCache.set(text, {
-              locale: (locale2 = locale),
+          if (!countFormatCache.has(text)) {
+            countFormatCache.set(text, {
+              locale,
               spreadsheetTools: i18n._({
                 id: "xwMYWT" /* Spreadsheet tools */,
               }),
@@ -247,7 +245,7 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
                 },
               }),
               rowCount: handleLocaleRenderCount({
-                locale: locale2,
+                locale,
                 renderCount: (count) =>
                   i18n._({
                     id: "dxKZ7P" /* {count} rows */,
@@ -257,7 +255,7 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
                   }),
               }),
               columnCount: handleLocaleRenderCount({
-                locale: locale2,
+                locale,
                 renderCount: (count) =>
                   i18n._({
                     id: "OODJK9" /* {count} columns */,
@@ -268,7 +266,7 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
               }),
             });
           }
-          labels = renderCountFormatCache.get(text);
+          labels = countFormatCache.get(text);
         } catch (error) {
           console.error(error);
           onError();

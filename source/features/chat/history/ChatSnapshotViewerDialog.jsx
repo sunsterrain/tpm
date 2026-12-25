@@ -23,6 +23,23 @@ import { CenteredEmptyState } from "../ui/CenteredEmptyState.jsx";
 import { SnapshotLoadingSpinner } from "../ui/SnapshotLoadingSpinner.jsx";
 import { ChatSnapshotColumn, SnapshotLoadingRow } from "./ChatSnapshotViewerDialogElements.jsx";
 
+function SnapshotContent({ isLoading, errorMessage, chat }) {
+  if (isLoading)
+    return (
+      <SnapshotLoadingRow>
+        <SnapshotLoadingSpinner />
+      </SnapshotLoadingRow>
+    );
+  if (errorMessage)
+    return (
+      <CenteredEmptyState py="16">
+        <ErrorMessage>{errorMessage}</ErrorMessage>
+      </CenteredEmptyState>
+    );
+  if (chat) return <CharacterSummary chat={chat} showThinkingBlock={true} />;
+  return null;
+}
+
 export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, onRestore }) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -47,9 +64,9 @@ export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, on
           );
           if (response.status >= 400) {
             const responseData = await response.json();
-            const SnapshotErrorTranslationsResult = SnapshotErrorTranslations(responseData.error);
-            if (SnapshotErrorTranslationsResult) {
-              setErrorMessage(i18n._(SnapshotErrorTranslationsResult));
+            const translatedError = SnapshotErrorTranslations(responseData.error);
+            if (translatedError) {
+              setErrorMessage(i18n._(translatedError));
               return;
             }
             setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
@@ -77,7 +94,7 @@ export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, on
       data-element-id="chat-snapshot-viewer-dialog"
       open={open}
       setOpen={setOpen}
-      max={true}
+      size="3xl"
       position="top"
       showCloseButton={false}
     >
@@ -124,17 +141,7 @@ export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, on
           </Row>
         </ChatSnapshotColumn>
         <Stack grow overflow="yAuto" mt="4">
-          {isLoading ? (
-            <SnapshotLoadingRow>
-              <SnapshotLoadingSpinner />
-            </SnapshotLoadingRow>
-          ) : errorMessage ? (
-            <CenteredEmptyState py="16">
-              <ErrorMessage>{errorMessage}</ErrorMessage>
-            </CenteredEmptyState>
-          ) : chat ? (
-            <CharacterSummary chat={chat} showThinkingBlock={true} />
-          ) : null}
+          <SnapshotContent isLoading={isLoading} errorMessage={errorMessage} chat={chat} />
         </Stack>
       </Column>
     </AppDialog>

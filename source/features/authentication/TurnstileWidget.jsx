@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY } from "../chat/ChatPage.jsx";
+import SharedEnvironment from "../../services/api/SharedEnvironment.js";
 import { Trans } from "@lingui/react";
 import * as NextScript from "next/script";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.jsx";
 
-export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
+export function TurnstileWidget({ setCfToken, refreshKey = 0 }) {
   const divRef = useRef(null);
   const [isScriptLoaded, setIsScriptLoaded] = useState(false);
   const [errorKind, setErrorKind] = useState("");
@@ -20,11 +20,11 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
     return () => resizeObserver.disconnect();
   }, []);
   useEffect(() => {
-    onVerify("");
+    setCfToken("");
     if (
       !isScriptLoaded ||
       !widgetSize ||
-      !NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ||
+      !SharedEnvironment.sharedEnv.NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ||
       !divRef.current
     )
       return;
@@ -35,36 +35,36 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
     }
     setErrorKind("");
     const widgetID = turnstile.render(divRef.current, {
-      sitekey: NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY,
+      sitekey: SharedEnvironment.sharedEnv.NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY,
       action: "newsletter",
       size: widgetSize,
       callback: (token) => {
         setErrorKind("");
-        onVerify(token);
+        setCfToken(token);
       },
       "expired-callback": () => {
-        onVerify("");
+        setCfToken("");
         turnstile.reset(widgetID);
       },
       "timeout-callback": () => {
-        onVerify("");
+        setCfToken("");
         turnstile.reset(widgetID);
       },
       "error-callback": () => {
-        onVerify("");
+        setCfToken("");
         setErrorKind("failed");
       },
     });
     return () => turnstile.remove(widgetID);
-  }, [onVerify, isScriptLoaded, refreshKey, widgetSize]);
-  return NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ? (
+  }, [setCfToken, isScriptLoaded, refreshKey, widgetSize]);
+  return SharedEnvironment.sharedEnv.NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ? (
     <Stack fullWidth minZero>
       <NextScript.default
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onLoad={() => setIsScriptLoaded(true)}
         onReady={() => setIsScriptLoaded(true)}
         onError={() => {
-          onVerify("");
+          setCfToken("");
           setErrorKind("load");
         }}
       />
@@ -72,22 +72,16 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
       {errorKind ? (
         <ErrorMessage role="alert" mt="2">
           {errorKind === "load" ? (
-            <Trans
-              id="cPEOrV" /* Verification could not load. Please refresh this page. */
-            />
+            <Trans id="cPEOrV" /* Verification could not load. Please refresh this page. */ />
           ) : (
-            <Trans
-              id="22Z-iM" /* Verification failed. Please retry or refresh this page. */
-            />
+            <Trans id="22Z-iM" /* Verification failed. Please retry or refresh this page. */ />
           )}
         </ErrorMessage>
       ) : null}
     </Stack>
   ) : (
     <ErrorMessage role="alert">
-      <Trans
-        id="jzSaYE" /* Verification is temporarily unavailable. Please try again later. */
-      />
+      <Trans id="jzSaYE" /* Verification is temporarily unavailable. Please try again later. */ />
     </ErrorMessage>
   );
 }

@@ -56,16 +56,18 @@ export function ProjectSettings({
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const { cloudTokenPayload } = useHostedUser();
   const systemMessage = folder?.settings?.systemMessage || "";
-  const model2 = folder?.settings?.model || null;
-  const files2 = folder?.settings?.files || [];
+  const savedModel = folder?.settings?.model || null;
+  const savedFiles = folder?.settings?.files || [];
   const assignedAgentID = folder?.settings?.assignedAgentID || null;
-  const dynamicContextEndpoints2 = folder?.settings?.dynamicContextEndpoints || [];
+  const savedDynamicContextEndpoints = folder?.settings?.dynamicContextEndpoints || [];
   const hasMemoryEnabled = !!folder?.settings?.memoryEnabled;
-  const [systemMessage2, setSystemMessage] = useState(systemMessage);
-  const [model, setModel] = useState(model2);
-  const [files, setFiles] = useState(files2);
+  const [draftSystemMessage, setDraftSystemMessage] = useState(systemMessage);
+  const [model, setModel] = useState(savedModel);
+  const [files, setFiles] = useState(savedFiles);
   const [selectedAgentID, setSelectedAgentID] = useState(assignedAgentID);
-  const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(dynamicContextEndpoints2);
+  const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
+    savedDynamicContextEndpoints,
+  );
   const [memoryEnabled, setMemoryEnabled] = useState(hasMemoryEnabled);
   const [folderTitle, setFolderTitle] = useState(folder?.title || "");
   const [isEditingTitle, setIsEditingTitle] = useState(false);
@@ -86,7 +88,7 @@ export function ProjectSettings({
     syncStats?.apis?.blobv2 &&
     cloudTokenPayload &&
     (syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments);
-  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+  const isModelSettingsEnabled = isChatFeatureEnabled(
     "modelSettings",
     chatRuntimeContext.serverHostConfig?.chatFeatures,
   );
@@ -156,7 +158,7 @@ export function ProjectSettings({
       memoryBlobURLs,
     };
   };
-  const handleClick = async () => {
+  const saveProjectSettings = async () => {
     if (
       (dynamicContextEndpoints || []).some(
         (dynamicContextEndpoint) =>
@@ -176,8 +178,8 @@ export function ProjectSettings({
       onSaved({
         title: folderTitle,
         settings: {
-          systemMessage: systemMessage2,
-          model: isChatFeatureEnabledResult ? model : model2,
+          systemMessage: draftSystemMessage,
+          model: isModelSettingsEnabled ? model : savedModel,
           files,
           assignedAgentID: selectedAgentID,
           dynamicContextEndpoints,
@@ -198,17 +200,17 @@ export function ProjectSettings({
     }
   };
   const getIds = (files) => files.map((file) => file.id).join("");
-  const matches =
+  const hasUnsavedChanges =
     folderTitle !== (folder?.title || "") ||
-    systemMessage2 !== systemMessage ||
-    (isChatFeatureEnabledResult && model !== model2) ||
+    draftSystemMessage !== systemMessage ||
+    (isModelSettingsEnabled && model !== savedModel) ||
     selectedAgentID !== assignedAgentID ||
-    getIds(files) !== getIds(files2) ||
-    JSON.stringify(dynamicContextEndpoints) !== JSON.stringify(dynamicContextEndpoints2) ||
+    getIds(files) !== getIds(savedFiles) ||
+    JSON.stringify(dynamicContextEndpoints) !== JSON.stringify(savedDynamicContextEndpoints) ||
     memoryEnabled !== hasMemoryEnabled;
   if (!folder) return null;
   const locked = !chatRuntimeContext.userCanUse("project");
-  const renderColumn = ({ title, description }) => (
+  const renderFieldHeading = ({ title, description }) => (
     <Column gap="1" antialiased>
       <ProjectFieldTitle>{title}</ProjectFieldTitle>
       <Paragraph tone="body" scale="xs">
@@ -269,7 +271,7 @@ export function ProjectSettings({
         gap={6}
       >
         <Column gap="2">
-          {renderColumn({
+          {renderFieldHeading({
             title: i18n._({
               id: "XC1WDF" /* Project context & instructions */,
             }),
@@ -282,15 +284,15 @@ export function ProjectSettings({
             placeholder={i18n._({
               id: "ktuiaA" /* E.g., Use ReactJS/TailwindCSS for all code output. */,
             })}
-            value={systemMessage2}
-            onChange={(event) => setSystemMessage(event.target.value)}
+            value={draftSystemMessage}
+            onChange={(event) => setDraftSystemMessage(event.target.value)}
             disabled={locked}
           />
         </Column>
         <Column gap="4">
-          {isChatFeatureEnabledResult ? (
+          {isModelSettingsEnabled ? (
             <Column gap="2">
-              {renderColumn({
+              {renderFieldHeading({
                 title: i18n._({
                   id: "473JrP" /* Starting model */,
                 }),
@@ -318,11 +320,11 @@ export function ProjectSettings({
             </Column>
           ) : null}
           <Column gap="2">
-            {renderColumn({
+            {renderFieldHeading({
               title: i18n._({
                 id: "c8gY9W" /* Assigned AI agent */,
               }),
-              description: isChatFeatureEnabledResult
+              description: isModelSettingsEnabled
                 ? i18n._({
                     id: "XYFDKq" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
                   })
@@ -348,7 +350,7 @@ export function ProjectSettings({
           </Column>
           {showMemorySection ? (
             <Column gap="2">
-              {renderColumn({
+              {renderFieldHeading({
                 title: (
                   <InlineRow gap="1">
                     <Trans id="v8o-Rn" /* Memory */ />
@@ -381,7 +383,7 @@ export function ProjectSettings({
             </Column>
           ) : null}
           <Column gap="2">
-            {renderColumn({
+            {renderFieldHeading({
               title: i18n._({
                 id: "IK1rrU" /* Project documents */,
               }),
@@ -439,21 +441,21 @@ export function ProjectSettings({
         </Column>
       </ResponsiveGrid>
       <Row justify="end" gap="2">
-        {matches ? (
+        {hasUnsavedChanges ? (
           <OrangeSmallNote>
             <Trans id="TKppIR" /* You have unsaved changes. */ />
           </OrangeSmallNote>
         ) : null}
-        {matches ? (
+        {hasUnsavedChanges ? (
           <ConfirmationButton
             data-element-id="project-settings-discard-button"
             onConfirmed={() => {
               revokeBlobUrls(files);
               setFolderTitle(folder?.title || "");
-              setSystemMessage(systemMessage);
-              setModel(model2);
-              setFiles(files2);
-              setDynamicContextEndpoints(dynamicContextEndpoints2);
+              setDraftSystemMessage(systemMessage);
+              setModel(savedModel);
+              setFiles(savedFiles);
+              setDynamicContextEndpoints(savedDynamicContextEndpoints);
               setSelectedAgentID(assignedAgentID);
               setMemoryEnabled(hasMemoryEnabled);
               setIsEditingTitle(false);
@@ -487,7 +489,7 @@ export function ProjectSettings({
         ) : null}
         <ThemedButton
           data-element-id="project-settings-save-button"
-          onClick={handleClick}
+          onClick={saveProjectSettings}
           theme="slate"
           size="size10"
         >

@@ -12,7 +12,7 @@ import { tryParseJson } from "../../../shared/utils/data.js";
 import { v4 as uuidv4 } from "uuid";
 import { ModelSelector } from "../../models/ModelSelector.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
-import { DocumentUploadAndTextInput } from "../../attachments/DocumentUploadAndTextInput.jsx";
+import { EmbeddedChatInput } from "../../attachments/EmbeddedChatInput.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
@@ -43,13 +43,13 @@ export function EmbeddedChat({
 }) {
   const { _ } = useLingui();
   const [model, setModel] = useState(defaultModel);
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isResponding, setIsResponding] = useState(false);
   const [addedMessages, setAddedMessages] = useState([]);
   const [attachmentRegistry, setAttachmentRegistry] = useState(initialAttachmentRegistry);
   const attachmentRegistryRef = useRef(attachmentRegistry);
   const [chatID, setChatID] = useState(uuidv4);
   const [errorMessage, setErrorMessage] = useState(null);
-  useScreenWakeLock(isDisabled);
+  useScreenWakeLock(isResponding);
   const divRef = useRef();
   const generatorRef = useRef(null);
   const documentUploadAndTextInputRef = useRef(null);
@@ -95,7 +95,7 @@ export function EmbeddedChat({
       scrollToBottom();
     });
     subscribe("closed", () => {
-      setIsDisabled(false);
+      setIsResponding(false);
       setTimeout(() => {
         documentUploadAndTextInputRef.current?.focus();
       }, 100);
@@ -155,7 +155,7 @@ export function EmbeddedChat({
           : undefined,
     [plugins],
   );
-  const found = addedMessages
+  const matchingAddedMessage = addedMessages
     .slice()
     .reverse()
     .find((addedMessage) => addedMessage.role === "user");
@@ -205,7 +205,7 @@ export function EmbeddedChat({
                     setChatID(uuidv4());
                     setAddedMessages([]);
                     setErrorMessage("");
-                    setIsDisabled(false);
+                    setIsResponding(false);
                     generatorRef.current?.stop();
                     generatorRef.current = null;
                     attachmentRegistryRef.current = initialAttachmentRegistry;
@@ -253,18 +253,18 @@ export function EmbeddedChat({
             <Paragraph scale="sm">{errorMessage}</Paragraph>
           </EmbeddedErrorBox>
         ) : null}
-        {isDisabled ? (
+        {isResponding ? (
           <Stack px="6" my="4">
             <LoadingSpinner />
           </Stack>
         ) : null}
       </EmbeddedMessages>
       <div>
-        <DocumentUploadAndTextInput
+        <EmbeddedChatInput
           ref={documentUploadAndTextInputRef}
           onSend={(event) => {
             const submitExternalMessage = (text) => {
-              if (isDisabled || !text) return;
+              if (isResponding || !text) return;
               const options =
                 typeof text == "string" || Array.isArray(text)
                   ? {
@@ -283,7 +283,7 @@ export function EmbeddedChat({
                 });
                 setAddedMessages((previousItems) => [...previousItems, options]);
                 scrollToBottom();
-                setIsDisabled(true);
+                setIsResponding(true);
                 setErrorMessage(null);
               } else
                 setErrorMessage(
@@ -294,16 +294,16 @@ export function EmbeddedChat({
             };
             submitExternalMessage(event);
           }}
-          showRegenerate={showRegenerate && !!found}
+          showRegenerate={showRegenerate && !!matchingAddedMessage}
           onRegenerate={() => {
-            if (isDisabled) return;
-            const found = addedMessages
+            if (isResponding) return;
+            const matchingAddedMessage = addedMessages
               .slice()
               .reverse()
               .find((addedMessage) => addedMessage.role === "user");
-            if (!found) return;
-            const index = addedMessages.lastIndexOf(found);
-            const sliced = addedMessages.slice(0, index + 1);
+            if (!matchingAddedMessage) return;
+            const addedMessageIndex = addedMessages.lastIndexOf(matchingAddedMessage);
+            const sliced = addedMessages.slice(0, addedMessageIndex + 1);
             getGenerator().run({
               model,
               pluginUUIDs: plugins.map((plugin) => plugin.uuid),
@@ -314,9 +314,9 @@ export function EmbeddedChat({
             });
             setAddedMessages(sliced);
             setErrorMessage("");
-            setIsDisabled(true);
+            setIsResponding(true);
           }}
-          disabled={isDisabled}
+          disabled={isResponding}
           defaultInputText={defaultInputText}
           onEscapeWithoutContent={onEscapeWithoutContent}
         />

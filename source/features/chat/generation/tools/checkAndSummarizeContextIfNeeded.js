@@ -21,10 +21,10 @@ export async function checkAndSummarizeContextIfNeeded({
   const messageIndex = messages.findLastIndex(
     (message) => message.usage?.total_tokens,
   );
-  const message3 = messages[messageIndex];
+  const lastResponse = messages[messageIndex];
   if (
-    !message3 ||
-    message3.usage.total_tokens / modelInfo.contextLength <
+    !lastResponse ||
+    lastResponse.usage.total_tokens / modelInfo.contextLength <
       CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD ||
     message.type === "tm_context_summary" ||
     messages
@@ -40,14 +40,14 @@ export async function checkAndSummarizeContextIfNeeded({
       result: "no_action_needed",
     };
   const {
-    messages: messages2,
+    messages: summarizedMessages,
     summarizedMessagesCount,
     endingMessageUUID,
   } = selectMessagesToSummarize({
     messages,
   });
-  const _ = [
-    ...messages2,
+  const messagesWithSummaryRequest = [
+    ...summarizedMessages,
     {
       role: "user",
       content: contextSummarySettings?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
@@ -62,7 +62,7 @@ export async function checkAndSummarizeContextIfNeeded({
       model: modelInfo.modelID,
       modelInfo,
       providerInfo,
-      messages: _,
+      messages: messagesWithSummaryRequest,
       customLLMDependencies: this.customLLMDependencies,
       options: {
         stream: false,

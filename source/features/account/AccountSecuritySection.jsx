@@ -68,28 +68,28 @@ const getCachedForUser = (userID) => {
   return null;
 };
 
-const _ = new Set();
-const set = new Set();
+const mfaStateListeners = new Set();
+const userMfaListeners = new Set();
 let userID = null;
-const handleForEach = (userID2) => {
-  userID = userID2;
-  set.forEach((item) => item(userID));
+const setPendingUserID = (nextUserID) => {
+  userID = nextUserID;
+  userMfaListeners.forEach((item) => item(userID));
 };
 
-const releasePending = (userID2) => {
-  if (userID === userID2) {
+const releasePending = (releasedUserID) => {
+  if (userID === releasedUserID) {
     userID = null;
-    set.forEach((item) => item(userID));
+    userMfaListeners.forEach((item) => item(userID));
   }
 };
 
-let userID2 = null;
+let cachedUserID = null;
 let number = 0;
-let requestID3 = 0;
+let latestRequestID = 0;
 const nextRequestID = () => (number += 1);
 const findScrollParent = (current) => {
   let parentElement = current?.parentElement;
-  for (; parentElement; ) {
+  while (parentElement) {
     const { overflowY } = window.getComputedStyle(parentElement);
     if (
       (overflowY === "auto" || overflowY === "scroll") &&
@@ -102,15 +102,15 @@ const findScrollParent = (current) => {
 };
 
 function applyRecoveryCodesFromRequest({ userID, requestID, codes, entryName }) {
-  const isBusy = requestID <= requestID3;
-  if (!(!!userID && userID === userID2 && !isBusy)) return false;
-  requestID3 = requestID;
+  const isBusy = requestID <= latestRequestID;
+  if (!(!!userID && userID === cachedUserID && !isBusy)) return false;
+  latestRequestID = requestID;
   cachedMfaState = {
     userID,
     codes,
     entryName,
   };
-  _.forEach((item) => item(cachedMfaState));
+  mfaStateListeners.forEach((item) => item(cachedMfaState));
   return true;
 }
 
@@ -121,23 +121,27 @@ function AccountSecurity({
 }) {
   const { i18n, _: translate } = useLingui();
   const { user } = useHostedUser();
-  const userID3 = user?.id || null;
+  const currentUserID = user?.id || null;
   const [proofKey, setProofKey] = useState(() =>
-    getCachedForUser(userID3) ? "codes" : initialView === "newCodes" ? "newCodes" : "overview",
+    getCachedForUser(currentUserID)
+      ? "codes"
+      : initialView === "newCodes"
+        ? "newCodes"
+        : "overview",
   );
-  const [sessionUserID] = useState(userID3);
-  const ref = useRef(true);
+  const [sessionUserID] = useState(currentUserID);
+  const isMountedRef = useRef(true);
   useEffect(() => {
-    ref.current = true;
+    isMountedRef.current = true;
     return () => {
-      ref.current = false;
+      isMountedRef.current = false;
     };
   }, []);
   useEffect(() => {
-    if (userID3) {
-      userID2 = userID3;
+    if (currentUserID) {
+      cachedUserID = currentUserID;
     }
-  }, [userID3]);
+  }, [currentUserID]);
   const requestIDRef = useRef(0);
   const deliverRecoveryCodes = ({ requestID, codes, entryName }) =>
     applyRecoveryCodesFromRequest({
@@ -146,32 +150,41 @@ function AccountSecurity({
       codes,
       entryName,
     });
-  const [isRequestPending, setIsRequestPending] = useState(() => !!userID3 && userID === userID3);
-  const isCurrentUserReady = !!sessionUserID && sessionUserID === userID3 && !isRequestPending;
+  const [isRequestPending, setIsRequestPending] = useState(
+    () => !!currentUserID && userID === currentUserID,
+  );
+  const isCurrentUserReady =
+    !!sessionUserID && sessionUserID === currentUserID && !isRequestPending;
   useEffect(() => {
-    const updateState = (userID) => setIsRequestPending(!!userID3 && userID === userID3);
-    set.add(updateState);
-    updateState(userID);
+    const updatePendingState = (userID) =>
+      setIsRequestPending(!!currentUserID && userID === currentUserID);
+    userMfaListeners.add(updatePendingState);
+    updatePendingState(userID);
     return () => {
-      set.delete(updateState);
+      userMfaListeners.delete(updatePendingState);
     };
-  }, [userID3]);
+  }, [currentUserID]);
   useEffect(() => {
     const handleRecoveryCodes = (recoveryCodesEvent) => {
-      if (recoveryCodesEvent.userID === sessionUserID && recoveryCodesEvent.userID === userID3) {
+      if (
+        recoveryCodesEvent.userID === sessionUserID &&
+        recoveryCodesEvent.userID === currentUserID
+      ) {
         setCodes(recoveryCodesEvent.codes);
         setEntryName(recoveryCodesEvent.entryName);
         setIsConfirmingSetup(false);
-        updateState("codes");
+        showSecurityView("codes");
       }
     };
-    _.add(handleRecoveryCodes);
+    mfaStateListeners.add(handleRecoveryCodes);
     return () => {
-      _.delete(handleRecoveryCodes);
+      mfaStateListeners.delete(handleRecoveryCodes);
     };
-  }, [sessionUserID, userID3]);
-  const [codes, setCodes] = useState(() => getCachedForUser(userID3)?.codes || null);
-  const [entryName, setEntryName] = useState(() => getCachedForUser(userID3)?.entryName || null);
+  }, [sessionUserID, currentUserID]);
+  const [codes, setCodes] = useState(() => getCachedForUser(currentUserID)?.codes || null);
+  const [entryName, setEntryName] = useState(
+    () => getCachedForUser(currentUserID)?.entryName || null,
+  );
   const [loading, setLoading] = useState(false);
   const [isConfirmingSetup, setIsConfirmingSetup] = useState(false);
   const [error, setError] = useState(null);
@@ -181,7 +194,7 @@ function AccountSecurity({
   const sectionRef = useRef(null);
   const sectionEndRef = useRef(null);
   const topRef = useRef(null);
-  const updateState = (nextView) => {
+  const showSecurityView = (nextView) => {
     topRef.current = sectionRef.current?.getBoundingClientRect().top ?? null;
     setProofKey(nextView);
   };
@@ -200,7 +213,7 @@ function AccountSecurity({
     });
     setIsStatusLoaded(true);
     if (ok) {
-      if (ref.current) {
+      if (isMountedRef.current) {
         setJson(json);
         setMfaVerificationState(json);
         window.dispatchEvent(
@@ -220,7 +233,7 @@ function AccountSecurity({
     setCanUsePasskeysHere(isPasskeySupported());
     refreshStatus();
   });
-  const isSameUser = sessionUserID === userID3;
+  const isSameUser = sessionUserID === currentUserID;
   const isShowingCodes = proofKey === "codes" && isSameUser;
   const isBusy = isShowingCodes || loading || isConfirmingSetup || isPanelBusy || finishing;
   useEffect(() => {
@@ -252,20 +265,22 @@ function AccountSecurity({
       hasMountedRef.current = true;
       return;
     }
-    const element = divRef.current?.querySelector("[data-step-heading]");
-    element?.focus({
+    const stepHeadingElement = divRef.current?.querySelector("[data-step-heading]");
+    stepHeadingElement?.focus({
       preventScroll: true,
     });
     const rect = divRef.current?.getBoundingClientRect();
     if (!rect) return;
     const scrollParent = findScrollParent(divRef.current);
-    const matches = scrollParent === document.scrollingElement;
-    const top = matches ? 0 : scrollParent.getBoundingClientRect().top;
-    const innerHeight = matches ? window.innerHeight : scrollParent.getBoundingClientRect().bottom;
-    const top2 = Math.min(rect.bottom + 16 - innerHeight, rect.top - top - 16);
-    if (top2 > 0) {
+    const isDocumentScroll = scrollParent === document.scrollingElement;
+    const top = isDocumentScroll ? 0 : scrollParent.getBoundingClientRect().top;
+    const innerHeight = isDocumentScroll
+      ? window.innerHeight
+      : scrollParent.getBoundingClientRect().bottom;
+    const scrollDistance = Math.min(rect.bottom + 16 - innerHeight, rect.top - top - 16);
+    if (scrollDistance > 0) {
       scrollParent.scrollBy({
-        top: top2,
+        top: scrollDistance,
         behavior: "smooth",
       });
     }
@@ -273,14 +288,14 @@ function AccountSecurity({
   const showOverview = () => handleUpdateState("overview");
   const handleUpdateState = (nextView) => {
     setError(null);
-    updateState(nextView);
+    showSecurityView(nextView);
   };
   const requestNewCodes = async ({ confirmRotation, ...rest }) => {
     if (!isCurrentUserReady) return;
     setLoading(true);
     setError(null);
-    const nextRequestIDResult = nextRequestID();
-    handleForEach(sessionUserID);
+    const currentRequestID = nextRequestID();
+    setPendingUserID(sessionUserID);
     const { ok, json } = await requestMfaEndpoint({
       path: "/recovery-codes",
       body: {
@@ -304,13 +319,13 @@ function AccountSecurity({
     }
     if (
       deliverRecoveryCodes({
-        requestID: nextRequestIDResult,
+        requestID: currentRequestID,
         codes: json.recoveryCodes,
         entryName,
       })
     ) {
       setCodes(json.recoveryCodes);
-      updateState("codes");
+      showSecurityView("codes");
     }
   };
   const submitSecurityForm = async (body) => {
@@ -466,13 +481,13 @@ function AccountSecurity({
     ) {
       setEntryName(name);
       setCodes(codes);
-      updateState("codes");
+      showSecurityView("codes");
     }
   };
   const handleConfirmingChange = (isConfirming) => {
     if (isConfirming) {
       requestIDRef.current = nextRequestID();
-      handleForEach(sessionUserID);
+      setPendingUserID(sessionUserID);
     } else releasePending(sessionUserID);
     setIsConfirmingSetup(isConfirming);
   };
@@ -502,7 +517,7 @@ function AccountSecurity({
   const needsRecentProof = !json?.recentlyVerified;
   const isMfaSatisfied = MFA_OK_STATUSES.includes(json?.requirement?.state);
   const remaining = json?.recoveryCodes?.remaining ?? 0;
-  const total = json?.recoveryCodes?.total ?? 10;
+  const recoveryCodeTotal = json?.recoveryCodes?.total ?? 10;
   const hasRecoveryCodes = !!json?.recoveryCodes;
   const isLowOnRecoveryCodes = remaining > 0 && remaining <= LOW_RECOVERY_CODES_THRESHOLD;
   const addedDate = json?.totp?.createdAt
@@ -575,7 +590,7 @@ function AccountSecurity({
               <RecoveryCodesStatusRow
                 hasRecoveryCodes={hasRecoveryCodes}
                 remaining={remaining}
-                total={total}
+                recoveryCodeTotal={recoveryCodeTotal}
                 isRunningLow={isLowOnRecoveryCodes}
                 disabled={!isCurrentUserReady}
                 onRequestNewCodes={() => handleUpdateState("newCodes")}
@@ -767,11 +782,13 @@ export function AccountSecuritySection({
   useEffect(() => {
     if (!showLoadingPlaceholder) return;
     const timeoutID = setTimeout(() => {
-      const element = divRef.current?.querySelector('[data-element-id="account-security-section"]');
-      element?.scrollIntoView({
+      const securitySectionElement = divRef.current?.querySelector(
+        '[data-element-id="account-security-section"]',
+      );
+      securitySectionElement?.scrollIntoView({
         block: "start",
       });
-      element?.querySelector("#account-security-title")?.focus({
+      securitySectionElement?.querySelector("#account-security-title")?.focus({
         preventScroll: true,
       });
     }, 50);

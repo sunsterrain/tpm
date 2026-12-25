@@ -15,8 +15,8 @@ export function UnsupportedBrowserDialog() {
   useEffect(() => {
     let isMounted = true;
     (async () => {
-      const isIndexedDbAvailableResult = await isIndexedDbAvailable();
-      if (isMounted && !isIndexedDbAvailableResult) {
+      const canUseIndexedDb = await isIndexedDbAvailable();
+      if (isMounted && !canUseIndexedDb) {
         setIsOpen(true);
       }
     })();
@@ -29,7 +29,7 @@ export function UnsupportedBrowserDialog() {
       data-element-id="unsupported-browser-dialog"
       open={isOpen}
       setOpen={setIsOpen}
-      wide={true}
+      size="lg"
       showCloseButton={true}
     >
       <CenteredTitle>

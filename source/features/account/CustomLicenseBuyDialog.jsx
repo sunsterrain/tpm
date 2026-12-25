@@ -13,7 +13,7 @@ export function CustomLicenseBuyDialog({
   open,
   licensePayload,
   setOpen,
-  setOpenLicenseKey,
+  setIsLicenseKeyDialogOpen,
 }) {
   const [isBuyingAnother, setIsBuyingAnother] = useState(false);
   const [licenseKey, setLicenseKey] = useLicenseKey("");
@@ -23,22 +23,22 @@ export function CustomLicenseBuyDialog({
       setIsBuyingAnother(false);
     }
   }, [open]);
-  const handleClick = () => {
+  const openLicenseKeyDialog = () => {
     setOpen(false);
     setTimeout(() => {
-      setOpenLicenseKey(true);
+      setIsLicenseKeyDialogOpen(true);
     }, 500);
   };
   return (
     <AppDialog
       data-element-id="custom-license-buy-dialog"
-      max={true}
+      size="3xl"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
       customZ="z-[110]"
     >
-      {licenseKey && handleClick && !isBuyingAnother ? (
+      {licenseKey && openLicenseKeyDialog && !isBuyingAnother ? (
         <Stack my="2" textAlign="center">
           <Stack textSize="sm" textAlign="center" my="2">
             <Box weight="bold" tone="successLight">
@@ -56,7 +56,7 @@ export function CustomLicenseBuyDialog({
               />
               <button
                 data-element-id="custom-license-buy-change-key-button"
-                onClick={handleClick}
+                onClick={openLicenseKeyDialog}
                 className="text-blue-500 hover:underline inline-block"
               >
                 (<Trans id="07FUrc" /* change */ />)

@@ -100,18 +100,20 @@ export async function run({
     const requestedPlugins = await Promise.all(
       pluginUUIDs.map(async (pluginUUID) => await this.getPluginByUUID(pluginUUID)),
     );
-    const filtered = requestedPlugins.filter((requestedPlugin) => requestedPlugin?.disabled);
-    if (filtered.length) {
+    const existingRequestedPlugins = requestedPlugins.filter(
+      (requestedPlugin) => requestedPlugin?.disabled,
+    );
+    if (existingRequestedPlugins.length) {
       this._sendEvent("error", {
         code: "plugin_disabled",
         message:
           "Some plugins are disabled by your admin and cannot be used. Please reload the page and try again. Affected plugins: " +
-          filtered.map((item) => item.title).join(","),
+          existingRequestedPlugins.map((item) => item.title).join(","),
       });
       return;
     }
     if (requestedPlugins.some((requestedPlugin) => !requestedPlugin)) {
-      const filtered = pluginUUIDs.filter(
+      const matchingPluginUUIDs = pluginUUIDs.filter(
         (pluginUUID) =>
           !requestedPlugins
             .filter(Boolean)
@@ -119,7 +121,7 @@ export async function run({
       );
       this._sendEvent("error", {
         code: "plugin_not_found",
-        message: `Some plugins are enabled but could not be found (${filtered.join(",")}). This could be because of your data hasn't been synced to the server yet. Please try to manually sync all of your data and try again.`,
+        message: `Some plugins are enabled but could not be found (${matchingPluginUUIDs.join(",")}). This could be because of your data hasn't been synced to the server yet. Please try to manually sync all of your data and try again.`,
       });
       return;
     }
@@ -128,7 +130,7 @@ export async function run({
     let count = 0;
     for (;;) {
       let options;
-      let message2;
+      let responseMessage;
       if (count++ >= MAX_EXECUTION_COUNT) {
         console.error("Max execution count reached");
         this.abortController.abort();
@@ -177,15 +179,17 @@ export async function run({
             )
           : requestedPlugins
         : [];
-      const filtered = availablePlugins.filter(Boolean).filter(isSkillPlugin);
-      if (filtered.length > MAX_ENABLED_SKILLS) {
+      const matchingPlugins = availablePlugins.filter(Boolean).filter(isSkillPlugin);
+      if (matchingPlugins.length > MAX_ENABLED_SKILLS) {
         this._sendEvent("error", {
           code: "skills_limit_exceeded",
-          message: `Too many skills enabled in this chat (${filtered.length}/${MAX_ENABLED_SKILLS}). Please disable some skills in the Plugins panel before sending another message.`,
+          message: `Too many skills enabled in this chat (${matchingPlugins.length}/${MAX_ENABLED_SKILLS}). Please disable some skills in the Plugins panel before sending another message.`,
         });
         return;
       }
-      this._advertisedSkillsByName = new Map(filtered.map((item) => [item.skill?.name, item]));
+      this._advertisedSkillsByName = new Map(
+        matchingPlugins.map((item) => [item.skill?.name, item]),
+      );
       const memoryScopes =
         effectiveModelInfo.pluginSupported && memorySettings && this.getMemoriesByEntity
           ? getMemoryScopes({
@@ -208,7 +212,7 @@ export async function run({
           })
         : null;
       this._memoryRuntimePlugin = memoryPlugin;
-      const filtered3 = Object.values({
+      const availableAttachments = Object.values({
         ...(await this.getChatAttachmentRegistry?.()),
         ...this._savedAttachments,
       }).filter((item) => item.source?.kind !== BLOCK_SOURCE.INTERNAL);
@@ -222,12 +226,12 @@ export async function run({
               (availablePlugin) => !knowledgeBasePluginUUIDs.includes(availablePlugin?.uuid),
             ),
             ...(enableKnowledgeBase2 ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN] : []),
-            ...(hasToolboxPlugin && filtered3.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
-            ...(filtered.length > 0 ? [buildSkillPluginFunctions(filtered)] : []),
+            ...(hasToolboxPlugin && availableAttachments.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
+            ...(matchingPlugins.length > 0 ? [buildSkillPluginFunctions(matchingPlugins)] : []),
             ...(memoryPlugin ? [memoryPlugin] : []),
           ].filter(Boolean)
         : [];
-      const mapped = (
+      const providerTools = (
         await Promise.all(
           plugins
             .filter(
@@ -244,7 +248,7 @@ export async function run({
       )
         .filter(Boolean)
         .map((item) => item.providerToolID);
-      const mapped2 = (
+      const pluginToolSets = (
         await Promise.all(
           plugins.map(async (plugin) => ({
             uuid: plugin.uuid,
@@ -275,7 +279,7 @@ export async function run({
           ),
         })),
       }));
-      const functions = mapped2
+      const functions = pluginToolSets
         .map((item) =>
           item.extractedPluginFunctions
             .map((extractedPluginFunction) => extractedPluginFunction.extractedOpenaiSpecs)
@@ -304,7 +308,7 @@ export async function run({
           return false;
         });
       const functionNamePluginMap = {};
-      for (const item of mapped2) {
+      for (const item of pluginToolSets) {
         for (const extractedPluginFunction of item.extractedPluginFunctions) {
           for (const extractedOpenaiSpec of extractedPluginFunction.extractedOpenaiSpecs) {
             if (!functionNamePluginMap[extractedOpenaiSpec.name]) {
@@ -327,7 +331,7 @@ export async function run({
           functionNamePluginMap[setKey] = functionNamePluginMap[key];
         }
       }
-      const hasToolboxFunction = mapped2.some((item) =>
+      const hasToolboxFunction = pluginToolSets.some((item) =>
         item.extractedPluginFunctions.some((extractedPluginFunction) =>
           extractedPluginFunction.extractedOpenaiSpecs.some(
             (extractedOpenaiSpec) =>
@@ -364,38 +368,35 @@ export async function run({
           ? effectiveAgent?.modelParameters
           : null) ||
         generationParams;
-      const SystemInstructionBuilderViewResult = await SystemInstructionBuilderView(
-        await this.getSystemPrompt?.(),
-        {
-          contextVariables: {
-            ...(contextVariables || {}),
-            lastUserMessage,
-          },
-          modelInfo: effectiveModelInfo,
-          character: await this._createPresignedURLsForAgentTrainingFiles(effectiveAgent),
-          currentProject: await this._createPresignedURLsForProjectTrainingFiles(project),
-          currentProfile: userProfile,
-          plugins,
-          enableKnowledgeBase: enableKnowledgeBase2,
-          dynamicContextManager: this.dynamicContextManager,
-          getKnowledgeBaseIndex: this.getKnowledgeBaseIndex,
-          getKnowledgeBaseQueryResult: this.getKnowledgeBaseQueryResult,
-          memoryStore: this._memoryScopes.length ? await this._getMemoryStore() : null,
-          memoryScopes: this._memoryScopes,
-          chatAttachments: isToolboxAvailable ? filtered3 : [],
-          cacheController: this.cacheController,
-          blobStorageController: this.blobStorageController,
-          getPluginSettingValuesByUUID: this.getPluginSettingValuesByUUID,
-          timezoneOffset,
-          enableEnhancedRendering,
+      const systemInstruction = await SystemInstructionBuilderView(await this.getSystemPrompt?.(), {
+        contextVariables: {
+          ...(contextVariables || {}),
+          lastUserMessage,
         },
-      );
+        modelInfo: effectiveModelInfo,
+        character: await this._createPresignedURLsForAgentTrainingFiles(effectiveAgent),
+        currentProject: await this._createPresignedURLsForProjectTrainingFiles(project),
+        currentProfile: userProfile,
+        plugins,
+        enableKnowledgeBase: enableKnowledgeBase2,
+        dynamicContextManager: this.dynamicContextManager,
+        getKnowledgeBaseIndex: this.getKnowledgeBaseIndex,
+        getKnowledgeBaseQueryResult: this.getKnowledgeBaseQueryResult,
+        memoryStore: this._memoryScopes.length ? await this._getMemoryStore() : null,
+        memoryScopes: this._memoryScopes,
+        chatAttachments: isToolboxAvailable ? availableAttachments : [],
+        cacheController: this.cacheController,
+        blobStorageController: this.blobStorageController,
+        getPluginSettingValuesByUUID: this.getPluginSettingValuesByUUID,
+        timezoneOffset,
+        enableEnhancedRendering,
+      });
       const promptCachingSupported =
         effectiveModelInfo.promptCachingSupported && priorityModelParams.promptCachingEnabled;
       const activeMessages = await this._convertMultiResponseMessages(allMessages, {
         modelID: modelInfo.id,
       });
-      const el = pipeAsync([
+      const prepareMessages = pipeAsync([
         this._subtituteTextFromMessages,
         this._resolveAttachmentRefs,
         this._resolveSkillResources,
@@ -408,8 +409,8 @@ export async function run({
           ),
         this._cutOffContextSummaries,
       ]);
-      const messages = await el([
-        SystemInstructionBuilderViewResult,
+      const messages = await prepareMessages([
+        systemInstruction,
         ...prefillMessages,
         ...promptMessages,
         ...this._appendOutputInstructions({
@@ -532,7 +533,7 @@ export async function run({
             },
             signal: this.abortController.signal,
             functions,
-            providerTools: mapped,
+            providerTools,
             promptCachingEnabled: promptCachingSupported,
             onContextSkipped: (payload) => {
               this._sendEvent("contextSkipped", payload);
@@ -603,7 +604,7 @@ export async function run({
         return;
       }
       try {
-        message2 = await this._processMessageResult(options, {
+        responseMessage = await this._processMessageResult(options, {
           modelInfo: effectiveModelInfo,
           characterID: id,
           inlineCharacterInfo,
@@ -612,13 +613,13 @@ export async function run({
       } finally {
         this._sendEvent("streamTextChunk", null);
       }
-      newMessages = [...newMessages, message2];
+      newMessages = [...newMessages, responseMessage];
       if (effectiveAgent?.isEnforceSpeechSettings && effectiveAgent.speechSettings?.autoSpeech) {
         this._sendEvent("playAudioRequested", {
-          messageUUID: message2.uuid,
+          messageUUID: responseMessage.uuid,
         });
       }
-      if (!getToolCallsFromMessage(message2).length) {
+      if (!getToolCallsFromMessage(responseMessage).length) {
         if (this.remainingQueuedMessages.length) {
           const message = {
             ...this.remainingQueuedMessages.shift(),

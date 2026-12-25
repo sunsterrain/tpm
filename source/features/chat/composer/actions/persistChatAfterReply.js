@@ -68,7 +68,7 @@ export async function persistChatAfterReply(
     ...queuedMessage,
     outputSettings: pickOutputSettingsResult,
   });
-  const withOutputSettingsResult = withOutputSettings({
+  const initialMessage = withOutputSettings({
     ...(typeof args == "string"
       ? {
           role: "user",
@@ -82,7 +82,7 @@ export async function persistChatAfterReply(
   const mainChatGenerator = chatController.getMainChatGenerator();
   if (mainChatGenerator) {
     if (mainChatGenerator.canQueueDuringGeneration) {
-      [withOutputSettingsResult, ...(queuedMessages || [])].forEach((item) => {
+      [initialMessage, ...(queuedMessages || [])].forEach((item) => {
         mainChatGenerator.addToQueue(item);
       });
       trackVercelEvent("queue-message");
@@ -97,7 +97,7 @@ export async function persistChatAfterReply(
       list = structuredClone([...items]);
       for (const response of list[list.length - 1].responses) {
         if (activeResponseGenerators[response.id]) {
-          [withOutputSettingsResult, ...(queuedMessages || [])].forEach((queuedMessage) => {
+          [initialMessage, ...(queuedMessages || [])].forEach((queuedMessage) => {
             activeResponseGenerators[response.id].addToQueue(queuedMessage);
           });
           continue;
@@ -105,18 +105,18 @@ export async function persistChatAfterReply(
         response.messages = [
           ...(response.messages || []),
           {
-            ...withOutputSettingsResult,
+            ...initialMessage,
             uuid: uuidv4(),
           },
         ];
       }
-    } else list = [...items, withOutputSettingsResult];
+    } else list = [...items, initialMessage];
     persistMessages(list);
     requestMultiResponses(list, {
       queuedMessages,
     });
   } else {
-    list = [...items, withOutputSettingsResult];
+    list = [...items, initialMessage];
     persistMessages(list);
     getMainResponse(list, {
       queuedMessages,
@@ -127,16 +127,16 @@ export async function persistChatAfterReply(
   }
   if (isMultiModelResponseShown) scrollChatThrottled();
   else {
-    var messagesSnapshot = list;
+    const messagesSnapshot = list;
     setTimeout(() => {
       const role = messagesSnapshot[messagesSnapshot.length - 1]?.role;
       if (!(role !== "user" && streaming)) {
         const scrollToLastResponse = (position = "end", force) => {
           const elements = document.querySelectorAll(".response-block");
-          const element = elements[elements.length - 1];
+          const lastElement = elements[elements.length - 1];
           scrollChatTo(
             Math.max(
-              element?.offsetTop - 100 + (position === "end" ? element?.offsetHeight : 0),
+              lastElement?.offsetTop - 100 + (position === "end" ? lastElement?.offsetHeight : 0),
               0,
             ),
             true,

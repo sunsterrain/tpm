@@ -1,34 +1,20 @@
-import { StatusDot } from "../../../shared/ui/StatusDot.jsx";
+import { OutputSettingLabel } from "./OutputSettingLabel.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
-import { NameFieldLabel } from "../ui/NameFieldLabel.jsx";
 import { DarkSelectField } from "../ui/DarkSelectField.jsx";
 
 export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
   return (
     <Column data-element-id="output-format-setting-container" gapY="1">
-      <NameFieldLabel
-        data-element-id="output-format-setting-title"
+      <OutputSettingLabel
+        elementIdPrefix="output-format-setting"
         label={<Trans id="kUi10t" /* Output format */ />}
-      >
-        {outputFormat !== "" ? (
-          <>
-            <StatusDot tone="attention" />
-            <LinkButton
-              data-element-id="output-format-setting-reset-button"
-              onClick={() => {
-                setOutputFormat("");
-              }}
-              weight="semibold"
-              scale="sm"
-            >
-              <Trans id="OfhWJH" /* Reset */ />
-            </LinkButton>
-          </>
-        ) : null}
-      </NameFieldLabel>
+        isChanged={outputFormat !== ""}
+        onReset={() => {
+          setOutputFormat("");
+        }}
+      />
       <DarkSelectField
         data-element-id="output-format-setting-options"
         value={outputFormat}

@@ -2,19 +2,19 @@ import stableStringify from "fast-json-stable-stringify";
 
 const cleanJsonSchema = (schema, parentKey) => {
   if (Array.isArray(schema)) {
-    const mapped = schema.map((item) => cleanJsonSchema(item));
+    const cleanedItems = schema.map((item) => cleanJsonSchema(item));
     return ["enum", "required", "type"].includes(parentKey) &&
-      mapped.every(
+      cleanedItems.every(
         (item) =>
           item === null ||
           ["string", "number", "boolean"].includes(typeof item),
       )
-      ? mapped.sort((left, right) => {
+      ? cleanedItems.sort((left, right) => {
           const leftKey = stableStringify(left);
           const rightKey = stableStringify(right);
           return leftKey < rightKey ? -1 : +(leftKey > rightKey);
         })
-      : mapped;
+      : cleanedItems;
   }
   return schema && typeof schema == "object"
     ? Object.fromEntries(
@@ -31,10 +31,10 @@ export const sortToolDefinitions = (functions) =>
         .filter(Boolean)
         .map((item) => JSON.parse(stableStringify(cleanJsonSchema(item))))
         .sort((left, right) => {
-          const name = left?.name || left?.function?.name || "";
-          const name2 = right?.name || right?.function?.name || "";
-          if (name < name2) return -1;
-          if (name > name2) return 1;
+          const leftName = left?.name || left?.function?.name || "";
+          const rightName = right?.name || right?.function?.name || "";
+          if (leftName < rightName) return -1;
+          if (leftName > rightName) return 1;
           const leftKey = stableStringify(left);
           const rightKey = stableStringify(right);
           return leftKey < rightKey ? -1 : +(leftKey > rightKey);

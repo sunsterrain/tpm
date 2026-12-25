@@ -1,25 +1,24 @@
+import { WorkspaceLogoButton } from "./WorkspaceLogoButton.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { UserGroupIcon } from "../../shared/icons/UserGroupIcon.jsx";
 import { BookIcon } from "../../shared/icons/BookIcon.jsx";
 import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.jsx";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
 import { workspaceTabTextOverrides } from "./workspaceTabTextOverrides.js";
-import { OutdentListIcon } from "../../shared/icons/OutdentListIcon.jsx";
+
 import { BlocksIcon } from "../../shared/icons/BlocksIcon.jsx";
 import { ProcessorChipIcon } from "../../shared/icons/ProcessorChipIcon.jsx";
 import { NetworkNodesIcon } from "../../shared/icons/NetworkNodesIcon.jsx";
 import { NetworkNodesFilledIcon } from "../../shared/icons/NetworkNodesFilledIcon.jsx";
 import { UserGroupFilledIcon } from "../../shared/icons/UserGroupFilledIcon.jsx";
-import { GearIcon } from "../attachments/TrainingDataFileUploader.jsx";
+import { GearIcon } from "../../shared/icons/GearIcon.jsx";
 import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.jsx";
 import { ChipIcon } from "../providers/ChipIcon.jsx";
-import {
-  BookmarkBookIcon,
-  RobotChatIcon,
-  ChatBubbleDotsIcon,
-  UndoArrowIcon,
-} from "../account/AccountIconsAndCards.jsx";
-import { BookmarkBookIcon as ChatStorage_f } from "../../shared/icons/BookmarkBookIcon.jsx";
+
+import { BookmarkBookFilledIcon } from "../../shared/icons/BookmarkBookFilledIcon.jsx";
+import { ChatBubbleDotsIcon } from "../../shared/icons/ChatBubbleDotsIcon.jsx";
+import { RobotChatIcon } from "../../shared/icons/RobotChatIcon.jsx";
+import { BookmarkBookIcon } from "../../shared/icons/BookmarkBookIcon.jsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { useTheme } from "../../application/useTheme.js";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
@@ -32,14 +31,12 @@ import { ChatBubbleIcon } from "../../shared/icons/ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButton } from "./WorkspaceProfileButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { CoverImage } from "../../shared/ui/common/CoverImage.jsx";
+
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import {
   NewChatRow,
   NewChatSection,
   WorkspaceExpandButton,
-  WorkspaceLogoButtonCompactButton,
-  WorkspaceLogoFrame,
   WorkspaceTabLabel,
 } from "./WorkspaceBarElements.jsx";
 
@@ -58,7 +55,7 @@ export function WorkspaceBar({
   onClickMemories,
   currentTab,
   hostConfig,
-  setOpenBackupSync,
+  setIsBackupSyncDialogOpen,
   setOpenCloudLoginPopup,
   setOpenAccountPopup,
   setOpenBuy,
@@ -73,11 +70,11 @@ export function WorkspaceBar({
   const { inlineEndPlace } = useTextDirection();
   const { i18n } = useLingui();
   const workspaceTabTextOverride = workspaceTabTextOverrides[i18n.locale] || {};
-  const isChatFeatureEnabledResult = isChatFeatureEnabled("useMemory", hostConfig.chatFeatures);
+  const isMemoryEnabled = isChatFeatureEnabled("useMemory", hostConfig.chatFeatures);
   const showChangelog = !hostConfig.hosted && !hostConfig.managed;
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const { isDarkMode } = useTheme();
-  const renderButton = ({
+  const renderTabButton = ({
     icon,
     activeIcon,
     elementID,
@@ -172,61 +169,16 @@ export function WorkspaceBar({
           )}
         >
           {expandedMode ? null : (
-            <WorkspaceLogoButtonCompactButton
-              data-element-id="workspace-logo-button-compact"
-              onClick={() => {
-                if (currentTab !== "chat") {
-                  onClickChat?.();
-                } else {
-                  onOpenSidebar?.();
-                }
-              }}
-              className={joinClassNames(
-                "mb-4",
-                resolvedSidebarTheme === "always-dark"
-                  ? "sm:hover:bg-white/20"
-                  : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20",
-              )}
-            >
-              {currentTab === "chat" ? (
-                <WorkspaceLogoFrame>
-                  {hostConfig.logoURL ? (
-                    <CoverImage
-                      src={
-                        (isDarkMode && hostConfig.darkLogoURL) ||
-                        hostConfig.logoURL ||
-                        "/favicon-192x192.png"
-                      }
-                      alt={hostConfig.brand}
-                      data-element-id="brand-icon"
-                    />
-                  ) : (
-                    <CoverImage src="/logo.png" alt="TypingMind" />
-                  )}
-                </WorkspaceLogoFrame>
-              ) : null}
-              {currentTab === "chat" ? (
-                <OutdentListIcon
-                  className={joinClassNames(
-                    resolvedSidebarTheme === "always-dark"
-                      ? "text-white/70"
-                      : "text-slate-900/70 dark:text-white/70",
-                    "w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block",
-                  )}
-                />
-              ) : (
-                <UndoArrowIcon
-                  className={joinClassNames(
-                    resolvedSidebarTheme === "always-dark"
-                      ? "text-white/70"
-                      : "text-slate-900/70 dark:text-white/70",
-                    "w-[18px] h-[18px] flex-shrink-0",
-                  )}
-                />
-              )}
-            </WorkspaceLogoButtonCompactButton>
+            <WorkspaceLogoButton
+              currentTab={currentTab}
+              onClickChat={onClickChat}
+              onOpenSidebar={onOpenSidebar}
+              resolvedSidebarTheme={resolvedSidebarTheme}
+              hostConfig={hostConfig}
+              isDarkMode={isDarkMode}
+            />
           )}
-          {renderButton({
+          {renderTabButton({
             icon: PlusIcon,
             label: CoreI18n._({
               id: "hIQkLb" /* New chat */,
@@ -235,7 +187,7 @@ export function WorkspaceBar({
             elementID: "new-chat-button-in-side-bar",
             hidden: expandedMode,
           })}
-          {renderButton({
+          {renderTabButton({
             icon: ChatBubbleIcon,
             label: CoreI18n._({
               id: "yMBvq0" /* Chats */,
@@ -247,7 +199,7 @@ export function WorkspaceBar({
             elementID: "workspace-tab-search-chats",
             hidden: expandedMode,
           })}
-          {renderButton({
+          {renderTabButton({
             icon: ChatBubbleIcon,
             activeIcon: ChatBubbleDotsIcon,
             label: CoreI18n._({
@@ -259,7 +211,7 @@ export function WorkspaceBar({
             hidden: !expandedMode,
           })}
           {showAgentsTab
-            ? renderButton({
+            ? renderTabButton({
                 icon: ChatbotIcon,
                 activeIcon: RobotChatIcon,
                 label: CoreI18n._({
@@ -271,9 +223,9 @@ export function WorkspaceBar({
               })
             : null}
           {isChatFeatureEnabled("promptLibrary", hostConfig.chatFeatures)
-            ? renderButton({
-                icon: ChatStorage_f,
-                activeIcon: BookmarkBookIcon,
+            ? renderTabButton({
+                icon: BookmarkBookIcon,
+                activeIcon: BookmarkBookFilledIcon,
                 label: CoreI18n._({
                   id: "h90C1s" /* Prompts */,
                 }),
@@ -283,7 +235,7 @@ export function WorkspaceBar({
               })
             : null}
           {isChatFeatureEnabled("usePlugins", hostConfig.chatFeatures)
-            ? renderButton({
+            ? renderTabButton({
                 icon: BlocksIcon,
                 activeIcon: ModularGridIcon,
                 label: CoreI18n._({
@@ -295,7 +247,7 @@ export function WorkspaceBar({
               })
             : null}
           {isChatFeatureEnabled("modelSettings", hostConfig.chatFeatures)
-            ? renderButton({
+            ? renderTabButton({
                 icon: ChipIcon,
                 activeIcon: ProcessorChipIcon,
                 label: CoreI18n._({
@@ -308,7 +260,7 @@ export function WorkspaceBar({
             : null}
           {hostConfig.managed && !hostConfig.allowUserAPIKey
             ? null
-            : renderButton({
+            : renderTabButton({
                 icon: NetworkNodesIcon,
                 activeIcon: NetworkNodesFilledIcon,
                 label: CoreI18n._({
@@ -317,8 +269,8 @@ export function WorkspaceBar({
                 onClick: onClickFiles,
                 active: currentTab === "files",
               })}
-          {isChatFeatureEnabledResult
-            ? renderButton({
+          {isMemoryEnabled
+            ? renderTabButton({
                 icon: BookIcon,
                 activeIcon: BookmarkRibbonIcon,
                 label: CoreI18n._({
@@ -330,7 +282,7 @@ export function WorkspaceBar({
             : null}
           {hostConfig.managed || hostConfig?.hosted
             ? null
-            : renderButton({
+            : renderTabButton({
                 icon: UserGroupIcon,
                 activeIcon: UserGroupFilledIcon,
                 label: CoreI18n._({
@@ -341,7 +293,7 @@ export function WorkspaceBar({
                 elementID: "workspace-tab-teams",
               })}
           {null}
-          {renderButton({
+          {renderTabButton({
             icon: SettingsGearIcon,
             activeIcon: GearIcon,
             label: CoreI18n._({
@@ -361,7 +313,7 @@ export function WorkspaceBar({
         />
         <WorkspaceProfileButton
           hostConfig={hostConfig}
-          setOpenBackupSync={setOpenBackupSync}
+          setIsBackupSyncDialogOpen={setIsBackupSyncDialogOpen}
           setOpenCloudLoginPopup={setOpenCloudLoginPopup}
           setOpenAccountPopup={setOpenAccountPopup}
           setOpenBuy={setOpenBuy}

@@ -27,15 +27,15 @@ export const LocalizedLink = forwardRef(function LocalizedLink(
 ) {
   const localizedPath = useLocalizedPath();
   const { localizeHref, rememberPageLocale } = useSiteLocale();
-  const matches =
+  const isInternalPath =
     typeof href == "string" && href.startsWith("/") && !href.startsWith("//");
-  const matches2 = typeof href == "string" && isFirstPartyHomeURL(href);
+  const isHomeLink = typeof href == "string" && isFirstPartyHomeURL(href);
   return (
     <a
       ref={linkRef}
-      href={matches ? localizedPath(href) : localizeHref(href)}
+      href={isInternalPath ? localizedPath(href) : localizeHref(href)}
       onClick={(event) => {
-        if (matches2) {
+        if (isHomeLink) {
           rememberPageLocale();
         }
         onClick?.(event);

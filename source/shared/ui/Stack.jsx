@@ -235,7 +235,7 @@ const PY_LG = {
   4: "lg:py-4",
 };
 
-const mb = {
+const MARGIN_BOTTOM = {
   0.5: "mb-0.5",
   1: "mb-1",
   1.5: "mb-1.5",
@@ -655,7 +655,7 @@ const LEADING = {
   tight: "leading-tight",
 };
 
-const PS = {
+const PADDING_START = {
   0: "ps-0",
   1: "ps-1",
   2: "ps-2",
@@ -671,7 +671,7 @@ const PS = {
   2.5: "ps-2.5",
 };
 
-const PE = {
+const PADDING_END = {
   2: "pe-2",
   3: "pe-3",
   4: "pe-4",
@@ -679,7 +679,7 @@ const PE = {
   6: "pe-6",
 };
 
-const MS = {
+const MARGIN_START = {
   1: "ms-1",
   2: "ms-2",
   4: "ms-4",
@@ -692,7 +692,7 @@ const MS = {
   auto: "ms-auto",
 };
 
-const ME = {
+const MARGIN_END = {
   1: "me-1",
   1.5: "me-1.5",
   auto: "me-auto",
@@ -744,12 +744,12 @@ const RING_LINE = {
   blue: "ring-1 ring-blue-600",
 };
 
-const H = {
+const HEIGHT = {
   9: "h-9",
   11: "h-11",
 };
 
-const W = {
+const WIDTHS = {
   9: "w-9",
   10: "w-10",
   11: "w-11",
@@ -876,7 +876,7 @@ const AXES = {
   columnsLg: COLUMNS_LG,
   pxLg: PX_LG,
   pyLg: PY_LG,
-  mb,
+  mb: MARGIN_BOTTOM,
   gapMd: GAP_MD,
   gapXMd: GAP_X_MD,
   columnsMd: COLUMNS_MD,
@@ -936,17 +936,17 @@ const AXES = {
   breakWords: "break-words",
   leading: LEADING,
   caps: "uppercase tracking-wide",
-  ps: PS,
-  pe: PE,
-  ms: MS,
-  me: ME,
+  ps: PADDING_START,
+  pe: PADDING_END,
+  ms: MARGIN_START,
+  me: MARGIN_END,
   maxWidth: MAX_WIDTH,
   opacity: OPACITY,
   insetTo: INSET_TO,
   lineClamp: LINE_CLAMP,
   ringLine: RING_LINE,
-  h: H,
-  w: W,
+  h: HEIGHT,
+  w: WIDTHS,
   highlight: HIGHLIGHT,
   duration: DURATION,
   nowrap: "whitespace-nowrap",

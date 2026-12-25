@@ -124,9 +124,9 @@ export function ChatSpaceBackground() {
     setPluginInputRequest,
   } = useChatPanels();
 
-  const character2 = viewedCharacter ? findCharacterByID(viewedCharacter.id) : undefined;
-  const modelInfo3 = character2?.isEnforceDefaultModel
-    ? getModelInfo(character2?.defaultModel)
+  const viewedAgent = viewedCharacter ? findCharacterByID(viewedCharacter.id) : undefined;
+  const viewedAgentModel = viewedAgent?.isEnforceDefaultModel
+    ? getModelInfo(viewedAgent?.defaultModel)
     : null;
   return (
     <ChatSpaceBackgroundCard data-element-id="chat-space-background">
@@ -156,7 +156,7 @@ export function ChatSpaceBackground() {
         data-element-id="chat-pinned-messages-dialog"
         open={dialogs.pinnedMessages.isOpen}
         setOpen={dialogs.pinnedMessages.setOpen}
-        wide={true}
+        size="lg"
       >
         <PinnedMessagesHeading>
           <Trans id="AURbCJ" /* Pinned Messages */ />
@@ -177,16 +177,16 @@ export function ChatSpaceBackground() {
         data-element-id="chat-agent-info-dialog"
         open={!!viewedCharacter}
         setOpen={setViewedCharacter}
-        wide={true}
+        size="lg"
       >
         {viewedCharacter ? (
           <CurrentCharacter
-            character={character2}
+            character={viewedAgent}
             installedPlugins={allPlugins}
-            responseModels={modelInfo3 ? [modelInfo3] : responseModels}
+            responseModels={viewedAgentModel ? [viewedAgentModel] : responseModels}
             allowChange={false}
             showDetails={true}
-            modelTitle={modelInfo3?.title}
+            modelTitle={viewedAgentModel?.title}
             showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)}
             memories={viewedCharacterMemories}
             canUseTemporaryChats={canUseTemporaryChats}
@@ -228,7 +228,7 @@ export function ChatSpaceBackground() {
         data-element-id="chat-tool-call-detail-dialog"
         open={openedToolCall}
         setOpen={setOpenedToolCall}
-        extraWide={true}
+        size="xl"
         position="top"
       >
         {openedToolCall ? (
@@ -305,7 +305,7 @@ export function ChatSpaceBackground() {
             id: "mryL0B" /* Prompt Preview */,
           })
         }
-        extraWide={true}
+        size="xl"
         customZ="z-[80]"
         showCloseButton={false}
       >
@@ -352,13 +352,13 @@ export function ChatSpaceBackground() {
             setPluginInputRequest(null);
           }
         }}
-        wide={true}
+        size="lg"
       >
         {pluginInputRequest ? (
           <ShareArtifact
             source={pluginInputRequest.source}
             inputParams={pluginInputRequest.inputParams}
-            title={chatTitle}
+            chatTitle={chatTitle}
             onOpenManageSharedLinks={
               onOpenManageSharedLinks
                 ? (shareType) => {

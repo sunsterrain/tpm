@@ -17,7 +17,7 @@ import {
 
 export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError }) {
   const [blobText, setBlobText] = useState(null);
-  const matches = blob.size > 1e6;
+  const isTruncated = blob.size > 1e6;
   useEffect(() => {
     let isCancelled = false;
     blob
@@ -47,7 +47,7 @@ export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError })
   const minWidth = `${0.6 * String(length).length + 1.5}em`;
   return (
     <TextPreviewScrollArea>
-      {matches ? (
+      {isTruncated ? (
         <TruncatedPreviewNote>
           <Trans
             id="isGAU1"

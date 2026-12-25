@@ -1,7 +1,10 @@
-import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
+import { ManageSharedLinksSelectionBar } from "./ManageSharedLinksSelectionBar.jsx";
+import { ManageSharedLinksTableHeader } from "./ManageSharedLinksTableHeader.jsx";
+import { ManageSharedLinkRow } from "./ManageSharedLinkRow.jsx";
+
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
-import { SmallCloseIcon } from "../../../shared/icons/ReactIconsFiveGlyphPack.js";
+
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { shareTypes } from "../../backup/dataTypes.js";
 import { getApiOrigin } from "../../../services/api/appUrls.js";
@@ -12,28 +15,16 @@ import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useEffect, useMemo, useState } from "react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { Row } from "../../../shared/ui/Row.jsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
-import { Text } from "../../../shared/ui/Text.jsx";
+
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { RelativePaddedHeaderCell } from "../../../shared/ui/common/RelativePaddedHeaderCell.jsx";
-import { RelativeHeaderCell } from "../../../shared/ui/common/RelativeHeaderCell.jsx";
-import { RelativePaddedCell } from "../../../shared/ui/common/RelativePaddedCell.jsx";
-import { NarrowTableCell } from "../../../shared/ui/common/NarrowTableCell.jsx";
+
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
+
 import { CenteredErrorNote } from "../../../shared/ui/layout/CenteredErrorNote.jsx";
 import { CenteredLoadingArea } from "../../../shared/ui/layout/CenteredLoadingArea.jsx";
-import { GrayTableCell } from "../../../shared/ui/common/GrayTableCell.jsx";
-import { LoadingOverlay } from "../../../shared/ui/layout/LoadingOverlay.jsx";
-import { SharedLinksHeaderCell } from "../ui/SharedLinksHeaderCell.jsx";
-import { TableRowCheckbox } from "../ui/TableRowCheckbox.jsx";
+
 import {
-  ManageSharedLinksClearSelectionButton,
-  ManageSharedLinksItemOpenLink,
   ManageSharedLinksTypeTab,
-  SelectedLinksRow,
   SharedLinksLoadingOverlay,
   SharedLinksTable,
   SharedLinksTabs,
@@ -43,7 +34,7 @@ import {
 export function ManageSharedLinks({ open, setOpen, initialType }) {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [linksByType, setLinksByType] = useState({
@@ -52,7 +43,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
     [shareTypes.CHARACTER]: [],
     [shareTypes.ARTIFACT]: [],
   });
-  const [id, setId] = useState(null);
+  const [deletingItemID, setDeletingItemID] = useState(null);
   const [selectedIDs, setSelectedIDs] = useState({});
   const [sort, setSort] = useState({
     sortBy: "createdAt",
@@ -62,7 +53,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
   useEffect(() => {
     const loadSharedLinks = async () => {
       try {
-        setIsDisabled(true);
+        setIsLoading(true);
         setErrorMessage(null);
         const response = await fetch(
           getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
@@ -85,7 +76,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         console.error("Error on getting shared links", error);
       } finally {
         setSelectedIDs({});
-        setIsDisabled(false);
+        setIsLoading(false);
       }
     };
     if (open) {
@@ -97,7 +88,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         sortBy: "sharedAt",
         order: "desc",
       });
-      setId(null);
+      setDeletingItemID(null);
     };
   }, [open, character, chatRuntimeContext.serverHostConfig, i18n]);
   const updateRecord = (checked = true) => {
@@ -111,13 +102,13 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       ),
     );
   };
-  const updateRecord2 = (id) => {
+  const toggleSelected = (id) => {
     setSelectedIDs({
       ...selectedIDs,
       [id]: !selectedIDs[id],
     });
   };
-  const _ = async ({ ids, isDeleteAll }) => {
+  const deleteSharedLinks = async ({ ids, isDeleteAll }) => {
     setIsBusy(true);
     setErrorMessage(null);
     try {
@@ -190,7 +181,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
   return (
     <AppDialog
       data-element-id="manage-shared-links-dialog"
-      max={true}
+      size="3xl"
       open={open}
       setOpen={setOpen}
       title={CoreI18n._({
@@ -231,7 +222,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     ? "bg-blue-100 hover:bg-blue-200 text-black border-blue-500 dark:bg-gray-700 dark:text-white"
                     : "bg-gray-100 hover:bg-gray-200 border-transparent dark:bg-gray-800 dark:text-gray-300 text-gray-700",
                 )}
-                disabled={isDisabled}
+                disabled={isLoading}
                 key={item.value}
               >
                 <InlineRow justify="center" gap="2">
@@ -245,226 +236,38 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       {errorMessage && <CenteredErrorNote>{errorMessage}</CenteredErrorNote>}
       {items.length > 0 ? (
         <div className={joinClassNames(isBusy ? "opacity-70" : "")}>
-          <SplitRow>
-            <Row position="relative">
-              <Row
-                position="absolute"
-                fullHeight
-                edges="topStart"
-                className={length > 0 ? "opacity-0 -z-10" : ""}
-              >
-                <Row spaceX="1">
-                  <Text weight="semibold">
-                    <Trans id="Dil_yn" /* Total: */ />
-                  </Text>{" "}
-                  {isDisabled ? <LoadingSpinner /> : <span>{items.length}</span>}
-                </Row>
-              </Row>
-              <SelectedLinksRow
-                className={joinClassNames(
-                  "dark:bg-zinc-700",
-                  length > 0 ? "opacity-1" : "opacity-0 pointer-events-none",
-                )}
-              >
-                <ManageSharedLinksClearSelectionButton
-                  data-element-id="manage-shared-links-clear-selection-button"
-                  onClick={() => updateRecord(false)}
-                >
-                  <SmallCloseIcon className="text-gray-500 dark:text-zinc-100 w-6 h-6" />
-                </ManageSharedLinksClearSelectionButton>
-                <Paragraph tone="captionGray" className="dark:text-zinc-100">
-                  <Trans
-                    id="7HsnfO"
-                    /* <0>{totalSelected}</0> selected */ values={{
-                      totalSelected: length,
-                    }}
-                    components={{
-                      0: <b />,
-                    }}
-                  />
-                  :
-                </Paragraph>
-                {isBusy && !id ? (
-                  <Stack mx="4" tone="captionGray" weight="semibold">
-                    <LoadingSpinner />
-                  </Stack>
-                ) : (
-                  <ConfirmationButton
-                    data-element-id="manage-shared-links-delete-selected-button"
-                    variant="linkStrong"
-                    tone="error"
-                    className="mx-2"
-                    onConfirmed={() => {
-                      _({
-                        ids: Object.keys(selectedIDs).filter((item) => selectedIDs[item]),
-                      });
-                    }}
-                  >
-                    <Trans id="cnGeoo" /* Delete */ />
-                  </ConfirmationButton>
-                )}
-              </SelectedLinksRow>
-            </Row>
-            <SplitRow>
-              <ConfirmationButton
-                data-element-id="manage-shared-links-delete-all-button"
-                variant="linkStrong"
-                tone="error"
-                className="mx-2"
-                onConfirmed={() => {
-                  _({
-                    isDeleteAll: true,
-                  });
-                }}
-              >
-                <Trans id="KZN4Lc" /* Delete All */ />
-              </ConfirmationButton>
-            </SplitRow>
-          </SplitRow>
+          <ManageSharedLinksSelectionBar
+            selectedCount={length}
+            isDisabled={isLoading}
+            items={items}
+            updateRecord={updateRecord}
+            isBusy={isBusy}
+            deletingItemID={deletingItemID}
+            deleteSharedLinks={deleteSharedLinks}
+            selectedIDs={selectedIDs}
+          />
           <Stack overflow="auto" mt="3">
             <SharedLinksTable>
-              <thead>
-                <tr>
-                  <RelativePaddedHeaderCell scope="col">
-                    <TableRowCheckbox
-                      data-element-id="manage-shared-links-select-all-checkbox"
-                      type="checkbox"
-                      checked={length === items.length}
-                      onChange={(event) => {
-                        updateRecord(event.target.checked);
-                      }}
-                    />
-                  </RelativePaddedHeaderCell>
-                  <SharedLinksHeaderCell scope="col" className="py-3.5">
-                    <button
-                      data-element-id="manage-shared-links-sort-title-button"
-                      type="button"
-                      className="group inline-flex"
-                      onClick={() => toggleSort("title")}
-                    >
-                      <Trans id="MHrjPM" /* Title */ />
-                      <span
-                        className={joinClassNames(
-                          "ms-2 flex-none rounded",
-                          sort.sortBy === "title" && sort.order
-                            ? "text-gray-700 bg-gray-100 dark:bg-zinc-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-zinc-700"
-                            : "invisible text-gray-500 group-hover:visible",
-                          sort.order === "asc" ? "-scale-y-100" : "",
-                        )}
-                      >
-                        <ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                    </button>
-                  </SharedLinksHeaderCell>
-                  <SharedLinksHeaderCell scope="col" className="py-3.5 w-[182px]">
-                    <button
-                      data-element-id="manage-shared-links-sort-created-button"
-                      type="button"
-                      className="group inline-flex"
-                      onClick={() => toggleSort("createdAt")}
-                    >
-                      <Trans id="4DIWvs" /* Shared At */ />
-                      <span
-                        className={joinClassNames(
-                          "ms-2 flex-none rounded",
-                          sort.sortBy === "createdAt" && sort.order
-                            ? "text-gray-700 bg-gray-100 dark:bg-zinc-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-zinc-700"
-                            : "invisible text-gray-500 group-hover:visible",
-                          sort.order === "asc" ? "-scale-y-100" : "",
-                        )}
-                      >
-                        <ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                    </button>
-                  </SharedLinksHeaderCell>
-                  <RelativeHeaderCell scope="col" />
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
-                {items.map((item) => (
-                  <tr
-                    data-element-id="manage-shared-links-item"
-                    data-element-key={item.id}
-                    className={joinClassNames(
-                      "cursor-pointer",
-                      selectedIDs[item.id]
-                        ? "bg-blue-50 dark:bg-gray-900"
-                        : "hover:bg-gray-50 dark:hover:bg-zinc-900",
-                    )}
-                    onClick={() => updateRecord2(item.id)}
-                    key={item.id}
-                  >
-                    <RelativePaddedCell>
-                      <TableRowCheckbox
-                        data-element-id="manage-shared-links-item-checkbox"
-                        type="checkbox"
-                        checked={selectedIDs[item.id]}
-                        onChange={(event) => {
-                          event.stopPropagation();
-                          updateRecord2(item.id);
-                        }}
-                      />
-                    </RelativePaddedCell>
-                    <GrayTableCell>
-                      <Paragraph tone="grayStrong" weight="medium">
-                        {item.title}
-                      </Paragraph>
-                    </GrayTableCell>
-                    <GrayTableCell nowrap>
-                      {new Date(item.createdAt).toLocaleString()}
-                    </GrayTableCell>
-                    <NarrowTableCell>
-                      <Row justify="end" spaceX="4">
-                        <div>
-                          <ManageSharedLinksItemOpenLink
-                            data-element-id="manage-shared-links-item-open-link"
-                            href={
-                              character === shareTypes.CHAT
-                                ? `/share/${item.id}`
-                                : character === shareTypes.CHARACTER
-                                  ? `/characters/${item.id}`
-                                  : character === shareTypes.ARTIFACT
-                                    ? `/artifacts/${item.id}`
-                                    : `/plugins/${item.id}`
-                            }
-                            target="_blank"
-                            onClick={(event) => event.stopPropagation()}
-                          >
-                            <Trans id="LuXP9q" /* Access */ />
-                          </ManageSharedLinksItemOpenLink>
-                        </div>
-                        <Stack position="relative">
-                          {id === item.id && (
-                            <LoadingOverlay>
-                              <LoadingSpinner />
-                            </LoadingOverlay>
-                          )}
-                          <ConfirmationButton
-                            data-element-id="manage-shared-links-item-delete-button"
-                            variant="linkStrong"
-                            tone="error"
-                            opacity={id === item.id ? "none" : undefined}
-                            className="min-w-[44px]"
-                            onConfirmed={async () => {
-                              setId(item.id);
-                              await _({
-                                ids: [item.id],
-                              });
-                              setId(null);
-                            }}
-                          >
-                            <Trans id="cnGeoo" /* Delete */ />
-                          </ConfirmationButton>
-                        </Stack>
-                      </Row>
-                    </NarrowTableCell>
-                  </tr>
-                ))}
-              </tbody>
+              <ManageSharedLinksTableHeader
+                selectedCount={length}
+                items={items}
+                updateRecord={updateRecord}
+                toggleSort={toggleSort}
+                sort={sort}
+              />
+              <ManageSharedLinkRow
+                items={items}
+                selectedIDs={selectedIDs}
+                toggleSelected={toggleSelected}
+                character={character}
+                deletingItemID={deletingItemID}
+                setDeletingItemID={setDeletingItemID}
+                deleteSharedLinks={deleteSharedLinks}
+              />
             </SharedLinksTable>
           </Stack>
         </div>
-      ) : isDisabled || errorMessage ? (
+      ) : isLoading || errorMessage ? (
         errorMessage ? null : (
           <CenteredLoadingArea>
             <LoadingSpinner />

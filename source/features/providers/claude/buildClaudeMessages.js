@@ -31,7 +31,7 @@ export const buildClaudeMessages = async ({
 }) => {
   const { totalSizeInPages, totalSizeInMB } =
     summarizeAttachmentSizes(messages);
-  const matches =
+  const canSendPDFs =
     pdfSupported && totalSizeInPages <= 100 && totalSizeInMB <= 25;
   return pickClaudeMessageFields(
     await Promise.all(
@@ -44,7 +44,7 @@ export const buildClaudeMessages = async ({
                   block,
                   cacheController,
                   blobStorageController,
-                  pdfSupported: matches,
+                  pdfSupported: canSendPDFs,
                   externalImageURLSupported,
                 }),
               ),

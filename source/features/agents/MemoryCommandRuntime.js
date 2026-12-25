@@ -27,14 +27,11 @@ export const DEFAULT_MEMORY_SETTINGS = {
 };
 
 export const EMPTY_MEMORIES = [];
-const MemoryCommandRuntime_$ = 300;
-const MemoryCommandRuntime_M = 1e3;
+const MEMORY_DESCRIPTION_MAX_CHARS = 300;
+const MEMORY_READ_MAX_LINES = 1e3;
 const MEMORY_PAGE_MAX_CHARS = 1e5;
-const MemoryCommandRuntime_T = 100;
-export const handleGetMemoriesByEntityScopes = async ({
-  getMemoriesByEntity,
-  scopes,
-}) => {
+const MEMORY_TITLE_MAX_CHARS = 100;
+export const handleGetMemoriesByEntityScopes = async ({ getMemoriesByEntity, scopes }) => {
   const items = [];
   for (const { scope, entityID } of scopes) {
     const memoriesByEntity = await getMemoriesByEntity({
@@ -57,55 +54,52 @@ const handleStore = ({ store, id }) => {
     : null;
 };
 
-const handleStoreDetail2 = ({ store, id, detail, scope, entityID }) => {
-  const cloneMemoryListResult = cloneMemoryList(store);
-  const handleStoreResult = handleStore({
-    store: cloneMemoryListResult,
+const updateMemory = ({ store, id, detail, scope, entityID }) => {
+  const clonedMemoryList = cloneMemoryList(store);
+  const storedMemory = handleStore({
+    store: clonedMemoryList,
     id,
   });
-  if (!handleStoreResult) throw Error(`Memory not found: ${id}`);
-  const memory = handleStoreResult.memory;
+  if (!storedMemory) throw Error(`Memory not found: ${id}`);
+  const memory = storedMemory.memory;
   if (detail !== undefined) {
     parseMemoryPage(detail);
     memory.detail = detail;
   }
   if (scope !== undefined) {
     memory.scope = scope;
-    memory.entityID =
-      scope === "global" ? null : (entityID ?? handleStoreResult.entityID);
+    memory.entityID = scope === "global" ? null : (entityID ?? storedMemory.entityID);
   } else if (entityID !== undefined) {
-    memory.entityID = handleStoreResult.scope === "global" ? null : entityID;
+    memory.entityID = storedMemory.scope === "global" ? null : entityID;
   }
   memory.updatedAt = new Date().toISOString();
   memory.syncedAt = null;
   return {
-    store: cloneMemoryListResult,
+    store: clonedMemoryList,
     memory,
   };
 };
 
-export const handleStore2 = ({ store, id }) => {
-  const store2 = cloneMemoryList(store);
-  const handleStoreResult = handleStore({
-    store: store2,
+export const removeMemory = ({ store, id }) => {
+  const clonedStore = cloneMemoryList(store);
+  const storedMemory = handleStore({
+    store: clonedStore,
     id,
   });
-  return handleStoreResult
+  return storedMemory
     ? {
-        store: store2.filter((item) => item.id !== id),
-        memory: handleStoreResult.memory,
+        store: clonedStore.filter((item) => item.id !== id),
+        memory: storedMemory.memory,
       }
     : {
-        store: store2,
+        store: clonedStore,
         memory: null,
       };
 };
 
 const MEMORY_SCOPES = ["agent", "project", "global"];
 export const getAllowedMemoryScopes = (memoryScopes) => {
-  const set = new Set(
-    (memoryScopes || []).map((memoryScope) => memoryScope.scope),
-  );
+  const set = new Set((memoryScopes || []).map((memoryScope) => memoryScope.scope));
   return MEMORY_SCOPES.filter((item) => set.has(item));
 };
 
@@ -123,11 +117,7 @@ export const getMemoryScopes = ({ memorySettings, character, project }) => {
       entityID: character.id,
     });
   }
-  if (
-    memorySettings?.enableProject &&
-    project?.id &&
-    project.settings?.memoryEnabled
-  ) {
+  if (memorySettings?.enableProject && project?.id && project.settings?.memoryEnabled) {
     items.push({
       scope: "project",
       entityID: project.id,
@@ -137,25 +127,25 @@ export const getMemoryScopes = ({ memorySettings, character, project }) => {
 };
 
 export const upsertMemory = ({ store, memory }) => {
-  const store2 = cloneMemoryList(store);
-  const index = store2.findIndex((item) => item.id === memory.id);
+  const clonedStore = cloneMemoryList(store);
+  const index = clonedStore.findIndex((item) => item.id === memory.id);
   const options = {
     ...memory,
     syncedAt: null,
   };
   if (index >= 0) {
-    store2[index] = {
-      ...store2[index],
+    clonedStore[index] = {
+      ...clonedStore[index],
       ...options,
     };
     return {
-      store: store2,
-      memory: store2[index],
+      store: clonedStore,
+      memory: clonedStore[index],
     };
   }
-  store2.push(options);
+  clonedStore.push(options);
   return {
-    store: store2,
+    store: clonedStore,
     memory: options,
   };
 };
@@ -188,7 +178,7 @@ description: "User prefers concise responses."
 ---
 - User prefers concise responses.`;
 
-const MemoryCommandRuntimeView = (memory) => {
+const formatMemoryIndexLine = (memory) => {
   const detail = memory.detail;
   const memoryAttributes = {
     id: memory.id,
@@ -213,26 +203,26 @@ const MemoryCommandRuntimeView = (memory) => {
 };
 
 function buildMemoryIndex({ store, scopes, budget = number }) {
-  const mapped = filterMemoriesByScopes({
+  const scopedMemories = filterMemoriesByScopes({
     store,
     scopes,
   })
     .sort((left, right) => new Date(right.updatedAt) - new Date(left.updatedAt))
-    .map(MemoryCommandRuntimeView);
+    .map(formatMemoryIndexLine);
   let text = "";
   let usedLength = 0;
   let includedCount = 0;
-  for (const item of mapped) {
+  for (const item of scopedMemories) {
     if (usedLength + item.length + 1 > budget) break;
     text += (text ? "\n" : "") + item;
     usedLength += item.length + 1;
     includedCount += 1;
   }
-  const amount = mapped.length - includedCount;
-  if (amount > 0) {
+  const hiddenCount = scopedMemories.length - includedCount;
+  if (hiddenCount > 0) {
     text +=
       (text ? "\n" : "") +
-      `<MORE count="${amount}" tool="${MEMORY_COMMAND_FUNCTION_ID}" command="${MEMORY_COMMAND.SEARCH}" />`;
+      `<MORE count="${hiddenCount}" tool="${MEMORY_COMMAND_FUNCTION_ID}" command="${MEMORY_COMMAND.SEARCH}" />`;
   }
   return text;
 }
@@ -370,59 +360,49 @@ export const createMemoryPlugin = ({ allowedScopes }) => ({
 
 function applyMemoryEdits({ detail, edits }) {
   if (!Array.isArray(edits) || edits.length === 0)
-    throw Error(
-      "`edits` must be a non-empty array of {oldText, newText} objects.",
-    );
-  let detail2 = detail;
+    throw Error("`edits` must be a non-empty array of {oldText, newText} objects.");
+  let editedDetail = detail;
   for (let index = 0; index < edits.length; index++) {
     const { oldText, newText } = edits[index] || {};
     const text = `Edit #${index + 1}`;
     if (typeof oldText != "string" || typeof newText != "string")
-      throw Error(
-        `${text} must have string \`oldText\` and \`newText\` properties.`,
-      );
+      throw Error(`${text} must have string \`oldText\` and \`newText\` properties.`);
     if (!oldText.length)
-      throw Error(
-        `${text} has an empty \`oldText\`. Provide a non-empty substring to match.`,
-      );
-    const detailIndex = detail2.indexOf(oldText);
+      throw Error(`${text} has an empty \`oldText\`. Provide a non-empty substring to match.`);
+    const detailIndex = editedDetail.indexOf(oldText);
     if (detailIndex === -1)
       throw Error(
         `${text}: \`oldText\` was not found in the memory page. Call ${MEMORY_COMMAND_FUNCTION_ID} with command="${MEMORY_COMMAND.READ}" and copy exact text without line-number prefixes.`,
       );
-    if (detailIndex !== detail2.lastIndexOf(oldText))
+    if (detailIndex !== editedDetail.lastIndexOf(oldText))
       throw Error(
         `${text}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`,
       );
-    detail2 =
-      detail2.slice(0, detailIndex) +
+    editedDetail =
+      editedDetail.slice(0, detailIndex) +
       newText +
-      detail2.slice(detailIndex + oldText.length);
+      editedDetail.slice(detailIndex + oldText.length);
   }
-  return detail2;
+  return editedDetail;
 }
 
 function readMemoryLines({ store, params }) {
-  const handleStoreResult = handleStore({
+  const storedMemory = handleStore({
     store,
     id: params.id,
   });
-  if (!handleStoreResult) throw Error(`Memory not found: ${params.id}`);
+  if (!storedMemory) throw Error(`Memory not found: ${params.id}`);
   const from = params.from ?? 1;
   const to = params.to ?? from + 1e3 - 1;
   if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to < from)
-    throw Error(
-      "`from` and `to` must be 1-based line numbers with from <= to.",
-    );
-  const parts = handleStoreResult.memory.detail.split("\n");
+    throw Error("`from` and `to` must be 1-based line numbers with from <= to.");
+  const parts = storedMemory.memory.detail.split("\n");
   if (from > parts.length)
-    throw Error(
-      `\`from\` ${from} is past the end of the detail (${parts.length} lines).`,
-    );
+    throw Error(`\`from\` ${from} is past the end of the detail (${parts.length} lines).`);
   const lastLine = Math.min(to, from + 1e3 - 1, parts.length);
   return JSON.stringify({
-    id: handleStoreResult.memory.id,
-    title: getMemoryTitleAndDescription(handleStoreResult.memory).title,
+    id: storedMemory.memory.id,
+    title: getMemoryTitleAndDescription(storedMemory.memory).title,
     from,
     to: lastLine,
     totalLines: parts.length,
@@ -443,16 +423,12 @@ export const runMemoryCommand = ({
   agentID,
   projectID,
 }) => {
-  let handleStoreDetailResult;
+  let commandOutcome;
   const parsedParams = typeof params == "string" ? JSON.parse(params) : params;
-  if (
-    !parsedParams ||
-    typeof parsedParams != "object" ||
-    Array.isArray(parsedParams)
-  )
+  if (!parsedParams || typeof parsedParams != "object" || Array.isArray(parsedParams))
     throw Error("Memory command parameters must be an object.");
   const { command } = parsedParams;
-  const filterMemoriesByScopesResult = filterMemoriesByScopes({
+  const matchingMemories = filterMemoriesByScopes({
     store,
     scopes,
   });
@@ -480,13 +456,10 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
   if (command === MEMORY_COMMAND.SEARCH) {
     if (typeof parsedParams.query != "string" || !parsedParams.query.trim())
       throw Error("query is required.");
-    if (
-      parsedParams.scope !== undefined &&
-      !allowedScopes.includes(parsedParams.scope)
-    )
+    if (parsedParams.scope !== undefined && !allowedScopes.includes(parsedParams.scope))
       throw Error("Search scope is unavailable.");
     const matches = handleStoreQuery({
-      store: filterMemoriesByScopesResult,
+      store: matchingMemories,
       query: parsedParams.query,
       scope: parsedParams.scope,
     });
@@ -500,50 +473,42 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
   if (command === MEMORY_COMMAND.ADD) {
     const scope = parsedParams.scope;
     if (!allowedScopes.includes(scope))
-      throw Error(
-        `scope is required and must be one of: ${allowedScopes.join(", ")}`,
-      );
-    const entityID =
-      scope === "agent" ? agentID : scope === "project" ? projectID : null;
+      throw Error(`scope is required and must be one of: ${allowedScopes.join(", ")}`);
+    const entityID = scope === "agent" ? agentID : scope === "project" ? projectID : null;
     if (scope !== "global" && !entityID)
       throw Error(`No ${scope} in this chat for ${scope}-scoped memory`);
-    handleStoreDetailResult = handleStoreDetail({
+    commandOutcome = handleStoreDetail({
       store,
       detail: parsedParams.detail,
       scope,
       entityID,
       sourceChatID,
     });
-  } else if (
-    [MEMORY_COMMAND.READ, MEMORY_COMMAND.EDIT, MEMORY_COMMAND.DELETE].includes(
-      command,
-    )
-  ) {
-    if (typeof parsedParams.id != "string" || !parsedParams.id)
-      throw Error("id is required.");
-    const handleStoreResult = handleStore({
-      store: filterMemoriesByScopesResult,
+  } else if ([MEMORY_COMMAND.READ, MEMORY_COMMAND.EDIT, MEMORY_COMMAND.DELETE].includes(command)) {
+    if (typeof parsedParams.id != "string" || !parsedParams.id) throw Error("id is required.");
+    const storedMemory = handleStore({
+      store: matchingMemories,
       id: parsedParams.id,
     });
-    if (!handleStoreResult) throw Error(`Memory not found: ${parsedParams.id}`);
+    if (!storedMemory) throw Error(`Memory not found: ${parsedParams.id}`);
     if (command === MEMORY_COMMAND.READ)
       return {
         content: readMemoryLines({
-          store: filterMemoriesByScopesResult,
+          store: matchingMemories,
           params: parsedParams,
         }),
       };
-    handleStoreDetailResult =
+    commandOutcome =
       command === MEMORY_COMMAND.EDIT
-        ? handleStoreDetail2({
+        ? updateMemory({
             store,
             id: parsedParams.id,
             detail: applyMemoryEdits({
-              detail: handleStoreResult.memory.detail,
+              detail: storedMemory.memory.detail,
               edits: parsedParams.edits,
             }),
           })
-        : handleStore2({
+        : removeMemory({
             store,
             id: parsedParams.id,
           });
@@ -552,7 +517,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
       `Unknown memory command "${command}". Use ${Object.values(MEMORY_COMMAND).join(", ")}.`,
     );
   return {
-    ...handleStoreDetailResult,
+    ...commandOutcome,
     action: {
       [MEMORY_COMMAND.ADD]: "add",
       [MEMORY_COMMAND.EDIT]: "update",
@@ -560,8 +525,8 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
     }[command],
     content: JSON.stringify({
       ok: true,
-      id: handleStoreDetailResult.memory.id,
-      title: getMemoryTitleAndDescription(handleStoreDetailResult.memory).title,
+      id: commandOutcome.memory.id,
+      title: getMemoryTitleAndDescription(commandOutcome.memory).title,
     }),
   };
 };

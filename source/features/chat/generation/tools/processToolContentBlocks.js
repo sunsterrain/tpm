@@ -33,7 +33,7 @@ export async function processToolContentBlocks({
     const extensionFromMimeType = getExtensionFromMimeType(mimeType) || "bin";
     return `mcp-output-${callID}.${extensionFromMimeType}`;
   };
-  const mapped = content.map((item) => {
+  const contentBlocks = content.map((item) => {
     if (item.type === "text")
       return {
         type: "text",
@@ -57,14 +57,14 @@ export async function processToolContentBlocks({
     if (item.type === "resource" && item.resource) {
       const { uri, mimeType, text, blob } = item.resource;
       if (typeof text == "string") {
-        const mimeType2 = mimeType || "text/plain";
+        const resolvedMimeType = mimeType || "text/plain";
         return buildFileAttachment({
-          name: resolveFileName(mimeType2, uri?.split("/").pop()),
-          type: mimeType2,
+          name: resolveFileName(resolvedMimeType, uri?.split("/").pop()),
+          type: resolvedMimeType,
           size: new TextEncoder().encode(text).length,
           base64: text
-            ? textToBase64(text, mimeType2)
-            : `data:${mimeType2};base64,`,
+            ? textToBase64(text, resolvedMimeType)
+            : `data:${resolvedMimeType};base64,`,
           fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
           totalLines: splitLines(text).length,
         });
@@ -96,11 +96,11 @@ export async function processToolContentBlocks({
       text: `[Unsupported content type: ${item.type}]`,
     };
   });
-  if (!mapped.some((item) => ATTACHMENT_FILE_TYPES.includes(item.type)))
-    return mapped;
+  if (!contentBlocks.some((item) => ATTACHMENT_FILE_TYPES.includes(item.type)))
+    return contentBlocks;
   try {
     ({ blocks, records } = await this._saveOutputAttachments({
-      blocks: mapped,
+      blocks: contentBlocks,
       source,
     }));
   } catch (error) {
@@ -110,15 +110,15 @@ export async function processToolContentBlocks({
     );
   }
   return blocks.flatMap((block) => {
-    const matches =
+    const matchingRecord =
       block.type === ATTACHMENT_REF_TYPE &&
       records.find((attachmentRecord) => attachmentRecord.id === block.id);
-    return matches
+    return matchingRecord
       ? [
           block,
           {
             type: "text",
-            text: formatAttachmentDescription(matches),
+            text: formatAttachmentDescription(matchingRecord),
           },
         ]
       : [block];

@@ -114,7 +114,7 @@ export function MessageOneLinePreview(props) {
   );
 }
 
-export function AdditionalActionsOfResponseContainerColumn(props) {
+export function ResponseActionsColumn(props) {
   return (
     <Column
       align="start"
@@ -126,7 +126,7 @@ export function AdditionalActionsOfResponseContainerColumn(props) {
   );
 }
 
-export function Using00Row(props) {
+export function PluginUsageRow(props) {
   return <Row align="start" justify="start" gap="2" fullWidth {...props} />;
 }
 
@@ -150,7 +150,7 @@ export function PluginResultTile(props) {
   );
 }
 
-export function Using00Section(props) {
+export function PluginUsageText(props) {
   return <Stack textSize="xs" tone="body" truncate fullWidth {...props} />;
 }
 

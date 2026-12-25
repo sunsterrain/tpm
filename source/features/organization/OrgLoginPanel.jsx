@@ -1,53 +1,53 @@
+import { OrgLoginCodeStep } from "./OrgLoginCodeStep.jsx";
+import { UnverifiedOrganizationNotice } from "./UnverifiedOrganizationNotice.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
-import { OrgLoginSsoConnectionButton } from "./OrgLoginSsoConnectionButton.jsx";
+import { SsoConnectionList } from "./SsoConnectionList.jsx";
 import { OrgLoginGoogleButton } from "./OrgLoginGoogleButton.jsx";
 import { KeyIcon } from "../../shared/icons/KeyIcon.jsx";
 import { LoginOauthButton } from "../authentication/LoginOauthButton.jsx";
 import { CloudLoginCaptcha } from "../authentication/CloudLoginCaptcha.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { MailIcon } from "../account/AccountIconsAndCards.jsx";
+
 import {
   MUTED_TEXT_CLASS,
   FIELD_LABEL_CLASS,
-  INLINE_LINK_CLASS,
   ERROR_NOTICE_CLASS,
   WARNING_NOTICE_CLASS,
 } from "../../shared/ui/AccountFormStyles.js";
-import { MutedText } from "../../shared/ui/MutedText.jsx";
+
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { Text } from "../../shared/ui/Text.jsx";
+
 import { OrDivider } from "./ui/OrDivider.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { BackArrowIcon } from "./ui/BackArrowIcon.jsx";
 import { InlineExclamationIcon } from "./ui/InlineExclamationIcon.jsx";
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.jsx";
-import { OrgLoginAccountIcon, OrgLoginAccountRow } from "./OrgLoginPanelElements.jsx";
 
 export function OrgLoginPanel({
-  value: isSsoSelected,
+  isSsoSelected,
   hostConfig,
   canChooseLoginMethod,
   showEmailLogin,
   isCodeSent,
-  r: email,
-  styledTextInputRef,
-  m: isBusy,
+  email,
+  loginCodeInputRef,
+  isBusy,
   loginCode,
-  setText,
-  handleThemedButtonClick,
-  p: useAltLogin,
+  setLoginCode,
+  verifyLoginCode,
+  useAltLogin,
   setUseAltLogin,
-  d: setIsCodeSent,
+  setIsCodeSent,
   organizationLoginFailedMessage,
-  styledTextInputRef2,
+  emailInputRef,
   passkeySignIn,
   signingIn,
   allowChangeEmail,
-  setState,
+  setEmail,
   cancelQueuedSend,
   requestLoginEmail,
   isCaptchaRequired,
@@ -55,8 +55,8 @@ export function OrgLoginPanel({
   handleCloudLoginCaptchaOff,
   handleCloudLoginCaptchaError,
   refreshKey,
-  y: unverifiedOrg,
-  handleThemedButtonClick3,
+  unverifiedOrg,
+  onResendVerification,
   isSubmitting,
   loginErrorMessage,
   isQueued,
@@ -64,14 +64,14 @@ export function OrgLoginPanel({
   message,
   emailLoginRequested,
   setEmailLoginRequested,
-  setOrganizationLoginFailedMessage,
+  setLoginFailure,
   setIsSsoSelected,
   isOwnerEmailLinkVisible,
 }) {
   return (
     <Stack data-element-id="org-login-panel" mx="auto" fullWidth maxWidth="md">
       {isSsoSelected ? (
-        <OrgLoginSsoConnectionButton hostConfig={hostConfig} />
+        <SsoConnectionList hostConfig={hostConfig} />
       ) : (
         <div>
           {hostConfig.allowGoogleLogin && canChooseLoginMethod ? (
@@ -87,88 +87,19 @@ export function OrgLoginPanel({
           {showEmailLogin ? (
             <>
               {isCodeSent ? (
-                <div data-element-id="org-login-code-panel">
-                  <Stack my="4">
-                    <MutedText>
-                      <Trans
-                        id="PmlOY8" /* If you have an account with this email, you will receive an email with a code. */
-                      />
-                    </MutedText>
-                    <OrgLoginAccountRow>
-                      <OrgLoginAccountIcon />
-                      <Text minZero breakAll>
-                        {email}
-                      </Text>
-                    </OrgLoginAccountRow>
-                    <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
-                      <Trans id="qF0AL2" /* Enter the code here */ />
-                    </Stack>
-                    <StyledTextInput
-                      data-element-id="org-login-code-input"
-                      ref={styledTextInputRef}
-                      type="text"
-                      disabled={isBusy}
-                      placeholder="XXXXXXXX"
-                      value={loginCode}
-                      onChange={(event) => setText(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter") {
-                          event.preventDefault();
-                          handleThemedButtonClick();
-                        }
-                      }}
-                    />
-                  </Stack>
-                  {!hostConfig.alternativeLoginSupported || useAltLogin ? null : (
-                    <MutedText>
-                      <Trans
-                        id="4-9ATe"
-                        /* Don't see the email? Check your spam folder. If you have problem receiving emails from our... */ components={{
-                          0: (
-                            <button
-                              data-element-id="org-login-alternative-method-button"
-                              className={INLINE_LINK_CLASS}
-                              onClick={() => {
-                                setUseAltLogin(true);
-                                setIsCodeSent(false);
-                              }}
-                            />
-                          ),
-                        }}
-                      />
-                    </MutedText>
-                  )}
-                  {organizationLoginFailedMessage ? (
-                    <Row role="alert" gap="2" my="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
-                      <SmallWarningIcon />
-                      {organizationLoginFailedMessage}
-                    </Row>
-                  ) : null}
-                  <Row mt="4" gap="2">
-                    <ThemedButton
-                      data-element-id="org-login-verify-code-button"
-                      text="sm"
-                      height="11"
-                      grow="fill"
-                      theme="slate"
-                      onClick={handleThemedButtonClick}
-                      disabled={isBusy || !loginCode}
-                    >
-                      {isBusy ? <LoadingSpinner /> : null}
-                      <Trans id="hQRttt" /* Submit */ />
-                    </ThemedButton>
-                    <ThemedButton
-                      data-element-id="org-login-cancel-code-button"
-                      text="sm"
-                      height="11"
-                      theme="transparent"
-                      onClick={() => setIsCodeSent(false)}
-                      disabled={isBusy}
-                    >
-                      <Trans id="dEgA5A" /* Cancel */ />
-                    </ThemedButton>
-                  </Row>
-                </div>
+                <OrgLoginCodeStep
+                  email={email}
+                  loginCodeInputRef={loginCodeInputRef}
+                  isBusy={isBusy}
+                  loginCode={loginCode}
+                  setLoginCode={setLoginCode}
+                  verifyLoginCode={verifyLoginCode}
+                  hostConfig={hostConfig}
+                  useAltLogin={useAltLogin}
+                  setUseAltLogin={setUseAltLogin}
+                  setIsCodeSent={setIsCodeSent}
+                  organizationLoginFailedMessage={organizationLoginFailedMessage}
+                />
               ) : (
                 <div>
                   {useAltLogin ? (
@@ -193,13 +124,13 @@ export function OrgLoginPanel({
                     <StyledTextInput
                       data-element-id="org-login-email-input"
                       type="email"
-                      ref={styledTextInputRef2}
+                      ref={emailInputRef}
                       autoComplete={passkeySignIn.available ? "username webauthn" : "email"}
                       disabled={signingIn || !allowChangeEmail}
                       placeholder="example@gmail.com"
                       value={email}
                       onChange={(event) => {
-                        setState(event.target.value);
+                        setEmail(event.target.value);
                         cancelQueuedSend();
                       }}
                       onKeyDown={(event) => {
@@ -221,52 +152,11 @@ export function OrgLoginPanel({
                     </Stack>
                   ) : null}
                   {unverifiedOrg ? (
-                    <Row
-                      role="alert"
-                      align="start"
-                      gap="2"
-                      my="3"
-                      className={joinClassNames(WARNING_NOTICE_CLASS)}
-                    >
-                      <MailIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                      <Stack minZero grow>
-                        {unverifiedOrg.verificationEmailSent ? (
-                          <Trans
-                            id="A1e7aR"
-                            /* A new verification email has been sent to <0>{0}</0>. Please check your inbox (and spam fo... */ values={{
-                              0: unverifiedOrg.maskedAdminEmail,
-                            }}
-                            components={{
-                              0: <strong className="break-words" />,
-                            }}
-                          />
-                        ) : (
-                          <>
-                            <Trans
-                              id="5hlKro"
-                              /* The admin email for this workspace (<0>{0}</0>) has not been verified yet. Check your inbo... */ values={{
-                                0: unverifiedOrg.maskedAdminEmail,
-                              }}
-                              components={{
-                                0: <strong className="break-words" />,
-                              }}
-                            />
-                            <Stack mt="2">
-                              <ThemedButton
-                                data-element-id="org-login-resend-verification-button"
-                                text="sm"
-                                height="10"
-                                onClick={handleThemedButtonClick3}
-                                disabled={isSubmitting}
-                              >
-                                {isSubmitting ? <LoadingSpinner /> : null}
-                                <Trans id="IN-NvY" /* Send verification email */ />
-                              </ThemedButton>
-                            </Stack>
-                          </>
-                        )}
-                      </Stack>
-                    </Row>
+                    <UnverifiedOrganizationNotice
+                      unverifiedOrg={unverifiedOrg}
+                      onResendVerification={onResendVerification}
+                      isSubmitting={isSubmitting}
+                    />
                   ) : null}
                   {loginErrorMessage ? (
                     <Row role="alert" gap="2" my="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
@@ -324,7 +214,7 @@ export function OrgLoginPanel({
                         onClick={() => {
                           setEmailLoginRequested(false);
                           setUseAltLogin(false);
-                          setOrganizationLoginFailedMessage("");
+                          setLoginFailure("");
                         }}
                         disabled={signingIn}
                       >
@@ -417,7 +307,7 @@ export function OrgLoginPanel({
             className="underline-offset-2"
             onClick={() => {
               setEmailLoginRequested(true);
-              setOrganizationLoginFailedMessage("");
+              setLoginFailure("");
             }}
           >
             <Trans id="IqAWxf" /* Workspace owner? Sign in with email */ />

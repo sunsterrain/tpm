@@ -18,14 +18,14 @@ export async function saveEditedMessage(
   },
   { editingIndex, content, attachmentFiles = [], regenerate = false },
 ) {
-  let replaceFirstTextPartResult;
+  let updatedContent;
   const messagesCopy = [...messages];
   const item = messagesCopy[editingIndex];
   if (item.role === "assistant" && Array.isArray(item.content))
-    replaceFirstTextPartResult = replaceFirstTextPart(item.content, content);
+    updatedContent = replaceFirstTextPart(item.content, content);
   else {
     const newAttachments = [];
-    const mapped = attachmentFiles.map((attachmentFile) => {
+    const attachmentParts = attachmentFiles.map((attachmentFile) => {
       const found = item.content?.find?.(
         (part) => part === attachmentFile || (attachmentFile.id && part.id === attachmentFile.id),
       );
@@ -40,23 +40,23 @@ export async function saveEditedMessage(
       return toAttachmentReference(messageBlock);
     });
     await chatController.saveAttachments(newAttachments);
-    replaceFirstTextPartResult = mapped.length
+    updatedContent = attachmentParts.length
       ? [
           {
             type: "text",
             text: content,
           },
-          ...mapped,
+          ...attachmentParts,
         ]
       : content;
   }
   if (regenerate && item.role === "user")
     regenerateFromMessage({
       index: editingIndex,
-      updatedContent: replaceFirstTextPartResult,
+      updatedContent,
     });
   else {
-    messagesCopy[editingIndex].content = replaceFirstTextPartResult;
+    messagesCopy[editingIndex].content = updatedContent;
     messagesCopy[editingIndex].updatedAt = new Date();
     persistMessages(messagesCopy);
   }

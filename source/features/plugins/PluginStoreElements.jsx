@@ -12,7 +12,7 @@ import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
-import { SearchIcon } from "../../shared/icons/ClockSearchAndUtilityIcons.jsx";
+import { SearchIcon } from "../../shared/icons/SearchIcon.jsx";
 
 export function PluginsPermissionCheckboxView({ permissions, setPermissions, disabled }) {
   if (PLUGIN_PERMISSION_OPTIONS.length === 0) return null;
@@ -110,7 +110,7 @@ export function StoreSectionHeader({ title, leading, children, hidden = false })
   return null;
 }
 
-export function ExpandingSearchInput({ value: searchText, placeholder, onBlur, ...rest }) {
+export function ExpandingSearchInput({ searchText, placeholder, onBlur, ...rest }) {
   const { _ } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
   const restEntry =

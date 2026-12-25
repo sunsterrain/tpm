@@ -33,11 +33,11 @@ export function createResponseGenerator(
   },
   { generatorID, metadata = {}, customSystemPrompt } = {},
 ) {
-  const generatorID2 = generatorID || uuidv4();
+  const resolvedGeneratorID = generatorID || uuidv4();
   const { getAttachmentRegistry } = chatController;
   const modelResponseGenerator = useClientSideModel
     ? new ModelResponseGenerator({
-        id: generatorID2,
+        id: resolvedGeneratorID,
         metadata,
         getModelByID: (modelID) => {
           const modelInfo = getModelInfo(modelID);
@@ -62,8 +62,8 @@ export function createResponseGenerator(
         getPluginByFunctionName: (allPluginID) =>
           allPlugins.find((plugin) => plugin.id === allPluginID),
         getPluginSettingValuesByUUID: (allPluginUUID) => {
-          const found = allPlugins.find((plugin) => plugin.uuid === allPluginUUID);
-          return (found && userPluginSettings[found.id]) || {};
+          const matchingPlugin = allPlugins.find((plugin) => plugin.uuid === allPluginUUID);
+          return (matchingPlugin && userPluginSettings[matchingPlugin.id]) || {};
         },
         getPluginUserCredentialsByUUID: (pluginUUID) => pluginOAuthTokens?.[pluginUUID],
         getSystemPrompt: () => customSystemPrompt ?? activeModelParameters.systemMessage,
@@ -87,11 +87,11 @@ export function createResponseGenerator(
         saveChatAttachments,
         backgroundRequestTimeout: 0x3b9ac9ff,
         getMCPClientWithLock: async (mcpConnectionID, task) => {
-          const found = mcpConnections.find(
+          const matchingMcpConnection = mcpConnections.find(
             (mcpConnection) => mcpConnection.id === mcpConnectionID,
           );
           return await getClientSideMCPClient({
-            mcpConnection: found,
+            mcpConnection: matchingMcpConnection,
             key: `chat:${chatID}`,
             fn: task,
           });
@@ -103,16 +103,16 @@ export function createResponseGenerator(
         getChatAttachmentRegistry: getAttachmentRegistry,
       })
     : new RemoteModelResponseGenerator({
-        id: generatorID2,
+        id: resolvedGeneratorID,
         metadata,
         getChatAttachmentRegistry: getAttachmentRegistry,
         saveChatAttachments,
         getClientPluginSettings: () => {
           const result = {};
           Object.entries(userPluginSettings).forEach(([key, userPluginSetting]) => {
-            const found = allPlugins.find((plugin) => plugin.id === key);
-            if (found) {
-              result[found.uuid] = userPluginSetting;
+            const matchingPlugin = allPlugins.find((plugin) => plugin.id === key);
+            if (matchingPlugin) {
+              result[matchingPlugin.uuid] = userPluginSetting;
             }
           });
           return result;

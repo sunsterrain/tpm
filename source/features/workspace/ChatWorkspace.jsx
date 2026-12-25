@@ -1,5 +1,6 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { ForkChatDialog } from "./ForkChatDialog.jsx";
+import { WorkspaceLoginError } from "./WorkspaceLoginError.jsx";
+
 import { WorkspaceLayout } from "./WorkspaceLayout.jsx";
 import { ReloadAfterDelay } from "./ReloadAfterDelay.jsx";
 import { BuyLicensePage } from "../account/BuyLicenseDialog.jsx";
@@ -25,7 +26,7 @@ import { BackupReminder } from "../backup/BackupReminder.jsx";
 import { FirstSyncDialog } from "../backup/FirstSyncDialog.jsx";
 import { FirstSyncScreen } from "../backup/FirstSyncScreen.jsx";
 import { ShareAgent } from "../agents/ShareAgent.jsx";
-import { FeedbackSupportItem } from "./FeedbackSupportItem.jsx";
+import { FeedbackSupportList } from "./FeedbackSupportList.jsx";
 import { DataModeSelection } from "../backup/DataModeSelection.jsx";
 import { ProjectSettingsDialog } from "../chat/sidebar/ProjectSettingsDialog.jsx";
 import { ImportAgentsDialog } from "../agents/ImportAgentsDialog.jsx";
@@ -35,37 +36,28 @@ import { UnsyncedChatsDialog } from "../backup/UnsyncedChatsDialog.jsx";
 import { SyncErrorDialog } from "../backup/SyncErrorDialog.jsx";
 import { AdminSessionExpiredDialog } from "../authentication/AdminSessionExpiredDialog.jsx";
 import { ReviewWidget } from "../marketing/ReviewWidget.jsx";
-import { MobileAppTipDismissButton } from "../account/MobileAppTipDismissButton.jsx";
+import { MobileAppTip } from "../account/MobileAppTip.jsx";
 import { ReferralPrompt } from "../account/ReferralPrompt.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { Text } from "../../shared/ui/Text.jsx";
+
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { SetappReloadButton } from "../account/SetappReloadButton.jsx";
-import { CloudLoginPrivacyLink } from "../authentication/CloudLoginPrivacyLink.jsx";
+
+import { CloudLoginIntro } from "../authentication/CloudLoginIntro.jsx";
 import { useChatWorkspaceView } from "./hooks/useChatWorkspaceView.js";
-import { Box } from "../../shared/ui/Box.jsx";
+
 import { CenteredNoticeText } from "./ui/CenteredNoticeText.jsx";
-import { FullScreenMessage } from "./ui/FullScreenMessage.jsx";
+
 import { FullScreenNotice } from "./ui/FullScreenNotice.jsx";
-import { PingingDot } from "../../shared/ui/layout/PingingDot.jsx";
-import {
-  AuthErrorDetails,
-  CloningConversationCenteredActions,
-  TemporaryErrorSection,
-  UnableToCloneConversationSection,
-  WorkspaceErrorAdvice,
-  WorkspaceErrorDetails,
-  WorkspaceErrorPanel,
-  WorkspaceMessageColumn,
-} from "./ChatWorkspaceElements.jsx";
+
+import { WorkspaceMessageColumn } from "./ChatWorkspaceElements.jsx";
 
 export function ChatWorkspace({ fatalError = false }) {
   const workspace = useChatWorkspaceView();
   const {
     character,
-    chatID2,
+    chatIDToShare,
     cloudTokenPayload,
     currentOpenProjectSettingsPopup,
     findCharacterByID,
@@ -101,11 +93,11 @@ export function ChatWorkspace({ fatalError = false }) {
     setCurrentOpenProjectSettingsPopup,
     setOpenBuy,
     setIsSyncScreenOpen,
-    setOpenBackupSync,
+    setIsBackupSyncDialogOpen,
     setInitialChatSystemMessage,
     setIsOpen,
     setIsUnsyncedChatsDialogOpen,
-    setKBWelcomePopup,
+    setIsKbWelcomeDialogOpen,
     setIsForkingChat,
     setIsBackupReminderOpen,
     setOpenSupportPopup,
@@ -129,70 +121,7 @@ export function ChatWorkspace({ fatalError = false }) {
       i18n._({
         id: "rtir7c" /* unknown */,
       });
-    return (
-      <FullScreenMessage gap="2" className="bg-[#f2edeb]">
-        {hostConfig.externalAuthConfig?.type === "setapp" ? (
-          <CenteredRow gap="2">
-            <img src="/assets/setapp-logo-vector.svg" className="h-48" />
-          </CenteredRow>
-        ) : null}
-        <WorkspaceErrorPanel>
-          <span>
-            <Trans
-              id="mX4AEN"
-              /* There was a problem when trying to authenticate your session ({externalAuthType}). */ values={{
-                externalAuthType: type,
-              }}
-            />
-          </span>
-          <br />
-          <br />
-          <WorkspaceErrorAdvice>
-            <Trans id="cQKduU" /* Please try to reload the app. */ />
-          </WorkspaceErrorAdvice>
-          <br />
-          <br />
-          <Trans id="xZ40r1" /* If this problem persists, please contact support. */ />
-          <br />
-          <br />
-        </WorkspaceErrorPanel>
-        <details className="max-w-lg mx-auto space-y-2">
-          <summary className="text-gray-500">
-            <Text weight="semibold" cursor="pointer" underlineOnHover>
-              <Trans id="dxFcof" /* View Full Error */ />
-            </Text>
-          </summary>
-          <Stack fullWidth space="2" tone="blackPlain">
-            <Stack weight="semibold" textSize="sm">
-              {hostConfig.externalAuthError?.message}
-            </Stack>
-            {hostConfig.externalAuthError?.endpoint ? (
-              <WorkspaceErrorDetails>
-                <Box box="2" rounded="full" fill="dot">
-                  <PingingDot />
-                </Box>
-                <div>
-                  {hostConfig.externalAuthError?.endpoint}
-                  {" ("}
-                  {hostConfig.externalAuthError?.status})
-                </div>
-              </WorkspaceErrorDetails>
-            ) : null}
-            <AuthErrorDetails>{hostConfig.externalAuthError?.reason}</AuthErrorDetails>
-          </Stack>
-        </details>
-        {hostConfig.externalAuthConfig?.type === "setapp" ? (
-          <TemporaryErrorSection>
-            <Stack textSize="xs" tone="captionGray" my="4">
-              <Trans
-                id="M1bUR8" /* This is a temporary error with Setapp authentication. If it takes too long, you can still... */
-              />
-            </Stack>
-            <SetappReloadButton />
-          </TemporaryErrorSection>
-        ) : null}
-      </FullScreenMessage>
-    );
+    return <WorkspaceLoginError hostConfig={hostConfig} type={type} />;
   }
   if (areThirdPartyCookiesBlocked)
     return (
@@ -331,63 +260,14 @@ export function ChatWorkspace({ fatalError = false }) {
       <BackupReminder
         open={isBackupReminderOpen}
         setOpen={setIsBackupReminderOpen}
-        setOpenBackupSync={setOpenBackupSync}
+        setIsBackupSyncDialogOpen={setIsBackupSyncDialogOpen}
       />
-      <AppDialog
-        data-element-id="fork-chat-dialog"
-        open={isForkingChat}
-        setOpen={() => {}}
-        wide={true}
-        showCloseButton={false}
-      >
-        <Stack textAlign="center">
-          {forkError ? (
-            <>
-              <UnableToCloneConversationSection>
-                <Trans id="jlkjMY" /* Unable to Clone Conversation */ />
-              </UnableToCloneConversationSection>
-              <div>
-                <Trans
-                  id="ofDolX"
-                  /* There is an error while cloning the conversation. <0/>Please try again or contact support... */ components={{
-                    0: <br />,
-                  }}
-                />
-              </div>
-              <Stack mt="5" mtSm="6">
-                <ThemedButton
-                  data-element-id="close-modal-button"
-                  type="button"
-                  theme="slate"
-                  onClick={() => {
-                    setIsForkingChat(false);
-                    setForkError(null);
-                  }}
-                >
-                  <Trans id="yz7wBu" /* Close */ />
-                </ThemedButton>
-              </Stack>
-            </>
-          ) : (
-            <>
-              <CloningConversationCenteredActions>
-                <LoadingSpinner />
-                <span>
-                  <Trans id="WG6tc6" /* Cloning Conversation... */ />
-                </span>
-              </CloningConversationCenteredActions>
-              <div>
-                <Trans
-                  id="8jBuvz"
-                  /* Preparing your new conversation from the current chat. <0/> This may take a moment. */ components={{
-                    0: <br />,
-                  }}
-                />
-              </div>
-            </>
-          )}
-        </Stack>
-      </AppDialog>
+      <ForkChatDialog
+        isForkingChat={isForkingChat}
+        forkError={forkError}
+        setIsForkingChat={setIsForkingChat}
+        setForkError={setForkError}
+      />
       <FirstSyncDialog
         open={isSyncScreenOpen && user?.externalUserID !== "anonymous" && !isInitialSyncPending}
         onClose={() => setIsSyncScreenOpen(false)}
@@ -410,7 +290,7 @@ export function ChatWorkspace({ fatalError = false }) {
       />
       <AppDialog
         data-element-id="share-character-dialog"
-        wide={true}
+        size="lg"
         open={!!character}
         setOpen={() => setCharacter(null)}
       >
@@ -427,16 +307,16 @@ export function ChatWorkspace({ fatalError = false }) {
         data-element-id="support-dialog"
         open={openSupportPopup}
         setOpen={setOpenSupportPopup}
-        wide={true}
+        size="lg"
       >
-        <FeedbackSupportItem />
+        <FeedbackSupportList />
       </AppDialog>
       <AppDialog
         data-element-id="api-keys-dialog"
         open={openAPIKeysPopup}
         setOpen={setOpenAPIKeysPopup}
         showCloseButton={false}
-        extraWide={true}
+        size="xl"
       >
         <DialogHeading weight="bold">
           <Trans id="faXgrj" /* Manage your API keys */ />
@@ -453,7 +333,7 @@ export function ChatWorkspace({ fatalError = false }) {
         open={isDataModeDialogOpen}
         setOpen={() => {}}
         showCloseButton={false}
-        extraWide={true}
+        size="xl"
         position="top"
       >
         <DataModeSelection
@@ -474,12 +354,12 @@ export function ChatWorkspace({ fatalError = false }) {
         open={openCloudLoginPopup}
         setOpen={setOpenCloudLoginPopup}
         showCloseButton={false}
-        max={true}
+        size="3xl"
         padding={false}
       >
         <WorkspaceMessageColumn>
           <div className="sm:w-1/2">
-            <CloudLoginPrivacyLink />
+            <CloudLoginIntro />
           </div>
           <CenteredRow className="sm:w-1/2" padding="4">
             <CloudLoginForm
@@ -517,8 +397,8 @@ export function ChatWorkspace({ fatalError = false }) {
         setOpenBuy={setOpenBuy}
       />
       <ShareChatDialog
-        chatID={chatID2}
-        open={!!chatID2}
+        chatID={chatIDToShare}
+        open={!!chatIDToShare}
         setOpen={() => setChatID(null)}
         onOpenManageSharedLinks={workspaceActions.handleOpenManageSharedLinks}
       />
@@ -533,12 +413,12 @@ export function ChatWorkspace({ fatalError = false }) {
       />
       <KbWelcomeDialog
         open={isKbWelcomeDialogOpen}
-        setOpen={setKBWelcomePopup}
+        setOpen={setIsKbWelcomeDialogOpen}
         onGotoKBClicked={() => workspaceSession.chatActions.updateCurrentTab("files")}
       />
       <SyncErrorDialog
         onOpenSync={() => {
-          setOpenBackupSync(true);
+          setIsBackupSyncDialogOpen(true);
         }}
       />
       {requiresManagedProvider ? (
@@ -552,7 +432,7 @@ export function ChatWorkspace({ fatalError = false }) {
         {({ requestShowTip }) => (
           <>
             <ReviewWidget requestShowTip={requestShowTip} />
-            <MobileAppTipDismissButton requestShowTip={requestShowTip} />
+            <MobileAppTip requestShowTip={requestShowTip} />
             <ReferralPrompt
               cloudUserID={cloudTokenPayload?.user?.id}
               hasSentFirstMessage={sentFirstMessage}

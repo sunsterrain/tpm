@@ -35,19 +35,17 @@ export async function testCustomModel({
   });
   try {
     const importedModelInfo = await importModelInfo();
-    var probeCapabilitiesResult = await probeCapabilities(importedModelInfo);
-    setSystemMessageSupported(!!probeCapabilitiesResult.systemMessageSupported);
-    setStreamOutputSupported(!!probeCapabilitiesResult.streamOutputSupported);
-    setPluginSupported(!!probeCapabilitiesResult.pluginSupported);
-    setVisionSupported(!!probeCapabilitiesResult.visionSupported);
-    setPdfSupported(!!probeCapabilitiesResult.pdfSupported);
-    setExternalImageURLSupported(
-      !!probeCapabilitiesResult.externalImageURLSupported,
-    );
-    setThinkingSupported(!!probeCapabilitiesResult.thinkingSupported);
-    setPromptCachingSupported(!!probeCapabilitiesResult.promptCachingSupported);
-    setProviderTools(probeCapabilitiesResult.providerTools || []);
-    setSupportedParameters(probeCapabilitiesResult.supportedParameters || []);
+    const probedCapabilities = await probeCapabilities(importedModelInfo);
+    setSystemMessageSupported(!!probedCapabilities.systemMessageSupported);
+    setStreamOutputSupported(!!probedCapabilities.streamOutputSupported);
+    setPluginSupported(!!probedCapabilities.pluginSupported);
+    setVisionSupported(!!probedCapabilities.visionSupported);
+    setPdfSupported(!!probedCapabilities.pdfSupported);
+    setExternalImageURLSupported(!!probedCapabilities.externalImageURLSupported);
+    setThinkingSupported(!!probedCapabilities.thinkingSupported);
+    setPromptCachingSupported(!!probedCapabilities.promptCachingSupported);
+    setProviderTools(probedCapabilities.providerTools || []);
+    setSupportedParameters(probedCapabilities.supportedParameters || []);
   } catch (error) {
     console.error(error);
     setResponse({

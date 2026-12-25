@@ -5,16 +5,14 @@ export const useUserMcpConnections = (initialConnections = []) => {
   const [userConnections, setUserConnections] = useState(initialConnections);
   const [isLoaded, setIsLoaded] = useState(false);
   useEffect(() => {
-    const handleEvent = async () => {
-      setUserConnections(
-        (await getAppStorage().get("TM_useUserMCPConnections")) || [],
-      );
+    const reloadConnections = async () => {
+      setUserConnections((await getAppStorage().get("TM_useUserMCPConnections")) || []);
       setIsLoaded(true);
     };
-    handleEvent();
-    window.addEventListener("update-user-mcp-connections", handleEvent);
+    reloadConnections();
+    window.addEventListener("update-user-mcp-connections", reloadConnections);
     return () => {
-      window.removeEventListener("update-user-mcp-connections", handleEvent);
+      window.removeEventListener("update-user-mcp-connections", reloadConnections);
     };
   }, []);
   return [
@@ -38,9 +36,6 @@ export const useUserMcpConnections = (initialConnections = []) => {
       );
     }, []),
     isLoaded,
-    useCallback(
-      async () => (await getAppStorage().get("TM_useUserMCPConnections")) || [],
-      [],
-    ),
+    useCallback(async () => (await getAppStorage().get("TM_useUserMCPConnections")) || [], []),
   ];
 };

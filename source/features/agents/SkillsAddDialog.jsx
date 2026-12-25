@@ -16,7 +16,7 @@ import { readSkillMarkdownFile } from "./SkillArchiveUtilities.js";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SkillsZipFileInput } from "./SkillsZipFileInput.jsx";
+import { SkillFileUpload } from "./SkillFileUpload.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
@@ -32,7 +32,7 @@ export function SkillsAddDialog({
   onSignIn,
 }) {
   const { i18n, _ } = useLingui();
-  const [id, setId] = useState(SOURCE_GITHUB);
+  const [selectedSourceID, setSelectedSourceID] = useState(SOURCE_GITHUB);
   const [url, setUrl] = useState("");
   const [file, setFile] = useState(null);
   const [previews, setPreviews] = useState([]);
@@ -43,11 +43,11 @@ export function SkillsAddDialog({
   const [completedNames, setCompletedNames] = useState(() => new Set());
   const [failedName, setFailedName] = useState(null);
   const [message, setMessage] = useState("");
-  const [showRow, setShowRow] = useState(false);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   useEffect(() => {
     if (!open) {
-      setShowRow(false);
-      setId(SOURCE_GITHUB);
+      setNeedsSignIn(false);
+      setSelectedSourceID(SOURCE_GITHUB);
       setUrl("");
       setFile(null);
       setPreviews([]);
@@ -67,21 +67,19 @@ export function SkillsAddDialog({
     setCompletedNames(new Set());
     setFailedName(null);
     setMessage("");
-    setShowRow(false);
+    setNeedsSignIn(false);
   };
   const canSubmit =
-    !validating &&
-    !installing &&
-    (id === SOURCE_GITHUB ? !!url.trim() : !!file);
+    !validating && !installing && (selectedSourceID === SOURCE_GITHUB ? !!url.trim() : !!file);
   const handleSubmit = async (event, { githubUrl = url } = {}) => {
     event?.preventDefault?.();
-    const matches = id === SOURCE_GITHUB;
-    if (!validating && !installing && (matches ? !!githubUrl.trim() : !!file)) {
+    const isGithubSource = selectedSourceID === SOURCE_GITHUB;
+    if (!validating && !installing && (isGithubSource ? !!githubUrl.trim() : !!file)) {
       setMessage("");
-      setShowRow(false);
+      setNeedsSignIn(false);
       setValidating(true);
       try {
-        const previews = matches
+        const previews = isGithubSource
           ? await onFetchFromGithub(githubUrl.trim())
           : file.name === "SKILL.md"
             ? [
@@ -102,20 +100,13 @@ export function SkillsAddDialog({
         setFailedName(null);
         setPreviews(previews);
         setSelectedNames(
-          new Set(
-            previews
-              .map((preview) => preview.catalogueEntry?.skill?.name)
-              .filter(Boolean),
-          ),
+          new Set(previews.map((preview) => preview.catalogueEntry?.skill?.name).filter(Boolean)),
         );
       } catch (error) {
         setPreviews([]);
         setSelectedNames(new Set());
-        if (
-          error?.code === SIGN_IN_REQUIRED_CODE &&
-          typeof onSignIn == "function"
-        ) {
-          setShowRow(true);
+        if (error?.code === SIGN_IN_REQUIRED_CODE && typeof onSignIn == "function") {
+          setNeedsSignIn(true);
           return;
         }
         console.error("Skill validation failed", error);
@@ -133,45 +124,41 @@ export function SkillsAddDialog({
       }
     }
   };
-  const ref = useRef(handleSubmit);
-  ref.current = handleSubmit;
+  const handleSubmitRef = useRef(handleSubmit);
+  handleSubmitRef.current = handleSubmit;
   useEffect(() => {
     if (open && initialGithubUrl) {
-      setId(SOURCE_GITHUB);
+      setSelectedSourceID(SOURCE_GITHUB);
       setUrl(initialGithubUrl);
-      ref.current(null, {
+      handleSubmitRef.current(null, {
         githubUrl: initialGithubUrl,
       });
     }
   }, [open, initialGithubUrl]);
   const signInSessionKeyRef = useRef(signInSessionKey);
   useEffect(() => {
-    const isMissing =
-      !!signInSessionKey && signInSessionKey !== signInSessionKeyRef.current;
+    const isMissing = !!signInSessionKey && signInSessionKey !== signInSessionKeyRef.current;
     signInSessionKeyRef.current = signInSessionKey;
-    if (open && showRow && isMissing) {
-      ref.current();
+    if (open && needsSignIn && isMissing) {
+      handleSubmitRef.current();
     }
-  }, [open, showRow, signInSessionKey]);
+  }, [open, needsSignIn, signInSessionKey]);
   const filteredPreviews = useMemo(
-    () =>
-      previews.filter((preview) =>
-        selectedNames.has(preview.catalogueEntry?.skill?.name),
-      ),
+    () => previews.filter((preview) => selectedNames.has(preview.catalogueEntry?.skill?.name)),
     [previews, selectedNames],
   );
   const handleInstall = async () => {
-    const filtered = filteredPreviews.filter(
+    const matchingPreviews = filteredPreviews.filter(
       (preview) => !completedNames.has(preview.catalogueEntry?.skill?.name),
     );
-    if (!filtered.length) return;
+    if (!matchingPreviews.length) return;
     setInstalling(true);
     setInstallingName(null);
     setFailedName(null);
     setMessage("");
     let installedCount = 0;
     try {
-      for (const item of filtered) {
+      for (const item of matchingPreviews) {
         const name = item.catalogueEntry?.skill?.name;
         setInstallingName(name || null);
         try {
@@ -179,8 +166,7 @@ export function SkillsAddDialog({
           installedCount += 1;
           if (name) {
             setCompletedNames(
-              (previousCompletedNames) =>
-                new Set([...previousCompletedNames, name]),
+              (previousCompletedNames) => new Set([...previousCompletedNames, name]),
             );
           }
         } catch (error) {
@@ -250,12 +236,12 @@ export function SkillsAddDialog({
       }),
     },
   ];
-  const found = tabList.find((tab) => tab.id === id) || tabList[0];
+  const found = tabList.find((tab) => tab.id === selectedSourceID) || tabList[0];
   const hasPreviews = previews.length > 0;
   return (
     <AppDialog
       data-element-id="skills-add-dialog"
-      extraWide={true}
+      size="xl"
       open={open}
       setOpen={() => {
         if (!installing) {
@@ -298,12 +284,12 @@ export function SkillsAddDialog({
           tabList={tabList}
           selectedTab={found}
           setSelectedTab={(selectedTab) => {
-            setId(selectedTab.id);
+            setSelectedSourceID(selectedTab.id);
             resetPreviews();
           }}
           disabled={validating || installing}
         />
-        {id === SOURCE_GITHUB ? (
+        {selectedSourceID === SOURCE_GITHUB ? (
           <SkillUrlInput
             url={url}
             setUrl={(url) => {
@@ -313,7 +299,7 @@ export function SkillsAddDialog({
             disabled={validating || installing}
           />
         ) : (
-          <SkillsZipFileInput
+          <SkillFileUpload
             file={file}
             setFile={(file) => {
               setFile(file);
@@ -322,7 +308,7 @@ export function SkillsAddDialog({
             disabled={validating || installing}
           />
         )}
-        {showRow ? (
+        {needsSignIn ? (
           <BlueNoticeRow
             data-element-id="skills-add-sign-in-notice"
             rounded="lg"
@@ -362,7 +348,7 @@ export function SkillsAddDialog({
           completedCount={completedNames.size}
           onCancel={() => setOpen(false)}
           onInstall={handleInstall}
-          onSignIn={showRow ? onSignIn : null}
+          onSignIn={needsSignIn ? onSignIn : null}
         />
       </Column>
     </AppDialog>

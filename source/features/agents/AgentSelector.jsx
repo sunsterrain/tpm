@@ -1,7 +1,7 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { useMemo, useState } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { ChevronUpDownIcon } from "../models/ModelSelector.jsx";
+import { ChevronUpDownIcon } from "../../shared/icons/ChevronUpDownIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { Combobox } from "@headlessui/react";
 import { Trans } from "@lingui/react";

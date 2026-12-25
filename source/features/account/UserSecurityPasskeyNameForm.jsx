@@ -12,7 +12,7 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.jsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
-import { UserSecurityPasskeyNameInputStyledText } from "./UserSecurityPasskeyNameFormElements.jsx";
+import { PasskeyNameInput } from "./UserSecurityPasskeyNameFormElements.jsx";
 
 export function UserSecurityPasskeyNameForm({
   initialName,
@@ -20,20 +20,19 @@ export function UserSecurityPasskeyNameForm({
   cancelLabel,
   onSubmit,
   onCancel,
-  loading: readOnly,
+  readOnly,
   error,
 }) {
   const [inputText, setInputText] = useState(initialName || "");
-  const styledTextInputRef = useRef(null);
+  const passkeyNameInputRef = useRef(null);
   const id = useId();
   const hintID = useId();
   const errorID = useId();
   const trimmed = inputText.trim();
-  const matches =
-    trimmed.length > 0 && trimmed.length <= PASSKEY_NAME_MAX_LENGTH;
+  const isValidName = trimmed.length > 0 && trimmed.length <= PASSKEY_NAME_MAX_LENGTH;
   useEffect(() => {
-    styledTextInputRef.current?.focus();
-    styledTextInputRef.current?.select();
+    passkeyNameInputRef.current?.focus();
+    passkeyNameInputRef.current?.select();
   }, [error]);
   return (
     <Column
@@ -41,7 +40,7 @@ export function UserSecurityPasskeyNameForm({
       data-element-id="user-security-passkey-name-form"
       onSubmit={(event) => {
         event.preventDefault();
-        if (matches && !readOnly) {
+        if (isValidName && !readOnly) {
           onSubmit({
             name: trimmed,
           });
@@ -54,13 +53,11 @@ export function UserSecurityPasskeyNameForm({
         <Trans id="6YtxFj" /* Name */ />
       </FormLabel>
       <MutedText id={hintID}>
-        <Trans
-          id="J2UgiK" /* Name it after the device or key, so you can tell it apart. */
-        />
+        <Trans id="J2UgiK" /* Name it after the device or key, so you can tell it apart. */ />
       </MutedText>
-      <UserSecurityPasskeyNameInputStyledText
+      <PasskeyNameInput
         data-element-id="user-security-passkey-name-input"
-        ref={styledTextInputRef}
+        ref={passkeyNameInputRef}
         id={id}
         maxLength={PASSKEY_NAME_MAX_LENGTH}
         autoComplete="off"
@@ -99,7 +96,7 @@ export function UserSecurityPasskeyNameForm({
         <ThemedButton
           data-element-id="user-security-passkey-name-save-button"
           type="submit"
-          disabled={readOnly || !matches}
+          disabled={readOnly || !isValidName}
         >
           {readOnly ? <LoadingSpinner /> : null}
           {submitLabel}

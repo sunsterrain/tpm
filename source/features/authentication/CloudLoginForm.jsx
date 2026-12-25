@@ -1,3 +1,4 @@
+import { LoginCodeStep } from "./LoginCodeStep.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
@@ -8,11 +9,9 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import Cookies from "js-cookie";
-import {
-  changeLocale,
-  AccountLocaleAndAuthIcons,
-  KeyVerticalIcon,
-} from "../../i18n/AccountLocaleAndAuthIcons.jsx";
+import { changeLocale } from "../../i18n/accountLocale.js";
+import { EnvelopeArrowRightIcon } from "../../shared/icons/EnvelopeArrowRightIcon.jsx";
+import { KeyVerticalIcon } from "../../shared/icons/KeyVerticalIcon.jsx";
 import { registerPasskey } from "../account/registerPasskey.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
 import { useCloudToken } from "../account/useCloudToken.js";
@@ -23,18 +22,13 @@ import { useQueuedSend } from "../account/useQueuedSend.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { LinkButton } from "../../shared/ui/LinkButton.jsx";
+
 import { SpacedRule } from "../../shared/ui/common/SpacedRule.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { BoldErrorMessage } from "../../shared/ui/layout/BoldErrorMessage.jsx";
 import { CompactPrimaryButton } from "./ui/CompactPrimaryButton.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
-import {
-  FasterLoginWithPasskeysSection,
-  LoginCancelCodeButton,
-  LoginCodeInput,
-  LoginEmailDisplay,
-} from "./CloudLoginFormElements.jsx";
+import { FasterLoginWithPasskeysSection } from "./CloudLoginFormElements.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 
 export function CloudLoginForm({
@@ -46,15 +40,15 @@ export function CloudLoginForm({
 }) {
   const { i18n } = useLingui();
   const { notifyTokenChanged } = useCloudToken();
-  const [_, setErrorMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [email, setEmail] = useState(defaultEmail);
   const [isCodeSent, setIsCodeSent] = useState(false);
   const [code, setCode] = useState("");
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [useAltLogin, setUseAltLogin] = useState(false);
   const [loginMethod, setLoginMethod] = useState("email");
   const [isPasskeySuggested, setIsPasskeySuggested] = useState(false);
-  const ref = useRef(false);
+  const isSubmitPendingRef = useRef(false);
   const [cfToken, setCfToken] = useState("");
   const [isCaptchaDisabled, setIsCaptchaDisabled] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -72,16 +66,16 @@ export function CloudLoginForm({
     setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
   };
   const inputRef = useRef(null);
-  const inputRef2 = useRef(null);
-  const handleClick = () => {
-    if (ref.current) {
-      ref.current = false;
+  const codeInputRef = useRef(null);
+  const finishPendingSubmit = () => {
+    if (isSubmitPendingRef.current) {
+      isSubmitPendingRef.current = false;
       notifyTokenChanged?.();
       onLoggedIn?.();
     }
   };
   const finishOnUnmount = useEffectEvent(() => {
-    handleClick();
+    finishPendingSubmit();
   });
   useEffect(
     () => () => {
@@ -105,7 +99,7 @@ export function CloudLoginForm({
     if (isReady && email) {
       try {
         setLoginMethod("email");
-        setIsDisabled(true);
+        setIsSubmitting(true);
         setErrorMessage("");
         const response = await fetch(resolveApiOrigin() + "/api/login", {
           method: "POST",
@@ -127,39 +121,39 @@ export function CloudLoginForm({
             }) || i18n._(somethingWentWrongMessage),
           );
           resetCaptcha();
-          setIsDisabled(false);
+          setIsSubmitting(false);
           return;
         }
         if (!response.ok) {
           setErrorMessage(i18n._(somethingWentWrongMessage));
           resetCaptcha();
-          setIsDisabled(false);
+          setIsSubmitting(false);
           return;
         }
         setIsCodeSent(true);
         setCfToken("");
         setTimeout(() => {
-          inputRef2.current.focus();
+          codeInputRef.current.focus();
         }, 100);
       } catch (error) {
         console.error(error);
         setErrorMessage(i18n._(somethingWentWrongMessage));
       }
       resetCaptcha();
-      setIsDisabled(false);
+      setIsSubmitting(false);
     }
   };
   const defaultEmailRef = useRef("");
   const { isQueued, requestSend, cancelQueuedSend } = useQueuedSend({
     isReady,
-    isBusy: isDisabled || isWaitingForCaptcha,
+    isBusy: isSubmitting || isWaitingForCaptcha,
     send: () => {
       if (email === defaultEmailRef.current) {
         handleLogin();
       }
     },
   });
-  const handleClick2 = () => {
+  const requestLoginSend = () => {
     defaultEmailRef.current = email;
     requestSend();
   };
@@ -167,12 +161,12 @@ export function CloudLoginForm({
     setIsWaitingForCaptcha(true);
     cancelQueuedSend();
   }, [cancelQueuedSend]);
-  const handleClick3 = async () => {
+  const verifyLogin = async () => {
     try {
-      setIsDisabled(true);
+      setIsSubmitting(true);
       setErrorMessage("");
       const attributionParams = getAttributionParams();
-      const matches = Object.keys(attributionParams).length > 0;
+      const hasAttributionParams = Object.keys(attributionParams).length > 0;
       const response = await fetch(resolveApiOrigin() + "/api/verify", {
         method: "POST",
         headers: {
@@ -181,7 +175,7 @@ export function CloudLoginForm({
         body: JSON.stringify({
           email,
           code,
-          ...(matches
+          ...(hasAttributionParams
             ? {
                 attribution: attributionParams,
               }
@@ -196,12 +190,12 @@ export function CloudLoginForm({
             message: responseData.userMessage,
           }) || i18n._(somethingWentWrongMessage),
         );
-        setIsDisabled(false);
+        setIsSubmitting(false);
         return;
       }
       if (!response.ok) {
         setErrorMessage(i18n._(somethingWentWrongMessage));
-        setIsDisabled(false);
+        setIsSubmitting(false);
         return;
       }
       const responseData = await response.json();
@@ -211,24 +205,24 @@ export function CloudLoginForm({
         secure: true,
       });
       await changeLocale(responseData.locale);
-      ref.current = true;
+      isSubmitPendingRef.current = true;
       if (responseData.suggestPasskey) {
         setIsPasskeySuggested(true);
-        setIsDisabled(false);
+        setIsSubmitting(false);
         return;
       }
-      handleClick();
+      finishPendingSubmit();
     } catch (error) {
       console.error(error);
       setErrorMessage(i18n._(somethingWentWrongMessage));
     }
-    setIsDisabled(false);
+    setIsSubmitting(false);
   };
   const handleChangeLocale = async () => {
     try {
-      let startAuthenticationResult;
+      let passkeyResponse;
       setLoginMethod("passkey");
-      setIsDisabled(true);
+      setIsSubmitting(true);
       const response = await fetch(resolveApiOrigin() + "/api/cloud/account/passkeys/login", {
         method: "POST",
         headers: {
@@ -242,17 +236,17 @@ export function CloudLoginForm({
             id: "ayDRyv" /* Failed to initiate passkey login. */,
           }),
         );
-        setIsDisabled(false);
+        setIsSubmitting(false);
         return;
       }
       const optionsJSON = await response.json();
       try {
-        startAuthenticationResult = await startAuthentication({
+        passkeyResponse = await startAuthentication({
           optionsJSON,
         });
       } catch (error) {
         console.error("passkey login failed", error.name);
-        setIsDisabled(false);
+        setIsSubmitting(false);
         if (error.name === "InvalidStateError")
           toast.error(
             CoreI18n._({
@@ -269,7 +263,7 @@ export function CloudLoginForm({
         }
         return;
       }
-      const response2 = await fetch(
+      const verifyResponse = await fetch(
         resolveApiOrigin() + "/api/cloud/account/passkeys/verify-login",
         {
           method: "POST",
@@ -278,13 +272,13 @@ export function CloudLoginForm({
             Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
           body: JSON.stringify({
-            credential: startAuthenticationResult,
+            credential: passkeyResponse,
             challenge: optionsJSON.challenge,
           }),
         },
       );
-      const responseData = await response2.json();
-      if (!response2.ok) {
+      const responseData = await verifyResponse.json();
+      if (!verifyResponse.ok) {
         toast.error(
           handleI18nMessage({
             i18n,
@@ -294,7 +288,7 @@ export function CloudLoginForm({
               id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
             }),
         );
-        setIsDisabled(false);
+        setIsSubmitting(false);
         return;
       }
       Cookies.set("typingmindcloud_token", responseData.token, {
@@ -310,21 +304,21 @@ export function CloudLoginForm({
           id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
         }),
       );
-      setIsDisabled(false);
+      setIsSubmitting(false);
       captureException(error);
     }
   };
-  const handleClick4 = async () => {
+  const createPasskey = async () => {
     try {
-      setIsDisabled(true);
+      setIsSubmitting(true);
       await registerPasskey();
-      setIsDisabled(false);
+      setIsSubmitting(false);
       toast.success(
         CoreI18n._({
           id: "6S1Z-G" /* Passkey created successfully. */,
         }),
       );
-      handleClick();
+      finishPendingSubmit();
     } catch (error) {
       console.log("error", error);
       toast.error(
@@ -336,7 +330,7 @@ export function CloudLoginForm({
             id: "a5ufwY" /* Failed to create passkey. */,
           }),
       );
-      setIsDisabled(false);
+      setIsSubmitting(false);
     }
   };
   return (
@@ -357,8 +351,8 @@ export function CloudLoginForm({
           <CenteredActions gap="2">
             <ThemedButton
               data-element-id="login-add-passkey-button"
-              onClick={handleClick4}
-              disabled={isDisabled}
+              onClick={createPasskey}
+              disabled={isSubmitting}
             >
               <KeyVerticalIcon />
               <span>
@@ -367,87 +361,34 @@ export function CloudLoginForm({
             </ThemedButton>
             <ThemedButton
               data-element-id="login-skip-passkey-button"
-              onClick={handleClick}
+              onClick={finishPendingSubmit}
               theme="transparent"
-              disabled={isDisabled}
+              disabled={isSubmitting}
             >
               <Trans id="Dd7YLj" /* Maybe later */ />
             </ThemedButton>
           </CenteredActions>
         </div>
       ) : isCodeSent ? (
-        <div>
-          <Stack my="4">
-            <div>
-              <Trans
-                id="oVltH4" /* We've sent a code to your email. Please check your inbox (or spam folder) and enter the co... */
-              />
-            </div>
-            <LoginEmailDisplay>{email}</LoginEmailDisplay>
-            <Stack my="1" weight="semibold">
-              <Trans id="B9mcRt" /* Enter the code here: */ />
-            </Stack>
-            <LoginCodeInput
-              data-element-id="login-code-input"
-              ref={inputRef2}
-              type="text"
-              disabled={isDisabled}
-              placeholder="XXXXXXXX"
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  handleClick3();
-                }
-              }}
-            />
-          </Stack>
-          {useAltLogin ? null : (
-            <Stack textSize="xs">
-              <Trans
-                id="4-9ATe"
-                /* Don't see the email? Check your spam folder. If you have problem receiving emails from our... */ components={{
-                  0: (
-                    <LinkButton
-                      data-element-id="login-alternative-method-button"
-                      weight="medium"
-                      onClick={() => {
-                        setUseAltLogin(true);
-                        setIsCodeSent(false);
-                      }}
-                    />
-                  ),
-                }}
-              />
-            </Stack>
-          )}
-          {_ && <BoldErrorMessage textAlign="center">{_}</BoldErrorMessage>}
-          <CenteredRow my="4" gap="2">
-            <CompactPrimaryButton
-              data-element-id="login-verify-code-button"
-              onClick={handleClick3}
-              disabled={isDisabled || !code}
-            >
-              {isDisabled ? <LoadingSpinner /> : null}
-              <Trans id="hQRttt" /* Submit */ />
-            </CompactPrimaryButton>
-            <LoginCancelCodeButton
-              data-element-id="login-cancel-code-button"
-              onClick={() => setIsCodeSent(false)}
-              disabled={isDisabled}
-            >
-              <Trans id="dEgA5A" /* Cancel */ />
-            </LoginCancelCodeButton>
-          </CenteredRow>
-        </div>
+        <LoginCodeStep
+          email={email}
+          codeInputRef={codeInputRef}
+          isSubmitting={isSubmitting}
+          loginCode={code}
+          setLoginCode={setCode}
+          verifyLogin={verifyLogin}
+          useAltLogin={useAltLogin}
+          setUseAltLogin={setUseAltLogin}
+          setIsCodeSent={setIsCodeSent}
+          errorMessage={errorMessage}
+        />
       ) : (
         <div>
           <Box
             my="4"
             transition="opacity"
-            clickThrough={isDisabled && loginMethod === "passkey"}
-            opacity={isDisabled && loginMethod === "passkey" ? "none" : undefined}
+            clickThrough={isSubmitting && loginMethod === "passkey"}
+            opacity={isSubmitting && loginMethod === "passkey" ? "none" : undefined}
           >
             {useAltLogin ? (
               <BoldErrorMessage tone="warning">
@@ -467,7 +408,7 @@ export function CloudLoginForm({
               data-element-id="login-email-input"
               ref={inputRef}
               type="email"
-              disabled={isDisabled || !allowChangeEmail}
+              disabled={isSubmitting || !allowChangeEmail}
               placeholder="example@gmail.com"
               disabledTone="gray"
               className="dark:border-zinc-500"
@@ -479,7 +420,7 @@ export function CloudLoginForm({
               onKeyDown={(event) => {
                 if (event.key === "Enter" && email) {
                   event.preventDefault();
-                  handleClick2();
+                  requestLoginSend();
                 }
               }}
             />
@@ -496,16 +437,16 @@ export function CloudLoginForm({
                 refreshKey={refreshKey}
               />
             </Stack>
-            {_ && <BoldErrorMessage textAlign="center">{_}</BoldErrorMessage>}
-            {isDisabled && loginMethod === "passkey" ? null : (
+            {errorMessage && <BoldErrorMessage textAlign="center">{errorMessage}</BoldErrorMessage>}
+            {isSubmitting && loginMethod === "passkey" ? null : (
               <CenteredRow my="4" gap="2">
                 <CompactPrimaryButton
                   data-element-id="login-send-email-button"
-                  onClick={handleClick2}
-                  disabled={isDisabled || isQueued || isWaitingForCaptcha || !email}
+                  onClick={requestLoginSend}
+                  disabled={isSubmitting || isQueued || isWaitingForCaptcha || !email}
                   fullWidth
                 >
-                  {isDisabled || isQueued ? <LoadingSpinner /> : <AccountLocaleAndAuthIcons />}
+                  {isSubmitting || isQueued ? <LoadingSpinner /> : <EnvelopeArrowRightIcon />}
                   {isQueued ? (
                     <Trans id="QOq-NN" /* Verifying… */ />
                   ) : (
@@ -518,8 +459,8 @@ export function CloudLoginForm({
           {showPasskeyOption ? (
             <Box
               transition="opacity"
-              clickThrough={isDisabled && loginMethod === "email"}
-              opacity={isDisabled && loginMethod === "email" ? "none" : undefined}
+              clickThrough={isSubmitting && loginMethod === "email"}
+              opacity={isSubmitting && loginMethod === "email" ? "none" : undefined}
             >
               <SpacedRule />
               <CenteredRow my="4" gap="2">
@@ -529,10 +470,10 @@ export function CloudLoginForm({
                     cancelQueuedSend();
                     handleChangeLocale();
                   }}
-                  disabled={isDisabled}
+                  disabled={isSubmitting}
                   fullWidth
                 >
-                  {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
+                  {isSubmitting ? <LoadingSpinner /> : <KeyVerticalIcon />}
                   <Trans id="91gK4_" /* Login with Passkey */ />
                 </CompactPrimaryButton>
               </CenteredRow>

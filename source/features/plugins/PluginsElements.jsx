@@ -44,7 +44,7 @@ export function SearchExpandButton(props) {
   );
 }
 
-export function ImportAPluginViaUrlCard(props) {
+export function PluginImportLayout(props) {
   return (
     <Box
       px="6"
@@ -56,7 +56,7 @@ export function ImportAPluginViaUrlCard(props) {
   );
 }
 
-export function ImportAPluginViaUrlSection(props) {
+export function PluginImportIntroduction(props) {
   return (
     <Stack
       my="4"

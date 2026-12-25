@@ -3,13 +3,13 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-export function Businesses0WorldwideHavSection(props) {
+export function TeamCustomersBand(props) {
   return (
     <Stack position="relative" py="8" pyMd="10" overflow="hidden" {...props} />
   );
 }
 
-export function Businesses0WorldwideHavColumn(props) {
+export function TeamCustomersColumn(props) {
   return (
     <Column
       maxWidth="5xl"
@@ -25,7 +25,7 @@ export function Businesses0WorldwideHavColumn(props) {
   );
 }
 
-export function Businesses0WorldwideHavCard(props) {
+export function TeamCustomersCount(props) {
   return (
     <Box
       noShrink
@@ -37,7 +37,7 @@ export function Businesses0WorldwideHavCard(props) {
   );
 }
 
-export function Businesses0WorldwideHavText(props) {
+export function TeamCustomersText(props) {
   return (
     <Paragraph
       scale="xs"

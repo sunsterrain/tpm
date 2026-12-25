@@ -32,12 +32,12 @@ export function replyToResponse(
         ? replyContent
         : null;
   if (!items) return;
-  const found = messages
+  const matchingResponse = messages
     .find((message) => message.uuid === messageUUID)
     ?.responses.find((response) => response.id === responseID);
-  if (!found) return;
+  if (!matchingResponse) return;
   chatController.setLoading(true);
-  const mapped = messages.map((message) =>
+  const updatedMessages = messages.map((message) =>
     message.uuid === messageUUID
       ? {
           ...message,
@@ -61,9 +61,9 @@ export function replyToResponse(
         }
       : message,
   );
-  persistMessages(mapped);
+  persistMessages(updatedMessages);
   const replyModelParameters = getActiveModelParameters({
-    modelID: found.model,
+    modelID: matchingResponse.model,
   });
   const responseGenerator = createResponseGenerator({
     metadata: {
@@ -80,7 +80,7 @@ export function replyToResponse(
     getErrorMessage,
   });
   const historyMessages = [];
-  for (const item of mapped) {
+  for (const item of updatedMessages) {
     if (item.uuid === messageUUID) {
       historyMessages.push(
         ...(item.responses?.find((response) => response.id === responseID)?.messages || []),
@@ -90,7 +90,7 @@ export function replyToResponse(
     historyMessages.push(item);
   }
   responseGenerator.run({
-    model: found.model,
+    model: matchingResponse.model,
     agentID: fallbackCharacter?.id,
     pluginUUIDs: pluginsInUse.map((item) => item.uuid),
     generationParams: replyModelParameters,
@@ -103,5 +103,5 @@ export function replyToResponse(
     memorySettings: activeMemorySettings,
     enableEnhancedRendering: enhancedRendering,
   });
-  return found;
+  return matchingResponse;
 }

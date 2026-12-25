@@ -54,7 +54,7 @@ export function UsageLimitProgress({ userID }) {
   const { data, loading, error, refresh } = useUsageLimitProgress({
     userID,
   });
-  const matches = data?.entities.length > 0;
+  const hasEntities = data?.entities.length > 0;
   return (
     <Stack space="2">
       {error ? <InlineErrorMessage message={error} /> : null}
@@ -63,14 +63,14 @@ export function UsageLimitProgress({ userID }) {
           <LoadingSpinner />
         </CenteredRow>
       ) : null}
-      {data && matches ? (
+      {data && hasEntities ? (
         <AdminLimitsProgressList
           entities={data.entities}
           loading={loading}
           onRefresh={refresh}
         />
       ) : null}
-      {data && !matches ? (
+      {data && !hasEntities ? (
         <NoUsageLimitsNote>
           {userID ? (
             <Trans id="2DlS4f" /* No usage limits apply to this user. */ />

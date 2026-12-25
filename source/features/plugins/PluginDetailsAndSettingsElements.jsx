@@ -2,7 +2,7 @@ import { Box } from "../../shared/ui/Box.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-export function ThisPluginHasFunctionSSection(props) {
+export function PluginFunctionsSummary(props) {
   return <Stack fill="mist" padding="4" rounded="xl" mt="2" {...props} />;
 }
 

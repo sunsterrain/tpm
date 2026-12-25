@@ -123,19 +123,18 @@ const dedupeInFlight = (downloadPresignedBlob) => {
   return async (...args) => {
     const json = JSON.stringify(args);
     if (map.has(json)) return map.get(json);
-    const downloadPresignedBlobResult = await downloadPresignedBlob(...args);
-    map.set(json, downloadPresignedBlobResult);
-    return downloadPresignedBlobResult;
+    const pendingDownload = await downloadPresignedBlob(...args);
+    map.set(json, pendingDownload);
+    return pendingDownload;
   };
 };
 
 const downloadPresignedBlob = async function (url, abortController = {}) {
   return await retry(async () => {
     abortController.signal?.throwIfAborted();
-    const getUrlResult = await getUrl(url, abortController);
-    if (!getUrlResult.ok)
-      throw Error(`HTTP error! status: ${getUrlResult.status}`);
-    const blob = await getUrlResult.blob();
+    const response = await getUrl(url, abortController);
+    if (!response.ok) throw Error(`HTTP error! status: ${response.status}`);
+    const blob = await response.blob();
     const fileReader = new FileReader();
     return new Promise((resolve, reject) => {
       fileReader.onload = function (event) {
@@ -152,19 +151,17 @@ const downloadPresignedBlob = async function (url, abortController = {}) {
 const downloadPresignedBlobOnce = dedupeInFlight(downloadPresignedBlob);
 export const fetchPresignedText = dedupeInFlight(async function (url) {
   return await retry(async () => {
-    const getUrlResult = await getUrl(url);
-    if (!getUrlResult.ok)
-      throw Error(`HTTP error! status: ${getUrlResult.status}`);
-    return await getUrlResult.text();
+    const response = await getUrl(url);
+    if (!response.ok) throw Error(`HTTP error! status: ${response.status}`);
+    return await response.text();
   });
 });
 
 export const fetchPresignedBlob = dedupeInFlight(async function (url) {
   return await retry(async () => {
-    const getUrlResult = await getUrl(url);
-    if (!getUrlResult.ok)
-      throw Error(`HTTP error! status: ${getUrlResult.status}`);
-    return await getUrlResult.blob();
+    const response = await getUrl(url);
+    if (!response.ok) throw Error(`HTTP error! status: ${response.status}`);
+    return await response.blob();
   });
 });
 

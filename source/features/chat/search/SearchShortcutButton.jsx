@@ -1,12 +1,10 @@
-import { keyboardShortcuts as ChatUtilities_keyboardShortcuts } from "../../settings/settingsDefaults.js";
+import { keyboardShortcuts as defaultKeyboardShortcuts } from "../../settings/settingsDefaults.js";
 import { useKeyboardShortcut } from "../useKeyboardShortcut.js";
 import { i18n } from "@lingui/core";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.js";
 
 export function SearchShortcutButton({ children, className, setOpen }) {
-  const [keyboardShortcuts] = useKeyboardShortcuts(
-    ChatUtilities_keyboardShortcuts,
-  );
+  const [keyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);
   useKeyboardShortcut(
     `mod+${keyboardShortcuts.search}`,
     () => {

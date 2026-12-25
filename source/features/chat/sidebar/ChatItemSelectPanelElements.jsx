@@ -6,7 +6,7 @@ import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { StarFilledIcon } from "../../../shared/icons/StarFilledIcon.jsx";
 
-export function SelectedSelectedCustomChatItem(props) {
+export function ChatItemFrame(props) {
   return (
     <Row
       justify="start"

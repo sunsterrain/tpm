@@ -32,11 +32,11 @@ export function ElevenLabsSpeechPlayer({
       onCancelled={onCancelled}
       onRefused={onRefused}
       fetchAudio={() => {
-        const elevenVoice2 = speechSettings?.elevenVoice ?? elevenVoice;
+        const activeVoice = speechSettings?.elevenVoice ?? elevenVoice;
         return fetch(
           useOrgEndpoint || chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey
-            ? `/api/hosted/voice/elevenlabs?voiceID=${elevenVoice2}&stream=true`
-            : `https://api.elevenlabs.io/v1/text-to-speech/${elevenVoice2}/stream`,
+            ? `/api/hosted/voice/elevenlabs?voiceID=${activeVoice}&stream=true`
+            : `https://api.elevenlabs.io/v1/text-to-speech/${activeVoice}/stream`,
           {
             headers: {
               "Content-Type": "application/json",

@@ -1,21 +1,21 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { TabBar } from "../../../shared/ui/TabBar.jsx";
 import { CustomModelEditorStack } from "./CustomModelEditorStack.jsx";
-import { CustomModelIdInput } from "./CustomModelIdInput.jsx";
-import { CustomModelOpenrouterApiKeyInput } from "./CustomModelOpenrouterApiKeyInput.jsx";
+import { CustomModelBasicFields } from "./CustomModelBasicFields.jsx";
+import { OpenRouterApiKeyStep } from "./OpenRouterApiKeyStep.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { CustomModelJsonText } from "./CustomModelJsonText.jsx";
 
 export function CustomModelManualForm({
   form,
-  Component,
+  renderCapabilityCheckbox,
   _,
   formatExample,
-  renderDiv,
-  isFlag,
+  renderCostField,
+  isIconLoading,
   parameterDefinitions,
   locked,
-  setIsFlag,
+  setIsIconLoading,
   showClaudeBedrockOption,
   showDescriptionInput,
   showIconInput,
@@ -26,7 +26,7 @@ export function CustomModelManualForm({
     handleSaveCustomModel: submitCustomModel,
     testOrSaveCustomModel,
     tabList,
-    handleClick,
+    importOpenRouterModels,
     isDisabled,
     models,
     selectedOrModels,
@@ -51,13 +51,13 @@ export function CustomModelManualForm({
             testOrSaveCustomModel();
           }}
         >
-          <CustomModelIdInput
+          <CustomModelBasicFields
             _={_}
             formatExample={formatExample}
             form={form}
-            isFlag={isFlag}
+            isIconLoading={isIconLoading}
             locked={locked}
-            setIsFlag={setIsFlag}
+            setIsIconLoading={setIsIconLoading}
             showDescriptionInput={showDescriptionInput}
             showIconInput={showIconInput}
             uploadIconAsPublic={uploadIconAsPublic}
@@ -73,10 +73,10 @@ export function CustomModelManualForm({
             />
           </Box>
           <CustomModelEditorStack
-            Component={Component}
+            renderCapabilityCheckbox={renderCapabilityCheckbox}
             _={_}
-            formatExample={formatExample}
-            renderDiv={renderDiv}
+            getExamplePlaceholder={formatExample}
+            renderCostField={renderCostField}
             form={form}
             parameterDefinitions={parameterDefinitions}
             locked={locked}
@@ -111,9 +111,9 @@ export function CustomModelManualForm({
         </form>
       ) : null}
       {id === "import-openrouter" ? (
-        <CustomModelOpenrouterApiKeyInput
+        <OpenRouterApiKeyStep
           _={_}
-          handleClick={handleClick}
+          importOpenRouterModels={importOpenRouterModels}
           isDisabled={isDisabled}
           models={models}
           selectedOrModels={selectedOrModels}

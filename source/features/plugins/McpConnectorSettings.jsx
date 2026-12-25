@@ -21,18 +21,17 @@ import {
   PluginsMcpConnectorTokenSecretField,
 } from "./McpConnectorSettingsElements.jsx";
 
+function PluginTypeIcon({ type }) {
+  if (type === "mcp" || type === "mcp_http") return <HammerIcon className="w-4 h-4" />;
+  if (type === "javascript") return <CodeFileIcon className="w-4 h-4" />;
+  if (type === "http") return <GlobeIcon className="w-4 h-4" />;
+  return <McpTypeInitials>{type?.substring(0, 2).toUpperCase() || "?"}</McpTypeInitials>;
+}
+
 export function McpConnectorSettings({ type }) {
   return (
     <McpTypeTile>
-      {type === "mcp" || type === "mcp_http" ? (
-        <HammerIcon className="w-4 h-4" />
-      ) : type === "javascript" ? (
-        <CodeFileIcon className="w-4 h-4" />
-      ) : type === "http" ? (
-        <GlobeIcon className="w-4 h-4" />
-      ) : (
-        <McpTypeInitials>{type?.substring(0, 2).toUpperCase() || "?"}</McpTypeInitials>
-      )}
+      <PluginTypeIcon type={type} />
     </McpTypeTile>
   );
 }
@@ -44,7 +43,7 @@ export function McpConnectorCredentialsForm({
   connectionTestFunction,
 }) {
   const { _ } = useLingui();
-  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
+  const [isTesting, setIsTesting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [connectorURL, setConnectorURL] = useState(credentials?.connectorURL || "");
   const [connectorAuthToken, setConnectorAuthToken] = useState(
@@ -52,8 +51,8 @@ export function McpConnectorCredentialsForm({
   );
   const [hasNoConnectionTestFunction, setHasNoConnectionTestFunction] =
     useState(!connectionTestFunction);
-  const handleClick = async () => {
-    setShowLoadingSpinner(true);
+  const testAndSaveConnection = async () => {
+    setIsTesting(true);
     setErrorMessage("");
     try {
       await connectionTestFunction?.({
@@ -74,7 +73,7 @@ export function McpConnectorCredentialsForm({
       );
       setHasNoConnectionTestFunction(false);
     } finally {
-      setShowLoadingSpinner(false);
+      setIsTesting(false);
     }
   };
   const hasUnsavedChanges = () =>
@@ -116,7 +115,7 @@ export function McpConnectorCredentialsForm({
           <Stack fullWidth my="1">
             <RaisedTextField
               data-element-id="plugins-mcp-connector-url-input"
-              disabled={disabled || showLoadingSpinner}
+              disabled={disabled || isTesting}
               type="text"
               placeholder={_({
                 id: "SAMK08" /* http://mcp.yourcompany.com:12345 */,
@@ -136,7 +135,7 @@ export function McpConnectorCredentialsForm({
           <Stack fullWidth my="1">
             <PluginsMcpConnectorTokenSecretField
               data-element-id="plugins-mcp-connector-token-input"
-              disabled={disabled || showLoadingSpinner}
+              disabled={disabled || isTesting}
               placeholder={_({
                 id: "WIY4Wi" /* Authentication token for MCP Connector */,
               })}
@@ -161,14 +160,14 @@ export function McpConnectorCredentialsForm({
               {connectionTestFunction ? (
                 <ActionButton
                   data-element-id="plugins-mcp-connector-test-button"
-                  onClick={handleClick}
+                  onClick={testAndSaveConnection}
                   type="submit"
                   data-tooltip-id="global"
                   gap="2"
                   padding="compact"
-                  disabled={disabled || showLoadingSpinner}
+                  disabled={disabled || isTesting}
                 >
-                  {showLoadingSpinner ? <LoadingSpinner /> : null}
+                  {isTesting ? <LoadingSpinner /> : null}
                   <span>
                     <Trans id="s7uMvM" /* Test Connection */ />
                   </span>
@@ -187,7 +186,7 @@ export function McpConnectorCredentialsForm({
                 variant="success"
                 gap="2"
                 padding="compact"
-                disabled={disabled || !hasNoConnectionTestFunction || showLoadingSpinner}
+                disabled={disabled || !hasNoConnectionTestFunction || isTesting}
               >
                 <span>
                   <Trans id="tfDRzk" /* Save */ />
@@ -205,7 +204,7 @@ export function McpConnectorCredentialsForm({
               variant="danger"
               gap="2"
               padding="compact"
-              disabled={disabled || showLoadingSpinner}
+              disabled={disabled || isTesting}
             >
               <span>
                 <Trans id="9C6X7Q" /* Discard Changes */ />

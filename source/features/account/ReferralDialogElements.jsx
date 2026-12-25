@@ -100,7 +100,7 @@ export function ReferralPopupCopyLink(props) {
   );
 }
 
-export function Gb0EarnedRow(props) {
+export function ReferralEarnedRow(props) {
   return (
     <SplitRow
       mt="3"

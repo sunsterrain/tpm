@@ -239,7 +239,7 @@ export const buildGeminiContents = async ({
                 }),
               )
             : [];
-          const mapped = sortByGeminiOutputOrder({
+          const orderedParts = sortByGeminiOutputOrder({
             items: [
               ...contentParts.filter(Boolean),
               ...otherOutputParts.filter(Boolean),
@@ -247,16 +247,16 @@ export const buildGeminiContents = async ({
             ],
             geminiOutputOrder: message.geminiOutputOrder,
           }).map((item) => item.part);
-          const matches = message.finish === "length";
-          const _ = mapped.length === 0;
+          const isCutOffByLength = message.finish === "length";
+          const hasNoParts = orderedParts.length === 0;
           options.parts.push(
-            ...(matches && _
+            ...(isCutOffByLength && hasNoParts
               ? await buildGeminiMessageParts({
                   message,
                   cacheController,
                   blobStorageController,
                 })
-              : mapped),
+              : orderedParts),
           );
           return [
             index === 0 && {
@@ -303,7 +303,7 @@ export const buildGeminiContents = async ({
                     attachment.type,
                   )
                 ) {
-                  const matches =
+                  const isSupportedPDF =
                     pdfSupported &&
                     (message.role === "user" ||
                       multimodalFunctionResponseSupported) &&
@@ -312,12 +312,12 @@ export const buildGeminiContents = async ({
                   const { text, base64 } = await parseAttachmentWithCache(
                     attachment,
                     {
-                      rawPDF: matches,
+                      rawPDF: isSupportedPDF,
                       cacheController,
                       blobStorageController,
                     },
                   );
-                  if (matches && base64)
+                  if (isSupportedPDF && base64)
                     return {
                       inline_data: {
                         mime_type: "application/pdf",

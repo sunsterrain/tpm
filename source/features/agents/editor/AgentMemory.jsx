@@ -1,47 +1,58 @@
+import { AgentTrainingFiles } from "./AgentTrainingFiles.jsx";
+import { AgentTrainingDataAccess } from "./AgentTrainingDataAccess.jsx";
+import { AgentTrainingExamples } from "./AgentTrainingExamples.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
+
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
-import { PlusIcon } from "../../../shared/icons/ReactIconsLargeSolidPack.js";
+import { PlusSolidIcon } from "../../../shared/icons/PlusSolidIcon.jsx";
 import { DynamicContextEndpointEditor } from "../DynamicContextEndpointEditor.jsx";
-import { PromptTagsInput } from "../PromptTagsInput.jsx";
-import { TRAINING_DATA_ACCESSIBILITY } from "../../knowledge/knowledgeSources.js";
-import { AttachmentAndImageViewer } from "../../attachments/AttachmentAndImageViewer.jsx";
+
 import { v4 as uuidv4 } from "uuid";
-import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUploader.jsx";
+
 import { Trans } from "@lingui/react";
-import { toast } from "react-hot-toast";
+
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
-import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";
+
 import { AmberNotice } from "../../../shared/ui/common/AmberNotice.jsx";
-import { OneTrainingExampleBlock } from "../ui/OneTrainingExampleBlock.jsx";
+
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
-import { AttachmentChipRow } from "../../../shared/ui/layout/AttachmentChipRow.jsx";
+
 import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
-import {
-  AgentsEditorTrainingDataAccessSelect,
-  AgentsEditorTrainingExampleAssistantText,
-  AgentsEditorTrainingExampleUserText,
-} from "./AgentMemoryElements.jsx";
+
+function getTrainingDataAccessLabel(trainingDataAcessibility, _) {
+  if (trainingDataAcessibility === "NONE")
+    return _({
+      id: "oPoLg-" /* No access */,
+    });
+  if (trainingDataAcessibility === "WITH_TAGS")
+    return _({
+      id: "7M6lLY" /* Access with tags */,
+    });
+  if (trainingDataAcessibility === "ALL" || trainingDataAcessibility === undefined)
+    return _({
+      id: "y24CQi" /* Access all data */,
+    });
+  return "?";
+}
 
 export function AgentMemory({
   showMemorySection,
   agentEditorRenderers,
   _,
   memoryEnabled,
-  renderSpan,
+  renderBadgeLabel,
   setMemoryEnabled,
   showMemoryDisabledWarning,
-  agentEditorStateValue,
+  hasModelSection,
   trainingFiles,
   showOrgUserVisibilityLabel,
   defaultModel,
   isEnforceDefaultModel,
   shouldSyncTrainingFiles,
   amount,
-  setState,
-  tG: addTrainingFiles,
+  setTrainingFiles,
+  addTrainingFiles,
   knowledgeBaseTags,
   showKnowledgeBaseSection,
   trainingDataAcessibility,
@@ -55,7 +66,7 @@ export function AgentMemory({
   isOrgAdmin,
   trainingExamples,
   setTrainingExamples,
-  agentEditorStateFlag,
+  isGeneratingFields,
   handleTextAreaFieldKeyDown,
 }) {
   return (
@@ -71,7 +82,7 @@ export function AgentMemory({
             }),
             indicator: () => {
               if (memoryEnabled)
-                return renderSpan(
+                return renderBadgeLabel(
                   _({
                     id: "Z5HWHd" /* On */,
                   }),
@@ -102,103 +113,27 @@ export function AgentMemory({
             ),
           })
         : null}
-      {agentEditorStateValue
+      {hasModelSection
         ? agentEditorRenderers({
             sectionCode: "training-files",
             title: _({
               id: "cy9hKy" /* Training files */,
             }),
             indicator: () => {
-              if (trainingFiles?.length > 0) return renderSpan(trainingFiles.length);
+              if (trainingFiles?.length > 0) return renderBadgeLabel(trainingFiles.length);
             },
             children: (
-              <div>
-                <Text as="div" scale="xs" tone="captionGray">
-                  <Trans
-                    id="-H4f9W" /* Upload documents to help the AI agent understand your domain knowledge better. The documen... */
-                  />{" "}
-                </Text>
-                {showOrgUserVisibilityLabel ? (
-                  <Text as="div" scale="xs" tone="warning">
-                    <Trans
-                      id="QOj7An" /* Your users will not see the training files you uploaded. */
-                    />
-                  </Text>
-                ) : null}
-                {defaultModel && isEnforceDefaultModel ? null : (
-                  <Stack textSize="xs" tone="error" my="2">
-                    <Trans
-                      id="9MA8Qv" /* To add training files, you must assign a model for this AI agent first. */
-                    />
-                  </Stack>
-                )}
-                <SplitRow textAlign="start" mt="2" align="none">
-                  <TrainingDataFileUploader
-                    forceUploadFile={shouldSyncTrainingFiles}
-                    storeAsMemoryBlob={!shouldSyncTrainingFiles}
-                    disabled={!defaultModel || !isEnforceDefaultModel}
-                    onAttachmentsParsed={(event) => {
-                      if (
-                        trainingFiles.reduce(
-                          (accumulator, item) => accumulator + item.metadata?.estimatedTokens || 0,
-                          0,
-                        ) +
-                          event.reduce(
-                            (accumulator, item) =>
-                              accumulator + item.metadata?.estimatedTokens || 0,
-                            0,
-                          ) >
-                        amount
-                      ) {
-                        toast.error(
-                          _({
-                            id: "vhyRqG" /* The total length of your training files is too big for the selected model. Please remove s... */,
-                          }),
-                        );
-                      } else {
-                        setState((items) => [
-                          ...items,
-                          ...event.map((item) => ({
-                            id: uuidv4(),
-                            ...item,
-                          })),
-                        ]);
-                      }
-                    }}
-                  />
-                  {trainingFiles.length > 1 && (
-                    <ConfirmationButton
-                      data-element-id="agents-editor-training-files-clear-button"
-                      weight="semibold"
-                      tone="error"
-                      underlineOnHover
-                      onConfirmed={() => {
-                        setState([]);
-                        addTrainingFiles(trainingFiles);
-                      }}
-                    >
-                      <Trans id="yYxB17" /* Clear all */ />
-                    </ConfirmationButton>
-                  )}
-                </SplitRow>
-                {trainingFiles.length > 0 ? (
-                  <AttachmentChipRow>
-                    {trainingFiles.map((attachmentFile, index) => (
-                      <AttachmentAndImageViewer
-                        attachmentFile={attachmentFile}
-                        showDownload={true}
-                        onRemove={() => {
-                          setState((items) =>
-                            items.filter((file, fileIndex) => fileIndex !== index),
-                          );
-                          addTrainingFiles([attachmentFile]);
-                        }}
-                        key={attachmentFile.id}
-                      />
-                    ))}
-                  </AttachmentChipRow>
-                ) : null}
-              </div>
+              <AgentTrainingFiles
+                showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
+                defaultModel={defaultModel}
+                isEnforceDefaultModel={isEnforceDefaultModel}
+                shouldSyncTrainingFiles={shouldSyncTrainingFiles}
+                trainingFiles={trainingFiles}
+                amount={amount}
+                _={_}
+                setTrainingFiles={setTrainingFiles}
+                addTrainingFiles={addTrainingFiles}
+              />
             ),
           })
         : null}
@@ -209,89 +144,16 @@ export function AgentMemory({
               id: "P0InwF" /* Knowledge base access */,
             }),
             indicator: () =>
-              renderSpan(
-                trainingDataAcessibility === "NONE"
-                  ? _({
-                      id: "oPoLg-" /* No access */,
-                    })
-                  : trainingDataAcessibility === "WITH_TAGS"
-                    ? _({
-                        id: "7M6lLY" /* Access with tags */,
-                      })
-                    : trainingDataAcessibility === "ALL" || trainingDataAcessibility === undefined
-                      ? _({
-                          id: "y24CQi" /* Access all data */,
-                        })
-                      : "?",
-              ),
+              renderBadgeLabel(getTrainingDataAccessLabel(trainingDataAcessibility, _)),
             children: (
-              <Stack space="5">
-                <AgentsEditorTrainingDataAccessSelect
-                  data-element-id="agents-editor-training-data-access-select"
-                  value={trainingDataAcessibility === undefined ? "ALL" : trainingDataAcessibility}
-                  onChange={(event) => {
-                    setTrainingDataAcessibility(event.target.value);
-                    if (event.target.value !== TRAINING_DATA_ACCESSIBILITY.WITH_TAGS) {
-                      setTags([]);
-                    }
-                  }}
-                >
-                  <option value={TRAINING_DATA_ACCESSIBILITY.NONE}>
-                    <Trans id="F4BUzD" /* NOT allow to access to any data in knowledge base */ />
-                  </option>
-                  <option value={TRAINING_DATA_ACCESSIBILITY.ALL}>
-                    <Trans id="u6njmO" /* Allow access to all data in knowledge base */ />
-                  </option>
-                  <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
-                    <Trans
-                      id="TnJB0v" /* Only allow access to some knowledge base data based on tags */
-                    />
-                  </option>
-                </AgentsEditorTrainingDataAccessSelect>
-                {trainingDataAcessibility === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
-                  <Stack space="3">
-                    <Stack weight="semibold">
-                      <Trans id="eS4XLX" /* Training Data Tags */ />
-                    </Stack>
-                    <div>
-                      <PromptTagsInput
-                        data-element-id="agents-editor-training-data-tags-input"
-                        tags={tags}
-                        setTags={(tags) => {
-                          setTags(tags);
-                        }}
-                        allowNew={false}
-                        suggestions={knowledgeBaseTags?.data?.map((item) => ({
-                          id: item,
-                          name: item,
-                        }))}
-                        placeholder={
-                          knowledgeBaseTags?.loading
-                            ? _({
-                                id: "Z3FXyt" /* Loading... */,
-                              })
-                            : _({
-                                id: "eCy9ZM" /* Please select tags */,
-                              })
-                        }
-                      />
-                      {knowledgeBaseTags?.error ? (
-                        <ErrorMessage mt="1">
-                          <Trans
-                            id="zDlgr8" /* Error while getting tags. Please try to reload the app or contact support */
-                          />
-                        </ErrorMessage>
-                      ) : knowledgeBaseTags?.data?.length ? null : (
-                        <ErrorMessage mt="1">
-                          <Trans
-                            id="Qb8eR8" /* No tags found. Please go to Knowledge Base page to set up tags. */
-                          />
-                        </ErrorMessage>
-                      )}
-                    </div>
-                  </Stack>
-                ) : null}
-              </Stack>
+              <AgentTrainingDataAccess
+                trainingDataAcessibility={trainingDataAcessibility}
+                setTrainingDataAcessibility={setTrainingDataAcessibility}
+                setTags={setTags}
+                tags={tags}
+                knowledgeBaseTags={knowledgeBaseTags}
+                _={_}
+              />
             ),
           })
         : null}
@@ -303,7 +165,7 @@ export function AgentMemory({
             }),
             indicator: () => {
               if (dynamicContextEndpoints?.length > 0)
-                return renderSpan(dynamicContextEndpoints.length);
+                return renderBadgeLabel(dynamicContextEndpoints.length);
             },
             children: (
               <>
@@ -332,7 +194,7 @@ export function AgentMemory({
           id: "ZFQJCK" /* Few-shot prompting */,
         }),
         indicator: () => {
-          if (trainingExamples?.length > 0) return renderSpan(trainingExamples.length);
+          if (trainingExamples?.length > 0) return renderBadgeLabel(trainingExamples.length);
         },
         children: (
           <>
@@ -347,81 +209,14 @@ export function AgentMemory({
               ) : null}
             </Text>
             {trainingExamples.length > 0 ? (
-              <div>
-                <Stack space="4">
-                  {trainingExamples.map((trainingExample, index) => (
-                    <OneTrainingExampleBlock
-                      data-element-key={trainingExample.id}
-                      key={trainingExample.id}
-                    >
-                      <div>
-                        <SplitRow gap="2" mb="2">
-                          <Stack weight="semibold" mb="1">
-                            <Trans id="y9LVx0" /* User Message */ />:
-                          </Stack>
-                          <ConfirmationButton
-                            data-element-id="agents-editor-training-example-delete-button"
-                            data-element-key={trainingExample.id}
-                            onConfirmed={() => {
-                              setTrainingExamples((previousTrainingExamples) =>
-                                previousTrainingExamples.filter(
-                                  (example, exampleIndex) => exampleIndex !== index,
-                                ),
-                              );
-                            }}
-                            weight="semibold"
-                            tone="error"
-                            underlineOnHover
-                          >
-                            <Trans id="t_YqKh" /* Remove */ />
-                          </ConfirmationButton>
-                        </SplitRow>
-                        <AgentsEditorTrainingExampleUserText
-                          data-element-id="agents-editor-training-example-user-textarea"
-                          data-element-key={trainingExample.id}
-                          disabled={agentEditorStateFlag || isUpdating}
-                          rows={3}
-                          placeholder={_({
-                            id: "QOqjv5" /* User message */,
-                          })}
-                          onKeyDown={handleTextAreaFieldKeyDown}
-                          value={trainingExample.userText}
-                          onChange={(event) => {
-                            setTrainingExamples((previousTrainingExamples) => {
-                              const nextItems = [...previousTrainingExamples];
-                              nextItems[index].userText = event.target.value;
-                              return nextItems;
-                            });
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <Stack weight="semibold" my="2">
-                          <Trans id="fyOcj3" /* Assistant Response: */ />
-                        </Stack>
-                        <AgentsEditorTrainingExampleAssistantText
-                          data-element-id="agents-editor-training-example-assistant-textarea"
-                          data-element-key={trainingExample.id}
-                          disabled={agentEditorStateFlag || isUpdating}
-                          rows={3}
-                          placeholder={_({
-                            id: "4rpXj6" /* Assistant response */,
-                          })}
-                          onKeyDown={handleTextAreaFieldKeyDown}
-                          value={trainingExample.assistantText}
-                          onChange={(event) => {
-                            setTrainingExamples((previousTrainingExamples) => {
-                              const nextItems = [...previousTrainingExamples];
-                              nextItems[index].assistantText = event.target.value;
-                              return nextItems;
-                            });
-                          }}
-                        />
-                      </div>
-                    </OneTrainingExampleBlock>
-                  ))}
-                </Stack>
-              </div>
+              <AgentTrainingExamples
+                trainingExamples={trainingExamples}
+                setTrainingExamples={setTrainingExamples}
+                isGeneratingFields={isGeneratingFields}
+                isUpdating={isUpdating}
+                _={_}
+                handleTextAreaFieldKeyDown={handleTextAreaFieldKeyDown}
+              />
             ) : null}
             <div>
               <LinkButton
@@ -440,7 +235,7 @@ export function AgentMemory({
                 layout="rowCenter"
                 gap="1"
               >
-                <PlusIcon className="w-4 h-4" />
+                <PlusSolidIcon className="w-4 h-4" />
                 <span>
                   <Trans id="N9WKcZ" /* Add New Prompt */ />
                 </span>

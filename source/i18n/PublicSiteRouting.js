@@ -6,12 +6,12 @@ const { sharedEnv } = SharedEnvironment ?? SharedEnvironmentApi;
 const firstBaseUrl = (...args) =>
   String(args.find(Boolean) || "").replace(/\/+$/, "");
 
-const firstBaseUrlResult = firstBaseUrl(
+const appBaseUrl = firstBaseUrl(
   sharedEnv.INDIVIDUAL_APP_URL,
   sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
 );
 
-const callbackResult = firstBaseUrlResult || "https://www.typingmind.com";
+const individualAppURL = appBaseUrl || "https://www.typingmind.com";
 const getHostname = (url) => {
   try {
     return new URL(url).hostname.toLowerCase();
@@ -21,7 +21,7 @@ const getHostname = (url) => {
 };
 
 const filtered = [
-  getHostname(firstBaseUrlResult),
+  getHostname(appBaseUrl),
   getHostname(firstBaseUrl(sharedEnv.CHECKOUT_URL)),
 ].filter(Boolean);
 
@@ -65,7 +65,7 @@ const mapped = items.map((source) => ({
       value: text,
     },
   ],
-  destination: callbackResult + source,
+  destination: individualAppURL + source,
   permanent: false,
 }));
 
@@ -96,14 +96,14 @@ const licenseRedirects = LICENSE_PATHS.flatMap((source) => [
         value: text,
       },
     ],
-    destination: callbackResult + "/license-manager",
+    destination: individualAppURL + "/license-manager",
     permanent: false,
   },
 ]);
 
 const PublicSiteRouting = {
   FIRST_PARTY_HOSTNAME_PATTERN: text,
-  FIRST_PARTY_URL: callbackResult,
+  FIRST_PARTY_URL: individualAppURL,
   FIRST_PARTY_ONLY_PAGES: items,
   artifactSandboxDomainRedirects: [
     {
@@ -114,7 +114,7 @@ const PublicSiteRouting = {
           value: "(?:[a-z0-9-]+\\.)*typing\\.link",
         },
       ],
-      destination: callbackResult + "/:path",
+      destination: individualAppURL + "/:path",
       permanent: false,
     },
   ],

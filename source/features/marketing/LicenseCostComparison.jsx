@@ -14,8 +14,8 @@ import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { ComparisonFeatureRow } from "./ui/ComparisonFeatureRow.jsx";
 import { FeatureMarkSlot } from "./ui/FeatureMarkSlot.jsx";
 import {
-  ChatGptPlusClaudeProRow,
-  ChatGptPlusClaudeProSection,
+  OtherPlansRow,
+  OtherPlansHeading,
   ComparisonColumnHeading,
   ComparisonFeatureLabel,
   ComparisonHighlight,
@@ -27,12 +27,12 @@ import {
 
 export function LicenseCostComparison() {
   const { i18n, _ } = useLingui();
-  const textNode = (
+  const includedMark = (
     <FeatureMarkSlot>
       <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
     </FeatureMarkSlot>
   );
-  const textNode2 = (
+  const excludedMark = (
     <FeatureMarkSlot>
       <CircleLineIcon className="w-4 h-4 text-orange-400 dark:text-orange-300" />
     </FeatureMarkSlot>
@@ -68,9 +68,9 @@ export function LicenseCostComparison() {
                 TypingMind
               </Text>
             </TypingMindRow>
-            <ChatGptPlusClaudeProSection>
+            <OtherPlansHeading>
               <Trans id="8bo68k" /* ChatGPT Plus/Claude Pro */ />
-            </ChatGptPlusClaudeProSection>
+            </OtherPlansHeading>
           </ResponsiveGrid>
           <ComparisonTableCard>
             {licenseComparisonRows.map((licenseComparisonRow, index) => (
@@ -83,7 +83,7 @@ export function LicenseCostComparison() {
                 <ComparisonFeatureRow
                   className={joinClassNames("col-span-5", index > 0 ? text : "")}
                 >
-                  <span className="sm:mt-0.5">{textNode}</span>
+                  <span className="sm:mt-0.5">{includedMark}</span>
                   <span>
                     <FeatureDescription features={licenseComparisonRow.typingmind} i18n={i18n} />
                   </span>
@@ -91,7 +91,7 @@ export function LicenseCostComparison() {
                 <ComparisonFeatureRow
                   className={joinClassNames("col-span-4", index > 0 ? text : "")}
                 >
-                  <span className="sm:mt-0.5">{textNode2}</span>
+                  <span className="sm:mt-0.5">{excludedMark}</span>
                   <span>
                     <FeatureDescription features={licenseComparisonRow.subs} i18n={i18n} />
                   </span>
@@ -109,7 +109,7 @@ export function LicenseCostComparison() {
               </Paragraph>
               <TypingMindCard>
                 <Row gap="1.5" textSize="base" weight="semibold">
-                  {textNode}
+                  {includedMark}
                   <InlineRow gap="1">
                     <img
                       src="/logo.png"
@@ -125,10 +125,10 @@ export function LicenseCostComparison() {
                 </Paragraph>
               </TypingMindCard>
               <Stack space="2" rounded="xl" px="3">
-                <ChatGptPlusClaudeProRow>
-                  {textNode2}
+                <OtherPlansRow>
+                  {excludedMark}
                   <span>ChatGPT Plus / Claude Pro</span>
-                </ChatGptPlusClaudeProRow>
+                </OtherPlansRow>
                 <Paragraph tone="ink" scale="sm" ps="6">
                   <FeatureDescription features={licenseComparisonRow.subs} i18n={i18n} />
                 </Paragraph>

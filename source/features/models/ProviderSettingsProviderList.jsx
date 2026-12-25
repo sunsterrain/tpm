@@ -2,7 +2,7 @@ import { StatusDot } from "../../shared/ui/StatusDot.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { CUSTOM_PROVIDER } from "../providers/ProviderCatalog.js";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
-import { AppsIcon } from "../../shared/icons/ProhibitedAndGridIcons.jsx";
+import { AppsIcon } from "../../shared/icons/AppsIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ProviderSettingsDialog } from "./ProviderSettingsDialog.jsx";
@@ -35,9 +35,9 @@ export const ProviderSettingsProviderList = ({
 }) => {
   const { _ } = useLingui();
   const handleSelectProvider = (providerID, event) => {
-    const element = event.currentTarget.closest("[data-provider-item]");
-    if (element) {
-      element.scrollIntoView({
+    const providerItemElement = event.currentTarget.closest("[data-provider-item]");
+    if (providerItemElement) {
+      providerItemElement.scrollIntoView({
         behavior: "smooth",
         inline: "start",
         block: "nearest",
@@ -46,7 +46,7 @@ export const ProviderSettingsProviderList = ({
     onSelectProvider(providerID);
   };
   const [providerID, setProviderID] = React.default.useState(null);
-  const found = providers.find((provider) => provider.id === providerID);
+  const matchingProvider = providers.find((provider) => provider.id === providerID);
   return (
     <>
       <ProviderSettingsProviderListFrame data-element-id="provider-settings-provider-list">
@@ -78,15 +78,15 @@ export const ProviderSettingsProviderList = ({
           </ProviderSettingsProviderSelectButton>
         </AnimatedTabTrack>
         {providers.map((provider) => {
-          const matches = selectedProviderID === provider.id;
+          const isSelected = selectedProviderID === provider.id;
           return (
             <AnimatedTabTrack
               data-element-id="provider-settings-provider-item"
               data-element-key={provider.id}
               data-provider-item={true}
-              tone={matches ? "strong" : "label"}
-              fill={matches ? "slateGlass" : undefined}
-              highlight={matches ? undefined : "glassSoft"}
+              tone={isSelected ? "strong" : "label"}
+              fill={isSelected ? "slateGlass" : undefined}
+              highlight={isSelected ? undefined : "glassSoft"}
               key={provider.id}
             >
               <ProviderSettingsProviderSelectButton
@@ -158,13 +158,13 @@ export const ProviderSettingsProviderList = ({
         })}
       </ProviderSettingsProviderListFrame>
       <ProviderSettingsDialog
-        provider={found}
-        settings={settingsByProviderID[found?.id]}
-        open={!!found}
+        provider={matchingProvider}
+        settings={settingsByProviderID[matchingProvider?.id]}
+        open={!!matchingProvider}
         onClose={() => setProviderID(null)}
         onPatchSettings={({ settings, shouldTest }) =>
           onPatchSettings({
-            providerID: found?.id,
+            providerID: matchingProvider?.id,
             settings,
             shouldTest,
           })
@@ -173,7 +173,7 @@ export const ProviderSettingsProviderList = ({
           onTestSettings
             ? ({ settings } = {}) =>
                 onTestSettings({
-                  providerID: found?.id,
+                  providerID: matchingProvider?.id,
                   settings,
                 })
             : undefined

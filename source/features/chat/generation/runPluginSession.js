@@ -21,12 +21,10 @@ export async function runPluginSession({
     !runtime ||
     (sessionID !== undefined && (typeof sessionID != "string" || !sessionID))
   )
-    throw Error(
-      "A plugin session requires a valid runtime and optional session ID.",
-    );
+    throw Error("A plugin session requires a valid runtime and optional session ID.");
   if (!Number.isFinite(timeout) || timeout <= 0)
     throw Error("Plugin session timeout must be a positive number.");
-  const session2 = sessionID
+  const activeSession = sessionID
     ? sessions.get(sessionID)
     : createSession({
         runtime,
@@ -34,42 +32,42 @@ export async function runPluginSession({
         networkAccess,
       });
   if (
-    !session2 ||
-    session2.runtime !== runtime ||
-    session2.name !== name ||
-    session2.networkAccess !== networkAccess ||
-    !session2.sandbox.isConnected() ||
-    (!session2.pending && session2.expiresAt <= Date.now())
+    !activeSession ||
+    activeSession.runtime !== runtime ||
+    activeSession.name !== name ||
+    activeSession.networkAccess !== networkAccess ||
+    !activeSession.sandbox.isConnected() ||
+    (!activeSession.pending && activeSession.expiresAt <= Date.now())
   )
     throw unavailableSessionError();
-  clearTimeout(session2.expirationTimer);
-  session2.lastUsedAt = Date.now();
-  session2.pending += 1;
-  const promise = session2.queue.then(async () => {
-    if (sessions.get(session2.id) !== session2) throw unavailableSessionError();
-    const executeInSessionResult = await executeInSession({
-      session: session2,
+  clearTimeout(activeSession.expirationTimer);
+  activeSession.lastUsedAt = Date.now();
+  activeSession.pending += 1;
+  const promise = activeSession.queue.then(async () => {
+    if (sessions.get(activeSession.id) !== activeSession) throw unavailableSessionError();
+    const executionResult = await executeInSession({
+      session: activeSession,
       id,
       untrustedCode,
       timeout,
     });
-    session2.lastUsedAt = Date.now();
-    session2.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
+    activeSession.lastUsedAt = Date.now();
+    activeSession.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
     return {
-      ...executeInSessionResult,
+      ...executionResult,
       session: {
-        id: session2.id,
-        expires_at: new Date(session2.expiresAt).toISOString(),
+        id: activeSession.id,
+        expires_at: new Date(activeSession.expiresAt).toISOString(),
       },
     };
   });
-  session2.queue = promise.catch(() => {});
+  activeSession.queue = promise.catch(() => {});
   try {
     return await promise;
   } finally {
-    session2.pending -= 1;
-    if (!(session2.pending || sessions.get(session2.id) !== session2)) {
-      scheduleExpiration(session2);
+    activeSession.pending -= 1;
+    if (!(activeSession.pending || sessions.get(activeSession.id) !== activeSession)) {
+      scheduleExpiration(activeSession);
     }
   }
 }

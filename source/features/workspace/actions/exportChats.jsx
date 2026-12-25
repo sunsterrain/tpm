@@ -61,12 +61,12 @@ export async function exportChats({ chatStoreRef, serverHostConfig }, chatIDs) {
       type: "application/json",
     });
     const objectUrl = URL.createObjectURL(blob);
-    const element = document.createElement("a");
-    element.setAttribute("href", objectUrl);
-    element.setAttribute("download", fileName);
-    document.body.appendChild(element);
-    element.click();
-    element.remove();
+    const downloadLink = document.createElement("a");
+    downloadLink.setAttribute("href", objectUrl);
+    downloadLink.setAttribute("download", fileName);
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
     URL.revokeObjectURL(objectUrl);
   }
 }

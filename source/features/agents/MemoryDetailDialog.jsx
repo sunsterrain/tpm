@@ -1,3 +1,4 @@
+import { FolderFilledIcon } from "../../shared/icons/FolderFilledIcon.jsx";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
 import { GlobeIcon } from "../../shared/icons/GlobeIcon.jsx";
 import { Trans } from "@lingui/react";
@@ -13,7 +14,6 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { MemoryTagChip } from "./ui/MemoryTagChip.jsx";
 import {
   MemoryDetailText,
@@ -22,23 +22,6 @@ import {
   MemoryUpdatedRow,
 } from "./MemoryDetailDialogElements.jsx";
 import { useFolderList } from "../chat/history/chatListPreferences.js";
-
-export function FolderFilledIcon({ className = "", width = "18px", height = "18px", ...rest }) {
-  return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
-      <g fill="currentColor">
-        <path
-          d="M2.5,7.75H1V3.75c0-.965,.785-1.75,1.75-1.75h3.797c.505,0,.986,.218,1.318,.599l2.324,2.657-1.129,.987-2.325-2.658c-.048-.055-.116-.085-.188-.085H2.75c-.138,0-.25,.112-.25,.25V7.75Z"
-          fill="currentColor"
-        />
-        <path
-          d="M14.25,16H3.75c-1.517,0-2.75-1.233-2.75-2.75V7.75c0-1.517,1.233-2.75,2.75-2.75H14.25c1.517,0,2.75,1.233,2.75,2.75v5.5c0,1.517-1.233,2.75-2.75,2.75Z"
-          fill="currentColor"
-        />
-      </g>
-    </SvgIcon>
-  );
-}
 
 const options = {
   global: {
@@ -99,7 +82,7 @@ export function MemoryDetailDialog({ memory, open, setOpen }) {
       });
   }
   return (
-    <AppDialog data-element-id="memory-detail-dialog" open={open} setOpen={setOpen} wide={true}>
+    <AppDialog data-element-id="memory-detail-dialog" open={open} setOpen={setOpen} size="lg">
       <Row align="start" gap="3">
         <CenteredRow noShrink rounded="xl" className={`h-10 w-10 ${option.className}`}>
           <Icon className="h-5 w-5" aria-hidden="true" />

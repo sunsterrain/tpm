@@ -9,11 +9,11 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { addSelectedModels } from "./customModel/addSelectedModels.js";
-import { component } from "./customModel/component.jsx";
-import { CustomModelDocsLink } from "./customModel/CustomModelDocsLink.jsx";
+import { renderModelCapabilityCheckbox } from "./customModel/renderModelCapabilityCheckbox.jsx";
+import { CustomModelHeader } from "./customModel/CustomModelHeader.jsx";
 import { CustomModelManualForm } from "./customModel/CustomModelManualForm.jsx";
 import { getModelEditorOptions } from "./customModel/getModelEditorOptions.js";
-import { useCustomModelEditorHandleClick } from "./customModel/useCustomModelEditorHandleClick.js";
+import { useCustomModelForm as useCustomModelForm } from "./customModel/useCustomModelForm.js";
 import { ModelFieldLabel } from "./ui/ModelFieldLabel.jsx";
 import { FieldAffix } from "./ui/FieldAffix.jsx";
 import { CustomModelActions, CustomModelRequestNote } from "./CustomModelEditorElements.jsx";
@@ -46,8 +46,8 @@ export function CustomModelEditor({
     _,
   });
   const [locked, setLocked] = useState(false);
-  const [isFlag, setIsFlag] = useState(false);
-  const form = useCustomModelEditorHandleClick({
+  const [isIconLoading, setIsIconLoading] = useState(false);
+  const form = useCustomModelForm({
     _,
     customModel,
     error,
@@ -75,7 +75,7 @@ export function CustomModelEditor({
     text,
     openRouterAPIKey,
   } = form;
-  const handleClick2 = () =>
+  const importSelectedModels = () =>
     addSelectedModels({
       i18n,
       onAdd,
@@ -86,7 +86,7 @@ export function CustomModelEditor({
       showPricingInput,
       openRouterAPIKey,
     });
-  const renderDiv = ({ id, label }) => (
+  const renderCostField = ({ id, label }) => (
     <div>
       <ModelFieldLabel>{label}</ModelFieldLabel>
       <Stack position="relative">
@@ -117,8 +117,8 @@ export function CustomModelEditor({
       </Stack>
     </div>
   );
-  const Component = (...args) =>
-    component(
+  const renderCapabilityCheckbox = (...args) =>
+    renderModelCapabilityCheckbox(
       {
         _,
         capabilitiesAutoCheck,
@@ -129,17 +129,17 @@ export function CustomModelEditor({
     );
   return (
     <Stack position="relative">
-      <CustomModelDocsLink _={_} form={form} items={items} locked={locked} />
+      <CustomModelHeader _={_} form={form} items={items} locked={locked} />
       <CustomModelManualForm
-        Component={Component}
+        renderCapabilityCheckbox={renderCapabilityCheckbox}
         _={_}
         formatExample={formatExample}
         form={form}
-        renderDiv={renderDiv}
-        isFlag={isFlag}
+        renderCostField={renderCostField}
+        isIconLoading={isIconLoading}
         parameterDefinitions={parameterDefinitions}
         locked={locked}
-        setIsFlag={setIsFlag}
+        setIsIconLoading={setIsIconLoading}
         showClaudeBedrockOption={showClaudeBedrockOption}
         showDescriptionInput={showDescriptionInput}
         showIconInput={showIconInput}
@@ -171,7 +171,7 @@ export function CustomModelEditor({
           {id === "import-openrouter" ? (
             <ThemedButton
               data-element-id="custom-model-openrouter-import-button"
-              onClick={handleClick2}
+              onClick={importSelectedModels}
               disabled={isAddingModels || loading || selectedOrModels.length === 0}
             >
               {isAddingModels || loading ? <LoadingSpinner /> : null}
@@ -189,9 +189,9 @@ export function CustomModelEditor({
               data-element-id="custom-model-save-button"
               type="submit"
               form="manual-form"
-              disabled={locked || loading || isFlag}
+              disabled={locked || loading || isIconLoading}
             >
-              {locked || loading || isFlag ? <LoadingSpinner /> : null}
+              {locked || loading || isIconLoading ? <LoadingSpinner /> : null}
               <span>
                 {id === "input-manually" &&
                 capabilitiesAutoCheck &&

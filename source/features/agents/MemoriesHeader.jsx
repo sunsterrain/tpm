@@ -1,0 +1,85 @@
+import {
+  MemoryColumn,
+  MemoriesIntroduction,
+  EmptyMemoriesColumn,
+  MemoryBookmarkTile,
+  GiveYourAiAMemoryHeading,
+  MemoriesExplanation,
+} from "./MemoriesElements.jsx";
+import { ResponsiveTitleBar } from "../../shared/ui/layout/ResponsiveTitleBar.jsx";
+import { Heading } from "../../shared/ui/Heading.jsx";
+import { Trans } from "@lingui/react";
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { TabBar } from "../../shared/ui/TabBar.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
+import { MemorySettings } from "./memories/MemorySettings.jsx";
+import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.jsx";
+import { MemoryBrowser } from "./memories/MemoryBrowser.jsx";
+
+export function MemoriesHeader({
+  setIsOpen,
+  isSavedTabHidden,
+  tabList,
+  selectedTab,
+  setSelectedTab,
+  isMemoryOff,
+  enableMemories,
+}) {
+  return (
+    <MemoryColumn>
+      <ResponsiveTitleBar>
+        <div>
+          <Heading scale="xl3" weight="bold">
+            <Trans id="v8o-Rn" /* Memory */ />
+          </Heading>
+          <MemoriesIntroduction>
+            <Trans id="0x5sXY" /* Review the facts and notes AI remembers across your chats. */ />
+          </MemoriesIntroduction>
+        </div>
+        <ThemedButton
+          data-element-id="memory-guide-button"
+          onClick={() => setIsOpen(true)}
+          theme="blue"
+          nowrap
+        >
+          <span>
+            <Trans id="8AULTO" /* How it works */ />
+          </span>
+        </ThemedButton>
+      </ResponsiveTitleBar>
+      {isSavedTabHidden ? null : (
+        <TabBar
+          data-element-id="memory-tab"
+          className="mt-4"
+          tabList={tabList}
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+        />
+      )}
+      <Box fullWidth mt="6" growWide className={isSavedTabHidden ? "flex" : "max-w-[800px]"}>
+        {selectedTab.id === "settings" ? (
+          <MemorySettings />
+        ) : isMemoryOff ? (
+          <EmptyMemoriesColumn>
+            <MemoryBookmarkTile>
+              <BookmarkRibbonIcon className="w-10 h-10" />
+            </MemoryBookmarkTile>
+            <GiveYourAiAMemoryHeading>
+              <Trans id="xxjzWm" /* Give your AI a memory */ />
+            </GiveYourAiAMemoryHeading>
+            <MemoriesExplanation>
+              <Trans
+                id="PCtX1b" /* AI models identify relevant facts and notes throughout your conversations and save them to... */
+              />
+            </MemoriesExplanation>
+            <ThemedButton data-element-id="memory-enable-button" mt="5" onClick={enableMemories}>
+              <Trans id="Vhf_iw" /* Enable memory */ />
+            </ThemedButton>
+          </EmptyMemoriesColumn>
+        ) : (
+          <MemoryBrowser />
+        )}
+      </Box>
+    </MemoryColumn>
+  );
+}

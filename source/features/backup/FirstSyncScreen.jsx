@@ -20,7 +20,7 @@ import {
 export function FirstSyncScreen({ open }) {
   const { user, logout } = useHostedUser();
   const { syncStatus } = useSession();
-  const matches = syncStatus === "error";
+  const hasSyncError = syncStatus === "error";
   const email = user?.email;
   const spanRef = useRef(null);
   useEffect(() => {
@@ -83,7 +83,7 @@ export function FirstSyncScreen({ open }) {
                       />
                     }
                     footer={
-                      email || matches ? (
+                      email || hasSyncError ? (
                         <SignedInAsCard>
                           {email ? (
                             <Trans
@@ -93,8 +93,8 @@ export function FirstSyncScreen({ open }) {
                               }}
                             />
                           ) : null}
-                          {email && matches ? " · " : null}
-                          {matches ? (
+                          {email && hasSyncError ? " · " : null}
+                          {hasSyncError ? (
                             <LinkButton
                               data-element-id="org-first-sync-logout-button"
                               type="button"

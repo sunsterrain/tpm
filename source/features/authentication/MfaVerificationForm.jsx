@@ -7,10 +7,7 @@ import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 import { i18n } from "@lingui/core";
-import {
-  browserSupportsWebAuthn,
-  startAuthentication,
-} from "@simplewebauthn/browser";
+import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { isInIframe } from "../../shared/utils/browser.js";
 import { requestMfaEndpoint } from "./requestMfaEndpoint.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -18,7 +15,7 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
-import { MfaCodeInputStyledText } from "./MfaVerificationFormElements.jsx";
+import { MfaCodeInput } from "./MfaVerificationFormElements.jsx";
 
 let json = null;
 function normalizeOtpCode(text) {
@@ -52,13 +49,13 @@ export async function authenticateWithPasskey() {
       error: pathBody.json,
     };
   try {
-    const startAuthenticationResult = await startAuthentication({
+    const passkeyResponse = await startAuthentication({
       optionsJSON: pathBody.json.options,
     });
     return {
       proof: {
         method: "passkey",
-        credential: startAuthenticationResult,
+        credential: passkeyResponse,
       },
     };
   } catch (error) {
@@ -136,10 +133,7 @@ export function getMfaErrorMessage({ json, method }) {
         id: "eAAYfy" /* Your login has expired. Start over to get a new email code. */,
       });
     case "rate_limited": {
-      const minutes = Math.max(
-        1,
-        Math.ceil((json.retryAfterSeconds || 900) / 60),
-      );
+      const minutes = Math.max(1, Math.ceil((json.retryAfterSeconds || 900) / 60));
       return minutes === 1
         ? i18n._({
             id: "_k24Ze" /* There were too many wrong codes. Try again in 1 minute. */,
@@ -218,17 +212,11 @@ export function getMfaErrorMessage({ json, method }) {
 }
 
 export function getPasskeyDomains(json) {
-  return [
-    ...new Set(
-      (json?.passkeys?.items || []).map((passkeysItem) => passkeysItem.domain),
-    ),
-  ];
+  return [...new Set((json?.passkeys?.items || []).map((passkeysItem) => passkeysItem.domain))];
 }
 
 export function getUsablePasskeys(json) {
-  return (json?.passkeys?.items || []).filter(
-    (passkeysItem) => passkeysItem.usableHere,
-  );
+  return (json?.passkeys?.items || []).filter((passkeysItem) => passkeysItem.usableHere);
 }
 
 export function formatRecoveryCodesText({ entryName, codes }) {
@@ -248,8 +236,8 @@ export function formatRecoveryCodesText({ entryName, codes }) {
   ].join("\n");
 }
 
-export const setMfaVerificationState = (json2) => {
-  json = json2;
+export const setMfaVerificationState = (nextJson) => {
+  json = nextJson;
 };
 
 export function MfaCodeForm({
@@ -271,26 +259,24 @@ export function MfaCodeForm({
   "data-element-id": formElementID,
 }) {
   const { _: translate } = useLingui();
-  const [nextMethod, setNextMethod] = useState(
-    allowAuthenticator ? "totp" : "recovery_code",
-  );
+  const [nextMethod, setNextMethod] = useState(allowAuthenticator ? "totp" : "recovery_code");
   const canSwitchMethod = allowRecoveryCode && allowAuthenticator;
   const [enteredCode, setEnteredCode] = useState("");
-  const styledTextInputRef = useRef(null);
+  const codeInputRef = useRef(null);
   const id = useId();
   const helpID = useId();
   const errorID = useId();
-  const matches = nextMethod === "recovery_code";
-  const matches2 = matches
+  const usesRecoveryCode = nextMethod === "recovery_code";
+  const isCodeComplete = usesRecoveryCode
     ? enteredCode.trim().length > 0
     : enteredCode.length === 6;
   useEffect(() => {
-    styledTextInputRef.current?.focus();
+    codeInputRef.current?.focus();
   }, [nextMethod]);
   useEffect(() => {
     if (error) {
-      styledTextInputRef.current?.focus();
-      styledTextInputRef.current?.select();
+      codeInputRef.current?.focus();
+      codeInputRef.current?.select();
     }
   }, [error]);
   return (
@@ -299,7 +285,7 @@ export function MfaCodeForm({
       data-element-id={formElementID}
       onSubmit={(event) => {
         event.preventDefault();
-        if (!(!matches2 || loading || disabled)) {
+        if (!(!isCodeComplete || loading || disabled)) {
           onSubmit({
             method: nextMethod,
             code: enteredCode.trim(),
@@ -310,7 +296,7 @@ export function MfaCodeForm({
       gap="2"
     >
       <FormLabel htmlFor={id}>
-        {matches ? (
+        {usesRecoveryCode ? (
           <Trans id="K-6_le" /* Recovery code */ />
         ) : (
           <Trans id="6fd56r" /* Code from your authenticator app */ />
@@ -318,37 +304,33 @@ export function MfaCodeForm({
       </FormLabel>
       {showHelp ? (
         <MutedText id={helpID}>
-          {matches ? (
+          {usesRecoveryCode ? (
             <Trans id="qMF0D3" /* Enter one of your recovery codes. */ />
           ) : (
-            <Trans
-              id="EoU6br" /* Enter the 6-digit code that the app shows now. */
-            />
+            <Trans id="EoU6br" /* Enter the 6-digit code that the app shows now. */ />
           )}
         </MutedText>
       ) : null}
-      <MfaCodeInputStyledText
+      <MfaCodeInput
         data-element-id="mfa-code-input"
-        ref={styledTextInputRef}
+        ref={codeInputRef}
         id={id}
-        name={matches ? "recovery-code" : "one-time-code"}
-        inputMode={matches ? "text" : "numeric"}
-        autoComplete={matches ? "off" : "one-time-code"}
+        name={usesRecoveryCode ? "recovery-code" : "one-time-code"}
+        inputMode={usesRecoveryCode ? "text" : "numeric"}
+        autoComplete={usesRecoveryCode ? "off" : "one-time-code"}
         autoCapitalize="off"
         spellCheck={false}
-        maxLength={matches ? 40 : 6}
-        placeholder={matches ? "xxxx-xxxx-xxxx-xxxx" : "123456"}
+        maxLength={usesRecoveryCode ? 40 : 6}
+        placeholder={usesRecoveryCode ? "xxxx-xxxx-xxxx-xxxx" : "123456"}
         aria-describedby={
-          [showHelp ? helpID : null, error ? errorID : null]
-            .filter(Boolean)
-            .join(" ") || undefined
+          [showHelp ? helpID : null, error ? errorID : null].filter(Boolean).join(" ") || undefined
         }
         aria-invalid={!!error || undefined}
         value={enteredCode}
         readOnly={loading || disabled}
         onChange={(event) =>
           setEnteredCode(
-            matches ? event.target.value : normalizeOtpCode(event.target.value),
+            usesRecoveryCode ? event.target.value : normalizeOtpCode(event.target.value),
           )
         }
       />
@@ -361,14 +343,14 @@ export function MfaCodeForm({
               data-element-id="mfa-switch-method-button"
               className={extraMethodAction ? "py-1" : "-my-2.5 py-2.5"}
               onClick={() => {
-                const nextMethod = matches ? "totp" : "recovery_code";
+                const nextMethod = usesRecoveryCode ? "totp" : "recovery_code";
                 setNextMethod(nextMethod);
                 setEnteredCode("");
                 onMethodChange?.(nextMethod);
               }}
               disabled={loading || disabled}
             >
-              {matches ? (
+              {usesRecoveryCode ? (
                 <Trans id="ThpfvJ" /* Use your authenticator app instead */ />
               ) : (
                 <Trans id="8wYUzl" /* Use a recovery code instead */ />
@@ -399,9 +381,7 @@ export function MfaCodeForm({
         gap="2"
         mt="2"
         className={joinClassNames(
-          fullWidthSubmit
-            ? "flex-col"
-            : "flex-col-reverse sm:flex-row sm:justify-end",
+          fullWidthSubmit ? "flex-col" : "flex-col-reverse sm:flex-row sm:justify-end",
         )}
         align="none"
       >
@@ -422,7 +402,7 @@ export function MfaCodeForm({
           data-element-id="mfa-submit-button"
           type="submit"
           theme={submitTheme}
-          disabled={loading || disabled || !matches2}
+          disabled={loading || disabled || !isCodeComplete}
           fullWidth={fullWidthSubmit}
           height={fullWidthSubmit ? "11" : undefined}
         >

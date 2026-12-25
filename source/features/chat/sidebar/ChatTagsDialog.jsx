@@ -19,7 +19,7 @@ export function ChatTagsDialog({ chat, open, setOpen, onUpdateTags }) {
       setOpen={setOpen}
       showCloseButton={false}
       hideOverflow={false}
-      wide={true}
+      size="lg"
     >
       <CurrentTagsRow>
         <div className="grow">

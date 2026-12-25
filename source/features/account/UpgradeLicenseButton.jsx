@@ -3,7 +3,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import { useLicenseKey } from "./accountPreferences.js";
-import { initializePaddle } from "../chat/ChatPage.jsx";
+import { initializePaddle } from "@paddle/paddle-js";
 import {
   getPromotionUpgradePrice,
   getActivePromotion,
@@ -22,10 +22,10 @@ import { Box } from "../../shared/ui/Box.jsx";
 export function UpgradeLicenseButton() {
   const { i18n, _ } = useLingui();
   const [licenseKey] = useLicenseKey("");
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isStartingUpgrade, setIsStartingUpgrade] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
-  const handleClick = async () => {
-    setIsDisabled(true);
+  const startLicenseUpgrade = async () => {
+    setIsStartingUpgrade(true);
     setErrorMessage("");
     try {
       const response = await fetch("/api/upgrade-license", {
@@ -45,12 +45,12 @@ export function UpgradeLicenseButton() {
             message: responseData.userMessage,
           }) || i18n._(somethingWentWrongMessage),
         );
-        setIsDisabled(false);
+        setIsStartingUpgrade(false);
         return;
       }
       if (!response.ok) {
         setErrorMessage(i18n._(somethingWentWrongMessage));
-        setIsDisabled(false);
+        setIsStartingUpgrade(false);
         return;
       }
       const dataEntry = await response.json();
@@ -58,7 +58,7 @@ export function UpgradeLicenseButton() {
         dataEntry.paymentProvider === "paddle" ||
         dataEntry.paymentProvider === "migrate-from-stripe"
       ) {
-        const initializePaddleResult = await initializePaddle({
+        const paddle = await initializePaddle({
           environment: getBillingEnvironment(),
           token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
           eventCallback: function (event) {
@@ -81,14 +81,14 @@ export function UpgradeLicenseButton() {
               },
             }),
           );
-          setIsDisabled(false);
+          setIsStartingUpgrade(false);
           return;
         }
         const promotionUpgradePrice = getPromotionUpgradePrice({
           promotion: getActivePromotion(),
           plan: dataEntry.plan,
         });
-        initializePaddleResult.Checkout.open({
+        paddle.Checkout.open({
           settings: {
             allowLogout: false,
           },
@@ -119,24 +119,20 @@ export function UpgradeLicenseButton() {
       setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
-    setIsDisabled(false);
+    setIsStartingUpgrade(false);
   };
   return (
     <div>
       <ThemedButton
         data-element-id="upgrade-license-button"
-        onClick={handleClick}
-        disabled={isDisabled}
+        onClick={startLicenseUpgrade}
+        disabled={isStartingUpgrade}
         text="sm"
       >
         <span>
           <Trans id="XZFk-E" /* Upgrade to Premium */ />
         </span>
-        {isDisabled ? (
-          <LoadingSpinner />
-        ) : (
-          <ArrowRightIcon className="w-4 h-4" />
-        )}
+        {isStartingUpgrade ? <LoadingSpinner /> : <ArrowRightIcon className="w-4 h-4" />}
       </ThemedButton>
       {errorMessage && (
         <Box tone="danger" textSize="sm">

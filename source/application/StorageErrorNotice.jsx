@@ -1,4 +1,4 @@
-import * as ea from "react";
+import { Component } from "react";
 import { isStorageQuotaError } from "./appProvidersHelpers.js";
 import { StorageDebug } from "../features/settings/StorageDebug.jsx";
 import { i18n } from "@lingui/core";
@@ -15,7 +15,23 @@ import {
   UnexpectedStorageErrorSection,
 } from "./StorageErrorNoticeElements.jsx";
 
-export class StorageErrorNotice extends ea.default.Component {
+function findLargestLocalStorageKeys() {
+  try {
+    const storageEntries = Object.keys(localStorage).map((key) => {
+      const size = new Blob([localStorage.getItem(key) || ""]).size;
+      return {
+        key,
+        sizeInBytes: size,
+      };
+    });
+    storageEntries.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
+    return storageEntries.slice(0, 5);
+  } catch {
+    return [];
+  }
+}
+
+export class StorageErrorNotice extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -44,21 +60,7 @@ export class StorageErrorNotice extends ea.default.Component {
   componentDidCatch(error, errorInfo) {
     console.error("App render error", error, errorInfo);
     if (isStorageQuotaError(error)) {
-      const top5LocalStorageKeys = (() => {
-        try {
-          const mapped = Object.keys(localStorage).map((key) => {
-            const size = new Blob([localStorage.getItem(key) || ""]).size;
-            return {
-              key,
-              sizeInBytes: size,
-            };
-          });
-          mapped.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
-          return mapped.slice(0, 5);
-        } catch {
-          return [];
-        }
-      })();
+      const top5LocalStorageKeys = findLargestLocalStorageKeys();
       captureException(error, {
         extra: {
           top5LocalStorageKeys,

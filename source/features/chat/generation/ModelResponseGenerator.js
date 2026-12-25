@@ -1,5 +1,5 @@
+import { DynamicContextManager } from "./DynamicContextManager.js";
 import {
-  DynamicContextManager,
   PluginAuthRequiredError,
   PluginMCPConnectionError,
   INTERNAL_MESSAGES_ADDED,
@@ -119,16 +119,13 @@ export class ModelResponseGenerator extends EventEmitter {
     this.pluginExecutionTimeout = pluginExecutionTimeout;
     this.backgroundRequestTimeout = backgroundRequestTimeout;
     this.backgroundRequest = null;
-    this.getPluginByUUID = async (uuid) =>
-      uuid === SEARCH_KB_PLUGIN.uuid
-        ? SEARCH_KB_PLUGIN
-        : uuid === READ_KB_DOCUMENT_PLUGIN.uuid
-          ? READ_KB_DOCUMENT_PLUGIN
-          : uuid === ATTACHMENTS_PLUGIN.uuid
-            ? ATTACHMENTS_PLUGIN
-            : uuid === MEMORY_PLUGIN_UUID
-              ? this._memoryRuntimePlugin
-              : await getPluginByUUID(uuid);
+    this.getPluginByUUID = async (uuid) => {
+      if (uuid === SEARCH_KB_PLUGIN.uuid) return SEARCH_KB_PLUGIN;
+      if (uuid === READ_KB_DOCUMENT_PLUGIN.uuid) return READ_KB_DOCUMENT_PLUGIN;
+      if (uuid === ATTACHMENTS_PLUGIN.uuid) return ATTACHMENTS_PLUGIN;
+      if (uuid === MEMORY_PLUGIN_UUID) return this._memoryRuntimePlugin;
+      return await getPluginByUUID(uuid);
+    };
     this.getPluginByFunctionName = getPluginByFunctionName;
     this.getPluginSettingValuesByUUID = getPluginSettingValuesByUUID;
     this.getPluginUserCredentialsByUUID = getPluginUserCredentialsByUUID;
@@ -235,12 +232,12 @@ export class ModelResponseGenerator extends EventEmitter {
           this.activatedSkillNames.clear();
           continue;
         }
-        const matches =
+        const loadedSkillName =
           item?.role === "tool" &&
           item?.name === LOAD_SKILL_FUNCTION &&
           item?.pluginResponse?.inputParams?.name;
-        if (matches) {
-          this.activatedSkillNames.add(matches);
+        if (loadedSkillName) {
+          this.activatedSkillNames.add(loadedSkillName);
         }
       }
     }
@@ -376,10 +373,10 @@ export class ModelResponseGenerator extends EventEmitter {
   _appendOutputInstructions = ({ messages, generationParams, postMessageReminder }) => {
     const messageIndex = messages.findLastIndex((message) => message.role === "user");
     return messages.map((message, index) => {
-      const matches = index === messageIndex;
-      const matches2 = message.role === "user" && !message.type;
-      if (!matches && !matches2) return message;
-      const outputSettings = message.outputSettings || (matches ? generationParams : null);
+      const isTargetMessage = index === messageIndex;
+      const isUserMessage = message.role === "user" && !message.type;
+      if (!isTargetMessage && !isUserMessage) return message;
+      const outputSettings = message.outputSettings || (isTargetMessage ? generationParams : null);
       const joined = [this._getOutputInstructions(outputSettings || {}), postMessageReminder]
         .filter(Boolean)
         .join("\n\n");
@@ -461,24 +458,28 @@ export class ModelResponseGenerator extends EventEmitter {
   _createPresignedURLsForMessageAttachments = (items) =>
     createPresignedURLsForMessageAttachments.call(this, items);
   _cutOffContextSummaries = (items) => {
-    const filtered = items.filter((item) => item.role === "system");
-    const filtered2 = items.filter((item) => item.role !== "system");
-    const summaryMessage = filtered2.findLast((item) => item.type === "tm_context_summary");
+    const systemMessages = items.filter((item) => item.role === "system");
+    const conversationMessages = items.filter((item) => item.role !== "system");
+    const summaryMessage = conversationMessages.findLast(
+      (item) => item.type === "tm_context_summary",
+    );
     if (!summaryMessage) return items;
     const contextCutOffAtUUID = summaryMessage.contextSummary?.contextCutOffAtUUID;
     if (!contextCutOffAtUUID) return items;
-    const index = filtered2.findIndex((item) => item.uuid === contextCutOffAtUUID);
-    return index === -1
+    const conversationMessageIndex = conversationMessages.findIndex(
+      (item) => item.uuid === contextCutOffAtUUID,
+    );
+    return conversationMessageIndex === -1
       ? items
       : [
-          ...filtered,
+          ...systemMessages,
           {
             uuid: uuidv4(),
             role: "user",
             content: summaryMessage.contextSummary.content,
             appliedContextSummary: summaryMessage.contextSummary,
           },
-          ...filtered2.slice(index + 1),
+          ...conversationMessages.slice(conversationMessageIndex + 1),
         ];
   };
   _createPresignedURLsForProjectTrainingFiles = async (project) => {

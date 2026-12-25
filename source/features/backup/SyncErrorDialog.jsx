@@ -29,7 +29,7 @@ export function SyncErrorDialog({ onOpenSync }) {
       }
     }
   }, [syncDetails, syncStats, lastDismissedSyncErrorAt]);
-  const handleClick = () => {
+  const dismissSyncError = () => {
     setLastDismissedSyncErrorAt(new Date().toISOString());
     setIsOpen(false);
   };
@@ -71,7 +71,7 @@ export function SyncErrorDialog({ onOpenSync }) {
         <ActionButton
           data-element-id="sync-error-open-sync-button"
           onClick={() => {
-            handleClick();
+            dismissSyncError();
             setTimeout(() => {
               onOpenSync();
             }, 300);
@@ -85,7 +85,7 @@ export function SyncErrorDialog({ onOpenSync }) {
         </ActionButton>
         <LinkButton
           data-element-id="sync-error-dismiss-button"
-          onClick={handleClick}
+          onClick={dismissSyncError}
           padding="cozy"
         >
           <span>

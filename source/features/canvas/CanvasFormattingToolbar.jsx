@@ -1,3 +1,5 @@
+import { CanvasFormattingActions } from "./CanvasFormattingActions.jsx";
+import { CanvasLinkForm } from "./CanvasLinkForm.jsx";
 import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
 import { LinkIcon } from "../../shared/icons/LinkIcon.jsx";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
@@ -30,25 +32,13 @@ import {
   CodeBlockIcon,
   BulletListIcon,
 } from "./CanvasIcons.jsx";
-import { getBlockTypeOptions, toolbarCollapseClasses } from "./canvasHelpers.js";
-import { ToolbarFormatButton } from "./ToolbarFormatButton.jsx";
+import { getBlockTypeOptions } from "./canvasHelpers.js";
+
 import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react";
+
 import { useCallback, useEffect, useRef, useState } from "react";
-import { TextFormattingMenu } from "./TextFormattingMenu.jsx";
-import { BlockTypeOnSelect } from "./BlockTypeOnSelect.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
-import { Button } from "../../shared/ui/Button.jsx";
-import { Text } from "../../shared/ui/Text.jsx";
-import {
-  ApplyButton,
-  FormattingToolbarEnd,
-  LinkUrlField,
-  LinkUrlRow,
-  TextStyleCard,
-  TextStyleRow,
-} from "./CanvasFormattingToolbarElements.jsx";
+
+import { TextStyleCard } from "./CanvasFormattingToolbarElements.jsx";
 
 export function CanvasFormattingToolbar({
   disabled,
@@ -62,11 +52,11 @@ export function CanvasFormattingToolbar({
   useEffect(() => {
     const current = divRef.current;
     const updateItems = () => {
-      const mapped = Array.from(current.querySelectorAll("[data-formatting-group]"))
+      const visibleGroupNames = Array.from(current.querySelectorAll("[data-formatting-group]"))
         .filter((item) => getComputedStyle(item).display !== "none")
         .map((item) => item.dataset.formattingGroup);
       setHiddenActions((previousItems) =>
-        previousItems.join(",") === mapped.join(",") ? previousItems : mapped,
+        previousItems.join(",") === visibleGroupNames.join(",") ? previousItems : visibleGroupNames,
       );
     };
     updateItems();
@@ -78,36 +68,37 @@ export function CanvasFormattingToolbar({
   const [toolbarState, setToolbarState] = useState({});
   const [linkURL, setLinkURL] = useState("");
   const [isLinkEditorOpen, setIsLinkEditorOpen] = useState(false);
-  const [_, setLinkError] = useState("");
-  const ref = useRef(null);
+  const [linkError, setLinkError] = useState("");
+  const savedSelectionRef = useRef(null);
   useEffect(() => {
     if (disabled) {
       setIsLinkEditorOpen(false);
     }
   }, [disabled]);
   const updateRecord = useCallback(() => {
-    const $getSelectionResult = $getSelection();
-    if (!$isRangeSelection($getSelectionResult)) return;
-    const node2 = $getSelectionResult.anchor.getNode();
-    const node =
-      $findMatchingParent(node2, (ancestor) => $isListNode(ancestor)) || node2.getTopLevelElement();
-    if (node) {
-      let blockType = node.getType();
-      if ($isListNode(node)) {
-        blockType = node.getListType();
-      } else if ($isHeadingNode(node)) {
-        blockType = node.getTag();
+    const selection = $getSelection();
+    if (!$isRangeSelection(selection)) return;
+    const anchorNode = selection.anchor.getNode();
+    const listOrTopLevelNode =
+      $findMatchingParent(anchorNode, (ancestor) => $isListNode(ancestor)) ||
+      anchorNode.getTopLevelElement();
+    if (listOrTopLevelNode) {
+      let blockType = listOrTopLevelNode.getType();
+      if ($isListNode(listOrTopLevelNode)) {
+        blockType = listOrTopLevelNode.getListType();
+      } else if ($isHeadingNode(listOrTopLevelNode)) {
+        blockType = listOrTopLevelNode.getTag();
       }
       setBlockType(blockType);
     }
-    const $findMatchingParentResult = $findMatchingParent(node2, $isLinkNode);
+    const matchingParent = $findMatchingParent(anchorNode, $isLinkNode);
     setToolbarState({
-      bold: $getSelectionResult.hasFormat("bold"),
-      italic: $getSelectionResult.hasFormat("italic"),
-      underline: $getSelectionResult.hasFormat("underline"),
-      strikethrough: $getSelectionResult.hasFormat("strikethrough"),
-      code: $getSelectionResult.hasFormat("code"),
-      link: !!$findMatchingParentResult,
+      bold: selection.hasFormat("bold"),
+      italic: selection.hasFormat("italic"),
+      underline: selection.hasFormat("underline"),
+      strikethrough: selection.hasFormat("strikethrough"),
+      code: selection.hasFormat("code"),
+      link: !!matchingParent,
     });
   }, []);
   useEffect(() => {
@@ -128,9 +119,9 @@ export function CanvasFormattingToolbar({
   }, [lexicalComposerContext, updateRecord]);
   const handleSelect = (blockType) => {
     lexicalComposerContext.update(() => {
-      const $getSelectionResult = $getSelection();
-      if ($isRangeSelection($getSelectionResult)) {
-        $setBlocksType($getSelectionResult, () =>
+      const selection = $getSelection();
+      if ($isRangeSelection(selection)) {
+        $setBlocksType(selection, () =>
           blockType === "paragraph" ? $createParagraphNode() : $createHeadingNode(blockType),
         );
       }
@@ -139,19 +130,14 @@ export function CanvasFormattingToolbar({
   };
   const applyLink = (list) => {
     lexicalComposerContext.update(() => {
-      $setSelection(ref.current);
-      const $getSelectionResult = $getSelection();
-      if (
-        list &&
-        $isRangeSelection($getSelectionResult) &&
-        $getSelectionResult.isCollapsed() &&
-        !toolbarState.link
-      ) {
-        $getSelectionResult.insertText(list);
-        $getSelectionResult.anchor.set(
-          $getSelectionResult.anchor.key,
-          $getSelectionResult.anchor.offset - list.length,
-          $getSelectionResult.anchor.type,
+      $setSelection(savedSelectionRef.current);
+      const selection = $getSelection();
+      if (list && $isRangeSelection(selection) && selection.isCollapsed() && !toolbarState.link) {
+        selection.insertText(list);
+        selection.anchor.set(
+          selection.anchor.key,
+          selection.anchor.offset - list.length,
+          selection.anchor.type,
         );
       }
       lexicalComposerContext.dispatchCommand(TOGGLE_LINK_COMMAND, list);
@@ -159,7 +145,7 @@ export function CanvasFormattingToolbar({
     setIsLinkEditorOpen(false);
     lexicalComposerContext.focus();
   };
-  const mapped = [
+  const actionGroups = [
     [
       {
         label: i18n._({
@@ -198,14 +184,11 @@ export function CanvasFormattingToolbar({
         active: toolbarState.link,
         onClick: () => {
           lexicalComposerContext.getEditorState().read(() => {
-            const $getSelectionResult = $getSelection();
-            if (!$isRangeSelection($getSelectionResult)) return;
-            ref.current = $getSelectionResult.clone();
-            const $findMatchingParentResult = $findMatchingParent(
-              $getSelectionResult.anchor.getNode(),
-              $isLinkNode,
-            );
-            setLinkURL($findMatchingParentResult?.getURL() || "");
+            const selection = $getSelection();
+            if (!$isRangeSelection(selection)) return;
+            savedSelectionRef.current = selection.clone();
+            const matchingParent = $findMatchingParent(selection.anchor.getNode(), $isLinkNode);
+            setLinkURL(matchingParent?.getURL() || "");
             setLinkError("");
             setIsLinkEditorOpen(true);
           });
@@ -266,12 +249,12 @@ export function CanvasFormattingToolbar({
         onClick:
           action.onClick ||
           (() => {
-            const applyBlockType = (blockType2) => {
-              if (blockType2 === "bullet" || blockType2 === "number") {
+            const applyBlockType = (nextBlockType) => {
+              if (nextBlockType === "bullet" || nextBlockType === "number") {
                 let command = REMOVE_LIST_COMMAND;
-                if (blockType !== blockType2) {
+                if (blockType !== nextBlockType) {
                   command =
-                    blockType2 === "bullet"
+                    nextBlockType === "bullet"
                       ? INSERT_UNORDERED_LIST_COMMAND
                       : INSERT_ORDERED_LIST_COMMAND;
                 }
@@ -279,16 +262,17 @@ export function CanvasFormattingToolbar({
                 return;
               }
               lexicalComposerContext.update(() => {
-                const node = $getSelection();
-                if ($isRangeSelection(node)) {
-                  if (blockType === blockType2) $setBlocksType(node, $createParagraphNode);
-                  else if (blockType2 === "quote") $setBlocksType(node, $createQuoteNode);
-                  else if (node.isCollapsed()) $setBlocksType(node, () => $createCodeNode());
+                const selection = $getSelection();
+                if ($isRangeSelection(selection)) {
+                  if (blockType === nextBlockType) $setBlocksType(selection, $createParagraphNode);
+                  else if (nextBlockType === "quote") $setBlocksType(selection, $createQuoteNode);
+                  else if (selection.isCollapsed())
+                    $setBlocksType(selection, () => $createCodeNode());
                   else {
-                    const textContent = node.getTextContent();
-                    const $createCodeNodeResult = $createCodeNode();
-                    node.insertNodes([$createCodeNodeResult]);
-                    $createCodeNodeResult.select().insertRawText(textContent);
+                    const textContent = selection.getTextContent();
+                    const codeNode = $createCodeNode();
+                    selection.insertNodes([codeNode]);
+                    codeNode.select().insertRawText(textContent);
                   }
                 }
               });
@@ -303,145 +287,28 @@ export function CanvasFormattingToolbar({
   const blockTypeOptions = getBlockTypeOptions();
   return (
     <TextStyleCard ref={divRef} name="editor-toolbar">
-      <Row minZero gap="1" className="@[50rem]/editor-toolbar:gap-2">
-        <TextStyleRow>
-          <TextFormattingMenu
-            disabled={disabled}
-            symbol={
-              blockTypeOptions.find((blockTypeOption) => blockTypeOption.type === blockType)
-                ?.symbol || "Aa"
-            }
-            sections={[
-              {
-                label: i18n._({
-                  id: "_fn1Fe" /* Text style */,
-                }),
-                actions: blockTypeOptions.map((blockTypeOption) => ({
-                  label: blockTypeOption.label,
-                  symbol: blockTypeOption.symbol,
-                  active: blockTypeOption.type === blockType,
-                  onClick: () => handleSelect(blockTypeOption.type),
-                })),
-              },
-              {
-                label: i18n._({
-                  id: "maNyuq" /* Text formatting */,
-                }),
-                actions: mapped.flatMap((item, index) =>
-                  hiddenActions.includes(String(index)) ? [] : item,
-                ),
-              },
-              {
-                label: i18n._({
-                  id: "HLaotW" /* Rewrite */,
-                }),
-                actions: hiddenActions.includes("rewrite") ? [] : rewriteActions,
-              },
-            ]}
-          />
-          <Stack hidden noShrink className="@[50rem]/editor-toolbar:block">
-            <BlockTypeOnSelect blockType={blockType} onSelect={handleSelect} disabled={disabled} />
-          </Stack>
-          <Row
-            role="group"
-            aria-label={i18n._({
-              id: "maNyuq" /* Text formatting */,
-            })}
-            noShrink
-          >
-            {mapped.map((item, index) => (
-              <div
-                data-formatting-group={index}
-                className={[
-                  "hidden items-center",
-                  toolbarCollapseClasses[index],
-                  index ? "border-s border-gray-200 ps-1 ms-1 dark:border-gray-500" : "",
-                ].join(" ")}
-                key={index}
-              >
-                {item.map(({ label, icon: Icon, active, onClick }) => (
-                  <ToolbarFormatButton
-                    label={label}
-                    disabled={disabled}
-                    active={active}
-                    onClick={onClick}
-                    key={label}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </ToolbarFormatButton>
-                ))}
-              </div>
-            ))}
-          </Row>
-          <Stack
-            data-formatting-group="rewrite"
-            hidden
-            noShrink
-            className="@[50rem]/editor-toolbar:flex"
-          >
-            {extraFormatting}
-          </Stack>
-        </TextStyleRow>
-        <FormattingToolbarEnd>{children}</FormattingToolbarEnd>
-      </Row>
+      <CanvasFormattingActions
+        disabled={disabled}
+        blockTypeOptions={blockTypeOptions}
+        blockType={blockType}
+        handleSelect={handleSelect}
+        actionGroups={actionGroups}
+        hiddenActions={hiddenActions}
+        rewriteActions={rewriteActions}
+        extraFormatting={extraFormatting}
+        children={children}
+      />
       {isLinkEditorOpen && !disabled ? (
-        <LinkUrlRow
-          as="form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            const trimmed = linkURL.trim();
-            try {
-              if (!["https:", "http:", "mailto:"].includes(new URL(trimmed).protocol))
-                throw Error();
-              applyLink(trimmed);
-            } catch {
-              setLinkError(
-                i18n._({
-                  id: "LDjBhz" /* Enter a valid http, https, or mailto link. */,
-                }),
-              );
-            }
-          }}
-        >
-          <LinkUrlField
-            aria-label={i18n._({
-              id: "roAe2K" /* Link URL */,
-            })}
-            autoFocus={true}
-            value={linkURL}
-            onChange={(event) => setLinkURL(event.target.value)}
-            placeholder="https://"
-          />
-          <ApplyButton type="submit">
-            <Trans id="DB8zMK" /* Apply */ />
-          </ApplyButton>
-          {toolbarState.link ? (
-            <Button
-              type="button"
-              onClick={() => applyLink(null)}
-              tone="danger"
-              scale="xs"
-              padding="chip"
-            >
-              <Trans id="484LKL" /* Remove link */ />
-            </Button>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => {
-              setIsLinkEditorOpen(false);
-              lexicalComposerContext.focus();
-            }}
-            className="px-2 text-xs"
-          >
-            <Trans id="dEgA5A" /* Cancel */ />
-          </button>
-          {_ ? (
-            <Text role="alert" fullWidth scale="xs" tone="danger">
-              {_}
-            </Text>
-          ) : null}
-        </LinkUrlRow>
+        <CanvasLinkForm
+          linkURL={linkURL}
+          applyLink={applyLink}
+          setLinkError={setLinkError}
+          setLinkURL={setLinkURL}
+          toolbarState={toolbarState}
+          setIsLinkEditorOpen={setIsLinkEditorOpen}
+          lexicalComposerContext={lexicalComposerContext}
+          linkError={linkError}
+        />
       ) : null}
     </TextStyleCard>
   );

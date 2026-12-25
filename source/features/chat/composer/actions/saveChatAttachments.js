@@ -3,24 +3,24 @@ import { saveBlob } from "../../../../services/storage/ChatStorage.js";
 
 export async function saveChatAttachments({ chatController }, items) {
   const filesToUpload = [];
-  const mapped = items.map((item) => {
+  const attachments = items.map((item) => {
     if (!item.metadata?.base64) return item;
     const { base64, ...rest } = item.metadata;
-    const dataUrlToFileResult = dataUrlToFile(base64, rest.name);
+    const file = dataUrlToFile(base64, rest.name);
     filesToUpload.push({
       id: item.id,
-      blob: dataUrlToFileResult,
+      blob: file,
     });
     return {
       ...item,
       metadata: {
         ...rest,
         localBlobID: item.id,
-        size: rest.size || dataUrlToFileResult.size,
+        size: rest.size || file.size,
       },
     };
   });
-  await chatController.saveAttachments(mapped);
+  await chatController.saveAttachments(attachments);
   try {
     await Promise.all(filesToUpload.map((item) => saveBlob(item)));
   } catch (error) {
@@ -31,5 +31,5 @@ export async function saveChatAttachments({ chatController }, items) {
       });
     throw error;
   }
-  return mapped;
+  return attachments;
 }

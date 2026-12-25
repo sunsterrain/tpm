@@ -9,7 +9,7 @@ import { RecoveryCodesRow } from "../AccountSecuritySectionContentElements.jsx";
 export function RecoveryCodesStatusRow({
   hasRecoveryCodes,
   remaining,
-  total,
+  recoveryCodeTotal,
   isRunningLow,
   disabled,
   onRequestNewCodes,
@@ -35,7 +35,7 @@ export function RecoveryCodesStatusRow({
                 id="nX4FfC"
                 /* {remaining} of {total} left. Running low. */ values={{
                   remaining,
-                  total,
+                  total: recoveryCodeTotal,
                 }}
               />
             </span>
@@ -45,7 +45,7 @@ export function RecoveryCodesStatusRow({
               id="UWAieZ"
               /* {remaining} of {total} left */ values={{
                 remaining,
-                total,
+                total: recoveryCodeTotal,
               }}
             />
           ) : null}

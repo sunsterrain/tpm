@@ -35,9 +35,9 @@ export function ChatSearch({
   toggleActions,
   renderShortcut,
 }) {
-  const OrganizationUsageMetricsHookResult = useOrganizationUsageMetrics();
+  const usageMetrics = useOrganizationUsageMetrics();
   const [searchText, setSearchText] = useState("");
-  const [_] = useStoredUserPrompts([]);
+  const [userPrompts] = useStoredUserPrompts([]);
   const [userCharacters] = useUserCharacters(null);
   const comboboxInputRef = useRef();
   const debouncedValue = useDebouncedValue(searchText, 500);
@@ -78,7 +78,7 @@ export function ChatSearch({
     if (showPromptsLibrary) {
       const { filteredList, highlighted } = filterAndHighlightResults(
         [
-          ..._,
+          ...userPrompts,
           ...(orgPrompts || []).map((orgPrompt) => ({
             ...orgPrompt,
             isFromOrg: true,
@@ -90,7 +90,7 @@ export function ChatSearch({
       options = highlighted;
     }
     let characters = [];
-    let highlighted2 = {};
+    let characterHighlights = {};
     if (showCharacters) {
       const { filteredList, highlighted } = filterAndHighlightResults(
         [
@@ -105,18 +105,18 @@ export function ChatSearch({
         searchText,
       );
       characters = filteredList;
-      highlighted2 = highlighted;
+      characterHighlights = highlighted;
     }
     return {
       prompts,
       characters,
       highlighted: {
         ...options,
-        ...highlighted2,
+        ...characterHighlights,
       },
     };
   }, [
-    _,
+    userPrompts,
     userCharacters,
     searchText,
     systemCharacters,
@@ -180,11 +180,11 @@ export function ChatSearch({
       closeSearch={closeSearch}
       onSelected={onSelected}
       searchText={searchText}
-      setText={setSearchText}
-      recordPromptUse={OrganizationUsageMetricsHookResult}
+      setSearchText={setSearchText}
+      recordPromptUse={usageMetrics}
       chatFeatures={chatFeatures}
       comboboxInputRef={comboboxInputRef}
-      value={chatResults}
+      chatResults={chatResults}
       libraryResults={libraryResults}
       matchingChats={matchingChats}
       matchingNavItems={matchingNavItems}

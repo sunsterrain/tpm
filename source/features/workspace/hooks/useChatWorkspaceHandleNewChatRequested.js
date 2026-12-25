@@ -13,11 +13,11 @@ export function useChatWorkspaceHandleNewChatRequested({
   setChatsArchived,
   refreshChats,
   remindBackup,
-  chatControllersRef,
+  temporaryChatStoreRef,
   chatID,
   chatStoreRef,
   findCharacterByID,
-  getChatController,
+  getChatStore,
   initialChatIdRef,
   requiresManagedProvider,
   scheduleSync,
@@ -35,7 +35,7 @@ export function useChatWorkspaceHandleNewChatRequested({
 }) {
   const handleAddChats = useCallback(async (id) => {
     initialChatIdRef.current = createShortId();
-    await chatControllersRef.current.addChats([
+    await temporaryChatStoreRef.current.addChats([
       {
         id,
         messages: [],
@@ -163,11 +163,11 @@ export function useChatWorkspaceHandleNewChatRequested({
   );
   const updateChatFields = useCallback(
     async (targetChatID, fields) => {
-      const chatController = getChatController(targetChatID);
+      const chatController = getChatStore(targetChatID);
       const updatedChat = await chatController.bulkUpdateChatFields({
         [targetChatID]: fields,
       });
-      if (!(chatController === chatControllersRef.current)) {
+      if (!(chatController === temporaryChatStoreRef.current)) {
         mergeUpdatedChats(updatedChat);
         scheduleSync();
       }
@@ -224,7 +224,7 @@ export function useChatWorkspaceHandleNewChatRequested({
           i18n._({
             id: "q2-WzE" /* New Chat */,
           });
-        const callback12Result = await handleSaveSharedChatCopy({
+        const savedCopy = await handleSaveSharedChatCopy({
           ...chatData,
           chatTitle: i18n._({
             id: "Z9ZxYR" /* {duplicatedChatTitle} (Copy) */,
@@ -234,7 +234,7 @@ export function useChatWorkspaceHandleNewChatRequested({
           }),
         });
         await handleNewChatRequested({
-          clonedChat: callback12Result,
+          clonedChat: savedCopy,
         });
       } catch (error) {
         console.error("Duplicate chat error:", error);

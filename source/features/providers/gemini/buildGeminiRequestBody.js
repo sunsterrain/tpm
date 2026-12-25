@@ -40,7 +40,7 @@ export const buildGeminiRequestBody = async ({
             text: message.content,
           },
     );
-  const _ = (functions || []).filter(({ name }) =>
+  const builtInFunctions = (functions || []).filter(({ name }) =>
     [
       SEARCH_KB_PLUGIN.id,
       READ_KB_DOCUMENT_PLUGIN.id,
@@ -49,12 +49,15 @@ export const buildGeminiRequestBody = async ({
       MEMORY_COMMAND_FUNCTION_ID,
     ].includes(name),
   );
-  const filtered = (functions || []).filter((item) => !_.includes(item));
-  if (providerTools?.length && !mixedToolsSupported && filtered.length)
+  const matchingFunctions = (functions || []).filter((item) => !builtInFunctions.includes(item));
+  if (providerTools?.length && !mixedToolsSupported && matchingFunctions.length)
     throw Error(
       "Gemini API does not support using the provider tools and plugins together at the same time. Please turn off one of them and try again.",
     );
-  const items = mixedToolsSupported || !providerTools?.length ? [...filtered, ..._] : [];
+  const items =
+    mixedToolsSupported || !providerTools?.length
+      ? [...matchingFunctions, ...builtInFunctions]
+      : [];
   return {
     contents,
     ...(items.length || providerTools?.length

@@ -1,0 +1,176 @@
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { SplitRow } from "../../shared/ui/SplitRow.jsx";
+import { TextLink } from "../../shared/ui/TextLink.jsx";
+import { Trans } from "@lingui/react";
+import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { LanguageButton } from "../settings/LanguageButton.jsx";
+import { DarkModeButton } from "../settings/DarkModeButton.jsx";
+
+export function UserPanelLinks({ hostConfig }) {
+  return (
+    <Stack padding="4">
+      <SplitRow gap="2">
+        <div className="text-[11px] leading-4">
+          <Stack tone="whiteFaint" weight="normal" textAlign="start">
+            {hostConfig.hosted ? (
+              hostConfig.brand
+            ) : (
+              <a data-element-id="user-panel-home-link" href="https://typingmind.com">
+                TypingMind.com
+              </a>
+            )}{" "}
+            {"© "}
+            <span>{new Date().getFullYear()}</span>
+            {hostConfig.hosted ? null : (
+              <>
+                {" | "}
+                <TextLink
+                  data-element-id="user-panel-contact-link"
+                  variant="hoverUnderline"
+                  className="font-normal"
+                  href="/contact"
+                  target="_blank"
+                >
+                  <Trans id="jfC_xh" /* Contact */ />
+                </TextLink>
+              </>
+            )}
+          </Stack>
+          {hostConfig.hosted ? (
+            <div className="text-white/50">
+              <TextLink
+                data-element-id="user-panel-privacy-link"
+                variant="hoverUnderline"
+                href={hostConfig?.links?.privacy || "#"}
+                target="_blank"
+              >
+                <Trans id="rjGI_Q" /* Privacy */ />
+              </TextLink>
+              {" | "}
+              <TextLink
+                data-element-id="user-panel-terms-link"
+                variant="hoverUnderline"
+                href={hostConfig?.links?.terms || "#"}
+                target="_blank"
+              >
+                <Trans id="4Y5H-g" /* Terms */ />
+              </TextLink>
+              {hostConfig?.links?.faqs ? (
+                <>
+                  {" | "}
+                  <TextLink
+                    data-element-id="user-panel-faqs-link"
+                    variant="hoverUnderline"
+                    href={hostConfig?.links?.faqs || "#"}
+                    target="_blank"
+                  >
+                    <Trans id="aJ4pMe" /* FAQs */ />
+                  </TextLink>
+                </>
+              ) : null}
+              {hostConfig?.links?.docs ? (
+                <>
+                  {" | "}
+                  <TextLink
+                    data-element-id="user-panel-docs-link"
+                    variant="hoverUnderline"
+                    href={hostConfig?.links?.docs || "#"}
+                    target="_blank"
+                  >
+                    <Trans id="TbjyhA" /* Docs */ />
+                  </TextLink>
+                </>
+              ) : null}
+              {hostConfig?.links?.contact ? (
+                <>
+                  {" | "}
+                  <TextLink
+                    data-element-id="user-panel-contact-link"
+                    variant="hoverUnderline"
+                    href={hostConfig?.links?.contact || "#"}
+                    target="_blank"
+                  >
+                    <Trans id="jfC_xh" /* Contact */ />
+                  </TextLink>
+                </>
+              ) : null}
+              {hostConfig?.links?.about ? (
+                <>
+                  {" | "}
+                  <TextLink
+                    data-element-id="user-panel-about-link"
+                    variant="hoverUnderline"
+                    href={hostConfig?.links?.about || "#"}
+                    target="_blank"
+                  >
+                    <Trans id="uyJsf6" /* About */ />
+                  </TextLink>
+                </>
+              ) : null}
+              {hostConfig.managed ? (
+                hostConfig?.links?.admin === false ? null : (
+                  <>
+                    {" | "}
+                    <TextLink
+                      data-element-id="user-panel-admin-link"
+                      variant="hoverUnderline"
+                      href="/admin"
+                      target="_blank"
+                    >
+                      <Trans id="U3pytU" /* Admin */ />
+                    </TextLink>
+                  </>
+                )
+              ) : null}
+            </div>
+          ) : (
+            <Stack tone="whiteFaint" textAlign="start" weight="normal">
+              <TextLink
+                data-element-id="user-panel-privacy-link"
+                variant="hoverUnderline"
+                href="/privacy"
+                target="_blank"
+              >
+                <Trans id="rjGI_Q" /* Privacy */ />
+              </TextLink>
+              {" | "}
+              <TextLink
+                data-element-id="user-panel-terms-link"
+                variant="hoverUnderline"
+                href="/terms"
+                target="_blank"
+              >
+                <Trans id="4Y5H-g" /* Terms */ />
+              </TextLink>
+              {" | "}
+              <TextLink
+                data-element-id="user-panel-faqs-link"
+                variant="hoverUnderline"
+                href="/faqs"
+                target="_blank"
+              >
+                <Trans id="aJ4pMe" /* FAQs */ />
+              </TextLink>
+              {" | "}
+              <TextLink
+                data-element-id="user-panel-docs-link"
+                variant="hoverUnderline"
+                href="https://docs.typingmind.com"
+                target="_blank"
+              >
+                <Trans id="TbjyhA" /* Docs */ />
+              </TextLink>
+            </Stack>
+          )}
+        </div>
+        <CenteredRow gap="2">
+          {isChatFeatureEnabled("changeUILanguage", hostConfig.chatFeatures) ? (
+            <LanguageButton />
+          ) : null}
+          <DarkModeButton />
+        </CenteredRow>
+      </SplitRow>
+    </Stack>
+  );
+}

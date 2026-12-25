@@ -1,22 +1,20 @@
+import { ShareAgentOptions } from "./ShareAgentOptions.jsx";
 import { useState } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { JsonFileIcon } from "./DynamicContextEndpointEditor.jsx";
-import { CloudIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
+
 import { PublicShareLinkPanel } from "../chat/sharing/PublicShareLinkPanel.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
-import { md5Hash } from "../../shared/utils/encryption.js";
+
 import { getApiOrigin } from "../../services/api/appUrls.js";
 import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
 import { useAvailablePlugins } from "./SkillArchiveUtilities.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";
-import snakeCase from "lodash/snakeCase";
+
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { ActionButton } from "../../shared/ui/ActionButton.jsx";
+
 import { BoldCenteredError } from "../../shared/ui/layout/BoldCenteredError.jsx";
 
 export function ShareAgent({
@@ -25,14 +23,14 @@ export function ShareAgent({
   showManageSharedLinks,
   isOrgAdmin,
 }) {
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [link, setLink] = useState("");
   const [deleteLink, setDeleteLink] = useState("");
   const { allPlugins } = useAvailablePlugins();
-  const isMissing = !chatRuntimeContext.userCanUse("share");
+  const isSharingNotAllowed = !chatRuntimeContext.userCanUse("share");
   const buildSharedCharacter = () => {
     const filtered = Object.values(character.assignedPlugins || {})
       .filter(
@@ -51,8 +49,8 @@ export function ShareAgent({
     delete result.trainingFiles;
     return result;
   };
-  const handleClick = async () => {
-    setIsDisabled(true);
+  const createShareLink = async () => {
+    setIsSharing(true);
     setErrorMessage("");
     try {
       const response = await fetch(
@@ -76,12 +74,12 @@ export function ShareAgent({
         setErrorMessage(
           responseData.userMessage || i18n._(somethingWentWrongMessage),
         );
-        setIsDisabled(false);
+        setIsSharing(false);
         return;
       }
       if (!response.ok) {
         setErrorMessage(i18n._(somethingWentWrongMessage));
-        setIsDisabled(false);
+        setIsSharing(false);
         return;
       }
       const responseData = await response.json();
@@ -95,7 +93,7 @@ export function ShareAgent({
       setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
-    setIsDisabled(false);
+    setIsSharing(false);
   };
   return (
     <div>
@@ -107,7 +105,7 @@ export function ShareAgent({
           }}
         />
       </DialogHeading>
-      {isMissing ? (
+      {isSharingNotAllowed ? (
         <Stack mt="2">
           <FeatureUpgradeNotice />
         </Stack>
@@ -120,83 +118,13 @@ export function ShareAgent({
           showManageSharedLinks={showManageSharedLinks}
         />
       ) : (
-        <div>
-          <Stack my="4">
-            <ResponsiveGrid
-              columns={{
-                base: 1,
-                sm: "[auto,1fr]",
-              }}
-              gap={4}
-              align="center"
-            >
-              <Row justify="start" justifySm="end">
-                <ActionButton
-                  data-element-id="agents-share-cloud-button"
-                  disabled={isDisabled || isMissing}
-                  onClick={handleClick}
-                  gap="space1"
-                >
-                  <CloudIcon className="h-5 w-5" />
-                  <span>
-                    <Trans id="WNypG5" /* Secret Link */ />
-                  </span>
-                </ActionButton>
-              </Row>
-              <div>
-                <Trans
-                  id="HlMu3W" /* Anyone with the link can import this agent. Files and the avatar image are not included. */
-                />
-              </div>
-              <Row justify="start" justifySm="end">
-                <ActionButton
-                  data-element-id="agents-share-download-json-button"
-                  disabled={isDisabled}
-                  onClick={() => {
-                    const element = window.document.createElement("a");
-                    const {
-                      deletedAt,
-                      syncedAt,
-                      lastUsedAt,
-                      pinned,
-                      type,
-                      userTags,
-                      ...rest
-                    } = buildSharedCharacter();
-                    const json = JSON.stringify(rest);
-                    const md5HashResult = md5Hash(json);
-                    element.setAttribute(
-                      "href",
-                      "data:application/json;charset=utf-8," +
-                        encodeURIComponent(
-                          JSON.stringify({
-                            checksum: md5HashResult,
-                            data: rest,
-                          }),
-                        ),
-                    );
-                    element.setAttribute(
-                      "download",
-                      `${snakeCase(character.title)}.json`,
-                    );
-                    element.click();
-                  }}
-                  gap="space1"
-                >
-                  <JsonFileIcon className="h-5 w-5" />
-                  <span>
-                    <Trans id="B2Zb_F" /* JSON */ />
-                  </span>
-                </ActionButton>
-              </Row>
-              <div>
-                <Trans
-                  id="A-GBJc" /* Download as a JSON file. Files and the avatar image are not included. */
-                />
-              </div>
-            </ResponsiveGrid>
-          </Stack>
-        </div>
+        <ShareAgentOptions
+          isSharing={isSharing}
+          isSharingNotAllowed={isSharingNotAllowed}
+          createShareLink={createShareLink}
+          buildSharedCharacter={buildSharedCharacter}
+          character={character}
+        />
       )}
       {errorMessage ? (
         <BoldCenteredError>{errorMessage}</BoldCenteredError>

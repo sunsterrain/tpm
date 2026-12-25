@@ -5,7 +5,7 @@ import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { ERROR_NOTICE_CLASS } from "../../../shared/ui/AccountFormStyles.js";
 import { MutedText } from "../../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
-import { MfaProofCancelButton } from "../MfaProofCancelButton.jsx";
+import { MfaProofFields } from "../MfaProofFields.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { WarningAlert } from "../../../shared/ui/blocks/WarningAlert.jsx";
@@ -34,7 +34,7 @@ export function RemoveMethodPanel({
         <MutedText as="p">{description}</MutedText>
       </Stack>
       {needsProof ? (
-        <MfaProofCancelButton
+        <MfaProofFields
           data-element-id={proofFormElementID}
           submitLabel={confirmLabel}
           submitTheme="red"

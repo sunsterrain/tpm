@@ -87,4 +87,8 @@ export const SupportedLocaleCatalogApi = {
   default: SupportedLocaleCatalog,
 };
 
+export const localeNativeNames = Object.fromEntries(
+  SupportedLocaleCatalog.map(({ locale, nativeName }) => [locale, nativeName]),
+);
+
 export default SupportedLocaleCatalog;

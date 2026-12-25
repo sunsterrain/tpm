@@ -1,6 +1,6 @@
 import { GlobeIcon } from "../../shared/icons/GlobeIcon.jsx";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
-import { FolderFilledIcon } from "./MemoryDetailDialog.jsx";
+import { FolderFilledIcon } from "../../shared/icons/FolderFilledIcon.jsx";
 import { i18n } from "@lingui/core";
 
 export const MEMORY_SCOPE_GLOBAL = "global";
@@ -23,17 +23,18 @@ export const memoryScopeStyles = {
   },
 };
 
-export const getMemoryScopeLabel = (scope) =>
-  scope === "global"
-    ? i18n._({
-        id: "2GT3Hf" /* Global */,
-      })
-    : scope === "agent"
-      ? i18n._({
-          id: "iEQQyu" /* Agent */,
-        })
-      : scope === "project"
-        ? i18n._({
-            id: "e0NrBM" /* Project */,
-          })
-        : scope;
+export const getMemoryScopeLabel = (scope) => {
+  if (scope === "global")
+    return i18n._({
+      id: "2GT3Hf" /* Global */,
+    });
+  if (scope === "agent")
+    return i18n._({
+      id: "iEQQyu" /* Agent */,
+    });
+  if (scope === "project")
+    return i18n._({
+      id: "e0NrBM" /* Project */,
+    });
+  return scope;
+};

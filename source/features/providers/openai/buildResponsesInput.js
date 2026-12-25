@@ -67,14 +67,14 @@ function splitProviderToolBlocks(message) {
 
 function convertMessageToResponsesItems({ message, reasoningSupported }) {
   if (message.role === "tool") {
-    var text;
+    const { content } = message;
     return [
       {
         type: "function_call_output",
         call_id: message.tool_call_id,
         output:
-          Array.isArray((text = message.content)) && text.length
-            ? text.map((contentPart) =>
+          Array.isArray(content) && content.length
+            ? content.map((contentPart) =>
                 responsesContentTypesByRole.tool.includes(contentPart?.type)
                   ? filterResponsesContentParts({
                       content: [contentPart],
@@ -85,9 +85,9 @@ function convertMessageToResponsesItems({ message, reasoningSupported }) {
                       text: JSON.stringify(contentPart),
                     },
               )
-            : typeof text == "string"
-              ? text
-              : JSON.stringify(text),
+            : typeof content == "string"
+              ? content
+              : JSON.stringify(content),
       },
     ];
   }
@@ -158,7 +158,7 @@ export const buildResponsesInput = async ({
   externalImageURLSupported = true,
 }) => {
   const { totalSizeInMB } = summarizeAttachmentSizes(messages);
-  const matches = pdfSupported && totalSizeInMB <= 50;
+  const canSendPDFs = pdfSupported && totalSizeInMB <= 50;
   return pickAllowedResponsesItems(
     (
       await Promise.all(
@@ -170,10 +170,8 @@ export const buildResponsesInput = async ({
             const filtered = (
               await Promise.all(
                 message.content.map(async (attachment) => {
-                  const omitAnimatedGifImageResult =
-                    omitAnimatedGifImage(attachment);
-                  if (omitAnimatedGifImageResult)
-                    return omitAnimatedGifImageResult;
+                  const usableAttachment = omitAnimatedGifImage(attachment);
+                  if (usableAttachment) return usableAttachment;
                   if (attachment.type === "tm_image_file") {
                     let url;
                     if (attachment.metadata?.localBlobID) {
@@ -217,7 +215,7 @@ export const buildResponsesInput = async ({
                     ["tm_text_file", "tm_blob_file"].includes(attachment.type)
                   ) {
                     const rawPDF =
-                      matches &&
+                      canSendPDFs &&
                       attachment.metadata?.fileFormat === "pdf" &&
                       attachment.metadata?.size < 0x3200000;
                     if (rawPDF && attachment.sync?.url)

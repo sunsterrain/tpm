@@ -117,7 +117,7 @@ export function ChatHeaderMoreButton(props) {
   );
 }
 
-export function ItemDataElementIdItemIdSection(props) {
+export function HeaderActionItem(props) {
   return (
     <Stack
       hoverFill="glassPressed"

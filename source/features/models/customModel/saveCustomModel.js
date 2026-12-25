@@ -6,7 +6,7 @@ export async function saveCustomModel(
     setModelTitle,
     getParameterGroup,
     hasAWSCredentials,
-    el,
+    modelTitle,
     isAutoCheckInitiallyOn,
     isExistingModel,
     onAdd,
@@ -48,7 +48,7 @@ export async function saveCustomModel(
     (customModelTestingOptions.apiType === "bedrock-claude"
       ? hasAWSCredentials(customModelTestingOptions)
       : endpoint) &&
-    el &&
+    modelTitle &&
     modelID &&
     apiType
   ) {

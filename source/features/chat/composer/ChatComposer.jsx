@@ -74,7 +74,7 @@ export function ChatComposer(props) {
     onOpenShareChatPopup,
     initialChatSystemMessage,
     chatController,
-    setKBWelcomePopup,
+    setIsKbWelcomeDialogOpen,
     setCloudStorageExceedPopupData,
   } = page;
 
@@ -316,7 +316,7 @@ export function ChatComposer(props) {
     setEnableKB: composer.setEnableKB,
     dialogs: composer.dialogs,
     setIsTemporaryChat: composer.setIsTemporaryChat,
-    setKBWelcomePopup,
+    setIsKbWelcomeDialogOpen,
     setWebSearchSources: composer.composerState.setWebSearchSources,
     setSnapshotID: composer.setSnapshotID,
     setPluginInputRequest: composer.setPluginInputRequest,

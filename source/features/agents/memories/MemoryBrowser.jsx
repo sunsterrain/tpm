@@ -1,0 +1,257 @@
+import { MemoryResults } from "./MemoryResults.jsx";
+
+import { useDeletedMemoryIDs } from "../agentPreferences.js";
+import { useFolderList } from "../../chat/history/chatListPreferences.js";
+import {
+  MEMORY_SCOPE_GLOBAL,
+  MEMORY_SCOPE_AGENT,
+  MEMORY_SCOPE_PROJECT,
+  getMemoryScopeLabel,
+} from "../memoriesHelpers.js";
+
+import {
+  filterMemoriesByScopes,
+  getMemoryTitleAndDescription,
+} from "../memoryCommandRuntimeHelpers.js";
+import { removeMemory, EMPTY_MEMORIES } from "../MemoryCommandRuntime.js";
+import { localizeExamplesFolderTitle } from "../../chat/history/ExamplesFolderLocalization.js";
+import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
+import { useUserCharacters } from "../useUserCharacters.js";
+import { useUserMemories } from "../../../services/sync/useUserMemories.js";
+import { useSession } from "../../../services/sync/Session.js";
+import { i18n } from "@lingui/core";
+
+import { useCallback, useMemo, useState } from "react";
+
+export function MemoryBrowser() {
+  const { userMemories, setUserMemories } = useUserMemories();
+  const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
+  const { scheduleSync } = useSession();
+  const [userCharacters] = useUserCharacters(null);
+  const [folderList] = useFolderList([]);
+  const chatRuntimeContext = useChatRuntimeContext();
+  const [scopeFilter, setScopeFilter] = useState("all");
+  const [searchText, setSearchText] = useState("");
+  const [memory, setMemory] = useState(null);
+  const systemCharacters = useMemo(
+    () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
+    [chatRuntimeContext?.serverHostConfig?.systemCharacters],
+  );
+  const agentTitlesByID = useMemo(() => {
+    const map = new Map();
+    for (const item of [...(userCharacters || []), ...systemCharacters]) {
+      if (item?.id) {
+        map.set(item.id, item.title || item.id);
+      }
+    }
+    return map;
+  }, [userCharacters, systemCharacters]);
+  const projectTitlesByID = useMemo(() => {
+    const map = new Map();
+    for (const folder of folderList || []) {
+      if (folder?.id) {
+        map.set(folder.id, localizeExamplesFolderTitle(folder) || folder.id);
+      }
+    }
+    return map;
+  }, [folderList]);
+  const store = useMemo(
+    () => (Array.isArray(userMemories) ? userMemories : EMPTY_MEMORIES),
+    [userMemories],
+  );
+  const memoryDetailsByID = useMemo(
+    () => new Map(store.map((item) => [item.id, getMemoryTitleAndDescription(item)])),
+    [store],
+  );
+  const agentIDs = useMemo(
+    () =>
+      [
+        ...new Set(
+          store
+            .filter((item) => item.scope === "agent" && item.entityID)
+            .map((item) => item.entityID),
+        ),
+      ].sort((left, right) =>
+        (agentTitlesByID.get(left) || left).localeCompare(
+          agentTitlesByID.get(right) || right,
+          undefined,
+          {
+            sensitivity: "base",
+          },
+        ),
+      ),
+    [store, agentTitlesByID],
+  );
+  const projectIDs = useMemo(
+    () =>
+      [
+        ...new Set(
+          store
+            .filter((item) => item.scope === "project" && item.entityID)
+            .map((item) => item.entityID),
+        ),
+      ].sort((left, right) =>
+        (projectTitlesByID.get(left) || left).localeCompare(
+          projectTitlesByID.get(right) || right,
+          undefined,
+          {
+            sensitivity: "base",
+          },
+        ),
+      ),
+    [store, projectTitlesByID],
+  );
+  const scopeOptions = useMemo(
+    () => [
+      {
+        scope: "global",
+        entityID: null,
+      },
+      ...agentIDs.map((entityID) => ({
+        scope: "agent",
+        entityID,
+      })),
+      ...projectIDs.map((entityID) => ({
+        scope: "project",
+        entityID,
+      })),
+    ],
+    [agentIDs, projectIDs],
+  );
+  const scopes = useMemo(() => {
+    if (scopeFilter === "all") return scopeOptions;
+    if (scopeFilter === MEMORY_SCOPE_GLOBAL)
+      return [
+        {
+          scope: "global",
+          entityID: null,
+        },
+      ];
+    if (scopeFilter === MEMORY_SCOPE_AGENT)
+      return agentIDs.map((entityID) => ({
+        scope: "agent",
+        entityID,
+      }));
+    if (scopeFilter === MEMORY_SCOPE_PROJECT)
+      return projectIDs.map((entityID) => ({
+        scope: "project",
+        entityID,
+      }));
+    return scopeOptions;
+  }, [scopeFilter, scopeOptions, agentIDs, projectIDs]);
+  const getScope = useCallback(
+    ({ scope, entityID }) => {
+      if (scope === "global")
+        return i18n._({
+          id: "2GT3Hf" /* Global */,
+        });
+      if (scope === "agent")
+        return (
+          agentTitlesByID.get(entityID) ||
+          i18n._({
+            id: "Ef7StM" /* Unknown */,
+          })
+        );
+      if (scope === "project")
+        return (
+          projectTitlesByID.get(entityID) ||
+          i18n._({
+            id: "Ef7StM" /* Unknown */,
+          })
+        );
+      return scope;
+    },
+    [agentTitlesByID, projectTitlesByID],
+  );
+  const sortedMemories = useMemo(() => {
+    const sorted = filterMemoriesByScopes({
+      store,
+      scopes,
+    }).sort((left, right) => new Date(right.updatedAt) - new Date(left.updatedAt));
+    const lowerCased = searchText.trim().toLowerCase();
+    return lowerCased
+      ? sorted.filter((item) =>
+          [
+            memoryDetailsByID.get(item.id).title,
+            item.detail,
+            getMemoryScopeLabel(item.scope),
+            getScope({
+              scope: item.scope,
+              entityID: item.entityID,
+            }),
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(lowerCased),
+        )
+      : sorted;
+  }, [store, memoryDetailsByID, scopes, searchText, getScope]);
+  const scopeFilterOptions = useMemo(
+    () => [
+      {
+        value: "all",
+        label: i18n._({
+          id: "pcp7Qu" /* All memories */,
+        }),
+      },
+      {
+        value: MEMORY_SCOPE_GLOBAL,
+        label: i18n._({
+          id: "2GT3Hf" /* Global */,
+        }),
+      },
+      {
+        value: MEMORY_SCOPE_AGENT,
+        label: i18n._({
+          id: "iEQQyu" /* Agent */,
+        }),
+      },
+      {
+        value: MEMORY_SCOPE_PROJECT,
+        label: i18n._({
+          id: "e0NrBM" /* Project */,
+        }),
+      },
+    ],
+    [],
+  );
+  const handleScheduleSync = async (memoryToDelete) => {
+    await setUserMemories(
+      (previousUserMemories) =>
+        removeMemory({
+          store: previousUserMemories,
+          id: memoryToDelete.id,
+        }).store,
+    );
+    setDeletedMemoryIDs((previousDeletedMemoryIDs) => [
+      ...previousDeletedMemoryIDs,
+      memoryToDelete.id,
+    ]);
+    scheduleSync();
+  };
+  const emptyMessage =
+    store.length === 0
+      ? i18n._({
+          id: "Tpp4Di" /* Nothing saved yet. */,
+        })
+      : i18n._({
+          id: "1EWoXy" /* No matching memories. */,
+        });
+  return (
+    <MemoryResults
+      searchText={searchText}
+      setSearchText={setSearchText}
+      scopeFilter={scopeFilter}
+      setScopeFilter={setScopeFilter}
+      scopeOptions={scopeFilterOptions}
+      sortedMemories={sortedMemories}
+      emptyMessage={emptyMessage}
+      getScope={getScope}
+      setMemory={setMemory}
+      memoryDetailsByID={memoryDetailsByID}
+      handleScheduleSync={handleScheduleSync}
+      memory={memory}
+    />
+  );
+}

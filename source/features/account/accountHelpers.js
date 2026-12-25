@@ -7,7 +7,7 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { getTrackingApiOrigin } from "../../services/browser/RuntimeEnvironment.js";
 import { v4 as uuidv4 } from "uuid";
 import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.js";
-import { roundToBillions, UsageLimitUtilities_w } from "./UsageLimitUtilities.js";
+import { roundToBillions, REFERRAL_BONUS_CAP_TOKENS } from "./UsageLimitUtilities.js";
 
 const options = {
   day: {
@@ -39,7 +39,7 @@ export const billingIntervalLabels = {
   },
 };
 
-const _ = {
+const statusLabels = {
   active: {
     id: "F6pfE9" /* Active */,
   },
@@ -87,6 +87,22 @@ export const planIntervalPerLabels = {
   },
 };
 
+function getOrCreateClientID() {
+  try {
+    const storedValue = window.localStorage.getItem(text);
+    if (
+      storedValue &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(storedValue)
+    )
+      return storedValue;
+    const newID = uuidv4();
+    window.localStorage.setItem(text, newID);
+    return newID;
+  } catch {
+    return null;
+  }
+}
+
 export function handleI18nInterval({ i18n, interval, count = 1 }) {
   if (!interval) return "";
   const option = options[interval];
@@ -102,7 +118,7 @@ export function handleI18nInterval({ i18n, interval, count = 1 }) {
 }
 
 export function translateSubscriptionStatus({ i18n, status }) {
-  const statusLabel = _[status];
+  const statusLabel = statusLabels[status];
   return statusLabel ? i18n._(statusLabel) : status;
 }
 
@@ -332,21 +348,7 @@ export const handlePagehide = () => {
   if (items.length === 0) return;
   const events = items;
   items = [];
-  const clientID = (() => {
-    try {
-      const storedValue = window.localStorage.getItem(text);
-      if (
-        storedValue &&
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(storedValue)
-      )
-        return storedValue;
-      const uuidv4Result = uuidv4();
-      window.localStorage.setItem(text, uuidv4Result);
-      return uuidv4Result;
-    } catch {
-      return null;
-    }
-  })();
+  const clientID = getOrCreateClientID();
   if (!clientID) return;
   const payload = {
     c: clientID,
@@ -434,4 +436,4 @@ export const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => 
   }
 };
 
-export const referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
+export const referralBonusHardCapGB = roundToBillions(REFERRAL_BONUS_CAP_TOKENS);

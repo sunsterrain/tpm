@@ -26,7 +26,7 @@ export function ChatModelInfoDialog() {
       data-element-id="chat-model-info-dialog"
       open={!!modelInfoDialogModel}
       setOpen={setModelInfoDialogModel}
-      wide={!!fallbackCharacter}
+      size={fallbackCharacter ? "lg" : undefined}
     >
       {modelInfoDialogModel ? (
         fallbackCharacter ? (

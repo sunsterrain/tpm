@@ -6,10 +6,10 @@ import {
 import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
 
 export async function attachmentCmdHandler({ callID, params, modelInfo }) {
-  const tryParseJsonResult = typeof params == "string" ? tryParseJson(params) : params;
+  const parsedJson = typeof params == "string" ? tryParseJson(params) : params;
   try {
     const paramsGetAttachmentsByIDs = await handleParamsGetAttachmentsByIDs({
-      params: tryParseJsonResult,
+      params: parsedJson,
       getAttachmentsByIDs: async (attachmentIDs) =>
         await this._createPresignedURLsForAttachments(
           await this.getAttachmentsByIDs(attachmentIDs),
@@ -25,7 +25,7 @@ export async function attachmentCmdHandler({ callID, params, modelInfo }) {
       pluginUUID: ATTACHMENTS_PLUGIN.uuid,
       pluginResponse: {
         type: "respond_to_ai",
-        inputParams: tryParseJsonResult,
+        inputParams: parsedJson,
       },
     });
   } catch (error) {

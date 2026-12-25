@@ -10,6 +10,27 @@ import { isSkillPlugin, SKILL_RUNTIME_ID } from "../agents/skills.js";
 import { TOOLBOX_PLUGIN } from "./Toolbox.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 
+function PluginIconImage({ plugin }) {
+  if (plugin?.iconURL)
+    return (
+      <img
+        src={plugin.iconURL}
+        className={joinClassNames(
+          "w-full h-full rounded object-contain",
+          plugin.iconURL?.endsWith(".svg") ? "dark:invert " : "",
+        )}
+      />
+    );
+  if (plugin?.emoji) return <span>{plugin?.emoji}</span>;
+  if (isSkillPlugin(plugin) || plugin?.id === SKILL_RUNTIME_ID)
+    return <SparkleHexagonIcon className="w-full h-full" />;
+  if (plugin?.id === MEMORY_RUNTIME_ID) return <BookIcon className="w-full h-full" />;
+  if (plugin?.id === ATTACHMENT_CMD_TYPE) return <PaperclipIcon className="w-full h-full" />;
+  if (plugin?.id === TOOLBOX_PLUGIN.id) return <OpenPackageIcon className="w-full h-full" />;
+  if (plugin?.mcpDetails?.generated) return <HammerIcon className="w-7 h-7" />;
+  return <ModularGridIcon className="w-4 h-4" />;
+}
+
 export function PluginIcon({ plugin, size = "small", className }) {
   return (
     <div
@@ -23,29 +44,7 @@ export function PluginIcon({ plugin, size = "small", className }) {
         }[size] + " align-middle inline-flex items-center justify-center text-center"
       }
     >
-      {plugin?.iconURL ? (
-        <img
-          src={plugin.iconURL}
-          className={joinClassNames(
-            "w-full h-full rounded object-contain",
-            plugin.iconURL?.endsWith(".svg") ? "dark:invert " : "",
-          )}
-        />
-      ) : plugin?.emoji ? (
-        <span>{plugin?.emoji}</span>
-      ) : isSkillPlugin(plugin) || plugin?.id === SKILL_RUNTIME_ID ? (
-        <SparkleHexagonIcon className="w-full h-full" />
-      ) : plugin?.id === MEMORY_RUNTIME_ID ? (
-        <BookIcon className="w-full h-full" />
-      ) : plugin?.id === ATTACHMENT_CMD_TYPE ? (
-        <PaperclipIcon className="w-full h-full" />
-      ) : plugin?.id === TOOLBOX_PLUGIN.id ? (
-        <OpenPackageIcon className="w-full h-full" />
-      ) : plugin?.mcpDetails?.generated ? (
-        <HammerIcon className="w-7 h-7" />
-      ) : (
-        <ModularGridIcon className="w-4 h-4" />
-      )}
+      <PluginIconImage plugin={plugin} />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { Heading } from "../../shared/ui/Heading.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-export function ActionRequiredThisServerLicenCard(props) {
+export function ServerLicenseWarningBar(props) {
   return (
     <Box
       fullWidth

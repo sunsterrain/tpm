@@ -6,7 +6,10 @@ import {
   PROVIDER_TOOL_CALL_RESULT_TYPE,
 } from "../ProviderToolConstants.js";
 
-const _ = ["bash_code_execution", "text_editor_code_execution"];
+const CODE_EXECUTION_TOOL_NAMES = [
+  "bash_code_execution",
+  "text_editor_code_execution",
+];
 const items = [
   "bash_code_execution_tool_result",
   "text_editor_code_execution_tool_result",
@@ -50,7 +53,7 @@ export const convertAnthropicCodeExecutionContent = ({ content }) =>
     ? content.map((originalCall) => {
         if (
           originalCall?.type === "server_tool_use" &&
-          _.includes(originalCall?.name)
+          CODE_EXECUTION_TOOL_NAMES.includes(originalCall?.name)
         )
           return {
             type: PROVIDER_TOOL_CALL_TYPE,
@@ -231,7 +234,7 @@ export const sanitizeClaudeContentBlocks = (content = [], { role } = {}) =>
 const IGNORED_STREAM_LINES = [": OPENROUTER PROCESSING"];
 export const applyClaudeStreamEvent = (
   props,
-  message2,
+  streamedMessage,
   json,
   onUpdate,
   onError,
@@ -254,27 +257,29 @@ export const applyClaudeStreamEvent = (
       }
       if (props === "message_start") {
         const message = error.message;
-        for (const key in message) message2[key] = message[key];
+        for (const key in message) streamedMessage[key] = message[key];
       } else if (props === "message_delta") {
         const delta = error?.delta;
-        for (const key in delta) message2[key] = delta[key];
+        for (const key in delta) streamedMessage[key] = delta[key];
         for (const key in error.usage) {
-          message2.usage = message2.usage || {};
-          message2.usage[key] = error.usage[key];
+          streamedMessage.usage = streamedMessage.usage || {};
+          streamedMessage.usage[key] = error.usage[key];
         }
       } else if (props === "content_block_delta") {
         const delta = error?.delta;
         if (delta?.type === "text_delta") {
-          if (typeof message2.content == "string")
-            message2.content += delta.text;
+          if (typeof streamedMessage.content == "string")
+            streamedMessage.content += delta.text;
           else {
-            const lastBlock = message2.content[message2.content.length - 1];
+            const lastBlock =
+              streamedMessage.content[streamedMessage.content.length - 1];
             lastBlock.text += delta.text;
           }
         } else if (delta?.type === "citations_delta") {
-          if (typeof message2.content == "string");
+          if (typeof streamedMessage.content == "string");
           else {
-            const lastBlock = message2.content[message2.content.length - 1];
+            const lastBlock =
+              streamedMessage.content[streamedMessage.content.length - 1];
             if (!Array.isArray(lastBlock.citations)) {
               lastBlock.citations = [];
             }
@@ -283,22 +288,25 @@ export const applyClaudeStreamEvent = (
             }
           }
         } else if (delta?.type === "input_json_delta") {
-          const lastBlock = message2.content[message2.content.length - 1];
+          const lastBlock =
+            streamedMessage.content[streamedMessage.content.length - 1];
           lastBlock.input_json_string = lastBlock.input_json_string || "";
           lastBlock.input_json_string += delta.partial_json;
         } else if (delta?.type === "thinking_delta") {
-          const lastBlock = message2.content[message2.content.length - 1];
+          const lastBlock =
+            streamedMessage.content[streamedMessage.content.length - 1];
           lastBlock.thinking += delta.thinking || "";
           if (!lastBlock._reasoning_start) {
             lastBlock._reasoning_start = Date.now();
           }
         } else if (delta?.type === "signature_delta") {
-          const lastBlock = message2.content[message2.content.length - 1];
+          const lastBlock =
+            streamedMessage.content[streamedMessage.content.length - 1];
           lastBlock.signature += delta.signature || "";
         }
       } else if (props === "content_block_start") {
         const content_block = error.content_block;
-        message2.content = message2.content || [];
+        streamedMessage.content = streamedMessage.content || [];
         if (content_block?.type === "thinking") {
           content_block._reasoning_start = Date.now();
         }
@@ -309,9 +317,10 @@ export const applyClaudeStreamEvent = (
         ) {
           content_block.citations = [];
         }
-        message2.content.push(content_block);
+        streamedMessage.content.push(content_block);
       } else if (props === "content_block_stop") {
-        const message = message2.content[message2.content.length - 1];
+        const message =
+          streamedMessage.content[streamedMessage.content.length - 1];
         if (typeof message.input_json_string == "string") {
           try {
             if (message.input_json_string) {
@@ -326,8 +335,8 @@ export const applyClaudeStreamEvent = (
           message._reasoning_finish = Date.now();
         }
       }
-      onUpdate(message2);
-      return message2?.stop_reason;
+      onUpdate(streamedMessage);
+      return streamedMessage?.stop_reason;
     } catch (error) {
       console.error("stream error", error);
     }

@@ -1,3 +1,5 @@
+import { PluginEditorActions } from "./PluginEditorActions.jsx";
+import { BuiltInPluginActions } from "./BuiltInPluginActions.jsx";
 import { PluginDetailsSection } from "./editor/sections/PluginDetailsSection.jsx";
 import { PluginUserSettingsSection } from "./editor/sections/PluginUserSettingsSection.jsx";
 import { PluginAuthenticationSection } from "./editor/sections/PluginAuthenticationSection.jsx";
@@ -5,20 +7,16 @@ import { PluginPermissionsSection } from "./editor/sections/PluginPermissionsSec
 import { PluginContextSection } from "./editor/sections/PluginContextSection.jsx";
 import { PluginFunctionsSection } from "./editor/sections/PluginFunctionsSection.jsx";
 import { PluginJsonSection } from "./editor/sections/PluginJsonSection.jsx";
-import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIcon.jsx";
-import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { OpenBookIcon } from "../../shared/icons/OpenBookIcon.jsx";
 import { PluginsEditorModeTab } from "./editor/PluginsEditorModeTab.jsx";
 import { authTypeOptions, PluginValidationError } from "./pluginsHelpers.js";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
-import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
+
 import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
-import { ERROR_NOTICE_CLASS, WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { ErrorNotice } from "../../shared/ui/ErrorNotice.jsx";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
@@ -31,7 +29,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useCallback, useMemo, useState } from "react";
 import stableStringify from "fast-json-stable-stringify";
-import { PluginsPreviewSettingsButton } from "./PluginsPreviewSettingsButton.jsx";
+import { PluginPreview } from "./PluginPreview.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
@@ -60,7 +58,7 @@ export function PluginEditor({
   sharedOAuthConnections,
 }) {
   const { i18n, _ } = useLingui();
-  const mapped = authTypeOptions.map(({ labelMsg, ...rest }) => ({
+  const authenticationTypeOptions = authTypeOptions.map(({ labelMsg, ...rest }) => ({
     ...rest,
     label: labelMsg ? i18n._(labelMsg) : rest.label,
   }));
@@ -81,18 +79,18 @@ export function PluginEditor({
     },
   ];
   const [tabID, setTabID] = useState("manually");
-  const [pluginFunctions2, setPluginFunctions] = useState(plugin.pluginFunctions || []);
+  const [draftFunctions, setDraftFunctions] = useState(plugin.pluginFunctions || []);
   const [permissions, setPermissions] = useState(plugin.permissions || []);
   const [pluginTitle, setPluginTitle] = useState(plugin.title);
   const [editedIconURL, setEditedIconURL] = useState(plugin.iconURL);
-  const [overviewMarkdown2, setOverviewMarkdown] = useState(plugin.overviewMarkdown);
+  const [draftOverview, setDraftOverview] = useState(plugin.overviewMarkdown);
   const [userSettingsJSON, setUserSettingsJSON] = useState(
     plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null,
   );
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
     plugin.dynamicContextEndpoints || [],
   );
-  const [authenticationType2, setAuthenticationType] = useState(
+  const [draftAuthenticationType, setDraftAuthenticationType] = useState(
     plugin.authenticationType || "AUTH_TYPE_NONE",
   );
   const [oauthConfig, setOauthConfig] = useState(plugin.oauthConfig || null);
@@ -123,13 +121,13 @@ export function PluginEditor({
       ? await httpActionTestFunction(httpActionToTest, options)
       : await runHTTPAction(httpActionToTest, options);
   };
-  const getPluginFunctions2 = useMemo(
+  const resolvedFunctions = useMemo(
     () =>
       getPluginFunctions({
         ...plugin,
-        pluginFunctions: pluginFunctions2,
+        pluginFunctions: draftFunctions,
       }),
-    [pluginFunctions2, plugin],
+    [draftFunctions, plugin],
   );
   const buildPlugin = useCallback(() => {
     let id;
@@ -138,10 +136,10 @@ export function PluginEditor({
     let overviewMarkdown;
     let userSettings;
     let authenticationType;
-    let oauthConfig2;
-    let dynamicContextEndpoints2;
-    let permissions2;
-    let sharedOAuthConnectionID2;
+    let parsedOAuthConfig;
+    let parsedDynamicContextEndpoints;
+    let parsedPermissions;
+    let parsedSharedOAuthConnectionID;
     let pluginFunctions;
     let pluginFunction;
     if (tabID === "json") {
@@ -154,10 +152,10 @@ export function PluginEditor({
           overviewMarkdown,
           userSettings,
           authenticationType = "AUTH_TYPE_NONE",
-          oauthConfig: oauthConfig2,
-          dynamicContextEndpoints: dynamicContextEndpoints2,
-          permissions: permissions2,
-          sharedOAuthConnectionID: sharedOAuthConnectionID2,
+          oauthConfig: parsedOAuthConfig,
+          dynamicContextEndpoints: parsedDynamicContextEndpoints,
+          permissions: parsedPermissions,
+          sharedOAuthConnectionID: parsedSharedOAuthConnectionID,
           pluginFunctions,
           ...pluginFunction
         } = parsed);
@@ -187,22 +185,22 @@ export function PluginEditor({
     } else {
       title = pluginTitle;
       iconURL = editedIconURL;
-      overviewMarkdown = overviewMarkdown2;
-      dynamicContextEndpoints2 = dynamicContextEndpoints;
-      permissions2 = permissions;
-      authenticationType = authenticationType2;
-      oauthConfig2 = oauthConfig;
-      sharedOAuthConnectionID2 = sharedOAuthConnectionID;
-      pluginFunctions = getPluginFunctions2;
+      overviewMarkdown = draftOverview;
+      parsedDynamicContextEndpoints = dynamicContextEndpoints;
+      parsedPermissions = permissions;
+      authenticationType = draftAuthenticationType;
+      parsedOAuthConfig = oauthConfig;
+      parsedSharedOAuthConnectionID = sharedOAuthConnectionID;
+      pluginFunctions = resolvedFunctions;
       id = plugin.id || plugin.uuid;
       if (
         !(
           plugin.id ||
-          pluginFunctions2?.length !== 1 ||
-          pluginFunctions2[0].id !== "LEGACY_DEFAULT_FUNCTION"
+          draftFunctions?.length !== 1 ||
+          draftFunctions[0].id !== "LEGACY_DEFAULT_FUNCTION"
         )
       ) {
-        id = pluginFunctions2[0].openaiSpec?.name || plugin.uuid;
+        id = draftFunctions[0].openaiSpec?.name || plugin.uuid;
       }
       try {
         if (userSettingsJSON?.trim()) {
@@ -259,34 +257,34 @@ export function PluginEditor({
       userSettings: userSettings || null,
       authenticationType,
       pluginFunctions,
-      oauthConfig: oauthConfig2,
-      sharedOAuthConnectionID: sharedOAuthConnectionID2,
-      dynamicContextEndpoints: dynamicContextEndpoints2,
-      permissions: permissions2,
+      oauthConfig: parsedOAuthConfig,
+      sharedOAuthConnectionID: parsedSharedOAuthConnectionID,
+      dynamicContextEndpoints: parsedDynamicContextEndpoints,
+      permissions: parsedPermissions,
       syncedAt: null,
     };
   }, [
     tabID,
     pluginTitle,
     editedIconURL,
-    overviewMarkdown2,
+    draftOverview,
     userSettingsJSON,
     dynamicContextEndpoints,
     permissions,
-    authenticationType2,
+    draftAuthenticationType,
     oauthConfig,
     sharedOAuthConnectionID,
     plugin,
     pluginJSON,
-    pluginFunctions2,
-    getPluginFunctions2,
+    draftFunctions,
+    resolvedFunctions,
     _,
   ]);
-  const handleClick = () => {
+  const saveBuiltPlugin = () => {
     setError("");
     try {
-      const callbackResult = buildPlugin();
-      onSaved(callbackResult);
+      const builtPlugin = buildPlugin();
+      onSaved(builtPlugin);
     } catch (error) {
       if (error instanceof PluginValidationError) {
         setError(
@@ -303,7 +301,7 @@ export function PluginEditor({
   const additionalVariables = [
     ...PluginImportAndValidation.parsedVariablesFromSpec(null, userSettingsJSON),
     ...extraHTTPActionVariables,
-    ...(authenticationType2 === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
+    ...(draftAuthenticationType === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
   ];
   const draftPlugin = useMemo(() => {
     try {
@@ -316,7 +314,7 @@ export function PluginEditor({
     () => previewPlugin && stableStringify(draftPlugin) !== stableStringify(previewPlugin),
     [draftPlugin, previewPlugin],
   );
-  const handleClick2 = () => {
+  const savePlugin = () => {
     let plugin;
     try {
       plugin = buildPlugin();
@@ -358,103 +356,24 @@ export function PluginEditor({
           </InlineLink>
         </NeedHelpCreatingPluginsRow>
         {isAdmin ? (
-          <WrappingRow align="center" gap="2">
-            {error ? <ErrorNotice>{error}</ErrorNotice> : null}
-            <WrappingRow align="center" gap="2">
-              {plugin.system ? (
-                <span className={WARNING_NOTICE_CLASS}>
-                  <Trans
-                    id="XmhWD2" /* This is a built-in system plugin, you can view the details but cannot edit or delete it. */
-                  />
-                </span>
-              ) : (
-                <>
-                  <ThemedButton
-                    data-element-id="plugins-editor-header-cancel-button"
-                    theme="light-slate"
-                    onClick={onCanceled}
-                  >
-                    <CloseIcon className="w-4 h-4" />
-                    <span>
-                      <Trans id="dEgA5A" /* Cancel */ />
-                    </span>
-                  </ThemedButton>
-                  <ThemedButton
-                    data-element-id="plugins-editor-header-save-button"
-                    onClick={handleClick}
-                    type="submit"
-                    disabled={loading || readOnly}
-                  >
-                    {loading ? (
-                      <LoadingSpinner className="w-4 h-4" />
-                    ) : plugin.id ? null : (
-                      <PlusIcon className="w-4 h-4" />
-                    )}
-                    <span>
-                      {isAdmin === "create"
-                        ? _({
-                            id: "tZF1VG" /* Add plugin */,
-                          })
-                        : _({
-                            id: "cGD2Qu" /* Update plugin */,
-                          })}
-                    </span>
-                  </ThemedButton>
-                </>
-              )}
-            </WrappingRow>
-          </WrappingRow>
+          <PluginEditorActions
+            error={error}
+            plugin={plugin}
+            onCanceled={onCanceled}
+            onSave={saveBuiltPlugin}
+            loading={loading}
+            readOnly={readOnly}
+            isAdmin={isAdmin}
+          />
         ) : (
           <>
-            <WrappingRow align="center" gap="2">
-              {isSystemPlugin && !plugin.internalPlugin ? (
-                <ConfirmationButton
-                  data-element-id="plugins-editor-duplicate-button"
-                  onConfirmed={onDuplicated}
-                  confirmText={() => (
-                    <ThemedButton
-                      data-element-id="plugins-editor-duplicate-confirm-button"
-                      as="span"
-                      theme="light-slate"
-                    >
-                      <OverlappingSquaresIcon className="w-4 h-4" />
-                      <span>
-                        <Trans id="Aqw8Kb" /* Sure? */ />
-                      </span>
-                    </ThemedButton>
-                  )}
-                >
-                  <ThemedButton
-                    data-element-id="plugins-editor-duplicate-initial-button"
-                    as="span"
-                    theme="light-slate"
-                  >
-                    <OverlappingSquaresIcon className="w-4 h-4" />
-                    <span>
-                      <Trans id="euc6Ns" /* Duplicate */ />
-                    </span>
-                  </ThemedButton>
-                </ConfirmationButton>
-              ) : null}
-              <ThemedButton
-                data-element-id="plugins-editor-cancel-button"
-                theme="light-slate"
-                onClick={onCanceled}
-              >
-                <CloseIcon className="w-4 h-4" />
-                <span>
-                  <Trans id="dEgA5A" /* Cancel */ />
-                </span>
-              </ThemedButton>
-              {isSystemPlugin ? null : (
-                <ThemedButton data-element-id="plugins-editor-save-button" onClick={handleClick}>
-                  <CheckIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="tfDRzk" /* Save */ />
-                  </span>
-                </ThemedButton>
-              )}
-            </WrappingRow>
+            <BuiltInPluginActions
+              isSystemPlugin={isSystemPlugin}
+              plugin={plugin}
+              onDuplicated={onDuplicated}
+              onCanceled={onCanceled}
+              onSave={saveBuiltPlugin}
+            />
             {error ? (
               <Stack fullWidth className={joinClassNames(ERROR_NOTICE_CLASS)}>
                 {error}
@@ -487,8 +406,8 @@ export function PluginEditor({
               setPluginTitle={setPluginTitle}
               iconURL={editedIconURL}
               setIconURL={setEditedIconURL}
-              overviewMarkdown={overviewMarkdown2}
-              setOverviewMarkdown={setOverviewMarkdown}
+              overviewMarkdown={draftOverview}
+              setDraftOverview={setDraftOverview}
             />
           }
           userSettings={
@@ -503,10 +422,10 @@ export function PluginEditor({
           }
           authentication={
             <PluginAuthenticationSection
-              mapped={mapped}
-              authenticationType={authenticationType2}
+              authenticationTypeOptions={authenticationTypeOptions}
+              authenticationType={draftAuthenticationType}
               _={_}
-              setAuthenticationType={setAuthenticationType}
+              setDraftAuthenticationType={setDraftAuthenticationType}
               loading={loading}
               readOnly={readOnly}
               links={links}
@@ -540,15 +459,15 @@ export function PluginEditor({
           }
           functions={
             <PluginFunctionsSection
-              getPluginFunctions={getPluginFunctions2}
+              getPluginFunctions={resolvedFunctions}
               loading={loading}
               readOnly={readOnly}
               additionalVariables={additionalVariables}
               links={links}
               runTestHttpAction={runTestHttpAction}
               pluginFunctionID={pluginFunctionID}
-              pluginFunctions={pluginFunctions2}
-              setPluginFunctions={setPluginFunctions}
+              pluginFunctions={draftFunctions}
+              setDraftFunctions={setDraftFunctions}
               setPluginFunctionID={setPluginFunctionID}
             />
           }
@@ -578,7 +497,7 @@ export function PluginEditor({
                     <ThemedButton
                       data-element-id="plugins-editor-refresh-preview-button"
                       theme="light-slate"
-                      onClick={handleClick2}
+                      onClick={savePlugin}
                     >
                       <RefreshIcon className="w-4 h-4" />
                       <span>
@@ -587,14 +506,14 @@ export function PluginEditor({
                     </ThemedButton>
                   </PreviewOutdatedRow>
                 ) : null}
-                <PluginsPreviewSettingsButton plugin={previewPlugin} key={previewKey} />
+                <PluginPreview plugin={previewPlugin} key={previewKey} />
               </Stack>
             ) : (
               <ShowPluginPreviewSection>
                 <ThemedButton
                   data-element-id="plugins-editor-show-preview-button"
                   theme="slate"
-                  onClick={handleClick2}
+                  onClick={savePlugin}
                 >
                   <Trans id="Ytze2W" /* Show plugin preview */ />
                 </ThemedButton>

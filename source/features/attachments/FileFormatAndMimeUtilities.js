@@ -67,7 +67,7 @@ const options = {
   tex: "latex",
 };
 
-const hasCodeExtension2 = (fileExtension) => options[fileExtension] || null;
+const getCodeLanguage = (fileExtension) => options[fileExtension] || null;
 export const DOCUMENT_FILE_FORMAT = Object.freeze({
   TEXT: "text",
   PDF: "pdf",
@@ -139,13 +139,10 @@ const toLowerCaseText = (text) =>
   typeof text == "string" ? text.toLowerCase() : "";
 
 export const getFileFormatFromMimeType = (text) => {
-  const toLowerCaseTextResult = toLowerCaseText(text);
-  if (!toLowerCaseTextResult) return null;
+  const lowercaseText = toLowerCaseText(text);
+  if (!lowercaseText) return null;
   for (const item of DOCUMENT_FORMATS) {
-    if (
-      item.mimeTypes?.has(toLowerCaseTextResult) ||
-      item.matchMime?.(toLowerCaseTextResult)
-    )
+    if (item.mimeTypes?.has(lowercaseText) || item.matchMime?.(lowercaseText))
       return item.fileFormat;
   }
   return null;
@@ -226,32 +223,26 @@ const IMAGE_MIME_TYPES = new Set([
 ]);
 
 export const hasCodeExtension = (attachment) =>
-  hasCodeExtension2(getFileExtension(attachment.metadata?.name));
+  getCodeLanguage(getFileExtension(attachment.metadata?.name));
 
 function getMediaFileFormat({ extension, mimeType }) {
-  return mimeType.startsWith("audio/")
-    ? FILE_FORMAT.AUDIO
-    : mimeType.startsWith("video/")
-      ? FILE_FORMAT.VIDEO
-      : mimeType && mimeType !== "application/octet-stream"
-        ? null
-        : AUDIO_EXTENSIONS.has(extension)
-          ? FILE_FORMAT.AUDIO
-          : VIDEO_EXTENSIONS.has(extension)
-            ? FILE_FORMAT.VIDEO
-            : null;
+  if (mimeType.startsWith("audio/")) return FILE_FORMAT.AUDIO;
+  if (mimeType.startsWith("video/")) return FILE_FORMAT.VIDEO;
+  if (mimeType && mimeType !== "application/octet-stream") return null;
+  if (AUDIO_EXTENSIONS.has(extension)) return FILE_FORMAT.AUDIO;
+  if (VIDEO_EXTENSIONS.has(extension)) return FILE_FORMAT.VIDEO;
+  return null;
 }
 
 function getTextFileFormat({ extension, mimeType }) {
-  return TABLE_EXTENSIONS.has(extension) || TABLE_MIME_TYPES.has(mimeType)
-    ? FILE_FORMAT.SPREADSHEET
-    : MARKDOWN_EXTENSIONS.has(extension) || MARKDOWN_MIME_TYPES.has(mimeType)
-      ? FILE_FORMAT.MARKDOWN
-      : HTML_EXTENSIONS.has(extension) || HTML_MIME_TYPES.has(mimeType)
-        ? FILE_FORMAT.HTML
-        : hasCodeExtension2(extension)
-          ? FILE_FORMAT.CODE
-          : FILE_FORMAT.TEXT;
+  if (TABLE_EXTENSIONS.has(extension) || TABLE_MIME_TYPES.has(mimeType))
+    return FILE_FORMAT.SPREADSHEET;
+  if (MARKDOWN_EXTENSIONS.has(extension) || MARKDOWN_MIME_TYPES.has(mimeType))
+    return FILE_FORMAT.MARKDOWN;
+  if (HTML_EXTENSIONS.has(extension) || HTML_MIME_TYPES.has(mimeType))
+    return FILE_FORMAT.HTML;
+  if (getCodeLanguage(extension)) return FILE_FORMAT.CODE;
+  return FILE_FORMAT.TEXT;
 }
 
 export const classifyPreviewFormat = (attachment) => {
@@ -280,11 +271,10 @@ export const getFileTypeLabel = (attachment) => {
 export const isImageAttachment = (attachment) => {
   if (attachment.type === "tm_image_file" || attachment.type === "image_url")
     return true;
-  const toLowerCaseTextResult = toLowerCaseText(attachment.metadata?.type);
+  const lowercaseText = toLowerCaseText(attachment.metadata?.type);
   return (
-    !!IMAGE_MIME_TYPES.has(toLowerCaseTextResult) ||
-    ((!toLowerCaseTextResult ||
-      toLowerCaseTextResult === "application/octet-stream") &&
+    !!IMAGE_MIME_TYPES.has(lowercaseText) ||
+    ((!lowercaseText || lowercaseText === "application/octet-stream") &&
       IMAGE_EXTENSIONS.has(getFileExtension(attachment.metadata?.name)))
   );
 };

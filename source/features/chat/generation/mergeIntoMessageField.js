@@ -28,16 +28,17 @@ export const mergeIntoMessageField = (
         };
   const textOrContent = getTextOrContent(text);
   const attachmentFiles = getAttachmentFiles(text);
-  const matches = textOrContent.length > 0 && textOrContent.length <= 16e3;
+  const hasMergeableText =
+    textOrContent.length > 0 && textOrContent.length <= 16e3;
   const hasAttachmentFiles = attachmentFiles.length > 0;
-  if (!matches && !hasAttachmentFiles) {
+  if (!hasMergeableText && !hasAttachmentFiles) {
     const { [draftKey]: removedDraft, ...rest } = previousDraftContent || {};
     return rest;
   }
   return {
     ...previousDraftContent,
     [draftKey]: {
-      content: matches ? textOrContent : "",
+      content: hasMergeableText ? textOrContent : "",
       ...(hasAttachmentFiles
         ? {
             attachmentFiles,

@@ -20,7 +20,7 @@ export const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
     const handleSerialQueue = () =>
       serialQueue(async () => {
         const items = await getAppStorage().get(text);
-        const mapped =
+        const nextPlugins =
           items?.map((item) => {
             if (isSkillPlugin(item)) return item;
             const builtInPlugin =
@@ -35,7 +35,7 @@ export const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
               : item;
           }) || [];
         setInstalledPlugins((previousState) =>
-          isDeepEqual(previousState, mapped) ? previousState : mapped,
+          isDeepEqual(previousState, nextPlugins) ? previousState : nextPlugins,
         );
         setIsLoaded(true);
       });

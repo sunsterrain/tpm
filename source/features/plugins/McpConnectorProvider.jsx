@@ -30,7 +30,7 @@ export function McpConnectorProvider({ children }) {
     useSavedMCPServersJSON("");
   const [mcpServers, setMcpServers] = useState([]);
   useMountEffect(() => {
-    _();
+    loadServers();
   });
   const getMcpConnectorClient = useCallback(
     () =>
@@ -79,7 +79,7 @@ export function McpConnectorProvider({ children }) {
     await getMcpConnectorClient().getTools({
       serverID,
     });
-  const _ = useCallback(async () => {
+  const loadServers = useCallback(async () => {
     if (!savedMCPConnectorDetails) return [];
     setMcpServers(await getServers());
   }, [getServers, savedMCPConnectorDetails]);
@@ -144,7 +144,7 @@ export function McpConnectorProvider({ children }) {
         savedMCPServersJSON,
         setSavedMCPServersJSON,
         startServers,
-        loadServers: _,
+        loadServers,
         mcpServers,
         stopServer,
         mcpConnectFetch,

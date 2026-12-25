@@ -40,7 +40,7 @@ export async function resolveAttachmentParamsForPlugin({
     await this._createPresignedURLsForAttachments(attachments);
   const attachmentParams = await Promise.all(
     presignedAttachments.map(async (presignedAttachment) => {
-      const matches =
+      const isTextFile =
         presignedAttachment.type === "tm_text_file" &&
         typeof presignedAttachment.text == "string";
       let url =
@@ -54,7 +54,7 @@ export async function resolveAttachmentParamsForPlugin({
           presignedAttachment.metadata.localBlobID,
         );
       }
-      if (!url && matches) {
+      if (!url && isTextFile) {
         url =
           presignedAttachment.text === ""
             ? "data:text/plain;base64,"
@@ -77,7 +77,8 @@ export async function resolveAttachmentParamsForPlugin({
       return {
         id: presignedAttachment.id,
         type:
-          presignedAttachment.metadata?.type || (matches ? "text/plain" : ""),
+          presignedAttachment.metadata?.type ||
+          (isTextFile ? "text/plain" : ""),
         name: presignedAttachment.metadata?.name || "Unknown",
         size: presignedAttachment.metadata?.size || 0,
         url,

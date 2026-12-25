@@ -263,13 +263,13 @@ export class MCPClient {
     this.sessionID = null;
     this.sseSessionEndpoint = "";
     this.lastEventID = null;
-    const ErrorResult = Error("MCP client disconnected");
+    const clientError = Error("MCP client disconnected");
     for (const [
       key,
       pendingSSEResponse,
     ] of this.pendingSSEResponses.entries()) {
       this.pendingSSEResponses.delete(key);
-      pendingSSEResponse.reject(ErrorResult);
+      pendingSSEResponse.reject(clientError);
     }
     this.onDisconnect?.();
   };
@@ -328,9 +328,10 @@ export class MCPClient {
           onDone?.();
           break;
         }
-        const parts = (text += textDecoder.decode(chunk, {
+        text += textDecoder.decode(chunk, {
           stream: true,
-        })).split(/\r\n|\r|\n/);
+        });
+        const parts = text.split(/\r\n|\r|\n/);
         text = parts.pop() || "";
         for (const item of parts) processLine(item);
       }
@@ -385,13 +386,13 @@ export class MCPClient {
       } else if (typeof error == "string") {
         message = error;
       }
-      const ErrorResult = Error(message);
+      const clientError = Error(message);
       for (const [
         key,
         pendingSSEResponse,
       ] of this.pendingSSEResponses.entries()) {
         this.pendingSSEResponses.delete(key);
-        pendingSSEResponse.reject(ErrorResult);
+        pendingSSEResponse.reject(clientError);
       }
     }
   };

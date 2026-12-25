@@ -8,7 +8,7 @@ import { SKILLS_PLUGIN } from "../../../agents/skills.js";
 import { MEMORY_PLUGIN } from "../../../agents/MemoryCommandRuntime.js";
 import BuiltInPluginCatalog from "../../../plugins/catalog/BuiltInPluginCatalog.js";
 import { getPluginFunctions } from "../../../../services/storage/ChatStorage.js";
-import { MessageUserAvatarButton } from "../../conversation/MessageUserAvatarButton.jsx";
+import { MessageAvatar } from "../../conversation/MessageAvatar.jsx";
 import { combineResponses } from "../actions/combineResponses.js";
 import { addModelResponse } from "../actions/addModelResponse.js";
 import { replyToResponse } from "../actions/replyToResponse.js";
@@ -84,7 +84,7 @@ export function useResponseActions({
   );
   const renderAvatar = useCallback(
     (message) => (
-      <MessageUserAvatarButton
+      <MessageAvatar
         message={message}
         fallbackCharacter={fallbackCharacter}
         fallbackModel={fallbackModel}
@@ -131,8 +131,10 @@ export function useResponseActions({
                 primaryResponseID: null,
               };
             else {
-              const found = item.responses.find((response) => response.id === responseID);
-              return applyPrimaryResponse(item, found);
+              const matchingResponse = item.responses.find(
+                (response) => response.id === responseID,
+              );
+              return applyPrimaryResponse(item, matchingResponse);
             }
           }
           return item;

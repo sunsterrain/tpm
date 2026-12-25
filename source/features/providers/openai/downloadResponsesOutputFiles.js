@@ -38,22 +38,22 @@ export const downloadResponsesOutputFiles = async ({
   const downloadedFiles = [];
   for (const item of items) {
     try {
-      const url2 = `${replaced}/containers/${item.container_id}/files/${item.file_id}/content`;
-      const url = await fetchUrl(url2, {
+      const fileURL = `${replaced}/containers/${item.container_id}/files/${item.file_id}/content`;
+      const fileResponse = await fetchUrl(fileURL, {
         method: "GET",
         headers,
       });
-      if (!url.ok) {
+      if (!fileResponse.ok) {
         console.error(
-          `Failed to download file ${item.file_id}: ${url.status} ${url.statusText}`,
+          `Failed to download file ${item.file_id}: ${fileResponse.status} ${fileResponse.statusText}`,
         );
         continue;
       }
       const contentType =
-        url.headers.get("Content-Type") ||
+        fileResponse.headers.get("Content-Type") ||
         getMimeTypeFromExtension(item.filename);
-      const buffer = await url.arrayBuffer();
-      const arrayBufferToBase64Result = arrayBufferToBase64(buffer);
+      const buffer = await fileResponse.arrayBuffer();
+      const base64Data = arrayBufferToBase64(buffer);
       const type = contentType?.startsWith("image/")
         ? "tm_image_file"
         : "tm_blob_file";
@@ -65,7 +65,7 @@ export const downloadResponsesOutputFiles = async ({
           name: item.filename,
           size: buffer.byteLength,
           type: contentType,
-          base64: `data:${contentType};base64,${arrayBufferToBase64Result}`,
+          base64: `data:${contentType};base64,${base64Data}`,
           source: "openai_code_execution",
           fileID: item.file_id,
           containerID: item.container_id,

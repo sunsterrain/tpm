@@ -80,8 +80,8 @@ export const downloadClaudeOutputFiles = async ({
       const contentType =
         response.headers.get("Content-Type") ||
         getMimeTypeFromExtension(filename);
-      const _ = await response.arrayBuffer();
-      const arrayBufferToBase64Result = arrayBufferToBase64(_);
+      const fileBuffer = await response.arrayBuffer();
+      const base64Data = arrayBufferToBase64(fileBuffer);
       const type = contentType?.startsWith("image/")
         ? "tm_image_file"
         : "tm_blob_file";
@@ -91,9 +91,9 @@ export const downloadClaudeOutputFiles = async ({
         text: `[File Attachment: ${filename} (${contentType})]`,
         metadata: {
           name: filename,
-          size: _.byteLength,
+          size: fileBuffer.byteLength,
           type: contentType,
-          base64: `data:${contentType};base64,${arrayBufferToBase64Result}`,
+          base64: `data:${contentType};base64,${base64Data}`,
           source: "anthropic_code_execution",
           fileID: item.file_id,
         },

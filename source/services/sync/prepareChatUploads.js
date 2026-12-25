@@ -69,14 +69,14 @@ export const prepareChatUploads = async ({ chats, epoch, resync }) => {
   const mapped = chats.map((chat) => {
     const chatId = getChatId(chat);
     const option = options[chatId];
-    const appendRandomHexSuffixResult = appendRandomHexSuffix(epoch);
+    const uniqueSuffix = appendRandomHexSuffix(epoch);
     const upload =
       count < MAX_PATCHES_PER_EPOCH
         ? tryBuildChatPatch({
             chat,
             base: option,
             epoch,
-            revision: appendRandomHexSuffixResult,
+            revision: uniqueSuffix,
           })
         : null;
     if (upload) {
@@ -85,7 +85,7 @@ export const prepareChatUploads = async ({ chats, epoch, resync }) => {
     return {
       chat,
       chatID: chatId,
-      revision: appendRandomHexSuffixResult,
+      revision: uniqueSuffix,
       patch: upload?.patch || null,
       messageHashes: upload?.messageHashes,
       baseUploadsSinceFull: upload ? option.uploadsSinceFull : 0,

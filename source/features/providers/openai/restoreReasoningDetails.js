@@ -8,12 +8,12 @@ export const restoreReasoningDetails = async ({
   blobStorageController,
 }) => {
   const restoreMessageReasoning = async (message) => {
-    const found = message.metaBlobs?.find(
+    const matchingMetaBlob = message.metaBlobs?.find(
       (metaBlob) => metaBlob.id === message.reasoning_details.metaBlobID,
     );
-    if (!found) return null;
+    if (!matchingMetaBlob) return null;
     try {
-      const { rawText } = await parseAttachmentWithCache(found, {
+      const { rawText } = await parseAttachmentWithCache(matchingMetaBlob, {
         cacheController,
         blobStorageController,
       });
@@ -35,12 +35,11 @@ export const restoreReasoningDetails = async ({
         !message.reasoning_details.metaBlobID
       )
         return message;
-      const restoreMessageReasoningResult =
-        await restoreMessageReasoning(message);
-      return restoreMessageReasoningResult
+      const restoredReasoning = await restoreMessageReasoning(message);
+      return restoredReasoning
         ? {
             ...message,
-            reasoning_details: restoreMessageReasoningResult,
+            reasoning_details: restoredReasoning,
           }
         : Lodash.default.omit(message, "reasoning_details");
     }),

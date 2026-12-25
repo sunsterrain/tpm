@@ -46,7 +46,7 @@ export function ChatComposerStack() {
               fallbackModelIcon={modelInfo?.iconUrl}
               allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}
               isNewChat={isNewChat}
-              selectedMultimodelIDs={selectedMultimodelIDs}
+              selectedModelIDs={selectedMultimodelIDs}
               showMultiModelSelection={isChatFeatureEnabled("multiModels", chatFeatures)}
               disabled={loading}
               onModelsSelected={handleModelsSelected}

@@ -10,20 +10,16 @@ import { OrganizationLogin } from "../organization/OrganizationLogin.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { ProseBlock } from "../../shared/ui/common/ProseBlock.jsx";
-import {
-  LoginContainer,
-  LoginLogoFrame,
-  LoginMessage,
-} from "./LoginPageLayoutElements.jsx";
+import { LoginContainer, LoginLogoFrame, LoginMessage } from "./LoginPageLayoutElements.jsx";
 
 export function LoginPageLayout({ hostConfig }) {
   const loginMessage = hostConfig?.metadata?.loginMessage;
-  const matches = loginMessage?.trim()?.length > 0;
+  const hasLoginMessage = loginMessage?.trim()?.length > 0;
   return (
     <div
       data-element-id="login-page-bg"
       className={joinClassNames(
-        matches ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex",
+        hasLoginMessage ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex",
         "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto",
       )}
     >
@@ -55,7 +51,7 @@ export function LoginPageLayout({ hostConfig }) {
           maxWidth: 280,
         }}
       />
-      {matches ? (
+      {hasLoginMessage ? (
         <LoginMessage
           data-element-id="login-message"
           style={{

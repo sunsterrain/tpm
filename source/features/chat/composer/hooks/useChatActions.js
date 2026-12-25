@@ -21,7 +21,7 @@ export function useChatActions({
   setEnableKB,
   dialogs,
   setIsTemporaryChat,
-  setKBWelcomePopup,
+  setIsKbWelcomeDialogOpen,
   setWebSearchSources,
   setSelectedMultimodelIDs,
   setSnapshotID,
@@ -67,7 +67,7 @@ export function useChatActions({
   const handleOpenShareChatPopup = useCallback(() => {
     onOpenShareChatPopup?.(chatID);
   }, [chatID, onOpenShareChatPopup]);
-  const updateState = useCallback(({ source, inputParams }) => {
+  const requestPluginInput = useCallback(({ source, inputParams }) => {
     setPluginInputRequest({
       source,
       inputParams,
@@ -95,13 +95,13 @@ export function useChatActions({
     setSelectedModelIDs: setSelectedMultimodelIDs,
     focusTextInput,
   });
-  function setKnowledgeBaseEnabled(enableKB2) {
+  function setKnowledgeBaseEnabled(enabled) {
     if (Cookies.get("typingmindcloud_token")) {
-      setEnableKB(enableKB2);
+      setEnableKB(enabled);
     } else if (enableKB) {
       setEnableKB(false);
     } else {
-      setKBWelcomePopup(true);
+      setIsKbWelcomeDialogOpen(true);
     }
   }
   return {
@@ -118,7 +118,7 @@ export function useChatActions({
     pinnedChatMessages,
     openPinnedMessages: updateIsOpen,
     openShareChatPopup: handleOpenShareChatPopup,
-    shareArtifact: updateState,
+    shareArtifact: requestPluginInput,
     changeIsTemporaryChat: updateIsTemporaryChat,
   };
 }

@@ -5,7 +5,7 @@ import { AssistantTypingIndicator } from "./AssistantTypingIndicator.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 
 export function StreamingResponse({
-  response,
+  activeResponse,
   deltaMessage,
   loading,
   renderMessage,
@@ -16,12 +16,12 @@ export function StreamingResponse({
   contentWidth,
 }) {
   const messages = useMemo(
-    () => (response.messages || []).filter(Boolean),
-    [response.messages],
+    () => (activeResponse.messages || []).filter(Boolean),
+    [activeResponse.messages],
   );
   const options = {
     role: "assistant",
-    model: response.model,
+    model: activeResponse.model,
     ...deltaMessage,
   };
   const hasTextContentResult =
@@ -52,7 +52,7 @@ export function StreamingResponse({
             message: streaming ? options : message,
             renderOnly,
             indexInGroup: index,
-            responseID: response.id,
+            responseID: activeResponse.id,
             showAvatar,
             isStreaming: streaming,
             suppressAvatar,

@@ -1,4 +1,4 @@
-import { CloudOffIcon } from "../../shared/icons/CloudOffAndGridIcons.jsx";
+import { CloudOffIcon } from "../../shared/icons/CloudOffIcon.jsx";
 import { useRef } from "react";
 import { NewspaperIcon } from "../../shared/icons/NewspaperIcon.jsx";
 import { NewVersionAlert } from "./NewVersionAlert.jsx";
@@ -23,6 +23,67 @@ import {
   WorkspaceChangelogRetryButton,
 } from "./WorkspaceUpdatesElements.jsx";
 
+function WorkspaceUpdatesFeed({
+  isMessageSkeletonOpen,
+  hasUpdates,
+  updates,
+  error,
+  divRef,
+  onRetry,
+}) {
+  if (isMessageSkeletonOpen)
+    return (
+      <ScreenReaderText role="status">
+        <Trans id="Z3FXyt" /* Loading... */ />
+      </ScreenReaderText>
+    );
+  if (hasUpdates)
+    return (
+      <ol data-element-id="workspace-changelog-update-list" className="space-y-0.5">
+        {updates.map((update) => (
+          <li
+            data-element-id="workspace-changelog-update-item"
+            data-element-key={update.id}
+            key={update.id}
+          >
+            <WorkspaceChangelogUpdateLink update={update} />
+          </li>
+        ))}
+      </ol>
+    );
+  if (error)
+    return (
+      <CenteredFeedMessage>
+        <UpdateIconBadge>
+          <CloudOffIcon className="h-5 w-5" aria-hidden="true" />
+        </UpdateIconBadge>
+        <Paragraph role="alert" mt="3" scale="sm" tone="bodyLight">
+          <Trans id="V0dXB5" /* Unable to load the latest updates. */ />
+        </Paragraph>
+        <WorkspaceChangelogRetryButton
+          data-element-id="workspace-changelog-retry-button"
+          type="button"
+          onClick={() => {
+            divRef.current?.focus();
+            onRetry();
+          }}
+        >
+          <Trans id="6gRgw8" /* Retry */ />
+        </WorkspaceChangelogRetryButton>
+      </CenteredFeedMessage>
+    );
+  return (
+    <CenteredFeedMessage>
+      <UpdateIconBadge>
+        <NewspaperIcon className="h-5 w-5" aria-hidden="true" />
+      </UpdateIconBadge>
+      <Paragraph mt="3" scale="sm" tone="soft">
+        <Trans id="xwh17S" /* No updates yet. */ />
+      </Paragraph>
+    </CenteredFeedMessage>
+  );
+}
+
 export function WorkspaceUpdates({
   updates,
   homeURL,
@@ -32,8 +93,8 @@ export function WorkspaceUpdates({
   newVersionAvailable,
 }) {
   const divRef = useRef(null);
-  const matches = updates.length > 0;
-  const isMessageSkeletonOpen = loading && !matches;
+  const hasUpdates = updates.length > 0;
+  const isMessageSkeletonOpen = loading && !hasUpdates;
   const aElement = (
     <WorkspaceChangelogAllUpdatesLink
       data-element-id="workspace-changelog-all-updates-link"
@@ -62,51 +123,14 @@ export function WorkspaceUpdates({
             }
           />
           <UpdatesContent opacity={isMessageSkeletonOpen ? "none" : "full"}>
-            {isMessageSkeletonOpen ? (
-              <ScreenReaderText role="status">
-                <Trans id="Z3FXyt" /* Loading... */ />
-              </ScreenReaderText>
-            ) : matches ? (
-              <ol data-element-id="workspace-changelog-update-list" className="space-y-0.5">
-                {updates.map((update) => (
-                  <li
-                    data-element-id="workspace-changelog-update-item"
-                    data-element-key={update.id}
-                    key={update.id}
-                  >
-                    <WorkspaceChangelogUpdateLink update={update} />
-                  </li>
-                ))}
-              </ol>
-            ) : error ? (
-              <CenteredFeedMessage>
-                <UpdateIconBadge>
-                  <CloudOffIcon className="h-5 w-5" aria-hidden="true" />
-                </UpdateIconBadge>
-                <Paragraph role="alert" mt="3" scale="sm" tone="bodyLight">
-                  <Trans id="V0dXB5" /* Unable to load the latest updates. */ />
-                </Paragraph>
-                <WorkspaceChangelogRetryButton
-                  data-element-id="workspace-changelog-retry-button"
-                  type="button"
-                  onClick={() => {
-                    divRef.current?.focus();
-                    onRetry();
-                  }}
-                >
-                  <Trans id="6gRgw8" /* Retry */ />
-                </WorkspaceChangelogRetryButton>
-              </CenteredFeedMessage>
-            ) : (
-              <CenteredFeedMessage>
-                <UpdateIconBadge>
-                  <NewspaperIcon className="h-5 w-5" aria-hidden="true" />
-                </UpdateIconBadge>
-                <Paragraph mt="3" scale="sm" tone="soft">
-                  <Trans id="xwh17S" /* No updates yet. */ />
-                </Paragraph>
-              </CenteredFeedMessage>
-            )}
+            <WorkspaceUpdatesFeed
+              isMessageSkeletonOpen={isMessageSkeletonOpen}
+              hasUpdates={hasUpdates}
+              updates={updates}
+              error={error}
+              divRef={divRef}
+              onRetry={onRetry}
+            />
           </UpdatesContent>
         </ResponsiveGrid>
       </UpdatesScrollArea>

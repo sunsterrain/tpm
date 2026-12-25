@@ -13,7 +13,7 @@ import {
 export function AppCrashReloadButton() {
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
   const [json, setJson] = useState("");
-  const handleClick = async () => {
+  const exportDataAndReload = async () => {
     const indexedDbData = await getAppStorage().entries();
     setJson(
       JSON.stringify({
@@ -55,7 +55,7 @@ export function AppCrashReloadButton() {
         <div>
           <ActionButton
             data-element-id="app-crash-dump-data-button"
-            onClick={handleClick}
+            onClick={exportDataAndReload}
             gap="2"
             scale="base"
           >

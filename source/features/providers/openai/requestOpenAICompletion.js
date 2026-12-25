@@ -41,7 +41,7 @@ function addExecutedToolCitations({ message, citations }) {
   const options = {
     ...message,
   };
-  const mapped = options.executed_tools
+  const searchCitations = options.executed_tools
     .flatMap((executed_tool) => executed_tool?.search_results?.results || [])
     .filter((item) => item?.url)
     .map((item) => ({
@@ -52,7 +52,9 @@ function addExecutedToolCitations({ message, citations }) {
   return {
     message: options,
     citations:
-      Array.isArray(citations) && citations.length ? citations : mapped,
+      Array.isArray(citations) && citations.length
+        ? citations
+        : searchCitations,
   };
 }
 
@@ -196,7 +198,7 @@ export async function requestOpenAICompletion({
 } = {}) {
   let response;
   let handleMessagesCacheControllerResult;
-  const el = [
+  const SUPPORTED_PART_TYPES = [
     "text",
     "image_url",
     "input_audio",
@@ -230,12 +232,12 @@ export async function requestOpenAICompletion({
       .map((message) => {
         if (Array.isArray(message.content)) {
           const filtered = message.content.filter((part) =>
-            el.includes(part.type),
+            SUPPORTED_PART_TYPES.includes(part.type),
           );
           if (filtered.length !== message.content.length) {
             console.warn(
               `Some content in the message is not supported: ${message.content
-                .filter((part) => !el.includes(part.type))
+                .filter((part) => !SUPPORTED_PART_TYPES.includes(part.type))
                 .map((part) => part.type)
                 .join(", ")}`,
             );
@@ -281,13 +283,13 @@ export async function requestOpenAICompletion({
     return {
       error: `The model you are using (${modelInfo.title}) doesn't support streaming output. Please disable output streaming and try again.`,
     };
-  const tryParseJsonResult =
+  const parsedJson =
     (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   try {
-    const matches =
+    const isOpenRouter =
       endpoint === "https://openrouter.ai/api/v1/chat/completions";
     const extraSupportedMessageProperties = [
-      ...(matches ? ["reasoning_details"] : []),
+      ...(isOpenRouter ? ["reasoning_details"] : []),
       ...(endpoint === "https://api.moonshot.ai/v1/chat/completions" ||
       endpoint === "https://api.deepseek.com/chat/completions" ||
       endpoint === "https://api.deepseek.com/v1/chat/completions"
@@ -295,7 +297,7 @@ export async function requestOpenAICompletion({
         : []),
     ];
     const extraSupportedContentTypesByRole = {
-      ...(matches ||
+      ...(isOpenRouter ||
       endpoint === "https://ai-gateway.vercel.sh/v1/chat/completions"
         ? {
             assistant: ["image_url"],
@@ -310,7 +312,7 @@ export async function requestOpenAICompletion({
       externalPDFURLSupported: modelInfo?.externalPDFURLSupported,
       externalImageURLSupported: modelInfo?.externalImageURLSupported,
     });
-    if (matches) {
+    if (isOpenRouter) {
       handleMessagesCacheControllerResult = await restoreReasoningDetails({
         messages: handleMessagesCacheControllerResult,
         cacheController,
@@ -331,7 +333,7 @@ export async function requestOpenAICompletion({
     };
   }
   try {
-    const headers2 = {
+    const requestHeaders = {
       "Content-Type": "application/json",
       ...headers,
     };
@@ -385,13 +387,13 @@ export async function requestOpenAICompletion({
     });
     body = {
       ...body,
-      ...tryParseJsonResult,
+      ...parsedJson,
       ...extras,
     };
     if (onRequestPrepared) {
       onRequestPrepared({
         endpoint,
-        headers: headers2,
+        headers: requestHeaders,
         body,
       });
     }
@@ -399,7 +401,7 @@ export async function requestOpenAICompletion({
       response = await fetchUrl(endpoint, {
         method: "POST",
         signal,
-        headers: headers2,
+        headers: requestHeaders,
         body: JSON.stringify(body),
       });
     } catch (error) {
@@ -593,7 +595,7 @@ export async function requestOpenAICompletion({
               text = "";
               break;
             }
-            const ContextWindowTruncationResult = ContextWindowTruncation(
+            const truncationFinishReason = ContextWindowTruncation(
               options,
               text,
               (completionResult) => {
@@ -605,7 +607,7 @@ export async function requestOpenAICompletion({
               },
               onStreamError,
             );
-            finishReason = finishReason || ContextWindowTruncationResult;
+            finishReason = finishReason || truncationFinishReason;
             text = "";
           }
         }
@@ -628,18 +630,16 @@ export async function requestOpenAICompletion({
     });
     if (options.usage) usage = options.usage;
     else {
-      const estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
-        options.content,
-      );
+      const estimatedTokenCount = estimateTokenCountMemoized(options.content);
       const promptTokens = estimateTokenCountMemoized(
         contextMessages
           .map((contextMessage) => getMessageText(contextMessage.content))
           .join("\n"),
       );
       usage = {
-        completion_tokens: estimateTokenCountMemoizedResult,
+        completion_tokens: estimatedTokenCount,
         prompt_tokens: promptTokens,
-        total_tokens: estimateTokenCountMemoizedResult + promptTokens,
+        total_tokens: estimatedTokenCount + promptTokens,
       };
     }
     if (options.citations) {
@@ -705,9 +705,9 @@ export async function requestOpenAICompletion({
   const metaBlobs = [];
   const json = JSON.stringify(message?.reasoning_details);
   if (message?.reasoning_details && json.length > ApplicationConstants) {
-    const uuidv4Result = uuidv4();
+    const metaBlobID = uuidv4();
     metaBlobs.push({
-      id: uuidv4Result,
+      id: metaBlobID,
       type: "tm_blob_file",
       text: "[Openrouter reasoning details]",
       metadata: {
@@ -718,7 +718,7 @@ export async function requestOpenAICompletion({
       },
     });
     message.reasoning_details = {
-      metaBlobID: uuidv4Result,
+      metaBlobID,
     };
   }
   return {

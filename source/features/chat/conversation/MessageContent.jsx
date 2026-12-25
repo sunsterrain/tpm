@@ -5,15 +5,15 @@ import { PlayIcon } from "../../../shared/icons/PlayIcon.jsx";
 import { CodeFileIcon } from "../../../shared/icons/CodeFileIcon.jsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.jsx";
 import { PinOutlineIcon } from "../../../shared/icons/PinOutlineIcon.jsx";
-import { ResponseTimestampButton } from "./blocks/ResponseTimestampButton.jsx";
+import { ResponseTimestampMenu } from "./blocks/ResponseTimestampMenu.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { ImageContentBlock, ImageBlock } from "./ImageContentBlock.jsx";
-import { RawContentPreview } from "../../../shared/icons/ReactIconsSingleGlyph.jsx";
+import { RawContentPreview } from "../../../shared/ui/RawContentPreview.jsx";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { memo, useEffect, useState } from "react";
 import "react-tooltip";
-import { ChecklistIcon } from "../../../shared/icons/ClockSearchAndUtilityIcons.jsx";
-import { BranchSplitIcon } from "../../../shared/icons/EditChatAndExternalLinkIcons.jsx";
+import { ChecklistFilledIcon } from "../../../shared/icons/ChecklistFilledIcon.jsx";
+import { BranchSplitIcon } from "../../../shared/icons/BranchSplitIcon.jsx";
 import { md5Hash } from "../../../shared/utils/encryption.js";
 import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
@@ -82,13 +82,13 @@ export const MessageItem = memo(function ({
   const [isCopied, setIsCopied] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   useEffect(() => {
-    let setTimeoutResult;
+    let timeoutID;
     if (isConfirmingDelete) {
-      setTimeoutResult = setTimeout(() => {
+      timeoutID = setTimeout(() => {
         setIsConfirmingDelete(false);
       }, 2e3);
       return () => {
-        clearTimeout(setTimeoutResult);
+        clearTimeout(timeoutID);
       };
     }
   }, [isConfirmingDelete]);
@@ -101,7 +101,7 @@ export const MessageItem = memo(function ({
     }
   }, [isCopied]);
   if (!isChatFeatureEnabled("messageActions", chatFeatures)) return null;
-  const filtered = [
+  const moreMenuItems = [
     isChatFeatureEnabled("messageActions.pin", chatFeatures) &&
     showPin &&
     onlyShowActions.includes("pin")
@@ -204,7 +204,7 @@ export const MessageItem = memo(function ({
             const blob = new Blob([list], {
               type: "text/html",
             });
-            const blob2 = new Blob([textContent], {
+            const textBlob = new Blob([textContent], {
               type: "text/plain",
             });
             navigator.clipboard.write([
@@ -214,7 +214,7 @@ export const MessageItem = memo(function ({
                       "text/html": blob,
                     }
                   : {}),
-                "text/plain": blob2,
+                "text/plain": textBlob,
               }),
             ]);
           },
@@ -251,7 +251,7 @@ export const MessageItem = memo(function ({
       : null,
     onToggleSelectMode
       ? {
-          Icon: ChecklistIcon,
+          Icon: ChecklistFilledIcon,
           id: "toggle-select-mode-button",
           onClick: () => onToggleSelectMode(message.uuid),
           label: selectMode
@@ -264,7 +264,7 @@ export const MessageItem = memo(function ({
         }
       : null,
   ].filter(Boolean);
-  const formatLocalizedDateResult =
+  const createdAtLabel =
     showTimestamp && message.createdAt
       ? formatLocalizedDate(new Date(message.createdAt), "dd MMM yyyy, HH:mm:ss")
       : null;
@@ -273,11 +273,11 @@ export const MessageItem = memo(function ({
       ? formatLocalizedDate(new Date(message.updatedAt), "dd MMM yyyy, HH:mm:ss")
       : null;
   return (
-    <ResponseTimestampButton
+    <ResponseTimestampMenu
       _={_}
       showTimestamp={showTimestamp}
       message={message}
-      formatLocalizedDateResult={formatLocalizedDateResult}
+      createdAtLabel={createdAtLabel}
       editedAt={timestampText}
       pinMessageToUrl={pinMessageToUrl}
       chatFeatures={chatFeatures}
@@ -292,7 +292,7 @@ export const MessageItem = memo(function ({
       isCopied={isCopied}
       textContent={textContent}
       setIsCopied={setIsCopied}
-      filtered={filtered}
+      moreMenuItems={moreMenuItems}
       inlineStartPlace={inlineStartPlace}
     />
   );
@@ -356,22 +356,25 @@ export const hasReasoningContent = (message) =>
   (!!Array.isArray(message?.content) &&
     message.content.some((item) => item.type === "thinking" && item.thinking));
 
-export const getTruncationReason = (message) =>
-  message?.finish === "model_context_window_exceeded"
-    ? "context-window"
-    : message?.finish !== "length"
-      ? null
-      : hasVisibleContent(message) ||
-          hasProviderToolCalls(message) ||
-          getToolCalls(message).length > 0
-        ? "answer"
-        : message?.reasoning_content ||
-            (Array.isArray(message?.content) &&
-              message.content.some(
-                (item) => item?.type === "thinking" || item?.type === "redacted_thinking",
-              ))
-          ? "thinking"
-          : "no-answer";
+export const getTruncationReason = (message) => {
+  if (message?.finish === "model_context_window_exceeded") return "context-window";
+  if (message?.finish !== "length") return null;
+  if (
+    hasVisibleContent(message) ||
+    hasProviderToolCalls(message) ||
+    getToolCalls(message).length > 0
+  )
+    return "answer";
+  if (
+    message?.reasoning_content ||
+    (Array.isArray(message?.content) &&
+      message.content.some(
+        (item) => item?.type === "thinking" || item?.type === "redacted_thinking",
+      ))
+  )
+    return "thinking";
+  return "no-answer";
+};
 
 export const isMessageIncomplete = (message) =>
   message.finish === "incomplete" || !!getTruncationReason(message);
@@ -485,19 +488,18 @@ const getActivityKind = (planState, part) => {
     ensureActivityGroup(planState, part);
     return;
   }
-  const hasReasoningContentResult = hasReasoningContent(message);
-  const matches = getToolCalls(message).length > 0;
-  const hasProviderToolCallsResult = hasProviderToolCalls(message);
+  const showsReasoning = hasReasoningContent(message);
+  const hasToolCalls = getToolCalls(message).length > 0;
+  const showsProviderToolCalls = hasProviderToolCalls(message);
   const hasVisibleContentResult =
-    hasVisibleContent(message) ||
-    (!hasReasoningContentResult && !matches && !hasProviderToolCallsResult);
-  if (hasReasoningContentResult) {
+    hasVisibleContent(message) || (!showsReasoning && !hasToolCalls && !showsProviderToolCalls);
+  if (showsReasoning) {
     ensureActivityGroup(planState, {
       ...part,
       renderOnly: "thinking",
     });
   }
-  if (hasProviderToolCallsResult) {
+  if (showsProviderToolCalls) {
     ensureActivityGroup(planState, {
       ...part,
       renderOnly: "provider-tools",
@@ -506,7 +508,7 @@ const getActivityKind = (planState, part) => {
   if (hasVisibleContentResult) {
     pushContentMessage(planState, part);
   }
-  if (matches) {
+  if (hasToolCalls) {
     ensureActivityGroup(planState, {
       ...part,
       renderOnly: "tools",
@@ -520,8 +522,8 @@ const getActivityKind = (planState, part) => {
 export const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
   if (!loading) return displayPlan;
   const entry = displayPlan.at(-1);
-  const matches = entry?.kind === "activity-group";
-  const error = matches ? entry.parts.at(-1) : entry;
+  const isActivityGroup = entry?.kind === "activity-group";
+  const error = isActivityGroup ? entry.parts.at(-1) : entry;
   if (error?.message.type === "tm_multi_responses") return displayPlan;
   const amount = (error?.index ?? -1) + 1;
   const text = error ? `message-${error.index}` : "new";
@@ -531,7 +533,7 @@ export const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage })
     currentActivityGroup: null,
     activityGroupAnchor: uuid,
   };
-  if (matches) {
+  if (isActivityGroup) {
     const options = {
       ...entry,
       parts: [...entry.parts],
@@ -554,12 +556,12 @@ export const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage })
     });
   }
   const currentActivityGroup = planState.currentActivityGroup;
-  const matches2 = planState.displayPlan.length > displayPlan.length;
-  const matches3 = entry?.kind === "message" && entry.renderOnly === "content";
+  const hasNewEntry = planState.displayPlan.length > displayPlan.length;
+  const isContentOnly = entry?.kind === "message" && entry.renderOnly === "content";
   if (currentActivityGroup) {
     currentActivityGroup.active = true;
     currentActivityGroup.finishedAt = undefined;
-  } else if (!(matches2 || matches3)) {
+  } else if (!(hasNewEntry || isContentOnly)) {
     planState.displayPlan.push({
       kind: "activity-group",
       id: `activity-${uuid}`,
@@ -578,9 +580,9 @@ export const buildDisplayPlan = ({ messages }) => {
   };
   messages.forEach((message, index) => {
     const amount = index - 1;
-    const message2 = messages[amount];
+    const previousMessage = messages[amount];
     const text = index > 0 ? `message-${amount}` : "new";
-    planState.activityGroupAnchor = message2?.uuid || text;
+    planState.activityGroupAnchor = previousMessage?.uuid || text;
     getActivityKind(planState, {
       message,
       index,

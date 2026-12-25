@@ -12,7 +12,7 @@ import { ATTACHMENTS_PLUGIN } from "../attachments/attachmentsPlugin.js";
 import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
 import { useInstalledModels } from "../models/useInstalledModels.js";
 import { Trans } from "@lingui/react";
-import { MessageUserAvatarButton } from "../chat/conversation/MessageUserAvatarButton.jsx";
+import { MessageAvatar } from "../chat/conversation/MessageAvatar.jsx";
 import { ChatAvatarContainer } from "../chat/conversation/ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "../chat/conversation/MultiResponseGroup.jsx";
 import { ToolCallDetails } from "../chat/conversation/ToolCallDetails.jsx";
@@ -44,10 +44,13 @@ export function CharacterSummary({
   const [expandedMessageIDs, setExpandedMessageIDs] = useState(() => new Set());
   const character = chat?.character;
   const { getModelInfo } = useInstalledModels();
-  const found = (chat?.messages || []).find((message) => message.role === "system");
-  const items = useMemo(() => chat?.linkedPlugins || found?.plugins || [], [chat, found]);
+  const matchingMessage = (chat?.messages || []).find((message) => message.role === "system");
+  const items = useMemo(
+    () => chat?.linkedPlugins || matchingMessage?.plugins || [],
+    [chat, matchingMessage],
+  );
   const userProfilePicURL =
-    chat.userProfilePicURL || found?.userProfilePicURL || overrideUserAvatar;
+    chat.userProfilePicURL || matchingMessage?.userProfilePicURL || overrideUserAvatar;
   const trainingMessagesCount = useMemo(
     () => (chat?.messages || []).filter((message) => message.type === "training-message").length,
     [chat],
@@ -73,10 +76,10 @@ export function CharacterSummary({
   const handleToolCallClick = useCallback(({ toolCall }) => {
     setToolCall(toolCall);
   }, []);
-  const handleArtifactSelect = useCallback((previousState2) => {
-    setExpandedMessageIDs((previousState) => new Set(previousState).add(previousState2));
+  const handleArtifactSelect = useCallback((messageID) => {
+    setExpandedMessageIDs((previousState) => new Set(previousState).add(messageID));
   }, []);
-  const _ = useCallback(
+  const lookupPluginByCallParam = useCallback(
     (call) => {
       const plugins = [
         ...BuiltInPluginCatalog,
@@ -87,8 +90,8 @@ export function CharacterSummary({
         TOOLBOX_PLUGIN,
       ];
       if (call.pluginUUID) {
-        const found = plugins.find((plugin) => plugin.uuid === call.pluginUUID);
-        if (found) return found;
+        const matchingPlugin = plugins.find((plugin) => plugin.uuid === call.pluginUUID);
+        if (matchingPlugin) return matchingPlugin;
       }
       if (call.function)
         return plugins.find((plugin) =>
@@ -110,17 +113,24 @@ export function CharacterSummary({
   );
   const renderAvatar = useCallback(
     (message, iconUrl) => (
-      <MessageUserAvatarButton
+      <MessageAvatar
         message={message}
         fallbackCharacter={character}
         fallbackModel={chat.model}
         fallbackAvatarURL={iconUrl || botAvatar}
         findCharacterByID={findCharacterByID}
         userProfilePicURL={userProfilePicURL}
-        lookupPluginByCallParam={_}
+        lookupPluginByCallParam={lookupPluginByCallParam}
       />
     ),
-    [character, chat.model, botAvatar, findCharacterByID, userProfilePicURL, _],
+    [
+      character,
+      chat.model,
+      botAvatar,
+      findCharacterByID,
+      userProfilePicURL,
+      lookupPluginByCallParam,
+    ],
   );
   return (
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
@@ -170,19 +180,22 @@ export function CharacterSummary({
             showThinkingBlock={showThinkingBlock}
             renderAvatar={renderAvatar}
             activityGroupClassName="px-4 max-w-2xl mx-auto"
-            lookupPluginByCallParam={_}
+            lookupPluginByCallParam={lookupPluginByCallParam}
             renderMessage={({ message, index, renderOnly, suppressAvatar }) => {
               const renderMessage = ({
-                message: message2,
+                message: repliedMessage,
                 responseID,
                 renderOnly,
                 suppressAvatar,
                 showAvatar = true,
               }) => {
-                const found = message.responses?.find((response) => response?.id === responseID);
-                const model = message2.model || found?.model || chat.model;
-                const modelInfo = found?.modelInfo || getModelInfo(model);
-                const artifactsPinned = collapseArtifacts && !expandedMessageIDs.has(message2.uuid);
+                const matchingResponse = message.responses?.find(
+                  (response) => response?.id === responseID,
+                );
+                const model = repliedMessage.model || matchingResponse?.model || chat.model;
+                const modelInfo = matchingResponse?.modelInfo || getModelInfo(model);
+                const artifactsPinned =
+                  collapseArtifacts && !expandedMessageIDs.has(repliedMessage.uuid);
                 return (
                   <Stack mb="2">
                     <ConversationMessages
@@ -190,7 +203,7 @@ export function CharacterSummary({
                       showSystemMessage={!character}
                       hideTrainingMessages={hideTrainingMessages}
                       modelLabel={modelInfo?.title || model}
-                      message={message2}
+                      message={repliedMessage}
                       renderOnlyPart={renderOnly}
                       showAvatar={showAvatar}
                       invisibleAvatar={suppressAvatar}
@@ -205,15 +218,15 @@ export function CharacterSummary({
                         )
                       }
                       functionInfo={
-                        message2.function_call || message2.role === "function"
+                        repliedMessage.function_call || repliedMessage.role === "function"
                           ? items.find(
                               (item) =>
-                                item.id === message2.function_call?.name ||
-                                item.id === message2.name,
+                                item.id === repliedMessage.function_call?.name ||
+                                item.id === repliedMessage.name,
                             )
                           : null
                       }
-                      lookupPluginByCallParam={_}
+                      lookupPluginByCallParam={lookupPluginByCallParam}
                       getToolResultMessage={getToolResultMessage}
                       onToolCallClick={handleToolCallClick}
                       shouldShowInteractiveHTML={shouldShowInteractiveHTML}
@@ -235,7 +248,7 @@ export function CharacterSummary({
                   getModelInfo={getModelInfo}
                   renderMessage={renderMessage}
                   renderAvatar={renderAvatar}
-                  lookupPluginByCallParam={_}
+                  lookupPluginByCallParam={lookupPluginByCallParam}
                   key={message.uuid || index}
                 />
               ) : (
@@ -257,13 +270,13 @@ export function CharacterSummary({
           data-element-id="simple-chat-tool-call-dialog"
           open={toolCall}
           setOpen={setToolCall}
-          extraWide={true}
+          size="xl"
           position="top"
         >
           {toolCall ? (
             <ToolCallDetails
               toolCall={toolCall}
-              lookupPluginByCallParam={_}
+              lookupPluginByCallParam={lookupPluginByCallParam}
               getToolResultMessage={getToolResultMessage}
             />
           ) : null}

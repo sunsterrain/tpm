@@ -24,6 +24,32 @@ import { Box } from "../../shared/ui/Box.jsx";
 import { CollapsibleSectionSummary } from "./ui/CollapsibleSectionSummary.jsx";
 import { ExampleDivider, ExamplesChevron } from "./TrainingExamplesElements.jsx";
 
+function SpeechSourceName({ character }) {
+  if (character.speechSettings?.speechSource === "openai-text-to-speech")
+    return (
+      <div>
+        <Trans id="lKxYcA" /* OpenAI Text-to-speech */ />
+      </div>
+    );
+  if (character.speechSettings?.speechSource === "elevenlabs")
+    return (
+      <div>
+        <Trans id="8wFbC2" /* ElevenLabs */ />
+      </div>
+    );
+  if (character.speechSettings?.speechSource === "browser")
+    return (
+      <div>
+        <Trans id="ZtCLxJ" /* Browser (Web Speech API) */ />
+      </div>
+    );
+  return (
+    <div>
+      <Trans id="E_QGRL" /* Disabled */ />
+    </div>
+  );
+}
+
 export const TrainingExamples = ({
   character,
   showKnowledgeBaseSection,
@@ -34,7 +60,7 @@ export const TrainingExamples = ({
 }) => {
   const { _ } = useLingui();
   if (!character) return null;
-  const mapped = (character.appliedLimits || [])
+  const limitRows = (character.appliedLimits || [])
     .filter((appliedLimit) =>
       limitGroups?.find((limitGroup) => limitGroup.id === appliedLimit.limitGroupID),
     )
@@ -76,7 +102,7 @@ export const TrainingExamples = ({
         userGroups: joined,
       };
     });
-  const renderSection = ({ title, content }) => (
+  const renderExampleSection = ({ title, content }) => (
     <>
       <ExampleDivider />
       <SpacedDisclosure open={true}>
@@ -92,7 +118,7 @@ export const TrainingExamples = ({
   );
   return (
     <div>
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "Mc4C-Q" /* General Information */,
         }),
@@ -132,7 +158,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "WUMeSt" /* System instruction */,
         }),
@@ -155,7 +181,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "2_J7Pw" /* Model & parameters */,
         }),
@@ -195,7 +221,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "ohUJJM" /* Plugins */,
         }),
@@ -219,7 +245,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "TTBVi5" /* Text-to-speech */,
         }),
@@ -230,23 +256,7 @@ export const TrainingExamples = ({
                 <Trans id="GPIMoy" /* Speech API: */ />
               </FieldLabel>
               {character?.isEnforceSpeechSettings ? (
-                character.speechSettings?.speechSource === "openai-text-to-speech" ? (
-                  <div>
-                    <Trans id="lKxYcA" /* OpenAI Text-to-speech */ />
-                  </div>
-                ) : character.speechSettings?.speechSource === "elevenlabs" ? (
-                  <div>
-                    <Trans id="8wFbC2" /* ElevenLabs */ />
-                  </div>
-                ) : character.speechSettings?.speechSource === "browser" ? (
-                  <div>
-                    <Trans id="ZtCLxJ" /* Browser (Web Speech API) */ />
-                  </div>
-                ) : (
-                  <div>
-                    <Trans id="E_QGRL" /* Disabled */ />
-                  </div>
-                )
+                <SpeechSourceName character={character} />
               ) : (
                 <Text as="div" tone="captionGray" italic>
                   <Trans id="EdQY6l" /* None */ />
@@ -256,7 +266,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "cy9hKy" /* Training files */,
         }),
@@ -275,7 +285,7 @@ export const TrainingExamples = ({
         ),
       })}
       {showKnowledgeBaseSection
-        ? renderSection({
+        ? renderExampleSection({
             title: _({
               id: "P0InwF" /* Knowledge base access */,
             }),
@@ -306,7 +316,7 @@ export const TrainingExamples = ({
             ),
           })
         : null}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "tonI3H" /* Dynamic context */,
         }),
@@ -327,7 +337,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "ZFQJCK" /* Few-shot prompting */,
         }),
@@ -362,7 +372,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "_IAPcI" /* Welcome message */,
         }),
@@ -382,7 +392,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {renderSection({
+      {renderExampleSection({
         title: _({
           id: "sogJwa" /* Conversation starters */,
         }),
@@ -407,15 +417,15 @@ export const TrainingExamples = ({
         ),
       })}
       {showUsageLimitsSection
-        ? renderSection({
+        ? renderExampleSection({
             title: _({
               id: "uFPO5Q" /* Usage limits */,
             }),
             content: (
               <Column pb="5" gap="5">
-                {mapped?.length ? (
+                {limitRows?.length ? (
                   <Stack space="4">
-                    {mapped.map((item, index) => (
+                    {limitRows.map((item, index) => (
                       <OneTrainingExampleBlock data-element-key={item.id} key={item.id}>
                         <div>
                           <SplitRow gap="2">

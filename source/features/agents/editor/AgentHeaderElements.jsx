@@ -1,5 +1,5 @@
 import { Button } from "../../../shared/ui/Button.jsx";
-import { CloseIcon } from "../../../shared/icons/ReactIconsFiveGlyphPack.js";
+import { CloseSolidIcon } from "../../../shared/icons/CloseSolidIcon.jsx";
 import { MenuItem } from "@headlessui/react";
 import { MenuPanel } from "../../../shared/ui/MenuPanel.jsx";
 import { MenuTrigger } from "../../../shared/ui/MenuTrigger.jsx";
@@ -71,9 +71,7 @@ export function AgentsEditorHistoryMenu(props) {
 }
 
 export function ChangeHistorySection(props) {
-  return (
-    <Stack antialiased textSize="sm" weight="semibold" padding="2" {...props} />
-  );
+  return <Stack antialiased textSize="sm" weight="semibold" padding="2" {...props} />;
 }
 
 export function ButtonMenuItem(props) {
@@ -132,5 +130,5 @@ export function AgentHeaderActions(props) {
 }
 
 export function PhoneCloseIcon(props) {
-  return <CloseIcon className="block sm:hidden h-5 w-5 shrink-0" {...props} />;
+  return <CloseSolidIcon className="block sm:hidden h-5 w-5 shrink-0" {...props} />;
 }

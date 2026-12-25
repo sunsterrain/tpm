@@ -9,16 +9,16 @@ export async function attachFiles(
 ) {
   try {
     const items = await filesToAttachments(source, {
-      saveBlob: saveBlob,
+      saveBlob,
     });
-    const mapped = items.filter((item) => item instanceof Error).map((item) => item.message);
-    if (mapped.length) {
-      const joined = mapped.join(", ");
+    const errorMessages = items.filter((item) => item instanceof Error).map((item) => item.message);
+    if (errorMessages.length) {
+      const errorText = errorMessages.join(", ");
       toast.error(
         i18n._({
           id: "n8MJ9m" /* Unsupported files: {unsupportedFileNames} */,
           values: {
-            unsupportedFileNames: joined,
+            unsupportedFileNames: errorText,
           },
         }),
       );

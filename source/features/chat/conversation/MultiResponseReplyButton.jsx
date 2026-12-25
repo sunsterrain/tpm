@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { DocumentUploadAndTextInput } from "../../attachments/DocumentUploadAndTextInput.jsx";
+import { EmbeddedChatInput } from "../../attachments/EmbeddedChatInput.jsx";
 import { ReplyIcon } from "../../../shared/icons/ReplyIcon.jsx";
 import { Trans } from "@lingui/react";
 import { MultiResponseReplyButtonFrame } from "./MultiResponseReplyButtonFrame.jsx";
 
 export function MultiResponseReplyButton({ onSend }) {
-  const [showDocumentUploadAndTextInput, setShowDocumentUploadAndTextInput] =
-    useState(false);
+  const [showDocumentUploadAndTextInput, setShowDocumentUploadAndTextInput] = useState(false);
   return (
     <Stack mt="2">
       {showDocumentUploadAndTextInput ? (
-        <DocumentUploadAndTextInput
+        <EmbeddedChatInput
           onSend={(event) => {
             onSend(event);
             setShowDocumentUploadAndTextInput(false);

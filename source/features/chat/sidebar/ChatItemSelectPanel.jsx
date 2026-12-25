@@ -1,51 +1,80 @@
-import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.jsx";
-import { TagIcon } from "../../../shared/icons/TagIcon.jsx";
-import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
-import { ArchiveBoxIcon } from "../../../shared/icons/ArchiveBoxIcon.jsx";
-import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
-import { StarOutlineIcon } from "../../../shared/icons/StarOutlineIcon.jsx";
-import { TrashIcon } from "../../../shared/icons/TrashIcon.jsx";
-import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
+import { ChatItemActionsPanel } from "./ChatItemActionsPanel.jsx";
+import { ChatItemPreview } from "./ChatItemPreview.jsx";
+
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
-import { FolderMoveIcon } from "./FolderMoveIcon.jsx";
-import { DocumentExportIcon } from "../../../shared/icons/DocumentExportIcon.jsx";
-import { DateTimeFormatting } from "../../../i18n/DateTimeFormatting.js";
-import { ShareIcon } from "../../../shared/icons/ClockSearchAndUtilityIcons.jsx";
-import { ArchiveDownloadIcon } from "../../agents/SkillInstallationDialog.jsx";
+
 import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
-import { SmallWarningTriangleIcon } from "../../account/AccountIconsAndCards.jsx";
+import { SmallWarningTriangleIcon } from "../../../shared/icons/SmallWarningTriangleIcon.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { nameToHexColor } from "../../../shared/utils/colors.js";
+
 import { i18n } from "@lingui/core";
-import { Menu, MenuItem } from "@headlessui/react";
-import { Trans } from "@lingui/react";
-import { Fragment } from "react";
+
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
+
 import { Text } from "../../../shared/ui/Text.jsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
+
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
+
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.jsx";
-import { ConversationMenuButton } from "../ui/ConversationMenuButton.jsx";
-import { FolderMenuPanel } from "../../../shared/ui/menus/FolderMenuPanel.jsx";
-import { FolderMenuTrigger } from "../ui/FolderMenuTrigger.jsx";
+
 import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.jsx";
-import {
-  ChatItemFavoriteButton,
-  ChatItemTagButton,
-  ChatItemTagsList,
-  ChatItemTitleArea,
-  NewChatColumn,
-  NewChatSection,
-  NoMessagesRow,
-  SelectedSelectedCustomChatItem,
-  StarredChatIcon,
-} from "./ChatItemSelectPanelElements.jsx";
+import { NewChatColumn, NewChatSection, ChatItemFrame } from "./ChatItemSelectPanelElements.jsx";
+
+function ChatItemLeadingControl({
+  loading,
+  thin,
+  onCheck,
+  chat,
+  checked,
+  overrideBotAvatarURL,
+  fallbackAvatarURL,
+}) {
+  if (loading)
+    return (
+      <CenteredRow shrinkNone box={thin ? "4" : "9"}>
+        <LoadingSpinner />
+      </CenteredRow>
+    );
+  if (onCheck)
+    return (
+      <div
+        data-element-id="chat-item-select-panel"
+        className={""}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div data-element-id="chat-item-select-button" onClick={(event) => onCheck(chat, event)}>
+          <div className="pointer-events-none">
+            <CheckboxField
+              data-element-id="chat-item-select-checkbox"
+              type="checkbox"
+              checked={checked}
+              onChange={() => {}}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  if (thin) return null;
+  return (
+    <div className="text-gray-300 flex-shrink-0">
+      {chat.character?.avatarURL ? (
+        <ResolvedImageAndCharacterAvatar character={chat.character} size="rounded-medium" />
+      ) : overrideBotAvatarURL ? (
+        <ModelAndProviderIcons size="rounded-medium" defaultURL={overrideBotAvatarURL} />
+      ) : (
+        <ModelAndProviderIcons
+          size="rounded-medium"
+          model={chat.model}
+          defaultURL={chat.modelInfo?.iconUrl || fallbackAvatarURL}
+        />
+      )}
+    </div>
+  );
+}
 
 export function ChatItemSelectPanel({
   selected,
@@ -63,14 +92,14 @@ export function ChatItemSelectPanel({
   chatTitle,
   saveTitle,
   cancelRename,
-  setState,
+  setChatTitle,
   highlightedTitle,
   syncFailureReason,
   getSyncFailureLabel,
   onDelete,
-  handleGlobal,
+  toggleFavorite,
   onUnarchive,
-  updateFlag,
+  startRenaming,
   onOpenTagsPopup,
   onMoveToFolder,
   onDuplicate,
@@ -82,7 +111,7 @@ export function ChatItemSelectPanel({
   highlightedPreview,
 }) {
   return (
-    <SelectedSelectedCustomChatItem
+    <ChatItemFrame
       data-element-id={`${selected ? "selected" : "custom"}-chat-item`}
       data-element-key={chat.id}
       onClick={() => {
@@ -109,42 +138,15 @@ export function ChatItemSelectPanel({
         }
       }}
     >
-      {loading ? (
-        <CenteredRow shrinkNone box={thin ? "4" : "9"}>
-          <LoadingSpinner />
-        </CenteredRow>
-      ) : onCheck ? (
-        <div
-          data-element-id="chat-item-select-panel"
-          className={""}
-          onClick={(event) => event.stopPropagation()}
-        >
-          <div data-element-id="chat-item-select-button" onClick={(event) => onCheck(chat, event)}>
-            <div className="pointer-events-none">
-              <CheckboxField
-                data-element-id="chat-item-select-checkbox"
-                type="checkbox"
-                checked={checked}
-                onChange={() => {}}
-              />
-            </div>
-          </div>
-        </div>
-      ) : thin ? null : (
-        <div className="text-gray-300 flex-shrink-0">
-          {chat.character?.avatarURL ? (
-            <ResolvedImageAndCharacterAvatar character={chat.character} size="rounded-medium" />
-          ) : overrideBotAvatarURL ? (
-            <ModelAndProviderIcons size="rounded-medium" defaultURL={overrideBotAvatarURL} />
-          ) : (
-            <ModelAndProviderIcons
-              size="rounded-medium"
-              model={chat.model}
-              defaultURL={chat.modelInfo?.iconUrl || fallbackAvatarURL}
-            />
-          )}
-        </div>
-      )}
+      <ChatItemLeadingControl
+        loading={loading}
+        thin={thin}
+        onCheck={onCheck}
+        chat={chat}
+        checked={checked}
+        overrideBotAvatarURL={overrideBotAvatarURL}
+        fallbackAvatarURL={fallbackAvatarURL}
+      />
       <NewChatColumn>
         <CenteredRow gap="2.5">
           {isRenaming ? (
@@ -171,7 +173,7 @@ export function ChatItemSelectPanel({
                   cancelRename();
                 }
               }}
-              onChange={(event) => setState(event.target.value)}
+              onChange={(event) => setChatTitle(event.target.value)}
               className={joinClassNames(
                 "px-0.5 py-px ring-2 ring-blue-600 focus:ring-2",
                 resolvedSidebarTheme === "always-dark"
@@ -223,266 +225,33 @@ export function ChatItemSelectPanel({
                 />
               </CenteredRow>
             ) : (
-              <div
-                data-element-id="chat-item-actions-panel"
-                onClick={(event) => event.stopPropagation()}
-              >
-                <Menu as={Fragment}>
-                  {({ open }) => (
-                    <CenteredRow data-open={open} group>
-                      <ConfirmationButton
-                        data-element-id="chat-item-delete-button"
-                        onConfirmed={() => onDelete(chat.id)}
-                        revealOnHover
-                        layout="rowCenter"
-                        rounded="md"
-                        transition="all"
-                        scale="sm"
-                        padding="icon"
-                        cursor="default"
-                        leading="none"
-                        variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-                        mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
-                        aria-label={i18n._({
-                          id: "pKnsVf" /* Delete Chat */,
-                        })}
-                        data-tooltip-id="global"
-                        data-tooltip-content={i18n._({
-                          id: "pKnsVf" /* Delete Chat */,
-                        })}
-                      >
-                        <TrashIcon className="w-5 h-5 md:w-4 md:h-4" />
-                      </ConfirmationButton>
-                      {chat.archivedAt ? null : (
-                        <ChatItemFavoriteButton
-                          data-element-id="chat-item-favorite-button"
-                          aria-label={
-                            chat.favoritedAt
-                              ? i18n._({
-                                  id: "MlM6IH" /* Unfavorite Chat */,
-                                })
-                              : i18n._({
-                                  id: "Uh3UT-" /* Favorite Chat */,
-                                })
-                          }
-                          data-tooltip-id="global"
-                          data-tooltip-content={
-                            chat.favoritedAt
-                              ? i18n._({
-                                  id: "MlM6IH" /* Unfavorite Chat */,
-                                })
-                              : i18n._({
-                                  id: "Uh3UT-" /* Favorite Chat */,
-                                })
-                          }
-                          onClick={handleGlobal}
-                          variant={
-                            resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"
-                          }
-                          mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
-                          revealOnHover={!chat.favoritedAt}
-                        >
-                          {chat.favoritedAt ? (
-                            <StarredChatIcon />
-                          ) : (
-                            <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4" />
-                          )}
-                        </ChatItemFavoriteButton>
-                      )}
-                      <FolderMenuTrigger
-                        data-element-id="chat-item-menu-button"
-                        aria-label={i18n._({
-                          id: "t-yDOf" /* Chat settings */,
-                        })}
-                        revealOnHover
-                        variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-                        mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
-                      >
-                        <MoreVerticalIcon className="w-5 h-5 md:w-4 md:h-4" />
-                      </FolderMenuTrigger>
-                      <PopTransition>
-                        <FolderMenuPanel
-                          data-element-id="chat-item-menu"
-                          modal={false}
-                          anchor="bottom end"
-                          className="ring-opacity-5"
-                        >
-                          {chat.archivedAt ? (
-                            <MenuItem>
-                              <ConversationMenuButton
-                                data-element-id="chat-item-unarchive-menu-item"
-                                onClick={() => onUnarchive(chat.id)}
-                                aria-label={i18n._({
-                                  id: "rOtf7B" /* Unarchive Chat */,
-                                })}
-                              >
-                                <ArchiveBoxIcon className="w-4 h-4" />
-                                <span>
-                                  <Trans id="5JOLV9" /* Unarchive */ />
-                                </span>
-                              </ConversationMenuButton>
-                            </MenuItem>
-                          ) : (
-                            <>
-                              <MenuItem>
-                                <ConversationMenuButton
-                                  data-element-id="edit-title-button"
-                                  onClick={updateFlag}
-                                >
-                                  <EditPencilIcon className="w-4 h-4" />
-                                  <span>
-                                    <Trans id="8V61zL" /* Edit Title */ />
-                                  </span>
-                                </ConversationMenuButton>
-                              </MenuItem>
-                              <MenuItem>
-                                <ConversationMenuButton
-                                  data-element-id="chat-item-tags-menu-item"
-                                  onClick={() => onOpenTagsPopup?.(chat)}
-                                >
-                                  <TagIcon className="w-4 h-4" />
-                                  <span>
-                                    {chat.tags?.length ? (
-                                      <Trans id="ZRx6Ce" /* Update Tags */ />
-                                    ) : (
-                                      <Trans id="IKoyMv" /* Add Tags */ />
-                                    )}
-                                  </span>
-                                </ConversationMenuButton>
-                              </MenuItem>
-                              <MenuItem>
-                                <ConversationMenuButton
-                                  data-element-id="move-to-folder-button"
-                                  onClick={() => {
-                                    onMoveToFolder?.(chat);
-                                  }}
-                                >
-                                  <FolderMoveIcon className="w-4 h-4" />
-                                  <span>
-                                    <Trans id="_DMBqC" /* Move To Folder */ />
-                                  </span>
-                                </ConversationMenuButton>
-                              </MenuItem>
-                              <MenuItem>
-                                <ConversationMenuButton
-                                  data-element-id="duplicate-chat-button"
-                                  onClick={() => onDuplicate(chat.id)}
-                                >
-                                  <OverlappingSquaresIcon className="w-4 h-4" />
-                                  <span>
-                                    <Trans id="euc6Ns" /* Duplicate */ />
-                                  </span>
-                                </ConversationMenuButton>
-                              </MenuItem>
-                              <MenuItem>
-                                <ConversationMenuButton
-                                  data-element-id="archive-chat-button"
-                                  onClick={() => onArchive(chat.id)}
-                                >
-                                  <ArchiveDownloadIcon className="w-4 h-4" />
-                                  <span>
-                                    <Trans id="B495Gs" /* Archive */ />
-                                  </span>
-                                </ConversationMenuButton>
-                              </MenuItem>
-                            </>
-                          )}
-                          <MenuItem>
-                            <ConversationMenuButton
-                              data-element-id="export-chat-button"
-                              onClick={() => onExport(chat.id)}
-                            >
-                              <DocumentExportIcon className="w-4 h-4" />
-                              <span>
-                                <Trans id="GS-Mus" /* Export */ />
-                              </span>
-                            </ConversationMenuButton>
-                          </MenuItem>
-                          {showShareMenu ? (
-                            <MenuItem>
-                              <ConversationMenuButton
-                                data-element-id="share-chat-button"
-                                onClick={() => onOpenShareChatPopup(chat.id)}
-                              >
-                                <ShareIcon className="w-4 h-4" />
-                                <span>
-                                  <Trans id="Z8lGw6" /* Share */ />
-                                </span>
-                              </ConversationMenuButton>
-                            </MenuItem>
-                          ) : null}
-                        </FolderMenuPanel>
-                      </PopTransition>
-                    </CenteredRow>
-                  )}
-                </Menu>
-              </div>
+              <ChatItemActionsPanel
+                onDelete={onDelete}
+                chat={chat}
+                resolvedSidebarTheme={resolvedSidebarTheme}
+                toggleFavorite={toggleFavorite}
+                onUnarchive={onUnarchive}
+                startRenaming={startRenaming}
+                onOpenTagsPopup={onOpenTagsPopup}
+                onMoveToFolder={onMoveToFolder}
+                onDuplicate={onDuplicate}
+                onArchive={onArchive}
+                onExport={onExport}
+                showShareMenu={showShareMenu}
+                onOpenShareChatPopup={onOpenShareChatPopup}
+              />
             )}
           </Row>
         </CenteredRow>
         {thin ? null : (
-          <SplitRow gapX="1.5">
-            {chat.tags?.length ? (
-              <ChatItemTitleArea>
-                <ChatItemTagsList
-                  data-element-id="chat-item-tags-list"
-                  style={{
-                    scrollbarWidth: "none",
-                    msOverflowStyle: "none",
-                  }}
-                >
-                  {chat.tags.map((tag, index) => (
-                    <Fragment key={tag.id}>
-                      <ChatItemTagButton
-                        data-element-id="chat-item-tag-button"
-                        data-element-key={tag.id}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onSelectTag(tag);
-                        }}
-                        style={{
-                          backgroundColor: nameToHexColor(tag.name),
-                        }}
-                      >
-                        {tag.name}
-                      </ChatItemTagButton>
-                    </Fragment>
-                  ))}
-                </ChatItemTagsList>
-              </ChatItemTitleArea>
-            ) : null}
-            <NoMessagesRow
-              className={joinClassNames(
-                resolvedSidebarTheme === "always-dark"
-                  ? "text-white/70"
-                  : "text-slate-900/70 dark:text-white/70",
-              )}
-            >
-              {chat.tags?.length ? null : (
-                <div className="truncate [unicode-bidi:plaintext]">
-                  {highlightedPreview || chat?.preview?.substring?.(0, 100) || (
-                    <i>
-                      <Trans id="LU6cPE" /* No messages */ />
-                    </i>
-                  )}
-                </div>
-              )}
-              {chat?.lastMessageCreatedAt && (
-                <InlineRow justify="end" className="gap-x-0.5">
-                  <Text scale="xs" className="leading-4">
-                    •
-                  </Text>
-                  <span>
-                    {DateTimeFormatting(new Date(chat.lastMessageCreatedAt), {
-                      format: "short",
-                    })}
-                  </span>
-                </InlineRow>
-              )}
-            </NoMessagesRow>
-          </SplitRow>
+          <ChatItemPreview
+            chat={chat}
+            onSelectTag={onSelectTag}
+            resolvedSidebarTheme={resolvedSidebarTheme}
+            highlightedPreview={highlightedPreview}
+          />
         )}
       </NewChatColumn>
-    </SelectedSelectedCustomChatItem>
+    </ChatItemFrame>
   );
 }

@@ -13,12 +13,8 @@ import {
 } from "../providers/ProviderCatalog.js";
 import { useProviders } from "../providers/useProviders.js";
 import { useGenerator } from "../chat/generation/useGenerator.js";
-import { ModelSettingsOverrideGlobalToggle } from "./ModelSettingsOverrideGlobalToggle.jsx";
-import {
-  useCustomModels,
-  useModelsSettings,
-  useDefaultModel,
-} from "./modelPreferences.js";
+import { ModelParameterOverrides } from "./ModelParameterOverrides.jsx";
+import { useCustomModels, useModelsSettings, useDefaultModel } from "./modelPreferences.js";
 import { useProviderSettings } from "../providers/providerPreferences.js";
 
 function ModelInfoView({ modelInfo }) {
@@ -26,7 +22,7 @@ function ModelInfoView({ modelInfo }) {
   const [modelsSettings, setModelsSettings] = useModelsSettings({});
   const modelSettings = modelsSettings?.[id];
   return (
-    <ModelSettingsOverrideGlobalToggle
+    <ModelParameterOverrides
       modelInfo={modelInfo}
       modelSettings={modelSettings}
       onUpdate={(event) => {
@@ -46,8 +42,7 @@ function ModelInfoView({ modelInfo }) {
 function Models({}) {
   const serverHostConfig = useChatRuntimeContext().serverHostConfig;
   const managed =
-    serverHostConfig.managed &&
-    serverHostConfig.externalAuthConfig?.type !== "setapp";
+    serverHostConfig.managed && serverHostConfig.externalAuthConfig?.type !== "setapp";
   const {
     allModels,
     installedModels,
@@ -98,10 +93,10 @@ function Models({}) {
   );
   const [selectedModelID, setSelectedModelID] = useState(availableDefaultModel);
   const [customModels, setCustomModels] = useCustomModels([]);
-  const [isAppDialogOpen, setIsAppDialogOpen] = useState(false);
+  const [isAddModelDialogOpen, setIsAddModelDialogOpen] = useState(false);
   const [customModel, setCustomModel] = useState(null);
   const [selectedTab, setSelectedTab] = useState(tabList[0]);
-  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+  const areCustomModelsEnabled = isChatFeatureEnabled(
     "customModels",
     serverHostConfig.chatFeatures,
   );
@@ -110,14 +105,12 @@ function Models({}) {
     serverHostConfig.chatFeatures,
   );
   const enforceDefaultModel = !!serverHostConfig?.useDefaultModelSettings;
-  const mapped = Object.entries(modelsSettings)
+  const modelIDsWithCustomParams = Object.entries(modelsSettings)
     .filter(([key, modelsSetting]) => modelsSetting?.overrideGlobalParams)
     .map(([modelID]) => modelID);
-  const getTotal = useMemo(() => {
-    const filtered = allModels.filter(
-      (model) => !model.deprecated || model.installed,
-    );
-    const total = filtered.reduce((accumulator, item) => {
+  const modelsByProvider = useMemo(() => {
+    const matchingModels = allModels.filter((model) => !model.deprecated || model.installed);
+    const total = matchingModels.reduce((accumulator, item) => {
       const providerID =
         item.providerID && getProviderInfoByID(item.providerID)
           ? item.providerID
@@ -128,21 +121,18 @@ function Models({}) {
       accumulator[providerID].push(item);
       return accumulator;
     }, {});
-    total.all = filtered;
+    total.all = matchingModels;
     return total;
   }, [allModels, getProviderInfoByID]);
   const modelsCountByProviderID = useMemo(
     () =>
-      Object.fromEntries(
-        Object.entries(getTotal).map(([key, list]) => [key, list.length]),
-      ),
-    [getTotal],
+      Object.fromEntries(Object.entries(modelsByProvider).map(([key, list]) => [key, list.length])),
+    [modelsByProvider],
   );
   const installedModelsCountByProviderID = useMemo(() => {
     const total = installedModels.reduce((accumulator, installedModel) => {
       const providerID =
-        installedModel.providerID &&
-        getProviderInfoByID(installedModel.providerID)
+        installedModel.providerID && getProviderInfoByID(installedModel.providerID)
           ? installedModel.providerID
           : CUSTOM_PROVIDER.id;
       accumulator[providerID] = (accumulator[providerID] || 0) + 1;
@@ -153,10 +143,8 @@ function Models({}) {
   }, [installedModels, getProviderInfoByID]);
   const getProviders = useMemo(
     () =>
-      managed
-        ? providers.filter((provider) => getTotal[provider.id]?.length)
-        : providers,
-    [managed, providers, getTotal],
+      managed ? providers.filter((provider) => modelsByProvider[provider.id]?.length) : providers,
+    [managed, providers, modelsByProvider],
   );
   const handleTestSettings = async ({ providerID, settings = {} }) => {
     const providerInfoByID = getProviderInfoByID(providerID);
@@ -216,8 +204,8 @@ function Models({}) {
   };
   return (
     <ModelsTabContent
-      isChatFeatureEnabledResult={isChatFeatureEnabledResult}
-      setIsAppDialogOpen={setIsAppDialogOpen}
+      areCustomModelsEnabled={areCustomModelsEnabled}
+      setIsAddModelDialogOpen={setIsAddModelDialogOpen}
       tabList={tabList}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
@@ -234,10 +222,10 @@ function Models({}) {
       handlePatchSettings={handlePatchSettings}
       handleTestSettings={handleTestSettings}
       defaultModel={defaultModel}
-      getTotal={getTotal}
+      modelsByProvider={modelsByProvider}
       setUserInstalledModelIDs={setUserInstalledModelIDs}
       setCustomModels={setCustomModels}
-      modelsWithCustomParams={mapped}
+      modelsWithCustomParams={modelIDsWithCustomParams}
       setCustomModel={setCustomModel}
       customModels={customModels}
       setDefaultModel={setDefaultModel}
@@ -249,7 +237,7 @@ function Models({}) {
       ModelInfoView={ModelInfoView}
       getModelInfo={getModelInfo}
       serverHostConfig={serverHostConfig}
-      isAppDialogOpen={isAppDialogOpen}
+      isAddModelDialogOpen={isAddModelDialogOpen}
       customModel={customModel}
     />
   );
@@ -258,23 +246,3 @@ function Models({}) {
 export const ModelsApi = {
   default: Models,
 };
-
-export {
-  SAMPLE_PDF_DATA_URL,
-  defaultApiEndpoints,
-  modelInputClasses,
-  formLabelClasses,
-  modelSectionHeadingClasses,
-  mapOpenRouterModel,
-  customParamTypeOptions,
-  detailEditButtonClasses,
-} from "./modelsHelpers.js";
-export {
-  AddCircleDashedIcon,
-  ArrowUpIcon,
-  SortDescendingIcon,
-  ModelIndicators,
-} from "./ModelsIcons.jsx";
-export { useDefaultModel, useStreaming } from "./modelPreferences.js";
-export { useDefaultSystemMessage } from "../chat/chatPreferences.js";
-export { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";

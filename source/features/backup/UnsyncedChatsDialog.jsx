@@ -25,10 +25,10 @@ import {
 export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportChats }) {
   const { syncDetails } = useSession();
   const [, setLastRemindedUnsyncedChats] = useLastRemindedUnsyncedChats(0);
-  const [items, setUnsyncedChats] = useState([]);
-  const [showRow, setShowRow] = useState(false);
+  const [loadedChats, setLoadedChats] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const unsyncedChats = syncDetails?.unsyncedChats;
   const list = useMemo(() => (unsyncedChats || []).map(({ chatID }) => chatID), [unsyncedChats]);
   const chatIDSet = useMemo(
@@ -43,14 +43,14 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
   useEffect(() => {
     if (!open) return;
     let isCancelled = false;
-    setShowRow(true);
+    setIsLoading(true);
     setErrorMessage("");
-    setUnsyncedChats([]);
+    setLoadedChats([]);
     (async () => {
       try {
         const chats = await chatStorage.getChatsByIDs(list || []);
         if (!isCancelled) {
-          setUnsyncedChats(chats);
+          setLoadedChats(chats);
         }
       } catch (error) {
         console.error("Unable to load unsynced chats", error);
@@ -63,7 +63,7 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
         }
       } finally {
         if (!isCancelled) {
-          setShowRow(false);
+          setIsLoading(false);
         }
       }
     })();
@@ -71,8 +71,8 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
       isCancelled = true;
     };
   }, [list, open]);
-  const handleClick = async () => {
-    setShowLoadingSpinner(true);
+  const exportUnsyncedChats = async () => {
+    setIsExporting(true);
     setErrorMessage("");
     try {
       await onExportChats(list);
@@ -85,10 +85,10 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
         }),
       );
     } finally {
-      setShowLoadingSpinner(false);
+      setIsExporting(false);
     }
   };
-  const matches = items.length > 0;
+  const hasUnsyncedChats = loadedChats.length > 0;
   return (
     <AppDialog
       data-element-id="unsynced-chats-dialog"
@@ -114,13 +114,13 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
       ) : null}
       {list?.length ? (
         <Stack mt="2">
-          {showRow ? (
+          {isLoading ? (
             <Row justify="center" align="none">
               <LoadingSpinner />
             </Row>
           ) : (
             <UnsyncedChatsList data-element-id="unsynced-chats-list">
-              {items.map((unsyncedChat) => (
+              {loadedChats.map((unsyncedChat) => (
                 <UnsyncedChatsChatItem
                   data-element-id="unsynced-chats-chat-item"
                   data-element-key={unsyncedChat.chatID || unsyncedChat.id}
@@ -171,13 +171,13 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
         >
           <Trans id="yz7wBu" /* Close */ />
         </ThemedButton>
-        {matches ? (
+        {hasUnsyncedChats ? (
           <ThemedButton
             data-element-id="unsynced-chats-export-button"
-            onClick={handleClick}
-            disabled={showLoadingSpinner || showRow}
+            onClick={exportUnsyncedChats}
+            disabled={isExporting || isLoading}
           >
-            {showLoadingSpinner ? <LoadingSpinner /> : <ArrowUpIcon className="w-4 h-4" />}
+            {isExporting ? <LoadingSpinner /> : <ArrowUpIcon className="w-4 h-4" />}
             <span>
               <Trans id="_j9Vjn" /* Export Backup */ />
             </span>

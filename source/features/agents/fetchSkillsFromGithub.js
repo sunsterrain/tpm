@@ -1,35 +1,28 @@
-import {
-  SIGN_IN_REQUIRED_CODE,
-  readResponseUserMessage,
-} from "./skillArchiveUtilitiesHelpers.js";
+import { SIGN_IN_REQUIRED_CODE, readResponseUserMessage } from "./skillArchiveUtilitiesHelpers.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
 import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";
 
 export const fetchSkillsFromGithub = async ({ urls }) => {
-  let fetchResult;
-  const urls2 = Array.isArray(urls) ? urls : [urls];
-  if (urls2.length === 0) throw Error("At least one GitHub URL is required.");
-  const cloudToken =
-    Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
+  let response;
+  const urlList = Array.isArray(urls) ? urls : [urls];
+  if (urlList.length === 0) throw Error("At least one GitHub URL is required.");
+  const cloudToken = Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
   try {
-    fetchResult = await fetch(
-      `${resolveApiOrigin()}/api/cloud/skills/from-github`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(cloudToken
-            ? {
-                Authorization: `Bearer ${cloudToken}`,
-              }
-            : {}),
-        },
-        body: JSON.stringify({
-          urls: urls2,
-        }),
+    response = await fetch(`${resolveApiOrigin()}/api/cloud/skills/from-github`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(cloudToken
+          ? {
+              Authorization: `Bearer ${cloudToken}`,
+            }
+          : {}),
       },
-    );
+      body: JSON.stringify({
+        urls: urlList,
+      }),
+    });
   } catch (error) {
     throw Error(
       i18n._({
@@ -37,26 +30,26 @@ export const fetchSkillsFromGithub = async ({ urls }) => {
       }),
     );
   }
-  if (fetchResult.status === 401) {
-    let ErrorResult;
-    (ErrorResult = Error(
+  if (response.status === 401) {
+    const signInError = Error(
       i18n._({
         id: "M5GKoe" /* You need to sign in to install skills from GitHub. Alternatively, upload the skill as a .z... */,
       }),
-    )).code = SIGN_IN_REQUIRED_CODE;
-    throw ErrorResult;
+    );
+    signInError.code = SIGN_IN_REQUIRED_CODE;
+    throw signInError;
   }
-  if (!fetchResult.ok)
+  if (!response.ok)
     throw Error(
       await readResponseUserMessage(
-        fetchResult,
+        response,
         i18n._({
           id: "TPr8U_" /* Failed to fetch the skill bundle (HTTP {0}). */,
           values: {
-            0: fetchResult.status,
+            0: response.status,
           },
         }),
       ),
     );
-  return await fetchResult.blob();
+  return await response.blob();
 };

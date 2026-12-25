@@ -4,7 +4,7 @@ import { useCloudToken } from "../account/useCloudToken.js";
 import { useCallback, useMemo } from "react";
 import { NoMCPConnectorError } from "../chat/generation/ModelResponse.js";
 import {
-  mcpConnectFetch as ChatUtilities_ju,
+  mcpConnectFetch,
   getOAuthClientMetadata,
 } from "./pluginConnections.js";
 import { useUserMcpConnections } from "./useUserMcpConnections.js";
@@ -19,7 +19,7 @@ export const needsOAuthAuthorization = ({ userOauthClient, tokenData }) =>
     !tokenData?.access_token
   );
 
-const _ = {};
+const oauthSessions = {};
 export function useMcpClients() {
   const [
     mcpConnections,
@@ -39,7 +39,7 @@ export function useMcpClients() {
         description: i18n._({
           id: "TIC0rO" /* Built-in free cloud connector provided by TypingMind */,
         }),
-        fetchFn: ChatUtilities_ju,
+        fetchFn: mcpConnectFetch,
         getReadyStatus: async () => cloudTokenPayload?.user,
       },
       {
@@ -121,9 +121,9 @@ export function useMcpClients() {
             );
           },
           saveSessionData: async (sessionData) => {
-            _[text] = sessionData;
+            oauthSessions[text] = sessionData;
           },
-          getSessionData: async () => _[text],
+          getSessionData: async () => oauthSessions[text],
         });
         const result = await fn(clientInfoMcpConnection);
         if (autoDisconnect) {

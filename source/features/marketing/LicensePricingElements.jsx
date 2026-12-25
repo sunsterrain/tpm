@@ -39,7 +39,7 @@ export function PricingChangeLicenseKeyButton(props) {
   );
 }
 
-export function LovedBy20641HappyCustomersSection(props) {
+export function HappyCustomersSection(props) {
   return (
     <Stack mt="12" position="relative" className="-mx-4 sm:-mx-6" overflow="hidden" {...props} />
   );

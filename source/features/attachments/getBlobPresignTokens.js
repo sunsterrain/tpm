@@ -18,9 +18,7 @@ const isTrustedOrigin = (url) => {
       getOverrideSyncEndpoint(),
       SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_TUNNEL_BASE_URL,
       getIndividualAppUrl(),
-      ...(isProduction()
-        ? ["https://www.typingmind.com", "https://cloud2.typingmind.com"]
-        : []),
+      ...(isProduction() ? ["https://www.typingmind.com", "https://cloud2.typingmind.com"] : []),
     ]
       .filter(Boolean)
       .includes(url)
@@ -34,10 +32,7 @@ const isTrustedOrigin = (url) => {
     const { hostname } = new URL(url);
     return items.some((item) => hostname.endsWith("." + item));
   } catch (error) {
-    console.warn(
-      "Invalid baseURL while checking presign URL whitelist:",
-      error,
-    );
+    console.warn("Invalid baseURL while checking presign URL whitelist:", error);
     return false;
   }
 };
@@ -57,11 +52,7 @@ const getPresignToken = async (url) => {
         },
       });
       if (!response.ok) {
-        console.error(
-          "Failed to get presign token from",
-          origin,
-          response.status,
-        );
+        console.error("Failed to get presign token from", origin, response.status);
         return null;
       }
       return (await response.json()).token;
@@ -79,21 +70,19 @@ const getPresignToken = async (url) => {
 function appendTrustedParameter(url, paramName, paramValue) {
   const uRL = new URL(url);
   if (!isTrustedOrigin(uRL.origin)) {
-    const uRL2 = new URL(
+    const sameOriginURL = new URL(
       `${uRL.pathname}${uRL.search}${uRL.hash}`,
       window.location.origin,
     );
-    uRL2.searchParams.append(paramName, paramValue);
-    return uRL2.toString();
+    sameOriginURL.searchParams.append(paramName, paramValue);
+    return sameOriginURL.toString();
   }
   uRL.searchParams.append(paramName, paramValue);
   return uRL.toString();
 }
 
 export const getBlobPresignTokens = async (items) => {
-  const blobOrigins = [
-    ...new Set(items.map((item) => item.url).map((url) => new URL(url).origin)),
-  ];
+  const blobOrigins = [...new Set(items.map((item) => item.url).map((url) => new URL(url).origin))];
   const presignTokensByOrigin = {};
   await Promise.all(
     blobOrigins.map(async (blobOrigin) => {

@@ -56,11 +56,11 @@ export function useComposerGuards({
   );
   const requestMultiResponses = useCallback(
     (historyMessages, { queuedMessages = [] } = {}) => {
-      let listEntry2;
-      const listEntry = historyMessages[historyMessages.length - 1];
-      if (listEntry.type === "tm_multi_responses") listEntry2 = listEntry;
+      let multiResponseMessage;
+      const lastMessage = historyMessages[historyMessages.length - 1];
+      if (lastMessage.type === "tm_multi_responses") multiResponseMessage = lastMessage;
       else {
-        listEntry2 = {
+        multiResponseMessage = {
           uuid: uuidv4(),
           type: "tm_multi_responses",
           responses: selectedMultimodelIDs.map((selectedMultimodelID) => ({
@@ -70,22 +70,22 @@ export function useComposerGuards({
           })),
           createdAt: new Date(),
         };
-        persistMessages((items) => [...items, listEntry2]);
+        persistMessages((items) => [...items, multiResponseMessage]);
       }
       const activeResponseGenerators = getActiveResponseGenerators();
-      const queuedMessages2 = [...(inputQueue || []), ...queuedMessages];
+      const pendingMessages = [...(inputQueue || []), ...queuedMessages];
       setInputQueue([]);
       chatController.setLoading(true);
-      for (const response of listEntry2.responses) {
+      for (const response of multiResponseMessage.responses) {
         if (!activeResponseGenerators[response.id]) {
           generateMultiResponse({
             response,
-            messageUUID: listEntry2.uuid,
+            messageUUID: multiResponseMessage.uuid,
             historyMessages: setPrimaryResponse({
               historyMessages,
               responseID: response.id,
             }),
-            queuedMessages: queuedMessages2,
+            queuedMessages: pendingMessages,
           });
         }
       }
@@ -235,7 +235,7 @@ export function useComposerGuards({
         queueItems: [],
       };
     const parts = content.split("\n----\n");
-    const mapped = parts
+    const queuedMessages = parts
       .slice(1)
       .filter((part) => part.trim())
       .map((part) => ({
@@ -243,7 +243,7 @@ export function useComposerGuards({
       }));
     return {
       content: parts[0].trim(),
-      queueItems: mapped,
+      queueItems: queuedMessages,
     };
   };
   return {

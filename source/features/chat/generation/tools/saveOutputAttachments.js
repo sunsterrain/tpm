@@ -10,11 +10,11 @@ export async function saveOutputAttachments({ blocks, source }) {
       blocks,
       records: [],
     };
-  const items = [];
-  const blocks2 = [];
+  const pendingRecords = [];
+  const remainingBlocks = [];
   for (const block of blocks) {
     if (!ATTACHMENT_FILE_TYPES.includes(block?.type)) {
-      blocks2.push(block);
+      remainingBlocks.push(block);
       continue;
     }
     if (block.metadata?.base64) {
@@ -30,18 +30,18 @@ export async function saveOutputAttachments({ blocks, source }) {
       block,
       source,
     });
-    items.push(messageBlock);
-    blocks2.push(toAttachmentReference(messageBlock));
+    pendingRecords.push(messageBlock);
+    remainingBlocks.push(toAttachmentReference(messageBlock));
   }
-  if (!items.length)
+  if (!pendingRecords.length)
     return {
-      blocks: blocks2,
-      records: items,
+      blocks: remainingBlocks,
+      records: pendingRecords,
     };
-  const records = (await this.saveChatAttachments?.(items)) || items;
+  const records = (await this.saveChatAttachments?.(pendingRecords)) || pendingRecords;
   for (const item of records) this._savedAttachments[item.id] = item;
   return {
-    blocks: blocks2,
+    blocks: remainingBlocks,
     records,
   };
 }

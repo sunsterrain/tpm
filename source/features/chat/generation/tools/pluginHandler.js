@@ -39,7 +39,7 @@ export async function pluginHandler({
     const pluginSettingValues = await this.getPluginSettingValuesByUUID(
       plugin.uuid,
     );
-    const _ = {
+    const pluginVariables = {
       ...resolveVariableDefaults(
         pluginSettingValues,
         plugin.userSettings || [],
@@ -50,7 +50,7 @@ export async function pluginHandler({
     };
     const oauthToken = await this._getPluginOAuthToken(plugin);
     if (oauthToken) {
-      _.OAUTH_PLUGIN_ACCESS_TOKEN = oauthToken;
+      pluginVariables.OAUTH_PLUGIN_ACCESS_TOKEN = oauthToken;
     }
     const {
       implementationType,
@@ -74,9 +74,9 @@ export async function pluginHandler({
           throw Error(
             `Missing required settings for plugin ${plugin.title}. Please set up the missing settings and try again.`,
           );
-        const runHTTPActionResult = await runHTTPAction(
+        const httpActionResult = await runHTTPAction(
           httpAction,
-          merge(JSON.parse(params), _),
+          merge(JSON.parse(params), pluginVariables),
           {
             passwordVariableNames: getPasswordVariableNames(
               plugin.userSettings,
@@ -95,8 +95,8 @@ export async function pluginHandler({
         options = {
           response:
             targetPluginFunction.outputType === "content_blocks"
-              ? parseContentBlocksHTTPResponse(runHTTPActionResult)
-              : runHTTPActionResult,
+              ? parseContentBlocksHTTPResponse(httpActionResult)
+              : httpActionResult,
         };
       } catch (error) {
         console.error("plugin run error:", error);
@@ -213,7 +213,7 @@ export async function pluginHandler({
         name: openaiSpec.name,
         code,
         params,
-        userSettings: _,
+        userSettings: pluginVariables,
         authorizedResources,
         networkAccess,
         timeout: this.pluginExecutionTimeout,
@@ -224,24 +224,24 @@ export async function pluginHandler({
       pluginFunction: targetPluginFunction,
       pluginResponse: options.response,
     });
-    const outputType2 =
+    const resolvedOutputType =
       outputType === "content_blocks" ? "respond_to_ai" : outputType;
-    if (!outputType2)
+    if (!resolvedOutputType)
       throw Error(
         "Plugin output type can't be determined. Please check the plugin configuration or contact the plugin's developer.",
       );
-    let response2 = response === undefined ? "[Empty]" : response;
-    if (outputType2 === "render_markdown")
+    let responseText = response === undefined ? "[Empty]" : response;
+    if (resolvedOutputType === "render_markdown")
       text = "The output has been rendered to the user in markdown format.";
-    else if (outputType2 === "render_html")
+    else if (resolvedOutputType === "render_html")
       text = "The output has been rendered to the user in HTML format.";
-    else if (outputType2 === "cards")
+    else if (resolvedOutputType === "cards")
       text =
         "The tool output has already been displayed to the user directly below the tool call. Do NOT repeat, embed, or link the output again in your reply; only add a short comment if needed.";
-    else if (outputType2 === "respond_to_ai") {
+    else if (resolvedOutputType === "respond_to_ai") {
       if (implementationType === "mcp" || implementationType === "mcp_http") {
         text = response.content || [];
-        response2 = undefined;
+        responseText = undefined;
       } else if (outputType === "content_blocks") {
         if (
           !Array.isArray(response?.content) ||
@@ -261,20 +261,20 @@ export async function pluginHandler({
             toolCallID: callID,
           },
         });
-        response2 = undefined;
+        responseText = undefined;
       } else {
         text =
           typeof response == "string"
             ? response
             : JSON.stringify(response, null, 2) || "";
         if (typeof response == "string") {
-          response2 = undefined;
+          responseText = undefined;
         }
       }
     } else text = "Error: Invalid output type";
     const items = [];
     if (
-      outputType2 === "cards" &&
+      resolvedOutputType === "cards" &&
       (response.cards || []).filter(
         (card) =>
           card.type === "image" &&
@@ -283,7 +283,7 @@ export async function pluginHandler({
       ).length
     ) {
       try {
-        const mapped = response.cards.map((card) => {
+        const cardBlocks = response.cards.map((card) => {
           if (
             card.type !== "image" ||
             !card.image?.url?.startsWith("data:image/")
@@ -315,7 +315,7 @@ export async function pluginHandler({
           };
         });
         const { blocks, records } = await this._saveOutputAttachments({
-          blocks: mapped,
+          blocks: cardBlocks,
           source: {
             kind: BLOCK_SOURCE.PLUGIN_OUTPUT,
             pluginUUID: plugin.uuid,
@@ -355,13 +355,13 @@ export async function pluginHandler({
       content: text,
       pluginUUID: plugin.uuid,
       pluginResponse: {
-        ...(response2 === undefined
+        ...(responseText === undefined
           ? {}
           : {
-              data: response2,
+              data: responseText,
             }),
         options: null,
-        type: outputType2,
+        type: resolvedOutputType,
         inputParams: tryParseJson(params),
         ...(items.length
           ? {

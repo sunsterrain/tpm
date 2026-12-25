@@ -1,5 +1,5 @@
-import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
-import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.jsx";
+import { ProviderSettingFields } from "./ProviderSettingFields.jsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ExternalLinkIcon } from "../../shared/icons/ExternalLinkIcon.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
@@ -17,13 +17,11 @@ import { GuideIconLink } from "../../shared/ui/text/GuideIconLink.jsx";
 import { ProviderFieldLabel } from "./ui/ProviderFieldLabel.jsx";
 import {
   ChangeSection,
-  OptionalSettingsGroup,
   ProviderFieldHint,
   ProviderFormFieldProviderFieldLabel,
   ProviderSettingsFormChangeButton,
   ProviderSettingsFormField,
   ProviderSettingsFormFieldItem,
-  ProviderSettingsFormOptionalFieldsButton,
 } from "./ProviderFormFieldElements.jsx";
 
 export function ProviderFormField({
@@ -37,39 +35,39 @@ export function ProviderFormField({
 }) {
   const { i18n } = useLingui();
   const [showChevronUpIcon, setShowChevronUpIcon] = useState(false);
-  const ref = useRef(null);
+  const firstInputRef = useRef(null);
   const { optionalSettings, requiredSettings } = useMemo(
     () => splitProviderSettings(provider),
     [provider],
   );
-  const length = optionalSettings.length;
+  const optionalSettingCount = optionalSettings.length;
   const handleSettingFieldChange = ({ field, inputValue }) => {
     onSettingFieldChange?.(field, inputValue);
   };
   useEffect(() => {
-    if (autoFocus && ref.current) {
-      ref.current.focus();
-      ref.current.select?.();
+    if (autoFocus && firstInputRef.current) {
+      firstInputRef.current.focus();
+      firstInputRef.current.select?.();
     }
   }, [autoFocus]);
-  const renderStack = ({ setting, required = false, autoFocus, showGuideURL }) => {
-    const setting2 = settings?.[setting.name] || "";
+  const renderSettingField = ({ setting, required = false, autoFocus, showGuideURL }) => {
+    const savedValue = settings?.[setting.name] || "";
     const hasDraftSetting = draftSettings?.hasOwnProperty(setting.name);
-    const matches = setting.type === "password";
+    const isSecret = setting.type === "password";
     const draftSetting = draftSettings?.[setting.name];
-    const draftSetting2 = hasDraftSetting
+    const inputValue = hasDraftSetting
       ? draftSetting !== undefined
         ? draftSetting
         : ""
-      : setting2;
-    const isMissing = setting2 && !hasDraftSetting;
-    const maskSecretResult = matches ? maskSecret(setting2) : setting2;
-    const isMissing2 = setting2 && !hasDraftSetting;
+      : savedValue;
+    const showsSavedValue = savedValue && !hasDraftSetting;
+    const displayedValue = isSecret ? maskSecret(savedValue) : savedValue;
+    const canClear = savedValue && !hasDraftSetting;
     if (setting.type === "boolean") {
-      const setting2 = settings?.[setting.name];
+      const savedToggle = settings?.[setting.name];
       const enabled = hasDraftSetting
         ? !!draftSetting
-        : !!(typeof setting2 == "boolean" ? setting2 : setting.defaultValue);
+        : !!(typeof savedToggle == "boolean" ? savedToggle : setting.defaultValue);
       return (
         <ProviderSettingsFormFieldItem
           data-element-id="provider-settings-form-field-item"
@@ -157,12 +155,12 @@ export function ProviderFormField({
             })}
           </Paragraph>
         ) : null}
-        {isMissing ? (
+        {showsSavedValue ? (
           <ChangeSection>
             <Text dir="ltr" truncate>
-              {maskSecretResult}
+              {displayedValue}
             </Text>
-            {isMissing2 ? (
+            {canClear ? (
               <ProviderSettingsFormChangeButton
                 data-element-id="provider-settings-form-change-button"
                 type="button"
@@ -173,7 +171,7 @@ export function ProviderFormField({
                   };
                   return startEditingSecretField({
                     field: setting.name,
-                    isPassword: matches,
+                    isPassword: isSecret,
                   });
                 }}
                 underlineOnHover={!disabled}
@@ -188,8 +186,8 @@ export function ProviderFormField({
               dir="ltr"
               data-element-id="provider-settings-form-field-input"
               id={provider.id + setting.name}
-              ref={autoFocus ? ref : null}
-              value={draftSetting2}
+              ref={autoFocus ? firstInputRef : null}
+              value={inputValue}
               onChange={(event) =>
                 handleSettingFieldChange({
                   field: setting.name,
@@ -227,56 +225,15 @@ export function ProviderFormField({
     );
   };
   return (
-    <Stack space="3">
-      <Stack space="3">
-        {requiredSettings.map((requiredSetting, index) =>
-          renderStack({
-            setting: requiredSetting,
-            required: true,
-            autoFocus: index === 0 && autoFocus,
-            showGuideURL: index === 0,
-          }),
-        )}
-      </Stack>
-      {optionalSettings.length > 0 ? (
-        <Stack space="2">
-          <ProviderSettingsFormOptionalFieldsButton
-            data-element-id="provider-settings-form-optional-fields-button"
-            type="button"
-            onClick={() => setShowChevronUpIcon((previousFlag) => !previousFlag)}
-            disabled={disabled}
-            underlineOnHover={!disabled}
-          >
-            <span>
-              {showChevronUpIcon ? (
-                <Trans id="6lGV3K" /* Show less */ />
-              ) : (
-                <Trans
-                  id="DdOZKu"
-                  /* Optional fields ({optionalSettingsCount}) */ values={{
-                    optionalSettingsCount: length,
-                  }}
-                />
-              )}
-            </span>
-            {showChevronUpIcon ? (
-              <ChevronUpIcon width={12} height={12} />
-            ) : (
-              <ChevronDownIcon width={12} height={12} />
-            )}
-          </ProviderSettingsFormOptionalFieldsButton>
-          {showChevronUpIcon ? (
-            <OptionalSettingsGroup>
-              {optionalSettings.map((optionalSetting) =>
-                renderStack({
-                  setting: optionalSetting,
-                  required: false,
-                }),
-              )}
-            </OptionalSettingsGroup>
-          ) : null}
-        </Stack>
-      ) : null}
-    </Stack>
+    <ProviderSettingFields
+      requiredSettings={requiredSettings}
+      renderSettingField={renderSettingField}
+      autoFocus={autoFocus}
+      optionalSettings={optionalSettings}
+      setShowChevronUpIcon={setShowChevronUpIcon}
+      disabled={disabled}
+      showChevronUpIcon={showChevronUpIcon}
+      optionalSettingCount={optionalSettingCount}
+    />
   );
 }

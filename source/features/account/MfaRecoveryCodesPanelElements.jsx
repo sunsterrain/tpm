@@ -4,7 +4,7 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-export function MfaRecoveryCodesListol(props) {
+export function MfaRecoveryCodesList(props) {
   return (
     <ol
       className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 rounded-xl bg-slate-50 dark:bg-white/5 p-4 font-mono text-sm text-slate-900 dark:text-white"

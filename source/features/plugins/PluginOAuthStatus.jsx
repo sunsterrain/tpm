@@ -2,7 +2,7 @@ import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { tryAgainLaterMessage } from "../../shared/constants/errorMessages.js";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
-import { PluginsOauthDisconnectButton } from "./PluginsOauthDisconnectButton.jsx";
+import { PluginOAuthConnectionNotice } from "./PluginOAuthConnectionNotice.jsx";
 
 export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
   const { i18n } = useLingui();
@@ -13,15 +13,12 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch(
-        `/api/hosted-users/plugins/${pluginUUID}/oauth-connection`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-          method: "GET",
+      const response = await fetch(`/api/hosted-users/plugins/${pluginUUID}/oauth-connection`, {
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        method: "GET",
+      });
       if (response.status >= 400) {
         const responseData = await response.json();
         setError(responseData.userMessage || i18n._(tryAgainLaterMessage));
@@ -48,15 +45,12 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch(
-        `/api/hosted-users/plugins/${pluginUUID}/oauth-connection`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-          method: "DELETE",
+      const response = await fetch(`/api/hosted-users/plugins/${pluginUUID}/oauth-connection`, {
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        method: "DELETE",
+      });
       if (response.status >= 400) {
         const responseData = await response.json();
         setError(responseData.userMessage || i18n._(tryAgainLaterMessage));
@@ -80,7 +74,7 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
     completeOAuth();
   });
   return (
-    <PluginsOauthDisconnectButton
+    <PluginOAuthConnectionNotice
       loading={loading}
       authenticated={authenticated}
       error={error}
@@ -91,10 +85,7 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
           `width=600,height=600,left=${window.screen.width / 2 - 300},top=${window.screen.height / 2 - 300}`,
         );
         const handleMessage = (uRL) => {
-          if (
-            uRL.origin === window.location.origin &&
-            uRL.data === "plugin_oauth_success"
-          ) {
+          if (uRL.origin === window.location.origin && uRL.data === "plugin_oauth_success") {
             console.log("Plugin OAuth Success");
             completeOAuth();
             window.removeEventListener("message", handleMessage);

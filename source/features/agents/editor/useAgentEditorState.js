@@ -2,10 +2,7 @@ import { useLingui } from "@lingui/react";
 import { useGenerator } from "../../chat/generation/useGenerator.js";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useModelToAutoFillCharacter } from "../../models/modelPreferences.js";
-import {
-  emptyAgentDefaults,
-  pickRandomAvatarUrl,
-} from "../agentsPageHelpers.js";
+import { emptyAgentDefaults, pickRandomAvatarUrl } from "../agentsPageHelpers.js";
 import { isSkillPlugin } from "../skills.js";
 import { defaultModelParameters } from "../../models/modelDefaults.js";
 import { DEFAULT_SPEECH_SETTINGS } from "../../settings/settingsDefaults.js";
@@ -28,12 +25,8 @@ export function useAgentEditorState({
   const { i18n, _ } = useLingui();
   const { getSimpleCompletion } = useGenerator();
   const isExistingCharacter = !!character;
-  const [agentTitle, setAgentTitle] = useState(
-    character?.title || emptyAgentDefaults.title,
-  );
-  const [avatarURL, setAvatarURL] = useState(
-    character?.avatarURL || pickRandomAvatarUrl(),
-  );
+  const [agentTitle, setAgentTitle] = useState(character?.title || emptyAgentDefaults.title);
+  const [avatarURL, setAvatarURL] = useState(character?.avatarURL || pickRandomAvatarUrl());
   const [characterDescription, setCharacterDescription] = useState(
     character?.description || emptyAgentDefaults.description,
   );
@@ -41,8 +34,7 @@ export function useAgentEditorState({
     character?.instruction || emptyAgentDefaults.instruction,
   );
   const [overrideSystemInstruction, setOverrideSystemInstruction] = useState(
-    character?.overrideSystemInstruction ||
-      emptyAgentDefaults.overrideSystemInstruction,
+    character?.overrideSystemInstruction || emptyAgentDefaults.overrideSystemInstruction,
   );
   const [trainingExamples, setTrainingExamples] = useState(
     character?.trainingExamples || emptyAgentDefaults.trainingExamples,
@@ -51,8 +43,7 @@ export function useAgentEditorState({
     character?.conversationStarters || emptyAgentDefaults.conversationStarters,
   );
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
-    character?.dynamicContextEndpoints ||
-      emptyAgentDefaults.dynamicContextEndpoints,
+    character?.dynamicContextEndpoints || emptyAgentDefaults.dynamicContextEndpoints,
   );
   const [trainingFiles, setTrainingFiles] = useState(
     character?.trainingFiles || emptyAgentDefaults.trainingFiles,
@@ -60,12 +51,12 @@ export function useAgentEditorState({
   const [welcomeMessage, setWelcomeMessage] = useState(
     character?.welcomeMessage || emptyAgentDefaults.welcomeMessage,
   );
-  const [agentEditorStateFlag, setAgentEditorStateFlag] = useState(false);
+  const [isGeneratingFields, setIsGeneratingFields] = useState(false);
   const [isLimitedToTags, setIsLimitedToTags] = useState(
     showUserTags && !!character?.userTags?.length,
   );
   const [isAvatarUploading, setIsAvatarUploading] = useState(false);
-  const [agentEditorState5, setAgentEditorState5] = useState(
+  const [userTags, setUserTags] = useState(
     character?.userTags?.map((userTag) => ({
       id: userTag,
     })) || emptyAgentDefaults.userTags,
@@ -77,48 +68,34 @@ export function useAgentEditorState({
     })) || emptyAgentDefaults.categories,
   );
   const [isExcludedForUserTags, setIsExcludedForUserTags] = useState(
-    character?.isExcludedForUserTags ||
-      emptyAgentDefaults.isExcludedForUserTags,
+    character?.isExcludedForUserTags || emptyAgentDefaults.isExcludedForUserTags,
   );
-  const [defaultModel, setDefaultModel] = useState(
-    character?.defaultModel || null,
-  );
+  const [defaultModel, setDefaultModel] = useState(character?.defaultModel || null);
   const [isEnforceDefaultModel, setIsEnforceDefaultModel] = useState(
-    character?.isEnforceDefaultModel ||
-      emptyAgentDefaults.isEnforceDefaultModel,
+    character?.isEnforceDefaultModel || emptyAgentDefaults.isEnforceDefaultModel,
   );
   const [assignedPlugins, setAssignedPlugins] = useState(
     character?.assignedPlugins || emptyAgentDefaults.assignedPlugins,
   );
   const [isEnforceAssignedPlugins, setIsEnforceAssignedPlugins] = useState(
-    character?.isEnforceAssignedPlugins ||
-      emptyAgentDefaults.isEnforceAssignedPlugins,
+    character?.isEnforceAssignedPlugins || emptyAgentDefaults.isEnforceAssignedPlugins,
   );
-  const agentEditorStateValue = useMemo(() => {
-    const set = new Set(
-      (allPlugins || []).map((plugin) => plugin.uuid).filter(Boolean),
-    );
-    const idSet = new Set(
-      (allPlugins || []).map((plugin) => plugin.id).filter(Boolean),
-    );
+  const assignedPluginList = useMemo(() => {
+    const set = new Set((allPlugins || []).map((plugin) => plugin.uuid).filter(Boolean));
+    const idSet = new Set((allPlugins || []).map((plugin) => plugin.id).filter(Boolean));
     return Object.values(assignedPlugins || {}).filter(
       (assignedPlugin) =>
         !!assignedPlugin &&
-        (assignedPlugin.uuid
-          ? !set.has(assignedPlugin.uuid)
-          : !idSet.has(assignedPlugin.id)),
+        (assignedPlugin.uuid ? !set.has(assignedPlugin.uuid) : !idSet.has(assignedPlugin.id)),
     );
   }, [assignedPlugins, allPlugins]);
   const pluginChoices = useMemo(() => {
     const items = allPlugins || [];
     return {
-      modelTools: items.filter(
-        (item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
-      ),
+      modelTools: items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
       mcp: items.filter(
         (item) =>
-          item.pluginType === "PLUGIN_TYPE_MCP" ||
-          item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
+          item.pluginType === "PLUGIN_TYPE_MCP" || item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
       ),
       skills: items.filter((item) => isSkillPlugin(item)),
       plugins: items
@@ -129,15 +106,11 @@ export function useAgentEditorState({
             item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
             !isSkillPlugin(item),
         )
-        .sort(
-          (left, right) =>
-            Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
-        ),
+        .sort((left, right) => Number(!!right.internalPlugin) - Number(!!left.internalPlugin)),
     };
   }, [allPlugins]);
   const [isEnforceSpeechSettings, setIsEnforceSpeechSettings] = useState(
-    character?.isEnforceSpeechSettings ||
-      emptyAgentDefaults.isEnforceSpeechSettings,
+    character?.isEnforceSpeechSettings || emptyAgentDefaults.isEnforceSpeechSettings,
   );
   const [speechSettings, setSpeechSettings] = useState(
     character?.speechSettings || {
@@ -146,8 +119,7 @@ export function useAgentEditorState({
     },
   );
   const [isEnforceModelParameters, setIsEnforceModelParameters] = useState(
-    character?.isEnforceModelParameters ||
-      emptyAgentDefaults.isEnforceModelParameters,
+    character?.isEnforceModelParameters || emptyAgentDefaults.isEnforceModelParameters,
   );
   const [modelParameters, setModelParameters] = useReducer(
     (parameters, changes) => ({
@@ -160,25 +132,18 @@ export function useAgentEditorState({
     },
   );
   const [trainingDataAcessibility, setTrainingDataAcessibility] = useState(
-    character
-      ? character.trainingDataAcessibility
-      : emptyAgentDefaults.trainingDataAcessibility,
+    character ? character.trainingDataAcessibility : emptyAgentDefaults.trainingDataAcessibility,
   );
-  const [tags2, setTags2] = useState(
+  const [trainingDataTags, setTrainingDataTags] = useState(
     character?.trainingDataTags?.map((trainingDataTag) => ({
       id: trainingDataTag,
       name: trainingDataTag,
     })) || emptyAgentDefaults.trainingDataTags,
   );
-  const [pinned, setPinned] = useState(
-    character?.pinned ?? emptyAgentDefaults.pinned,
-  );
-  const [memoryEnabled, setMemoryEnabled] = useState(
-    !!character?.memoryEnabled,
-  );
+  const [pinned, setPinned] = useState(character?.pinned ?? emptyAgentDefaults.pinned);
+  const [memoryEnabled, setMemoryEnabled] = useState(!!character?.memoryEnabled);
   const [temporaryChatByDefault, setTemporaryChatByDefault] = useState(
-    character?.temporaryChatByDefault ??
-      emptyAgentDefaults.temporaryChatByDefault,
+    character?.temporaryChatByDefault ?? emptyAgentDefaults.temporaryChatByDefault,
   );
   const [isAvatarShuffling, setIsAvatarShuffling] = useState(false);
   const [limits, setLimits] = useState(
@@ -189,19 +154,16 @@ export function useAgentEditorState({
     useModelToAutoFillCharacter("gpt-5-mini");
   const getModelToAutoFillCharacter = useMemo(
     () =>
-      availableModels.find(
-        (availableModel) => availableModel.id === modelToAutoFillCharacter,
-      )
+      availableModels.find((availableModel) => availableModel.id === modelToAutoFillCharacter)
         ? modelToAutoFillCharacter
         : availableModels[0]?.id,
     [availableModels, modelToAutoFillCharacter],
   );
   const inputRef = useRef(null);
   const textareaRef = useRef(null);
-  const ref = useRef(null);
+  const welcomeMessageRef = useRef(null);
   const canFillWithAI = useChatRuntimeContext().userCanUse("fillContentWithAI");
-  const showModelSection2 =
-    showModelSection || character?.trainingFiles?.length > 0;
+  const hasModelSection = showModelSection || character?.trainingFiles?.length > 0;
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
@@ -218,22 +180,19 @@ export function useAgentEditorState({
     overrideSystemInstruction,
     trainingExamples: trainingExamples.filter(
       (trainingExample) =>
-        !!(
-          trainingExample.assistantText?.trim() &&
-          trainingExample.userText?.trim()
-        ),
+        !!(trainingExample.assistantText?.trim() && trainingExample.userText?.trim()),
     ),
     conversationStarters: conversationStarters.filter(
       (conversationStarter) => conversationStarter.text,
     ),
     welcomeMessage,
-    userTags: agentEditorState5.map((tag) => tag.id),
+    userTags: userTags.map((tag) => tag.id),
     categories: tags.map((tag) => tag.name),
     isExcludedForUserTags,
     defaultModel,
     isEnforceDefaultModel,
     trainingDataAcessibility,
-    trainingDataTags: tags2.map((tag) => tag.name),
+    trainingDataTags: trainingDataTags.map((tag) => tag.name),
     isEnforceAssignedPlugins,
     assignedPlugins,
     isEnforceSpeechSettings,
@@ -247,14 +206,13 @@ export function useAgentEditorState({
   });
   const {
     amount,
-    handleForEach: addTrainingFiles,
+    releaseBlobURLs: addTrainingFiles,
     handleSaveAgent,
     handleUpdate,
     closeIfConfirmed,
     renderFieldset,
     handleKeyDown,
-    agentEditorActionsItems,
-    mapped,
+    tagSuggestions,
   } = useAgentEditorActions({
     _,
     allowSelectModelAutoFill,
@@ -263,7 +221,7 @@ export function useAgentEditorState({
     character,
     dynamicContextEndpoints,
     isEnforceDefaultModel,
-    agentEditorStateFlag,
+    isGeneratingFields,
     isAvatarUploading,
     isLoadingLimits,
     getSimpleCompletion,
@@ -274,16 +232,16 @@ export function useAgentEditorState({
     onAdd,
     onCancel,
     onUpdate,
-    setAgentEditorStateFlag,
+    setIsGeneratingFields,
     setModelToAutoFillCharacter,
-    setState: setAgentTitle,
+    setAgentTitle,
     setIsExcludedForUserTags,
     setAvatarURL,
     setCharacterDescription,
     setInstruction,
     setTrainingExamples,
     setWelcomeMessage,
-    state: agentTitle,
+    agentTitle,
     defaultModel,
     avatarURL,
     characterDescription,
@@ -310,18 +268,17 @@ export function useAgentEditorState({
     isEnforceModelParameters,
     memoryEnabled,
     temporaryChatByDefault,
-    agentEditorStateFlag,
+    isGeneratingFields,
     isAvatarUploading,
     isAvatarShuffling,
     isLoadingLimits,
     handleKeyDown,
     inputRef,
     isExistingCharacter,
-    agentEditorActionsItems,
     limits,
-    mapped,
+    tagSuggestions,
     modelParameters,
-    ref,
+    welcomeMessageRef,
     setDynamicContextEndpoints,
     setEnabled: setOverrideSystemInstruction,
     setIsEnforceDefaultModel,
@@ -336,7 +293,7 @@ export function useAgentEditorState({
     setLimits,
     setModelParameters,
     setSpeechSettings,
-    setState: setAgentTitle,
+    setAgentTitle,
     setIsExcludedForUserTags,
     setDefaultModel,
     setAssignedPlugins,
@@ -349,12 +306,12 @@ export function useAgentEditorState({
     setConversationStarters,
     setTrainingFiles,
     setIsLimitedToTags,
-    setState9: setAgentEditorState5,
+    setUserTags,
     setTags,
-    setTags2,
+    setTrainingDataTags,
     setWelcomeMessage,
     speechSettings,
-    state: agentTitle,
+    agentTitle,
     isExcludedForUserTags,
     defaultModel,
     assignedPlugins,
@@ -367,13 +324,13 @@ export function useAgentEditorState({
     conversationStarters,
     trainingFiles,
     isLimitedToTags,
-    agentEditorState11: agentEditorState5,
+    userTags,
     tags,
-    tags2,
+    trainingDataTags,
     textareaRef,
-    agentEditorStateValue: welcomeMessage,
-    agentEditorStateValue2: agentEditorStateValue,
+    welcomeMessage,
+    assignedPluginList,
     pluginChoices,
-    agentEditorStateValue4: showModelSection2,
+    hasModelSection,
   };
 }

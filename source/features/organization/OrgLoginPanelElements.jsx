@@ -1,4 +1,4 @@
-import { MailIcon } from "../account/AccountIconsAndCards.jsx";
+import { MailIcon } from "../../shared/icons/MailIcon.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 
 export function OrgLoginAccountRow(props) {

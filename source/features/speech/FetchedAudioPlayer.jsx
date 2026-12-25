@@ -5,7 +5,7 @@ import {
   useClampedSpeechVolume,
   speechRequestQueue,
 } from "./speechPlayerHelpers.js";
-import { DownloadTrayIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
+import { DownloadTrayIcon } from "../../shared/icons/DownloadTrayIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -23,14 +23,14 @@ export function FetchedAudioPlayer({
   const [isDownloading, setIsDownloading] = useState(false);
   const [volume] = useClampedSpeechVolume();
   const audioRef = useRef(null);
-  const ref = useRef(null);
+  const isMountedRef = useRef(null);
   const volumeRef = useRef(volume);
   useMountEffect(() => {
     handleAddSpeechRequestQueue();
   });
   useEffect(
     () => () => {
-      ref.current = true;
+      isMountedRef.current = true;
     },
     [],
   );
@@ -42,9 +42,9 @@ export function FetchedAudioPlayer({
   }, [volume, isPlaying]);
   const handleAddSpeechRequestQueue = async () => {
     setIsPlaying(true);
-    ref.current = false;
+    isMountedRef.current = false;
     speechRequestQueue.add(() => {
-      if (!ref.current) {
+      if (!isMountedRef.current) {
         setIsPlaying(false);
         return playStream();
       }
@@ -67,9 +67,9 @@ export function FetchedAudioPlayer({
       return i18n._(somethingWentWrongMessage);
     }
   };
-  const _ = async (audio) => {
+  const showPlaybackError = async (audio) => {
     const errorText = await getErrorMessage(audio);
-    if (!ref.current) {
+    if (!isMountedRef.current) {
       if (onRefused) {
         onRefused(errorText);
       } else {
@@ -77,7 +77,7 @@ export function FetchedAudioPlayer({
       }
     }
   };
-  const handleClick = async () => {
+  const downloadAudio = async () => {
     if (allowDownload) {
       try {
         setIsDownloading(true);
@@ -88,13 +88,13 @@ export function FetchedAudioPlayer({
           return;
         }
         const blob = await audio.blob();
-        var objectUrl = window.URL.createObjectURL(blob);
-        const element = document.createElement("a");
-        element.setAttribute("href", objectUrl);
-        element.setAttribute("download", `audio-${Date.now()}.mp3`);
-        document.body.appendChild(element);
-        element.click();
-        element.remove();
+        const objectUrl = window.URL.createObjectURL(blob);
+        const downloadLink = document.createElement("a");
+        downloadLink.setAttribute("href", objectUrl);
+        downloadLink.setAttribute("download", `audio-${Date.now()}.mp3`);
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
       } catch (error) {
         console.error(error);
       }
@@ -106,7 +106,7 @@ export function FetchedAudioPlayer({
       try {
         const audio = await fetchAudio();
         if (!audio.ok) {
-          await _(audio);
+          await showPlaybackError(audio);
           resolve();
           return;
         }
@@ -122,16 +122,16 @@ export function FetchedAudioPlayer({
             resolve();
           });
           mediaSource.addEventListener("sourceopen", () => {
-            const element = mediaSource.addSourceBuffer(text);
-            !(async function t() {
+            const sourceBuffer = mediaSource.addSourceBuffer(text);
+            !(async function appendNextChunk() {
               try {
                 const { done, value: audioChunk } = await reader.read();
                 if (done) {
                   mediaSource.endOfStream();
                   return;
                 }
-                element.appendBuffer(audioChunk);
-                element.addEventListener("updateend", t, {
+                sourceBuffer.appendBuffer(audioChunk);
+                sourceBuffer.addEventListener("updateend", appendNextChunk, {
                   once: true,
                 });
               } catch (error) {
@@ -209,7 +209,7 @@ export function FetchedAudioPlayer({
         ) : (
           <button
             data-element-id="audio-player-download-button"
-            onClick={handleClick}
+            onClick={downloadAudio}
           >
             <DownloadTrayIcon className="w-4 h-4" />
           </button>

@@ -47,7 +47,7 @@ function getLatestOutputItems(outputItems) {
 
 function extractGeminiProviderToolCalls({ processedResponse }) {
   if (!processedResponse || typeof processedResponse != "object") return null;
-  const mapped = (
+  const functionCalls = (
     Array.isArray(processedResponse.otherOutputs)
       ? processedResponse.otherOutputs
       : []
@@ -82,10 +82,10 @@ function extractGeminiProviderToolCalls({ processedResponse }) {
           : {}),
       };
     });
-  return mapped.length > 0
+  return functionCalls.length > 0
     ? {
         version: 1,
-        calls: mapped,
+        calls: functionCalls,
       }
     : null;
 }
@@ -157,14 +157,14 @@ export const parseResponsesApiOutput = (buffer) => {
         originalCall,
       });
       if (originalCall.status && originalCall.status !== "in_progress") {
-        const matches = originalCall.status === "completed";
+        const hasCompleted = originalCall.status === "completed";
         toolCallBlocks.push({
           type: PROVIDER_TOOL_CALL_RESULT_TYPE,
           callID: originalCall.id,
           name: PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION,
           output: {
             stdout: "",
-            stderr: matches ? "" : "Code execution failed",
+            stderr: hasCompleted ? "" : "Code execution failed",
           },
           originalResult: originalCall,
         });
@@ -173,15 +173,15 @@ export const parseResponsesApiOutput = (buffer) => {
     }
     return [];
   });
-  const filtered = latestOutputItems.filter(
+  const matchingLatestOutputItems = latestOutputItems.filter(
     (latestOutputItem) => latestOutputItem.type === "reasoning",
   );
-  const joined = filtered
+  const joined = matchingLatestOutputItems
     .flatMap((item) =>
       (item.summary || []).map((summaryPart) => summaryPart.text || ""),
     )
     .join("\n\n");
-  const mapped = latestOutputItems
+  const toolCalls = latestOutputItems
     .filter((latestOutputItem) => latestOutputItem.type === "function_call")
     .map((latestOutputItem) => ({
       id: latestOutputItem.call_id,
@@ -211,7 +211,7 @@ export const parseResponsesApiOutput = (buffer) => {
   const finish = reason === "max_output_tokens" ? "length" : reason;
   const processedResponse = {
     content,
-    tool_calls: mapped,
+    tool_calls: toolCalls,
     otherOutputs: latestOutputItems.filter(
       (latestOutputItem) =>
         latestOutputItem.type !== "message" &&
@@ -232,7 +232,7 @@ export const parseResponsesApiOutput = (buffer) => {
     ),
     usage,
     finish,
-    reasoning_summary: filtered,
+    reasoning_summary: matchingLatestOutputItems,
     reasoning_content: joined,
     _reasoning_start: buffer._reasoning_start,
     _reasoning_finish: buffer._reasoning_finish,
@@ -408,7 +408,7 @@ export async function requestOpenAIResponsesCompletion({
     return {
       error: `The model you are using (${modelInfo.title}) doesn't support streaming output. Please disable output streaming and try again.`,
     };
-  const tryParseJsonResult =
+  const parsedJson =
     (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   try {
     handleMessagesCacheControllerResult = await buildResponsesInput({
@@ -428,11 +428,11 @@ export async function requestOpenAIResponsesCompletion({
     };
   }
   const usesFlexTier = runInBackground && ["o3", "o4-mini"].includes(model);
-  const runInBackground2 =
+  const shouldRunInBackground =
     runInBackground || providerTools?.includes("PROVIDER_CODE_EXECUTION");
-  const matches = model !== "gpt-5-chat-latest";
+  const supportsEncryptedReasoning = model !== "gpt-5-chat-latest";
   try {
-    const headers2 = {
+    const requestHeaders = {
       "Content-Type": "application/json",
       ...headers,
     };
@@ -443,12 +443,14 @@ export async function requestOpenAIResponsesCompletion({
             reasoning: {
               summary: thinkingOptions ? "auto" : undefined,
             },
-            include: matches ? ["reasoning.encrypted_content"] : [],
+            include: supportsEncryptedReasoning
+              ? ["reasoning.encrypted_content"]
+              : [],
           }
         : {}),
       stream: isMissing,
       input: handleMessagesCacheControllerResult,
-      store: !!runInBackground2 || undefined,
+      store: !!shouldRunInBackground || undefined,
       background: !!runInBackground || undefined,
       service_tier: usesFlexTier ? "flex" : undefined,
       ...(functions?.length || providerTools?.length
@@ -494,13 +496,13 @@ export async function requestOpenAIResponsesCompletion({
     });
     body = {
       ...body,
-      ...tryParseJsonResult,
+      ...parsedJson,
       ...extras,
       reasoning:
-        tryParseJsonResult.reasoning || extras.reasoning
+        parsedJson.reasoning || extras.reasoning
           ? {
               ...body.reasoning,
-              ...tryParseJsonResult.reasoning,
+              ...parsedJson.reasoning,
               ...extras.reasoning,
             }
           : body.reasoning,
@@ -517,14 +519,14 @@ export async function requestOpenAIResponsesCompletion({
     }
     onRequestPrepared?.({
       endpoint,
-      headers: headers2,
+      headers: requestHeaders,
       body,
     });
     try {
       response = await fetchUrl(endpoint, {
         method: "POST",
         signal,
-        headers: headers2,
+        headers: requestHeaders,
         body: JSON.stringify(body),
       });
     } catch (error) {
@@ -697,8 +699,9 @@ export async function requestOpenAIResponsesCompletion({
       for (;;) {
         const { value: chunk, done } = await reader.read();
         if (done) break;
-        let match = (pendingText += chunk).match(SSE_EVENT_REGEX);
-        for (; match && match[1].trim() !== "[DONE]"; ) {
+        pendingText += chunk;
+        let match = pendingText.match(SSE_EVENT_REGEX);
+        while (match && match[1].trim() !== "[DONE]") {
           const parsed = JSON.parse(match[1]);
           buffer = applyResponsesStreamEvent({
             data: parsed,
@@ -756,7 +759,7 @@ export async function requestOpenAIResponsesCompletion({
     };
     if (responsesApiOutput.usage) usage = responsesApiOutput.usage;
     else {
-      const estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
+      const estimatedTokenCount = estimateTokenCountMemoized(
         responsesApiOutput.content,
       );
       const promptTokens = estimateTokenCountMemoized(
@@ -765,9 +768,9 @@ export async function requestOpenAIResponsesCompletion({
           .join("\n"),
       );
       usage = {
-        completion_tokens: estimateTokenCountMemoizedResult,
+        completion_tokens: estimatedTokenCount,
         prompt_tokens: promptTokens,
-        total_tokens: estimateTokenCountMemoizedResult + promptTokens,
+        total_tokens: estimatedTokenCount + promptTokens,
       };
     }
   } else {

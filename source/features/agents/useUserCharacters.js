@@ -4,22 +4,19 @@ import { getAppStorage } from "../../services/storage/Storage.js";
 export const useUserCharacters = (initialCharacters = []) => {
   const [userCharacters, setUserCharacters] = useState(initialCharacters);
   useEffect(() => {
-    const updateState = async () => {
-      setUserCharacters(
-        (await getAppStorage().get("TM_useUserCharacters")) || [],
-      );
+    const reloadUserCharacters = async () => {
+      setUserCharacters((await getAppStorage().get("TM_useUserCharacters")) || []);
     };
-    updateState();
-    window.addEventListener("update-user-characters", updateState);
+    reloadUserCharacters();
+    window.addEventListener("update-user-characters", reloadUserCharacters);
     return () => {
-      window.removeEventListener("update-user-characters", updateState);
+      window.removeEventListener("update-user-characters", reloadUserCharacters);
     };
   }, []);
   return [
     userCharacters,
     useCallback(async (charactersOrUpdater) => {
-      const storedUserCharacters =
-        (await getAppStorage().get("TM_useUserCharacters")) || [];
+      const storedUserCharacters = (await getAppStorage().get("TM_useUserCharacters")) || [];
       const nextCharacters =
         typeof charactersOrUpdater == "function"
           ? charactersOrUpdater(storedUserCharacters)

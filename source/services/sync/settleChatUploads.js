@@ -12,12 +12,13 @@ export const settleChatUploads = async ({ chatUploads, ackedChatIDs, retryChatID
     ackedChatIDs,
     retryChatIDs,
   });
-  const filtered = chatUploads.uploads.filter((upload) => ackedChatIDs.has(upload.chatID));
-  const isMissing = !resync && filtered.length > 0 && filtered.length <= MAX_CHATS_PER_DELTA_UPLOAD;
+  const matchingUploads = chatUploads.uploads.filter((upload) => ackedChatIDs.has(upload.chatID));
+  const isMissing =
+    !resync && matchingUploads.length > 0 && matchingUploads.length <= MAX_CHATS_PER_DELTA_UPLOAD;
   const options = {};
-  const items = isMissing ? [] : filtered.map((item) => item.chatID);
+  const items = isMissing ? [] : matchingUploads.map((item) => item.chatID);
   if (isMissing) {
-    for (const item of filtered) {
+    for (const item of matchingUploads) {
       if (Array.isArray(item.chat.messages)) {
         options[item.chatID] = {
           revision: item.revision,

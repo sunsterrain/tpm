@@ -3,27 +3,27 @@ import { Trans } from "@lingui/react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { PartnerLogoSprite } from "./ui/PartnerLogoSprite.jsx";
 import {
-  Businesses0WorldwideHavCard,
-  Businesses0WorldwideHavColumn,
-  Businesses0WorldwideHavSection,
-  Businesses0WorldwideHavText,
+  TeamCustomersCount,
+  TeamCustomersColumn,
+  TeamCustomersBand,
+  TeamCustomersText,
   TeamLogoStrip,
 } from "./TeamPromotionPanelViewElements.jsx";
 
 export function TeamPromotionPanelView() {
   return (
-    <Businesses0WorldwideHavSection as="section">
-      <Businesses0WorldwideHavColumn>
-        <Businesses0WorldwideHavCard>
-          <Businesses0WorldwideHavText>
+    <TeamCustomersBand as="section">
+      <TeamCustomersColumn>
+        <TeamCustomersCount>
+          <TeamCustomersText>
             <Trans
               id="mH7CzF"
               /* 5,000+ businesses<0/>worldwide have joined us */ components={{
                 0: <br />,
               }}
             />
-          </Businesses0WorldwideHavText>
-        </Businesses0WorldwideHavCard>
+          </TeamCustomersText>
+        </TeamCustomersCount>
         <TeamLogoStrip>
           <div className="flex marquee-track">
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
@@ -38,7 +38,7 @@ export function TeamPromotionPanelView() {
             ))}
           </div>
         </TeamLogoStrip>
-      </Businesses0WorldwideHavColumn>
-    </Businesses0WorldwideHavSection>
+      </TeamCustomersColumn>
+    </TeamCustomersBand>
   );
 }

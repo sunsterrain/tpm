@@ -6,8 +6,8 @@ export const createSerialQueue = () => {
     const runAfterPrevious = async (promise) => {
       if (!promise) return runTask();
       try {
-        const promise2 = await promise;
-        return runTask(promise2);
+        const input = await promise;
+        return runTask(input);
       } catch (error) {
         return runTask(undefined, error);
       }
@@ -64,11 +64,11 @@ export function assertNoInfiniteLoop(
   }
   const callMonitor = window._functionCallMonitor[functionName];
   const now = Date.now();
-  for (
-    callMonitor.callHistory.push(now), callMonitor.totalCalls++;
+  callMonitor.callHistory.push(now);
+  callMonitor.totalCalls++;
+  while (
     callMonitor.callHistory.length > 0 &&
-    callMonitor.callHistory[0] < now - timeWindowMs;
-
+    callMonitor.callHistory[0] < now - timeWindowMs
   )
     callMonitor.callHistory.shift();
   if (callMonitor.callHistory.length > maxCalls)

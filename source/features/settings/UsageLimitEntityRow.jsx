@@ -3,27 +3,27 @@ import { useLingui } from "@lingui/react";
 import { GlobalHeaderCell } from "./GlobalHeaderCell.jsx";
 
 function getTypeLabel({ entity, i18n }) {
-  return entity === LIMIT_BY.ORG
-    ? i18n._({
-        id: "2GT3Hf" /* Global */,
-      })
-    : entity === LIMIT_BY.USER
-      ? i18n._({
-          id: "7PzzBU" /* User */,
-        })
-      : entity === LIMIT_BY.MODEL
-        ? i18n._({
-            id: "scu3wk" /* Model */,
-          })
-        : entity === LIMIT_BY.CHARACTER
-          ? i18n._({
-              id: "MnmJG1" /* AI Agent */,
-            })
-          : entity === LIMIT_BY.PLUGIN
-            ? i18n._({
-                id: "fOuPPd" /* Plugin */,
-              })
-            : undefined;
+  if (entity === LIMIT_BY.ORG)
+    return i18n._({
+      id: "2GT3Hf" /* Global */,
+    });
+  if (entity === LIMIT_BY.USER)
+    return i18n._({
+      id: "7PzzBU" /* User */,
+    });
+  if (entity === LIMIT_BY.MODEL)
+    return i18n._({
+      id: "scu3wk" /* Model */,
+    });
+  if (entity === LIMIT_BY.CHARACTER)
+    return i18n._({
+      id: "MnmJG1" /* AI Agent */,
+    });
+  if (entity === LIMIT_BY.PLUGIN)
+    return i18n._({
+      id: "fOuPPd" /* Plugin */,
+    });
+  return undefined;
 }
 
 function getEntityLabel({ entity, i18n }) {

@@ -15,7 +15,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   const [isMemberLogin, setIsMemberLogin] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const updateText = useCallback(async (pass) => {
+  const startPublicSession = useCallback(async (pass) => {
     try {
       const response = await fetch("/api/hosted-users/public-session", {
         method: "POST",
@@ -53,7 +53,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   }, []);
   useEffect(() => {
     if (!verifyURL) {
-      updateText(null);
+      startPublicSession(null);
       return;
     }
     const origin = new URL(verifyURL).origin;
@@ -61,7 +61,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       if (uRL.origin === origin) {
         if (uRL.data?.type === "typingmind-public-chat-pass") {
           clearTimeout(timeoutID);
-          updateText(uRL.data.pass);
+          startPublicSession(uRL.data.pass);
         } else if (uRL.data?.type === "typingmind-public-chat-pass-error") {
           setErrorMessage(
             i18n._({
@@ -85,7 +85,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       window.removeEventListener("message", handleMessage);
       clearTimeout(timeoutID);
     };
-  }, [verifyURL, updateText, attempt]);
+  }, [verifyURL, startPublicSession, attempt]);
   return isUnlocked || isMemberLogin ? (
     children
   ) : (

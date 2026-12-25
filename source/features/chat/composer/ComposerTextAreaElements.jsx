@@ -20,7 +20,7 @@ export function InlineCharacterLabel(props) {
   );
 }
 
-export function TalkingTo00Row(props) {
+export function ActiveAgentRow(props) {
   return <Row justify="start" gap="2" fullWidth padding="2" {...props} />;
 }
 

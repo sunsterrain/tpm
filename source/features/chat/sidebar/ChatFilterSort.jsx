@@ -54,11 +54,11 @@ export const ChatFilterSort = ({
 }) => {
   const [chatUniqeTags] = useChatUniqueTags([]);
   const { i18n } = useLingui();
-  const [id, setId] = useState("filter");
-  const [tags2, setTags2] = useState(tags);
+  const [activeTabID, setActiveTabID] = useState("filter");
+  const [draftTags, setDraftTags] = useState(tags);
   const [elevenAPIKey, setElevenAPIKey] = useState("");
-  const [selectedModelIDs2, setSelectedModelIDs2] = useState(selectedModelIDs);
-  const [selectedOption2, setSelectedOption2] = useState(selectedOption);
+  const [draftModelIDs, setDraftModelIDs] = useState(selectedModelIDs);
+  const [draftSortOption, setDraftSortOption] = useState(selectedOption);
   const lowerCased = useDebouncedValue(elevenAPIKey, 500).toLowerCase();
   const filteredChatUniqeTags = useMemo(
     () =>
@@ -72,10 +72,11 @@ export const ChatFilterSort = ({
       models.filter((model) => model.title.toLowerCase().includes(lowerCased)),
     [lowerCased, models],
   );
-  const matches = filteredModels.length > 0 || filteredChatUniqeTags.length > 0;
-  const _ = tags.length > 0 || selectedModelIDs.length > 0;
-  const matches2 = selectedOption !== SORT_RECENT_FIRST;
-  const matches3 = _ || matches2;
+  const hasFilterOptions =
+    filteredModels.length > 0 || filteredChatUniqeTags.length > 0;
+  const hasFilters = tags.length > 0 || selectedModelIDs.length > 0;
+  const hasCustomSort = selectedOption !== SORT_RECENT_FIRST;
+  const hasFiltersOrSort = hasFilters || hasCustomSort;
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const tabList = [
     {
@@ -91,7 +92,7 @@ export const ChatFilterSort = ({
       }),
     },
   ];
-  const found = tabList.find((tab) => tab.id === id);
+  const found = tabList.find((tab) => tab.id === activeTabID);
   return (
     <Popover className="relative">
       {({ open, close }) => (
@@ -104,9 +105,9 @@ export const ChatFilterSort = ({
                   type: "filter-sort",
                 });
               }
-              setTags2(tags);
-              setSelectedModelIDs2(selectedModelIDs);
-              setSelectedOption2(selectedOption);
+              setDraftTags(tags);
+              setDraftModelIDs(selectedModelIDs);
+              setDraftSortOption(selectedOption);
               setElevenAPIKey("");
             }}
             aria-label={CoreI18n._({
@@ -133,7 +134,7 @@ export const ChatFilterSort = ({
             <CenteredRow position="relative">
               <FunnelIcon className="w-5 h-5 flex-shrink-0" />
             </CenteredRow>
-            {matches3 && <ActiveFilterDot />}
+            {hasFiltersOrSort && <ActiveFilterDot />}
           </IconPopoverTrigger>
           <PopTransition>
             <ChatFilterSortMenu
@@ -152,10 +153,12 @@ export const ChatFilterSort = ({
                     data-element-id="chat-filter-sort-tabs"
                     tabList={tabList}
                     selectedTab={found}
-                    setSelectedTab={(selectedTab) => setId(selectedTab.id)}
+                    setSelectedTab={(selectedTab) =>
+                      setActiveTabID(selectedTab.id)
+                    }
                   />
                 </div>
-                {id === "filter" ? (
+                {activeTabID === "filter" ? (
                   <Column gap="2">
                     <SearchInput
                       data-element-id="chat-filter-search-input"
@@ -193,7 +196,7 @@ export const ChatFilterSort = ({
                                 role="group"
                               >
                                 {filteredModels.map((model) => {
-                                  const isChecked = selectedModelIDs2.includes(
+                                  const isChecked = draftModelIDs.includes(
                                     model.id,
                                   );
                                   return (
@@ -214,7 +217,7 @@ export const ChatFilterSort = ({
                                       containerClassName={chatFilterRowClasses}
                                       labelClassName="min-w-0 truncate"
                                       onChange={() =>
-                                        setSelectedModelIDs2((previousState) =>
+                                        setDraftModelIDs((previousState) =>
                                           isChecked
                                             ? previousState.filter(
                                                 (modelID) =>
@@ -257,7 +260,7 @@ export const ChatFilterSort = ({
                                 role="group"
                               >
                                 {filteredChatUniqeTags.map((chatUniqeTag) => {
-                                  const isChecked = !!tags2.find(
+                                  const isChecked = !!draftTags.find(
                                     (tag) => tag.name === chatUniqeTag.name,
                                   );
                                   return (
@@ -286,7 +289,7 @@ export const ChatFilterSort = ({
                                       containerClassName={chatFilterRowClasses}
                                       labelClassName="min-w-0 truncate"
                                       onChange={() =>
-                                        setTags2((previousState) =>
+                                        setDraftTags((previousState) =>
                                           isChecked
                                             ? previousState.filter(
                                                 (tag) =>
@@ -304,7 +307,7 @@ export const ChatFilterSort = ({
                           )}
                         </Disclosure>
                       ) : null}
-                      {matches ? null : (
+                      {hasFilterOptions ? null : (
                         <NoResultsFoundText>
                           <Trans id="AxPAXW" /* No results found */ />
                         </NoResultsFoundText>
@@ -312,7 +315,7 @@ export const ChatFilterSort = ({
                     </Stack>
                   </Column>
                 ) : null}
-                {id === "sort" ? (
+                {activeTabID === "sort" ? (
                   <Column gap="2">
                     <SortByCard>
                       <Trans id="_HgF9q" /* Sort by */ />
@@ -333,9 +336,9 @@ export const ChatFilterSort = ({
                           <ChatFilterSortOption
                             data-element-id="chat-filter-sort-option-input"
                             type="radio"
-                            checked={chatSortOption.id === selectedOption2}
+                            checked={chatSortOption.id === draftSortOption}
                             onChange={() =>
-                              setSelectedOption2(chatSortOption.id)
+                              setDraftSortOption(chatSortOption.id)
                             }
                           />
                           <Text truncate weight="semibold">
@@ -355,9 +358,9 @@ export const ChatFilterSort = ({
                       "me-auto",
                     )}
                     onClick={() => {
-                      setTags2([]);
-                      setSelectedModelIDs2([]);
-                      setSelectedOption2(SORT_RECENT_FIRST);
+                      setDraftTags([]);
+                      setDraftModelIDs([]);
+                      setDraftSortOption(SORT_RECENT_FIRST);
                     }}
                   >
                     <Trans id="OfhWJH" /* Reset */ />
@@ -367,9 +370,9 @@ export const ChatFilterSort = ({
                     theme="transparent"
                     className={chatFilterButtonClasses}
                     onClick={() => {
-                      setTags2(tags);
-                      setSelectedModelIDs2(selectedModelIDs);
-                      setSelectedOption2(selectedOption);
+                      setDraftTags(tags);
+                      setDraftModelIDs(selectedModelIDs);
+                      setDraftSortOption(selectedOption);
                       setElevenAPIKey("");
                       close();
                     }}
@@ -380,9 +383,9 @@ export const ChatFilterSort = ({
                     data-element-id="chat-filter-sort-apply-button"
                     className={chatFilterButtonClasses}
                     onClick={() => {
-                      setTags(tags2);
-                      setSelectedModelIDs(selectedModelIDs2);
-                      setSelectedOption(selectedOption2);
+                      setTags(draftTags);
+                      setSelectedModelIDs(draftModelIDs);
+                      setSelectedOption(draftSortOption);
                       setElevenAPIKey("");
                       close();
                     }}

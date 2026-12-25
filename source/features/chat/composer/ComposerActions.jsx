@@ -220,19 +220,20 @@ export function ComposerActions() {
         ) : null}
         {isChatFeatureEnabled("voiceInput", chatFeatures) ? (
           <VoiceInputButton
-            onCompleted={(event, options) => {
-              if (!isSendWaitingRef.current && (event = (draftContent || "") + event)) {
+            onCompleted={(transcript, options) => {
+              const text = (draftContent || "") + transcript;
+              if (!isSendWaitingRef.current && text) {
                 if (!voiceAutoSend || loading || options?.preventAutoSend) {
-                  handleMessageContentUpdate(event);
+                  handleMessageContentUpdate(text);
                   setTimeout(() => {
                     if (textInputRef.current) {
                       focusTextInput(true);
-                      textInputRef.current.setSelectionRange(event.length, event.length, "forward");
+                      textInputRef.current.setSelectionRange(text.length, text.length, "forward");
                     }
                   }, 300);
                 } else {
                   if (!ensureReadyToSend()) return;
-                  appendReplyAndSubmit(event);
+                  appendReplyAndSubmit(text);
                 }
               }
             }}

@@ -1,5 +1,7 @@
-import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
-import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
+import { PluginFunctionSpecField } from "./PluginFunctionSpecField.jsx";
+import { PluginFunctionCodeField } from "./PluginFunctionCodeField.jsx";
+import { PluginFunctionOutputField } from "./PluginFunctionOutputField.jsx";
+
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
@@ -10,35 +12,35 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { pluginFunctionTypeOptions } from "./pluginsHelpers.js";
 import { v4 as uuidv4 } from "uuid";
-import { DANGER_BUTTON_CLASS, MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { InlineLink } from "../../shared/ui/InlineLink.jsx";
+import { DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
-import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
+
 import { WarningNotice } from "../../shared/ui/WarningNotice.jsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { McpConnectorSettings } from "./McpConnectorSettings.jsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.js";
 import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
-import { DEFAULT_FUNCTION_SPEC } from "./pluginDefinitions.js";
+
 import { tryParseJson } from "../../shared/utils/data.js";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useMemo, useState } from "react";
 import stableStringify from "fast-json-stable-stringify";
-import { PluginsMcpConfigExampleButton } from "./PluginsMcpConfigExampleButton.jsx";
-import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
-import { PluginsActionVariablesDocsLink } from "./PluginsActionVariablesDocsLink.jsx";
+import { McpServerConfigField } from "./McpServerConfigField.jsx";
+
+import { PluginHttpActionEditor } from "./PluginHttpActionEditor.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.jsx";
 import { GrowingTextColumn } from "../../shared/ui/text/GrowingTextColumn.jsx";
 import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.jsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.jsx";
-import { FunctionJsonView, PluginsFunctionExpandButton } from "./PluginFunctionsElements.jsx";
+import { PluginsFunctionExpandButton } from "./PluginFunctionsElements.jsx";
 
 export function PluginFunctions({
   pluginFunction,
@@ -52,7 +54,7 @@ export function PluginFunctions({
   defaultExpanded = false,
 }) {
   const { i18n, _: translate } = useLingui();
-  const mapped = pluginFunctionTypeOptions.map(({ labelMsg, ...rest }) => ({
+  const implementationTypeOptions = pluginFunctionTypeOptions.map(({ labelMsg, ...rest }) => ({
     ...rest,
     label: labelMsg ? i18n._(labelMsg) : rest.label,
   }));
@@ -136,7 +138,7 @@ export function PluginFunctions({
       }),
     },
   ];
-  const matches = stableStringify(elevenAPIKey) !== stableStringify(savedFunction);
+  const hasUnsavedChanges = stableStringify(elevenAPIKey) !== stableStringify(savedFunction);
   return isCollapsed ? (
     <PluginsFunctionExpandButton
       data-element-id="plugins-function-expand-button"
@@ -148,7 +150,11 @@ export function PluginFunctions({
       <GrowingTextColumn>
         <TruncatedTitle>{pluginFunction.name}</TruncatedTitle>
         <Text scale="xs" tone="soft">
-          {mapped.find((item) => item.value === pluginFunction.implementationType)?.label}
+          {
+            implementationTypeOptions.find(
+              (item) => item.value === pluginFunction.implementationType,
+            )?.label
+          }
         </Text>
       </GrowingTextColumn>
       <CollapsedChevron />
@@ -161,7 +167,7 @@ export function PluginFunctions({
           <TruncatedTitle>{name || pluginFunction.name}</TruncatedTitle>
         </Row>
         <WrappingRow align="center" gap="2">
-          {matches ? (
+          {hasUnsavedChanges ? (
             <>
               <ConfirmationButton
                 data-element-id="plugins-function-discard-button"
@@ -323,12 +329,12 @@ export function PluginFunctions({
               }
             }}
             disabled={disabled}
-            options={mapped}
+            options={implementationTypeOptions}
           />
         </Stack>
         {type === "mcp" ? (
           <div>
-            <PluginsMcpConfigExampleButton
+            <McpServerConfigField
               variables={availableVariables.filter(
                 (availableVariable) =>
                   availableVariable !== "OAUTH_USER_ID_TOKEN" &&
@@ -341,127 +347,21 @@ export function PluginFunctions({
           </div>
         ) : null}
         {type === "javascript" || type === "http" ? (
-          <Stack space="2">
-            <FieldHeading
-              label={
-                <>
-                  <Trans id="7HIUd6" /* OpenAI Function Spec */ />
-                  {" *"}
-                </>
-              }
-              hint={
-                <Trans
-                  id="i39oBj"
-                  /* A JSON string that describes to the AI assistant what the function does and how to use it.... */ components={{
-                    0: (
-                      <InlineLink
-                        data-element-id="plugins-function-spec-docs-link"
-                        href="https://platform.openai.com/docs/guides/function-calling"
-                        target="_blank"
-                        rel="noreferrer"
-                      />
-                    ),
-                  }}
-                />
-              }
-            />
-            <TextLinkButton
-              data-element-id="plugins-function-fill-example-spec-button"
-              type="button"
-              onClick={() => {
-                if (
-                  json.trim() !== JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) &&
-                  (!json.trim() ||
-                    window.confirm(
-                      translate({
-                        id: "cKyvOf" /* This will overwrite your current OpenAI Function Spec. Are you sure? */,
-                      }),
-                    ))
-                ) {
-                  setJson(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2));
-                }
-              }}
-              className="flex items-end ms-auto"
-              disabled={disabled}
-            >
-              <Trans id="Ft7ytC" /* Fill example OpenAI Spec */ />
-            </TextLinkButton>
-            <div>
-              <StyledTextarea
-                dir="ltr"
-                data-element-id="plugins-function-spec-textarea"
-                disabled={disabled}
-                placeholder={translate({
-                  id: "T3l2_7" /* Put your OpenAI Function Spec here... */,
-                })}
-                autoComplete="off"
-                value={json}
-                onChange={(event) => setJson(event.target.value)}
-                rows={5}
-              />
-              <ParserOverridingErrorMessageView
-                json={json}
-                parser={JSON.parse}
-                overridingErrorMessage={translate({
-                  id: "svQd1q" /* Invalid OpenAI Function Spec. Please check your JSON. */,
-                })}
-              />
-            </div>
-          </Stack>
+          <PluginFunctionSpecField json={json} setJson={setJson} disabled={disabled} />
         ) : null}
         {type === "javascript" ? (
-          <Stack space="2">
-            <FieldHeading
-              label={
-                <>
-                  <Trans id="uIjGvG" /* JavaScript Code Implementation */ />
-                  {" *"}
-                </>
-              }
-              hint={
-                <Trans
-                  id="LKCY1R"
-                  /* The code that will be executed when the function is called. Must be a valid JavaScript cod... */ components={{
-                    0: (
-                      <InlineLink
-                        data-element-id="plugins-function-code-docs-link"
-                        href={links?.pluginsDocs || "/plugins-docs"}
-                        target="_blank"
-                        rel="noreferrer"
-                      />
-                    ),
-                  }}
-                />
-              }
-            />
-            <StyledTextarea
-              dir="ltr"
-              data-element-id="plugins-function-code-textarea"
-              disabled={disabled}
-              placeholder={translate({
-                id: "YoxD8i" /* Add your JS code here... */,
-              })}
-              autoComplete="off"
-              rows={5}
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-            />
-            <LabeledCheckbox
-              data-element-id="plugins-function-network-access-checkbox"
-              checked={networkAccess !== false}
-              onChange={(event) => setNetworkAccess(event.target.checked)}
-              disabled={disabled}
-              labelClassName="text-sm"
-              label={<Trans id="F-nyPd" /* Allow network access */ />}
-              description={
-                <Trans id="_2Dnct" /* When disabled, the sandbox restricts network access. */ />
-              }
-            />
-          </Stack>
+          <PluginFunctionCodeField
+            links={links}
+            disabled={disabled}
+            code={code}
+            setCode={setCode}
+            networkAccess={networkAccess}
+            setNetworkAccess={setNetworkAccess}
+          />
         ) : type === "http" ? (
           <div>
             {httpAction ? (
-              <PluginsActionVariablesDocsLink
+              <PluginHttpActionEditor
                 readOnly={disabled}
                 httpAction={httpAction}
                 onFieldChange={(event, fieldValue) => {
@@ -477,64 +377,15 @@ export function PluginFunctions({
           </div>
         ) : null}
         {type === "mcp" ? null : (
-          <Stack space="2">
-            <FieldHeading
-              label={<Trans id="2o7xcf" /* Output Options */ />}
-              hint={
-                <Trans
-                  id="DOSz5a" /* By default, the function's output will be given to the AI and then the AI will decide how... */
-                />
-              }
-            />
-            <PrefixedSelect
-              data-element-id="plugins-function-output-type-select"
-              value={outputType}
-              onChange={(event) => {
-                setOutputType(event.target.value);
-              }}
-              disabled={disabled}
-              options={options}
-            />
-            {outputType === "content_blocks" ? (
-              <Stack space="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                <p>
-                  <Trans
-                    id="LXUKVZ" /* Return an object with a content array. Text blocks go to the AI, and embedded resources ar... */
-                  />
-                </p>
-                <FunctionJsonView>
-                  {JSON.stringify(
-                    {
-                      content: [
-                        {
-                          type: "text",
-                          text: "Created notes.txt",
-                        },
-                        {
-                          type: "resource",
-                          resource: {
-                            uri: "file:///notes.txt",
-                            mimeType: "text/plain",
-                            text: "Hello world",
-                          },
-                        },
-                      ],
-                    },
-                    null,
-                    2,
-                  )}
-                </FunctionJsonView>
-                <p>
-                  <Trans
-                    id="j7Wtd3" /* For binary files, use resource.blob with base64 data instead of resource.text, and set the... */
-                  />
-                </p>
-              </Stack>
-            ) : null}
-          </Stack>
+          <PluginFunctionOutputField
+            outputType={outputType}
+            setOutputType={setOutputType}
+            disabled={disabled}
+            options={options}
+          />
         )}
       </Stack>
-      {matches ? (
+      {hasUnsavedChanges ? (
         <WarningNotice>
           <Trans id="L6Mhe6" /* You have unsaved changes! */ />
         </WarningNotice>

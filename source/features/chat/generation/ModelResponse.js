@@ -1,7 +1,6 @@
 import { getBlob } from "../../../services/storage/ChatStorage.js";
 import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.js";
 import { readSkillBundleFile } from "../../agents/skillBundles.js";
-import { createDynamicContextManager } from "./createDynamicContextManager.js";
 import { redactRequestBody } from "./redactRequestBody.js";
 import { diffValues } from "./diffValues.js";
 import { applyOperation } from "./applyOperation.js";
@@ -14,7 +13,6 @@ import { isSkillPlugin } from "../../agents/skills.js";
 import { normalizeJSONValue, REDACTED_PLACEHOLDER } from "./modelResponseHelpers.js";
 
 let sharedWrapper;
-export const DynamicContextManager = createDynamicContextManager();
 export class MCPSessionTerminatedError extends Error {
   constructor(message) {
     super(message);
@@ -39,11 +37,12 @@ const readServerResponseTextWithinLimit = async (response) => {
   const reader = response.body.getReader();
   const textDecoder = new TextDecoder();
   let text = "";
-  let number = 0;
+  let receivedBytes = 0;
   for (;;) {
     const { done, value: chunk } = await reader.read();
     if (done) return text + textDecoder.decode();
-    if ((number += chunk.byteLength) > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
+    receivedBytes += chunk.byteLength;
+    if (receivedBytes > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
       reader.cancel().catch(() => {});
       throw Error(
         `The HTTP response is larger than ${MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES} bytes, the limit for a plugin's HTTP action.`,
@@ -246,9 +245,9 @@ function createModelResponseStreamEncoder() {
   let previous = null;
   return (streamEvent) => {
     if (completesStream(streamEvent)) {
-      const encodeFinalMessageResult = encodeFinalMessage(streamEvent, previous);
+      const encodedFinalMessage = encodeFinalMessage(streamEvent, previous);
       previous = null;
-      return encodeFinalMessageResult;
+      return encodedFinalMessage;
     }
     if (streamEvent.event !== "streamTextChunk") return streamEvent;
     if (streamEvent.data === null) {
@@ -341,14 +340,14 @@ export function executionBootstrap() {
 }
 
 export function sandboxError(message) {
-  const ErrorResult = Error(message);
-  ErrorResult.code = "SESSION_TERMINATED";
-  return ErrorResult;
+  const responseError = Error(message);
+  responseError.code = "SESSION_TERMINATED";
+  return responseError;
 }
 
 export function getWrapper() {
-  let resolve2;
-  let reject2;
+  let resolveReady;
+  let rejectReady;
   if (sharedWrapper?.iframe.isConnected) return sharedWrapper;
   sharedWrapper?.destroy();
   const iframe = document.createElement("iframe");
@@ -359,8 +358,8 @@ export function getWrapper() {
   iframe.style.display = "none";
   const clients = new Set();
   const promise = new Promise((resolve, reject) => {
-    resolve2 = resolve;
-    reject2 = reject;
+    resolveReady = resolve;
+    rejectReady = reject;
   });
   let hasLoaded = false;
   const result = {
@@ -368,12 +367,12 @@ export function getWrapper() {
     ready: promise,
     clients,
     destroy() {
-      const sandboxErrorResult = sandboxError("Plugin sandbox wrapper was removed or reloaded.");
+      const removedError = sandboxError("Plugin sandbox wrapper was removed or reloaded.");
       mutationObserver.disconnect();
       iframe.onload = null;
       iframe.onerror = null;
-      reject2(sandboxErrorResult);
-      for (const item of [...clients]) item.fail(sandboxErrorResult);
+      rejectReady(removedError);
+      for (const item of [...clients]) item.fail(removedError);
       iframe.remove();
       if (sharedWrapper === result) {
         sharedWrapper = null;
@@ -389,7 +388,7 @@ export function getWrapper() {
     if (hasLoaded) result.destroy();
     else {
       hasLoaded = true;
-      resolve2();
+      resolveReady();
     }
   };
   iframe.onerror = () => result.destroy();
@@ -414,12 +413,12 @@ export const SESSION_IDLE_TIMEOUT = 36e5;
 export const MAX_SESSIONS = 10;
 export const sessions = new Map();
 export function unavailableSessionError() {
-  const ErrorResult = Error(
+  const responseError = Error(
     "This session expired, was closed to free capacity, or is no longer available. Omit session_id to start a new session, reload the required attachments, and recreate any saved variables.",
   );
-  ErrorResult.code = "SESSION_UNAVAILABLE";
-  ErrorResult.executionStarted = false;
-  return ErrorResult;
+  responseError.code = "SESSION_UNAVAILABLE";
+  responseError.executionStarted = false;
+  return responseError;
 }
 
 export function destroySession(session) {
@@ -468,8 +467,8 @@ export const loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
   const name = skill.name || skillPlugin?.id || "unknown";
   if ((Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : []).length === 0)
     throw Error(`Skill "${name}" has no bundled resources to read.`);
-  const ensureSkillPluginBlobHydratedResult = await ensureSkillPluginBlobHydrated(skillPlugin);
-  const localBlobID = (ensureSkillPluginBlobHydratedResult?.skill || {}).localBlobID;
+  const hydratedSkillPlugin = await ensureSkillPluginBlobHydrated(skillPlugin);
+  const localBlobID = (hydratedSkillPlugin?.skill || {}).localBlobID;
   if (!localBlobID)
     throw Error(
       `Skill "${name}" is not fully installed on this device (missing local resource bundle). Reinstall the skill from the Plugins panel and try again.`,

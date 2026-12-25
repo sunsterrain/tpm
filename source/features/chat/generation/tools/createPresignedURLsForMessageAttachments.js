@@ -15,11 +15,11 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
         item.sync?.url &&
         item.sync?.blobID,
     );
-  const mapped = filtered.map((item) => item.sync.blobID);
-  if (!mapped.length) return presignedURLs;
+  const blobIDs = filtered.map((item) => item.sync.blobID);
+  if (!blobIDs.length) return presignedURLs;
   try {
     const presignedBlobURLs = await this.createPresignedBlobURLs({
-      blobIDs: mapped,
+      blobIDs,
       syncedAttachments: filtered,
     });
     presignedURLsByBlobID = new Map(
@@ -50,7 +50,7 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
         : item;
     });
   return presignedURLs.map((presignedURL) => {
-    const callbackResult = Array.isArray(presignedURL.content)
+    const signedContent = Array.isArray(presignedURL.content)
       ? applyPresignedURLs(presignedURL.content)
       : presignedURL.content;
     const metaBlobs = Array.isArray(presignedURL.metaBlobs)
@@ -58,7 +58,7 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
       : presignedURL.metaBlobs;
     return {
       ...presignedURL,
-      content: callbackResult,
+      content: signedContent,
       metaBlobs,
     };
   });

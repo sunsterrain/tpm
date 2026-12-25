@@ -16,7 +16,7 @@ export function MemoriesIntroduction(props) {
   );
 }
 
-export function GiveYourAiAMemoryColumn(props) {
+export function EmptyMemoriesColumn(props) {
   return (
     <Column
       fullWidth

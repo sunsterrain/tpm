@@ -20,17 +20,12 @@ export const extractTextRange = ({
 }) => {
   const list = splitLines(text);
   const lines = [];
-  let maxCharacters2 = maxCharacters;
+  let remainingCharacters = maxCharacters;
   let nextStartLine = null;
   let nextStartColumn = null;
-  for (
-    let index = startLine;
-    index <= Math.min(endLine, list.length);
-    index++
-  ) {
+  for (let index = startLine; index <= Math.min(endLine, list.length); index++) {
     const listEntry = list[index - 1];
-    const listEntryIndex =
-      pattern === undefined ? null : listEntry.indexOf(pattern);
+    const listEntryIndex = pattern === undefined ? null : listEntry.indexOf(pattern);
     if (listEntryIndex === -1) continue;
     let amount =
       pattern !== undefined
@@ -38,38 +33,29 @@ export const extractTextRange = ({
         : index === startLine
           ? startColumn - 1
           : 0;
-    if (amount > listEntry.length)
-      throw Error("startColumn is past the end of the line.");
+    if (amount > listEntry.length) throw Error("startColumn is past the end of the line.");
     const length = numbered ? `${index}:${listEntry.length + 1}: `.length : 0;
-    const number = maxCharacters2 - length;
+    const number = remainingCharacters - length;
     if (lines.length >= maxLines || number <= 1) {
       nextStartLine = index;
       nextStartColumn = pattern !== undefined ? 1 : amount + 1;
       break;
     }
     const columnBudget =
-      pattern !== undefined
-        ? Math.min(number, Math.max(500, pattern.length + 100))
-        : number;
+      pattern !== undefined ? Math.min(number, Math.max(500, pattern.length + 100)) : number;
     if (pattern !== undefined && columnBudget < pattern.length) {
       nextStartLine = index;
       nextStartColumn = 1;
       break;
     }
-    if (
-      pattern !== undefined &&
-      listEntryIndex + pattern.length > amount + columnBudget
-    ) {
+    if (pattern !== undefined && listEntryIndex + pattern.length > amount + columnBudget) {
       amount = listEntryIndex;
     }
     if (amount > 0 && /[\uDC00-\uDFFF]/.test(listEntry[amount])) {
       amount--;
     }
     let sliceEnd = Math.min(listEntry.length, amount + columnBudget);
-    if (
-      sliceEnd < listEntry.length &&
-      /[\uD800-\uDBFF]/.test(listEntry[sliceEnd - 1])
-    ) {
+    if (sliceEnd < listEntry.length && /[\uD800-\uDBFF]/.test(listEntry[sliceEnd - 1])) {
       sliceEnd--;
     }
     lines.push({
@@ -86,7 +72,7 @@ export const extractTextRange = ({
           }
         : {}),
     });
-    maxCharacters2 -= sliceEnd - amount + length + 1;
+    remainingCharacters -= sliceEnd - amount + length + 1;
     if (pattern === undefined && sliceEnd < listEntry.length) {
       nextStartLine = index;
       nextStartColumn = sliceEnd + 1;
@@ -104,17 +90,14 @@ export const extractTextRange = ({
 
 export const estimateTokenCount = (text) =>
   text && typeof text == "string"
-    ? Math.max(
-        Math.round(1.33 * text.split(" ").length),
-        Math.round(text.length / 4),
-      )
+    ? Math.max(Math.round(1.33 * text.split(" ").length), Math.round(text.length / 4))
     : 0;
 
 const map = new Map();
 export const estimateTokenCountMemoized = (...args) => {
   const json = JSON.stringify(args);
   if (map.has(json)) return map.get(json);
-  const estimateTokenCountResult = estimateTokenCount(...args);
-  map.set(json, estimateTokenCountResult);
-  return estimateTokenCountResult;
+  const estimatedTokenCount = estimateTokenCount(...args);
+  map.set(json, estimatedTokenCount);
+  return estimatedTokenCount;
 };

@@ -1,3 +1,4 @@
+import { UploadIcon } from "../../shared/icons/UploadIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useFileUploader } from "../chat/generation/useFileUploader.js";
@@ -6,49 +7,7 @@ import { toast } from "react-hot-toast";
 import { createImageThumbnail } from "../../shared/utils/files.js";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";
-import { StrokePath } from "../../shared/ui/StrokePath.jsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { ImageUploadButton } from "./ImageUploadButton.jsx";
-
-export function UploadIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
-  return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
-      <g fill="currentColor">
-        <StrokePath d="M15.25,11.75v1.5c0,1.105-.895,2-2,2H4.75c-1.105,0-2-.895-2-2v-1.5" />
-        <polyline
-          fill="none"
-          points="12.5 6.25 9 2.75 5.5 6.25"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <line
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          x1="9"
-          x2="9"
-          y1="2.75"
-          y2="10.25"
-        />
-      </g>
-    </SvgIcon>
-  );
-}
 
 export function ImageUploader({
   onUploaded,
@@ -60,10 +19,10 @@ export function ImageUploader({
   const { i18n, _ } = useLingui();
   const { uploadFileToCurrentUserStorage } = useFileUploader();
   const inputRef = useRef(null);
-  const [isDisabled, setIsDisabled] = useState(false);
-  const handleLoadingStateChanged = (isDisabled) => {
-    setIsDisabled(isDisabled);
-    onLoadingStateChanged?.(isDisabled);
+  const [isUploading, setIsUploading] = useState(false);
+  const handleUploadingChange = (isUploading) => {
+    setIsUploading(isUploading);
+    onLoadingStateChanged?.(isUploading);
   };
   const handleChange = async (event) => {
     const array = Array.from(event.target.files);
@@ -85,7 +44,7 @@ export function ImageUploader({
       );
       return;
     }
-    handleLoadingStateChanged(true);
+    handleUploadingChange(true);
     try {
       let imageThumbnail = arrayEntry;
       if (resizeBeforeUpload) {
@@ -101,7 +60,7 @@ export function ImageUploader({
             id: "Akhk1e" /* Image file size must be less than 5MB */,
           }),
         );
-        handleLoadingStateChanged(false);
+        handleUploadingChange(false);
         return;
       }
       const { blobURL, errorMessage } = await uploadFileToCurrentUserStorage({
@@ -121,11 +80,11 @@ export function ImageUploader({
             },
           }),
         );
-        handleLoadingStateChanged(false);
+        handleUploadingChange(false);
         return;
       }
       onUploaded(blobURL);
-      handleLoadingStateChanged(false);
+      handleUploadingChange(false);
     } catch (error) {
       console.error("Error preparing image upload:", error);
       const reason = handleI18nMessage({
@@ -140,7 +99,7 @@ export function ImageUploader({
           },
         }),
       );
-      handleLoadingStateChanged(false);
+      handleUploadingChange(false);
     } finally {
       event.target.value = "";
     }
@@ -153,9 +112,9 @@ export function ImageUploader({
         onClick={() => {
           inputRef.current?.click();
         }}
-        disabled={isDisabled || disabled}
+        disabled={isUploading || disabled}
       >
-        {isDisabled ? (
+        {isUploading ? (
           <>
             <LoadingSpinner />
             <span>
@@ -175,7 +134,7 @@ export function ImageUploader({
         data-element-id="image-upload-file-input"
         ref={inputRef}
         type="file"
-        disabled={isDisabled}
+        disabled={isUploading}
         onChange={handleChange}
         accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
         multiple={false}

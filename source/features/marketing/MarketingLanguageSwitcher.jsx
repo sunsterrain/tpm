@@ -2,7 +2,7 @@ import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { languageSwitcherToneClasses } from "./languageSwitcherToneClasses.js";
 import { dropdownAnchorClasses } from "./ui/dropdownAnchorClasses.js";
 import { LocaleFlag } from "../../i18n/LocaleFlag.jsx";
-import { getLocaleFlag } from "../chat/ChatPage.jsx";
+import { getLocaleFlag } from "../../i18n/localeFlags.jsx";
 import { setLocaleCookies } from "../../i18n/LocaleCookie.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import SiteLocaleAndPathUtilities from "../../i18n/SiteLocaleAndPathUtilities.js";
@@ -70,7 +70,7 @@ export function MarketingLanguageSwitcher({ tone = "light", anchor = "bottom end
             gap={1}
           >
             {SiteLocaleAndPathUtilities.SITE_LANGUAGES.map((item) => {
-              const matches = item.locale === pageLocale;
+              const isCurrentLocale = item.locale === pageLocale;
               return (
                 <li key={item.locale}>
                   <MarketingLanguageSwitcherLink
@@ -79,13 +79,13 @@ export function MarketingLanguageSwitcher({ tone = "light", anchor = "bottom end
                     href={SiteLocaleAndPathUtilities.getLocalizedPath(router.asPath, item.locale)}
                     hrefLang={item.locale}
                     lang={item.locale}
-                    aria-current={matches ? "page" : undefined}
-                    weight={matches ? "medium" : undefined}
+                    aria-current={isCurrentLocale ? "page" : undefined}
+                    weight={isCurrentLocale ? "medium" : undefined}
                     onClick={() => setLocaleCookies(item.locale)}
                   >
                     <SwitcherFlagFrame aria-hidden="true">
                       <LocaleFlag locale={item.locale} size="small" />
-                      {matches ? <SwitcherSelectedCheck /> : null}
+                      {isCurrentLocale ? <SwitcherSelectedCheck /> : null}
                     </SwitcherFlagFrame>
                     <Text truncate>{item.nativeName}</Text>
                   </MarketingLanguageSwitcherLink>

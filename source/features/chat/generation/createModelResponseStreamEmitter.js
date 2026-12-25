@@ -13,7 +13,7 @@ export function createModelResponseStreamEmitter({ onEvent, delayMs = 40 }) {
       timer = null;
     }
     if (next === null) return;
-    const diffValuesResult = diffValues({
+    const changes = diffValues({
       previous,
       next,
     });
@@ -21,30 +21,27 @@ export function createModelResponseStreamEmitter({ onEvent, delayMs = 40 }) {
     next = null;
     onEvent({
       event: "d",
-      data: diffValuesResult,
+      data: changes,
     });
   };
   return (streamEvent) => {
     if (streamEvent.event !== "streamTextChunk" || streamEvent.data === null) {
       timeout();
-      const encodeFinalMessageResult = encodeFinalMessage(
-        streamEvent,
-        previous,
-      );
+      const encodedFinalMessage = encodeFinalMessage(streamEvent, previous);
       if (
         completesStream(streamEvent) ||
         streamEvent.event === "streamTextChunk"
       ) {
         previous = null;
       }
-      onEvent(encodeFinalMessageResult);
+      onEvent(encodedFinalMessage);
       return;
     }
-    const previous2 = next ?? previous;
+    const baseline = next ?? previous;
     next = diffValues({
-      previous: previous2,
+      previous: baseline,
       next: normalizeJSONValue(streamEvent.data, ""),
-    }).reduce(applyOperation, previous2);
+    }).reduce(applyOperation, baseline);
     if (previous === null) {
       timeout();
     } else if (timer === null) {

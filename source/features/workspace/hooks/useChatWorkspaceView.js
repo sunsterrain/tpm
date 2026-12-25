@@ -19,7 +19,7 @@ import {
   useChatUniqueTags,
 } from "../../chat/history/chatListPreferences.js";
 import { useEnabledPluginsMap, useActivatePlugins } from "../../plugins/pluginPreferences.js";
-import { chatControllers } from "../../chat/ChatPage.jsx";
+import { temporaryChatStore } from "../../chat/history/temporaryChatStore.js";
 import { useProviders } from "../../providers/useProviders.js";
 import { useGenerator } from "../../chat/generation/useGenerator.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
@@ -39,10 +39,10 @@ export function useChatWorkspaceView() {
   const serverHostConfig = useServerHostConfig();
   const initialChatIdRef = useRef(createShortId());
   const chatStoreRef = useRef(chatStorage);
-  const chatControllersRef = useRef(chatControllers);
-  const getChatController = (chatController) =>
-    chatControllersRef.current.has(chatController)
-      ? chatControllersRef.current
+  const temporaryChatStoreRef = useRef(temporaryChatStore);
+  const getChatStore = (chatController) =>
+    temporaryChatStoreRef.current.has(chatController)
+      ? temporaryChatStoreRef.current
       : chatStoreRef.current;
   const requiresManagedProvider = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
   const { hasValidActiveProvider } = useProviders();
@@ -59,7 +59,7 @@ export function useChatWorkspaceView() {
     (!!serverHostConfig.managed && !!serverHostConfig.licenseToken) || null,
   );
   const [openBuy, setOpenBuy] = useState(false);
-  const [isAppDialogOpen, setOpenLicenseKey] = useState(false);
+  const [isLicenseKeyDialogOpen, setIsLicenseKeyDialogOpen] = useState(false);
   const [isLazySettingsPanelOpen, setIsLazySettingsPanelOpen] = useState(false);
   const [isManageSharedLinksOpen, setIsManageSharedLinksOpen] = useState(false);
   const [initialType, setInitialType] = useState(null);
@@ -74,7 +74,7 @@ export function useChatWorkspaceView() {
   const [showNotification, setShowNotification] = useState(false);
   const [licensePayload, setLicensePayload] = useState(null);
   const [licenseError, setLicenseError] = useState(null);
-  const [isBackupSyncDialogOpen, setOpenBackupSync] = useState(false);
+  const [isBackupSyncDialogOpen, setIsBackupSyncDialogOpen] = useState(false);
   const [cloudStorageExceededData, setCloudStorageExceededData] = useState(null);
   const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
   const [defaultEditingIndex, setDefaultEditingIndex] = useState(-1);
@@ -93,7 +93,7 @@ export function useChatWorkspaceView() {
   );
   const { setUserMemories } = useUserMemories();
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
-  const ref = useRef({});
+  const mountedChatsRef = useRef({});
   const [hasOpenedInitialChat, setHasOpenedInitialChat] = useState(false);
   const [isPluginImportDialogOpen, setIsPluginImportDialogOpen] = useState(false);
   const [initialGithubUrl, setInitialGithubUrl] = useState(null);
@@ -116,7 +116,7 @@ export function useChatWorkspaceView() {
   const [chatUniqeTags, setChatUniqeTags] = useChatUniqueTags([]);
   const [areThirdPartyCookiesBlocked, setAreThirdPartyCookiesBlocked] = useState(false);
   const [isInsecureOrigin, setIsInsecureOrigin] = useState(false);
-  const [isSidebarColorDialogOpen, setOpenSidebarColorPopup] = useState(false);
+  const [isSidebarColorDialogOpen, setIsSidebarColorDialogOpen] = useState(false);
   const [isPluginsOpen, setIsPluginsOpen] = useState(false);
   const [plugin, setPlugin] = useState(null);
   const [isLandingPageOpen, setIsLandingPageOpen] = useState(false);
@@ -158,7 +158,7 @@ export function useChatWorkspaceView() {
   const [isImportAgentsDialogOpen, setIsImportAgentsDialogOpen] = useState(false);
   const [isExitIntentDialogOpen, setIsExitIntentDialogOpen] = useState(false);
   const [currentOpenProjectSettingsPopup, setCurrentOpenProjectSettingsPopup] = useState(null);
-  const [chatID2, setChatID2] = useState(null);
+  const [chatIDToShare, setChatIDToShare] = useState(null);
   const findCharacterByID = useCallback(
     (agent) =>
       [...(userCharacters || []), ...(getSystemCharacters || [])].find((item) => item.id === agent),
@@ -172,14 +172,14 @@ export function useChatWorkspaceView() {
   const [isWellDoneCardVisible, setIsWellDoneCardVisible] = useState(false);
   const [isUnsyncedChatsDialogOpen, setIsUnsyncedChatsDialogOpen] = useState(false);
   const [initialChatSystemMessage, setInitialChatSystemMessage] = useState("");
-  const [isKbWelcomeDialogOpen, setKBWelcomePopup] = useState(false);
+  const [isKbWelcomeDialogOpen, setIsKbWelcomeDialogOpen] = useState(false);
   const [isForkingChat, setIsForkingChat] = useState(false);
   const [forkError, setForkError] = useState(null);
   const workspaceSession = useChatWorkspaceHandleNewChatRequestedResult({
     autoArchiveOldChats,
     autoDeleteArchivedChats,
     setDeletedMemoryIDs,
-    chatControllersRef,
+    temporaryChatStoreRef,
     chatID,
     chatStoreRef,
     cloudTokenPayload,
@@ -187,7 +187,7 @@ export function useChatWorkspaceView() {
     extensionURLs,
     findCharacterByID,
     isLandingPageOpen,
-    getChatController,
+    getChatStore,
     hasValidActiveProvider,
     hostConfig,
     initialChatIdRef,
@@ -201,7 +201,7 @@ export function useChatWorkspaceView() {
     list: router,
     loadUser,
     query,
-    ref,
+    mountedChatsRef,
     registerHandler,
     remindBackupDone,
     reopenPreviousChat,
@@ -227,7 +227,7 @@ export function useChatWorkspaceView() {
     setIsLandingPageOpen,
     setIsSyncScreenOpen,
     setIsInitialSyncDone,
-    setOpenLicenseKey,
+    setIsLicenseKeyDialogOpen,
     setHostConfig,
     setInitialGithubUrl,
     setIsUnsyncedChatsDialogOpen,
@@ -269,7 +269,7 @@ export function useChatWorkspaceView() {
     chats,
     hasOpenedInitialChat,
     handleNewChatRequested: workspaceSession.chatActions.handleNewChatRequested,
-    ref,
+    mountedChatsRef,
     scheduleSync,
     setHasOpenedInitialChat,
     setIsProfileSettingsOpen,
@@ -289,7 +289,7 @@ export function useChatWorkspaceView() {
     licenseVerified,
     scheduleSync,
     serverHostConfig,
-    setChatID: setChatID2,
+    setChatID: setChatIDToShare,
     setCount: setSharedLinksKey,
     setLastLicenseReminderAt,
     setIsSpeechSettingsDialogOpen,
@@ -304,9 +304,9 @@ export function useChatWorkspaceView() {
   });
   return {
     character,
-    chatControllersRef,
+    temporaryChatStoreRef,
     chatID,
-    chatID2,
+    chatIDToShare,
     chatStoreRef,
     chats,
     chatsLoaded,
@@ -333,14 +333,14 @@ export function useChatWorkspaceView() {
     isLandingPageOpen,
     isSyncScreenOpen,
     isWellDoneCardVisible,
-    isAppDialogOpen,
+    isLicenseKeyDialogOpen,
     isLazySettingsPanelOpen,
     isManageSharedLinksOpen,
     isLicenseReminderDialogOpen,
     isBackupSyncDialogOpen,
     isAdminAuthDialogOpen,
     isDecryptKeysDialogOpen,
-    getChatController,
+    getChatStore,
     getModelInfo,
     globalLoading,
     workspaceActions,
@@ -372,13 +372,13 @@ export function useChatWorkspaceView() {
     logout,
     part,
     plugin,
-    ref,
+    mountedChatsRef,
     requiresManagedProvider,
     scheduleSync,
     sentFirstMessage,
     serverHostConfig,
     setCharacter,
-    setChatID: setChatID2,
+    setChatID: setChatIDToShare,
     setCurrentOpenProjectSettingsPopup,
     setData: setCloudStorageExceededData,
     setImportedData,
@@ -388,15 +388,15 @@ export function useChatWorkspaceView() {
     setIsSkillUploaderOpen,
     setIsProfileSettingsOpen,
     setOpenBuy,
-    setOpenSidebarColorPopup,
+    setIsSidebarColorDialogOpen,
     setIsLandingPageOpen,
     setIsSyncScreenOpen,
     setIsWellDoneCardVisible,
-    setOpenLicenseKey,
+    setIsLicenseKeyDialogOpen,
     setIsLazySettingsPanelOpen,
     setIsManageSharedLinksOpen,
     setIsLicenseReminderDialogOpen,
-    setOpenBackupSync,
+    setIsBackupSyncDialogOpen,
     setIsAdminAuthDialogOpen,
     setIsDecryptKeysDialogOpen,
     setGlobalLoading,
@@ -404,7 +404,7 @@ export function useChatWorkspaceView() {
     setInitialGithubUrl,
     setIsOpen: setIsPluginsOpen,
     setIsUnsyncedChatsDialogOpen,
-    setKBWelcomePopup,
+    setIsKbWelcomeDialogOpen,
     setIsForkingChat,
     setIsBackupReminderOpen,
     setOpenSupportPopup,

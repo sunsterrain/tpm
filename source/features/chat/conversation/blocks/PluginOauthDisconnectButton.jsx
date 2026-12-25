@@ -9,12 +9,12 @@ import { Text } from "../../../../shared/ui/Text.jsx";
 export function PluginOauthDisconnectButton({ plugin }) {
   const { i18n, _ } = useLingui();
   const [isConnected, setIsConnected] = useState(false);
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isDisconnecting, setIsDisconnecting] = useState(false);
   const [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
   const handleConfirmed = async () => {
     if (plugin.isServerPlugin) {
       try {
-        setIsDisabled(true);
+        setIsDisconnecting(true);
         const response = await fetch(
           `/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`,
           {
@@ -34,7 +34,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
         toast.error(i18n._(tryAgainLaterMessage));
         console.error(error);
       } finally {
-        setIsDisabled(false);
+        setIsDisconnecting(false);
       }
     } else {
       setPluginOAuthTokens((previousPluginOAuthTokens) => {
@@ -54,7 +54,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
         return;
       }
       if (plugin.isServerPlugin) {
-        setIsDisabled(true);
+        setIsDisconnecting(true);
         try {
           const response = await fetch(
             `/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`,
@@ -71,7 +71,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
         } catch (error) {
           console.error(error);
         } finally {
-          setIsDisabled(false);
+          setIsDisconnecting(false);
         }
       } else {
         const pluginOAuthToken = pluginOAuthTokens?.[plugin.uuid];
@@ -109,7 +109,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
               <Trans id="Aqw8Kb" /* Sure? */ />
             </Text>
           )}
-          disabled={isDisabled}
+          disabled={isDisconnecting}
         >
           <Trans id="-K0AvT" /* Disconnect */ />
         </ConfirmationButton>

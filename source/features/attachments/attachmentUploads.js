@@ -16,7 +16,7 @@ export async function uploadChatFile({
   isPublic = false,
   signal,
 }) {
-  let fetchResult;
+  let response;
   if (!file) throw Error("File is required");
   if (!file.size)
     return {
@@ -51,7 +51,7 @@ export async function uploadChatFile({
       }),
       signal,
     };
-    fetchResult = uploadEndpoint
+    response = uploadEndpoint
       ? await fetch(uploadEndpoint, init)
       : await fetchSyncEndpoint({
           path: "/api/sync-v2/blobs",
@@ -65,10 +65,10 @@ export async function uploadChatFile({
       };
     throw error;
   }
-  if (!fetchResult.ok) {
+  if (!response.ok) {
     let responseData;
     try {
-      responseData = await fetchResult.clone().json();
+      responseData = await response.clone().json();
     } catch (error) {
       console.error("Failed to check error msg:", error);
     }
@@ -78,14 +78,14 @@ export async function uploadChatFile({
         errorMessage: responseData?.userMessage,
       };
     try {
-      const text = await fetchResult.clone().text();
+      const text = await response.clone().text();
       console.error("Failed to get pre-signed URL. Response text: ", text);
     } catch (error) {
       console.error("Could not get error text", error);
     }
-    throw Error(`Failed to get pre-signed URL (Status: ${fetchResult.status})`);
+    throw Error(`Failed to get pre-signed URL (Status: ${response.status})`);
   }
-  const { putUrl, url, fields, blobURL, blobID, blobKey } = await fetchResult.json();
+  const { putUrl, url, fields, blobURL, blobID, blobKey } = await response.json();
   return await new Promise((resolve, reject) => {
     const xMLHttpRequest = new XMLHttpRequest();
     xMLHttpRequest.upload.addEventListener("progress", (event) => {
@@ -105,10 +105,10 @@ export async function uploadChatFile({
         let text = "Upload failed";
         try {
           const fromString = new DOMParser().parseFromString(responseText, "text/xml");
-          const textContent = fromString.querySelector("Code")?.textContent;
-          const textContent2 = fromString.querySelector("Message")?.textContent;
-          if (textContent && textContent2) {
-            switch (textContent) {
+          const errorCode = fromString.querySelector("Code")?.textContent;
+          const errorDetail = fromString.querySelector("Message")?.textContent;
+          if (errorCode && errorDetail) {
+            switch (errorCode) {
               case "EntityTooLarge":
                 text = "File size exceeds the maximum limit";
                 break;
@@ -128,7 +128,7 @@ export async function uploadChatFile({
                 text = "Server configuration error: S3 bucket not found";
                 break;
               default:
-                text = `Upload failed: ${textContent} - ${textContent2}`;
+                text = `Upload failed: ${errorCode} - ${errorDetail}`;
             }
           }
         } catch (error) {
@@ -162,56 +162,53 @@ export async function uploadChatFile({
 
 export const uploadAttachment = async (trainingFile, { shouldUpload, uploadEndpoint } = {}) => {
   if (!trainingFile) return null;
-  const cloneValueResult = cloneValue(trainingFile);
-  cloneValueResult.id = uuidv4();
+  const clonedValue = cloneValue(trainingFile);
+  clonedValue.id = uuidv4();
   try {
     if (trainingFile?.metadata?.base64) {
-      const dataUrlToFileResult = dataUrlToFile(
-        trainingFile.metadata.base64,
-        trainingFile.metadata.name,
-      );
-      const blob = new Blob([dataUrlToFileResult], {
+      const file = dataUrlToFile(trainingFile.metadata.base64, trainingFile.metadata.name);
+      const blob = new Blob([file], {
         type: trainingFile.metadata.type,
       });
       await saveBlob({
-        id: cloneValueResult.id,
+        id: clonedValue.id,
         blob,
       });
-      cloneValueResult.metadata.localBlobID = cloneValueResult.id;
-      cloneValueResult.metadata.base64 = undefined;
+      clonedValue.metadata.localBlobID = clonedValue.id;
+      clonedValue.metadata.base64 = undefined;
     }
     if (trainingFile?.metadata?.localBlobID) {
       const blob = await getBlob(trainingFile.metadata.localBlobID);
       if (!blob) return null;
       await saveBlob({
-        id: cloneValueResult.id,
+        id: clonedValue.id,
         blob,
       });
-      cloneValueResult.metadata = {
-        ...(cloneValueResult.metadata || {}),
-        localBlobID: cloneValueResult.id,
+      clonedValue.metadata = {
+        ...(clonedValue.metadata || {}),
+        localBlobID: clonedValue.id,
       };
-      cloneValueResult.sync = null;
+      clonedValue.sync = null;
     }
     if (trainingFile?.sync?.url) {
       const presignedBlob = await fetchPresignedBlob(trainingFile.sync.url);
       if (!presignedBlob) return null;
-      const uuidv4Result = uuidv4();
+      const attachmentID = uuidv4();
       await saveBlob({
-        id: uuidv4Result,
+        id: attachmentID,
         blob: presignedBlob,
       });
-      cloneValueResult.metadata = {
-        ...(cloneValueResult.metadata || {}),
-        localBlobID: uuidv4Result,
+      clonedValue.metadata = {
+        ...(clonedValue.metadata || {}),
+        localBlobID: attachmentID,
       };
-      cloneValueResult.sync = null;
+      clonedValue.sync = null;
     }
     if (shouldUpload) {
-      const blob = await getBlob(cloneValueResult.metadata.localBlobID);
+      const blob = await getBlob(clonedValue.metadata.localBlobID);
       const file = new File(
         [blob],
-        cloneValueResult.metadata?.name || `file_${cloneValueResult.metadata.localBlobID}`,
+        clonedValue.metadata?.name || `file_${clonedValue.metadata.localBlobID}`,
         {
           type: blob.type,
         },
@@ -224,14 +221,14 @@ export const uploadAttachment = async (trainingFile, { shouldUpload, uploadEndpo
         console.error("Failed to upload cloned attachment", errorMessage, error);
         throw Error("Failed to upload cloned attachment: " + errorMessage);
       }
-      cloneValueResult.metadata.localBlobID = undefined;
-      cloneValueResult.sync = {
+      clonedValue.metadata.localBlobID = undefined;
+      clonedValue.sync = {
         blobID,
         at: new Date(),
         url: blobURL,
       };
     }
-    return cloneValueResult;
+    return clonedValue;
   } catch (error) {
     console.error("Failed to clone training file attachment", error, trainingFile);
     throw error;

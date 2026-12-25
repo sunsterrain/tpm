@@ -8,41 +8,32 @@ import {
   handleProviderInfoWithSettingsTestModel,
 } from "./ProviderCatalog.js";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
-import { ApiKeysEncryptCheckbox } from "./ApiKeysEncryptCheckbox.jsx";
+import { ApiKeyEncryption } from "./ApiKeyEncryption.jsx";
 import { ProviderSettingsList } from "./ProviderSettingsList.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { SummaryLine } from "../../shared/ui/SummaryLine.jsx";
-import {
-  ProviderApiKeyNote,
-  ProviderBillingChecklist,
-} from "./ProviderSettingsElements.jsx";
+import { ProviderApiKeyNote, ProviderBillingChecklist } from "./ProviderSettingsElements.jsx";
 import { useProviderSettings } from "./providerPreferences.js";
 import { couldNotConnectToApiFromMessage } from "../../shared/constants/errorMessages.js";
 
 export function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
   const { i18n } = useLingui();
   const [providerSettings, setProviderSettings] = useProviderSettings({});
-  const {
-    providers,
-    getProviderSettingsByID,
-    getProviderInfoByID,
-    getProviderWithSettingsByID,
-  } = useProviders();
+  const { providers, getProviderSettingsByID, getProviderInfoByID, getProviderWithSettingsByID } =
+    useProviders();
   const { createGenerator } = useGenerator();
-  const providers2 = useMemo(
+  const visibleProviders = useMemo(
     () =>
       providers.filter((provider) =>
-        provider.settingDefinitions?.some(
-          (settingDefinition) => settingDefinition.required,
-        ),
+        provider.settingDefinitions?.some((settingDefinition) => settingDefinition.required),
       ),
     [providers],
   );
   const hasMatchingProvider = useMemo(
     () =>
-      providers2.some((provider) => {
+      visibleProviders.some((provider) => {
         const providerSettingsByID = getProviderSettingsByID(provider.id);
         return (
           !!providerSettingsByID &&
@@ -53,7 +44,7 @@ export function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
           )
         );
       }),
-    [providers2, getProviderSettingsByID],
+    [visibleProviders, getProviderSettingsByID],
   );
   const handleTestSettings = async ({ providerID, settings = {} }) => {
     try {
@@ -131,14 +122,14 @@ export function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
         </Stack>
       </Stack>
       <ProviderSettingsList
-        providers={providers2}
+        providers={visibleProviders}
         providerSettings={providerSettings}
         onPatchSettings={handlePatchSettings}
         onTestSettings={handleTestSettings}
         onCompleted={onCompleted}
       />
       <Stack my="4">
-        <ApiKeysEncryptCheckbox />
+        <ApiKeyEncryption />
       </Stack>
       {hasMatchingProvider ? null : (
         <>
@@ -166,9 +157,7 @@ export function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                   />
                 </li>
                 <li>
-                  <Trans
-                    id="tOO5PC" /* A ChatGPT Plus Subscription is NOT needed. */
-                  />
+                  <Trans id="tOO5PC" /* A ChatGPT Plus Subscription is NOT needed. */ />
                 </li>
               </ProviderBillingChecklist>
             </details>
@@ -183,9 +172,7 @@ export function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
               href="https://docs.typingmind.com/other-resources/how-tos/how-to-use-open-router-models-on-typing-mind"
             >
               {"→ "}
-              <Trans
-                id="OoaSi5" /* Using Open Router? See instructions here */
-              />
+              <Trans id="OoaSi5" /* Using Open Router? See instructions here */ />
             </TextLink>
           </Stack>
         </>

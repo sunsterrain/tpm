@@ -1,5 +1,5 @@
 import { fetchChangelogFeed } from "./changelogFeed.js";
-import { CHANGELOG_FEED_URL } from "../chat/ChatPage.jsx";
+import { CHANGELOG_FEED_URL } from "./changelogFeed.js";
 import { fetchFeedOnce } from "./fetchFeedOnce.js";
 
 export const loadChangelogFeed = async () => ({

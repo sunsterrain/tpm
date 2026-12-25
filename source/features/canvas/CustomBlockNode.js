@@ -42,17 +42,17 @@ export class CustomBlockNode extends ElementNode {
     return markElement;
   }
   updateDOM(writable, element, config) {
-    const __ids = writable.__ids;
-    const __ids2 = this.__ids;
-    const length = __ids.length;
-    const length2 = __ids2.length;
+    const previousIDs = writable.__ids;
+    const currentIDs = this.__ids;
+    const previousCount = previousIDs.length;
+    const currentCount = currentIDs.length;
     const markOverlap = config.theme.markOverlap;
-    if (length !== length2) {
-      if (length === 1) {
-        if (length2 === 2) {
+    if (previousCount !== currentCount) {
+      if (previousCount === 1) {
+        if (currentCount === 2) {
           addClassNamesToElement(element, markOverlap);
         }
-      } else if (length2 === 1) {
+      } else if (currentCount === 1) {
         removeClassNamesFromElement(element, markOverlap);
       }
     }
@@ -82,9 +82,9 @@ export class CustomBlockNode extends ElementNode {
     return writable.setIDs(array);
   }
   insertNewAfter(selection, restoreSelection = true) {
-    const $createCustomBlockNodeResult = $createCustomBlockNode(this.__ids);
-    this.insertAfter($createCustomBlockNodeResult, restoreSelection);
-    return $createCustomBlockNodeResult;
+    const customBlockNode = $createCustomBlockNode(this.__ids);
+    this.insertAfter(customBlockNode, restoreSelection);
+    return customBlockNode;
   }
   canInsertTextBefore() {
     return false;
@@ -102,13 +102,15 @@ export class CustomBlockNode extends ElementNode {
     if (!$isRangeSelection(element) || destination === "html") return false;
     const anchor = element.anchor;
     const focus = element.focus;
-    const node = anchor.getNode();
-    const node2 = focus.getNode();
+    const anchorNode = anchor.getNode();
+    const focusNode = focus.getNode();
     const amount = element.isBackward()
       ? anchor.offset - focus.offset
       : focus.offset - anchor.offset;
     return (
-      this.isParentOf(node) && this.isParentOf(node2) && this.getTextContent().length === amount
+      this.isParentOf(anchorNode) &&
+      this.isParentOf(focusNode) &&
+      this.getTextContent().length === amount
     );
   }
   excludeFromCopy(destination) {

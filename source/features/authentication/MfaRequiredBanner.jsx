@@ -32,7 +32,7 @@ export function MfaRequiredBanner({
   onOpenSecurity,
 }) {
   const { i18n, _ } = useLingui();
-  const matches = requirement?.state === "upcoming";
+  const isMfaUpcoming = requirement?.state === "upcoming";
   const mfaBannerDismissedKey = getMfaBannerDismissedKey({
     orgID,
     userID: requirement?.userID,
@@ -45,14 +45,13 @@ export function MfaRequiredBanner({
   const [isMfaEnabled, setIsMfaEnabled] = useState(false);
   const [isAccountDialogOpen, setIsAccountDialogOpen] = useState(false);
   useEffect(() => {
-    const handleEvent = (event) => {
+    const handleMfaStatusChange = (event) => {
       if (event.detail?.enabled) {
         setIsMfaEnabled(true);
       }
     };
-    window.addEventListener(MFA_STATUS_CHANGED_EVENT, handleEvent);
-    return () =>
-      window.removeEventListener(MFA_STATUS_CHANGED_EVENT, handleEvent);
+    window.addEventListener(MFA_STATUS_CHANGED_EVENT, handleMfaStatusChange);
+    return () => window.removeEventListener(MFA_STATUS_CHANGED_EVENT, handleMfaStatusChange);
   }, []);
   const accountDialogNode = onOpenSecurity ? null : (
     <AccountDialog
@@ -60,19 +59,15 @@ export function MfaRequiredBanner({
       setTarget={(target) => setIsAccountDialogOpen(!!target)}
     />
   );
-  if (!(matches && !isDismissed && !isMfaEnabled)) return accountDialogNode;
-  const formatMfaRequirementDateResult = formatMfaRequirementDate({
+  if (!(isMfaUpcoming && !isDismissed && !isMfaEnabled)) return accountDialogNode;
+  const formattedMfaRequirementDate = formatMfaRequirementDate({
     i18n,
     requiredFrom: requirement.requiredFrom,
   });
   return (
     <>
       <div
-        className={
-          fullWidth
-            ? "sticky top-0 z-40 bg-white dark:bg-[--main-dark-color]"
-            : undefined
-        }
+        className={fullWidth ? "sticky top-0 z-40 bg-white dark:bg-[--main-dark-color]" : undefined}
       >
         <BlueNoticeRow
           data-element-id="mfa-required-banner"
@@ -84,25 +79,23 @@ export function MfaRequiredBanner({
           <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
           <WillRequireTwoFRow>
             <Paragraph minZero breakWords py="1.5">
-              {workspaceName && formatMfaRequirementDateResult ? (
+              {workspaceName && formattedMfaRequirementDate ? (
                 <Trans
                   id="zReXaF"
                   /* {workspaceName} will require two-factor authentication from {date}. */ values={{
                     workspaceName,
-                    date: formatMfaRequirementDateResult,
+                    date: formattedMfaRequirementDate,
                   }}
                 />
-              ) : formatMfaRequirementDateResult ? (
+              ) : formattedMfaRequirementDate ? (
                 <Trans
                   id="mHYemb"
                   /* Your workspace will require two-factor authentication from {date}. */ values={{
-                    date: formatMfaRequirementDateResult,
+                    date: formattedMfaRequirementDate,
                   }}
                 />
               ) : (
-                <Trans
-                  id="7806dL" /* Your workspace will require two-factor authentication. */
-                />
+                <Trans id="7806dL" /* Your workspace will require two-factor authentication. */ />
               )}
             </Paragraph>
             <ThemedButton

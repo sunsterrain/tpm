@@ -1,0 +1,115 @@
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { MutedText } from "../../shared/ui/MutedText.jsx";
+import { Trans } from "@lingui/react";
+import { OrgLoginAccountRow, OrgLoginAccountIcon } from "./OrgLoginPanelElements.jsx";
+import { Text } from "../../shared/ui/Text.jsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import {
+  FIELD_LABEL_CLASS,
+  INLINE_LINK_CLASS,
+  ERROR_NOTICE_CLASS,
+} from "../../shared/ui/AccountFormStyles.js";
+import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
+import { Row } from "../../shared/ui/Row.jsx";
+import { SmallWarningIcon } from "./ui/SmallWarningIcon.jsx";
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+
+export function OrgLoginCodeStep({
+  email,
+  loginCodeInputRef,
+  isBusy,
+  loginCode,
+  setLoginCode,
+  verifyLoginCode,
+  hostConfig,
+  useAltLogin,
+  setUseAltLogin,
+  setIsCodeSent,
+  organizationLoginFailedMessage,
+}) {
+  return (
+    <div data-element-id="org-login-code-panel">
+      <Stack my="4">
+        <MutedText>
+          <Trans
+            id="PmlOY8" /* If you have an account with this email, you will receive an email with a code. */
+          />
+        </MutedText>
+        <OrgLoginAccountRow>
+          <OrgLoginAccountIcon />
+          <Text minZero breakAll>
+            {email}
+          </Text>
+        </OrgLoginAccountRow>
+        <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
+          <Trans id="qF0AL2" /* Enter the code here */ />
+        </Stack>
+        <StyledTextInput
+          data-element-id="org-login-code-input"
+          ref={loginCodeInputRef}
+          type="text"
+          disabled={isBusy}
+          placeholder="XXXXXXXX"
+          value={loginCode}
+          onChange={(event) => setLoginCode(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              verifyLoginCode();
+            }
+          }}
+        />
+      </Stack>
+      {!hostConfig.alternativeLoginSupported || useAltLogin ? null : (
+        <MutedText>
+          <Trans
+            id="4-9ATe"
+            /* Don't see the email? Check your spam folder. If you have problem receiving emails from our... */ components={{
+              0: (
+                <button
+                  data-element-id="org-login-alternative-method-button"
+                  className={INLINE_LINK_CLASS}
+                  onClick={() => {
+                    setUseAltLogin(true);
+                    setIsCodeSent(false);
+                  }}
+                />
+              ),
+            }}
+          />
+        </MutedText>
+      )}
+      {organizationLoginFailedMessage ? (
+        <Row role="alert" gap="2" my="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
+          <SmallWarningIcon />
+          {organizationLoginFailedMessage}
+        </Row>
+      ) : null}
+      <Row mt="4" gap="2">
+        <ThemedButton
+          data-element-id="org-login-verify-code-button"
+          text="sm"
+          height="11"
+          grow="fill"
+          theme="slate"
+          onClick={verifyLoginCode}
+          disabled={isBusy || !loginCode}
+        >
+          {isBusy ? <LoadingSpinner /> : null}
+          <Trans id="hQRttt" /* Submit */ />
+        </ThemedButton>
+        <ThemedButton
+          data-element-id="org-login-cancel-code-button"
+          text="sm"
+          height="11"
+          theme="transparent"
+          onClick={() => setIsCodeSent(false)}
+          disabled={isBusy}
+        >
+          <Trans id="dEgA5A" /* Cancel */ />
+        </ThemedButton>
+      </Row>
+    </div>
+  );
+}

@@ -7,14 +7,12 @@ import {
 } from "../browser/RuntimeEnvironment.js";
 import SharedEnvironment from "./SharedEnvironment.js";
 
-export const resolveApiOrigin = (orgURL) =>
-  IS_SELF_HOSTED_BUILD
-    ? window.location.origin
-    : isDevelopment()
-      ? ""
-      : orgURL
-        ? `https://${orgURL}`
-        : getCloudUrl();
+export const resolveApiOrigin = (orgURL) => {
+  if (IS_SELF_HOSTED_BUILD) return window.location.origin;
+  if (isDevelopment()) return "";
+  if (orgURL) return `https://${orgURL}`;
+  return getCloudUrl();
+};
 
 export const getApiOrigin = (orgURL) => resolveApiOrigin(orgURL);
 export function getOrganizationURL(organization, { allowCustomDomain = true } = {}) {

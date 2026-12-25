@@ -22,12 +22,15 @@ export function InitializeDefaultPlugins() {
       try {
         setEnabledPluginsMap((previousEnabledPluginsMap = {}) => {
           const addedSettings = {};
-          const found = getProviderTools().find(
+          const matchingProviderTool = getProviderTools().find(
             (providerTool) =>
               providerTool.providerToolID === "PROVIDER_WEB_SEARCH",
           );
-          if (found && previousEnabledPluginsMap[found.id] === undefined) {
-            addedSettings[found.id] = {
+          if (
+            matchingProviderTool &&
+            previousEnabledPluginsMap[matchingProviderTool.id] === undefined
+          ) {
+            addedSettings[matchingProviderTool.id] = {
               enabled: true,
             };
           }

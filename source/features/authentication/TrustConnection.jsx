@@ -36,7 +36,7 @@ export function TrustConnection({
   const [errorMessage, setErrorMessage] = useState("");
   const [resendNotice, setResendNotice] = useState("");
   const [isExpired, setIsExpired] = useState(false);
-  const styledTextInputRef = useRef(null);
+  const codeInputRef = useRef(null);
   const id = useId();
   const descriptionID = useId();
   const errorID = useId();
@@ -51,11 +51,11 @@ export function TrustConnection({
       : translate({
           id: "b_j06W" /* OAuth */,
         });
-  const _ = code.length === 8 && !readOnly && !isResending;
+  const canSubmit = code.length === 8 && !readOnly && !isResending;
   useEffect(() => {
-    styledTextInputRef.current?.focus();
+    codeInputRef.current?.focus();
   }, []);
-  const updateText = ({ json }) => {
+  const showRequestError = ({ json }) => {
     if (TRUST_CONNECTION_EXPIRED_ERRORS.includes(json?.error)) {
       setIsExpired(true);
     }
@@ -63,7 +63,7 @@ export function TrustConnection({
   };
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (_) {
+    if (canSubmit) {
       setReadOnly(true);
       setErrorMessage("");
       setResendNotice("");
@@ -75,8 +75,8 @@ export function TrustConnection({
           },
         });
         if (!pathBody.ok) {
-          updateText(pathBody);
-          styledTextInputRef.current?.select();
+          showRequestError(pathBody);
+          codeInputRef.current?.select();
           setReadOnly(false);
           return;
         }
@@ -91,7 +91,7 @@ export function TrustConnection({
       }
     }
   };
-  const handleClick = async () => {
+  const resendEmail = async () => {
     setIsResending(true);
     setErrorMessage("");
     setResendNotice("");
@@ -101,7 +101,7 @@ export function TrustConnection({
         body: {},
       });
       if (!pathBody.ok) {
-        updateText(pathBody);
+        showRequestError(pathBody);
         return;
       }
       setCode("");
@@ -110,7 +110,7 @@ export function TrustConnection({
           id: "ATIgpm" /* We sent a new code. The previous code no longer works. */,
         }),
       );
-      styledTextInputRef.current?.focus();
+      codeInputRef.current?.focus();
     } catch (error) {
       console.error(error);
       setErrorMessage(genericErrorText);
@@ -170,7 +170,7 @@ export function TrustConnection({
           </FormLabel>
           <StyledTextInput
             data-element-id="login-connection-trust-code-input"
-            ref={styledTextInputRef}
+            ref={codeInputRef}
             id={id}
             name="one-time-code"
             inputMode="numeric"
@@ -190,7 +190,7 @@ export function TrustConnection({
               type="button"
               data-element-id="login-connection-trust-resend-button"
               className="-my-2.5 py-2.5"
-              onClick={handleClick}
+              onClick={resendEmail}
               disabled={isResending || readOnly}
             >
               <Trans id="YQG-gM" /* Send a new code */ />
@@ -226,7 +226,7 @@ export function TrustConnection({
               fullWidth
               text="sm"
               height="11"
-              disabled={!_}
+              disabled={!canSubmit}
             >
               {readOnly ? <LoadingSpinner /> : null}
               <Trans id="xGVfLh" /* Continue */ />

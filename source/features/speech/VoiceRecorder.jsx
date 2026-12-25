@@ -1,65 +1,49 @@
+import { VoiceRecorderStatus } from "./VoiceRecorderStatus.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { useEffect, useRef, useState } from "react";
 import { useVoiceLanguage } from "./speechPreferences.js";
-import { VoiceLanguageSelectView } from "./RecordingControls.jsx";
-import {
-  MicrophoneIcon,
-  StopSquareIcon,
-  TrashIcon,
-  CircleSolidIcon,
-} from "../../shared/icons/ReactIconsLargeSolidPack.js";
+
 import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { RecordingActionButton } from "./ui/RecordingActionButton.jsx";
-import { RecordingControlPill } from "./ui/RecordingControlPill.jsx";
-import {
-  SorryYourBrowserDeviceDoesNoSection,
-  StartTalkingCard,
-  VoiceLanguageArea,
-  VoiceRecordingTextIndicatorCard,
-} from "./VoiceRecordingIconIndicatorViewElements.jsx";
 
 export function VoiceRecorder({ startRecordOnMount, onCancel, onTextAvailable }) {
   const [isListening, setIsListening] = useState(false);
   const [interimText, setInterimText] = useState("");
-  const [index, setIndex] = useState("");
+  const [finalText, setFinalText] = useState("");
   const [isRecognitionUnavailable, setIsRecognitionUnavailable] = useState(false);
   const [voiceLanguage] = useVoiceLanguage("en-US");
-  const ref = useRef(null);
+  const recognitionRef = useRef(null);
   const isListeningRef = useRef(false);
   const previousTextRef = useRef("");
   useEffect(() => {
-    if (ref.current) {
-      ref.current.abort();
-      ref.current = null;
+    if (recognitionRef.current) {
+      recognitionRef.current.abort();
+      recognitionRef.current = null;
     }
     if ("webkitSpeechRecognition" in window) {
-      ref.current = new window.webkitSpeechRecognition();
-      ref.current.lang = voiceLanguage;
-      ref.current.continuous = false;
-      ref.current.interimResults = true;
-      ref.current.onstart = function () {};
-      ref.current.onresult = function (recognitionEvent) {
+      recognitionRef.current = new window.webkitSpeechRecognition();
+      recognitionRef.current.lang = voiceLanguage;
+      recognitionRef.current.continuous = false;
+      recognitionRef.current.interimResults = true;
+      recognitionRef.current.onstart = function () {};
+      recognitionRef.current.onresult = function (recognitionEvent) {
+        const existingText = previousTextRef.current + (previousTextRef.current ? "\n" : "");
+        let finalText = existingText;
+        let interimText = existingText;
         for (
-          var index = previousTextRef.current + (previousTextRef.current ? "\n" : ""),
-            interimText = previousTextRef.current + (previousTextRef.current ? "\n" : ""),
-            resultIndex = recognitionEvent.resultIndex;
+          let resultIndex = recognitionEvent.resultIndex;
           resultIndex < recognitionEvent.results.length;
           ++resultIndex
         ) {
           if (recognitionEvent.results[resultIndex].isFinal) {
-            index += recognitionEvent.results[resultIndex][0].transcript;
+            finalText += recognitionEvent.results[resultIndex][0].transcript;
           } else {
             interimText += recognitionEvent.results[resultIndex][0].transcript;
           }
         }
         setInterimText(interimText);
-        setIndex(index);
+        setFinalText(finalText);
       };
-      ref.current.onerror = function (errorEvent) {
+      recognitionRef.current.onerror = function (errorEvent) {
         if (errorEvent.error !== "no-speech") {
           setIsListening(false);
           isListeningRef.current = false;
@@ -78,130 +62,57 @@ export function VoiceRecorder({ startRecordOnMount, onCancel, onTextAvailable })
           console.error("failed", errorEvent);
         }
       };
-      ref.current.onend = function () {
+      recognitionRef.current.onend = function () {
         if (isListeningRef.current) {
-          setIndex((previousText) => {
+          setFinalText((previousText) => {
             previousTextRef.current = previousText;
             return previousText;
           });
           setInterimText("");
-          ref.current?.start();
+          recognitionRef.current?.start();
         }
       };
     } else setIsRecognitionUnavailable(true);
   }, [voiceLanguage]);
   useMountEffect(() => {
     if (startRecordOnMount) {
-      handleClick();
+      startListening();
     }
     return () => {
-      updateFlag(true);
+      stopListening(true);
     };
   });
-  const handleClick = async () => {
+  const startListening = async () => {
     previousTextRef.current = "";
     setInterimText("");
-    setIndex("");
+    setFinalText("");
     setIsListening(true);
     isListeningRef.current = true;
     if (isListeningRef.current) {
-      ref.current?.stop();
+      recognitionRef.current?.stop();
     }
-    ref.current?.start();
+    recognitionRef.current?.start();
   };
-  const updateFlag = (isCancelled) => {
+  const stopListening = (isCancelled) => {
     isListeningRef.current = false;
     const amount =
-      interimText && !index.includes(interimText.trim()) ? index + " " + interimText.trim() : index;
+      interimText && !finalText.includes(interimText.trim())
+        ? finalText + " " + interimText.trim()
+        : finalText;
     setIsListening(false);
-    ref.current?.stop();
+    recognitionRef.current?.stop();
     if (!isCancelled) {
       onTextAvailable(amount);
     }
   };
   return (
-    <div>
-      <Stack textAlign="center" my="2">
-        <RecordingControlPill data-element-id="voice-recording-icon-indicator">
-          <MicrophoneIcon className={"w-8 h-8 " + (isListening ? "animate-listening" : "")} />
-        </RecordingControlPill>
-        {isListening ? (
-          <VoiceRecordingTextIndicatorCard data-element-id="voice-recording-text-indicator">
-            <Trans id="95r17U" /* Listening... */ />
-          </VoiceRecordingTextIndicatorCard>
-        ) : null}
-      </Stack>
-      {isRecognitionUnavailable ? (
-        <SorryYourBrowserDeviceDoesNoSection>
-          <Trans
-            id="04ofk2" /* Sorry, your browser/device does not support Speech-to-Text API. Please select another Spee... */
-          />
-        </SorryYourBrowserDeviceDoesNoSection>
-      ) : (
-        <div>
-          <VoiceLanguageArea>
-            <VoiceLanguageSelectView />
-          </VoiceLanguageArea>
-          {isListening ? (
-            <StartTalkingCard>
-              {interimText || index ? (
-                <div>{interimText || index}</div>
-              ) : (
-                <div className="italic text-gray-500">
-                  <Trans id="hYlkID" /* Start talking... */ />
-                </div>
-              )}
-            </StartTalkingCard>
-          ) : null}
-          <CenteredRow gap="2">
-            {isListening ? (
-              <>
-                <ActionButton
-                  data-element-id="finish-voice-record-button"
-                  variant="danger"
-                  gap="2"
-                  scale="base"
-                  onClick={() => {
-                    updateFlag(false);
-                  }}
-                  autoFocus={true}
-                  data-autofocus={true}
-                >
-                  <StopSquareIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="JmZ_-d" /* Finish */ />
-                  </span>
-                </ActionButton>
-                <RecordingActionButton
-                  data-element-id="cancel-voice-record-button"
-                  onClick={() => updateFlag(true)}
-                >
-                  <TrashIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="dEgA5A" /* Cancel */ />
-                  </span>
-                </RecordingActionButton>
-              </>
-            ) : (
-              <Stack textAlign="center" my="2">
-                <ActionButton
-                  data-element-id="voice-recorder-start-button"
-                  onClick={handleClick}
-                  gap="2"
-                  scale="base"
-                  autoFocus={true}
-                  data-autofocus={true}
-                >
-                  <CircleSolidIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="w80YWM" /* Record */ />
-                  </span>
-                </ActionButton>
-              </Stack>
-            )}
-          </CenteredRow>
-        </div>
-      )}
-    </div>
+    <VoiceRecorderStatus
+      isListening={isListening}
+      isRecognitionUnavailable={isRecognitionUnavailable}
+      interimText={interimText}
+      finalText={finalText}
+      stopListening={stopListening}
+      startListening={startListening}
+    />
   );
 }

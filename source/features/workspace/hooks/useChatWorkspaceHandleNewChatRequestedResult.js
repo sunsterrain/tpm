@@ -30,7 +30,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   autoArchiveOldChats,
   autoDeleteArchivedChats,
   setDeletedMemoryIDs,
-  chatControllersRef,
+  temporaryChatStoreRef,
   chatID,
   chatStoreRef,
   cloudTokenPayload,
@@ -38,7 +38,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   extensionURLs,
   findCharacterByID,
   isLandingPageOpen,
-  getChatController,
+  getChatStore,
   hasValidActiveProvider,
   hostConfig,
   initialChatIdRef,
@@ -52,7 +52,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   list,
   loadUser,
   query,
-  ref,
+  mountedChatsRef,
   registerHandler,
   remindBackupDone,
   reopenPreviousChat,
@@ -78,7 +78,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   setIsLandingPageOpen,
   setIsSyncScreenOpen,
   setIsInitialSyncDone,
-  setOpenLicenseKey,
+  setIsLicenseKeyDialogOpen,
   setHostConfig,
   setInitialGithubUrl,
   setIsUnsyncedChatsDialogOpen,
@@ -145,11 +145,11 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     setChatsArchived: workspaceData.setChatsArchived,
     refreshChats: workspaceData.refreshChats,
     remindBackup,
-    chatControllersRef,
+    temporaryChatStoreRef,
     chatID,
     chatStoreRef,
     findCharacterByID,
-    getChatController,
+    getChatStore,
     initialChatIdRef,
     requiresManagedProvider,
     scheduleSync,
@@ -173,7 +173,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       hasSendFirstMessage,
       applyLicenseToken,
       refreshLicenseStatus,
-      interval: interval2,
+      interval: verifyLicense,
       reloadIfSignedOut,
       openChat,
       recordResultCallback: workspaceData.refreshChats,
@@ -214,7 +214,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       chatWorkspaceEffect({
         hasSendFirstMessage,
         recordResultCallback: workspaceData.refreshChats,
-        ref,
+        mountedChatsRef,
         recordResultRef: workspaceData.verifyLicenseKeyRef,
         setIsSyncScreenOpen,
         setIsInitialSyncDone,
@@ -307,7 +307,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
         }
         if (window.location.hash === "#show-license") {
           setIsSkillUploaderOpen(true);
-          setOpenLicenseKey(true);
+          setIsLicenseKeyDialogOpen(true);
         } else {
           const handleTrackVercelEvent = () => {
             const orAssignAbVariant = getOrAssignAbVariant(AB_LANDING_CTA_KEY);
@@ -320,13 +320,13 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
             handleTrackVercelEvent();
             return;
           }
-          const detectBrowserLocaleResult = detectBrowserLocale();
-          syncSiteLocaleCookie(detectBrowserLocaleResult);
-          if (detectBrowserLocaleResult === i18n.locale) {
+          const browserLocale = detectBrowserLocale();
+          syncSiteLocaleCookie(browserLocale);
+          if (browserLocale === i18n.locale) {
             handleTrackVercelEvent();
             return;
           }
-          loadLocale(detectBrowserLocaleResult)
+          loadLocale(browserLocale)
             .then(() => {
               document.documentElement.setAttribute("lang", i18n.locale);
             })
@@ -417,12 +417,12 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     user,
     setIsServerLicenseExpired,
   ]);
-  const interval2 = useCallback(
+  const verifyLicense = useCallback(
     (licenseKey) =>
       interval(
         {
           refreshLicenseStatus,
-          setOpenLicenseKey,
+          setIsLicenseKeyDialogOpen,
           setLastVerifiedToken,
           setLicenseError,
           setLicenseKey,
@@ -446,7 +446,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       return;
     const interval = () => {
       nowRef.current = Date.now();
-      interval2(licenseKey);
+      verifyLicense(licenseKey);
     };
     const intervalID = setInterval(interval, 36e5);
     const handleVisibilitychange = () => {
@@ -460,14 +460,14 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       clearInterval(intervalID);
       document.removeEventListener("visibilitychange", handleVisibilitychange);
     };
-  }, [licenseKey, interval2, serverHostConfig?.managed, serverHostConfig?.requireLicenseKey]);
+  }, [licenseKey, verifyLicense, serverHostConfig?.managed, serverHostConfig?.requireLicenseKey]);
   useEffect(() => {
     workspaceData.verifyLicenseKeyRef.current = () => {
       if (!lastVerifiedToken && licenseKey) {
-        interval2(licenseKey);
+        verifyLicense(licenseKey);
       }
     };
-  }, [lastVerifiedToken, licenseKey, interval2]);
+  }, [lastVerifiedToken, licenseKey, verifyLicense]);
   useEffect(() => {
     const user = {};
     if (cloudTokenPayload?.user?.id) {
@@ -509,7 +509,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   return {
     hasSendFirstMessage,
     clearFirstMessageQuery,
-    interval: interval2,
+    interval: verifyLicense,
     openChat,
     chatActions,
     isLicenseRequired,

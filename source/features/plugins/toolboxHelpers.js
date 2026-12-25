@@ -11,10 +11,8 @@ export const decodeJwtOrNull = (cloudToken) => {
 };
 
 export const clampPercent = (percent) => {
-  const NumberResult = Number(percent);
-  return Number.isFinite(NumberResult)
-    ? Math.min(100, Math.max(0, NumberResult))
-    : 0;
+  const numericPercent = Number(percent);
+  return Number.isFinite(numericPercent) ? Math.min(100, Math.max(0, numericPercent)) : 0;
 };
 
 export const readCloudUserFromCookie = (cookieName) => {
@@ -25,5 +23,4 @@ export const readCloudUserFromCookie = (cookieName) => {
 };
 
 export const isAnonymousCloudUser = () =>
-  readCloudUserFromCookie("typingmindcloud_token")?.externalUserID ===
-  "anonymous";
+  readCloudUserFromCookie("typingmindcloud_token")?.externalUserID === "anonymous";

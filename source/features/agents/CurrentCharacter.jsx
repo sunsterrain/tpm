@@ -1,4 +1,5 @@
-import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.jsx";
+import { CurrentAgentCard } from "./CurrentAgentCard.jsx";
+
 import { BookIcon } from "../../shared/icons/BookIcon.jsx";
 import { DisconnectedPlugIcon } from "../../shared/icons/DisconnectedPlugIcon.jsx";
 import { DocumentIcon } from "../../shared/icons/DocumentIcon.jsx";
@@ -8,13 +9,12 @@ import { useId } from "react";
 import { smallLabelClasses } from "./ui/smallLabelClasses.js";
 import { SpeakerWavesIcon } from "../../shared/icons/SpeakerWavesIcon.jsx";
 import { DashedChatIcon } from "../../shared/icons/DashedChatIcon.jsx";
-import { iconButtonClasses } from "./ui/iconButtonClasses.js";
-import { SwapArrowsIcon } from "../../shared/icons/SwapArrowsIcon.jsx";
-import { LockIcon } from "../providers/ProviderSettingsIcons.jsx";
+
+import { LockIcon } from "../../shared/icons/LockIcon.jsx";
 import { ChipIcon } from "../providers/ChipIcon.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { SmallWarningTriangleIcon } from "../account/AccountIconsAndCards.jsx";
+import { SmallWarningTriangleIcon } from "../../shared/icons/SmallWarningTriangleIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { i18n } from "@lingui/core";
 import { Tooltip } from "react-tooltip";
@@ -29,19 +29,14 @@ import { Box } from "../../shared/ui/Box.jsx";
 import { DialogTitleText } from "../../shared/ui/DialogTitleText.jsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.jsx";
 import {
-  ChangeAiAgentColumn,
-  ChangeAiAgentSection,
-  CharacterCardDescription,
   CharacterDescription,
   CharacterDetailLabel,
   CharacterDetailRow,
   CharacterDetailValue,
   CharacterWarningMark,
-  CurrentCharacterCard,
   CurrentCharacterDescriptionText,
   CurrentCharacterDetailsButton,
   CurrentCharacterHeader,
-  MappedRow,
 } from "./CurrentCharacterElements.jsx";
 
 export function CurrentCharacter({
@@ -62,7 +57,7 @@ export function CurrentCharacter({
   modelTitle,
   canUseTemporaryChats = false,
 }) {
-  const length = memories.length;
+  const memoryCount = memories.length;
   const text = useId() + "-plugin-not-available-";
   const items =
     showPlugins && character.isEnforceAssignedPlugins
@@ -71,31 +66,35 @@ export function CurrentCharacter({
           .filter((item) => item.id || item.uuid)
           .sort((left, right) => (left.id || left.uuid).localeCompare(right.id || right.uuid))
           .map((assignedPlugin) => {
-            const found = installedPlugins.find((installedPlugin) =>
+            const matchingInstalledPlugin = installedPlugins.find((installedPlugin) =>
               assignedPlugin.uuid
                 ? installedPlugin.uuid === assignedPlugin.uuid
                 : installedPlugin.id === assignedPlugin.id,
             );
-            const matches = found?.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL";
-            const unsupportedModelNames = found
+            const isProviderToolPlugin =
+              matchingInstalledPlugin?.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL";
+            const unsupportedModelNames = matchingInstalledPlugin
               ? responseModels
                   .filter((responseModel) => {
                     const isProviderTool = (responseModel.providerTools || []).includes(
-                      found.providerToolID,
+                      matchingInstalledPlugin.providerToolID,
                     );
-                    return !responseModel.pluginSupported || (matches && !isProviderTool);
+                    return (
+                      !responseModel.pluginSupported || (isProviderToolPlugin && !isProviderTool)
+                    );
                   })
                   .map((responseModel) => responseModel.title || responseModel.id)
                   .join(", ")
               : "";
             const available =
-              checkPluginsAvailable === false || !!(found && !unsupportedModelNames);
+              checkPluginsAvailable === false ||
+              !!(matchingInstalledPlugin && !unsupportedModelNames);
             return {
               assignedPlugin,
               unsupportedModelNames,
               available,
               label:
-                found?.title ||
+                matchingInstalledPlugin?.title ||
                 assignedPlugin.title ||
                 i18n._({
                   id: "5mmL3y" /* Unknown plugin */,
@@ -147,44 +146,46 @@ export function CurrentCharacter({
             </CharacterWarningMark>
           ) : null}
         </CurrentCharacterDetailsButton>
-        {length > 0 ? <AgentMemoriesPopover memories={memories} /> : null}
+        {memoryCount > 0 ? <AgentMemoriesPopover memories={memories} /> : null}
       </CurrentCharacterHeader>
     );
   }
-  const mapped = items.map(({ assignedPlugin, unsupportedModelNames, available, label, key }) => (
-    <Box
-      tone={available ? "strong" : "danger"}
-      className={joinClassNames(smallLabelClasses)}
-      data-tooltip-id={text + key}
-      tabIndex={available ? undefined : 0}
-      key={key}
-    >
-      {available ? (
-        <Text layout="row" box="4" justify="center">
-          <PluginIcon plugin={assignedPlugin} />
-        </Text>
-      ) : (
-        <WarningTriangleIcon className="w-4 h-4" />
-      )}
-      <span>{label}</span>
-      {available ? null : (
-        <Tooltip id={text + key} place="top">
-          {unsupportedModelNames ? (
-            <Trans
-              id="BUA20-"
-              /* {unsupportedModelNames} can't use this plugin. */ values={{
-                unsupportedModelNames,
-              }}
-            />
-          ) : (
-            <Trans
-              id="4AaI7a" /* This plugin is assigned to the AI agent but could not be used. Please check if you have in... */
-            />
-          )}
-        </Tooltip>
-      )}
-    </Box>
-  ));
+  const assignedPluginBadges = items.map(
+    ({ assignedPlugin, unsupportedModelNames, available, label, key }) => (
+      <Box
+        tone={available ? "strong" : "danger"}
+        className={joinClassNames(smallLabelClasses)}
+        data-tooltip-id={text + key}
+        tabIndex={available ? undefined : 0}
+        key={key}
+      >
+        {available ? (
+          <Text layout="row" box="4" justify="center">
+            <PluginIcon plugin={assignedPlugin} />
+          </Text>
+        ) : (
+          <WarningTriangleIcon className="w-4 h-4" />
+        )}
+        <span>{label}</span>
+        {available ? null : (
+          <Tooltip id={text + key} place="top">
+            {unsupportedModelNames ? (
+              <Trans
+                id="BUA20-"
+                /* {unsupportedModelNames} can't use this plugin. */ values={{
+                  unsupportedModelNames,
+                }}
+              />
+            ) : (
+              <Trans
+                id="4AaI7a" /* This plugin is assigned to the AI agent but could not be used. Please check if you have in... */
+              />
+            )}
+          </Tooltip>
+        )}
+      </Box>
+    ),
+  );
   const speechSource = character.speechSettings?.speechSource;
   const isMissing = !!(
     character.isEnforceSpeechSettings &&
@@ -230,7 +231,7 @@ export function CurrentCharacter({
       },
       {
         id: "plugins",
-        isVisible: mapped.length > 0,
+        isVisible: assignedPluginBadges.length > 0,
         icon: PuzzlePieceIcon,
         label: i18n._({
           id: "ohUJJM" /* Plugins */,
@@ -238,7 +239,7 @@ export function CurrentCharacter({
         value: (
           <Column gap="1">
             <WrappingRow gapX="3" gapY="1">
-              {mapped}
+              {assignedPluginBadges}
             </WrappingRow>
             {items
               .filter(({ available }) => !available)
@@ -312,7 +313,7 @@ export function CurrentCharacter({
       },
       {
         id: "memories",
-        isVisible: length > 0,
+        isVisible: memoryCount > 0,
         icon: BookIcon,
         label: i18n._({
           id: "QCEzof" /* Memories */,
@@ -321,7 +322,7 @@ export function CurrentCharacter({
           <Trans
             id="SH6L34"
             /* {memoriesCount} saved */ values={{
-              memoriesCount: length,
+              memoriesCount: memoryCount,
             }}
           />
         ),
@@ -373,80 +374,16 @@ export function CurrentCharacter({
     );
   }
   return (
-    <CurrentCharacterCard data-element-id="current-character">
-      <ChangeAiAgentColumn>
-        <ResolvedImageAndCharacterAvatar character={character} size="default" />
-        <Stack textAlign="center">
-          <div className={showResetButtons ? "md:px-20" : ""}>
-            <Stack layout="inlineBlock" position="relative">
-              <Stack textSize="lg" weight="semibold" className="text-balance">
-                {character.title}
-              </Stack>
-              {showResetButtons ? (
-                <ChangeAiAgentSection>
-                  {allowChange ? (
-                    <button
-                      type="button"
-                      data-element-id="change-character-button"
-                      data-tooltip-id="global"
-                      data-tooltip-content={i18n._({
-                        id: "RRTUOA" /* Change AI agent */,
-                      })}
-                      aria-label={i18n._({
-                        id: "RRTUOA" /* Change AI agent */,
-                      })}
-                      onClick={onChange}
-                      className={iconButtonClasses}
-                    >
-                      <SwapArrowsIcon className="w-5 h-5 md:w-4 md:h-4" />
-                    </button>
-                  ) : null}
-                  <button
-                    type="button"
-                    data-element-id="reset-character-button"
-                    data-tooltip-id="global"
-                    data-tooltip-content={i18n._({
-                      id: "OfhWJH" /* Reset */,
-                    })}
-                    aria-label={i18n._({
-                      id: "OfhWJH" /* Reset */,
-                    })}
-                    onClick={onReset}
-                    className={iconButtonClasses}
-                  >
-                    <HistoryRefreshIcon className="w-5 h-5 md:w-4 md:h-4" />
-                  </button>
-                </ChangeAiAgentSection>
-              ) : null}
-            </Stack>
-          </div>
-          {character.description ? (
-            <CharacterCardDescription data-element-id="current-character-description">
-              {character.description}
-            </CharacterCardDescription>
-          ) : null}
-          <MappedRow>
-            {mapped}
-            {isMissing ? (
-              <Box
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "k5Es8x" /* This AI agent has an assigned voice */,
-                })}
-                tone="strong"
-                cursor="default"
-                className={joinClassNames(smallLabelClasses)}
-              >
-                <SpeakerWavesIcon className="w-4 h-4" />
-                <span>
-                  <Trans id="KAXSwC" /* Voice */ />
-                </span>
-              </Box>
-            ) : null}
-            {length > 0 ? <AgentMemoriesPopover memories={memories} showCount={true} /> : null}
-          </MappedRow>
-        </Stack>
-      </ChangeAiAgentColumn>
-    </CurrentCharacterCard>
+    <CurrentAgentCard
+      character={character}
+      showResetButtons={showResetButtons}
+      allowChange={allowChange}
+      onChange={onChange}
+      onReset={onReset}
+      assignedPluginBadges={assignedPluginBadges}
+      isMissing={isMissing}
+      memoryCount={memoryCount}
+      memories={memories}
+    />
   );
 }

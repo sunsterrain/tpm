@@ -1,13 +1,10 @@
-import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { McpStoreBulkActions } from "./McpStoreBulkActions.jsx";
+import { McpStoreItem } from "./McpStoreItem.jsx";
+import { StoreSearchInput, SelectMultipleButton } from "./StoreToolbar.jsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
-import { McpsStoreDetailBreadcrumbButton } from "./McpsStoreDetailBreadcrumbButton.jsx";
-import {
-  AddToStoreCardButton,
-  StoreSectionHeader,
-  ExpandingSearchInput,
-} from "./PluginStoreElements.jsx";
+import { McpStoreDetail } from "./McpStoreDetail.jsx";
+import { AddToStoreCardButton, StoreSectionHeader } from "./PluginStoreElements.jsx";
 import { getPluginIconUrl } from "./pluginsHelpers.js";
 import McpIntegrationCatalog from "./catalog/McpIntegrationCatalog.js";
 import { useLingui, Trans } from "@lingui/react";
@@ -15,11 +12,9 @@ import { toast } from "react-hot-toast";
 import { useEffect, useMemo, useState } from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
+
 import { Column } from "../../shared/ui/Column.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
-import { SplitRow } from "../../shared/ui/SplitRow.jsx";
+
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
@@ -28,10 +23,8 @@ import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { ScrollingListColumn } from "./ui/ScrollingListColumn.jsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.jsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.jsx";
-import { SquareToolbarButton } from "./ui/SquareToolbarButton.jsx";
-import { StoreInstallButton } from "./ui/StoreInstallButton.jsx";
+
 import { StoreTitleRow } from "./ui/StoreTitleRow.jsx";
-import { McpStoreItemTitle, McpsStoreItem } from "./McpStoreElements.jsx";
 
 export function McpStore({
   onAddConnections,
@@ -49,10 +42,10 @@ export function McpStore({
   const [inputText, setInputText] = useState("");
   const searchKeyword = searchQuery ?? inputText;
   const [selectedServer, setSelectedServer] = useState(null);
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [_, setShowAllTools] = useState(false);
+  const [isAddingConnection, setIsAddingConnection] = useState(false);
+  const [showAllTools, setShowAllTools] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [showRow, setShowRow] = useState(false);
+  const [isSelectingMultiple, setIsSelectingMultiple] = useState(false);
   const [selectedTools, setSelectedTools] = useState([]);
   const [isCreatingConnection, setIsCreatingConnection] = useState(false);
   const filteredServers = useMemo(
@@ -73,7 +66,7 @@ export function McpStore({
     setIsExpanded(false);
   }, [selectedServer]);
   const handleAddConnections = async (servers, addOptions) => {
-    setIsDisabled(true);
+    setIsAddingConnection(true);
     try {
       await onAddConnections(
         servers.map((server) => ({
@@ -94,29 +87,20 @@ export function McpStore({
           }),
       );
     }
-    setIsDisabled(false);
+    setIsAddingConnection(false);
   };
-  const handleAddConnections2 = (server) =>
+  const addServer = (server) =>
     handleAddConnections([server], {
       openSettings: true,
     });
-  const mapped = filteredServers.map((server) => server.url);
-  const isChecked = mapped.length > 0 && mapped.every((item) => selectedTools.includes(item));
+  const visibleServerURLs = filteredServers.map((server) => server.url);
+  const isChecked =
+    visibleServerURLs.length > 0 && visibleServerURLs.every((item) => selectedTools.includes(item));
   const buttonNode = (
-    <SquareToolbarButton
-      data-element-id="mcps-store-select-multiple-button"
-      type="button"
-      onClick={() => setShowRow(true)}
-      data-tooltip-id="global"
-      data-tooltip-content={translate({
-        id: "xwI_lX" /* Select multiple */,
-      })}
-      aria-label={translate({
-        id: "xwI_lX" /* Select multiple */,
-      })}
-    >
-      <ChecklistIcon className="w-5 h-5" />
-    </SquareToolbarButton>
+    <SelectMultipleButton
+      elementId="mcps-store-select-multiple-button"
+      onClick={() => setIsSelectingMultiple(true)}
+    />
   );
   const themedButtonNode = hideAddButton ? null : (
     <ThemedButton
@@ -167,27 +151,27 @@ export function McpStore({
     );
   if (selectedServer) {
     const { name } = selectedServer;
-    const length = selectedServer.toolNames?.length || 0;
+    const toolCount = selectedServer.toolNames?.length || 0;
     return (
-      <McpsStoreDetailBreadcrumbButton
+      <McpStoreDetail
         headerLeading={headerLeading}
-        setState={setSelectedServer}
+        setSelectedServer={setSelectedServer}
         onDetailChange={onDetailChange}
         setShowAllTools={setShowAllTools}
         selectedServer={selectedServer}
-        handleAddConnections={handleAddConnections2}
-        y={isDisabled}
+        handleAddConnections={addServer}
+        isAddingConnection={isAddingConnection}
         setIsExpanded={setIsExpanded}
         isExpanded={isExpanded}
         name={name}
         oauthCallbackURL={oauthCallbackURL}
         translate={translate}
-        length={length}
-        showAllTools={_}
+        toolCount={toolCount}
+        showAllTools={showAllTools}
       />
     );
   }
-  const length = selectedTools.length;
+  const selectedToolCount = selectedTools.length;
   return (
     <Column fullHeight={!embedded} minHeightZero={!embedded}>
       <StoreSectionHeader
@@ -195,76 +179,26 @@ export function McpStore({
         title={hideTitle ? null : <Trans id="-45XiS" /* MCPs */ />}
         leading={headerLeading}
       >
-        <ExpandingSearchInput
-          data-element-id="mcps-store-search-input"
-          type="search"
-          placeholder={translate({
-            id: "A1taO8" /* Search */,
-          })}
-          value={searchKeyword}
-          onChange={(event) => setInputText(event.target.value)}
-          containerClassName={joinClassNames(
-            "flex-1 min-w-0 md:flex-initial",
-            hideTitle ? "md:w-1/2" : "md:w-full",
-          )}
+        <StoreSearchInput
+          elementId="mcps-store-search-input"
+          searchText={searchKeyword}
+          onSearchTextChange={setInputText}
+          hideTitle={hideTitle}
         />
         {buttonNode}
         {themedButtonNode}
       </StoreSectionHeader>
       <ScrollingListColumn>
-        {showRow ? (
-          <Row gap="8">
-            <LabeledCheckbox
-              data-element-id="mcps-store-select-all-checkbox"
-              checked={isChecked}
-              onChange={() => {
-                setSelectedTools((previousItems) => {
-                  const filtered = previousItems.filter(
-                    (previousItem) => !mapped.includes(previousItem),
-                  );
-                  return isChecked ? filtered : [...filtered, ...mapped];
-                });
-              }}
-              label={translate({
-                id: "wgNoIs" /* Select all */,
-              })}
-            />
-            <CenteredRow gap="2" nowrap>
-              <ThemedButton
-                data-element-id="mcps-store-install-selected-button"
-                onClick={() => {
-                  handleAddConnections(
-                    McpIntegrationCatalog.filter((item) => selectedTools.includes(item.url)),
-                  );
-                  setSelectedTools([]);
-                  setShowRow(false);
-                }}
-                disabled={selectedTools.length === 0}
-                theme="green"
-              >
-                <span>
-                  <Trans
-                    id="KRpGbc"
-                    /* Install ({selectedCount}) */ values={{
-                      selectedCount: length,
-                    }}
-                  />
-                </span>
-              </ThemedButton>
-              <ThemedButton
-                data-element-id="mcps-store-cancel-select-button"
-                onClick={() => {
-                  setSelectedTools([]);
-                  setShowRow(false);
-                }}
-                theme="white"
-              >
-                <span>
-                  <Trans id="dEgA5A" /* Cancel */ />
-                </span>
-              </ThemedButton>
-            </CenteredRow>
-          </Row>
+        {isSelectingMultiple ? (
+          <McpStoreBulkActions
+            isChecked={isChecked}
+            setSelectedTools={setSelectedTools}
+            visibleServerURLs={visibleServerURLs}
+            handleAddConnections={handleAddConnections}
+            selectedTools={selectedTools}
+            setIsSelectingMultiple={setIsSelectingMultiple}
+            selectedToolCount={selectedToolCount}
+          />
         ) : null}
         <ContainerBox overflow="auto">
           {searchKeyword && filteredServers.length === 0 ? (
@@ -287,77 +221,23 @@ export function McpStore({
             gap={4}
           >
             {filteredServers.map((server) => (
-              <McpsStoreItem
-                data-element-id="mcps-store-item"
-                data-element-key={server.url}
-                onClick={() => {
-                  setSelectedServer(server);
-                  onDetailChange?.(true);
-                }}
+              <McpStoreItem
                 key={server.url}
-              >
-                <SplitRow overflow="hidden" gap="4">
-                  <Row justify="start" gap="4" fullWidth>
-                    <Stack shrinkNone>
-                      {getPluginIconUrl(server) ? (
-                        <img
-                          src={getPluginIconUrl(server)}
-                          alt={server.name}
-                          className="w-10 h-10 rounded-lg object-contain"
-                          onError={(event) => {
-                            event.target.style.display = "none";
-                          }}
-                        />
-                      ) : null}
-                    </Stack>
-                    <Stack fullWidth space="1">
-                      <McpStoreItemTitle>{server.name}</McpStoreItemTitle>
-                      <Paragraph scale="xs" tone="soft" lineClamp="2">
-                        {server.oneLiner}
-                      </Paragraph>
-                    </Stack>
-                  </Row>
-                </SplitRow>
-                {showRow ? (
-                  <div
-                    data-element-id="mcps-store-item-select-panel"
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    <LabeledCheckbox
-                      data-element-id="mcps-store-item-checkbox"
-                      checked={selectedTools.includes(server.url)}
-                      onChange={() => {
-                        const url = server.url;
-                        setSelectedTools((previousItems) =>
-                          previousItems.includes(url)
-                            ? previousItems.filter((previousItem) => previousItem !== url)
-                            : [...previousItems, url],
-                        );
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <div>
-                    <StoreInstallButton
-                      data-element-id="mcps-store-item-install-button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        handleAddConnections2(server);
-                      }}
-                      disabled={isDisabled}
-                      wrap="nowrap"
-                    >
-                      <Trans id="TKQ7K-" /* Install */ />
-                    </StoreInstallButton>
-                  </div>
-                )}
-              </McpsStoreItem>
+                server={server}
+                setSelectedServer={setSelectedServer}
+                onDetailChange={onDetailChange}
+                isSelectingMultiple={isSelectingMultiple}
+                selectedTools={selectedTools}
+                setSelectedTools={setSelectedTools}
+                addServer={addServer}
+                isDisabled={isAddingConnection}
+              />
             ))}
-            {onAddNew && !showRow ? (
+            {onAddNew && !isSelectingMultiple ? (
               <AddToStoreCardButton
                 data-element-id="mcps-store-add-card-button"
                 onClick={onAddNew}
-                disabled={locked || isDisabled}
+                disabled={locked || isAddingConnection}
               >
                 <Trans id="Flpsgt" /* Connect new MCP server */ />
               </AddToStoreCardButton>

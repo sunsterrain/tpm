@@ -3,7 +3,7 @@ import { LoadingSpinner } from "../../../../shared/icons/LoadingSpinner.jsx";
 import { MagicWandIcon } from "../../../../shared/icons/MagicWandIcon.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 
-export function AnsweredUsingYourConnectedAccoCard(props) {
+export function ConnectedAccountNote(props) {
   return (
     <Box
       textSize="xs"

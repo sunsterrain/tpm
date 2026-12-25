@@ -65,12 +65,12 @@ function isAnthropicEndpoint({ endpoint, headers }) {
 }
 
 function ensureFirstMessageIsFromUser(allMessages) {
-  const found = allMessages.find((item) => item.role !== "system");
-  if (!found) return allMessages;
-  const filtered = allMessages.filter((item) => item.role === "system");
-  return found.role === "assistant"
+  const matchingMessage = allMessages.find((item) => item.role !== "system");
+  if (!matchingMessage) return allMessages;
+  const matchingMessages = allMessages.filter((item) => item.role === "system");
+  return matchingMessage.role === "assistant"
     ? [
-        ...filtered,
+        ...matchingMessages,
         {
           role: "user",
           content: "Hello",
@@ -119,9 +119,9 @@ export async function requestClaudeCompletion({
   blobStorageController,
   customLLMDependencies = {},
 } = {}) {
-  let el;
-  let messages2;
-  let stream2;
+  let response;
+  let claudeMessages;
+  let shouldStream;
   const allowedRoles = ["system", "user", "assistant", "function", "tool"];
   const { contextMessages, skipped } = truncateMessagesToContext({
     messages: messages.filter((message) => allowedRoles.includes(message.role)),
@@ -159,7 +159,7 @@ export async function requestClaudeCompletion({
           ],
         };
       if (contextMessage.tool_calls?.length) {
-        const mapped = contextMessage.tool_calls.map((tool_call) => ({
+        const toolUseBlocks = contextMessage.tool_calls.map((tool_call) => ({
           type: "tool_use",
           id: tool_call.id,
           name: tool_call.function.name,
@@ -176,7 +176,7 @@ export async function requestClaudeCompletion({
                     text: contextMessage.content,
                   },
                 ]),
-            ...mapped,
+            ...toolUseBlocks,
           ].filter((item) => item.type !== "text" || (item.text || "").trim()),
         };
       }
@@ -212,7 +212,7 @@ export async function requestClaudeCompletion({
     content: "",
   };
   try {
-    messages2 = await buildClaudeMessages({
+    claudeMessages = await buildClaudeMessages({
       messages: ensureFirstMessageIsFromUser(
         (filtered || []).filter((item) => item.role !== "system"),
       ).map((item) =>
@@ -244,7 +244,7 @@ export async function requestClaudeCompletion({
     providerTools,
   });
   if (!length) {
-    messages2 = messages2
+    claudeMessages = claudeMessages
       .map((message) => {
         if (
           Array.isArray(message.content) &&
@@ -270,10 +270,10 @@ export async function requestClaudeCompletion({
       })
       .filter(Boolean);
   }
-  const tryParseJsonResult =
+  const parsedJson =
     (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   try {
-    const joined = (modelInfo.anthropicBetaHeaders || [])
+    const anthropicBetaHeaderText = (modelInfo.anthropicBetaHeaders || [])
       .concat(
         modelInfo.thinkingBindingControls
           ? ["thinking-binding-controls-2026-08-01"]
@@ -281,22 +281,24 @@ export async function requestClaudeCompletion({
       )
       .filter(Boolean)
       .join(",");
-    const int =
+    const maxOutputTokens =
       parseInt(maxTokens) ||
       modelInfo?.maxOutputTokens ||
       findProviderInfo(model) ||
       DEFAULT_CLAUDE_MAX_TOKENS;
-    const matches =
+    const canStreamOutput =
       modelInfo?.streamOutputSupported !== false &&
       typeof TextDecoderStream !== "undefined";
     const isMissing =
-      !stream && matches && int > CLAUDE_STREAMING_REQUIRED_MAX_TOKENS;
-    stream2 = stream || isMissing;
-    const headers2 = {
+      !stream &&
+      canStreamOutput &&
+      maxOutputTokens > CLAUDE_STREAMING_REQUIRED_MAX_TOKENS;
+    shouldStream = stream || isMissing;
+    const requestHeaders = {
       "Content-Type": "application/json",
-      ...(joined
+      ...(anthropicBetaHeaderText
         ? {
-            "anthropic-beta": joined,
+            "anthropic-beta": anthropicBetaHeaderText,
           }
         : {}),
       ...headers,
@@ -313,8 +315,8 @@ export async function requestClaudeCompletion({
             system: found.content,
           }
         : {}),
-      stream: stream2,
-      messages: messages2,
+      stream: shouldStream,
+      messages: claudeMessages,
       ...(length
         ? {
             tools: [
@@ -339,7 +341,7 @@ export async function requestClaudeCompletion({
           temperature,
           topP,
           topK: parseInt(topK),
-          maxTokens: int,
+          maxTokens: maxOutputTokens,
           reasoningEffort,
         },
         parameterDefinitions: mergeByName(
@@ -352,18 +354,19 @@ export async function requestClaudeCompletion({
             const number = thinkingSupported
               ? Math.max(
                   parseInt(
-                    (REASONING_EFFORT_RATIOS[reasoningEffort] ?? 0.5) * int,
+                    (REASONING_EFFORT_RATIOS[reasoningEffort] ?? 0.5) *
+                      maxOutputTokens,
                   ),
                   CLAUDE_MIN_THINKING_BUDGET,
                 )
               : 0;
-            if (number >= int) {
-              const ErrorResult = Error(
+            if (number >= maxOutputTokens) {
+              const streamError = Error(
                 "Enabling thinking requires increasing max tokens to at least " +
                   (number + 1e3),
               );
-              ErrorResult.code = "invalid_parameter";
-              throw ErrorResult;
+              streamError.code = "invalid_parameter";
+              throw streamError;
             }
             return [
               {
@@ -383,12 +386,12 @@ export async function requestClaudeCompletion({
           claudeThinkingAdaptive: ({ parameterDefinition }) => {
             if (!thinkingSupported) return null;
             const parameterDefinitionOptions = parameterDefinition?.options;
-            let reasoningEffort2 = reasoningEffort;
+            let supportedEffort = reasoningEffort;
             if (
               Array.isArray(parameterDefinitionOptions) &&
               !parameterDefinitionOptions.includes(reasoningEffort)
             ) {
-              reasoningEffort2 = null;
+              supportedEffort = null;
             }
             const parameterOverrides = [
               {
@@ -400,10 +403,10 @@ export async function requestClaudeCompletion({
                 value: thinkingOptions ? "summarized" : "omitted",
               },
             ];
-            if (reasoningEffort2) {
+            if (supportedEffort) {
               parameterOverrides.push({
                 keyName: "output_config.effort",
-                value: reasoningEffort2,
+                value: supportedEffort,
               });
             }
             return parameterOverrides;
@@ -419,7 +422,7 @@ export async function requestClaudeCompletion({
     }
     body = {
       ...body,
-      ...tryParseJsonResult,
+      ...parsedJson,
       ...extras,
     };
     if (promptCachingEnabled && modelInfo.promptCachingSupported) {
@@ -431,7 +434,7 @@ export async function requestClaudeCompletion({
       if (
         isAnthropicEndpoint({
           endpoint,
-          headers: headers2,
+          headers: requestHeaders,
         })
       ) {
         body.cache_control = {
@@ -439,8 +442,8 @@ export async function requestClaudeCompletion({
           ttl: mode,
         };
       } else {
-        messages2 = addPromptCacheControl({
-          messages: messages2,
+        claudeMessages = addPromptCacheControl({
+          messages: claudeMessages,
           mode,
         });
       }
@@ -451,7 +454,7 @@ export async function requestClaudeCompletion({
               system: found.content,
             }
           : {}),
-        messages: messages2,
+        messages: claudeMessages,
       };
     }
     if (
@@ -465,7 +468,7 @@ export async function requestClaudeCompletion({
     if (onRequestPrepared) {
       onRequestPrepared({
         endpoint,
-        headers: headers2,
+        headers: requestHeaders,
         body,
       });
     }
@@ -477,7 +480,7 @@ export async function requestClaudeCompletion({
         delete headers.awsAccessKey;
         delete headers.awsSecretKey;
         delete headers.awsRegion;
-        el = await getBedrockClaudeResponse({
+        response = await getBedrockClaudeResponse({
           body,
           headers: {
             "Content-Type": "application/json",
@@ -496,10 +499,10 @@ export async function requestClaudeCompletion({
         );
     } else {
       try {
-        el = await fetchUrl(endpoint, {
+        response = await fetchUrl(endpoint, {
           method: "POST",
           signal,
-          headers: headers2,
+          headers: requestHeaders,
           body: JSON.stringify(body),
         });
       } catch (error) {
@@ -519,44 +522,44 @@ export async function requestClaudeCompletion({
     }
     throw error;
   }
-  if (el.status === 500) {
-    const responseData = await el
+  if (response.status === 500) {
+    const responseData = await response
       .clone()
       .json()
       .catch(() => null);
     return {
-      status: el.status,
+      status: response.status,
       error:
         responseData?.userMessage ||
         "Could not connect to Claude API. Please try again later. This could be because Claude's server is experiencing high demand and rejected your request.",
     };
   }
-  if (el.status >= 400) {
+  if (response.status >= 400) {
     let responseData;
     try {
-      responseData = await el.clone().json();
+      responseData = await response.clone().json();
     } catch (error) {
       console.error("Could not parse JSON response from Claude API", error);
-      console.error("Original error message:", await el.clone().text());
+      console.error("Original error message:", await response.clone().text());
       return {
-        status: el.status,
+        status: response.status,
         error:
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
     if (responseData.userMessage)
       return {
-        status: el.status,
+        status: response.status,
         error: responseData.userMessage,
       };
     if (responseData.code === "tm_not_authorized")
       return {
-        status: el.status,
+        status: response.status,
         error: "Your session has expired. Please reload the app and try again.",
       };
     if (responseData.error === "access_denied")
       return {
-        status: el.status,
+        status: response.status,
         error:
           "Access denied. Please try to reopen the app. If the issue persists, please contact support.",
       };
@@ -565,19 +568,19 @@ export async function requestClaudeCompletion({
         "SETAPP_REFRESH_TOKEN_FAILED",
       );
       return {
-        status: el.status,
+        status: response.status,
         error:
           "Your login session has expired. Please close the app and reopen again.",
       };
     }
-    if (el.status === 429)
+    if (response.status === 429)
       return responseData.userMessage
         ? {
-            status: el.status,
+            status: response.status,
             error: responseData.userMessage,
           }
         : {
-            status: el.status,
+            status: response.status,
             error:
               "Claude has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from Claude: " +
               (responseData.error?.message || ""),
@@ -589,11 +592,11 @@ export async function requestClaudeCompletion({
       const text = headers?.["x-api-key"];
       return typeof text == "string" && text.startsWith("encrypted-")
         ? {
-            status: el.status,
+            status: response.status,
             error: "API Key is locked, please unlock it first.",
           }
         : {
-            status: el.status,
+            status: response.status,
             error: "Invalid API key or the API key has been revoked.",
           };
     }
@@ -602,7 +605,7 @@ export async function requestClaudeCompletion({
       responseData.error.code === "context_length_exceeded"
     ) {
       return {
-        status: el.status,
+        status: response.status,
         code: "context_length_exceeded",
         error: responseData.error?.message,
       };
@@ -613,18 +616,18 @@ export async function requestClaudeCompletion({
       responseData.error.message
     ) {
       return {
-        status: el.status,
+        status: response.status,
         error: "Request failed. Error details: " + responseData.error.message,
       };
     }
     if (responseData.error && responseData.userMessage) {
       return {
-        status: el.status,
+        status: response.status,
         error: responseData.userMessage,
       };
     }
     return {
-      status: el.status,
+      status: response.status,
       error:
         claudeNetworkErrorMessage +
         " Technical details: " +
@@ -632,30 +635,34 @@ export async function requestClaudeCompletion({
       serverError: responseData,
     };
   }
-  if (!el.ok)
+  if (!response.ok)
     return {
-      status: el.status,
+      status: response.status,
       error: claudeNetworkErrorMessage + " Technical details: Not OK.",
     };
-  const xRemainingFreeMessages = el.headers.get("x-remaining-free-messages");
+  const xRemainingFreeMessages = response.headers.get(
+    "x-remaining-free-messages",
+  );
   if (xRemainingFreeMessages) {
     onFreeMessagesCountChanged(Number(xRemainingFreeMessages));
   }
   let message = null;
   let usage = null;
   let isAborted = false;
-  const isMissing = stream2 && !stream;
-  const isJSONResponse = (el.headers.get("content-type") || "").includes(
+  const isMissing = shouldStream && !stream;
+  const isJSONResponse = (response.headers.get("content-type") || "").includes(
     "application/json",
   );
-  if (stream2 && !(isMissing && isJSONResponse)) {
+  if (shouldStream && !(isMissing && isJSONResponse)) {
     if (typeof TextDecoderStream === "undefined")
       return {
         error:
           "Your browser doesn't support streaming response. Please upgrade your browser to the latest version or turn off streaming.",
       };
-    const reader = el.body.pipeThrough(new TextDecoderStream()).getReader();
-    const message2 = {
+    const reader = response.body
+      .pipeThrough(new TextDecoderStream())
+      .getReader();
+    const streamedMessage = {
       content: "",
     };
     if (!isMissing) {
@@ -674,18 +681,17 @@ export async function requestClaudeCompletion({
       const anthropicWebSearchCalls = buildAnthropicWebSearchCalls(
         message?.content,
       );
-      const mergeTextContentsWithCitationsResult =
-        mergeTextContentsWithCitations(
-          transformAnthropicCodeExecution(message?.content),
-        );
+      const mergedTextContents = mergeTextContentsWithCitations(
+        transformAnthropicCodeExecution(message?.content),
+      );
       const filteredContent = Array.isArray(message?.content)
         ? message.content.filter((item) => item.type === "tool_use")
         : [];
       onStreamTextChunk({
         ...message,
-        ...(mergeTextContentsWithCitationsResult
+        ...(mergedTextContents
           ? {
-              content: mergeTextContentsWithCitationsResult,
+              content: mergedTextContents,
             }
           : {}),
         ...(anthropicWebSearchCalls
@@ -740,7 +746,7 @@ export async function requestClaudeCompletion({
             }
             applyClaudeStreamEvent(
               text,
-              message2,
+              streamedMessage,
               json,
               handleStreamTextChunk,
               handleStreamError,
@@ -764,27 +770,28 @@ export async function requestClaudeCompletion({
       return {
         error: error.message,
       };
-    if (isMissing && !message2.stop_reason)
+    if (isMissing && !streamedMessage.stop_reason)
       return {
         error:
           "The response from Claude ended before it was complete. Please try again.",
       };
     const output_tokens =
-      message2.usage?.output_tokens ||
-      estimateTokenCountMemoized(message2.content);
+      streamedMessage.usage?.output_tokens ||
+      estimateTokenCountMemoized(streamedMessage.content);
     const input_tokens =
-      message2.usage?.input_tokens ||
+      streamedMessage.usage?.input_tokens ||
       estimateTokenCountMemoized(
         filtered.map((item) => getMessageText(item.content)).join("\n"),
       );
     const ephemeral_1h_input_tokens =
-      message2.usage?.cache_creation?.ephemeral_1h_input_tokens || 0;
+      streamedMessage.usage?.cache_creation?.ephemeral_1h_input_tokens || 0;
     const cacheCreationInputTokens =
-      (message2.usage?.cache_creation_input_tokens || 0) -
+      (streamedMessage.usage?.cache_creation_input_tokens || 0) -
       ephemeral_1h_input_tokens;
-    const _ = message2.usage?.cache_read_input_tokens || 0;
+    const cachedInputTokens =
+      streamedMessage.usage?.cache_read_input_tokens || 0;
     message = {
-      ...message2,
+      ...streamedMessage,
       ...(isAborted
         ? {
             tmMetadata: {
@@ -798,16 +805,16 @@ export async function requestClaudeCompletion({
       prompt_tokens: input_tokens,
       cache_creation_input_tokens: cacheCreationInputTokens,
       extended_cache_creation_input_tokens: ephemeral_1h_input_tokens,
-      cache_read_input_tokens: _,
+      cache_read_input_tokens: cachedInputTokens,
       total_tokens:
         output_tokens +
         input_tokens +
         cacheCreationInputTokens +
         ephemeral_1h_input_tokens +
-        _,
+        cachedInputTokens,
     };
   } else {
-    const json = await el.json();
+    const json = await response.json();
     message = json;
     const ephemeral_1h_input_tokens =
       json.usage?.cache_creation?.ephemeral_1h_input_tokens || 0;
@@ -885,11 +892,9 @@ export async function requestClaudeCompletion({
       message.content = [...message.content, ...endpointContent];
     }
   }
-  const mergeTextContentsWithCitationsResult = mergeTextContentsWithCitations(
-    message.content,
-  );
-  if (mergeTextContentsWithCitationsResult) {
-    message.content = mergeTextContentsWithCitationsResult;
+  const mergedTextContents = mergeTextContentsWithCitations(message.content);
+  if (mergedTextContents) {
+    message.content = mergedTextContents;
   }
   const stop_reason = message?.stop_reason;
   return {

@@ -30,7 +30,7 @@ const countFiles = (node) => {
 };
 
 function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
-  const countFilesResult = countFiles(node);
+  const fileCount = countFiles(node);
   return (
     <li data-element-id="skill-resources-dir-item" data-element-key={node.path}>
       <SkillResourcesDirToggle
@@ -51,7 +51,7 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
         <Text truncate grow layout="start">
           {name}
         </Text>
-        <SkillFolderFileCount>{countFilesResult}</SkillFolderFileCount>
+        <SkillFolderFileCount>{fileCount}</SkillFolderFileCount>
       </SkillResourcesDirToggle>
     </li>
   );
@@ -152,18 +152,17 @@ function buildResourceTree(items) {
   return result;
 }
 
-function PluginResources({ plugin }) {
-  const resourcesIndex = plugin?.skill?.resourcesIndex;
-  const node = useMemo(
-    () =>
-      buildResourceTree(Array.isArray(resourcesIndex) ? resourcesIndex : []),
+function PluginResources({ plugin: openedSkill }) {
+  const resourcesIndex = openedSkill?.skill?.resourcesIndex;
+  const rootNode = useMemo(
+    () => buildResourceTree(Array.isArray(resourcesIndex) ? resourcesIndex : []),
     [resourcesIndex],
   );
   const [expandedPaths, setExpandedPaths] = useState(() => new Set());
   return Array.isArray(resourcesIndex) && resourcesIndex.length !== 0 ? (
     <SkillTreePanel as="ul">
       <SkillTreeNode
-        node={node}
+        node={rootNode}
         depth={0}
         expandedPaths={expandedPaths}
         toggle={(folderPath) => {
@@ -186,9 +185,9 @@ function PluginResources({ plugin }) {
   );
 }
 
-export function SkillResourcesTree({ plugin }) {
+export function SkillResourcesTree({ openedSkill }) {
   const { _ } = useLingui();
-  const length = plugin?.skill?.resourcesIndex?.length || 0;
+  const length = openedSkill?.skill?.resourcesIndex?.length || 0;
   const tabList = useMemo(() => {
     const items = [
       {
@@ -217,8 +216,8 @@ export function SkillResourcesTree({ plugin }) {
     }
     return items;
   }, [length, _]);
-  const [id, setId] = useState("Overview");
-  const found = tabList.find((tab) => tab.id === id) || tabList[0];
+  const [selectedResourceID, setSelectedResourceID] = useState("Overview");
+  const found = tabList.find((tab) => tab.id === selectedResourceID) || tabList[0];
   return (
     <Column fullHeight minHeightZero>
       <Stack noShrink>
@@ -226,17 +225,13 @@ export function SkillResourcesTree({ plugin }) {
           data-element-id="skills-detail-tab"
           tabList={tabList}
           selectedTab={found}
-          setSelectedTab={(selectedTab) => setId(selectedTab.id)}
+          setSelectedTab={(selectedTab) => setSelectedResourceID(selectedTab.id)}
         />
       </Stack>
       <ScrollingPane mt="4">
-        {found.id === "Overview" ? (
-          <PluginSkillOverview plugin={plugin} />
-        ) : null}
-        {found.id === "Instructions" ? (
-          <PluginSkillInstructions plugin={plugin} />
-        ) : null}
-        {found.id === "Resources" ? <PluginResources plugin={plugin} /> : null}
+        {found.id === "Overview" ? <PluginSkillOverview plugin={openedSkill} /> : null}
+        {found.id === "Instructions" ? <PluginSkillInstructions plugin={openedSkill} /> : null}
+        {found.id === "Resources" ? <PluginResources plugin={openedSkill} /> : null}
       </ScrollingPane>
     </Column>
   );

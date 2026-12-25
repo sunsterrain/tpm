@@ -1,3 +1,4 @@
+import { ResetSpeechSettingButton } from "./ResetSpeechSettingButton.jsx";
 import { Trans } from "@lingui/react";
 import capitalize from "lodash/capitalize";
 import { OPENAI_SPEECH_VOICES } from "../settings/settingsDefaults.js";
@@ -6,7 +7,6 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
 import { LinkIconButton } from "./ui/LinkIconButton.jsx";
-import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
 import { RangeEndLabels } from "./ui/RangeEndLabels.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
 import { SliderFieldLabel } from "./ui/SliderFieldLabel.jsx";
@@ -99,18 +99,12 @@ export function OpenAISpeechSettings({
                   }}
                 />
               </div>
-              <UnderlineButton
-                data-element-id="settings-openai-speech-speed-reset-button"
-                onClick={() =>
-                  handleChangeSpeechSetting
-                    ? handleChangeSpeechSetting({
-                        openAISpeechSpeed: 1,
-                      })
-                    : setOpenAISpeechSpeed(1)
-                }
-              >
-                <Trans id="qRsPIT" /* Set default */ />
-              </UnderlineButton>
+              <ResetSpeechSettingButton
+                elementId="settings-openai-speech-speed-reset-button"
+                settingName="openAISpeechSpeed"
+                handleChangeSpeechSetting={handleChangeSpeechSetting}
+                onSaveValue={setOpenAISpeechSpeed}
+              />
             </SliderFieldLabel>
             <Stack fullWidth>
               <RangeSlider

@@ -172,11 +172,11 @@ export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen }
     const match = /language-(\w+)/.exec(className || "");
     const language = match ? match[1].toLowerCase() : "";
     if (inline) return <InlineCodeText dir="ltr">{children}</InlineCodeText>;
-    const language2 = languages.includes(language) ? language : "text";
+    const highlightLanguage = languages.includes(language) ? language : "text";
     return (
       <CodeBlock code={children[0]} language={language} showOpenInCodePen={showOpenInCodePen}>
         <Highlight
-          language={language2}
+          language={highlightLanguage}
           customStyle={{
             marginTop: 0,
             lineHeight: "1.25em",

@@ -19,23 +19,23 @@ const isReleasedVersion = (text) => typeof text == "string" && text !== "" && te
 
 const parseVersionNumber = (number) => {
   if (typeof number != "number" && typeof number != "string") return null;
-  const NumberResult = Number(number);
-  return Number.isFinite(NumberResult) && NumberResult > 0 ? NumberResult : null;
+  const numericValue = Number(number);
+  return Number.isFinite(numericValue) && numericValue > 0 ? numericValue : null;
 };
 
 const getForcedReloadKey = (version) => `TM_FORCED_RELOAD_${version}`;
 const setOpen = () => {};
 function checkIsStale({ isFirstParty, loadedSHA, loadedBuildTime, serverSHA, serverBuildTime }) {
-  const parseVersionNumberResult = parseVersionNumber(loadedBuildTime);
+  const parsedVersionNumber = parseVersionNumber(loadedBuildTime);
   const versionNumber = parseVersionNumber(serverBuildTime);
   return (
     !!isFirstParty &&
     !!isReleasedVersion(loadedSHA) &&
     !!isReleasedVersion(serverSHA) &&
-    parseVersionNumberResult !== null &&
+    parsedVersionNumber !== null &&
     versionNumber !== null &&
     serverSHA !== loadedSHA &&
-    versionNumber - parseVersionNumberResult > 12096e5
+    versionNumber - parsedVersionNumber > 12096e5
   );
 }
 
@@ -66,10 +66,10 @@ function hasForcedReload(buildSHA) {
 
 function useStaleVersionCheck({ isFirstParty, loadedSHA }) {
   const [vercelGitSHA, setVercelGitSHA] = useState(null);
-  const ref = useRef(false);
+  const hasReloadedRef = useRef(false);
   const isCheckingRef = useRef(false);
   const interval = useCallback(async () => {
-    if (!ref.current && !isCheckingRef.current) {
+    if (!hasReloadedRef.current && !isCheckingRef.current) {
       isCheckingRef.current = true;
       try {
         const response = await fetch("/api/version", {
@@ -89,7 +89,7 @@ function useStaleVersionCheck({ isFirstParty, loadedSHA }) {
           hasForcedReloadForSHA: isStale && hasForcedReload(vercelGitSHA),
         });
         if (reloadAction === "none") return;
-        ref.current = true;
+        hasReloadedRef.current = true;
         if (reloadAction === "banner") {
           emitStaleVersionBanner();
           return;
@@ -169,17 +169,17 @@ function StaleVersionReloadDialog() {
     }
   }, [isMissing]);
   useEffect(() => {
-    const element = dialogElement?.closest('[data-element-id="pop-up-modal"]');
-    if (!mustReload || !element) return;
+    const modalElement = dialogElement?.closest('[data-element-id="pop-up-modal"]');
+    if (!mustReload || !modalElement) return;
     const set = new Set();
     const items = [];
     for (
-      let index = element;
+      let index = modalElement;
       index.parentElement && index !== document.body;
       index = index.parentElement
     )
       items.push(index);
-    const handleForEach = () => {
+    const blockOutsideAccess = () => {
       items.forEach((item) => {
         [...item.parentElement.children]
           .filter((siblingElement) => siblingElement !== item && !siblingElement.inert)
@@ -189,7 +189,7 @@ function StaleVersionReloadDialog() {
           });
       });
     };
-    const handleForEach2 = () => {
+    const restoreAccess = () => {
       items.forEach((item) => {
         item.inert = false;
       });
@@ -199,12 +199,12 @@ function StaleVersionReloadDialog() {
         dialogElement.focus();
       }
     };
-    handleForEach();
-    handleForEach2();
+    blockOutsideAccess();
+    restoreAccess();
     const mutationObserver = new MutationObserver(() => {
-      handleForEach();
-      if (!element.contains(document.activeElement)) {
-        handleForEach2();
+      blockOutsideAccess();
+      if (!modalElement.contains(document.activeElement)) {
+        restoreAccess();
       }
     });
     items.forEach((item) => {
@@ -218,13 +218,13 @@ function StaleVersionReloadDialog() {
     const handleKeydown = (event) => {
       if (event.key === "Tab") {
         event.preventDefault();
-        handleForEach2();
+        restoreAccess();
         return;
       }
-      if (!element.contains(event.target)) {
+      if (!modalElement.contains(event.target)) {
         event.stopImmediatePropagation();
         event.preventDefault();
-        handleForEach2();
+        restoreAccess();
       }
     };
     window.addEventListener("keydown", handleKeydown, true);

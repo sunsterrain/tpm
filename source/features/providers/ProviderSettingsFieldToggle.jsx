@@ -17,10 +17,10 @@ export function ProviderSettingsFieldToggle({
   disabled = false,
 }) {
   const { i18n } = useLingui();
-  const htmlFor = provider.id + setting.name;
-  const matches = draftValue !== undefined;
+  const inputID = provider.id + setting.name;
+  const hasDraftValue = draftValue !== undefined;
   const fieldLabelNode = (
-    <ProviderFieldLabel htmlFor={htmlFor}>
+    <ProviderFieldLabel htmlFor={inputID}>
       {translateApiSettingText({
         i18n,
         text: setting.label,
@@ -48,7 +48,7 @@ export function ProviderSettingsFieldToggle({
           data-element-key={setting.name}
           ariaLabel={setting.label}
           locked={disabled}
-          enabled={matches ? !!draftValue : isMissing}
+          enabled={hasDraftValue ? !!draftValue : isMissing}
           setEnabled={(enabled) => onChange(enabled)}
         />
       </Stack>
@@ -77,10 +77,10 @@ export function ProviderSettingsFieldToggle({
         dir="ltr"
         data-element-id="provider-settings-field-input"
         data-element-key={setting.name}
-        id={htmlFor}
+        id={inputID}
         mt="2"
         disabledCursor="default"
-        value={matches ? draftValue : savedValue || ""}
+        value={hasDraftValue ? draftValue : savedValue || ""}
         onChange={(event) => onChange(event.target.value)}
         type="text"
         autoComplete="off"

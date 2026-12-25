@@ -1,5 +1,5 @@
 import { SyncStatusIndicator } from "../backup/SyncStatusIndicator.jsx";
-import { SmallWarningTriangleIcon } from "../account/AccountIconsAndCards.jsx";
+import { SmallWarningTriangleIcon } from "../../shared/icons/SmallWarningTriangleIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
@@ -20,7 +20,7 @@ import {
 
 export function WorkspaceProfileButton({
   hostConfig,
-  setOpenBackupSync,
+  setIsBackupSyncDialogOpen,
   setOpenCloudLoginPopup,
   setOpenAccountPopup,
   setOpenBuy,
@@ -32,12 +32,12 @@ export function WorkspaceProfileButton({
 }) {
   const { syncError, syncLoading, syncStats } = useSession();
   const { cloudTokenPayload } = useHostedUser();
-  const hasAPIKey2 = hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp";
+  const hasAccess = hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp";
   const amount = syncStats?.lastSyncAt
     ? (Date.now() - new Date(syncStats.lastSyncAt).getTime()) / 6e4
     : null;
   const isMissing =
-    hasAPIKey2 && (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5));
+    hasAccess && (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5));
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <CenteredPopover>
@@ -78,7 +78,7 @@ export function WorkspaceProfileButton({
             >
               <UserPanel
                 hostConfig={hostConfig}
-                setOpenBackupSync={setOpenBackupSync}
+                setIsBackupSyncDialogOpen={setIsBackupSyncDialogOpen}
                 setOpenCloudLoginPopup={setOpenCloudLoginPopup}
                 setOpenAccountPopup={setOpenAccountPopup}
                 setOpenBuy={setOpenBuy}

@@ -1,15 +1,15 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { ModelApiOptions } from "./ModelApiOptions.jsx";
-import { CustomModelCapabilitiesAutoCheckCheckbox } from "./CustomModelCapabilitiesAutoCheckCheckbox.jsx";
+import { CustomModelCapabilitiesSection } from "./CustomModelCapabilitiesSection.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { ModelHeaders } from "./ModelHeaders.jsx";
 
 export function CustomModelEditorStack({
   form,
-  Component,
+  renderCapabilityCheckbox,
   _,
-  formatExample: getExamplePlaceholder,
-  renderDiv,
+  getExamplePlaceholder,
+  renderCostField,
   parameterDefinitions,
   locked,
   showClaudeBedrockOption,
@@ -37,7 +37,7 @@ export function CustomModelEditorStack({
     setFilteredHeaderRows,
     setBodyRows,
     setAuthType,
-    setFiltered,
+    setAuthHeaderRows,
     setPluginSupported,
     visionSupported,
     pdfSupported,
@@ -54,7 +54,7 @@ export function CustomModelEditorStack({
     filteredHeaderRows,
     bodyRows,
     authType,
-    filtered,
+    authHeaderRows,
     pluginSupported,
     selectedTabID,
   } = form;
@@ -64,8 +64,8 @@ export function CustomModelEditorStack({
       {selectedTabID === "authentication" ? (
         <ModelApiOptions
           apiType={apiType}
-          setState={setAuthType}
-          setFiltered={setFiltered}
+          setAuthType={setAuthType}
+          setAuthHeaderRows={setAuthHeaderRows}
           setApiType={setApiType}
           setSupportedParameters={setSupportedParameters}
           getParameterGroup={getParameterGroup}
@@ -76,17 +76,17 @@ export function CustomModelEditorStack({
           setEndpoint={setEndpoint}
           authType={authType}
           _={_}
-          filtered={filtered}
+          authHeaderRows={authHeaderRows}
         />
       ) : selectedTabID === "capabilities" ? (
-        <CustomModelCapabilitiesAutoCheckCheckbox
+        <CustomModelCapabilitiesSection
           capabilitiesAutoCheck={capabilitiesAutoCheck}
           setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
           locked={locked}
           _={_}
-          tD={Component}
+          renderCapabilityCheckbox={renderCapabilityCheckbox}
           enabled={systemMessageSupported}
-          setState={setSystemMessageSupported}
+          setSystemMessageSupported={setSystemMessageSupported}
           response={response}
           streamOutputSupported={streamOutputSupported}
           setStreamOutputSupported={setStreamOutputSupported}
@@ -104,10 +104,10 @@ export function CustomModelEditorStack({
           setPromptCachingSupported={setPromptCachingSupported}
           providerTools={providerTools}
           setProviderTools={setProviderTools}
-          Q10={parameterDefinitions}
+          parameterDefinitions={parameterDefinitions}
           getParameterGroup={getParameterGroup}
           apiType={apiType}
-          to={supportedParameters}
+          supportedParameters={supportedParameters}
           setSupportedParameters={setSupportedParameters}
         />
       ) : selectedTabID === "pricing" ? (
@@ -119,25 +119,25 @@ export function CustomModelEditorStack({
           gap={5}
           gapX={3}
         >
-          {renderDiv({
+          {renderCostField({
             id: "prompt",
             label: _({
               id: "jEYe4x" /* Input price */,
             }),
           })}
-          {renderDiv({
+          {renderCostField({
             id: "completion",
             label: _({
               id: "EgVu-4" /* Output price */,
             }),
           })}
-          {renderDiv({
+          {renderCostField({
             id: "cache_creation",
             label: _({
               id: "l6s3wA" /* Cache write price */,
             }),
           })}
-          {renderDiv({
+          {renderCostField({
             id: "cache_read",
             label: _({
               id: "YCXpaX" /* Cache read price */,
@@ -146,16 +146,16 @@ export function CustomModelEditorStack({
         </ResponsiveGrid>
       ) : selectedTabID === "advanced" ? (
         <ModelHeaders
-          filteredHeaderRows={filteredHeaderRows}
+          headerRows={filteredHeaderRows}
           _={_}
           locked={locked}
-          setState={setFilteredHeaderRows}
+          setHeaderRows={setFilteredHeaderRows}
           bodyRows={bodyRows}
           setBodyRows={setBodyRows}
           showProxyOptions={showProxyOptions}
           enabled={enabled}
           setEnabled={setEnabled}
-          eQ={proxyExpiryHours}
+          proxyExpiryHours={proxyExpiryHours}
           setProxyExpiryHours={setProxyExpiryHours}
         />
       ) : undefined}

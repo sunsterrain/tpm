@@ -1,4 +1,4 @@
-import { ServerIcon } from "../../../shared/icons/ReactIconsMediumPack.js";
+import { ServerIcon } from "../../../shared/icons/ServerIcon.jsx";
 
 export function ButtonServerIcon(props) {
   return <ServerIcon className="w-4 h-4 me-2" {...props} />;

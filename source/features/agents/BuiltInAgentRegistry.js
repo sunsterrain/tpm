@@ -85,12 +85,12 @@ export const sortAgentCategories = (items, agentCategories) =>
   });
 
 export const sortAgents = (agentsToSort, characterListSortBy) =>
-  [...(agentsToSort || [])].sort((left, right) =>
-    characterListSortBy === "title"
-      ? left.title.localeCompare(right.title)
-      : characterListSortBy === "createdAt"
-        ? new Date(right.createdAt) - new Date(left.createdAt)
-        : characterListSortBy === "lastUsedAt"
-          ? new Date(right.lastUsedAt) - new Date(left.lastUsedAt)
-          : 0,
-  );
+  [...(agentsToSort || [])].sort((left, right) => {
+    if (characterListSortBy === "title")
+      return left.title.localeCompare(right.title);
+    if (characterListSortBy === "createdAt")
+      return new Date(right.createdAt) - new Date(left.createdAt);
+    if (characterListSortBy === "lastUsedAt")
+      return new Date(right.lastUsedAt) - new Date(left.lastUsedAt);
+    return 0;
+  });

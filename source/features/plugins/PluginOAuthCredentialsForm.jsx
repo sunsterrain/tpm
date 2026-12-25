@@ -31,10 +31,10 @@ export function PluginOAuthCredentialsForm({
   const { _ } = useLingui();
   const clientID = oauthCredentials?.clientID || "";
   const clientSecret = oauthCredentials?.clientSecret || "";
-  const [clientID2, setClientID] = useState(clientID);
-  const [clientSecret2, setClientSecret] = useState(clientSecret);
+  const [draftClientID, setDraftClientID] = useState(clientID);
+  const [draftClientSecret, setDraftClientSecret] = useState(clientSecret);
   const isMissing =
-    !sharedOAuthConnection && (clientID2 !== clientID || clientSecret2 !== clientSecret);
+    !sharedOAuthConnection && (draftClientID !== clientID || draftClientSecret !== clientSecret);
   return (
     <Column gap="4">
       {sharedOAuthConnection ? (
@@ -73,8 +73,8 @@ export function PluginOAuthCredentialsForm({
               id: "FHJMtd" /* OAuth Client ID */,
             })}
             disabled={disabled}
-            value={clientID2}
-            onChange={(event) => setClientID(event.target.value)}
+            value={draftClientID}
+            onChange={(event) => setDraftClientID(event.target.value)}
           />
         </Column>
         <Column gap="2">
@@ -88,8 +88,8 @@ export function PluginOAuthCredentialsForm({
               id: "uDlpb7" /* OAuth Client secret */,
             })}
             disabled={disabled}
-            value={clientSecret2}
-            onChange={setClientSecret}
+            value={draftClientSecret}
+            onChange={setDraftClientSecret}
           />
         </Column>
       </Stack>
@@ -98,8 +98,8 @@ export function PluginOAuthCredentialsForm({
           data-element-id="plugins-oauth-credentials-save-button"
           onClick={() => {
             onUpdated({
-              clientID: clientID2,
-              clientSecret: clientSecret2,
+              clientID: draftClientID,
+              clientSecret: draftClientSecret,
             });
           }}
           theme="blue"
@@ -112,8 +112,8 @@ export function PluginOAuthCredentialsForm({
           <ThemedButton
             data-element-id="plugins-oauth-credentials-discard-button"
             onClick={() => {
-              setClientID(clientID);
-              setClientSecret(clientSecret);
+              setDraftClientID(clientID);
+              setDraftClientSecret(clientSecret);
             }}
             theme="transparent"
             disabled={disabled}
@@ -127,7 +127,7 @@ export function PluginOAuthCredentialsForm({
 }
 
 export function PluginOverview({ plugin }) {
-  const matches = plugin.uuid === TOOLBOX_PLUGIN.uuid;
+  const isToolboxPlugin = plugin.uuid === TOOLBOX_PLUGIN.uuid;
   const remarkPlugins = useMemo(() => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks], []);
   const components = useMemo(
     () => ({
@@ -148,9 +148,9 @@ export function PluginOverview({ plugin }) {
   );
   return (
     <Box
-      fill={matches ? undefined : "mist"}
-      padding={matches ? undefined : "4"}
-      rounded={matches ? undefined : "xl"}
+      fill={isToolboxPlugin ? undefined : "mist"}
+      padding={isToolboxPlugin ? undefined : "4"}
+      rounded={isToolboxPlugin ? undefined : "xl"}
     >
       {plugin.deprecatedMessage ? (
         <PluginOverviewText>
@@ -159,7 +159,7 @@ export function PluginOverview({ plugin }) {
           </MathRenderer>
         </PluginOverviewText>
       ) : null}
-      {matches ? (
+      {isToolboxPlugin ? (
         <PluginOAuthCredentialsFormView />
       ) : (
         <ProseBlock>

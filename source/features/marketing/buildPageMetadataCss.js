@@ -1,55 +1,55 @@
 export function buildPageMetadataCss(selected) {
   if (!selected || selected === "default") return "";
   if (["green", "purple"].includes(selected)) {
-    let color = "#190728";
-    let color2 = "#160E1F";
-    let color3 = "#373244";
-    let color4 = "#8c63f7";
-    let color5 = "#9067f812";
-    let color6 = "rgb(126, 34, 206)";
-    let color7 = "#2f2e33";
-    let color8 = "#84838d";
-    let color9 = "#260840";
+    let darkWorkspaceColor = "#190728";
+    let darkColor = "#160E1F";
+    let darkHoverColor = "#373244";
+    let lightColor = "#8c63f7";
+    let hoverOverlayColor = "#9067f812";
+    let outlineColor = "rgb(126, 34, 206)";
+    let darkTextColor = "#2f2e33";
+    let lightTextColor = "#84838d";
+    let sideBarColor = "#260840";
     let sideBarButtonColor = "rgb(168, 85, 247)";
-    let color10 = "#795bc7";
-    let color11 = "#f8f6fb";
-    let color12 = "#e59dfe";
-    let color13 = "#5b02cd";
+    let sideBarHoverColor = "#795bc7";
+    let placeholderColor = "#f8f6fb";
+    let gradientStartColor = "#e59dfe";
+    let gradientEndColor = "#5b02cd";
     let chatItemColor = "rgba(117, 89, 197, 0.6)";
     if (selected === "green") {
-      color = "#1C2C0B";
-      color2 = "#131B09";
-      color3 = "#37402f";
-      color4 = "#7fba02";
-      color5 = "#9dfb5514";
-      color6 = "#66950A";
-      color7 = "#2f2e33";
-      color8 = "#84838d";
-      color9 = "#263B0C";
+      darkWorkspaceColor = "#1C2C0B";
+      darkColor = "#131B09";
+      darkHoverColor = "#37402f";
+      lightColor = "#7fba02";
+      hoverOverlayColor = "#9dfb5514";
+      outlineColor = "#66950A";
+      darkTextColor = "#2f2e33";
+      lightTextColor = "#84838d";
+      sideBarColor = "#263B0C";
       sideBarButtonColor = "rgb(101 163 13)";
-      color10 = "#6EAF41";
-      color11 = "#f8f6fb";
-      color12 = "#FBD46B";
-      color13 = "#43672D";
+      sideBarHoverColor = "#6EAF41";
+      placeholderColor = "#f8f6fb";
+      gradientStartColor = "#FBD46B";
+      gradientEndColor = "#43672D";
       chatItemColor = "rgba(125, 200, 69, 0.35)";
     }
     return `:root {
-    --dark-bg-workspace: ${color};
-    --dark-bg: ${color2};
-    --dark-hover: ${color3};
-    --hover-overlay: ${color5};
-    --border-outline: ${color6};
-    --text-dark: ${color7};
-    --text-light: ${color8};
-    --side-bar-bg: ${color9};
+    --dark-bg-workspace: ${darkWorkspaceColor};
+    --dark-bg: ${darkColor};
+    --dark-hover: ${darkHoverColor};
+    --hover-overlay: ${hoverOverlayColor};
+    --border-outline: ${outlineColor};
+    --text-dark: ${darkTextColor};
+    --text-light: ${lightTextColor};
+    --side-bar-bg: ${sideBarColor};
     --side-bar-btn: ${sideBarButtonColor};
-    --side-bar-hover: ${color10};
-    --placeholder-text: ${color11};
-    --gradient-stop-1: ${color12};
-    --gradient-stop-2: ${color13};
+    --side-bar-hover: ${sideBarHoverColor};
+    --placeholder-text: ${placeholderColor};
+    --gradient-stop-1: ${gradientStartColor};
+    --gradient-stop-2: ${gradientEndColor};
     --chat-item-bg: ${chatItemColor};
     --dark-btn-bg: rgb(24 24 27);
-    --light-bg: ${color4 + "40"}
+    --light-bg: ${lightColor + "40"}
   }
     .dark body {
     background: var(--dark-bg) !important;

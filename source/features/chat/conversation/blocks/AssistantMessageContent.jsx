@@ -1,11 +1,11 @@
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
 import { WebsearchCallsBlockView } from "./WebsearchCallsBlockView.jsx";
-import { ResponseCitationsToggleButton } from "./ResponseCitationsToggleButton.jsx";
-import { WebsearchSourcesButton } from "./WebsearchSourcesButton.jsx";
+import { ResponseCitations } from "./ResponseCitations.jsx";
+import { WebSearchSources } from "./WebSearchSources.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { GrayItalicNote } from "../../ui/GrayItalicNote.jsx";
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
-import { AdditionalActionsOfResponseContainerColumn } from "./ResponseBlockElements.jsx";
+import { ResponseActionsColumn } from "./ResponseBlockElements.jsx";
 
 /** The formatted reply: thinking, provider tools, text, tools used, citations and sources. */
 export function AssistantMessageContent({
@@ -67,19 +67,19 @@ export function AssistantMessageContent({
           ) : message.function_call || message.tool_calls ? null : (
             <GrayItalicNote> </GrayItalicNote>
           )}
-          <AdditionalActionsOfResponseContainerColumn data-element-id="additional-actions-of-response-container">
+          <ResponseActionsColumn data-element-id="additional-actions-of-response-container">
             {toolUse}
             {speechPlayer}
-          </AdditionalActionsOfResponseContainerColumn>
+          </ResponseActionsColumn>
         </>
       )}
       {rendersContent && message.citations?.length ? (
         <Stack data-element-id="citations-block" mt="2">
-          <ResponseCitationsToggleButton citations={message.citations} />
+          <ResponseCitations citations={message.citations} />
         </Stack>
       ) : null}
       {rendersContent && webSearchSources.length && showActions ? (
-        <WebsearchSourcesButton
+        <WebSearchSources
           sources={webSearchSources}
           onClick={() =>
             onWebSearchSourcesClick

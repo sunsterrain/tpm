@@ -153,12 +153,12 @@ export const resolveProviderTools = ({
 }) =>
   Array.isArray(providerTools)
     ? providerTools.flatMap((providerTool) => {
-        const found = providerToolDefinitions?.find(
+        const matchingProviderToolDefinition = providerToolDefinitions?.find(
           (providerToolDefinition) =>
             providerToolDefinition.name === providerTool,
         );
-        return found?.definition
-          ? found.definition
+        return matchingProviderToolDefinition?.definition
+          ? matchingProviderToolDefinition.definition
           : options[apiType]?.[providerTool] || [];
       })
     : [];
@@ -252,8 +252,8 @@ export function formatProviderError(error) {
   const provider_name = error?.metadata?.provider_name;
   const raw = error?.metadata?.raw;
   if (!raw) return message;
-  const raw2 = typeof raw == "string" ? raw : JSON.stringify(raw);
-  const text = raw2.length > 1e3 ? raw2.slice(0, 1e3) + "…" : raw2;
+  const rawText = typeof raw == "string" ? raw : JSON.stringify(raw);
+  const text = rawText.length > 1e3 ? rawText.slice(0, 1e3) + "…" : rawText;
   const providerMessage = provider_name ? `${provider_name}: ${text}` : text;
   return message ? `${message} (${providerMessage})` : providerMessage;
 }

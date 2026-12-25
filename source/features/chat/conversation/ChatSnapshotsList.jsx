@@ -35,13 +35,13 @@ export function ChatSnapshotsList({ chatID, onRequestCloudLogin, onViewSnapshot 
     if (hasCloudTokenPayload && chatID) {
       (async () => {
         try {
-          let fetchResult;
+          let response;
           setIsLoading(true);
           setErrorMessage("");
           const cloudToken = Cookies.get("typingmindcloud_token");
           const text = isAnonymousCloudUser() ? "" : resolveApiOrigin();
           try {
-            fetchResult = await fetch(text + `/api/sync-v2/chats/${chatID}/snapshots`, {
+            response = await fetch(text + `/api/sync-v2/chats/${chatID}/snapshots`, {
               headers: {
                 "Content-Type": "application/json",
                 Authorization: "Bearer " + cloudToken,
@@ -51,25 +51,25 @@ export function ChatSnapshotsList({ chatID, onRequestCloudLogin, onViewSnapshot 
             setSnapshots([]);
             return;
           }
-          if (fetchResult.status === 404) {
+          if (response.status === 404) {
             setSnapshots([]);
             return;
           }
-          if (fetchResult.status >= 400) {
-            const responseData = await fetchResult.json();
-            const SnapshotErrorTranslationsResult = SnapshotErrorTranslations(responseData.error);
-            if (SnapshotErrorTranslationsResult) {
-              setErrorMessage(i18n._(SnapshotErrorTranslationsResult));
+          if (response.status >= 400) {
+            const responseData = await response.json();
+            const translatedError = SnapshotErrorTranslations(responseData.error);
+            if (translatedError) {
+              setErrorMessage(i18n._(translatedError));
               return;
             }
             setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
             return;
           }
-          if (!fetchResult.ok) {
+          if (!response.ok) {
             setErrorMessage(i18n._(somethingWentWrongMessage));
             return;
           }
-          const responseData = await fetchResult.json();
+          const responseData = await response.json();
           setSnapshots(responseData.snapshots || []);
         } catch (error) {
           setErrorMessage(i18n._(somethingWentWrongMessage));

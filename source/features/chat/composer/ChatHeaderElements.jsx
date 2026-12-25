@@ -78,7 +78,7 @@ export function ChatEditTitle(props) {
   );
 }
 
-export function OffEndsEndDateSSection(props) {
+export function HeaderSaleFrame(props) {
   return (
     <Stack
       layout="row"
@@ -154,7 +154,7 @@ export function OfferCouponText(props) {
   );
 }
 
-export function OffEndsEndDateSText(props) {
+export function HeaderSaleText(props) {
   return (
     <Text
       mt="0.5"

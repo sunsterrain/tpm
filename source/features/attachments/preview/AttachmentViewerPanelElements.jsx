@@ -5,7 +5,7 @@ import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 
-export function AttachmentViewerPanelsection(props) {
+export function AttachmentViewerSplit(props) {
   return (
     <section
       className="flex h-full min-h-0 flex-col border-s border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"

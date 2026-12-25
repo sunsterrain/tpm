@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2225 files, 0 audit issues, 0 orphans, digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2618 files, 0 audit issues, 0 orphans, digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -40,6 +40,8 @@ Open **http://localhost:3000**. In another terminal run `npm run test-start` wit
 | `npm run typecheck` | Checks the type files in `shared/types` and the code that uses them | |
 | `npm run check-architecture` | Fails when import loops or prop lists get larger than today's limits, or a file imports across a forbidden boundary | |
 | `npm run check-props` | Fails when a component is given a prop that it neither uses nor passes on to a valid HTML attribute | |
+| `npm run check-calls` | Fails when code takes a name from a function's result that the function does not return, passes an option the function never reads, or gives one element the same prop twice | |
+| `npm run check-missing-props` | Fails when a component reads a prop that none of its uses passes, unless `scripts/optional-props.json` lists it | |
 | `npm test` | Compares landing, trial, editor, mobile and 404 views with the original | a build, `../src` |
 | `npm run test-send` | Sends a message to a mocked provider and compares request and reply | a build, `../src` |
 | `npm run test-models` | Opens the model picker and compares it with the original click by click | a build, `../src` |
@@ -85,7 +87,7 @@ Every test prints its progress with [progress.mjs](scripts/progress.mjs): a time
 | [Storage](source/services/storage/Storage.js), [ChatStorage](source/services/storage/ChatStorage.js), [persistedState](source/services/storage/persistedState.js), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.js) | Saved data. Never change stored keys, shapes or migration markers. |
 | [recovery.json](source/recovery.json) | Maps compiled modules to the files of the **baseline**. Its paths do not follow later moves. |
 
-File names: a file with one export is named after it. `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
+File names: a file with one export is named after it. Every icon has its own file, `shared/icons/<Name>.jsx`; when two drawings would share a name, the name says what differs (`KeyIcon`, `KeyFilledIcon`). Old and new names since `tpm-rebuild-15.zip` are in [docs/RENAMES.md](docs/RENAMES.md). `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
 
 Rules for new code: features do not import pages; `shared` does not import features, services or the application; services do not import components (these three are enforced by `npm run check-architecture`, without exceptions); a styled piece used by one feature goes in that feature's `ui/`, not `shared/ui`; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
 
@@ -154,13 +156,12 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Run the checks.** The last round changed the message view, account security, cloud subscription, plugin and agent editors, composer dialogs, canvas editor and chat search. Section 24 lists what has not been run since.
+1. **Build and run every test on `tpm-rebuild-16.zip`.** All tests, the button sweep included, passed for the owner on `tpm-rebuild-15.zip`. Since then 1310 files changed and nothing has been built. See "Checked" and "Not run" in section 24.
 2. **Try by hand what no test covers:** the canvas editor (images, custom blocks, switching to Markdown and back), highlighted matches in chat search, importing and resetting settings.
-3. **Run the button sweep again.** The owner's run on `tpm-rebuild-14.zip` had 8 differences in 61 cases, all with one cause in the test, now fixed. Eleven start screen buttons are really pressed for the first time, so new differences are possible there. See section 24.
-4. **Feature components still in `shared/ui`.** Move one when the code around it changes.
+3. **Optional: the largest functions.** `buildPageMetadataCss` (1387 lines), `sync` (941), `ChatSidebar` (about 916), `requestClaudeCompletion` (819), `AccountSecuritySection`, `ConversationMessages`, `WorkspaceLayout`, `ImportDataDialog`, `MessageContent` (700 to 810 each).
+4. **Optional: library icons.** 83 files in `shared/icons` still hold their drawing as a `GenIcon` call, the form in which `react-icons` ships its icons. They can become imports from `react-icons` once each drawing is matched, or plain SVG.
 5. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
-6. **Optional: names.** `isAppDialogOpen` and `setOpenLicenseKey` in `useChatWorkspaceView.js`, `ApplicationConstants` (a single number), the `MemoryCommandRuntime_*` constants.
-7. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
+6. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
 ## 10. Promotion record, 2026-12-21
 
@@ -440,17 +441,17 @@ The owner supplied a conversion plan (`convert.md`: "Architecture & Simplificati
 | 4. Chat composer | Done | State is shared through scoped contexts instead of the layout. Generation, submission, editing and selection have their own hooks. Compared with the original by `npm run test-messages` (22 steps). |
 | 5. Feature folders | Done | `source/modules` is gone. Everything lives in the folders of section 3. |
 | Import loops (from phases 5 and 7) | Done | None left. The last one, in the canvas editor, went when its nodes and Markdown rules got their own files. |
-| 6. UI system | Done, one part open | About 310 files used by one feature moved from `shared/ui` to `features/<feature>/ui`; 31 one-line text styles became `Text`; icons live in `shared/icons`. Open: feature components still in `shared/ui` need a look when the code around them changes. |
+| 6. UI system | Done | About 310 files used by one feature moved from `shared/ui` to `features/<feature>/ui`; 31 one-line text styles became `Text`; icons live in `shared/icons`. Repeated fields, sliders, dialogs, headers and copy buttons are shared components with parameters. |
 | 7. TypeScript and enforcement | Done as planned | Import rules (no exceptions), loops and prop count are enforced. The core data is described in `shared/types` and checked by `npm run typecheck`. Converting files to TypeScript is a later option. |
 
 | Measure | Baseline | Now |
 |---|---|---|
-| Files | 2224 | 2225 |
+| Files | 2224 | 2618 |
 | Groups of files that import each other in a circle | 45 (largest 245 files) | 0 |
-| Re-export statements | 305 | 40 |
-| `.jsx` files without JSX | 617 | 3 |
-| Short files with one user | 740 | 652 |
-| Files in `shared/ui` | not measured | 245 (586 before phase 6) |
+| Re-export statements | 305 | 1 |
+| `.jsx` files without JSX | 617 | 91 (83 are icons drawn with `GenIcon`) |
+| Short files with one user | 740 | 753 (more small components) |
+| Files in `shared/ui` | not measured | 250 (586 before phase 6) |
 | Component calls with more than 30 props | 35, widest 246 | 16, widest 62 (`ChatComposer`) |
 
 The prop limit in `check-architecture` is 62, today's widest call. Lower it when that call gets smaller; do not raise it. Two wide calls stay as they are on purpose:
@@ -458,7 +459,30 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
 
-### Last round: splits, types, no exceptions
+### Last round: components and names (`tpm-rebuild-16.zip`)
+
+| Area | Change |
+|---|---|
+| Components | More than 130 blocks of the largest screens are components, named after what they show |
+| Shared, with parameters | `AppDialog` takes `size` (`sm` to `7xl`). `ResettableParameterField` and `ParameterSlider` (model settings), `CompactSettingToggle`, `SpeechSlider`, `SpeechApiKeyField`, `CopyAndDownloadButtons`, `PluginListSection`, `ChatAgeSelectField`, `JsonTextField`, `RequiredNameField`, `SortableHeaderCell`, `LibrarySortSelect`, `SquareBox` and others replace copies |
+| Icons | One file per icon. The `ReactIcons*` packs and files such as `ProhibitedAndGridIcons` are gone |
+| `ChatPage.jsx` | Split into startup migrations, login options, sync phases, temporary chats and lazy tabs |
+| Model lists | Split by provider instead of `Part1` to `Part9` |
+| Compiled leftovers | Nested conditions became early returns, lookup tables or small components; factories called once became plain declarations |
+| Names | Props, state, handlers, refs and locals say what they hold. Names in saved data, translation ids and `data-element-id` values did not change |
+
+**Rules that follow from it:** look for a shared component before copying a field or a dialog; do not rename a saved key, even a misspelled one (`trainingDataAcessibility`).
+
+**Two mistakes made and corrected in this round.** Both came from moving and renaming code, neither was in an earlier package, and each led to a check:
+
+| Mistake | Effect it would have had | Found by |
+|---|---|---|
+| The organization login received the same ref twice | One of the two refs was lost | `check-calls` |
+| `ModelsTabContent` read a prop under a name `Models` no longer passed | The "Add custom model" button was gone | `check-missing-props` |
+
+`check-missing-props` cannot see a prop that only some uses leave out. The props in `optional-props.json` were compared with the first recovered source: none of them was passed there either. When the check reports a prop, first look for a dropped or renamed one. Run it with `-- --update` only when the prop really is optional.
+
+### Earlier round: splits, types, no exceptions
 
 | Area | Change |
 |---|---|
@@ -494,11 +518,13 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf` (the same in `tpm-rebuild-14.zip` and `tpm-rebuild-15.zip`; only tests and documents changed). Only the quick checks were run: `typecheck`, `audit-source` (2225 files, 0 issues), `orphans` (0), `check-architecture`, `check-props`.
+Digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c` (`tpm-rebuild-16.zip`). Only the quick checks were run: `typecheck`, `audit-source` (2618 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (45272 names, 0 lost), `check-props` (38190 props, 0 lost), `check-missing-props` 3296 components and 0 missing (154 known optional). The code of the home page was also bundled and loaded once without a browser; it loads without an error, but nothing was drawn or clicked.
 
 ### Not run on this tree
 
-In full by the assistant: `build`, `test-unit`, `npm test`, `test-models`, `test-messages`, `test-editors`, `test-start`, `test-account`, `recover`, and a clean unpack. The owner has built it and run `test-editors` (below). The owner runs builds and tests from now on: finish the code changes, hand over the package with the commands, and wait for the results.
+`build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean unpack.
+
+The owner reported that every test passed on `tpm-rebuild-15.zip` (digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`), the sweep included. That result does not cover this tree. The owner runs builds and tests: finish the code changes, hand over the package with the commands, and wait for the results.
 
 ### Button sweep, 2026-12-25
 

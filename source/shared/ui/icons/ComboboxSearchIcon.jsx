@@ -1,4 +1,4 @@
-import { SearchIcon } from "../../icons/ClockSearchAndUtilityIcons.jsx";
+import { SearchIcon } from "../../icons/SearchIcon.jsx";
 
 export function ComboboxSearchIcon(props) {
   return (

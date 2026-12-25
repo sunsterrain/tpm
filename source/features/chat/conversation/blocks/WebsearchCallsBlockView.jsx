@@ -54,9 +54,9 @@ function getSearchStatusLabel({ status, query, i18n }) {
 }
 
 function translateSearchDescription({ description, i18n }) {
-  const match = description.match(SEARCH_ACTION_PATTERN);
-  if (match) {
-    const [, query] = match;
+  const searchMatch = description.match(SEARCH_ACTION_PATTERN);
+  if (searchMatch) {
+    const [, query] = searchMatch;
     return i18n._({
       id: "Ms8Yyg" /* Search "{query}" */,
       values: {
@@ -64,9 +64,9 @@ function translateSearchDescription({ description, i18n }) {
       },
     });
   }
-  const match2 = description.match(FIND_IN_PAGE_PATTERN);
-  if (match2) {
-    const [, pattern, url] = match2;
+  const findInPageMatch = description.match(FIND_IN_PAGE_PATTERN);
+  if (findInPageMatch) {
+    const [, pattern, url] = findInPageMatch;
     return i18n._({
       id: "9cDyAH" /* Find "{pattern}" in {url} */,
       values: {
@@ -75,9 +75,9 @@ function translateSearchDescription({ description, i18n }) {
       },
     });
   }
-  const match3 = description.match(OPEN_ACTION_PATTERN);
-  if (match3) {
-    const [, url] = match3;
+  const openMatch = description.match(OPEN_ACTION_PATTERN);
+  if (openMatch) {
+    const [, url] = openMatch;
     return i18n._({
       id: "lLEF7o" /* Open {url} */,
       values: {
@@ -85,9 +85,9 @@ function translateSearchDescription({ description, i18n }) {
       },
     });
   }
-  const match4 = description.match(READ_PAGE_PATTERN);
-  if (match4) {
-    const [, url] = match4;
+  const readPageMatch = description.match(READ_PAGE_PATTERN);
+  if (readPageMatch) {
+    const [, url] = readPageMatch;
     return i18n._({
       id: "YaYh5W" /* Read page {url} */,
       values: {
@@ -109,8 +109,7 @@ export function WebsearchCallsBlockView({ calls }) {
   return (
     <Stack data-element-id="websearch-calls-block" mb="2">
       {items.map((item, index) => {
-        const description =
-          typeof item?.description == "string" ? item.description : "";
+        const description = typeof item?.description == "string" ? item.description : "";
         const query = typeof item?.query == "string" ? item.query : "";
         const status = typeof item?.status == "string" ? item.status : "";
         const searchLabel = description

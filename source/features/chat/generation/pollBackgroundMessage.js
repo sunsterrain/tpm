@@ -27,23 +27,20 @@ export const pollBackgroundMessage = async ({
     try {
       if (signal?.aborted) throw new PollAbortedError("Poll aborted");
       await wait(number, signal);
-      const pollEndpointResult = await pollEndpoint({
+      const pollResponse = await pollEndpoint({
         endpoint: modelInfo.endpoint || providerApiType?.endpoint,
         headers,
         requestID,
         signal,
       });
-      if (pollEndpointResult.status === "pending") {
+      if (pollResponse.status === "pending") {
         number = Math.min(2 * number, 15e3);
         pollProgressCallback?.();
         continue;
       }
-      if (
-        pollEndpointResult.status === "failed" &&
-        pollEndpointResult.error === "aborted"
-      )
+      if (pollResponse.status === "failed" && pollResponse.error === "aborted")
         throw new PollAbortedError("Poll aborted due to cancellation request");
-      return pollEndpointResult;
+      return pollResponse;
     } catch (error) {
       console.error("Error polling background message:", error);
       throw error;

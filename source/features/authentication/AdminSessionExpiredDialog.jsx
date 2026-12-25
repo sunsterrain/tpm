@@ -18,7 +18,7 @@ export function AdminSessionExpiredDialog({ open, setOpen, email }) {
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
-      wide={true}
+      size="lg"
     >
       <DialogHeading mb="4">
         <Trans id="pFx4po" /* Your session has expired */ />

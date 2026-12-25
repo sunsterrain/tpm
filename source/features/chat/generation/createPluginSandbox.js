@@ -7,14 +7,14 @@ import {
 
 export function createPluginSandbox({ name, networkAccess, onClose }) {
   let options;
-  let resolve2;
-  let reject2;
+  let resolveResult;
+  let rejectResult;
   const wrapper = getWrapper();
-  const { port1: port, port2 } = new MessageChannel();
+  const { port1: hostPort, port2: sandboxPort } = new MessageChannel();
   let isDestroyed = false;
   const promise = new Promise((resolve, reject) => {
-    resolve2 = resolve;
-    reject2 = reject;
+    resolveResult = resolve;
+    rejectResult = reject;
   });
   const settleExecution = ({ result, error }) => {
     if (!options) return;
@@ -27,25 +27,25 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
       pendingSSEResponse.resolve(result);
     }
   };
-  const _ = {
+  const sandboxClient = {
     isConnected: () => !isDestroyed && wrapper.iframe.isConnected,
     fail(error) {
-      reject2(error);
+      rejectResult(error);
       settleExecution({
         error,
       });
-      _.destroy();
+      sandboxClient.destroy();
     },
     destroy() {
       if (!isDestroyed) {
         isDestroyed = true;
-        wrapper.clients.delete(_);
-        port.postMessage({
+        wrapper.clients.delete(sandboxClient);
+        hostPort.postMessage({
           type: "destroy",
         });
-        port.close();
-        port2.close();
-        reject2(sandboxError("Plugin execution frame was removed."));
+        hostPort.close();
+        sandboxPort.close();
+        rejectResult(sandboxError("Plugin execution frame was removed."));
         settleExecution({
           error: sandboxError("Plugin execution frame was removed."),
         });
@@ -53,7 +53,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
       }
     },
     execute: ({ id, untrustedCode, timeout = 12e4 }) =>
-      _.isConnected()
+      sandboxClient.isConnected()
         ? options
           ? Promise.reject(Error("Plugin execution frame is already busy."))
           : new Promise((resolve, reject) => {
@@ -62,7 +62,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
                 resolve,
                 reject,
                 timer: setTimeout(() => {
-                  _.fail(
+                  sandboxClient.fail(
                     sandboxError(
                       `Plugin execution timed out after ${timeout}ms.`,
                     ),
@@ -72,33 +72,33 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
               promise
                 .then(() => {
                   if (options && !isDestroyed) {
-                    port.postMessage({
+                    hostPort.postMessage({
                       type: "execute",
                       id,
                       code: untrustedCode,
                     });
                   }
                 })
-                .catch(_.fail);
+                .catch(sandboxClient.fail);
             })
         : Promise.reject(
             sandboxError("Plugin execution frame is unavailable."),
           ),
   };
-  port.onmessage = ({ data }) => {
+  hostPort.onmessage = ({ data }) => {
     if (data?.type === "ready") {
-      resolve2();
+      resolveResult();
     } else if (data?.type === "closed") {
-      _.fail(sandboxError(data.message));
+      sandboxClient.fail(sandboxError(data.message));
     } else if (data?.type === "result" && data.result?.id === options?.id) {
       settleExecution({
         result: data.result,
       });
     }
   };
-  port.onmessageerror = () =>
-    _.fail(sandboxError("Invalid plugin sandbox message."));
-  wrapper.clients.add(_);
+  hostPort.onmessageerror = () =>
+    sandboxClient.fail(sandboxError("Invalid plugin sandbox message."));
+  wrapper.clients.add(sandboxClient);
   promise.catch(() => {});
   wrapper.ready
     .then(() => {
@@ -112,10 +112,10 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
 <body>TypingMind Plugin Sandbox<script>(${executionBootstrap.toString()})();</script></body></html>`,
           },
           "*",
-          [port2],
+          [sandboxPort],
         );
       }
     })
-    .catch(_.fail);
-  return _;
+    .catch(sandboxClient.fail);
+  return sandboxClient;
 }

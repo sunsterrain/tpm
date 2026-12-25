@@ -13,6 +13,8 @@
     "architecture": "node --stack-size=8000 scripts/architecture.mjs",
     "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 1 --max-props 62 --import-rules",
     "check-props": "node scripts/check-props.mjs source",
+    "check-calls": "node scripts/check-calls.mjs",
+    "check-missing-props": "node scripts/check-missing-props.mjs",
     "typecheck": "tsc -p . && tsc -p tsconfig.types.json",
     "orphans": "node scripts/orphans.mjs source",
     "test-editors": "node scripts/editor-screens.mjs",

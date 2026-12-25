@@ -1,15 +1,11 @@
+import { DeleteAllCloudFilesDialog } from "./DeleteAllCloudFilesDialog.jsx";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { CloudFilesClearSelectionButton } from "./CloudFilesClearSelectionButton.jsx";
-import { CloudFilesSelectAllCheckbox } from "./CloudFilesSelectAllCheckbox.jsx";
+import { CloudFilesToolbar } from "./CloudFilesToolbar.jsx";
+import { CloudFilesTable } from "./CloudFilesTable.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import { defaultCloudFilesSection } from "./accountHelpers.js";
-import {
-  DATA_TYPE_LABELS,
-  resourceTypes,
-  DATA_TYPE_LABEL_MESSAGES,
-  RESOURCE_TYPE_LABEL_MESSAGES,
-} from "../backup/dataTypes.js";
+import { DATA_TYPE_LABELS, resourceTypes, DATA_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.js";
 import { getApiOrigin } from "../../services/api/appUrls.js";
 import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { useSession } from "../../services/sync/Session.js";
@@ -21,20 +17,15 @@ import { useEffect, useRef, useState } from "react";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
+
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
-import { YellowNoticeColumn } from "../../shared/ui/common/YellowNoticeColumn.jsx";
+
 import { BackButton } from "./ui/BackButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { Box } from "../../shared/ui/Box.jsx";
+
 import { AnimatedTabTrack } from "../../shared/ui/layout/AnimatedTabTrack.jsx";
 import { CenteredLoadingArea } from "../../shared/ui/layout/CenteredLoadingArea.jsx";
-import { ConfirmCancelButton } from "./ui/ConfirmCancelButton.jsx";
-import { ConfirmInputField } from "./ui/ConfirmInputField.jsx";
-import { ConfirmWarningIcon } from "./ui/ConfirmWarningIcon.jsx";
-import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.jsx";
-import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.jsx";
+
 import {
   ChatsRow,
   CloudFilesTypeButton,
@@ -53,7 +44,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
   const serverHostConfig = useServerHostConfig();
   const [isBusy, setIsBusy] = useState(false);
   const [deletingFileID, setDeletingFileID] = useState(null);
-  const [id, setId] = useState(null);
+  const [deletingItemID, setDeletingItemID] = useState(null);
   const [pendingFileID, setPendingFileID] = useState(null);
   const [selectedFiles, setSelectedFiles] = useState({});
   const [sort, setSort] = useState({
@@ -66,29 +57,29 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
   const [errorMessage, setErrorMessage] = useState(null);
   const [cloudFiles, setCloudFiles] = useState([]);
   const [selectedDeletedType, setSelectedDeletedType] = useState(defaultCloudFilesSection);
-  const ref = useRef({});
+  const deletedFilesRef = useRef({});
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [confirmText, setConfirmText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isChangingDeletedType, setIsChangingDeletedType] = useState(false);
   const deleteAllConfirmPhrase = `delete all ${DATA_TYPE_LABELS[dataType]?.toLowerCase()}`;
-  const matches = dataType === resourceTypes.RECENTLY_DELETED;
+  const showsDeletedFiles = dataType === resourceTypes.RECENTLY_DELETED;
   useEffect(() => {
     (async () => {
-      setIsDisabled(true);
+      setIsChangingDeletedType(true);
       await loadFiles({
         selectedType: dataType,
         selectedDeletedType,
       });
-      setIsDisabled(false);
+      setIsChangingDeletedType(false);
     })();
   }, []);
   useEffect(() => {
-    if (!matches) {
-      ref.current = {};
+    if (!showsDeletedFiles) {
+      deletedFilesRef.current = {};
       setSelectedDeletedType(defaultCloudFilesSection);
     }
-  }, [matches]);
+  }, [showsDeletedFiles]);
   const updateSelectedFiles = (isSelected = true) => {
     setSelectedFiles(
       cloudFiles.reduce(
@@ -180,7 +171,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       setDeletingFileID(null);
     }
   };
-  const handleScheduleSync2 = async () => {
+  const deleteAllFiles = async () => {
     setIsBusy(true);
     setErrorMessage(null);
     setIsDeleting(true);
@@ -272,7 +263,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       setSelectedFiles({});
     }
   };
-  const handleScheduleSync4 = async (files) => {
+  const restoreFiles = async (files) => {
     setIsBusy(true);
     setErrorMessage(null);
     try {
@@ -321,7 +312,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     } finally {
       setIsBusy(false);
       setSelectedFiles({});
-      setId(null);
+      setDeletingItemID(null);
     }
   };
   function loadFiles(options = {}) {
@@ -357,7 +348,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       setTotalSize(json.totalSize);
       if (selectedType === resourceTypes.RECENTLY_DELETED) {
         const rememberLoadedPage = ({ deletedType, files, totalResult, totalSize, page, sort }) => {
-          ref.current[deletedType] = {
+          deletedFilesRef.current[deletedType] = {
             files,
             totalResult,
             totalSize,
@@ -382,11 +373,11 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       setSelectedFiles({});
     }
   };
-  const changeDeletedType = async (selectedDeletedType2) => {
-    if (selectedDeletedType2 === selectedDeletedType) return;
-    setSelectedDeletedType(selectedDeletedType2);
+  const changeDeletedType = async (nextDeletedType) => {
+    if (nextDeletedType === selectedDeletedType) return;
+    setSelectedDeletedType(nextDeletedType);
     setSelectedFiles({});
-    const cachedPage = ref.current[selectedDeletedType2];
+    const cachedPage = deletedFilesRef.current[nextDeletedType];
     if (cachedPage) {
       setCloudFiles(cachedPage.files);
       setTotalCount(cachedPage.totalResult);
@@ -403,19 +394,20 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     setCloudFiles([]);
     setTotalCount(0);
     setTotalSize(0);
-    setIsDisabled(true);
+    setIsChangingDeletedType(true);
     await loadFiles({
       page: 0,
       sort: {
         sortBy: "deletedAt",
         order: "desc",
       },
-      selectedDeletedType: selectedDeletedType2,
+      selectedDeletedType: nextDeletedType,
     });
-    setIsDisabled(false);
+    setIsChangingDeletedType(false);
   };
-  const length = Object.values(selectedFiles).filter(Boolean).length;
-  const isDeletingEveryFile = cloudFiles.length > 0 && length === cloudFiles.length && !matches;
+  const selectedFileCount = Object.values(selectedFiles).filter(Boolean).length;
+  const isDeletingEveryFile =
+    cloudFiles.length > 0 && selectedFileCount === cloudFiles.length && !showsDeletedFiles;
   useEffect(() => {
     if (!isDeletingEveryFile && isDeleteDialogOpen) {
       setIsDeleteDialogOpen(false);
@@ -426,7 +418,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       setConfirmText("");
     }
   }, [isDeleteDialogOpen]);
-  const amount = Math.ceil(totalCount / 50) - 1;
+  const pageCount = Math.ceil(totalCount / 50) - 1;
   return (
     <ContainerBox layout="column" gapY="4" className="min-h-[450px]">
       <Column gapY="4">
@@ -444,75 +436,18 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       </Column>
       {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
       {isDeleteDialogOpen ? (
-        <WarningConfirmCard opacity={isBusy || isDeleting ? "muted" : undefined}>
-          <Row align="start" gap="3">
-            <ConfirmWarningIcon aria-hidden="true" />
-            <YellowNoticeColumn>
-              <p>
-                <Trans
-                  id="GVmPdt"
-                  /* Are you sure you want to delete all {0}? This will delete every item of this type from clo... */ values={{
-                    0: i18n._(RESOURCE_TYPE_LABEL_MESSAGES[dataType]),
-                  }}
-                />
-              </p>
-              <Stack space="1">
-                <p>
-                  <Trans
-                    id="hUL_8-"
-                    /* To confirm, type <0>"{deleteAllConfirmPhrase}"</0> in the box below: */ values={{
-                      deleteAllConfirmPhrase,
-                    }}
-                    components={{
-                      0: <b />,
-                    }}
-                  />
-                </p>
-                <ConfirmInputField
-                  data-element-id="cloud-files-delete-all-confirm-input"
-                  type="text"
-                  value={confirmText}
-                  onChange={(event) => setConfirmText(event.target.value)}
-                  disabled={isBusy || isDeleting}
-                />
-              </Stack>
-              <Row gap="2">
-                <DestructiveConfirmButton
-                  data-element-id="cloud-files-delete-all-confirm-button"
-                  type="button"
-                  onClick={() => handleScheduleSync2()}
-                  disabled={
-                    isBusy ||
-                    isDeleting ||
-                    confirmText.trim().toLowerCase() !== deleteAllConfirmPhrase
-                  }
-                >
-                  <span className={joinClassNames(isDeleting ? "opacity-0" : "")}>
-                    <Trans id="XHovrD" /* Yes, Delete all */ />
-                  </span>
-                  {isDeleting ? (
-                    <Box edges="center" position="absolute">
-                      <LoadingSpinner />
-                    </Box>
-                  ) : null}
-                </DestructiveConfirmButton>
-                <ConfirmCancelButton
-                  data-element-id="cloud-files-delete-all-cancel-button"
-                  type="button"
-                  onClick={() => {
-                    setIsDeleteDialogOpen(false);
-                    setConfirmText("");
-                  }}
-                  disabled={isBusy || isDeleting}
-                >
-                  <Trans id="dEgA5A" /* Cancel */ />
-                </ConfirmCancelButton>
-              </Row>
-            </YellowNoticeColumn>
-          </Row>
-        </WarningConfirmCard>
+        <DeleteAllCloudFilesDialog
+          isBusy={isBusy}
+          isDeleting={isDeleting}
+          dataType={dataType}
+          deleteAllConfirmPhrase={deleteAllConfirmPhrase}
+          confirmText={confirmText}
+          setConfirmText={setConfirmText}
+          deleteAllFiles={deleteAllFiles}
+          setIsDeleteDialogOpen={setIsDeleteDialogOpen}
+        />
       ) : null}
-      {matches ? (
+      {showsDeletedFiles ? (
         <ChatsRow>
           {[
             {
@@ -547,7 +482,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               <CloudFilesTypeButton
                 data-element-id="cloud-files-type-button"
                 onClick={() => changeDeletedType(item.value)}
-                disabled={isDisabled}
+                disabled={isChangingDeletedType}
               >
                 {item.label}
               </CloudFilesTypeButton>
@@ -555,25 +490,25 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           ))}
         </ChatsRow>
       ) : null}
-      {totalCount > 0 && !isDisabled ? (
+      {totalCount > 0 && !isChangingDeletedType ? (
         <Stack layout="column" gapY="4">
-          <CloudFilesClearSelectionButton
-            matches={matches}
-            length={length}
+          <CloudFilesToolbar
+            showsDeletedFiles={showsDeletedFiles}
+            selectedFileCount={selectedFileCount}
             count={totalSize}
             syncStats={syncStats}
-            x={numberFormat}
+            numberFormat={numberFormat}
             totalCount={totalCount}
             updateSelectedFiles={updateSelectedFiles}
-            handleScheduleSync={handleScheduleSync4}
+            handleScheduleSync={restoreFiles}
             files={cloudFiles}
             selectedFiles={selectedFiles}
             isBusy={isBusy}
-            id={id}
-            y={pendingFileID}
+            deletingItemID={deletingItemID}
+            pendingFileID={pendingFileID}
             deleteCloudFiles={deleteCloudFiles}
-            handleScheduleSync3={handleScheduleSync}
-            p={deletingFileID}
+            handleDownloadFiles={handleScheduleSync}
+            deletingFileID={deletingFileID}
             isDeletingEveryFile={isDeletingEveryFile}
             isDeleting={isDeleting}
             setIsDeleteDialogOpen={setIsDeleteDialogOpen}
@@ -588,33 +523,33 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               </span>
             </InfoCircleIconRow>
           ) : null}
-          <CloudFilesSelectAllCheckbox
+          <CloudFilesTable
             isBusy={isBusy}
-            length={length}
+            selectedFileCount={selectedFileCount}
             files={cloudFiles}
             updateSelectedFiles={updateSelectedFiles}
             dataType={dataType}
             changeSort={changeSort}
             sort={sort}
-            matches={matches}
+            showsDeletedFiles={showsDeletedFiles}
             selectedFiles={selectedFiles}
             toggleSelectedFile={toggleSelectedFile}
-            id={id}
-            setState={setId}
-            handleScheduleSync={handleScheduleSync4}
-            y={pendingFileID}
+            deletingItemID={deletingItemID}
+            setDeletingItemID={setDeletingItemID}
+            handleScheduleSync={restoreFiles}
+            pendingFileID={pendingFileID}
             setPendingFileID={setPendingFileID}
             deleteCloudFiles={deleteCloudFiles}
-            p={deletingFileID}
+            deletingFileID={deletingFileID}
             setDeletingFileID={setDeletingFileID}
-            handleScheduleSync3={handleScheduleSync}
+            handleDownloadFiles={handleScheduleSync}
             count={pageIndex}
             totalCount={totalCount}
             changePage={changePage}
-            amount={amount}
+            pageCount={pageCount}
           />
         </Stack>
-      ) : isDisabled || errorMessage ? (
+      ) : isChangingDeletedType || errorMessage ? (
         errorMessage ? null : (
           <CenteredLoadingArea>
             <LoadingSpinner />

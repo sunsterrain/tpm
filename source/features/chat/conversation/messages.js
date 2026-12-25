@@ -56,10 +56,10 @@ export const latestDate = (items) =>
 /** @param {Message} [message] @returns {DateValue | undefined} */
 export const getLastMessageDate = (message) => {
   if (message?.type !== "tm_multi_responses") return message?.createdAt;
-  const mapped = (message.responses || []).map(
+  const responseDates = (message.responses || []).map(
     (response) => response.messages?.[response.messages.length - 1]?.createdAt,
   );
-  return latestDate([message.createdAt, ...mapped]);
+  return latestDate([message.createdAt, ...responseDates]);
 };
 
 export function setPrimaryResponse({ historyMessages, responseID }) {

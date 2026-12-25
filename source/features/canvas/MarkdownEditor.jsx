@@ -48,7 +48,7 @@ export const MarkdownEditor = ({
 }) => {
   const editorRef = useRef(null);
   const textareaRef = useRef(null);
-  const ref = useRef({
+  const historyRef = useRef({
     undo: [],
     redo: [],
     lastEdit: null,
@@ -78,7 +78,7 @@ export const MarkdownEditor = ({
     [onChange],
   );
   const undoOrRedo = (direction) => {
-    const current = ref.current;
+    const current = historyRef.current;
     if (current[direction].length) {
       current[direction === "undo" ? "redo" : "undo"].push(rawContent);
       handleChange(current[direction].pop());
@@ -130,7 +130,7 @@ export const MarkdownEditor = ({
           isRaw={isRaw}
           rawContent={rawContent}
           onToggleEditor={() => {
-            ref.current = {
+            historyRef.current = {
               undo: [],
               redo: [],
               lastEdit: null,
@@ -189,7 +189,7 @@ export const MarkdownEditor = ({
             value={rawContent}
             maxLength={maxLength}
             onChange={(event) => {
-              const current = ref.current;
+              const current = historyRef.current;
               const inputType = event.nativeEvent.inputType;
               const now = Date.now();
               if (

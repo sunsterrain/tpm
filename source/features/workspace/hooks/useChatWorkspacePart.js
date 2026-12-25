@@ -11,7 +11,7 @@ export function useChatWorkspacePart({
   chats,
   hasOpenedInitialChat,
   handleNewChatRequested,
-  ref,
+  mountedChatsRef,
   scheduleSync,
   setHasOpenedInitialChat,
   setIsProfileSettingsOpen,
@@ -47,21 +47,21 @@ export function useChatWorkspacePart({
       setHasOpenedInitialChat(true);
       if (window.location.hash.startsWith("#chat=")) {
         const { chatId } = parseChatHash(window.location.href);
-        const found = chats.find((chat) => chat.id === chatId);
-        if (found) {
-          openChat(found, undefined, {
+        const matchingChat = chats.find((chat) => chat.id === chatId);
+        if (matchingChat) {
+          openChat(matchingChat, undefined, {
             replaceURL: false,
           });
         }
       }
     }
   }, [chats, hasOpenedInitialChat, openChat]);
-  const updateFlag = useCallback(() => {
+  const openProfileSettings = useCallback(() => {
     setIsProfileSettingsOpen(true);
   }, []);
   const renameChat = useCallback(
     async (targetChatID, chatTitle) => {
-      const chatController = ref.current[targetChatID];
+      const chatController = mountedChatsRef.current[targetChatID];
       if (chatController) {
         chatController?.updateChatTitle(chatTitle);
       } else {
@@ -128,7 +128,7 @@ export function useChatWorkspacePart({
   );
   return {
     startCharacterChat,
-    partValue: updateFlag,
+    openProfileSettings,
     renameChat,
     handleScheduleSync,
     updateIsOpen,

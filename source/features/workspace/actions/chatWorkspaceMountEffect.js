@@ -8,7 +8,7 @@ import {
   PENDING_INSTALL_SKILL_URL_KEY,
   setPendingInstallSkillUrl,
 } from "../../agents/setPendingInstallSkillUrl.js";
-import { initializePaddle } from "../../chat/ChatPage.jsx";
+import { initializePaddle } from "@paddle/paddle-js";
 import { captureAttributionFromUrl } from "../../../i18n/Localization.js";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import SharedEnvironment from "../../../services/api/SharedEnvironment.js";
@@ -21,6 +21,28 @@ import {
   getBillingEnvironment,
 } from "../../../services/browser/RuntimeEnvironment.js";
 import { decodeJwtOrNull } from "../../plugins/toolboxHelpers.js";
+
+function takeSkillUrlToInstall() {
+  const currentUrl = new URL(window.location.href);
+  if (!currentUrl.searchParams.has(INSTALL_SKILL_PARAM)) {
+    const pendingSkillURL = readPendingSkillUrl();
+    setPendingInstallSkillUrl(null);
+    return pendingSkillURL;
+  }
+  const githubSkillUrl = parseGithubSkillUrl(currentUrl.searchParams.get(INSTALL_SKILL_PARAM));
+  currentUrl.searchParams.delete(INSTALL_SKILL_PARAM);
+  window.history.replaceState(window.history.state, document.title, currentUrl);
+  setPendingInstallSkillUrl(null);
+  return githubSkillUrl;
+}
+
+function readPendingSkillUrl() {
+  try {
+    return parseGithubSkillUrl(window.sessionStorage.getItem(PENDING_INSTALL_SKILL_URL_KEY));
+  } catch {
+    return null;
+  }
+}
 
 export function chatWorkspaceMountEffect({
   autoArchiveOldChats,
@@ -137,27 +159,7 @@ export function chatWorkspaceMountEffect({
     }
   });
   exec(() => {
-    const initialGithubUrl = (() => {
-      const uRL = new URL(window.location.href);
-      if (!uRL.searchParams.has(INSTALL_SKILL_PARAM)) {
-        const pendingSkillURL = (() => {
-          try {
-            return parseGithubSkillUrl(
-              window.sessionStorage.getItem(PENDING_INSTALL_SKILL_URL_KEY),
-            );
-          } catch {
-            return null;
-          }
-        })();
-        setPendingInstallSkillUrl(null);
-        return pendingSkillURL;
-      }
-      const githubSkillUrl = parseGithubSkillUrl(uRL.searchParams.get(INSTALL_SKILL_PARAM));
-      uRL.searchParams.delete(INSTALL_SKILL_PARAM);
-      window.history.replaceState(window.history.state, document.title, uRL);
-      setPendingInstallSkillUrl(null);
-      return githubSkillUrl;
-    })();
+    const initialGithubUrl = takeSkillUrlToInstall();
     const isMissing = !serverHostConfig?.managed && !serverHostConfig?.hosted;
     if (initialGithubUrl && isMissing) {
       setInitialGithubUrl(initialGithubUrl);
@@ -187,8 +189,8 @@ export function chatWorkspaceMountEffect({
         ...Object.fromEntries(
           serverHostConfig.plugins
             .filter((plugin) => {
-              const matches = previousEnabledPluginsMap[plugin.id] === undefined;
-              return plugin.turnedOnByDefault && matches;
+              const hasNoSavedState = previousEnabledPluginsMap[plugin.id] === undefined;
+              return plugin.turnedOnByDefault && hasNoSavedState;
             })
             .map((plugin) => [
               plugin.id,
@@ -224,9 +226,9 @@ export function chatWorkspaceMountEffect({
     }
   });
   exec(() => {
-    const captureAttributionFromUrlResult = captureAttributionFromUrl();
-    if (captureAttributionFromUrlResult) {
-      trackVercelEvent("marketing-arrival", captureAttributionFromUrlResult);
+    const capturedAttribution = captureAttributionFromUrl();
+    if (capturedAttribution) {
+      trackVercelEvent("marketing-arrival", capturedAttribution);
     }
   });
   exec(() => {

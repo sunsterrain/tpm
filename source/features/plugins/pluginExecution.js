@@ -51,8 +51,8 @@ export const getPluginResponseData = (message) => {
 };
 
 export const resolvePluginOutput = ({ pluginFunction, pluginResponse }) => {
-  const matches = pluginFunction.outputType === "content_blocks";
-  if (pluginResponse?._TM_CUSTOM_OUTPUT && !matches) {
+  const returnsContentBlocks = pluginFunction.outputType === "content_blocks";
+  if (pluginResponse?._TM_CUSTOM_OUTPUT && !returnsContentBlocks) {
     if (pluginResponse?.type === "markdown")
       return {
         outputType: "render_markdown",

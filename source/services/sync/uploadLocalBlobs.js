@@ -45,8 +45,8 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
             return;
           }
           total += 1;
-          const matches = file.size >= maxUploadSize;
-          if (isRateLimited || matches) return;
+          const isTooLarge = file.size >= maxUploadSize;
+          if (isRateLimited || isTooLarge) return;
           const { blobURL, error, errorMessage, blobID } = await uploadChatFile({
             file,
           });
@@ -89,15 +89,15 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
             }
           } else if (item.source === "blob_source_agent") {
             const agent = item.agent;
-            const found = (agent.trainingFiles || []).find(
+            const matchingTrainingFile = (agent.trainingFiles || []).find(
               (trainingFile) => trainingFile.metadata?.localBlobID === localBlobID,
             );
-            if (!found)
+            if (!matchingTrainingFile)
               throw new SyncUploadError(
                 "Training file not found for the blob source: " + localBlobID,
               );
-            found.metadata.localBlobID = undefined;
-            found.sync = {
+            matchingTrainingFile.metadata.localBlobID = undefined;
+            matchingTrainingFile.sync = {
               at: new Date(),
               blobID,
               url: blobURL,
@@ -108,13 +108,13 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
             });
           } else if (item.source === "blob_source_project") {
             const found = folderList.find((folder) => folder.id === item.project?.id);
-            const found2 = (found?.settings?.files || []).find(
+            const projectFile = (found?.settings?.files || []).find(
               (file) => file.metadata?.localBlobID === localBlobID,
             );
-            if (!found2)
+            if (!projectFile)
               throw new SyncUploadError("File not found for the blob source: " + localBlobID);
-            found2.metadata.localBlobID = undefined;
-            found2.sync = {
+            projectFile.metadata.localBlobID = undefined;
+            projectFile.sync = {
               at: new Date(),
               blobID,
               url: blobURL,

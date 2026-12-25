@@ -1,19 +1,46 @@
+import { AuthenticationTypeField } from "./AuthenticationTypeField.jsx";
+import { AuthHeaderFields } from "./AuthHeaderFields.jsx";
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
 import { formLabelClasses, modelInputClasses, defaultApiEndpoints } from "../modelsHelpers.js";
 import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
+
 import { RequiredLabel } from "../ui/RequiredLabel.jsx";
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 import { InlineHelpIcon } from "../ui/InlineHelpIcon.jsx";
 import { MutedHintRow } from "../ui/MutedHintRow.jsx";
 
+function AwsCredentialField({
+  label,
+  elementId,
+  type,
+  placeholder,
+  value,
+  onValueChange,
+  disabled,
+}) {
+  return (
+    <div>
+      <ModelFieldLabel>{label}</ModelFieldLabel>
+      <SecretInput
+        data-element-id={elementId}
+        type={type}
+        placeholder={placeholder}
+        className={modelInputClasses}
+        value={value}
+        onChange={onValueChange}
+        disabled={disabled}
+      />
+    </div>
+  );
+}
+
 export function ModelApiOptions({
   apiType,
-  setState,
-  setFiltered,
+  setAuthType,
+  setAuthHeaderRows,
   setApiType,
   setSupportedParameters,
   getParameterGroup,
@@ -24,8 +51,15 @@ export function ModelApiOptions({
   setEndpoint,
   authType,
   _,
-  filtered,
+  authHeaderRows,
 }) {
+  const getAuthHeaderValue = (headerKey) =>
+    authHeaderRows.find((item) => item.key === headerKey)?.value;
+  const setAuthHeaderValue = (headerKey, value) =>
+    setAuthHeaderRows(
+      authHeaderRows.map((item) => (item.key === headerKey ? { ...item, value } : item)),
+    );
+
   return (
     <Stack space="5">
       <div>
@@ -39,8 +73,8 @@ export function ModelApiOptions({
           onChange={(event) => {
             const inputValue = event.target.value;
             if (inputValue === "bedrock-claude") {
-              setState("aws-credentials");
-              setFiltered([
+              setAuthType("aws-credentials");
+              setAuthHeaderRows([
                 {
                   id: uuidv4(),
                   key: "awsAccessKey",
@@ -59,8 +93,8 @@ export function ModelApiOptions({
               ]);
             }
             if (inputValue === "gemini") {
-              setState("api-key-header");
-              setFiltered([
+              setAuthType("api-key-header");
+              setAuthHeaderRows([
                 {
                   id: uuidv4(),
                   key: "apiKey",
@@ -119,208 +153,49 @@ export function ModelApiOptions({
           ) : null}
         </div>
       ) : null}
-      <div>
-        <ModelFieldLabel>
-          <Trans id="K8IGKf" /* Authentication Type */ />
-        </ModelFieldLabel>
-        <select
-          data-element-id="custom-model-auth-type-select"
-          className={modelInputClasses}
-          value={authType}
-          onChange={(event) => {
-            const inputValue = event.target.value;
-            setState(inputValue);
-            if (inputValue === "api-key-header") {
-              setFiltered([
-                {
-                  id: uuidv4(),
-                  key: "Authorization",
-                  value: "",
-                },
-              ]);
-            } else if (inputValue === "aws-credentials") {
-              setFiltered([
-                {
-                  id: uuidv4(),
-                  key: "awsAccessKey",
-                  value: "",
-                },
-                {
-                  id: uuidv4(),
-                  key: "awsSecretKey",
-                  value: "",
-                },
-                {
-                  id: uuidv4(),
-                  key: "awsRegion",
-                  value: "",
-                },
-              ]);
-            }
-          }}
-          disabled={locked}
-        >
-          <option value="no-auth">
-            {_({
-              id: "TL52aU" /* No authentication */,
-            })}
-          </option>
-          <option value="api-key-header">
-            {_({
-              id: "X9UlCG" /* API Key via HTTP Header */,
-            })}
-          </option>
-          <option value="aws-credentials">
-            {_({
-              id: "McONsA" /* AWS Credentials */,
-            })}
-          </option>
-        </select>
-      </div>
+      <AuthenticationTypeField
+        authType={authType}
+        setAuthType={setAuthType}
+        setAuthHeaderRows={setAuthHeaderRows}
+        locked={locked}
+        _={_}
+      />
       {authType === "api-key-header" ? (
-        <ResponsiveGrid
-          columns={{
-            base: 1,
-            md: 2,
-          }}
-          gap={4}
-        >
-          <div>
-            <ModelFieldLabel>
-              <Trans id="F6Go3M" /* Header Key */ />
-            </ModelFieldLabel>
-            <input
-              dir="ltr"
-              data-element-id="custom-model-auth-header-key-input"
-              type="text"
-              placeholder={getExamplePlaceholder("Authorization")}
-              className={modelInputClasses}
-              value={filtered[0]?.key || ""}
-              onChange={(event) => {
-                const filteredCopy = [...filtered];
-                if (filteredCopy[0]) {
-                  filteredCopy[0] = {
-                    ...filteredCopy[0],
-                    key: event.target.value,
-                  };
-                } else {
-                  filteredCopy[0] = {
-                    id: uuidv4(),
-                    key: event.target.value,
-                    value: "",
-                  };
-                }
-                setFiltered(filteredCopy);
-              }}
-              disabled={locked}
-            />
-          </div>
-          <div>
-            <ModelFieldLabel>
-              <Trans id="BCL8Ot" /* Header Value */ />
-            </ModelFieldLabel>
-            <SecretInput
-              data-element-id="custom-model-auth-header-value-input"
-              placeholder={getExamplePlaceholder("Bearer sk-...")}
-              className={modelInputClasses}
-              value={filtered[0]?.value}
-              onChange={(event) => {
-                const filteredCopy = [...filtered];
-                if (filteredCopy[0]) {
-                  filteredCopy[0] = {
-                    ...filteredCopy[0],
-                    value: event,
-                  };
-                } else {
-                  filteredCopy[0] = {
-                    id: uuidv4(),
-                    key: "Authorization",
-                    value: event,
-                  };
-                }
-                setFiltered(filteredCopy);
-              }}
-              disabled={locked}
-            />
-          </div>
-        </ResponsiveGrid>
+        <AuthHeaderFields
+          getExamplePlaceholder={getExamplePlaceholder}
+          authHeaderRows={authHeaderRows}
+          setAuthHeaderRows={setAuthHeaderRows}
+          locked={locked}
+        />
       ) : null}
       {authType === "aws-credentials" ? (
         <Stack space="4">
-          <div>
-            <ModelFieldLabel>
-              <Trans id="J-3vI0" /* AWS Access Key */ />
-            </ModelFieldLabel>
-            <SecretInput
-              data-element-id="custom-model-aws-access-key-input"
-              type="text"
-              placeholder={getExamplePlaceholder("AKIAIOSFODNN7EXAMPLE")}
-              className={modelInputClasses}
-              value={filtered.find((item) => item.key === "awsAccessKey")?.value}
-              onChange={(event) => {
-                setFiltered(
-                  filtered.map((item) =>
-                    item.key === "awsAccessKey"
-                      ? {
-                          ...item,
-                          value: event,
-                        }
-                      : item,
-                  ),
-                );
-              }}
-              disabled={locked}
-            />
-          </div>
-          <div>
-            <ModelFieldLabel>
-              <Trans id="e6pKjo" /* AWS Secret Key */ />
-            </ModelFieldLabel>
-            <SecretInput
-              data-element-id="custom-model-aws-secret-key-input"
-              placeholder={getExamplePlaceholder("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
-              className={modelInputClasses}
-              value={filtered.find((item) => item.key === "awsSecretKey")?.value}
-              onChange={(event) => {
-                setFiltered(
-                  filtered.map((item) =>
-                    item.key === "awsSecretKey"
-                      ? {
-                          ...item,
-                          value: event,
-                        }
-                      : item,
-                  ),
-                );
-              }}
-              disabled={locked}
-            />
-          </div>
-          <div>
-            <ModelFieldLabel>
-              <Trans id="EcVjJr" /* AWS Region */ />
-            </ModelFieldLabel>
-            <SecretInput
-              data-element-id="custom-model-aws-region-input"
-              type="text"
-              placeholder={getExamplePlaceholder("us-east-1")}
-              className={modelInputClasses}
-              value={filtered.find((item) => item.key === "awsRegion")?.value}
-              onChange={(event) => {
-                setFiltered(
-                  filtered.map((item) =>
-                    item.key === "awsRegion"
-                      ? {
-                          ...item,
-                          value: event,
-                        }
-                      : item,
-                  ),
-                );
-              }}
-              disabled={locked}
-            />
-          </div>
+          <AwsCredentialField
+            label={<Trans id="J-3vI0" /* AWS Access Key */ />}
+            elementId="custom-model-aws-access-key-input"
+            type="text"
+            placeholder={getExamplePlaceholder("AKIAIOSFODNN7EXAMPLE")}
+            value={getAuthHeaderValue("awsAccessKey")}
+            onValueChange={(value) => setAuthHeaderValue("awsAccessKey", value)}
+            disabled={locked}
+          />
+          <AwsCredentialField
+            label={<Trans id="e6pKjo" /* AWS Secret Key */ />}
+            elementId="custom-model-aws-secret-key-input"
+            placeholder={getExamplePlaceholder("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
+            value={getAuthHeaderValue("awsSecretKey")}
+            onValueChange={(value) => setAuthHeaderValue("awsSecretKey", value)}
+            disabled={locked}
+          />
+          <AwsCredentialField
+            label={<Trans id="EcVjJr" /* AWS Region */ />}
+            elementId="custom-model-aws-region-input"
+            type="text"
+            placeholder={getExamplePlaceholder("us-east-1")}
+            value={getAuthHeaderValue("awsRegion")}
+            onValueChange={(value) => setAuthHeaderValue("awsRegion", value)}
+            disabled={locked}
+          />
         </Stack>
       ) : null}
     </Stack>

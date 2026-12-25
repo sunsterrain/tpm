@@ -35,31 +35,33 @@ export function PluginPresetDialog({
   const [presetTitle, setPresetTitle] = useState("");
   const [pluginUUIDs, setPluginUUIDs] = useState([]);
   const [searchValue, setSearchValue] = useState("");
-  const [pluginUUIDs2, setPluginUUIDs2] = useState([]);
+  const [initialPluginUUIDs, setInitialPluginUUIDs] = useState([]);
   useEffect(() => {
     if (preset) {
       setPresetTitle(preset.title);
       setPluginUUIDs(preset.pluginUUIDs);
-      setPluginUUIDs2(preset.pluginUUIDs);
+      setInitialPluginUUIDs(preset.pluginUUIDs);
       setSearchValue("");
     }
   }, [preset]);
   const sortedPlugins = useMemo(() => {
     const matchingPlugins = filterByTitleOrDescription(allPlugins, searchValue);
     return [
-      ...matchingPlugins.filter((plugin) => pluginUUIDs2.includes(plugin.uuid)),
+      ...matchingPlugins.filter((plugin) =>
+        initialPluginUUIDs.includes(plugin.uuid),
+      ),
       ...matchingPlugins.filter(
-        (plugin) => !pluginUUIDs2.includes(plugin.uuid),
+        (plugin) => !initialPluginUUIDs.includes(plugin.uuid),
       ),
     ];
-  }, [allPlugins, searchValue, pluginUUIDs2]);
-  const matches = presetTitle.trim().length > 0 && pluginUUIDs.length > 0;
+  }, [allPlugins, searchValue, initialPluginUUIDs]);
+  const canSavePreset = presetTitle.trim().length > 0 && pluginUUIDs.length > 0;
   return (
     <AppDialog
       data-element-id="plugin-preset-dialog"
       open={isOpen}
       setOpen={onClose}
-      wide={true}
+      size="lg"
       showCloseButton={false}
       title={
         isMissing
@@ -83,7 +85,7 @@ export function PluginPresetDialog({
         gap="3"
         onSubmit={(event) => {
           event.preventDefault();
-          if (matches) {
+          if (canSavePreset) {
             onSave({
               id: preset.id || "pp-" + uuidv4(),
               title: presetTitle.trim(),
@@ -203,7 +205,7 @@ export function PluginPresetDialog({
             <ThemedButton
               data-element-id="plugin-preset-save-button"
               type="submit"
-              disabled={!matches}
+              disabled={!canSavePreset}
             >
               <Trans id="tfDRzk" /* Save */ />
             </ThemedButton>

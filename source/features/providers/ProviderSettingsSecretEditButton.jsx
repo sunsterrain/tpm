@@ -20,13 +20,13 @@ export function ProviderSettingsSecretEditButton({
 }) {
   const { i18n, _ } = useLingui();
   const inputRef = useRef(null);
-  const matches = draftValue !== undefined;
+  const hasDraftValue = draftValue !== undefined;
   useEffect(() => {
     if (autoFocus) {
       inputRef.current?.focus();
     }
   }, [autoFocus]);
-  return savedValue && !matches ? (
+  return savedValue && !hasDraftValue ? (
     <SavedSecretRow>
       <MaskedSecretText dir="ltr">{maskSecret(savedValue)}</MaskedSecretText>
       {showEditButton ? (
@@ -71,7 +71,7 @@ export function ProviderSettingsSecretEditButton({
         },
       })}
       disabled={disabled}
-      autoFocus={matches || autoFocus}
+      autoFocus={hasDraftValue || autoFocus}
     />
   );
 }

@@ -26,7 +26,7 @@ export function SortableItem({
     position: isDragging ? "relative" : undefined,
     opacity: isDragging ? 0.3 : undefined,
   };
-  const matches = typeof children == "function";
+  const usesCustomHandle = typeof children == "function";
   return (
     <div
       className={className}
@@ -35,7 +35,7 @@ export function SortableItem({
       {...(customHandlePosition ? undefined : listeners)}
       {...(customHandlePosition ? undefined : attributes)}
     >
-      {matches && customHandlePosition
+      {usesCustomHandle && customHandlePosition
         ? children({
             listeners,
             isDragging,

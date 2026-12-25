@@ -1,32 +1,32 @@
 export const PLUGIN_VARIABLES_REGEX = /{(\w+)}/;
 const splitUrlTemplate = (text) => {
   const [variableExpression, ...items] = text.split("?");
-  const joined = items.join("?");
+  const query = items.join("?");
   const parts = variableExpression.split(/(?<![/])[/](?![/])/);
   const part = parts[0];
-  const joined2 = parts.slice(1).join("/");
+  const path = parts.slice(1).join("/");
   return {
     domain: part,
-    path: (joined2 ? "/" + joined2 : "") + (joined ? "?" + joined : ""),
+    path: (path ? "/" + path : "") + (query ? "?" + query : ""),
   };
 };
 
-const interpolatePluginVariables = (text, settingValues = {}, options) => {
+export const replaceWithVariables = (text, settingValues = {}, options) => {
   if (!text || typeof text != "string") return "";
-  const RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
-  return text.replace(RegExpResult, (match, variableName) => {
-    const match2 =
+  const pattern = RegExp(PLUGIN_VARIABLES_REGEX, "g");
+  return text.replace(pattern, (match, variableName) => {
+    const value =
       settingValues[variableName] !== undefined
         ? settingValues[variableName]
         : match;
-    return options?.urlEncoding ? encodeURIComponent(match2) : match2;
+    return options?.urlEncoding ? encodeURIComponent(value) : value;
   });
 };
 
 export function parseAndReplaceJSON(text, variables) {
-  const RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
+  const pattern = RegExp(PLUGIN_VARIABLES_REGEX, "g");
   return JSON.parse(
-    text.replace(RegExpResult, (match, variableName) => {
+    text.replace(pattern, (match, variableName) => {
       const value2Entry =
         typeof variables[variableName] == "string"
           ? variables[variableName].replace(
@@ -70,15 +70,13 @@ export function parseAndReplaceJSON(text, variables) {
 
 export const parseURLAndReplaceVariables = ({ url, variables }) => {
   const { domain, path } = splitUrlTemplate(url);
-  let trimmed = interpolatePluginVariables(domain, variables, {
+  let trimmed = replaceWithVariables(domain, variables, {
     urlEncoding: false,
   }).trim();
   if (path) {
-    trimmed += interpolatePluginVariables(path, variables, {
+    trimmed += replaceWithVariables(path, variables, {
       urlEncoding: true,
     }).trim();
   }
   return trimmed;
 };
-
-export { interpolatePluginVariables as replaceWithVariables };

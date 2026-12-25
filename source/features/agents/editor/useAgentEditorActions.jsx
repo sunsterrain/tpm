@@ -7,7 +7,7 @@ import { generateAgentFields } from "./generateAgentFields.js";
 import { useEffect } from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.js";
 import { isDeepEqual } from "../../../shared/utils/data.js";
-import { SpinnerIcon } from "../../../shared/icons/ReactIconsStrokePack.js";
+import { SpinnerIcon } from "../../../shared/icons/SpinnerIcon.jsx";
 import { MagicWandIcon } from "../MagicWandIcon.js";
 import { Trans } from "@lingui/react";
 import { Listbox } from "@headlessui/react";
@@ -23,7 +23,7 @@ export function useAgentEditorActions({
   character,
   dynamicContextEndpoints,
   isEnforceDefaultModel,
-  agentEditorStateFlag,
+  isGeneratingFields,
   isAvatarUploading,
   isLoadingLimits,
   getSimpleCompletion,
@@ -34,16 +34,16 @@ export function useAgentEditorActions({
   onAdd,
   onCancel,
   onUpdate,
-  setAgentEditorStateFlag,
+  setIsGeneratingFields,
   setModelToAutoFillCharacter,
-  setState,
+  setAgentTitle,
   setIsExcludedForUserTags,
   setAvatarURL,
   setCharacterDescription,
   setInstruction,
   setTrainingExamples,
   setWelcomeMessage,
-  state,
+  agentTitle,
   defaultModel,
   avatarURL,
   characterDescription,
@@ -59,7 +59,7 @@ export function useAgentEditorActions({
       _,
       getAgentData,
     });
-  const handleForEach = (items) => {
+  const releaseBlobURLs = (items) => {
     items.forEach((item) => {
       const text = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
       if (text?.startsWith("blob:")) {
@@ -71,25 +71,25 @@ export function useAgentEditorActions({
     saveAgent({
       _,
       getTrainingFiles,
-      handleForEach,
+      releaseBlobURLs,
       dynamicContextEndpoints,
       i18n,
       limits,
       onAdd,
       onCancel,
-      setState,
+      setAgentTitle,
       setIsExcludedForUserTags,
       setAvatarURL,
       setCharacterDescription,
       setInstruction,
       setTrainingExamples,
       setWelcomeMessage,
-      state,
+      agentTitle,
       avatarURL,
       instruction,
     });
-  const handleUpdate = async () => {
-    if (!state || !instruction) {
+  const saveEditedAgent = async () => {
+    if (!agentTitle || !instruction) {
       toast.error(
         _({
           id: "Q9vh8b" /* Title and System instruction cannot be empty! */,
@@ -143,7 +143,7 @@ export function useAgentEditorActions({
           throwOnError: true,
         },
       );
-      handleForEach(memoryBlobURLs);
+      releaseBlobURLs(memoryBlobURLs);
       onCancel();
     } catch (error) {
       console.error("Error updating character:", error);
@@ -158,7 +158,7 @@ export function useAgentEditorActions({
       return;
     }
     if (
-      !agentEditorStateFlag &&
+      !isGeneratingFields &&
       !isUpdating &&
       !isAvatarUploading &&
       !isLoadingLimits &&
@@ -167,7 +167,7 @@ export function useAgentEditorActions({
     ) {
       event.preventDefault();
       if (isExistingCharacter) {
-        handleUpdate();
+        saveEditedAgent();
       } else {
         handleSaveAgent();
       }
@@ -179,12 +179,12 @@ export function useAgentEditorActions({
         _,
         getSimpleCompletion,
         i18n,
-        availableModels: availableModels2,
-        setAgentEditorStateFlag,
+        availableModels,
+        setIsGeneratingFields,
         setCharacterDescription,
         setInstruction,
         setWelcomeMessage,
-        state,
+        agentTitle,
         characterDescription,
         instruction,
         welcomeMessage,
@@ -193,26 +193,25 @@ export function useAgentEditorActions({
       },
       fieldName,
     );
-  const availableModels2 = availableModels;
   const model = isEnforceDefaultModel
-    ? availableModels2.find((model) => model.id === defaultModel)
+    ? availableModels.find((model) => model.id === defaultModel)
     : null;
   const amount = (model?.contextLength || 0) / 2;
   const hasUnsavedChanges = () => {
     const agentData = getAgentData();
-    const character2 = character || emptyAgentDefaults;
+    const savedCharacter = character || emptyAgentDefaults;
     return Object.keys(agentData).some(
       (item) =>
-        JSON.stringify(agentData[item]) !== JSON.stringify(character2[item]) &&
+        JSON.stringify(agentData[item]) !== JSON.stringify(savedCharacter[item]) &&
         !(
-          !character2[item] &&
+          !savedCharacter[item] &&
           [false, "", [], {}].some(
             (emptyValue) => JSON.stringify(emptyValue) === JSON.stringify(agentData[item]),
           )
         ) &&
-        (typeof character2[item] != "object" ||
+        (typeof savedCharacter[item] != "object" ||
           typeof agentData[item] != "object" ||
-          !isDeepEqual(character2[item], agentData[item])),
+          !isDeepEqual(savedCharacter[item], agentData[item])),
     );
   };
   const closeIfConfirmed = () => {
@@ -224,7 +223,7 @@ export function useAgentEditorActions({
         }),
       )
     ) {
-      handleForEach(trainingFiles);
+      releaseBlobURLs(trainingFiles);
       onCancel();
     }
   };
@@ -240,7 +239,7 @@ export function useAgentEditorActions({
       window.removeEventListener("beforeunload", handleBeforeunload);
     };
   }, [hasUnsavedChanges]);
-  const mapped = [
+  const tagSuggestions = [
     ...userCategories.filter((userCategory) => !DEFAULT_PROMPT_CATEGORIES.includes(userCategory)),
     ...DEFAULT_PROMPT_CATEGORIES,
   ].map((item) => ({
@@ -252,7 +251,7 @@ export function useAgentEditorActions({
       data-element-id="agents-editor-auto-fill-panel"
       data-element-key={fieldName}
       className="inline-flex items-center rounded-lg disabled:opacity-50"
-      disabled={!state.trim() || agentEditorStateFlag}
+      disabled={!agentTitle.trim() || isGeneratingFields}
     >
       <AgentsEditorAutoFillButton
         data-element-id="agents-editor-auto-fill-button"
@@ -262,7 +261,7 @@ export function useAgentEditorActions({
           allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md",
         )}
       >
-        {agentEditorStateFlag ? (
+        {isGeneratingFields ? (
           <SpinnerIcon className="h-4 w-4 animate-spin" />
         ) : (
           <MagicWandIcon className="h-4 w-4" />
@@ -275,7 +274,7 @@ export function useAgentEditorActions({
       {allowSelectModelAutoFill ? (
         <Listbox value={getModelToAutoFillCharacter} onChange={setModelToAutoFillCharacter}>
           <AgentsEditorAutoFillModelButton
-            availableModels={availableModels2}
+            availableModels={availableModels}
             modelID={getModelToAutoFillCharacter}
           />
         </Listbox>
@@ -284,13 +283,12 @@ export function useAgentEditorActions({
   );
   return {
     amount,
-    handleForEach,
+    releaseBlobURLs,
     handleSaveAgent,
-    handleUpdate,
+    handleUpdate: saveEditedAgent,
     closeIfConfirmed,
     renderFieldset,
     handleKeyDown,
-    agentEditorActionsItems: availableModels2,
-    mapped,
+    tagSuggestions,
   };
 }

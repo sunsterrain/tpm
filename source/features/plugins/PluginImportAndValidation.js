@@ -11,9 +11,7 @@ const text =
   "^https://github.com/([^\\s\\/\\?]+)/([^\\s\\/\\?]+)((/[^\\s\\/\\?]+)*)/?(\\?[^\\s]*)?$";
 
 const regExp = new RegExp(text);
-const RegExpResult = RegExp(
-  `https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${text})`,
-);
+const pattern = RegExp(`https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${text})`);
 
 const fetchPluginFromGithub = async (githubURL, pluginOverrides) => {
   const repositoryPath = regExp.test(githubURL)
@@ -115,9 +113,9 @@ const parsedVariablesFromSpec = (openaiSpec, json) => {
   const items = [];
   if (openaiSpec) {
     try {
-      const openaiSpec2 =
+      const parsedSpec =
         typeof openaiSpec == "object" ? openaiSpec : JSON.parse(openaiSpec);
-      items.push(...Object.keys(openaiSpec2.parameters.properties));
+      items.push(...Object.keys(parsedSpec.parameters.properties));
     } catch (error) {}
   }
   if (json) {
@@ -143,7 +141,7 @@ const validateHTTPAction = (httpAction) => {
 };
 
 const PluginImportAndValidation = {
-  SHARED_PLUGIN_LINK_REGEX: RegExpResult,
+  SHARED_PLUGIN_LINK_REGEX: pattern,
   GITHUB_PLUGIN_REGEX: regExp,
   fetchPluginFromGithub,
   parsedVariablesFromSpec,

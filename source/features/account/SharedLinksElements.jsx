@@ -16,7 +16,7 @@ export function SharedLinksTypeList(props) {
   );
 }
 
-export function SharedLinksItemOpenLinkText(props) {
+export function SharedLinkOpenButton(props) {
   return (
     <TextLink
       variant="linkSoft"

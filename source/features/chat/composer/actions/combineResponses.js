@@ -21,13 +21,13 @@ export function combineResponses(
   },
   { messageUUID, modelID, finalizePrompt },
 ) {
-  const trimmed2 = finalizePrompt?.trim() || finalizeResponsePrompt;
+  const combinePrompt = finalizePrompt?.trim() || finalizeResponsePrompt;
   const result = {
     id: uuidv4(),
     model: modelID,
     messages: [],
     combined: true,
-    finalizePrompt: trimmed2,
+    finalizePrompt: combinePrompt,
   };
   chatController.setLoading(true);
   persistMessages((items) =>
@@ -64,7 +64,7 @@ export function combineResponses(
   const historyMessages = buildFinalizeMessages({
     messages,
     messageUUID,
-    finalizePrompt: trimmed2,
+    finalizePrompt: combinePrompt,
   });
   responseGenerator.run({
     model: result.model,

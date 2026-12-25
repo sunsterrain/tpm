@@ -18,7 +18,7 @@ import {
 export function ExitIntentDialog({ open, setOpen }) {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [cfToken, onVerify] = useState("");
+  const [cfToken, setCfToken] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const handleSubmit = async (event) => {
@@ -76,7 +76,7 @@ export function ExitIntentDialog({ open, setOpen }) {
           },
         );
       } finally {
-        onVerify("");
+        setCfToken("");
         setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
       }
     }
@@ -137,7 +137,7 @@ export function ExitIntentDialog({ open, setOpen }) {
         </ExitIntentSubscribeButton>
         {open && isSubmitted ? (
           <Stack mt="4">
-            <TurnstileWidget onVerify={onVerify} refreshKey={refreshKey} />
+            <TurnstileWidget setCfToken={setCfToken} refreshKey={refreshKey} />
           </Stack>
         ) : null}
       </form>

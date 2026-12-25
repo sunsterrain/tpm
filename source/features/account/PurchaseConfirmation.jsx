@@ -7,7 +7,7 @@ import { readStoredAbVariant } from "../marketing/readStoredAbVariant.js";
 import { ThankYouLicenseNotFound } from "./ThankYouLicenseNotFound.jsx";
 import ConfettiExplosion from "react-confetti-explosion";
 import { trackVercelEvent } from "./accountHelpers.js";
-import { CheckCircleIcon } from "./Account.jsx";
+import { CheckCircleIcon } from "../../shared/icons/CheckCircleIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { useLingui, Trans } from "@lingui/react";
@@ -22,6 +22,122 @@ import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { LoadingSection, PurchaseConfirmationColumn } from "./PurchaseConfirmationElements.jsx";
 
+function PurchaseActivationStatus({
+  isLicenseActivated,
+  isOpen,
+  showConfetti,
+  isLicenseKeyShown,
+  responseData,
+  setIsLicenseKeyShown,
+  setIsOpen,
+  onActivated,
+  isLicenseNotFound,
+  errorMessage,
+  isLoading,
+}) {
+  if (isLicenseActivated)
+    return (
+      <div>
+        {isOpen && showConfetti && (
+          <CenteredRow className="z-[9999]" position="relative">
+            <ConfettiExplosion zIndex={9999} />
+          </CenteredRow>
+        )}
+        <CenteredRow gap="2" my="4">
+          <CheckCircleIcon className="text-green-500 w-8 h-8" />
+          <Stack textSize="lg" weight="semibold">
+            <Trans id="PnL_Iu" /* Your license is activated */ />
+          </Stack>
+        </CenteredRow>
+        {isLicenseKeyShown && responseData?.licenseKey ? (
+          <Stack my="4">
+            <Stack my="2">
+              <Trans
+                id="WW8EoW"
+                /* Here is your <0>License Key</0>: */ components={{
+                  0: <b />,
+                }}
+              />
+            </Stack>
+            <PaddleThankYouCopyLicenseKeyButton
+              onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
+            >
+              {responseData?.licenseKey}
+            </PaddleThankYouCopyLicenseKeyButton>
+          </Stack>
+        ) : (
+          <Stack textAlign="center">
+            <UnderlineButton
+              data-element-id="paddle-thank-you-view-license-key-button"
+              onClick={() => setIsLicenseKeyShown(true)}
+            >
+              <Trans id="P9hq9D" /* View license key */ />
+            </UnderlineButton>
+          </Stack>
+        )}
+        <Stack mt="4" textAlign="center">
+          <ActionButton
+            data-element-id="paddle-thank-you-continue-button"
+            onClick={() => {
+              setIsOpen(false);
+              onActivated();
+            }}
+            type="submit"
+            gap="2"
+          >
+            <span>→</span>
+            <span>
+              <Trans id="c3b0B0" /* Get Started */ />
+            </span>
+          </ActionButton>
+        </Stack>
+      </div>
+    );
+  if (isLicenseNotFound) return <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />;
+  if (errorMessage)
+    return (
+      <div role="alert" className="text-center text-red-500">
+        {errorMessage}
+      </div>
+    );
+  if (isLoading || !responseData) return null;
+  return (
+    <div>
+      <Stack my="4">
+        <Stack my="2">
+          <Trans
+            id="WW8EoW"
+            /* Here is your <0>License Key</0>: */ components={{
+              0: <b />,
+            }}
+          />
+        </Stack>
+        <PaddleThankYouCopyLicenseKeyButton
+          onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
+        >
+          {responseData?.licenseKey}
+        </PaddleThankYouCopyLicenseKeyButton>
+      </Stack>
+      <Stack mt="4" textAlign="center">
+        <ActionButton
+          data-element-id="paddle-thank-you-continue-button"
+          onClick={() => {
+            setIsOpen(false);
+            onActivated();
+          }}
+          type="submit"
+          gap="2"
+        >
+          <span>→</span>
+          <span>
+            <Trans id="xGVfLh" /* Continue */ />
+          </span>
+        </ActionButton>
+      </Stack>
+    </div>
+  );
+}
+
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   const { i18n } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
@@ -32,11 +148,11 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isLicenseActivated, setIsLicenseActivated] = useState(false);
   const [isLicenseKeyShown, setIsLicenseKeyShown] = useState(false);
-  const ref = useRef(false);
+  const isCancelledRef = useRef(false);
   useEffect(() => {
-    ref.current = false;
+    isCancelledRef.current = false;
     return () => {
-      ref.current = true;
+      isCancelledRef.current = true;
     };
   }, []);
   useMountEffect(() => {
@@ -64,12 +180,12 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
           },
           method: "POST",
         });
-        if (ref.current) return;
-        const matches = response.status === 404;
-        const matches2 = index === 20;
-        if (!matches || matches2) break;
+        if (isCancelledRef.current) return;
+        const isNotReady = response.status === 404;
+        const isLastAttempt = index === 20;
+        if (!isNotReady || isLastAttempt) break;
         await sleep(3e3);
-        if (ref.current) return;
+        if (isCancelledRef.current) return;
       }
       if (response.status === 404) {
         setIsLicenseNotFound(true);
@@ -125,7 +241,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   return (
     <AppDialog
       data-element-id="paddle-thank-you-dialog"
-      wide={true}
+      size="lg"
       open={isOpen}
       setOpen={() => {}}
       showCloseButton={false}
@@ -164,103 +280,19 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
           ) : null}
         </CenteredActions>
       </Stack>
-      {isLicenseActivated ? (
-        <div>
-          {isOpen && showConfetti && (
-            <CenteredRow className="z-[9999]" position="relative">
-              <ConfettiExplosion zIndex={9999} />
-            </CenteredRow>
-          )}
-          <CenteredRow gap="2" my="4">
-            <CheckCircleIcon className="text-green-500 w-8 h-8" />
-            <Stack textSize="lg" weight="semibold">
-              <Trans id="PnL_Iu" /* Your license is activated */ />
-            </Stack>
-          </CenteredRow>
-          {isLicenseKeyShown && responseData?.licenseKey ? (
-            <Stack my="4">
-              <Stack my="2">
-                <Trans
-                  id="WW8EoW"
-                  /* Here is your <0>License Key</0>: */ components={{
-                    0: <b />,
-                  }}
-                />
-              </Stack>
-              <PaddleThankYouCopyLicenseKeyButton
-                onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
-              >
-                {responseData?.licenseKey}
-              </PaddleThankYouCopyLicenseKeyButton>
-            </Stack>
-          ) : (
-            <Stack textAlign="center">
-              <UnderlineButton
-                data-element-id="paddle-thank-you-view-license-key-button"
-                onClick={() => setIsLicenseKeyShown(true)}
-              >
-                <Trans id="P9hq9D" /* View license key */ />
-              </UnderlineButton>
-            </Stack>
-          )}
-          <Stack mt="4" textAlign="center">
-            <ActionButton
-              data-element-id="paddle-thank-you-continue-button"
-              onClick={() => {
-                setIsOpen(false);
-                onActivated();
-              }}
-              type="submit"
-              gap="2"
-            >
-              <span>→</span>
-              <span>
-                <Trans id="c3b0B0" /* Get Started */ />
-              </span>
-            </ActionButton>
-          </Stack>
-        </div>
-      ) : isLicenseNotFound ? (
-        <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />
-      ) : errorMessage ? (
-        <div role="alert" className="text-center text-red-500">
-          {errorMessage}
-        </div>
-      ) : isLoading || !responseData ? null : (
-        <div>
-          <Stack my="4">
-            <Stack my="2">
-              <Trans
-                id="WW8EoW"
-                /* Here is your <0>License Key</0>: */ components={{
-                  0: <b />,
-                }}
-              />
-            </Stack>
-            <PaddleThankYouCopyLicenseKeyButton
-              onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
-            >
-              {responseData?.licenseKey}
-            </PaddleThankYouCopyLicenseKeyButton>
-          </Stack>
-          <Stack mt="4" textAlign="center">
-            <ActionButton
-              data-element-id="paddle-thank-you-continue-button"
-              onClick={() => {
-                setIsOpen(false);
-                onActivated();
-              }}
-              type="submit"
-              gap="2"
-            >
-              <span>→</span>
-              <span>
-                <Trans id="xGVfLh" /* Continue */ />
-              </span>
-            </ActionButton>
-          </Stack>
-        </div>
-      )}
+      <PurchaseActivationStatus
+        isLicenseActivated={isLicenseActivated}
+        isOpen={isOpen}
+        showConfetti={showConfetti}
+        isLicenseKeyShown={isLicenseKeyShown}
+        responseData={responseData}
+        setIsLicenseKeyShown={setIsLicenseKeyShown}
+        setIsOpen={setIsOpen}
+        onActivated={onActivated}
+        isLicenseNotFound={isLicenseNotFound}
+        errorMessage={errorMessage}
+        isLoading={isLoading}
+      />
     </AppDialog>
   );
 }

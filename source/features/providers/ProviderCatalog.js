@@ -2,8 +2,6 @@ import { replaceWithVariables } from "../plugins/PluginVariableInterpolation.js"
 import { fetchUrl } from "../../shared/utils/PublicNetworkAddressValidation.js";
 import { isKnownProviderApiUrl } from "../../shared/constants/ApplicationConstants.js";
 import { getCorsProxyPath } from "../../services/browser/RuntimeEnvironment.js";
-import { providers } from "../models/providers.js";
-import { createModelPricing } from "../models/catalog/createModelPricing.js";
 import { MODEL_CATALOG } from "./providerCatalogConstants.js";
 
 const normalizeAnthropicModelID = (modelID) =>
@@ -29,14 +27,6 @@ const total = MODEL_CATALOG.filter(
   return accumulator;
 }, new Map());
 
-providers.map(({ useTypingMindProxy, ...rest }) => ({
-  ...rest,
-  settingDefinitions: (rest.settingDefinitions || []).filter(
-    (settingDefinition) => settingDefinition.name !== "useTypingMindProxy",
-  ),
-}));
-
-export const modelPricing = createModelPricing();
 export const splitProviderSettings = (provider) => {
   const settingDefinitions = provider?.settingDefinitions || [];
   return {
@@ -53,7 +43,7 @@ export const splitProviderSettings = (provider) => {
 
 const trimIfString = (text) => (typeof text == "string" ? text.trim() : text);
 async function testProviderAPIKey(providerInfoWithSettings) {
-  let fetchResult;
+  let response;
   if (!providerInfoWithSettings.testAPIKeyEndpoint)
     throw Error("No test endpoint defined for this provider");
   const origin = new URL(providerInfoWithSettings.testAPIKeyEndpoint).origin;
@@ -76,7 +66,7 @@ async function testProviderAPIKey(providerInfoWithSettings) {
     {},
   );
   try {
-    fetchResult = await fetchUrl(providerInfoWithSettings.testAPIKeyEndpoint, {
+    response = await fetchUrl(providerInfoWithSettings.testAPIKeyEndpoint, {
       method: "GET",
       headers: total,
     });
@@ -84,7 +74,7 @@ async function testProviderAPIKey(providerInfoWithSettings) {
     if (!isKnownProviderApiUrl(providerInfoWithSettings.testAPIKeyEndpoint))
       throw error;
     const corsProxyPath = getCorsProxyPath();
-    fetchResult = await fetch(corsProxyPath, {
+    response = await fetch(corsProxyPath, {
       method: "GET",
       headers: {
         ...total,
@@ -92,9 +82,8 @@ async function testProviderAPIKey(providerInfoWithSettings) {
       },
     });
   }
-  if (fetchResult.status === 404)
-    throw Error("API key test endpoint not found");
-  return fetchResult.status === 200;
+  if (response.status === 404) throw Error("API key test endpoint not found");
+  return response.status === 200;
 }
 
 export async function handleProviderInfoWithSettingsTestModel({
@@ -847,7 +836,7 @@ export const getProvidedRequiredSettings = ({ provider, draftSettings }) =>
 
 export const getProviderApiType = ({ providerInfo, apiType }) =>
   apiType
-    ? providerInfo?.apiTypes?.find((apiType2) => apiType2.type === apiType)
+    ? providerInfo?.apiTypes?.find((candidate) => candidate.type === apiType)
     : providerInfo?.apiTypes?.[0];
 
 export const normalizeDraftSettings = ({ provider, draftSettings }) =>
@@ -855,18 +844,18 @@ export const normalizeDraftSettings = ({ provider, draftSettings }) =>
     Object.entries(draftSettings || {})
       .map(([key, text]) => [key, trimIfString(text)])
       .filter(([settingName, settingValue]) => {
-        const found = provider?.settingDefinitions?.find(
+        const matchingSettingDefinition = provider?.settingDefinitions?.find(
           (settingDefinition) => settingDefinition.name === settingName,
         );
-        return found?.type !== "password" || !!settingValue;
+        return matchingSettingDefinition?.type !== "password" || !!settingValue;
       }),
   );
 
 export const maskSecret = (savedValue) => {
-  const StringResult = String(savedValue || "");
-  return StringResult.length <= 3
-    ? StringResult
-    : `${"*".repeat(Math.min(StringResult.length - 3, 20))}${StringResult.slice(-3)}`;
+  const savedText = String(savedValue || "");
+  return savedText.length <= 3
+    ? savedText
+    : `${"*".repeat(Math.min(savedText.length - 3, 20))}${savedText.slice(-3)}`;
 };
 
 export const getDefaultProviderSettings = ({
@@ -895,7 +884,7 @@ export const getDefaultProviderSettings = ({
 
 export const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
   if (!providerInfo) return null;
-  const mapped = providerInfo.apiTypes?.map((apiType) => ({
+  const apiTypesWithProviderIcon = providerInfo.apiTypes?.map((apiType) => ({
     ...apiType,
     endpoint: apiType.endpoint
       ? replaceWithVariables(apiType.endpoint, settingValues)
@@ -903,7 +892,7 @@ export const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
   }));
   return {
     ...providerInfo,
-    apiTypes: mapped,
+    apiTypes: apiTypesWithProviderIcon,
     ...(providerInfo.useTypingMindProxy !== undefined
       ? {
           useTypingMindProxy:
@@ -920,14 +909,14 @@ export const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
       : null,
     headerRows: providerInfo.headerRows
       ?.map((headerRow) => {
-        const replaceWithVariablesResult = replaceWithVariables(
+        const filledTemplate = replaceWithVariables(
           headerRow.value,
           settingValues,
         );
-        return replaceWithVariablesResult || headerRow.required
+        return filledTemplate || headerRow.required
           ? {
               ...headerRow,
-              value: replaceWithVariablesResult,
+              value: filledTemplate,
             }
           : null;
       })

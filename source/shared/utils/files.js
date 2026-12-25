@@ -90,11 +90,11 @@ export const loadExportArchive = async (attachmentsFile, onFileExtracted) => {
           "application/octet-stream";
         const lastModified =
           option.lastModified || (file.date ? file.date.getTime() : Date.now());
-        const file2 = new File([fileBlob], key, {
+        const extractedFile = new File([fileBlob], key, {
           type,
           lastModified,
         });
-        await onFileExtracted(key, file2);
+        await onFileExtracted(key, extractedFile);
       }
     }
   } catch (error) {

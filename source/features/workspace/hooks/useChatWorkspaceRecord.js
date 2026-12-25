@@ -1,12 +1,6 @@
 import { useCallback, useMemo, useRef } from "react";
-import {
-  handleStore2,
-  upsertMemory,
-} from "../../agents/MemoryCommandRuntime.js";
-import {
-  hueToColor,
-  getHueBackgroundColor,
-} from "../../../shared/utils/colors.js";
+import { removeMemory, upsertMemory } from "../../agents/MemoryCommandRuntime.js";
+import { hueToColor, getHueBackgroundColor } from "../../../shared/utils/colors.js";
 import { normalizeChats } from "../../chat/history/chatListHelpers.js";
 import { haveChatsChanged } from "../../chat/history/chatList.js";
 import { uniqueTagsByName } from "../../../shared/utils/data.js";
@@ -35,7 +29,7 @@ export function useChatWorkspaceRecord({
         }
         setUserMemories((previousUserMemories) =>
           action === "delete"
-            ? handleStore2({
+            ? removeMemory({
                 store: previousUserMemories,
                 id: memory.id,
               }).store
@@ -92,10 +86,7 @@ export function useChatWorkspaceRecord({
           };
         }),
       );
-      window.localStorage.setItem(
-        "TM_crossTabLastSynced",
-        new Date().getTime(),
-      );
+      window.localStorage.setItem("TM_crossTabLastSynced", new Date().getTime());
     }
   }, []);
   const handleScheduleSync = useCallback(

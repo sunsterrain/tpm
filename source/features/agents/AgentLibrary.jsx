@@ -1,3 +1,4 @@
+import { HistoryVersionDialog } from "./HistoryVersionDialog.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
 import { StaticCategoryNavigation } from "./StaticCategoryNavigation.jsx";
@@ -12,7 +13,7 @@ import {
 import { useSyncSettingsEnabledMap } from "../backup/syncPreferences.js";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import { AgentsStoreDialogView } from "./AgentsPageElements.jsx";
-import { AppDialog } from "../../shared/ui/Dialog.jsx";
+
 import { useAvailablePlugins } from "./SkillArchiveUtilities.js";
 import { uploadAttachment } from "../attachments/attachmentUploads.js";
 import { md5Hash } from "../../shared/utils/encryption.js";
@@ -42,22 +43,21 @@ import { MenuItem } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AgentEditor } from "./AgentEditor.jsx";
-import { AgentsMobileCategoryItem } from "./AgentsMobileCategoryItem.jsx";
-import { TrainingExamples } from "./TrainingExamples.jsx";
+import { MobileCategoryNavigation } from "./MobileCategoryNavigation.jsx";
+
 import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { Column } from "../../shared/ui/Column.jsx";
+
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { SaveAiCharacterChangesButton } from "./ui/SaveAiCharacterChangesButton.jsx";
+
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { WideSolidButton } from "./ui/WideSolidButton.jsx";
 import {
   AgentsCreateMenu,
-  AgentsHistoryVersionCancelButton,
   AgentsImportJsonMenuItem,
   CharacterListHeader,
   CreateChatacterMenu,
@@ -80,15 +80,15 @@ export function AgentLibrary({
   const { i18n } = useLingui();
   const { scheduleSync, syncStats } = useSession();
   const { installedModels, allModels } = useInstalledModels();
-  const [elevenAPIKey, setElevenAPIKey] = useState("");
-  const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
+  const [searchQuery, setSearchQuery] = useState("");
+  const debouncedValue = useDebouncedValue(searchQuery, 300);
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
-  const getCharacterVersions2 = useCallback(
+  const loadCharacterVersions = useCallback(
     async (characterID) => (await getAppStorage().get("CHARACTER_VERSIONS_" + characterID)) || [],
     [],
   );
   const { getCharacterVersions, recordNewCharacterVersion, deleteAllCharacterVersions } = {
-    getCharacterVersions: getCharacterVersions2,
+    getCharacterVersions: loadCharacterVersions,
     recordNewCharacterVersion: useCallback(async ({ characterID, versionData, revertedFromID }) => {
       const versions = await getAppStorage().get("CHARACTER_VERSIONS_" + characterID);
       const nextVersions = [
@@ -116,7 +116,7 @@ export function AgentLibrary({
   const [pinnedCharacterOrder, setPinnedCharacterOrder] = usePinnedCharacterOrder(null);
   const [isAgentsStoreDialogOpen, setIsAgentsStoreDialogOpen] = useState(false);
   const builtInAgents = useMemo(() => getBuiltInAgents(), []);
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isImportingFile, setIsImportingFile] = useState(false);
   const [characterListLayout, setCharacterListLayout] = useCharacterListLayout("grid");
   const [knowledgeBaseTags, setKnowledgeBaseTags] = useState({
     loading: true,
@@ -174,7 +174,7 @@ export function AgentLibrary({
   };
   const canUsePremiumAgents = chatRuntimeContext.userCanUse("premiumCharacters");
   const { allPlugins } = useAvailablePlugins();
-  const handleClick = (selectedCategory) => {
+  const scrollToCategory = (selectedCategory) => {
     const elementById = document.getElementById(selectedCategory);
     if (elementById) {
       elementById.scrollIntoView({
@@ -192,16 +192,16 @@ export function AgentLibrary({
     () => [...(userCharacters || []), ...(systemCharacters || [])],
     [userCharacters, systemCharacters],
   );
-  const isChatFeatureEnabledResult =
+  const canCreateCharacters =
     allowEditCreate && isChatFeatureEnabled("addNewCharacters", chatFeatures);
-  const isChatFeatureEnabledResult2 =
+  const canUseDefaultCharacters =
     isChatFeatureEnabled("defaultCharacters", chatFeatures) && !mustSignIn;
   const allowSettingModelParameters = isChatFeatureEnabled("modelParametersSettings", chatFeatures);
-  const handleFilterAgentsBySearch = useMemo(
+  const matchingAgents = useMemo(
     () => filterAgentsBySearch(allAgents, debouncedValue),
     [debouncedValue, allAgents],
   );
-  const handleUpdate = (character) => {
+  const saveCharacter = (character) => {
     const versionData = {
       ...userCharacters.find((userCharacter) => userCharacter.id === character.id),
       ...character,
@@ -237,7 +237,7 @@ export function AgentLibrary({
   );
   const filteredAgents = useMemo(
     () =>
-      handleFilterAgentsBySearch
+      matchingAgents
         .reduce(
           (accumulator, item) => {
             (item.categories?.length ? item.categories : [UNCATEGORIZED_CATEGORY]).forEach(
@@ -292,9 +292,16 @@ export function AgentLibrary({
           if (rightIndex === -1) return 1;
           return index - rightIndex;
         }),
-    [handleFilterAgentsBySearch],
+    [matchingAgents],
   );
-  const Component = ({ disabled, onClick, disabledContent, tooltipContent, icon: Icon, text }) => (
+  const renderAgentAction = ({
+    disabled,
+    onClick,
+    disabledContent,
+    tooltipContent,
+    icon: Icon,
+    text,
+  }) => (
     <button
       disabled={disabled}
       onClick={onClick}
@@ -309,7 +316,7 @@ export function AgentLibrary({
       <LibraryActionLabel>{text}</LibraryActionLabel>
     </button>
   );
-  const renderDiv = ({ className }) => (
+  const renderLibraryHeader = ({ className }) => (
     <div className={className}>
       <Heading scale="xl3" weight="bold">
         <Trans id="8Uv5e6" /* Agents */ />
@@ -326,12 +333,12 @@ export function AgentLibrary({
       placeholder={CoreI18n._({
         id: "4IdIIf" /* Search AI agents... */,
       })}
-      value={elevenAPIKey}
-      onChange={(event) => setElevenAPIKey(event.target.value)}
+      value={searchQuery}
+      onChange={(event) => setSearchQuery(event.target.value)}
       onKeyDown={(event) => {
-        if (event.key === "Escape" && elevenAPIKey !== "") {
+        if (event.key === "Escape" && searchQuery !== "") {
           event.preventDefault();
-          setElevenAPIKey("");
+          setSearchQuery("");
         }
       }}
     />
@@ -339,8 +346,8 @@ export function AgentLibrary({
   const importTrainingFiles = async (trainingFiles = []) => {
     const uploadedFiles = [];
     for (const trainingFile of trainingFiles) {
-      const uploadAttachmentResult = await uploadAttachment(trainingFile);
-      if (!uploadAttachmentResult)
+      const uploadedAttachment = await uploadAttachment(trainingFile);
+      if (!uploadedAttachment)
         throw {
           userMessage: CoreI18n._({
             id: "TdwkIA" /* Some of the training files are not available: {0} */,
@@ -349,7 +356,7 @@ export function AgentLibrary({
             },
           }),
         };
-      uploadedFiles.push(uploadAttachmentResult);
+      uploadedFiles.push(uploadedAttachment);
     }
     return uploadedFiles;
   };
@@ -370,8 +377,8 @@ export function AgentLibrary({
       versionData,
     });
   };
-  const handleClick2 = () => {
-    if (isDisabled) return;
+  const importAgentFile = () => {
+    if (isImportingFile) return;
     const inputElement = document.createElement("input");
     inputElement.type = "file";
     inputElement.accept = "application/json";
@@ -379,17 +386,17 @@ export function AgentLibrary({
       const file = event.target.files[0];
       const fileReader = new FileReader();
       fileReader.onload = async (event) => {
-        setIsDisabled(true);
+        setIsImportingFile(true);
         const toastID = toast.loading(
           CoreI18n._({
             id: "hdsaJo" /* Importing... */,
           }),
         );
-        const targetResult = event.target.result;
+        const fileContent = event.target.result;
         try {
-          const parsed = JSON.parse(targetResult);
-          const md5HashResult = md5Hash(JSON.stringify(parsed.data));
-          if (parsed.checksum !== md5HashResult) {
+          const parsed = JSON.parse(fileContent);
+          const computedChecksum = md5Hash(JSON.stringify(parsed.data));
+          if (parsed.checksum !== computedChecksum) {
             toast.error(
               CoreI18n._({
                 id: "tea9y8" /* Failed to import because the file is corrupted */,
@@ -398,8 +405,8 @@ export function AgentLibrary({
             return;
           }
           const data = parsed.data;
-          const importTrainingFilesResult = await importTrainingFiles(data.trainingFiles || []);
-          data.trainingFiles = importTrainingFilesResult;
+          const importedTrainingFiles = await importTrainingFiles(data.trainingFiles || []);
+          data.trainingFiles = importedTrainingFiles;
           handleAdd(data);
           toast.success(
             CoreI18n._({
@@ -410,7 +417,7 @@ export function AgentLibrary({
           console.error("Failed to import AI agent from JSON", error);
           toast.error(error?.userMessage || i18n._(somethingWentWrongMessage));
         } finally {
-          setIsDisabled(false);
+          setIsImportingFile(false);
           toast.dismiss(toastID);
         }
       };
@@ -420,7 +427,7 @@ export function AgentLibrary({
   };
   const renderMenu = () => (
     <Dropdown position="relative" layout="block" joined>
-      <CreateChatacterMenu data-element-id="create-chatacter" disabled={isDisabled}>
+      <CreateChatacterMenu data-element-id="create-chatacter" disabled={isImportingFile}>
         <ScreenReaderText>
           <Trans id="aR3Jrq" /* Open options */ />
         </ScreenReaderText>
@@ -431,10 +438,10 @@ export function AgentLibrary({
           <MenuItem>
             <AgentsImportJsonMenuItem
               data-element-id="agents-import-json-menu-item"
-              onClick={handleClick2}
-              disabled={isDisabled}
+              onClick={importAgentFile}
+              disabled={isImportingFile}
             >
-              {isDisabled ? (
+              {isImportingFile ? (
                 CoreI18n._({
                   id: "hdsaJo" /* Importing... */,
                 })
@@ -485,7 +492,7 @@ export function AgentLibrary({
               setEditingCharacter(null);
             }}
             onAdd={handleAdd}
-            onUpdate={handleUpdate}
+            onUpdate={saveCharacter}
             availableModels={installedModels}
             allowSelectModelAutoFill={isChatFeatureEnabled("modelSettings", chatFeatures)}
             showModelSection={isChatFeatureEnabled("modelSettings", chatFeatures)}
@@ -510,14 +517,14 @@ export function AgentLibrary({
       ) : (
         <div>
           <CharacterListHeader data-element-id="character-list-header">
-            {renderDiv({
+            {renderLibraryHeader({
               className: "space-y-1",
             })}
             <Row gap="2" align="none">
               {renderSearchInput({
                 className: "relative w-full",
               })}
-              {isChatFeatureEnabledResult ? (
+              {canCreateCharacters ? (
                 <Row antialiased rounded="xl" justify="start">
                   <WideSolidButton
                     data-element-id="create-chatacter"
@@ -528,7 +535,7 @@ export function AgentLibrary({
                   {renderMenu()}
                 </Row>
               ) : null}
-              {isChatFeatureEnabledResult2 ? (
+              {canUseDefaultCharacters ? (
                 <ThemedButton
                   data-element-id="agents-browse-button"
                   onClick={() => setIsAgentsStoreDialogOpen(true)}
@@ -542,7 +549,7 @@ export function AgentLibrary({
               ) : null}
             </Row>
           </CharacterListHeader>
-          {renderDiv({
+          {renderLibraryHeader({
             className: "block lg:hidden px-6 pt-4 space-y-1",
           })}
           <StickyAgentHeaderMobileSection data-element-id="sticky-agent-header-mobile">
@@ -550,9 +557,9 @@ export function AgentLibrary({
               {renderSearchInput({
                 className: "relative grow w-full",
               })}
-              {isChatFeatureEnabledResult || isChatFeatureEnabledResult2 ? (
+              {canCreateCharacters || canUseDefaultCharacters ? (
                 <LibraryActionsRow>
-                  {isChatFeatureEnabledResult ? (
+                  {canCreateCharacters ? (
                     <LibraryToolbarRow>
                       <WideSolidButton
                         data-element-id="create-chatacter"
@@ -567,7 +574,7 @@ export function AgentLibrary({
                       {renderMenu()}
                     </LibraryToolbarRow>
                   ) : null}
-                  {isChatFeatureEnabledResult2 ? (
+                  {canUseDefaultCharacters ? (
                     <ThemedButton
                       data-element-id="agents-browse-button"
                       onClick={() => setIsAgentsStoreDialogOpen(true)}
@@ -583,9 +590,9 @@ export function AgentLibrary({
               ) : null}
             </SplitRow>
             {mustSignIn || !showAgents ? null : (
-              <AgentsMobileCategoryItem
+              <MobileCategoryNavigation
                 items={filteredAgents}
-                onClick={handleClick}
+                onClick={scrollToCategory}
                 selectedCategory={selectedCategory}
               />
             )}
@@ -594,7 +601,7 @@ export function AgentLibrary({
             mustSignIn={mustSignIn}
             showAgents={showAgents}
             filteredAgents={filteredAgents}
-            handleClick={handleClick}
+            handleSelectAgent={scrollToCategory}
             selectedCategory={selectedCategory}
             setCharacterListLayout={setCharacterListLayout}
             characterListLayout={characterListLayout}
@@ -602,7 +609,7 @@ export function AgentLibrary({
             setCharacterListSortBy={setCharacterListSortBy}
             setEditingCharacter={setEditingCharacter}
             canUsePremiumAgents={canUsePremiumAgents}
-            renderAgentAction={Component}
+            renderAgentAction={renderAgentAction}
             setUserCharacters={setUserCharacters}
             userCharacters={userCharacters}
             scheduleSync={scheduleSync}
@@ -611,27 +618,29 @@ export function AgentLibrary({
             deleteAllCharacterVersions={deleteAllCharacterVersions}
             characterSettings={characterSettings}
             setCharacterSettings={setCharacterSettings}
-            handleUpdate={handleUpdate}
+            handleUpdate={saveCharacter}
             pinnedCharacterOrder={pinnedCharacterOrder}
             setPinnedCharacterOrder={setPinnedCharacterOrder}
             onCharacterSelected={onCharacterSelected}
             allowEditCreate={allowEditCreate}
             debouncedValue={debouncedValue}
-            isChatFeatureEnabledResult={isChatFeatureEnabledResult}
+            canAddNew={canCreateCharacters}
             setShowAddCharacter={setShowAddCharacter}
           />
         </div>
       )}
-      {isChatFeatureEnabledResult2 ? (
+      {canUseDefaultCharacters ? (
         <AgentsStoreDialogView
           open={isAgentsStoreDialogOpen}
           setOpen={setIsAgentsStoreDialogOpen}
           onSelected={(event) => {
-            const mapped = event
+            const importedAgents = event
               .map((id) => {
-                const found = builtInAgents.find((builtInAgent) => builtInAgent.id === id);
+                const matchingBuiltInAgent = builtInAgents.find(
+                  (builtInAgent) => builtInAgent.id === id,
+                );
                 if (!(allAgents || []).find((agent) => agent.id === id || agent.sourceID === id))
-                  return found;
+                  return matchingBuiltInAgent;
               })
               .filter(Boolean)
               .map((item) => ({
@@ -639,9 +648,9 @@ export function AgentLibrary({
                 id: "a-" + uuidv4(),
                 sourceID: item.id,
               }));
-            setUserCharacters([...(userCharacters || []), ...mapped]);
+            setUserCharacters([...(userCharacters || []), ...importedAgents]);
             scheduleSync();
-            mapped.forEach((versionData) => {
+            importedAgents.forEach((versionData) => {
               recordNewCharacterVersion({
                 characterID: versionData.id,
                 versionData,
@@ -658,92 +667,19 @@ export function AgentLibrary({
           }
         />
       ) : null}
-      <AppDialog
-        data-element-id="agents-history-version-dialog"
-        fiveXlWide={true}
-        open={!!matchingCharacterVersion}
-        setOpen={() => {
-          setMatchingCharacterVersion(null);
-        }}
-        showCloseButton={false}
-      >
-        <div className="min-h-screen">
-          {matchingCharacterVersion ? (
-            <Column gap="4">
-              <TrainingExamples
-                character={matchingCharacterVersion.data}
-                showKnowledgeBaseSection={true}
-                allModels={allModels}
-              />
-              <Row gap="2" justify="center" align="none">
-                {matchingCharacterVersion.id === historyVersions[0]?.id ? (
-                  <SaveAiCharacterChangesButton
-                    onClick={() => {
-                      setMatchingCharacterVersion(null);
-                    }}
-                  >
-                    <span>
-                      <Trans id="yz7wBu" /* Close */ />
-                    </span>
-                  </SaveAiCharacterChangesButton>
-                ) : (
-                  <>
-                    <SaveAiCharacterChangesButton
-                      onClick={() => {
-                        if (!matchingCharacterVersion || !editingCharacter) return;
-                        const found = userCharacters.find(
-                          (userCharacter) => userCharacter.id === editingCharacter.id,
-                        );
-                        if (!found) return;
-                        const versionData = {
-                          ...found,
-                          ...matchingCharacterVersion.data,
-                          syncedAt: null,
-                        };
-                        setUserCharacters((previousUserCharacters) =>
-                          previousUserCharacters.map((previousUserCharacter) =>
-                            previousUserCharacter.id === found.id
-                              ? versionData
-                              : previousUserCharacter,
-                          ),
-                        );
-                        scheduleSync();
-                        recordNewCharacterVersion({
-                          characterID: versionData.id,
-                          versionData,
-                          revertedFromID: matchingCharacterVersion.id,
-                        });
-                        setShowAddCharacter(false);
-                        setEditingCharacter(null);
-                        setMatchingCharacterVersion(null);
-                        toast.success(
-                          CoreI18n._({
-                            id: "sRepeD" /* Successfully rolled back to the previous version of the AI agent */,
-                          }),
-                        );
-                      }}
-                    >
-                      <span>
-                        <Trans id="vHfdKp" /* Rollback */ />
-                      </span>
-                    </SaveAiCharacterChangesButton>
-                    <AgentsHistoryVersionCancelButton
-                      data-element-id="agents-history-version-cancel-button"
-                      onClick={() => {
-                        setMatchingCharacterVersion(null);
-                      }}
-                    >
-                      <span>
-                        <Trans id="dEgA5A" /* Cancel */ />
-                      </span>
-                    </AgentsHistoryVersionCancelButton>
-                  </>
-                )}
-              </Row>
-            </Column>
-          ) : null}
-        </div>
-      </AppDialog>
+      <HistoryVersionDialog
+        matchingCharacterVersion={matchingCharacterVersion}
+        setMatchingCharacterVersion={setMatchingCharacterVersion}
+        allModels={allModels}
+        historyVersions={historyVersions}
+        editingCharacter={editingCharacter}
+        userCharacters={userCharacters}
+        setUserCharacters={setUserCharacters}
+        scheduleSync={scheduleSync}
+        recordNewCharacterVersion={recordNewCharacterVersion}
+        setShowAddCharacter={setShowAddCharacter}
+        setEditingCharacter={setEditingCharacter}
+      />
     </>
   );
 }

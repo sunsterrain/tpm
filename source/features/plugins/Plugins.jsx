@@ -10,21 +10,21 @@ import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { PluginImportDialog } from "./PluginImportDialog.jsx";
 import { PluginEditor } from "./PluginEditor.jsx";
 import { PluginManager } from "./PluginManager.jsx";
-import { PluginsShareLinkButton } from "./PluginsShareLinkButton.jsx";
+import { SharePluginPanel } from "./SharePluginPanel.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import {
-  ImportAPluginViaUrlCard,
-  ImportAPluginViaUrlSection,
+  PluginImportLayout,
+  PluginImportIntroduction,
   PluginUrlInput,
   PluginsImportUrlFormColumn,
 } from "./PluginsElements.jsx";
 
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
-  const [id, setId] = useState("");
+  const [sharedPluginID, setSharedPluginID] = useState("");
   const [plugin, setPlugin] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [plugin2, setPlugin2] = useState(null);
+  const [newPlugin, setNewPlugin] = useState(null);
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const { allPlugins, chatPlugins } = useAvailablePlugins();
   const [isImportUrlOpen, setIsImportUrlOpen] = useState(false);
@@ -34,13 +34,13 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
     !chatRuntimeContext?.serverHostConfig.managed ||
     chatRuntimeContext?.serverHostConfig.allowUserAPIKey;
   return (
-    <ImportAPluginViaUrlCard>
+    <PluginImportLayout>
       <PluginImportDialog
-        open={!!id}
+        open={!!sharedPluginID}
         setOpen={() => {
-          setId("");
+          setSharedPluginID("");
         }}
-        id={id}
+        sharedPluginID={sharedPluginID}
         chatPlugins={chatPlugins}
       />
       <PluginManager
@@ -51,7 +51,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
         chatPlugins={chatPlugins}
         onCreatePlugin={() => {
           setIsOpen(true);
-          setPlugin2(createNewPlugin());
+          setNewPlugin(createNewPlugin());
         }}
         onImportPlugin={() => {
           setIsImportUrlOpen(true);
@@ -60,11 +60,11 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
       />
       <AppDialog
         data-element-id="plugins-share-dialog"
-        wide={true}
+        size="lg"
         open={!!plugin}
         setOpen={() => setPlugin(null)}
       >
-        <PluginsShareLinkButton
+        <SharePluginPanel
           plugin={plugin}
           onOpenManageSharedLinks={() => {
             onOpenManageSharedLinks();
@@ -75,33 +75,30 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
       </AppDialog>
       <AppDialog
         data-element-id="plugins-create-dialog"
-        sevenXlWide={true}
+        size="7xl"
         open={isOpen}
         setOpen={() => {}}
         showCloseButton={false}
       >
-        {plugin2 ? (
+        {newPlugin ? (
           <PluginEditor
-            plugin={plugin2}
+            plugin={newPlugin}
             onCanceled={() => {
               setIsOpen(false);
-              setPlugin2(null);
+              setNewPlugin(null);
             }}
             onSaved={(event) => {
               setInstalledPlugins((previousInstalledPlugins) =>
                 [...previousInstalledPlugins, event].filter(
                   (item, index, list) =>
-                    index ===
-                    list.findIndex(
-                      (otherPlugin) => otherPlugin.uuid === item.uuid,
-                    ),
+                    index === list.findIndex((otherPlugin) => otherPlugin.uuid === item.uuid),
                 ),
               );
               setIsOpen(false);
-              setPlugin2(null);
+              setNewPlugin(null);
             }}
             showTypingMindCustomAds={true}
-            key={plugin2.uuid}
+            key={newPlugin.uuid}
           />
         ) : null}
       </AppDialog>
@@ -112,9 +109,9 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
         showCloseButton={false}
       >
         <div>
-          <ImportAPluginViaUrlSection>
+          <PluginImportIntroduction>
             <Trans id="m5Z2VD" /* Import a plugin via URL: */ />
-          </ImportAPluginViaUrlSection>
+          </PluginImportIntroduction>
           <PluginsImportUrlFormColumn
             as="form"
             data-element-id="plugins-import-url-form"
@@ -122,10 +119,8 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               event.preventDefault();
               const targetUrlValue = event.target.url.value;
               const [match, sharedID, legacyID] =
-                PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.exec(
-                  targetUrlValue,
-                );
-              setId(sharedID || legacyID);
+                PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.exec(targetUrlValue);
+              setSharedPluginID(sharedID || legacyID);
               setIsImportUrlOpen(false);
             }}
           >
@@ -134,9 +129,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               type="text"
               name="url"
               required={true}
-              pattern={
-                PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.source
-              }
+              pattern={PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.source}
               placeholder={i18n._({
                 id: "16o4lC" /* Enter the plugin URL */,
               })}
@@ -154,37 +147,10 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
           </PluginsImportUrlFormColumn>
         </div>
       </AppDialog>
-    </ImportAPluginViaUrlCard>
+    </PluginImportLayout>
   );
 }
 
 export const PluginsApi = {
   default: Plugins,
 };
-
-export {
-  httpMethodOptions,
-  requestBodyFormatOptions,
-  responseTransformOptions,
-  MCP_CONFIG_EXAMPLE,
-  pluginFunctionTypeOptions,
-  oauthBodyFormatOptions,
-  authTypeOptions,
-  PluginValidationError,
-  getPluginIconUrl,
-  skillCatalog,
-  pluginCatalog,
-} from "./pluginsHelpers.js";
-export {
-  PluginsPermissionCheckboxView,
-  AddToStoreCardButton,
-  StoreSectionHeader,
-  ExpandingSearchInput,
-} from "./PluginStoreElements.jsx";
-export {
-  useEnabledPluginsMap,
-  useUserPluginSettings,
-  useCachedPluginPreviewSettings,
-  useDeletedPluginIDs,
-} from "./pluginPreferences.js";
-export { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";

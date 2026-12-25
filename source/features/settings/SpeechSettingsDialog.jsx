@@ -13,7 +13,7 @@ export function SpeechSettingsDialog({ open, setOpen }) {
   return (
     <AppDialog
       data-element-id="speech-settings-dialog"
-      wide={true}
+      size="lg"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}

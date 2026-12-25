@@ -1,5 +1,5 @@
 import { Button } from "../../shared/ui/Button.jsx";
-import { KeyVerticalIcon } from "../../i18n/AccountLocaleAndAuthIcons.jsx";
+import { KeyVerticalIcon } from "../../shared/icons/KeyVerticalIcon.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 

@@ -12,7 +12,7 @@ export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }) {
       open={open}
       setOpen={setOpen}
       showCloseButton={false}
-      wide={true}
+      size="lg"
     >
       <DialogHeading mb="4">
         <Trans id="hFjdEL" /* Search Knowledge Base */ />

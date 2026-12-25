@@ -1,33 +1,19 @@
-import { StatusDot } from "../../../shared/ui/StatusDot.jsx";
+import { OutputSettingLabel } from "./OutputSettingLabel.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
-import { NameFieldLabel } from "../ui/NameFieldLabel.jsx";
 import { DarkSelectField } from "../ui/DarkSelectField.jsx";
 
 export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
   return (
     <Column data-element-id="output-writing-setting-container" gapY="1">
-      <NameFieldLabel
-        data-element-id="output-writing-setting-title"
+      <OutputSettingLabel
+        elementIdPrefix="output-writing-setting"
         label={<Trans id="R2ZXpR" /* Writing Style */ />}
-      >
-        {outputStyle !== "" ? (
-          <>
-            <StatusDot tone="attention" />
-            <LinkButton
-              data-element-id="output-writing-setting-reset-button"
-              onClick={() => {
-                setOutputStyle("");
-              }}
-              weight="semibold"
-              scale="sm"
-            >
-              <Trans id="OfhWJH" /* Reset */ />
-            </LinkButton>
-          </>
-        ) : null}
-      </NameFieldLabel>
+        isChanged={outputStyle !== ""}
+        onReset={() => {
+          setOutputStyle("");
+        }}
+      />
       <DarkSelectField
         data-element-id="output-writing-setting-options"
         value={outputStyle}

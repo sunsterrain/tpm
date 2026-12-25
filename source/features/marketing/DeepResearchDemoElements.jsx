@@ -1,6 +1,6 @@
 import { Text } from "../../shared/ui/Text.jsx";
 
-export function DeepResearch0ResearchPlanText(props) {
+export function ResearchPlanText(props) {
   return (
     <Text
       layout="start"

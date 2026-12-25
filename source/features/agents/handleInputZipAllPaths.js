@@ -25,13 +25,11 @@ export const handleInputZipAllPaths = async ({
     );
   const skillMarkdown = await skillFile.async("string");
   const { frontmatter, body } = parseSkillFrontmatter(skillMarkdown);
-  const validateSkillFrontmatterResult = validateSkillFrontmatter(frontmatter, {
+  const frontmatterCheck = validateSkillFrontmatter(frontmatter, {
     dirName: folderName,
   });
-  if (!validateSkillFrontmatterResult.ok)
-    throw Error(
-      `SKILL.md is invalid: ${validateSkillFrontmatterResult.errors.join(" ")}`,
-    );
+  if (!frontmatterCheck.ok)
+    throw Error(`SKILL.md is invalid: ${frontmatterCheck.errors.join(" ")}`);
   const text = folderName ? `Skill "${folderName}"` : "The .zip";
   const resourcesZip = new (await loadJSZip())();
   const resourcesIndex = [];
@@ -57,7 +55,8 @@ export const handleInputZipAllPaths = async ({
       throw Error(
         `Resource "${sliced}" is ${resourceBytes.byteLength} bytes — the per-file limit is ${MAX_SKILL_RESOURCE_BYTES}.`,
       );
-    if ((number += resourceBytes.byteLength) > MAX_SKILL_BUNDLE_BYTES)
+    number += resourceBytes.byteLength;
+    if (number > MAX_SKILL_BUNDLE_BYTES)
       throw Error(
         `${text} exceeds the ${MAX_SKILL_BUNDLE_BYTES}-byte total resource limit. Trim the bundle and try again.`,
       );

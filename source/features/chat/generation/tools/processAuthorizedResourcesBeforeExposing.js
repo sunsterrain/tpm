@@ -5,8 +5,8 @@ import { parseAttachmentWithCache } from "../../../attachments/AttachmentTextExt
 
 export async function processAuthorizedResourcesBeforeExposing(resources) {
   if (!resources) return resources;
-  const cloneValueResult = cloneValue(resources);
-  const { userMessage, previousRunOutput } = cloneValueResult;
+  const clonedValue = cloneValue(resources);
+  const { userMessage, previousRunOutput } = clonedValue;
   if (userMessage) {
     const [message] = await this._createPresignedURLsForMessageAttachments(
       await this._resolveAttachmentRefs([userMessage]),
@@ -27,15 +27,17 @@ export async function processAuthorizedResourcesBeforeExposing(resources) {
         return attachment;
       }),
     );
-    cloneValueResult.userMessage = pluginInput;
+    clonedValue.userMessage = pluginInput;
   }
   if (Array.isArray(previousRunOutput?.cards)) {
-    const mapped = previousRunOutput.cards
+    const attachmentIDs = previousRunOutput.cards
       .filter((card) => card?.type === ATTACHMENT_REF_TYPE)
       .map((card) => card.id);
     const items =
-      (mapped.length && (await this.getAttachmentsByIDs?.(mapped))) || [];
-    const mapped2 = previousRunOutput.cards.map((card) => {
+      (attachmentIDs.length &&
+        (await this.getAttachmentsByIDs?.(attachmentIDs))) ||
+      [];
+    const authorizedCards = previousRunOutput.cards.map((card) => {
       if (card?.type === ATTACHMENT_REF_TYPE) {
         const found = items.find((item) => item.id === card.id);
         return found
@@ -57,9 +59,9 @@ export async function processAuthorizedResourcesBeforeExposing(resources) {
           }
         : card;
     });
-    if (mapped2.some((item) => item.type === "tm_image_file")) {
+    if (authorizedCards.some((item) => item.type === "tm_image_file")) {
       const presignedCards =
-        await this._createPresignedURLsForAttachments(mapped2);
+        await this._createPresignedURLsForAttachments(authorizedCards);
       previousRunOutput.cards = await Promise.all(
         presignedCards.map(async (presignedCard) => {
           if (presignedCard.type !== "tm_image_file") return presignedCard;
@@ -79,5 +81,5 @@ export async function processAuthorizedResourcesBeforeExposing(resources) {
       );
     }
   }
-  return cloneValueResult;
+  return clonedValue;
 }

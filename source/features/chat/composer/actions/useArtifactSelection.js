@@ -25,12 +25,12 @@ export function useArtifactSelection({
     const map = new Map();
     for (let index = items.length - 1; index >= 0; index--) {
       const item = items[index];
-      const PluginIdentityResult = PluginIdentity(item);
-      const versions = map.get(PluginIdentityResult);
+      const artifactGroupID = PluginIdentity(item);
+      const versions = map.get(artifactGroupID);
       if (versions) {
         versions.unshift(item);
       } else {
-        map.set(PluginIdentityResult, [item]);
+        map.set(artifactGroupID, [item]);
       }
     }
     return map;

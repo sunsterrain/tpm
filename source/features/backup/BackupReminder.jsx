@@ -1,9 +1,7 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { useRemindBackupDone, useLastReminded } from "./syncPreferences.js";
-import {
-  ShieldHalfIcon,
-  DatabaseIcon,
-} from "../../shared/icons/ReactIconsLargeSolidPack.js";
+import { ShieldHalfIcon } from "../../shared/icons/ShieldHalfIcon.jsx";
+import { DatabaseSolidIcon } from "../../shared/icons/DatabaseSolidIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -23,11 +21,28 @@ import {
   SetupBackupSyncColumn,
 } from "./BackupReminderElements.jsx";
 
-export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
+function ReminderCheckbox({ elementId, checked, onCheckedChange, label }) {
+  return (
+    <FieldLabel layout="rowStart" gap="1">
+      <input
+        data-element-id={elementId}
+        type="checkbox"
+        className="me-2"
+        checked={checked}
+        onChange={(event) => {
+          onCheckedChange(event.target.checked);
+        }}
+      />
+      <Text scale="sm">{label}</Text>
+    </FieldLabel>
+  );
+}
+
+export function BackupReminder({ open, setOpen, setIsBackupSyncDialogOpen }) {
   const [remindBackupDone, setRemindBackupDone] = useRemindBackupDone(false);
   const [lastReminded, setLastReminded] = useLastReminded(0);
-  const [isChecked, setIsChecked] = useState(false);
-  const [isChecked2, setIsChecked2] = useState(false);
+  const [hasConfirmedBackup, setHasConfirmedBackup] = useState(false);
+  const [dontRemindAgain, setDontRemindAgain] = useState(false);
   const [shouldRemind, setShouldRemind] = useState(false);
   useMountEffect(() => {
     if (remindBackupDone && Date.now() - (lastReminded || 0) > 2592e6) {
@@ -40,7 +55,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       open={open}
       setOpen={() => {}}
       showCloseButton={false}
-      max={true}
+      size="3xl"
       position="top"
     >
       <KeepYourDataSafeHeading>
@@ -92,19 +107,19 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
             data-element-id="remind-backup-sync-setup-button"
             onClick={() => {
               setOpen(false);
-              if (isChecked2) {
+              if (dontRemindAgain) {
                 setRemindBackupDone(true);
                 setLastReminded(Date.now());
               }
               setTimeout(() => {
-                setOpenBackupSync(true);
+                setIsBackupSyncDialogOpen(true);
               }, 700);
             }}
             type="submit"
             layout="inlineCenter"
             padding="md"
           >
-            <DatabaseIcon className="w-4 h-4" />
+            <DatabaseSolidIcon className="w-4 h-4" />
             <span>
               <Trans id="ah70YE" /* Setup Backup & Sync */ />
             </span>
@@ -132,52 +147,40 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           </div>
           <Stack my="4" space="2">
             <div>
-              <FieldLabel layout="rowStart" gap="1">
-                <input
-                  data-element-id="remind-backup-sync-understood-checkbox"
-                  type="checkbox"
-                  className="me-2"
-                  checked={isChecked}
-                  onChange={(event) => {
-                    setIsChecked(event.target.checked);
-                  }}
-                />
-                <Text scale="sm">
+              <ReminderCheckbox
+                elementId="remind-backup-sync-understood-checkbox"
+                checked={hasConfirmedBackup}
+                onCheckedChange={setHasConfirmedBackup}
+                label={
                   <Trans
                     id="rNQi7X" /* I understand that my chat history will be lost if my browser cache or site data is cleared... */
                   />
-                </Text>
-              </FieldLabel>
+                }
+              />
             </div>
             <div>
-              <FieldLabel layout="rowStart" gap="1">
-                <input
-                  data-element-id="remind-backup-sync-dont-show-checkbox"
-                  type="checkbox"
-                  className="me-2"
-                  checked={isChecked2}
-                  onChange={(event) => {
-                    setIsChecked2(event.target.checked);
-                  }}
-                />
-                <Text scale="sm">
+              <ReminderCheckbox
+                elementId="remind-backup-sync-dont-show-checkbox"
+                checked={dontRemindAgain}
+                onCheckedChange={setDontRemindAgain}
+                label={
                   <Trans
                     id="HdQ8cc" /* Do not show this message again for 30 days (you can enable Backup & Sync in settings later... */
                   />
-                </Text>
-              </FieldLabel>
+                }
+              />
             </div>
           </Stack>
           <RemindBackupSyncConfirmSkipButton
             data-element-id="remind-backup-sync-confirm-skip-button"
-            disabled={!isChecked}
+            disabled={!hasConfirmedBackup}
             onClick={() => {
-              if (isChecked2) {
+              if (dontRemindAgain) {
                 setRemindBackupDone(true);
                 setLastReminded(Date.now());
               }
               setShouldRemind(false);
-              setIsChecked(false);
+              setHasConfirmedBackup(false);
               setOpen(false);
             }}
             type="submit"

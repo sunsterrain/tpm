@@ -70,24 +70,24 @@ async function validateLibraries(libraries = []) {
     libraries.some((library) => typeof library != "string")
   )
     throw Error("libraries must be an array of library names.");
-  const filtered = libraries.filter(
+  const matchingLibraries = libraries.filter(
     (library) => !TOOLBOX_BUILTIN_LIBRARIES.includes(library),
   );
-  if (filtered.length)
+  if (matchingLibraries.length)
     throw Error(
-      `Unsupported Toolbox libraries: ${filtered.join(", ")}. Available libraries: ${TOOLBOX_BUILTIN_LIBRARIES.join(", ")}.`,
+      `Unsupported Toolbox libraries: ${matchingLibraries.join(", ")}. Available libraries: ${TOOLBOX_BUILTIN_LIBRARIES.join(", ")}.`,
     );
   if (new Set(libraries).size !== libraries.length)
     throw Error("libraries must not contain duplicate names.");
   return (
     await Promise.all(libraries.map((library) => options[library]()))
   ).flatMap(
-    ({ default: default2 }) =>
-      default2.libraries || [
+    ({ default: bundle }) =>
+      bundle.libraries || [
         {
-          name: default2.name,
-          hash: default2.hash,
-          code: default2.code,
+          name: bundle.name,
+          hash: bundle.hash,
+          code: bundle.code,
         },
       ],
   );
@@ -240,12 +240,12 @@ export function assertInlineContentFits({
   maxRequestLength,
 }) {
   if (executionLength + attachmentsLength <= maxRequestLength) return;
-  const attachmentsLength2 = Math.max(0, maxRequestLength - executionLength);
-  const ErrorResult = Error(
-    `The selected attachments are too large for one Toolbox call. They total about ${formatBase64Size(attachmentsLength)}, but this call can accept at most ${formatBase64Size(attachmentsLength2)} of attachments; the selected libraries or packages share the same request limit. Select fewer or smaller attachments per call, request only libraries or packages that are not already loaded in the session, or ask the user for a smaller file.`,
+  const maxAttachmentsLength = Math.max(0, maxRequestLength - executionLength);
+  const toolboxError = Error(
+    `The selected attachments are too large for one Toolbox call. They total about ${formatBase64Size(attachmentsLength)}, but this call can accept at most ${formatBase64Size(maxAttachmentsLength)} of attachments; the selected libraries or packages share the same request limit. Select fewer or smaller attachments per call, request only libraries or packages that are not already loaded in the session, or ask the user for a smaller file.`,
   );
-  ErrorResult.code = "ATTACHMENTS_TOO_LARGE";
-  throw ErrorResult;
+  toolboxError.code = "ATTACHMENTS_TOO_LARGE";
+  throw toolboxError;
 }
 
 export const estimateBase64Length = (metadataSize) =>

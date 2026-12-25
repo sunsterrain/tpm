@@ -1,0 +1,136 @@
+import {
+  FooterCallToAction,
+  ResponsiveGridSection,
+  MarketingFooterHeading,
+  PageFooterNewsletterEmailInput,
+  PageFooterNewsletterSubmitButton,
+  FooterDecoration,
+} from "./MarketingFooterElements.jsx";
+import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
+import { Trans, useLingui } from "@lingui/react";
+import { Text } from "../../shared/ui/Text.jsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { Column } from "../../shared/ui/Column.jsx";
+import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
+import { TurnstileWidget } from "../authentication/TurnstileWidget.jsx";
+
+export function FooterSignUpPanel({
+  rememberPageLocale,
+  handleBuyLicenseKey,
+  handleTryForFree,
+  handleSubmit,
+  email,
+  setEmail,
+  setShowOnVerifyRefreshKey,
+  isSubmitting,
+  showOnVerifyRefreshKey,
+  turnstileToken,
+  setCfToken,
+  refreshKey,
+}) {
+  const { _ } = useLingui();
+  return (
+    <FooterCallToAction as="section">
+      <ResponsiveGridSection>
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            md: 5,
+          }}
+          gap={6}
+          className="z-10 relative"
+        >
+          <div className="md:col-span-3 space-y-5">
+            <MarketingFooterHeading>
+              <Trans
+                id="1q5uLv"
+                /* Set up your own <0> AI workspace now</0> */ components={{
+                  0: <Text inlineBlock />,
+                }}
+              />
+            </MarketingFooterHeading>
+            <CenteredRow className="md:justify-start" gap="2">
+              <ThemedButton
+                data-element-id="page-footer-buy-license-button"
+                onClick={() => {
+                  rememberPageLocale();
+                  handleBuyLicenseKey?.();
+                }}
+                group
+                fitWidth
+              >
+                <Trans id="Wc4YZZ" /* Get a lifetime license */ />
+              </ThemedButton>
+              {handleTryForFree ? (
+                <ThemedButton
+                  data-element-id="page-footer-try-free-button"
+                  onClick={handleTryForFree}
+                  group
+                  fitWidth
+                  theme="white"
+                >
+                  <Trans id="XjMylT" /* Try for free */ />
+                </ThemedButton>
+              ) : null}
+            </CenteredRow>
+          </div>
+          <Column className="md:col-span-2" gap="2" gapLg="4">
+            <Paragraph layout="start" scale="sm" className="text-slate-200">
+              <Trans
+                id="1eJWrj" /* Get notified about new features and future giveaways by subscribing to our newsletter 👇 */
+              />
+            </Paragraph>
+            <WrappingRow
+              as="form"
+              data-element-id="page-footer-newsletter-form"
+              onSubmit={handleSubmit}
+              gap="2"
+              align="center"
+              fullWidth
+            >
+              <PageFooterNewsletterEmailInput
+                data-element-id="page-footer-newsletter-email-input"
+                placeholder={_({
+                  id: "C3nD_1" /* Enter your email */,
+                })}
+                type="email"
+                name="email"
+                id="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                onFocus={() => setShowOnVerifyRefreshKey(true)}
+                required={true}
+              />
+              <PageFooterNewsletterSubmitButton
+                data-element-id="page-footer-newsletter-submit-button"
+                type="submit"
+                disabled={isSubmitting || (showOnVerifyRefreshKey && !turnstileToken)}
+              >
+                {isSubmitting
+                  ? _({
+                      id: "GDNcGc" /* Subscribing */,
+                    })
+                  : _({
+                      id: "qmm0gd" /* Notify Me */,
+                    })}
+              </PageFooterNewsletterSubmitButton>
+              {showOnVerifyRefreshKey ? (
+                <TurnstileWidget setCfToken={setCfToken} refreshKey={refreshKey} />
+              ) : null}
+            </WrappingRow>
+          </Column>
+        </ResponsiveGrid>
+        <FooterDecoration>
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/assets/landing-page/YCMCbxm.webp"
+            className="sm:w-32 sm:h-32 w-20 h-20"
+          />
+        </FooterDecoration>
+      </ResponsiveGridSection>
+    </FooterCallToAction>
+  );
+}

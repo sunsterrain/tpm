@@ -17,7 +17,7 @@ export const PageFooterLink = ({
   localizeHref,
   rememberPageLocale,
 }) => {
-  const mapped = data.map((item) => {
+  const links = data.map((item) => {
     const link = item.link;
     if (link?.startsWith("/"))
       return {
@@ -42,7 +42,7 @@ export const PageFooterLink = ({
     <Stack textAlign="start" space="2">
       <FooterLinkCaption>{name}</FooterLinkCaption>
       <ul>
-        {mapped.map((link, index) => (
+        {links.map((link, index) => (
           <li key={index}>
             <PageFooter
               data-element-id="page-footer-link"

@@ -28,16 +28,16 @@ export async function checkAndExecuteTools({
 }) {
   let setIntervalResult;
   const toolCallsFromMessage = getToolCallsFromMessage(message);
-  class f extends Error {}
+  class ToolAbortedError extends Error {}
   const promise = new Promise((resolve, reject) => {
     setIntervalResult = setInterval(() => {
       if (this.abortController.signal.aborted) {
-        reject(new f());
+        reject(new ToolAbortedError());
         clearInterval(setIntervalResult);
       }
     }, 200);
   });
-  const _ = new Promise((resolve, reject) =>
+  const timeoutPromise = new Promise((resolve, reject) =>
     setTimeout(
       () =>
         reject(
@@ -51,21 +51,21 @@ export async function checkAndExecuteTools({
   try {
     const items = await Promise.race([
       promise,
-      _,
+      timeoutPromise,
       Promise.all(
         toolCallsFromMessage.map(async (item) => {
           if (modelInfo && !modelInfo.pluginSupported)
             throw new UnsupportedPluginModelError(
               "Plugins aren't supported for the current model. Select a compatible model to enable this feature.",
             );
-          const arguments2 = item.function.arguments;
+          const toolArguments = item.function.arguments;
           const originalFuncName =
             functionNamePluginMap[item.function.name]?.originalFuncName || item.function.name;
           const pluginUUID = functionNamePluginMap[originalFuncName]?.pluginUUID;
           const executeTool = async () => {
             const plugin = pluginUUID && plugins.find((plugin) => plugin.uuid === pluginUUID);
             if (!plugin) throw Error(`Handler for function ${originalFuncName} not found.`);
-            const _ = {
+            const internalToolHandlers = {
               [SEARCH_KB_PLUGIN.uuid]: {
                 [SEARCH_KB_PLUGIN.id]: this._knowledgeBaseHandler,
               },
@@ -89,7 +89,8 @@ export async function checkAndExecuteTools({
                 [MEMORY_COMMAND_FUNCTION_ID]: this._memoryCmdHandler,
               },
             };
-            const toolHandler = _[plugin.uuid]?.[originalFuncName] || this._pluginHandler;
+            const toolHandler =
+              internalToolHandlers[plugin.uuid]?.[originalFuncName] || this._pluginHandler;
             if (this.checkPluginUsageLimit && !(await this.checkPluginUsageLimit(pluginUUID)))
               return this._toolErrorMessage({
                 name: item.function.name,
@@ -112,16 +113,16 @@ export async function checkAndExecuteTools({
                   (!activeMessage.pluginUUID &&
                     [plugin.id, ...filtered].includes(activeMessage.name))),
             );
-            const found = pluginFunctions.find(
+            const matchingPluginFunction = pluginFunctions.find(
               (pluginFunction) =>
                 pluginFunction.id === functionNamePluginMap[originalFuncName].pluginFunctionID,
             );
             return await toolHandler({
               callID: item.id,
               plugin,
-              targetPluginFunction: found,
+              targetPluginFunction: matchingPluginFunction,
               name: originalFuncName,
-              params: arguments2,
+              params: toolArguments,
               contextVariables,
               agent,
               modelInfo,
@@ -131,7 +132,7 @@ export async function checkAndExecuteTools({
               },
             });
           };
-          const _ = Date.now();
+          const startedAt = Date.now();
           let toolResult = await executeTool();
           const now = Date.now();
           if (!(toolResult && typeof toolResult == "object")) {
@@ -150,7 +151,7 @@ export async function checkAndExecuteTools({
             ? {
                 ...toolResult,
                 toolExecution: {
-                  startedAt: _,
+                  startedAt,
                   finishedAt: now,
                 },
               }
@@ -168,7 +169,7 @@ export async function checkAndExecuteTools({
       messages: items.filter(Boolean),
     };
   } catch (error) {
-    if (error instanceof f) {
+    if (error instanceof ToolAbortedError) {
       this._sendEvent("toolAborted", null);
       return {
         state: "cancelled",

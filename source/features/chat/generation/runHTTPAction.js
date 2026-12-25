@@ -73,39 +73,39 @@ export const runHTTPAction = async (
     url: uRLAndReplaceVariables,
     params,
   });
-  const url2 = await fetchUrl(uRLAndReplaceVariables, params);
-  if (!url2.ok) {
+  const response = await fetchUrl(uRLAndReplaceVariables, params);
+  if (!response.ok) {
     let responseText;
     try {
-      responseText = await readResponseText(url2);
+      responseText = await readResponseText(response);
     } catch (error) {
       console.error("Error parsing HTTP response", error);
-      throw Error(`HTTP Error: ${url2.status} ${url2.statusText}`);
+      throw Error(`HTTP Error: ${response.status} ${response.statusText}`);
     }
-    console.error("HTTP Error:", url2.status, url2.statusText);
+    console.error("HTTP Error:", response.status, response.statusText);
     console.error("HTTP Response:", responseText);
     console.error(
       "HTTP Request:",
       method,
       ToolboxPayloads(uRLAndReplaceVariables),
     );
-    throw Error(`Error: ${url2.status} ${url2.statusText}
+    throw Error(`Error: ${response.status} ${response.statusText}
 Error response: ${responseText}`);
   }
-  const responseText = await readResponseText(url2);
+  const responseText = await readResponseText(response);
   if (hasResultTransform && resultTransform) {
     try {
       if (resultTransform.engine === "jmes") {
-        const { default: default2 } = await import("jmespath");
+        const { default: jmespath } = await import("jmespath");
         const parsed = JSON.parse(responseText);
         if (typeof parsed == "object") {
           parsed.__VARIABLES = safeVariables;
         }
-        const parsed2 = default2.search(parsed, resultTransform.expression);
-        if (parsed2.__VARIABLES) {
-          delete parsed2.__VARIABLES;
+        const transformed = jmespath.search(parsed, resultTransform.expression);
+        if (transformed.__VARIABLES) {
+          delete transformed.__VARIABLES;
         }
-        return JSON.stringify(parsed2, null, 2);
+        return JSON.stringify(transformed, null, 2);
       }
       if (resultTransform.engine === "handlebars") {
         const handlebars = await import("handlebars");

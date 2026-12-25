@@ -23,15 +23,15 @@ export function PluginUserSettingsForm({
   showInput = true,
 }) {
   const [settingsDraft, setSettingsDraft] = useState(entries);
-  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
-  const handleClick = async () => {
-    setShowLoadingSpinner(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const saveSettings = async () => {
+    setIsSaving(true);
     try {
       await onSave(settingsDraft);
     } catch (error) {
       console.error(error);
     }
-    setShowLoadingSpinner(false);
+    setIsSaving(false);
   };
   useEffect(() => {
     setSettingsDraft(entries);
@@ -85,7 +85,7 @@ export function PluginUserSettingsForm({
                         [userSetting.name]: event.target.value,
                       }));
                     }}
-                    disabled={showLoadingSpinner || readOnly}
+                    disabled={isSaving || readOnly}
                   >
                     <option value={""}>
                       <Trans id="nMAlk3" /* (Default) */ />
@@ -103,7 +103,7 @@ export function PluginUserSettingsForm({
                     placeholder={userSetting.placeholder || userSetting.label}
                     className={className}
                     value={settingsDraft[userSetting.name]}
-                    disabled={showLoadingSpinner || readOnly}
+                    disabled={isSaving || readOnly}
                     onChange={(event) => {
                       setSettingsDraft((previousState) => ({
                         ...previousState,
@@ -121,15 +121,15 @@ export function PluginUserSettingsForm({
                     data-1p-ignore={true}
                     data-lpignore="true"
                     value={settingsDraft[userSetting.name] || ""}
-                    disabled={showLoadingSpinner || readOnly}
+                    disabled={isSaving || readOnly}
                     onChange={(event) => {
-                      const NumberResult =
+                      const settingValue =
                         userSetting.type === "number"
                           ? Number(event.target.value)
                           : event.target.value;
                       setSettingsDraft((previousState) => ({
                         ...previousState,
-                        [userSetting.name]: NumberResult,
+                        [userSetting.name]: settingValue,
                       }));
                     }}
                   />
@@ -142,13 +142,13 @@ export function PluginUserSettingsForm({
       {readOnly || (userSettings || []).length === 0 ? null : (
         <ThemedButton
           data-element-id="plugins-user-settings-save-button"
-          onClick={handleClick}
-          disabled={!hasChanges || showLoadingSpinner || readOnly}
+          onClick={saveSettings}
+          disabled={!hasChanges || isSaving || readOnly}
           type="submit"
           theme="blue"
           fitWidth
         >
-          {showLoadingSpinner ? <LoadingSpinner /> : null}
+          {isSaving ? <LoadingSpinner /> : null}
           <span>
             <Trans id="tfDRzk" /* Save */ />
           </span>

@@ -1,11 +1,10 @@
+import { ResetSpeechSettingButton } from "./ResetSpeechSettingButton.jsx";
+import { SpeechSlider } from "./SpeechSlider.jsx";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
-import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
-import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
-import { RangeEndLabels } from "./ui/RangeEndLabels.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
 import { SliderFieldLabel } from "./ui/SliderFieldLabel.jsx";
 import { SpeechUnsupportedNotice } from "./SpeechUnsupportedNotice.jsx";
@@ -83,41 +82,25 @@ export function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSettin
               }}
             />
           </div>
-          <UnderlineButton
-            data-element-id="settings-browser-speech-rate-reset-button"
-            onClick={() =>
-              handleChangeSpeechSetting
-                ? handleChangeSpeechSetting({
-                    browserVoiceRate: 1,
-                  })
-                : setBrowserVoiceRate(1)
-            }
-          >
-            <Trans id="qRsPIT" /* Set default */ />
-          </UnderlineButton>
+          <ResetSpeechSettingButton
+            elementId="settings-browser-speech-rate-reset-button"
+            settingName="browserVoiceRate"
+            handleChangeSpeechSetting={handleChangeSpeechSetting}
+            onSaveValue={setBrowserVoiceRate}
+          />
         </SliderFieldLabel>
-        <Stack fullWidth>
-          <RangeSlider
-            data-element-id="settings-browser-speech-rate-input"
-            type="range"
-            className="transparent cursor-pointer appearance-none"
-            min={0}
-            max={2}
-            step={0.1}
-            value={speechSettings?.browserVoiceRate ?? browserVoiceRate}
-            onChange={(event) =>
-              handleChangeSpeechSetting
-                ? handleChangeSpeechSetting({
-                    browserVoiceRate: event.target.value,
-                  })
-                : setBrowserVoiceRate(event.target.value)
-            }
-          />
-          <RangeEndLabels
-            start={<Trans id="w625t8" /* Slower */ />}
-            end={<Trans id="qmIOJX" /* Faster */ />}
-          />
-        </Stack>
+        <SpeechSlider
+          elementId="settings-browser-speech-rate-input"
+          settingName="browserVoiceRate"
+          max={2}
+          step={0.1}
+          speechSettings={speechSettings}
+          handleChangeSpeechSetting={handleChangeSpeechSetting}
+          savedValue={browserVoiceRate}
+          onSaveValue={setBrowserVoiceRate}
+          startLabel={<Trans id="w625t8" /* Slower */ />}
+          endLabel={<Trans id="qmIOJX" /* Faster */ />}
+        />
       </Stack>
       <Stack space="2">
         <SliderFieldLabel>
@@ -127,41 +110,25 @@ export function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSettin
               0: speechSettings?.browserVoicePitch ?? browserVoicePitch,
             }}
           />
-          <UnderlineButton
-            data-element-id="settings-browser-speech-pitch-reset-button"
-            onClick={() =>
-              handleChangeSpeechSetting
-                ? handleChangeSpeechSetting({
-                    browserVoicePitch: 1,
-                  })
-                : setBrowserVoicePitch(1)
-            }
-          >
-            <Trans id="qRsPIT" /* Set default */ />
-          </UnderlineButton>
+          <ResetSpeechSettingButton
+            elementId="settings-browser-speech-pitch-reset-button"
+            settingName="browserVoicePitch"
+            handleChangeSpeechSetting={handleChangeSpeechSetting}
+            onSaveValue={setBrowserVoicePitch}
+          />
         </SliderFieldLabel>
-        <Stack fullWidth>
-          <RangeSlider
-            data-element-id="settings-browser-speech-pitch-input"
-            type="range"
-            className="transparent cursor-pointer appearance-none"
-            min={0}
-            max={2}
-            step={0.1}
-            value={speechSettings?.browserVoicePitch ?? browserVoicePitch}
-            onChange={(event) =>
-              handleChangeSpeechSetting
-                ? handleChangeSpeechSetting({
-                    browserVoicePitch: event.target.value,
-                  })
-                : setBrowserVoicePitch(event.target.value)
-            }
-          />
-          <RangeEndLabels
-            start={<Trans id="pdO539" /* Lower */ />}
-            end={<Trans id="bgYTxy" /* Higher */ />}
-          />
-        </Stack>
+        <SpeechSlider
+          elementId="settings-browser-speech-pitch-input"
+          settingName="browserVoicePitch"
+          max={2}
+          step={0.1}
+          speechSettings={speechSettings}
+          handleChangeSpeechSetting={handleChangeSpeechSetting}
+          savedValue={browserVoicePitch}
+          onSaveValue={setBrowserVoicePitch}
+          startLabel={<Trans id="pdO539" /* Lower */ />}
+          endLabel={<Trans id="bgYTxy" /* Higher */ />}
+        />
       </Stack>
     </Stack>
   ) : (

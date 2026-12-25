@@ -1,39 +1,31 @@
+import { AddModelResponsePopover } from "./AddModelResponsePopover.jsx";
+import { ResponsePicker } from "./ResponsePicker.jsx";
+import { ResponseTab } from "./ResponseTab.jsx";
 import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.jsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
-import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
-import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.jsx";
+
 import { useWidenMultiResponse, useContentWidth } from "../../settings/appearancePreferences.js";
-import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
-import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
+
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
 import { useLingui, Trans } from "@lingui/react";
-import { Popover } from "@headlessui/react";
+
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ModelSearchInput } from "../../models/ModelSearchInput.jsx";
-import { FinalizeResponseResetPromptButton } from "../generation/FinalizeResponseResetPromptButton.jsx";
+
 import { ResponseItem } from "./ResponseItem.jsx";
 import { StreamingResponse } from "./StreamingResponse.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { Text } from "../../../shared/ui/Text.jsx";
-import { RedCornerDot } from "../ui/RedCornerDot.jsx";
-import { AddResponseCard } from "../ui/AddResponseCard.jsx";
-import { AddResponseTrigger } from "../ui/AddResponseTrigger.jsx";
-import { CornerModelIcon } from "../ui/CornerModelIcon.jsx";
+
 import { FloatingArrowButton } from "../ui/FloatingArrowButton.jsx";
-import { ResponseIconBadge } from "../ui/ResponseIconBadge.jsx";
+
 import {
-  AddModelTile,
   GroupErrorText,
   InfoCircleIconSection,
   MultiResponseInfoIcon,
-  MultiResponseSelectModeButton,
-  MultiResponseTab,
   ResponseColumns,
   ResponseScrollControls,
   ResponseTabList,
   StickyResponseTabs,
-  UnreadResponseDot,
 } from "./MultiResponseGroupElements.jsx";
 
 export function MultiResponseGroup({
@@ -60,34 +52,37 @@ export function MultiResponseGroup({
   const { _: translate } = useLingui();
   const [widenMultiResponse, setWidenMultiResponse] = useWidenMultiResponse(false);
   const [contentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);
-  const items = useMemo(() => (message.responses || []).filter(Boolean), [message.responses]);
-  const [_, setActiveResponseID] = useState(
-    searchMatchedResponseID || message.primaryResponseID || items[0]?.id,
+  const responses = useMemo(() => (message.responses || []).filter(Boolean), [message.responses]);
+  const [activeResponseID, setActiveResponseID] = useState(
+    searchMatchedResponseID || message.primaryResponseID || responses[0]?.id,
   );
   const [hasSearchMatchedResponseID, setHasSearchMatchedResponseID] = useState(
     !!searchMatchedResponseID || !message.primaryResponseID,
   );
-  const [id, setId] = useState(null);
+  const [highlightedResponseID, setHighlightedResponseID] = useState(null);
   const [expandedResponses, setExpandedResponses] = useState({});
-  const handleFindIndex = useMemo(() => items.findIndex((item) => item.id === _), [items, _]);
-  const matches = handleFindIndex > 0;
-  const matches2 = handleFindIndex < items.length - 1;
+  const selectedIndex = useMemo(
+    () => responses.findIndex((item) => item.id === activeResponseID),
+    [responses, activeResponseID],
+  );
+  const hasPrevious = selectedIndex > 0;
+  const hasNext = selectedIndex < responses.length - 1;
   const divRef = useRef(null);
-  const ref = useRef(null);
+  const scrollTimerRef = useRef(null);
   const isAutoScrollingRef = useRef(false);
-  const found = items.find((item) => item.id === message.primaryResponseID);
+  const primaryResponse = responses.find((item) => item.id === message.primaryResponseID);
   const generator = useMemo(
-    () => (!readOnly && found ? getGenerator(found.id) : null),
-    [found, getGenerator, readOnly],
+    () => (!readOnly && primaryResponse ? getGenerator(primaryResponse.id) : null),
+    [primaryResponse, getGenerator, readOnly],
   );
   const [deltaMessage, setDeltaMessage] = useState(null);
   const [loading, setLoading] = useState(!!generator && !generator.isClosed());
-  const finalized = useMemo(() => items.some((item) => item.combined), [items]);
+  const hasCombinedResponse = useMemo(() => responses.some((item) => item.combined), [responses]);
   const primaryResponseIDRef = useRef(message.primaryResponseID);
   useEffect(() => {
     if (readOnly) return;
     const cleanups = [];
-    for (const item of items) {
+    for (const item of responses) {
       const generator = getGenerator(item.id);
       if (!generator || generator.isClosed()) continue;
       setExpandedResponses((previousRecord) => ({
@@ -108,7 +103,7 @@ export function MultiResponseGroup({
     return () => {
       for (const cleanup of cleanups) cleanup();
     };
-  }, [items, getGenerator, readOnly]);
+  }, [responses, getGenerator, readOnly]);
   useEffect(() => {
     if (!generator || generator.isClosed()) {
       setLoading(false);
@@ -148,7 +143,7 @@ export function MultiResponseGroup({
       return;
     }
     if (hasSearchMatchedResponseID && message.primaryResponseID) {
-      setId(message.primaryResponseID);
+      setHighlightedResponseID(message.primaryResponseID);
       setActiveResponseID(message.primaryResponseID);
       scrollToResponse(message.primaryResponseID);
     }
@@ -167,7 +162,7 @@ export function MultiResponseGroup({
     }
   }, [searchMatchedResponseID]);
   const modelInfoByResponse = Object.fromEntries(
-    items.map((item) => [
+    responses.map((item) => [
       item.id,
       item.modelInfo ||
         getModelInfo(item.model) || {
@@ -175,10 +170,13 @@ export function MultiResponseGroup({
         },
     ]),
   );
-  const scrollToResponse = (id, { horizontalOnly = false, behavior = "smooth" } = {}) => {
-    if (!id) return;
+  const scrollToResponse = (
+    highlightedResponseID,
+    { horizontalOnly = false, behavior = "smooth" } = {},
+  ) => {
+    if (!highlightedResponseID) return;
     const tryScroll = (attemptsLeft) => {
-      const elementById = document.getElementById("response-" + id);
+      const elementById = document.getElementById("response-" + highlightedResponseID);
       if (!(elementById && elementById.getClientRects().length > 0)) {
         if (attemptsLeft > 0) {
           requestAnimationFrame(() => tryScroll(attemptsLeft - 1));
@@ -188,18 +186,18 @@ export function MultiResponseGroup({
       if (divRef.current) {
         isAutoScrollingRef.current = true;
         const amount = elementById.offsetLeft - divRef.current.offsetLeft;
-        const NumberResult = Number(
+        const paddingLeft = Number(
           window
             .getComputedStyle(divRef.current, null)
             ?.getPropertyValue("padding-left")
             ?.replace("px", ""),
         );
         divRef.current.scrollTo({
-          left: amount - NumberResult - 10,
+          left: amount - paddingLeft - 10,
           behavior,
         });
-        clearTimeout(ref.current);
-        ref.current = setTimeout(() => {
+        clearTimeout(scrollTimerRef.current);
+        scrollTimerRef.current = setTimeout(() => {
           isAutoScrollingRef.current = false;
         }, 2e3);
       }
@@ -218,11 +216,11 @@ export function MultiResponseGroup({
           scrollTop +
           ((lastContentElement || contentElement).getBoundingClientRect().top - rect.top) -
           128;
-        const matches = Math.abs(scrollTop - amount) < 5;
+        const hasPrevious = Math.abs(scrollTop - amount) < 5;
         requestAnimationFrame(() => {
           scrollContainer.scrollTo({
             top: amount,
-            behavior: matches ? "auto" : "smooth",
+            behavior: hasPrevious ? "auto" : "smooth",
           });
         });
       }
@@ -236,44 +234,45 @@ export function MultiResponseGroup({
       if (isAutoScrollingRef.current) return;
       const rect = current.getBoundingClientRect();
       const amount = rect.left + rect.width / 2;
-      let id = null;
+      let highlightedResponseID = null;
       let closestDistance = 1 / 0;
-      items.forEach((item) => {
+      responses.forEach((item) => {
         const elementById = document.getElementById("response-" + item.id);
         if (elementById) {
           const rect = elementById.getBoundingClientRect();
           const distance = Math.abs(rect.left + rect.width / 2 - amount);
           if (distance < closestDistance) {
             closestDistance = distance;
-            id = item.id;
+            highlightedResponseID = item.id;
           }
         }
       });
-      if (id && id !== _) {
-        setActiveResponseID(id);
-        setId(null);
+      if (highlightedResponseID && highlightedResponseID !== activeResponseID) {
+        setActiveResponseID(highlightedResponseID);
+        setHighlightedResponseID(null);
       }
     };
     current.addEventListener("scroll", handleScroll);
     return () => {
       current.removeEventListener("scroll", handleScroll);
     };
-  }, [items, _]);
+  }, [responses, activeResponseID]);
   useEffect(() => {
     if (readOnly) return;
     const current = divRef.current;
     if (!current || searchMatchedResponseID) return;
-    const NumberResult = Number(
+    const paddingLeft = Number(
       window.getComputedStyle(current, null)?.getPropertyValue("padding-left")?.replace("px", ""),
     );
-    const left = Math.min((current.scrollWidth - current.clientWidth) / 2, NumberResult);
+    const left = Math.min((current.scrollWidth - current.clientWidth) / 2, paddingLeft);
     current.scrollTo({
       left,
       behavior: "auto",
     });
   }, [readOnly]);
-  if (!items.length) return null;
-  const response = found || items.find((item) => item.id === _) || items[0];
+  if (!responses.length) return null;
+  const activeResponse =
+    primaryResponse || responses.find((item) => item.id === activeResponseID) || responses[0];
   return (
     <div
       data-element-id="multi-response-group"
@@ -289,72 +288,17 @@ export function MultiResponseGroup({
           maxWidth: contentWidth,
         }}
       >
-        <MultiResponseSelectModeButton
-          data-element-id="multi-response-select-mode-button"
-          type="button"
-          aria-expanded={hasSearchMatchedResponseID}
-          onClick={() => {
-            const hasNoSearchMatchedResponseID = !hasSearchMatchedResponseID;
-            setHasSearchMatchedResponseID(hasNoSearchMatchedResponseID);
-            if (!readOnly) {
-              if (hasNoSearchMatchedResponseID || found) {
-                if (
-                  hasNoSearchMatchedResponseID &&
-                  message.primaryResponseID &&
-                  isLastMessageInThread
-                ) {
-                  onSetPrimaryResponse({
-                    messageUUID: message.uuid,
-                    responseID: null,
-                  });
-                }
-              } else {
-                onSetPrimaryResponse({
-                  messageUUID: message.uuid,
-                  responseID: items[0].id,
-                });
-              }
-            }
-          }}
-        >
-          {hasSearchMatchedResponseID ? (
-            <span>
-              <Trans id="4naYOx" /* Multi-model response */ />
-            </span>
-          ) : (
-            <Text layout="rowStart" ms="2">
-              {items.map((item) => (
-                <Text
-                  position="relative"
-                  className={joinClassNames(
-                    "-ms-2",
-                    item.id === message.primaryResponseID
-                      ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600"
-                      : "",
-                  )}
-                  key={item.id}
-                >
-                  {item.combined ? (
-                    <ResponseIconBadge box="4">
-                      <ArrowRightFromFrameIcon className="w-3 h-3" />
-                    </ResponseIconBadge>
-                  ) : (
-                    <ModelAndProviderIcons
-                      model={item.model}
-                      size="extra-small"
-                      defaultURL={modelInfoByResponse[item.id]?.iconUrl}
-                    />
-                  )}
-                </Text>
-              ))}
-            </Text>
-          )}
-          {hasSearchMatchedResponseID ? (
-            <ChevronDownIcon className="w-4 h-4" />
-          ) : (
-            <ChevronRightIcon className="w-4 h-4" />
-          )}
-        </MultiResponseSelectModeButton>
+        <ResponsePicker
+          hasSearchMatchedResponseID={hasSearchMatchedResponseID}
+          setHasSearchMatchedResponseID={setHasSearchMatchedResponseID}
+          readOnly={readOnly}
+          found={primaryResponse}
+          message={message}
+          isLastMessageInThread={isLastMessageInThread}
+          onSetPrimaryResponse={onSetPrimaryResponse}
+          responses={responses}
+          modelInfoByResponse={modelInfoByResponse}
+        />
       </Stack>
       {hasSearchMatchedResponseID ? (
         <>
@@ -364,149 +308,32 @@ export function MultiResponseGroup({
             }}
           >
             <ResponseTabList>
-              {items.map((item) => (
-                <MultiResponseTab
-                  data-element-id="multi-response-tab"
-                  data-element-key={item.id}
-                  data-tooltip-id="global"
-                  data-tooltip-content={
-                    (item.combined
-                      ? translate({
-                          id: "ahsC2t" /* Finalized by */,
-                        })
-                      : "") + modelInfoByResponse[item.id]?.title || item.model
-                  }
-                  onClick={() => {
-                    setActiveResponseID(item.id);
-                    setId(item.id);
-                    scrollToResponse(item.id);
-                  }}
-                  className={joinClassNames(
-                    "sm:p-2 border-b-2",
-                    item.id === _ ? "border-blue-500" : "border-transparent hover:border-blue-300",
-                  )}
+              {responses.map((item) => (
+                <ResponseTab
                   key={item.id}
-                >
-                  <Text
-                    position="relative"
-                    className={joinClassNames(
-                      item.id === message.primaryResponseID
-                        ? "outline outline-2 outline-green-500 rounded-full outline-offset-2"
-                        : "",
-                    )}
-                  >
-                    {item.combined ? (
-                      <ResponseIconBadge>
-                        <ArrowRightFromFrameIcon />
-                        <CornerModelIcon>
-                          <ModelAndProviderIcons
-                            model={item.model}
-                            size="extra-small"
-                            defaultURL={modelInfoByResponse[item.id]?.iconUrl}
-                          />
-                        </CornerModelIcon>
-                      </ResponseIconBadge>
-                    ) : (
-                      <ModelAndProviderIcons
-                        model={item.model}
-                        size="rounded-small"
-                        defaultURL={modelInfoByResponse[item.id]?.iconUrl}
-                      />
-                    )}
-                    {item.error ? <RedCornerDot /> : null}
-                    {expandedResponses[item.id] ? <UnreadResponseDot /> : null}
-                  </Text>
-                </MultiResponseTab>
+                  item={item}
+                  modelInfoByResponse={modelInfoByResponse}
+                  setActiveResponseID={setActiveResponseID}
+                  setId={setHighlightedResponseID}
+                  scrollToResponse={scrollToResponse}
+                  activeResponseID={activeResponseID}
+                  message={message}
+                  expandedResponses={expandedResponses}
+                />
               ))}
               {!readOnly && showModelSelection ? (
-                <AddModelTile>
-                  {availableModels.length ? (
-                    <Popover className="relative">
-                      {({ open, close }) => (
-                        <>
-                          <AddResponseTrigger
-                            data-element-id="multi-response-add-model-button"
-                            data-tooltip-id="global"
-                            data-tooltip-content={translate({
-                              id: "0eL7n8" /* Add a response from a new model */,
-                            })}
-                            fill={open ? "grayDeep" : undefined}
-                            hoverFill={open ? undefined : "gray"}
-                          >
-                            <PlusIcon />
-                          </AddResponseTrigger>
-                          <AddResponseCard
-                            data-element-id="multi-response-add-model-panel"
-                            anchor="bottom"
-                            padding="2"
-                            className="w-[300px]"
-                          >
-                            <ModelSearchInput
-                              onSelected={(event) => {
-                                const onAddNewResponseClickedResult = onAddNewResponseClicked({
-                                  messageUUID: message.uuid,
-                                  modelID: event.id,
-                                });
-                                close();
-                                setTimeout(() => {
-                                  setActiveResponseID(onAddNewResponseClickedResult.id);
-                                  setLoading(true);
-                                  scrollToResponse(onAddNewResponseClickedResult.id);
-                                  setId(onAddNewResponseClickedResult.id);
-                                }, 100);
-                              }}
-                              size="rounded-small"
-                              setModel={() => {}}
-                              allModels={availableModels}
-                            />
-                          </AddResponseCard>
-                        </>
-                      )}
-                    </Popover>
-                  ) : null}
-                  {finalized ? null : (
-                    <Popover className="relative">
-                      {({ close, open }) => (
-                        <>
-                          <AddResponseTrigger
-                            data-element-id="multi-response-add-finalize-button"
-                            data-tooltip-id="global"
-                            data-tooltip-content={translate({
-                              id: "sXf8fi" /* Add a finalize response that combine all existing responses */,
-                            })}
-                            fill={open ? "grayDeep" : undefined}
-                            hoverFill={open ? undefined : "gray"}
-                          >
-                            <ArrowRightFromFrameIcon />
-                          </AddResponseTrigger>
-                          <AddResponseCard
-                            data-element-id="multi-response-add-finalize-panel"
-                            anchor="bottom"
-                            padding="4"
-                            width="screen"
-                            className="sm:w-[360px]"
-                          >
-                            <FinalizeResponseResetPromptButton
-                              availableModels={availableModels}
-                              onSelected={({ model, finalizePrompt }) => {
-                                const onAddFinalizeResponseClickedResult =
-                                  onAddFinalizeResponseClicked({
-                                    messageUUID: message.uuid,
-                                    modelID: model.id,
-                                    finalizePrompt,
-                                  });
-                                close();
-                                setActiveResponseID(onAddFinalizeResponseClickedResult.id);
-                                setHasSearchMatchedResponseID(false);
-                                setLoading(true);
-                              }}
-                            />
-                          </AddResponseCard>
-                        </>
-                      )}
-                    </Popover>
-                  )}
-                </AddModelTile>
+                <AddModelResponsePopover
+                  availableModels={availableModels}
+                  onAddNewResponseClicked={onAddNewResponseClicked}
+                  message={message}
+                  setActiveResponseID={setActiveResponseID}
+                  setLoading={setLoading}
+                  scrollToResponse={scrollToResponse}
+                  setHighlightedResponseID={setHighlightedResponseID}
+                  hasCombinedResponse={hasCombinedResponse}
+                  onAddFinalizeResponseClicked={onAddFinalizeResponseClicked}
+                  setHasSearchMatchedResponseID={setHasSearchMatchedResponseID}
+                />
               ) : null}
             </ResponseTabList>
           </StickyResponseTabs>
@@ -522,22 +349,22 @@ export function MultiResponseGroup({
                 <Trans
                   id="HHtxz6"
                   /* Pick a primary response or continue the chat in parallel with {0} models. */ values={{
-                    0: items.length,
+                    0: responses.length,
                   }}
                 />
               </InfoCircleIconSection>
             </div>
           )}
-          {items.length > 1 ? (
+          {responses.length > 1 ? (
             <ResponseScrollControls>
-              {matches ? (
+              {hasPrevious ? (
                 <FloatingArrowButton
                   data-element-id="multi-response-previous-button"
                   onClick={() => {
-                    if (matches) {
-                      const item = items[handleFindIndex - 1];
+                    if (hasPrevious) {
+                      const item = responses[selectedIndex - 1];
                       setActiveResponseID(item.id);
-                      setId(item.id);
+                      setHighlightedResponseID(item.id);
                       scrollToResponse(item.id);
                     }
                   }}
@@ -551,14 +378,14 @@ export function MultiResponseGroup({
               ) : (
                 <div />
               )}
-              {matches2 ? (
+              {hasNext ? (
                 <FloatingArrowButton
                   data-element-id="multi-response-next-button"
                   onClick={() => {
-                    if (matches2) {
-                      const item = items[handleFindIndex + 1];
+                    if (hasNext) {
+                      const item = responses[selectedIndex + 1];
                       setActiveResponseID(item.id);
-                      setId(item.id);
+                      setHighlightedResponseID(item.id);
                       scrollToResponse(item.id);
                     }
                   }}
@@ -581,9 +408,9 @@ export function MultiResponseGroup({
               paddingRight: `max(calc((100% - ${contentWidth}px)/2), 5px)`,
             }}
           >
-            {items.map((response) => (
+            {responses.map((response) => (
               <ResponseItem
-                className={response.id === _ ? "" : "hidden sm:block"}
+                className={response.id === activeResponseID ? "" : "hidden sm:block"}
                 response={response}
                 showThinkingBlock={showThinkingBlock}
                 readOnly={readOnly}
@@ -594,11 +421,11 @@ export function MultiResponseGroup({
                 }
                 modelInfo={modelInfoByResponse[response.id]}
                 generator={readOnly ? null : getGenerator(response.id)}
-                isPrimary={response.id === found?.id}
-                isHighlighted={id === response.id}
+                isPrimary={response.id === primaryResponse?.id}
+                isHighlighted={highlightedResponseID === response.id}
                 onTitleClick={() => {
                   setActiveResponseID(response.id);
-                  setId(null);
+                  setHighlightedResponseID(null);
                   scrollToResponse(response.id);
                 }}
                 onDelete={() => {
@@ -606,18 +433,18 @@ export function MultiResponseGroup({
                     messageUUID: message.uuid,
                     responseID: response.id,
                   });
-                  if (response.id === _) {
-                    const fallbackResponseIndex = items.findLastIndex(
+                  if (response.id === activeResponseID) {
+                    const fallbackResponseIndex = responses.findLastIndex(
                       (otherResponse) => otherResponse.id !== response.id,
                     );
                     if (fallbackResponseIndex >= 0) {
-                      const fallbackResponse = items[fallbackResponseIndex];
+                      const fallbackResponse = responses[fallbackResponseIndex];
                       setActiveResponseID(fallbackResponse.id);
-                      setId(fallbackResponse.id);
+                      setHighlightedResponseID(fallbackResponse.id);
                       scrollToResponse(fallbackResponse.id);
                     } else {
                       setActiveResponseID(null);
-                      setId(null);
+                      setHighlightedResponseID(null);
                     }
                   }
                 }}
@@ -627,14 +454,14 @@ export function MultiResponseGroup({
                     responseID: response.id,
                   });
                   setHasSearchMatchedResponseID(false);
-                  setId(null);
+                  setHighlightedResponseID(null);
                 }}
                 renderMessage={renderMessage}
                 renderAvatar={renderAvatar}
                 lookupPluginByCallParam={lookupPluginByCallParam}
                 widenResponse={widenMultiResponse}
                 setWidenResponse={setWidenMultiResponse}
-                finalized={finalized}
+                finalized={hasCombinedResponse}
                 onReply={(event) => {
                   onResponseReplied({
                     responseID: response.id,
@@ -655,7 +482,7 @@ export function MultiResponseGroup({
         <div>
           <StreamingResponse
             contentWidth={contentWidth}
-            response={response}
+            activeResponse={activeResponse}
             deltaMessage={deltaMessage}
             loading={loading}
             renderMessage={renderMessage}
@@ -663,15 +490,15 @@ export function MultiResponseGroup({
             showThinkingBlock={showThinkingBlock}
             lookupPluginByCallParam={lookupPluginByCallParam}
             showAvatar={true}
-            key={response.id}
+            key={activeResponse.id}
           />
-          {response.error ? (
+          {activeResponse.error ? (
             <GroupErrorText
               style={{
                 maxWidth: contentWidth,
               }}
             >
-              {response.error}
+              {activeResponse.error}
             </GroupErrorText>
           ) : null}
         </div>

@@ -16,7 +16,7 @@ const items = [
 ];
 
 function formatDateParts(date, dayLabel = false, hideYear = false) {
-  const date2 = date.getDate();
+  const dayOfMonth = date.getDate();
   const item = items[date.getMonth()];
   const fullYear = date.getFullYear();
   const hours = date.getHours();
@@ -28,9 +28,9 @@ function formatDateParts(date, dayLabel = false, hideYear = false) {
     return `${dayLabel} at ${hours}:${minutes}`;
   }
   if (hideYear) {
-    return `${date2} ${item} at ${hours}:${minutes}`;
+    return `${dayOfMonth} ${item} at ${hours}:${minutes}`;
   }
-  return `${date2} ${item} ${fullYear}. at ${hours}:${minutes}`;
+  return `${dayOfMonth} ${item} ${fullYear}. at ${hours}:${minutes}`;
 }
 
 const map = new Map();
@@ -89,18 +89,18 @@ function formatRelativeOrFullDate({ locale, date, elapsed }) {
 export function DateTimeFormatting(props, i18n) {
   if (!props) return null;
   const format = i18n?.format;
-  const date3 = typeof props == "object" ? props : new Date(props);
+  const targetDate = typeof props == "object" ? props : new Date(props);
   const date = new Date();
-  const date2 = new Date(date - 864e5);
-  const seconds = Math.round((date - date3) / 1e3);
+  const yesterday = new Date(date - 864e5);
+  const seconds = Math.round((date - targetDate) / 1e3);
   const minutes = Math.round(seconds / 60);
   const elapsedHours = Math.floor(minutes / 60);
   const elapsedDays = Math.floor(elapsedHours / 24);
   const elapsedWeeks = Math.floor(elapsedDays / 7);
   const elapsedYears = Math.floor(elapsedWeeks / 52);
-  const matches = date.toDateString() === date3.toDateString();
-  const isYesterday = date2.toDateString() === date3.toDateString();
-  const isThisYear = date.getFullYear() === date3.getFullYear();
+  const matches = date.toDateString() === targetDate.toDateString();
+  const isYesterday = yesterday.toDateString() === targetDate.toDateString();
+  const isThisYear = date.getFullYear() === targetDate.getFullYear();
   if (format === "short") {
     if (seconds <= 60) return "1m";
     else if (minutes < 60) return `${minutes}m`;
@@ -113,11 +113,11 @@ export function DateTimeFormatting(props, i18n) {
     else return `${elapsedYears}y`;
   }
   const localeAlias = resolveLocaleAlias(i18n?.locale);
-  const isMissing = !Number.isNaN(date3.getTime());
+  const isMissing = !Number.isNaN(targetDate.getTime());
   if (localeAlias !== "en" && isMissing)
     return formatRelativeOrFullDate({
       locale: localeAlias,
-      date: date3,
+      date: targetDate,
       elapsed: {
         seconds,
         minutes,
@@ -130,8 +130,8 @@ export function DateTimeFormatting(props, i18n) {
   if (seconds < 60) return `${seconds} seconds ago`;
   if (seconds < 90) return "about a minute ago";
   if (minutes < 60) return `${minutes} minutes ago`;
-  if (matches) return formatDateParts(date3, "Today");
-  else if (isYesterday) return formatDateParts(date3, "Yesterday");
-  else if (isThisYear) return formatDateParts(date3, false, true);
-  return formatDateParts(date3);
+  if (matches) return formatDateParts(targetDate, "Today");
+  else if (isYesterday) return formatDateParts(targetDate, "Yesterday");
+  else if (isThisYear) return formatDateParts(targetDate, false, true);
+  return formatDateParts(targetDate);
 }

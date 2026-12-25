@@ -12,7 +12,7 @@ import { Text } from "./Text.jsx";
 const buttonClassName =
   "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50";
 
-const buttonClassName2 =
+const toggleClassName =
   "text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 disabled:opacity-50";
 
 export function SecretInput({
@@ -30,7 +30,7 @@ export function SecretInput({
   const [draft, setDraft] = useState(null);
   const isMasked = isMaskedSecret(lastSentValue);
   const autoFocus = draft !== null && draft.lastSentValue === lastSentValue;
-  const matches = type === "password" && !!lastSentValue && !isMasked;
+  const isRevealable = type === "password" && !!lastSentValue && !isMasked;
   return isMasked && !autoFocus ? (
     <Stack
       data-element-id={rest["data-element-id"]}
@@ -45,7 +45,7 @@ export function SecretInput({
       <button
         data-element-id="secret-input-change-button"
         type="button"
-        className={buttonClassName2}
+        className={toggleClassName}
         onClick={() =>
           setDraft({
             storedValue: lastSentValue,
@@ -86,11 +86,11 @@ export function SecretInput({
       <input
         {...rest}
         autoFocus={autoFocus}
-        type={matches && showEyeOffIcon ? "text" : type}
+        type={isRevealable && showEyeOffIcon ? "text" : type}
         autoComplete="new-password"
         data-1p-ignore={true}
         data-lpignore="true"
-        className={joinClassNames(className, autoFocus ? "pe-28" : matches ? "pe-12" : "")}
+        className={joinClassNames(className, autoFocus ? "pe-28" : isRevealable ? "pe-12" : "")}
         placeholder={placeholder}
         required={!isMasked && required}
         disabled={disabled}
@@ -112,7 +112,7 @@ export function SecretInput({
         }}
       />
       <Row position="absolute" edges="row" className="end-4" gap="2">
-        {matches ? (
+        {isRevealable ? (
           <button
             data-element-id="secret-input-reveal-button"
             type="button"
@@ -140,7 +140,7 @@ export function SecretInput({
           <button
             data-element-id="secret-input-cancel-button"
             type="button"
-            className={buttonClassName2}
+            className={toggleClassName}
             onClick={() => {
               setDraft(null);
               onChange(draft.storedValue);

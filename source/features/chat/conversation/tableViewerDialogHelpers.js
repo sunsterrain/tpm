@@ -15,44 +15,44 @@ const headerCellStyle = {
 };
 
 function getCellText(cellElement) {
-  const element = cellElement.cloneNode(true);
-  element.querySelectorAll("br").forEach((item) => item.replaceWith(" "));
-  return element.textContent.replace(/\s+/g, " ").trim();
+  const clonedCell = cellElement.cloneNode(true);
+  clonedCell.querySelectorAll("br").forEach((item) => item.replaceWith(" "));
+  return clonedCell.textContent.replace(/\s+/g, " ").trim();
 }
 
 function copyTableToClipboard(sourceTable) {
-  const element = sourceTable.cloneNode(true);
+  const clonedTable = sourceTable.cloneNode(true);
   const direction = getComputedStyle(sourceTable).direction;
   const text = direction === "rtl" ? "right" : "left";
-  element
+  clonedTable
     .querySelectorAll("[data-source-indices], [data-file-index]")
     .forEach((item) => item.remove());
-  [element, ...element.querySelectorAll("[class]")].forEach((item) =>
+  [clonedTable, ...clonedTable.querySelectorAll("[class]")].forEach((item) =>
     item.removeAttribute("class"),
   );
-  element.dir = direction;
-  element.style.borderCollapse = "collapse";
-  Array.from(element.rows).forEach((row) => {
+  clonedTable.dir = direction;
+  clonedTable.style.borderCollapse = "collapse";
+  Array.from(clonedTable.rows).forEach((row) => {
     Array.from(row.cells).forEach((cell) => {
-      const matches = cell.tagName === "TH";
-      Object.assign(cell.style, matches ? headerCellStyle : options);
+      const isHeaderCell = cell.tagName === "TH";
+      Object.assign(cell.style, isHeaderCell ? headerCellStyle : options);
       if (!cell.style.textAlign) {
         cell.style.textAlign = text;
       }
     });
   });
-  const tableCopy = element;
-  const joined = Array.from(tableCopy.rows, (item) =>
+  const tableCopy = clonedTable;
+  const rowText = Array.from(tableCopy.rows, (item) =>
     Array.from(item.cells, getCellText).join("	"),
   ).join("\n");
   return typeof ClipboardItem === "undefined"
-    ? navigator.clipboard.writeText(joined)
+    ? navigator.clipboard.writeText(rowText)
     : navigator.clipboard.write([
         new ClipboardItem({
           "text/html": new Blob([tableCopy.outerHTML], {
             type: "text/html",
           }),
-          "text/plain": new Blob([joined], {
+          "text/plain": new Blob([rowText], {
             type: "text/plain",
           }),
         }),

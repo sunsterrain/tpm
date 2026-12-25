@@ -9,15 +9,10 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import {
   LicenseReminderLaterButton,
-  ThankYouForUsingTypingMindCard,
+  LicenseReminderCard,
 } from "./LicenseReminderDialogElements.jsx";
 
-export function LicenseReminderDialog({
-  open,
-  setOpen,
-  setOpenLicenseKey,
-  setOpenBuy,
-}) {
+export function LicenseReminderDialog({ open, setOpen, setIsLicenseKeyDialogOpen, setOpenBuy }) {
   const [secondsLeft, setSecondsLeft] = useState(5);
   const chatRuntimeContext = useChatRuntimeContext();
   useEffect(() => {
@@ -35,7 +30,7 @@ export function LicenseReminderDialog({
   return (
     <AppDialog
       data-element-id="license-reminder-dialog"
-      max={true}
+      size="3xl"
       open={open}
       setOpen={(open) => {
         if (secondsLeft === 0) {
@@ -44,7 +39,7 @@ export function LicenseReminderDialog({
       }}
       showCloseButton={false}
     >
-      <ThankYouForUsingTypingMindCard>
+      <LicenseReminderCard>
         <Heading scale="xl" weight="bold">
           <Trans id="SXr4Up" /* Thank you for using TypingMind */ />
         </Heading>
@@ -85,11 +80,11 @@ export function LicenseReminderDialog({
             </span>
           </LicenseReminderLaterButton>
         </CenteredRow>
-      </ThankYouForUsingTypingMindCard>
+      </LicenseReminderCard>
       <LicensePricing
         onChangeLicenseKey={() => {
           setTimeout(() => {
-            setOpenLicenseKey(true);
+            setIsLicenseKeyDialogOpen(true);
           }, 500);
         }}
       />

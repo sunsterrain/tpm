@@ -1,6 +1,8 @@
-import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
-import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { AttachmentPreviewItem } from "./AttachmentPreviewItem.jsx";
+import { UploadProgressTile } from "./UploadProgressTile.jsx";
+
+import { CollapseDiagonalIcon } from "../../shared/icons/CollapseDiagonalIcon.jsx";
+
 import { ImageViewerDialogView } from "./ImageViewerDialog.jsx";
 import { AttachmentItem } from "./AttachmentItem.jsx";
 import { useLingui } from "@lingui/react";
@@ -18,56 +20,8 @@ import { AttachmentBlobUrlHook, useAttachmentBlobUrl } from "./AttachmentBlobUrl
 import { estimatePromptCostUSD } from "../models/modelPricing.js";
 import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.js";
 import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilities.js";
-import { AttachmentRemoveButton } from "./AttachmentRemoveButton.jsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { Box } from "../../shared/ui/Box.jsx";
-import {
-  AttachmentAndImageViewerAttachmentItem,
-  AttachmentImageFrame,
-  AttachmentImageLoading,
-  AttachmentImageWarning,
-  UploadProgressFrame,
-  UploadProgressStroke,
-} from "./AttachmentAndImageViewerElements.jsx";
 
-function UploadProgressTile({ progress, name, borderRadius = 8 }) {
-  const number = Math.min(100, Math.max(0, 100 * progress));
-  return (
-    <UploadProgressFrame
-      role="progressbar"
-      aria-label={name}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.floor(number)}
-      fill="none"
-    >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="calc(100% - 1.5px)"
-        height="calc(100% - 1.5px)"
-        rx={borderRadius - 0.75}
-        strokeWidth="1.5"
-        className="stroke-slate-300 dark:stroke-slate-600"
-      />
-      {number > 0 ? (
-        <UploadProgressStroke
-          x="0.75"
-          y="0.75"
-          width="calc(100% - 1.5px)"
-          height="calc(100% - 1.5px)"
-          rx={borderRadius - 0.75}
-          pathLength="100"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeDasharray="100"
-          strokeDashoffset={100 - number}
-        />
-      ) : null}
-    </UploadProgressFrame>
-  );
-}
+import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 
 const AttachmentRegistryContext = createContext({
   attachmentRegistry: {},
@@ -95,21 +49,6 @@ export function AttachmentViewerProvider({
   );
 }
 
-export function CollapseDiagonalIcon({ className = "", width = "18px", height = "18px", ...rest }) {
-  return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
-      <path
-        d="M8 7.25V2.75C8 2.33579 7.66421 2 7.25 2C6.83579 2 6.5 2.33579 6.5 2.75V5.43934L3.28033 2.21967C2.98744 1.92678 2.51256 1.92678 2.21967 2.21967C1.92678 2.51256 1.92678 2.98744 2.21967 3.28033L5.43934 6.5H2.75C2.33579 6.5 2 6.83579 2 7.25C2 7.66421 2.33579 8 2.75 8H7.25C7.35169 8 7.44866 7.97976 7.53709 7.94309C7.62555 7.90649 7.70842 7.85224 7.78033 7.78033C7.85224 7.70842 7.90649 7.62555 7.94309 7.53709C7.97976 7.44866 8 7.35169 8 7.25Z"
-        fill="currentColor"
-      />
-      <path
-        d="M10.4629 10.0569C10.5513 10.0202 10.6483 10 10.75 10H15.25C15.6642 10 16 10.3358 16 10.75C16 11.1642 15.6642 11.5 15.25 11.5H12.5607L15.7803 14.7197C16.0732 15.0126 16.0732 15.4874 15.7803 15.7803C15.4874 16.0732 15.0126 16.0732 14.7197 15.7803L11.5 12.5607V15.25C11.5 15.6642 11.1642 16 10.75 16C10.3358 16 10 15.6642 10 15.25V10.75C10 10.5454 10.0819 10.3599 10.2148 10.2246C10.218 10.2213 10.2213 10.218 10.2246 10.2148C10.2953 10.1453 10.3765 10.0927 10.4629 10.0569Z"
-        fill="currentColor"
-      />
-    </SvgIcon>
-  );
-}
-
 const options = {
   scale: 1,
   x: 0,
@@ -119,10 +58,10 @@ const options = {
 const clamp = (scale, number, limit) => Math.min(limit, Math.max(number, scale));
 
 function zoomAtPoint({ view, scale, point }) {
-  const clampResult = clamp(scale, 1, 8);
-  const amount = clampResult / view.scale;
+  const nextScale = clamp(scale, 1, 8);
+  const amount = nextScale / view.scale;
   return {
-    scale: clampResult,
+    scale: nextScale,
     x: point.x - (point.x - view.x) * amount,
     y: point.y - (point.y - view.y) * amount,
   };
@@ -143,7 +82,8 @@ export const VIEWER_ICON_SIZE_CLASS = "h-[18px] w-[18px]";
 export const VIEWER_BUTTON_CLASS =
   "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 active:bg-white/25 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
 
-const getDistance = (point, point2) => Math.hypot(point.x - point2.x, point.y - point2.y);
+const getDistance = (point, otherPoint) =>
+  Math.hypot(point.x - otherPoint.x, point.y - otherPoint.y);
 
 const getMidpoint = (firstPoint, secondPoint) => ({
   x: (firstPoint.x + secondPoint.x) / 2,
@@ -155,12 +95,12 @@ async function handleSrcName({ src, name }) {
     const response = await fetch(src);
     if (!response.ok) throw Error(`HTTP ${response.status}`);
     const objectUrl = URL.createObjectURL(await response.blob());
-    const element = document.createElement("a");
-    element.href = objectUrl;
-    element.download = name || "image";
-    document.body.appendChild(element);
-    element.click();
-    element.remove();
+    const downloadLink = document.createElement("a");
+    downloadLink.href = objectUrl;
+    downloadLink.download = name || "image";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
     URL.revokeObjectURL(objectUrl);
   } catch (error) {
     console.warn("Failed to download image, opening it instead:", error);
@@ -178,15 +118,15 @@ export function useViewableImageProps() {
         return {
           className,
         };
-      const alt2 = alt || name;
+      const altText = alt || name;
       return {
         role: "button",
         tabIndex: 0,
-        "aria-label": alt2
+        "aria-label": altText
           ? _({
               id: "W3w_Rf" /* View {label} */,
               values: {
-                label: alt2,
+                label: altText,
               },
             })
           : _({
@@ -227,14 +167,14 @@ export function ImageViewerDialog({
 }) {
   const { _: translate } = useLingui();
   const { blobURL, loading } = useAttachmentBlobUrl(attachment);
-  const blobURL2 = attachment ? blobURL || attachment.metadata?.base64 : src;
-  const isImageUnavailable = !loading && !blobURL2;
+  const imageURL = attachment ? blobURL || attachment.metadata?.base64 : src;
+  const isImageUnavailable = !loading && !imageURL;
   const divRef = useRef(null);
   const imgRef = useRef(null);
   const pointersRef = useRef(new Map());
   const gestureRef = useRef(null);
   const lastTapRef = useRef(null);
-  const [_, setView] = useState(options);
+  const [view, setView] = useState(options);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [imageStatus, setImageStatus] = useState("loading");
@@ -247,7 +187,7 @@ export function ImageViewerDialog({
     translate({
       id: "hG89Ed" /* Image */,
     });
-  const matches = _.scale > 1;
+  const isZoomed = view.scale > 1;
   const getStagePoint = useCallback(({ clientX, clientY }) => {
     const rect = divRef.current.getBoundingClientRect();
     return {
@@ -369,14 +309,14 @@ export function ImageViewerDialog({
       gestureRef.current = {
         type: "pan",
         start: list[0],
-        startView: _,
+        startView: view,
       };
     } else if (list.length === 2) {
       gestureRef.current = {
         type: "pinch",
         startDistance: getDistance(list[0], list[1]),
         startMidpoint: getMidpoint(list[0], list[1]),
-        startView: _,
+        startView: view,
       };
     } else {
       gestureRef.current = null;
@@ -395,13 +335,13 @@ export function ImageViewerDialog({
         const handleApplyView = () =>
           applyView({
             nextView: zoomAtPoint({
-              view: _,
+              view,
               scale: 2.5,
               point,
             }),
             animated: true,
           });
-        if (event.pointerType === "mouse" && !matches) {
+        if (event.pointerType === "mouse" && !isZoomed) {
           lastTapRef.current = null;
           handleApplyView();
           return;
@@ -421,7 +361,7 @@ export function ImageViewerDialog({
           return;
         }
         lastTapRef.current = null;
-        if (matches) {
+        if (isZoomed) {
           resetView();
         } else {
           handleApplyView();
@@ -439,18 +379,18 @@ export function ImageViewerDialog({
       onClose={onClose}
       handleDialogClose={updateShow}
       imageName={imageName}
-      d={translate}
+      translate={translate}
       zoomBy={zoomBy}
       imageStatus={imageStatus}
-      matches={matches}
+      isZoomed={isZoomed}
       buttonClassName={VIEWER_BUTTON_CLASS}
       loadingSpinnerClassName={VIEWER_ICON_SIZE_CLASS}
-      view={_}
+      view={view}
       resetView={resetView}
       CollapseIcon={CollapseDiagonalIcon}
       setIsDownloading={setIsDownloading}
       handleSrcName={handleSrcName}
-      src={blobURL2}
+      src={imageURL}
       name={name}
       isDownloading={isDownloading}
       divRef={divRef}
@@ -467,7 +407,7 @@ export function ImageViewerDialog({
       handlePointerCancel={handlePointerCancel}
       isImageUnavailable={isImageUnavailable}
       alt={alt}
-      setText={setImageStatus}
+      setImageStatus={setImageStatus}
       isAnimating={isAnimating}
       imageClassName={imageClassName}
       isDragging={isDragging}
@@ -499,10 +439,10 @@ export function AttachmentAndImageViewer({
   const [metadataName, setMetadataName] = useState("");
   const inputRef = useRef(null);
   const fileTypeLabel = getFileTypeLabel(attachmentFile);
-  const isImageAttachmentResult = isImageAttachment(attachmentFile);
-  const name =
+  const isImage = isImageAttachment(attachmentFile);
+  const attachmentName =
     attachmentFile.metadata?.name ||
-    (isImageAttachmentResult
+    (isImage
       ? translate({
           id: "kH-aRv" /* Image attachment */,
         })
@@ -517,11 +457,11 @@ export function AttachmentAndImageViewer({
       inputRef.current.select();
     }
   }, [isRenaming]);
-  const handleGlobal = () => {
+  const startRenaming = () => {
     setMetadataName(attachmentFile.metadata?.name || "clipboard.txt");
     setIsRenaming(true);
   };
-  const updateFlag = () => {
+  const finishRenaming = () => {
     const trimmed = metadataName.trim();
     if (trimmed && trimmed !== attachmentFile.metadata?.name) {
       onRename?.(trimmed);
@@ -531,7 +471,7 @@ export function AttachmentAndImageViewer({
   const handleKeyDown = (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
-      updateFlag();
+      finishRenaming();
     } else if (event.key === "Escape") {
       setIsRenaming(false);
     }
@@ -550,12 +490,12 @@ export function AttachmentAndImageViewer({
           type: "text/plain",
         });
       const objectUrl = URL.createObjectURL(blob);
-      const element = document.createElement("a");
-      element.href = objectUrl;
-      element.download = name;
-      document.body.appendChild(element);
-      element.click();
-      document.body.removeChild(element);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = objectUrl;
+      downloadLink.download = name;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
       URL.revokeObjectURL(objectUrl);
     } catch (error) {
       console.error("Download failed:", error);
@@ -573,68 +513,27 @@ export function AttachmentAndImageViewer({
         : 0,
     [attachmentFile?.metadata?.estimatedTokens, model, showEstimatedCost, modelInfo],
   );
-  const renderAttachmentItem = ({ blobURL, error, loading: loading2 }) => {
+  const renderAttachmentItem = ({ blobURL, error, loading: isLoading }) => {
     const src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
-    if (isImageAttachmentResult && previewImage && !error)
+    if (isImage && previewImage && !error)
       return (
-        <AttachmentAndImageViewerAttachmentItem
-          data-element-id="attachment-item"
-          data-element-key={attachmentFile.id || metadata.localBlobID}
-        >
-          <AttachmentImageFrame>
-            {loading2 && !src ? (
-              <Box fill="slate" fullHeight className="w-[60px]" />
-            ) : (
-              <img
-                src={src}
-                alt={metadata.alt || name}
-                {...getImageProps({
-                  src,
-                  alt: metadata.alt,
-                  name,
-                  className: "h-full w-auto min-w-[60px] object-cover",
-                  enabled: allowPreview && !loading,
-                })}
-              />
-            )}
-          </AttachmentImageFrame>
-          {loading ? (
-            <>
-              <AttachmentImageLoading>
-                <LoadingSpinner />
-              </AttachmentImageLoading>
-              {hasProgress ? <UploadProgressTile progress={uploadProgress} name={name} /> : null}
-            </>
-          ) : null}
-          {onRemove ? (
-            <AttachmentRemoveButton
-              type="button"
-              onClick={onRemove}
-              aria-label={translate({
-                id: "HLazKQ" /* Remove {name} */,
-                values: {
-                  name,
-                },
-              })}
-            >
-              <CloseIcon className="h-3.5 w-3.5" />
-            </AttachmentRemoveButton>
-          ) : null}
-          {showError ? (
-            <AttachmentImageWarning
-              data-tooltip-id="global"
-              data-tooltip-content={translate({
-                id: "YAbrGo" /* This attachment is not synced to the cloud */,
-              })}
-            >
-              <WarningTriangleIcon className="h-4 w-4" />
-            </AttachmentImageWarning>
-          ) : null}
-        </AttachmentAndImageViewerAttachmentItem>
+        <AttachmentPreviewItem
+          attachmentFile={attachmentFile}
+          metadata={metadata}
+          isLoading={isLoading}
+          src={src}
+          attachmentName={attachmentName}
+          getImageProps={getImageProps}
+          allowPreview={allowPreview}
+          loading={loading}
+          hasProgress={hasProgress}
+          uploadProgress={uploadProgress}
+          onRemove={onRemove}
+          showError={showError}
+        />
       );
-    const thumbnailSrc =
-      !error && (isImageAttachmentResult && previewImage ? src : metadata.thumbnailBase64);
-    const isViewable = allowPreview && !!onViewAttachment && !loading && !loading2 && !isRenaming;
+    const thumbnailSrc = !error && (isImage && previewImage ? src : metadata.thumbnailBase64);
+    const isViewable = allowPreview && !!onViewAttachment && !loading && !isLoading && !isRenaming;
     const errorContent =
       attachmentFile.type === ATTACHMENT_REF_TYPE
         ? translate({
@@ -653,20 +552,20 @@ export function AttachmentAndImageViewer({
         hasProgress={hasProgress}
         ProgressNameView={UploadProgressTile}
         uploadProgress={uploadProgress}
-        name={name}
+        attachmentName={attachmentName}
         _={translate}
         onViewAttachment={onViewAttachment}
         error={error}
         thumbnailSrc={thumbnailSrc}
-        isImageAttachmentResult={isImageAttachmentResult}
+        isImageAttachmentResult={isImage}
         isRenaming={isRenaming}
         inputRef={inputRef}
         metadataName={metadataName}
-        setText={setMetadataName}
-        handleBlur={updateFlag}
+        setMetadataName={setMetadataName}
+        handleBlur={finishRenaming}
         handleKeyDown={handleKeyDown}
         onRename={onRename}
-        handleGlobal={handleGlobal}
+        startRenaming={startRenaming}
         showDownload={showDownload}
         handleAppendChild={handleAppendChild}
         blobURL={blobURL}
@@ -675,7 +574,7 @@ export function AttachmentAndImageViewer({
         errorContent={errorContent}
         fileTypeLabel={fileTypeLabel}
         showEstimatedCost={showEstimatedCost}
-        Y10={estimatedCost}
+        estimatedCost={estimatedCost}
         showError={showError}
         onRemove={onRemove}
       />

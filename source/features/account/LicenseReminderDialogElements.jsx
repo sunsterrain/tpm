@@ -1,7 +1,7 @@
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 
-export function ThankYouForUsingTypingMindCard(props) {
+export function LicenseReminderCard(props) {
   return (
     <Box
       padding="4"

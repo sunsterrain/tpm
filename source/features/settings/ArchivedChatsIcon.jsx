@@ -1,4 +1,4 @@
-import { ArchiveIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
+import { ArchiveIcon } from "../../shared/icons/ArchiveIcon.jsx";
 
 export function ArchivedChatsIcon(props) {
   return (

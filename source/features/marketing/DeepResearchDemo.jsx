@@ -9,7 +9,22 @@ import { DemoIconTile } from "./ui/DemoIconTile.jsx";
 import { DemoPanelColumn } from "../../shared/ui/layout/DemoPanelColumn.jsx";
 import { DemoPromptBubble } from "./ui/DemoPromptBubble.jsx";
 import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
-import { DeepResearch0ResearchPlanText } from "./DeepResearchDemoElements.jsx";
+import { ResearchPlanText } from "./DeepResearchDemoElements.jsx";
+
+function DeepResearchToolCall({ className, children }) {
+  return (
+    <span className={className}>
+      <DemoIconTile>
+        <img
+          loading="lazy"
+          decoding="async"
+          src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
+        />
+      </DemoIconTile>
+      <Text weight="medium">{children}</Text>
+    </span>
+  );
+}
 
 export const DeepResearchDemo = () => {
   const [visibleSections, setVisibleSections] = useState(new Set());
@@ -61,7 +76,7 @@ export const DeepResearchDemo = () => {
           <Trans id="KwCGoz" /* Deep Research › */ />
         </Text>
       </span>
-      <DeepResearch0ResearchPlanText>
+      <ResearchPlanText>
         <span className={handleJoinClassNames(3, "flex items-center gap-2")}>
           <Text box="6" block>
             <img
@@ -92,58 +107,31 @@ export const DeepResearchDemo = () => {
           <Trans id="lPYh4j" /* Here is the planned approach for this research task: */ />
         </span>
         <span className={handleJoinClassNames(5, "ms-8")}>...</span>
-        <span className={handleJoinClassNames(6, "ms-8 flex items-center gap-1")}>
-          <DemoIconTile>
-            <img
-              loading="lazy"
-              decoding="async"
-              src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
-            />
-          </DemoIconTile>
-          <Text weight="medium">
-            <Trans
-              id="gCotps"
-              /* Deep Research <0>Search Web...</0> */ components={{
-                0: <PulsingHint />,
-              }}
-            />
-          </Text>
-        </span>
-        <span className={handleJoinClassNames(7, "ms-8 flex items-center gap-1")}>
-          <DemoIconTile>
-            <img
-              loading="lazy"
-              decoding="async"
-              src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
-            />
-          </DemoIconTile>
-          <Text weight="medium">
-            <Trans
-              id="6oy2tQ"
-              /* Deep Research <0>Extract Web Page...</0> */ components={{
-                0: <PulsingHint />,
-              }}
-            />
-          </Text>
-        </span>
-        <span className={handleJoinClassNames(8, "ms-8 flex items-center gap-1")}>
-          <DemoIconTile>
-            <img
-              loading="lazy"
-              decoding="async"
-              src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
-            />
-          </DemoIconTile>
-          <Text weight="medium">
-            <Trans
-              id="K3cvT9"
-              /* Deep Research <0>Research Plan...</0> */ components={{
-                0: <PulsingHint />,
-              }}
-            />
-          </Text>
-        </span>
-      </DeepResearch0ResearchPlanText>
+        <DeepResearchToolCall className={handleJoinClassNames(6, "ms-8 flex items-center gap-1")}>
+          <Trans
+            id="gCotps"
+            /* Deep Research <0>Search Web...</0> */ components={{
+              0: <PulsingHint />,
+            }}
+          />
+        </DeepResearchToolCall>
+        <DeepResearchToolCall className={handleJoinClassNames(7, "ms-8 flex items-center gap-1")}>
+          <Trans
+            id="6oy2tQ"
+            /* Deep Research <0>Extract Web Page...</0> */ components={{
+              0: <PulsingHint />,
+            }}
+          />
+        </DeepResearchToolCall>
+        <DeepResearchToolCall className={handleJoinClassNames(8, "ms-8 flex items-center gap-1")}>
+          <Trans
+            id="K3cvT9"
+            /* Deep Research <0>Research Plan...</0> */ components={{
+              0: <PulsingHint />,
+            }}
+          />
+        </DeepResearchToolCall>
+      </ResearchPlanText>
     </DemoPanelColumn>
   );
 };

@@ -1,0 +1,84 @@
+import { FileTableCell } from "../../shared/ui/common/FileTableCell.jsx";
+import { Row } from "../../shared/ui/Row.jsx";
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
+import { Text } from "../../shared/ui/Text.jsx";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { Button } from "../../shared/ui/Button.jsx";
+
+export function CloudFileRowActions({
+  deletingItemID,
+  item,
+  isBusy,
+  setDeletingItemID,
+  handleScheduleSync,
+  pendingFileID,
+  setPendingFileID,
+  deleteCloudFiles,
+}) {
+  return (
+    <FileTableCell className="min-w-[160px]">
+      <Row justify="end" gap="3">
+        <Stack position="relative">
+          {deletingItemID === item.id ? (
+            <CenteredRow>
+              <LoadingSpinner />
+            </CenteredRow>
+          ) : (
+            <ConfirmationButton
+              data-element-id="cloud-files-permanent-delete-button"
+              variant="linkStrong"
+              tone="danger"
+              disabled={isBusy}
+              onConfirmed={async () => {
+                setDeletingItemID(item.id);
+                await handleScheduleSync([item]);
+                setDeletingItemID(null);
+              }}
+              confirmText={() => (
+                <Text
+                  data-tooltip-id="global"
+                  data-tooltip-content={i18n._({
+                    id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
+                  })}
+                  tone="danger"
+                  weight="semibold"
+                  underlineOnHover
+                >
+                  <Trans id="Aqw8Kb" /* Sure? */ />
+                </Text>
+              )}
+            >
+              <Trans id="cnGeoo" /* Delete */ />
+            </ConfirmationButton>
+          )}
+        </Stack>
+        <Stack position="relative">
+          {pendingFileID === item.id ? (
+            <CenteredRow>
+              <LoadingSpinner />
+            </CenteredRow>
+          ) : (
+            <Button
+              data-element-id="cloud-files-restore-button"
+              variant="linkStrong"
+              tone="positive"
+              disabled={isBusy}
+              onClick={async (event) => {
+                event.stopPropagation();
+                setPendingFileID(item.id);
+                await deleteCloudFiles([item]);
+                setPendingFileID(null);
+              }}
+            >
+              <Trans id="yKu_3Y" /* Restore */ />
+            </Button>
+          )}
+        </Stack>
+      </Row>
+    </FileTableCell>
+  );
+}

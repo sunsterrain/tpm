@@ -33,11 +33,11 @@ export function GlobalModelSettings() {
   const { defaultModelParameters, setDefaultModelParameters } = useDefaultModelParameterSettings();
   const [inputText, setInputText] = useState(defaultSystemMessage);
   const serverHostConfig = useChatRuntimeContext().serverHostConfig;
-  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+  const isSystemMessageEnabled = isChatFeatureEnabled(
     "systemMessage",
     serverHostConfig?.chatFeatures,
   );
-  const isChatFeatureEnabledResult2 = isChatFeatureEnabled(
+  const canEditParameters = isChatFeatureEnabled(
     "modelParametersSettings",
     serverHostConfig?.chatFeatures,
   );
@@ -66,7 +66,7 @@ export function GlobalModelSettings() {
           />
         </Box>
       </Column>
-      {isChatFeatureEnabledResult ? (
+      {isSystemMessageEnabled ? (
         <Column gap="2">
           <SplitRow wrapItems>
             <StrongSettingHeading>
@@ -149,7 +149,7 @@ export function GlobalModelSettings() {
         enabled={streaming}
         setEnabled={setStreaming}
       />
-      {isChatFeatureEnabledResult2 ? (
+      {canEditParameters ? (
         <Stack textSize="sm" pb="6">
           <ModelParametersEditor
             modelParameters={defaultModelParameters}

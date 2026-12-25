@@ -3,7 +3,8 @@ import { ArchiveBoxIcon } from "../../shared/icons/ArchiveBoxIcon.jsx";
 import { ImageIcon } from "../../shared/icons/ImageIcon.jsx";
 import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
 import { MicrophoneIcon } from "../../shared/icons/MicrophoneIcon.jsx";
-import { VideoCameraIcon, TableIcon } from "../../shared/icons/VideoAndSpreadsheetIcons.jsx";
+import { TableIcon } from "../../shared/icons/TableIcon.jsx";
+import { VideoCameraIcon } from "../../shared/icons/VideoCameraIcon.jsx";
 import {
   FILE_FORMAT,
   isImageAttachment,

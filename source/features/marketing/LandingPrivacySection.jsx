@@ -1,0 +1,89 @@
+import { LandingSection } from "./ui/LandingSection.jsx";
+import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
+import { Column } from "../../shared/ui/Column.jsx";
+import { GradientDotBadge } from "./ui/GradientDotBadge.jsx";
+import { Trans, useLingui } from "@lingui/react";
+import { LandingPrivacyHeading, LandingSideFigure } from "./LandingPageElements.jsx";
+import { Text } from "../../shared/ui/Text.jsx";
+import { DatabaseKeyIcon } from "../../shared/icons/DatabaseKeyIcon.jsx";
+import { DocumentBlockedIcon } from "../../shared/icons/DocumentBlockedIcon.jsx";
+import { PasswordFieldIcon } from "../authentication/PasswordFieldIcon.jsx";
+import { LandingBuyLicenseButton } from "./LandingBuyLicenseButton.jsx";
+
+export function LandingPrivacySection({ ctaText, onBuyClick }) {
+  const { _ } = useLingui();
+  return (
+    <LandingSection maxWidth="6xl">
+      <ResponsiveGrid
+        columns={{
+          base: 1,
+          "@860": 2,
+        }}
+        gap={{
+          base: 10,
+          sm: 16,
+        }}
+      >
+        <Column gap="4">
+          <GradientDotBadge>
+            <Trans id="nKiOIS" /* Privacy & Security */ />
+          </GradientDotBadge>
+          <LandingPrivacyHeading>
+            <Trans
+              id="WydMIq"
+              /* Privacy-first <0>AI workspace</0> */ components={{
+                0: <Text inlineBlock />,
+              }}
+            />
+          </LandingPrivacyHeading>
+          <LandingSideFigure>
+            <img loading="lazy" decoding="async" src="/assets/landing-page/McnjaoL.webp" />
+          </LandingSideFigure>
+        </Column>
+        <Column gap="8" mtAt860="16">
+          {[
+            {
+              title: _({
+                id: "kS-qp0" /* Data stored locally by default */,
+              }),
+              icon: DatabaseKeyIcon,
+              description: _({
+                id: "91xk7U" /* Your data stays on your device by default, ensuring maximum privacy and security. */,
+              }),
+            },
+            {
+              title: _({
+                id: "lNEINd" /* No training on your data */,
+              }),
+              icon: DocumentBlockedIcon,
+              description: _({
+                id: "oi9JHD" /* Your conversations are never used for AI training, guaranteeing complete confidentiality. */,
+              }),
+            },
+            {
+              title: _({
+                id: "J4n8Y4" /* Encryption with password */,
+              }),
+              icon: PasswordFieldIcon,
+              description: _({
+                id: "DeOuPK" /* Secure your API credentials with password encryption for an extra layer of protection. */,
+              }),
+            },
+          ].map((item, index) => (
+            <Column textAlign="start" gap="1" key={index}>
+              <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
+              <h5 className="text-2xl sm:text-3xl font-medium">{item.title}</h5>
+              <p className="text-slate-600">{item.description}</p>
+            </Column>
+          ))}
+        </Column>
+      </ResponsiveGrid>
+      <LandingBuyLicenseButton
+        placement="security"
+        ctaText={ctaText}
+        onClick={onBuyClick}
+        mx="auto"
+      />
+    </LandingSection>
+  );
+}

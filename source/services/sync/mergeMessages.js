@@ -18,14 +18,14 @@ export const mergeMessages = ({
 }) => {
   const resolvedMessages = [...remoteMessages];
   const remoteMessagesByID = getRemoteMessagesByID(remoteMessages);
-  let hasChanges2 = false;
+  let anyChanges = false;
   const deletedMessageUUIDsSet = new Set(deletedMessageUUIDs);
   for (const localMessage of localMessages) {
     const remoteMessage = remoteMessagesByID[localMessage.uuid];
     if (!deletedMessageUUIDsSet.has(localMessage.uuid)) {
       if (!remoteMessage) {
         resolvedMessages.push(localMessage);
-        hasChanges2 = true;
+        anyChanges = true;
         continue;
       }
       if (remoteMessage && localMessage.type === "tm_multi_responses") {
@@ -36,27 +36,27 @@ export const mergeMessages = ({
           deletedResponseIDs,
         });
         if (hasChanges) {
-          const index = resolvedMessages.findIndex(
+          const resolvedMessageIndex = resolvedMessages.findIndex(
             (resolvedMessage) => resolvedMessage.uuid === remoteMessage.uuid,
           );
-          if (index !== -1) {
-            resolvedMessages[index] = {
-              ...resolvedMessages[index],
+          if (resolvedMessageIndex !== -1) {
+            resolvedMessages[resolvedMessageIndex] = {
+              ...resolvedMessages[resolvedMessageIndex],
               responses: resolvedResponses,
             };
           }
-          hasChanges2 = true;
+          anyChanges = true;
         }
       }
     }
   }
-  if (hasChanges2) {
+  if (anyChanges) {
     resolvedMessages.sort(
       (left, right) => new Date(left?.createdAt) - new Date(right?.createdAt),
     );
   }
   return {
-    hasChanges: hasChanges2,
+    hasChanges: anyChanges,
     resolvedMessages,
   };
 };
@@ -75,7 +75,7 @@ export const mergeResponses = ({
     ]),
   );
   const deletedResponseIDsSet = new Set(deletedResponseIDs);
-  let hasChanges2 = false;
+  let anyChanges = false;
   for (const localResponse of localResponses) {
     if (deletedResponseIDsSet.has(localResponse.id)) continue;
     const remoteResponse = remoteResponsesByID[localResponse.id];
@@ -92,12 +92,12 @@ export const mergeResponses = ({
           new Date(localResponse.tokenUsage.recordedAt || 0) >
             new Date(remoteResponse.tokenUsage.recordedAt || 0));
       if (hasChanges || tokenUsage) {
-        const index = resolvedResponses.findIndex(
+        const resolvedResponseIndex = resolvedResponses.findIndex(
           (resolvedResponse) => resolvedResponse.id === localResponse.id,
         );
-        if (index !== -1) {
-          resolvedResponses[index] = {
-            ...resolvedResponses[index],
+        if (resolvedResponseIndex !== -1) {
+          resolvedResponses[resolvedResponseIndex] = {
+            ...resolvedResponses[resolvedResponseIndex],
             ...(tokenUsage
               ? {
                   tokenUsage: localResponse.tokenUsage,
@@ -106,15 +106,15 @@ export const mergeResponses = ({
             messages: resolvedMessages,
           };
         }
-        hasChanges2 = true;
+        anyChanges = true;
       }
     } else {
       resolvedResponses.push(localResponse);
-      hasChanges2 = true;
+      anyChanges = true;
     }
   }
   return {
-    hasChanges: hasChanges2,
+    hasChanges: anyChanges,
     resolvedResponses,
   };
 };

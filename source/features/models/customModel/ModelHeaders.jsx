@@ -1,35 +1,102 @@
-import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
+import { GatewayOptionsField } from "./GatewayOptionsField.jsx";
+
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
 import { modelInputClasses, customParamTypeOptions } from "../modelsHelpers.js";
 import { v4 as uuidv4 } from "uuid";
-import { CloseBoldIcon, PlusIcon } from "../../../shared/icons/ReactIconsLargeSolidPack.js";
+import { CloseBoldIcon } from "../../../shared/icons/CloseBoldIcon.jsx";
+import { PlusSolidIcon } from "../../../shared/icons/PlusSolidIcon.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { Text } from "../../../shared/ui/Text.jsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
+
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
-import { Box } from "../../../shared/ui/Box.jsx";
+
 import { AddParameterButton } from "../ui/AddParameterButton.jsx";
 import { HeaderFieldGrid } from "./HeaderFieldGrid.jsx";
 
+function DeleteRowButton({ elementId, onConfirmed }) {
+  return (
+    <ConfirmationButton
+      data-element-id={elementId}
+      layout="inlineCenter"
+      hoverFill="danger"
+      rounded="xl"
+      weight="semibold"
+      transition="colors"
+      scale="xs"
+      tone="grayFaint"
+      h="11"
+      w="11"
+      hoverTone="danger"
+      className="flex-shrink-0"
+      onConfirmed={onConfirmed}
+    >
+      <CloseBoldIcon className="h-3.5 w-3.5" />
+    </ConfirmationButton>
+  );
+}
+
+function ModelTextInput({
+  elementId,
+  className = modelInputClasses,
+  placeholder,
+  value,
+  onValueChange,
+  disabled,
+}) {
+  return (
+    <input
+      dir="ltr"
+      data-element-id={elementId}
+      type="text"
+      placeholder={placeholder}
+      className={className}
+      autoComplete="off"
+      disabled={disabled}
+      value={value}
+      onChange={(event) => onValueChange(event.target.value)}
+    />
+  );
+}
+
 export function ModelHeaders({
-  filteredHeaderRows,
+  headerRows,
   _,
   locked,
-  setState,
+  setHeaderRows,
   bodyRows,
   setBodyRows,
   showProxyOptions,
   enabled,
   setEnabled,
-  eQ: proxyExpiryHours,
+  proxyExpiryHours,
   setProxyExpiryHours,
 }) {
+  // Edits change the row object itself and hand React a new list, as the original did.
+  const updateHeaderRow = (index, changes) => {
+    const updatedRows = [...headerRows];
+    Object.assign(updatedRows[index], changes);
+    setHeaderRows(updatedRows);
+  };
+  const removeHeaderRow = (index) => {
+    const updatedRows = [...headerRows];
+    updatedRows.splice(index, 1);
+    setHeaderRows(updatedRows);
+  };
+  const updateBodyRow = (index, changes) => {
+    const updatedRows = [...bodyRows];
+    Object.assign(updatedRows[index], changes);
+    setBodyRows(updatedRows);
+  };
+  const removeBodyRow = (index) => {
+    const updatedRows = [...bodyRows];
+    updatedRows.splice(index, 1);
+    setBodyRows(updatedRows);
+  };
+
   return (
     <Stack space="6">
       <section>
@@ -39,7 +106,7 @@ export function ModelHeaders({
           </ModelSectionHeading>
         </Row>
         <Stack mt="3" space="2">
-          {filteredHeaderRows.map((headerRow, index) => (
+          {headerRows.map((headerRow, index) => (
             <ResponsiveGrid
               data-element-id="custom-model-header-item"
               data-element-key={headerRow.id}
@@ -48,22 +115,15 @@ export function ModelHeaders({
               align="center"
               key={headerRow.id || index}
             >
-              <input
-                dir="ltr"
-                data-element-id="custom-model-header-key-input"
-                type="text"
+              <ModelTextInput
+                elementId="custom-model-header-key-input"
+                className={joinClassNames(modelInputClasses, "col-span-2 sm:col-span-1")}
                 placeholder={_({
                   id: "F6Go3M" /* Header Key */,
                 })}
-                className={joinClassNames(modelInputClasses, "col-span-2 sm:col-span-1")}
-                autoComplete="off"
                 disabled={locked}
                 value={headerRow.key}
-                onChange={(event) => {
-                  const filteredHeaderRowsCopy = [...filteredHeaderRows];
-                  filteredHeaderRowsCopy[index].key = event.target.value;
-                  setState(filteredHeaderRowsCopy);
-                }}
+                onValueChange={(key) => updateHeaderRow(index, { key })}
               />
               <div className="order-last col-span-3 sm:-order-none sm:col-span-1">
                 <SecretInput
@@ -75,41 +135,20 @@ export function ModelHeaders({
                   className={modelInputClasses}
                   disabled={locked}
                   value={headerRow.value}
-                  onChange={(event) => {
-                    const filteredHeaderRowsCopy = [...filteredHeaderRows];
-                    filteredHeaderRowsCopy[index].value = event;
-                    setState(filteredHeaderRowsCopy);
-                  }}
+                  onChange={(value) => updateHeaderRow(index, { value })}
                 />
               </div>
-              <ConfirmationButton
-                data-element-id="custom-model-header-delete-button"
-                layout="inlineCenter"
-                hoverFill="danger"
-                rounded="xl"
-                weight="semibold"
-                transition="colors"
-                scale="xs"
-                tone="grayFaint"
-                h="11"
-                w="11"
-                hoverTone="danger"
-                className="flex-shrink-0"
-                onConfirmed={() => {
-                  const filteredHeaderRowsCopy = [...filteredHeaderRows];
-                  filteredHeaderRowsCopy.splice(index, 1);
-                  setState(filteredHeaderRowsCopy);
-                }}
-              >
-                <CloseBoldIcon className="h-3.5 w-3.5" />
-              </ConfirmationButton>
+              <DeleteRowButton
+                elementId="custom-model-header-delete-button"
+                onConfirmed={() => removeHeaderRow(index)}
+              />
             </ResponsiveGrid>
           ))}
           <AddParameterButton
             data-element-id="custom-model-header-add-button"
             type="button"
             onClick={() =>
-              setState((items) => [
+              setHeaderRows((items) => [
                 ...items,
                 {
                   id: uuidv4(),
@@ -119,7 +158,7 @@ export function ModelHeaders({
               ])
             }
           >
-            <PlusIcon className="h-3 w-3" />
+            <PlusSolidIcon className="h-3 w-3" />
             <Trans id="IFU7Nm" /* Add header */ />
           </AddParameterButton>
         </Stack>
@@ -143,11 +182,7 @@ export function ModelHeaders({
                   data-element-id="custom-model-body-param-type-select"
                   className={modelInputClasses}
                   value={bodyRow.type}
-                  onChange={(event) => {
-                    const bodyRowsCopy = [...bodyRows];
-                    bodyRowsCopy[index].type = event.target.value;
-                    setBodyRows(bodyRowsCopy);
-                  }}
+                  onChange={(event) => updateBodyRow(index, { type: event.target.value })}
                 >
                   {customParamTypeOptions.map((customParamTypeOption) => (
                     <option value={customParamTypeOption} key={customParamTypeOption}>
@@ -155,65 +190,33 @@ export function ModelHeaders({
                     </option>
                   ))}
                 </select>
-                <input
-                  dir="ltr"
-                  data-element-id="custom-model-body-param-key-input"
-                  type="text"
+                <ModelTextInput
+                  elementId="custom-model-body-param-key-input"
                   placeholder={_({
                     id: "8B-pY5" /* Property */,
                   })}
-                  className={modelInputClasses}
-                  autoComplete="off"
                   disabled={locked}
                   value={bodyRow.key}
-                  onChange={(event) => {
-                    const bodyRowsCopy = [...bodyRows];
-                    bodyRowsCopy[index].key = event.target.value;
-                    setBodyRows(bodyRowsCopy);
-                  }}
+                  onValueChange={(key) => updateBodyRow(index, { key })}
                 />
               </HeaderFieldGrid>
-              <input
-                dir="ltr"
-                data-element-id="custom-model-body-param-value-input"
-                type="text"
-                placeholder={_({
-                  id: "i-CFi4" /* Property Value */,
-                })}
+              <ModelTextInput
+                elementId="custom-model-body-param-value-input"
                 className={joinClassNames(
                   modelInputClasses,
                   "col-span-3 order-last sm:col-span-1 sm:order-none",
                 )}
-                autoComplete="off"
+                placeholder={_({
+                  id: "i-CFi4" /* Property Value */,
+                })}
                 disabled={locked}
                 value={bodyRow.value}
-                onChange={(event) => {
-                  const bodyRowsCopy = [...bodyRows];
-                  bodyRowsCopy[index].value = event.target.value;
-                  setBodyRows(bodyRowsCopy);
-                }}
+                onValueChange={(value) => updateBodyRow(index, { value })}
               />
-              <ConfirmationButton
-                data-element-id="custom-model-body-param-delete-button"
-                layout="inlineCenter"
-                hoverFill="danger"
-                rounded="xl"
-                weight="semibold"
-                transition="colors"
-                scale="xs"
-                tone="grayFaint"
-                h="11"
-                w="11"
-                hoverTone="danger"
-                className="flex-shrink-0"
-                onConfirmed={() => {
-                  const bodyRowsCopy = [...bodyRows];
-                  bodyRowsCopy.splice(index, 1);
-                  setBodyRows(bodyRowsCopy);
-                }}
-              >
-                <CloseBoldIcon className="h-3.5 w-3.5" />
-              </ConfirmationButton>
+              <DeleteRowButton
+                elementId="custom-model-body-param-delete-button"
+                onConfirmed={() => removeBodyRow(index)}
+              />
             </ResponsiveGrid>
           ))}
           <AddParameterButton
@@ -231,93 +234,20 @@ export function ModelHeaders({
               ])
             }
           >
-            <PlusIcon className="h-3 w-3" />
+            <PlusSolidIcon className="h-3 w-3" />
             <Trans id="2tuwGz" /* Add parameter */ />
           </AddParameterButton>
         </Stack>
       </section>
       {showProxyOptions ? (
-        <section>
-          <ModelSectionHeading>
-            <Trans id="JXMFn1" /* TypingMind AI Gateway Options */ />
-          </ModelSectionHeading>
-          <Paragraph mt="0.5" scale="xs" tone="soft">
-            <Trans
-              id="4iAz2V" /* Route requests through TypingMind's server to bypass browser CORS restrictions. */
-            />
-          </Paragraph>
-          <Stack mt="3" space="3">
-            <LabeledToggleSwitch
-              data-element-id="custom-model-proxy-checkbox"
-              enabled={enabled}
-              setEnabled={setEnabled}
-              label={_({
-                id: "7aE5UL" /* Route requests via TypingMind Cloud */,
-              })}
-            />
-            {enabled ? (
-              <Box space="2" ps="1" ms="12">
-                <ModelFieldLabel>
-                  <Trans id="1x1o1C" /* TypingMind AI Gateway Expiration */ />
-                </ModelFieldLabel>
-                <Row gap="2" wrapItems>
-                  <select
-                    data-element-id="custom-model-proxy-expiration-select"
-                    className={joinClassNames(modelInputClasses, "!w-auto !pe-8")}
-                    value={proxyExpiryHours === null ? "never" : "custom"}
-                    onChange={(event) =>
-                      setProxyExpiryHours(event.target.value === "never" ? null : 24)
-                    }
-                    disabled={locked}
-                  >
-                    <option value="never">
-                      {_({
-                        id: "O1Aswy" /* Never expires */,
-                      })}
-                    </option>
-                    <option value="custom">
-                      {_({
-                        id: "80MShm" /* Custom duration */,
-                      })}
-                    </option>
-                  </select>
-                  {proxyExpiryHours !== null ? (
-                    <>
-                      <input
-                        data-element-id="custom-model-proxy-expiration-hours-input"
-                        type="number"
-                        min="1"
-                        max="720"
-                        className={joinClassNames(modelInputClasses, "!w-24")}
-                        value={proxyExpiryHours}
-                        onChange={(event) =>
-                          setProxyExpiryHours(
-                            Math.max(1, Math.min(720, Number(event.target.value) || 1)),
-                          )
-                        }
-                        disabled={locked}
-                      />
-                      <Text scale="sm" tone="body">
-                        <Trans id="Wdy_AY" /* hours */ />
-                      </Text>
-                    </>
-                  ) : null}
-                </Row>
-                <Paragraph scale="xs" tone="soft">
-                  {proxyExpiryHours !== null ? (
-                    <Trans
-                      id="YRSh_F" /* TypingMind AI Gateway will be automatically disabled after this time (1-720 hours). */
-                    />
-                  ) : (
-                    <Trans
-                      id="XwEYI2" /* TypingMind AI Gateway will stay enabled until you manually disable it. */
-                    />
-                  )}
-                </Paragraph>
-              </Box>
-            ) : null}
-          </Stack>
-        </section>
+        <GatewayOptionsField
+          enabled={enabled}
+          setEnabled={setEnabled}
+          _={_}
+          proxyExpiryHours={proxyExpiryHours}
+          setProxyExpiryHours={setProxyExpiryHours}
+          locked={locked}
+        />
       ) : null}
     </Stack>
   );

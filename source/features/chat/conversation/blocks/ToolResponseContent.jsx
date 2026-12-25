@@ -7,7 +7,7 @@ import { ArtifactPreviewAndToolbar } from "../../../artifacts/ArtifactPreviewAnd
 import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../MessageRendering.js";
 import { MathRenderer } from "../../../../shared/ui/MathRenderer.jsx";
 import { isHtmlOrMarkdownToolMessage } from "../messages.js";
-import { RawContentPreview } from "../../../../shared/icons/ReactIconsSingleGlyph.jsx";
+import { RawContentPreview } from "../../../../shared/ui/RawContentPreview.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { MessageOneLinePreview, ResultSummary } from "./ResponseBlockElements.jsx";
@@ -25,48 +25,60 @@ export function ToolResponseContent({
   onPinArtifact,
   onShareArtifact,
 }) {
-  return showPinArtifact && artifactsPinned && isHtmlOrMarkdownToolMessage(message) ? (
-    <ArtifactCardsAndSearchSources
-      plugin={plugin}
-      version={artifactVersion}
-      onClick={() => onArtifactSelect(message.uuid)}
-    />
-  ) : message.format === "markdown" ||
+  if (showPinArtifact && artifactsPinned && isHtmlOrMarkdownToolMessage(message))
+    return (
+      <ArtifactCardsAndSearchSources
+        plugin={plugin}
+        version={artifactVersion}
+        onClick={() => onArtifactSelect(message.uuid)}
+      />
+    );
+  if (
+    message.format === "markdown" ||
     message.pluginResponse?.type === "render_markdown" ||
-    message.pluginResponse?.type === "markdown" ? (
-    <MathRenderer
-      remarkPlugins={REMARK_PLUGINS}
-      rehypePlugins={REHYPE_PLUGINS}
-      components={components}
-    >
-      {(message.pluginResponse?.data || message.content || "").replace(
-        /\{\{FORMAT_NOTE\}\}[\s\S]*\{\{\/FORMAT_NOTE\}\}$/,
-        "",
-      )}
-    </MathRenderer>
-  ) : message.format === "html" ||
+    message.pluginResponse?.type === "markdown"
+  )
+    return (
+      <MathRenderer
+        remarkPlugins={REMARK_PLUGINS}
+        rehypePlugins={REHYPE_PLUGINS}
+        components={components}
+      >
+        {(message.pluginResponse?.data || message.content || "").replace(
+          /\{\{FORMAT_NOTE\}\}[\s\S]*\{\{\/FORMAT_NOTE\}\}$/,
+          "",
+        )}
+      </MathRenderer>
+    );
+  if (
+    message.format === "html" ||
     message.pluginResponse?.type === "render_html" ||
-    message.pluginResponse?.type === "html" ? (
-    <ArtifactPreviewAndToolbar
-      pluginName={message.name}
-      data={
-        message.pluginResponse?.type === "render_html"
-          ? {
-              source: message.pluginResponse?.data,
-              options: message.pluginResponse?.options,
-              inputParams: message.pluginResponse?.inputParams,
-            }
-          : message.pluginResponse?.data
-      }
-      onPinArtifact={showPinArtifact ? onPinArtifact : undefined}
-      onShareArtifact={onShareArtifact}
-    />
-  ) : message.pluginResponse?.type === "cards" ? (
-    <ArtifactCards
-      title={message.pluginResponse?.data?.title}
-      cards={message.pluginResponse?.data?.cards}
-    />
-  ) : (
+    message.pluginResponse?.type === "html"
+  )
+    return (
+      <ArtifactPreviewAndToolbar
+        pluginName={message.name}
+        data={
+          message.pluginResponse?.type === "render_html"
+            ? {
+                source: message.pluginResponse?.data,
+                options: message.pluginResponse?.options,
+                inputParams: message.pluginResponse?.inputParams,
+              }
+            : message.pluginResponse?.data
+        }
+        onPinArtifact={showPinArtifact ? onPinArtifact : undefined}
+        onShareArtifact={onShareArtifact}
+      />
+    );
+  if (message.pluginResponse?.type === "cards")
+    return (
+      <ArtifactCards
+        title={message.pluginResponse?.data?.title}
+        cards={message.pluginResponse?.data?.cards}
+      />
+    );
+  return (
     <details>
       <ResultSummary>
         <span>

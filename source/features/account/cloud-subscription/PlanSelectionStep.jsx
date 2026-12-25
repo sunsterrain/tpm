@@ -6,7 +6,7 @@ import {
   CurrentText,
   CloudSyncSubscriptionQuantityPanel,
   SelectedQuantityText,
-} from "../CloudSyncPaddleSubscriptionItemElements.jsx";
+} from "../PaddleSubscriptionCardElements.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";

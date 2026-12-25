@@ -9,7 +9,7 @@ import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useMemo, useState } from "react";
 import { translateApiSettingText } from "./translateApiSettingText.js";
-import { ProviderSettingsCardEditButton } from "./ProviderSettingsCardEditButton.jsx";
+import { ProviderSettingsCard } from "./ProviderSettingsCard.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
 export function ProviderSettingsList({
@@ -23,15 +23,11 @@ export function ProviderSettingsList({
   const { i18n, _ } = useLingui();
   const [testingByProviderID, setTestingByProviderID] = useState({});
   const [errorsByProviderID, setErrorsByProviderID] = useState({});
-  const [draftSettingsByProviderID, setDraftSettingsByProviderID] = useState(
-    {},
-  );
+  const [draftSettingsByProviderID, setDraftSettingsByProviderID] = useState({});
   const filteredProviders = useMemo(
     () =>
       (providers || []).filter((provider) =>
-        provider.settingDefinitions?.some(
-          (settingDefinition) => settingDefinition.required,
-        ),
+        provider.settingDefinitions?.some((settingDefinition) => settingDefinition.required),
       ),
     [providers],
   );
@@ -41,13 +37,13 @@ export function ProviderSettingsList({
       [providerID]: loading,
     }));
   };
-  const updateRecord2 = ({ providerID, error }) => {
+  const setProviderError = ({ providerID, error }) => {
     setErrorsByProviderID((previousRecord) => ({
       ...previousRecord,
       [providerID]: error,
     }));
   };
-  const updateRecord3 = (providerID) => {
+  const discardDraft = (providerID) => {
     setDraftSettingsByProviderID((previousRecord) => {
       const result = {
         ...previousRecord,
@@ -59,14 +55,9 @@ export function ProviderSettingsList({
   const shouldTestSettings = ({ provider, settings }) =>
     !!(provider.testModelID || provider.testAPIKeyEndpoint) &&
     Object.values(settings).some(Boolean);
-  const handleUpdateRecord = async ({
-    provider,
-    settings,
-    shouldTest,
-    successMessage,
-  }) => {
+  const handleUpdateRecord = async ({ provider, settings, shouldTest, successMessage }) => {
     if (testingByProviderID[provider.id]) return false;
-    updateRecord2({
+    setProviderError({
       providerID: provider.id,
       error: "",
     });
@@ -81,10 +72,10 @@ export function ProviderSettingsList({
         shouldTest,
       });
       toast.success(successMessage);
-      updateRecord3(provider.id);
+      discardDraft(provider.id);
       return true;
     } catch (error) {
-      updateRecord2({
+      setProviderError({
         providerID: provider.id,
         error:
           handleI18nMessage({
@@ -108,7 +99,7 @@ export function ProviderSettingsList({
       draftSettings: draftSetting,
     })[0];
     if (providedRequiredSetting) {
-      updateRecord2({
+      setProviderError({
         providerID: provider.id,
         error: _({
           id: "qz0KKG" /* {0} cannot be empty. */,
@@ -143,7 +134,7 @@ export function ProviderSettingsList({
         onCompleted?.();
       }
     } else {
-      updateRecord2({
+      setProviderError({
         providerID: provider.id,
         error: _({
           id: "uqMh5_" /* Please enter a value before saving. */,
@@ -153,7 +144,7 @@ export function ProviderSettingsList({
   };
   const handleTestSettings = async (provider) => {
     if (!testingByProviderID[provider.id]) {
-      updateRecord2({
+      setProviderError({
         providerID: provider.id,
         error: "",
       });
@@ -175,7 +166,7 @@ export function ProviderSettingsList({
           }),
         );
       } catch (error) {
-        updateRecord2({
+        setProviderError({
           providerID: provider.id,
           error:
             handleI18nMessage({
@@ -195,14 +186,13 @@ export function ProviderSettingsList({
     <Stack mt="6" space="3">
       {filteredProviders.map((provider) => {
         const draftSettings = draftSettingsByProviderID[provider.id] || {};
-        const draftSettings2 = normalizeDraftSettings({
+        const normalizedDraft = normalizeDraftSettings({
           provider,
           draftSettings,
         });
-        const { optionalSettings, requiredSettings } =
-          splitProviderSettings(provider);
+        const { optionalSettings, requiredSettings } = splitProviderSettings(provider);
         return (
-          <ProviderSettingsCardEditButton
+          <ProviderSettingsCard
             provider={provider}
             settings={providerSettings?.[provider.id]}
             draftSettings={draftSettings}
@@ -212,17 +202,13 @@ export function ProviderSettingsList({
             loading={!!testingByProviderID[provider.id]}
             shouldTest={shouldTestSettings({
               provider,
-              settings: draftSettings2,
+              settings: normalizedDraft,
             })}
             error={errorsByProviderID[provider.id]}
             showActionsMenu={showActionsMenu}
             onSettingFieldChange={(event, fieldValue) => {
-              const updateDraftSetting = ({
-                providerID,
-                field,
-                value: settingValue,
-              }) => {
-                updateRecord2({
+              const updateDraftSetting = ({ providerID, field, value: settingValue }) => {
+                setProviderError({
                   providerID,
                   error: "",
                 });
@@ -248,11 +234,11 @@ export function ProviderSettingsList({
             }
             onCancel={() => {
               const providerID = provider.id;
-              updateRecord2({
+              setProviderError({
                 providerID,
                 error: "",
               });
-              updateRecord3(providerID);
+              discardDraft(providerID);
             }}
             onClearSettings={() => {
               const settings = Object.fromEntries(
@@ -270,9 +256,7 @@ export function ProviderSettingsList({
                 }),
               });
             }}
-            onTestConnection={
-              onTestSettings ? () => handleTestSettings(provider) : undefined
-            }
+            onTestConnection={onTestSettings ? () => handleTestSettings(provider) : undefined}
             key={provider.id}
           />
         );

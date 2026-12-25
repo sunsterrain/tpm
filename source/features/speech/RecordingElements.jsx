@@ -21,6 +21,6 @@ export function AudioInputSection(props) {
   );
 }
 
-export function AutoStartRecordingWhenOpenColumn(props) {
+export function RecordingOptionsColumn(props) {
   return <Column align="start" justify="center" gap="2" my="4" {...props} />;
 }

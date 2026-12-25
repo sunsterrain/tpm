@@ -29,7 +29,7 @@ export function subscribeToGenerator(
   args,
   { currentMessageCount } = {},
 ) {
-  let currentMessageCount2 = currentMessageCount;
+  let knownMessageCount = currentMessageCount;
   let hasPlayedAudio = false;
   const items = [];
   const listen = (eventName, handler) => {
@@ -60,9 +60,9 @@ export function subscribeToGenerator(
     }
   });
   listen("messagesAdded", (newMessages) => {
-    currentMessageCount2 += newMessages.length;
+    knownMessageCount += newMessages.length;
     if (onMessagesCountChanged) {
-      onMessagesCountChanged(currentMessageCount2);
+      onMessagesCountChanged(knownMessageCount);
     }
     if (newMessages.some((newMessage) => isHtmlOrMarkdownToolMessage(newMessage))) {
       showNextLatestArtifact();

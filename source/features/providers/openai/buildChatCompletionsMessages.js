@@ -13,7 +13,7 @@ export const buildChatCompletionsMessages = async ({
   externalImageURLSupported = true,
 }) => {
   const { totalSizeInMB } = summarizeAttachmentSizes(messages);
-  const _ = pdfSupported && totalSizeInMB <= 50;
+  const canSendPdfDirectly = pdfSupported && totalSizeInMB <= 50;
   const convertLocalAttachment = async (attachment) => {
     let url;
     if (attachment.metadata?.localBlobID) {
@@ -59,7 +59,7 @@ export const buildChatCompletionsMessages = async ({
                 return await convertLocalAttachment(attachment);
               if (["tm_text_file", "tm_blob_file"].includes(attachment.type)) {
                 if (
-                  _ &&
+                  canSendPdfDirectly &&
                   message.role === "user" &&
                   attachment.metadata?.fileFormat === "pdf" &&
                   attachment.metadata?.size < 0x3200000

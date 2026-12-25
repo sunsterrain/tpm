@@ -9,7 +9,7 @@ export function ClearOutputSettingsButton({
   setOutputFormat,
   setOutputCustomInstructions,
 }) {
-  const handleClick = useCallback(() => {
+  const clearOutputSettings = useCallback(() => {
     setOutputTone("");
     setOutputLanguage("");
     setOutputStyle("");
@@ -25,7 +25,7 @@ export function ClearOutputSettingsButton({
   return (
     <Button
       data-element-id="clear-output-settings-button"
-      onClick={handleClick}
+      onClick={clearOutputSettings}
       padding="action"
       tone="link"
       ringLine="blue"

@@ -1,9 +1,7 @@
 import { EyeOffIcon } from "../../../shared/icons/EyeOffIcon.jsx";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
-import {
-  QuotationAndChatIcons,
-  ChatSparkleIcon,
-} from "../../../shared/icons/QuotationAndChatIcons.jsx";
+import { ChatSparkleIcon } from "../../../shared/icons/ChatSparkleIcon.jsx";
+import { QuoteBubbleIcon } from "../../../shared/icons/QuoteBubbleIcon.jsx";
 import { useEffect, useRef, useState } from "react";
 import { closestKatexElement } from "../conversation/closestKatexElement.js";
 import {
@@ -29,23 +27,21 @@ import {
 } from "./SelectionPanelElements.jsx";
 
 function getSelectedText(selection) {
-  let element;
-
-  const selection2 = selection.toString();
-  if (selection.rangeCount === 0) return selection2;
+  const selectedText = selection.toString();
+  if (selection.rangeCount === 0) return selectedText;
   const range = selection.getRangeAt(0).cloneRange();
-  const closestKatexElementResult = closestKatexElement(range.startContainer);
-  if (closestKatexElementResult) {
-    range.setStartBefore(closestKatexElementResult);
+  const startFormula = closestKatexElement(range.startContainer);
+  if (startFormula) {
+    range.setStartBefore(startFormula);
   }
-  const closestKatexElementResult2 = closestKatexElement(range.endContainer);
-  if (closestKatexElementResult2) {
-    range.setEndAfter(closestKatexElementResult2);
+  const endFormula = closestKatexElement(range.endContainer);
+  if (endFormula) {
+    range.setEndAfter(endFormula);
   }
   const clonedContents = range.cloneContents();
   const elements = clonedContents.querySelectorAll(".katex");
   if (elements.length === 0) {
-    return selection2;
+    return selectedText;
   }
   elements.forEach((katexElement) => {
     const textContent = katexElement.querySelector(
@@ -58,13 +54,14 @@ function getSelectedText(selection) {
     replacementElement.textContent = `$$${textContent.trim()}$$`;
     (displayElement || katexElement).replaceWith(replacementElement);
   });
-  (element = document.createElement("div")).style.position = "fixed";
-  element.style.left = "-100000px";
-  element.style.top = "0";
-  element.append(clonedContents);
-  document.body.append(element);
-  const innerText = element.innerText;
-  element.remove();
+  const highlightElement = document.createElement("div");
+  highlightElement.style.position = "fixed";
+  highlightElement.style.left = "-100000px";
+  highlightElement.style.top = "0";
+  highlightElement.append(clonedContents);
+  document.body.append(highlightElement);
+  const innerText = highlightElement.innerText;
+  highlightElement.remove();
   return innerText;
 }
 
@@ -78,7 +75,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
   const [floatingToolbarPosition] = useFloatingToolbarPosition("top");
   const [, setEnableFloatingToolbar] = useEnableFloatingToolbar(true);
   const divRef = useRef(null);
-  const handleClick = () => {
+  const closeToolbar = () => {
     setEnableFloatingToolbar(false);
     setIsToolbarVisible(false);
     window.getSelection().removeAllRanges();
@@ -89,13 +86,13 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
     );
   };
   useEffect(() => {
-    const handleEvent = async (event) => {
+    const updateSelectionPanel = async (event) => {
       setTimeout(() => {
         const selection = window.getSelection();
         if (selection.toString().trim().length > 0 && selection.rangeCount > 0) {
           let target = event.target;
           let isInsideTarget = false;
-          for (; target; ) {
+          while (target) {
             if (target.matches && target.matches(cssSelector)) {
               isInsideTarget = true;
               break;
@@ -117,11 +114,11 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
         } else setIsToolbarVisible(false);
       }, 20);
     };
-    document.addEventListener("mouseup", handleEvent);
-    document.addEventListener("touchend", handleEvent);
+    document.addEventListener("mouseup", updateSelectionPanel);
+    document.addEventListener("touchend", updateSelectionPanel);
     return () => {
-      document.removeEventListener("mouseup", handleEvent);
-      document.removeEventListener("touchend", handleEvent);
+      document.removeEventListener("mouseup", updateSelectionPanel);
+      document.removeEventListener("touchend", updateSelectionPanel);
     };
   }, [cssSelector, floatingToolbarPosition]);
   if (isToolbarVisible) {
@@ -144,7 +141,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
               window.getSelection().removeAllRanges();
             }}
           >
-            <QuotationAndChatIcons
+            <QuoteBubbleIcon
               width="18px"
               height="18px"
               className="shrink-0 text-slate-500 dark:text-slate-400"
@@ -187,7 +184,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                     {({ focus }) => (
                       <TextSelectionHideMenuItem
                         data-element-id="text-selection-hide-menu-item"
-                        onClick={handleClick}
+                        onClick={closeToolbar}
                         className={`${focus ? "bg-slate-900/10 dark:bg-white/10" : ""} group min-h-8 py-1.5`}
                       >
                         <EyeOffIcon

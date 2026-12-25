@@ -9,19 +9,15 @@ import { v4 as uuidv4 } from "uuid";
 import { getPluginOAuthAccessToken } from "../chat/generation/getPluginOAuthAccessToken.js";
 import { handleRemoveItem } from "../chat/generation/handleRemoveItem.js";
 import { getOAuthAuthorizeURL } from "../chat/generation/ModelResponse.js";
-import { PluginsOauthDisconnectButton } from "./PluginsOauthDisconnectButton.jsx";
+import { PluginOAuthConnectionNotice } from "./PluginOAuthConnectionNotice.jsx";
 
-export function PluginUserSettingEntriesView({
-  plugin,
-  userSettingEntries,
-  onAuthenticated,
-}) {
+export function PluginUserSettingEntriesView({ plugin, userSettingEntries, onAuthenticated }) {
   const [authenticated, setAuthenticated] = useState(false);
   const [oAuthStateStore, setOAuthStateStore] = useOAuthStateStore({});
   const [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
   const [userPluginSettings] = useUserPluginSettings({});
   const [loading, setLoading] = useState(true);
-  const ref = useRef(new Set());
+  const handledStatesRef = useRef(new Set());
   const refreshConnectionStatus = async () => {
     setLoading(true);
     const pluginOAuthToken = pluginOAuthTokens?.[plugin.uuid] || {};
@@ -36,8 +32,7 @@ export function PluginUserSettingEntriesView({
             ...previousPluginOAuthTokens[plugin.uuid],
             accessToken: refreshedTokenPayload.access_token,
             expiresIn: refreshedTokenPayload.expires_in,
-            refreshTokenExpiresIn:
-              refreshedTokenPayload.refresh_token_expires_in,
+            refreshTokenExpiresIn: refreshedTokenPayload.refresh_token_expires_in,
             createdAtUnixTime: refreshedTokenPayload.createdAtUnixTime,
           },
         }));
@@ -49,7 +44,7 @@ export function PluginUserSettingEntriesView({
       onAuthenticated?.();
     }
   };
-  const _ = async () => {
+  const disconnectPlugin = async () => {
     setPluginOAuthTokens((previousPluginOAuthTokens) => {
       const result = {
         ...previousPluginOAuthTokens,
@@ -64,8 +59,8 @@ export function PluginUserSettingEntriesView({
       console.error("Invalid state record");
       return;
     }
-    if (ref.current.has(state)) return;
-    ref.current.add(state);
+    if (handledStatesRef.current.has(state)) return;
+    handledStatesRef.current.add(state);
     const userPluginSetting = userPluginSettings?.[plugin.id] || {};
     const oauthConfig = plugin?.oauthConfig;
     const tokenRequestBody = {
@@ -95,8 +90,7 @@ export function PluginUserSettingEntriesView({
               }
             : oauthConfig.contentType === "urlencoded"
               ? {
-                  "Content-Type":
-                    "application/x-www-form-urlencoded;charset=UTF-8",
+                  "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
                 }
               : {}),
           Accept: "application/json",
@@ -138,18 +132,18 @@ export function PluginUserSettingEntriesView({
     } catch (error) {
       console.error("Failed to exchange token", error);
     } finally {
-      ref.current.delete(state);
+      handledStatesRef.current.delete(state);
     }
   };
   useEffect(() => {
     refreshConnectionStatus();
   }, [pluginOAuthTokens]);
   const handleAuthenticate = async () => {
-    const uuidv4Result = uuidv4();
+    const oauthState = uuidv4();
     const oAuthAuthorizeURL = getOAuthAuthorizeURL({
       redirectURI: getOAuthCallbackURL(),
       scope: plugin.oauthConfig.scopes,
-      state: uuidv4Result,
+      state: oauthState,
       responseType: "code",
       clientID: userSettingEntries?.PLUGIN_OAUTH_CLIENT_ID,
       authorizationURL: plugin.oauthConfig.authorizationURL,
@@ -163,21 +157,17 @@ export function PluginUserSettingEntriesView({
     };
     setOAuthStateStore((previousOAuthStateStore) => ({
       ...previousOAuthStateStore,
-      [uuidv4Result]: stateRecord,
+      [oauthState]: stateRecord,
     }));
     try {
-      const initiateOAuthAndWaitForCallbackResult =
-        await handleRemoveItem(oAuthAuthorizeURL);
+      const initiateOAuthAndWaitForCallbackResult = await handleRemoveItem(oAuthAuthorizeURL);
       if (initiateOAuthAndWaitForCallbackResult.error) {
-        console.error(
-          "OAuth error:",
-          initiateOAuthAndWaitForCallbackResult.error,
-        );
+        console.error("OAuth error:", initiateOAuthAndWaitForCallbackResult.error);
         setOAuthStateStore((previousOAuthStateStore) => {
           const result = {
             ...previousOAuthStateStore,
           };
-          delete result[uuidv4Result];
+          delete result[oauthState];
           return result;
         });
         return;
@@ -193,17 +183,17 @@ export function PluginUserSettingEntriesView({
         const result = {
           ...previousOAuthStateStore,
         };
-        delete result[uuidv4Result];
+        delete result[oauthState];
         return result;
       });
     }
   };
   return (
-    <PluginsOauthDisconnectButton
+    <PluginOAuthConnectionNotice
       loading={loading}
       authenticated={authenticated}
       onAuthenticate={handleAuthenticate}
-      onDisconnect={_}
+      onDisconnect={disconnectPlugin}
     />
   );
 }

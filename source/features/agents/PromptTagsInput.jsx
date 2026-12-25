@@ -21,12 +21,12 @@ export const PromptTagsInput = ({
   "data-element-id": inputElementID = "tag-input-text-input",
 }) => {
   const { _ } = useLingui();
-  const placeholder2 =
+  const resolvedPlaceholder =
     placeholder ??
     _({
       id: "ENWqZw" /* Enter new tag */,
     });
-  const newTagText2 =
+  const resolvedNewTagText =
     newTagText ??
     _({
       id: "uFQF6u" /* Create new tag: */,
@@ -199,9 +199,9 @@ export const PromptTagsInput = ({
             onFocus={() => {
               setShowSuggestions(true);
             }}
-            placeholder={placeholder2}
+            placeholder={resolvedPlaceholder}
             className={joinClassNames("dark:border-gray-500", inputClassName)}
-            aria-label={placeholder2}
+            aria-label={resolvedPlaceholder}
             aria-autocomplete="list"
             aria-controls="tag-suggestions"
           />
@@ -251,7 +251,7 @@ export const PromptTagsInput = ({
                   role="option"
                   aria-selected={highlightedIndex === items.length}
                 >
-                  <span className="opacity-70">{newTagText2}</span> {tagName}
+                  <span className="opacity-70">{resolvedNewTagText}</span> {tagName}
                 </li>
               )}
             </TagInputSuggestionList>

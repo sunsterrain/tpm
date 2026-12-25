@@ -69,8 +69,8 @@ export function sessionProviderMemo({
     },
     userProfiles: {
       updater: (userProfiles) => {
-        const { userProfiles: userProfiles2 } = migrateUserProfileAPIKeys(userProfiles);
-        setUserProfiles(userProfiles2);
+        const { userProfiles: migratedProfiles } = migrateUserProfileAPIKeys(userProfiles);
+        setUserProfiles(migratedProfiles);
       },
       section: "profile",
       localStorageKey: "TM_useUserProfiles",

@@ -6,11 +6,11 @@ export const handleMetadataSourceUUID = ({
   localBlobID,
   resourcesIndex,
 }) => {
-  const uuidv4Result = uuidv4();
+  const pluginUUID = uuidv4();
   return {
     ...metadata,
-    id: uuidv4Result,
-    uuid: uuidv4Result,
+    id: pluginUUID,
+    uuid: pluginUUID,
     ...(sourceUUID
       ? {
           sourceUUID,

@@ -28,7 +28,7 @@ export function MacAppDialog() {
       open={isOpen}
       setOpen={setIsOpen}
       showCloseButton={false}
-      wide={true}
+      size="lg"
     >
       <CenteredTitle>
         <Trans id="ls6PRs" /* Upgrade to our new desktop app! */ />

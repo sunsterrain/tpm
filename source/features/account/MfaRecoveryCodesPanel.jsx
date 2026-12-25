@@ -1,3 +1,4 @@
+import { AuthenticatorSetupStep } from "./AuthenticatorSetupStep.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { DownloadIcon } from "../../shared/icons/DownloadIcon.jsx";
@@ -5,8 +6,8 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { MUTED_TEXT_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { FormLabel } from "../../shared/ui/FormLabel.jsx";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.js";
 import {
@@ -14,25 +15,16 @@ import {
   getMfaErrorMessage,
   MfaCodeForm,
 } from "../authentication/MfaVerificationForm.jsx";
-import { MfaProofCancelButton } from "./MfaProofCancelButton.jsx";
+import { MfaProofFields } from "./MfaProofFields.jsx";
 import { useEffect, useState } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
 import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.jsx";
-import {
-  DownloadColumn,
-  ManualKeyRow,
-  MfaRecoveryCodesListol,
-  MfaSetupKeyCodeText,
-  QrCodeErrorText,
-  QrCodeFrame,
-  RecoveryCodesColumn,
-  SetupKeySection,
-} from "./MfaRecoveryCodesPanelElements.jsx";
+import { DownloadColumn, MfaRecoveryCodesList } from "./MfaRecoveryCodesPanelElements.jsx";
 
 export function MfaRecoveryCodesPanel({
   codes,
@@ -42,13 +34,13 @@ export function MfaRecoveryCodesPanel({
   inDialog = false,
 }) {
   const { _ } = useLingui();
-  const formatRecoveryCodesTextResult = formatRecoveryCodesText({
+  const formattedRecoveryCodesText = formatRecoveryCodesText({
     entryName,
     codes,
   });
-  const handleClick = async () => {
+  const copyRecoveryCodes = async () => {
     try {
-      await navigator.clipboard.writeText(formatRecoveryCodesTextResult);
+      await navigator.clipboard.writeText(formattedRecoveryCodesText);
       toast.success(
         _({
           id: "4bDV-F" /* Recovery codes copied. */,
@@ -75,7 +67,7 @@ export function MfaRecoveryCodesPanel({
           />
         </MutedText>
       </Stack>
-      <MfaRecoveryCodesListol
+      <MfaRecoveryCodesList
         data-element-id="mfa-recovery-codes-list"
         aria-label={_({
           id: "x5rgeJ" /* Recovery codes */,
@@ -91,7 +83,7 @@ export function MfaRecoveryCodesPanel({
             {code}
           </li>
         ))}
-      </MfaRecoveryCodesListol>
+      </MfaRecoveryCodesList>
       <DownloadColumn>
         <Row gap="2" align="none">
           <ThemedButton
@@ -100,23 +92,23 @@ export function MfaRecoveryCodesPanel({
             grow="fill"
             className="sm:grow-0"
             onClick={() => {
-              const blob = new Blob([formatRecoveryCodesTextResult], {
+              const blob = new Blob([formattedRecoveryCodesText], {
                 type: "text/plain",
               });
               const objectUrl = URL.createObjectURL(blob);
-              const element = document.createElement("a");
-              element.href = objectUrl;
+              const downloadLink = document.createElement("a");
+              downloadLink.href = objectUrl;
               const replaced = (entryName || "")
                 .replace(/^TypingMind \((.*)\)$/, "$1")
                 .toLowerCase()
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-|-$/g, "");
-              element.download = replaced
+              downloadLink.download = replaced
                 ? `typingmind-${replaced}-recovery-codes.txt`
                 : "typingmind-recovery-codes.txt";
-              document.body.appendChild(element);
-              element.click();
-              element.remove();
+              document.body.appendChild(downloadLink);
+              downloadLink.click();
+              downloadLink.remove();
               URL.revokeObjectURL(objectUrl);
             }}
           >
@@ -128,7 +120,7 @@ export function MfaRecoveryCodesPanel({
             theme="light-slate"
             grow="fill"
             className="sm:grow-0"
-            onClick={handleClick}
+            onClick={copyRecoveryCodes}
           >
             <SmallClipboardIcon />
             <Trans id="he3ygx" /* Copy */ />
@@ -173,15 +165,15 @@ export function MfaRecoveryCodesSetupPanel({
   const [setupStep, setSetupStep] = useState(needsProof ? "proof" : "scan");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [json2, setJson] = useState(null);
-  const [src, setSrc] = useState(null);
+  const [setupDetails, setSetupDetails] = useState(null);
+  const [qrCodeURL, setQrCodeURL] = useState(null);
   const [isStarting, setIsStarting] = useState(!needsProof);
   const [mfaErrorMessage, setMfaErrorMessage] = useState(null);
   const [isConfirming, setIsConfirming] = useState(false);
   const [requestError, setRequestError] = useState(null);
   const [isSetupExpired, setIsSetupExpired] = useState(false);
   const [hasQRCodeFailed, setHasQRCodeFailed] = useState(false);
-  const handleThemedButtonClick = async (mfaProof) => {
+  const requestNewCodes = async (mfaProof) => {
     if (needsProof && !mfaProof) {
       setSetupStep("proof");
       setError(null);
@@ -191,14 +183,14 @@ export function MfaRecoveryCodesSetupPanel({
     setMfaErrorMessage(null);
     setRequestError(null);
     setIsSetupExpired(false);
-    setSrc(null);
+    setQrCodeURL(null);
     setHasQRCodeFailed(false);
     const { ok, json } = await requestMfaEndpoint({
       path: "/totp/setup",
       body: mfaProof || undefined,
     });
     if (ok) {
-      setJson(json);
+      setSetupDetails(json);
       setSetupStep("scan");
       setIsStarting(false);
       return true;
@@ -225,20 +217,20 @@ export function MfaRecoveryCodesSetupPanel({
   const handleSubmit = async (mfaProof) => {
     setLoading(true);
     setError(null);
-    await handleThemedButtonClick(mfaProof);
+    await requestNewCodes(mfaProof);
     setLoading(false);
   };
   useMountEffect(() => {
     if (!needsProof) {
-      handleThemedButtonClick();
+      requestNewCodes();
     }
   });
   useEffect(() => {
-    if (!json2?.otpauthURL) return;
+    if (!setupDetails?.otpauthURL) return;
     let isCancelled = false;
     import("qrcode")
-      .then(({ default: default2 }) =>
-        default2.toDataURL(json2.otpauthURL, {
+      .then(({ default: qrCode }) =>
+        qrCode.toDataURL(setupDetails.otpauthURL, {
           errorCorrectionLevel: "M",
           margin: 2,
           width: 320,
@@ -246,7 +238,7 @@ export function MfaRecoveryCodesSetupPanel({
       )
       .then((result) => {
         if (!isCancelled) {
-          setSrc(result);
+          setQrCodeURL(result);
         }
       })
       .catch((error) => {
@@ -258,12 +250,12 @@ export function MfaRecoveryCodesSetupPanel({
     return () => {
       isCancelled = true;
     };
-  }, [json2?.otpauthURL]);
+  }, [setupDetails?.otpauthURL]);
   const handleConfirmingChange = (confirming) => {
     setIsConfirming(confirming);
     onConfirmingChange?.(confirming);
   };
-  const handleSubmit2 = async ({ code }) => {
+  const confirmAuthenticatorCode = async ({ code }) => {
     handleConfirmingChange(true);
     setRequestError(null);
     const { ok, json } = await requestMfaEndpoint({
@@ -285,12 +277,12 @@ export function MfaRecoveryCodesSetupPanel({
     }
     onConfirmed({
       recoveryCodes: json.recoveryCodes || null,
-      entryName: getAccountNameFromTotpURL(json2.otpauthURL),
+      entryName: getAccountNameFromTotpURL(setupDetails.otpauthURL),
     });
   };
-  const handleClick = async () => {
+  const copySetupSecret = async () => {
     try {
-      await navigator.clipboard.writeText(json2.secret);
+      await navigator.clipboard.writeText(setupDetails.secret);
       toast.success(
         _({
           id: "D7ndAq" /* Setup key copied. */,
@@ -326,7 +318,7 @@ export function MfaRecoveryCodesSetupPanel({
         </MutedText>
       </Stack>
       {setupStep === "proof" ? (
-        <MfaProofCancelButton
+        <MfaProofFields
           data-element-id="mfa-setup-proof-form"
           submitLabel={_({
             id: "xGVfLh" /* Continue */,
@@ -348,7 +340,7 @@ export function MfaRecoveryCodesSetupPanel({
                 data-element-id="mfa-setup-retry-button"
                 size="compact"
                 theme="light-slate"
-                onClick={() => handleThemedButtonClick()}
+                onClick={() => requestNewCodes()}
               >
                 <Trans id="KDw4GX" /* Try again */ />
               </ThemedButton>
@@ -365,59 +357,13 @@ export function MfaRecoveryCodesSetupPanel({
         </WarningAlert>
       ) : (
         <>
-          <RecoveryCodesColumn>
-            <QrCodeFrame>
-              {src && !isStarting ? (
-                <img
-                  src={src}
-                  alt={_({
-                    id: "fx_ldP" /* QR code to add TypingMind to your authenticator app */,
-                  })}
-                  className="h-full w-full"
-                />
-              ) : hasQRCodeFailed ? (
-                <QrCodeErrorText>
-                  <Trans id="BO_nbg" /* Couldn't show the QR code. Enter the key instead. */ />
-                </QrCodeErrorText>
-              ) : (
-                <LoadingSpinner />
-              )}
-            </QrCodeFrame>
-            <SetupKeySection>
-              <div>
-                <FormLabel as="div">
-                  <Trans id="5Onwpd" /* Setup key */ />
-                </FormLabel>
-                <Paragraph mt="0.5" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                  <Trans
-                    id="SaiVRo" /* If you can't scan the QR code, enter this key in your authenticator app. */
-                  />
-                </Paragraph>
-                <ManualKeyRow>
-                  <MfaSetupKeyCodeText data-element-id="mfa-setup-key">
-                    {json2?.secret
-                      ? json2.secret
-                          .replace(/\s/g, "")
-                          .match(/.{1,4}/g)
-                          ?.join(" ") || json2.secret
-                      : " "}
-                  </MfaSetupKeyCodeText>
-                  <ThemedButton
-                    data-element-id="mfa-setup-copy-key-button"
-                    size="compact"
-                    theme="transparent"
-                    onClick={handleClick}
-                    disabled={!json2?.secret}
-                    aria-label={_({
-                      id: "PeJVpn" /* Copy setup key */,
-                    })}
-                  >
-                    <SmallClipboardIcon />
-                  </ThemedButton>
-                </ManualKeyRow>
-              </div>
-            </SetupKeySection>
-          </RecoveryCodesColumn>
+          <AuthenticatorSetupStep
+            qrCodeURL={qrCodeURL}
+            isStarting={isStarting}
+            hasQRCodeFailed={hasQRCodeFailed}
+            setupDetails={setupDetails}
+            copySetupSecret={copySetupSecret}
+          />
           <Stack mt="5">
             <MfaCodeForm
               data-element-id="mfa-setup-form"
@@ -431,7 +377,7 @@ export function MfaRecoveryCodesSetupPanel({
                       id: "Mdgmj2" /* Turn on 2FA */,
                     })
               }
-              onSubmit={handleSubmit2}
+              onSubmit={confirmAuthenticatorCode}
               onCancel={onCancel}
               loading={isConfirming || isStarting}
               error={requestError}
@@ -441,13 +387,13 @@ export function MfaRecoveryCodesSetupPanel({
                     data-element-id="mfa-setup-restart-button"
                     size="compact"
                     theme="light-slate"
-                    onClick={() => handleThemedButtonClick()}
+                    onClick={() => requestNewCodes()}
                   >
                     <Trans id="i88wdJ" /* Start over */ />
                   </ThemedButton>
                 ) : null
               }
-              key={json2?.secret || "loading"}
+              key={setupDetails?.secret || "loading"}
             />
           </Stack>
         </>

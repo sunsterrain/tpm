@@ -56,15 +56,13 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
   const visibleCharacters = useMemo(
     () => ({
       characters: [...matchingCharacters]
-        .sort((left, right) =>
-          left.lastUsedAt && right.lastUsedAt
-            ? new Date(right.lastUsedAt) - new Date(left.lastUsedAt)
-            : left.pinned && !right.pinned
-              ? -1
-              : right.pinned && !left.pinned
-                ? 1
-                : 0,
-        )
+        .sort((left, right) => {
+          if (left.lastUsedAt && right.lastUsedAt)
+            return new Date(right.lastUsedAt) - new Date(left.lastUsedAt);
+          if (left.pinned && !right.pinned) return -1;
+          if (right.pinned && !left.pinned) return 1;
+          return 0;
+        })
         .slice(0, 100),
       hiddenCount: matchingCharacters.length - 100,
     }),

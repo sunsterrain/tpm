@@ -52,7 +52,7 @@ import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
 import {
-  AnsweredUsingYourConnectedAccoCard,
+  ConnectedAccountNote,
   ContextSummaryHeading,
   ContextSummaryIcon,
   ContextSummaryText,
@@ -82,13 +82,13 @@ function annotateTextWithCitations({ block, webSearchSources, fileAttachments })
               )
             : -1;
         const isInsideMarkdownLink = annotatedText.slice(0, startIndex).endsWith("](");
-        let endIndex2 = endIndex;
+        let replaceEndIndex = endIndex;
         if (isInsideMarkdownLink && annotatedText[endIndex] === ")") {
-          endIndex2 = endIndex + 1;
+          replaceEndIndex = endIndex + 1;
         }
         const fileLink = `[file](#tm-file:${fileAttachmentIndex}%7C${encodeURIComponent(fileName)})`;
         annotatedText =
-          annotatedText.slice(0, endIndex2) + fileLink + annotatedText.slice(endIndex2);
+          annotatedText.slice(0, replaceEndIndex) + fileLink + annotatedText.slice(replaceEndIndex);
         continue;
       }
       if (item.type === "tm_web_search_source") {
@@ -118,9 +118,9 @@ function annotateTextWithCitations({ block, webSearchSources, fileAttachments })
               .filter(Boolean),
           ),
         ];
-        const joined = filtered.join(",");
-        const joined2 = items.join(",");
-        const citeLink = `[cite](#tm-cite:${joined}%7C${joined2})`;
+        const citationIndexes = filtered.join(",");
+        const hostnames = items.join(",");
+        const citeLink = `[cite](#tm-cite:${citationIndexes}%7C${hostnames})`;
         const separator =
           annotatedText.slice(Math.max(0, endIndex - 3), endIndex) === "```" ? "\n" : "";
         annotatedText =
@@ -417,7 +417,7 @@ export const ConversationMessages = memo(function ConversationMessages({
   if (usesConnectedAccount)
     return (
       <div className="overflow-x-clip">
-        <AnsweredUsingYourConnectedAccoCard>
+        <ConnectedAccountNote>
           <Trans
             id="mo4Tok"
             /* Answered using your connected account data via {0} <0/> */ values={{
@@ -427,7 +427,7 @@ export const ConversationMessages = memo(function ConversationMessages({
               0: <PluginOauthDisconnectButton plugin={plugin} />,
             }}
           />
-        </AnsweredUsingYourConnectedAccoCard>
+        </ConnectedAccountNote>
       </div>
     );
   if (
@@ -572,9 +572,9 @@ export const ConversationMessages = memo(function ConversationMessages({
       {typedText !== null ? typedText : wrapJsonInCodeFence(blockText)}
     </MathRenderer>
   );
-  const renderBlock = (block, fallbackKey) =>
-    block.type === "text" ? (
-      renderTextContent(
+  const renderBlock = (block, fallbackKey) => {
+    if (block.type === "text")
+      return renderTextContent(
         block.textAnnotations
           ? annotateTextWithCitations({
               block,
@@ -583,57 +583,66 @@ export const ConversationMessages = memo(function ConversationMessages({
             })
           : block.text,
         fallbackKey,
-      )
-    ) : block.type === "thinking" ? (
-      showThinkingBlock && block.thinking ? (
+      );
+    if (block.type === "thinking")
+      return showThinkingBlock && block.thinking ? (
         <ThinkingBlockView
           durationSeconds={Math.round((block._reasoning_finish - block._reasoning_start) / 1e3)}
           renderTextContent={renderTextContent}
           content={block.thinking}
           key={fallbackKey}
         />
-      ) : null
-    ) : block.type === "tool_use" ? null : block.type === ATTACHMENT_REF_TYPE ? (
-      <ImageContentBlock attachmentID={block.id} key={block.id || fallbackKey} />
-    ) : block.type === "image_url" ? (
-      <Stack fullWidth>
-        <img
-          src={block.image_url?.url}
-          {...getImageProps({
-            src: block.image_url?.url,
-            className: "max-w-full rounded-md !my-0",
-          })}
-        />
-      </Stack>
-    ) : block.type === "tm_image_file" ? (
-      <Stack fullWidth>
-        <AttachmentBlobUrlHook attachment={block}>
-          {({ blobURL }) => (
-            <img
-              src={blobURL || block.metadata?.base64}
-              {...getImageProps({
-                src: blobURL || block.metadata?.base64,
-                alt: block.metadata?.alt,
-                name: block.metadata?.name,
-                className: "max-w-full rounded-md !my-0",
-              })}
-            />
-          )}
-        </AttachmentBlobUrlHook>
-      </Stack>
-    ) : block.type === PROVIDER_TOOL_CALL_TYPE ? (
-      <ToolCodeBlock block={block} content={message.content} key={block.id || fallbackKey} />
-    ) : block.type === PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
-        block.type,
-      ) ? (
-      <MessageBlocksColumn>
-        <ImageBlock block={block} />
-      </MessageBlocksColumn>
-    ) : (
+      ) : null;
+    if (block.type === "tool_use") return null;
+    if (block.type === ATTACHMENT_REF_TYPE)
+      return <ImageContentBlock attachmentID={block.id} key={block.id || fallbackKey} />;
+    if (block.type === "image_url")
+      return (
+        <Stack fullWidth>
+          <img
+            src={block.image_url?.url}
+            {...getImageProps({
+              src: block.image_url?.url,
+              className: "max-w-full rounded-md !my-0",
+            })}
+          />
+        </Stack>
+      );
+    if (block.type === "tm_image_file")
+      return (
+        <Stack fullWidth>
+          <AttachmentBlobUrlHook attachment={block}>
+            {({ blobURL }) => (
+              <img
+                src={blobURL || block.metadata?.base64}
+                {...getImageProps({
+                  src: blobURL || block.metadata?.base64,
+                  alt: block.metadata?.alt,
+                  name: block.metadata?.name,
+                  className: "max-w-full rounded-md !my-0",
+                })}
+              />
+            )}
+          </AttachmentBlobUrlHook>
+        </Stack>
+      );
+    if (block.type === PROVIDER_TOOL_CALL_TYPE)
+      return (
+        <ToolCodeBlock block={block} content={message.content} key={block.id || fallbackKey} />
+      );
+    if (block.type === PROVIDER_TOOL_CALL_RESULT_TYPE) return null;
+    if (ATTACHMENT_BLOCK_TYPES.includes(block.type))
+      return (
+        <MessageBlocksColumn>
+          <ImageBlock block={block} />
+        </MessageBlocksColumn>
+      );
+    return (
       <UnsupportedContentTypeCard key={fallbackKey}>
         <Trans id="Orqrxx" /* Unsupported Content Type */ />
       </UnsupportedContentTypeCard>
     );
+  };
   const showEdit =
     !(rendersTools && (message.function_call || message.tool_calls)) &&
     message.type !== "attachment" &&

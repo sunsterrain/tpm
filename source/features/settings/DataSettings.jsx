@@ -1,4 +1,4 @@
-import { SettingsDataCalculateButton } from "./SettingsDataCalculateButton.jsx";
+import { DataManagementPanel } from "./DataManagementPanel.jsx";
 import {
   useDefaultModel,
   useCustomModels,
@@ -27,7 +27,7 @@ import {
 import { chatStorage } from "../../services/storage/ChatStorage.js";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useDefaultModelParameterSettings } from "../models/useDefaultModelParameterSettings.js";
-import { keyboardShortcuts as ChatUtilities_keyboardShortcuts } from "./settingsDefaults.js";
+import { keyboardShortcuts as defaultKeyboardShortcuts } from "./settingsDefaults.js";
 import { defaultModelId, suggestedModelIds } from "../models/modelDefaults.js";
 import { defaultSystemPrompt } from "../chat/generation/prompts.js";
 import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.js";
@@ -52,7 +52,7 @@ export const DataSettings = ({
   const { i18n } = useLingui();
   const [userPrompts, setStoredUserPrompts] = useStoredUserPrompts([]);
   const [hasCountedData, setHasCountedData] = useState(null);
-  const [isP, setIsP] = useState(false);
+  const [isCalculatingSize, setIsCalculatingSize] = useState(false);
   const [storedData, setStoredData] = useState({
     chats: [],
     folders: [],
@@ -62,9 +62,7 @@ export const DataSettings = ({
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
   const [folderList, setFolderList] = useFolderList([]);
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
-  const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
-    ChatUtilities_keyboardShortcuts,
-  );
+  const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
   const [defaultSystemMessage, setDefaultSystemMessage] =
     useDefaultSystemMessage(defaultSystemPrompt);
@@ -138,7 +136,7 @@ export const DataSettings = ({
   const refreshStoredData = async () => {
     setStoredData(await countStoredData());
     setHasCountedData(true);
-    setIsP(false);
+    setIsCalculatingSize(false);
   };
   const total = storedData.chats.reduce(
     (accumulator, chat) => accumulator + (chat?.messages?.length || 0),
@@ -206,17 +204,17 @@ export const DataSettings = ({
     }),
   );
   return (
-    <SettingsDataCalculateButton
+    <DataManagementPanel
       title={title}
-      x={hasCountedData}
+      isDataCalculated={hasCountedData}
       storedDataSummary={storedDataSummary}
-      setFlag={setIsP}
+      setIsCalculatingSize={setIsCalculatingSize}
       refreshStoredData={refreshStoredData}
-      p={isP}
+      isCalculating={isCalculatingSize}
       setShowExportSelections={setShowExportSelections}
-      eC={isProcessing}
+      isProcessing={isProcessing}
       setIsProcessing={setIsProcessing}
-      setText={setErrorMessage}
+      setErrorMessage={setErrorMessage}
       onImportData={onImportData}
       i18n={i18n}
       setShowDeleteConfirmation={setShowDeleteConfirmation}
@@ -230,13 +228,13 @@ export const DataSettings = ({
       setItems={setDownloadLinks}
       setProgressText={setProgressText}
       countStoredData={countStoredData}
-      setState={setExportedData}
-      d={chatRuntimeContext}
+      setExportedData={setExportedData}
+      chatRuntimeContext={chatRuntimeContext}
       exportedData={exportedData}
       setIsCopied={setIsCopied}
       isCopied={isCopied}
       downloadLinks={downloadLinks}
-      ec2={showDeleteConfirmation}
+      showDeleteConfirmation={showDeleteConfirmation}
       confirmationText={confirmationText}
       setConfirmationText={setConfirmationText}
       clearAllLocalData={clearAllLocalData}

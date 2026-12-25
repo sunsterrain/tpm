@@ -6,7 +6,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
-import { SpeechPlayerPauseButton } from "./SpeechPlayerPauseButton.jsx";
+import { SpeechPlayerControls } from "./SpeechPlayerControls.jsx";
 import { ElevenLabsSpeechPlayer } from "./ElevenLabsSpeechPlayer.jsx";
 import { OpenAISpeechPlayer } from "./OpenAISpeechPlayer.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
@@ -42,12 +42,59 @@ function stripMarkdown(text) {
   return replaced.replace(/`(.+?)`/g, "$1");
 }
 
+function SpeechSourcePlayer({
+  activeSpeechSource,
+  isPlaying,
+  spokenText,
+  setIsPlaying,
+  speechSettings,
+  handleRefused,
+  isOrgAdmin,
+}) {
+  if (activeSpeechSource === "browser")
+    return isPlaying ? (
+      <SpeechPlayerControls
+        content={spokenText}
+        onStopped={() => {
+          setIsPlaying(false);
+        }}
+        playOnMount={true}
+        speechSettings={speechSettings}
+      />
+    ) : null;
+  if (activeSpeechSource === "openai-text-to-speech")
+    return isPlaying ? (
+      <OpenAISpeechPlayer
+        content={spokenText}
+        onStopped={() => {
+          setIsPlaying(false);
+        }}
+        onRefused={handleRefused}
+        speechSettings={speechSettings}
+        useOrgEndpoint={isOrgAdmin}
+      />
+    ) : null;
+  if (isPlaying)
+    return (
+      <ElevenLabsSpeechPlayer
+        content={spokenText}
+        onCancelled={() => {
+          setIsPlaying(false);
+        }}
+        onRefused={handleRefused}
+        speechSettings={speechSettings}
+        useOrgEndpoint={isOrgAdmin}
+      />
+    );
+  return null;
+}
+
 export const SpeechPlayer = forwardRef(function (
   { content, onSettingClick, playOnMount, speechSettings, isOrgAdmin },
   forwardedRef,
 ) {
   const { _ } = useLingui();
-  const content2 = useMemo(() => stripMarkdown(content), [content]);
+  const spokenText = useMemo(() => stripMarkdown(content), [content]);
   const [speechSource, setSpeechSource] = useSpeechSource("disabled");
   const [isPlaying, setIsPlaying] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -60,19 +107,19 @@ export const SpeechPlayer = forwardRef(function (
   const [openAISpeechModel] = useOpenAISpeechModel();
   const [openAISpeechSpeed] = useOpenAISpeechSpeed();
   const chatRuntimeContext = useChatRuntimeContext();
-  const speechSource2 = speechSettings?.speechSource ?? speechSource;
+  const activeSpeechSource = speechSettings?.speechSource ?? speechSource;
   useMountEffect(() => {
     if (playOnMount && !isPlaying) {
-      handleClick();
+      playSpeech();
     }
-    if (speechSource2 === "browser" && window.speechSynthesis) {
+    if (activeSpeechSource === "browser" && window.speechSynthesis) {
       window.speechSynthesis.getVoices();
     }
   });
   useEffect(() => {
     setIsPlaying(false);
   }, [
-    speechSource2,
+    activeSpeechSource,
     openAISpeechVoice,
     openAISpeechModel,
     openAISpeechSpeed,
@@ -86,21 +133,21 @@ export const SpeechPlayer = forwardRef(function (
     setIsPlaying(false);
     setErrorMessage(refusalMessage);
   };
-  const handleClick = async () => {
+  const playSpeech = async () => {
     setErrorMessage(null);
     if (!chatRuntimeContext.userCanUse("textToSpeech")) {
       setErrorMessage(<FeatureUpgradeNotice name="Text-to-Speech" />);
       return;
     }
-    if (!speechSource2 || speechSource2 === "disabled") {
+    if (!activeSpeechSource || activeSpeechSource === "disabled") {
       if (onSettingClick) {
         onSettingClick();
       }
       return;
     }
-    if (speechSource2 !== "browser" || window.speechSynthesis) {
+    if (activeSpeechSource !== "browser" || window.speechSynthesis) {
       if (
-        speechSource2 !== "elevenlabs" ||
+        activeSpeechSource !== "elevenlabs" ||
         elevenAPIKey ||
         chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
         isOrgAdmin
@@ -124,14 +171,14 @@ export const SpeechPlayer = forwardRef(function (
     }
   };
   useImperativeHandle(forwardedRef, () => ({
-    play: handleClick,
+    play: playSpeech,
   }));
   return (
     <PlayRow>
       {isPlaying ? null : (
         <InMessagePlayButton
           data-element-id="in-message-play-button"
-          onClick={handleClick}
+          onClick={playSpeech}
           type="submit"
         >
           <PlayIcon className="w-[18px] h-[18px] shrink-0" />
@@ -140,40 +187,15 @@ export const SpeechPlayer = forwardRef(function (
           </span>
         </InMessagePlayButton>
       )}
-      {speechSource2 === "browser" ? (
-        isPlaying ? (
-          <SpeechPlayerPauseButton
-            content={content2}
-            onStopped={() => {
-              setIsPlaying(false);
-            }}
-            playOnMount={true}
-            speechSettings={speechSettings}
-          />
-        ) : null
-      ) : speechSource2 === "openai-text-to-speech" ? (
-        isPlaying ? (
-          <OpenAISpeechPlayer
-            content={content2}
-            onStopped={() => {
-              setIsPlaying(false);
-            }}
-            onRefused={handleRefused}
-            speechSettings={speechSettings}
-            useOrgEndpoint={isOrgAdmin}
-          />
-        ) : null
-      ) : isPlaying ? (
-        <ElevenLabsSpeechPlayer
-          content={content2}
-          onCancelled={() => {
-            setIsPlaying(false);
-          }}
-          onRefused={handleRefused}
-          speechSettings={speechSettings}
-          useOrgEndpoint={isOrgAdmin}
-        />
-      ) : null}
+      <SpeechSourcePlayer
+        activeSpeechSource={activeSpeechSource}
+        isPlaying={isPlaying}
+        spokenText={spokenText}
+        setIsPlaying={setIsPlaying}
+        speechSettings={speechSettings}
+        handleRefused={handleRefused}
+        isOrgAdmin={isOrgAdmin}
+      />
       {errorMessage ? (
         <Text as="div" tone="error">
           {errorMessage}

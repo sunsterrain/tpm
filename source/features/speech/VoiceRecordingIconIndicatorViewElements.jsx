@@ -13,7 +13,7 @@ export function VoiceRecordingTextIndicatorCard(props) {
   );
 }
 
-export function SorryYourBrowserDeviceDoesNoSection(props) {
+export function VoiceInputUnsupportedNote(props) {
   return (
     <Stack
       my="2"

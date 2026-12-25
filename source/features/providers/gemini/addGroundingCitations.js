@@ -24,15 +24,15 @@ export const addGroundingCitations = ({
       ? groundingMetadata.groundingChunks
       : [];
     return items.map((originalAnnotation) => {
-      const matches =
+      const indicesMatchText =
         textContent.substring(
           originalAnnotation.segment?.startIndex || 0,
           originalAnnotation.segment?.endIndex || 0,
         ) === originalAnnotation.segment?.text;
-      const startIndex = matches
+      const startIndex = indicesMatchText
         ? originalAnnotation.segment?.startIndex || 0
         : textContent.indexOf(originalAnnotation.segment?.text);
-      const endIndex = matches
+      const endIndex = indicesMatchText
         ? originalAnnotation.segment?.endIndex || 0
         : startIndex + originalAnnotation.segment?.text.length;
       return {

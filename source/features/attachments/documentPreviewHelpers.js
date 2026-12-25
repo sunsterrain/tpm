@@ -8,7 +8,7 @@ export const toPositivePageCount = (pageCount) =>
   Number.isSafeInteger(pageCount) && pageCount > 0 ? pageCount : null;
 
 export const COUNT_VALUE_PLACEHOLDER = "{value}";
-export const renderCountFormatCache = new Map();
+export const countFormatCache = new Map();
 export function handleLocaleRenderCount({ locale, renderCount }) {
   const pluralRules = new Intl.PluralRules(locale);
   const numberFormat = new Intl.NumberFormat([i18n.locale || "en", "en"]);

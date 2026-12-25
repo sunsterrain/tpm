@@ -49,12 +49,12 @@ export const SidebarChatItem = memo(function SidebarChatItem({
         }),
     );
   }, [chat.title]);
-  const handleGlobal = (event) => {
+  const toggleFavorite = (event) => {
     onToggleFavorite?.(chat);
     event.preventDefault();
     event.stopPropagation();
   };
-  const updateFlag = () => {
+  const startRenaming = () => {
     setIsRenaming(true);
     setTimeout(() => {
       titleInputRef.current.focus();
@@ -110,14 +110,14 @@ export const SidebarChatItem = memo(function SidebarChatItem({
           chatTitle={chatTitle}
           saveTitle={saveTitle}
           cancelRename={cancelRename}
-          setState={setChatTitle}
+          setChatTitle={setChatTitle}
           highlightedTitle={highlightedTitle}
           syncFailureReason={syncFailureReason}
           getSyncFailureLabel={getSyncFailureLabel}
           onDelete={onDelete}
-          handleGlobal={handleGlobal}
+          toggleFavorite={toggleFavorite}
           onUnarchive={onUnarchive}
-          updateFlag={updateFlag}
+          startRenaming={startRenaming}
           onOpenTagsPopup={onOpenTagsPopup}
           onMoveToFolder={onMoveToFolder}
           onDuplicate={onDuplicate}

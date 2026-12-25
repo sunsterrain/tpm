@@ -67,6 +67,25 @@ function SpeechVolumeSettingView() {
   );
 }
 
+function SpeechSourceVolumeSettings({ speechSource, showAdvanced, setShowAdvanced }) {
+  if (speechSource === "elevenlabs")
+    return (
+      <ElevenLabsSpeechSettings showAdvanced={showAdvanced} setShowAdvanced={setShowAdvanced} />
+    );
+  if (speechSource === "openai-text-to-speech")
+    return <OpenAISpeechSettings showAdvanced={showAdvanced} setShowAdvanced={setShowAdvanced} />;
+  if (speechSource === "browser") return <BrowserSpeechSettings />;
+  return (
+    <Stack space="4">
+      <Box textAlign="center" tone="captionGray" className="text-orange-500">
+        <Trans
+          id="M-BBlf" /* Text-to-speech is disabled. Please select a Speech API above to enable. */
+        />
+      </Box>
+    </Stack>
+  );
+}
+
 export function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
   const [speechSource, setSpeechSource] = useSpeechSource("disabled");
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -118,21 +137,11 @@ export function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true 
       <Heading level={3} scale="lg" weight="semibold">
         <Trans id="M7vN5_" /* Voice Settings */ />
       </Heading>
-      {speechSource === "elevenlabs" ? (
-        <ElevenLabsSpeechSettings showAdvanced={showAdvanced} setShowAdvanced={setShowAdvanced} />
-      ) : speechSource === "openai-text-to-speech" ? (
-        <OpenAISpeechSettings showAdvanced={showAdvanced} setShowAdvanced={setShowAdvanced} />
-      ) : speechSource === "browser" ? (
-        <BrowserSpeechSettings />
-      ) : (
-        <Stack space="4">
-          <Box textAlign="center" tone="captionGray" className="text-orange-500">
-            <Trans
-              id="M-BBlf" /* Text-to-speech is disabled. Please select a Speech API above to enable. */
-            />
-          </Box>
-        </Stack>
-      )}
+      <SpeechSourceVolumeSettings
+        speechSource={speechSource}
+        showAdvanced={showAdvanced}
+        setShowAdvanced={setShowAdvanced}
+      />
       {speechSource === "disabled" ? null : <SpeechVolumeSettingView />}
       {speechSource === "disabled" ? null : (
         <Stack space="2">

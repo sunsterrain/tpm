@@ -1,5 +1,5 @@
 import { Text } from "../../../../shared/ui/Text.jsx";
-import { BranchSplitIcon } from "../../../../shared/icons/EditChatAndExternalLinkIcons.jsx";
+import { BranchSplitIcon } from "../../../../shared/icons/BranchSplitIcon.jsx";
 import { PaperclipIcon } from "../../../../shared/icons/PaperclipIcon.jsx";
 import { Trans } from "@lingui/react";
 import { Tooltip } from "react-tooltip";

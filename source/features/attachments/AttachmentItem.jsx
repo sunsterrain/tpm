@@ -1,9 +1,10 @@
+import { AttachmentDescription } from "./AttachmentDescription.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../shared/icons/DownloadIcon.jsx";
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { formatBytes } from "../../shared/utils/text.js";
+
 import { AttachmentTypeIcon } from "./AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -21,8 +22,30 @@ import {
   AttachmentRenameButton,
   AttachmentViewButton,
   AttachmentWarningMark,
-  CharactersCard,
 } from "./AttachmentItemElements.jsx";
+
+function AttachmentThumbnail({
+  loading,
+  error,
+  thumbnailSrc,
+  isImageAttachmentResult,
+  attachmentFile,
+}) {
+  if (loading) return <LoadingSpinner className="h-5 w-5" />;
+  if (error) return <WarningTriangleIcon className="h-5 w-5 text-amber-500" />;
+  if (thumbnailSrc)
+    return (
+      <img
+        src={thumbnailSrc}
+        alt={""}
+        className={joinClassNames(
+          "h-full w-full",
+          isImageAttachmentResult ? "object-cover" : "object-contain p-1",
+        )}
+      />
+    );
+  return <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />;
+}
 
 export function AttachmentItem({
   attachmentFile,
@@ -33,7 +56,7 @@ export function AttachmentItem({
   hasProgress,
   ProgressNameView,
   uploadProgress,
-  name,
+  attachmentName,
   _,
   onViewAttachment,
   error,
@@ -42,11 +65,11 @@ export function AttachmentItem({
   isRenaming,
   inputRef,
   metadataName,
-  setText,
+  setMetadataName,
   handleBlur,
   handleKeyDown,
   onRename,
-  handleGlobal,
+  startRenaming,
   showDownload,
   handleAppendChild,
   blobURL,
@@ -55,7 +78,7 @@ export function AttachmentItem({
   errorContent,
   fileTypeLabel,
   showEstimatedCost,
-  Y10: estimatedCost,
+  estimatedCost,
   showError,
   onRemove,
 }) {
@@ -71,11 +94,7 @@ export function AttachmentItem({
       )}
     >
       {loading && hasProgress ? (
-        <ProgressNameView
-          progress={uploadProgress}
-          name={name}
-          borderRadius={12}
-        />
+        <ProgressNameView progress={uploadProgress} name={attachmentName} borderRadius={12} />
       ) : null}
       {isViewable ? (
         <AttachmentViewButton
@@ -84,7 +103,7 @@ export function AttachmentItem({
           aria-label={_({
             id: "9_euHO" /* View {name} */,
             values: {
-              name,
+              name: attachmentName,
             },
           })}
           onClick={() =>
@@ -95,22 +114,13 @@ export function AttachmentItem({
         />
       ) : null}
       <AttachmentFileTile>
-        {loading ? (
-          <LoadingSpinner className="h-5 w-5" />
-        ) : error ? (
-          <WarningTriangleIcon className="h-5 w-5 text-amber-500" />
-        ) : thumbnailSrc ? (
-          <img
-            src={thumbnailSrc}
-            alt={""}
-            className={joinClassNames(
-              "h-full w-full",
-              isImageAttachmentResult ? "object-cover" : "object-contain p-1",
-            )}
-          />
-        ) : (
-          <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />
-        )}
+        <AttachmentThumbnail
+          loading={loading}
+          error={error}
+          thumbnailSrc={thumbnailSrc}
+          isImageAttachmentResult={isImageAttachmentResult}
+          attachmentFile={attachmentFile}
+        />
       </AttachmentFileTile>
       <Stack minZero grow>
         <Row minZero gap="1">
@@ -123,18 +133,18 @@ export function AttachmentItem({
               aria-label={_({
                 id: "wjocwa" /* Attachment name */,
               })}
-              onChange={(event) => setText(event.target.value)}
+              onChange={(event) => setMetadataName(event.target.value)}
               onBlur={handleBlur}
               onKeyDown={handleKeyDown}
             />
           ) : (
-            <CardTitle title={name}>{name}</CardTitle>
+            <CardTitle title={attachmentName}>{attachmentName}</CardTitle>
           )}
           {metadata.source === "clipboard" && onRename && !isRenaming ? (
             <AttachmentRenameButton
               data-element-id="attachment-rename-button"
               type="button"
-              onClick={handleGlobal}
+              onClick={startRenaming}
               aria-label={_({
                 id: "GHIVqM" /* Rename attachment */,
               })}
@@ -166,10 +176,7 @@ export function AttachmentItem({
               <DownloadIcon className="h-4 w-4" />
             </AttachmentDownloadButton>
           ) : null}
-          {showPasteAsText &&
-          onPasteAsText &&
-          metadata.source === "clipboard" &&
-          !isRenaming ? (
+          {showPasteAsText && onPasteAsText && metadata.source === "clipboard" && !isRenaming ? (
             <AttachmentPasteAsText
               data-element-id="attachment-paste-as-text-button"
               type="button"
@@ -179,71 +186,16 @@ export function AttachmentItem({
             </AttachmentPasteAsText>
           ) : null}
         </Row>
-        <CharactersCard>
-          {error ? (
-            errorContent
-          ) : (
-            <>
-              <span>
-                {fileTypeLabel ||
-                  (isImageAttachmentResult
-                    ? _({
-                        id: "hG89Ed" /* Image */,
-                      })
-                    : _({
-                        id: "J2eKUI" /* File */,
-                      }))}
-              </span>
-              {metadata.size != null ? (
-                <>
-                  {" · "}
-                  {formatBytes(metadata.size)}
-                </>
-              ) : metadata.characters != null ? (
-                <>
-                  {" "}
-                  {"·"}{" "}
-                  <Trans
-                    id="IPXOXm"
-                    /* {0} characters */ values={{
-                      0: metadata.characters,
-                    }}
-                  />
-                </>
-              ) : null}
-              {metadata.numPages ? (
-                <>
-                  {" "}
-                  {"·"}{" "}
-                  <Trans
-                    id="_9PDMB"
-                    /* {0} pages */ values={{
-                      0: metadata.numPages,
-                    }}
-                  />
-                </>
-              ) : null}
-            </>
-          )}
-          {showEstimatedCost && metadata.estimatedTokens ? (
-            <>
-              {" "}
-              {"·"}{" "}
-              <Trans
-                id="G1lxoh"
-                /* ~{0} tokens */ values={{
-                  0: metadata.estimatedTokens,
-                }}
-              />
-              {estimatedCost ? (
-                <span>
-                  {" ($"}
-                  {estimatedCost})
-                </span>
-              ) : null}
-            </>
-          ) : null}
-        </CharactersCard>
+        <AttachmentDescription
+          error={error}
+          errorContent={errorContent}
+          fileTypeLabel={fileTypeLabel}
+          isImageAttachmentResult={isImageAttachmentResult}
+          _={_}
+          metadata={metadata}
+          showEstimatedCost={showEstimatedCost}
+          estimatedCost={estimatedCost}
+        />
       </Stack>
       {showError ? (
         <AttachmentWarningMark
@@ -264,7 +216,7 @@ export function AttachmentItem({
           aria-label={_({
             id: "HLazKQ" /* Remove {name} */,
             values: {
-              name,
+              name: attachmentName,
             },
           })}
         >

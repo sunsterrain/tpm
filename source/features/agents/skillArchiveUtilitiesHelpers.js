@@ -93,10 +93,10 @@ export const readResponseUserMessage = async (fetchResult, fallbackMessage) => {
 };
 
 export const saveBlobAndGetID = async (blob) => {
-  const uuidv4Result = uuidv4();
+  const skillID = uuidv4();
   await saveBlob({
-    id: uuidv4Result,
+    id: skillID,
     blob,
   });
-  return uuidv4Result;
+  return skillID;
 };

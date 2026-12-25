@@ -192,9 +192,9 @@ function ChatFilesPanel({
       setDownloading(true);
       const name = attachment.metadata?.name || "attachment";
       if (attachment?.syncURL) {
-        let fetchResult;
+        let response;
         try {
-          fetchResult = await fetch(attachment.syncURL);
+          response = await fetch(attachment.syncURL);
         } catch (error) {
           toast.error(
             i18n._(
@@ -205,7 +205,7 @@ function ChatFilesPanel({
           );
           return;
         }
-        const blob = await fetchResult.blob();
+        const blob = await response.blob();
         objectURL = URL.createObjectURL(blob);
       } else if (attachment?.localBlobID) {
         objectURL = await getBlobObjectURL(attachment.localBlobID);
@@ -220,12 +220,12 @@ function ChatFilesPanel({
         );
         return;
       }
-      const element = document.createElement("a");
-      element.setAttribute("href", objectURL);
-      element.setAttribute("download", name);
-      document.body.appendChild(element);
-      element.click();
-      element.remove();
+      const downloadLink = document.createElement("a");
+      downloadLink.setAttribute("href", objectURL);
+      downloadLink.setAttribute("download", name);
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
       if (objectURL.startsWith("blob:")) {
         setTimeout(() => URL.revokeObjectURL(objectURL), 100);
       }
@@ -285,14 +285,3 @@ function ChatFilesPanel({
 export const ChatFilesPanelApi = {
   default: ChatFilesPanel,
 };
-
-export { ChatBubbleIcon } from "./ChatFilesPanelIcons.jsx";
-export {
-  FILE_FILTER,
-  VIEW_GRID,
-  VIEW_LIST,
-  isMediaMimeType,
-  toTimestamp,
-} from "./chatFilesPanelHelpers.js";
-export { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.js";
-export { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";

@@ -16,9 +16,9 @@ export const buildSyncChangeSet = async ({
   skipBigChats = true,
   skipChatUploads = false,
 } = {}) => {
-  const tryParseJsonResult = tryParseJson(localStorage.getItem("TM_useStateUpdateHistory")) || {};
+  const parsedJson = tryParseJson(localStorage.getItem("TM_useStateUpdateHistory")) || {};
   const result = {
-    updateHistory: tryParseJsonResult,
+    updateHistory: parsedJson,
     deviceInstanceID: await getAppStorage().get("INSTANCE_ID"),
   };
   const toolbox = new Toolbox();
@@ -58,7 +58,7 @@ export const buildSyncChangeSet = async ({
     const list = tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
     result.chats = filtered;
     result.deletedChatIDs = list;
-    const filtered2 = (tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [])
+    const foldersToSync = (tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [])
       .map((item) => {
         toolbox.addItemID(item.id);
         return item;
@@ -67,9 +67,10 @@ export const buildSyncChangeSet = async ({
       .filter((item) => resync || !item.syncedAt);
     const deletedFolderIDs =
       tryParseJson(getLocalStorage().getItem("TM_useDeletedFolderIDs")) || [];
-    result.folders = filtered2;
+    result.folders = foldersToSync;
     result.deletedFolderIDs = deletedFolderIDs;
-    number += filtered.length + length + filtered2.length + list.length + deletedFolderIDs.length;
+    number +=
+      filtered.length + length + foldersToSync.length + list.length + deletedFolderIDs.length;
   }
   if (settingsEnabledMap.prompts) {
     const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [];
@@ -130,7 +131,7 @@ export const buildSyncChangeSet = async ({
         const lastSyncBySection = lastSyncBySections ? lastSyncBySections[item] : lastSyncAt;
         if (
           !lastSyncBySection ||
-          new Date(tryParseJsonResult[userSettingKey]) > new Date(lastSyncBySection)
+          new Date(parsedJson[userSettingKey]) > new Date(lastSyncBySection)
         ) {
           if (userSetting.localStorageKey)
             result.userSettings[userSettingKey] = tryParseJson(

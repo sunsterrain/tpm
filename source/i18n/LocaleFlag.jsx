@@ -1,6 +1,6 @@
 import { joinClassNames } from "../shared/utils/joinClassNames.js";
 import { LOCALE_FLAG_WIDTHS } from "./LOCALE_FLAG_WIDTHS.js";
-import { getLocaleFlag } from "../features/chat/ChatPage.jsx";
+import { getLocaleFlag } from "./localeFlags.jsx";
 
 export function LocaleFlag({ locale, size = "medium", className }) {
   const Icon = getLocaleFlag(locale);

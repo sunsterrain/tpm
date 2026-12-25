@@ -39,9 +39,9 @@ const TABLE_ROW_REGEX = /^(?:\|)(.+)(?:\|)\s?$/;
 const TABLE_DIVIDER_REGEX = /^\|(?:[: ]*-+[: ]*\|)+\s?$/;
 const createTableCell = (text) => {
   text = text.replace(/\\n/g, "\n");
-  const $createTableCellNodeResult = $createTableCellNode(0);
-  $convertFromMarkdownString(text, canvasMarkdownTransformers, $createTableCellNodeResult);
-  return $createTableCellNodeResult;
+  const tableCellNode = $createTableCellNode(0);
+  $convertFromMarkdownString(text, canvasMarkdownTransformers, tableCellNode);
+  return tableCellNode;
 };
 
 const parseTableRow = (text) => {
@@ -50,6 +50,10 @@ const parseTableRow = (text) => {
 };
 
 /** How each kind of block and text style in the editor is read from Markdown and written back to it. */
+const getColumnCount = (table) => {
+  const firstRow = table.getFirstChild();
+  return $isTableRowNode(firstRow) ? firstRow.getChildrenSize() : 0;
+};
 export const canvasMarkdownTransformers = [
   {
     dependencies: [TableNode, TableRowNode, TableCellNode],
@@ -79,14 +83,13 @@ export const canvasMarkdownTransformers = [
     },
     regExp: TABLE_ROW_REGEX,
     replace: (text, children, match) => {
-      let firstChild;
       if (TABLE_DIVIDER_REGEX.test(match[0])) {
-        const node = text.getPreviousSibling();
-        if (!node || !$isTableNode(node)) return;
-        const list = node.getChildren();
-        const node2 = list[list.length - 1];
-        if (!node2 || !$isTableRowNode(node2)) return;
-        node2.getChildren().forEach((item) => {
+        const previousSiblingNode = text.getPreviousSibling();
+        if (!previousSiblingNode || !$isTableNode(previousSiblingNode)) return;
+        const list = previousSiblingNode.getChildren();
+        const lastRow = list[list.length - 1];
+        if (!lastRow || !$isTableRowNode(lastRow)) return;
+        lastRow.getChildren().forEach((item) => {
           if ($isTableCellNode(item)) {
             item.setHeaderStyles(1, 1);
           }
@@ -106,34 +109,29 @@ export const canvasMarkdownTransformers = [
         previousSibling.getChildrenSize() === 1;
 
       ) {
-        const node = previousSibling.getFirstChild();
-        if (!$isTextNode(node)) break;
-        const list = parseTableRow(node.getTextContent());
+        const firstChildNode = previousSibling.getFirstChild();
+        if (!$isTextNode(firstChildNode)) break;
+        const list = parseTableRow(firstChildNode.getTextContent());
         if (list == null) break;
         length = Math.max(length, list.length);
         items.unshift(list);
-        const previousSibling2 = previousSibling.getPreviousSibling();
+        const rowAbove = previousSibling.getPreviousSibling();
         previousSibling.remove();
-        previousSibling = previousSibling2;
+        previousSibling = rowAbove;
       }
-      const node = $createTableNode();
+      const tableNode = $createTableNode();
       for (const item of items) {
-        const $createTableRowNodeResult = $createTableRowNode();
-        node.append($createTableRowNodeResult);
+        const tableRowNode = $createTableRowNode();
+        tableNode.append(tableRowNode);
         for (let index = 0; index < length; index++)
-          $createTableRowNodeResult.append(index < item.length ? item[index] : createTableCell(""));
+          tableRowNode.append(index < item.length ? item[index] : createTableCell(""));
       }
-      const previousSibling2 = text.getPreviousSibling();
-      if (
-        $isTableNode(previousSibling2) &&
-        ($isTableRowNode((firstChild = previousSibling2.getFirstChild()))
-          ? firstChild.getChildrenSize()
-          : 0) === length
-      ) {
-        previousSibling2.append(...node.getChildren());
+      const tableAbove = text.getPreviousSibling();
+      if ($isTableNode(tableAbove) && getColumnCount(tableAbove) === length) {
+        tableAbove.append(...tableNode.getChildren());
         text.remove();
-      } else text.replace(node);
-      node.selectEnd();
+      } else text.replace(tableNode);
+      tableNode.selectEnd();
     },
     type: "element",
   },
@@ -142,13 +140,13 @@ export const canvasMarkdownTransformers = [
     export: (node) => ($isHorizontalRuleNode(node) ? "***" : null),
     regExp: /^(---|\*\*\*|___)\s?$/,
     replace: (text, children, match) => {
-      const $createHorizontalRuleNodeResult = $createHorizontalRuleNode();
+      const horizontalRuleNode = $createHorizontalRuleNode();
       if (text.getNextSibling() != null) {
-        text.replace($createHorizontalRuleNodeResult);
+        text.replace(horizontalRuleNode);
       } else {
-        text.insertBefore($createHorizontalRuleNodeResult);
+        text.insertBefore(horizontalRuleNode);
       }
-      $createHorizontalRuleNodeResult.selectNext();
+      horizontalRuleNode.selectNext();
     },
     type: "element",
   },
@@ -162,7 +160,6 @@ export const canvasMarkdownTransformers = [
       const [, altText, src] = match;
       const imageNode = $createImageNode({
         altText,
-        maxWidth: 800,
         src,
       });
       text.replace(imageNode);

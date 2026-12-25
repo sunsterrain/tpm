@@ -1,5 +1,5 @@
 import { Box } from "../../../shared/ui/Box.jsx";
-import { FolderFilledIcon } from "../../agents/MemoryDetailDialog.jsx";
+import { FolderFilledIcon } from "../../../shared/icons/FolderFilledIcon.jsx";
 import { FolderOpenIcon } from "./FolderOpenIcon.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { PopoverTrigger } from "../../../shared/ui/PopoverTrigger.jsx";

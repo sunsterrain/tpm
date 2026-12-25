@@ -18,8 +18,8 @@ const normaliseForComparison = (remoteChat) => ({
   deletedAt: null,
 });
 
-export const compareChatsForSync = (remoteChat, remoteChat2) => ({
+export const compareChatsForSync = (remoteChat, localChat) => ({
   equal:
     stableStringify(normaliseForComparison(remoteChat)) ===
-    stableStringify(normaliseForComparison(remoteChat2)),
+    stableStringify(normaliseForComparison(localChat)),
 });

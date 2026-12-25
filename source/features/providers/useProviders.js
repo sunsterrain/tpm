@@ -27,16 +27,16 @@ export const useProviders = () => {
   const chatRuntimeContext = useChatRuntimeContext();
   const serverHostConfig = useServerHostConfig();
   const decryptPassword = chatRuntimeContext.decryptPassword;
-  const providers2 = useMemo(() => {
-    const managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
-    const managed2 = serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
+  const allProviders = useMemo(() => {
+    const isFullyManaged = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
+    const allowsOwnKeys = serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
     return [
       ...providers.map((provider) => ({
         ...provider,
-        settingDefinitions: managed ? [] : provider.settingDefinitions || [],
+        settingDefinitions: isFullyManaged ? [] : provider.settingDefinitions || [],
         system: true,
       })),
-      ...(managed ? [] : managed2 ? [SETAPP_PROVIDER] : []).map((item) => ({
+      ...(isFullyManaged ? [] : allowsOwnKeys ? [SETAPP_PROVIDER] : []).map((item) => ({
         ...item,
         system: true,
       })),
@@ -44,8 +44,8 @@ export const useProviders = () => {
     ];
   }, [serverHostConfig]);
   const providersByID = useMemo(
-    () => Object.fromEntries(providers2.map((provider) => [provider.id, provider])),
-    [providers2],
+    () => Object.fromEntries(allProviders.map((provider) => [provider.id, provider])),
+    [allProviders],
   );
   const getProviderSettings2Entry = useCallback(
     (providerID) => {
@@ -74,7 +74,7 @@ export const useProviders = () => {
       const settingDefinitions = provider?.settingDefinitions || [];
       const providerSetting = providerSettings[providerID] || {};
       const providerSettings2Entry = getProviderSettings2Entry(providerID);
-      const matches = Object.keys(providerSettings2Entry).length > 0;
+      const hasProviderSettings = Object.keys(providerSettings2Entry).length > 0;
       const hasMatchingSettingDefinition = settingDefinitions.some(
         (settingDefinition) =>
           settingDefinition.name === "useTypingMindProxy" &&
@@ -83,7 +83,7 @@ export const useProviders = () => {
       const { useTypingMindProxy, ...rest } = providerSetting;
       const settingsValues = Object.fromEntries(
         Object.entries({
-          ...(matches && hasMatchingSettingDefinition ? rest : providerSetting),
+          ...(hasProviderSettings && hasMatchingSettingDefinition ? rest : providerSetting),
           ...providerSettings2Entry,
         }).map(([key, text]) =>
           text &&
@@ -103,10 +103,10 @@ export const useProviders = () => {
     },
     [providerSettings, providersByID, decryptPassword, getProviderSettings2Entry],
   );
-  const _ = useCallback((providerID) => providersByID[providerID], [providersByID]);
+  const getProviderByID = useCallback((providerID) => providersByID[providerID], [providersByID]);
   const getProviderWithSettingsByID = useCallback(
     (providerID, settingOverrides = {}) => {
-      const providerInfo = _(providerID);
+      const providerInfo = getProviderByID(providerID);
       if (!providerInfo) return null;
       const providerSettingsByID = getProviderSettingsByID(providerID);
       return resolveProviderEndpoints({
@@ -117,7 +117,7 @@ export const useProviders = () => {
         },
       });
     },
-    [_, getProviderSettingsByID],
+    [getProviderByID, getProviderSettingsByID],
   );
   const checkProviderConfigured = useCallback(
     (providerID) => {
@@ -134,25 +134,25 @@ export const useProviders = () => {
   );
   const hasValidActiveProvider = useMemo(
     () =>
-      providers2.some(
+      allProviders.some(
         (provider) => provider.id !== CUSTOM_PROVIDER.id && checkProviderConfigured(provider.id),
       ),
-    [checkProviderConfigured, providers2],
+    [checkProviderConfigured, allProviders],
   );
   const resetPasswordSettings = useCallback(() => {
     setProviderSettings((previousProviderSettings = {}) => {
       const result = {
         ...previousProviderSettings,
       };
-      providers2.forEach((provider) => {
+      allProviders.forEach((provider) => {
         const options = {
           ...(previousProviderSettings[provider.id] || {}),
         };
-        const mapped = (provider.settingDefinitions || [])
+        const settingNames = (provider.settingDefinitions || [])
           .filter((settingDefinition) => settingDefinition.type === "password")
           .map((settingDefinition) => settingDefinition.name);
-        if (mapped.length) {
-          mapped.forEach((settingName) => {
+        if (settingNames.length) {
+          settingNames.forEach((settingName) => {
             options[settingName] = "";
           });
           result[provider.id] = options;
@@ -166,10 +166,10 @@ export const useProviders = () => {
         providerSettings: null,
       })),
     );
-  }, [providers2, setProviderSettings, setUserProfiles]);
+  }, [allProviders, setProviderSettings, setUserProfiles]);
   return {
-    providers: providers2,
-    getProviderInfoByID: _,
+    providers: allProviders,
+    getProviderInfoByID: getProviderByID,
     getProviderSettingsByID,
     checkProviderConfigured,
     hasValidActiveProvider,

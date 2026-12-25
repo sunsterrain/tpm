@@ -1,38 +1,31 @@
-import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
+import { AttachmentViewerTitle } from "./AttachmentViewerTitle.jsx";
+import { AttachmentPageNavigation } from "./AttachmentPageNavigation.jsx";
+import { AttachmentPreviewUnavailable } from "./AttachmentPreviewUnavailable.jsx";
+
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../../shared/icons/DownloadIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { ArrowUpRightIcon } from "../../../shared/icons/ArrowUpRightIcon.jsx";
 import { CodeFileIcon } from "../../../shared/icons/CodeFileIcon.jsx";
 import { EyeIcon } from "../../../shared/icons/EyeIcon.jsx";
-import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
-import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.jsx";
+
 import { TextBlobPreview } from "./TextBlobPreview.jsx";
 import { i18n } from "@lingui/core";
-import { formatBytes } from "../../../shared/utils/text.js";
+
 import { Trans } from "@lingui/react";
 import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.js";
 import { FILE_FORMAT } from "../FileFormatAndMimeUtilities.js";
-import { AttachmentTypeIcon } from "../AttachmentTypeIcon.jsx";
+
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { Row } from "../../../shared/ui/Row.jsx";
-import { Text } from "../../../shared/ui/Text.jsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
+
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { Anchor } from "../../../shared/ui/Anchor.jsx";
 import { Button } from "../../../shared/ui/Button.jsx";
 import {
-  AttachmentDetailsText,
   AttachmentErrorMessage,
-  AttachmentTitle,
-  AttachmentTitleRow,
   AttachmentToolbar,
-  AttachmentTypeTile,
-  AttachmentViewerPanelsection,
-  FileCard,
+  AttachmentViewerSplit,
   LoadingPreviewRow,
-  UnsupportedFileNote,
-  UnsupportedFileTitle,
 } from "./AttachmentViewerPanelElements.jsx";
 
 export function AttachmentViewerPanel({
@@ -40,7 +33,7 @@ export function AttachmentViewerPanel({
   fileTypeLabel,
   isImageAttachmentResult,
   metadata,
-  matches,
+  isPDF,
   totalPages,
   isPresentation,
   pageCount,
@@ -49,11 +42,11 @@ export function AttachmentViewerPanel({
   hasSourceView,
   loadStatus,
   setIsSourceShown,
-  Y10: isSourceShown,
+  isSourceShown,
   href,
   isFileLoaded,
-  handleGlobal,
-  value: disabled,
+  openPreview,
+  isGlobalViewerOpen,
   onClose,
   downloadFailed,
   loading,
@@ -61,7 +54,7 @@ export function AttachmentViewerPanel({
   src,
   classifyPreviewFormatResult,
   setDownloadFailed,
-  classifyPreviewFormatResult2: $10,
+  previewFormat,
   onError,
   isSourceView,
   blob,
@@ -78,152 +71,30 @@ export function AttachmentViewerPanel({
   attachment,
 }) {
   return (
-    <AttachmentViewerPanelsection
+    <AttachmentViewerSplit
       data-element-id="attachment-viewer-panel"
       aria-label={i18n._({
         id: "di2vMr" /* Attachment viewer */,
       })}
     >
       <AttachmentToolbar>
-        <AttachmentTitleRow>
-          <AttachmentTitle title={title}>{title}</AttachmentTitle>
-          <AttachmentDetailsText>
-            {fileTypeLabel ||
-              (isImageAttachmentResult
-                ? i18n._({
-                    id: "hG89Ed" /* Image */,
-                  })
-                : i18n._({
-                    id: "J2eKUI" /* File */,
-                  }))}
-            {metadata.size != null ? (
-              <>
-                {" · "}
-                {formatBytes(metadata.size)}
-              </>
-            ) : null}
-            {matches && totalPages ? (
-              <>
-                {" "}
-                {"· "}
-                <Trans
-                  id="NsP772"
-                  /* {totalPages} pages */ values={{
-                    totalPages,
-                  }}
-                />
-              </>
-            ) : null}
-            {isPresentation && pageCount ? (
-              <>
-                {" "}
-                {"· "}
-                <Trans
-                  id="o5Fxma"
-                  /* {pageCount} slides */ values={{
-                    pageCount,
-                  }}
-                />
-              </>
-            ) : null}
-            {isImageAttachmentResult && metadata.width && metadata.height ? (
-              <>
-                {" "}
-                {"· "}
-                {metadata.width}
-                {" × "}
-                {metadata.height}
-              </>
-            ) : null}
-          </AttachmentDetailsText>
-        </AttachmentTitleRow>
+        <AttachmentViewerTitle
+          title={title}
+          fileTypeLabel={fileTypeLabel}
+          isImageAttachmentResult={isImageAttachmentResult}
+          metadata={metadata}
+          isPDF={isPDF}
+          totalPages={totalPages}
+          isPresentation={isPresentation}
+          pageCount={pageCount}
+        />
         {pageCount ? (
-          <Row
-            role="group"
-            aria-label={
-              isPresentation
-                ? i18n._({
-                    id: "h_BvdS" /* Presentation slides */,
-                  })
-                : i18n._({
-                    id: "UqpbFs" /* Document pages */,
-                  })
-            }
-            noShrink
-            textSize="sm"
-          >
-            <button
-              data-element-id="attachment-viewer-previous-page-button"
-              type="button"
-              aria-label={
-                isPresentation
-                  ? i18n._({
-                      id: "Bi9a68" /* Previous slide */,
-                    })
-                  : i18n._({
-                      id: "aHKcKc" /* Previous page */,
-                    })
-              }
-              disabled={pageNumber === 1}
-              onClick={() => pdfViewerRef.current?.scrollToPage(pageNumber - 1)}
-              className={joinClassNames(
-                BUTTON_BASE_CLASS,
-                TAB_BUTTON_HOVER_CLASS,
-                "w-8 disabled:opacity-30",
-              )}
-            >
-              <ChevronLeftIcon className="h-4 w-4" />
-            </button>
-            <Text
-              aria-live="polite"
-              aria-label={
-                isPresentation
-                  ? i18n._({
-                      id: "SDtLi0" /* Slide {pageNumber} of {pageCount} */,
-                      values: {
-                        pageNumber,
-                        pageCount,
-                      },
-                    })
-                  : i18n._({
-                      id: "h8AO0f" /* Page {pageNumber} of {pageCount} */,
-                      values: {
-                        pageNumber,
-                        pageCount,
-                      },
-                    })
-              }
-              nowrap
-              tabular
-              px="1"
-            >
-              {pageNumber}
-              {" / "}
-              {pageCount}
-            </Text>
-            <button
-              data-element-id="attachment-viewer-next-page-button"
-              type="button"
-              aria-label={
-                isPresentation
-                  ? i18n._({
-                      id: "78JEJ2" /* Next slide */,
-                    })
-                  : i18n._({
-                      id: "_dqduX" /* Next page */,
-                    })
-              }
-              disabled={pageNumber === pageCount}
-              onClick={() => pdfViewerRef.current?.scrollToPage(pageNumber + 1)}
-              className={joinClassNames(
-                BUTTON_BASE_CLASS,
-                TAB_BUTTON_HOVER_CLASS,
-                "w-8 disabled:opacity-30",
-              )}
-            >
-              <ChevronRightIcon className="h-4 w-4" />
-            </button>
-          </Row>
+          <AttachmentPageNavigation
+            isPresentation={isPresentation}
+            pageNumber={pageNumber}
+            pdfViewerRef={pdfViewerRef}
+            pageCount={pageCount}
+          />
         ) : null}
         {hasSourceView && loadStatus !== "error" ? (
           <button
@@ -281,8 +152,8 @@ export function AttachmentViewerPanel({
           <Button
             data-element-id="attachment-viewer-download-button"
             type="button"
-            onClick={handleGlobal}
-            disabled={disabled}
+            onClick={openPreview}
+            disabled={isGlobalViewerOpen}
             aria-label={i18n._({
               id: "ueLv9s" /* Download attachment */,
             })}
@@ -295,7 +166,7 @@ export function AttachmentViewerPanel({
             w="9"
             className={joinClassNames(BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS)}
           >
-            {disabled ? (
+            {isGlobalViewerOpen ? (
               <LoadingSpinner className="h-4 w-4" />
             ) : (
               <DownloadIcon className="h-4 w-4" />
@@ -369,7 +240,7 @@ export function AttachmentViewerPanel({
             padding="4"
             extraClassName="dark:bg-zinc-800"
           >
-            {$10 === FILE_FORMAT.AUDIO ? (
+            {previewFormat === FILE_FORMAT.AUDIO ? (
               <audio
                 data-element-id="attachment-viewer-audio"
                 controls={true}
@@ -436,71 +307,17 @@ export function AttachmentViewerPanel({
           </Stack>
         )
       ) : (
-        <Stack
-          layout="row"
-          minHeightZero
-          grow
-          align="center"
-          justify="center"
-          overflow="yAuto"
-          fill="slateFaint"
-          padding="6"
-          extraClassName="dark:bg-white/[0.02]"
-        >
-          <FileCard>
-            <AttachmentTypeTile>
-              <AttachmentTypeIcon attachment={attachment} className="h-8 w-8" />
-            </AttachmentTypeTile>
-            <UnsupportedFileTitle>{title}</UnsupportedFileTitle>
-            <Paragraph mt="1" scale="sm" tone="soft">
-              {fileTypeLabel ||
-                i18n._({
-                  id: "J2eKUI" /* File */,
-                })}
-              {metadata.size != null ? (
-                <>
-                  {" · "}
-                  {formatBytes(metadata.size)}
-                </>
-              ) : null}
-            </Paragraph>
-            <UnsupportedFileNote>
-              {isFileLoaded ? (
-                loadStatus === "error" ? (
-                  <Trans
-                    id="PCZK5_" /* Unable to preview this file. Download it to open in another app. */
-                  />
-                ) : (
-                  <Trans
-                    id="9K48yf" /* A preview isn’t available for this file type. Download it to open in another app. */
-                  />
-                )
-              ) : (
-                <Trans
-                  id="qbtVHf" /* This attachment is unavailable on this device. It may have been deleted or hasn’t synced y... */
-                />
-              )}
-            </UnsupportedFileNote>
-            {isFileLoaded ? (
-              <ThemedButton
-                data-element-id="attachment-viewer-fallback-download-button"
-                fullWidth
-                mt="5"
-                theme="light-slate"
-                onClick={handleGlobal}
-                disabled={disabled}
-              >
-                {disabled ? (
-                  <LoadingSpinner className="h-4 w-4" />
-                ) : (
-                  <DownloadIcon className="h-4 w-4" />
-                )}
-                <Trans id="WcWS__" /* Download file */ />
-              </ThemedButton>
-            ) : null}
-          </FileCard>
-        </Stack>
+        <AttachmentPreviewUnavailable
+          attachment={attachment}
+          title={title}
+          fileTypeLabel={fileTypeLabel}
+          metadata={metadata}
+          isFileLoaded={isFileLoaded}
+          loadStatus={loadStatus}
+          openPreview={openPreview}
+          isGlobalViewerOpen={isGlobalViewerOpen}
+        />
       )}
-    </AttachmentViewerPanelsection>
+    </AttachmentViewerSplit>
   );
 }

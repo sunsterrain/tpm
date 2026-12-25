@@ -65,9 +65,9 @@ export const validateSkillFrontmatter = (frontmatter, { dirName } = {}) => {
     };
   }
   const { name, description, compatibility } = frontmatter;
-  const matches = name != null && name !== "";
-  if (matches && typeof name != "string") errors.push("`name` must be text.");
-  else if (matches) {
+  const hasName = name != null && name !== "";
+  if (hasName && typeof name != "string") errors.push("`name` must be text.");
+  else if (hasName) {
     if (name.length > 64) {
       warnings.push("`name` exceeds 64 characters.");
     }

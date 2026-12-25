@@ -36,14 +36,14 @@ export function useComposerInput({
     if (!persisted && canUseTemporaryChats && fallbackCharacter?.temporaryChatByDefault) {
       setIsTemporaryChat(true);
     }
-    let fallbackModel2 = fallbackModel;
+    let activeModel = fallbackModel;
     if (fallbackCharacter?.isEnforceDefaultModel && fallbackCharacter?.defaultModel) {
-      fallbackModel2 = fallbackCharacter.defaultModel;
-      setFallbackModel(fallbackModel2);
-      setSelectedMultimodelIDs([fallbackModel2]);
+      activeModel = fallbackCharacter.defaultModel;
+      setFallbackModel(activeModel);
+      setSelectedMultimodelIDs([activeModel]);
     }
     applyModelDefaults({
-      model: fallbackModel2,
+      model: activeModel,
       character: fallbackCharacter,
     });
   };

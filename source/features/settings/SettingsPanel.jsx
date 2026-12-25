@@ -10,7 +10,7 @@ function SettingsPanel({
   onStartChangeApparanceSettings,
   chats,
   onImportData,
-  setOpenSidebarColorPopup,
+  setIsSidebarColorDialogOpen,
   onOpenManageSharedLinks,
   showManageSharedLinks,
   licensePayload,
@@ -31,7 +31,7 @@ function SettingsPanel({
         onStartChangeApparanceSettings={onStartChangeApparanceSettings}
         chats={chats}
         onImportData={onImportData}
-        setOpenSidebarColorPopup={setOpenSidebarColorPopup}
+        setIsSidebarColorDialogOpen={setIsSidebarColorDialogOpen}
         onOpenManageSharedLinks={onOpenManageSharedLinks}
         showManageSharedLinks={showManageSharedLinks}
         licensePayload={licensePayload}
@@ -50,79 +50,3 @@ function SettingsPanel({
 export const SettingsPanelApi = {
   default: SettingsPanel,
 };
-
-export {
-  mcpServersConfigExample,
-  ZipBatchWriter,
-  DELETE_ALL_CONFIRM_TEXT,
-  exportSectionDataGroups,
-  collectBlobEntries,
-  KEYBOARD_SHORTCUT_LETTERS,
-  adminTableHeaderClasses,
-} from "./settingsPanelHelpers.js";
-export {
-  SettingsPanelIcon,
-  DocumentSpeakerIcon,
-  SettingsArchivedChatsViewButtonView,
-  exportSectionOptions,
-} from "./SettingsPanelElements.jsx";
-export {
-  useCustomModels,
-  useDefaultModel,
-  useUserInstalledModelIDs,
-  useStreaming,
-  useStreaming as useStreaming2,
-} from "../models/modelPreferences.js";
-export { useCharacterSettings } from "../agents/agentPreferences.js";
-export {
-  useFloatingToolbarPosition,
-  useEnableFloatingToolbar,
-} from "../canvas/canvasPreferences.js";
-export { useUserProfiles } from "../account/accountPreferences.js";
-export {
-  useContentWidth,
-  useFontSize,
-  useSidebarColorHue,
-  useCompactSidebarLine,
-  useHiddenButtons,
-  useActionButtonsLabel,
-} from "./appearancePreferences.js";
-export {
-  useKeyboardShortcuts,
-  useKeyboardShortcuts as useKeyboardShortcuts2,
-  useExtensionURLs,
-  useLatestSeenUpdate,
-} from "./appPreferences.js";
-export { useExportSelections } from "../backup/syncPreferences.js";
-export {
-  useFinalizeResponseSettings,
-  useCustomNumberMessagesToLoad,
-  useDefaultSystemMessage,
-  useEnterToSend,
-  useSoundMode,
-  useAutomaticTitle,
-  useAutomaticTitle as useAutomaticTitle2,
-  useTitleGenerationSettings,
-  useSideChatSettings,
-  useContextSummarySettings,
-  useEnhancedRendering,
-  useQueueDelaySeconds,
-  useSuggestKeywords,
-} from "../chat/chatPreferences.js";
-export {
-  useFolderList,
-  useReopenPreviousChat,
-  useAutoArchiveOldChats,
-  useAutoDeleteArchivedChats,
-} from "../chat/history/chatListPreferences.js";
-export { usePromptSettings } from "../prompts/promptPreferences.js";
-export {
-  usePluginPresets,
-  useSearchEngine,
-  useSearchEngine as useSearchEngine2,
-  useUserPluginSettings,
-  useCustomSearchEngineID,
-  useCustomSearchAPIKey,
-  useDraftMCPServersJSON,
-} from "../plugins/pluginPreferences.js";
-export { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";

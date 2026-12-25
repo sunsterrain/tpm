@@ -11,7 +11,7 @@ export function BackupSyncDialog({
   return (
     <AppDialog
       data-element-id="backup-sync-dialog"
-      wide3={true}
+      size="2xl"
       open={open}
       setOpen={setOpen}
       showCloseButton={false}

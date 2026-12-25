@@ -1,4 +1,4 @@
-import { RawContentPreview } from "../../../../shared/icons/ReactIconsSingleGlyph.jsx";
+import { RawContentPreview } from "../../../../shared/ui/RawContentPreview.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 

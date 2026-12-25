@@ -28,7 +28,7 @@ import { AuthenticatingPleaseWaitRow } from "./AuthenticatingPleaseWaitRow.jsx";
 export function McpConnectorDialog({ connectionID }) {
   const [authURL, setAuthURL] = useState(null);
   const [isConnectorDialogOpen, setIsConnectorDialogOpen] = useState(false);
-  const [showRow, setShowRow] = useState(false);
+  const [isAuthenticating, setIsAuthenticating] = useState(false);
   const {
     mcpConnections,
     setMCPConnections,
@@ -39,14 +39,14 @@ export function McpConnectorDialog({ connectionID }) {
     setUserPreferredConnectorID,
   } = useMcpClients();
   const [isConnecting, setIsConnecting] = useState(false);
-  const found = mcpConnections.find(
+  const matchingMcpConnection = mcpConnections.find(
     (mcpConnection) => mcpConnection.id === connectionID,
   );
   const oAuthClientMetadata = getOAuthClientMetadata();
-  const via = found?.connectorID
-    ? getConnectorByID(found.connectorID)?.name
+  const connectorName = matchingMcpConnection?.connectorID
+    ? getConnectorByID(matchingMcpConnection.connectorID)?.name
     : null;
-  const updateFlag = useCallback(
+  const connectMcpServer = useCallback(
     async (mcpConnection) => {
       if (!mcpConnection.connectorID && !userPreferredConnector) {
         setIsConnectorDialogOpen(true);
@@ -178,7 +178,7 @@ export function McpConnectorDialog({ connectionID }) {
   );
   const handleSelect = useCallback(
     async ({ connectorID, rememberChoice }) => {
-      if (found?.status === "MCP_CONNECTED") {
+      if (matchingMcpConnection?.status === "MCP_CONNECTED") {
         setMCPConnections((previousMCPConnections) =>
           previousMCPConnections.map((previousMCPConnection) =>
             previousMCPConnection.id === connectionID
@@ -207,25 +207,25 @@ export function McpConnectorDialog({ connectionID }) {
       } else {
         setUserPreferredConnectorID("");
       }
-      await updateFlag({
-        ...found,
+      await connectMcpServer({
+        ...matchingMcpConnection,
         connectorID,
       });
     },
     [
       connectionID,
-      found,
+      matchingMcpConnection,
       setMCPConnections,
       setUserPreferredConnectorID,
-      updateFlag,
+      connectMcpServer,
     ],
   );
   const handleAuthenticated = async (params) => {
     try {
-      setShowRow(true);
-      const mCPOAuthUtils = getMCPOAuthUtils(found);
+      setIsAuthenticating(true);
+      const mCPOAuthUtils = getMCPOAuthUtils(matchingMcpConnection);
       const { openID, tokenData } = await mCPOAuthUtils.handleOauthCallback({
-        oauthConfig: found.lastUsedOauthConfig,
+        oauthConfig: matchingMcpConnection.lastUsedOauthConfig,
         params,
       });
       const tokenCreatedAt = new Date().toISOString();
@@ -236,11 +236,14 @@ export function McpConnectorDialog({ connectionID }) {
         status: "MCP_AUTHENTICATED",
       };
       let needsAuthorization = true;
-      if (tokenData.refresh_token && found.lastUsedOauthConfig) {
+      if (
+        tokenData.refresh_token &&
+        matchingMcpConnection.lastUsedOauthConfig
+      ) {
         try {
           options.tokenData = await mCPOAuthUtils.getRefreshToken({
             refreshToken: tokenData.refresh_token,
-            oauthConfig: found.lastUsedOauthConfig,
+            oauthConfig: matchingMcpConnection.lastUsedOauthConfig,
           });
           needsAuthorization = false;
         } catch (error) {
@@ -255,7 +258,7 @@ export function McpConnectorDialog({ connectionID }) {
       }
       await setMCPConnections((previousMCPConnections) =>
         previousMCPConnections.map((previousMCPConnection) =>
-          previousMCPConnection.id === found.id
+          previousMCPConnection.id === matchingMcpConnection.id
             ? {
                 ...previousMCPConnection,
                 ...options,
@@ -263,8 +266,8 @@ export function McpConnectorDialog({ connectionID }) {
             : previousMCPConnection,
         ),
       );
-      await updateFlag({
-        ...found,
+      await connectMcpServer({
+        ...matchingMcpConnection,
         tokenData: options.tokenData,
         tokenCreatedAt,
         accessExpiredAt: options.accessExpiredAt,
@@ -273,14 +276,14 @@ export function McpConnectorDialog({ connectionID }) {
       console.error("Error exchanging token:", error);
       throw error;
     } finally {
-      setShowRow(false);
+      setIsAuthenticating(false);
     }
   };
   return (
     <>
-      {found ? (
+      {matchingMcpConnection ? (
         <Stack mt="4">
-          {showRow ? (
+          {isAuthenticating ? (
             <AuthenticatingPleaseWaitRow>
               <LoadingSpinner />
               <span>
@@ -289,23 +292,23 @@ export function McpConnectorDialog({ connectionID }) {
             </AuthenticatingPleaseWaitRow>
           ) : null}
           <McpConnectionAuthentication
-            connection={found}
-            isConnected={found.status === "MCP_CONNECTED"}
+            connection={matchingMcpConnection}
+            isConnected={matchingMcpConnection.status === "MCP_CONNECTED"}
             authURL={authURL}
             onAuthURLUsed={() => setAuthURL(null)}
             onAuthenticated={handleAuthenticated}
             onConnect={async () => {
-              await updateFlag(found);
+              await connectMcpServer(matchingMcpConnection);
             }}
-            disabled={isConnecting || showRow}
-            via={via}
-            onViaTextClicked={() => {
+            disabled={isConnecting || isAuthenticating}
+            connectorName={connectorName}
+            onSelectConnector={() => {
               setIsConnectorDialogOpen(true);
             }}
             onDisconnect={async () => {
               setMCPConnections((previousMCPConnections) =>
                 previousMCPConnections.map((previousMCPConnection) =>
-                  previousMCPConnection.id === found.id
+                  previousMCPConnection.id === matchingMcpConnection.id
                     ? {
                         ...previousMCPConnection,
                         status: "MCP_NOT_CONNECTED",
@@ -328,7 +331,7 @@ export function McpConnectorDialog({ connectionID }) {
         open={isConnectorDialogOpen}
         setOpen={setIsConnectorDialogOpen}
         onSelect={handleSelect}
-        currentConnectorID={found?.connectorID}
+        currentConnectorID={matchingMcpConnection?.connectorID}
       />
     </>
   );

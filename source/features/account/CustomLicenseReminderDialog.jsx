@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { KeyAngledIcon } from "../../shared/icons/ReactIconsThreeGlyphPack.js";
+import { KeyAngledIcon } from "../../shared/icons/KeyAngledIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -13,7 +13,7 @@ import { CustomLicenseReminderBuyButton } from "./CustomLicenseReminderBuyButton
 export function CustomLicenseReminderDialog({
   open,
   setOpen,
-  setOpenLicenseKey,
+  setIsLicenseKeyDialogOpen,
   setOpenBuy,
 }) {
   const [secondsLeft, setSecondsLeft] = useState(5);
@@ -31,7 +31,7 @@ export function CustomLicenseReminderDialog({
   return (
     <AppDialog
       data-element-id="custom-license-reminder-dialog"
-      wide={true}
+      size="lg"
       open={open}
       setOpen={(open) => {
         if (secondsLeft === 0) {
@@ -82,7 +82,7 @@ export function CustomLicenseReminderDialog({
               setOpen(false);
             }
             setTimeout(() => {
-              setOpenLicenseKey(true);
+              setIsLicenseKeyDialogOpen(true);
             }, 1);
           }}
         >

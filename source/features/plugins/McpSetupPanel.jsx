@@ -1,5 +1,5 @@
-import { NanoIdAndIcon } from "../../shared/icons/NanoIdAndIcon.jsx";
-import { McpSetupLearnMoreLink } from "./McpSetupLearnMoreLink.jsx";
+import { generateNanoId } from "../../shared/utils/generateNanoId.js";
+import { McpConnectorSetup } from "./McpConnectorSetup.jsx";
 import { useLingui } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.js";
@@ -17,49 +17,45 @@ const handleConnectorURLAuthToken = ({ connectorURL, authToken }) => {
   if (uRL.port) {
     text += `PORT=${uRL.port} `;
   }
-  return (text += `npx @typingmind/mcp ${authToken}`);
+  return `${text}npx @typingmind/mcp ${authToken}`;
 };
 
 export function McpSetupPanel({ onDoneClick }) {
   const { i18n, _: translate } = useLingui();
   const [selectedConnectorType, setSelectedConnectorType] = useState(false);
-  const [lastConnectorChecked, setLastConnectorChecked] =
-    useLastConnectorChecked();
+  const [lastConnectorChecked, setLastConnectorChecked] = useLastConnectorChecked();
   const [isConnecting, setIsConnecting] = useState(false);
   const [connectorType, setConnectorType] = useState("");
-  const [_, changeServerURL] = useState("");
+  const [connectorAuthToken, setConnectorAuthToken] = useState("");
   const [connectionStatus, setConnectionStatus] = useState("waiting");
   const [errorMessage, setErrorMessage] = useState("");
   const [connectorURL, setConnectorURL] = useState("");
-  const [connectorURL2, setConnectorURL2] = useState("");
+  const [checkedConnectorURL, setCheckedConnectorURL] = useState("");
   const [connectorCheckError, setConnectorCheckError] = useState("");
-  const { savedMCPConnectorDetails, setSavedMCPConnectorDetails } =
-    useMcpConnector();
-  const ref = useRef(null);
+  const { savedMCPConnectorDetails, setSavedMCPConnectorDetails } = useMcpConnector();
+  const pollIntervalRef = useRef(null);
   useEffect(
     () => () => {
       stopPolling();
     },
     [],
   );
-  const handleThemedButtonClick = () => {
+  const saveAndConnect = () => {
     setSavedMCPConnectorDetails({
-      url: connectorURL2,
-      token: _,
+      url: checkedConnectorURL,
+      token: connectorAuthToken,
       lastSetupServerMode: connectorType,
     });
     connectToServer({
-      connectorURL: connectorURL2,
-      authToken: _,
+      connectorURL: checkedConnectorURL,
+      authToken: connectorAuthToken,
     });
   };
   const connectToServer = async ({ connectorURL, authToken }) => {
     try {
       setConnectorCheckError("");
       setIsConnecting(true);
-      await new Promise((resolve) =>
-        setTimeout(resolve, 500 + 1500 * Math.random()),
-      );
+      await new Promise((resolve) => setTimeout(resolve, 500 + 1500 * Math.random()));
       const response = await fetch(connectorURL + "/ping", {
         headers: {
           Authorization: `Bearer ${authToken}`,
@@ -89,15 +85,15 @@ export function McpSetupPanel({ onDoneClick }) {
     }
   };
   const stopPolling = () => {
-    if (ref.current) {
-      clearInterval(ref.current);
-      ref.current = null;
+    if (pollIntervalRef.current) {
+      clearInterval(pollIntervalRef.current);
+      pollIntervalRef.current = null;
     }
   };
-  const updateText = (connectorURL) => {
-    setConnectorURL2(connectorURL);
+  const changeConnectorURL = (connectorURL) => {
+    setCheckedConnectorURL(connectorURL);
   };
-  const updateText2 = async () => {
+  const checkConnectorURL = async () => {
     if (!connectorURL) {
       setErrorMessage(
         translate({
@@ -119,22 +115,18 @@ export function McpSetupPanel({ onDoneClick }) {
       return;
     }
     setConnectionStatus("waiting");
-    await new Promise((resolve) =>
-      setTimeout(resolve, 3e3 * Math.random() + 2e3),
-    );
+    await new Promise((resolve) => setTimeout(resolve, 3e3 * Math.random() + 2e3));
     try {
-      const url = connectorURL.endsWith("/")
-        ? `${connectorURL}ping`
-        : `${connectorURL}/ping`;
+      const url = connectorURL.endsWith("/") ? `${connectorURL}ping` : `${connectorURL}/ping`;
       const response = await fetch(url, {
         headers: {
-          Authorization: `Bearer ${_}`,
+          Authorization: `Bearer ${connectorAuthToken}`,
         },
         signal: AbortSignal.timeout(5e3),
       });
       if (response.ok) {
         setConnectionStatus("connected");
-        updateText(connectorURL);
+        changeConnectorURL(connectorURL);
       } else {
         const { status } = response;
         setErrorMessage(
@@ -161,26 +153,26 @@ export function McpSetupPanel({ onDoneClick }) {
     }
   };
   const selectConnectorType = (selectedType) => {
-    const NanoIdAndIconResult = NanoIdAndIcon();
+    const newAuthToken = generateNanoId();
     setConnectorType(selectedType);
     stopPolling();
-    changeServerURL("");
+    setConnectorAuthToken("");
     if (selectedType === "local") {
-      changeServerURL(NanoIdAndIconResult);
+      setConnectorAuthToken(newAuthToken);
       setConnectionStatus("waiting");
       setErrorMessage("");
-      ref.current = setInterval(async () => {
+      pollIntervalRef.current = setInterval(async () => {
         for (const item of items) {
           for (const scheme of ALLOWED_URL_SCHEMES) {
             const connectorURL = `${scheme}://localhost:${item}`;
             if (
               await connectToServer({
                 connectorURL,
-                authToken: NanoIdAndIconResult,
+                authToken: newAuthToken,
               })
             ) {
               setConnectionStatus("connected");
-              updateText(connectorURL);
+              changeConnectorURL(connectorURL);
               stopPolling();
               break;
             }
@@ -188,7 +180,7 @@ export function McpSetupPanel({ onDoneClick }) {
         }
       }, 3e3);
     } else if (selectedType === "remote") {
-      changeServerURL(NanoIdAndIconResult);
+      setConnectorAuthToken(newAuthToken);
       setConnectionStatus("input");
       setErrorMessage("");
     }
@@ -198,10 +190,10 @@ export function McpSetupPanel({ onDoneClick }) {
         locale: i18n.locale,
       })
     : "";
-  const npxCommand = `npx @typingmind/mcp ${_}`;
-  const npxCommandWithPort = `PORT=8080 npx @typingmind/mcp ${_}`;
+  const npxCommand = `npx @typingmind/mcp ${connectorAuthToken}`;
+  const npxCommandWithPort = `PORT=8080 npx @typingmind/mcp ${connectorAuthToken}`;
   return (
-    <McpSetupLearnMoreLink
+    <McpConnectorSetup
       savedMCPConnectorDetails={savedMCPConnectorDetails}
       handleConnectorURLAuthToken={handleConnectorURLAuthToken}
       isConnecting={isConnecting}
@@ -210,27 +202,27 @@ export function McpSetupPanel({ onDoneClick }) {
       connectorCheckError={connectorCheckError}
       lastCheckedTimeAgo={DateTimeFormattingResult}
       setSavedMCPConnectorDetails={setSavedMCPConnectorDetails}
-      setText={setConnectorType}
-      changeServerURL={changeServerURL}
+      setConnectorType={setConnectorType}
+      changeServerURL={setConnectorAuthToken}
       setConnectionStatus={setConnectionStatus}
       setErrorMessage={setErrorMessage}
       stopPolling={stopPolling}
       onDoneClick={onDoneClick}
       connectorType={connectorType}
       translate={translate}
-      y={selectedConnectorType}
+      selectedConnectorType={selectedConnectorType}
       setSelectedConnectorType={setSelectedConnectorType}
       selectConnectorType={selectConnectorType}
-      updateText={updateText2}
+      checkConnectorURL={checkConnectorURL}
       content={npxCommandWithPort}
       connectorURL={connectorURL}
       setConnectorURL={setConnectorURL}
-      serverURL={_}
+      serverURL={connectorAuthToken}
       connectionStatus={connectionStatus}
-      handleThemedButtonClick={handleThemedButtonClick}
+      saveAndConnect={saveAndConnect}
       errorMessage={errorMessage}
       npxCommand={npxCommand}
-      connectorURL2={connectorURL2}
+      checkedConnectorURL={checkedConnectorURL}
     />
   );
 }

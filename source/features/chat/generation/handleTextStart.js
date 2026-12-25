@@ -1,7 +1,7 @@
 import {
   CHAR_SYMBOL,
   CHAR_DIGIT,
-  _,
+  CHAR_LETTER,
   CHAR_SPACE,
   CHAR_NEWLINE,
   TOKEN_PER_CHARACTER,
@@ -12,7 +12,7 @@ function estimateSegmentTokens({ segmentClass, length }) {
   switch (segmentClass) {
     case CHAR_DIGIT:
       return Math.ceil(length / 3);
-    case _:
+    case CHAR_LETTER:
       return Math.max(1, length / 4);
     case CHAR_SYMBOL:
       return Math.ceil(length / 2);
@@ -45,15 +45,15 @@ export const handleTextStart = ({ text, start, end }) => {
   };
   for (let index = start; index < end; index++) {
     const charCode = text.charCodeAt(index);
-    const classifyCharCodeResult = classifyCharCode(charCode);
-    if (classifyCharCodeResult === segmentClass) {
+    const charClass = classifyCharCode(charCode);
+    if (charClass === segmentClass) {
       count++;
       isSameSymbolRun =
         isSameSymbolRun && charCode === text.charCodeAt(index - 1);
       continue;
     }
     textStart();
-    segmentClass = classifyCharCodeResult;
+    segmentClass = charClass;
     count = 1;
     isSameSymbolRun = true;
   }

@@ -8,10 +8,8 @@ export const sortChatsBySelectedOption = (items, selectedChatSortOption) => {
       ? 1
       : lastMessageCreatedAt && !lastMessageCreatedAt2
         ? -1
-        : new Date(lastMessageCreatedAt2).getTime() -
-          new Date(lastMessageCreatedAt).getTime();
-  const handleLocaleCompare = (title, title2) =>
-    (title || "").localeCompare(title2 || "");
+        : new Date(lastMessageCreatedAt2).getTime() - new Date(lastMessageCreatedAt).getTime();
+  const handleLocaleCompare = (title, otherTitle) => (title || "").localeCompare(otherTitle || "");
   return [...items].sort((left, right) => {
     if (!left.favoritedAt && right.favoritedAt) return 1;
     if (left.favoritedAt && !right.favoritedAt) return -1;

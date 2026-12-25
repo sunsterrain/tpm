@@ -3,14 +3,14 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Text } from "../../shared/ui/Text.jsx";
 import {
   BackdropLogo,
-  CoFounderNextaseeAndAnticipalColumn,
-  ITestedSoManyColumn,
+  TestimonialAuthor,
+  TestimonialColumn,
 } from "./GradientBackdropElements.jsx";
 
 const alt = "Mirel Vasile";
 export function GradientBackdrop({ className }) {
   return (
-    <ITestedSoManyColumn
+    <TestimonialColumn
       style={{
         backgroundImage:
           "linear-gradient(239deg,rgba(50,197,255,.08),rgba(224,32,32,.07) 50%,rgba(247,181,0,.07))",
@@ -33,13 +33,13 @@ export function GradientBackdrop({ className }) {
             alt={alt}
           />
         </BackdropLogo>
-        <CoFounderNextaseeAndAnticipalColumn>
+        <TestimonialAuthor>
           <b>{alt}</b>
           <Text scale="xs" className="sm:text-base">
             Co-founder Nextasee and Anticipal
           </Text>
-        </CoFounderNextaseeAndAnticipalColumn>
+        </TestimonialAuthor>
       </CenteredRow>
-    </ITestedSoManyColumn>
+    </TestimonialColumn>
   );
 }

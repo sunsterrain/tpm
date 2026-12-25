@@ -11,29 +11,27 @@ export const useInstalledModels = () => {
     useUserInstalledModelIDs(suggestedModelIds);
   const [defaultModel] = useDefaultModel(defaultModelId);
   const [customModels] = useCustomModels([]);
-  const { systemModels, defaultModel: defaultModel2, installedModelIDs } = serverHostConfig;
-  const managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
-  const managed2 = serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
-  const getInstalledModelIDs = useMemo(
+  const { systemModels, defaultModel: hostDefaultModel, installedModelIDs } = serverHostConfig;
+  const isFullyManaged = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
+  const allowsOwnKeys = serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
+  const availableModelIDs = useMemo(
     () =>
-      managed
+      isFullyManaged
         ? installedModelIDs.concat(customModels?.map((customModel) => customModel.id) || [])
-        : managed2 && JSON.stringify(userInstalledModelIDs) === JSON.stringify(suggestedModelIds)
+        : allowsOwnKeys &&
+            JSON.stringify(userInstalledModelIDs) === JSON.stringify(suggestedModelIds)
           ? userInstalledModelIDs.concat(SETAPP_HOSTED_MODELS.map((item) => item.id))
           : userInstalledModelIDs,
-    [managed, managed2, installedModelIDs, userInstalledModelIDs, customModels],
+    [isFullyManaged, allowsOwnKeys, installedModelIDs, userInstalledModelIDs, customModels],
   );
-  const getInstalledModelIDSet = useMemo(
-    () => new Set(getInstalledModelIDs),
-    [getInstalledModelIDs],
-  );
+  const availableModelIDSet = useMemo(() => new Set(availableModelIDs), [availableModelIDs]);
   const items = useMemo(() => {
-    const organizationModels = managed
+    const organizationModels = isFullyManaged
       ? (systemModels || []).map((systemModel) => ({
           ...systemModel,
           system: true,
         }))
-      : managed2
+      : allowsOwnKeys
         ? SETAPP_HOSTED_MODELS.map((item) => ({
             ...item,
             system: true,
@@ -42,7 +40,7 @@ export const useInstalledModels = () => {
     const combined = MODEL_CATALOG.concat(organizationModels);
     const modelsByID = Object.fromEntries(combined.map((item) => [item.id, item]));
     return (
-      managed
+      isFullyManaged
         ? installedModelIDs
             .map((installedModelID) => modelsByID[installedModelID])
             .filter((item) => item)
@@ -50,26 +48,26 @@ export const useInstalledModels = () => {
     ).sort((left, right) =>
       left.system !== right.system ? (left.system ? -1 : 1) : left.new && !right.new ? -1 : 0,
     );
-  }, [managed, managed2, installedModelIDs, systemModels]);
+  }, [isFullyManaged, allowsOwnKeys, installedModelIDs, systemModels]);
   const allModels = useMemo(
     () =>
       [...items, ...customModels]
         .map((item) => ({
           ...item,
-          installed: getInstalledModelIDSet.has(item.id),
+          installed: availableModelIDSet.has(item.id),
         }))
         .sort((left, right) =>
           left.installed !== right.installed
             ? left.installed
               ? -1
               : 1
-            : getInstalledModelIDs.indexOf(left.id) - getInstalledModelIDs.indexOf(right.id),
+            : availableModelIDs.indexOf(left.id) - availableModelIDs.indexOf(right.id),
         ),
-    [items, customModels, getInstalledModelIDs, getInstalledModelIDSet],
+    [items, customModels, availableModelIDs, availableModelIDSet],
   );
   const installedModels = useMemo(
-    () => allModels.filter((model) => getInstalledModelIDSet.has(model.id)),
-    [allModels, getInstalledModelIDSet],
+    () => allModels.filter((model) => availableModelIDSet.has(model.id)),
+    [allModels, availableModelIDSet],
   );
   const getModelInfo = useCallback(
     (defaultModel) => allModels.find((model) => model.id === defaultModel),
@@ -80,8 +78,10 @@ export const useInstalledModels = () => {
       const found = defaultModel.find((item) => getModelInfo(item));
       if (found) return found;
     } else if (getModelInfo(defaultModel)) return defaultModel;
-    return defaultModel2 && getModelInfo(defaultModel2) ? defaultModel2 : installedModels[0]?.id;
-  }, [defaultModel, defaultModel2, getModelInfo, installedModels]);
+    return hostDefaultModel && getModelInfo(hostDefaultModel)
+      ? hostDefaultModel
+      : installedModels[0]?.id;
+  }, [defaultModel, hostDefaultModel, getModelInfo, installedModels]);
   return {
     allModels,
     installedModels,

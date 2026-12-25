@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "../DynamicContextEndpointEditor.jsx";
+import { ChevronDownSmallIcon } from "../../../shared/icons/ChevronDownSmallIcon.jsx";
 import { ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { CheckIcon } from "@heroicons/react/20/solid";
 import { Box } from "../../../shared/ui/Box.jsx";
@@ -12,7 +12,7 @@ export function AgentsEditorAutoFillModelButton({ availableModels, modelID, ...l
         data-element-id="agents-editor-auto-fill-model-button"
         className="h-fit relative flex gap-1 items-center rounded-e-md border-s border-blue-800 bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900"
       >
-        <ChevronDownIcon aria-hidden="true" className="h-4 w-4" />
+        <ChevronDownSmallIcon aria-hidden="true" className="h-4 w-4" />
       </ListboxButton>
       <ListboxOptions
         data-element-id="agents-editor-auto-fill-model-list"

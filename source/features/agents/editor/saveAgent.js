@@ -5,24 +5,24 @@ import { isRuleMissingUserTags } from "../agentsPageHelpers.js";
 export async function saveAgent({
   _,
   getTrainingFiles,
-  handleForEach,
+  releaseBlobURLs,
   dynamicContextEndpoints,
   i18n,
   limits,
   onAdd,
   onCancel,
-  setState,
+  setAgentTitle,
   setIsExcludedForUserTags,
   setAvatarURL,
   setCharacterDescription,
   setInstruction,
   setTrainingExamples,
   setWelcomeMessage,
-  state,
+  agentTitle,
   avatarURL,
   instruction,
 }) {
-  if (!state || !instruction) {
+  if (!agentTitle || !instruction) {
     toast.error(
       _({
         id: "Q9vh8b" /* Title and System instruction cannot be empty! */,
@@ -38,11 +38,7 @@ export async function saveAgent({
     );
     return;
   }
-  if (
-    avatarURL &&
-    !avatarURL.startsWith("http://") &&
-    !avatarURL.startsWith("https://")
-  ) {
+  if (avatarURL && !avatarURL.startsWith("http://") && !avatarURL.startsWith("https://")) {
     toast.error(
       _({
         id: "NI0r0N" /* Profile picture URL must starts with http:// or https:// */,
@@ -54,8 +50,7 @@ export async function saveAgent({
     (dynamicContextEndpoints || []).some(
       (dynamicContextEndpoint) =>
         !dynamicContextEndpoint.name ||
-        (dynamicContextEndpoint?.source !== "static" &&
-          !dynamicContextEndpoint.url),
+        (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
     )
   ) {
     toast.error(
@@ -70,8 +65,8 @@ export async function saveAgent({
     await onAdd(payload, {
       throwOnError: true,
     });
-    handleForEach(memoryBlobURLs);
-    setState("");
+    releaseBlobURLs(memoryBlobURLs);
+    setAgentTitle("");
     setAvatarURL("");
     setCharacterDescription("");
     setInstruction("");

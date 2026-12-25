@@ -1,35 +1,26 @@
 import { handleUnitMessagesUnitTokens } from "./handleUnitMessagesUnitTokens.js";
 import { handleTextStart } from "./handleTextStart.js";
-import {
-  isToolMessage,
-  isLetterCode,
-  isDigitCode,
-} from "./contextWindowTruncationHelpers.js";
+import { isToolMessage, isLetterCode, isDigitCode } from "./contextWindowTruncationHelpers.js";
 
-const isSystem = (message) =>
-  message.role === "system" || message.type === "training-message";
+const isSystem = (message) => message.role === "system" || message.type === "training-message";
 
 const shouldCutMessage = (message) =>
-  (message?.role === "assistant" &&
-    (message.tool_calls?.length > 0 || !!message.function_call)) ||
+  (message?.role === "assistant" && (message.tool_calls?.length > 0 || !!message.function_call)) ||
   isToolMessage(message);
 
 const truncateUnitMessages = (truncationOptions) => {
   const { tokenBudget, countUnitTokens } = truncationOptions;
-  const unitMessagesUnitTokens = handleUnitMessagesUnitTokens({
+  const withShortTexts = handleUnitMessagesUnitTokens({
     ...truncationOptions,
     keepsShortTexts: true,
   });
-  const countUnitTokensResult = countUnitTokens(unitMessagesUnitTokens);
-  if (countUnitTokensResult <= tokenBudget) return unitMessagesUnitTokens;
-  const handleUnitMessagesUnitTokensResult2 = handleUnitMessagesUnitTokens({
+  const unitTokenCount = countUnitTokens(withShortTexts);
+  if (unitTokenCount <= tokenBudget) return withShortTexts;
+  const withoutShortTexts = handleUnitMessagesUnitTokens({
     ...truncationOptions,
     keepsShortTexts: false,
   });
-  return countUnitTokens(handleUnitMessagesUnitTokensResult2) <
-    countUnitTokensResult
-    ? handleUnitMessagesUnitTokensResult2
-    : unitMessagesUnitTokens;
+  return countUnitTokens(withoutShortTexts) < unitTokenCount ? withoutShortTexts : withShortTexts;
 };
 
 const isBase64Code = (charCode) =>
@@ -82,13 +73,12 @@ function estimateTextTokens(match) {
   if (end !== -1) {
     closeRun(match.length);
   }
-  return Math.ceil(
-    (number += handleTextStart({
-      text: match,
-      start,
-      end: match.length,
-    })),
-  );
+  number += handleTextStart({
+    text: match,
+    start,
+    end: match.length,
+  });
+  return Math.ceil(number);
 }
 
 export const truncateMessagesToContext = ({
@@ -110,9 +100,7 @@ export const truncateMessagesToContext = ({
   const countPartTokens = ({ text, isCutCandidate }) =>
     typeof text == "string" && text
       ? Math.max(
-          (isCutCandidate ? getUncachedEstimatedTokens : getEstimatedTokens)(
-            text,
-          ),
+          (isCutCandidate ? getUncachedEstimatedTokens : getEstimatedTokens)(text),
           estimateTextTokens(text),
         )
       : 0;
@@ -127,9 +115,7 @@ export const truncateMessagesToContext = ({
         }) +
           countPartTokens({
             text: [
-              ...(message.tool_calls || []).map(
-                (item) => item?.function?.arguments,
-              ),
+              ...(message.tool_calls || []).map((item) => item?.function?.arguments),
               message.function_call?.arguments,
             ]
               .filter((item) => typeof item == "string")
@@ -141,10 +127,7 @@ export const truncateMessagesToContext = ({
     return weakMap.get(message);
   };
   const countUnitTokens = (messages) =>
-    messages.reduce(
-      (accumulator, message) => accumulator + getWeak(message),
-      0,
-    );
+    messages.reduce((accumulator, message) => accumulator + getWeak(message), 0);
   const items = [];
   messages.forEach((message) => {
     const item = items[items.length - 1];
@@ -161,8 +144,7 @@ export const truncateMessagesToContext = ({
   const lastUnitStart = messages.length - listEntry.messages.length;
   const findLastUserMessage = (endIndex) => {
     for (let index = endIndex - 1; index >= 0; index--) {
-      if (messages[index].role === "user" && !isSystem(messages[index]))
-        return messages[index];
+      if (messages[index].role === "user" && !isSystem(messages[index])) return messages[index];
     }
     return null;
   };
@@ -170,30 +152,24 @@ export const truncateMessagesToContext = ({
   let lastUserMessage = null;
   let isLastUnitTruncated = false;
   if (shouldCutMessage(listEntry.messages[0])) {
-    const countUnitTokensResult = countUnitTokens(messages.filter(isSystem));
-    const lastUserMessage2 = findLastUserMessage(lastUnitStart);
-    lastUserMessage = lastUserMessage2;
+    const unitTokenCount = countUnitTokens(messages.filter(isSystem));
+    const precedingUserMessage = findLastUserMessage(lastUnitStart);
+    lastUserMessage = precedingUserMessage;
     const unitTokens = countUnitTokens(unitMessages);
-    const callback9Result = lastUserMessage2 ? getWeak(lastUserMessage2) : 0;
-    if (
-      countUnitTokensResult + callback9Result + unitTokens >
-      allowedContextLength
-    ) {
-      if (lastUserMessage2) {
+    const precedingMessageTokens = precedingUserMessage ? getWeak(precedingUserMessage) : 0;
+    if (unitTokenCount + precedingMessageTokens + unitTokens > allowedContextLength) {
+      if (precedingUserMessage) {
         const messages = truncateUnitMessages({
           unitMessages,
           tokenBudget: 0,
           shouldCutMessage,
           countUnitTokens,
         });
-        const tokenBudget =
-          allowedContextLength -
-          countUnitTokensResult -
-          countUnitTokens(messages);
-        if (callback9Result > tokenBudget) {
+        const tokenBudget = allowedContextLength - unitTokenCount - countUnitTokens(messages);
+        if (precedingMessageTokens > tokenBudget) {
           lastUserMessage = truncateUnitMessages({
-            unitMessages: [lastUserMessage2],
-            unitTokens: callback9Result,
+            unitMessages: [precedingUserMessage],
+            unitTokens: precedingMessageTokens,
             tokenBudget,
             shouldCutMessage: () => true,
             countUnitTokens,
@@ -204,9 +180,7 @@ export const truncateMessagesToContext = ({
         unitMessages,
         unitTokens,
         tokenBudget:
-          allowedContextLength -
-          countUnitTokensResult -
-          (lastUserMessage ? getWeak(lastUserMessage) : 0),
+          allowedContextLength - unitTokenCount - (lastUserMessage ? getWeak(lastUserMessage) : 0),
         shouldCutMessage,
         countUnitTokens,
       });
@@ -214,39 +188,29 @@ export const truncateMessagesToContext = ({
     }
   }
   let contextMessages = [...unitMessages];
-  let callback10Result = countUnitTokens(unitMessages);
+  let contextTokens = countUnitTokens(unitMessages);
   if (isLastUnitTruncated) {
-    contextMessages = [
-      ...messages.slice(0, lastUnitStart).filter(isSystem),
-      ...unitMessages,
-    ];
+    contextMessages = [...messages.slice(0, lastUnitStart).filter(isSystem), ...unitMessages];
   }
   let unitStart = lastUnitStart;
   const lastUnitIndex = isLastUnitTruncated ? -1 : list.length - 2;
   for (let index = lastUnitIndex; index >= 0; index--) {
     const listEntry = list[index];
     unitStart -= listEntry.messages.length;
-    if (
-      (callback10Result += countUnitTokens(listEntry.messages)) >
-      allowedContextLength
-    ) {
+    contextTokens += countUnitTokens(listEntry.messages);
+    if (contextTokens > allowedContextLength) {
       const amount = unitStart + listEntry.messages.length - 1;
       for (let systemIndex = amount; systemIndex >= 0; systemIndex--) {
         if (isSystem(messages[systemIndex])) {
           contextMessages.unshift(messages[systemIndex]);
         }
       }
-      if (
-        contextMessages[0].role === "assistant" ||
-        isToolMessage(contextMessages[0])
-      ) {
-        const messages2Entry = unitMessages[0];
-        for (
-          ;
+      if (contextMessages[0].role === "assistant" || isToolMessage(contextMessages[0])) {
+        const firstUnitMessage = unitMessages[0];
+        while (
           contextMessages.length &&
-          contextMessages[0] !== messages2Entry &&
-          contextMessages[0]?.role !== "user";
-
+          contextMessages[0] !== firstUnitMessage &&
+          contextMessages[0]?.role !== "user"
         )
           contextMessages.shift();
       }
@@ -260,52 +224,44 @@ export const truncateMessagesToContext = ({
     ).length;
     const sliced = contextMessages.slice(length);
     let startIndex = Math.max(0, sliced.length - contextLimit);
-    for (; startIndex > 0 && isToolMessage(sliced[startIndex]); ) startIndex--;
-    contextMessages = [
-      ...contextMessages.slice(0, length),
-      ...sliced.slice(startIndex),
-    ];
+    while (startIndex > 0 && isToolMessage(sliced[startIndex])) startIndex--;
+    contextMessages = [...contextMessages.slice(0, length), ...sliced.slice(startIndex)];
   }
   const getContextMessageIndex = () =>
     contextMessages.findIndex((contextMessage) => !isSystem(contextMessage));
-  const messages2Entry = unitMessages[0];
+  const firstUnitMessage = unitMessages[0];
   const contextMessage = contextMessages[getContextMessageIndex()];
   if (shouldCutMessage(contextMessage)) {
-    const index = messages.indexOf(contextMessage);
-    const lastUserMessage2 = findLastUserMessage(
-      index === -1 ? lastUnitStart : index,
+    const messageIndex = messages.indexOf(contextMessage);
+    const precedingUserMessage = findLastUserMessage(
+      messageIndex === -1 ? lastUnitStart : messageIndex,
     );
-    if (lastUserMessage2) {
-      const weak = getWeak(lastUserMessage2);
-      let countUnitTokensResult = countUnitTokens(contextMessages);
-      const exceedsContextLength = () =>
-        countUnitTokensResult + weak > allowedContextLength;
+    if (precedingUserMessage) {
+      const weak = getWeak(precedingUserMessage);
+      let unitTokenCount = countUnitTokens(contextMessages);
+      const exceedsContextLength = () => unitTokenCount + weak > allowedContextLength;
       const dropContextMessage = () => {
         const contextMessageIndex = getContextMessageIndex();
         let count = 1;
-        for (; isToolMessage(contextMessages[contextMessageIndex + count]); )
-          count++;
+        while (isToolMessage(contextMessages[contextMessageIndex + count])) count++;
         const messages = contextMessages.splice(contextMessageIndex, count);
-        countUnitTokensResult -= countUnitTokens(messages);
+        unitTokenCount -= countUnitTokens(messages);
       };
       let hasDroppedMessage = false;
       let message = contextMessages[getContextMessageIndex()];
-      for (; message !== messages2Entry; ) {
-        const callback2Result =
-          shouldCutMessage(message) && exceedsContextLength();
-        const matches =
-          hasDroppedMessage &&
-          message?.role === "assistant" &&
-          !shouldCutMessage(message);
-        if (!callback2Result && !matches) break;
+      while (message !== firstUnitMessage) {
+        const canDropMessage = shouldCutMessage(message) && exceedsContextLength();
+        const canDropOrphanedReply =
+          hasDroppedMessage && message?.role === "assistant" && !shouldCutMessage(message);
+        if (!canDropMessage && !canDropOrphanedReply) break;
         dropContextMessage();
         hasDroppedMessage = true;
         message = contextMessages[getContextMessageIndex()];
       }
-      if (message === messages2Entry && lastUserMessage) {
+      if (message === firstUnitMessage && lastUserMessage) {
         contextMessages.splice(getContextMessageIndex(), 0, lastUserMessage);
       } else if (shouldCutMessage(message) && !exceedsContextLength()) {
-        contextMessages.splice(getContextMessageIndex(), 0, lastUserMessage2);
+        contextMessages.splice(getContextMessageIndex(), 0, precedingUserMessage);
       }
     }
   }
@@ -316,21 +272,11 @@ export const truncateMessagesToContext = ({
 };
 
 const IGNORED_STREAM_LINES = [": OPENROUTER PROCESSING"];
-function mergeDeltaValue({
-  target,
-  key,
-  value: deltaValue,
-  ignoreKeysIfExist = [],
-}) {
-  if (
-    (!ignoreKeysIfExist.includes(key) || !target[key]) &&
-    deltaValue !== null
-  ) {
+function mergeDeltaValue({ target, key, value: deltaValue, ignoreKeysIfExist = [] }) {
+  if ((!ignoreKeysIfExist.includes(key) || !target[key]) && deltaValue !== null) {
     if (typeof deltaValue == "string") {
       if (key === "content" && Array.isArray(target.content)) {
-        let lastTextPart = target.content.findLast(
-          (item) => item.type === "text",
-        );
+        let lastTextPart = target.content.findLast((item) => item.type === "text");
         if (!lastTextPart) {
           lastTextPart = {
             type: "text",
@@ -342,19 +288,17 @@ function mergeDeltaValue({
       } else target[key] = (target[key] || "") + (deltaValue || "");
     } else if (Array.isArray(deltaValue)) {
       target[key] = target[key] || [];
-      for (const key3 in deltaValue) {
-        const deltaEntry = deltaValue[key3];
+      for (const entryKey in deltaValue) {
+        const deltaEntry = deltaValue[entryKey];
         let index = deltaEntry.index;
         if (!(typeof deltaEntry == "object" && "index" in deltaEntry)) {
           console.warn('Property "index" is missing in array item', deltaEntry);
-          index = Number(key3);
+          index = Number(entryKey);
         }
-        for (
-          ;
+        while (
           deltaEntry?.type &&
           target[key][index]?.type &&
-          target[key][index].type !== deltaEntry.type;
-
+          target[key][index].type !== deltaEntry.type
         )
           index += 1;
         mergeDeltaValue({
@@ -366,23 +310,18 @@ function mergeDeltaValue({
       }
     } else if (typeof deltaValue == "object") {
       target[key] = target[key] || {};
-      for (const key3 in deltaValue)
+      for (const nestedKey in deltaValue)
         mergeDeltaValue({
           target: target[key],
-          key: key3,
-          value: deltaValue[key3],
+          key: nestedKey,
+          value: deltaValue[nestedKey],
           ignoreKeysIfExist,
         });
     } else target[key] = deltaValue;
   }
 }
 
-export const ContextWindowTruncation = (
-  props,
-  json,
-  onDelta,
-  onStreamError,
-) => {
+export const ContextWindowTruncation = (props, json, onDelta, onStreamError) => {
   let parsedJson;
   if (json.trim()) {
     try {
@@ -424,12 +363,7 @@ export const ContextWindowTruncation = (
         for (const image of delta.images) {
           const url = image?.image_url?.url;
           if (
-            !(
-              image &&
-              !("index" in image) &&
-              typeof url == "string" &&
-              url.startsWith("data:")
-            )
+            !(image && !("index" in image) && typeof url == "string" && url.startsWith("data:"))
           ) {
             items.push(image);
             continue;
@@ -452,10 +386,7 @@ export const ContextWindowTruncation = (
           props.reasoning_tag_convert_finish = Date.now();
           delta.content = "";
         } else {
-          if (
-            props.reasoning_tag_convert_start &&
-            !props.reasoning_tag_convert_finish
-          ) {
+          if (props.reasoning_tag_convert_start && !props.reasoning_tag_convert_finish) {
             delta.reasoning_content = delta.content;
             delta.content = "";
           }
@@ -498,9 +429,7 @@ export const ContextWindowTruncation = (
         }
         onDelta(props);
       }
-      return (
-        parsedJson.choices[0]?.finish_reason || parsedJson.choices[0]?.finish
-      );
+      return parsedJson.choices[0]?.finish_reason || parsedJson.choices[0]?.finish;
     } catch (error) {
       console.error("stream error", error);
     }

@@ -14,7 +14,7 @@ export function OutputCustomInstructionsSettingContainer({
   maxLength,
 }) {
   const id = useId();
-  const matches = outputCustomInstructions.trim() !== "";
+  const hasCustomInstructions = outputCustomInstructions.trim() !== "";
   return (
     <Column data-element-id="output-custom-instructions-setting-container" gapY="1">
       <Row data-element-id="output-custom-instructions-setting-header" justify="start" gap="2">
@@ -24,7 +24,7 @@ export function OutputCustomInstructionsSettingContainer({
         >
           <Trans id="FRVFFv" /* Custom instructions */ />
         </OutputCustomInstructionsSettingTitle>
-        {matches ? (
+        {hasCustomInstructions ? (
           <>
             <StatusDot tone="attention" />
             <LinkButton

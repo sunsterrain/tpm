@@ -4,17 +4,17 @@ import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx"
 import { StartBorderedBlock } from "../../../shared/ui/common/StartBorderedBlock.jsx";
 import { ModelParametersEditor } from "../../models/ModelParametersEditor.jsx";
 import { parameterGroups } from "../../models/modelDefaults.js";
-import { AgentsEditorAssignModelCheckbox } from "./AgentsEditorAssignModelCheckbox.jsx";
+import { AgentModelAssignment } from "./AgentModelAssignment.jsx";
 import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
 
 export function AgentEditorStack({
   _,
   allowSettingModelParameters,
-  renderSpan,
+  renderBadgeLabel,
   agentEditorRenderers,
   isEnforceDefaultModel,
   isEnforceModelParameters,
-  agentEditorStateItems,
+  availableModels,
   modelParameters,
   setIsEnforceDefaultModel,
   setIsEnforceModelParameters,
@@ -38,18 +38,16 @@ export function AgentEditorStack({
             }),
         indicator: () => {
           if (isEnforceDefaultModel)
-            return renderSpan(
-              agentEditorStateItems?.find(
-                (agentEditorStateItem) => agentEditorStateItem?.id === defaultModel,
-              )?.title,
+            return renderBadgeLabel(
+              availableModels?.find((model) => model?.id === defaultModel)?.title,
             );
         },
         children: (
           <>
-            <AgentsEditorAssignModelCheckbox
+            <AgentModelAssignment
               _={_}
               isEnforceDefaultModel={isEnforceDefaultModel}
-              agentEditorStateItems={agentEditorStateItems}
+              availableModels={availableModels}
               setIsEnforceDefaultModel={setIsEnforceDefaultModel}
               setIsEnforceModelParameters={setIsEnforceModelParameters}
               setDefaultModel={setDefaultModel}

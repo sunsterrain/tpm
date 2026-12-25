@@ -71,7 +71,7 @@ export function useAttachmentBlobUrl(attachment) {
         setError("Failed to load synced attachment.");
         setIsLoaded(true);
       }
-    } else if (attachment.metadata?.localBlobID) await updateFlag(attachment.metadata.localBlobID);
+    } else if (attachment.metadata?.localBlobID) await loadBlobURL(attachment.metadata.localBlobID);
     else if (attachment.metadata?.memoryBlobURL) {
       setBlobURL(attachment.metadata.memoryBlobURL);
       setIsLoaded(true);
@@ -86,7 +86,7 @@ export function useAttachmentBlobUrl(attachment) {
       setIsLoaded(true);
     }
   };
-  const updateFlag = async (localBlobID) => {
+  const loadBlobURL = async (localBlobID) => {
     if (localBlobID) {
       try {
         const blobObjectURL = await getBlobObjectURL(localBlobID);

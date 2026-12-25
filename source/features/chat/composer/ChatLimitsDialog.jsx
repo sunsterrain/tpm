@@ -1,9 +1,6 @@
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { useCallback, useEffect, useState } from "react";
-import {
-  LIMIT_RULE_TYPE,
-  LIMIT_BY,
-} from "../../account/UsageLimitUtilities.js";
+import { LIMIT_RULE_TYPE, LIMIT_BY } from "../../account/UsageLimitUtilities.js";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -13,26 +10,153 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { PluginSection } from "./PluginSection.jsx";
 
-export function ChatLimitsDialog({
-  open,
-  setOpen,
-  modelID,
-  characterID,
-  pluginUUIDs = [],
-}) {
-  const [showRow, setShowRow] = useState(false);
+/** "every 3 hours", "every 2 days" or "every 1 months". */
+function LimitPeriod({ limit }) {
+  if (limit.timeUnit === "hour")
+    return <Trans id="6UqxzA" /* every {0} hours */ values={{ 0: limit.timeValue }} />;
+  if (limit.timeUnit === "day")
+    return <Trans id="Betvyb" /* every {0} days */ values={{ 0: limit.timeValue }} />;
+  return <Trans id="BRJBtW" /* every {0} months */ values={{ 0: limit.timeValue }} />;
+}
+
+/** A limit that resets after a period, with how much of it is used. */
+function TimedLimitItem({ limit, amount }) {
+  return (
+    <li>
+      {amount} <LimitPeriod limit={limit} />
+      {", "}
+      <b>
+        <Trans
+          id="2OP12J"
+          /* {0}/{1} used. */ values={{ 0: limit.usage || 0, 1: limit.quantity }}
+        />
+      </b>
+    </li>
+  );
+}
+
+function ApplicableLimitsContent({ isLoading, errorText, applicableLimits }) {
+  if (isLoading)
+    return (
+      <Row justify="center" align="none">
+        <LoadingSpinner />
+      </Row>
+    );
+  if (errorText)
+    return (
+      <Paragraph layout="center" tone="error">
+        {errorText}
+      </Paragraph>
+    );
+  if (applicableLimits.length === 0)
+    return (
+      <Paragraph layout="center">
+        <Trans id="_8bJTq" /* There are no limits for this chat! */ />
+      </Paragraph>
+    );
+  return (
+    <div>
+      <PluginSection as="ul">
+        {applicableLimits.map((applicableLimit, index) => {
+          if (applicableLimit.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME)
+            return (
+              <li key={index}>
+                {applicableLimit.entity === LIMIT_BY.PLUGIN ? (
+                  <>
+                    <b>
+                      {applicableLimit.name} <Trans id="eUZysV" /* plugin */ />
+                    </b>
+                    {":"}{" "}
+                    <Trans
+                      id="Tr56w4"
+                      /* {0} calls */ values={{
+                        0: applicableLimit.quantity,
+                      }}
+                    />
+                  </>
+                ) : (
+                  <Trans
+                    id="Cwe7mf"
+                    /* {0} requests */ values={{
+                      0: applicableLimit.quantity,
+                    }}
+                  />
+                )}{" "}
+                <LimitPeriod limit={applicableLimit} />
+                {","}{" "}
+                <b>
+                  <Trans
+                    id="2OP12J"
+                    /* {0}/{1} used. */ values={{
+                      0: applicableLimit.usage,
+                      1: applicableLimit.quantity,
+                    }}
+                  />
+                </b>
+              </li>
+            );
+          if (applicableLimit.limitBy === LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME)
+            return (
+              <TimedLimitItem
+                key={index}
+                limit={applicableLimit}
+                amount={
+                  <Trans
+                    id="IPXOXm"
+                    /* {0} characters */ values={{
+                      0: applicableLimit.quantity,
+                    }}
+                  />
+                }
+              />
+            );
+          if (applicableLimit.limitBy === LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE)
+            return (
+              <li key={index}>
+                <Trans
+                  id="myhHcE"
+                  /* {0} characters per message. */ values={{
+                    0: applicableLimit.quantity,
+                  }}
+                />
+              </li>
+            );
+          if (applicableLimit.limitBy === LIMIT_RULE_TYPE.TOKENS_BY_TIME)
+            return (
+              <TimedLimitItem
+                key={index}
+                limit={applicableLimit}
+                amount={
+                  <Trans
+                    id="5xe2p4"
+                    /* {0} tokens */ values={{
+                      0: applicableLimit.quantity,
+                    }}
+                  />
+                }
+              />
+            );
+          return null;
+        })}
+      </PluginSection>
+    </div>
+  );
+}
+
+export function ChatLimitsDialog({ open, setOpen, modelID, characterID, pluginUUIDs = [] }) {
+  const [isLoading, setIsLoading] = useState(false);
   const [errorText, setErrorText] = useState(false);
   const [applicableLimits, setApplicableLimits] = useState([]);
-  const pluginUUIDs2 = pluginUUIDs.length ? pluginUUIDs.join(",") : "";
+  const pluginUUIDsKey = pluginUUIDs.length ? pluginUUIDs.join(",") : "";
   const loadLimits = useCallback(async () => {
     try {
-      setShowRow(true);
+      setIsLoading(true);
       setErrorText("");
       const uRLSearchParams = new URLSearchParams(
         Object.entries({
           characterID,
           modelID,
-          pluginUUIDs: pluginUUIDs2,
+          pluginUUIDs: pluginUUIDsKey,
         })
           .filter(([, paramValue]) => paramValue != null && paramValue !== "")
           .map(([paramName, paramValue]) => [paramName, String(paramValue)]),
@@ -48,9 +172,9 @@ export function ChatLimitsDialog({
         }),
       );
     } finally {
-      setShowRow(false);
+      setIsLoading(false);
     }
-  }, [modelID, characterID, pluginUUIDs2]);
+  }, [modelID, characterID, pluginUUIDsKey]);
   useEffect(() => {
     if (open) {
       loadLimits();
@@ -67,178 +191,11 @@ export function ChatLimitsDialog({
         <Trans id="6BDqha" /* Limits */ />
       </DialogHeading>
       <Stack space="8" mt="4">
-        {showRow ? (
-          <Row justify="center" align="none">
-            <LoadingSpinner />
-          </Row>
-        ) : errorText ? (
-          <Paragraph layout="center" tone="error">
-            {errorText}
-          </Paragraph>
-        ) : applicableLimits.length === 0 ? (
-          <Paragraph layout="center">
-            <Trans id="_8bJTq" /* There are no limits for this chat! */ />
-          </Paragraph>
-        ) : (
-          <div>
-            <PluginSection as="ul">
-              {applicableLimits.map((applicableLimit, index) =>
-                applicableLimit.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME ? (
-                  <li key={index}>
-                    {applicableLimit.entity === LIMIT_BY.PLUGIN ? (
-                      <>
-                        <b>
-                          {applicableLimit.name}{" "}
-                          <Trans id="eUZysV" /* plugin */ />
-                        </b>
-                        {":"}{" "}
-                        <Trans
-                          id="Tr56w4"
-                          /* {0} calls */ values={{
-                            0: applicableLimit.quantity,
-                          }}
-                        />
-                      </>
-                    ) : (
-                      <Trans
-                        id="Cwe7mf"
-                        /* {0} requests */ values={{
-                          0: applicableLimit.quantity,
-                        }}
-                      />
-                    )}{" "}
-                    {applicableLimit.timeUnit === "hour" ? (
-                      <Trans
-                        id="6UqxzA"
-                        /* every {0} hours */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    ) : applicableLimit.timeUnit === "day" ? (
-                      <Trans
-                        id="Betvyb"
-                        /* every {0} days */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    ) : (
-                      <Trans
-                        id="BRJBtW"
-                        /* every {0} months */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    )}
-                    {","}{" "}
-                    <b>
-                      <Trans
-                        id="2OP12J"
-                        /* {0}/{1} used. */ values={{
-                          0: applicableLimit.usage,
-                          1: applicableLimit.quantity,
-                        }}
-                      />
-                    </b>
-                  </li>
-                ) : applicableLimit.limitBy ===
-                  LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME ? (
-                  <li key={index}>
-                    <Trans
-                      id="IPXOXm"
-                      /* {0} characters */ values={{
-                        0: applicableLimit.quantity,
-                      }}
-                    />{" "}
-                    {applicableLimit.timeUnit === "hour" ? (
-                      <Trans
-                        id="6UqxzA"
-                        /* every {0} hours */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    ) : applicableLimit.timeUnit === "day" ? (
-                      <Trans
-                        id="Betvyb"
-                        /* every {0} days */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    ) : (
-                      <Trans
-                        id="BRJBtW"
-                        /* every {0} months */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    )}
-                    {","}{" "}
-                    <b>
-                      <Trans
-                        id="2OP12J"
-                        /* {0}/{1} used. */ values={{
-                          0: applicableLimit.usage || 0,
-                          1: applicableLimit.quantity,
-                        }}
-                      />
-                    </b>
-                  </li>
-                ) : applicableLimit.limitBy ===
-                  LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE ? (
-                  <li key={index}>
-                    <Trans
-                      id="myhHcE"
-                      /* {0} characters per message. */ values={{
-                        0: applicableLimit.quantity,
-                      }}
-                    />
-                  </li>
-                ) : applicableLimit.limitBy ===
-                  LIMIT_RULE_TYPE.TOKENS_BY_TIME ? (
-                  <li key={index}>
-                    <Trans
-                      id="5xe2p4"
-                      /* {0} tokens */ values={{
-                        0: applicableLimit.quantity,
-                      }}
-                    />{" "}
-                    {applicableLimit.timeUnit === "hour" ? (
-                      <Trans
-                        id="6UqxzA"
-                        /* every {0} hours */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    ) : applicableLimit.timeUnit === "day" ? (
-                      <Trans
-                        id="Betvyb"
-                        /* every {0} days */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    ) : (
-                      <Trans
-                        id="BRJBtW"
-                        /* every {0} months */ values={{
-                          0: applicableLimit.timeValue,
-                        }}
-                      />
-                    )}
-                    {","}{" "}
-                    <b>
-                      <Trans
-                        id="2OP12J"
-                        /* {0}/{1} used. */ values={{
-                          0: applicableLimit.usage || 0,
-                          1: applicableLimit.quantity,
-                        }}
-                      />
-                    </b>
-                  </li>
-                ) : null,
-              )}
-            </PluginSection>
-          </div>
-        )}
+        <ApplicableLimitsContent
+          isLoading={isLoading}
+          errorText={errorText}
+          applicableLimits={applicableLimits}
+        />
       </Stack>
     </AppDialog>
   );

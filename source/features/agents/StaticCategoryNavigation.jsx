@@ -1,23 +1,24 @@
-import { PinOutlineIcon } from "../../shared/icons/PinOutlineIcon.jsx";
-import { PinFilledIcon } from "../../shared/icons/PinFilledIcon.jsx";
-import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
-import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
+import { LibrarySortSelect } from "../../shared/ui/fields/LibrarySortSelect.jsx";
+import { DeleteAgentButton } from "./DeleteAgentButton.jsx";
+import { PinAgentButton } from "./PinAgentButton.jsx";
+
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { CopyIcon } from "../../shared/icons/CopyIcon.jsx";
 import { GridIcon } from "../../shared/icons/GridIcon.jsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.jsx";
-import { LockFilledIcon, FolderSearchIcon } from "./AgentsPageElements.jsx";
-import { ShareIcon } from "../../shared/icons/ClockSearchAndUtilityIcons.jsx";
+import { LockFilledIcon } from "../../shared/icons/LockFilledIcon.jsx";
+import { FolderSearchIcon } from "../../shared/icons/FolderSearchIcon.jsx";
+import { ShareNodesIcon } from "../../shared/icons/ShareNodesIcon.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { cloneValue } from "../../shared/utils/data.js";
-import { isAgentPinned } from "./agents.js";
+
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { sortAgents } from "./BuiltInAgentRegistry.js";
 import { Root, Viewport } from "@radix-ui/react-scroll-area";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import { AgentsEmptyCreateButton } from "./AgentsEmptyCreateButton.jsx";
+import { EmptyAgentLibrary } from "./EmptyAgentLibrary.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -26,13 +27,11 @@ import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Box } from "../../shared/ui/Box.jsx";
-import { DeleteConfirmText } from "../../shared/ui/text/DeleteConfirmText.jsx";
-import { DeleteIconSlot } from "../../shared/ui/text/DeleteIconSlot.jsx";
+
 import { GrayPillButton } from "../../shared/ui/buttons/GrayPillButton.jsx";
 import {
   AgentCardDescription,
   AgentCardTitleRow,
-  AgentsCardPinButton,
   AgentsCategoryNavItem,
   CategoryNavigation,
   CategoryScrollThumb,
@@ -42,7 +41,6 @@ import {
   NoAgentsFoundColumn,
   OneAiCharacterBlockSection,
   PremiumAgentNotice,
-  SortCharactersSelect,
   ViewModeSwitch,
 } from "./StaticCategoryNavigationElements.jsx";
 
@@ -50,7 +48,7 @@ export function StaticCategoryNavigation({
   mustSignIn,
   showAgents,
   filteredAgents,
-  handleClick: handleSelectAgent,
+  handleSelectAgent,
   selectedCategory,
   setCharacterListLayout,
   characterListLayout,
@@ -73,7 +71,7 @@ export function StaticCategoryNavigation({
   onCharacterSelected,
   allowEditCreate,
   debouncedValue,
-  isChatFeatureEnabledResult: canAddNew,
+  canAddNew,
   setShowAddCharacter,
 }) {
   return (
@@ -151,32 +149,16 @@ export function StaticCategoryNavigation({
                       </button>
                     ))}
                   </ViewModeSwitch>
-                  <SortCharactersSelect
-                    data-element-id="sort-characters"
+                  <LibrarySortSelect
                     value={characterListSortBy}
-                    onChange={(event) =>
-                      setCharacterListSortBy(event.target.value)
-                    }
-                  >
-                    <option value="title">
-                      {"↓ "}
-                      <Trans id="MHrjPM" /* Title */ />
-                    </option>
-                    <option value="lastUsedAt">
-                      <Trans id="tKCBU0" /* Last Used */ />
-                    </option>
-                    <option value="createdAt">
-                      <Trans id="JwWiPD" /* Last Created */ />
-                    </option>
-                  </SortCharactersSelect>
+                    onSortChange={setCharacterListSortBy}
+                  />
                 </Row>
                 <Stack space="10" spaceMd="12">
                   {filteredAgents.map((agent, index) => {
                     const renderAgentList = (
                       agents,
-                      {
-                        showButtons = ["clone", "edit", "remove", "share"],
-                      } = {},
+                      { showButtons = ["clone", "edit", "remove", "share"] } = {},
                     ) => {
                       const items = sortAgents(agents, characterListSortBy);
                       return (
@@ -221,8 +203,7 @@ export function StaticCategoryNavigation({
                                       <div className="line-clamp-1 [unicode-bidi:plaintext]">
                                         {character.title}
                                       </div>
-                                      {character.premium &&
-                                      !canUsePremiumAgents ? (
+                                      {character.premium && !canUsePremiumAgents ? (
                                         <Text
                                           data-tooltip-id="global"
                                           data-tooltip-content={i18n._({
@@ -257,9 +238,7 @@ export function StaticCategoryNavigation({
                                               id: "9UQ730" /* Clone */,
                                             }),
                                             onClick: () => {
-                                              const cloneCategoryAgent = (
-                                                categoryAgent,
-                                              ) => {
+                                              const cloneCategoryAgent = (categoryAgent) => {
                                                 const { title } = categoryAgent;
                                                 const options = {
                                                   ...cloneValue(categoryAgent),
@@ -285,17 +264,14 @@ export function StaticCategoryNavigation({
                                                 ]);
                                                 scheduleSync();
                                               };
-                                              return cloneCategoryAgent(
-                                                character,
-                                              );
+                                              return cloneCategoryAgent(character);
                                             },
                                           })
                                         : null}
                                       {showButtons.includes("edit") &&
                                       character.type !== "org-system"
                                         ? renderAgentAction({
-                                            disabled:
-                                              character.type === "system",
+                                            disabled: character.type === "system",
                                             disabledContent: i18n._({
                                               id: "EqTwmj" /* You cannot edit the system AI agents. Please clone them to make changes. */,
                                             }),
@@ -303,19 +279,17 @@ export function StaticCategoryNavigation({
                                             tooltipContent: i18n._({
                                               id: "ePK91l" /* Edit */,
                                             }),
-                                            onClick: () =>
-                                              setEditingCharacter(character),
+                                            onClick: () => setEditingCharacter(character),
                                           })
                                         : null}
                                       {showButtons.includes("share") &&
                                       character.type !== "org-system"
                                         ? renderAgentAction({
-                                            disabled:
-                                              character.type === "system",
+                                            disabled: character.type === "system",
                                             disabledContent: i18n._({
                                               id: "kgSpG5" /* You cannot share the system AI agents. Please clone them to share. */,
                                             }),
-                                            icon: ShareIcon,
+                                            icon: ShareNodesIcon,
                                             tooltipContent: i18n._({
                                               id: "Z8lGw6" /* Share */,
                                             }),
@@ -324,159 +298,23 @@ export function StaticCategoryNavigation({
                                         : null}
                                       {showButtons.includes("remove") &&
                                       character.type !== "org-system" ? (
-                                        <ConfirmationButton
-                                          data-element-id="agents-card-delete-button"
-                                          data-element-key={character.id}
-                                          onConfirmed={() => {
-                                            setUserCharacters(
-                                              (previousUserCharacters) =>
-                                                previousUserCharacters.filter(
-                                                  (previousUserCharacter) =>
-                                                    previousUserCharacter.id !==
-                                                    character.id,
-                                                ),
-                                            );
-                                            setDeletedCharacterIDs(
-                                              (previousDeletedCharacterIDs) => [
-                                                ...previousDeletedCharacterIDs,
-                                                character.id,
-                                              ],
-                                            );
-                                            scheduleSync();
-                                            deleteAllCharacterVersions();
-                                          }}
-                                          padding="iconLg"
-                                          tone="error"
-                                          outlineColor="red"
-                                          confirmText={() => (
-                                            <DeleteConfirmText
-                                              aria-label={i18n._({
-                                                id: "BTpdhg" /* Click to confirm */,
-                                              })}
-                                              data-tooltip-content={i18n._({
-                                                id: "BTpdhg" /* Click to confirm */,
-                                              })}
-                                              data-tooltip-id="global"
-                                            >
-                                              <Trans id="Aqw8Kb" /* Sure? */ />
-                                            </DeleteConfirmText>
-                                          )}
-                                        >
-                                          <DeleteIconSlot
-                                            aria-label={i18n._({
-                                              id: "t_YqKh" /* Remove */,
-                                            })}
-                                            data-tooltip-content={i18n._({
-                                              id: "t_YqKh" /* Remove */,
-                                            })}
-                                            data-tooltip-id="global"
-                                          >
-                                            <TrashIcon className="h-[18px] w-[18px]" />
-                                          </DeleteIconSlot>
-                                        </ConfirmationButton>
+                                        <DeleteAgentButton
+                                          character={character}
+                                          setUserCharacters={setUserCharacters}
+                                          setDeletedCharacterIDs={setDeletedCharacterIDs}
+                                          scheduleSync={scheduleSync}
+                                          deleteAllCharacterVersions={deleteAllCharacterVersions}
+                                        />
                                       ) : null}
                                       {showButtons?.includes("add") ? null : (
-                                        <AgentsCardPinButton
-                                          data-element-id="agents-card-pin-button"
-                                          data-element-key={character.id}
-                                          className={joinClassNames(
-                                            "disabled:select-none",
-                                            isAgentPinned({
-                                              character,
-                                              characterSettings,
-                                            })
-                                              ? "text-blue-500 opacity-100"
-                                              : "text-gray-400 hover:text-black dark:hover:text-white",
-                                          )}
-                                          id={`pin-character-${character.id}`}
-                                          onClick={(event) => {
-                                            let pinned;
-                                            event.stopPropagation();
-                                            if (
-                                              character.type === "org-system" ||
-                                              character.type === "system"
-                                            ) {
-                                              pinned = characterSettings[
-                                                character.id
-                                              ]
-                                                ? !characterSettings[
-                                                    character.id
-                                                  ]?.pinned
-                                                : !character.pinned;
-                                              setCharacterSettings({
-                                                ...characterSettings,
-                                                [character.id]: {
-                                                  ...(characterSettings[
-                                                    character.id
-                                                  ] || {}),
-                                                  pinned,
-                                                },
-                                              });
-                                            } else {
-                                              pinned = !character.pinned;
-                                              handleUpdate({
-                                                ...character,
-                                                pinned,
-                                              });
-                                            }
-                                            if (
-                                              pinnedCharacterOrder &&
-                                              Array.isArray(
-                                                pinnedCharacterOrder,
-                                              )
-                                            ) {
-                                              setPinnedCharacterOrder(
-                                                (
-                                                  previousPinnedCharacterOrder,
-                                                ) =>
-                                                  pinned
-                                                    ? [
-                                                        ...previousPinnedCharacterOrder,
-                                                        character.id,
-                                                      ]
-                                                    : previousPinnedCharacterOrder.filter(
-                                                        (characterID) =>
-                                                          characterID !==
-                                                          character.id,
-                                                      ),
-                                              );
-                                            }
-                                          }}
-                                          data-tooltip-id="global"
-                                          data-tooltip-content={
-                                            isAgentPinned({
-                                              character,
-                                              characterSettings,
-                                            })
-                                              ? i18n._({
-                                                  id: "Vl0t8k" /* Unpin this AI agent on the main page */,
-                                                })
-                                              : i18n._({
-                                                  id: "NGcwCb" /* Pin this AI agent on the main page */,
-                                                })
-                                          }
-                                          aria-label={
-                                            isAgentPinned({
-                                              character,
-                                              characterSettings,
-                                            })
-                                              ? i18n._({
-                                                  id: "Vl0t8k" /* Unpin this AI agent on the main page */,
-                                                })
-                                              : i18n._({
-                                                  id: "NGcwCb" /* Pin this AI agent on the main page */,
-                                                })
-                                          }
-                                        >
-                                          {isAgentPinned({
-                                            character,
-                                            characterSettings,
-                                          }) ? (
-                                            <PinFilledIcon className="w-[18px] h-[18px]" />
-                                          ) : (
-                                            <PinOutlineIcon className="w-[18px] h-[18px]" />
-                                          )}
-                                        </AgentsCardPinButton>
+                                        <PinAgentButton
+                                          character={character}
+                                          characterSettings={characterSettings}
+                                          setCharacterSettings={setCharacterSettings}
+                                          handleUpdate={handleUpdate}
+                                          pinnedCharacterOrder={pinnedCharacterOrder}
+                                          setPinnedCharacterOrder={setPinnedCharacterOrder}
+                                        />
                                       )}
                                     </Row>
                                   ) : null}
@@ -484,25 +322,21 @@ export function StaticCategoryNavigation({
                                     data-element-id="chat-with-agent-button"
                                     onClick={() => {
                                       setTimeout(() => {
-                                        setUserCharacters(
-                                          (previousUserCharacters) =>
-                                            previousUserCharacters.map(
-                                              (previousUserCharacter) =>
-                                                previousUserCharacter.id !==
-                                                character.id
-                                                  ? previousUserCharacter
-                                                  : {
-                                                      ...previousUserCharacter,
-                                                      lastUsedAt: new Date(),
-                                                    },
-                                            ),
+                                        setUserCharacters((previousUserCharacters) =>
+                                          previousUserCharacters.map((previousUserCharacter) =>
+                                            previousUserCharacter.id !== character.id
+                                              ? previousUserCharacter
+                                              : {
+                                                  ...previousUserCharacter,
+                                                  lastUsedAt: new Date(),
+                                                },
+                                          ),
                                         );
                                       }, 1e3);
                                       onCharacterSelected(character);
                                     }}
                                     style={{
-                                      boxShadow:
-                                        "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
+                                      boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
                                     }}
                                   >
                                     <Trans id="Qy8_Ab" /* Chat now */ />
@@ -526,9 +360,7 @@ export function StaticCategoryNavigation({
                           </Box>
                         </Row>
                         {renderAgentList(agent.data, {
-                          showButtons: allowEditCreate
-                            ? ["clone", "edit", "remove", "share"]
-                            : [],
+                          showButtons: allowEditCreate ? ["clone", "edit", "remove", "share"] : [],
                         })}
                       </div>
                     );
@@ -553,7 +385,7 @@ export function StaticCategoryNavigation({
             </>
           ) : (
             <CenteredRow className="min-h-[70vh]" py="8">
-              <AgentsEmptyCreateButton
+              <EmptyAgentLibrary
                 canAddNew={canAddNew}
                 onCreateClick={() => setShowAddCharacter(true)}
               />

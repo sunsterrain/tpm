@@ -1,24 +1,14 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.jsx";
-import { useLingui, Trans } from "@lingui/react";
+import { AddPasskeyPanel } from "./AddPasskeyPanel.jsx";
+
+import { useLingui } from "@lingui/react";
 import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
 import { useEffect, useState } from "react";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { MutedText } from "../../shared/ui/MutedText.jsx";
+
 import { requestMfaEndpoint } from "./requestMfaEndpoint.js";
 import {
   getMfaErrorMessage,
   getPasskeyErrorCode,
-  detectBrowserName,
 } from "./MfaVerificationForm.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { MfaProofCancelButton } from "../account/MfaProofCancelButton.jsx";
-import { UserSecurityPasskeyNameForm } from "../account/UserSecurityPasskeyNameForm.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { Column } from "../../shared/ui/Column.jsx";
-import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
-import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.jsx";
 
 const items = [
   "setup_expired",
@@ -45,29 +35,30 @@ export function MfaProofForm({
   const [error, setError] = useState(null);
   const [credential, setCredential] = useState(null);
   const [setup, setSetup] = useState(null);
-  const loading2 = loading || proofStep === "name";
+  const isBusy = loading || proofStep === "name";
   useEffect(() => {
-    onBusyChange?.(loading2);
-  }, [loading2, onBusyChange]);
+    onBusyChange?.(isBusy);
+  }, [isBusy, onBusyChange]);
   useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
-  const getMfaErrorMessage2 = ({ json, method }) =>
-    json?.error === "passkey_cancelled"
-      ? _({
-          id: "K1UwrO" /* Your browser's passkey window was closed or timed out, so no passkey was added. Try again. */,
-        })
-      : json?.error === "passkey_not_verified"
-        ? _({
-            id: "4bJvmQ" /* The passkey couldn't be added. Try again. */,
-          })
-        : json?.error === "setup_expired"
-          ? _({
-              id: "T4PfLC" /* Adding this passkey took too long. Try again. */,
-            })
-          : getMfaErrorMessage({
-              json,
-              method,
-            });
-  const updateState = async (mfaProof) => {
+  const getPasskeySetupError = ({ json, method }) => {
+    if (json?.error === "passkey_cancelled")
+      return _({
+        id: "K1UwrO" /* Your browser's passkey window was closed or timed out, so no passkey was added. Try again. */,
+      });
+    if (json?.error === "passkey_not_verified")
+      return _({
+        id: "4bJvmQ" /* The passkey couldn't be added. Try again. */,
+      });
+    if (json?.error === "setup_expired")
+      return _({
+        id: "T4PfLC" /* Adding this passkey took too long. Try again. */,
+      });
+    return getMfaErrorMessage({
+      json,
+      method,
+    });
+  };
+  const requestPasskeySetup = async (mfaProof) => {
     const { ok, json } = await requestMfaEndpoint({
       path: "/passkeys/setup",
       body: mfaProof || {},
@@ -94,7 +85,7 @@ export function MfaProofForm({
         ? {
             setup,
           }
-        : await updateState(mfaProof);
+        : await requestPasskeySetup(mfaProof);
     if (options.error) {
       setLoading(false);
       if (options.error.error === "code_required") {
@@ -119,7 +110,7 @@ export function MfaProofForm({
     } catch (error) {
       console.error(error);
       setError(
-        getMfaErrorMessage2({
+        getPasskeySetupError({
           json: getPasskeyErrorCode(error),
         }),
       );
@@ -128,7 +119,7 @@ export function MfaProofForm({
       setLoading(false);
     }
   };
-  const handleSubmit2 = async ({ name }) => {
+  const savePasskeyName = async ({ name }) => {
     setLoading(true);
     setError(null);
     if (isFirstFactor) {
@@ -147,7 +138,7 @@ export function MfaProofForm({
         onConfirmingChange?.(false);
       }
       setError(
-        getMfaErrorMessage2({
+        getPasskeySetupError({
           json,
         }),
       );
@@ -164,106 +155,18 @@ export function MfaProofForm({
     });
   };
   return (
-    <div data-element-id="user-security-add-passkey-panel">
-      <Stack space="0.5" mb="5">
-        <DialogSectionHeading inDialog={inDialog}>
-          {proofStep === "name" ? (
-            <Trans id="uc0BGW" /* Name your passkey */ />
-          ) : isFirstFactor ? (
-            <Trans id="ATqnD6" /* Set up a passkey */ />
-          ) : (
-            <Trans id="Oa4IM-" /* Add a passkey */ />
-          )}
-        </DialogSectionHeading>
-        <MutedText as="p">
-          {proofStep === "name" && isFirstFactor && domain ? (
-            <Trans
-              id="MYXSnN"
-              /* Name this passkey to turn on 2FA. It works only at {domain}. To log in in the desktop app... */ values={{
-                domain,
-              }}
-            />
-          ) : proofStep === "name" ? (
-            <Trans id="HLyVK-" /* Name this passkey to finish adding it. */ />
-          ) : proofStep === "code" ? (
-            <Trans
-              id="O_6Ru0" /* Confirm it's you before you add a passkey. */
-            />
-          ) : (
-            <Trans
-              id="T0RvWL" /* Your browser will ask for your fingerprint, face, screen lock or a security key. */
-            />
-          )}
-        </MutedText>
-      </Stack>
-      {proofStep === "code" ? (
-        <MfaProofCancelButton
-          data-element-id="user-security-add-passkey-code-form"
-          submitLabel={_({
-            id: "xGVfLh" /* Continue */,
-          })}
-          hasAuthenticator={hasAuthenticator}
-          canUsePasskey={canUsePasskeyProof}
-          onSubmit={handleSubmit}
-          onCancel={onCancel}
-          loading={loading}
-          error={error}
-        />
-      ) : null}
-      {proofStep === "intro" || proofStep === "prompt" ? (
-        <Column gap="3">
-          {error ? (
-            <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
-              <Stack minZero grow>
-                {error}
-              </Stack>
-            </WarningAlert>
-          ) : null}
-          <DialogButtonRow>
-            <ThemedButton
-              data-element-id="user-security-add-passkey-cancel-button"
-              theme="light-slate"
-              disabled={loading}
-              onClick={onCancel}
-            >
-              <Trans id="dEgA5A" /* Cancel */ />
-            </ThemedButton>
-            <ThemedButton
-              data-element-id="user-security-add-passkey-continue-button"
-              disabled={loading}
-              onClick={() => handleSubmit()}
-            >
-              {loading ? <LoadingSpinner /> : null}
-              {error ? (
-                <Trans id="KDw4GX" /* Try again */ />
-              ) : (
-                <Trans id="xGVfLh" /* Continue */ />
-              )}
-            </ThemedButton>
-          </DialogButtonRow>
-        </Column>
-      ) : null}
-      {proofStep === "name" ? (
-        <UserSecurityPasskeyNameForm
-          initialName={detectBrowserName()}
-          submitLabel={
-            isFirstFactor
-              ? _({
-                  id: "Mdgmj2" /* Turn on 2FA */,
-                })
-              : _({
-                  id: "lI4Rqk" /* Save passkey */,
-                })
-          }
-          cancelLabel={_({
-            id: "dEgA5A" /* Cancel */,
-          })}
-          onCancel={onCancel}
-          loading={loading}
-          error={error}
-          onSubmit={handleSubmit2}
-        />
-      ) : null}
-    </div>
+    <AddPasskeyPanel
+      inDialog={inDialog}
+      proofStep={proofStep}
+      isFirstFactor={isFirstFactor}
+      domain={domain}
+      hasAuthenticator={hasAuthenticator}
+      canUsePasskeyProof={canUsePasskeyProof}
+      handleSubmit={handleSubmit}
+      onCancel={onCancel}
+      loading={loading}
+      error={error}
+      savePasskeyName={savePasskeyName}
+    />
   );
 }

@@ -71,11 +71,11 @@ export const convertClaudeContentBlock = async ({
         },
       };
     }
-    const matches =
+    const isSupportedPDF =
       pdfSupported &&
       block.metadata?.fileFormat === "pdf" &&
       block.metadata?.numPages <= 100;
-    if (matches && externalImageURLSupported && block.sync?.url)
+    if (isSupportedPDF && externalImageURLSupported && block.sync?.url)
       return {
         type: "document",
         source: {
@@ -84,11 +84,11 @@ export const convertClaudeContentBlock = async ({
         },
       };
     const { text, base64 } = await parseAttachmentWithCache(block, {
-      rawPDF: matches,
+      rawPDF: isSupportedPDF,
       cacheController,
       blobStorageController,
     });
-    if (matches && base64)
+    if (isSupportedPDF && base64)
       return {
         type: "document",
         source: {

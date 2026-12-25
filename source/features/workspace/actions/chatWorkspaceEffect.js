@@ -1,7 +1,7 @@
 export function chatWorkspaceEffect({
   hasSendFirstMessage,
   recordResultCallback: refreshChats,
-  ref,
+  mountedChatsRef,
   recordResultRef: verifyLicenseKeyRef,
   setIsSyncScreenOpen,
   setIsInitialSyncDone,
@@ -28,13 +28,13 @@ export function chatWorkspaceEffect({
     current.off("syncStarted", handleSyncStarted);
   };
   const handleChatUpdated = (chatID) => {
-    const chatController = ref.current[chatID];
+    const chatController = mountedChatsRef.current[chatID];
     if (chatController) {
       chatController.reloadMessages();
     }
   };
   const handleAttachmentRegistryUpdated = (chatID) => {
-    ref.current[chatID]?.reloadChatAttachmentRegistry();
+    mountedChatsRef.current[chatID]?.reloadChatAttachmentRegistry();
   };
   current.on("syncStarted", handleSyncStarted);
   current.on("syncCompleted", handleSyncCompleted);

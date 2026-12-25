@@ -1,6 +1,16 @@
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 
+const ICON_SIZE_CLASS_NAMES = {
+  "rounded-medium": "p-1 w-8 h-8 rounded-full",
+  "extra-small": "p-0.5 w-4 h-4 rounded-full",
+  medium: " p-1 w-9 h-9 rounded-md",
+  small: " p-0.5 w-5 h-5 rounded-sm",
+  "rounded-small": "p-1 w-7 h-7 rounded-full",
+  size6: "w-6 h-6 rounded-full p-[3px]",
+  size4: "w-4 h-4 rounded-full p-[2px]",
+};
+
 export function OpenAIModelIcon({ size, model = "gpt-3.5-turbo" }) {
   return (
     <div
@@ -16,21 +26,7 @@ export function OpenAIModelIcon({ size, model = "gpt-3.5-turbo" }) {
             ? "bg-[#0d0d0d]"
             : "bg-[#5bc083]",
         "flex-shrink-0 text-white",
-        size === "rounded-medium"
-          ? "p-1 w-8 h-8 rounded-full"
-          : size === "extra-small"
-            ? "p-0.5 w-4 h-4 rounded-full"
-            : size === "medium"
-              ? " p-1 w-9 h-9 rounded-md"
-              : size === "small"
-                ? " p-0.5 w-5 h-5 rounded-sm"
-                : size === "rounded-small"
-                  ? "p-1 w-7 h-7 rounded-full"
-                  : size === "size6"
-                    ? "w-6 h-6 rounded-full p-[3px]"
-                    : size === "size4"
-                      ? "w-4 h-4 rounded-full p-[2px]"
-                      : " p-0.5 w-6 h-6 rounded-sm",
+        ICON_SIZE_CLASS_NAMES[size] ?? " p-0.5 w-6 h-6 rounded-sm",
       )}
     >
       <SvgIcon viewBox="0 0 41 41" fill="none" strokeWidth="1.5">

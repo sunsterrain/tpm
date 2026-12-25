@@ -1,5 +1,5 @@
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { StackedCopyIcon } from "../../../shared/icons/ClockSearchAndUtilityIcons.jsx";
+import { StackedCopyIcon } from "../../../shared/icons/StackedCopyIcon.jsx";
 import { i18n } from "@lingui/core";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { ComposerToggleButton } from "../../../shared/ui/buttons/ComposerToggleButton.jsx";

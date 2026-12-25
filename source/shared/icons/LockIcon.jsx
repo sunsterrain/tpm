@@ -1,5 +1,5 @@
-import { StrokePath } from "../ui/StrokePath.jsx";
 import { SvgIcon } from "../ui/SvgIcon.jsx";
+import { StrokePath } from "../ui/StrokePath.jsx";
 
 export function LockIcon({
   className = "",
@@ -16,7 +16,7 @@ export function LockIcon({
       {...rest}
     >
       <g fill="currentColor">
-        <StrokePath d="M5.75,8.25v-3.25c0-1.795,1.455-3.25,3.25-3.25h0c1.795,0,3.25,1.455,3.25,3.25" />
+        <StrokePath d="M5.75,8.25v-3.25c0-1.795,1.455-3.25,3.25-3.25h0c1.795,0,3.25,1.455,3.25,3.25v3.25" />
         <line
           fill="none"
           stroke="currentColor"

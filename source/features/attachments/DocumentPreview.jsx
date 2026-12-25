@@ -12,20 +12,20 @@ import {
 import { DocumentPreviewView } from "./preview/DocumentPreviewView.jsx";
 
 function HtmlBlobPreviewFrame({ blob, name, onLoad }) {
-  const [src, setSrc] = useState(null);
+  const [previewURL, setPreviewURL] = useState(null);
   useEffect(() => {
     const objectUrl = URL.createObjectURL(
       new Blob([blob], {
         type: "text/html",
       }),
     );
-    setSrc(objectUrl);
+    setPreviewURL(objectUrl);
     return () => URL.revokeObjectURL(objectUrl);
   }, [blob]);
-  if (src) {
+  if (previewURL) {
     return (
       <iframe
-        src={src}
+        src={previewURL}
         title={i18n._({
           id: "KmmyNb" /* {name} preview */,
           values: {
@@ -69,11 +69,11 @@ const options = {
 };
 
 async function buildPreviewDocument(props) {
-  const { default: default2 } = await options[props]();
+  const { default: renderPreview } = await options[props]();
   const joined = Array.from(crypto.getRandomValues(new Uint8Array(16)), (item) =>
     item.toString(16).padStart(2, "0"),
   ).join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${joined}'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; base-uri 'none'; form-action 'none'"></head><body><script type="application/json" id="viewer-bundle">${JSON.stringify(default2).replace(/</g, "\\u003c")}</script><script nonce="${joined}">{ const script = document.createElement('script'); script.nonce = '${joined}'; script.textContent = JSON.parse(document.getElementById('viewer-bundle').textContent); document.body.append(script); }</script></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${joined}'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; base-uri 'none'; form-action 'none'"></head><body><script type="application/json" id="viewer-bundle">${JSON.stringify(renderPreview).replace(/</g, "\\u003c")}</script><script nonce="${joined}">{ const script = document.createElement('script'); script.nonce = '${joined}'; script.textContent = JSON.parse(document.getElementById('viewer-bundle').textContent); document.body.append(script); }</script></body></html>`;
 }
 
 const map = new Map();
@@ -129,15 +129,15 @@ function DocumentPreview({ attachment, onClose }) {
   const [isGlobalViewerOpen, setIsGlobalViewerOpen] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [pageCount, setPageCount] = useState(0);
-  const classifyPreviewFormatResult = classifyPreviewFormat(attachment);
+  const previewFormat = classifyPreviewFormat(attachment);
   const [isSourceShown, setIsSourceShown] = useState(false);
-  const matches = classifyPreviewFormatResult === FILE_FORMAT.PDF;
-  const isPresentation = classifyPreviewFormatResult === FILE_FORMAT.PPTX;
-  const isImageAttachmentResult = isImageAttachment(attachment);
+  const isPDF = previewFormat === FILE_FORMAT.PDF;
+  const isPresentation = previewFormat === FILE_FORMAT.PPTX;
+  const isImage = isImageAttachment(attachment);
   const fileTypeLabel = getFileTypeLabel(attachment);
   const documentTitle =
     attachment.metadata?.name ||
-    (isImageAttachmentResult
+    (isImage
       ? i18n._({
           id: "kH-aRv" /* Image attachment */,
         })
@@ -147,12 +147,10 @@ function DocumentPreview({ attachment, onClose }) {
   const metadata = attachment.metadata || {};
   const totalPages = pageCount || metadata.numPages;
   const isFileLoaded = !loading && !error && !!url;
-  const loadedFormat = isFileLoaded ? classifyPreviewFormatResult : null;
+  const loadedFormat = isFileLoaded ? previewFormat : null;
   const rendererFormat = Object.hasOwn(options, loadedFormat) ? loadedFormat : null;
-  const isAudioOrVideo =
-    classifyPreviewFormatResult === FILE_FORMAT.AUDIO ||
-    classifyPreviewFormatResult === FILE_FORMAT.VIDEO;
-  const isDocument = !!loadedFormat && !isImageAttachmentResult && !isAudioOrVideo;
+  const isAudioOrVideo = previewFormat === FILE_FORMAT.AUDIO || previewFormat === FILE_FORMAT.VIDEO;
+  const isDocument = !!loadedFormat && !isImage && !isAudioOrVideo;
   const hasSourceView = !!HIGHLIGHT_LANGUAGES[loadedFormat];
   const isSourceView = hasSourceView && isSourceShown;
   const isHtmlPreview = loadedFormat === FILE_FORMAT.HTML && !isSourceView;
@@ -169,23 +167,23 @@ function DocumentPreview({ attachment, onClose }) {
   }, []);
   const onError = useCallback(() => setLoadStatus("error"), []);
   const onLoad = useCallback(() => setLoadStatus("loaded"), []);
-  const handleGlobal = async () => {
+  const openPreview = async () => {
     let objectURL;
     setIsGlobalViewerOpen(true);
     setDownloadFailed(false);
     try {
-      const blob2 =
+      const documentBlob =
         blob ||
         (await fetchDocumentBlob({
           url,
         }));
-      objectURL = URL.createObjectURL(blob2);
-      const element = document.createElement("a");
-      element.href = objectURL;
-      element.download = documentTitle;
-      document.body.appendChild(element);
-      element.click();
-      element.remove();
+      objectURL = URL.createObjectURL(documentBlob);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = objectURL;
+      downloadLink.download = documentTitle;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
     } catch (error) {
       console.error("Failed to download attachment:", error);
       setDownloadFailed(true);
@@ -227,7 +225,7 @@ function DocumentPreview({ attachment, onClose }) {
       .then((result) => {
         if (!abortController.signal.aborted) {
           setBlob(result);
-          if (matches) {
+          if (isPDF) {
             objectURL = URL.createObjectURL(
               new Blob([result], {
                 type: "application/pdf",
@@ -249,14 +247,14 @@ function DocumentPreview({ attachment, onClose }) {
         URL.revokeObjectURL(objectURL);
       }
     };
-  }, [isDocument, url, matches]);
+  }, [isDocument, url, isPDF]);
   return (
     <AttachmentViewerPanel
       title={documentTitle}
       fileTypeLabel={fileTypeLabel}
-      isImageAttachmentResult={isImageAttachmentResult}
+      isImageAttachmentResult={isImage}
       metadata={metadata}
-      matches={matches}
+      isPDF={isPDF}
       totalPages={totalPages}
       isPresentation={isPresentation}
       pageCount={pageCount}
@@ -265,11 +263,11 @@ function DocumentPreview({ attachment, onClose }) {
       hasSourceView={hasSourceView}
       loadStatus={loadStatus}
       setIsSourceShown={setIsSourceShown}
-      Y10={isSourceShown}
+      isSourceShown={isSourceShown}
       href={href}
       isFileLoaded={isFileLoaded}
-      handleGlobal={handleGlobal}
-      value={isGlobalViewerOpen}
+      openPreview={openPreview}
+      isGlobalViewerOpen={isGlobalViewerOpen}
       onClose={onClose}
       downloadFailed={downloadFailed}
       loading={loading}
@@ -277,7 +275,7 @@ function DocumentPreview({ attachment, onClose }) {
       src={url}
       classifyPreviewFormatResult={loadedFormat}
       setDownloadFailed={setDownloadFailed}
-      classifyPreviewFormatResult2={classifyPreviewFormatResult}
+      previewFormat={previewFormat}
       onError={onError}
       isSourceView={isTextPreview}
       blob={blob}
@@ -299,15 +297,3 @@ function DocumentPreview({ attachment, onClose }) {
 export const DocumentPreviewApi = {
   default: DocumentPreview,
 };
-
-export {
-  VIEWER_READY_EVENT,
-  VIEWER_LOADED_EVENT,
-  VIEWER_PAGE_EVENT,
-  VIEWER_ERROR_EVENT,
-  toPositivePageCount,
-  COUNT_VALUE_PLACEHOLDER,
-  renderCountFormatCache,
-  handleLocaleRenderCount,
-  postMessageToIframe,
-} from "./documentPreviewHelpers.js";

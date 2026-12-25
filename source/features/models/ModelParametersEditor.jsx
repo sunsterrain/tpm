@@ -1,105 +1,30 @@
-import { Text } from "../../shared/ui/Text.jsx";
+import { ContextLimitField } from "./ContextLimitField.jsx";
+import { GeminiSafetySettings } from "./GeminiSafetySettings.jsx";
+import { PromptCachingField } from "./PromptCachingField.jsx";
+
+import { labelClassName } from "./parameterLabelClass.js";
+
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo } from "react";
-import { defaultModelParameters } from "./modelDefaults.js";
+
 import { getToolNames } from "../providers/openai/OpenAIChatCompletionsAdapter.js";
 import { JsonEditorTextarea } from "../providers/JsonEditorTextarea.jsx";
-import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { Column } from "../../shared/ui/Column.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
+
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
+
 import { HintBlock } from "./ui/HintBlock.jsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
-import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+
 import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.jsx";
+import {
+  ParameterSlider,
+  ResettableParameterField,
+  SliderParameterField,
+} from "./ResettableParameterField.jsx";
 import { ParameterField } from "./ui/ParameterField.jsx";
-import { TotalRow } from "./ui/TotalRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+
 import { ModelParameterField } from "./ui/ModelParameterField.jsx";
 import { ModelParameterSelect } from "./ui/ModelParameterSelect.jsx";
-import { SafetySettingLink } from "./ui/SafetySettingLink.jsx";
-import {
-  ContextLimitHint,
-  ModelSettingsContextLimitResetButton,
-  ParameterPresetGrid,
-  SafetyCategoryList,
-} from "./ModelParametersEditorElements.jsx";
-
-const items = [
-  {
-    label: "none",
-    labelMsg: {
-      id: "rx-A3z" /* Block none */,
-    },
-    value: "BLOCK_NONE",
-  },
-  {
-    label: "few",
-    labelMsg: {
-      id: "CqwVKx" /* few */,
-    },
-    value: "BLOCK_ONLY_HIGH",
-  },
-  {
-    label: "some",
-    labelMsg: {
-      id: "nkDDjy" /* some */,
-    },
-    value: "BLOCK_MEDIUM_AND_ABOVE",
-  },
-  {
-    label: "most",
-    labelMsg: {
-      id: "4_Hpmq" /* most */,
-    },
-    value: "BLOCK_LOW_AND_ABOVE",
-  },
-];
-
-items.forEach((item, index) => {
-  items[item.value] = index;
-});
-
-const SAFETY_CATEGORIES = [
-  {
-    label: {
-      id: "EyQMHI" /* Harassment */,
-    },
-    name: "HARM_CATEGORY_HARASSMENT",
-    defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
-  },
-  {
-    label: {
-      id: "LoVB_U" /* Hate speech */,
-    },
-    name: "HARM_CATEGORY_HATE_SPEECH",
-    defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
-  },
-  {
-    label: {
-      id: "xwwTVi" /* Sexually explicit */,
-    },
-    name: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-    defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
-  },
-  {
-    label: {
-      id: "-xHY_f" /* Dangerous */,
-    },
-    name: "HARM_CATEGORY_DANGEROUS_CONTENT",
-    defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
-  },
-  {
-    label: {
-      id: "LkEYm3" /* Civic integrity */,
-    },
-    name: "HARM_CATEGORY_CIVIC_INTEGRITY",
-    defaultValue: "BLOCK_NONE",
-  },
-];
 
 const REASONING_EFFORT_OPTIONS = [
   {
@@ -145,9 +70,6 @@ const REASONING_EFFORT_OPTIONS = [
     value: "max",
   },
 ];
-
-const labelClassName =
-  "antialiased font-semibold flex items-center gap-x-2 sm:flex-nowrap flex-wrap";
 
 export function ModelParametersEditor({
   modelParameters = {},
@@ -202,819 +124,253 @@ export function ModelParametersEditor({
   return (
     <fieldset disabled={readOnly} className="space-y-4">
       {toolNameSet.has("contextLimit") && (
-        <div>
-          <div className={labelClassName}>
-            <span>
-              <Trans id="7ki9Qg" /* Context limit: */ />{" "}
-              {Number(contextLimit) === 0
-                ? _({
-                    id: "kS_gaE" /* (All) */,
-                  })
-                : contextLimit}
-            </span>
-            {readOnly ? null : (
-              <ModelSettingsContextLimitResetButton
-                data-element-id="model-settings-context-limit-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    contextLimit: defaultModelParameters.contextLimit,
-                  })
-                }
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </ModelSettingsContextLimitResetButton>
-            )}
-          </div>
-          <ContextLimitHint>
-            <Trans
-              id="k2UV77" /* The number of messages to include in the context for the AI assistant. When set to 1, the... */
-            />
-          </ContextLimitHint>
-          <ModelParameterSelect
-            data-element-id="context-limit-select"
-            value={contextLimit}
-            onChange={(event) =>
-              onPatchModelParameters({
-                contextLimit: Number(event.target.value),
-              })
-            }
-          >
-            {Array.from(Array(101).keys()).map((item) => (
-              <option value={item} key={item}>
-                {item === 0 ? (
-                  <Trans id="98vSRA" /* All Previous Messages */ />
-                ) : (
-                  <Trans
-                    id="rt-E3q"
-                    /* Last {i} messages */ values={{
-                      i: item,
-                    }}
-                  />
-                )}
-              </option>
-            ))}
-          </ModelParameterSelect>
-        </div>
+        <ContextLimitField
+          contextLimit={contextLimit}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
+        />
       )}
       {toolNameSet.has("temperature") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="r6Q6b1"
-              /* Temperature: {0} */ values={{
-                0:
-                  temperature === null
-                    ? _({
-                        id: "23umQ0" /* DEFAULT */,
-                      })
-                    : temperature,
-              }}
-            />
-          }
-          action={
-            readOnly ? null : temperature === null ? (
-              <LinkButton
-                data-element-id="model-settings-temperature-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    temperature: 1,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-temperature-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    temperature: defaultModelParameters.temperature,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <ResettableParameterField
+          parameterName="temperature"
+          elementIdPrefix="model-settings-temperature"
+          labelMessageId="r6Q6b1" /* Temperature: {0} */
+          value={temperature}
+          valueWhenEnabled={1}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
               id="ScdGLq" /* Higher values like 0.8 will make the output more random, while lower values like 0.2 will... */
             />
           }
         >
-          {temperature !== null && (
-            <>
-              <RangeSlider
-                data-element-id="model-settings-temperature-input"
-                type="range"
-                className="transparent cursor-pointer appearance-none"
-                value={temperature}
-                min={parameterDefinitionsByName.temperature?.min ?? 0}
-                max={parameterDefinitionsByName.temperature?.max ?? 2}
-                step={0.01}
-                onChange={(event) =>
-                  onPatchModelParameters({
-                    temperature: parseFloat(event.target.value, 10),
-                  })
-                }
-              />
-              <SplitRow weight="semibold" tone="body">
-                <div>
-                  <Trans id="6LWacs" /* Precise */ />
-                </div>
-                <div>
-                  <Trans id="proQUv" /* Neutral */ />
-                </div>
-                <div>
-                  <Trans id="0xD_Jm" /* Creative */ />
-                </div>
-              </SplitRow>
-            </>
-          )}
-        </ParameterField>
+          <>
+            <ParameterSlider
+              parameterName="temperature"
+              elementIdPrefix="model-settings-temperature"
+              value={temperature}
+              definition={parameterDefinitionsByName.temperature}
+              defaultMax={2}
+              onPatchModelParameters={onPatchModelParameters}
+            />
+            <SplitRow weight="semibold" tone="body">
+              <div>
+                <Trans id="6LWacs" /* Precise */ />
+              </div>
+              <div>
+                <Trans id="proQUv" /* Neutral */ />
+              </div>
+              <div>
+                <Trans id="0xD_Jm" /* Creative */ />
+              </div>
+            </SplitRow>
+          </>
+        </ResettableParameterField>
       )}
       {toolNameSet.has("presencePenalty") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="DtKN3n"
-              /* Presence penalty: {0} */ values={{
-                0:
-                  presencePenalty === null
-                    ? _({
-                        id: "23umQ0" /* DEFAULT */,
-                      })
-                    : presencePenalty,
-              }}
-            />
-          }
-          action={
-            readOnly ? null : presencePenalty === null ? (
-              <LinkButton
-                data-element-id="model-settings-presence-penalty-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    presencePenalty: 0,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-presence-penalty-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    presencePenalty: defaultModelParameters.presencePenalty,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <SliderParameterField
+          parameterName="presencePenalty"
+          elementIdPrefix="model-settings-presence-penalty"
+          labelMessageId="DtKN3n" /* Presence penalty: {0} */
+          value={presencePenalty}
+          valueWhenEnabled={0}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
               id="ED63fq" /* How much to penalize new tokens based on whether they appear in the text so far. Increases... */
             />
           }
-        >
-          {presencePenalty !== null && (
-            <>
-              <RangeSlider
-                data-element-id="model-settings-presence-penalty-input"
-                type="range"
-                className="transparent cursor-pointer appearance-none"
-                value={presencePenalty}
-                min={parameterDefinitionsByName.presencePenalty?.min ?? 0}
-                max={parameterDefinitionsByName.presencePenalty?.max ?? 2}
-                step={0.01}
-                onChange={(event) =>
-                  onPatchModelParameters({
-                    presencePenalty: parseFloat(event.target.value, 10),
-                  })
-                }
-              />
-              <TotalRow
-                label={<Trans id="kJygHz" /* Balanced */ />}
-                message={<Trans id="9ElpTL" /* Open-minded */ />}
-              />
-            </>
-          )}
-        </ParameterField>
+          definition={parameterDefinitionsByName.presencePenalty}
+          defaultMax={2}
+          lowLabel={<Trans id="kJygHz" /* Balanced */ />}
+          highLabel={<Trans id="9ElpTL" /* Open-minded */ />}
+        />
       )}
       {toolNameSet.has("frequencyPenalty") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="CHoLVk"
-              /* Frequency penalty: {0} */ values={{
-                0:
-                  frequencyPenalty === null
-                    ? _({
-                        id: "23umQ0" /* DEFAULT */,
-                      })
-                    : frequencyPenalty,
-              }}
-            />
-          }
-          action={
-            readOnly ? null : frequencyPenalty === null ? (
-              <LinkButton
-                data-element-id="model-settings-frequency-penalty-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    frequencyPenalty: 0,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-frequency-penalty-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    frequencyPenalty: defaultModelParameters.frequencyPenalty,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <SliderParameterField
+          parameterName="frequencyPenalty"
+          elementIdPrefix="model-settings-frequency-penalty"
+          labelMessageId="CHoLVk" /* Frequency penalty: {0} */
+          value={frequencyPenalty}
+          valueWhenEnabled={0}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
               id="lIWqIu" /* How much to penalize new tokens based on their existing frequency in the text so far. Decr... */
             />
           }
-        >
-          {frequencyPenalty !== null && (
-            <>
-              <RangeSlider
-                data-element-id="model-settings-frequency-penalty-input"
-                type="range"
-                className="transparent cursor-pointer appearance-none"
-                value={frequencyPenalty}
-                min={parameterDefinitionsByName.frequencyPenalty?.min ?? 0}
-                max={parameterDefinitionsByName.frequencyPenalty?.max ?? 2}
-                step={0.01}
-                onChange={(event) =>
-                  onPatchModelParameters({
-                    frequencyPenalty: parseFloat(event.target.value, 10),
-                  })
-                }
-              />
-              <TotalRow
-                label={<Trans id="kJygHz" /* Balanced */ />}
-                message={<Trans id="ypjVz9" /* Less Repetition */ />}
-              />
-            </>
-          )}
-        </ParameterField>
+          definition={parameterDefinitionsByName.frequencyPenalty}
+          defaultMax={2}
+          lowLabel={<Trans id="kJygHz" /* Balanced */ />}
+          highLabel={<Trans id="ypjVz9" /* Less Repetition */ />}
+        />
       )}
       {toolNameSet.has("topP") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="fvdi5P"
-              /* Top P: {0} */ values={{
-                0:
-                  topP === null
-                    ? _({
-                        id: "23umQ0" /* DEFAULT */,
-                      })
-                    : topP,
-              }}
-            />
-          }
-          action={
-            readOnly ? null : topP === null ? (
-              <LinkButton
-                data-element-id="model-settings-top-p-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    topP: 1,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-top-p-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    topP: defaultModelParameters.topP,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <SliderParameterField
+          parameterName="topP"
+          elementIdPrefix="model-settings-top-p"
+          labelMessageId="fvdi5P" /* Top P: {0} */
+          value={topP}
+          valueWhenEnabled={1}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
               id="p1aRIt" /* An alternative to sampling with temperature, called nucleus sampling, where the model cons... */
             />
           }
-        >
-          {topP !== null && (
-            <>
-              <RangeSlider
-                data-element-id="model-settings-top-p-input"
-                type="range"
-                className="transparent cursor-pointer appearance-none"
-                value={topP}
-                min={parameterDefinitionsByName.topP?.min ?? 0}
-                max={parameterDefinitionsByName.topP?.max ?? 1}
-                step={0.01}
-                onChange={(event) =>
-                  onPatchModelParameters({
-                    topP: parseFloat(event.target.value, 10),
-                  })
-                }
-              />
-              <TotalRow
-                label={<Trans id="6LWacs" /* Precise */ />}
-                message={<Trans id="0xD_Jm" /* Creative */ />}
-              />
-            </>
-          )}
-        </ParameterField>
+          definition={parameterDefinitionsByName.topP}
+          defaultMax={1}
+          lowLabel={<Trans id="6LWacs" /* Precise */ />}
+          highLabel={<Trans id="0xD_Jm" /* Creative */ />}
+        />
       )}
       {toolNameSet.has("topK") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="VhAZmC"
-              /* Top K: {0} */ values={{
-                0:
-                  topK === null
-                    ? _({
-                        id: "23umQ0" /* DEFAULT */,
-                      })
-                    : topK,
-              }}
-            />
-          }
-          action={
-            readOnly ? null : topK === null ? (
-              <LinkButton
-                data-element-id="model-settings-top-k-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    topK: "5",
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-top-k-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    topK: defaultModelParameters.topK,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <ResettableParameterField
+          parameterName="topK"
+          elementIdPrefix="model-settings-top-k"
+          labelMessageId="VhAZmC" /* Top K: {0} */
+          value={topK}
+          valueWhenEnabled={"5"}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
               id="FjIVLO" /* Only sample from the top K options for each subsequent token. Used to remove "long tail" l... */
             />
           }
         >
-          {topK !== null && (
-            <ModelParameterField
-              data-element-id="model-settings-top-k-input"
-              type="number"
-              value={topK}
-              min={parameterDefinitionsByName.topK?.min ?? 0}
-              max={parameterDefinitionsByName.topK?.max}
-              step={1}
-              onChange={(event) =>
-                onPatchModelParameters({
-                  topK: event.target.value,
-                })
-              }
-              placeholder="5"
-            />
-          )}
-        </ParameterField>
+          <ModelParameterField
+            data-element-id="model-settings-top-k-input"
+            type="number"
+            value={topK}
+            min={parameterDefinitionsByName.topK?.min ?? 0}
+            max={parameterDefinitionsByName.topK?.max}
+            step={1}
+            onChange={(event) =>
+              onPatchModelParameters({
+                topK: event.target.value,
+              })
+            }
+            placeholder="5"
+          />
+        </ResettableParameterField>
       )}
       {toolNameSet.has("maxTokens") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="YUSYqz"
-              /* Max tokens: {0} */ values={{
-                0:
-                  maxTokens === null
-                    ? _({
-                        id: "23umQ0" /* DEFAULT */,
-                      })
-                    : maxTokens,
-              }}
-            />
-          }
-          action={
-            readOnly ? null : maxTokens === null ? (
-              <LinkButton
-                data-element-id="model-settings-max-tokens-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    maxTokens: "1000",
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-max-tokens-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    maxTokens: defaultModelParameters.maxTokens,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <ResettableParameterField
+          parameterName="maxTokens"
+          elementIdPrefix="model-settings-max-tokens"
+          labelMessageId="YUSYqz" /* Max tokens: {0} */
+          value={maxTokens}
+          valueWhenEnabled={"1000"}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans id="LSy-DK" /* The maximum number of tokens to generate before stopping. */ />
           }
         >
-          {maxTokens !== null && (
-            <ModelParameterField
-              data-element-id="model-settings-max-tokens-input"
-              type="number"
-              value={maxTokens}
-              min={parameterDefinitionsByName.maxTokens?.min ?? 0}
-              max={parameterDefinitionsByName.maxTokens?.max}
-              onChange={(event) =>
-                onPatchModelParameters({
-                  maxTokens: event.target.value,
-                })
-              }
-              placeholder="1000"
-            />
-          )}
-        </ParameterField>
+          <ModelParameterField
+            data-element-id="model-settings-max-tokens-input"
+            type="number"
+            value={maxTokens}
+            min={parameterDefinitionsByName.maxTokens?.min ?? 0}
+            max={parameterDefinitionsByName.maxTokens?.max}
+            onChange={(event) =>
+              onPatchModelParameters({
+                maxTokens: event.target.value,
+              })
+            }
+            placeholder="1000"
+          />
+        </ResettableParameterField>
       )}
       {toolNameSet.has("safetySettings") && (
-        <div>
-          <div className={labelClassName}>
-            <span className=" align-middle">
-              <Trans id="COlLrc" /* Safety settings (Gemini only): */ />{" "}
-              {_(
-                safetySettings === null
-                  ? {
-                      id: "23umQ0" /* DEFAULT */,
-                    }
-                  : {
-                      id: "8Tg_JR" /* Custom */,
-                    },
-              )}
-            </span>
-            {readOnly ? null : safetySettings === null ? (
-              <SafetySettingLink
-                data-element-id="model-settings-safety-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    safetySettings: SAFETY_CATEGORIES.reduce(
-                      (accumulator, item) => ({
-                        ...accumulator,
-                        [item.name]: item.defaultValue,
-                      }),
-                      {},
-                    ),
-                  })
-                }
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </SafetySettingLink>
-            ) : (
-              <SafetySettingLink
-                data-element-id="model-settings-safety-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    safetySettings: defaultModelParameters.safetySettings,
-                  })
-                }
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </SafetySettingLink>
-            )}
-          </div>
-          <HintBlock>
-            <Trans
-              id="ArkuA2" /* Content is blocked based on the probability that it is harmful. */
-            />
-          </HintBlock>
-          {safetySettings !== null && (
-            <SafetyCategoryList>
-              {SAFETY_CATEGORIES.map((item) => (
-                <FieldLabel layout="block" key={item.name}>
-                  <Row
-                    data-element-id="model-settings-safety-category-item"
-                    data-element-key={item.name}
-                  >
-                    <Paragraph className="min-w-[120px]" tone="strong">
-                      {i18n._(item.label)}
-                    </Paragraph>
-                    <RangeSlider
-                      data-element-id="model-settings-safety-category-input"
-                      type="range"
-                      className="transparent cursor-pointer appearance-none"
-                      min={0}
-                      max={3}
-                      step={1}
-                      value={items[safetySettings?.[item.name]]}
-                      onChange={(event) => {
-                        onPatchModelParameters({
-                          safetySettings: {
-                            ...safetySettings,
-                            [item.name]: items[event.target.value].value,
-                          },
-                        });
-                      }}
-                    />
-                  </Row>
-                  <Row>
-                    <p className="min-w-[120px]" />
-                    <ParameterPresetGrid>
-                      {items.map((presetOption, index) => (
-                        <Stack
-                          minZero
-                          textAlign="center"
-                          className={joinClassNames(
-                            "col-span-2",
-                            index === 0 && "!text-start !col-span-1",
-                            index === items.length - 1 && "!text-end !col-span-1",
-                          )}
-                          key={presetOption.label}
-                        >
-                          {i18n._(presetOption.labelMsg)}
-                        </Stack>
-                      ))}
-                    </ParameterPresetGrid>
-                  </Row>
-                </FieldLabel>
-              ))}
-            </SafetyCategoryList>
-          )}
-        </div>
+        <GeminiSafetySettings
+          safetySettings={safetySettings}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
+        />
       )}
       {toolNameSet.has("promptCachingEnabled") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={<Trans id="g0_9nA" /* Prompt caching */ />}
-          action={
-            <ConfigurableToggleSwitch
-              data-element-id="model-settings-prompt-caching-toggle"
-              size="small"
-              enabled={!!promptCachingEnabled}
-              setEnabled={(promptCachingEnabled) =>
-                onPatchModelParameters({
-                  promptCachingEnabled,
-                })
-              }
-            />
-          }
-          hint={
-            <Trans
-              id="eVwtTb" /* Enables caching of prompts to reduce token usage in long conversations. Initial setup requ... */
-            />
-          }
-        >
-          {promptCachingEnabled ? (
-            <Column gap="2">
-              <Text as="div" scale="xs" tone="body">
-                <Trans
-                  id="4D6PdY" /* The extended caching option comes with a higher cost compared to the standard option, but... */
-                />
-              </Text>
-              <ModelParameterSelect
-                data-element-id="promt-caching-select"
-                value={promptCachingEnabled === "extended" ? "extended" : "standard"}
-                onChange={(event) =>
-                  onPatchModelParameters({
-                    promptCachingEnabled: event.target.value,
-                  })
-                }
-              >
-                <option value="standard">
-                  <Trans id="TJBHlP" /* Standard */ />
-                </option>
-                <option value="extended">
-                  <Trans id="HtEG00" /* Extended */ />
-                </option>
-              </ModelParameterSelect>
-            </Column>
-          ) : null}
-        </ParameterField>
+        <PromptCachingField
+          promptCachingEnabled={promptCachingEnabled}
+          onPatchModelParameters={onPatchModelParameters}
+        />
       )}
       {toolNameSet.has("reasoningEffort") && reasoningEffortOptions.length ? (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="wdAQBn"
-              /* Reasoning effort (reasoning models only): {0} */ values={{
-                0:
-                  reasoningEffort === null ? (
-                    _({
-                      id: "23umQ0" /* DEFAULT */,
-                    })
-                  ) : (
-                    <CapitalizedText>{reasoningEffort}</CapitalizedText>
-                  ),
-              }}
-            />
-          }
-          action={
-            readOnly ? null : reasoningEffort === null ? (
-              <LinkButton
-                data-element-id="model-settings-reasoning-effort-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    reasoningEffort: "medium",
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-reasoning-effort-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    reasoningEffort: defaultModelParameters.reasoningEffort,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <ResettableParameterField
+          parameterName="reasoningEffort"
+          elementIdPrefix="model-settings-reasoning-effort"
+          labelMessageId="wdAQBn" /* Reasoning effort (reasoning models only): {0} */
+          value={reasoningEffort}
+          valueLabel={<CapitalizedText>{reasoningEffort}</CapitalizedText>}
+          valueWhenEnabled={"medium"}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
               id="ZRNIoK" /* Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result... */
             />
           }
         >
-          {reasoningEffort !== null && (
-            <ModelParameterSelect
-              data-element-id="model-settings-reasoning-effort-select"
-              value={reasoningEffort}
-              onChange={(event) =>
-                onPatchModelParameters({
-                  reasoningEffort: event.target.value,
-                })
-              }
-            >
-              {isMissing ? null : (
-                <option value={reasoningEffort}>
-                  {reasoningEffort} <Trans id="leFaL_" /* (Unsupported) */ />
-                </option>
-              )}
-              {reasoningEffortOptions.map((reasoningEffortOption) => (
-                <option value={reasoningEffortOption.value} key={reasoningEffortOption.value}>
-                  {i18n._(reasoningEffortOption.label)}
-                </option>
-              ))}
-            </ModelParameterSelect>
-          )}
-        </ParameterField>
+          <ModelParameterSelect
+            data-element-id="model-settings-reasoning-effort-select"
+            value={reasoningEffort}
+            onChange={(event) =>
+              onPatchModelParameters({
+                reasoningEffort: event.target.value,
+              })
+            }
+          >
+            {isMissing ? null : (
+              <option value={reasoningEffort}>
+                {reasoningEffort} <Trans id="leFaL_" /* (Unsupported) */ />
+              </option>
+            )}
+            {reasoningEffortOptions.map((reasoningEffortOption) => (
+              <option value={reasoningEffortOption.value} key={reasoningEffortOption.value}>
+                {i18n._(reasoningEffortOption.label)}
+              </option>
+            ))}
+          </ModelParameterSelect>
+        </ResettableParameterField>
       ) : null}
       {toolNameSet.has("imageSize") && (
-        <ParameterField
-          labelClassName={labelClassName}
-          label={
-            <Trans
-              id="eKU-46"
-              /* Image resolution: {0} */ values={{
-                0:
-                  imageSize === null
-                    ? _({
-                        id: "23umQ0" /* DEFAULT */,
-                      })
-                    : imageSize,
-              }}
-            />
-          }
-          action={
-            readOnly ? null : imageSize === null ? (
-              <LinkButton
-                data-element-id="model-settings-image-size-enable-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    imageSize: "1K",
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
-            ) : (
-              <LinkButton
-                data-element-id="model-settings-image-size-reset-button"
-                onClick={() =>
-                  onPatchModelParameters({
-                    imageSize: defaultModelParameters.imageSize,
-                  })
-                }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-              >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
-            )
-          }
+        <ResettableParameterField
+          parameterName="imageSize"
+          elementIdPrefix="model-settings-image-size"
+          labelMessageId="eKU-46" /* Image resolution: {0} */
+          value={imageSize}
+          valueWhenEnabled={"1K"}
+          readOnly={readOnly}
+          onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
               id="nT5uCQ" /* The resolution of generated images. Higher resolutions produce more detailed images but ma... */
             />
           }
         >
-          {imageSize !== null && (
-            <ModelParameterSelect
-              data-element-id="model-settings-image-size-select"
-              value={imageSize}
-              onChange={(event) =>
-                onPatchModelParameters({
-                  imageSize: event.target.value,
-                })
-              }
-            >
-              {(parameterDefinitionsByName.imageSize?.options || ["1K", "2K", "4K"]).map(
-                (imageSizeOption) => (
-                  <option value={imageSizeOption} key={imageSizeOption}>
-                    {imageSizeOption}
-                  </option>
-                ),
-              )}
-            </ModelParameterSelect>
-          )}
-        </ParameterField>
+          <ModelParameterSelect
+            data-element-id="model-settings-image-size-select"
+            value={imageSize}
+            onChange={(event) =>
+              onPatchModelParameters({
+                imageSize: event.target.value,
+              })
+            }
+          >
+            {(parameterDefinitionsByName.imageSize?.options || ["1K", "2K", "4K"]).map(
+              (imageSizeOption) => (
+                <option value={imageSizeOption} key={imageSizeOption}>
+                  {imageSizeOption}
+                </option>
+              ),
+            )}
+          </ModelParameterSelect>
+        </ResettableParameterField>
       )}
       {allowCustomParams ? (
         <ParameterField

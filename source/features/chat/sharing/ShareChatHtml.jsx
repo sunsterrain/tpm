@@ -1,16 +1,13 @@
+import { CopyAndDownloadButtons } from "../../../shared/ui/CopyAndDownloadButtons.jsx";
 import { Trans } from "@lingui/react";
-import { i18n } from "@lingui/core";
-import { useState } from "react";
 import { getMessageText } from "../conversation/messageText.js";
 import ReactMarkdown from "react-markdown";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { PillButton } from "../../../shared/ui/PillButton.jsx";
 import { BorderedPre } from "../ui/BorderedPre.jsx";
 
 function ShareChatHtml({ chatData }) {
-  const [isCopied, setIsCopied] = useState(false);
   const getShareHTML = () =>
     chatData.messages
       .filter((message) => message.type !== "clear-context")
@@ -24,40 +21,13 @@ function ShareChatHtml({ chatData }) {
       <Stack textAlign="center" weight="semibold" my="5">
         <Trans id="RFEi9f" /* Here is your chat transcript */ />:
       </Stack>
-      <Stack textAlign="center" spaceX="2">
-        <PillButton
-          data-element-id="share-html-copy-button"
-          onClick={() => {
-            navigator.clipboard.writeText(getShareHTML());
-            setIsCopied(true);
-            setTimeout(() => {
-              setIsCopied(false);
-            }, 2e3);
-          }}
-        >
-          {isCopied
-            ? i18n._({
-                id: "PiH3UR" /* Copied! */,
-              })
-            : i18n._({
-                id: "EXTouI" /* Copy Content */,
-              })}
-        </PillButton>
-        <PillButton
-          data-element-id="share-html-download-button"
-          onClick={() => {
-            const element = window.document.createElement("a");
-            element.setAttribute(
-              "href",
-              "data:text/plain;charset=utf-8," + encodeURIComponent(getShareHTML()),
-            );
-            element.setAttribute("download", `chat-${chatData.chatID}.html`);
-            element.click();
-          }}
-        >
-          <Trans id="7NkkFS" /* Download .html */ />
-        </PillButton>
-      </Stack>
+      <CopyAndDownloadButtons
+        elementIdPrefix="share-html"
+        getText={getShareHTML}
+        mimeType="text/plain"
+        fileName={`chat-${chatData.chatID}.html`}
+        downloadLabel={<Trans id="7NkkFS" /* Download .html */ />}
+      />
       <BorderedPre>{getShareHTML()}</BorderedPre>
     </div>
   );

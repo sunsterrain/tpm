@@ -1,41 +1,26 @@
-import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
-import { ShuffleIcon } from "../../../shared/icons/ShuffleIcon.jsx";
-import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.jsx";
-import { pickRandomAvatarUrl } from "../agentsPageHelpers.js";
-import { ImageUploader } from "../../attachments/ImageUploader.jsx";
-import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
-import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
+import { AgentAvatarField } from "./AgentAvatarField.jsx";
+import { AgentInstructionField } from "./AgentInstructionField.jsx";
+
 import { PromptTagsInput } from "../PromptTagsInput.jsx";
 import { Trans } from "@lingui/react";
-import { Menu, MenuItem } from "@headlessui/react";
+
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { Row } from "../../../shared/ui/Row.jsx";
+
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
+
 import { Text } from "../../../shared/ui/Text.jsx";
 import { CaptionedHeading } from "../../../shared/ui/common/CaptionedHeading.jsx";
 import { AgentTextArea } from "../ui/AgentTextArea.jsx";
-import {
-  AgentsEditorAvatarButton,
-  AgentsEditorAvatarMenu,
-  AgentsEditorAvatarRotateMenuItem,
-  AiCharactersPictureurlInput,
-  AiCharactersSystemInstructionTextArea,
-  AiCharactersTitle,
-  CharactersSection,
-  IconUploadOverlay,
-  RotateAvatarCard,
-} from "./AgentIdentityElements.jsx";
+import { AiCharactersTitle } from "./AgentIdentityElements.jsx";
 
 export function AgentIdentity({
   agentEditorRenderers,
   inputRef,
   _,
   handleKeyDown,
-  characterTitle,
-  setState,
-  agentEditorStateFlag,
+  agentTitle,
+  setAgentTitle,
+  isGeneratingFields,
   isUpdating,
   renderFieldset,
   characterDescription,
@@ -48,11 +33,11 @@ export function AgentIdentity({
   isAvatarShuffling,
   setIsAvatarShuffling,
   setAvatarURL,
-  handleLoadingStateChanged,
+  setIsAvatarUploading,
   uploadAvatarAsPublic,
   textareaRef,
   instruction,
-  renderSpan,
+  renderBadgeLabel,
   showOrgUserVisibilityLabel,
   setInstruction,
   isOrgAdmin,
@@ -83,9 +68,9 @@ export function AgentIdentity({
                   placeholder={_({
                     id: "TzYT6y" /* E.g., Life Coach */,
                   })}
-                  value={characterTitle}
-                  onChange={(event) => setState(event.target.value)}
-                  disabled={agentEditorStateFlag || isUpdating}
+                  value={agentTitle}
+                  onChange={(event) => setAgentTitle(event.target.value)}
+                  disabled={isGeneratingFields || isUpdating}
                 />
               </Stack>
               <Stack space="2">
@@ -103,7 +88,7 @@ export function AgentIdentity({
                 </SplitRow>
                 <AgentTextArea
                   data-element-id="ai-characters-description-input"
-                  disabled={agentEditorStateFlag || isUpdating}
+                  disabled={isGeneratingFields || isUpdating}
                   rows={2}
                   placeholder={_({
                     id: "XBquZG" /* E.g., A life coach who can help you set and achieve personal and professional goals. */,
@@ -138,85 +123,18 @@ export function AgentIdentity({
                   />
                 </div>
               </Stack>
-              <Row justify="start" gap="2" fullWidth>
-                <RotateAvatarCard>
-                  <ResolvedImageAndCharacterAvatar
-                    character={{
-                      avatarURL,
-                    }}
-                  />
-                  {isAvatarUploading || isAvatarShuffling ? (
-                    <IconUploadOverlay>
-                      <RadialSpinnerIcon className="w-5 h-5" />
-                    </IconUploadOverlay>
-                  ) : null}
-                  <Menu>
-                    <AgentsEditorAvatarButton
-                      data-element-id="agents-editor-avatar-button"
-                      disabled={
-                        isAvatarShuffling || isAvatarUploading || agentEditorStateFlag || isUpdating
-                      }
-                    >
-                      <PencilLineIcon className="w-5 h-5" />
-                    </AgentsEditorAvatarButton>
-                    <AgentsEditorAvatarMenu
-                      data-element-id="agents-editor-avatar-menu"
-                      modal={false}
-                      anchor={{
-                        to: "left end",
-                      }}
-                      width="44"
-                    >
-                      <div>
-                        <MenuItem>
-                          <AgentsEditorAvatarRotateMenuItem
-                            data-element-id="agents-editor-avatar-rotate-menu-item"
-                            onClick={() => {
-                              setIsAvatarShuffling(true);
-                              setAvatarURL(pickRandomAvatarUrl());
-                              setTimeout(() => setIsAvatarShuffling(false), 200);
-                            }}
-                          >
-                            <ShuffleIcon className="w-5 h-5" />
-                            <Trans id="inqLC_" /* Rotate avatar */ />
-                          </AgentsEditorAvatarRotateMenuItem>
-                        </MenuItem>
-                      </div>
-                    </AgentsEditorAvatarMenu>
-                  </Menu>
-                </RotateAvatarCard>
-                <Stack fullWidth space="2">
-                  <CaptionedHeading
-                    data-element-id="ai-characters-pictureurl"
-                    title={<Trans id="Szskbr" /* Profile Picture */ />}
-                    caption={<Trans id="DLjqVh" /* Enter the AI agent's profile picture URL */ />}
-                  />
-                  <CenteredRow fullWidth gap="2">
-                    <AiCharactersPictureurlInput
-                      dir="ltr"
-                      data-element-id="ai-characters-pictureurl-input"
-                      disabled={
-                        agentEditorStateFlag || isUpdating || isAvatarUploading || isAvatarShuffling
-                      }
-                      rows={2}
-                      placeholder={_({
-                        id: "vXtlks" /* https:// */,
-                      })}
-                      value={
-                        avatarURL?.startsWith("/assets/ai-characters")
-                          ? window.location.origin + avatarURL
-                          : avatarURL
-                      }
-                      onChange={(event) => setAvatarURL(event.target.value)}
-                    />
-                    <ImageUploader
-                      onLoadingStateChanged={handleLoadingStateChanged}
-                      onUploaded={(event) => setAvatarURL(event)}
-                      isPublic={uploadAvatarAsPublic}
-                    />
-                  </CenteredRow>
-                </Stack>
-              </Row>
+              <AgentAvatarField
+                avatarURL={avatarURL}
+                isAvatarUploading={isAvatarUploading}
+                isAvatarShuffling={isAvatarShuffling}
+                isGeneratingFields={isGeneratingFields}
+                isUpdating={isUpdating}
+                setIsAvatarShuffling={setIsAvatarShuffling}
+                setAvatarURL={setAvatarURL}
+                _={_}
+                setIsAvatarUploading={setIsAvatarUploading}
+                uploadAvatarAsPublic={uploadAvatarAsPublic}
+              />
             </>
           ),
         })}
@@ -230,7 +148,7 @@ export function AgentIdentity({
           isOpenByDefault: true,
           indicator: () => {
             if (instruction?.length > 0)
-              return renderSpan(
+              return renderBadgeLabel(
                 _({
                   id: "G16TnL" /* {instructionLength} characters */,
                   values: {
@@ -240,65 +158,20 @@ export function AgentIdentity({
               );
           },
           children: (
-            <Stack space="3">
-              <Stack space="2">
-                <SplitRow gap="5" fullWidth>
-                  <WrappingRow gap="1">
-                    <Text as="div" scale="xs" tone="captionGray">
-                      <Trans
-                        id="BHoBQr" /* This will be used as the system instruction for the AI agent. */
-                      />
-                    </Text>
-                    {showOrgUserVisibilityLabel ? (
-                      <Text as="div" scale="xs" tone="warning">
-                        <Trans id="t03RMp" /* Your users will not see this instruction. */ />
-                      </Text>
-                    ) : null}
-                  </WrappingRow>
-                  {renderFieldset("system-instruction")}
-                </SplitRow>
-                <AiCharactersSystemInstructionTextArea
-                  ref={textareaRef}
-                  data-element-id="ai-characters-system-instruction-input"
-                  disabled={agentEditorStateFlag || isUpdating}
-                  rows={10}
-                  placeholder={_({
-                    id: "mLbNlk" /* E.g., You are a life coach, you help the user identify and achieve their goals, motivate t... */,
-                  })}
-                  value={instruction}
-                  onChange={(event) => setInstruction(event.target.value)}
-                  onKeyDown={handleKeyDown}
-                />
-                {instruction ? (
-                  <CharactersSection>
-                    <Trans
-                      id="bVQ97w"
-                      /* {0} characters */ values={{
-                        0: instruction.length?.toLocaleString(),
-                      }}
-                    />
-                  </CharactersSection>
-                ) : null}
-              </Stack>
-              <LabeledToggleSwitch
-                data-element-id="agents-editor-override-instructions-checkbox"
-                className="text-gray-200"
-                label={_({
-                  id: "kzRPrD" /* Override system instructions */,
-                })}
-                description={
-                  isOrgAdmin
-                    ? _({
-                        id: "DkI3Vf" /* By default, the AI agent's instruction will be appended to the global default system instr... */,
-                      })
-                    : _({
-                        id: "nn8KcR" /* By default, the AI agent's instruction will be appended to the app's default system instru... */,
-                      })
-                }
-                enabled={enabled}
-                setEnabled={setEnabled}
-              />
-            </Stack>
+            <AgentInstructionField
+              showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
+              renderFieldset={renderFieldset}
+              textareaRef={textareaRef}
+              isGeneratingFields={isGeneratingFields}
+              isUpdating={isUpdating}
+              _={_}
+              instruction={instruction}
+              setInstruction={setInstruction}
+              handleKeyDown={handleKeyDown}
+              isOrgAdmin={isOrgAdmin}
+              enabled={enabled}
+              setEnabled={setEnabled}
+            />
           ),
         })}
       </Stack>

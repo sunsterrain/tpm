@@ -31,7 +31,7 @@ export const getIndividualAppUrl = () => {
   return configuredURL || (isDevelopment() ? url : text);
 };
 
-const getNormalizedIndividualAppUrl2 = (url) => {
+const getURLOrigin = (url) => {
   try {
     return new URL(url).origin;
   } catch {
@@ -39,21 +39,22 @@ const getNormalizedIndividualAppUrl2 = (url) => {
   }
 };
 
-const getLicenseFallbackUrl2 = ({ configuredURL, productionURL }) => {
-  const callback2Result = getConfiguredURL(configuredURL);
+const resolveServiceURL = ({ configuredURL, productionURL }) => {
+  const configuredServiceURL = getConfiguredURL(configuredURL);
   return (
-    callback2Result || (isProduction() ? productionURL : getIndividualAppUrl())
+    configuredServiceURL ||
+    (isProduction() ? productionURL : getIndividualAppUrl())
   );
 };
 
 export const getCloudUrl = () =>
-  getLicenseFallbackUrl2({
+  resolveServiceURL({
     configuredURL: SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_URL,
     productionURL: "https://cloud.typingmind.com",
   });
 
 export const getNormalizedIndividualAppUrl = () =>
-  getNormalizedIndividualAppUrl2(getIndividualAppUrl());
+  getURLOrigin(getIndividualAppUrl());
 
 export const getCorsProxyPath = () =>
   isDevelopment()
@@ -66,7 +67,7 @@ export const getInstanceBaseHostname = () =>
   "typingcloud.com";
 
 export const getLicenseFallbackUrl = () =>
-  getLicenseFallbackUrl2({
+  resolveServiceURL({
     configuredURL: SharedEnvironment.sharedEnv.NEXT_PUBLIC_LICENSE_FALLBACK_URL,
     productionURL: "https://www.typingcloud.com",
   });
@@ -104,6 +105,4 @@ export const getTrackingApiOrigin = () => {
 };
 
 export const isOwnAppUrl = (origin) =>
-  [text, url, getIndividualAppUrl()]
-    .map(getNormalizedIndividualAppUrl2)
-    .includes(origin);
+  [text, url, getIndividualAppUrl()].map(getURLOrigin).includes(origin);

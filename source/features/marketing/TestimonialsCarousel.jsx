@@ -20,6 +20,17 @@ import {
   TestimonialsSourceLink,
 } from "./TestimonialsCarouselElements.jsx";
 
+function getTestimonialSourceLogo(testimonial) {
+  if (testimonial.source === "g2") return "/assets/landing-page/g2-logo.svg";
+  if (testimonial.source === "capterra") return "/assets/landing-page/capterra-small-logo.png";
+  if (testimonial.source === "setapp") return "/assets/landing-page/setapp-small-logo.svg";
+  if (testimonial.source === "producthunt")
+    return "/assets/landing-page/product-hunt-small-logo.png";
+  if (testimonial.source === "trustpilot") return "/assets/landing-page/trustpilot-logo.svg";
+  if (testimonial.source === "twitter") return "/assets/landing-page/twitter-logo.webp";
+  return null;
+}
+
 export function TestimonialsCarousel() {
   const { _ } = useLingui();
   const [pageIndex, setPageIndex] = useState(0);
@@ -102,21 +113,7 @@ export function TestimonialsCarousel() {
                     >
                       <SpriteImage
                         className="block w-3 h-3 rounded-full"
-                        src={
-                          testimonial.source === "g2"
-                            ? "/assets/landing-page/g2-logo.svg"
-                            : testimonial.source === "capterra"
-                              ? "/assets/landing-page/capterra-small-logo.png"
-                              : testimonial.source === "setapp"
-                                ? "/assets/landing-page/setapp-small-logo.svg"
-                                : testimonial.source === "producthunt"
-                                  ? "/assets/landing-page/product-hunt-small-logo.png"
-                                  : testimonial.source === "trustpilot"
-                                    ? "/assets/landing-page/trustpilot-logo.svg"
-                                    : testimonial.source === "twitter"
-                                      ? "/assets/landing-page/twitter-logo.webp"
-                                      : null
-                        }
+                        src={getTestimonialSourceLogo(testimonial)}
                       />
                     </TestimonialsSourceLink>
                   </FeaturedAuthorRow>

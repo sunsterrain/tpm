@@ -14,14 +14,14 @@ import { UnlinkConfirmation } from "./UnlinkConfirmation.jsx";
 
 export function UnlinkDeviceButton() {
   const [isConfirming, setIsConfirming] = useState(false);
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [showRedFieldError, setShowRedFieldError] = useState(false);
+  const [isUnlinking, setIsUnlinking] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(false);
   const [licenseKey, setLicenseKey] = useLicenseKey("");
   const { i18n } = useLingui();
-  const handleClick = async () => {
+  const unlinkDevice = async () => {
     try {
-      setIsDisabled(true);
-      setShowRedFieldError("");
+      setIsUnlinking(true);
+      setErrorMessage("");
       const individualAppBaseUrl = getIndividualAppBaseUrl();
       const instanceID = await getAppStorage().get("INSTANCE_ID");
       (
@@ -41,9 +41,9 @@ export function UnlinkDeviceButton() {
       window.location.reload();
     } catch (error) {
       console.error(error);
-      setShowRedFieldError(i18n._(somethingWentWrongMessage));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
     }
-    setIsDisabled(false);
+    setIsUnlinking(false);
   };
   if (licenseKey) {
     return (
@@ -64,15 +64,13 @@ export function UnlinkDeviceButton() {
                 id="qZyW8X" /* This will remove your license key from this device and you will not be able to use the pre... */
               />
             </Text>
-            {showRedFieldError ? (
-              <RedFieldError role="alert">{showRedFieldError}</RedFieldError>
-            ) : null}
+            {errorMessage ? <RedFieldError role="alert">{errorMessage}</RedFieldError> : null}
             <UnlinkConfirmation>
               <NeutralButton
                 data-element-id="unlink-device-cancel-button"
                 type="button"
                 onClick={() => setIsConfirming(false)}
-                disabled={isDisabled}
+                disabled={isUnlinking}
               >
                 <Trans id="dEgA5A" /* Cancel */ />
               </NeutralButton>
@@ -80,10 +78,10 @@ export function UnlinkDeviceButton() {
                 data-element-id="unlink-device-confirm-button"
                 type="button"
                 className={DANGER_BUTTON_CLASS}
-                onClick={handleClick}
-                disabled={isDisabled}
+                onClick={unlinkDevice}
+                disabled={isUnlinking}
               >
-                {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
+                {isUnlinking ? <LoadingSpinner className="w-4 h-4" /> : null}
                 <Trans id="ghhuly" /* Unlink device */ />
               </button>
             </UnlinkConfirmation>

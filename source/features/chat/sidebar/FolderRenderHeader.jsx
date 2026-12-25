@@ -25,21 +25,21 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
       position: "inside",
     },
   });
-  const droppable2 = useDroppable({
+  const beforeDroppable = useDroppable({
     id: `${folder.id}:before`,
     data: {
       ...options,
       position: "before",
     },
   });
-  const droppable3 = useDroppable({
+  const afterDroppable = useDroppable({
     id: `${folder.id}:after`,
     data: {
       ...options,
       position: "after",
     },
   });
-  const droppable4 = useDroppable({
+  const afterContentDroppable = useDroppable({
     id: `${folder.id}:after-content`,
     data: {
       ...options,
@@ -49,9 +49,7 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
   return (
     <div
       ref={droppable.setNodeRef}
-      className={
-        droppable.isOver ? "relative bg-blue-500/30 rounded-lg" : "relative"
-      }
+      className={droppable.isOver ? "relative bg-blue-500/30 rounded-lg" : "relative"}
       style={{
         opacity: isDragging ? 0.3 : undefined,
       }}
@@ -61,14 +59,14 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
           listeners,
           attributes,
         })}
-        <FolderDropLineTop ref={droppable2.setNodeRef} aria-hidden="true" />
-        <FolderDropLineBottom ref={droppable3.setNodeRef} aria-hidden="true" />
+        <FolderDropLineTop ref={beforeDroppable.setNodeRef} aria-hidden="true" />
+        <FolderDropLineBottom ref={afterDroppable.setNodeRef} aria-hidden="true" />
       </Stack>
       {children}
-      <FolderDropLineInside ref={droppable4.setNodeRef} aria-hidden="true" />
-      {droppable2.isOver || droppable3.isOver || droppable4.isOver ? (
+      <FolderDropLineInside ref={afterContentDroppable.setNodeRef} aria-hidden="true" />
+      {beforeDroppable.isOver || afterDroppable.isOver || afterContentDroppable.isOver ? (
         <div
-          className={`absolute inset-x-0 h-0.5 bg-blue-500 pointer-events-none ${droppable2.isOver ? "top-0" : "bottom-0"}`}
+          className={`absolute inset-x-0 h-0.5 bg-blue-500 pointer-events-none ${beforeDroppable.isOver ? "top-0" : "bottom-0"}`}
           style={{
             marginInlineStart: 16 * folder.depth,
           }}

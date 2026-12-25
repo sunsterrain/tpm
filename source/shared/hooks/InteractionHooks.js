@@ -14,25 +14,25 @@ export function useDebouncedValue(currentValue, delay) {
 }
 
 export const useIsFirstRender = () => {
-  const ref = useRef(true);
+  const isFirstRenderRef = useRef(true);
   useEffect(() => {
-    ref.current = false;
+    isFirstRenderRef.current = false;
   }, []);
-  return ref.current;
+  return isFirstRenderRef.current;
 };
 
 export function useClickOutside(ref, onClickOutside) {
   useEffect(() => {
-    const handleEvent = (event) => {
+    const handleOutsideClick = (event) => {
       if (!(!ref.current || ref.current.contains(event.target))) {
         onClickOutside(event);
       }
     };
-    document.addEventListener("mousedown", handleEvent);
-    document.addEventListener("touchstart", handleEvent);
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("touchstart", handleOutsideClick);
     return () => {
-      document.removeEventListener("mousedown", handleEvent);
-      document.removeEventListener("touchstart", handleEvent);
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("touchstart", handleOutsideClick);
     };
   }, [ref, onClickOutside]);
 }

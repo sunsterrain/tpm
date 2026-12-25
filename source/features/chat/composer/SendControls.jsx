@@ -23,6 +23,155 @@ import {
   SendButton,
 } from "./SendControlsElements.jsx";
 
+function SendControlButtons({
+  inert,
+  attachmentTotals,
+  cancelWaitingSend,
+  focusTextInput,
+  loading,
+  hasDraftContent,
+  editingIndex,
+  clientSideModel,
+  submitMessage,
+  messages,
+  enterToSend,
+  setEnterToSend,
+  handleMessageContentUpdate,
+  textInputRef,
+}) {
+  if (inert)
+    return (
+      <Stack layout="inline" rounded="md" align="stretch">
+        <SendButton type="button" disabled={true} data-element-id="send-button">
+          <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
+          <span role="status">
+            <Trans id="GxkJXS" /* Uploading... */ />
+            <Text tabular ms="1">
+              {attachmentTotals}%
+            </Text>
+          </span>
+        </SendButton>
+        <CancelPendingSendButton
+          type="button"
+          aria-label={i18n._({
+            id: "dEgA5A" /* Cancel */,
+          })}
+          data-tooltip-id="global"
+          data-tooltip-content={i18n._({
+            id: "dEgA5A" /* Cancel */,
+          })}
+          data-element-id="cancel-pending-send-button"
+          onClick={() => {
+            cancelWaitingSend();
+            requestAnimationFrame(() => focusTextInput(true));
+          }}
+        >
+          <CloseIcon aria-hidden="true" className="h-4 w-4" />
+        </CancelPendingSendButton>
+      </Stack>
+    );
+  if (loading)
+    return hasDraftContent && editingIndex === -1 && clientSideModel ? (
+      <ThemedButton
+        size="compact"
+        onClick={submitMessage}
+        disabled={!hasDraftContent || inert}
+        data-element-id="send-button"
+        truncate
+      >
+        <ArrowDownFromBarIcon className="w-4 h-4" />
+        <Trans id="b24kPi" /* Queue */ />
+      </ThemedButton>
+    ) : null;
+  if (editingIndex > -1 || hasDraftContent)
+    return (
+      <div>
+        <Stack layout="inline" rounded="md" align="stretch">
+          <ThemedButton
+            size="compact"
+            onClick={submitMessage}
+            disabled={!hasDraftContent || inert}
+            data-element-id="send-button"
+            truncate
+            joined={editingIndex === -1 ? "start" : undefined}
+          >
+            {editingIndex > -1 ? (
+              <>
+                {messages[editingIndex].role === "user" ? (
+                  <span>
+                    <Trans id="6exX-8" /* Regenerate */ /> <PlatformShortcut>↵</PlatformShortcut>
+                  </span>
+                ) : (
+                  <span>
+                    <Trans id="EkH9pt" /* Update */ /> <PlatformShortcut>↵</PlatformShortcut>
+                  </span>
+                )}
+              </>
+            ) : (
+              i18n._({
+                id: "JlFcis" /* Send */,
+              })
+            )}
+          </ThemedButton>
+          {editingIndex === -1 ? (
+            <Dropdown position="relative" layout="row">
+              <MoreOptions
+                as={MenuButton}
+                size="compact"
+                data-element-id="more-options-button"
+                disabled={!hasDraftContent || inert}
+                joined="end"
+              >
+                <ScreenReaderText>
+                  <Trans id="aR3Jrq" /* Open options */ />
+                </ScreenReaderText>
+                <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
+              </MoreOptions>
+              <ChatInputOptions data-element-id="chat-input-options-menu" anchor="top end">
+                <EnterToSendGrid>
+                  <MenuItem>
+                    <ChatInputEnterToSendToggle
+                      data-element-id="chat-input-enter-to-send-toggle"
+                      enabled={enterToSend}
+                      setEnabled={setEnterToSend}
+                      label={i18n._({
+                        id: "hOnuPw" /* Enter to send */,
+                      })}
+                    />
+                  </MenuItem>
+                  <MenuItem>
+                    <ChatInputInsertSeparatorButton
+                      data-element-id="chat-input-insert-separator-button"
+                      onClick={() => {
+                        handleMessageContentUpdate((draft) => {
+                          const list = draft + "\n----\n";
+                          setTimeout(() => {
+                            focusTextInput();
+                            textInputRef.current?.setSelectionRange?.(
+                              list.length,
+                              list.length,
+                              "forward",
+                            );
+                          }, 200);
+                          return list;
+                        });
+                      }}
+                    >
+                      <span>
+                        <Trans id="RQWuCs" /* Queue message */ />
+                      </span>
+                    </ChatInputInsertSeparatorButton>
+                  </MenuItem>
+                </EnterToSendGrid>
+              </ChatInputOptions>
+            </Dropdown>
+          ) : null}
+        </Stack>
+      </div>
+    );
+  return null;
+}
+
 export function SendControls() {
   const { messages, loading } = useChatSession();
   const { clientSideModel } = useComposerModel();
@@ -59,133 +208,22 @@ export function SendControls() {
           </span>
         </ThemedButton>
       ) : null}
-      {inert ? (
-        <Stack layout="inline" rounded="md" align="stretch">
-          <SendButton type="button" disabled={true} data-element-id="send-button">
-            <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span role="status">
-              <Trans id="GxkJXS" /* Uploading... */ />
-              <Text tabular ms="1">
-                {attachmentTotals}%
-              </Text>
-            </span>
-          </SendButton>
-          <CancelPendingSendButton
-            type="button"
-            aria-label={i18n._({
-              id: "dEgA5A" /* Cancel */,
-            })}
-            data-tooltip-id="global"
-            data-tooltip-content={i18n._({
-              id: "dEgA5A" /* Cancel */,
-            })}
-            data-element-id="cancel-pending-send-button"
-            onClick={() => {
-              cancelWaitingSend();
-              requestAnimationFrame(() => focusTextInput(true));
-            }}
-          >
-            <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </CancelPendingSendButton>
-        </Stack>
-      ) : loading ? (
-        hasDraftContent && editingIndex === -1 && clientSideModel ? (
-          <ThemedButton
-            size="compact"
-            onClick={submitMessage}
-            disabled={!hasDraftContent || inert}
-            data-element-id="send-button"
-            truncate
-          >
-            <ArrowDownFromBarIcon className="w-4 h-4" />
-            <Trans id="b24kPi" /* Queue */ />
-          </ThemedButton>
-        ) : null
-      ) : editingIndex > -1 || hasDraftContent ? (
-        <div>
-          <Stack layout="inline" rounded="md" align="stretch">
-            <ThemedButton
-              size="compact"
-              onClick={submitMessage}
-              disabled={!hasDraftContent || inert}
-              data-element-id="send-button"
-              truncate
-              joined={editingIndex === -1 ? "start" : undefined}
-            >
-              {editingIndex > -1 ? (
-                <>
-                  {messages[editingIndex].role === "user" ? (
-                    <span>
-                      <Trans id="6exX-8" /* Regenerate */ /> <PlatformShortcut>↵</PlatformShortcut>
-                    </span>
-                  ) : (
-                    <span>
-                      <Trans id="EkH9pt" /* Update */ /> <PlatformShortcut>↵</PlatformShortcut>
-                    </span>
-                  )}
-                </>
-              ) : (
-                i18n._({
-                  id: "JlFcis" /* Send */,
-                })
-              )}
-            </ThemedButton>
-            {editingIndex === -1 ? (
-              <Dropdown position="relative" layout="row">
-                <MoreOptions
-                  as={MenuButton}
-                  size="compact"
-                  data-element-id="more-options-button"
-                  disabled={!hasDraftContent || inert}
-                  joined="end"
-                >
-                  <ScreenReaderText>
-                    <Trans id="aR3Jrq" /* Open options */ />
-                  </ScreenReaderText>
-                  <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
-                </MoreOptions>
-                <ChatInputOptions data-element-id="chat-input-options-menu" anchor="top end">
-                  <EnterToSendGrid>
-                    <MenuItem>
-                      <ChatInputEnterToSendToggle
-                        data-element-id="chat-input-enter-to-send-toggle"
-                        enabled={enterToSend}
-                        setEnabled={setEnterToSend}
-                        label={i18n._({
-                          id: "hOnuPw" /* Enter to send */,
-                        })}
-                      />
-                    </MenuItem>
-                    <MenuItem>
-                      <ChatInputInsertSeparatorButton
-                        data-element-id="chat-input-insert-separator-button"
-                        onClick={() => {
-                          handleMessageContentUpdate((draft) => {
-                            const list = draft + "\n----\n";
-                            setTimeout(() => {
-                              focusTextInput();
-                              textInputRef.current?.setSelectionRange?.(
-                                list.length,
-                                list.length,
-                                "forward",
-                              );
-                            }, 200);
-                            return list;
-                          });
-                        }}
-                      >
-                        <span>
-                          <Trans id="RQWuCs" /* Queue message */ />
-                        </span>
-                      </ChatInputInsertSeparatorButton>
-                    </MenuItem>
-                  </EnterToSendGrid>
-                </ChatInputOptions>
-              </Dropdown>
-            ) : null}
-          </Stack>
-        </div>
-      ) : null}
+      <SendControlButtons
+        inert={inert}
+        attachmentTotals={attachmentTotals}
+        cancelWaitingSend={cancelWaitingSend}
+        focusTextInput={focusTextInput}
+        loading={loading}
+        hasDraftContent={hasDraftContent}
+        editingIndex={editingIndex}
+        clientSideModel={clientSideModel}
+        submitMessage={submitMessage}
+        messages={messages}
+        enterToSend={enterToSend}
+        setEnterToSend={setEnterToSend}
+        handleMessageContentUpdate={handleMessageContentUpdate}
+        textInputRef={textInputRef}
+      />
       {!inert && editingIndex > -1 ? (
         <>
           {messages[editingIndex].role === "user" ? (

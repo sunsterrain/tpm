@@ -21,14 +21,14 @@ import {
 
 export function UpgradeOfferBadge({ hostConfig, licenseVerified, licensePlan, setOpenBuy }) {
   const { _ } = useLingui();
-  const ActivePromotionHookResult = useActivePromotion();
+  const activePromotion = useActivePromotion();
   const [isOwnApp, setIsOwnApp] = useState(false);
   const [dismissedUpgradeOfferPromotionIDs, setDismissedUpgradeOfferPromotionIDs] =
     useDismissedUpgradeOfferPromotionIDs({});
   useEffect(() => {
     setIsOwnApp(isOwnAppUrl(window.location.origin));
   }, []);
-  const promotionId = ActivePromotionHookResult?.promotionId || null;
+  const promotionId = activePromotion?.promotionId || null;
   const promotionUpgradePrice =
     promotionId && licensePlan
       ? getPromotionUpgradePrice({
@@ -56,7 +56,7 @@ export function UpgradeOfferBadge({ hostConfig, licenseVerified, licensePlan, se
             <Trans id="XZFk-E" /* Upgrade to Premium */ />
           </Text>
           <Text block scale="xs" tone="white">
-            {ActivePromotionHookResult.isCyberMonday ? (
+            {activePromotion.isCyberMonday ? (
               <Trans
                 id="i0NUMm"
                 /* Cyber Monday price: {price} */ values={{

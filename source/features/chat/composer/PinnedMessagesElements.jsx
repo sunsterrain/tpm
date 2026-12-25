@@ -1,5 +1,5 @@
 import { Box } from "../../../shared/ui/Box.jsx";
-import { CloseCircleIcon } from "../../../shared/icons/ReactIconsMediumPack.js";
+import { CloseCircleIcon } from "../../../shared/icons/CloseCircleIcon.jsx";
 
 export function ChatPinnedMessageItem(props) {
   return (

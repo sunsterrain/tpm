@@ -2,8 +2,8 @@ import JSZip from "jszip";
 
 export async function pptxToText(data) {
   const archive = await JSZip.loadAsync(data);
-  const slides = archive.file(/^ppt\/slides\/slide\d+\.xml$/).sort((a, b) =>
-    a.name.localeCompare(b.name, "en", {
+  const slides = archive.file(/^ppt\/slides\/slide\d+\.xml$/).sort((firstSlide, secondSlide) =>
+    firstSlide.name.localeCompare(secondSlide.name, "en", {
       numeric: true,
     }),
   );

@@ -23,15 +23,7 @@ export function AiCharactersTitle(props) {
 }
 
 export function RotateAvatarCard(props) {
-  return (
-    <Box
-      noShrink
-      position="relative"
-      w="20"
-      className="group/avatar h-20"
-      {...props}
-    />
-  );
+  return <Box noShrink position="relative" w="20" className="group/avatar h-20" {...props} />;
 }
 
 export function IconUploadOverlay(props) {
@@ -137,7 +129,5 @@ export function AiCharactersSystemInstructionTextArea(props) {
 }
 
 export function CharactersSection(props) {
-  return (
-    <Stack textSize="xs" tone="captionGray" mt="1" textAlign="end" {...props} />
-  );
+  return <Stack textSize="xs" tone="captionGray" mt="1" textAlign="end" {...props} />;
 }

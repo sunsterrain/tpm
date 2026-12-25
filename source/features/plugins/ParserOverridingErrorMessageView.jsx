@@ -10,18 +10,18 @@ export const ParserOverridingErrorMessageView = ({
   overridingErrorMessage,
 }) => {
   const { i18n } = useLingui();
-  const DebouncedValueHookResult = useDebouncedState(json, 300);
+  const debouncedJson = useDebouncedState(json, 300);
   const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
     try {
       setErrorMessage("");
-      if (DebouncedValueHookResult) {
-        parser(DebouncedValueHookResult);
+      if (debouncedJson) {
+        parser(debouncedJson);
       }
     } catch (error) {
       setErrorMessage(overridingErrorMessage || error.message);
     }
-  }, [DebouncedValueHookResult]);
+  }, [debouncedJson]);
   if (errorMessage) {
     return (
       <Stack tone="error" textSize="sm" mt="1">

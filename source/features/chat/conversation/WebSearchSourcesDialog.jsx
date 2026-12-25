@@ -10,7 +10,7 @@ export function WebSearchSourcesDialog({ open, setOpen, sources }) {
       data-element-id="web-search-sources-dialog"
       open={open}
       setOpen={setOpen}
-      extraWide={true}
+      size="xl"
       title={<Trans id="sBJ5MF" /* Sources */ />}
     >
       <Stack mt="4">

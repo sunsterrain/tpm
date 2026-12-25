@@ -13,25 +13,19 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { FullScreenViewerPanel } from "../../../shared/ui/layout/FullScreenViewerPanel.jsx";
 import { ViewerDialogHeader } from "../../../shared/ui/layout/ViewerDialogHeader.jsx";
 import { ViewerDialogTitle } from "../../../shared/ui/text/ViewerDialogTitle.jsx";
-import {
-  TableDocument,
-  TableViewerBackdropPanel,
-} from "./TableViewerDialogViewElements.jsx";
+import { TableDocument, TableViewerBackdropPanel } from "./TableViewerDialogViewElements.jsx";
 
 export function TableViewerDialogView({ children, onClose }) {
   const { _ } = useLingui();
   const tableRef = useRef(null);
-  const ref = useRef(false);
+  const isBackdropPressRef = useRef(false);
   const { copied, copyTable } = useCopyTable();
   const [show, setShow] = useState(true);
   const handleDialogClose = useCallback(() => setShow(false), []);
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
       <Dialog onClose={handleDialogClose} className="relative z-[90]">
-        <FullScreenViewerPanel
-          data-element-id="table-viewer-dialog"
-          transition={true}
-        >
+        <FullScreenViewerPanel data-element-id="table-viewer-dialog" transition={true}>
           <ViewerDialogHeader>
             <ViewerDialogTitle>
               <Trans id="4hJhzz" /* Table */ />
@@ -75,10 +69,10 @@ export function TableViewerDialogView({ children, onClose }) {
           <TableViewerBackdropPanel
             data-element-id="table-viewer-backdrop-panel"
             onPointerDown={(event) => {
-              ref.current = event.target === event.currentTarget;
+              isBackdropPressRef.current = event.target === event.currentTarget;
             }}
             onClick={(event) => {
-              if (event.target === event.currentTarget && ref.current) {
+              if (event.target === event.currentTarget && isBackdropPressRef.current) {
                 handleDialogClose();
               }
             }}

@@ -1,3 +1,4 @@
+import { PluginImportConfirmation } from "./PluginImportConfirmation.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
@@ -10,12 +11,9 @@ import { useInstalledPlugins } from "./useInstalledPlugins.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
-import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { ActionButton } from "../../shared/ui/ActionButton.jsx";
+
 import { ImportErrorHeading } from "../../shared/ui/text/ImportErrorHeading.jsx";
 import { ImportLoadingHeading } from "../../shared/ui/text/ImportLoadingHeading.jsx";
-import { Important0YouAlreadyHText } from "./PluginImportDialogElements.jsx";
 
 const unableToImportPluginMessage = {
   id: "2sahWU" /* Unable to import plugin. Please try again. */,
@@ -24,14 +22,14 @@ const unableToImportPluginMessage = {
 export function PluginImportDialog({
   open,
   setOpen,
-  id,
+  sharedPluginID,
   chatPlugins = [],
   onImport,
 }) {
-  const [isDisabled, setIsDisabled] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
   const [importedPlugin, setImportedPlugin] = useState(null);
   const [userMessage, setUserMessage] = useState(null);
-  const _ = useRouter();
+  const router = useRouter();
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
@@ -41,10 +39,10 @@ export function PluginImportDialog({
   );
   useEffect(() => {
     if (open) {
-      if (id) importPluginByID(id);
+      if (sharedPluginID) importPluginByID(sharedPluginID);
       else {
-        importPluginByID(_?.query?.import_plugin);
-        _.replace(
+        importPluginByID(router?.query?.import_plugin);
+        router.replace(
           {
             pathname: "/",
           },
@@ -55,21 +53,21 @@ export function PluginImportDialog({
         );
       }
     } else setImportedPlugin(null);
-  }, [open, id]);
+  }, [open, sharedPluginID]);
   const isAlreadyInstalled = useMemo(
     () =>
       !!importedPlugin &&
       !!items.find((item) => item.id === importedPlugin.data.id),
     [importedPlugin, items],
   );
-  const importPluginByID = async (id) => {
-    if (id) {
-      setIsDisabled(true);
+  const importPluginByID = async (sharedPluginID) => {
+    if (sharedPluginID) {
+      setIsImporting(true);
       setUserMessage("");
-      if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)) {
+      if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(sharedPluginID)) {
         try {
           const plugin = await PluginImportAndValidation.fetchPluginFromGithub(
-            id,
+            sharedPluginID,
             {
               uuid: uuidv4(),
             },
@@ -87,7 +85,7 @@ export function PluginImportDialog({
           const response = await fetch(
             getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
               "/api/shared_plugins/" +
-              id,
+              sharedPluginID,
             {
               headers: {
                 "Content-Type": "application/json",
@@ -100,12 +98,12 @@ export function PluginImportDialog({
             setUserMessage(
               responseData.userMessage || i18n._(unableToImportPluginMessage),
             );
-            setIsDisabled(false);
+            setIsImporting(false);
             return;
           }
           if (!response.ok) {
             setUserMessage(i18n._(unableToImportPluginMessage));
-            setIsDisabled(false);
+            setIsImporting(false);
             return;
           }
           const responseData = await response.json();
@@ -115,19 +113,19 @@ export function PluginImportDialog({
           console.error(error);
         }
       }
-      setIsDisabled(false);
+      setIsImporting(false);
     }
   };
   return (
     <AppDialog
       data-element-id="plugins-import-dialog"
-      wide={true}
+      size="lg"
       showCloseButton={false}
       open={open}
       setOpen={setOpen}
     >
       <Stack padding="4">
-        {isDisabled ? (
+        {isImporting ? (
           <ImportLoadingHeading>
             <LoadingSpinner />
             <span>
@@ -139,98 +137,16 @@ export function PluginImportDialog({
           <ImportErrorHeading>{userMessage}</ImportErrorHeading>
         ) : null}
         {importedPlugin ? (
-          <Stack textSize="lg" textAlign="center">
-            <Stack my="4" textSize="lg" textAlign="center">
-              <Trans
-                id="zjeHGx"
-                /* Import Plugin <0>{0}</0>? */ values={{
-                  0: importedPlugin?.data?.title,
-                }}
-                components={{
-                  0: <b />,
-                }}
-              />
-            </Stack>
-            <Stack mt="4" textSize="lg" textAlign="center">
-              <TextLink
-                data-element-id="plugins-import-source-link"
-                variant="link"
-                href={
-                  PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)
-                    ? importedPlugin.data?.githubURL
-                    : getApiOrigin(
-                        chatRuntimeContext.serverHostConfig?.orgURL,
-                      ) + `/plugins/${importedPlugin?.id}`
-                }
-                target="_blank"
-              >
-                <Trans id="SZw9tS" /* View Details */ />
-              </TextLink>
-            </Stack>
-            {isAlreadyInstalled && (
-              <Important0YouAlreadyHText>
-                <Trans
-                  id="q1Iujb"
-                  /* <0>⚠️ Important: </0>You already have this plugin. <1/> (ID: {0}).<2/><3/>Do you want to r... */ values={{
-                    0: importedPlugin.data.id,
-                  }}
-                  components={{
-                    0: <b />,
-                    1: <br />,
-                    2: <br />,
-                    3: <br />,
-                  }}
-                />
-              </Important0YouAlreadyHText>
-            )}
-            <CenteredActions mt="6" wrapItems gap="2">
-              <ActionButton
-                data-element-id="plugins-import-confirm-button"
-                onClick={() => {
-                  if (onImport) {
-                    onImport({
-                      ...importedPlugin.data,
-                      internalPlugin: undefined,
-                    });
-                  } else {
-                    setInstalledPlugins((previousInstalledPlugins = []) => [
-                      ...previousInstalledPlugins.filter(
-                        (previousInstalledPlugin) =>
-                          previousInstalledPlugin.id !== importedPlugin.data.id,
-                      ),
-                      {
-                        ...importedPlugin.data,
-                        uuid: uuidv4(),
-                        syncedAt: null,
-                        createdAt: new Date(),
-                        internalPlugin: undefined,
-                      },
-                    ]);
-                  }
-                  setOpen(false);
-                }}
-                gap="2"
-                scale="base"
-                disabled={isDisabled}
-              >
-                {isAlreadyInstalled ? (
-                  <Trans id="2iY5s_" /* Import & Replace */ />
-                ) : (
-                  <Trans id="T_YuOx" /* Import Plugin */ />
-                )}
-              </ActionButton>
-              <ActionButton
-                data-element-id="plugins-import-cancel-button"
-                onClick={() => setOpen(false)}
-                variant="danger"
-                gap="2"
-                scale="base"
-                disabled={isDisabled}
-              >
-                <Trans id="dEgA5A" /* Cancel */ />
-              </ActionButton>
-            </CenteredActions>
-          </Stack>
+          <PluginImportConfirmation
+            importedPlugin={importedPlugin}
+            sharedPluginID={sharedPluginID}
+            chatRuntimeContext={chatRuntimeContext}
+            isAlreadyInstalled={isAlreadyInstalled}
+            onImport={onImport}
+            setInstalledPlugins={setInstalledPlugins}
+            setOpen={setOpen}
+            isDisabled={isImporting}
+          />
         ) : null}
       </Stack>
     </AppDialog>

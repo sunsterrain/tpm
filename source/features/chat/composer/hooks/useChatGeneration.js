@@ -163,9 +163,9 @@ export function useChatGeneration({
     setTimeout(() => {
       const elements = document.querySelectorAll(".tts-play-button");
       if (!elements.length) return;
-      const element = elements[elements.length - 1];
-      if (element) {
-        element.click();
+      const lastElement = elements[elements.length - 1];
+      if (lastElement) {
+        lastElement.click();
       }
     }, 200);
   };
