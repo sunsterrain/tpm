@@ -46,8 +46,8 @@ Open **http://localhost:3000**. In another terminal run `npm run test-start` wit
 | `npm run test-send` | Sends a message to a mocked provider and compares request and reply | a build, `../src` |
 | `npm run test-models` | Opens the model picker and compares it with the original click by click | a build, `../src` |
 | `npm run test-messages` | Edits, regenerates, deletes, queues, stops, forks and resets a chat and compares each step with the original | a build, `../src` |
-| `npm run test-editors` | Steps through the plugin and agent editors and compares each screen with the original. `-- --sweep` presses every button on every tab instead; `--only=text` limits that to buttons whose id contains the text | a build, `../src` |
-| `npm run test-account` | Compares the signed-in screens, about 14 minutes | a build, `../src` |
+| `npm run test-editors` | Steps through the plugin and agent editors and compares each screen with the original. `-- --sweep` presses every button on every tab instead; `--only=text` limits that to buttons whose id contains the text, and `--jobs=N` sets how many browsers work at once (six, or fewer with fewer processor cores) | a build, `../src` |
+| `npm run test-account` | Compares the signed-in screens. Two accounts in two builds, all four runs at the same time; `-- --jobs=1` runs them one after another, which took about 14 minutes | a build, `../src` |
 
 The comparison tests start their own servers and read `source/out`, so build first.
 
@@ -379,7 +379,7 @@ Checked on this tree (`bg`, 2026-12-25, Linux sandbox, Node 24): unit tests 306 
 
 Not run on this tree: the full rebuild from the original export, and the signed-in comparison (`npm run test-account`). The signed-in comparison was clean on the first version of this round (39 screens, 22258 elements, 23 requests; and 12 screens, 6728 elements, 8 requests; 0 differences in both). The second looks round and the `process` import fix came after it.
 
-**Long commands go to the owner.** The full rebuild (13 minutes or more) and `npm run test-account` (about 14 minutes) are not run in the sandbox. Hand over the command and the expected output; the owner runs it and reports back.
+**Long commands go to the owner.** The full rebuild (13 minutes or more) and `npm run test-account` are not run in the sandbox. Hand over the command and the expected output; the owner runs it and reports back.
 
 The original for these comparisons is `src/` from the public TypingMind/typingmind repository (commit `7e7be57`), static build `FyICPhe88Xy1iSb6TIEv7`.
 
@@ -525,6 +525,12 @@ Digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c` (`tpm-
 `build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean unpack.
 
 The owner reported that every test passed on `tpm-rebuild-15.zip` (digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`), the sweep included. That result does not cover this tree. The owner runs builds and tests: finish the code changes, hand over the package with the commands, and wait for the results.
+
+### Faster sweep and account test
+
+`scripts/jobs.mjs` shares a list of work between workers. The sweep lists all 61 buttons first and then compares them in several browsers at once. A page that does not open closes only its own browser context. When up to 12 cases differ in the shared run, they are checked once more, one at a time, and count only when they differ again; every first difference is still printed. The account test runs its four runs at the same time. It still waits 3.6 seconds after each step for the background sync, because moving the clock forward instead could change which step a request belongs to.
+
+Checked only with short starts, with the original on both sides: the list of 61 buttons, six sweep cases with two browsers and one forced failure to open, one forced repeat, and the first one or two screens of all four account runs. The speed on the owner's computer has not been measured. `source/` did not change.
 
 ### Button sweep, 2026-12-25
 

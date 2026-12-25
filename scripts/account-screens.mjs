@@ -3,8 +3,9 @@
 // visible text, every element's box and computed styles, page errors and the requests sent.
 // Nothing leaves the machine: every /api/ call is answered here with fixed data, whatever host it
 // is addressed to, and every other non-local request is aborted.
-// Usage: node scripts/account-screens.mjs [original] [rebuilt]   (default: ../src source/out)
-// Prints a line per screen. A screen that takes longer than STEP_LIMIT stops the run with its name.
+// Usage: node scripts/account-screens.mjs [--jobs=N] [original] [rebuilt]   (default: ../src source/out)
+// Two accounts in two builds make four runs. They run at the same time, each with its own server and browser
+// context; --jobs=1 runs them one after another. Prints a line per screen. A screen that takes longer than STEP_LIMIT stops the run with its name.
 // ACCOUNT_NAME=second runs only the short second account.
 // ACCOUNT_SHOTS=<dir> saves a screenshot of every step. ACCOUNT_ONLY=<root> runs one side.
 import assert from "node:assert/strict";
@@ -13,6 +14,7 @@ import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { jobsOption, shareWork } from "./jobs.mjs";
 import { progress } from "./progress.mjs";
 import { read } from "./appearance.mjs";
 import { welcomeReady } from "./welcome.mjs";
@@ -266,7 +268,7 @@ export async function accountScreens(root, browser, [account, steps, own]) {
       progress(`${root}, ${account}: ${n + 1} of ${steps.length}, ${name}`);
       await withinLimit((async () => {
       try { await act(page); } catch (e) {
-        if (process.env.ACCOUNT_SHOTS) await page.screenshot({ path: `${process.env.ACCOUNT_SHOTS}/failed.png` });
+        if (process.env.ACCOUNT_SHOTS) await page.screenshot({ path: `${process.env.ACCOUNT_SHOTS}/failed-${basename(root)}-${account.split(" ")[0]}.png` });
         throw new Error(`${root}: ${account}: could not reach "${name}": ${e.message.split("\n").slice(0, 3).join(" ")}`);
       }
       await settle(page);
@@ -303,24 +305,32 @@ export function compareScreens(original, rebuilt) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const only = process.env.ACCOUNT_ONLY;
-  const [original, rebuilt] = only ? [only] : [process.argv[2] || "../src", process.argv[3] || "source/out"];
+  const positional = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+  const [original, rebuilt] = only ? [only] : [positional[0] || "../src", positional[1] || "source/out"];
   for (const root of [original, rebuilt]) if (root && !existsSync(join(root, "index.html"))) {
     console.error(`No index.html in ${root}. ${root === rebuilt ? "Run npm run build first." : "Put the original export there."}`);
     process.exit(1);
   }
-  progress(process.env.ACCOUNT_NAME || only ? "starting the browser" : "starting the browser, about 14 minutes in total");
+  const chosen = accounts.filter(([name]) => name.includes(process.env.ACCOUNT_NAME || ""));
+  assert.ok(chosen.length, `No account is called "${process.env.ACCOUNT_NAME}"`);
+  const runs = chosen.flatMap((account) => (only ? [original] : [original, rebuilt]).map((root) => ({ account, root })));
+  const jobs = Math.min(jobsOption(4), runs.length);
+  progress(`starting the browser, ${runs.length} runs, ${jobs === 1 ? "one after another" : `${jobs} at the same time`}`);
   const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
   const problems = [];
   try {
-    for (const account of accounts) {
-      if (process.env.ACCOUNT_NAME && !account[0].includes(process.env.ACCOUNT_NAME)) continue;
-      const a = await accountScreens(original, browser, account);
+    const results = await shareWork(runs, jobs, async ({ account, root }) => {
+      const screens = await accountScreens(root, browser, account);
+      progress(`${root}, ${account[0]}: finished`);
+      return screens;
+    });
+    for (const [name] of chosen) {
+      const [a, b] = results.filter((_, n) => runs[n].account[0] === name);
       if (only) { a.forEach((r) => console.log(show(r))); continue; }
-      const b = await accountScreens(rebuilt, browser, account);
       const found = compareScreens(a, b);
-      problems.push(...found.map((p) => `${account[0]}: ${p}`));
+      problems.push(...found.map((p) => `${name}: ${p}`));
       const total = (f) => a.reduce((n, r) => n + f(r), 0);
-      console.log(`${account[0]}: ${a.length} screens, ${total((r) => r.look.length)} elements, ${total((r) => r.requests.length)} requests, ${total((r) => r.errors.length)} page errors in the original, ${found.length} differences`);
+      console.log(`${name}: ${a.length} screens, ${total((r) => r.look.length)} elements, ${total((r) => r.requests.length)} requests, ${total((r) => r.errors.length)} page errors in the original, ${found.length} differences`);
     }
   } finally {
     await browser.close();

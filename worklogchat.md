@@ -2820,3 +2820,7 @@ Every test passed on `tpm-rebuild-15.zip`. Went through the screens again: moved
 User: okay continue with the next step like you said.
 
 Before packaging, compared the props no component use passes with the earlier trees. One had been lost in this round: the "Add custom model" button would have disappeared. Fixed it and added `check-missing-props`. Older rounds lost none this way. Updated HANDOFF, README and the evidence record, added `docs/RENAMES.md`, and packaged `tpm-rebuild-16.zip`. Not built and not tested in a browser. Next: the owner's results, then HANDOFF section 9.
+
+User: so i got this advice to make the sweep test and the test-account run faster, implement the following: list all the buttons first, then share them between about six workers, each with its own browser, with a --jobs=N option; fix the retry code, which closes other open pages; run the four account runs in parallel. when youve made the changes I will run the test myself to see if they are faster.
+
+Did all of it, in `scripts/jobs.mjs`, `editor-screens.mjs` and `account-screens.mjs`. Added one thing: a few sweep cases that differ in the shared run are checked once more alone. Left the 3-second wait in the account test as it is. `source/` did not change. Ran short starts only. Packaged as `tpm-test-update-17.zip`. Next: the owner's times and results, together with the results for `tpm-rebuild-16.zip`.

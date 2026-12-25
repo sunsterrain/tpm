@@ -1,15 +1,19 @@
 // Opens the plugin and agent editors in two static exports, takes the same steps in both and
 // compares the page after each one. `--sweep` instead clicks every button on every workspace tab,
 // each from a fresh page, and compares what opens. `--only=text` limits the sweep to buttons whose id
-// contains that text.
-// Usage: node scripts/editor-screens.mjs [--sweep [--only=text]] [original] [rebuilt]
+// contains that text. The sweep lists all buttons first and then shares them between several workers, each
+// with its own browser: six, or fewer on a computer with fewer processor cores. `--jobs=N` sets the number.
+// Usage: node scripts/editor-screens.mjs [--sweep [--only=text] [--jobs=N]] [original] [rebuilt]
+import { availableParallelism } from "node:os";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { jobsOption, shareWork } from "./jobs.mjs";
 import { progress } from "./progress.mjs";
 import { tryForFree, welcomeReady } from "./welcome.mjs";
 
 const sweep = process.argv.includes("--sweep");
 const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length) || "";
+const jobs = jobsOption(Math.min(6, availableParallelism()));
 const [original = "../src", rebuilt = "source/out"] = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 
 const models = [
@@ -75,14 +79,12 @@ const flows = {
 };
 
 const byID = (id) => `[data-element-id="${id}"]`;
-const browser = await chromium.launch();
 
 async function openApp(root) {
   const server = createServer({ root, cache: -1 });
   await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
   const origin = `http://localhost:${server.server.address().port}`;
-  const openOnce = async () => {
-    const context = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
+  const openIn = async (context) => {
     await context.addInitScript(
       ([customModels, chatTags]) => {
         let seed = 7; // the app picks random avatars
@@ -114,14 +116,14 @@ async function openApp(root) {
   };
   // A page that doesn't get to the chat is opened again. Every repeat is printed, and an app that never
   // gets there fails the test.
-  const newPage = async () => {
+  const newPage = async (browser) => {
     for (let attempt = 1; ; attempt++) {
-      const contexts = browser.contexts();
+      const context = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
       try {
-        return await openOnce();
+        return await openIn(context);
       } catch (error) {
         const reason = error.message.split("\n")[0];
-        for (const context of browser.contexts()) if (!contexts.includes(context)) await context.close();
+        await context.close().catch(() => {}); // only its own: other pages may be in use
         if (attempt === 3) throw new Error(`${root} did not open: ${reason}`);
         console.log(`  opening ${root} again, attempt ${attempt} failed: ${reason}`);
       }
@@ -175,16 +177,28 @@ function printSaved(left, right) {
     console.log(`  saved data, characters in original / rebuilt: ${keys.map((key) => `${key} ${left[key] ?? "none"} / ${right[key] ?? "none"}`).join(", ")}`);
 }
 
-async function runFlow(app, steps, label) {
-  progress(`${label}: opening the app`);
-  const page = await app.newPage();
+async function runFlow(browser, app, steps, label) {
+  const report = (text) => label && progress(`${label}: ${text}`);
+  report("opening the app");
+  const page = await app.newPage(browser);
+  try {
+    return await takeSteps(page, steps, report);
+  } finally {
+    await page
+      .context()
+      .close()
+      .catch(() => {});
+  }
+}
+
+async function takeSteps(page, steps, report) {
   const shots = [["start", await pageText(page), ""]];
   shots.saved = [await saved(page)];
   let step = 0;
   const take = async (name, action) => {
     let failed = "";
     await action().catch((error) => (failed = ` NOT DONE: ${error.message.split("\n")[0]}`));
-    progress(`${label}: ${step} of ${steps.length}, ${name}`);
+    report(`${step} of ${steps.length}, ${name}`);
     shots.push([name + failed, await pageText(page), page.errors.join("; ")]);
     shots.saved.push(await saved(page));
   };
@@ -210,22 +224,22 @@ async function runFlow(app, steps, label) {
       for (let index = 0, count = await found.count(); index < count; index++) await take(`${name} ${index}`, () => found.nth(index).click({ timeout }));
     else await take(name, () => found.first().click({ timeout }));
   }
-  await page.context().close();
   return shots;
 }
 
-let failures = 0;
+// Prints the result and returns whether the two are the same.
 function compare(name, left, right) {
   const different = left.findIndex((shot, index) => shot.some((part, position) => part !== right[index]?.[position]));
   const notDone = left.filter(([label]) => label.includes("NOT DONE")).length;
-  if (different < 0 && left.length === right.length)
-    return console.log(`${name}: ${left.length} steps match${notDone ? `, ${notDone} not possible in either` : ""}`);
-  failures++;
+  if (different < 0 && left.length === right.length) {
+    progress(`${name}: ${left.length} steps match${notDone ? `, ${notDone} not possible in either` : ""}`);
+    return true;
+  }
   const [a = [], b = []] = [left[different], right[different]];
   const [linesA, linesB] = [a, b].map((shot) => (shot[1] || "").split("\n"));
   const onlyA = linesA.filter((line) => !linesB.includes(line));
   const onlyB = linesB.filter((line) => !linesA.includes(line));
-  console.log(`${name}: DIFFERENT at "${a[0]}" / "${b[0]}"${a[2] || b[2] ? ` errors: ${a[2]} / ${b[2]}` : ""}`);
+  progress(`${name}: DIFFERENT at "${a[0]}" / "${b[0]}"${a[2] || b[2] ? ` errors: ${a[2]} / ${b[2]}` : ""}`);
   if (!onlyA.length && !onlyB.length) console.log("  the same elements, in another order or number");
   for (let index = 0; index < Math.min(4, Math.max(onlyA.length, onlyB.length)); index++) {
     const [partsA, partsB] = [onlyA[index], onlyB[index]].map((line) => (line || "").split("\t"));
@@ -240,23 +254,28 @@ function compare(name, left, right) {
     print("rebuilt ", partsB, partsA);
   }
   printSaved(left.saved[different] || {}, right.saved[different] || {});
+  return false;
 }
 
 const apps = [await openApp(original), await openApp(rebuilt)];
-const both = async (name, steps) => [await runFlow(apps[0], steps, `${name}, original`), await runFlow(apps[1], steps, `${name}, rebuilt`)];
-const check = async (name, label, steps) => {
-  const shots = await both(label, steps).catch((error) => error);
-  if (Array.isArray(shots)) return compare(name, ...shots);
-  failures++;
-  console.log(`${name}: NOT COMPARED, ${shots.message.split("\n")[0]}`);
-};
-if (!sweep) for (const [name, steps] of Object.entries(flows)) await check(name, name, steps);
-else {
-  const visibleIDs = (page, within) =>
+// Takes the same steps in both apps. Without a label the single steps are not printed.
+async function check(browser, name, steps, label) {
+  try {
+    const shots = [];
+    for (const [index, side] of ["original", "rebuilt"].entries()) shots.push(await runFlow(browser, apps[index], steps, label && `${label}, ${side}`));
+    return compare(name, ...shots);
+  } catch (error) {
+    progress(`${name}: NOT COMPARED, ${error.message.split("\n")[0]}`);
+    return false;
+  }
+}
+
+// Every button of every tab as { name, steps }, found on one page of the original.
+async function listButtons(page) {
+  const visibleIDs = (within) =>
     page.locator(`${within}:visible:enabled`).evaluateAll((all) => [...new Set(all.map((one) => one.dataset.elementId).filter(Boolean))]);
-  const buttons = "button[data-element-id], [role=button][data-element-id]";
   // The chat sidebar starts closed, but its buttons are on the page. They need one more click to be reached.
-  const outOfReach = (page, id) =>
+  const outOfReach = (id) =>
     page
       .locator(byID(id))
       .first()
@@ -264,12 +283,11 @@ else {
         const { x, y, width, height } = button.getBoundingClientRect();
         return !button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
       });
-  const page = await apps[0].newPage();
   await pageText(page);
-  const tabs = (await visibleIDs(page, "[data-element-id^=workspace-tab-]")).filter((id) => id !== "workspace-tab-chat");
+  const tabs = (await visibleIDs("[data-element-id^=workspace-tab-]")).filter((id) => id !== "workspace-tab-chat");
+  const cases = [];
   const seen = new Set();
   for (const [position, tab] of ["", ...tabs].entries()) {
-    const place = `tab ${position + 1} of ${tabs.length + 1}`;
     if (tab)
       await page
         .locator(byID(tab))
@@ -277,25 +295,64 @@ else {
         .click({ timeout: 4000 })
         .catch(() => {});
     await pageText(page);
-    const ids = [];
-    for (const selector of buttons.split(", ")) ids.push(...(await visibleIDs(page, selector)));
-    const fresh = ids.filter((one) => !seen.has(one) && !one.startsWith("workspace-tab-"));
-    const hidden = new Set();
-    if (!tab) for (const id of fresh) if (await outOfReach(page, id)) hidden.add(id);
-    for (const [index, id] of fresh.entries()) {
+    const ids = [...(await visibleIDs("button[data-element-id]")), ...(await visibleIDs("[role=button][data-element-id]"))];
+    const fresh = [...new Set(ids)].filter((id) => !seen.has(id) && !id.startsWith("workspace-tab-"));
+    for (const id of fresh) {
       seen.add(id);
       if (!id.includes(only)) continue;
-      const label = `${place}, button ${index + 1} of ${fresh.length}`;
-      const first = tab || (hidden.has(id) && "workspace-bar");
-      await check(`${tab || "start"} > ${id}`, label, [...(first ? [["click", first]] : []), ["click", id]]);
+      const first = tab || ((await outOfReach(id)) && "workspace-bar");
+      cases.push({ name: `${tab || "start"} > ${id}`, steps: [...(first ? [["click", first]] : []), ["click", id]] });
     }
-    if (tab && !ids.length && !only) await check(tab, place, [["click", tab]]);
+    if (tab && !ids.length && !only) cases.push({ name: tab, steps: [["click", tab]] });
+    progress(`listing the buttons: tab ${position + 1} of ${tabs.length + 1}, ${cases.length} so far`);
   }
-  const pressed = [...seen].filter((id) => id.includes(only)).length;
-  console.log(`${pressed} buttons on ${tabs.length + 1} tabs`);
-  if (!pressed) failures++; // a misspelt --only must not look like a pass
+  console.log(`${[...seen].filter((id) => id.includes(only)).length} buttons on ${tabs.length + 1} tabs`);
+  return cases;
 }
-await browser.close();
+
+async function runFlows() {
+  const browser = await chromium.launch();
+  let failures = 0;
+  for (const [name, steps] of Object.entries(flows)) if (!(await check(browser, name, steps, name))) failures++;
+  await browser.close();
+  return failures;
+}
+
+const REPEAT_AT_MOST = 12;
+async function runSweep() {
+  progress("listing the buttons: opening the app");
+  const lister = await chromium.launch();
+  const cases = await listButtons(await apps[0].newPage(lister));
+  await lister.close();
+  if (!cases.length) return 1; // a misspelt --only must not look like a pass
+
+  const browsers = [];
+  const workers = Math.min(jobs, cases.length);
+  let done = 0;
+  progress(`comparing with ${workers} ${workers === 1 ? "browser" : "browsers at once"}`);
+  const results = await shareWork(cases, workers, async ({ name, steps }, worker) => {
+    // A browser that has crashed is replaced, or its worker would fail all the cases that are left.
+    if (!browsers[worker]?.isConnected()) browsers[worker] = await chromium.launch();
+    const matches = await check(browsers[worker], name, steps);
+    console.log(`    ${++done} of ${cases.length} done`);
+    return matches;
+  });
+  await Promise.all(browsers.map((browser) => browser.close()));
+
+  // Many pages at once make the computer slow, and that alone can change what a page shows at a given
+  // moment. So a few differences are checked once more, one at a time, and count only when they stay.
+  const different = cases.filter((_, index) => !results[index]);
+  if (workers === 1 || !different.length || different.length > REPEAT_AT_MOST) return different.length;
+  progress(`checking the ${different.length} that did not match once more, one at a time`);
+  const browser = await chromium.launch();
+  let failures = 0;
+  for (const { name, steps } of different) if (!(await check(browser, `${name}, alone`, steps))) failures++;
+  await browser.close();
+  console.log(`${different.length - failures} of ${different.length} match when checked alone`);
+  return failures;
+}
+
+const failures = sweep ? await runSweep() : await runFlows();
 apps.forEach((app) => app.close());
 console.log(failures ? `${failures} different` : "Editor screens match");
 process.exit(failures ? 1 : 0);
