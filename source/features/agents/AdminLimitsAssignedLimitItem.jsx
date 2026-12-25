@@ -25,7 +25,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { AssignmentSelect } from "../../shared/ui/fields/AssignmentSelect.jsx";
+import { AssignmentSelect } from "./ui/AssignmentSelect.jsx";
 import { AdminLimitsAssignedLimitItemFrame } from "./AdminLimitsAssignedLimitItemFrame.jsx";
 
 export function AdminLimitsAssignedLimitItem({
@@ -49,9 +49,7 @@ export function AdminLimitsAssignedLimitItem({
     try {
       setIsLoading(true);
       setErrorMessage("");
-      const response = await fetch("/api/hosted/limit-groups").then(
-        (response) => response.json(),
-      );
+      const response = await fetch("/api/hosted/limit-groups").then((response) => response.json());
       setLimitGroups(response);
     } catch (error) {
       setErrorMessage(somethingWentWrongMessage);
@@ -69,9 +67,9 @@ export function AdminLimitsAssignedLimitItem({
         entityID: entityID || "",
       });
       const mapped = (
-        await fetch(
-          `/api/hosted/entity-limits?${uRLSearchParams.toString()}`,
-        ).then((response) => response.json())
+        await fetch(`/api/hosted/entity-limits?${uRLSearchParams.toString()}`).then((response) =>
+          response.json(),
+        )
       ).map(resetEmptyExcludeRule);
       setLimits(mapped);
       onLimitsFetched?.(mapped);
@@ -137,8 +135,7 @@ export function AdminLimitsAssignedLimitItem({
                           onConfirmed={() => {
                             setLimits((previousLimits) =>
                               previousLimits.filter(
-                                (previousLimit) =>
-                                  previousLimit.id !== limit.id,
+                                (previousLimit) => previousLimit.id !== limit.id,
                               ),
                             );
                           }}
@@ -182,10 +179,7 @@ export function AdminLimitsAssignedLimitItem({
                           limit,
                           i18n,
                         }).map((limitGroupOption) => (
-                          <option
-                            value={limitGroupOption.value}
-                            key={limitGroupOption.value}
-                          >
+                          <option value={limitGroupOption.value} key={limitGroupOption.value}>
                             {limitGroupOption.label}
                           </option>
                         ))}
@@ -212,10 +206,7 @@ export function AdminLimitsAssignedLimitItem({
                               : {
                                   ...previousLimit,
                                   appliedRule,
-                                  userTags:
-                                    appliedRule === "all"
-                                      ? []
-                                      : previousLimit.userTags,
+                                  userTags: appliedRule === "all" ? [] : previousLimit.userTags,
                                 },
                           ),
                         );
@@ -281,9 +272,7 @@ export function AdminLimitsAssignedLimitItem({
                         )}
                         {isRuleMissingUserTags(limit) ? (
                           <Paragraph scale="sm" tone="danger" mt="1">
-                            <Trans
-                              id="qX6B6e" /* Select at least one user group. */
-                            />
+                            <Trans id="qX6B6e" /* Select at least one user group. */ />
                           </Paragraph>
                         ) : null}
                       </>

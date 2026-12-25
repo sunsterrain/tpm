@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useExtensionURLs } from "./appPreferences.js";
@@ -5,7 +6,6 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { OrangeNote } from "../../shared/ui/common/OrangeNote.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.jsx";
@@ -38,11 +38,11 @@ export function SettingsExtensionsLearnMoreLink() {
           <Trans id="8RknI_" /* (Learn More) */ />
         </SettingsExtensionsLearnMoreLinkFrame>
       </Stack>
-      <OrangeNote>
+      <Text as="div" scale="xs" tone="warning">
         <Trans
           id="2T68PV" /* Note: Extensions have full access to the application and can read and modify any data. Onl... */
         />
-      </OrangeNote>
+      </Text>
       <EnterExtensionUrlRow>
         <GrayableTextField
           data-element-id="settings-extensions-url-input"
@@ -113,7 +113,7 @@ export function SettingsExtensionsLearnMoreLink() {
         </ActionButton>
       </EnterExtensionUrlRow>
       {showOrangeNote ? (
-        <OrangeNote>
+        <Text as="div" scale="xs" tone="warning">
           <Trans
             id="ZbQrfp" /* Extensions changed. Please restart the application to apply changes. */
           />{" "}
@@ -127,7 +127,7 @@ export function SettingsExtensionsLearnMoreLink() {
           >
             <Trans id="u6QeR6" /* Restart Now */ />
           </LinkButton>
-        </OrangeNote>
+        </Text>
       ) : null}
       {errorMessage && (
         <ErrorMessage scale="xs" mt="2">
@@ -148,9 +148,7 @@ export function SettingsExtensionsLearnMoreLink() {
               data-element-id="settings-extensions-uninstall-button"
               onConfirmed={() => {
                 setExtensionURLs(
-                  extensionURLs.filter(
-                    (extensionURL2) => extensionURL2 !== extensionURL,
-                  ),
+                  extensionURLs.filter((extensionURL2) => extensionURL2 !== extensionURL),
                 );
                 setShowOrangeNote(true);
               }}

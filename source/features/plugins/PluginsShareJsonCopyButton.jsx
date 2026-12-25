@@ -2,14 +2,13 @@ import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { PillButton } from "../../shared/ui/PillButton.jsx";
-import { Highlight } from "../../shared/ui/Highlight.jsx";
+import { Highlight } from "../chat/conversation/Highlight.jsx";
 
 export function PluginsShareJsonCopyButton({ plugin }) {
   const { _ } = useLingui();
   const [isCopied, setIsCopied] = useState(false);
   const getRestJSON = () => {
-    const { system, org, isServerPlugin, deletedAt, syncedAt, ...rest } =
-      plugin;
+    const { system, org, isServerPlugin, deletedAt, syncedAt, ...rest } = plugin;
     return JSON.stringify(rest, null, 4);
   };
   if (plugin) {
@@ -45,8 +44,7 @@ export function PluginsShareJsonCopyButton({ plugin }) {
               const element = window.document.createElement("a");
               element.setAttribute(
                 "href",
-                "data:application/json;charset=utf-8," +
-                  encodeURIComponent(getRestJSON()),
+                "data:application/json;charset=utf-8," + encodeURIComponent(getRestJSON()),
               );
               element.setAttribute("download", `plugin-${plugin.uuid}.json`);
               element.click();

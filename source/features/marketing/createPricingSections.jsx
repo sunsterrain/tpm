@@ -6,10 +6,7 @@ import {
   SearchIcon,
   LightbulbIcon,
 } from "../../shared/icons/ClockSearchAndUtilityIcons.jsx";
-import {
-  ChatEditIcon,
-  BranchSplitIcon,
-} from "../../shared/icons/EditChatAndExternalLinkIcons.jsx";
+import { ChatEditIcon, BranchSplitIcon } from "../../shared/icons/EditChatAndExternalLinkIcons.jsx";
 import { PlayIcon } from "../../shared/icons/PlayIcon.jsx";
 import { CommandKeyIcon } from "../../shared/icons/CommandKeyIcon.jsx";
 import { SidebarLayoutIcon } from "../../shared/icons/SidebarLayoutIcon.jsx";
@@ -34,10 +31,8 @@ import { SunIcon } from "../../shared/icons/SunIcon.jsx";
 import { SlidersIcon } from "../../shared/icons/SlidersIcon.jsx";
 import { ShuffleIcon } from "../../shared/icons/ShuffleIcon.jsx";
 import { NetworkNodesIcon } from "../../shared/icons/NetworkNodesIcon.jsx";
-import {
-  MagicWandIcon,
-  PencilLineIcon,
-} from "../../services/storage/ChatStorage.jsx";
+import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
+import { PencilLineIcon } from "../../shared/icons/PencilLineIcon.jsx";
 import { ChatBubbleIcon } from "../../shared/icons/ChatBubbleIcon.jsx";
 import { CoinsIcon } from "../../shared/icons/CoinsIcon.jsx";
 import { StrokePath } from "../../shared/ui/StrokePath.jsx";
@@ -119,12 +114,7 @@ export function createPricingSections() {
           ],
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -215,12 +205,7 @@ export function createPricingSections() {
           }) {
             secondaryfill = secondaryfill || fill;
             return (
-              <SvgIcon
-                height={height}
-                width={width}
-                viewBox="0 0 18 18"
-                {...rest}
-              >
+              <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
                 <g fill={fill}>
                   <path
                     d="M10.704 6.042L8.396 4.696C7.999 4.464 7.5 4.751 7.5 5.211V7.904C7.5 8.364 7.999 8.651 8.396 8.419L10.704 7.073C11.098 6.843 11.098 6.272 10.704 6.042Z"
@@ -254,12 +239,7 @@ export function createPricingSections() {
             id: "tESA53" /* 50+ built-in AI agents */,
           },
           icons: [
-            function ({
-              className = "",
-              width = "18px",
-              height = "18px",
-              ...rest
-            }) {
+            function ({ className = "", width = "18px", height = "18px", ...rest }) {
               return (
                 <SvgIcon
                   className={className}
@@ -283,12 +263,7 @@ export function createPricingSections() {
                 </SvgIcon>
               );
             },
-            function ({
-              className = "",
-              width = "18px",
-              height = "18px",
-              ...rest
-            }) {
+            function ({ className = "", width = "18px", height = "18px", ...rest }) {
               return (
                 <SvgIcon
                   className={className}
@@ -323,12 +298,7 @@ export function createPricingSections() {
                 </SvgIcon>
               );
             },
-            function ({
-              className = "",
-              width = "18px",
-              height = "18px",
-              ...rest
-            }) {
+            function ({ className = "", width = "18px", height = "18px", ...rest }) {
               return (
                 <SvgIcon
                   className={className}
@@ -355,12 +325,7 @@ export function createPricingSections() {
           ],
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -397,12 +362,7 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -593,12 +553,7 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -638,12 +593,7 @@ export function createPricingSections() {
       },
       items: [
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -659,14 +609,7 @@ export function createPricingSections() {
                   strokeWidth="1.5"
                   stroke="currentColor"
                 >
-                  <rect
-                    x="2.75"
-                    y="2.75"
-                    width="4.5"
-                    height="4.5"
-                    rx={1}
-                    ry={1}
-                  />
+                  <rect x="2.75" y="2.75" width="4.5" height="4.5" rx={1} ry={1} />
                   <circle cx={5} cy={13} r="2.5" />
                   <line x1={13} y1="10.5" x2={13} y2="15.5" />
                   <line x1="10.5" y1={13} x2="15.5" y2={13} />
@@ -704,12 +647,7 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -857,12 +795,7 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -980,12 +913,7 @@ export function createPricingSections() {
             const width = items.width || "1em";
             const height = items.height || "1em";
             return (
-              <SvgIcon
-                height={height}
-                width={width}
-                viewBox="0 0 18 18"
-                {...items}
-              >
+              <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...items}>
                 <g fill={fill}>
                   <rect
                     height="13.5"
@@ -1107,12 +1035,7 @@ export function createPricingSections() {
             const width = items.width || "1em";
             const height = items.height || "1em";
             return (
-              <SvgIcon
-                height={height}
-                width={width}
-                viewBox="0 0 18 18"
-                {...items}
-              >
+              <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...items}>
                 <g fill={fill}>
                   <rect
                     height="12.5"
@@ -1227,12 +1150,7 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -1332,12 +1250,7 @@ export function createPricingSections() {
           },
         },
         {
-          icon: function ({
-            className = "",
-            width = "18px",
-            height = "18px",
-            ...rest
-          }) {
+          icon: function ({ className = "", width = "18px", height = "18px", ...rest }) {
             return (
               <SvgIcon
                 className={className}
@@ -1354,14 +1267,7 @@ export function createPricingSections() {
                   stroke="currentColor"
                 >
                   <path d="M5.75,6.75V4c0-1.795,1.455-3.25,3.25-3.25h0c1.795,0,3.25,1.455,3.25,3.25v2.75" />
-                  <rect
-                    x="3.75"
-                    y="6.75"
-                    width="10.5"
-                    height="6.5"
-                    rx={1}
-                    ry={1}
-                  />
+                  <rect x="3.75" y="6.75" width="10.5" height="6.5" rx={1} ry={1} />
                   <circle
                     cx="2.25"
                     cy="16.75"

@@ -5,7 +5,7 @@ import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIco
 import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
 import { MenuItem } from "@headlessui/react";
 import { useLingui } from "@lingui/react";
-import { Highlight } from "../../shared/ui/Highlight.jsx";
+import { Highlight } from "../chat/conversation/Highlight.jsx";
 import { useAttachmentViewer } from "../attachments/AttachmentAndImageViewer.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getBlobPresignTokens } from "../attachments/getBlobPresignTokens.js";
@@ -13,10 +13,7 @@ import {
   extractAttachmentRefIds,
   replaceAttachmentReferences,
 } from "../attachments/AttachmentReferenceResolver.js";
-import {
-  getBlobAsDataURL,
-  IS_SELF_HOSTED_BUILD,
-} from "../../services/storage/ChatStorage.jsx";
+import { getBlobAsDataURL, IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.js";
 import { toast } from "react-hot-toast";
 import {
   BUTTON_BASE_CLASS,
@@ -33,7 +30,7 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { MenuTrigger } from "../../shared/ui/MenuTrigger.jsx";
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.jsx";
-import { SmallCheckIcon } from "../../shared/ui/icons/SmallCheckIcon.jsx";
+import { SmallCheckIcon } from "./ui/SmallCheckIcon.jsx";
 import { SmallEyeIcon } from "../../shared/ui/icons/SmallEyeIcon.jsx";
 import {
   ArtifactCopiedIcon,
@@ -49,12 +46,10 @@ const presignSyncedAttachments = async (items) => {
     (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
   );
   const blobPresignTokens = filtered.length
-    ? await getBlobPresignTokens(filtered.map((item) => item.sync)).catch(
-        (error) => {
-          console.error("Failed to presign HTML attachment URLs", error);
-          return [];
-        },
-      )
+    ? await getBlobPresignTokens(filtered.map((item) => item.sync)).catch((error) => {
+        console.error("Failed to presign HTML attachment URLs", error);
+        return [];
+      })
     : [];
   return Object.fromEntries(
     (
@@ -64,18 +59,17 @@ const presignSyncedAttachments = async (items) => {
             const url = item.sync.url.includes("presign_token=")
               ? item.sync.url
               : blobPresignTokens.find(
-                  (blobPresignToken) =>
-                    blobPresignToken.blobID === item.sync.blobID,
+                  (blobPresignToken) => blobPresignToken.blobID === item.sync.blobID,
                 )?.url;
             return [item.id, url];
           }
           if (item.metadata?.localBlobID) {
-            const blobAsDataURL = await getBlobAsDataURL(
-              item.metadata.localBlobID,
-            ).catch((error) => {
-              console.error("Failed to read local HTML attachment", error);
-              return null;
-            });
+            const blobAsDataURL = await getBlobAsDataURL(item.metadata.localBlobID).catch(
+              (error) => {
+                console.error("Failed to read local HTML attachment", error);
+                return null;
+              },
+            );
             return [item.id, blobAsDataURL];
           }
           return item.metadata?.base64?.startsWith("data:")
@@ -87,20 +81,9 @@ const presignSyncedAttachments = async (items) => {
   );
 };
 
-function InlineViewIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+function InlineViewIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <rect
           height="12.5"
@@ -132,20 +115,9 @@ function InlineViewIcon({
   );
 }
 
-function SidePanelIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+function SidePanelIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <line
           fill="none"
@@ -187,9 +159,7 @@ const LOCAL_SANDBOX_DOMAIN = "typingcloud.local";
 const DISABLED_CLASSES = "disabled:opacity-50 disabled:cursor-not-allowed";
 function openArtifactInNewWindow({ source }) {
   const url = (({ host } = {}) => {
-    const hostWithPort = String(
-      (host ?? window.location.host) || "",
-    ).toLowerCase();
+    const hostWithPort = String((host ?? window.location.host) || "").toLowerCase();
     const hostname = String(hostWithPort || "")
       .split(":")[0]
       .toLowerCase();
@@ -199,11 +169,7 @@ function openArtifactInNewWindow({ source }) {
       hostname.endsWith("." + LOCAL_SANDBOX_DOMAIN)
     )
       return "http://localhost:8151/sandbox";
-    const lowerCased = crypto
-      .randomUUID()
-      .replace(/-/g, "")
-      .slice(0, 16)
-      .toLowerCase();
+    const lowerCased = crypto.randomUUID().replace(/-/g, "").slice(0, 16).toLowerCase();
     return `https://${lowerCased}.typing.link/sandbox`;
   })();
   const port = window.open(
@@ -236,17 +202,13 @@ function openArtifactInNewWindow({ source }) {
 function useHTMLWithAttachments(html) {
   const { attachmentRegistry } = useAttachmentViewer();
   const attachmentRefIds = useMemo(() => extractAttachmentRefIds(html), [html]);
-  const joined = attachmentRefIds
-    .filter((item) => attachmentRegistry?.[item])
-    .join(",");
+  const joined = attachmentRefIds.filter((item) => attachmentRegistry?.[item]).join(",");
   const [previewReport, setPreviewReport] = useState(null);
   useEffect(() => {
     if (!attachmentRefIds.length) return;
     let isCancelled = false;
     presignSyncedAttachments(
-      attachmentRefIds
-        .map((item) => attachmentRegistry?.[item])
-        .filter(Boolean),
+      attachmentRefIds.map((item) => attachmentRegistry?.[item]).filter(Boolean),
     ).then((urls) => {
       if (!isCancelled) {
         setPreviewReport({
@@ -290,8 +252,7 @@ export function ArtifactPreviewAndToolbar({
   fillViewport,
 }) {
   const { _ } = useLingui();
-  const contentHeight2 =
-    contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3);
+  const contentHeight2 = contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3);
   const [isCopied, setIsCopied] = useState(false);
   const [selected, setSelected] = useState(false);
   const isMissing = !IS_SELF_HOSTED_BUILD;
@@ -403,19 +364,13 @@ export function ArtifactPreviewAndToolbar({
           label: _({
             id: "enkk1U" /* View inline in chat */,
           }),
-          icon: (
-            <InlineViewIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-          ),
+          icon: <InlineViewIcon className="w-4 h-4 shrink-0" aria-hidden="true" />,
           onClick: onUnpinArtifacts,
         }
       : null,
   ].filter(Boolean);
   return (
-    <div
-      className={
-        fillViewport ? "flex h-full min-h-0 flex-col overflow-hidden" : ""
-      }
-    >
+    <div className={fillViewport ? "flex h-full min-h-0 flex-col overflow-hidden" : ""}>
       <div
         className={
           fillViewport
@@ -451,9 +406,7 @@ export function ArtifactPreviewAndToolbar({
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 "px-2.5",
-                viewOption.selected
-                  ? TAB_BUTTON_ACTIVE_CLASS
-                  : TAB_BUTTON_HOVER_CLASS,
+                viewOption.selected ? TAB_BUTTON_ACTIVE_CLASS : TAB_BUTTON_HOVER_CLASS,
               )}
               onClick={viewOption.onClick}
               key={viewOption.key}
@@ -553,9 +506,7 @@ export function ArtifactPreviewAndToolbar({
       </div>
       <Stack
         position="relative"
-        className={joinClassNames(
-          fillViewport ? "min-h-0 flex-1 overflow-hidden" : "my-4",
-        )}
+        className={joinClassNames(fillViewport ? "min-h-0 flex-1 overflow-hidden" : "my-4")}
       >
         {html === null ? (
           <ArtifactLoading>
@@ -582,11 +533,7 @@ export function ArtifactPreviewAndToolbar({
             style={{
               height: fillViewport ? "100%" : contentHeight2,
             }}
-            className={
-              fillViewport
-                ? "block h-full w-full border-0"
-                : "w-full rounded-md"
-            }
+            className={fillViewport ? "block h-full w-full border-0" : "w-full rounded-md"}
             ref={iframeRef}
             title={_({
               id: "KJPQX4" /* Artifact preview */,

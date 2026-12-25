@@ -4,10 +4,7 @@ import { TrashIcon } from "../../../shared/icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { DownloadIcon } from "../../../shared/icons/DownloadIcon.jsx";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
-import {
-  CloudOffIcon,
-  WidgetsIcon,
-} from "../../../shared/icons/CloudOffAndGridIcons.jsx";
+import { CloudOffIcon, WidgetsIcon } from "../../../shared/icons/CloudOffAndGridIcons.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { CloudFilledIcon } from "../../../shared/icons/CloudFilledIcon.jsx";
 import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.js";
@@ -19,7 +16,7 @@ import {
   toTimestamp,
   VIEW_GRID,
 } from "./chatFilesPanelHelpers.js";
-import { EqualsIcon } from "../../../services/storage/ChatStorage.jsx";
+import { EqualsIcon } from "../../../shared/icons/EqualsIcon.jsx";
 import { SearchIcon } from "../../../shared/icons/ClockSearchAndUtilityIcons.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { AttachmentBlobUrlHook } from "../../attachments/AttachmentBlobUrlHook.jsx";
@@ -98,10 +95,7 @@ export function ChatFileActions({
     () => [
       ...attachments.map((attachment) => ({
         ...attachment,
-        key:
-          attachment.attachmentID ||
-          attachment.blobID ||
-          attachment.localBlobID,
+        key: attachment.attachmentID || attachment.blobID || attachment.localBlobID,
       })),
       ...(internalDataSize == null
         ? []
@@ -131,31 +125,23 @@ export function ChatFileActions({
   const matchesFilter = (attachment, id) =>
     id === FILE_FILTER.ALL ||
     (!attachment.internal &&
-      (id === FILE_FILTER.MEDIA) ===
-        isMediaMimeType(attachment.metadata?.type));
+      (id === FILE_FILTER.MEDIA) === isMediaMimeType(attachment.metadata?.type));
   const visibleFiles = useMemo(() => {
     const lowerCased = searchText.trim().toLowerCase();
     return fileEntries
       .filter(
         (fileEntry) =>
           matchesFilter(fileEntry, id) &&
-          (!lowerCased ||
-            (fileEntry.metadata?.name || "")
-              .toLowerCase()
-              .includes(lowerCased)),
+          (!lowerCased || (fileEntry.metadata?.name || "").toLowerCase().includes(lowerCased)),
       )
-      .sort(
-        (left, right) =>
-          toTimestamp(right.createdAt) - toTimestamp(left.createdAt),
-      );
+      .sort((left, right) => toTimestamp(right.createdAt) - toTimestamp(left.createdAt));
   }, [fileEntries, id, searchText]);
   const fileCountByFilter = useMemo(
     () =>
       Object.fromEntries(
         Object.values(FILE_FILTER).map((item) => [
           item,
-          fileEntries.filter((attachment) => matchesFilter(attachment, item))
-            .length,
+          fileEntries.filter((attachment) => matchesFilter(attachment, item)).length,
         ]),
       ),
     [fileEntries],
@@ -274,9 +260,7 @@ export function ChatFileActions({
     ) : isImageAttachment(attachment) ? (
       <AttachmentBlobUrlHook
         attachment={{
-          type: isImageAttachment(attachment)
-            ? "tm_image_file"
-            : "tm_blob_file",
+          type: isImageAttachment(attachment) ? "tm_image_file" : "tm_blob_file",
           metadata: {
             ...attachment.metadata,
             ...(attachment.localBlobID
@@ -301,10 +285,7 @@ export function ChatFileActions({
             <CoverImage src={blobURL} alt={attachment.metadata?.name || ""} />
           ) : (
             <CenteredRow fullWidth fullHeight>
-              <AttachmentTypeIcon
-                attachment={attachment}
-                className={iconClassName}
-              />
+              <AttachmentTypeIcon attachment={attachment} className={iconClassName} />
             </CenteredRow>
           )
         }
@@ -363,9 +344,7 @@ export function ChatFileActions({
             data-tooltip-content={i18n._({
               id: "A1taO8" /* Search */,
             })}
-            onClick={() =>
-              showSearchInput ? closeSearch() : setShowSearchInput(true)
-            }
+            onClick={() => (showSearchInput ? closeSearch() : setShowSearchInput(true))}
             className={el(showSearchInput)}
           >
             <SearchIcon className="w-4 h-4" />
@@ -452,9 +431,7 @@ export function ChatFileActions({
               }}
               data-tooltip-id="global"
               data-tooltip-content={
-                attachment.internal
-                  ? internalFileHint
-                  : attachment.metadata?.name || ""
+                attachment.internal ? internalFileHint : attachment.metadata?.name || ""
               }
               key={attachment.key}
             >
@@ -470,9 +447,7 @@ export function ChatFileActions({
                       })}
                   </TruncatedCaption>
                   {attachment.internal ? (
-                    <TruncatedCaption>
-                      {formatBytes(attachment.metadata.size)}
-                    </TruncatedCaption>
+                    <TruncatedCaption>{formatBytes(attachment.metadata.size)}</TruncatedCaption>
                   ) : null}
                 </AttachmentSection>
               )}
@@ -527,9 +502,7 @@ export function ChatFileActions({
                         id: "MZLSHw" /* attachment */,
                       })}
                   </Text>
-                  <ChatFileSize>
-                    {formatBytes(attachment.metadata?.size || 0)}
-                  </ChatFileSize>
+                  <ChatFileSize>{formatBytes(attachment.metadata?.size || 0)}</ChatFileSize>
                 </GrowingTextColumn>
               </button>
               {attachment.internal ? null : (

@@ -1,10 +1,10 @@
+import { StatusDot } from "../../../shared/ui/StatusDot.jsx";
 import { StyledTextarea } from "../../../shared/ui/StyledTextarea.jsx";
 import { useId } from "react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { OrangeDot } from "../../../shared/ui/common/OrangeDot.jsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
 import { OutputCustomInstructionsSettingTitle } from "./OutputCustomInstructionsSettingTitle.jsx";
 
@@ -16,15 +16,8 @@ export function OutputCustomInstructionsSettingContainer({
   const id = useId();
   const matches = outputCustomInstructions.trim() !== "";
   return (
-    <Column
-      data-element-id="output-custom-instructions-setting-container"
-      gapY="1"
-    >
-      <Row
-        data-element-id="output-custom-instructions-setting-header"
-        justify="start"
-        gap="2"
-      >
+    <Column data-element-id="output-custom-instructions-setting-container" gapY="1">
+      <Row data-element-id="output-custom-instructions-setting-header" justify="start" gap="2">
         <OutputCustomInstructionsSettingTitle
           data-element-id="output-custom-instructions-setting-title"
           htmlFor={id}
@@ -33,7 +26,7 @@ export function OutputCustomInstructionsSettingContainer({
         </OutputCustomInstructionsSettingTitle>
         {matches ? (
           <>
-            <OrangeDot />
+            <StatusDot tone="attention" />
             <LinkButton
               type="button"
               data-element-id="output-custom-instructions-reset-button"

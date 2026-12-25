@@ -5,7 +5,7 @@ import { Trans } from "@lingui/react";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { PlusIcon } from "../../../shared/icons/ReactIconsLargeSolidPack.js";
-import { RoomyTextField } from "../../../shared/ui/fields/RoomyTextField.jsx";
+import { RoomyTextField } from "../ui/RoomyTextField.jsx";
 
 export function AgentsEditorConversationStarterAddButton({
   _,

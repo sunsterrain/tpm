@@ -1,11 +1,7 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { ClockIcon } from "../../shared/icons/ClockIcon.jsx";
 import { useReviewMetrics } from "../account/accountPreferences.js";
-import {
-  CloseThinIcon,
-  SmileIcon,
-  FrownIcon,
-} from "../../shared/icons/ReactIconsMediumPack.js";
+import { CloseThinIcon, SmileIcon, FrownIcon } from "../../shared/icons/ReactIconsMediumPack.js";
 import { trackVercelEvent } from "../account/accountHelpers.js";
 import { countUserChats } from "../chat/history/chatList.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
@@ -22,7 +18,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { ExperienceRatingButton } from "../../shared/ui/buttons/ExperienceRatingButton.jsx";
+import { ExperienceRatingButton } from "./ui/ExperienceRatingButton.jsx";
 import {
   GoodRow,
   HowsTypingMindWorkingForYouHeading,
@@ -37,18 +33,12 @@ import {
 
 function canAskForReview(reviewState) {
   if (reviewState.reviewLinkCreatedCount >= 10) return false;
-  const snoozedAt =
-    reviewState.snoozedAt && new Date(reviewState.snoozedAt).getTime();
+  const snoozedAt = reviewState.snoozedAt && new Date(reviewState.snoozedAt).getTime();
   const lastReviewLinkCreatedAt =
-    reviewState.lastReviewLinkCreatedAt &&
-    new Date(reviewState.lastReviewLinkCreatedAt).getTime();
+    reviewState.lastReviewLinkCreatedAt && new Date(reviewState.lastReviewLinkCreatedAt).getTime();
   if (snoozedAt && snoozedAt > lastReviewLinkCreatedAt) {
     if (Date.now() < snoozedAt + 6048e5) return false;
-  } else if (
-    lastReviewLinkCreatedAt &&
-    Date.now() - lastReviewLinkCreatedAt < 2592e6
-  )
-    return false;
+  } else if (lastReviewLinkCreatedAt && Date.now() - lastReviewLinkCreatedAt < 2592e6) return false;
   return true;
 }
 
@@ -71,11 +61,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
         !((await countUserChats()) < 10)
       ) {
         try {
-          const {
-            reviewLink,
-            lastReviewLinkCreatedAt,
-            reviewLinkCreatedCount,
-          } =
+          const { reviewLink, lastReviewLinkCreatedAt, reviewLinkCreatedCount } =
             (await fetch(resolveApiOrigin() + "/api/request-review-link", {
               headers: {
                 "Content-Type": "application/json",
@@ -101,11 +87,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
               reviewLinkCreatedCount,
             }));
           }
-          if (
-            !reviewLink ||
-            (requestShowTip && !requestShowTip("TIP_REVIEW_APP"))
-          )
-            return;
+          if (!reviewLink || (requestShowTip && !requestShowTip("TIP_REVIEW_APP"))) return;
           setSrc(reviewLink);
         } catch (error) {
           if (error.name === "AbortError") {
@@ -163,10 +145,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   trackVercelEvent("close-review-widget");
                 }
               }}
-              className={joinClassNames(
-                "duration-200",
-                showHeading && "absolute end-4",
-              )}
+              className={joinClassNames("duration-200", showHeading && "absolute end-4")}
             >
               <CloseThinIcon size={20} />
             </ReviewWidgetCloseButton>
@@ -177,9 +156,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
           <Stack
             rounded="lg"
             overflow="hidden"
-            className={joinClassNames(
-              !showHeading && "w-[1px] h-[1px] opacity-0",
-            )}
+            className={joinClassNames(!showHeading && "w-[1px] h-[1px] opacity-0")}
           >
             <iframe
               src={src}
@@ -215,9 +192,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
           {showHeading || showColumn ? null : (
             <Stack textAlign="center">
               <Paragraph scale="sm" opacity="dim">
-                <Trans
-                  id="kIKiOK" /* Your sastifaction is our top priority! */
-                />
+                <Trans id="kIKiOK" /* Your sastifaction is our top priority! */ />
               </Paragraph>
               <HowsTypingMindWorkingForYouHeading>
                 <Trans id="N3Bw7K" /* How's TypingMind working for you? */ />
@@ -260,9 +235,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                 <Trans id="n8BVEC" /* Thanks for sharing! */ />
               </Heading>
               <Paragraph mt="1" scale="sm" opacity="dim">
-                <Trans
-                  id="J59eBU" /* Let us know how we can make your experience better. */
-                />
+                <Trans id="J59eBU" /* Let us know how we can make your experience better. */ />
               </Paragraph>
               <ReviewWidgetIdeasLink
                 data-element-id="review-widget-ideas-link"

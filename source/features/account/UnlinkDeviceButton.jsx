@@ -1,18 +1,15 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useState } from "react";
 import { useLicenseKey } from "./accountPreferences.js";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import {
-  DANGER_LINK_CLASS,
-  DANGER_BUTTON_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+import { DANGER_LINK_CLASS, DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 import { getAppStorage } from "../../services/storage/Storage.js";
 import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironment.js";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { SlateNote } from "../../shared/ui/common/SlateNote.jsx";
-import { RedFieldError } from "../../shared/ui/common/RedFieldError.jsx";
+import { RedFieldError } from "./ui/RedFieldError.jsx";
 import { UnlinkConfirmation } from "./UnlinkConfirmation.jsx";
 
 export function UnlinkDeviceButton() {
@@ -62,11 +59,11 @@ export function UnlinkDeviceButton() {
         </div>
         {isConfirming ? (
           <Stack mt="2">
-            <SlateNote>
+            <Text as="div" scale="sm" tone="body">
               <Trans
                 id="qZyW8X" /* This will remove your license key from this device and you will not be able to use the pre... */
               />
-            </SlateNote>
+            </Text>
             {showRedFieldError ? (
               <RedFieldError role="alert">{showRedFieldError}</RedFieldError>
             ) : null}

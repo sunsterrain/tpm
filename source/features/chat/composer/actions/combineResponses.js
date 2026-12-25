@@ -5,7 +5,7 @@ export function combineResponses(
   {
     persistMessages,
     createResponseGenerator,
-    readActiveModelParameters,
+    getActiveModelParameters,
     getErrorMessage,
     applyPrimaryResponse,
     chatController,
@@ -15,13 +15,13 @@ export function combineResponses(
     fallbackCharacter,
     pluginsInUse,
     messages,
-    trimmed,
+    finalizeResponsePrompt,
     currentUserProfile,
     activeMemorySettings,
   },
   { messageUUID, modelID, finalizePrompt },
 ) {
-  const trimmed2 = finalizePrompt?.trim() || trimmed;
+  const trimmed2 = finalizePrompt?.trim() || finalizeResponsePrompt;
   const result = {
     id: uuidv4(),
     model: modelID,
@@ -44,7 +44,7 @@ export function combineResponses(
         : item,
     ),
   );
-  const activeModelParameters = readActiveModelParameters({
+  const activeModelParameters = getActiveModelParameters({
     modelID: result.model,
   });
   const responseGenerator = createResponseGenerator({

@@ -4,35 +4,32 @@ import {
   toAttachmentReference,
 } from "../../../attachments/AttachmentReferenceResolver.js";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.js";
-import { createMessageBlock } from "../../../../services/storage/ChatStorage.jsx";
+import { createMessageBlock } from "../../../../services/storage/ChatStorage.js";
 
 export async function saveEditedMessage(
   {
     persistMessages,
-    handleRegenerateFromMessage,
+    regenerateFromMessage,
     chatController,
     handleMessageContentUpdate,
     messages,
-    setEdittingIndex,
+    setEditingIndex,
     setDraftAttachments,
   },
-  { edittingIndex, content, attachmentFiles = [], regenerate = false },
+  { editingIndex, content, attachmentFiles = [], regenerate = false },
 ) {
   let replaceFirstTextPartResult;
   const messagesCopy = [...messages];
-  const item = messagesCopy[edittingIndex];
+  const item = messagesCopy[editingIndex];
   if (item.role === "assistant" && Array.isArray(item.content))
     replaceFirstTextPartResult = replaceFirstTextPart(item.content, content);
   else {
     const newAttachments = [];
     const mapped = attachmentFiles.map((attachmentFile) => {
       const found = item.content?.find?.(
-        (part) =>
-          part === attachmentFile ||
-          (attachmentFile.id && part.id === attachmentFile.id),
+        (part) => part === attachmentFile || (attachmentFile.id && part.id === attachmentFile.id),
       );
-      if (found)
-        return found.type === ATTACHMENT_REF_TYPE ? found : attachmentFile;
+      if (found) return found.type === ATTACHMENT_REF_TYPE ? found : attachmentFile;
       const messageBlock = createMessageBlock({
         block: attachmentFile,
         source: {
@@ -54,16 +51,16 @@ export async function saveEditedMessage(
       : content;
   }
   if (regenerate && item.role === "user")
-    handleRegenerateFromMessage({
-      index: edittingIndex,
+    regenerateFromMessage({
+      index: editingIndex,
       updatedContent: replaceFirstTextPartResult,
     });
   else {
-    messagesCopy[edittingIndex].content = replaceFirstTextPartResult;
-    messagesCopy[edittingIndex].updatedAt = new Date();
+    messagesCopy[editingIndex].content = replaceFirstTextPartResult;
+    messagesCopy[editingIndex].updatedAt = new Date();
     persistMessages(messagesCopy);
   }
-  setEdittingIndex(-1);
+  setEditingIndex(-1);
   handleMessageContentUpdate("");
   setDraftAttachments([]);
 }

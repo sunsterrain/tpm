@@ -1,7 +1,8 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { useCachedPluginPreviewSettings } from "./pluginPreferences.js";
 import { EmbeddedChat } from "../chat/sharing/EmbeddedChat.jsx";
 import { McpConnectorCredentialsForm } from "./McpConnectorSettings.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
 import { PluginSettingTranslations } from "./PluginSettingTranslations.js";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.jsx";
 import { resolveVariableDefaults } from "./Toolbox.js";
@@ -11,16 +12,14 @@ import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { SemiboldSmallText } from "../../shared/ui/common/SemiboldSmallText.jsx";
-import { CodeOutput } from "../../shared/ui/common/CodeOutput.jsx";
-import { RedSemiboldText } from "../../shared/ui/common/RedSemiboldText.jsx";
+import { CodeOutput } from "./ui/CodeOutput.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.jsx";
-import { ExpandedChevron } from "../../shared/ui/icons/ExpandedChevron.jsx";
-import { IndentedFormSection } from "../../shared/ui/layout/IndentedFormSection.jsx";
-import { OutlinedPanelSection } from "../../shared/ui/layout/OutlinedPanelSection.jsx";
-import { PreviewSectionButton } from "../../shared/ui/buttons/PreviewSectionButton.jsx";
-import { SettingCountBadge } from "../../shared/ui/common/SettingCountBadge.jsx";
+import { ExpandedChevron } from "./ui/ExpandedChevron.jsx";
+import { IndentedFormSection } from "./ui/IndentedFormSection.jsx";
+import { OutlinedPanelSection } from "./ui/OutlinedPanelSection.jsx";
+import { PreviewSectionButton } from "./ui/PreviewSectionButton.jsx";
+import { SettingCountBadge } from "./ui/SettingCountBadge.jsx";
 import {
   PluginErrorDetails,
   PreviewSettingsHint,
@@ -37,9 +36,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
     userPluginSettings: cachedPluginPreviewSettings,
     idField: "uuid",
   });
-  const [areSettingsOpen, setAreSettingsOpen] = useState(
-    !hasRequiredPluginSettingsResult,
-  );
+  const [areSettingsOpen, setAreSettingsOpen] = useState(!hasRequiredPluginSettingsResult);
   const [showChevronRightIcon, setShowChevronRightIcon] = useState(false);
   const variableDefaults = resolveVariableDefaults(
     cachedPluginPreviewSettings[plugin.uuid] || {},
@@ -52,9 +49,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
         <SplitRow gap="2">
           <PreviewSectionButton
             data-element-id="plugins-preview-settings-button"
-            onClick={() =>
-              setAreSettingsOpen((previousState) => !previousState)
-            }
+            onClick={() => setAreSettingsOpen((previousState) => !previousState)}
             minWidthNone
           >
             {areSettingsOpen ? <ExpandedChevron /> : <CollapsedChevron />}
@@ -75,9 +70,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                 })
               )}
             </SettingCountBadge>
-            {hasRequiredPluginSettingsResult ? null : (
-              <Box box="2" rounded="full" fill="dot" />
-            )}
+            {hasRequiredPluginSettingsResult ? null : <Box box="2" rounded="full" fill="dot" />}
           </PreviewSectionButton>
           {hasRequiredPluginSettingsResult ? null : (
             <SettingsRequiredText>
@@ -101,16 +94,13 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                   ...variableDefaults,
                   ...event,
                 };
-                setCachedPluginPreviewSettings(
-                  (previousCachedPluginPreviewSettings) => ({
-                    ...previousCachedPluginPreviewSettings,
-                    [plugin.uuid]: {
-                      ...(previousCachedPluginPreviewSettings[plugin.uuid] ||
-                        {}),
-                      ...options,
-                    },
-                  }),
-                );
+                setCachedPluginPreviewSettings((previousCachedPluginPreviewSettings) => ({
+                  ...previousCachedPluginPreviewSettings,
+                  [plugin.uuid]: {
+                    ...(previousCachedPluginPreviewSettings[plugin.uuid] || {}),
+                    ...options,
+                  },
+                }));
                 if (
                   hasRequiredPluginSettings(plugin, {
                     userPluginSettings: {
@@ -130,23 +120,17 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                 <McpConnectorCredentialsForm
                   credentials={{
                     connectorURL: variableDefaults?.MCP_CONNECTOR_URL || "",
-                    connectorAuthToken:
-                      variableDefaults?.MCP_CONNECTOR_AUTH_TOKEN || "",
+                    connectorAuthToken: variableDefaults?.MCP_CONNECTOR_AUTH_TOKEN || "",
                   }}
                   setCredentials={(credentials) => {
-                    setCachedPluginPreviewSettings(
-                      (previousCachedPluginPreviewSettings) => ({
-                        ...previousCachedPluginPreviewSettings,
-                        [plugin.uuid]: {
-                          ...(previousCachedPluginPreviewSettings[
-                            plugin.uuid
-                          ] || {}),
-                          MCP_CONNECTOR_URL: credentials.connectorURL,
-                          MCP_CONNECTOR_AUTH_TOKEN:
-                            credentials.connectorAuthToken,
-                        },
-                      }),
-                    );
+                    setCachedPluginPreviewSettings((previousCachedPluginPreviewSettings) => ({
+                      ...previousCachedPluginPreviewSettings,
+                      [plugin.uuid]: {
+                        ...(previousCachedPluginPreviewSettings[plugin.uuid] || {}),
+                        MCP_CONNECTOR_URL: credentials.connectorURL,
+                        MCP_CONNECTOR_AUTH_TOKEN: credentials.connectorAuthToken,
+                      },
+                    }));
                   }}
                 />
               </div>
@@ -158,9 +142,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
         <OutlinedPanelSection>
           <PreviewSectionButton
             data-element-id="plugins-preview-debug-button"
-            onClick={() =>
-              setShowChevronRightIcon((previousFlag) => !previousFlag)
-            }
+            onClick={() => setShowChevronRightIcon((previousFlag) => !previousFlag)}
             fullWidth
           >
             {showChevronRightIcon ? <ExpandedChevron /> : <CollapsedChevron />}
@@ -173,25 +155,19 @@ export function PluginsPreviewSettingsButton({ plugin }) {
               <IndentedFormSection>
                 {calledFunction.functionArguments ? (
                   <Stack space="2">
-                    <SemiboldSmallText>
+                    <Text as="div" scale="sm" tone="strong" weight="semibold">
                       <Trans id="lw9tGO" /* Input: */ />
-                    </SemiboldSmallText>
+                    </Text>
                     <CodeOutput>
-                      <code>
-                        {JSON.stringify(
-                          calledFunction.functionArguments,
-                          null,
-                          2,
-                        )}
-                      </code>
+                      <code>{JSON.stringify(calledFunction.functionArguments, null, 2)}</code>
                     </CodeOutput>
                   </Stack>
                 ) : null}
                 {calledFunction.error ? (
                   <Stack space="2">
-                    <RedSemiboldText>
+                    <Text as="div" scale="sm" tone="danger" weight="semibold">
                       <Trans id="4BITzH" /* Error: */ />
-                    </RedSemiboldText>
+                    </Text>
                     <PluginErrorDetails>
                       <code>
                         {typeof calledFunction.error == "string"
@@ -203,18 +179,14 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                 ) : null}
                 {calledFunction.toolResponse ? (
                   <Stack space="2">
-                    <SemiboldSmallText>
+                    <Text as="div" scale="sm" tone="strong" weight="semibold">
                       <Trans id="xmmt-l" /* Output: */ />
-                    </SemiboldSmallText>
+                    </Text>
                     <CodeOutput>
                       <code>
                         {typeof calledFunction.toolResponse == "string"
                           ? calledFunction.toolResponse
-                          : JSON.stringify(
-                              calledFunction.toolResponse,
-                              null,
-                              2,
-                            )}
+                          : JSON.stringify(calledFunction.toolResponse, null, 2)}
                       </code>
                     </CodeOutput>
                   </Stack>
@@ -234,9 +206,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
         {hasRequiredPluginSettingsResult ? null : (
           <PreviewSettingsSection>
             <Box weight="semibold" tone="captionGray">
-              <Trans
-                id="Nyr9NK" /* Enter all required settings to start preview. */
-              />
+              <Trans id="Nyr9NK" /* Enter all required settings to start preview. */ />
             </Box>
           </PreviewSettingsSection>
         )}

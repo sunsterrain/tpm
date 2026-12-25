@@ -20,7 +20,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
-import { TrustShieldIcon } from "../../shared/ui/icons/TrustShieldIcon.jsx";
+import { TrustShieldIcon } from "./ui/TrustShieldIcon.jsx";
 
 export function TrustConnection({
   maskedEmail,
@@ -151,11 +151,7 @@ export function TrustConnection({
           noValidate={true}
           gap="2"
         >
-          <Paragraph
-            id={descriptionID}
-            mb="2"
-            className={joinClassNames(MUTED_TEXT_CLASS)}
-          >
+          <Paragraph id={descriptionID} mb="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
             <Trans
               id="Q_P2Af"
               /* This is your first sign-in with <0>{connectionName}</0> ({connectionKind}). To keep your a... */ values={{
@@ -164,12 +160,8 @@ export function TrustConnection({
                 maskedEmail,
               }}
               components={{
-                0: (
-                  <strong className="break-words font-semibold text-slate-900 dark:text-white" />
-                ),
-                1: (
-                  <strong className="break-all font-semibold text-slate-900 dark:text-white" />
-                ),
+                0: <strong className="break-words font-semibold text-slate-900 dark:text-white" />,
+                1: <strong className="break-all font-semibold text-slate-900 dark:text-white" />,
               }}
             />
           </Paragraph>
@@ -186,16 +178,12 @@ export function TrustConnection({
             autoCapitalize="off"
             spellCheck={false}
             placeholder="12345678"
-            aria-describedby={
-              errorMessage ? `${descriptionID} ${errorID}` : descriptionID
-            }
+            aria-describedby={errorMessage ? `${descriptionID} ${errorID}` : descriptionID}
             aria-invalid={!!errorMessage || undefined}
             className="font-mono tracking-widest"
             value={code}
             readOnly={readOnly}
-            onChange={(event) =>
-              setCode(event.target.value.replace(/\D/g, "").slice(0, 8))
-            }
+            onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 8))}
           />
           <Column align="start">
             <TextLinkButton

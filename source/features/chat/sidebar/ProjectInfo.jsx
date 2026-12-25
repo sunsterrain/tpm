@@ -2,7 +2,7 @@ import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
 import { MemoryDetailDialog } from "../../agents/MemoryDetailDialog.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
-import { PlusIcon } from "../../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
 import { getMemoryTitleAndDescription } from "../../agents/memoryCommandRuntimeHelpers.js";
 import { useUserMemories } from "../../../services/sync/useUserMemories.js";
@@ -18,14 +18,14 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
-import { ChatTitleMenuItem } from "../../../shared/ui/buttons/ChatTitleMenuItem.jsx";
-import { ChatTitleText } from "../../../shared/ui/text/ChatTitleText.jsx";
+import { ChatTitleMenuItem } from "../ui/ChatTitleMenuItem.jsx";
+import { ChatTitleText } from "../ui/ChatTitleText.jsx";
 import { ItemsPopoverCard } from "../../../shared/ui/menus/ItemsPopoverCard.jsx";
-import { OverflowCountChip } from "../../../shared/ui/text/OverflowCountChip.jsx";
+import { OverflowCountChip } from "../ui/OverflowCountChip.jsx";
 import { PopoverEmptyNote } from "../../../shared/ui/text/PopoverEmptyNote.jsx";
 import { PopoverItemButton } from "../../../shared/ui/buttons/PopoverItemButton.jsx";
-import { ProjectItemChip } from "../../../shared/ui/text/ProjectItemChip.jsx";
-import { SmallSectionHeading } from "../../../shared/ui/layout/SmallSectionHeading.jsx";
+import { ProjectItemChip } from "../ui/ProjectItemChip.jsx";
+import { SmallSectionHeading } from "../ui/SmallSectionHeading.jsx";
 import {
   DetailsText,
   ProjectFolderIcon,
@@ -143,14 +143,10 @@ export function ProjectInfo({
                       {systemMessage ? (
                         <Column cursor="default" gap="1.5">
                           <Text scale="xs" weight="semibold" tone="label">
-                            <Trans
-                              id="XC1WDF" /* Project context & instructions */
-                            />
+                            <Trans id="XC1WDF" /* Project context & instructions */ />
                           </Text>
                           <ProjectInfoHint>
-                            <span className="line-clamp-3">
-                              {systemMessage}
-                            </span>
+                            <span className="line-clamp-3">{systemMessage}</span>
                           </ProjectInfoHint>
                         </Column>
                       ) : null}
@@ -171,10 +167,7 @@ export function ProjectInfo({
                             <Trans id="c8gY9W" /* Assigned AI agent */ />
                           </Text>
                           <Row gap="2" tone="label" textSize="xs">
-                            <ResolvedImageAndCharacterAvatar
-                              character={character}
-                              size="size4"
-                            />
+                            <ResolvedImageAndCharacterAvatar character={character} size="size4" />
                             <Text truncate>
                               {character.title ||
                                 character.name ||
@@ -204,9 +197,7 @@ export function ProjectInfo({
                               </ProjectItemChip>
                             ))}
                             {files.length > 3 ? (
-                              <OverflowCountChip px="1">
-                                +{files.length - 3}
-                              </OverflowCountChip>
+                              <OverflowCountChip px="1">+{files.length - 3}</OverflowCountChip>
                             ) : null}
                           </WrappingRow>
                         </div>
@@ -251,17 +242,13 @@ export function ProjectInfo({
                             <Text scale="xs" weight="semibold" tone="label">
                               <Trans id="tonI3H" /* Dynamic context */ />
                             </Text>
-                            <Text tone="faint">
-                              ({dynamicContextEndpoints.length})
-                            </Text>
+                            <Text tone="faint">({dynamicContextEndpoints.length})</Text>
                           </SmallSectionHeading>
                           <WrappingRow gap="1">
                             {dynamicContextEndpoints
                               .slice(0, 3)
                               .map((dynamicContextEndpoint, index) => (
-                                <ProjectItemChip
-                                  key={dynamicContextEndpoint.id || index}
-                                >
+                                <ProjectItemChip key={dynamicContextEndpoint.id || index}>
                                   {dynamicContextEndpoint.name ||
                                     i18n._({
                                       id: "mz1DOd" /* Unnamed endpoint */,

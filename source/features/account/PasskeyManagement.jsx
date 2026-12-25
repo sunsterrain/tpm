@@ -1,5 +1,5 @@
 import { useLingui, Trans } from "@lingui/react";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import {
   LINK_BUTTON_CLASS,
   DANGER_LINK_CLASS,
@@ -9,13 +9,13 @@ import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { TermLabel } from "../../shared/ui/common/TermLabel.jsx";
-import { TermValue } from "../../shared/ui/common/TermValue.jsx";
+import { TermLabel } from "./ui/TermLabel.jsx";
+import { TermValue } from "./ui/TermValue.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { List } from "../../shared/ui/List.jsx";
-import { SecuritySettingRow } from "../../shared/ui/layout/SecuritySettingRow.jsx";
+import { SecuritySettingRow } from "./ui/SecuritySettingRow.jsx";
 
 const options = {
   year: "numeric",
@@ -151,10 +151,7 @@ export function PasskeyManagement({
                           0: item.name,
                         },
                       })}
-                      className={joinClassNames(
-                        DANGER_LINK_CLASS,
-                        "-my-2.5 py-2.5",
-                      )}
+                      className={joinClassNames(DANGER_LINK_CLASS, "-my-2.5 py-2.5")}
                       onClick={() => onRemove(item)}
                     >
                       <Trans id="t_YqKh" /* Remove */ />

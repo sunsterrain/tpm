@@ -1,6 +1,6 @@
 export function generateMultiResponse(
   {
-    getResponseGenerator,
+    createResponseGenerator,
     getActiveModelParameters,
     getErrorMessage,
     chatController,
@@ -11,7 +11,7 @@ export function generateMultiResponse(
     enhancedRendering,
     fallbackCharacter,
     canUseOwnKeys,
-    composerSettingsItems,
+    pluginsInUse,
     queueDelaySeconds,
     activeThinkingOptions,
     currentUserProfile,
@@ -22,7 +22,7 @@ export function generateMultiResponse(
   const activeModelParameters = getActiveModelParameters({
     modelID: response.model,
   });
-  const responseGenerator = getResponseGenerator({
+  const responseGenerator = createResponseGenerator({
     metadata: {
       type: "GEN_MULTI_RESPONSE",
       responseID: response.id,
@@ -39,9 +39,7 @@ export function generateMultiResponse(
   responseGenerator.run({
     model: response.model,
     agentID: fallbackCharacter?.id,
-    pluginUUIDs: composerSettingsItems.map(
-      (composerSettingsItem) => composerSettingsItem.uuid,
-    ),
+    pluginUUIDs: pluginsInUse.map((composerSettingsItem) => composerSettingsItem.uuid),
     generationParams: activeModelParameters,
     historyMessages,
     contextVariables: {

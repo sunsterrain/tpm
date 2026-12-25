@@ -7,7 +7,7 @@ import {
 import { resolveVariableDefaults } from "../../plugins/Toolbox.js";
 import { handleMessagesGetAttachmentsByIDs } from "../../attachments/AttachmentReferenceResolver.js";
 import { BLOCK_SOURCE } from "../../../services/storage/chatStorageHelpers.js";
-import { getPluginFunctions } from "../../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../../services/storage/ChatStorage.js";
 import { McpConnectorClient } from "../../plugins/McpConnectorClient.js";
 import {
   handleGetMemoriesByEntityScopes,
@@ -111,13 +111,9 @@ export class ModelResponseGenerator extends EventEmitter {
     this.getChatAttachmentRegistry = getChatAttachmentRegistry;
     this._savedAttachments = {};
     this.getAttachmentsByIDs = async (items) => {
-      const chatAttachmentRegistry =
-        (await this.getChatAttachmentRegistry?.()) || {};
+      const chatAttachmentRegistry = (await this.getChatAttachmentRegistry?.()) || {};
       return items
-        .map(
-          (item) =>
-            this._savedAttachments[item] || chatAttachmentRegistry[item],
-        )
+        .map((item) => this._savedAttachments[item] || chatAttachmentRegistry[item])
         .filter(Boolean);
     };
     this.pluginExecutionTimeout = pluginExecutionTimeout;
@@ -288,12 +284,9 @@ export class ModelResponseGenerator extends EventEmitter {
     uuid: uuidv4(),
   });
   _concealSkillContent = async (content) =>
-    this.getConcealPluginOutputID
-      ? await this.getConcealPluginOutputID(content)
-      : content;
+    this.getConcealPluginOutputID ? await this.getConcealPluginOutputID(content) : content;
   _loadSkillHandler = (...args) => loadSkillHandler.call(this, ...args);
-  _readSkillResourceHandler = (...args) =>
-    readSkillResourceHandler.call(this, ...args);
+  _readSkillResourceHandler = (...args) => readSkillResourceHandler.call(this, ...args);
   _loadSkillResourceContent = async ({ skillUUID, skill, path }) => {
     try {
       const skillPlugin = await this.getPluginByUUID(skillUUID);
@@ -348,25 +341,19 @@ export class ModelResponseGenerator extends EventEmitter {
         };
       }),
     );
-  _saveOutputAttachments = (...args) =>
-    saveOutputAttachments.call(this, ...args);
+  _saveOutputAttachments = (...args) => saveOutputAttachments.call(this, ...args);
   _pluginHandler = (...args) => pluginHandler.call(this, ...args);
   _resolveAttachmentParamsForPlugin = (...args) =>
     resolveAttachmentParamsForPlugin.call(this, ...args);
   _processAuthorizedResourcesBeforeExposing = (resources) =>
     processAuthorizedResourcesBeforeExposing.call(this, resources);
   getPluginAccessToken = async (plugin) => {
-    const pluginCredentials = await this.getPluginUserCredentialsByUUID(
-      plugin.uuid,
-    );
-    const pluginSettingValues = await this.getPluginSettingValuesByUUID(
-      plugin.uuid,
-    );
+    const pluginCredentials = await this.getPluginUserCredentialsByUUID(plugin.uuid);
+    const pluginSettingValues = await this.getPluginSettingValuesByUUID(plugin.uuid);
     return getPluginOAuthAccessToken({
       oauthCredentials: {
         PLUGIN_OAUTH_CLIENT_ID: pluginSettingValues?.PLUGIN_OAUTH_CLIENT_ID,
-        PLUGIN_OAUTH_CLIENT_SECRET:
-          pluginSettingValues?.PLUGIN_OAUTH_CLIENT_SECRET,
+        PLUGIN_OAUTH_CLIENT_SECRET: pluginSettingValues?.PLUGIN_OAUTH_CLIENT_SECRET,
       },
       oauthConfig: this.getPluginOAuthConfig
         ? await this.getPluginOAuthConfig(plugin.uuid)
@@ -386,24 +373,14 @@ export class ModelResponseGenerator extends EventEmitter {
     if (!pluginAccessToken) throw new PluginAuthRequiredError(plugin);
     return pluginAccessToken;
   };
-  _appendOutputInstructions = ({
-    messages,
-    generationParams,
-    postMessageReminder,
-  }) => {
-    const messageIndex = messages.findLastIndex(
-      (message) => message.role === "user",
-    );
+  _appendOutputInstructions = ({ messages, generationParams, postMessageReminder }) => {
+    const messageIndex = messages.findLastIndex((message) => message.role === "user");
     return messages.map((message, index) => {
       const matches = index === messageIndex;
       const matches2 = message.role === "user" && !message.type;
       if (!matches && !matches2) return message;
-      const outputSettings =
-        message.outputSettings || (matches ? generationParams : null);
-      const joined = [
-        this._getOutputInstructions(outputSettings || {}),
-        postMessageReminder,
-      ]
+      const outputSettings = message.outputSettings || (matches ? generationParams : null);
+      const joined = [this._getOutputInstructions(outputSettings || {}), postMessageReminder]
         .filter(Boolean)
         .join("\n\n");
       return appendTextToMessage(message, joined);
@@ -411,29 +388,22 @@ export class ModelResponseGenerator extends EventEmitter {
   };
   _getOutputInstructions = (chatParams) => {
     let text = "";
-    const { outputTone, outputLanguage, outputStyle, outputFormat } =
-      chatParams;
+    const { outputTone, outputLanguage, outputStyle, outputFormat } = chatParams;
     if (outputTone || outputLanguage || outputStyle) {
       text += `Please respond in ${[outputLanguage, outputTone ? outputTone + " tone" : "", outputStyle ? outputStyle + " style" : ""].filter(Boolean).join(", ")}.`;
     }
     if (outputFormat) {
       text += ` ${outputFormat}.`;
     }
-    text = [text.trim(), getOutputCustomInstructions(chatParams)]
-      .filter(Boolean)
-      .join("\n\n");
+    text = [text.trim(), getOutputCustomInstructions(chatParams)].filter(Boolean).join("\n\n");
     return text ? "\n\n" + text : "";
   };
   _convertMultiResponseMessages = async (items, { modelID } = {}) =>
     items
       .map((item) => {
         if (item.type === "tm_multi_responses") {
-          const found = item.responses.find(
-            (response) => response.id === item.primaryResponseID,
-          );
-          const matchingResponse = item.responses.find(
-            (response) => response.model === modelID,
-          );
+          const found = item.responses.find((response) => response.id === item.primaryResponseID);
+          const matchingResponse = item.responses.find((response) => response.model === modelID);
           return (found || matchingResponse || item.responses[0]).messages;
         }
         return item;
@@ -493,16 +463,11 @@ export class ModelResponseGenerator extends EventEmitter {
   _cutOffContextSummaries = (items) => {
     const filtered = items.filter((item) => item.role === "system");
     const filtered2 = items.filter((item) => item.role !== "system");
-    const summaryMessage = filtered2.findLast(
-      (item) => item.type === "tm_context_summary",
-    );
+    const summaryMessage = filtered2.findLast((item) => item.type === "tm_context_summary");
     if (!summaryMessage) return items;
-    const contextCutOffAtUUID =
-      summaryMessage.contextSummary?.contextCutOffAtUUID;
+    const contextCutOffAtUUID = summaryMessage.contextSummary?.contextCutOffAtUUID;
     if (!contextCutOffAtUUID) return items;
-    const index = filtered2.findIndex(
-      (item) => item.uuid === contextCutOffAtUUID,
-    );
+    const index = filtered2.findIndex((item) => item.uuid === contextCutOffAtUUID);
     return index === -1
       ? items
       : [
@@ -517,11 +482,8 @@ export class ModelResponseGenerator extends EventEmitter {
         ];
   };
   _createPresignedURLsForProjectTrainingFiles = async (project) => {
-    if (!this.createPresignedBlobURLs || !project?.settings?.files?.length)
-      return project;
-    const files = await this._createPresignedURLsForAttachments(
-      project.settings.files,
-    );
+    if (!this.createPresignedBlobURLs || !project?.settings?.files?.length) return project;
+    const files = await this._createPresignedURLsForAttachments(project.settings.files);
     return {
       ...project,
       settings: {
@@ -578,8 +540,7 @@ export class ModelResponseGenerator extends EventEmitter {
     }
     return duplicates;
   };
-  _extractFunctionsFromPlugin = (...args) =>
-    extractFunctionsFromPlugin.call(this, ...args);
+  _extractFunctionsFromPlugin = (...args) => extractFunctionsFromPlugin.call(this, ...args);
   _getPluginMCPConnectorClient = async (plugin) => {
     if (plugin.mcpDetails?.generated && plugin.mcpDetails?.connector) {
       const { url, authToken } = plugin.mcpDetails?.connector || {};
@@ -615,22 +576,15 @@ export class ModelResponseGenerator extends EventEmitter {
       return pluginFunction.mcpDetails?.serverConfig
         ? pluginFunction.mcpDetails.serverConfig
         : null;
-    const mcpServer = Object.values(
-      pluginFunction.mcpDetails?.serverConfig?.mcpServers || {},
-    )[0];
+    const mcpServer = Object.values(pluginFunction.mcpDetails?.serverConfig?.mcpServers || {})[0];
     if (!mcpServer)
       throw new PluginMCPConnectionError(
         `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title} / ${plugin.id})`,
       );
-    const pluginSettingValues = await this.getPluginSettingValuesByUUID(
-      plugin.uuid,
-    );
+    const pluginSettingValues = await this.getPluginSettingValuesByUUID(plugin.uuid);
     const options = {
       ...contextVariables,
-      ...resolveVariableDefaults(
-        pluginSettingValues,
-        plugin.userSettings || [],
-      ),
+      ...resolveVariableDefaults(pluginSettingValues, plugin.userSettings || []),
       ...(oauthToken
         ? {
             OAUTH_PLUGIN_ACCESS_TOKEN: oauthToken,
@@ -644,10 +598,7 @@ export class ModelResponseGenerator extends EventEmitter {
   _processMCPResponse = async ({ mcpResponse, callID, pluginItem }) => {
     const content = mcpResponse.content || [];
     const hasStructuredText = content.some(
-      (item) =>
-        item.type === "text" &&
-        typeof item.text == "string" &&
-        item.text.trim() !== "",
+      (item) => item.type === "text" && typeof item.text == "string" && item.text.trim() !== "",
     );
     const items =
       mcpResponse.structuredContent && !hasStructuredText
@@ -670,8 +621,7 @@ export class ModelResponseGenerator extends EventEmitter {
       },
     });
   };
-  _processToolContentBlocks = (...args) =>
-    processToolContentBlocks.call(this, ...args);
+  _processToolContentBlocks = (...args) => processToolContentBlocks.call(this, ...args);
   _checkTokenUsageLimit = async ({ modelID, characterID }) => {
     if (this.checkTokenUsageLimit) {
       await this.checkTokenUsageLimit({

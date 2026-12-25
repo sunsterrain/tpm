@@ -1,6 +1,6 @@
 import * as ea from "react";
 import { isStorageQuotaError } from "./appProvidersHelpers.js";
-import { StorageDebug } from "../services/storage/StorageDebug.jsx";
+import { StorageDebug } from "../features/settings/StorageDebug.jsx";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import { AppCrashReloadButton } from "./AppCrashReloadButton.jsx";
@@ -72,14 +72,7 @@ export class StorageErrorNotice extends ea.default.Component {
     }
     if (this.state.storageQuotaExceeded) {
       return (
-        <Column
-          align="center"
-          gap="4"
-          padding="4"
-          mx="auto"
-          maxWidth="4xl"
-          minScreen
-        >
+        <Column align="center" gap="4" padding="4" mx="auto" maxWidth="4xl" minScreen>
           <div className="text-5xl">📦</div>
           <UnexpectedStorageErrorSection>
             {i18n._({
@@ -134,9 +127,7 @@ export class StorageErrorNotice extends ea.default.Component {
                   id: "sdqPbk" /* View Technical Details */,
                 })}
               </SummaryLine>
-              <ErrorCodeBlock weight="semibold">
-                {this.state.error.message}
-              </ErrorCodeBlock>
+              <ErrorCodeBlock weight="semibold">{this.state.error.message}</ErrorCodeBlock>
               <ErrorCodeBlock
                 preLine
                 style={{

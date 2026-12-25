@@ -14,7 +14,7 @@ import { DocumentExportIcon } from "../../../shared/icons/DocumentExportIcon.jsx
 import { DateTimeFormatting } from "../../../i18n/DateTimeFormatting.js";
 import { ShareIcon } from "../../../shared/icons/ClockSearchAndUtilityIcons.jsx";
 import { ArchiveDownloadIcon } from "../../agents/SkillInstallationDialog.jsx";
-import { SidebarThemedIconButton } from "../../../shared/ui/SidebarIconButton.jsx";
+import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { SmallWarningTriangleIcon } from "../../account/AccountIconsAndCards.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
@@ -31,10 +31,10 @@ import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.jsx";
-import { ConversationMenuButton } from "../../../shared/ui/buttons/ConversationMenuButton.jsx";
+import { ConversationMenuButton } from "../ui/ConversationMenuButton.jsx";
 import { FolderMenuPanel } from "../../../shared/ui/menus/FolderMenuPanel.jsx";
-import { FolderMenuTrigger } from "../../../shared/ui/buttons/FolderMenuTrigger.jsx";
-import { InlineTitleTextArea } from "../../../shared/ui/fields/InlineTitleTextArea.jsx";
+import { FolderMenuTrigger } from "../ui/FolderMenuTrigger.jsx";
+import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.jsx";
 import {
   ChatItemFavoriteButton,
   ChatItemTagButton,
@@ -119,10 +119,7 @@ export function ChatItemSelectPanel({
           className={""}
           onClick={(event) => event.stopPropagation()}
         >
-          <div
-            data-element-id="chat-item-select-button"
-            onClick={(event) => onCheck(chat, event)}
-          >
+          <div data-element-id="chat-item-select-button" onClick={(event) => onCheck(chat, event)}>
             <div className="pointer-events-none">
               <CheckboxField
                 data-element-id="chat-item-select-checkbox"
@@ -136,15 +133,9 @@ export function ChatItemSelectPanel({
       ) : thin ? null : (
         <div className="text-gray-300 flex-shrink-0">
           {chat.character?.avatarURL ? (
-            <ResolvedImageAndCharacterAvatar
-              character={chat.character}
-              size="rounded-medium"
-            />
+            <ResolvedImageAndCharacterAvatar character={chat.character} size="rounded-medium" />
           ) : overrideBotAvatarURL ? (
-            <ModelAndProviderIcons
-              size="rounded-medium"
-              defaultURL={overrideBotAvatarURL}
-            />
+            <ModelAndProviderIcons size="rounded-medium" defaultURL={overrideBotAvatarURL} />
           ) : (
             <ModelAndProviderIcons
               size="rounded-medium"
@@ -189,10 +180,7 @@ export function ChatItemSelectPanel({
               )}
             />
           ) : (
-            <NewChatSection
-              weight={selected ? "semibold" : "normal"}
-              italic={!chat.title}
-            >
+            <NewChatSection weight={selected ? "semibold" : "normal"} italic={!chat.title}>
               {highlightedTitle ||
                 chatTitle ||
                 i18n._({
@@ -253,16 +241,8 @@ export function ChatItemSelectPanel({
                         padding="icon"
                         cursor="default"
                         leading="none"
-                        variant={
-                          resolvedSidebarTheme === "always-dark"
-                            ? "sidebarDark"
-                            : "sidebar"
-                        }
-                        mutedText={
-                          resolvedSidebarTheme === "always-dark"
-                            ? "light"
-                            : "sidebar"
-                        }
+                        variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
+                        mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
                         aria-label={i18n._({
                           id: "pKnsVf" /* Delete Chat */,
                         })}
@@ -297,15 +277,9 @@ export function ChatItemSelectPanel({
                           }
                           onClick={handleGlobal}
                           variant={
-                            resolvedSidebarTheme === "always-dark"
-                              ? "sidebarDark"
-                              : "sidebar"
+                            resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"
                           }
-                          mutedText={
-                            resolvedSidebarTheme === "always-dark"
-                              ? "light"
-                              : "sidebar"
-                          }
+                          mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
                           revealOnHover={!chat.favoritedAt}
                         >
                           {chat.favoritedAt ? (
@@ -321,16 +295,8 @@ export function ChatItemSelectPanel({
                           id: "t-yDOf" /* Chat settings */,
                         })}
                         revealOnHover
-                        variant={
-                          resolvedSidebarTheme === "always-dark"
-                            ? "sidebarDark"
-                            : "sidebar"
-                        }
-                        mutedText={
-                          resolvedSidebarTheme === "always-dark"
-                            ? "light"
-                            : "sidebar"
-                        }
+                        variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
+                        mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
                       >
                         <MoreVerticalIcon className="w-5 h-5 md:w-4 md:h-4" />
                       </FolderMenuTrigger>

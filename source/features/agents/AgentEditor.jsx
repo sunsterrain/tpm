@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
 import { AgentHeader } from "./editor/AgentHeader.jsx";
 import { AgentIdentity } from "./editor/AgentIdentity.jsx";
@@ -10,7 +11,6 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { GrayCaptionBlock } from "../../shared/ui/common/GrayCaptionBlock.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { AgentEditorStack } from "./editor/AgentEditorStack.jsx";
 import { AgentsEditorConversationStarterAddButton } from "./editor/AgentsEditorConversationStarterAddButton.jsx";
@@ -18,8 +18,8 @@ import { AgentEditorVisibilitySection } from "./editor/AgentEditorVisibilitySect
 import { createAgentEditorRenderers } from "./editor/createAgentEditorRenderers.jsx";
 import { useAgentEditorState } from "./editor/useAgentEditorState.js";
 import { Box } from "../../shared/ui/Box.jsx";
-import { AgentTextArea } from "../../shared/ui/fields/AgentTextArea.jsx";
-import { FormGroupCaption } from "../../shared/ui/text/FormGroupCaption.jsx";
+import { AgentTextArea } from "./ui/AgentTextArea.jsx";
+import { FormGroupCaption } from "./ui/FormGroupCaption.jsx";
 import {
   AgentEditorTitleRow,
   AgentsEditorPreviewButton,
@@ -175,22 +175,19 @@ export function AgentEditor({
                   })}
               </span>
             </AgentEditorTitleRow>
-            <GrayCaptionBlock>
+            <Text as="div" scale="xs" tone="captionGray">
               {characterDescription ||
                 _({
                   id: "BS31Ou" /* Your character description */,
                 })}
-            </GrayCaptionBlock>
+            </Text>
           </AgentsEditorPreviewButton>
         </Row>
       ) : null}
       <Box
         fullHeight
         fill="white"
-        className={joinClassNames(
-          "dark:bg-transparent",
-          editorClassName || "overflow-y-auto",
-        )}
+        className={joinClassNames("dark:bg-transparent", editorClassName || "overflow-y-auto")}
       >
         <AgentHeader
           editorHeaderClassName={editorHeaderClassName}
@@ -369,8 +366,7 @@ export function AgentEditor({
                           _({
                             id: "0s2GxV" /* {welcomeMessageLength} characters */,
                             values: {
-                              welcomeMessageLength:
-                                agentEditorStateValue.length,
+                              welcomeMessageLength: agentEditorStateValue.length,
                             },
                           }),
                         );
@@ -378,11 +374,11 @@ export function AgentEditor({
                     children: (
                       <Stack space="2">
                         <SplitRow gap="3">
-                          <GrayCaptionBlock>
+                          <Text as="div" scale="xs" tone="captionGray">
                             <Trans
                               id="jherDw" /* The first message to send to the user when start a new chat. */
                             />
-                          </GrayCaptionBlock>
+                          </Text>
                           {renderFieldset("welcome-message")}
                         </SplitRow>
                         <AgentTextArea
@@ -394,9 +390,7 @@ export function AgentEditor({
                             id: "C9r-t2" /* Hello, I'm a life coach. How can I help you today? */,
                           })}
                           value={agentEditorStateValue}
-                          onChange={(event) =>
-                            setWelcomeMessage(event.target.value)
-                          }
+                          onChange={(event) => setWelcomeMessage(event.target.value)}
                           onKeyDown={handleKeyDown}
                         />
                       </Stack>
@@ -414,11 +408,11 @@ export function AgentEditor({
                     dataElementId: "ai-characters-conversation-starters",
                     children: (
                       <>
-                        <GrayCaptionBlock>
+                        <Text as="div" scale="xs" tone="captionGray">
                           <Trans
                             id="yAyOUJ" /* Suggest some first messages for the user to select from in the beginning of the conversati... */
                           />
-                        </GrayCaptionBlock>
+                        </Text>
                         <AgentsEditorConversationStarterAddButton
                           _={_}
                           agentEditorStateFlag={isCreating}

@@ -1,34 +1,34 @@
+import { Text } from "../../../shared/ui/Text.jsx";
+import {
+  useWorkspaceOptions,
+  useChatSession,
+  useComposerModel,
+  useChatPanels,
+} from "./context/composerContexts.js";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { CurrentCharacter } from "../../agents/CurrentCharacter.jsx";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
-import { GrayCaption } from "../../../shared/ui/common/GrayCaption.jsx";
 import { Trans } from "@lingui/react";
 
-export function ChatModelInfoDialog({
-  allPlugins,
-  canUseTemporaryChats,
-  chatFeatures,
-  customBrandSection,
-  fallbackCharacter,
-  getModelInfo,
-  memories,
-  model,
-  responseModels,
-  setModel,
-  activeBotAvatarURL,
-}) {
-  const modelInfo = model ? getModelInfo(model) : undefined;
+export function ChatModelInfoDialog() {
+  const { allPlugins, chatFeatures, customBrandSection } = useWorkspaceOptions();
+  const { canUseTemporaryChats } = useChatSession();
+  const { fallbackCharacter, getModelInfo, responseModels, memories, activeBotAvatarURL } =
+    useComposerModel();
+  const { modelInfoDialogModel, setModelInfoDialogModel } = useChatPanels();
+
+  const modelInfo = modelInfoDialogModel ? getModelInfo(modelInfoDialogModel) : undefined;
   return (
     <AppDialog
       data-element-id="chat-model-info-dialog"
-      open={!!model}
-      setOpen={setModel}
+      open={!!modelInfoDialogModel}
+      setOpen={setModelInfoDialogModel}
       wide={!!fallbackCharacter}
     >
-      {model ? (
+      {modelInfoDialogModel ? (
         fallbackCharacter ? (
           <CurrentCharacter
             character={fallbackCharacter}
@@ -43,14 +43,13 @@ export function ChatModelInfoDialog({
           />
         ) : (
           <div>
-            {modelInfo &&
-            isChatFeatureEnabled("modelSettings", chatFeatures) ? (
+            {modelInfo && isChatFeatureEnabled("modelSettings", chatFeatures) ? (
               <div>
                 <CenteredRow gap="2">
                   <div>
                     <ModelAndProviderIcons
                       size="medium"
-                      model={model}
+                      model={modelInfoDialogModel}
                       defaultURL={activeBotAvatarURL}
                     />
                   </div>
@@ -58,7 +57,9 @@ export function ChatModelInfoDialog({
                     <Stack textSize="base" weight="semibold">
                       {modelInfo.title}
                     </Stack>
-                    <GrayCaption>{modelInfo.modelID}</GrayCaption>
+                    <Text as="div" scale="xs" tone="captionGray">
+                      {modelInfo.modelID}
+                    </Text>
                   </div>
                 </CenteredRow>
                 <Stack mt="4">{modelInfo?.details}</Stack>

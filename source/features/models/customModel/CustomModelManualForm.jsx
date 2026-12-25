@@ -7,85 +7,39 @@ import { Box } from "../../../shared/ui/Box.jsx";
 import { CustomModelJsonText } from "./CustomModelJsonText.jsx";
 
 export function CustomModelManualForm({
+  form,
   Component,
   _,
   formatExample,
-  submitCustomModel,
-  testOrSaveCustomModel,
   renderDiv,
-  setModelTitle,
-  getParameterGroup,
-  el,
-  enabled,
-  capabilitiesAutoCheck,
-  tabList,
   isFlag,
-  handleClick,
-  isDisabled,
   parameterDefinitions,
   locked,
-  models,
-  response,
-  selectedOrModels,
-  setEnabled,
-  setCapabilitiesAutoCheck,
   setIsFlag,
-  setSelectedOrModels,
-  setSrc,
-  setVisionSupported,
-  setPdfSupported,
-  setExternalImageURLSupported,
-  setSystemMessageSupported,
-  setStreamOutputSupported,
-  setThinkingSupported,
-  setPromptCachingSupported,
-  setProviderTools,
-  setProxyExpiryHours,
-  setEndpoint,
-  setSupportedParameters,
-  setApiType,
-  setFilteredHeaderRows,
-  setBodyRows,
-  setAuthType,
-  setFiltered,
-  setPluginSupported,
-  setSelectedTabID,
-  setCustomModelDescription,
-  setContextLength,
-  setModelID,
-  setJsonText,
-  setOpenRouterAPIKey,
   showClaudeBedrockOption,
   showDescriptionInput,
   showIconInput,
   showProxyOptions,
-  src,
-  visionSupported,
-  pdfSupported,
-  externalImageURLSupported,
-  systemMessageSupported,
-  streamOutputSupported,
-  thinkingSupported,
-  promptCachingSupported,
-  providerTools,
-  proxyExpiryHours,
-  id,
-  endpoint,
-  supportedParameters,
-  apiType,
-  filteredHeaderRows,
-  bodyRows,
-  authType,
-  filtered,
-  pluginSupported,
-  selectedTabID,
   uploadIconAsPublic,
-  customModelDescription,
-  contextLength,
-  modelID,
-  jsonText,
-  openRouterAPIKey,
 }) {
+  const {
+    handleSaveCustomModel: submitCustomModel,
+    testOrSaveCustomModel,
+    tabList,
+    handleClick,
+    isDisabled,
+    models,
+    selectedOrModels,
+    setSelectedOrModels,
+    setSelectedTabID,
+    setJsonText,
+    setOpenRouterAPIKey,
+    id,
+    selectedTabID,
+    jsonText,
+    openRouterAPIKey,
+  } = form;
+
   return (
     <Stack pt="2">
       {id === "input-manually" ? (
@@ -100,22 +54,13 @@ export function CustomModelManualForm({
           <CustomModelIdInput
             _={_}
             formatExample={formatExample}
-            setModelTitle={setModelTitle}
-            el={el}
+            form={form}
             isFlag={isFlag}
             locked={locked}
             setIsFlag={setIsFlag}
-            setSrc={setSrc}
-            setCustomModelDescription={setCustomModelDescription}
-            setContextLength={setContextLength}
-            setModelID={setModelID}
             showDescriptionInput={showDescriptionInput}
             showIconInput={showIconInput}
-            src={src}
             uploadIconAsPublic={uploadIconAsPublic}
-            customModelDescription={customModelDescription}
-            contextLength={contextLength}
-            modelID={modelID}
           />
           <Box line="slateGlassStrong" mt="4" borderBottom>
             <TabBar
@@ -132,51 +77,11 @@ export function CustomModelManualForm({
             _={_}
             formatExample={formatExample}
             renderDiv={renderDiv}
-            getParameterGroup={getParameterGroup}
-            enabled={enabled}
-            capabilitiesAutoCheck={capabilitiesAutoCheck}
+            form={form}
             parameterDefinitions={parameterDefinitions}
             locked={locked}
-            response={response}
-            setEnabled={setEnabled}
-            setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
-            setVisionSupported={setVisionSupported}
-            setPdfSupported={setPdfSupported}
-            setExternalImageURLSupported={setExternalImageURLSupported}
-            setSystemMessageSupported={setSystemMessageSupported}
-            setStreamOutputSupported={setStreamOutputSupported}
-            setThinkingSupported={setThinkingSupported}
-            setPromptCachingSupported={setPromptCachingSupported}
-            setProviderTools={setProviderTools}
-            setProxyExpiryHours={setProxyExpiryHours}
-            setEndpoint={setEndpoint}
-            setSupportedParameters={setSupportedParameters}
-            setApiType={setApiType}
-            setFilteredHeaderRows={setFilteredHeaderRows}
-            setBodyRows={setBodyRows}
-            setAuthType={setAuthType}
-            setFiltered={setFiltered}
-            setPluginSupported={setPluginSupported}
             showClaudeBedrockOption={showClaudeBedrockOption}
             showProxyOptions={showProxyOptions}
-            visionSupported={visionSupported}
-            pdfSupported={pdfSupported}
-            externalImageURLSupported={externalImageURLSupported}
-            systemMessageSupported={systemMessageSupported}
-            streamOutputSupported={streamOutputSupported}
-            thinkingSupported={thinkingSupported}
-            promptCachingSupported={promptCachingSupported}
-            providerTools={providerTools}
-            proxyExpiryHours={proxyExpiryHours}
-            endpoint={endpoint}
-            to={supportedParameters}
-            apiType={apiType}
-            filteredHeaderRows={filteredHeaderRows}
-            bodyRows={bodyRows}
-            authType={authType}
-            filtered={filtered}
-            pluginSupported={pluginSupported}
-            id={selectedTabID}
           />
         </form>
       ) : null}

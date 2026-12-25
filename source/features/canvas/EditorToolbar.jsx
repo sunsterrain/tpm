@@ -11,10 +11,7 @@ import {
   REDO_COMMAND,
   $getRoot,
 } from "lexical";
-import {
-  $convertToMarkdownString,
-  $convertFromMarkdownString,
-} from "@lexical/markdown";
+import { $convertToMarkdownString, $convertFromMarkdownString } from "@lexical/markdown";
 import { $generateHtmlFromNodes } from "@lexical/html";
 import { ToolbarFormatButton } from "./ToolbarFormatButton.jsx";
 import { canvasMarkdownTransformers } from "./Canvas.jsx";
@@ -29,10 +26,10 @@ import { CanvasRewriteActions } from "./CanvasRewriteActions.jsx";
 import { CanvasFormattingToolbar } from "./CanvasFormattingToolbar.jsx";
 import { CanvasCustomPromptForm } from "./CanvasCustomPromptForm.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { VerticalRule } from "../../shared/ui/common/VerticalRule.jsx";
+import { VerticalRule } from "./ui/VerticalRule.jsx";
 import { MenuTrigger } from "../../shared/ui/MenuTrigger.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
-import { EditorDropdown } from "../../shared/ui/menus/EditorDropdown.jsx";
+import { EditorDropdown } from "./ui/EditorDropdown.jsx";
 import {
   CopyMarkdownMenu,
   DoneButton,
@@ -72,10 +69,7 @@ export function EditorToolbar({
           });
           if (fullyRewrite) {
             lexicalComposerContext.update(() => {
-              $convertFromMarkdownString(
-                onRewriteResult,
-                canvasMarkdownTransformers,
-              );
+              $convertFromMarkdownString(onRewriteResult, canvasMarkdownTransformers);
             });
           } else {
             lexicalComposerContext.update(() => {
@@ -268,11 +262,7 @@ export function EditorToolbar({
               </ToolbarFormatButton>
             </Row>
             <RichEditorSection>
-              <RichEditorButton
-                type="button"
-                onClick={onToggleEditor}
-                disabled={loading}
-              >
+              <RichEditorButton type="button" onClick={onToggleEditor} disabled={loading}>
                 {isRaw ? (
                   <Trans id="31U9gv" /* Rich Editor */ />
                 ) : (
@@ -337,12 +327,9 @@ export function EditorToolbar({
                                 $generateHtmlFromNodes(lexicalComposerContext);
                               const textContent = node.getTextContent();
                               const clipboardItem = new ClipboardItem({
-                                "text/html": new Blob(
-                                  [$generateHtmlFromNodesResult],
-                                  {
-                                    type: "text/html",
-                                  },
-                                ),
+                                "text/html": new Blob([$generateHtmlFromNodesResult], {
+                                  type: "text/html",
+                                }),
                                 "text/plain": new Blob([textContent], {
                                   type: "text/plain",
                                 }),

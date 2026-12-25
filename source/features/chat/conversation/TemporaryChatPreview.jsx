@@ -1,8 +1,6 @@
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Trans } from "@lingui/react";
-import { SkeletonBarFaint } from "../../../shared/ui/common/SkeletonBarFaint.jsx";
 import { SkeletonBar } from "../../../shared/ui/common/SkeletonBar.jsx";
-import { SkeletonBarHalf } from "../../../shared/ui/common/SkeletonBarHalf.jsx";
 import { DemoPanelColumn } from "../../../shared/ui/layout/DemoPanelColumn.jsx";
 import { DemoTextColumn } from "../../../shared/ui/text/DemoTextColumn.jsx";
 import {
@@ -20,11 +18,11 @@ export const TemporaryChatPreview = () => (
       <Trans id="NXJNUg" /* This chat won't appear in your history */ />
     </Text>
     <DemoTextColumn>
-      <SkeletonBarFaint />
+      <SkeletonBar faint />
       <TemporarySkeletonLine />
       <TemporarySkeletonFaint />
       <SkeletonBar />
-      <SkeletonBarHalf />
+      <SkeletonBar faint half />
     </DemoTextColumn>
   </DemoPanelColumn>
 );

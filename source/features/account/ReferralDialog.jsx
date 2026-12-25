@@ -1,12 +1,7 @@
 import { CopyIcon } from "../../shared/icons/CopyIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { useRef, useState } from "react";
-import {
-  MailIcon,
-  GiftIcon,
-  LinkedInShareIcon,
-  XLogoIcon,
-} from "./AccountIconsAndCards.jsx";
+import { MailIcon, GiftIcon, LinkedInShareIcon, XLogoIcon } from "./AccountIconsAndCards.jsx";
 import { trackVercelEvent } from "./accountHelpers.js";
 import { i18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
@@ -16,7 +11,6 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { SemiboldSlateSpan } from "../../shared/ui/common/SemiboldSlateSpan.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { DialogIconTile } from "../../shared/ui/layout/DialogIconTile.jsx";
 import {
@@ -177,11 +171,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 trackVercelEvent("referral-link-shared", {
                   channel: "linkedin",
                 });
-                window.open(
-                  shareLinks.linkedin,
-                  "_blank",
-                  "noopener,noreferrer",
-                );
+                window.open(shareLinks.linkedin, "_blank", "noopener,noreferrer");
               }}
             >
               <LinkedInShareIcon className="w-3.5 h-3.5" />
@@ -199,8 +189,8 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   friendsPurchased,
                 }}
                 components={{
-                  0: <SemiboldSlateSpan />,
-                  1: <SemiboldSlateSpan />,
+                  0: <Text tone="heading" weight="semibold" />,
+                  1: <Text tone="heading" weight="semibold" />,
                 }}
               />
             </Box>

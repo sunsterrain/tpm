@@ -1,7 +1,7 @@
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
-import { MagicWandIcon } from "../../../services/storage/ChatStorage.jsx";
+import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
 import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.jsx";
-import { SidebarIconButton } from "../../../shared/ui/SidebarIconButton.jsx";
+import { SidebarIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { ProhibitedAndGridIcons } from "../../../shared/icons/ProhibitedAndGridIcons.jsx";
 import { WarningTriangleIcon } from "../../../shared/icons/WarningTriangleIcon.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -89,9 +89,7 @@ export function component(
         </Text>
         <Stack fullWidth>
           <div className="ms-2">{label}</div>
-          {description ? (
-            <ToggleDescription>{description}</ToggleDescription>
-          ) : null}
+          {description ? <ToggleDescription>{description}</ToggleDescription> : null}
         </Stack>
       </ModelEditorTitleGroup>
     </Row>

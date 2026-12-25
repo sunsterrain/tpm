@@ -1,9 +1,6 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
-import {
-  useSoundMode,
-  useEnterToSend,
-  useQueueDelaySeconds,
-} from "../chat/chatPreferences.js";
+import { useSoundMode, useEnterToSend, useQueueDelaySeconds } from "../chat/chatPreferences.js";
 import {
   useReopenPreviousChat,
   useAutoArchiveOldChats,
@@ -15,30 +12,21 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { IndentedColumn } from "../../shared/ui/common/IndentedColumn.jsx";
-import { BodyText } from "../../shared/ui/common/BodyText.jsx";
+import { IndentedColumn } from "./ui/IndentedColumn.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";
-import { TallInsetField } from "../../shared/ui/fields/TallInsetField.jsx";
+import { TallInsetField } from "./ui/TallInsetField.jsx";
 
-export function SettingsGeneralSoundNotificationsToggle({
-  showSuggestKeywords = true,
-}) {
+export function SettingsGeneralSoundNotificationsToggle({ showSuggestKeywords = true }) {
   const [searchEngine, setSearchEngine] = useSearchEngine("google");
   const [soundMode, setSoundMode] = useSoundMode(true);
   const [enterToSend, setEnterToSend] = useEnterToSend(true);
-  const [reopenPreviousChat, setReopenPreviousChat] =
-    useReopenPreviousChat(false);
-  const [autoArchiveOldChats, setAutoArchiveOldChats] =
-    useAutoArchiveOldChats("");
-  const [autoDeleteArchivedChats, setAutoDeleteArchivedChats] =
-    useAutoDeleteArchivedChats("");
+  const [reopenPreviousChat, setReopenPreviousChat] = useReopenPreviousChat(false);
+  const [autoArchiveOldChats, setAutoArchiveOldChats] = useAutoArchiveOldChats("");
+  const [autoDeleteArchivedChats, setAutoDeleteArchivedChats] = useAutoDeleteArchivedChats("");
   const [queueDelaySeconds, setQueueDelaySeconds] = useQueueDelaySeconds(
     DEFAULT_QUEUE_DELAY_SECONDS,
   );
-  useMemo(
-    () => !["google", "ddg", "bing", "brave"].includes(searchEngine),
-    [searchEngine],
-  );
+  useMemo(() => !["google", "ddg", "bing", "brave"].includes(searchEngine), [searchEngine]);
   return (
     <div>
       <Stack space="4">
@@ -108,9 +96,9 @@ export function SettingsGeneralSoundNotificationsToggle({
         />
         {autoArchiveOldChats ? (
           <IndentedColumn>
-            <BodyText>
+            <Text as="div" scale="sm" tone="strong">
               <Trans id="WAOQ5J" /* Archive chats older than */ />
-            </BodyText>
+            </Text>
             <InsetSelectField
               data-element-id="settings-general-auto-archive-select"
               value={autoArchiveOldChats}
@@ -166,11 +154,9 @@ export function SettingsGeneralSoundNotificationsToggle({
         />
         {autoDeleteArchivedChats ? (
           <IndentedColumn>
-            <BodyText>
-              <Trans
-                id="tN5-68" /* Duration before deleting archived chats */
-              />
-            </BodyText>
+            <Text as="div" scale="sm" tone="strong">
+              <Trans id="tN5-68" /* Duration before deleting archived chats */ />
+            </Text>
             <InsetSelectField
               data-element-id="settings-general-auto-delete-select"
               value={autoDeleteArchivedChats}
@@ -226,9 +212,9 @@ export function SettingsGeneralSoundNotificationsToggle({
         />
         {parseInt(queueDelaySeconds) ? (
           <IndentedColumn>
-            <BodyText>
+            <Text as="div" scale="sm" tone="strong">
               <Trans id="Lw8BDY" /* Delay per queued message (in seconds) */ />
-            </BodyText>
+            </Text>
             <TallInsetField
               data-element-id="settings-general-queue-delay-input"
               type="number"

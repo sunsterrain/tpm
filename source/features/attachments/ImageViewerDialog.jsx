@@ -3,7 +3,7 @@ import { DownloadIcon } from "../../shared/icons/DownloadIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { MinusIcon } from "../../shared/icons/MinusIcon.jsx";
 import { Transition, Dialog } from "@headlessui/react";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";

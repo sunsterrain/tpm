@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import {
   useAzureWhisperAPIKey,
   useAzureWhisperEndpoint,
@@ -9,17 +10,14 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useState } from "react";
-import { RedSmallBlock } from "../../shared/ui/common/RedSmallBlock.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { RedSmallNote } from "../../shared/ui/common/RedSmallNote.jsx";
-import { GreenSmallBlock } from "../../shared/ui/common/GreenSmallBlock.jsx";
-import { TrailingLinkButton } from "../../shared/ui/common/TrailingLinkButton.jsx";
-import { HintedField } from "../../shared/ui/blocks/HintedField.jsx";
+import { TrailingLinkButton } from "./ui/TrailingLinkButton.jsx";
+import { HintedField } from "./ui/HintedField.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
 
 export function SettingsAzureWhisperAdvancedButton() {
@@ -29,8 +27,7 @@ export function SettingsAzureWhisperAdvancedButton() {
   const [errorMessage, setErrorMessage] = useState(null);
   const [isTestSuccessful, setIsTestSuccessful] = useState(null);
   const [azureWhisperAPIKey, setAzureWhisperAPIKey] = useAzureWhisperAPIKey("");
-  const [azureWhisperEndpoint, setAzureWhisperEndpoint] =
-    useAzureWhisperEndpoint("");
+  const [azureWhisperEndpoint, setAzureWhisperEndpoint] = useAzureWhisperEndpoint("");
   const [azureWhisperPrompt, setAzureWhisperPrompt] = useAzureWhisperPrompt("");
   const [showAdvanced, setShowAdvanced] = useState(false);
   const links = chatRuntimeContext.serverHostConfig?.links;
@@ -57,14 +54,11 @@ export function SettingsAzureWhisperAdvancedButton() {
       return;
     }
     try {
-      const { SHORT_AUDIO_BASE64_SAMPLE } = await import(
-        "./NotificationSound.js"
-      ).then((module) => module.NotificationSoundApi);
-      const formData = new FormData();
-      const dataUrlToFileResult = dataUrlToFile(
-        SHORT_AUDIO_BASE64_SAMPLE,
-        "input.mp3",
+      const { SHORT_AUDIO_BASE64_SAMPLE } = await import("./NotificationSound.js").then(
+        (module) => module.NotificationSoundApi,
       );
+      const formData = new FormData();
+      const dataUrlToFileResult = dataUrlToFile(SHORT_AUDIO_BASE64_SAMPLE, "input.mp3");
       formData.append("file", dataUrlToFileResult, "input.mp3");
       const response = await fetch(azureWhisperEndpoint, {
         headers: {
@@ -75,10 +69,7 @@ export function SettingsAzureWhisperAdvancedButton() {
       });
       if (response.status >= 400) {
         const json = await response.json();
-        setErrorMessage(
-          (json.error && json.error.message) ||
-            i18n._(somethingWentWrongMessage),
-        );
+        setErrorMessage((json.error && json.error.message) || i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
@@ -99,11 +90,11 @@ export function SettingsAzureWhisperAdvancedButton() {
       {azureWhisperAPIKey ||
       azureWhisperEndpoint ||
       chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey ? null : (
-        <RedSmallBlock>
+        <Text as="div" scale="sm" tone="error">
           <Trans
             id="RHJKj9" /* Please enter your API endpoint and API key to start using Azure Whisper. */
           />
-        </RedSmallBlock>
+        </Text>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey && (
         <>
@@ -124,9 +115,7 @@ export function SettingsAzureWhisperAdvancedButton() {
                   variant="raised"
                   autoComplete="off"
                   value={azureWhisperEndpoint}
-                  onChange={(event) =>
-                    setAzureWhisperEndpoint(event.target.value)
-                  }
+                  onChange={(event) => setAzureWhisperEndpoint(event.target.value)}
                 />
               </CenteredRow>
             </Stack>
@@ -146,9 +135,7 @@ export function SettingsAzureWhisperAdvancedButton() {
                   variant="raised"
                   autoComplete="off"
                   value={azureWhisperAPIKey}
-                  onChange={(event) =>
-                    setAzureWhisperAPIKey(event.target.value)
-                  }
+                  onChange={(event) => setAzureWhisperAPIKey(event.target.value)}
                 />
               </CenteredRow>
             </Stack>
@@ -179,13 +166,15 @@ export function SettingsAzureWhisperAdvancedButton() {
                 </span>
               </ActionButton>
             </SplitRow>
-            {errorMessage ? <RedSmallNote>{errorMessage}</RedSmallNote> : null}
+            {errorMessage ? (
+              <Text as="div" scale="sm" tone="error">
+                {errorMessage}
+              </Text>
+            ) : null}
             {isTestSuccessful ? (
-              <GreenSmallBlock>
-                <Trans
-                  id="gMX609" /* 🎉 Awesome. API Key and API Endpoint are working! */
-                />
-              </GreenSmallBlock>
+              <Text as="div" scale="sm" tone="successLight">
+                <Trans id="gMX609" /* 🎉 Awesome. API Key and API Endpoint are working! */ />
+              </Text>
             ) : null}
           </Stack>
           <Stack textSize="xs" tone="captionGray" my="4">

@@ -6,7 +6,7 @@ import { joinClassNames } from "../utils/joinClassNames.js";
 import { EyeIcon } from "../icons/ReactIconsMediumPack.js";
 import { CodeSlashIcon } from "../icons/ReactIconsThreeGlyphPack.js";
 import { CopyIcon } from "../icons/ReactIconsLargeSolidPack.js";
-import { MarkdownMathDetector } from "../../features/chat/conversation/MarkdownMathDetector.js";
+import { MarkdownMathDetector } from "../utils/MarkdownMathDetector.js";
 import { Stack } from "./Stack.jsx";
 import { CodeBlockButton } from "./buttons/CodeBlockButton.jsx";
 import { PreviewGlyph } from "./icons/PreviewGlyph.jsx";
@@ -39,10 +39,7 @@ function useMarkdownProps({ children, remarkPlugins, rehypePlugins }) {
     if (!mathContent.containsMath || mathPlugins) return;
     let isActive = true;
     if (!mathPluginsPromise) {
-      mathPluginsPromise = Promise.all([
-        import("rehype-katex"),
-        import("./MathStyles.js"),
-      ])
+      mathPluginsPromise = Promise.all([import("rehype-katex"), import("./MathStyles.js")])
         .then(([parameters]) => parameters.default)
         .catch((error) => {
           mathPluginsPromise = undefined;
@@ -72,10 +69,7 @@ export const MathRenderer = (props) => {
         <code
           dir="ltr"
           {...rest}
-          className={joinClassNames(
-            className,
-            "whitespace-pre-wrap break-words",
-          )}
+          className={joinClassNames(className, "whitespace-pre-wrap break-words")}
         />
       ),
       pre: ({ node, ...rest }) => <pre dir="ltr" {...rest} />,
@@ -212,9 +206,7 @@ export const MathRenderer = (props) => {
         {isRawShown ? (
           renderRawContentPreview
         ) : (
-          <div className={markdownClassName}>
-            {renderReactMarkdownReactMarkdown}
-          </div>
+          <div className={markdownClassName}>{renderReactMarkdownReactMarkdown}</div>
         )}
       </div>
     </Stack>

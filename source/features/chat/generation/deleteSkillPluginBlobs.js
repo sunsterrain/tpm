@@ -1,7 +1,7 @@
 import { captureException } from "@sentry/browser";
 import { deleteSyncedBlobsViaCloudStorage } from "./deleteSyncedBlobsViaCloudStorage.js";
 import { isSkillPlugin } from "../../agents/skills.js";
-import { deleteBlob } from "../../../services/storage/ChatStorage.jsx";
+import { deleteBlob } from "../../../services/storage/ChatStorage.js";
 
 export const deleteSkillPluginBlobs = async ({ plugin }) => {
   if (!isSkillPlugin(plugin)) return;

@@ -25,8 +25,8 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { DialogTitleText } from "../../shared/ui/DialogTitleText.jsx";
-import { MfaShieldIcon } from "../../shared/ui/icons/MfaShieldIcon.jsx";
-import { WrappingDialogTitle } from "../../shared/ui/text/WrappingDialogTitle.jsx";
+import { MfaShieldIcon } from "./ui/MfaShieldIcon.jsx";
+import { WrappingDialogTitle } from "./ui/WrappingDialogTitle.jsx";
 import { TransMutedText } from "./MfaRequiredElements.jsx";
 
 export function MfaRequired({
@@ -71,13 +71,8 @@ export function MfaRequired({
   });
   const hasTotp = !!json?.totp;
   const canUsePasskey =
-    passkeysSupported &&
-    (hasAuthenticator || getUsablePasskeys(json).length > 0);
-  const isMissing =
-    !!json &&
-    !hasTotp &&
-    (json.passkeys?.items || []).length > 0 &&
-    !canUsePasskey;
+    passkeysSupported && (hasAuthenticator || getUsablePasskeys(json).length > 0);
+  const isMissing = !!json && !hasTotp && (json.passkeys?.items || []).length > 0 && !canUsePasskey;
   const isMissing3 = passkeysSupported && !!json?.passkeys?.canAddHere;
   const isMissing4 = !!json || hasAuthenticator;
   const showRecoveryCodes = ({ codes, name }) => {
@@ -131,12 +126,7 @@ export function MfaRequired({
   };
   const workspaceLabel = workspaceName || "TypingMind";
   const method =
-    _ ||
-    (canUsePasskey
-      ? "passkey"
-      : hasTotp || hasAuthenticator
-        ? "totp"
-        : "recovery_code");
+    _ || (canUsePasskey ? "passkey" : hasTotp || hasAuthenticator ? "totp" : "recovery_code");
   const message = workspaceName ? (
     <Trans
       id="3hDrj-"
@@ -145,9 +135,7 @@ export function MfaRequired({
       }}
     />
   ) : (
-    <Trans
-      id="z5n1Xp" /* Your workspace requires two-factor authentication */
-    />
+    <Trans id="z5n1Xp" /* Your workspace requires two-factor authentication */ />
   );
   const textLinkButtonNode = (
     <TextLinkButton
@@ -216,9 +204,7 @@ export function MfaRequired({
               id: "iH8pgl" /* Back */,
             })}
             onCancel={() => setStep("intro")}
-            onChoose={(event) =>
-              setStep(event === "passkey" ? "firstPasskey" : "setup")
-            }
+            onChoose={(event) => setStep(event === "passkey" ? "firstPasskey" : "setup")}
           />
         ) : null}
         {step === "setup" ? (
@@ -260,18 +246,12 @@ export function MfaRequired({
           <div data-element-id="mfa-required-verify-panel">
             <MfaShieldIcon aria-hidden="true" />
             <WrappingDialogTitle as="h2">{message}</WrappingDialogTitle>
-            <Paragraph
-              mb="4"
-              mt="1"
-              className={joinClassNames(MUTED_TEXT_CLASS)}
-            >
+            <Paragraph mb="4" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
               {isMissing4 ? (
                 method === "passkey" ? (
                   <Trans id="hxKpuw" /* Use your passkey to continue. */ />
                 ) : method === "recovery_code" ? (
-                  <Trans
-                    id="Cdqn2p" /* Enter one of your recovery codes to continue. */
-                  />
+                  <Trans id="Cdqn2p" /* Enter one of your recovery codes to continue. */ />
                 ) : (
                   <Trans
                     id="rgS32K" /* Enter the 6-digit code from your authenticator app to continue. */

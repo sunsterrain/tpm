@@ -7,10 +7,7 @@ import {
 } from "../models/modelPreferences.js";
 import { useCharacterSettings } from "../agents/agentPreferences.js";
 import { useUserProfiles } from "../account/accountPreferences.js";
-import {
-  useHiddenButtons,
-  useActionButtonsLabel,
-} from "./appearancePreferences.js";
+import { useHiddenButtons, useActionButtonsLabel } from "./appearancePreferences.js";
 import { useKeyboardShortcuts, useLatestSeenUpdate } from "./appPreferences.js";
 import { useExportSelections } from "../backup/syncPreferences.js";
 import {
@@ -27,7 +24,7 @@ import {
   usePluginPresets,
   useSearchEngine,
 } from "../plugins/pluginPreferences.js";
-import { chatStorage } from "../../services/storage/ChatStorage.jsx";
+import { chatStorage } from "../../services/storage/ChatStorage.js";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useDefaultModelParameterSettings } from "../models/useDefaultModelParameterSettings.js";
 import { keyboardShortcuts as ChatUtilities_keyboardShortcuts } from "./settingsDefaults.js";
@@ -79,13 +76,9 @@ export const DataSettings = ({
   const [userProfiles, setUserProfiles] = useUserProfiles([]);
   const [customModels, setCustomModels] = useCustomModels([]);
   const [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate();
-  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(
-    defaultUnpinnedActions,
-  );
-  const [actionButtonsLabel, setActionButtonsLabel] =
-    useActionButtonsLabel(true);
-  const [customSearchEngineID, setCustomSearchEngineID] =
-    useCustomSearchEngineID("");
+  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
+  const [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true);
+  const [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID("");
   const [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey("");
   const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
   const [pluginPresets] = usePluginPresets([]);

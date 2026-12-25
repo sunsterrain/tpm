@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { TabBar } from "../../shared/ui/TabBar.jsx";
@@ -24,27 +25,18 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { RedBlock } from "../../shared/ui/common/RedBlock.jsx";
 import { YellowNoticeColumn } from "../../shared/ui/common/YellowNoticeColumn.jsx";
-import { SmallSlateCaption } from "../../shared/ui/common/SmallSlateCaption.jsx";
-import { BackButton } from "../../shared/ui/blocks/BackButton.jsx";
+import { BackButton } from "./ui/BackButton.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { ConfirmCancelButton } from "../../shared/ui/buttons/ConfirmCancelButton.jsx";
-import { ConfirmInputField } from "../../shared/ui/fields/ConfirmInputField.jsx";
-import { ConfirmWarningIcon } from "../../shared/ui/icons/ConfirmWarningIcon.jsx";
-import { DestructiveConfirmButton } from "../../shared/ui/buttons/DestructiveConfirmButton.jsx";
-import { MistPanel } from "../../shared/ui/layout/MistPanel.jsx";
+import { ConfirmCancelButton } from "./ui/ConfirmCancelButton.jsx";
+import { ConfirmInputField } from "./ui/ConfirmInputField.jsx";
+import { ConfirmWarningIcon } from "./ui/ConfirmWarningIcon.jsx";
+import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.jsx";
+import { MistPanel } from "./ui/MistPanel.jsx";
 import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.jsx";
-import {
-  CloudSyncBackupHeading,
-  OfTotalUsageText,
-} from "./CloudSyncTabListElements.jsx";
+import { CloudSyncBackupHeading, OfTotalUsageText } from "./CloudSyncTabListElements.jsx";
 
-export function CloudSyncTabList({
-  licensePayload,
-  allowCloudSubscription,
-  onNavigateToKB,
-}) {
+export function CloudSyncTabList({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
   const [activeView, setActiveView] = useState("MAIN");
   const { i18n } = useLingui();
   const numberFormat = new Intl.NumberFormat(i18n.locale, {
@@ -54,8 +46,7 @@ export function CloudSyncTabList({
   });
   const { resetUserSettings, scheduleSync, syncStats } = useSession();
   const chatRuntimeContext = useChatRuntimeContext();
-  const { user, cloudTokenPayload, loadCloudSyncTokenFromCookie } =
-    useHostedUser();
+  const { user, cloudTokenPayload, loadCloudSyncTokenFromCookie } = useHostedUser();
   const { serverHostConfig } = chatRuntimeContext || {};
   useEffect(() => {
     loadCloudSyncTokenFromCookie();
@@ -66,9 +57,7 @@ export function CloudSyncTabList({
     serverHostConfig.externalAuthConfig?.type === "setapp" ||
     !!serverHostConfig.allowAnyCloudSyncEmail;
   const managed =
-    serverHostConfig?.managed &&
-    !serverHostConfig.allowGuests &&
-    !serverHostConfig.allowUserAPIKey;
+    serverHostConfig?.managed && !serverHostConfig.allowGuests && !serverHostConfig.allowUserAPIKey;
   const tabList = [
     {
       label: CoreI18n._({
@@ -97,8 +86,7 @@ export function CloudSyncTabList({
     ? "delete all data from my cloud account"
     : "delete all data and knowledge base";
   const showKBTab =
-    !serverHostConfig.managed ||
-    serverHostConfig?.externalAuthConfig?.type === "setapp";
+    !serverHostConfig.managed || serverHostConfig?.externalAuthConfig?.type === "setapp";
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [isBusy, setIsBusy] = useState(false);
@@ -126,8 +114,7 @@ export function CloudSyncTabList({
       if (
         !(
           await fetch(
-            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-              "/api/cloud/storage/delete",
+            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/api/cloud/storage/delete",
             {
               headers: {
                 "Content-Type": "application/json",
@@ -181,7 +168,11 @@ export function CloudSyncTabList({
                   }}
                 />
               )}
-              {errorMessage ? <RedBlock>{errorMessage}</RedBlock> : null}
+              {errorMessage ? (
+                <Text as="div" tone="error">
+                  {errorMessage}
+                </Text>
+              ) : null}
               {selectedTab.id === "cloud-data" ? (
                 <>
                   {isDeleteDialogOpen ? (
@@ -210,9 +201,7 @@ export function CloudSyncTabList({
                               data-element-id="cloud-sync-clear-all-confirm-input"
                               type="text"
                               value={confirmText}
-                              onChange={(event) =>
-                                setConfirmText(event.target.value)
-                              }
+                              onChange={(event) => setConfirmText(event.target.value)}
                               disabled={loading || isBusy}
                             />
                           </Stack>
@@ -224,18 +213,11 @@ export function CloudSyncTabList({
                               disabled={
                                 loading ||
                                 isBusy ||
-                                confirmText.trim().toLowerCase() !==
-                                  confirmPhrase
+                                confirmText.trim().toLowerCase() !== confirmPhrase
                               }
                             >
-                              <span
-                                className={joinClassNames(
-                                  isBusy ? "opacity-0" : "",
-                                )}
-                              >
-                                <Trans
-                                  id="dz1nHT" /* Yes, Clear all storage */
-                                />
+                              <span className={joinClassNames(isBusy ? "opacity-0" : "")}>
+                                <Trans id="dz1nHT" /* Yes, Clear all storage */ />
                               </span>
                               {isBusy && (
                                 <Box edges="center" position="absolute">
@@ -266,16 +248,12 @@ export function CloudSyncTabList({
                     setShowClearAllWarning={setShowClearAllWarning}
                     loading={loading}
                     cloudUser={cloudTokenPayload?.user}
-                    setShowSharedLinksManagement={() =>
-                      setActiveView("SHARED_LINKS")
-                    }
+                    setShowSharedLinksManagement={() => setActiveView("SHARED_LINKS")}
                     setShowRecentlyDeleted={() => {
                       setActiveView("RECENTLY_DELETED");
                     }}
                     onSwitchToAccountSettings={() => {
-                      const found = tabList.find(
-                        (tab) => tab.id === "account-settings",
-                      );
+                      const found = tabList.find((tab) => tab.id === "account-settings");
                       if (found) {
                         setSelectedTab(found);
                       }
@@ -318,19 +296,13 @@ export function CloudSyncTabList({
                     <Trans id="7FaY4u" /* Usage */ />
                   </Paragraph>
                   <OfTotalUsageText>
-                    <span>
-                      {LocalizedFileSizeFormatter(
-                        syncStats?.totalKBUsageBytes || 0,
-                      )}
-                    </span>{" "}
+                    <span>{LocalizedFileSizeFormatter(syncStats?.totalKBUsageBytes || 0)}</span>{" "}
                     {syncStats?.totalUsageBytes ? (
                       <Trans
                         id="4ZWIlk"
                         /* ({0}% of total usage) */ values={{
                           0: numberFormat.format(
-                            ((syncStats?.totalKBUsageBytes || 0) /
-                              syncStats.totalUsageBytes) *
-                              100,
+                            ((syncStats?.totalKBUsageBytes || 0) / syncStats.totalUsageBytes) * 100,
                           ),
                         }}
                       />
@@ -338,11 +310,7 @@ export function CloudSyncTabList({
                   </OfTotalUsageText>
                 </Row>
                 <Stack space="3">
-                  <Box
-                    textSize="sm"
-                    tone="captionSlate"
-                    className="dark:text-slate-300o"
-                  >
+                  <Box textSize="sm" tone="captionSlate" className="dark:text-slate-300o">
                     <Trans
                       id="9PQi_F" /* This section shows storage used by your Knowledge Base (KB) documents. To add, or delete K... */
                     />
@@ -368,10 +336,7 @@ export function CloudSyncTabList({
               dataType={resourceTypes.RECENTLY_DELETED}
             />
           ) : activeView === dataType ? (
-            <CloudFiles
-              onBackButtonClicked={() => setActiveView("MAIN")}
-              dataType={dataType}
-            />
+            <CloudFiles onBackButtonClicked={() => setActiveView("MAIN")} dataType={dataType} />
           ) : null}
         </div>
       ) : (
@@ -398,7 +363,7 @@ export function CloudSyncTabList({
                     scheduleSync();
                   }}
                 />
-                <SmallSlateCaption>
+                <Text as="div" scale="xs" tone="body">
                   <Trans
                     id="sNAHE5"
                     /* By signing up, you agree to our <0>Privacy Policy</0> and <1>Terms of Service</1>. */ components={{
@@ -422,7 +387,7 @@ export function CloudSyncTabList({
                       ),
                     }}
                   />
-                </SmallSlateCaption>
+                </Text>
               </Box>
             </Stack>
           )}

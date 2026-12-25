@@ -32,7 +32,7 @@ export async function persistChatAfterReply(
     persisted,
     selectedMultimodelIDs,
     setPersisted,
-    setState,
+    setDraftKey,
     isStreaming: streaming,
     activeModelParameters,
   },
@@ -45,7 +45,7 @@ export async function persistChatAfterReply(
     if (isTemporaryChat) await onTemporaryChatStarted(chatID);
     else {
       clearDraft();
-      setState(chatID);
+      setDraftKey(chatID);
       await onNewChatPersisted({
         id: chatID,
         model: fallbackModel,
@@ -63,8 +63,7 @@ export async function persistChatAfterReply(
     }
   }
   await chatController.saveAttachments(attachments);
-  const pickOutputSettingsResult =
-    pickOutputSettings(activeModelParameters) || {};
+  const pickOutputSettingsResult = pickOutputSettings(activeModelParameters) || {};
   const withOutputSettings = (queuedMessage) => ({
     ...queuedMessage,
     outputSettings: pickOutputSettingsResult,
@@ -98,11 +97,9 @@ export async function persistChatAfterReply(
       list = structuredClone([...items]);
       for (const response of list[list.length - 1].responses) {
         if (activeResponseGenerators[response.id]) {
-          [withOutputSettingsResult, ...(queuedMessages || [])].forEach(
-            (queuedMessage) => {
-              activeResponseGenerators[response.id].addToQueue(queuedMessage);
-            },
-          );
+          [withOutputSettingsResult, ...(queuedMessages || [])].forEach((queuedMessage) => {
+            activeResponseGenerators[response.id].addToQueue(queuedMessage);
+          });
           continue;
         }
         response.messages = [
@@ -139,9 +136,7 @@ export async function persistChatAfterReply(
           const element = elements[elements.length - 1];
           scrollChatTo(
             Math.max(
-              element?.offsetTop -
-                100 +
-                (position === "end" ? element?.offsetHeight : 0),
+              element?.offsetTop - 100 + (position === "end" ? element?.offsetHeight : 0),
               0,
             ),
             true,

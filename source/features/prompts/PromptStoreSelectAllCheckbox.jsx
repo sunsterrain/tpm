@@ -1,7 +1,7 @@
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { getLocalePromptStore } from "./settingsHelpers.js";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { filterAgentsBySearch } from "../agents/BuiltInAgentRegistry.js";
 import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
 import { useLingui, Trans } from "@lingui/react";
@@ -29,10 +29,7 @@ import {
 
 export function PromptStoreSelectAllCheckbox({ onSelected }) {
   const { i18n } = useLingui();
-  const localePromptStore = useMemo(
-    () => getLocalePromptStore(i18n.locale),
-    [i18n.locale],
-  );
+  const localePromptStore = useMemo(() => getLocalePromptStore(i18n.locale), [i18n.locale]);
   const [elevenAPIKey, setElevenAPIKey] = useState("");
   const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
   const [tagsForFilter, setTagsForFilter] = useState([]);
@@ -47,15 +44,10 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
         });
       }
     });
-    return Array.from(map.values()).sort((left, right) =>
-      left.name.localeCompare(right.name),
-    );
+    return Array.from(map.values()).sort((left, right) => left.name.localeCompare(right.name));
   }, [localePromptStore]);
   const visiblePrompts = useMemo(() => {
-    let matchingPrompts = filterAgentsBySearch(
-      localePromptStore,
-      debouncedValue,
-    );
+    let matchingPrompts = filterAgentsBySearch(localePromptStore, debouncedValue);
     if (tagsForFilter.length > 0) {
       matchingPrompts = matchingPrompts.filter((item) =>
         tagsForFilter.some((tag) => tag.id === item.tag),
@@ -141,14 +133,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
           </CenteredRow>
         </Stack>
       ) : (
-        <Stack
-          layout="column"
-          gap="3"
-          gapSm="2"
-          responsiveRow
-          alignSm="center"
-          justifySm="between"
-        >
+        <Stack layout="column" gap="3" gapSm="2" responsiveRow alignSm="center" justifySm="between">
           <StoreFilterLink
             data-element-id="prompt-store-select-multiple-button"
             onClick={() => setShowLabeledCheckbox(true)}
@@ -222,9 +207,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                     onChange={() => {
                       if (ids.includes(item.id)) {
                         setIds((previousItems) =>
-                          previousItems.filter(
-                            (previousItem) => previousItem !== item.id,
-                          ),
+                          previousItems.filter((previousItem) => previousItem !== item.id),
                         );
                       } else {
                         setIds((previousItems) => [...previousItems, item.id]);

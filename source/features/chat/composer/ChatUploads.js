@@ -1,6 +1,6 @@
 import { ChatUploadError } from "../ChatPage.jsx";
 import { handleUrlBlob } from "../../attachments/PresignedResourceFetch.js";
-import { getBlobAsFile } from "../../../services/storage/ChatStorage.jsx";
+import { getBlobAsFile } from "../../../services/storage/ChatStorage.js";
 import { dataUrlToFile } from "../../attachments/AttachmentContentBuilders.js";
 import { createTextFile } from "../../../shared/utils/files.js";
 import { uploadChatFile } from "../../attachments/attachmentUploads.js";
@@ -33,11 +33,7 @@ export class ChatUploads {
     });
     this.onPendingCallback?.(this.pendingAttachmentSet);
   }
-  updateProgress({
-    attachment,
-    progress,
-    total = attachment.metadata?.size || 0,
-  }) {
+  updateProgress({ attachment, progress, total = attachment.metadata?.size || 0 }) {
     const uploadProgress = this.uploadProgressByAttachment.get(attachment.id);
     if (
       uploadProgress?.total !== total ||
@@ -81,13 +77,10 @@ export class ChatUploads {
     this.queue.add(async () => {
       if (!signal.aborted) {
         try {
-          const { url, errorMessage, error, blobID } = await this.uploadFile(
-            attachment,
-            {
-              ...options,
-              signal,
-            },
-          );
+          const { url, errorMessage, error, blobID } = await this.uploadFile(attachment, {
+            ...options,
+            signal,
+          });
           if (signal.aborted) return;
           this.uploadControllers.delete(attachment.id);
           if (errorMessage) {
@@ -153,10 +146,7 @@ export class ChatUploads {
       const base64 = attachment.metadata.base64;
       blob = dataUrlToFile(base64, attachment.metadata?.name);
     } else if (attachment.metadata.localBlobID) {
-      blob = await getBlobAsFile(
-        attachment.metadata.localBlobID,
-        attachment.metadata?.name,
-      );
+      blob = await getBlobAsFile(attachment.metadata.localBlobID, attachment.metadata?.name);
       if (!blob) throw new ChatUploadError();
     } else throw Error("Invalid attachment");
     if (signal?.aborted) throw Error("Upload aborted");

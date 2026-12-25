@@ -6,7 +6,7 @@ import {
   useAttachmentViewer,
 } from "../../attachments/AttachmentAndImageViewer.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
-import { PaperclipIcon } from "../../../services/storage/ChatStorage.jsx";
+import { PaperclipIcon } from "../../../shared/icons/PaperclipIcon.jsx";
 import {
   classifyPreviewFormat,
   FILE_FORMAT,
@@ -14,8 +14,8 @@ import {
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
-import { AttachmentClipIcon } from "../../../shared/ui/icons/AttachmentClipIcon.jsx";
-import { AttachmentNameLabel } from "../../../shared/ui/text/AttachmentNameLabel.jsx";
+import { AttachmentClipIcon } from "../ui/AttachmentClipIcon.jsx";
+import { AttachmentNameLabel } from "../ui/AttachmentNameLabel.jsx";
 import { MessageVideo } from "./MessageVideo.jsx";
 
 const handleWidthHeight = ({ width, height }) => ({
@@ -140,10 +140,7 @@ export function ImageContentBlock({
       >
         <InlineRow aria-hidden="true" noShrink>
           {attachment ? (
-            <AttachmentTypeIcon
-              attachment={attachment}
-              className="h-3.5 w-3.5"
-            />
+            <AttachmentTypeIcon attachment={attachment} className="h-3.5 w-3.5" />
           ) : (
             <PaperclipIcon className="h-3.5 w-3.5" />
           )}
@@ -171,9 +168,7 @@ export function ImageContentBlock({
             playsInline={true}
             preload="metadata"
             src={blobURL || attachment.metadata?.base64}
-            aria-label={
-              alt || attachment.metadata?.alt || attachment.metadata?.name
-            }
+            aria-label={alt || attachment.metadata?.alt || attachment.metadata?.name}
           />
         )}
       </AttachmentBlobUrlHook>

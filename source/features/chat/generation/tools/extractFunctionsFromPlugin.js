@@ -1,8 +1,5 @@
-import { getPluginFunctions } from "../../../../services/storage/ChatStorage.jsx";
-import {
-  PluginMCPConnectionError,
-  AuthenticationRequiredError,
-} from "../ModelResponse.js";
+import { getPluginFunctions } from "../../../../services/storage/ChatStorage.js";
+import { PluginMCPConnectionError, AuthenticationRequiredError } from "../ModelResponse.js";
 
 export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
   return (
@@ -32,10 +29,7 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
               cacheKey: `plugin-tool-list-${plugin.id}-${contextVariables?.chatID}`,
               cacheGroup: "plugin-tool-list",
               fn: () =>
-                this.getMCPClientWithLock(
-                  plugin.id,
-                  async (client) => await client.getTools(),
-                ),
+                this.getMCPClientWithLock(plugin.id, async (client) => await client.getTools()),
               expireInSeconds: 300,
             });
           } catch (error) {
@@ -64,29 +58,22 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
         }
         if (pluginFunction.implementationType === "mcp") {
           let items;
-          const connectorClient =
-            await this._getPluginMCPConnectorClient(plugin);
+          const connectorClient = await this._getPluginMCPConnectorClient(plugin);
           const oauthToken = await this._getPluginOAuthToken(plugin);
           try {
             items = await connectorClient.getTools({
               serverID:
                 pluginFunction.mcpDetails?.staticServerID ||
                 `${plugin.uuid}_${pluginFunction.mcpDetails?.id}`,
-              serverConfig:
-                await this._getPluginFunctionMCPServerConfigWithVariables({
-                  plugin,
-                  pluginFunction,
-                  contextVariables,
-                  oauthToken,
-                }),
+              serverConfig: await this._getPluginFunctionMCPServerConfigWithVariables({
+                plugin,
+                pluginFunction,
+                contextVariables,
+                oauthToken,
+              }),
             });
           } catch (error) {
-            console.error(
-              "Error getting functions from plugin:",
-              plugin.id,
-              plugin.title,
-              error,
-            );
+            console.error("Error getting functions from plugin:", plugin.id, plugin.title, error);
             throw new PluginMCPConnectionError(
               `Plugin Error: unable to connect to MCP server. Please check your MCP servers connection and try again. (${plugin.title})`,
             );

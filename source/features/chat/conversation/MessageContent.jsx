@@ -28,11 +28,11 @@ import {
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
 } from "../../providers/ProviderToolConstants.js";
-import { GrayItalicNote } from "../../../shared/ui/common/GrayItalicNote.jsx";
+import { GrayItalicNote } from "../ui/GrayItalicNote.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { AttachmentClipIcon } from "../../../shared/ui/icons/AttachmentClipIcon.jsx";
-import { AttachmentNameLabel } from "../../../shared/ui/text/AttachmentNameLabel.jsx";
+import { AttachmentClipIcon } from "../ui/AttachmentClipIcon.jsx";
+import { AttachmentNameLabel } from "../ui/AttachmentNameLabel.jsx";
 import { InlineAlertIcon } from "../../../shared/ui/icons/InlineAlertIcon.jsx";
 
 const items = [
@@ -129,10 +129,7 @@ export const MessageItem = memo(function ({
               if (message.uuid) {
                 onDelete(message.uuid);
               } else {
-                console.error(
-                  "Fail to delete because message UUID is missing",
-                  message,
-                );
+                console.error("Fail to delete because message UUID is missing", message);
               }
             } else {
               event.stopPropagation();
@@ -269,17 +266,11 @@ export const MessageItem = memo(function ({
   ].filter(Boolean);
   const formatLocalizedDateResult =
     showTimestamp && message.createdAt
-      ? formatLocalizedDate(
-          new Date(message.createdAt),
-          "dd MMM yyyy, HH:mm:ss",
-        )
+      ? formatLocalizedDate(new Date(message.createdAt), "dd MMM yyyy, HH:mm:ss")
       : null;
   const timestampText =
     showTimestamp && message.updatedAt
-      ? formatLocalizedDate(
-          new Date(message.updatedAt),
-          "dd MMM yyyy, HH:mm:ss",
-        )
+      ? formatLocalizedDate(new Date(message.updatedAt), "dd MMM yyyy, HH:mm:ss")
       : null;
   return (
     <ResponseTimestampButton
@@ -338,9 +329,7 @@ export const createPrefixedUrlKey = ({ prefix, url }) =>
   url && typeof url == "string" ? `${prefix}_${md5Hash(url)}` : null;
 
 export const getToolCalls = (message) => {
-  const list = Array.isArray(message?.tool_calls)
-    ? message.tool_calls.filter(Boolean)
-    : [];
+  const list = Array.isArray(message?.tool_calls) ? message.tool_calls.filter(Boolean) : [];
   if (list.length > 0) {
     return list;
   }
@@ -379,9 +368,7 @@ export const getTruncationReason = (message) =>
         : message?.reasoning_content ||
             (Array.isArray(message?.content) &&
               message.content.some(
-                (item) =>
-                  item?.type === "thinking" ||
-                  item?.type === "redacted_thinking",
+                (item) => item?.type === "thinking" || item?.type === "redacted_thinking",
               ))
           ? "thinking"
           : "no-answer";
@@ -410,19 +397,9 @@ export const hasVisibleContent = (message) =>
     ));
 
 const getActivityDuration = ({ activityGroup, startedAt, finishedAt }) => {
-  if (
-    Number.isFinite(startedAt) &&
-    Number.isFinite(finishedAt) &&
-    !(finishedAt <= startedAt)
-  ) {
-    activityGroup.startedAt = Math.min(
-      activityGroup.startedAt ?? 1 / 0,
-      startedAt,
-    );
-    activityGroup.finishedAt = Math.max(
-      activityGroup.finishedAt ?? -1 / 0,
-      finishedAt,
-    );
+  if (Number.isFinite(startedAt) && Number.isFinite(finishedAt) && !(finishedAt <= startedAt)) {
+    activityGroup.startedAt = Math.min(activityGroup.startedAt ?? 1 / 0, startedAt);
+    activityGroup.finishedAt = Math.max(activityGroup.finishedAt ?? -1 / 0, finishedAt);
   }
 };
 
@@ -540,11 +517,7 @@ const getActivityKind = (planState, part) => {
   }
 };
 
-export const appendDeltaToDisplayPlan = ({
-  displayPlan,
-  loading,
-  deltaMessage,
-}) => {
+export const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
   if (!loading) return displayPlan;
   const entry = displayPlan.at(-1);
   const matches = entry?.kind === "activity-group";

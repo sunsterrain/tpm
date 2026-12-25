@@ -46,9 +46,9 @@ import { SetappReloadButton } from "../account/SetappReloadButton.jsx";
 import { CloudLoginPrivacyLink } from "../authentication/CloudLoginPrivacyLink.jsx";
 import { useChatWorkspaceView } from "./hooks/useChatWorkspaceView.js";
 import { Box } from "../../shared/ui/Box.jsx";
-import { CenteredNoticeText } from "../../shared/ui/layout/CenteredNoticeText.jsx";
-import { FullScreenMessage } from "../../shared/ui/layout/FullScreenMessage.jsx";
-import { FullScreenNotice } from "../../shared/ui/layout/FullScreenNotice.jsx";
+import { CenteredNoticeText } from "./ui/CenteredNoticeText.jsx";
+import { FullScreenMessage } from "./ui/FullScreenMessage.jsx";
+import { FullScreenNotice } from "./ui/FullScreenNotice.jsx";
 import { PingingDot } from "../../shared/ui/layout/PingingDot.jsx";
 import {
   AuthErrorDetails,
@@ -62,54 +62,19 @@ import {
 } from "./ChatWorkspaceElements.jsx";
 
 export function ChatWorkspace({ fatalError = false }) {
+  const workspace = useChatWorkspaceView();
   const {
     character,
-    chatControllersRef,
-    chatID,
     chatID2,
-    chatStoreRef,
-    chats,
-    chatsLoaded,
     cloudTokenPayload,
-    count,
-    createGenerator,
     currentOpenProjectSettingsPopup,
-    currentTab,
-    data,
-    importedData,
-    defaultEdittingIndex,
     findCharacterByID,
-    isWorkspaceReady,
-    isSpeechSettingsDialogOpen,
-    isChangelogOpen,
-    isPluginImportDialogOpen,
-    isSkillUploaderOpen,
-    isServerLicenseExpired,
-    isProfileSettingsOpen,
     areThirdPartyCookiesBlocked,
-    openBuy,
     isInsecureOrigin,
-    isSidebarColorDialogOpen,
-    isLandingPageOpen,
     isSyncScreenOpen,
-    isWellDoneCardVisible,
-    isAppDialogOpen,
-    isLazySettingsPanelOpen,
-    isManageSharedLinksOpen,
-    isLicenseReminderDialogOpen,
-    isBackupSyncDialogOpen,
-    isAdminAuthDialogOpen,
-    isDecryptKeysDialogOpen,
-    getChatController,
-    getModelInfo,
-    globalLoading,
     workspaceActions,
     workspaceSession,
-    hasValidActiveProvider,
     hostConfig,
-    initialChatSystemMessage,
-    initialGithubUrl,
-    initialType,
     isOpen: isPluginsDialogOpen,
     isUnsyncedChatsDialogOpen,
     isKbWelcomeDialogOpen,
@@ -122,17 +87,11 @@ export function ChatWorkspace({ fatalError = false }) {
     openCloudLoginPopup,
     isImportAgentsDialogOpen,
     isExitIntentDialogOpen,
-    lastVerifiedToken,
-    licenseError,
     licenseKey,
     licensePayload,
-    licenseVerified,
-    list: chatWorkspaceViewList,
     loadCloudSyncTokenFromCookie,
     logout,
-    part,
     plugin,
-    ref: chatWorkspaceViewRef,
     requiresManagedProvider,
     scheduleSync,
     sentFirstMessage,
@@ -140,28 +99,10 @@ export function ChatWorkspace({ fatalError = false }) {
     setCharacter,
     setChatID,
     setCurrentOpenProjectSettingsPopup,
-    setData,
-    setImportedData,
-    setIsSpeechSettingsDialogOpen,
-    setIsChangelogOpen,
-    setIsPluginImportDialogOpen,
-    setIsSkillUploaderOpen,
-    setIsProfileSettingsOpen,
     setOpenBuy,
-    setOpenSidebarColorPopup,
-    setIsLandingPageOpen,
     setIsSyncScreenOpen,
-    setIsWellDoneCardVisible,
-    setOpenLicenseKey,
-    setIsLazySettingsPanelOpen,
-    setIsManageSharedLinksOpen,
-    setIsLicenseReminderDialogOpen,
     setOpenBackupSync,
-    setIsAdminAuthDialogOpen,
-    setIsDecryptKeysDialogOpen,
-    setGlobalLoading,
     setInitialChatSystemMessage,
-    setInitialGithubUrl,
     setIsOpen,
     setIsUnsyncedChatsDialogOpen,
     setKBWelcomePopup,
@@ -173,28 +114,14 @@ export function ChatWorkspace({ fatalError = false }) {
     setOpenCloudLoginPopup,
     setIsImportAgentsDialogOpen,
     setIsExitIntentDialogOpen,
-    setShowFirstMsgTooltip,
-    setShowNotification,
     setTarget,
     setForkError,
     setSyncInitiatedOnDevice,
-    setText,
-    setDecryptPassword,
-    setViewArchivedChats,
-    shouldScrollToMessage,
-    showFirstMsgTooltip,
-    showNotification,
     target,
-    characterFromLink,
     forkError,
-    text: pageTitle,
-    cloudSessionKey,
     user,
     userCharacters,
-    unsyncedReasonByChat,
-    openAccountSecurity,
-    viewArchivedChats,
-  } = useChatWorkspaceView();
+  } = workspace;
   if (fatalError) return <ReloadAfterDelay />;
   if (hostConfig.externalAuthError) {
     const type =
@@ -225,9 +152,7 @@ export function ChatWorkspace({ fatalError = false }) {
           </WorkspaceErrorAdvice>
           <br />
           <br />
-          <Trans
-            id="xZ40r1" /* If this problem persists, please contact support. */
-          />
+          <Trans id="xZ40r1" /* If this problem persists, please contact support. */ />
           <br />
           <br />
         </WorkspaceErrorPanel>
@@ -253,9 +178,7 @@ export function ChatWorkspace({ fatalError = false }) {
                 </div>
               </WorkspaceErrorDetails>
             ) : null}
-            <AuthErrorDetails>
-              {hostConfig.externalAuthError?.reason}
-            </AuthErrorDetails>
+            <AuthErrorDetails>{hostConfig.externalAuthError?.reason}</AuthErrorDetails>
           </Stack>
         </details>
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
@@ -368,9 +291,7 @@ export function ChatWorkspace({ fatalError = false }) {
     );
   }
   return (
-    <ChatRuntimeContextProvider
-      licenseContext={workspaceActions.licenseContext}
-    >
+    <ChatRuntimeContextProvider licenseContext={workspaceActions.licenseContext}>
       <InitialContextErrorDialog
         findCharacterByID={findCharacterByID}
         userCharactersLoaded={userCharacters !== null}
@@ -380,144 +301,7 @@ export function ChatWorkspace({ fatalError = false }) {
       <noscript>
         <BuyLicensePage />
       </noscript>
-      <WorkspaceLayout
-        hostConfig={hostConfig}
-        showNotification={showNotification}
-        pageTitle={pageTitle}
-        currentTab={currentTab}
-        isChatFeatureEnabledResult={workspaceActions.isChatFeatureEnabledResult}
-        isWorkspaceReady={isWorkspaceReady}
-        handleNewChatRequested={
-          workspaceSession.chatActions.handleNewChatRequested
-        }
-        updateCurrentTab={workspaceSession.chatActions.updateCurrentTab}
-        chatID={chatID}
-        setOpenBackupSync={setOpenBackupSync}
-        setOpenCloudLoginPopup={setOpenCloudLoginPopup}
-        setOpenAccountPopup={setTarget}
-        setOpenBuy={setOpenBuy}
-        licensePayload={licensePayload}
-        setOpenSupportPopup={setOpenSupportPopup}
-        setOpenAPIKeysPopup={setOpenAPIKeysPopup}
-        hasValidActiveProvider={hasValidActiveProvider}
-        orgForcedCharacter={workspaceActions.orgForcedCharacter}
-        openAccountSecurity={openAccountSecurity}
-        chats={chats}
-        unsyncedReasonByChat={unsyncedReasonByChat}
-        handleSearchChats={workspaceActions.handleSearchChats}
-        handleScheduleSync={workspaceActions.handleScheduleSync}
-        chatsLoaded={chatsLoaded}
-        partValue={part.archiveChat}
-        handleArchiveMultipleChats={workspaceSession.chatActions.archiveChats}
-        handleUnarchiveChat={part.unarchiveChat}
-        handleUnarchiveMultipleChats={part.unarchiveChats}
-        handleDeleteChats={workspaceSession.chatActions.handleDeleteChatsByIDs}
-        handleEditChatTitle={part.renameChat}
-        handleUpdateChatTags={part.handleScheduleSync}
-        handleDuplicateChat={workspaceSession.chatActions.duplicateChat}
-        handleCreateNewChatInFolder={
-          workspaceSession.chatActions.startChatInFolder
-        }
-        handleChatSelected={workspaceSession.openChat}
-        handleToggleFavorite={part.handleToggleFavorite}
-        globalLoading={globalLoading}
-        handleProfileClick={part.handleProfileClick}
-        handleExportChats={workspaceActions.handleExportChats}
-        setIsDecryptKeysDialogOpen={setIsDecryptKeysDialogOpen}
-        licenseVerified={licenseVerified}
-        setCurrentOpenProjectSettingsPopup={setCurrentOpenProjectSettingsPopup}
-        handleOpenShareChatPopup={workspaceActions.updateChatID}
-        isLicenseRequired={workspaceSession.isLicenseRequired}
-        viewArchivedChats={viewArchivedChats}
-        setViewArchivedChats={setViewArchivedChats}
-        cloudTokenPayload={cloudTokenPayload}
-        handleReviewUnsyncedChats={part.updateIsOpen}
-        findCharacterByID={findCharacterByID}
-        isServerLicenseExpired={isServerLicenseExpired}
-        userDataStoreRef={chatStoreRef}
-        serverHostConfig={serverHostConfig}
-        shouldScrollToMessage={shouldScrollToMessage}
-        characterFromLink={characterFromLink}
-        getChatData={workspaceSession.getChatData}
-        lastVerifiedToken={lastVerifiedToken}
-        helper={workspaceActions.helper}
-        handleMessagesCountChanged={workspaceActions.handleElapsedTime}
-        handleTemporaryChatStarted={workspaceSession.chatActions.handleAddChats}
-        handleNewChatPersisted={workspaceSession.chatActions.addExistingChat}
-        r={requiresManagedProvider}
-        setShowNotification={setShowNotification}
-        defaultEdittingIndex={defaultEdittingIndex}
-        user={user}
-        chatWorkspaceViewRef={chatWorkspaceViewRef}
-        saveChatData={workspaceSession.chatActions.updateChatFields}
-        getChatController={getChatController}
-        createGenerator={createGenerator}
-        getModelInfo={getModelInfo}
-        recordResultValue={workspaceSession.recordResult.handleMemoryAction}
-        chatControllersRef={chatControllersRef}
-        setText={setText}
-        setGlobalLoading={setGlobalLoading}
-        handleSpeechSettingClick={workspaceActions.handleSpeechSettingClick}
-        partValue2={part.partValue}
-        handleOpenPluginsSetings={workspaceActions.openPlugins}
-        handleForkChat={workspaceSession.chatActions.handleForkChatAtMessage}
-        handleOpenManageSharedLinks={
-          workspaceActions.handleOpenManageSharedLinks
-        }
-        showFirstMsgTooltip={showFirstMsgTooltip}
-        setShowFirstMsgTooltip={setShowFirstMsgTooltip}
-        initialChatSystemMessage={initialChatSystemMessage}
-        setKBWelcomePopup={setKBWelcomePopup}
-        handleRestoreToNewChat={
-          workspaceSession.chatActions.handleRestoreChatSnapshot
-        }
-        setData={setData}
-        startCharacterChat={part.startCharacterChat}
-        setCharacter={setCharacter}
-        isLazySettingsPanelOpen={isLazySettingsPanelOpen}
-        setIsLazySettingsPanelOpen={setIsLazySettingsPanelOpen}
-        setImportedData={setImportedData}
-        setOpenSidebarColorPopup={setOpenSidebarColorPopup}
-        licenseError={licenseError}
-        verifyLicenseKey={workspaceSession.interval}
-        recordResultCallback={workspaceSession.recordResult.refreshChats}
-        chatWorkspaceViewList={chatWorkspaceViewList}
-        isWellDoneCardVisible={isWellDoneCardVisible}
-        setIsWellDoneCardVisible={setIsWellDoneCardVisible}
-        isLandingPageOpen={isLandingPageOpen}
-        setIsLandingPageOpen={setIsLandingPageOpen}
-        setIsSkillUploaderOpen={setIsSkillUploaderOpen}
-        setIsOpen={setIsDataModeDialogOpen}
-        setOpenLicenseKey={setOpenLicenseKey}
-        openBuy={openBuy}
-        isAppDialogOpen={isAppDialogOpen}
-        isLicenseReminderDialogOpen={isLicenseReminderDialogOpen}
-        setIsLicenseReminderDialogOpen={setIsLicenseReminderDialogOpen}
-        isManageSharedLinksOpen={isManageSharedLinksOpen}
-        setIsManageSharedLinksOpen={setIsManageSharedLinksOpen}
-        initialType={initialType}
-        count={count}
-        importedData={importedData}
-        isBackupSyncDialogOpen={isBackupSyncDialogOpen}
-        data={data}
-        isSpeechSettingsDialogOpen={isSpeechSettingsDialogOpen}
-        setIsSpeechSettingsDialogOpen={setIsSpeechSettingsDialogOpen}
-        isDecryptKeysDialogOpen={isDecryptKeysDialogOpen}
-        setDecryptPassword={setDecryptPassword}
-        isAdminAuthDialogOpen={isAdminAuthDialogOpen}
-        setIsAdminAuthDialogOpen={setIsAdminAuthDialogOpen}
-        initialGithubUrl={initialGithubUrl}
-        isSkillUploaderOpen={isSkillUploaderOpen}
-        setInitialGithubUrl={setInitialGithubUrl}
-        cloudSessionKey={cloudSessionKey}
-        isPluginImportDialogOpen={isPluginImportDialogOpen}
-        setIsPluginImportDialogOpen={setIsPluginImportDialogOpen}
-        isChangelogOpen={isChangelogOpen}
-        setIsChangelogOpen={setIsChangelogOpen}
-        isProfileSettingsOpen={isProfileSettingsOpen}
-        setIsProfileSettingsOpen={setIsProfileSettingsOpen}
-        isSidebarColorDialogOpen={isSidebarColorDialogOpen}
-      />
+      <WorkspaceLayout workspace={workspace} />
       {hostConfig.customCode?.bodyCode ? (
         <div
           dangerouslySetInnerHTML={{
@@ -536,11 +320,7 @@ export function ChatWorkspace({ fatalError = false }) {
       >
         <Trans id="nUFPp3" /* Buy A License */ />
       </button>
-      <PluginsDialog
-        open={isPluginsDialogOpen}
-        setOpen={setIsOpen}
-        plugin={plugin}
-      />
+      <PluginsDialog open={isPluginsDialogOpen} setOpen={setIsOpen} plugin={plugin} />
       {serverHostConfig?.managed ? (
         <AccountDialog
           target={isInitialSyncPending ? null : target}
@@ -609,11 +389,7 @@ export function ChatWorkspace({ fatalError = false }) {
         </Stack>
       </AppDialog>
       <FirstSyncDialog
-        open={
-          isSyncScreenOpen &&
-          user?.externalUserID !== "anonymous" &&
-          !isInitialSyncPending
-        }
+        open={isSyncScreenOpen && user?.externalUserID !== "anonymous" && !isInitialSyncPending}
         onClose={() => setIsSyncScreenOpen(false)}
         onPutToBackground={() => {
           setIsSyncScreenOpen(false);
@@ -722,9 +498,7 @@ export function ChatWorkspace({ fatalError = false }) {
       {isChatFeatureEnabled("useProjectSettings", hostConfig.chatFeatures) ? (
         <ProjectSettingsDialog
           currentOpenProjectSettingsPopup={currentOpenProjectSettingsPopup}
-          setCurrentOpenProjectSettingsPopup={
-            setCurrentOpenProjectSettingsPopup
-          }
+          setCurrentOpenProjectSettingsPopup={setCurrentOpenProjectSettingsPopup}
         />
       ) : null}
       <ImportAgentsDialog
@@ -760,9 +534,7 @@ export function ChatWorkspace({ fatalError = false }) {
       <KbWelcomeDialog
         open={isKbWelcomeDialogOpen}
         setOpen={setKBWelcomePopup}
-        onGotoKBClicked={() =>
-          workspaceSession.chatActions.updateCurrentTab("files")
-        }
+        onGotoKBClicked={() => workspaceSession.chatActions.updateCurrentTab("files")}
       />
       <SyncErrorDialog
         onOpenSync={() => {

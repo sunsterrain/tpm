@@ -18,8 +18,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { SemiboldSlateSpan } from "../../shared/ui/common/SemiboldSlateSpan.jsx";
-import { CapsSectionHeading } from "../../shared/ui/text/CapsSectionHeading.jsx";
+import { CapsSectionHeading } from "./ui/CapsSectionHeading.jsx";
 import {
   NoReferralsSection,
   NoReferralsText,
@@ -295,7 +294,7 @@ export function SettingsReferralLinkInput() {
                 REFERRAL_BONUS_HARD_CAP_GB: referralBonusHardCapGB,
               }}
               components={{
-                0: <SemiboldSlateSpan />,
+                0: <Text tone="heading" weight="semibold" />,
               }}
             />
           </li>

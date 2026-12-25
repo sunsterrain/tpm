@@ -10,11 +10,9 @@ import { FolderDepthLines } from "./FolderDepthLines.jsx";
 import { FolderOpenIcon } from "./FolderOpenIcon.jsx";
 import { FolderPlusIcon } from "./FolderPlusIcon.jsx";
 import { FolderMoveIcon } from "./FolderMoveIcon.jsx";
-import {
-  PlusIcon,
-  PaperclipIcon,
-} from "../../../services/storage/ChatStorage.jsx";
-import { SidebarThemedIconButton } from "../../../shared/ui/SidebarIconButton.jsx";
+import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
+import { PaperclipIcon } from "../../../shared/icons/PaperclipIcon.jsx";
+import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { FolderFilledIcon } from "../../agents/MemoryDetailDialog.jsx";
@@ -34,10 +32,10 @@ import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
-import { CompactMenuButton } from "../../../shared/ui/buttons/CompactMenuButton.jsx";
+import { CompactMenuButton } from "../ui/CompactMenuButton.jsx";
 import { FolderMenuPanel } from "../../../shared/ui/menus/FolderMenuPanel.jsx";
-import { FolderMenuTrigger } from "../../../shared/ui/buttons/FolderMenuTrigger.jsx";
-import { InlineTitleTextArea } from "../../../shared/ui/fields/InlineTitleTextArea.jsx";
+import { FolderMenuTrigger } from "../ui/FolderMenuTrigger.jsx";
+import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.jsx";
 import {
   ChatFolderToggle,
   EmptyFolderCenteredActions,
@@ -105,9 +103,7 @@ export const ChatFolder = ({
     }, 100);
   }, [folder.title]);
   useEffect(() => {
-    if (
-      !(!isNewlyCreated || hasAutoStartedEditRef.current || showCenteredRow)
-    ) {
+    if (!(!isNewlyCreated || hasAutoStartedEditRef.current || showCenteredRow)) {
       hasAutoStartedEditRef.current = true;
       startEditing();
       onEditStarted?.();
@@ -137,9 +133,7 @@ export const ChatFolder = ({
           resolvedSidebarTheme === "always-dark"
             ? "text-white sm:hover:bg-white/10"
             : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
-          showCenteredRow
-            ? null
-            : "select-none touch-manipulation [-webkit-touch-callout:none]",
+          showCenteredRow ? null : "select-none touch-manipulation [-webkit-touch-callout:none]",
           "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
         )}
         {...(showCenteredRow
@@ -225,15 +219,11 @@ export const ChatFolder = ({
                   <Row gap="0.5" ms="2" opacity="muted">
                     {folder.settings?.assignedAgentID ? (
                       <ResolvedImageAndCharacterAvatar
-                        character={getAgentByID(
-                          folder.settings?.assignedAgentID,
-                        )}
+                        character={getAgentByID(folder.settings?.assignedAgentID)}
                         size="size4"
                       />
                     ) : null}
-                    {model ? (
-                      <ModelAndProviderIcons model={model} size="extra-small" />
-                    ) : null}
+                    {model ? <ModelAndProviderIcons model={model} size="extra-small" /> : null}
                     {folder.settings?.systemMessage?.length ? (
                       <DocumentIcon
                         className="w-4 h-4"
@@ -299,14 +289,8 @@ export const ChatFolder = ({
               <Dropdown position="relative" layout="inline" align="start">
                 <FolderMenuTrigger
                   data-element-id="chat-folder-menu-button"
-                  variant={
-                    resolvedSidebarTheme === "always-dark"
-                      ? "sidebarDark"
-                      : "sidebar"
-                  }
-                  mutedText={
-                    resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"
-                  }
+                  variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
+                  mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
                   onClick={(event) => event.stopPropagation()}
                 >
                   <MoreVerticalIcon className="w-4 h-4" />
@@ -328,10 +312,7 @@ export const ChatFolder = ({
                         menuFocus
                         tone="strong"
                       >
-                        <FolderPlusIcon
-                          className="me-2 h-4 w-4"
-                          aria-hidden="true"
-                        />
+                        <FolderPlusIcon className="me-2 h-4 w-4" aria-hidden="true" />
                         <Trans id="cD8LMQ" /* New Subfolder */ />
                       </CompactMenuButton>
                     </MenuItem>
@@ -349,10 +330,7 @@ export const ChatFolder = ({
                           menuFocus
                           tone="strong"
                         >
-                          <SettingsGearIcon
-                            className="me-2 h-4 w-4"
-                            aria-hidden="true"
-                          />
+                          <SettingsGearIcon className="me-2 h-4 w-4" aria-hidden="true" />
                           <Trans id="Wsk5pi" /* Project Settings */ />
                         </CompactMenuButton>
                       </MenuItem>
@@ -367,10 +345,7 @@ export const ChatFolder = ({
                         menuFocus
                         tone="strong"
                       >
-                        <EditPencilIcon
-                          className="me-2 h-4 w-4"
-                          aria-hidden="true"
-                        />
+                        <EditPencilIcon className="me-2 h-4 w-4" aria-hidden="true" />
                         <Trans id="2wxgft" /* Rename */ />
                       </CompactMenuButton>
                     </MenuItem>
@@ -385,10 +360,7 @@ export const ChatFolder = ({
                           menuFocus
                           tone="strong"
                         >
-                          <FolderMoveIcon
-                            className="me-2 h-4 w-4"
-                            aria-hidden="true"
-                          />
+                          <FolderMoveIcon className="me-2 h-4 w-4" aria-hidden="true" />
                           <Trans id="_DMBqC" /* Move To Folder */ />
                         </CompactMenuButton>
                       </MenuItem>
@@ -403,10 +375,7 @@ export const ChatFolder = ({
                         tone="red"
                         className="data-[focus]:bg-red-600 data-[focus]:text-white"
                       >
-                        <TrashIcon
-                          className="me-2 h-4 w-4"
-                          aria-hidden="true"
-                        />
+                        <TrashIcon className="me-2 h-4 w-4" aria-hidden="true" />
                         <Trans id="cnGeoo" /* Delete */ />
                       </CompactMenuButton>
                     </MenuItem>

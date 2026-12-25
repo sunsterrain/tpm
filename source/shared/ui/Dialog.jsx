@@ -10,7 +10,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import * as ReactDraggable from "react-draggable";
-import { usePopupStack } from "../../application/PopupStackContext.jsx";
+import { usePopupStack } from "./PopupStackContext.jsx";
 import { DialogView } from "./DialogView.js";
 import { Stack } from "./Stack.jsx";
 import { joinClassNames } from "../utils/joinClassNames.js";
@@ -200,10 +200,7 @@ export function AppDialog({
   }, [open]);
   useEffect(() => {
     if (open) {
-      setOpeningPopupIDs((previousOpeningPopupIDs) => [
-        ...previousOpeningPopupIDs,
-        id,
-      ]);
+      setOpeningPopupIDs((previousOpeningPopupIDs) => [...previousOpeningPopupIDs, id]);
     }
     return () => {
       setOpeningPopupIDs((previousOpeningPopupIDs) =>
@@ -285,15 +282,8 @@ export function AppDialog({
       <Dialog
         as="div"
         data-element-id={dataElementID}
-        className={joinClassNames(
-          "fixed inset-0 overflow-y-auto w-screen",
-          customZ || "z-[70] ",
-        )}
-        onClose={
-          openingPopupIDs[openingPopupIDs.length - 1] === id
-            ? setOpen
-            : () => {}
-        }
+        className={joinClassNames("fixed inset-0 overflow-y-auto w-screen", customZ || "z-[70] ")}
+        onClose={openingPopupIDs[openingPopupIDs.length - 1] === id ? setOpen : () => {}}
       >
         <TransitionChildSection
           className={joinClassNames(
@@ -321,10 +311,7 @@ export function AppDialog({
               )}
             />
           </TransitionChild>
-          <span
-            className="hidden sm:inline-block sm:align-middle sm:h-screen"
-            aria-hidden="true"
-          >
+          <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">
             ​
           </span>
           <FreezeView freeze={!open}>

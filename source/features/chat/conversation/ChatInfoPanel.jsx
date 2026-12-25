@@ -14,7 +14,7 @@ import { formatBytes } from "../../../shared/utils/text.js";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { Panel } from "../../../shared/ui/Panel.jsx";
+import { Panel } from "../ui/Panel.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -22,13 +22,13 @@ import { Heading } from "../../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../../shared/ui/common/DividedColumn.jsx";
-import { StatPanel } from "../../../shared/ui/blocks/StatPanel.jsx";
+import { StatPanel } from "../ui/StatPanel.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { ChatInfoRow } from "../../../shared/ui/layout/ChatInfoRow.jsx";
-import { HintIcon } from "../../../shared/ui/icons/HintIcon.jsx";
-import { MutedHintIcon } from "../../../shared/ui/icons/MutedHintIcon.jsx";
+import { ChatInfoRow } from "../ui/ChatInfoRow.jsx";
+import { HintIcon } from "../ui/HintIcon.jsx";
+import { MutedHintIcon } from "../ui/MutedHintIcon.jsx";
 import { ScrollingPane } from "../../../shared/ui/layout/ScrollingPane.jsx";
-import { StatHeadingRow } from "../../../shared/ui/layout/StatHeadingRow.jsx";
+import { StatHeadingRow } from "../ui/StatHeadingRow.jsx";
 import { StatLabel } from "../../../shared/ui/text/StatLabel.jsx";
 import {
   ChatFileCount,
@@ -144,9 +144,7 @@ export function ChatInfoPanel({
                     message.content,
                     message.pluginResponse?.data?.cards,
                     message.pluginResponse?.files,
-                    ...(message.threads || []).map(
-                      (thread) => thread.userMessageContent,
-                    ),
+                    ...(message.threads || []).map((thread) => thread.userMessageContent),
                   ].some(
                     (item) =>
                       Array.isArray(item) &&
@@ -244,14 +242,9 @@ export function ChatInfoPanel({
               </Heading>
               <ResponsiveGrid columns={2} gap={2}>
                 <StatPanel title={<Trans id="X4STYl" /* Total messages */ />}>
-                  {
-                    (allMessages || []).filter((item) => item.role !== "system")
-                      .length
-                  }
+                  {(allMessages || []).filter((item) => item.role !== "system").length}
                 </StatPanel>
-                <StatPanel
-                  title={<Trans id="vXYLWC" /* Total tokens spent */ />}
-                >
+                <StatPanel title={<Trans id="vXYLWC" /* Total tokens spent */ />}>
                   {getLocaleString(totalTokens)}{" "}
                   <Text scale="xs" weight="normal" tone="soft">
                     <Trans id="RMz1kh" /* (estimated) */ />
@@ -319,9 +312,7 @@ export function ChatInfoPanel({
                   )}
                 </Panel>
                 {estimatedCost?.totalReasoningTokens ? (
-                  <StatPanel
-                    title={<Trans id="uv692r" /* Reasoning tokens */ />}
-                  >
+                  <StatPanel title={<Trans id="uv692r" /* Reasoning tokens */ />}>
                     {getLocaleString(estimatedCost?.totalReasoningTokens)}
                   </StatPanel>
                 ) : null}

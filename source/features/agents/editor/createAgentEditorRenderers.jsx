@@ -5,23 +5,19 @@ import { Column } from "../../../shared/ui/Column.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { SpacedDisclosure } from "../../../shared/ui/common/SpacedDisclosure.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { CollapsibleSectionSummary } from "../../../shared/ui/text/CollapsibleSectionSummary.jsx";
+import { CollapsibleSectionSummary } from "../ui/CollapsibleSectionSummary.jsx";
 import {
   EditorSectionCount,
   InstalledPluginCount,
   SectionToggleIcon,
 } from "./createAgentEditorRenderersElements.jsx";
 
-export function createAgentEditorRenderers({
-  setAssignedPlugins,
-  assignedPlugins,
-}) {
+export function createAgentEditorRenderers({ setAssignedPlugins, assignedPlugins }) {
   const Component = (plugin) => {
     const agentEditorStateEntry = assignedPlugins[plugin.id];
     const enabled =
       !!agentEditorStateEntry &&
-      (!agentEditorStateEntry.uuid ||
-        agentEditorStateEntry.uuid === plugin.uuid);
+      (!agentEditorStateEntry.uuid || agentEditorStateEntry.uuid === plugin.uuid);
     return (
       <LabeledToggleSwitch
         data-element-id="agents-editor-plugin-checkbox"

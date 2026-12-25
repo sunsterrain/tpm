@@ -7,7 +7,7 @@ import { Column } from "../../../shared/ui/Column.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { TextLink } from "../../../shared/ui/TextLink.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { FormGroupCaption } from "../../../shared/ui/text/FormGroupCaption.jsx";
+import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
 import {
   AgentsEditorUnavailablePluginRemoveButton,
   AssignedPluginCount,
@@ -76,9 +76,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                   <Stack space="2">
                     <UnavailableCard>
                       <Trans id="jqzUyM" /* Unavailable */ />
-                      <AssignedPluginCount>
-                        ({agentEditorStateValue.length})
-                      </AssignedPluginCount>
+                      <AssignedPluginCount>({agentEditorStateValue.length})</AssignedPluginCount>
                     </UnavailableCard>
                     <Stack space="2">
                       {agentEditorStateValue.map((item) => (
@@ -97,9 +95,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                                     iconURL: item.iconURL,
                                   }}
                                 />{" "}
-                                <span className="line-through">
-                                  {item.title || item.id}
-                                </span>{" "}
+                                <span className="line-through">{item.title || item.id}</span>{" "}
                                 <AgentsEditorUnavailablePluginRemoveButton
                                   data-element-id="agents-editor-unavailable-plugin-remove-button"
                                   data-element-key={item.id}

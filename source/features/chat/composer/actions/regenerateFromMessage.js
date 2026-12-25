@@ -5,7 +5,7 @@ import { pickOutputSettings } from "../../generation/prompts.js";
 export function regenerateFromMessage(
   {
     persistMessages,
-    partCallback,
+    requestMultiResponses,
     getMainResponse,
     loading,
     isMultiModel,
@@ -24,19 +24,14 @@ export function regenerateFromMessage(
   }
   const sliced = messages.slice(0, index + 1);
   const slicedEntry = sliced[index];
-  const isMissing = !!(
-    slicedEntry.role === "tool" || slicedEntry.tool_calls?.length
-  );
+  const isMissing = !!(slicedEntry.role === "tool" || slicedEntry.tool_calls?.length);
   const isUser = (message) =>
     !!(
       message.type === "tm_multi_responses" &&
       message.responses.some((response) =>
         response.messages.find((message) => message.role === "user"),
       )
-    ) ||
-    (isMissing
-      ? message.role === "user" || message.role === "tool"
-      : message.role === "user");
+    ) || (isMissing ? message.role === "user" || message.role === "tool" : message.role === "user");
   for (; sliced.length > 0; ) {
     if (!isUser(sliced[sliced.length - 1])) {
       sliced.pop();
@@ -102,20 +97,16 @@ export function regenerateFromMessage(
                 messages: sliced2,
                 createdAt: structuredCloneResult.createdAt,
                 userMessageContent: structuredCloneResult.content,
-                userMessageOutputSettings:
-                  structuredCloneResult.outputSettings ?? null,
+                userMessageOutputSettings: structuredCloneResult.outputSettings ?? null,
               },
-            ].sort(
-              (left, right) =>
-                new Date(left.createdAt) - new Date(right.createdAt),
-            ),
+            ].sort((left, right) => new Date(left.createdAt) - new Date(right.createdAt)),
           }
         : {}),
     },
   ];
   persistMessages(items);
   if (isMultiModel) {
-    partCallback(items);
+    requestMultiResponses(items);
   } else {
     getMainResponse(items);
   }

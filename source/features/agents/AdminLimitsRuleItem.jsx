@@ -2,7 +2,7 @@ import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { limitRuleTypeOptions, limitTimeUnits } from "./agentsPageHelpers.js";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import {
@@ -23,32 +23,20 @@ import { Label } from "../../shared/ui/Label.jsx";
 import { AdminLimitsRuleRemoveButton } from "./AdminLimitsRuleRemoveButton.jsx";
 
 function getFirstUnusedTimeUnit({ rules, limitBy }) {
-  const mapped = rules
-    .filter((rule) => rule.limitBy === limitBy)
-    .map((rule) => rule.timeUnit);
+  const mapped = rules.filter((rule) => rule.limitBy === limitBy).map((rule) => rule.timeUnit);
   return (
-    limitTimeUnits.find((limitTimeUnit) => !mapped.includes(limitTimeUnit)) ||
-    limitTimeUnits[0]
+    limitTimeUnits.find((limitTimeUnit) => !mapped.includes(limitTimeUnit)) || limitTimeUnits[0]
   );
 }
 
-export function AdminLimitsRuleItem({
-  rules,
-  setRules,
-  supportedLimitTypes,
-  disabled,
-}) {
+export function AdminLimitsRuleItem({ rules, setRules, supportedLimitTypes, disabled }) {
   const { i18n, _ } = useLingui();
   const filtered = limitRuleTypeOptions.filter((limitRuleTypeOption) =>
     supportedLimitTypes.includes(limitRuleTypeOption.limitBy),
   );
-  const filteredRules = rules.filter((rule) =>
-    supportedLimitTypes.includes(rule.limitBy),
-  );
+  const filteredRules = rules.filter((rule) => supportedLimitTypes.includes(rule.limitBy));
   const found =
-    filtered.find(
-      (item) => !rules.some((rule) => rule.limitBy === item.limitBy),
-    ) || filtered[0];
+    filtered.find((item) => !rules.some((rule) => rule.limitBy === item.limitBy)) || filtered[0];
   const updateRules = (updatedRule) => {
     setRules((previousRules) =>
       previousRules.map((previousRule) =>
@@ -95,8 +83,7 @@ export function AdminLimitsRuleItem({
               onChange={(event) => {
                 const createRuleForLimitType = ({ rule, limitBy }) => {
                   const found = limitRuleTypeOptions.find(
-                    (limitRuleTypeOption) =>
-                      limitRuleTypeOption.limitBy === limitBy,
+                    (limitRuleTypeOption) => limitRuleTypeOption.limitBy === limitBy,
                   );
                   updateRules({
                     ...rule,
@@ -203,9 +190,7 @@ export function AdminLimitsRuleItem({
             disabled={disabled}
             onClick={() =>
               setRules((previousRules) =>
-                previousRules.filter(
-                  (previousRule) => previousRule.id !== rule.id,
-                ),
+                previousRules.filter((previousRule) => previousRule.id !== rule.id),
               )
             }
             data-tooltip-id="global"

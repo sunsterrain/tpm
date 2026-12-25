@@ -14,12 +14,9 @@ import { CustomModelDocsLink } from "./customModel/CustomModelDocsLink.jsx";
 import { CustomModelManualForm } from "./customModel/CustomModelManualForm.jsx";
 import { getModelEditorOptions } from "./customModel/getModelEditorOptions.js";
 import { useCustomModelEditorHandleClick } from "./customModel/useCustomModelEditorHandleClick.js";
-import { ModelFieldLabel } from "../../shared/ui/blocks/ModelFieldLabel.jsx";
-import { FieldAffix } from "../../shared/ui/layout/FieldAffix.jsx";
-import {
-  CustomModelActions,
-  CustomModelRequestNote,
-} from "./CustomModelEditorElements.jsx";
+import { ModelFieldLabel } from "./ui/ModelFieldLabel.jsx";
+import { FieldAffix } from "./ui/FieldAffix.jsx";
+import { CustomModelActions, CustomModelRequestNote } from "./CustomModelEditorElements.jsx";
 
 export function CustomModelEditor({
   onClose,
@@ -50,86 +47,7 @@ export function CustomModelEditor({
   });
   const [locked, setLocked] = useState(false);
   const [isFlag, setIsFlag] = useState(false);
-  const {
-    handleSaveCustomModel: submitCustomModel,
-    testOrSaveCustomModel,
-    setModelTitle,
-    getParameterGroup,
-    divRef,
-    el: modelTitle,
-    enabled,
-    capabilitiesAutoCheck,
-    isAutoCheckInitiallyOn,
-    tabList,
-    isAddingModels,
-    handleClick,
-    isDisabled,
-    isExistingModel,
-    models,
-    modelPricingEntry,
-    response,
-    selectedOrModels,
-    setEnabled,
-    setCapabilitiesAutoCheck,
-    setIsAddingModels,
-    setModels,
-    setRecord,
-    setResponse,
-    setSelectedOrModels,
-    setSrc,
-    setVisionSupported,
-    setPdfSupported,
-    setExternalImageURLSupported,
-    setSystemMessageSupported,
-    setStreamOutputSupported,
-    setThinkingSupported,
-    setPromptCachingSupported,
-    setProviderTools,
-    setProxyExpiryHours,
-    setId,
-    setEndpoint,
-    setSupportedParameters,
-    setApiType,
-    setUseProxy,
-    setFilteredHeaderRows,
-    setBodyRows,
-    setAuthType,
-    setFiltered,
-    setPluginSupported,
-    setText,
-    setSelectedTabID,
-    setCustomModelDescription,
-    setContextLength,
-    setModelID,
-    setJsonText,
-    setOpenRouterAPIKey,
-    src,
-    visionSupported,
-    pdfSupported,
-    externalImageURLSupported,
-    systemMessageSupported,
-    streamOutputSupported,
-    thinkingSupported,
-    promptCachingSupported,
-    providerTools,
-    proxyExpiryHours,
-    id,
-    endpoint,
-    supportedParameters,
-    apiType,
-    filteredHeaderRows,
-    bodyRows,
-    authType,
-    filtered,
-    pluginSupported,
-    text,
-    selectedTabID,
-    customModelDescription,
-    contextLength,
-    modelID,
-    jsonText,
-    openRouterAPIKey,
-  } = useCustomModelEditorHandleClick({
+  const form = useCustomModelEditorHandleClick({
     _,
     customModel,
     error,
@@ -143,6 +61,20 @@ export function CustomModelEditor({
     showPricingInput,
     showProxyOptions,
   });
+  const {
+    divRef,
+    capabilitiesAutoCheck,
+    isAddingModels,
+    modelPricingEntry,
+    response,
+    selectedOrModels,
+    setIsAddingModels,
+    setRecord,
+    setText,
+    id,
+    text,
+    openRouterAPIKey,
+  } = form;
   const handleClick2 = () =>
     addSelectedModels({
       i18n,
@@ -166,10 +98,7 @@ export function CustomModelEditor({
           data-element-key={id}
           type="text"
           placeholder="0.00"
-          className={joinClassNames(
-            modelInputClasses,
-            "!ps-7 !pe-[112px] min-w-[80px]",
-          )}
+          className={joinClassNames(modelInputClasses, "!ps-7 !pe-[112px] min-w-[80px]")}
           autoComplete="off"
           value={modelPricingEntry[id]}
           onChange={(event) =>
@@ -200,122 +129,22 @@ export function CustomModelEditor({
     );
   return (
     <Stack position="relative">
-      <CustomModelDocsLink
-        _={_}
-        setModelTitle={setModelTitle}
-        getParameterGroup={getParameterGroup}
-        isAutoCheckInitiallyOn={isAutoCheckInitiallyOn}
-        isAddingModels={isAddingModels}
-        isDisabled={isDisabled}
-        isExistingModel={isExistingModel}
-        items={items}
-        locked={locked}
-        setEnabled={setEnabled}
-        setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
-        setModels={setModels}
-        setRecord={setRecord}
-        setResponse={setResponse}
-        setSelectedOrModels={setSelectedOrModels}
-        setSrc={setSrc}
-        setExternalImageURLSupported={setExternalImageURLSupported}
-        setProxyExpiryHours={setProxyExpiryHours}
-        setId={setId}
-        setEndpoint={setEndpoint}
-        setSupportedParameters={setSupportedParameters}
-        setApiType={setApiType}
-        setUseProxy={setUseProxy}
-        setFilteredHeaderRows={setFilteredHeaderRows}
-        setBodyRows={setBodyRows}
-        setAuthType={setAuthType}
-        setFiltered={setFiltered}
-        setText={setText}
-        setSelectedTabID={setSelectedTabID}
-        setCustomModelDescription={setCustomModelDescription}
-        setContextLength={setContextLength}
-        setModelID={setModelID}
-        setJsonText={setJsonText}
-        setOpenRouterAPIKey={setOpenRouterAPIKey}
-        id={id}
-      />
+      <CustomModelDocsLink _={_} form={form} items={items} locked={locked} />
       <CustomModelManualForm
         Component={Component}
         _={_}
         formatExample={formatExample}
-        submitCustomModel={submitCustomModel}
-        testOrSaveCustomModel={testOrSaveCustomModel}
+        form={form}
         renderDiv={renderDiv}
-        setModelTitle={setModelTitle}
-        getParameterGroup={getParameterGroup}
-        el={modelTitle}
-        enabled={enabled}
-        capabilitiesAutoCheck={capabilitiesAutoCheck}
-        tabList={tabList}
         isFlag={isFlag}
-        handleClick={handleClick}
-        isDisabled={isDisabled}
         parameterDefinitions={parameterDefinitions}
         locked={locked}
-        models={models}
-        response={response}
-        selectedOrModels={selectedOrModels}
-        setEnabled={setEnabled}
-        setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
         setIsFlag={setIsFlag}
-        setSelectedOrModels={setSelectedOrModels}
-        setSrc={setSrc}
-        setVisionSupported={setVisionSupported}
-        setPdfSupported={setPdfSupported}
-        setExternalImageURLSupported={setExternalImageURLSupported}
-        setSystemMessageSupported={setSystemMessageSupported}
-        setStreamOutputSupported={setStreamOutputSupported}
-        setThinkingSupported={setThinkingSupported}
-        setPromptCachingSupported={setPromptCachingSupported}
-        setProviderTools={setProviderTools}
-        setProxyExpiryHours={setProxyExpiryHours}
-        setEndpoint={setEndpoint}
-        setSupportedParameters={setSupportedParameters}
-        setApiType={setApiType}
-        setFilteredHeaderRows={setFilteredHeaderRows}
-        setBodyRows={setBodyRows}
-        setAuthType={setAuthType}
-        setFiltered={setFiltered}
-        setPluginSupported={setPluginSupported}
-        setSelectedTabID={setSelectedTabID}
-        setCustomModelDescription={setCustomModelDescription}
-        setContextLength={setContextLength}
-        setModelID={setModelID}
-        setJsonText={setJsonText}
-        setOpenRouterAPIKey={setOpenRouterAPIKey}
         showClaudeBedrockOption={showClaudeBedrockOption}
         showDescriptionInput={showDescriptionInput}
         showIconInput={showIconInput}
         showProxyOptions={showProxyOptions}
-        src={src}
-        visionSupported={visionSupported}
-        pdfSupported={pdfSupported}
-        externalImageURLSupported={externalImageURLSupported}
-        systemMessageSupported={systemMessageSupported}
-        streamOutputSupported={streamOutputSupported}
-        thinkingSupported={thinkingSupported}
-        promptCachingSupported={promptCachingSupported}
-        providerTools={providerTools}
-        proxyExpiryHours={proxyExpiryHours}
-        id={id}
-        endpoint={endpoint}
-        supportedParameters={supportedParameters}
-        apiType={apiType}
-        filteredHeaderRows={filteredHeaderRows}
-        bodyRows={bodyRows}
-        authType={authType}
-        filtered={filtered}
-        pluginSupported={pluginSupported}
-        selectedTabID={selectedTabID}
         uploadIconAsPublic={uploadIconAsPublic}
-        customModelDescription={customModelDescription}
-        contextLength={contextLength}
-        modelID={modelID}
-        jsonText={jsonText}
-        openRouterAPIKey={openRouterAPIKey}
       />
       {showBrowserRequestMessage ? (
         <CustomModelRequestNote>
@@ -343,9 +172,7 @@ export function CustomModelEditor({
             <ThemedButton
               data-element-id="custom-model-openrouter-import-button"
               onClick={handleClick2}
-              disabled={
-                isAddingModels || loading || selectedOrModels.length === 0
-              }
+              disabled={isAddingModels || loading || selectedOrModels.length === 0}
             >
               {isAddingModels || loading ? <LoadingSpinner /> : null}
               <span>

@@ -1,6 +1,6 @@
 import { loadJSZip, getMimeTypeForPath } from "../../shared/utils/files.js";
 import { v4 as uuidv4 } from "uuid";
-import { saveBlob } from "../../services/storage/ChatStorage.jsx";
+import { saveBlob } from "../../services/storage/ChatStorage.js";
 
 export const indexResourcesFromZipBlob = async (prebuiltZip) => {
   if (!prebuiltZip || typeof prebuiltZip.arrayBuffer != "function")
@@ -32,8 +32,7 @@ export const indexResourcesFromZipBlob = async (prebuiltZip) => {
 
 export const readSkillZip = async (file) => {
   let inputZip;
-  if (!file || typeof file.arrayBuffer != "function")
-    throw Error("Please select a .zip file.");
+  if (!file || typeof file.arrayBuffer != "function") throw Error("Please select a .zip file.");
   const jSZip = await loadJSZip();
   try {
     inputZip = await jSZip.loadAsync(await file.arrayBuffer());
@@ -65,10 +64,7 @@ export const readSkillManifest = async (inputZip) => {
         .map((skill) => [skill.name, skill.sourceURL]),
     );
   } catch (error) {
-    console.warn(
-      "Skill bundle manifest.json is unreadable:",
-      error?.message || error,
-    );
+    console.warn("Skill bundle manifest.json is unreadable:", error?.message || error);
     return new Map();
   }
 };

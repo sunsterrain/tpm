@@ -11,11 +11,7 @@ import { DEFAULT_CONTENT_WIDTH } from "../../shared/constants/ApplicationConstan
 import { isAgentPinned } from "./agents.js";
 import { useUserCharacters } from "./useUserCharacters.js";
 import { Trans } from "@lingui/react";
-import {
-  arrayMove,
-  SortableContext,
-  rectSortingStrategy,
-} from "@dnd-kit/sortable";
+import { arrayMove, SortableContext, rectSortingStrategy } from "@dnd-kit/sortable";
 import { useEffect, useMemo, useState } from "react";
 import sortBy from "lodash/sortBy";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
@@ -25,7 +21,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Handle, Dragging } from "../../shared/ui/Dragging.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Box } from "../../shared/ui/Box.jsx";
-import { PinnedAgentsLink } from "../../shared/ui/buttons/PinnedAgentsLink.jsx";
+import { PinnedAgentsLink } from "./ui/PinnedAgentsLink.jsx";
 import { TwoLineDescription } from "../../shared/ui/layout/TwoLineDescription.jsx";
 import {
   AgentsPinnedCancelButton,
@@ -47,10 +43,8 @@ export function PinnedCharacters({
 }) {
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
   const [characterSettings, setCharacterSettings] = useCharacterSettings({});
-  const [pinnedCharacterLayout, setPinnedCharacterLayout] =
-    usePinnedCharacterLayout("list");
-  const [pinnedCharacterOrder, setPinnedCharacterOrder] =
-    usePinnedCharacterOrder(null);
+  const [pinnedCharacterLayout, setPinnedCharacterLayout] = usePinnedCharacterLayout("list");
+  const [pinnedCharacterOrder, setPinnedCharacterOrder] = usePinnedCharacterOrder(null);
   const [isEditing, setIsEditing] = useState(false);
   const [draftOrder, setDraftOrder] = useState([]);
   const [removedIDs, setRemovedIDs] = useState({});
@@ -60,22 +54,18 @@ export function PinnedCharacters({
         () =>
           showDefaultCharacters
             ? userCharacters
-            : (userCharacters || []).filter(
-                (userCharacter) => userCharacter.type !== "system",
-              ),
+            : (userCharacters || []).filter((userCharacter) => userCharacter.type !== "system"),
         [showDefaultCharacters, userCharacters],
       ) || []
     ).length + (systemCharacters || []).length;
   const allCharacters = useMemo(
     () =>
-      [...(userCharacters || []), ...(systemCharacters || [])]
-        .filter(Boolean)
-        .filter((character) =>
-          isAgentPinned({
-            character,
-            characterSettings,
-          }),
-        ),
+      [...(userCharacters || []), ...(systemCharacters || [])].filter(Boolean).filter((character) =>
+        isAgentPinned({
+          character,
+          characterSettings,
+        }),
+      ),
     [userCharacters, systemCharacters, characterSettings],
   );
   const pinnedCharacterOrder2 = isEditing ? draftOrder : pinnedCharacterOrder;
@@ -87,13 +77,8 @@ export function PinnedCharacters({
     return index !== -1 ? index : pinnedCharacterOrder2.length;
   });
   useEffect(() => {
-    if (
-      userCharacters &&
-      !(pinnedCharacterOrder && Array.isArray(pinnedCharacterOrder))
-    ) {
-      setPinnedCharacterOrder(
-        sortedCharacters.map((character) => character.id),
-      );
+    if (userCharacters && !(pinnedCharacterOrder && Array.isArray(pinnedCharacterOrder))) {
+      setPinnedCharacterOrder(sortedCharacters.map((character) => character.id));
     }
   }, [userCharacters]);
   const _ = (character) => {
@@ -121,9 +106,7 @@ export function PinnedCharacters({
             <Row
               group
               className={joinClassNames(
-                isEditing
-                  ? "flex-col space-y-0.5 items-start"
-                  : "items-center gap-2 sm:gap-4",
+                isEditing ? "flex-col space-y-0.5 items-start" : "items-center gap-2 sm:gap-4",
               )}
               align="none"
             >
@@ -132,9 +115,7 @@ export function PinnedCharacters({
               </YourAiAgentsSection>
               {isEditing ? (
                 <Box tone="body" textSize="xs" className="leading-4">
-                  <Trans
-                    id="CjQccY" /* Tips: Drag to reorder your current AI agents */
-                  />
+                  <Trans id="CjQccY" /* Tips: Drag to reorder your current AI agents */ />
                 </Box>
               ) : null}
               {allowOpen && !isEditing ? (
@@ -166,9 +147,7 @@ export function PinnedCharacters({
                         ...characterSettings,
                       };
                       new Set([
-                        ...(systemCharacters || []).map(
-                          (systemCharacter) => systemCharacter.id,
-                        ),
+                        ...(systemCharacters || []).map((systemCharacter) => systemCharacter.id),
                         ...Object.keys(characterSettings),
                       ]).forEach((item) => {
                         if (removedIDs[item]) {
@@ -180,15 +159,14 @@ export function PinnedCharacters({
                       });
                       setCharacterSettings(characterSettings2);
                       setUserCharacters((previousUserCharacters) =>
-                        (previousUserCharacters || []).map(
-                          (previousUserCharacter) =>
-                            removedIDs[previousUserCharacter.id]
-                              ? {
-                                  ...previousUserCharacter,
-                                  pinned: false,
-                                  syncedAt: null,
-                                }
-                              : previousUserCharacter,
+                        (previousUserCharacters || []).map((previousUserCharacter) =>
+                          removedIDs[previousUserCharacter.id]
+                            ? {
+                                ...previousUserCharacter,
+                                pinned: false,
+                                syncedAt: null,
+                              }
+                            : previousUserCharacter,
                         ),
                       );
                       setTimeout(() => {
@@ -230,9 +208,7 @@ export function PinnedCharacters({
           <Dragging
             onDragEnd={({ active, over }) => {
               if (over && active.id !== over.id) {
-                const mapped = sortedCharacters.map(
-                  (character) => character.id,
-                );
+                const mapped = sortedCharacters.map((character) => character.id);
                 const index = mapped.indexOf(active.id);
                 const mappedIndex = mapped.indexOf(over.id);
                 setDraftOrder(arrayMove(mapped, index, mappedIndex));
@@ -268,12 +244,8 @@ export function PinnedCharacters({
                           _(character);
                         }
                       }}
-                      justify={
-                        pinnedCharacterLayout === "list" ? "start" : "center"
-                      }
-                      align={
-                        pinnedCharacterLayout === "list" ? undefined : "center"
-                      }
+                      justify={pinnedCharacterLayout === "list" ? "start" : "center"}
+                      align={pinnedCharacterLayout === "list" ? undefined : "center"}
                       className={joinClassNames(
                         "min-h-[76px]",
                         isEditing
@@ -322,8 +294,7 @@ export function PinnedCharacters({
                               }));
                               setDraftOrder((previousItems) =>
                                 previousItems.filter(
-                                  (previousItem) =>
-                                    previousItem !== character.id,
+                                  (previousItem) => previousItem !== character.id,
                                 ),
                               );
                             }}
@@ -351,25 +322,17 @@ export function PinnedCharacters({
                         >
                           <ResolvedImageAndCharacterAvatar
                             character={character}
-                            size={
-                              pinnedCharacterLayout === "list"
-                                ? "size10"
-                                : "size16"
-                            }
+                            size={pinnedCharacterLayout === "list" ? "size10" : "size16"}
                           />
                         </div>
                         <PinnedCharacterList
-                          layout={
-                            pinnedCharacterLayout === "list" ? "inline" : "row"
-                          }
+                          layout={pinnedCharacterLayout === "list" ? "inline" : "row"}
                         >
                           <CharacterTitle
                             data-element-id="character-title"
                             className={joinClassNames(
                               "font-inter",
-                              pinnedCharacterLayout === "list"
-                                ? ""
-                                : "text-center self-stretch",
+                              pinnedCharacterLayout === "list" ? "" : "text-center self-stretch",
                             )}
                           >
                             {character.title}
@@ -377,11 +340,7 @@ export function PinnedCharacters({
                           <TwoLineDescription
                             data-element-id="character-description"
                             tone="body"
-                            textAlign={
-                              pinnedCharacterLayout === "list"
-                                ? undefined
-                                : "center"
-                            }
+                            textAlign={pinnedCharacterLayout === "list" ? undefined : "center"}
                             className="font-inter"
                           >
                             {character.description}

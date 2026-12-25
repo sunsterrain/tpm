@@ -1,6 +1,17 @@
+import { Text } from "../../../shared/ui/Text.jsx";
+import {
+  useWorkspaceOptions,
+  useChatPageActions,
+  useChatSession,
+  useComposerModel,
+  useComposerDraft,
+  useMessageActions,
+  useMessageSelection,
+  useChatPanels,
+} from "./context/composerContexts.js";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
-import { TypingMindLogoHeading } from "../../../shared/ui/TypingMindLogoHeading.jsx";
+import { TypingMindLogoHeading } from "../ui/TypingMindLogoHeading.jsx";
 import { GoogleSearchIcon } from "../../plugins/GoogleSearchIcon.jsx";
 import { DuckDuckGoSearchIcon } from "../../plugins/DuckDuckGoSearchIcon.jsx";
 import { BraveSearchIcon } from "../../plugins/BraveSearchIcon.jsx";
@@ -32,11 +43,10 @@ import * as Lodash from "lodash";
 import { CorsErrorEnableProxyButton } from "../../providers/CorsErrorEnableProxyButton.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { GrayNote } from "../../../shared/ui/common/GrayNote.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { BoldCenteredError } from "../../../shared/ui/layout/BoldCenteredError.jsx";
-import { ContinueChatButton } from "../../../shared/ui/buttons/ContinueChatButton.jsx";
-import { PrimaryPillButton } from "../../../shared/ui/buttons/PrimaryPillButton.jsx";
+import { ContinueChatButton } from "../ui/ContinueChatButton.jsx";
+import { PrimaryPillButton } from "../ui/PrimaryPillButton.jsx";
 import {
   ChatErrorBuyLicenseButton,
   ChatInitialContextButton,
@@ -49,113 +59,127 @@ import {
   WelcomeMessageColumn,
 } from "./ConversationBodyElements.jsx";
 
-export function ConversationBody({
-  chatMessagesScrollerRef: divRef,
-  isTemporaryChat,
-  fallbackCharacter,
-  isNewChat,
-  customBrandSection,
-  align,
-  welcomeMessage,
-  showWelcomeMessage,
-  contentWidth,
-  chatFeatures,
-  orgForcedCharacter,
-  systemCharacters,
-  persisted,
-  onNewChatRequested,
-  selectCharacter,
-  setOpenCharacterList,
-  messages,
-  allowResetCharacter,
-  router,
-  clearErrors,
-  allPlugins,
-  responseModels,
-  memories,
-  setModel,
-  fallbackModel,
-  initialChatSystemMessage,
-  setIsOpen,
-  results,
-  getWelcomeMessages,
-  renderAvatar,
-  modelInfo: t_2,
-  handleWebSearchSourcesClick,
-  dy,
-  fontSize2: fontSize,
-  showOpenInCodePen,
-  messageHistoryRef,
-  loading,
-  deltaMessage,
-  installedModels,
-  edittingIndex,
-  messageIndex,
-  searchTarget,
-  showPlayButton,
-  pinArtifacts,
-  artifactVersions,
-  showKnowledgeBaseResults,
-  assistantTitle,
-  selectMode,
-  selectedMessageUUIDs,
-  setSelectedMessageUUIDs,
-  canSelectMessages,
-  handleExit,
-  getGeneratorByResponseID,
-  getModelInfo,
-  findCharacterByID,
-  lookupPluginByCallParam,
-  handleDeleteMessage,
-  handleEditMessage,
-  handlePinMessage,
-  handleDeleteResponseItem,
-  handleAddFinalizeResponseClicked,
-  handleAddNewResponseClicked,
-  handleResponseReplied,
-  handleForkChat,
-  onSpeechSettingClick,
-  handleRegenerateMessage,
-  handleRegenerateResponseMessage,
-  handleSetMessageThreadIndex,
-  handleExcludeFromContext,
-  handleToolCallClick,
-  getToolResultMessage,
-  handleShowResponseInfo,
-  isChatFeatureEnabledResult,
-  setPrimaryResponse,
-  selectArtifact,
-  setPinArtifacts,
-  isAnonymousUser,
-  shareArtifact,
-  composerContainerRef,
-  plugin,
-  setPlugin,
-  getMainResponse,
-  skippedMessagesCount,
-  searchEngine,
-  checkIsExampleChat,
-  useClientSideModel,
-  handleCompleted,
-  content,
-  canContinueResponse,
-  ensureReadyToSend,
-  ensureLicensedFeatures,
-  message,
-  appendReplyAndSubmit,
-  errorText,
-  isProviderConfigured,
-  isLicenseRequired,
-  usesManagedKeysOnly,
-  modelInfo2: modelInfo,
-  agentErrorType,
-  os,
-  handleRegenerate,
-  setOpenBuy,
-  count,
-}) {
+export function ConversationBody() {
+  const {
+    allPlugins,
+    allowResetCharacter,
+    chatFeatures,
+    customBrandSection,
+    isLicenseRequired,
+    isAnonymousUser,
+    orgForcedCharacter,
+    systemCharacters,
+    showWelcomeMessage,
+    welcomeMessage,
+    initialChatSystemMessage,
+    installedModels,
+    useClientSideModel,
+    canShowMultiResponseInfo,
+    usesManagedKeysOnly,
+    showOpenInCodePen,
+    showPlayButton,
+    showKnowledgeBaseResults,
+    isTextToSpeechEnabled,
+    fontSize,
+    contentWidth,
+    logoAlign,
+    searchEngine,
+  } = useWorkspaceOptions();
+  const { onNewChatRequested, onSpeechSettingClick, setOpenBuy, setOpenCharacterList, router } =
+    useChatPageActions();
+  const {
+    messages,
+    lastMessage,
+    deltaMessage,
+    streamedContent,
+    loading,
+    agentError,
+    agentErrorType,
+    agentErrorText,
+    isNewChat,
+    persisted,
+    isTemporaryChat,
+    canContinueResponse,
+    searchTarget,
+    highlightedMessageIndex,
+    skippedMessagesCount,
+    lastMessageMinHeight,
+    messageHistoryRef,
+    chatMessagesScrollerRef,
+    composerContainerRef,
+    checkIsExampleChat,
+    contextResults,
+  } = useChatSession();
+  const {
+    assistantTitle,
+    fallbackCharacter,
+    clearCharacter,
+    findCharacterByID,
+    modelInfo,
+    fallbackModel,
+    getModelInfo,
+    responseModels,
+    selectCharacter,
+    lookupPluginByCallParam,
+    memories,
+  } = useComposerModel();
+  const {
+    editingIndex,
+    appendReplyAndSubmit,
+    ensureReadyToSend,
+    ensureLicensedFeatures,
+    clearErrors,
+    isProviderConfigured,
+  } = useComposerDraft();
+  const {
+    startEditingMessage,
+    togglePinnedMessage,
+    deleteMessage,
+    regenerateMessage,
+    excludeFromContext,
+    setMessageThreadIndex,
+    openToolCall,
+    showResponseInfo,
+    markCompleted,
+    getWelcomeMessages,
+    getMainResponse,
+    getToolResultMessage,
+    regenerateLastMessage,
+    handleWebSearchSourcesClick,
+    renderAvatar,
+    choosePrimaryResponse,
+    combineResponses,
+    addModelResponse,
+    replyToResponse,
+    regenerateResponseReply,
+    removeResponseItem,
+    getActiveGenerator,
+    forkChat,
+    shareArtifact,
+  } = useMessageActions();
+  const {
+    selectMode,
+    canSelectMessages,
+    toggleSelectMode,
+    selectedMessageUUIDs,
+    setSelectedMessageUUIDs,
+  } = useMessageSelection();
+  const {
+    artifactVersions,
+    selectArtifact,
+    pinArtifacts,
+    setPinArtifacts,
+    setIsModelSettingsDialogOpen,
+    setModelInfoDialogModel,
+    pluginNeedingSignIn,
+    setPluginNeedingSignIn,
+  } = useChatPanels();
+
   return (
-    <ChatSpaceMiddlePartSection ref={divRef} data-element-id="chat-space-middle-part">
+    <ChatSpaceMiddlePartSection
+      ref={chatMessagesScrollerRef}
+      data-element-id="chat-space-middle-part"
+    >
       <Stack padding="4" position="relative" className="dynamic-chat-content-container">
         {isTemporaryChat ? (
           <Stack mx="auto" padding="4" textAlign="center">
@@ -171,9 +195,9 @@ export function ConversationBody({
             {fallbackCharacter || !isNewChat ? null : (
               <>
                 {customBrandSection ? (
-                  customBrandSection(align)
+                  customBrandSection(logoAlign)
                 ) : (
-                  <TypingMindLogoHeading align={align} />
+                  <TypingMindLogoHeading align={logoAlign} />
                 )}
                 {welcomeMessage && isNewChat && showWelcomeMessage && (
                   <Row maxWidth="full" justify="center" align="none">
@@ -248,14 +272,14 @@ export function ConversationBody({
             memories={memories}
             compact={messages.length > 0}
             contentWidth={contentWidth}
-            onOpenDetails={() => setModel(fallbackModel || true)}
+            onOpenDetails={() => setModelInfoDialogModel(fallbackModel || true)}
           />
         ) : null}
         {initialChatSystemMessage ? (
           <Row px="6" justify="center" align="none">
             <ChatInitialContextButton
               data-element-id="chat-initial-context-button"
-              onClick={() => setIsOpen(true)}
+              onClick={() => setIsModelSettingsDialogOpen(true)}
             >
               <CheckIcon className="text-green-500" />
               <span>
@@ -264,14 +288,14 @@ export function ConversationBody({
             </ChatInitialContextButton>
           </Row>
         ) : null}
-        {results.length ? (
+        {contextResults.length ? (
           <Stack
             mx="auto"
             style={{
               maxWidth: contentWidth,
             }}
           >
-            <DynamicContextResultsExpandButton results={results} />
+            <DynamicContextResultsExpandButton results={contextResults} />
           </Stack>
         ) : null}
         {messages.length === 0 && getWelcomeMessages().length
@@ -285,7 +309,7 @@ export function ConversationBody({
                 <ConversationMessages
                   defaultShowAudio={false}
                   renderAvatar={renderAvatar}
-                  modelLabel={`${t_2.title} (${t_2.modelID})`}
+                  modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
                   showActions={false}
                   message={{
                     role: "assistant",
@@ -296,7 +320,7 @@ export function ConversationBody({
                   }}
                   onWebSearchSourcesClick={handleWebSearchSourcesClick}
                   animateCharacters={true}
-                  audioEnabled={dy}
+                  audioEnabled={isTextToSpeechEnabled}
                   fontSize={fontSize}
                   contentWidth={contentWidth}
                   showOpenInCodePen={showOpenInCodePen}
@@ -310,18 +334,18 @@ export function ConversationBody({
           loading={loading}
           deltaMessage={deltaMessage}
           model={fallbackModel}
-          modelInfo={t_2}
+          modelInfo={modelInfo}
           renderAvatar={renderAvatar}
           character={fallbackCharacter}
           allPlugins={allPlugins}
           installedModels={installedModels}
-          chatScrollerRef={divRef}
+          chatScrollerRef={chatMessagesScrollerRef}
           chatFeatures={chatFeatures}
-          edittingIndex={edittingIndex}
-          highlightedMessageIndex={messageIndex}
+          editingIndex={editingIndex}
+          highlightedMessageIndex={highlightedMessageIndex}
           matchedResponseID={searchTarget?.matchedResponseID}
           showPlayButton={showPlayButton}
-          audioEnabled={dy}
+          audioEnabled={isTextToSpeechEnabled}
           artifactsPinned={pinArtifacts}
           artifactVersions={artifactVersions}
           showKnowledgeBaseResults={showKnowledgeBaseResults}
@@ -330,30 +354,30 @@ export function ConversationBody({
           selectMode={selectMode}
           selectedMessageUUIDs={selectedMessageUUIDs}
           setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-          onToggleSelectMode={canSelectMessages ? handleExit : undefined}
-          getGeneratorByResponseID={getGeneratorByResponseID}
+          onToggleSelectMode={canSelectMessages ? toggleSelectMode : undefined}
+          getGeneratorByResponseID={getActiveGenerator}
           getModelInfo={getModelInfo}
           findCharacterByID={findCharacterByID}
           lookupPluginByCallParam={lookupPluginByCallParam}
-          onDeleteMessage={handleDeleteMessage}
-          onEditMessage={handleEditMessage}
-          onPinMessage={handlePinMessage}
-          onDeleteResponseItem={handleDeleteResponseItem}
-          onAddFinalizeResponseClicked={handleAddFinalizeResponseClicked}
-          onAddNewResponseClicked={handleAddNewResponseClicked}
-          onResponseReplied={handleResponseReplied}
+          onDeleteMessage={deleteMessage}
+          onEditMessage={startEditingMessage}
+          onPinMessage={togglePinnedMessage}
+          onDeleteResponseItem={removeResponseItem}
+          onAddFinalizeResponseClicked={combineResponses}
+          onAddNewResponseClicked={addModelResponse}
+          onResponseReplied={replyToResponse}
           onWebSearchSourcesClick={handleWebSearchSourcesClick}
-          onForkChat={handleForkChat}
+          onForkChat={forkChat}
           onSpeechSettingClick={onSpeechSettingClick}
-          onRegenerateMessage={handleRegenerateMessage}
-          onRegenerateResponseMessage={handleRegenerateResponseMessage}
-          onSetMessageThreadIndex={handleSetMessageThreadIndex}
-          onExcludeFromContext={handleExcludeFromContext}
-          onToolCallClick={handleToolCallClick}
+          onRegenerateMessage={regenerateMessage}
+          onRegenerateResponseMessage={regenerateResponseReply}
+          onSetMessageThreadIndex={setMessageThreadIndex}
+          onExcludeFromContext={excludeFromContext}
+          onToolCallClick={openToolCall}
           getToolResultMessage={getToolResultMessage}
-          onShowResponseInfo={handleShowResponseInfo}
-          showMultiResponseInfo={isChatFeatureEnabledResult}
-          setPrimaryResponse={setPrimaryResponse}
+          onShowResponseInfo={showResponseInfo}
+          showMultiResponseInfo={canShowMultiResponseInfo}
+          setPrimaryResponse={choosePrimaryResponse}
           selectArtifact={selectArtifact}
           setArtifactsPinned={setPinArtifacts}
           onShareArtifact={isAnonymousUser ? undefined : shareArtifact}
@@ -368,7 +392,7 @@ export function ConversationBody({
           maxWidth: contentWidth,
         }}
       >
-        {plugin ? (
+        {pluginNeedingSignIn ? (
           <Stack px="4">
             <DismissPluginAuthenticationSection>
               <button
@@ -377,27 +401,27 @@ export function ConversationBody({
                 aria-label={i18n._({
                   id: "UM7E_l" /* Dismiss plugin authentication */,
                 })}
-                onClick={() => setPlugin(null)}
+                onClick={() => setPluginNeedingSignIn(null)}
               >
                 <ReactIconsFiveGlyphPack_t className="w-6 h-6 text-gray-500 hover:opacity-50" />
               </button>
               <Row justify="start" gap="4" mb="2">
-                <PluginIcon size="regular" plugin={plugin} />
+                <PluginIcon size="regular" plugin={pluginNeedingSignIn} />
                 <Stack weight="bold">
                   <Trans
                     id="J_hVSQ"
                     /* {0} */ values={{
-                      0: plugin.title,
+                      0: pluginNeedingSignIn.title,
                     }}
                   />
                 </Stack>
               </Row>
               <PluginOAuthAuthentication
                 onAuthenticated={() => {
-                  setPlugin(null);
+                  setPluginNeedingSignIn(null);
                   getMainResponse(messages);
                 }}
-                plugin={plugin}
+                plugin={pluginNeedingSignIn}
               />
             </DismissPluginAuthenticationSection>
           </Stack>
@@ -408,13 +432,13 @@ export function ConversationBody({
             model={fallbackModel}
           />
         ) : null}
-        {!loading && t_2.isUsingFallbackModel ? (
+        {!loading && modelInfo.isUsingFallbackModel ? (
           <CustomModelMissingNotice>
             <div>
               <Trans
                 id="CH5FaG"
                 /* The custom model used for this chat is currently not available on your device. The default... */ values={{
-                  0: t_2.title || t_2.modelID,
+                  0: modelInfo.title || modelInfo.modelID,
                 }}
                 components={{
                   0: <b />,
@@ -476,9 +500,9 @@ export function ConversationBody({
         {checkIsExampleChat() ? (
           <Stack textAlign="center" my="8">
             <hr className="my-10" />
-            <GrayNote>
+            <Text as="div" scale="sm" tone="captionGray">
               <Trans id="vBSaD3" /* This is an example chat for demonstration purposes */ />
-            </GrayNote>
+            </Text>
             <Stack textAlign="center" my="4">
               <PrimaryPillButton
                 data-element-id="chat-start-new-chat-button"
@@ -495,11 +519,11 @@ export function ConversationBody({
           </Stack>
         ) : null}
         {useClientSideModel && !checkIsExampleChat() ? (
-          <ApiKeyProviders providerID={t_2.providerID} onCompleted={handleCompleted} />
+          <ApiKeyProviders providerID={modelInfo.providerID} onCompleted={markCompleted} />
         ) : null}
         {messages.length &&
         !loading &&
-        !content &&
+        !streamedContent &&
         getToolCallsFromMessage(messages[messages.length - 1])?.length ? (
           <div className="ps-14 pe-4">
             <ContinueChatButton
@@ -527,7 +551,7 @@ export function ConversationBody({
               size="size10"
               onClick={() => {
                 if (!ensureReadyToSend() || !ensureLicensedFeatures()) return;
-                const inlineCharacterInfo = message.inlineCharacterInfo;
+                const inlineCharacterInfo = lastMessage.inlineCharacterInfo;
                 appendReplyAndSubmit({
                   role: "user",
                   content: [
@@ -556,15 +580,15 @@ export function ConversationBody({
             </ContinueChatButton>
           </div>
         ) : null}
-        {errorText ? (
+        {agentErrorText ? (
           <Stack mt="4">
             <BoldCenteredError px="4" weight="medium">
-              {errorText}
+              {agentErrorText}
             </BoldCenteredError>
             {messages.length && isProviderConfigured && !isLicenseRequired ? (
               <Stack textAlign="center" my="4">
-                {!usesManagedKeysOnly && modelInfo ? (
-                  <CorsErrorEnableProxyButton modelID={modelInfo?.modelID} modelInfo={t_2} />
+                {!usesManagedKeysOnly && agentError ? (
+                  <CorsErrorEnableProxyButton modelID={agentError?.modelID} modelInfo={modelInfo} />
                 ) : null}
                 {agentErrorType === "max_execution_reached" ? (
                   <PrimaryPillButton
@@ -585,7 +609,7 @@ export function ConversationBody({
                     data-element-id="chat-error-remove-agent-button"
                     onClick={() => {
                       clearErrors();
-                      os();
+                      clearCharacter();
                     }}
                     type="submit"
                     variant="danger"
@@ -604,7 +628,7 @@ export function ConversationBody({
                 ) : (
                   <PrimaryPillButton
                     data-element-id="chat-error-regenerate-button"
-                    onClick={handleRegenerate}
+                    onClick={regenerateLastMessage}
                     type="submit"
                     disabled={loading}
                   >
@@ -636,7 +660,7 @@ export function ConversationBody({
       <div
         data-element-id="scroll-padding"
         style={{
-          paddingBottom: count || "100vh",
+          paddingBottom: lastMessageMinHeight || "100vh",
         }}
       />
     </ChatSpaceMiddlePartSection>

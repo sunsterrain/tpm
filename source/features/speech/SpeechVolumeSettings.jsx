@@ -15,20 +15,15 @@ import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { StartBorderedBlock } from "../../shared/ui/common/StartBorderedBlock.jsx";
-import { RangeEndLabels } from "../../shared/ui/blocks/RangeEndLabels.jsx";
+import { RangeEndLabels } from "./ui/RangeEndLabels.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
-import { SliderFieldLabel } from "../../shared/ui/fields/SliderFieldLabel.jsx";
-import {
-  useShowPlayButton,
-  useAutoSpeech,
-  useSpeechSource,
-} from "./speechPreferences.js";
+import { SliderFieldLabel } from "./ui/SliderFieldLabel.jsx";
+import { useShowPlayButton, useAutoSpeech, useSpeechSource } from "./speechPreferences.js";
 
 function SpeechVolumeSettingView() {
-  const [clampedSpeechVolume, setClampedSpeechVolume] =
-    useClampedSpeechVolume();
+  const [clampedSpeechVolume, setClampedSpeechVolume] = useClampedSpeechVolume();
   const volumePercent = Math.round(100 * clampedSpeechVolume);
   return (
     <Stack space="2" data-element-id="speech-volume-setting">
@@ -61,9 +56,7 @@ function SpeechVolumeSettingView() {
           max={1}
           step={0.05}
           value={clampedSpeechVolume}
-          onChange={(event) =>
-            setClampedSpeechVolume(Number(event.target.value))
-          }
+          onChange={(event) => setClampedSpeechVolume(Number(event.target.value))}
         />
         <RangeEndLabels
           start={<Trans id="Su3rKN" /* Quieter */ />}
@@ -74,10 +67,7 @@ function SpeechVolumeSettingView() {
   );
 }
 
-export function SpeechVolumeSettings({
-  showOpenAI = true,
-  showElevenLabs = true,
-}) {
+export function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
   const [speechSource, setSpeechSource] = useSpeechSource("disabled");
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [inputText, setInputText] = useState(
@@ -129,24 +119,14 @@ export function SpeechVolumeSettings({
         <Trans id="M7vN5_" /* Voice Settings */ />
       </Heading>
       {speechSource === "elevenlabs" ? (
-        <ElevenLabsSpeechSettings
-          showAdvanced={showAdvanced}
-          setShowAdvanced={setShowAdvanced}
-        />
+        <ElevenLabsSpeechSettings showAdvanced={showAdvanced} setShowAdvanced={setShowAdvanced} />
       ) : speechSource === "openai-text-to-speech" ? (
-        <OpenAISpeechSettings
-          showAdvanced={showAdvanced}
-          setShowAdvanced={setShowAdvanced}
-        />
+        <OpenAISpeechSettings showAdvanced={showAdvanced} setShowAdvanced={setShowAdvanced} />
       ) : speechSource === "browser" ? (
         <BrowserSpeechSettings />
       ) : (
         <Stack space="4">
-          <Box
-            textAlign="center"
-            tone="captionGray"
-            className="text-orange-500"
-          >
+          <Box textAlign="center" tone="captionGray" className="text-orange-500">
             <Trans
               id="M-BBlf" /* Text-to-speech is disabled. Please select a Speech API above to enable. */
             />

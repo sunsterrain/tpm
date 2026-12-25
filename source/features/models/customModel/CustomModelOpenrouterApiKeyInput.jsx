@@ -5,9 +5,9 @@ import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { ModelsOpenrouterSearchInput } from "../ModelsOpenrouterSearchInput.jsx";
-import { RequiredLabel } from "../../../shared/ui/common/RequiredLabel.jsx";
-import { InlineHelpIcon } from "../../../shared/ui/icons/InlineHelpIcon.jsx";
-import { MutedHintRow } from "../../../shared/ui/layout/MutedHintRow.jsx";
+import { RequiredLabel } from "../ui/RequiredLabel.jsx";
+import { InlineHelpIcon } from "../ui/InlineHelpIcon.jsx";
+import { MutedHintRow } from "../ui/MutedHintRow.jsx";
 
 export function CustomModelOpenrouterApiKeyInput({
   _,

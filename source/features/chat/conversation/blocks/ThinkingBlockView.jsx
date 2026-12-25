@@ -3,18 +3,14 @@ import { useRef, useState } from "react";
 import { getMessageText } from "../messageText.js";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../../shared/ui/Text.jsx";
-import { ThinkingSummary } from "../../../../shared/ui/text/ThinkingSummary.jsx";
+import { ThinkingSummary } from "../../ui/ThinkingSummary.jsx";
 import {
   ThinkingBlockCollapseButton,
   ThinkingSideLine,
   ThinkingText,
 } from "./ThinkingBlockViewElements.jsx";
 
-export function ThinkingBlockView({
-  durationSeconds,
-  content,
-  renderTextContent,
-}) {
+export function ThinkingBlockView({ durationSeconds, content, renderTextContent }) {
   const [isOpen, setIsOpen] = useState(false);
   const detailsRef = useRef(null);
   return (
@@ -48,9 +44,7 @@ export function ThinkingBlockView({
             </span>
           )}
         </Text>
-        <span
-          className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}
-        >
+        <span className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}>
           <ChevronDownIcon className="w-4 h-4" />
         </span>
       </ThinkingSummary>

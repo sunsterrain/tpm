@@ -1,9 +1,7 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { forwardRef, memo, useImperativeHandle, useRef, useState } from "react";
-import {
-  PaperclipIcon,
-  saveBlob,
-} from "../../services/storage/ChatStorage.jsx";
+import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
+import { saveBlob } from "../../services/storage/ChatStorage.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { filesToAttachments } from "./AttachmentContentBuilders.js";
@@ -31,9 +29,7 @@ export const UploadDocumentButtonView = memo(
         const items = await filesToAttachments(array, {
           saveBlob: saveBlob,
         });
-        const mapped = items
-          .filter((item) => item instanceof Error)
-          .map((item) => item.message);
+        const mapped = items.filter((item) => item instanceof Error).map((item) => item.message);
         if (mapped.length) {
           const joined = mapped.join(", ");
           toast.error(
@@ -45,9 +41,7 @@ export const UploadDocumentButtonView = memo(
             }),
           );
         }
-        onAttachmentsParsed(
-          items.filter((item) => !!item && !(item instanceof Error)),
-        );
+        onAttachmentsParsed(items.filter((item) => !!item && !(item instanceof Error)));
       } catch (error) {
         console.error("Error while reading file: ", error);
         const errorMessage = handleI18nMessage({
@@ -88,11 +82,7 @@ export const UploadDocumentButtonView = memo(
         })}
         data-tooltip-id="global"
       >
-        {isDisabled ? (
-          <LoadingSpinner />
-        ) : (
-          <PaperclipIcon className="w-5 h-5" />
-        )}
+        {isDisabled ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
         <HiddenInput
           data-element-id="upload-document-file-input"
           ref={inputRef}

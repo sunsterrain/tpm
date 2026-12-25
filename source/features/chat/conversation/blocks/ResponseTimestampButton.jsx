@@ -6,7 +6,7 @@ import { formatLocalizedDate } from "../../../../shared/utils/formatLocalizedDat
 import { isChatFeatureEnabled } from "../../chatFeatures.js";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
-import { RefreshIcon } from "../../../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../../../shared/icons/RefreshIcon.jsx";
 import { Fragment } from "react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { Button } from "../../../../shared/ui/Button.jsx";

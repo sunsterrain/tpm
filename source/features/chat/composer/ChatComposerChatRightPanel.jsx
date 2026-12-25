@@ -1,3 +1,13 @@
+import {
+  useWorkspaceOptions,
+  useChatPageActions,
+  useChatSession,
+  useComposerModel,
+  useComposerDraft,
+  useMessageActions,
+  useChatHeaderActions,
+  useChatPanels,
+} from "./context/composerContexts.js";
 import { ChatRightPanel } from "../conversation/ChatRightPanel.jsx";
 import {
   LazyCanvas,
@@ -6,55 +16,48 @@ import {
   LazyChatFilesPanel,
 } from "../ChatPage.jsx";
 
-export function ChatComposerChatRightPanel({
-  activePanel,
-  allowToShowCostEstimation,
-  artifactsGroupsMap,
-  attachmentRegistry,
-  checkIsExampleChat,
-  chatController,
-  chatID,
-  chatTitle,
-  closePanel,
-  content,
-  currentFolder,
-  edittingIndex,
-  estimatedCost,
-  handleClose,
-  handleGetAIResponse,
-  handleMessageContentUpdate,
-  handleMessageSelected,
-  handleRegenerateTitleClicked,
-  handleViewSnapshot,
-  isTemporaryChat,
-  isAnonymousUser,
-  isDraftEditorOpen,
-  isChatInfoOpen,
-  maxLength,
-  messages,
-  modelInfo,
-  modelParameters,
-  onRequestCloudLogin,
-  selectArtifact,
-  selectedArtifact,
-  selectedMultimodelIDs,
-  setPinArtifacts,
-  toolInfoLookup,
-  shareArtifact,
-}) {
+export function ChatComposerChatRightPanel() {
+  const { allowToShowCostEstimation, isAnonymousUser } = useWorkspaceOptions();
+  const { onRequestCloudLogin } = useChatPageActions();
+  const {
+    chatID,
+    chatController,
+    chatTitle,
+    currentFolder,
+    messages,
+    isTemporaryChat,
+    estimatedCost,
+    checkIsExampleChat,
+  } = useChatSession();
+  const { modelInfo, modelParameters, selectedMultimodelIDs, toolInfoLookup } = useComposerModel();
+  const { draftContent, handleMessageContentUpdate, editingIndex, attachmentRegistry, maxLength } =
+    useComposerDraft();
+  const { getCanvasResponse, shareArtifact } = useMessageActions();
+  const { handleRegenerateTitleClicked } = useChatHeaderActions();
+  const {
+    activePanel,
+    closePanel,
+    closePanelAndFocus,
+    isDraftEditorOpen,
+    isChatInfoOpen,
+    handleMessageSelected,
+    handleViewSnapshot,
+    artifactsGroupsMap,
+    selectArtifact,
+    selectedArtifact,
+    setPinArtifacts,
+  } = useChatPanels();
+
   return (
-    <ChatRightPanel
-      open={activePanel !== null}
-      maxWidth={activePanel?.maxWidth}
-    >
+    <ChatRightPanel open={activePanel !== null} maxWidth={activePanel?.maxWidth}>
       {isDraftEditorOpen ? (
         <LazyCanvas
-          value={content}
+          value={draftContent}
           maxLength={maxLength}
           onMessageContentUpdate={handleMessageContentUpdate}
-          onGetAIResponse={handleGetAIResponse}
-          onClose={handleClose}
-          key={`draft-${chatID}-${edittingIndex}`}
+          onGetAIResponse={getCanvasResponse}
+          onClose={closePanelAndFocus}
+          key={`draft-${chatID}-${editingIndex}`}
         />
       ) : activePanel?.type === "attachment" ? (
         <LazyDocumentPreview

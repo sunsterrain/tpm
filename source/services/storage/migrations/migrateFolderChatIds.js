@@ -1,11 +1,9 @@
 import { tryParseJson } from "../../../shared/utils/data.js";
-import { chatStorage } from "../ChatStorage.jsx";
+import { chatStorage } from "../ChatStorage.js";
 import { getLocalStorage } from "../Storage.js";
 
 export const migrateFolderChatIds = async () => {
-  const chatsInFolder = tryParseJson(
-    getLocalStorage().getItem("TM_useChatsInFolder"),
-  );
+  const chatsInFolder = tryParseJson(getLocalStorage().getItem("TM_useChatsInFolder"));
   if (chatsInFolder && typeof chatsInFolder == "object") {
     try {
       await Promise.all(

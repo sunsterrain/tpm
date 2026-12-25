@@ -6,22 +6,22 @@ export function subscribeToGenerator(
   {
     autoSpeech,
     scrollChatThrottled,
-    handlePersistMessages,
+    removeUnansweredMessages,
     getErrorMessage,
     playLatestSpeech,
     chatID,
-    id,
+    generatorCleanupsRef,
     onMessagesCountChanged,
     onNotification,
-    ref,
+    onUnauthorizedRef,
     setDeltaMessage,
     setInputQueue,
-    setPlugin,
+    setPluginNeedingSignIn,
     setPluginOAuthTokens,
-    setResults,
+    setContextResults,
     setSkippedMessagesCount,
     setAgentError,
-    setText,
+    setAgentErrorText,
     setAgentErrorType,
     showNextLatestArtifact,
     soundMode,
@@ -41,10 +41,10 @@ export function subscribeToGenerator(
   const handleForEach = () => {
     items.forEach((item) => item());
   };
-  id.current.add(handleForEach);
+  generatorCleanupsRef.current.add(handleForEach);
   listen("closed", () => {
     handleForEach();
-    id.current.delete(handleForEach);
+    generatorCleanupsRef.current.delete(handleForEach);
   });
   listen("finished", () => {
     if (window.document.hidden) {
@@ -64,9 +64,7 @@ export function subscribeToGenerator(
     if (onMessagesCountChanged) {
       onMessagesCountChanged(currentMessageCount2);
     }
-    if (
-      newMessages.some((newMessage) => isHtmlOrMarkdownToolMessage(newMessage))
-    ) {
+    if (newMessages.some((newMessage) => isHtmlOrMarkdownToolMessage(newMessage))) {
       showNextLatestArtifact();
     }
   });
@@ -75,23 +73,20 @@ export function subscribeToGenerator(
     playLatestSpeech();
   });
   listen("pluginAuthRequired", (plugin) => {
-    setPlugin(plugin);
+    setPluginNeedingSignIn(plugin);
   });
-  listen(
-    "pluginOAuthTokenRefreshed",
-    ({ pluginUUID, refreshedTokenPayload }) => {
-      setPluginOAuthTokens((previousPluginOAuthTokens) => ({
-        ...previousPluginOAuthTokens,
-        [pluginUUID]: {
-          ...previousPluginOAuthTokens[pluginUUID],
-          accessToken: refreshedTokenPayload.access_token,
-          expiresIn: refreshedTokenPayload.expires_in,
-          refreshTokenExpiresIn: refreshedTokenPayload.refresh_token_expires_in,
-          createdAtUnixTime: refreshedTokenPayload.createdAtUnixTime,
-        },
-      }));
-    },
-  );
+  listen("pluginOAuthTokenRefreshed", ({ pluginUUID, refreshedTokenPayload }) => {
+    setPluginOAuthTokens((previousPluginOAuthTokens) => ({
+      ...previousPluginOAuthTokens,
+      [pluginUUID]: {
+        ...previousPluginOAuthTokens[pluginUUID],
+        accessToken: refreshedTokenPayload.access_token,
+        expiresIn: refreshedTokenPayload.expires_in,
+        refreshTokenExpiresIn: refreshedTokenPayload.refresh_token_expires_in,
+        createdAtUnixTime: refreshedTokenPayload.createdAtUnixTime,
+      },
+    }));
+  });
   listen("streamTextChunk", (delta) => {
     if (isSafariBrowser() && !delta) {
       setTimeout(() => {
@@ -107,17 +102,13 @@ export function subscribeToGenerator(
     setSkippedMessagesCount(skippedMessagesCount);
   });
   listen("toolAborted", () => {
-    handlePersistMessages();
+    removeUnansweredMessages();
   });
   listen("aborted", () => {
-    handlePersistMessages();
+    removeUnansweredMessages();
   });
   listen("error", (error) => {
-    if (
-      error.message?.match(
-        "type 'reasoning' was provided without its required following item",
-      )
-    ) {
+    if (error.message?.match("type 'reasoning' was provided without its required following item")) {
       captureMessage("OpenAI reasoning response error", {
         extra: {
           message: error.message,
@@ -126,13 +117,13 @@ export function subscribeToGenerator(
       });
     }
     if (error.message) {
-      setText(getErrorMessage(error));
+      setAgentErrorText(getErrorMessage(error));
     }
     if (error.code) {
       setAgentErrorType(error.code);
     }
     if (error.code === "free_messages_exhausted") {
-      ref.current?.();
+      onUnauthorizedRef.current?.();
     }
     scrollChatThrottled();
   });
@@ -142,7 +133,7 @@ export function subscribeToGenerator(
   });
   listen("streamError", (error) => {
     if (error.message) {
-      setText(error.message);
+      setAgentErrorText(error.message);
     }
     if (error.code) {
       setAgentErrorType(error.code);
@@ -156,6 +147,6 @@ export function subscribeToGenerator(
     setInputQueue(inputQueue);
   });
   listen("dynamicContextEndpointsUpdated", (results) => {
-    setResults(results);
+    setContextResults(results);
   });
 }

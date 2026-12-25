@@ -14,7 +14,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { GuideIconLink } from "../../shared/ui/text/GuideIconLink.jsx";
-import { ProviderFieldLabel } from "../../shared/ui/fields/ProviderFieldLabel.jsx";
+import { ProviderFieldLabel } from "./ui/ProviderFieldLabel.jsx";
 import {
   ChangeSection,
   OptionalSettingsGroup,
@@ -52,12 +52,7 @@ export function ProviderFormField({
       ref.current.select?.();
     }
   }, [autoFocus]);
-  const renderStack = ({
-    setting,
-    required = false,
-    autoFocus,
-    showGuideURL,
-  }) => {
+  const renderStack = ({ setting, required = false, autoFocus, showGuideURL }) => {
     const setting2 = settings?.[setting.name] || "";
     const hasDraftSetting = draftSettings?.hasOwnProperty(setting.name);
     const matches = setting.type === "password";
@@ -124,9 +119,7 @@ export function ProviderFormField({
         layout="column"
         key={setting.name}
       >
-        <ProviderFormFieldProviderFieldLabel
-          htmlFor={provider.id + setting.name}
-        >
+        <ProviderFormFieldProviderFieldLabel htmlFor={provider.id + setting.name}>
           <span>
             {translateApiSettingText({
               i18n,
@@ -176,10 +169,7 @@ export function ProviderFormField({
                 disabled={disabled}
                 onClick={() => {
                   const startEditingSecretField = ({ field, isPassword }) => {
-                    onSettingFieldChange?.(
-                      field,
-                      isPassword ? "" : settings?.[field] || "",
-                    );
+                    onSettingFieldChange?.(field, isPassword ? "" : settings?.[field] || "");
                   };
                   return startEditingSecretField({
                     field: setting.name,
@@ -253,9 +243,7 @@ export function ProviderFormField({
           <ProviderSettingsFormOptionalFieldsButton
             data-element-id="provider-settings-form-optional-fields-button"
             type="button"
-            onClick={() =>
-              setShowChevronUpIcon((previousFlag) => !previousFlag)
-            }
+            onClick={() => setShowChevronUpIcon((previousFlag) => !previousFlag)}
             disabled={disabled}
             underlineOnHover={!disabled}
           >

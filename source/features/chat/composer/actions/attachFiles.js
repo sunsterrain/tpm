@@ -1,5 +1,5 @@
 import { filesToAttachments } from "../../../attachments/AttachmentContentBuilders.js";
-import { saveBlob } from "../../../../services/storage/ChatStorage.jsx";
+import { saveBlob } from "../../../../services/storage/ChatStorage.js";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 
@@ -11,9 +11,7 @@ export async function attachFiles(
     const items = await filesToAttachments(source, {
       saveBlob: saveBlob,
     });
-    const mapped = items
-      .filter((item) => item instanceof Error)
-      .map((item) => item.message);
+    const mapped = items.filter((item) => item instanceof Error).map((item) => item.message);
     if (mapped.length) {
       const joined = mapped.join(", ");
       toast.error(
@@ -28,8 +26,7 @@ export async function attachFiles(
     const filtered = [...draftAttachments, ...items].filter(Boolean);
     if (fileUploadMaxTokens) {
       const total = filtered.reduce(
-        (accumulator, item) =>
-          accumulator + item.metadata?.estimatedTokens || 0,
+        (accumulator, item) => accumulator + item.metadata?.estimatedTokens || 0,
         0,
       );
       if (filtered.length > 100)

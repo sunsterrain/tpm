@@ -6,7 +6,7 @@ import { isMacOS } from "../../shared/utils/browser.js";
 import { Trans } from "@lingui/react";
 import { Fragment } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { TwoColumnSetting } from "../../shared/ui/layout/TwoColumnSetting.jsx";
+import { TwoColumnSetting } from "./ui/TwoColumnSetting.jsx";
 import {
   KeyboardShortcutsAreNotAvaiablSection,
   OpenSearchSection,
@@ -14,17 +14,13 @@ import {
 } from "./SettingsShortcutsKeySelectElements.jsx";
 
 export const SettingsShortcutsKeySelect = () => {
-  const [keyboardShortcuts2, setKeyboardShortcuts] =
-    useKeyboardShortcuts(keyboardShortcuts);
+  const [keyboardShortcuts2, setKeyboardShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
   useMountEffect(() => {
     const keyboardShortcuts3 = {
       ...keyboardShortcuts,
       ...keyboardShortcuts2,
     };
-    if (
-      Object.keys(keyboardShortcuts3).length !==
-      Object.keys(keyboardShortcuts2).length
-    ) {
+    if (Object.keys(keyboardShortcuts3).length !== Object.keys(keyboardShortcuts2).length) {
       setKeyboardShortcuts(keyboardShortcuts3);
     }
   });
@@ -32,9 +28,7 @@ export const SettingsShortcutsKeySelect = () => {
   return (
     <div>
       <KeyboardShortcutsAreNotAvaiablSection>
-        <Trans
-          id="DVMnO1" /* Keyboard shortcuts are not avaiable on mobile */
-        />
+        <Trans id="DVMnO1" /* Keyboard shortcuts are not avaiable on mobile */ />
       </KeyboardShortcutsAreNotAvaiablSection>
       <OpenSearchSection>
         <TwoColumnSetting>

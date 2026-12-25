@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Trans } from "@lingui/react";
 import { Box } from "../../shared/ui/Box.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";
-import { SelectHint } from "../../shared/ui/layout/SelectHint.jsx";
+import { SelectHint } from "./ui/SelectHint.jsx";
 
 export function SettingsInternalPromptsSideChatModelSelect({
   modelOptions,
@@ -11,10 +11,7 @@ export function SettingsInternalPromptsSideChatModelSelect({
 }) {
   const [inputText, setInputText] = useState(initialValues?.model || "");
   const modelTitlesByID = useMemo(
-    () =>
-      Object.fromEntries(
-        modelOptions.map((modelOption) => [modelOption.id, modelOption]),
-      ),
+    () => Object.fromEntries(modelOptions.map((modelOption) => [modelOption.id, modelOption])),
     [modelOptions],
   );
   return (

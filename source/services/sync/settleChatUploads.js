@@ -1,16 +1,7 @@
 import { getUnackedPatchChatIds } from "./getUnackedPatchChatIds.js";
-import {
-  chatStorage,
-  MAX_CHATS_PER_DELTA_UPLOAD,
-  hashMessages,
-} from "../storage/ChatStorage.jsx";
+import { chatStorage, MAX_CHATS_PER_DELTA_UPLOAD, hashMessages } from "../storage/ChatStorage.js";
 
-export const settleChatUploads = async ({
-  chatUploads,
-  ackedChatIDs,
-  retryChatIDs,
-  resync,
-}) => {
+export const settleChatUploads = async ({ chatUploads, ackedChatIDs, retryChatIDs, resync }) => {
   if (!chatUploads.patchesEnabled)
     return {
       droppedPatchedChatIDs: [],
@@ -21,13 +12,8 @@ export const settleChatUploads = async ({
     ackedChatIDs,
     retryChatIDs,
   });
-  const filtered = chatUploads.uploads.filter((upload) =>
-    ackedChatIDs.has(upload.chatID),
-  );
-  const isMissing =
-    !resync &&
-    filtered.length > 0 &&
-    filtered.length <= MAX_CHATS_PER_DELTA_UPLOAD;
+  const filtered = chatUploads.uploads.filter((upload) => ackedChatIDs.has(upload.chatID));
+  const isMissing = !resync && filtered.length > 0 && filtered.length <= MAX_CHATS_PER_DELTA_UPLOAD;
   const options = {};
   const items = isMissing ? [] : filtered.map((item) => item.chatID);
   if (isMissing) {

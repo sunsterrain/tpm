@@ -5,12 +5,12 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { RoundAvatar } from "../../shared/ui/common/RoundAvatar.jsx";
+import { RoundAvatar } from "./ui/RoundAvatar.jsx";
 import { CoverImage } from "../../shared/ui/common/CoverImage.jsx";
-import { DemoMessageBubble } from "../../shared/ui/text/DemoMessageBubble.jsx";
-import { DemoPromptBubble } from "../../shared/ui/text/DemoPromptBubble.jsx";
+import { DemoMessageBubble } from "./ui/DemoMessageBubble.jsx";
+import { DemoPromptBubble } from "./ui/DemoPromptBubble.jsx";
 import { DemoTextColumn } from "../../shared/ui/text/DemoTextColumn.jsx";
-import { FullSizeSprite } from "../../shared/ui/icons/FullSizeSprite.jsx";
+import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
 import { PingRing } from "../../shared/ui/text/PingRing.jsx";
 import { RoundIconSlot } from "../../shared/ui/text/RoundIconSlot.jsx";
 import {
@@ -67,8 +67,7 @@ export function ModelComparisonDemo() {
         </DemoPromptBubble>
       </InlineRow>
       <InlineRow gap="2" scale="xs" tone="captionSlate">
-        <Trans id="4naYOx" /* Multi-model response */ />{" "}
-        <ChevronDownIcon className="w-3 h-3" />
+        <Trans id="4naYOx" /* Multi-model response */ /> <ChevronDownIcon className="w-3 h-3" />
       </InlineRow>
       <InlineRow gap="3">
         {items.map((item, index) => (
@@ -82,16 +81,9 @@ export function ModelComparisonDemo() {
                     : "scale-100",
                 )}
               >
-                <CoverImage
-                  loading="lazy"
-                  decoding="async"
-                  src={item.logo}
-                  alt={item.model}
-                />
+                <CoverImage loading="lazy" decoding="async" src={item.logo} alt={item.model} />
               </ComparisonAvatar>
-              {activeIndex === index ? (
-                <PingRing edges="all" className="bg-green-400" />
-              ) : null}
+              {activeIndex === index ? <PingRing edges="all" className="bg-green-400" /> : null}
             </Text>
           </ComparisonAnswerColumn>
         ))}
@@ -134,10 +126,7 @@ export function ModelComparisonDemo() {
             skeleton
             rounded="full"
             opacity={isVisible ? "full" : "none"}
-            className={joinClassNames(
-              "h-2 bg-slate-900/15",
-              items[activeIndex].bars[2],
-            )}
+            className={joinClassNames("h-2 bg-slate-900/15", items[activeIndex].bars[2])}
           />
         </DemoTextColumn>
       </DemoMessageBubble>

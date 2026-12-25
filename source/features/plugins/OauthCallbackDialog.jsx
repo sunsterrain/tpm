@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
@@ -6,7 +7,6 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { RedBlock } from "../../shared/ui/common/RedBlock.jsx";
 import { AuthenticationFailedColumn } from "./AuthenticationFailedColumn.jsx";
 
 export function OauthCallbackDialog() {
@@ -69,7 +69,11 @@ export function OauthCallbackDialog() {
             </span>
           </ActionButton>
         </Stack>
-        {errorMessage ? <RedBlock>{errorMessage}</RedBlock> : null}
+        {errorMessage ? (
+          <Text as="div" tone="error">
+            {errorMessage}
+          </Text>
+        ) : null}
       </AuthenticationFailedColumn>
     </AppDialog>
   );

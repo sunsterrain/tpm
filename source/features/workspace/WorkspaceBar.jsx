@@ -19,10 +19,8 @@ import {
   ChatBubbleDotsIcon,
   UndoArrowIcon,
 } from "../account/AccountIconsAndCards.jsx";
-import {
-  BookmarkBookIcon as ChatStorage_f,
-  PlusIcon,
-} from "../../services/storage/ChatStorage.jsx";
+import { BookmarkBookIcon as ChatStorage_f } from "../../shared/icons/BookmarkBookIcon.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { useTheme } from "../../application/useTheme.js";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
@@ -75,10 +73,7 @@ export function WorkspaceBar({
   const { inlineEndPlace } = useTextDirection();
   const { i18n } = useLingui();
   const workspaceTabTextOverride = workspaceTabTextOverrides[i18n.locale] || {};
-  const isChatFeatureEnabledResult = isChatFeatureEnabled(
-    "useMemory",
-    hostConfig.chatFeatures,
-  );
+  const isChatFeatureEnabledResult = isChatFeatureEnabled("useMemory", hostConfig.chatFeatures);
   const showChangelog = !hostConfig.hosted && !hostConfig.managed;
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const { isDarkMode } = useTheme();
@@ -161,9 +156,7 @@ export function WorkspaceBar({
             ? "bg-slate-100 dark:bg-[--workspace-color]"
             : "border-e border-slate-100 dark:border-white/10 bg-white dark:bg-[--main-dark-color] hover:bg-slate-50 dark:hover:bg-[--workspace-color] transition-colors",
         "group absolute start-0 bottom-0 w-screen h-[var(--workspace-height)] pb-safe md:h-svh md:top-0 md:w-[--workspace-width] md:flex-col gap-x-3 md:gap-x-4 justify-between z-[70] pt-0 ps-1 pe-2 md:px-1 hide-when-print bg-[var(--workspace-color)]",
-        expandedMode
-          ? "flex md:py-2 "
-          : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
+        expandedMode ? "flex md:py-2 " : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
       )}
     >
       <NewChatRow

@@ -5,8 +5,8 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { BlueCheckbox } from "../../shared/ui/common/BlueCheckbox.jsx";
-import { TagsEmptyNote } from "../../shared/ui/text/TagsEmptyNote.jsx";
+import { BlueCheckbox } from "./ui/BlueCheckbox.jsx";
+import { TagsEmptyNote } from "./ui/TagsEmptyNote.jsx";
 import {
   ClearAllTagsSection,
   FilterByTagsDropdown,
@@ -19,12 +19,7 @@ import {
   TagFilterTrigger,
 } from "./TagFilterMenuButtonElements.jsx";
 
-export function TagFilterMenuButton({
-  allTags,
-  tagsForFilter,
-  setTagsForFilter,
-  panelClassName,
-}) {
+export function TagFilterMenuButton({ allTags, tagsForFilter, setTagsForFilter, panelClassName }) {
   const handleForEach = useMemo(() => {
     const map = new Map();
     tagsForFilter.forEach((item) => map.set(item.id, true));
@@ -34,9 +29,7 @@ export function TagFilterMenuButton({
   const items = useMemo(
     () =>
       tagSearchText.trim()
-        ? allTags.filter((tag) =>
-            tag.name.toLowerCase().includes(tagSearchText.toLowerCase()),
-          )
+        ? allTags.filter((tag) => tag.name.toLowerCase().includes(tagSearchText.toLowerCase()))
         : allTags,
     [allTags, tagSearchText],
   );
@@ -75,9 +68,7 @@ export function TagFilterMenuButton({
                 onClick={() => {
                   setTagsForFilter((previousTagsForFilter) =>
                     handleForEach.has(item.id)
-                      ? previousTagsForFilter.filter(
-                          (tag) => tag.id !== item.id,
-                        )
+                      ? previousTagsForFilter.filter((tag) => tag.id !== item.id)
                       : [...previousTagsForFilter, item],
                   );
                 }}
@@ -100,8 +91,7 @@ export function TagFilterMenuButton({
             </TagsEmptyNote>
           )}
         </SearchTagsSection>
-        {tagsForFilter.length > 0 &&
-        (tagSearchText.trim() === "" || items.length > 0) ? (
+        {tagsForFilter.length > 0 && (tagSearchText.trim() === "" || items.length > 0) ? (
           <ClearAllTagsSection>
             <TagFilterClearButton
               data-element-id="tag-filter-clear-button"

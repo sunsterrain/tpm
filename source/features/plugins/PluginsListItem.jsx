@@ -1,15 +1,10 @@
+import { StatusDot } from "../../shared/ui/StatusDot.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { hasRequiredPluginSettings } from "./pluginDefinitions.js";
 import { PluginIcon } from "./PluginIcon.jsx";
-import { GreenBulletDot } from "../../shared/ui/common/GreenBulletDot.jsx";
-import { OrangeStatusDot } from "../../shared/ui/text/OrangeStatusDot.jsx";
 import { SmallIconSlot } from "../../shared/ui/text/SmallIconSlot.jsx";
-import {
-  PluginDisabledDot,
-  PluginListLabel,
-  PluginListTitle,
-} from "./PluginsListItemElements.jsx";
+import { PluginDisabledDot, PluginListLabel, PluginListTitle } from "./PluginsListItemElements.jsx";
 
 export function PluginsListItem({
   plugin,
@@ -68,17 +63,17 @@ export function PluginsListItem({
         plugin.mcpHttpPlugin ? (
           getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" ||
           plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ? (
-            <GreenBulletDot />
+            <StatusDot tone="connected" />
           ) : (
-            <OrangeStatusDot />
+            <StatusDot tone="warning" />
           )
         ) : (plugin.isOrgPlugin && plugin.isServerPlugin) ||
           hasRequiredPluginSettings(plugin, {
             userPluginSettings,
           }) ? (
-          <GreenBulletDot />
+          <StatusDot tone="connected" />
         ) : (
-          <OrangeStatusDot fill="dot" />
+          <StatusDot tone="warning" fill="dot" />
         )
       ) : (
         <PluginDisabledDot />

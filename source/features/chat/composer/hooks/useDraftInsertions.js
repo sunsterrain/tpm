@@ -1,0 +1,39 @@
+import { insertPrompt } from "../actions/insertPrompt.js";
+import { findNextPlaceholder } from "../nextPlaceholder.js";
+
+/** Puts prompts and attachments into the draft. */
+export function useDraftInsertions(composer) {
+  const { focusTextInput, textInputRef } = composer.composerInput;
+  const { draftAttachments, setDraftAttachments } = composer.composerState;
+  const { handleMessageContentUpdate } = composer.draftActions;
+
+  const selectNextPlaceholder = ({ promptRange } = {}) => {
+    const textInput = textInputRef.current;
+    const text = textInput?.value || "";
+    const { start, end } = promptRange || {
+      start: (textInput?.selectionStart || 0) + 1,
+      end: text.length,
+    };
+    const placeholder = findNextPlaceholder(text, start, end);
+    if (!placeholder) return false;
+    textInput.setSelectionRange(placeholder.start, placeholder.end, "forward");
+    return true;
+  };
+  const selectPrompt = (prompt) =>
+    insertPrompt(
+      {
+        focusTextInput,
+        selectNextPlaceholder,
+        content: composer.content,
+        handleMessageContentUpdate,
+        textInputRef,
+      },
+      prompt,
+    );
+  const addDraftAttachments = (attachments) => {
+    setDraftAttachments([...draftAttachments, ...attachments]);
+    focusTextInput();
+  };
+
+  return { addDraftAttachments, selectNextPlaceholder, selectPrompt };
+}

@@ -4,10 +4,7 @@ import { NewVersionAlert } from "./NewVersionAlert.jsx";
 import { fetchChangelogFeed } from "./fetchChangelogFeed.js";
 import { RocketIcon } from "../account/AccountIconsAndCards.jsx";
 import { isWideViewport } from "../../shared/utils/browser.js";
-import {
-  isStaleVersion,
-  onStaleVersionBanner,
-} from "../chat/generation/ChatGenerationEvents.js";
+import { isStaleVersion, onStaleVersionBanner } from "../chat/generation/ChatGenerationEvents.js";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
 import { useTextDirection } from "../../i18n/useTextDirection.js";
@@ -18,7 +15,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { CenteredPopover } from "../../shared/ui/menus/CenteredPopover.jsx";
+import { CenteredPopover } from "./ui/CenteredPopover.jsx";
 import { PingRing } from "../../shared/ui/text/PingRing.jsx";
 import {
   ChangelogDot,
@@ -139,21 +136,15 @@ function useChangelogUpdates({ limit, locale }) {
   };
 }
 
-export function ChangelogButton({
-  showChangelog,
-  currentVersion,
-  small = false,
-}) {
+export function ChangelogButton({ showChangelog, currentVersion, small = false }) {
   const { inlineEndPlace } = useTextDirection();
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const newVersionAvailable = useNewVersionAvailable(currentVersion);
   const { i18n } = useLingui();
-  const { updates, homeURL, loading, error, loadUpdates } = useChangelogUpdates(
-    {
-      limit: 5,
-      locale: i18n.locale,
-    },
-  );
+  const { updates, homeURL, loading, error, loadUpdates } = useChangelogUpdates({
+    limit: 5,
+    locale: i18n.locale,
+  });
   if (!showChangelog && !newVersionAvailable) return null;
   const label = newVersionAvailable
     ? CoreI18n._({

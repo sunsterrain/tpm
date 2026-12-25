@@ -3,8 +3,8 @@ import { ImageContentBlock } from "../chat/conversation/ImageContentBlock.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { Highlight } from "../../shared/ui/Highlight.jsx";
-import { ToolboxChipList } from "../../shared/ui/common/ToolboxChipList.jsx";
+import { Highlight } from "../chat/conversation/Highlight.jsx";
+import { ToolboxChipList } from "./ui/ToolboxChipList.jsx";
 import {
   FilesSection,
   ToolboxCodeArea,
@@ -17,24 +17,17 @@ import {
 
 export function ToolboxCodeInput({ input, language }) {
   const packages = language === "python" ? input.packages : input.libraries;
-  const items = Array.isArray(packages)
-    ? packages.filter((item) => typeof item == "string")
-    : [];
+  const items = Array.isArray(packages) ? packages.filter((item) => typeof item == "string") : [];
   const filteredAttachmentIDs = Array.isArray(input.attachmentIDs)
-    ? input.attachmentIDs.filter(
-        (attachmentID) => typeof attachmentID == "string",
-      )
+    ? input.attachmentIDs.filter((attachmentID) => typeof attachmentID == "string")
     : [];
   const minWidth = `${String(input.code.split("\n").length).length + 2}ch`;
   const dtClassName = "text-gray-500 dark:text-gray-400";
   return (
     <Stack minZero>
       <FilesSection>
-        {typeof input.task_description == "string" &&
-        input.task_description.trim() ? (
-          <ToolboxTaskDescription>
-            {input.task_description}
-          </ToolboxTaskDescription>
+        {typeof input.task_description == "string" && input.task_description.trim() ? (
+          <ToolboxTaskDescription>{input.task_description}</ToolboxTaskDescription>
         ) : null}
         <ToolboxSessionDetails>
           {filteredAttachmentIDs.length ? (
@@ -44,11 +37,7 @@ export function ToolboxCodeInput({ input, language }) {
               </dt>
               <ToolboxChipList>
                 {filteredAttachmentIDs.map((attachmentID) => (
-                  <ImageContentBlock
-                    attachmentID={attachmentID}
-                    inline={true}
-                    key={attachmentID}
-                  />
+                  <ImageContentBlock attachmentID={attachmentID} inline={true} key={attachmentID} />
                 ))}
               </ToolboxChipList>
             </>

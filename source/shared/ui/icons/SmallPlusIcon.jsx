@@ -1,4 +1,4 @@
-import { PlusIcon } from "../../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../icons/PlusIcon.jsx";
 
 export function SmallPlusIcon(props) {
   return <PlusIcon className="w-4 h-4 shrink-0" {...props} />;

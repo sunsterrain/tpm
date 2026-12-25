@@ -4,16 +4,10 @@ import { toast } from "react-hot-toast";
 import { useLingui, Trans } from "@lingui/react";
 import { fileToAttachment } from "./AttachmentContentBuilders.js";
 import { estimateTokenCountMemoized } from "./TextRangeExtractor.js";
-import { saveBlob } from "../../services/storage/ChatStorage.jsx";
+import { saveBlob } from "../../services/storage/ChatStorage.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { v4 as uuidv4 } from "uuid";
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { UploadDocumentButtonView } from "./UploadDocumentButtonView.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -23,20 +17,9 @@ import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { WrappingAttachmentRow } from "../../shared/ui/layout/WrappingAttachmentRow.jsx";
 import { SimpleChatMessage } from "./SimpleChatMessage.jsx";
 
-function RepeatIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+function RepeatIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <polyline
           fill="none"
@@ -62,14 +45,7 @@ function RepeatIcon({
 }
 
 export const DocumentUploadAndTextInput = forwardRef(function (
-  {
-    onSend,
-    disabled,
-    showRegenerate,
-    onRegenerate,
-    defaultInputText,
-    onEscapeWithoutContent,
-  },
+  { onSend, disabled, showRegenerate, onRegenerate, defaultInputText, onEscapeWithoutContent },
   forwardedRef,
 ) {
   const { i18n, _: translate } = useLingui();
@@ -145,9 +121,7 @@ export const DocumentUploadAndTextInput = forwardRef(function (
             }),
           ),
         );
-        setTextFiles((previousItems) =>
-          [...previousItems, ...pastedAttachments].filter(Boolean),
-        );
+        setTextFiles((previousItems) => [...previousItems, ...pastedAttachments].filter(Boolean));
       } catch (error) {
         console.error("error while parsing files from clipboard:", error);
         const errorMessage = handleI18nMessage({
@@ -173,9 +147,7 @@ export const DocumentUploadAndTextInput = forwardRef(function (
             <AttachmentAndImageViewer
               attachmentFile={attachmentFile}
               onRemove={() =>
-                setTextFiles(
-                  textFiles.filter((file) => file.id !== attachmentFile.id),
-                )
+                setTextFiles(textFiles.filter((file) => file.id !== attachmentFile.id))
               }
               onPasteAsText={() => {
                 const insertPastedText = (pastedContent) => {
@@ -183,24 +155,14 @@ export const DocumentUploadAndTextInput = forwardRef(function (
                   const current = ref.current;
                   const selectionStart = current?.selectionStart;
                   const selectionEnd = current?.selectionEnd;
-                  setTextFiles(
-                    textFiles.filter((file) => file.id !== pastedContent.id),
-                  );
-                  if (
-                    selectionStart !== undefined &&
-                    selectionEnd !== undefined
-                  ) {
+                  setTextFiles(textFiles.filter((file) => file.id !== pastedContent.id));
+                  if (selectionStart !== undefined && selectionEnd !== undefined) {
                     setInputText(
-                      inputText.slice(0, selectionStart) +
-                        text +
-                        inputText.slice(selectionEnd),
+                      inputText.slice(0, selectionStart) + text + inputText.slice(selectionEnd),
                     );
                     setTimeout(() => {
                       ref.current?.focus();
-                      ref.current?.setSelectionRange(
-                        selectionStart,
-                        selectionStart + text.length,
-                      );
+                      ref.current?.setSelectionRange(selectionStart, selectionStart + text.length);
                     }, 300);
                     return;
                   }

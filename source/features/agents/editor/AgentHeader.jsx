@@ -1,3 +1,4 @@
+import { StatusDot } from "../../../shared/ui/StatusDot.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { PinOutlineIcon } from "../../../shared/icons/PinOutlineIcon.jsx";
@@ -18,9 +19,7 @@ import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { IconButton } from "../../../shared/ui/IconButton.jsx";
-import { GreenStatusDot } from "../../../shared/ui/common/GreenStatusDot.jsx";
-import { GrayStatusDot } from "../../../shared/ui/common/GrayStatusDot.jsx";
-import { InlineMono } from "../../../shared/ui/common/InlineMono.jsx";
+import { InlineMono } from "../ui/InlineMono.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import {
   AgentHeaderActions,
@@ -125,12 +124,12 @@ export function AgentHeader({
           <InlineRow gap="1" scale="xs" tone="gray">
             {isExistingCharacter ? (
               <>
-                <GreenStatusDot />
+                <StatusDot tone="success" />
                 <Trans id="Opr5hc" /* In-use */ />
               </>
             ) : (
               <>
-                <GrayStatusDot />
+                <StatusDot tone="idle" />
                 <Trans id="eneWvv" /* Draft */ />
               </>
             )}
@@ -168,24 +167,17 @@ export function AgentHeader({
                           historyVersion.revertedFromID &&
                           historyVersions.find(
                             (historyVersion2) =>
-                              historyVersion2.id ===
-                              historyVersion.revertedFromID,
+                              historyVersion2.id === historyVersion.revertedFromID,
                           ) &&
                           historyVersions.length -
                             historyVersions.findIndex(
                               (historyVersion2) =>
-                                historyVersion2.id ===
-                                historyVersion.revertedFromID,
+                                historyVersion2.id === historyVersion.revertedFromID,
                             );
                         return (
                           <ButtonMenuItem
-                            onClick={() =>
-                              onSelectHistoryVersion(historyVersion)
-                            }
-                            disabled={
-                              !onSelectHistoryVersion ||
-                              historyVersion.isDeleted
-                            }
+                            onClick={() => onSelectHistoryVersion(historyVersion)}
+                            disabled={!onSelectHistoryVersion || historyVersion.isDeleted}
                             key={historyVersion.id}
                           >
                             <AgentsEditorHistoryMenuItem
@@ -196,27 +188,17 @@ export function AgentHeader({
                               <Paragraph growToFill minZero>
                                 {historyVersion.userName ? (
                                   <>
-                                    <Text
-                                      tone="grayInk"
-                                      weight="medium"
-                                      breakWords
-                                    >
+                                    <Text tone="grayInk" weight="medium" breakWords>
                                       {historyVersion.userName}
                                     </Text>{" "}
                                     {historyVersion.isDeleted ? (
                                       <Text tone="error">
-                                        <Trans
-                                          id="-CSItM" /* deleted this agent */
-                                        />
+                                        <Trans id="-CSItM" /* deleted this agent */ />
                                       </Text>
                                     ) : revertedFromID ? (
                                       <>
-                                        <Trans
-                                          id="kpCbyf" /* rolled back to version */
-                                        />{" "}
-                                        <InlineMono>
-                                          #{revertedFromID}
-                                        </InlineMono>
+                                        <Trans id="kpCbyf" /* rolled back to version */ />{" "}
+                                        <InlineMono>#{revertedFromID}</InlineMono>
                                       </>
                                     ) : (
                                       <Trans id="KZgEjH" /* made changes */ />
@@ -226,36 +208,25 @@ export function AgentHeader({
                                   <>
                                     {revertedFromID ? (
                                       <>
-                                        <Trans
-                                          id="hZN-ZZ" /* Rolled back to version */
-                                        />{" "}
-                                        <InlineMono>
-                                          #{revertedFromID}
-                                        </InlineMono>
+                                        <Trans id="hZN-ZZ" /* Rolled back to version */ />{" "}
+                                        <InlineMono>#{revertedFromID}</InlineMono>
                                       </>
                                     ) : (
-                                      <Trans
-                                        id="aHBN1H" /* Changes were made */
-                                      />
+                                      <Trans id="aHBN1H" /* Changes were made */ />
                                     )}
                                   </>
                                 )}
                                 {index === 0 && (
                                   <CurrentVersionText>
-                                    <Trans
-                                      id="6vpaH4" /* (Current version) */
-                                    />
+                                    <Trans id="6vpaH4" /* (Current version) */ />
                                   </CurrentVersionText>
                                 )}
                               </Paragraph>
                               <AgentHeaderActions>
                                 <Text scale="xs" nowrap>
-                                  {formatDistanceToNow(
-                                    new Date(historyVersion.createdAt),
-                                    {
-                                      addSuffix: true,
-                                    },
-                                  )}
+                                  {formatDistanceToNow(new Date(historyVersion.createdAt), {
+                                    addSuffix: true,
+                                  })}
                                 </Text>
                                 {onSelectHistoryVersion && (
                                   <ReactIconsLargeSolidPack__ className="w-3 h-3 text-gray-400" />
@@ -275,12 +246,7 @@ export function AgentHeader({
             <ThemedButton
               data-element-id="save-ai-character-changes-button"
               onClick={handleThemedButtonClick}
-              disabled={
-                agentEditorStateFlag ||
-                isUpdating ||
-                isAvatarUploading ||
-                isLoadingLimits
-              }
+              disabled={agentEditorStateFlag || isUpdating || isAvatarUploading || isLoadingLimits}
             >
               {agentEditorStateFlag || isUpdating ? <LoadingSpinner /> : null}
               <Text from="small" hidden>
@@ -294,12 +260,7 @@ export function AgentHeader({
             <ThemedButton
               data-element-id="save-ai-character-button"
               onClick={handleSaveAgent}
-              disabled={
-                agentEditorStateFlag ||
-                isUpdating ||
-                isAvatarUploading ||
-                isLoadingLimits
-              }
+              disabled={agentEditorStateFlag || isUpdating || isAvatarUploading || isLoadingLimits}
             >
               {agentEditorStateFlag || isUpdating ? <LoadingSpinner /> : null}
               <span>

@@ -18,9 +18,9 @@ import { MobileOnlyText } from "../../../shared/ui/common/MobileOnlyText.jsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { MenuTrigger } from "../../../shared/ui/MenuTrigger.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
-import { CompactMenuButton } from "../../../shared/ui/buttons/CompactMenuButton.jsx";
-import { FloatingColumnFooter } from "../../../shared/ui/layout/FloatingColumnFooter.jsx";
-import { SelectionMenuPanel } from "../../../shared/ui/menus/SelectionMenuPanel.jsx";
+import { CompactMenuButton } from "../ui/CompactMenuButton.jsx";
+import { FloatingColumnFooter } from "../ui/FloatingColumnFooter.jsx";
+import { SelectionMenuPanel } from "../ui/SelectionMenuPanel.jsx";
 import { BulkSelectionPanel } from "./BulkSelectionPanel.jsx";
 
 export function BulkChatActions({

@@ -5,11 +5,11 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
-import { LinkIconButton } from "../../shared/ui/common/LinkIconButton.jsx";
+import { LinkIconButton } from "./ui/LinkIconButton.jsx";
 import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
-import { RangeEndLabels } from "../../shared/ui/blocks/RangeEndLabels.jsx";
+import { RangeEndLabels } from "./ui/RangeEndLabels.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
-import { SliderFieldLabel } from "../../shared/ui/fields/SliderFieldLabel.jsx";
+import { SliderFieldLabel } from "./ui/SliderFieldLabel.jsx";
 import {
   useOpenAISpeechVoice,
   useOpenAISpeechModel,

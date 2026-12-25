@@ -16,10 +16,7 @@ import { Trans } from "@lingui/react";
 import { PasskeyManagement } from "./PasskeyManagement.jsx";
 import { LOW_RECOVERY_CODES_THRESHOLD } from "../authentication/MfaVerificationForm.jsx";
 import { MfaMethodChooser } from "../authentication/MfaMethodChooser.jsx";
-import {
-  MfaRecoveryCodesSetupPanel,
-  MfaRecoveryCodesPanel,
-} from "./MfaRecoveryCodesPanel.jsx";
+import { MfaRecoveryCodesSetupPanel, MfaRecoveryCodesPanel } from "./MfaRecoveryCodesPanel.jsx";
 import { UserSecurityPasskeyNameForm } from "./UserSecurityPasskeyNameForm.jsx";
 import { MfaProofCancelButton } from "./MfaProofCancelButton.jsx";
 import { MfaProofForm } from "../authentication/MfaProofForm.jsx";
@@ -28,12 +25,12 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { TermLabel } from "../../shared/ui/common/TermLabel.jsx";
-import { TermValue } from "../../shared/ui/common/TermValue.jsx";
+import { TermLabel } from "./ui/TermLabel.jsx";
+import { TermValue } from "./ui/TermValue.jsx";
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.jsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
-import { SecuritySettingRow } from "../../shared/ui/layout/SecuritySettingRow.jsx";
+import { SecuritySettingRow } from "./ui/SecuritySettingRow.jsx";
 import {
   AccountSecurityLoadingSection,
   AuthenticatorAppdl,
@@ -108,11 +105,7 @@ export function AccountSecuritySectionContent({
       aria-labelledby="account-security-title"
       className="scroll-mt-4"
     >
-      <FormTitle
-        id="account-security-title"
-        tabIndex={-1}
-        className="outline-none"
-      >
+      <FormTitle id="account-security-title" tabIndex={-1} className="outline-none">
         <Trans id="a3LDKx" /* Security */ />
       </FormTitle>
       <Stack
@@ -160,10 +153,7 @@ export function AccountSecuritySectionContent({
                 </Stack>
               </Stack>
             ) : json && !isMfaAvailable ? (
-              <MutedText
-                as="p"
-                data-element-id="account-security-unavailable-note"
-              >
+              <MutedText as="p" data-element-id="account-security-unavailable-note">
                 <Trans
                   id="2qu9VX" /* Two-factor authentication isn't available in this workspace. */
                 />
@@ -176,10 +166,7 @@ export function AccountSecuritySectionContent({
                     data-step-heading={true}
                     tabIndex={-1}
                     scale="base"
-                    className={joinClassNames(
-                      "outline-none",
-                      FIELD_LABEL_CLASS,
-                    )}
+                    className={joinClassNames("outline-none", FIELD_LABEL_CLASS)}
                   >
                     <Trans id="EIU345" /* Two-factor authentication */ />
                   </Heading>
@@ -187,10 +174,7 @@ export function AccountSecuritySectionContent({
                 </WrappingRow>
                 {isMfaEnabled ? (
                   <AuthenticatorAppdl>
-                    <SecuritySettingRow
-                      data-element-id="user-security-authenticator-row"
-                      pb="3"
-                    >
+                    <SecuritySettingRow data-element-id="user-security-authenticator-row" pb="3">
                       <Stack minZero grow>
                         <TermLabel>
                           <Trans id="H7qgYQ" /* Authenticator app */ />
@@ -205,10 +189,7 @@ export function AccountSecuritySectionContent({
                             />
                           ) : null}
                           {hasOnlyPasskeys ? (
-                            <p
-                              data-element-id="user-security-backup-note"
-                              className="break-words"
-                            >
+                            <p data-element-id="user-security-backup-note" className="break-words">
                               <Trans
                                 id="riZcoL" /* Not set up. Add one to log in where your passkeys don't work, such as the desktop app. */
                               />
@@ -294,8 +275,7 @@ export function AccountSecuritySectionContent({
                               />
                             </span>
                           ) : null}
-                          {hasRecoveryCodes &&
-                          remaining > LOW_RECOVERY_CODES_THRESHOLD ? (
+                          {hasRecoveryCodes && remaining > LOW_RECOVERY_CODES_THRESHOLD ? (
                             <Trans
                               id="UWAieZ"
                               /* {remaining} of {total} left */ values={{
@@ -318,10 +298,7 @@ export function AccountSecuritySectionContent({
                     </RecoveryCodesRow>
                   </AuthenticatorAppdl>
                 ) : (
-                  <Paragraph
-                    mt="1"
-                    className={joinClassNames(MUTED_TEXT_CLASS)}
-                  >
+                  <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                     {canAddPasskeyHere ? (
                       <Trans
                         id="Wk2T67" /* Add a second step when you log in: a passkey or a code from an authenticator app. */
@@ -343,10 +320,7 @@ export function AccountSecuritySectionContent({
                   )}
                 >
                   {isMfaEnabled && isMfaSatisfied ? (
-                    <MutedText
-                      as="p"
-                      data-element-id="user-security-required-note"
-                    >
+                    <MutedText as="p" data-element-id="user-security-required-note">
                       <Trans
                         id="t-edqY" /* Your workspace requires 2FA, so it can't be turned off. */
                       />
@@ -355,10 +329,7 @@ export function AccountSecuritySectionContent({
                     <button
                       type="button"
                       data-element-id="user-security-turn-off-button"
-                      className={joinClassNames(
-                        DANGER_LINK_CLASS,
-                        "-my-2.5 py-2.5",
-                      )}
+                      className={joinClassNames(DANGER_LINK_CLASS, "-my-2.5 py-2.5")}
                       onClick={() => handleUpdateState("disable")}
                     >
                       <Trans id="hY1AcQ" /* Turn off 2FA */ />
@@ -367,11 +338,7 @@ export function AccountSecuritySectionContent({
                     <ThemedButton
                       data-element-id="user-security-set-up-button"
                       disabled={!isCurrentUserReady}
-                      onClick={() =>
-                        handleUpdateState(
-                          canAddPasskeyHere ? "choose" : "setup",
-                        )
-                      }
+                      onClick={() => handleUpdateState(canAddPasskeyHere ? "choose" : "setup")}
                     >
                       <Trans id="TqD3H5" /* Set up 2FA */ />
                     </ThemedButton>
@@ -395,9 +362,7 @@ export function AccountSecuritySectionContent({
           <MfaMethodChooser
             passkeyDomain={passkeyDomain}
             onCancel={() => handleUpdateState("overview")}
-            onChoose={(event) =>
-              handleUpdateState(event === "passkey" ? "firstPasskey" : "setup")
-            }
+            onChoose={(event) => handleUpdateState(event === "passkey" ? "firstPasskey" : "setup")}
           />
         ) : null}
         {activeView === "setup" || activeView === "addAuthenticator" ? (
@@ -409,9 +374,7 @@ export function AccountSecuritySectionContent({
               handleUpdateState("overview");
               refreshStatus();
             }}
-            onConfirmingChange={
-              activeView === "setup" ? handleConfirmingChange : undefined
-            }
+            onConfirmingChange={activeView === "setup" ? handleConfirmingChange : undefined}
             onConfirmed={({ recoveryCodes, entryName }) => {
               if (recoveryCodes)
                 handleReleasePending({
@@ -643,9 +606,7 @@ export function AccountSecuritySectionContent({
                 {activeView === "newCodes" ? (
                   <Trans id="xMp41t" /* Get new codes */ />
                 ) : (
-                  <Trans
-                    id="bHPcbJ" /* Turn off two-factor authentication? */
-                  />
+                  <Trans id="bHPcbJ" /* Turn off two-factor authentication? */ />
                 )}
               </DialogSectionHeading>
               <MutedText as="p">
@@ -663,11 +624,7 @@ export function AccountSecuritySectionContent({
             {activeView === "newCodes" && json?.canGetNewCodesWithoutCode ? (
               <WrappingRow justify="end" gap="3">
                 {error ? (
-                  <Stack
-                    role="alert"
-                    fullWidth
-                    className={joinClassNames(ERROR_NOTICE_CLASS)}
-                  >
+                  <Stack role="alert" fullWidth className={joinClassNames(ERROR_NOTICE_CLASS)}>
                     {error}
                   </Stack>
                 ) : null}
@@ -705,9 +662,7 @@ export function AccountSecuritySectionContent({
                       })
                 }
                 submitTheme={activeView === "newCodes" ? "blue" : "red"}
-                onSubmit={
-                  activeView === "newCodes" ? handleForEach : submitSecurityForm
-                }
+                onSubmit={activeView === "newCodes" ? handleForEach : submitSecurityForm}
                 hasAuthenticator={hasAuthenticator}
                 canUsePasskey={canUsePasskey}
                 unavailableMessage={

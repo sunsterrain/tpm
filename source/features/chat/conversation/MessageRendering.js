@@ -1,8 +1,8 @@
-import { MarkdownMathDetector } from "./MarkdownMathDetector.js";
+import { MarkdownMathDetector } from "../../../shared/utils/MarkdownMathDetector.js";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import RemarkMathRemarkMath from "remark-math";
-import { UnderlinePlugin } from "../../../shared/ui/UnderlinePlugin.js";
+import { UnderlinePlugin } from "../ui/UnderlinePlugin.js";
 import { createMarkdownComponents } from "./markdown/createMarkdownComponents.jsx";
 
 export const REMARK_PLUGINS = [

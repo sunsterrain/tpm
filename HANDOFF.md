@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2196 files, 0 audit issues, 0 orphans, digest `deb07efefbbc4346100550638c7f5706fa7a2c2c7c26fc1d1df6c8c5b058b06d`. Section 24 lists what was checked. |
+| Active application | `source/` | 2190 files, 0 audit issues, 0 orphans, digest `0729874aba3f06dd26ad75c803d468983c8df4fcd007d5df189b45c82581010e`. Section 24 lists what was checked. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -37,10 +37,11 @@ Open **http://localhost:3000**. In another terminal run `npm run test-start` wit
 | `npm run test-unit` | Unit tests | some are skipped without `../src` |
 | `npm run audit-source` | Every import resolves, no missing names | |
 | `npm run orphans -- --strict` | No file is unreachable from a page | |
-| `npm run check-architecture` | Fails when import loops or prop lists get larger than today's limits | |
+| `npm run check-architecture` | Fails when import loops or prop lists get larger than today's limits, or a file imports across a forbidden boundary | |
 | `npm test` | Compares landing, trial, editor, mobile and 404 views with the original | a build, `../src` |
 | `npm run test-send` | Sends a message to a mocked provider and compares request and reply | a build, `../src` |
 | `npm run test-models` | Opens the model picker and compares it with the original click by click | a build, `../src` |
+| `npm run test-messages` | Edits, regenerates, deletes, queues, stops, forks and resets a chat and compares each step with the original | a build, `../src` |
 | `npm run test-account` | Compares the signed-in screens, about 14 minutes | a build, `../src` |
 
 The comparison tests start their own servers and read `source/out`, so build first.
@@ -62,7 +63,7 @@ The comparison tests start their own servers and read `source/out`, so build fir
 |---|---|
 | `source/pages` | Routes. They choose which feature to show. |
 | `source/application` | Providers, theme, host configuration, crash and stale-version screens. |
-| `source/features/<name>` | One folder per part of the app: its components, state, constants and data. |
+| `source/features/<name>` | One folder per part of the app: its components, state, constants and data. Styled pieces that only this feature uses are in its `ui/` folder. |
 | `source/services` | `storage` (IndexedDB, localStorage, saved settings, migrations), `sync`, `api`, `browser`. |
 | `source/shared` | `ui`, `icons`, `hooks`, `utils`, `constants`: used by several features. |
 | `source/i18n`, `source/styles`, `source/public` | Translations, prebuilt CSS, media, workers and opaque toolbox payloads. |
@@ -71,17 +72,17 @@ The comparison tests start their own servers and read `source/out`, so build fir
 |---|---|
 | [Home route](source/pages/index.jsx), [app](source/pages/_app.jsx), [providers](source/application/AppProviders.jsx) | Startup, suspended organization, public-chat gate, global providers. |
 | [ChatWorkspace](source/features/workspace/ChatWorkspace.jsx), [WorkspaceLayout](source/features/workspace/WorkspaceLayout.jsx) | The app shell: sidebar, active chat, dialogs. |
-| [ChatComposer](source/features/chat/composer/ChatComposer.jsx), [its hooks](source/features/chat/composer/hooks/), [its actions](source/features/chat/composer/actions/) | Writing and sending a message. The least finished part, see section 24. |
+| [ChatComposer](source/features/chat/composer/ChatComposer.jsx), [its hooks](source/features/chat/composer/hooks/), [its actions](source/features/chat/composer/actions/) | Writing and sending a message. State is shared through scoped contexts; each job has its own hook. |
 | [ModelResponseGenerator](source/features/chat/generation/ModelResponseGenerator.js), [MCPClient](source/features/chat/generation/MCPClient.js), [providers](source/features/providers/) | Streaming, tools, requests per provider (`openai`, `claude`, `gemini`). |
 | [ModelPicker](source/features/models/picker/ModelPicker.jsx), [useModelSelection](source/features/models/useModelSelection.js), [modelSelection](source/features/models/modelSelection.js) | Choosing a model. The pattern to copy: logic in a tested module, state in a hook, small components. |
 | [CustomModelEditor](source/features/models/CustomModelEditor.jsx), [AgentEditor](source/features/agents/AgentEditor.jsx), [PluginEditor](source/features/plugins/PluginEditor.jsx) | The large editors. |
 | [Canvas](source/features/canvas/Canvas.jsx), [MarkdownEditor](source/features/canvas/MarkdownEditor.jsx), [EditorToolbar](source/features/canvas/EditorToolbar.jsx), [DraftSync](source/features/canvas/DraftSync.js) | Rich editor and Markdown switching. Preserve focus, refs, undo history and update tags. |
-| [Storage](source/services/storage/Storage.js), [ChatStorage](source/services/storage/ChatStorage.jsx), [persistedState](source/services/storage/persistedState.js), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.js) | Saved data. Never change stored keys, shapes or migration markers. |
+| [Storage](source/services/storage/Storage.js), [ChatStorage](source/services/storage/ChatStorage.js), [persistedState](source/services/storage/persistedState.js), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.js) | Saved data. Never change stored keys, shapes or migration markers. |
 | [recovery.json](source/recovery.json) | Maps compiled modules to the files of the **baseline**. Its paths do not follow later moves. |
 
 File names: a file with one export is named after it. `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
 
-Rules for new code: features do not import pages; `shared/ui` knows nothing about the business; services do not import feature components; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
+Rules for new code: features do not import pages; `shared` does not import features, services or the application; services do not import components (these three are enforced by `npm run check-architecture`, with seven listed exceptions in `scripts/architecture.mjs`); a styled piece used by one feature goes in that feature's `ui/`, not `shared/ui`; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
 
 ## 4. Local evidence and backups
 
@@ -146,10 +147,10 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Composer (phase 4).** Split its state into hooks by responsibility and cut the long prop lists. Riskiest step: test drafts, chat switching, attachments, streaming and stop after each move.
-2. **UI (phase 6).** Reduce overlapping styled elements in `shared/ui` where appearance stays the same. Keep the local UI system.
-3. **Types and rules (phase 7).** Introduce TypeScript file by file, and enforce the import rules of section 3 automatically.
-4. **Model feature leftovers (phase 3, optional).** `useModelSettings`, one state for the open dialog, fewer forwarded props.
+1. **Types (phase 7).** A small set of types for the core data: chat, message, model, provider, agent, plugin, attachment, user settings. TypeScript file by file after that, not all at once.
+2. **Widest prop lists.** `ResponseBlock` (73), `ChatComposer` (62), `AccountSecuritySectionContent` (57), `MemoizedMessageHistory` (52). Then lower the limit in `check-architecture`.
+3. **Import rule exceptions.** Seven, listed with their reasons in `scripts/architecture.mjs`.
+4. **Model feature leftovers (phase 3, optional).** `useModelSettings`, one state for the open dialog.
 5. **Canvas editor.** The last import loop, seven files.
 6. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
@@ -427,21 +428,24 @@ The owner supplied a conversion plan (`convert.md`: "Architecture & Simplificati
 | 0. Baseline | Done | Tag `recovery-baseline`, [docs/BASELINE.md](docs/BASELINE.md). |
 | 1. Architecture measurements | Done | `npm run architecture`; `npm run check-architecture` fails when things get worse. |
 | 2. Utilities | Done | The 117 `ChatUtilitiesParts` files became modules by responsibility, with tests. Every saved setting is declared once, beside its feature. |
-| 3. Models as the pilot feature | Done, extras open | The picker is split into small pieces, its selection rules are plain tested functions, and it is compared with the original click by click. Open: `useModelSettings`, one state for the open dialog, prop forwarding. |
-| 4. Chat composer | **Not started** | |
+| 3. Models as the pilot feature | Done, extras open | The picker is split into small pieces, its selection rules are plain tested functions, and it is compared with the original click by click. The custom model form passes its state as one `form` object. Open: `useModelSettings`, one state for the open dialog. |
+| 4. Chat composer | Done | State is shared through scoped contexts instead of the layout. Generation, submission, editing and selection have their own hooks. Compared with the original by `npm run test-messages` (22 steps). |
 | 5. Feature folders | Done | `source/modules` is gone. Everything lives in the folders of section 3. |
 | Import loops (from phases 5 and 7) | Done but one | See below. |
-| 6. UI system | Not started | |
-| 7. TypeScript and enforcement | Started | Only the limits on loops and prop lists are enforced. |
+| 6. UI system | Done, one part open | About 310 files used by one feature moved from `shared/ui` to `features/<feature>/ui`; 31 one-line text styles became `Text`; icons live in `shared/icons`. Open: feature components still in `shared/ui` need a look when the code around them changes. |
+| 7. TypeScript and enforcement | Half done | Import rules, loop size and prop count are enforced. **Not started:** types for the core data (chat, message, model, provider, settings). |
 
 | Measure | Baseline | Now |
 |---|---|---|
-| Files | 2224 | 2196 |
+| Files | 2224 | 2190 |
 | Groups of files that import each other in a circle | 45 (largest 245 files) | 1 (7 files, canvas editor) |
 | Re-export statements | 305 | 43 |
 | `.jsx` files without JSX | 617 | 2 |
-| Short files with one user | 740 | 628 |
-| Component calls with more than 30 props | 35, widest 246 | 35, widest 246 (this is phase 4) |
+| Short files with one user | 740 | 641 |
+| Files in `shared/ui` | not measured | 245 (586 before phase 6) |
+| Component calls with more than 30 props | 35, widest 246 | 20, widest 73 (`ResponseBlock`) |
+
+The prop limit in `check-architecture` is 73, today's widest call. An earlier limit of 50 was set too early and the check failed on it. Lower it when `ResponseBlock` and `ChatComposer` (62) get smaller; do not raise it.
 
 ### The scripted steps
 
@@ -464,6 +468,8 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `deb07efefbbc4346100550638c7f5706fa7a2c2c7c26fc1d1df6c8c5b058b06d`, Linux sandbox, Node 24: unit tests 337 of 337, `audit-source` 2196 files and 0 issues, orphans 0, `check-architecture`, build, `npm test` (2701, 417 and 2636 appearance entries, same on both sides), `test-send`, `test-models`, `test-start`.
+Digest `0729874aba3f06dd26ad75c803d468983c8df4fcd007d5df189b45c82581010e`, Linux sandbox, Node 24: unit tests 341 of 341, `audit-source` 2190 files and 0 issues, orphans 0, `check-architecture`, build, `npm test` (2701, 417 and 2636 appearance entries, same on both sides), `test-send`, `test-models` (15 steps), `test-start`.
 
-**Not run on this tree:** `npm run test-account` (signed-in screens). It was last clean on an early version of `bg`, before most of this work, so run it before a release. `npm run recover` has not been run for `bh` either. Both are long commands and go to the owner (section 22). The shorter second account alone (`ACCOUNT_NAME=second npm run test-account`, about 3 minutes) was run on 2026-12-25: 12 screens, 0 differences. The first account (39 screens) is still to be run. The script now prints a line per screen with the time so far, and stops with the screen's name if one takes longer than 3 minutes.
+`npm run test-messages` (22 steps) passed five times in a row on this tree. The first run, straight after the other browser checks, did not end with its match line. Its output was not kept, so the cause is unknown. If it fails, run it again on its own and keep the output.
+
+**Not run on this tree:** `npm run test-account` and `npm run recover`. Both are long and go to the owner (section 22). The owner ran `test-account` on 2026-12-25 on the previous package (`tpm-rebuild-10.zip`) and reported "Signed-in screens match". The composer, the `ui` folders and the grouped props changed after that, so it should be run again.

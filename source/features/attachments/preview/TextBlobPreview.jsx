@@ -7,7 +7,7 @@ import {
 import { MathRenderer } from "../../../shared/ui/MathRenderer.jsx";
 import { formatBytes } from "../../../shared/utils/text.js";
 import { Trans } from "@lingui/react";
-import { Highlight } from "../../../shared/ui/Highlight.jsx";
+import { Highlight } from "../../chat/conversation/Highlight.jsx";
 import {
   MarkdownPreview,
   PlainTextPreview,
@@ -15,13 +15,7 @@ import {
   TruncatedPreviewNote,
 } from "./TextBlobPreviewElements.jsx";
 
-export function TextBlobPreview({
-  blob,
-  isMarkdown,
-  language,
-  onLoad,
-  onError,
-}) {
+export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError }) {
   const [blobText, setBlobText] = useState(null);
   const matches = blob.size > 1e6;
   useEffect(() => {

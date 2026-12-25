@@ -8,7 +8,7 @@ import {
   isRevisionDerivedFrom,
   MAX_DELTA_UPLOADS_BEFORE_FULL,
   buildChatPatch,
-} from "../storage/ChatStorage.jsx";
+} from "../storage/ChatStorage.js";
 
 function tryBuildChatPatch({ chat, base, epoch, revision }) {
   if (

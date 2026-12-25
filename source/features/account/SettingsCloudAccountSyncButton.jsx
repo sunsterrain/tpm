@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.jsx";
 import { SignOutIcon } from "./AccountIconsAndCards.jsx";
 import { KeyVerticalIcon } from "../../i18n/AccountLocaleAndAuthIcons.jsx";
-import { RefreshIcon } from "../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { registerPasskey } from "./registerPasskey.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
@@ -24,14 +24,13 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { RedSmallBlock } from "../../shared/ui/common/RedSmallBlock.jsx";
 import { DisclosureGroup } from "../../shared/ui/common/DisclosureGroup.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
-import { AnchoredMenuPanel } from "../../shared/ui/menus/AnchoredMenuPanel.jsx";
-import { DangerMenuItem } from "../../shared/ui/buttons/DangerMenuItem.jsx";
-import { MistPanel } from "../../shared/ui/layout/MistPanel.jsx";
-import { SmallTrashIcon } from "../../shared/ui/icons/SmallTrashIcon.jsx";
-import { SyncMenuButton } from "../../shared/ui/buttons/SyncMenuButton.jsx";
+import { AnchoredMenuPanel } from "./ui/AnchoredMenuPanel.jsx";
+import { DangerMenuItem } from "./ui/DangerMenuItem.jsx";
+import { MistPanel } from "./ui/MistPanel.jsx";
+import { SmallTrashIcon } from "./ui/SmallTrashIcon.jsx";
+import { SyncMenuButton } from "./ui/SyncMenuButton.jsx";
 import {
   AccountDetailsChevron,
   AccountLoadingRow,
@@ -48,14 +47,9 @@ export function SettingsCloudAccountSyncButton({
 }) {
   const { i18n } = useLingui();
   const { sync, syncLoading } = useSession();
-  const {
-    stripeSubscriptions,
-    paddleSubscriptions,
-    loaded,
-    loading,
-    error,
-    refresh,
-  } = (({ enabled = true } = {}) => {
+  const { stripeSubscriptions, paddleSubscriptions, loaded, loading, error, refresh } = (({
+    enabled = true,
+  } = {}) => {
     const [subscriptions, setSubscriptions] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -63,15 +57,12 @@ export function SettingsCloudAccountSyncButton({
       try {
         setLoading(true);
         setError(null);
-        const response = await fetch(
-          resolveApiOrigin() + "/api/cloud/subscriptions",
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-            },
+        const response = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions", {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
-        );
+        });
         if (response.status >= 400) {
           const responseData = await response.json();
           setError(
@@ -120,10 +111,8 @@ export function SettingsCloudAccountSyncButton({
     };
   })();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [
-    isDeleteCloudSyncAccountDialogOpen,
-    setIsDeleteCloudSyncAccountDialogOpen,
-  ] = useState(false);
+  const [isDeleteCloudSyncAccountDialogOpen, setIsDeleteCloudSyncAccountDialogOpen] =
+    useState(false);
   const filtered = stripeSubscriptions.filter(
     (stripeSubscription) =>
       stripeSubscription.data?.status === "active" &&
@@ -131,8 +120,7 @@ export function SettingsCloudAccountSyncButton({
   );
   const filteredStripeSubscriptions = stripeSubscriptions.filter(
     (stripeSubscription) =>
-      stripeSubscription.data?.status !== "active" ||
-      stripeSubscription.data?.cancel_at_period_end,
+      stripeSubscription.data?.status !== "active" || stripeSubscription.data?.cancel_at_period_end,
   );
   const filteredPaddleSubscriptions = paddleSubscriptions.filter(
     (paddleSubscription) =>
@@ -248,9 +236,7 @@ export function SettingsCloudAccountSyncButton({
             })}
             data-tooltip-place="top"
           >
-            <RefreshIcon
-              className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`}
-            />
+            <RefreshIcon className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`} />
           </SettingsCloudAccountSyncButtonFrame>
         </SplitRow>
         <Row textAlign="start" gap="2" fitWidth>
@@ -292,11 +278,7 @@ export function SettingsCloudAccountSyncButton({
                   onClick={handleClick2}
                   disabled={isDisabled}
                 >
-                  {isDisabled ? (
-                    <LoadingSpinner />
-                  ) : (
-                    <SignOutIcon className="w-4 h-4 shrink-0" />
-                  )}
+                  {isDisabled ? <LoadingSpinner /> : <SignOutIcon className="w-4 h-4 shrink-0" />}
                   <Trans id="8EbbNt" /* Log out of other sessions */ />
                 </DangerMenuItem>
               </MenuItem>
@@ -320,20 +302,16 @@ export function SettingsCloudAccountSyncButton({
             <LoadingSpinner />
           </AccountLoadingRow>
         ) : error ? (
-          <RedSmallBlock>{error}</RedSmallBlock>
+          <Text as="div" scale="sm" tone="error">
+            {error}
+          </Text>
         ) : stripeSubscriptions.length || paddleSubscriptions.length ? (
           <Stack space="5">
             {filteredPaddleSubscriptions.map((subscription, index) => (
-              <CloudSubscription
-                subscription={subscription}
-                key={`paddle-${index}`}
-              />
+              <CloudSubscription subscription={subscription} key={`paddle-${index}`} />
             ))}
             {(matches ? [] : filtered).map((subscription) => (
-              <CloudSyncStripeSubscriptionItem
-                subscription={subscription}
-                key={subscription.id}
-              />
+              <CloudSyncStripeSubscriptionItem subscription={subscription} key={subscription.id} />
             ))}
             {items.length + _.length > 0 ? (
               <DisclosureGroup>

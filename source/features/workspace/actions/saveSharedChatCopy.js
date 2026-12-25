@@ -4,21 +4,14 @@ import {
   listMessageEntries,
   collectLocalBlobAttachments,
 } from "../../../services/storage/chatStorageHelpers.js";
-import {
-  getBlob,
-  collectSyncedBlobs,
-  saveBlob,
-} from "../../../services/storage/ChatStorage.jsx";
+import { getBlob, collectSyncedBlobs, saveBlob } from "../../../services/storage/ChatStorage.js";
 import { v4 as uuidv4 } from "uuid";
 import { ObjectPathPatcher } from "../../../shared/utils/ObjectPathPatcher.js";
 import { getBlobPresignTokens } from "../../attachments/getBlobPresignTokens.js";
 import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.js";
 import PQueue from "p-queue";
 
-export async function saveSharedChatCopy(
-  { requiresManagedProvider },
-  sharedChat,
-) {
+export async function saveSharedChatCopy({ requiresManagedProvider }, sharedChat) {
   let ErrorResult;
   let cloneValueResult = cloneValue(sharedChat);
   const id = sharedChat.id || sharedChat.chatID;
@@ -52,9 +45,7 @@ export async function saveSharedChatCopy(
     }),
   );
   for (const { blobInfo, id: localBlobID } of items) {
-    for (const path of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
-      Boolean,
-    )) {
+    for (const path of [blobInfo.path, blobInfo.duplicateBlobPath].filter(Boolean)) {
       if (
         !ObjectPathPatcher({
           object: cloneValueResult,
@@ -75,9 +66,7 @@ export async function saveSharedChatCopy(
   const blobUploads = [...items];
   const syncedBlobs = collectSyncedBlobs(cloneValueResult);
   const set = new Set(
-    syncedBlobs.filter(
-      (syncedBlob) => new URL(syncedBlob.url).origin !== window.location.origin,
-    ),
+    syncedBlobs.filter((syncedBlob) => new URL(syncedBlob.url).origin !== window.location.origin),
   );
   const map = new Map(
     (await getBlobPresignTokens([...set])).map((blobPresignToken) => [
@@ -86,13 +75,10 @@ export async function saveSharedChatCopy(
     ]),
   );
   for (const syncedBlob of syncedBlobs) {
-    const url = set.has(syncedBlob)
-      ? map.get(syncedBlob.blobID)
-      : syncedBlob.url;
+    const url = set.has(syncedBlob) ? map.get(syncedBlob.blobID) : syncedBlob.url;
     if (!url) throw Error(`Failed to access blob URL: ${syncedBlob.url}`);
     const presignedBlob = await fetchPresignedBlob(url);
-    if (!presignedBlob)
-      throw Error(`Failed to clone blob from URL: ${syncedBlob.url}`);
+    if (!presignedBlob) throw Error(`Failed to clone blob from URL: ${syncedBlob.url}`);
     blobUploads.push({
       blobInfo: syncedBlob,
       fileBlob: presignedBlob,
@@ -157,9 +143,7 @@ export async function saveSharedChatCopy(
         blobID,
         url: blobURL,
       };
-      for (const path of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
-        Boolean,
-      )) {
+      for (const path of [blobInfo.path, blobInfo.duplicateBlobPath].filter(Boolean)) {
         if (
           !ObjectPathPatcher({
             object: cloneValueResult,

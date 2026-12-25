@@ -29,7 +29,7 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { MemoryTagChip } from "../../../shared/ui/text/MemoryTagChip.jsx";
+import { MemoryTagChip } from "../ui/MemoryTagChip.jsx";
 import {
   MemoriesEmptyMessage,
   MemoryItem,

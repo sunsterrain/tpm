@@ -16,17 +16,13 @@ import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { ItalicGrayBlock } from "../../shared/ui/common/ItalicGrayBlock.jsx";
-import { OneTrainingExampleBlock } from "../../shared/ui/common/OneTrainingExampleBlock.jsx";
-import { BorderedCard } from "../../shared/ui/common/BorderedCard.jsx";
-import { LabeledText } from "../../shared/ui/blocks/LabeledText.jsx";
-import { TitledParagraph } from "../../shared/ui/blocks/TitledParagraph.jsx";
+import { OneTrainingExampleBlock } from "./ui/OneTrainingExampleBlock.jsx";
+import { BorderedCard } from "./ui/BorderedCard.jsx";
+import { LabeledText } from "./ui/LabeledText.jsx";
+import { TitledParagraph } from "./ui/TitledParagraph.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { CollapsibleSectionSummary } from "../../shared/ui/text/CollapsibleSectionSummary.jsx";
-import {
-  ExampleDivider,
-  ExamplesChevron,
-} from "./TrainingExamplesElements.jsx";
+import { CollapsibleSectionSummary } from "./ui/CollapsibleSectionSummary.jsx";
+import { ExampleDivider, ExamplesChevron } from "./TrainingExamplesElements.jsx";
 
 export const TrainingExamples = ({
   character,
@@ -40,15 +36,11 @@ export const TrainingExamples = ({
   if (!character) return null;
   const mapped = (character.appliedLimits || [])
     .filter((appliedLimit) =>
-      limitGroups?.find(
-        (limitGroup) => limitGroup.id === appliedLimit.limitGroupID,
-      ),
+      limitGroups?.find((limitGroup) => limitGroup.id === appliedLimit.limitGroupID),
     )
     .map((appliedLimit) => {
       const name =
-        limitGroups.find(
-          (limitGroup) => limitGroup.id === appliedLimit.limitGroupID,
-        ).name ||
+        limitGroups.find((limitGroup) => limitGroup.id === appliedLimit.limitGroupID).name ||
         _({
           id: "PDJ-fA" /* Custom rules */,
         });
@@ -127,23 +119,15 @@ export const TrainingExamples = ({
                 </Text>
               )}
             </LabeledText>
-            <LabeledText
-              label={<Trans id="xvRniw" /* Profile Picture URL: */ />}
-            >
+            <LabeledText label={<Trans id="xvRniw" /* Profile Picture URL: */ />}>
               {character?.avatarURL || (
                 <Text tone="captionGray" italic>
                   <Trans id="EdQY6l" /* None */ />
                 </Text>
               )}
             </LabeledText>
-            <LabeledText
-              label={<Trans id="VKWKHR" /* Pin on the main page: */ />}
-            >
-              {character?.pinned ? (
-                <Trans id="l75CjT" /* Yes */ />
-              ) : (
-                <Trans id="1UzENP" /* No */ />
-              )}
+            <LabeledText label={<Trans id="VKWKHR" /* Pin on the main page: */ />}>
+              {character?.pinned ? <Trans id="l75CjT" /* Yes */ /> : <Trans id="1UzENP" /* No */ />}
             </LabeledText>
           </Column>
         ),
@@ -161,9 +145,7 @@ export const TrainingExamples = ({
                 </Text>
               )}
             </LabeledText>
-            <LabeledText
-              label={<Trans id="6lc3sN" /* Override system instructions: */ />}
-            >
+            <LabeledText label={<Trans id="6lc3sN" /* Override system instructions: */ />}>
               {character?.overrideSystemInstruction ? (
                 <Trans id="l75CjT" /* Yes */ />
               ) : (
@@ -181,8 +163,7 @@ export const TrainingExamples = ({
           <Column pb="5" gap="5">
             <LabeledText label={<Trans id="hDkkvu" /* Model: */ />}>
               {character.isEnforceDefaultModel && character?.defaultModel ? (
-                allModels.find((model) => model.id === character.defaultModel)
-                  ?.title ||
+                allModels.find((model) => model.id === character.defaultModel)?.title ||
                 _({
                   id: "hedKHR" /* A custom model */,
                 })
@@ -196,13 +177,8 @@ export const TrainingExamples = ({
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="n90Qyc" /* Model parameters: */ />
               </FieldLabel>
-              {character.isEnforceDefaultModel &&
-              character.isEnforceModelParameters ? (
-                <Box
-                  padding="4"
-                  sideLine="startThick"
-                  className="dark:border-zinc-600"
-                >
+              {character.isEnforceDefaultModel && character.isEnforceModelParameters ? (
+                <Box padding="4" sideLine="startThick" className="dark:border-zinc-600">
                   <ModelParametersEditor
                     modelParameters={character?.modelParameters}
                     supportedParameters={parameterGroups.global}
@@ -227,20 +203,18 @@ export const TrainingExamples = ({
           <Column pb="5" gap="5">
             {Object.values(character?.assignedPlugins || {})?.length ? (
               <ol className="list-decimal space-y-2">
-                {Object.values(character?.assignedPlugins || {})?.map(
-                  (plugin, index) => (
-                    <Row as="li" preLine gap="2" key={index}>
-                      <span>{index + 1}.</span>
-                      <PluginIcon plugin={plugin} />
-                      <span>{plugin.title}</span>
-                    </Row>
-                  ),
-                )}
+                {Object.values(character?.assignedPlugins || {})?.map((plugin, index) => (
+                  <Row as="li" preLine gap="2" key={index}>
+                    <span>{index + 1}.</span>
+                    <PluginIcon plugin={plugin} />
+                    <span>{plugin.title}</span>
+                  </Row>
+                ))}
               </ol>
             ) : (
-              <ItalicGrayBlock>
+              <Text as="div" tone="captionGray" italic>
                 <Trans id="EdQY6l" /* None */ />
-              </ItalicGrayBlock>
+              </Text>
             )}
           </Column>
         ),
@@ -256,8 +230,7 @@ export const TrainingExamples = ({
                 <Trans id="GPIMoy" /* Speech API: */ />
               </FieldLabel>
               {character?.isEnforceSpeechSettings ? (
-                character.speechSettings?.speechSource ===
-                "openai-text-to-speech" ? (
+                character.speechSettings?.speechSource === "openai-text-to-speech" ? (
                   <div>
                     <Trans id="lKxYcA" /* OpenAI Text-to-speech */ />
                   </div>
@@ -275,9 +248,9 @@ export const TrainingExamples = ({
                   </div>
                 )
               ) : (
-                <ItalicGrayBlock>
+                <Text as="div" tone="captionGray" italic>
                   <Trans id="EdQY6l" /* None */ />
-                </ItalicGrayBlock>
+                </Text>
               )}
             </div>
           </Column>
@@ -291,15 +264,12 @@ export const TrainingExamples = ({
           <WrappingRow pb="5" gap="2">
             {character?.trainingFiles?.length ? (
               character?.trainingFiles.map((attachmentFile) => (
-                <AttachmentAndImageViewer
-                  attachmentFile={attachmentFile}
-                  key={attachmentFile.id}
-                />
+                <AttachmentAndImageViewer attachmentFile={attachmentFile} key={attachmentFile.id} />
               ))
             ) : (
-              <ItalicGrayBlock>
+              <Text as="div" tone="captionGray" italic>
                 <Trans id="EdQY6l" /* None */ />
-              </ItalicGrayBlock>
+              </Text>
             )}
           </WrappingRow>
         ),
@@ -312,27 +282,19 @@ export const TrainingExamples = ({
             content: (
               <Column pb="5" gap="5">
                 <LabeledText label={<Trans id="i192JR" /* Scope: */ />}>
-                  {character.trainingDataAcessibility ===
-                  TRAINING_DATA_ACCESSIBILITY.NONE ? (
-                    <Trans
-                      id="F4BUzD" /* NOT allow to access to any data in knowledge base */
-                    />
+                  {character.trainingDataAcessibility === TRAINING_DATA_ACCESSIBILITY.NONE ? (
+                    <Trans id="F4BUzD" /* NOT allow to access to any data in knowledge base */ />
                   ) : character.trainingDataAcessibility ===
                     TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                     <Trans
                       id="TnJB0v" /* Only allow access to some knowledge base data based on tags */
                     />
                   ) : (
-                    <Trans
-                      id="u6njmO" /* Allow access to all data in knowledge base */
-                    />
+                    <Trans id="u6njmO" /* Allow access to all data in knowledge base */ />
                   )}
                 </LabeledText>
-                {character.trainingDataAcessibility ===
-                TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
-                  <LabeledText
-                    label={<Trans id="CXbH0B" /* Training Data Tags: */ />}
-                  >
+                {character.trainingDataAcessibility === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
+                  <LabeledText label={<Trans id="CXbH0B" /* Training Data Tags: */ />}>
                     {character?.trainingDataTags?.join(", ") || (
                       <Text tone="captionGray" italic>
                         <Trans id="EdQY6l" /* None */ />
@@ -353,16 +315,14 @@ export const TrainingExamples = ({
             {character?.dynamicContextEndpoints?.length ? (
               <div>
                 <DynamicContextEndpointEditor
-                  dynamicContextEndpoints={
-                    character?.dynamicContextEndpoints || []
-                  }
+                  dynamicContextEndpoints={character?.dynamicContextEndpoints || []}
                   readOnly={true}
                 />
               </div>
             ) : (
-              <ItalicGrayBlock>
+              <Text as="div" tone="captionGray" italic>
                 <Trans id="EdQY6l" /* None */ />
-              </ItalicGrayBlock>
+              </Text>
             )}
           </Column>
         ),
@@ -388,18 +348,16 @@ export const TrainingExamples = ({
                       </SplitRow>
                       <Paragraph mt="1">{trainingExample.userText}</Paragraph>
                     </div>
-                    <TitledParagraph
-                      title={<Trans id="fyOcj3" /* Assistant Response: */ />}
-                    >
+                    <TitledParagraph title={<Trans id="fyOcj3" /* Assistant Response: */ />}>
                       {trainingExample.assistantText}
                     </TitledParagraph>
                   </OneTrainingExampleBlock>
                 ))}
               </Stack>
             ) : (
-              <ItalicGrayBlock>
+              <Text as="div" tone="captionGray" italic>
                 <Trans id="EdQY6l" /* None */ />
-              </ItalicGrayBlock>
+              </Text>
             )}
           </Column>
         ),
@@ -417,9 +375,9 @@ export const TrainingExamples = ({
                 </BorderedCard>
               </Stack>
             ) : (
-              <ItalicGrayBlock>
+              <Text as="div" tone="captionGray" italic>
                 <Trans id="EdQY6l" /* None */ />
-              </ItalicGrayBlock>
+              </Text>
             )}
           </Column>
         ),
@@ -432,20 +390,18 @@ export const TrainingExamples = ({
           <Column pb="5" gap="5">
             {character.conversationStarters?.length ? (
               <Stack space="4">
-                {character.conversationStarters.map(
-                  (conversationStarter, index) => (
-                    <BorderedCard key={conversationStarter.id}>
-                      <div>
-                        <Paragraph mt="1">{conversationStarter.text}</Paragraph>
-                      </div>
-                    </BorderedCard>
-                  ),
-                )}
+                {character.conversationStarters.map((conversationStarter, index) => (
+                  <BorderedCard key={conversationStarter.id}>
+                    <div>
+                      <Paragraph mt="1">{conversationStarter.text}</Paragraph>
+                    </div>
+                  </BorderedCard>
+                ))}
               </Stack>
             ) : (
-              <ItalicGrayBlock>
+              <Text as="div" tone="captionGray" italic>
                 <Trans id="EdQY6l" /* None */ />
-              </ItalicGrayBlock>
+              </Text>
             )}
           </Column>
         ),
@@ -460,10 +416,7 @@ export const TrainingExamples = ({
                 {mapped?.length ? (
                   <Stack space="4">
                     {mapped.map((item, index) => (
-                      <OneTrainingExampleBlock
-                        data-element-key={item.id}
-                        key={item.id}
-                      >
+                      <OneTrainingExampleBlock data-element-key={item.id} key={item.id}>
                         <div>
                           <SplitRow gap="2">
                             <Stack weight="semibold" mb="1">
@@ -478,15 +431,11 @@ export const TrainingExamples = ({
                           </SplitRow>
                           <Paragraph mt="1">{item.limitGroup}</Paragraph>
                         </div>
-                        <TitledParagraph
-                          title={<Trans id="LAoKgo" /* Limit target: */ />}
-                        >
+                        <TitledParagraph title={<Trans id="LAoKgo" /* Limit target: */ />}>
                           {item.applyForUsers}
                         </TitledParagraph>
                         {item.appliedRule != "all" ? (
-                          <TitledParagraph
-                            title={<Trans id="or5TTa" /* User Groups: */ />}
-                          >
+                          <TitledParagraph title={<Trans id="or5TTa" /* User Groups: */ />}>
                             {item.userGroups}
                           </TitledParagraph>
                         ) : null}
@@ -494,9 +443,9 @@ export const TrainingExamples = ({
                     ))}
                   </Stack>
                 ) : (
-                  <ItalicGrayBlock>
+                  <Text as="div" tone="captionGray" italic>
                     <Trans id="EdQY6l" /* None */ />
-                  </ItalicGrayBlock>
+                  </Text>
                 )}
               </Column>
             ),

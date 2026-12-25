@@ -5,33 +5,23 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { Panel } from "../../../shared/ui/Panel.jsx";
+import { Panel } from "../ui/Panel.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Heading } from "../../../shared/ui/Heading.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { StatPanel } from "../../../shared/ui/blocks/StatPanel.jsx";
-import { MutedHintIcon } from "../../../shared/ui/icons/MutedHintIcon.jsx";
-import { StatHeadingRow } from "../../../shared/ui/layout/StatHeadingRow.jsx";
+import { StatPanel } from "../ui/StatPanel.jsx";
+import { MutedHintIcon } from "../ui/MutedHintIcon.jsx";
+import { StatHeadingRow } from "../ui/StatHeadingRow.jsx";
 import { StatLabel } from "../../../shared/ui/text/StatLabel.jsx";
 
-export function ResponseStatsDialog({
-  open,
-  setOpen,
-  response,
-  modelInfo,
-  showCostEstimation,
-}) {
+export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCostEstimation }) {
   const tokenUsage = response?.tokenUsage || {};
   const messages = response?.messages || [];
   const createdAt =
-    messages.filter((message) => message.role === "user")[0]?.createdAt ||
-    messages[0]?.createdAt;
-  const message = messages
-    .filter((message) => message.role === "assistant")
-    .slice(-1)[0];
-  const createdAt2 =
-    message?.createdAt || messages[messages.length - 1]?.createdAt;
+    messages.filter((message) => message.role === "user")[0]?.createdAt || messages[0]?.createdAt;
+  const message = messages.filter((message) => message.role === "assistant").slice(-1)[0];
+  const createdAt2 = message?.createdAt || messages[messages.length - 1]?.createdAt;
   const title = response?.combined
     ? i18n._({
         id: "C5ATQG" /* Finalized response */,
@@ -82,11 +72,7 @@ export function ResponseStatsDialog({
               gap={2}
             >
               <StatPanel title={<Trans id="X4STYl" /* Total messages */ />}>
-                {
-                  messages.filter(
-                    (message) => message && message.role !== "system",
-                  ).length
-                }
+                {messages.filter((message) => message && message.role !== "system").length}
               </StatPanel>
               <StatPanel title={<Trans id="vXYLWC" /* Total tokens spent */ />}>
                 {formatTokenCount(tokenUsage.totalTokens)}{" "}
@@ -94,9 +80,7 @@ export function ResponseStatsDialog({
                   <Trans id="RMz1kh" /* (estimated) */ />
                 </Text>
               </StatPanel>
-              <StatPanel
-                title={<Trans id="22YcmH" /* Total tokens cached */ />}
-              >
+              <StatPanel title={<Trans id="22YcmH" /* Total tokens cached */ />}>
                 {formatTokenCount(tokenUsage.totalCachedTokens)}
               </StatPanel>
               {tokenUsage.totalReasoningTokens ? (

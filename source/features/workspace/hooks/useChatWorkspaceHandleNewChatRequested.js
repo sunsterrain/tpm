@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { createShortId } from "../../../shared/utils/text.js";
 import { i18n } from "@lingui/core";
 import { collectLocalBlobAttachments } from "../../../services/storage/chatStorageHelpers.js";
-import { deleteBlob } from "../../../services/storage/ChatStorage.jsx";
+import { deleteBlob } from "../../../services/storage/ChatStorage.js";
 import { saveSharedChatCopy } from "../actions/saveSharedChatCopy.js";
 import { forkChatAtMessage } from "../actions/forkChatAtMessage.js";
 import { restoreChatSnapshot } from "../actions/restoreChatSnapshot.js";
@@ -23,7 +23,7 @@ export function useChatWorkspaceHandleNewChatRequested({
   scheduleSync,
   setChatID,
   setCurrentTab,
-  setDefaultEdittingIndex,
+  setDefaultEditingIndex,
   setDeletedChatIDs,
   setIsForkingChat,
   setLastOpenedChatID,
@@ -63,11 +63,7 @@ export function useChatWorkspaceHandleNewChatRequested({
   const updateCurrentTab = (currentTab) => {
     setCurrentTab(currentTab);
     if (currentTab === "chat")
-      window.history.replaceState(
-        undefined,
-        undefined,
-        window.location.pathname,
-      );
+      window.history.replaceState(undefined, undefined, window.location.pathname);
     else {
       window.history.replaceState(undefined, undefined, "#" + currentTab);
       setViewArchivedChats(false);
@@ -82,9 +78,9 @@ export function useChatWorkspaceHandleNewChatRequested({
           delete clonedChat.newID;
         } else current = createShortId();
         if (defaultEditting) {
-          setDefaultEdittingIndex(clonedChat.messages.length - 1);
+          setDefaultEditingIndex(clonedChat.messages.length - 1);
         } else {
-          setDefaultEdittingIndex(-1);
+          setDefaultEditingIndex(-1);
         }
         setText(clonedChat.chatTitle);
         await addExistingChat({
@@ -94,7 +90,7 @@ export function useChatWorkspaceHandleNewChatRequested({
         });
       } else {
         setText("");
-        setDefaultEdittingIndex(-1);
+        setDefaultEditingIndex(-1);
       }
       updateCurrentTab("chat");
       setChatID(current);
@@ -111,9 +107,7 @@ export function useChatWorkspaceHandleNewChatRequested({
   const startChatInFolder = useCallback(
     (folder) => {
       const shortId = createShortId();
-      const characterByID = findCharacterByID?.(
-        folder.settings?.assignedAgentID,
-      );
+      const characterByID = findCharacterByID?.(folder.settings?.assignedAgentID);
       handleNewChatRequested({
         clonedChat: {
           newID: shortId,
@@ -149,10 +143,7 @@ export function useChatWorkspaceHandleNewChatRequested({
         });
       });
       await chatStoreRef.current.deleteChatsByIDs(items);
-      setDeletedChatIDs((previousDeletedChatIDs) => [
-        ...previousDeletedChatIDs,
-        ...items,
-      ]);
+      setDeletedChatIDs((previousDeletedChatIDs) => [...previousDeletedChatIDs, ...items]);
       await refreshChats();
       setChatID((previousChatID) => {
         if (items.includes(previousChatID)) {

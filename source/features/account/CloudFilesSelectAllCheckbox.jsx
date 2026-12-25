@@ -3,10 +3,7 @@ import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import {
-  DoubleChevronLeftIcon,
-  DoubleChevronRightIcon,
-} from "./AccountIconsAndCards.jsx";
+import { DoubleChevronLeftIcon, DoubleChevronRightIcon } from "./AccountIconsAndCards.jsx";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
 import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx";
 import { resourceTypes } from "../backup/dataTypes.js";
@@ -19,17 +16,16 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { DividedTable } from "../../shared/ui/common/DividedTable.jsx";
 import { RelativePaddedHeaderCell } from "../../shared/ui/common/RelativePaddedHeaderCell.jsx";
-import { SemiboldHeaderCell } from "../../shared/ui/common/SemiboldHeaderCell.jsx";
-import { NoWrapHeaderCell } from "../../shared/ui/common/NoWrapHeaderCell.jsx";
+import { SemiboldHeaderCell } from "./ui/SemiboldHeaderCell.jsx";
+import { NoWrapHeaderCell } from "./ui/NoWrapHeaderCell.jsx";
 import { RelativeHeaderCell } from "../../shared/ui/common/RelativeHeaderCell.jsx";
-import { DividedTableBody } from "../../shared/ui/common/DividedTableBody.jsx";
+import { DividedTableBody } from "./ui/DividedTableBody.jsx";
 import { RelativePaddedCell } from "../../shared/ui/common/RelativePaddedCell.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { MutedTableCell } from "../../shared/ui/common/MutedTableCell.jsx";
-import { SlateBodyParagraph } from "../../shared/ui/common/SlateBodyParagraph.jsx";
-import { TextButton } from "../../shared/ui/common/TextButton.jsx";
-import { SortIndicator } from "../../shared/ui/common/SortIndicator.jsx";
+import { MutedTableCell } from "./ui/MutedTableCell.jsx";
+import { TextButton } from "./ui/TextButton.jsx";
+import { SortIndicator } from "./ui/SortIndicator.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Anchor } from "../../shared/ui/Anchor.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
@@ -118,9 +114,7 @@ export function CloudFilesSelectAllCheckbox({
                   href="#"
                   layout="inlineRow"
                   gap="2"
-                  onClick={() =>
-                    matches ? changeSort("deletedAt") : changeSort("syncedAt")
-                  }
+                  onClick={() => (matches ? changeSort("deletedAt") : changeSort("syncedAt"))}
                 >
                   {dataType === resourceTypes.BLOB ? (
                     <Trans id="9Vfh5E" /* Uploaded At */ />
@@ -132,9 +126,7 @@ export function CloudFilesSelectAllCheckbox({
                   <SortIndicator
                     className="flex-none"
                     active={
-                      (sort.sortBy === "syncedAt" ||
-                        sort.sortBy === "deletedAt") &&
-                      sort.order
+                      (sort.sortBy === "syncedAt" || sort.sortBy === "deletedAt") && sort.order
                     }
                     inactiveClassName="invisible"
                     ascending={sort.order === "asc"}
@@ -175,10 +167,7 @@ export function CloudFilesSelectAllCheckbox({
                 <TableCell scale="sm" padding="3">
                   {dataType !== resourceTypes.BLOB ? (
                     <Paragraph scale="sm" tone="strong">
-                      {item.chatTitle ||
-                        item.data?.title ||
-                        item.data?.name ||
-                        "-"}
+                      {item.chatTitle || item.data?.title || item.data?.name || "-"}
                     </Paragraph>
                   ) : (
                     <AttachmentBlobUrlHook
@@ -209,20 +198,14 @@ export function CloudFilesSelectAllCheckbox({
                             {item.contentType?.startsWith("image") ? (
                               blobURL ? (
                                 <div>
-                                  <img
-                                    src={blobURL}
-                                    className="h-[100px] object-contain"
-                                  />
+                                  <img src={blobURL} className="h-[100px] object-contain" />
                                 </div>
                               ) : (
                                 <LoadingSpinner />
                               )
                             ) : (
                               <div>
-                                {((match =
-                                  item.contentDisposition.match(
-                                    /filename="(.+)"/,
-                                  ))
+                                {((match = item.contentDisposition.match(/filename="(.+)"/))
                                   ? match[1]
                                   : null) ||
                                   i18n._({
@@ -373,7 +356,7 @@ export function CloudFilesSelectAllCheckbox({
         </DividedTable>
       </Stack>
       <Showing00To11ORow>
-        <SlateBodyParagraph>
+        <Text as="p" scale="sm" tone="bodyLight">
           <Trans
             id="pRcxFW"
             /* Showing <0>{0}</0> to <1>{1}</1> of <2>{totalResult}</2> results */ values={{
@@ -387,7 +370,7 @@ export function CloudFilesSelectAllCheckbox({
               2: <Text weight="medium" />,
             }}
           />
-        </SlateBodyParagraph>
+        </Text>
         <FileActionLinks>
           <TextButton
             data-element-id="cloud-files-first-page-button"

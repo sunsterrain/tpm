@@ -12,27 +12,15 @@ import { WhisperRecorderDownloadLink } from "./WhisperRecorderDownloadLink.jsx";
 import { SettingsAzureWhisperAdvancedButton } from "./SettingsAzureWhisperAdvancedButton.jsx";
 import { SettingsGroqWhisperRegisterLink } from "./SettingsGroqWhisperRegisterLink.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { TrailingLinkButton } from "../../shared/ui/common/TrailingLinkButton.jsx";
+import { TrailingLinkButton } from "./ui/TrailingLinkButton.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { HintedField } from "../../shared/ui/blocks/HintedField.jsx";
+import { HintedField } from "./ui/HintedField.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
-import {
-  AudioInputSection,
-  AutoStartRecordingWhenOpenColumn,
-} from "./RecordingElements.jsx";
+import { AudioInputSection, AutoStartRecordingWhenOpenColumn } from "./RecordingElements.jsx";
 import { useVoiceAutoSend } from "../chat/chatPreferences.js";
-import {
-  useWhisperPrompt,
-  useTranscribeService,
-  useAutoStartRecord,
-} from "./speechPreferences.js";
+import { useWhisperPrompt, useTranscribeService, useAutoStartRecord } from "./speechPreferences.js";
 
-export function Recording({
-  onTextAvailable,
-  onCancel,
-  showRecord = true,
-  showTitle = true,
-}) {
+export function Recording({ onTextAvailable, onCancel, showRecord = true, showTitle = true }) {
   const { getProviderSettingsByID } = useProviders();
   const apiKey = getProviderSettingsByID("openai")?.apiKey;
   const [transcribeService, setTranscribeService] = useTranscribeService(
@@ -47,10 +35,7 @@ export function Recording({
     if (
       transcribeService === speechRecognitionProviders.OPENAI_WHISPER &&
       chatRuntimeContext.serverHostConfig?.managed &&
-      !isChatFeatureEnabled(
-        "useOpenAIWhisper",
-        chatRuntimeContext.serverHostConfig?.chatFeatures,
-      )
+      !isChatFeatureEnabled("useOpenAIWhisper", chatRuntimeContext.serverHostConfig?.chatFeatures)
     ) {
       setTranscribeService(speechRecognitionProviders.BROWSER);
     }
@@ -104,32 +89,31 @@ export function Recording({
           )}
         </TrailingLinkButton>
       )}
-      {transcribeService === speechRecognitionProviders.OPENAI_WHISPER &&
-        showAdvanced && (
-          <HintedField
-            label={<Trans id="t8fFLT" /* OpenAI Whisper Prompt: */ />}
-            data-element-id="voice-input-prompt-input"
-            placeholder={i18n._({
-              id: "ZMHXQC" /* Enter your prompt here... */,
-            })}
-            value={whisperPrompt}
-            onChange={(event) => setWhisperPrompt(event.target.value)}
-          >
-            <Trans
-              id="PyaHIt"
-              /* * Find more information about the prompt <0>here</0> */ components={{
-                0: (
-                  <TextLink
-                    data-element-id="voice-input-prompt-help-link"
-                    href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
-                    variant="link"
-                    target="_blank"
-                  />
-                ),
-              }}
-            />
-          </HintedField>
-        )}
+      {transcribeService === speechRecognitionProviders.OPENAI_WHISPER && showAdvanced && (
+        <HintedField
+          label={<Trans id="t8fFLT" /* OpenAI Whisper Prompt: */ />}
+          data-element-id="voice-input-prompt-input"
+          placeholder={i18n._({
+            id: "ZMHXQC" /* Enter your prompt here... */,
+          })}
+          value={whisperPrompt}
+          onChange={(event) => setWhisperPrompt(event.target.value)}
+        >
+          <Trans
+            id="PyaHIt"
+            /* * Find more information about the prompt <0>here</0> */ components={{
+              0: (
+                <TextLink
+                  data-element-id="voice-input-prompt-help-link"
+                  href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
+                  variant="link"
+                  target="_blank"
+                />
+              ),
+            }}
+          />
+        </HintedField>
+      )}
       {transcribeService === speechRecognitionProviders.GROQ_WHISPER && (
         <SettingsGroqWhisperRegisterLink />
       )}

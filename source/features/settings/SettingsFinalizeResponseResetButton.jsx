@@ -3,16 +3,11 @@ import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { InsetTextArea } from "../../shared/ui/fields/InsetTextArea.jsx";
+import { InsetTextArea } from "./ui/InsetTextArea.jsx";
 
-export function SettingsFinalizeResponseResetButton({
-  initialValues,
-  onUpdate,
-}) {
+export function SettingsFinalizeResponseResetButton({ initialValues, onUpdate }) {
   const { _ } = useLingui();
-  const [prompt, setPrompt] = useState(
-    initialValues?.prompt || FINALIZE_RESPONSES_PROMPT,
-  );
+  const [prompt, setPrompt] = useState(initialValues?.prompt || FINALIZE_RESPONSES_PROMPT);
   return (
     <Stack fullWidth space="1">
       <Stack textSize="sm" spaceX="1">

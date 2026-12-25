@@ -10,10 +10,8 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { useDraftMCPServersJSON } from "../plugins/pluginPreferences.js";
 import { mcpServersConfigExample } from "./settingsPanelHelpers.js";
-import {
-  MagicWandIcon,
-  RefreshIcon,
-} from "../../services/storage/ChatStorage.jsx";
+import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { tryParseJson } from "../../shared/utils/data.js";
 import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.js";
 import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
@@ -25,7 +23,6 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { GrayCaption } from "../../shared/ui/common/GrayCaption.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import {
   McpServersFormatJsonButton,
@@ -36,10 +33,7 @@ import {
   SetupConnectorColumn,
 } from "./McpServersSetupConnectorButtonElements.jsx";
 
-export function McpServersSetupConnectorButton({
-  onSetupConnector,
-  onPluginShortcutClick,
-}) {
+export function McpServersSetupConnectorButton({ onSetupConnector, onPluginShortcutClick }) {
   const {
     savedMCPServersJSON,
     setSavedMCPServersJSON,
@@ -50,16 +44,14 @@ export function McpServersSetupConnectorButton({
     mcpAsPlugins,
     savedMCPConnectorDetails,
   } = useMcpConnector();
-  const [draftMCPServersJSON, setDraftMCPServersJSON] =
-    useDraftMCPServersJSON(savedMCPServersJSON);
+  const [draftMCPServersJSON, setDraftMCPServersJSON] = useDraftMCPServersJSON(savedMCPServersJSON);
   const { allPlugins } = useAvailablePlugins();
   const [savedMCPServersJSON2] = useState(savedMCPServersJSON);
   const [errorMessage, setErrorMessage] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
   const [showSplitRow, setShowSplitRow] = useState(false);
   const mcpServerKeySet = useMemo(
-    () =>
-      new Set(Object.keys(tryParseJson(savedMCPServersJSON)?.mcpServers || {})),
+    () => new Set(Object.keys(tryParseJson(savedMCPServersJSON)?.mcpServers || {})),
     [savedMCPServersJSON],
   );
   const _ = useMemo(
@@ -169,11 +161,7 @@ export function McpServersSetupConnectorButton({
               disabled={isDisabled}
               onClick={handleClick}
             >
-              {isDisabled ? (
-                <LoadingSpinner />
-              ) : (
-                <CheckIcon className="w-4 h-4" />
-              )}
+              {isDisabled ? <LoadingSpinner /> : <CheckIcon className="w-4 h-4" />}
               <Trans id="IUwGEM" /* Save Changes */ />
             </ThemedButton>
           </Row>
@@ -200,12 +188,7 @@ export function McpServersSetupConnectorButton({
               onClick={() => handleThemedButtonClick()}
               theme="slate"
             >
-              <RefreshIcon
-                className={joinClassNames(
-                  "w-4 h-4",
-                  isDisabled && "animate-spin",
-                )}
-              />
+              <RefreshIcon className={joinClassNames("w-4 h-4", isDisabled && "animate-spin")} />
               <Trans id="lCF0wC" /* Refresh */ />
             </ThemedButton>
             <ThemedButton
@@ -294,17 +277,13 @@ export function McpServersSetupConnectorButton({
           <Stack space="2">
             {_.length === 0 ? (
               <NoActiveServersNote>
-                <Trans
-                  id="lVU8r2" /* No MCP active servers. Click Edit Servers to add one. */
-                />
+                <Trans id="lVU8r2" /* No MCP active servers. Click Edit Servers to add one. */ />
               </NoActiveServersNote>
             ) : (
               <SplitRow gap="2" wrapItems>
                 <Row justify="start" gap="2">
                   <div>
-                    <Trans
-                      id="YRCl6R" /* Active MCP servers will show up in */
-                    />
+                    <Trans id="YRCl6R" /* Active MCP servers will show up in */ />
                   </div>
                   <McpServersPluginsShortcutButton
                     data-element-id="mcp-servers-plugins-shortcut-button"
@@ -317,21 +296,19 @@ export function McpServersSetupConnectorButton({
                   </McpServersPluginsShortcutButton>
                 </Row>
                 {savedMCPConnectorDetails?.url ? (
-                  <GrayCaption>
+                  <Text as="div" scale="xs" tone="captionGray">
                     <Trans
                       id="_NmTN4"
                       /* Server: {connectorURL} */ values={{
                         connectorURL: url,
                       }}
                     />
-                  </GrayCaption>
+                  </Text>
                 ) : null}
               </SplitRow>
             )}
             {_.map((item) => {
-              const found = allPlugins.find(
-                (plugin) => plugin.uuid === item.id,
-              );
+              const found = allPlugins.find((plugin) => plugin.uuid === item.id);
               return (
                 <McpServersItem
                   data-element-id="mcp-servers-item"
@@ -340,11 +317,7 @@ export function McpServersSetupConnectorButton({
                 >
                   <Row justify="start" gap="2">
                     <HammerIcon className="w-5 h-5" />
-                    {found ? (
-                      <span>{found.title}</span>
-                    ) : (
-                      <span>{item.id}</span>
-                    )}
+                    {found ? <span>{found.title}</span> : <span>{item.id}</span>}
                     <span>
                       (
                       <Trans
@@ -357,8 +330,7 @@ export function McpServersSetupConnectorButton({
                     </span>
                   </Row>
                   {mcpAsPlugins.find(
-                    (mcpAsPlugin) =>
-                      mcpAsPlugin.mcpDetails?.staticServerID === item.id,
+                    (mcpAsPlugin) => mcpAsPlugin.mcpDetails?.staticServerID === item.id,
                   ) ? null : (
                     <ConfirmationButton
                       data-element-id="mcp-servers-stop-button"

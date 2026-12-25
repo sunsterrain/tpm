@@ -9,7 +9,7 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";
-import { SkillSelectionLink } from "../../shared/ui/buttons/SkillSelectionLink.jsx";
+import { SkillSelectionLink } from "./ui/SkillSelectionLink.jsx";
 import {
   ChangeRow,
   SkillArchiveIcon,
@@ -120,9 +120,7 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
         >
           <ShareIcon className="w-6 h-6 text-slate-500 dark:text-slate-400" />
           <Text scale="sm" weight="medium" tone="heading">
-            <Trans
-              id="rOLGwq" /* Click to choose a .skill, .zip, or SKILL.md file */
-            />
+            <Trans id="rOLGwq" /* Click to choose a .skill, .zip, or SKILL.md file */ />
           </Text>
           <Text scale="xs" tone="soft">
             <Trans id="nSLpIe" /* or drag and drop it here */ />

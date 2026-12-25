@@ -18,11 +18,10 @@ import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { SmallSlateCaptionLight } from "../../shared/ui/common/SmallSlateCaptionLight.jsx";
-import { MediumSlateParagraph } from "../../shared/ui/common/MediumSlateParagraph.jsx";
+import { MediumSlateParagraph } from "./ui/MediumSlateParagraph.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { PlanStatusTag } from "../../shared/ui/layout/PlanStatusTag.jsx";
-import { SubscriptionCard } from "../../shared/ui/layout/SubscriptionCard.jsx";
+import { PlanStatusTag } from "./ui/PlanStatusTag.jsx";
+import { SubscriptionCard } from "./ui/SubscriptionCard.jsx";
 import {
   CloudSyncStripeSubscriptionManageBillingButton,
   StripeTotalRow,
@@ -40,9 +39,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
   const status = subscription?.data?.status;
   const isMissing = !!subscription?.data?.cancel_at_period_end;
   const matches2 =
-    status === "cancelled" ||
-    status === "canceled" ||
-    (status === "active" && isMissing);
+    status === "cancelled" || status === "canceled" || (status === "active" && isMissing);
   const matches3 = status === "active" && !isMissing;
   const cloudStoragePlanName = getCloudStoragePlanName(
     getSubscriptionItemProduct(dataEntry) || subscription?.data?.plan?.product,
@@ -54,43 +51,30 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
       dataEntry?.price?.recurring?.interval ||
       dataEntry?.plan?.interval ||
       subscription?.data?.plan?.interval,
-    count:
-      dataEntry?.price?.recurring?.interval_count ||
-      dataEntry?.plan?.interval_count ||
-      1,
+    count: dataEntry?.price?.recurring?.interval_count || dataEntry?.plan?.interval_count || 1,
   });
   const total = data.reduce(
-    (accumulator, item) =>
-      accumulator + getSubscriptionItemAmount(item) * (item?.quantity || 1),
+    (accumulator, item) => accumulator + getSubscriptionItemAmount(item) * (item?.quantity || 1),
     0,
   );
   const subscriptionItemCurrency =
-    getSubscriptionItemCurrency(dataEntry) ||
-    subscription?.data?.currency ||
-    "usd";
+    getSubscriptionItemCurrency(dataEntry) || subscription?.data?.currency || "usd";
   const NumberResult =
-    Number(
-      subscription?.data?.current_period_end ??
-        dataEntry?.current_period_end ??
-        0,
-    ) || null;
+    Number(subscription?.data?.current_period_end ?? dataEntry?.current_period_end ?? 0) || null;
   const handleClick = async () => {
     setIsDisabled(true);
     setErrorMessage("");
     try {
-      const response = await fetch(
-        resolveApiOrigin() + "/api/cloud/subscriptions/manage",
-        {
-          body: JSON.stringify({
-            redirect: window.location.href,
-          }),
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
-          method: "POST",
+      const response = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/manage", {
+        body: JSON.stringify({
+          redirect: window.location.href,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
-      );
+        method: "POST",
+      });
       if (response.status >= 400) {
         const responseData = await response.json();
         setErrorMessage(
@@ -129,11 +113,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
       <SplitRow className="flex-row" align="start" gap="3">
         <TypingMindCloudSection>
           <span>
-            {matches ? (
-              <Trans id="Ie5XDH" /* TypingMind Cloud */ />
-            ) : (
-              cloudStoragePlanName
-            )}
+            {matches ? <Trans id="Ie5XDH" /* TypingMind Cloud */ /> : cloudStoragePlanName}
           </span>
           {!matches && quantity > 1 ? ` x ${quantity}` : null}
           {matches2 ? (
@@ -166,7 +146,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
         </CloudSyncStripeSubscriptionManageBillingButton>
       </SplitRow>
       {!matches && dataEntry ? (
-        <SmallSlateCaptionLight>
+        <Text as="div" scale="xs" tone="bodyLight">
           <Trans id="a7u1N9" /* Price */ />
           {":"}{" "}
           {formatStripeAmount(
@@ -175,7 +155,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
           )}
           {quantity > 1 ? ` x ${quantity}` : null}
           {handleI18nIntervalResult}
-        </SmallSlateCaptionLight>
+        </Text>
       ) : null}
       {matches ? (
         <Column textSize="xs" tone="bodyLight" gap="1">
@@ -190,10 +170,8 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
               </Text>
               <Text noShrink tabular>
                 {formatStripeAmount(
-                  getSubscriptionItemAmount(dataEntry) *
-                    (dataEntry.quantity || 1),
-                  getSubscriptionItemCurrency(dataEntry) ||
-                    subscriptionItemCurrency,
+                  getSubscriptionItemAmount(dataEntry) * (dataEntry.quantity || 1),
+                  getSubscriptionItemCurrency(dataEntry) || subscriptionItemCurrency,
                 )}
               </Text>
             </SplitRow>
@@ -210,16 +188,16 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
         </Column>
       ) : null}
       {matches2 && NumberResult ? (
-        <SmallSlateCaptionLight>
+        <Text as="div" scale="xs" tone="bodyLight">
           <Trans id="FP9FYD" /* Subscription ends at */ />
           {":"} {new Date(1e3 * NumberResult).toLocaleString(i18nLocale)}
-        </SmallSlateCaptionLight>
+        </Text>
       ) : null}
       {!matches2 && NumberResult ? (
-        <SmallSlateCaptionLight>
+        <Text as="div" scale="xs" tone="bodyLight">
           <Trans id="nusEoP" /* Next billing date */ />
           {":"} {new Date(1e3 * NumberResult).toLocaleString(i18nLocale)}
-        </SmallSlateCaptionLight>
+        </Text>
       ) : null}
       {errorMessage ? (
         <Stack textSize="sm" tone="error" textAlign="center">

@@ -3,7 +3,7 @@ import { ShuffleIcon } from "../../../shared/icons/ShuffleIcon.jsx";
 import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.jsx";
 import { pickRandomAvatarUrl } from "../agentsPageHelpers.js";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
-import { PencilLineIcon } from "../../../services/storage/ChatStorage.jsx";
+import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { PromptTagsInput } from "../PromptTagsInput.jsx";
 import { Trans } from "@lingui/react";
@@ -14,10 +14,8 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { GrayCaptionBlock } from "../../../shared/ui/common/GrayCaptionBlock.jsx";
-import { OrangeNote } from "../../../shared/ui/common/OrangeNote.jsx";
 import { CaptionedHeading } from "../../../shared/ui/common/CaptionedHeading.jsx";
-import { AgentTextArea } from "../../../shared/ui/fields/AgentTextArea.jsx";
+import { AgentTextArea } from "../ui/AgentTextArea.jsx";
 import {
   AgentsEditorAvatarButton,
   AgentsEditorAvatarMenu,
@@ -111,9 +109,7 @@ export function AgentIdentity({
                     id: "XBquZG" /* E.g., A life coach who can help you set and achieve personal and professional goals. */,
                   })}
                   value={characterDescription}
-                  onChange={(event) =>
-                    setCharacterDescription(event.target.value)
-                  }
+                  onChange={(event) => setCharacterDescription(event.target.value)}
                 />
               </Stack>
               <Stack space="2">
@@ -158,10 +154,7 @@ export function AgentIdentity({
                     <AgentsEditorAvatarButton
                       data-element-id="agents-editor-avatar-button"
                       disabled={
-                        isAvatarShuffling ||
-                        isAvatarUploading ||
-                        agentEditorStateFlag ||
-                        isUpdating
+                        isAvatarShuffling || isAvatarUploading || agentEditorStateFlag || isUpdating
                       }
                     >
                       <PencilLineIcon className="w-5 h-5" />
@@ -181,10 +174,7 @@ export function AgentIdentity({
                             onClick={() => {
                               setIsAvatarShuffling(true);
                               setAvatarURL(pickRandomAvatarUrl());
-                              setTimeout(
-                                () => setIsAvatarShuffling(false),
-                                200,
-                              );
+                              setTimeout(() => setIsAvatarShuffling(false), 200);
                             }}
                           >
                             <ShuffleIcon className="w-5 h-5" />
@@ -199,21 +189,14 @@ export function AgentIdentity({
                   <CaptionedHeading
                     data-element-id="ai-characters-pictureurl"
                     title={<Trans id="Szskbr" /* Profile Picture */ />}
-                    caption={
-                      <Trans
-                        id="DLjqVh" /* Enter the AI agent's profile picture URL */
-                      />
-                    }
+                    caption={<Trans id="DLjqVh" /* Enter the AI agent's profile picture URL */ />}
                   />
                   <CenteredRow fullWidth gap="2">
                     <AiCharactersPictureurlInput
                       dir="ltr"
                       data-element-id="ai-characters-pictureurl-input"
                       disabled={
-                        agentEditorStateFlag ||
-                        isUpdating ||
-                        isAvatarUploading ||
-                        isAvatarShuffling
+                        agentEditorStateFlag || isUpdating || isAvatarUploading || isAvatarShuffling
                       }
                       rows={2}
                       placeholder={_({
@@ -261,17 +244,15 @@ export function AgentIdentity({
               <Stack space="2">
                 <SplitRow gap="5" fullWidth>
                   <WrappingRow gap="1">
-                    <GrayCaptionBlock>
+                    <Text as="div" scale="xs" tone="captionGray">
                       <Trans
                         id="BHoBQr" /* This will be used as the system instruction for the AI agent. */
                       />
-                    </GrayCaptionBlock>
+                    </Text>
                     {showOrgUserVisibilityLabel ? (
-                      <OrangeNote>
-                        <Trans
-                          id="t03RMp" /* Your users will not see this instruction. */
-                        />
-                      </OrangeNote>
+                      <Text as="div" scale="xs" tone="warning">
+                        <Trans id="t03RMp" /* Your users will not see this instruction. */ />
+                      </Text>
                     ) : null}
                   </WrappingRow>
                   {renderFieldset("system-instruction")}

@@ -4,7 +4,7 @@ import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
-import { TinyChevronDown } from "../../shared/ui/icons/TinyChevronDown.jsx";
+import { TinyChevronDown } from "./ui/TinyChevronDown.jsx";
 import {
   InsertMenuButton,
   InsertMenuPanel,

@@ -10,7 +10,7 @@ import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUplo
 import { ModelSelector } from "../../models/ModelSelector.jsx";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
-import { saveBlob } from "../../../services/storage/ChatStorage.jsx";
+import { saveBlob } from "../../../services/storage/ChatStorage.js";
 import { v4 as uuidv4 } from "uuid";
 import { useUserCharacters } from "../../agents/useUserCharacters.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
@@ -59,24 +59,20 @@ export function ProjectSettings({
   const model2 = folder?.settings?.model || null;
   const files2 = folder?.settings?.files || [];
   const assignedAgentID = folder?.settings?.assignedAgentID || null;
-  const dynamicContextEndpoints2 =
-    folder?.settings?.dynamicContextEndpoints || [];
+  const dynamicContextEndpoints2 = folder?.settings?.dynamicContextEndpoints || [];
   const hasMemoryEnabled = !!folder?.settings?.memoryEnabled;
   const [systemMessage2, setSystemMessage] = useState(systemMessage);
   const [model, setModel] = useState(model2);
   const [files, setFiles] = useState(files2);
   const [selectedAgentID, setSelectedAgentID] = useState(assignedAgentID);
-  const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
-    dynamicContextEndpoints2,
-  );
+  const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(dynamicContextEndpoints2);
   const [memoryEnabled, setMemoryEnabled] = useState(hasMemoryEnabled);
   const [folderTitle, setFolderTitle] = useState(folder?.title || "");
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [memorySettings] = useMemorySettings({
     ...DEFAULT_MEMORY_SETTINGS,
   });
-  const enableProject =
-    memorySettings?.enableProject ?? DEFAULT_MEMORY_SETTINGS.enableProject;
+  const enableProject = memorySettings?.enableProject ?? DEFAULT_MEMORY_SETTINGS.enableProject;
   const handleRevokeBlobUrls = useEffectEvent(() => {
     revokeBlobUrls(files);
   });
@@ -165,8 +161,7 @@ export function ProjectSettings({
       (dynamicContextEndpoints || []).some(
         (dynamicContextEndpoint) =>
           !dynamicContextEndpoint.name ||
-          (dynamicContextEndpoint?.source !== "static" &&
-            !dynamicContextEndpoint.url),
+          (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
       )
     ) {
       toast.error(
@@ -209,8 +204,7 @@ export function ProjectSettings({
     (isChatFeatureEnabledResult && model !== model2) ||
     selectedAgentID !== assignedAgentID ||
     getIds(files) !== getIds(files2) ||
-    JSON.stringify(dynamicContextEndpoints) !==
-      JSON.stringify(dynamicContextEndpoints2) ||
+    JSON.stringify(dynamicContextEndpoints) !== JSON.stringify(dynamicContextEndpoints2) ||
     memoryEnabled !== hasMemoryEnabled;
   if (!folder) return null;
   const locked = !chatRuntimeContext.userCanUse("project");
@@ -420,9 +414,7 @@ export function ProjectSettings({
                     onRemove={() => {
                       revokeBlobUrls([attachmentFile]);
                       setFiles((previousState) =>
-                        previousState.filter(
-                          (file, fileIndex) => fileIndex !== index,
-                        ),
+                        previousState.filter((file, fileIndex) => fileIndex !== index),
                       );
                     }}
                     key={attachmentFile.id}

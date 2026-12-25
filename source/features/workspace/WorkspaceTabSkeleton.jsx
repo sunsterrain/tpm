@@ -1,5 +1,5 @@
 import { DynamicImportReloadButton } from "./DynamicImportReloadButton.jsx";
-import { skeletonBlockClasses } from "../../shared/ui/styles/skeletonBlockClasses.js";
+import { skeletonBlockClasses } from "./ui/skeletonBlockClasses.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
@@ -12,17 +12,13 @@ import {
 } from "./WorkspaceTabSkeletonElements.jsx";
 
 export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
-  if (error)
-    return <DynamicImportReloadButton error={error} pastDelay={pastDelay} />;
+  if (error) return <DynamicImportReloadButton error={error} pastDelay={pastDelay} />;
   if (!pastDelay) return null;
   const isGridTab = ["agents", "prompts", "plugins"].includes(tab);
   const isFormTab = ["settings", "test"].includes(tab);
   const matches = tab === "teams";
   return (
-    <WorkspaceTabSkeletonSection
-      aria-busy="true"
-      data-element-id="workspace-tab-skeleton"
-    >
+    <WorkspaceTabSkeletonSection aria-busy="true" data-element-id="workspace-tab-skeleton">
       <div
         aria-hidden="true"
         className={`space-y-6 motion-safe:animate-pulse ${isFormTab ? "max-w-4xl" : ""}`}
@@ -72,9 +68,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                 <SkeletonSidebar>
                   {[0, 1, 2, 3, 4, 5].map((item) => (
                     <Row gap="3" key={item}>
-                      <div
-                        className={`${skeletonBlockClasses} h-8 w-8 shrink-0 rounded-full`}
-                      />
+                      <div className={`${skeletonBlockClasses} h-8 w-8 shrink-0 rounded-full`} />
                       <div className={`${skeletonBlockClasses} h-3 w-28`} />
                     </Row>
                   ))}
@@ -88,27 +82,15 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                 {[0, 1, 2, 3, 4, 5].map((item) => (
                   <SkeletonListRow key={item}>
                     {isFormTab ? null : (
-                      <div
-                        className={`${skeletonBlockClasses} h-10 w-10 shrink-0 rounded-lg`}
-                      />
+                      <div className={`${skeletonBlockClasses} h-10 w-10 shrink-0 rounded-lg`} />
                     )}
                     <SkeletonTextGroup>
-                      <div
-                        className={`${skeletonBlockClasses} h-3 w-2/3 max-w-48`}
-                      />
-                      <div
-                        className={`${skeletonBlockClasses} h-2.5 w-full max-w-sm`}
-                      />
-                      {isGridTab ? (
-                        <div
-                          className={`${skeletonBlockClasses} h-2.5 w-3/4`}
-                        />
-                      ) : null}
+                      <div className={`${skeletonBlockClasses} h-3 w-2/3 max-w-48`} />
+                      <div className={`${skeletonBlockClasses} h-2.5 w-full max-w-sm`} />
+                      {isGridTab ? <div className={`${skeletonBlockClasses} h-2.5 w-3/4`} /> : null}
                     </SkeletonTextGroup>
                     {isFormTab ? (
-                      <div
-                        className={`${skeletonBlockClasses} h-6 w-10 shrink-0 rounded-full`}
-                      />
+                      <div className={`${skeletonBlockClasses} h-6 w-10 shrink-0 rounded-full`} />
                     ) : null}
                   </SkeletonListRow>
                 ))}

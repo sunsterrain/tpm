@@ -14,16 +14,12 @@ import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.
 import { SortDescendingIcon, ModelIndicators } from "./ModelsIcons.jsx";
 import { ModelCapabilityIndicators } from "./ModelCapabilityIndicators.jsx";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
-import { SidebarThemedIconButton } from "../../shared/ui/SidebarIconButton.jsx";
+import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { filterByTitleSearch } from "../../shared/utils/text.js";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { MenuItem } from "@headlessui/react";
-import {
-  arrayMove,
-  SortableContext,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
+import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useEffect, useMemo, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -82,38 +78,24 @@ export function ModelList({
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const [ids, setIds] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const allModelIDs = useMemo(
-    () => allModels.map((model) => model.id),
-    [showHandle],
-  );
+  const allModelIDs = useMemo(() => allModels.map((model) => model.id), [showHandle]);
   const filtered = allModels.filter((model) => !model.source && !model.system);
   const items = useMemo(() => {
     if (showLabeledCheckbox) return filterByTitleSearch(filtered, searchText);
     if (showHandle) {
       const filtered = allModels.filter((model) => model.installed);
       if (ids) {
-        filtered.sort(
-          (left, right) => ids.indexOf(left.id) - ids.indexOf(right.id),
-        );
+        filtered.sort((left, right) => ids.indexOf(left.id) - ids.indexOf(right.id));
       }
       return filtered;
     }
     return filterByTitleSearch(
       [...allModels].sort(
-        (left, right) =>
-          allModelIDs.indexOf(left.id) - allModelIDs.indexOf(right.id),
+        (left, right) => allModelIDs.indexOf(left.id) - allModelIDs.indexOf(right.id),
       ),
       searchText,
     );
-  }, [
-    allModels,
-    searchText,
-    showLabeledCheckbox,
-    filtered,
-    showHandle,
-    ids,
-    allModelIDs,
-  ]);
+  }, [allModels, searchText, showLabeledCheckbox, filtered, showHandle, ids, allModelIDs]);
   useEffect(() => {
     let setTimeoutResult;
     if (isConfirmingDelete) {
@@ -156,14 +138,10 @@ export function ModelList({
                 allModels
                   .filter((model) => model.installed)
                   .sort((left, right) =>
-                    (left.title || "").localeCompare(
-                      right.title || "",
-                      undefined,
-                      {
-                        numeric: true,
-                        sensitivity: "base",
-                      },
-                    ),
+                    (left.title || "").localeCompare(right.title || "", undefined, {
+                      numeric: true,
+                      sensitivity: "base",
+                    }),
                   )
                   .map((item) => item.id),
               );
@@ -328,10 +306,7 @@ export function ModelList({
                     <ChevronDownIcon className="w-5 h-5" />
                   </Text>
                 </BulkActionsTrigger>
-                <ScrollingMenuPanel
-                  data-element-id="models-list-bulk-action-menu-items"
-                  gap="2"
-                >
+                <ScrollingMenuPanel data-element-id="models-list-bulk-action-menu-items" gap="2">
                   <MenuItem>
                     {({ focus }) => (
                       <ModelsListBulkDeleteMenuItem
@@ -388,9 +363,8 @@ export function ModelList({
       ) : null}
       {items.length > 0 ? (
         <ShowingText>
-          <Trans id="g7jwTg" /* Showing */ /> {items.length}{" "}
-          <Trans id="BwJKBw" /* of */ /> {allModels.length}{" "}
-          <Trans id="1SZ1vp" /* models */ />
+          <Trans id="g7jwTg" /* Showing */ /> {items.length} <Trans id="BwJKBw" /* of */ />{" "}
+          {allModels.length} <Trans id="1SZ1vp" /* models */ />
         </ShowingText>
       ) : null}
       <Dragging
@@ -413,20 +387,11 @@ export function ModelList({
               className={joinClassNames(modelListClassName)}
             >
               {items.map((modelInfo) => {
-                const showCustomParamsIndicator =
-                  modelsWithCustomParams.includes(modelInfo.id);
-                const showLimitsIndicator = modelsWithLimits.includes(
-                  modelInfo.id,
-                );
-                const matches =
-                  Date.now() - new Date(modelInfo.releaseDate).getTime() <=
-                  6048e5;
+                const showCustomParamsIndicator = modelsWithCustomParams.includes(modelInfo.id);
+                const showLimitsIndicator = modelsWithLimits.includes(modelInfo.id);
+                const matches = Date.now() - new Date(modelInfo.releaseDate).getTime() <= 6048e5;
                 return (
-                  <SortableItem
-                    id={modelInfo.id}
-                    customHandlePosition={true}
-                    key={modelInfo.id}
-                  >
+                  <SortableItem id={modelInfo.id} customHandlePosition={true} key={modelInfo.id}>
                     {({ listeners, attributes }) => (
                       <div
                         {...(showHandle
@@ -462,9 +427,7 @@ export function ModelList({
                                 containerClassName="relative z-10"
                                 onChange={() => {
                                   setSelectedModelIDs((previousState) => {
-                                    const previousStateSet = new Set(
-                                      previousState,
-                                    );
+                                    const previousStateSet = new Set(previousState);
                                     if (previousState.has(modelInfo.id)) {
                                       previousStateSet.delete(modelInfo.id);
                                     } else {
@@ -490,12 +453,7 @@ export function ModelList({
                                   defaultURL={modelInfo.iconUrl}
                                   size="rounded-small"
                                 />
-                                <Column
-                                  gap="1"
-                                  grow
-                                  minZero
-                                  className={joinClassNames()}
-                                >
+                                <Column gap="1" grow minZero className={joinClassNames()}>
                                   <Row align="start" gap="1">
                                     <ModelListTitle title={modelInfo.title}>
                                       {modelInfo.title}
@@ -517,17 +475,11 @@ export function ModelList({
                                     ) : null}
                                   </Row>
                                   <Row gap="2">
-                                    <ModelCapabilityIndicators
-                                      modelInfo={modelInfo}
-                                    />
+                                    <ModelCapabilityIndicators modelInfo={modelInfo} />
                                     {showModelSettingIndicators ? (
                                       <ModelIndicators
-                                        showCustomParamsIndicator={
-                                          showCustomParamsIndicator
-                                        }
-                                        showLimitsIndicator={
-                                          showLimitsIndicator
-                                        }
+                                        showCustomParamsIndicator={showCustomParamsIndicator}
+                                        showLimitsIndicator={showLimitsIndicator}
                                       />
                                     ) : null}
                                   </Row>
@@ -562,13 +514,11 @@ export function ModelList({
                                   locked={
                                     showLabeledCheckbox ||
                                     updateModelSettingLoading ||
-                                    (getDefaultModel.includes(modelInfo?.id) &&
-                                      modelInfo.installed)
+                                    (getDefaultModel.includes(modelInfo?.id) && modelInfo.installed)
                                   }
                                   data-tooltip-id="global"
                                   data-tooltip-content={
-                                    getDefaultModel.includes(modelInfo?.id) &&
-                                    modelInfo.installed
+                                    getDefaultModel.includes(modelInfo?.id) && modelInfo.installed
                                       ? translate({
                                           id: "t620--" /* You can't disable the default model */,
                                         })

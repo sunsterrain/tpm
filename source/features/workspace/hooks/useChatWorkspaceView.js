@@ -1,7 +1,7 @@
 import { useServerHostConfig } from "../../../application/ServerHostConfigContext.jsx";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createShortId } from "../../../shared/utils/text.js";
-import { chatStorage } from "../../../services/storage/ChatStorage.jsx";
+import { chatStorage } from "../../../services/storage/ChatStorage.js";
 import { useDeletedMemoryIDs } from "../../agents/agentPreferences.js";
 import {
   useLastVerifiedToken,
@@ -9,10 +9,7 @@ import {
   useSentFirstMessage,
 } from "../../account/accountPreferences.js";
 import { useExtensionURLs } from "../../settings/appPreferences.js";
-import {
-  useSyncInitiatedOnDevice,
-  useRemindBackupDone,
-} from "../../backup/syncPreferences.js";
+import { useSyncInitiatedOnDevice, useRemindBackupDone } from "../../backup/syncPreferences.js";
 import {
   useLastOpenedChatID,
   useReopenPreviousChat,
@@ -21,15 +18,12 @@ import {
   useAutoDeleteArchivedChats,
   useChatUniqueTags,
 } from "../../chat/history/chatListPreferences.js";
-import {
-  useEnabledPluginsMap,
-  useActivatePlugins,
-} from "../../plugins/pluginPreferences.js";
+import { useEnabledPluginsMap, useActivatePlugins } from "../../plugins/pluginPreferences.js";
 import { chatControllers } from "../../chat/ChatPage.jsx";
 import { useProviders } from "../../providers/useProviders.js";
 import { useGenerator } from "../../chat/generation/useGenerator.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
-import { useScreenWakeLock } from "../../../services/browser/ScreenWakeLockAndIcon.jsx";
+import { useScreenWakeLock } from "../../../services/browser/useScreenWakeLock.js";
 import { useUserMemories } from "../../../services/sync/useUserMemories.js";
 import { useSession } from "../../../services/sync/Session.js";
 import { useRouter } from "next/router";
@@ -50,8 +44,7 @@ export function useChatWorkspaceView() {
     chatControllersRef.current.has(chatController)
       ? chatControllersRef.current
       : chatStoreRef.current;
-  const requiresManagedProvider =
-    serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
+  const requiresManagedProvider = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
   const { hasValidActiveProvider } = useProviders();
   const { createGenerator } = useGenerator();
   const { getModelInfo } = useInstalledModels();
@@ -71,8 +64,7 @@ export function useChatWorkspaceView() {
   const [isManageSharedLinksOpen, setIsManageSharedLinksOpen] = useState(false);
   const [initialType, setInitialType] = useState(null);
   const [sharedLinksKey, setSharedLinksKey] = useState(0);
-  const [isLicenseReminderDialogOpen, setIsLicenseReminderDialogOpen] =
-    useState(false);
+  const [isLicenseReminderDialogOpen, setIsLicenseReminderDialogOpen] = useState(false);
   const [lastLicenseReminderAt, setLastLicenseReminderAt] = useState(0);
   const [hostConfig, setHostConfig] = useState(
     serverHostConfig || {
@@ -83,33 +75,27 @@ export function useChatWorkspaceView() {
   const [licensePayload, setLicensePayload] = useState(null);
   const [licenseError, setLicenseError] = useState(null);
   const [isBackupSyncDialogOpen, setOpenBackupSync] = useState(false);
-  const [cloudStorageExceededData, setCloudStorageExceededData] =
-    useState(null);
+  const [cloudStorageExceededData, setCloudStorageExceededData] = useState(null);
   const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
-  const [defaultEdittingIndex, setDefaultEdittingIndex] = useState(-1);
+  const [defaultEditingIndex, setDefaultEditingIndex] = useState(-1);
   const [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null);
   const [isAdminAuthDialogOpen, setIsAdminAuthDialogOpen] = useState(false);
   const [isDecryptKeysDialogOpen, setIsDecryptKeysDialogOpen] = useState(false);
   const [globalLoading, setGlobalLoading] = useState({});
   useScreenWakeLock(Object.keys(globalLoading).length > 0);
-  const [isSpeechSettingsDialogOpen, setIsSpeechSettingsDialogOpen] =
-    useState(false);
+  const [isSpeechSettingsDialogOpen, setIsSpeechSettingsDialogOpen] = useState(false);
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
   const { scheduleSync, syncEventRef, syncDetails, syncStats } = useSession();
   const unsyncedChats = syncDetails?.unsyncedChats;
   const unsyncedReasonByChat = useMemo(
-    () =>
-      new Map(
-        (unsyncedChats || []).map(({ chatID, reason }) => [chatID, reason]),
-      ),
+    () => new Map((unsyncedChats || []).map(({ chatID, reason }) => [chatID, reason])),
     [unsyncedChats],
   );
   const { setUserMemories } = useUserMemories();
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
   const ref = useRef({});
   const [hasOpenedInitialChat, setHasOpenedInitialChat] = useState(false);
-  const [isPluginImportDialogOpen, setIsPluginImportDialogOpen] =
-    useState(false);
+  const [isPluginImportDialogOpen, setIsPluginImportDialogOpen] = useState(false);
   const [initialGithubUrl, setInitialGithubUrl] = useState(null);
   const [isSkillUploaderOpen, setIsSkillUploaderOpen] = useState(false);
   const router = useRouter();
@@ -118,13 +104,8 @@ export function useChatWorkspaceView() {
   const [isServerLicenseExpired, setIsServerLicenseExpired] = useState(false);
   const { registerHandler, unsubscribe } = useExitIntent();
   const { isDarkMode, setThemeMode } = useTheme("system");
-  const {
-    user,
-    loadUser,
-    cloudTokenPayload,
-    loadCloudSyncTokenFromCookie,
-    logout,
-  } = useHostedUser();
+  const { user, loadUser, cloudTokenPayload, loadCloudSyncTokenFromCookie, logout } =
+    useHostedUser();
   const cloudSessionKey = cloudTokenPayload?.user
     ? `${cloudTokenPayload.user.id}:${cloudTokenPayload.iat}`
     : null;
@@ -133,8 +114,7 @@ export function useChatWorkspaceView() {
   const [isProfileSettingsOpen, setIsProfileSettingsOpen] = useState(false);
   const [chatsLoaded, setChatsLoaded] = useState(false);
   const [chatUniqeTags, setChatUniqeTags] = useChatUniqueTags([]);
-  const [areThirdPartyCookiesBlocked, setAreThirdPartyCookiesBlocked] =
-    useState(false);
+  const [areThirdPartyCookiesBlocked, setAreThirdPartyCookiesBlocked] = useState(false);
   const [isInsecureOrigin, setIsInsecureOrigin] = useState(false);
   const [isSidebarColorDialogOpen, setOpenSidebarColorPopup] = useState(false);
   const [isPluginsOpen, setIsPluginsOpen] = useState(false);
@@ -152,8 +132,7 @@ export function useChatWorkspaceView() {
   const [remindBackupDone] = useRemindBackupDone(false);
   const [isSyncScreenOpen, setIsSyncScreenOpen] = useState(false);
   const [shouldScrollToMessage, setShouldScrollToMessage] = useState("");
-  const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
-    useSyncInitiatedOnDevice(false);
+  const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] = useSyncInitiatedOnDevice(false);
   const [hasSyncedBefore] = useState(() => !!syncStats?.lastSyncAt);
   const [isInitialSyncDone, setIsInitialSyncDone] = useState(false);
   const isManagedSignedInUser = !!(
@@ -162,10 +141,7 @@ export function useChatWorkspaceView() {
     user.externalUserID !== "anonymous"
   );
   const isInitialSyncPending =
-    isManagedSignedInUser &&
-    !!cloudTokenPayload?.user &&
-    !hasSyncedBefore &&
-    !isInitialSyncDone;
+    isManagedSignedInUser && !!cloudTokenPayload?.user && !hasSyncedBefore && !isInitialSyncDone;
   const [decryptPassword, setDecryptPassword] = useState("");
   const [character, setCharacter] = useState(null);
   const [userCharacters] = useUserCharacters(null);
@@ -179,17 +155,13 @@ export function useChatWorkspaceView() {
   const [isDataModeDialogOpen, setIsDataModeDialogOpen] = useState(false);
   const [openCloudLoginPopup, setOpenCloudLoginPopup] = useState(false);
   const [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false);
-  const [isImportAgentsDialogOpen, setIsImportAgentsDialogOpen] =
-    useState(false);
+  const [isImportAgentsDialogOpen, setIsImportAgentsDialogOpen] = useState(false);
   const [isExitIntentDialogOpen, setIsExitIntentDialogOpen] = useState(false);
-  const [currentOpenProjectSettingsPopup, setCurrentOpenProjectSettingsPopup] =
-    useState(null);
+  const [currentOpenProjectSettingsPopup, setCurrentOpenProjectSettingsPopup] = useState(null);
   const [chatID2, setChatID2] = useState(null);
   const findCharacterByID = useCallback(
     (agent) =>
-      [...(userCharacters || []), ...(getSystemCharacters || [])].find(
-        (item) => item.id === agent,
-      ),
+      [...(userCharacters || []), ...(getSystemCharacters || [])].find((item) => item.id === agent),
     [userCharacters, getSystemCharacters],
   );
   const [characterFromLink, setCharacterFromLink] = useState(
@@ -198,8 +170,7 @@ export function useChatWorkspaceView() {
   const [viewArchivedChats, setViewArchivedChats] = useState(false);
   const [showFirstMsgTooltip, setShowFirstMsgTooltip] = useState(false);
   const [isWellDoneCardVisible, setIsWellDoneCardVisible] = useState(false);
-  const [isUnsyncedChatsDialogOpen, setIsUnsyncedChatsDialogOpen] =
-    useState(false);
+  const [isUnsyncedChatsDialogOpen, setIsUnsyncedChatsDialogOpen] = useState(false);
   const [initialChatSystemMessage, setInitialChatSystemMessage] = useState("");
   const [isKbWelcomeDialogOpen, setKBWelcomePopup] = useState(false);
   const [isForkingChat, setIsForkingChat] = useState(false);
@@ -243,7 +214,7 @@ export function useChatWorkspaceView() {
     setChats,
     setChatsLoaded,
     setCurrentTab,
-    setDefaultEdittingIndex,
+    setDefaultEditingIndex,
     setDeletedChatIDs,
     setEnabledPluginsMap,
     setIsWorkspaceReady,
@@ -346,7 +317,7 @@ export function useChatWorkspaceView() {
     currentTab,
     data: cloudStorageExceededData,
     importedData,
-    defaultEdittingIndex,
+    defaultEditingIndex,
     findCharacterByID,
     isWorkspaceReady,
     isSpeechSettingsDialogOpen,

@@ -10,24 +10,20 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { SquareBox20 } from "../../shared/ui/common/SquareBox20.jsx";
-import { SquareBox40 } from "../../shared/ui/common/SquareBox40.jsx";
-import { GradientDotBadge } from "../../shared/ui/blocks/GradientDotBadge.jsx";
-import { FullSizeSprite } from "../../shared/ui/icons/FullSizeSprite.jsx";
-import { LandingSection } from "../../shared/ui/layout/LandingSection.jsx";
-import { SlidingArrowRight } from "../../shared/ui/icons/SlidingArrowRight.jsx";
-import { SmallSpriteBox } from "../../shared/ui/layout/SmallSpriteBox.jsx";
+import { SquareBox20 } from "./ui/SquareBox20.jsx";
+import { SquareBox40 } from "./ui/SquareBox40.jsx";
+import { GradientDotBadge } from "./ui/GradientDotBadge.jsx";
+import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
+import { LandingSection } from "./ui/LandingSection.jsx";
+import { SlidingArrowRight } from "./ui/SlidingArrowRight.jsx";
+import { SmallSpriteBox } from "./ui/SmallSpriteBox.jsx";
 import {
   BuyLicenseFigure,
   BuyLicenseGlowImage,
   BuyLicenseLogo,
 } from "./LandingBuyLicenseButtonElements.jsx";
 
-export function LandingBuyLicenseButton({
-  p: handleThemedButtonClick,
-  ctaText,
-  _,
-}) {
+export function LandingBuyLicenseButton({ p: handleThemedButtonClick, ctaText, _ }) {
   return (
     <LandingSection spaceSm="16">
       <Column align="center" mx="auto" gap="4">
@@ -92,11 +88,7 @@ export function LandingBuyLicenseButton({
                 <FullSizeSprite src="/assets/landing-page/meta-logo.webp" />
               </SquareBox20>
             </OrbitingCircles>
-            <OrbitingCircles
-              radius={100}
-              duration={10}
-              orbitClassName="border-slate-200"
-            >
+            <OrbitingCircles radius={100} duration={10} orbitClassName="border-slate-200">
               <SquareBox40>
                 <FullSizeSprite src="/assets/landing-page/openai-gpt-logo.webp" />
               </SquareBox40>
@@ -110,11 +102,7 @@ export function LandingBuyLicenseButton({
                 <FullSizeSprite src="/assets/landing-page/deepseek-logo.webp" />
               </SquareBox40>
             </OrbitingCircles>
-            <OrbitingCircles
-              radius={150}
-              duration={25}
-              orbitClassName="border-slate-100"
-            >
+            <OrbitingCircles radius={150} duration={25} orbitClassName="border-slate-100">
               <SmallSpriteBox>
                 <FullSizeSprite src="/assets/landing-page/replit-logo.webp" />
               </SmallSpriteBox>
@@ -135,11 +123,7 @@ export function LandingBuyLicenseButton({
           contentSectionClassName="overflow-hidden h-fit"
         >
           <BuyLicenseFigure>
-            <img
-              loading="lazy"
-              decoding="async"
-              src="/assets/landing-page/no-monthly-fee.webp"
-            />
+            <img loading="lazy" decoding="async" src="/assets/landing-page/no-monthly-fee.webp" />
           </BuyLicenseFigure>
         </FeatureCard>
         <FeatureCard
@@ -225,11 +209,7 @@ export function LandingBuyLicenseButton({
               "interactive-canvas",
             ].map((item, index) => (
               <div className="w-[250px] aspect-[1158/280]" key={index}>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={`/assets/landing-page/${item}.webp`}
-                />
+                <img loading="lazy" decoding="async" src={`/assets/landing-page/${item}.webp`} />
               </div>
             ))}
           </AnimatedList>

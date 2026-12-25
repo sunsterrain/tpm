@@ -3,10 +3,7 @@ import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
 import { modelInputClasses, customParamTypeOptions } from "../modelsHelpers.js";
 import { v4 as uuidv4 } from "uuid";
-import {
-  CloseBoldIcon,
-  PlusIcon,
-} from "../../../shared/icons/ReactIconsLargeSolidPack.js";
+import { CloseBoldIcon, PlusIcon } from "../../../shared/icons/ReactIconsLargeSolidPack.js";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -14,10 +11,10 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { ModelFieldLabel } from "../../../shared/ui/blocks/ModelFieldLabel.jsx";
-import { ModelSectionHeading } from "../../../shared/ui/blocks/ModelSectionHeading.jsx";
+import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
+import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { AddParameterButton } from "../../../shared/ui/buttons/AddParameterButton.jsx";
+import { AddParameterButton } from "../ui/AddParameterButton.jsx";
 import { HeaderFieldGrid } from "./HeaderFieldGrid.jsx";
 
 export function ModelHeaders({
@@ -58,10 +55,7 @@ export function ModelHeaders({
                 placeholder={_({
                   id: "F6Go3M" /* Header Key */,
                 })}
-                className={joinClassNames(
-                  modelInputClasses,
-                  "col-span-2 sm:col-span-1",
-                )}
+                className={joinClassNames(modelInputClasses, "col-span-2 sm:col-span-1")}
                 autoComplete="off"
                 disabled={locked}
                 value={headerRow.key}
@@ -156,10 +150,7 @@ export function ModelHeaders({
                   }}
                 >
                   {customParamTypeOptions.map((customParamTypeOption) => (
-                    <option
-                      value={customParamTypeOption}
-                      key={customParamTypeOption}
-                    >
+                    <option value={customParamTypeOption} key={customParamTypeOption}>
                       {customParamTypeOption}
                     </option>
                   ))}
@@ -272,15 +263,10 @@ export function ModelHeaders({
                 <Row gap="2" wrapItems>
                   <select
                     data-element-id="custom-model-proxy-expiration-select"
-                    className={joinClassNames(
-                      modelInputClasses,
-                      "!w-auto !pe-8",
-                    )}
+                    className={joinClassNames(modelInputClasses, "!w-auto !pe-8")}
                     value={proxyExpiryHours === null ? "never" : "custom"}
                     onChange={(event) =>
-                      setProxyExpiryHours(
-                        event.target.value === "never" ? null : 24,
-                      )
+                      setProxyExpiryHours(event.target.value === "never" ? null : 24)
                     }
                     disabled={locked}
                   >
@@ -306,10 +292,7 @@ export function ModelHeaders({
                         value={proxyExpiryHours}
                         onChange={(event) =>
                           setProxyExpiryHours(
-                            Math.max(
-                              1,
-                              Math.min(720, Number(event.target.value) || 1),
-                            ),
+                            Math.max(1, Math.min(720, Number(event.target.value) || 1)),
                           )
                         }
                         disabled={locked}

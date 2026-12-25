@@ -6,7 +6,7 @@ import { isSkillPlugin } from "../agents/skills.js";
 import { isPluginAllowed } from "./pluginDefinitions.js";
 import { PluginOverview } from "./PluginOAuthCredentialsForm.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -14,8 +14,8 @@ import { useState } from "react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { GrayCountBadge } from "../../shared/ui/text/GrayCountBadge.jsx";
-import { PluginTitleHeading } from "../../shared/ui/text/PluginTitleHeading.jsx";
+import { GrayCountBadge } from "./ui/GrayCountBadge.jsx";
+import { PluginTitleHeading } from "./ui/PluginTitleHeading.jsx";
 
 export function PluginsDialog({ open, setOpen, plugin }) {
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
@@ -63,8 +63,7 @@ export function PluginsDialog({ open, setOpen, plugin }) {
                   {plugin?.title}
                 </Text>
                 {getPluginFunctions(plugin).find(
-                  (pluginFunction) =>
-                    pluginFunction.implementationType === "mcp",
+                  (pluginFunction) => pluginFunction.implementationType === "mcp",
                 ) ? (
                   <GrayCountBadge>MCP</GrayCountBadge>
                 ) : null}

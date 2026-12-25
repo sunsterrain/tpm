@@ -11,15 +11,12 @@ import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 import { couldNotConnectToApiFromMessage } from "../../shared/constants/errorMessages.js";
 import { ProfileLeafIcon } from "../../shared/icons/ProfileLeafIcon.jsx";
 import { useUserProfiles } from "./accountPreferences.js";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { ApiKeysEncryptCheckbox } from "../providers/ApiKeysEncryptCheckbox.jsx";
 import { ProviderSettingsList } from "../providers/ProviderSettingsList.jsx";
 import { ImageUploader } from "../attachments/ImageUploader.jsx";
-import {
-  MUTED_TEXT_CLASS,
-  LINK_BUTTON_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+import { MUTED_TEXT_CLASS, LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 import { WarningNotice } from "../../shared/ui/WarningNotice.jsx";
@@ -48,7 +45,7 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
-import { CoverAvatarImage } from "../../shared/ui/common/CoverAvatarImage.jsx";
+import { CoverAvatarImage } from "./ui/CoverAvatarImage.jsx";
 import { LargeAvatarTile } from "../../shared/ui/layout/LargeAvatarTile.jsx";
 import {
   ProfileKeyIcon,
@@ -64,21 +61,16 @@ export function ProfileSettings({ hostConfig, onDone }) {
   const { i18n } = useLingui();
   const [userProfiles, setUserProfiles] = useUserProfiles([]);
   const [isAddingProfile, setIsAddingProfile] = useState(false);
-  const { providers, getProviderInfoByID, getProviderWithSettingsByID } =
-    useProviders();
+  const { providers, getProviderInfoByID, getProviderWithSettingsByID } = useProviders();
   const { createGenerator } = useGenerator();
   const providers2 = useMemo(
     () =>
       providers.filter((provider) =>
-        provider.settingDefinitions?.some(
-          (settingDefinition) => settingDefinition.required,
-        ),
+        provider.settingDefinitions?.some((settingDefinition) => settingDefinition.required),
       ),
     [providers],
   );
-  const found = (userProfiles || []).find(
-    (userProfile) => userProfile.isCurrent,
-  );
+  const found = (userProfiles || []).find((userProfile) => userProfile.isCurrent);
   const [selectedProfile, setSelectedProfile] = useState(null);
   const [isDisabled, setIsDisabled] = useState(false);
   const styledTextInputRef = useRef(null);
@@ -88,9 +80,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
   const htmlFor2 = useId();
   const id = selectedProfile?.id ?? null;
   const _ = useRef(id);
-  const isMissing = !!(
-    Cookies.get("typingmindcloud_token") || Cookies.get("org_token")
-  );
+  const isMissing = !!(Cookies.get("typingmindcloud_token") || Cookies.get("org_token"));
   useEffect(() => {
     if (_.current === id) return;
     const current = _.current;
@@ -116,8 +106,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
         : previousUserProfiles,
     );
     setSelectedProfile((previousSelectedProfile) =>
-      previousSelectedProfile &&
-      previousSelectedProfile.id === selectedProfileID
+      previousSelectedProfile && previousSelectedProfile.id === selectedProfileID
         ? updater(previousSelectedProfile)
         : previousSelectedProfile,
     );
@@ -202,8 +191,8 @@ export function ProfileSettings({ hostConfig, onDone }) {
     }
   };
   const hasMatchingProviderSetting = (selectedProfile) =>
-    Object.values(selectedProfile.providerSettings || {}).some(
-      (providerSetting) => Object.values(providerSetting || {}).some(Boolean),
+    Object.values(selectedProfile.providerSettings || {}).some((providerSetting) =>
+      Object.values(providerSetting || {}).some(Boolean),
     );
   const handleClick = () => {
     setUserProfiles(
@@ -233,9 +222,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
             mt="1"
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
-            <Trans
-              id="IaRlsW" /* The AI will remember your information on all future chats. */
-            />
+            <Trans id="IaRlsW" /* The AI will remember your information on all future chats. */ />
           </Stack>
           <Stack mt="4" space="4">
             <Button
@@ -255,10 +242,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </span>
             </Button>
             <Stack space="2">
-              <FormLabel
-                data-element-id="profile-setting-name"
-                htmlFor={nameInputID}
-              >
+              <FormLabel data-element-id="profile-setting-name" htmlFor={nameInputID}>
                 <Trans id="q8yluz" /* Your name */ />
               </FormLabel>
               <StyledTextInput
@@ -270,9 +254,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 placeholder={CoreI18n._({
                   id: "Yo1JjQ" /* e.g., John */,
                 })}
-                onChange={(event) =>
-                  updateProfileField("name", event.target.value)
-                }
+                onChange={(event) => updateProfileField("name", event.target.value)}
               />
             </Stack>
             <Row align="start" gap="4">
@@ -335,9 +317,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 placeholder={CoreI18n._({
                   id: "SO1bqa" /* e.g., I am a sales manager, I live in New York, I love playing guitar... */,
                 })}
-                onChange={(event) =>
-                  updateProfileField("information", event.target.value)
-                }
+                onChange={(event) => updateProfileField("information", event.target.value)}
               />
             </Stack>
             <Stack space="2">
@@ -360,9 +340,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 placeholder={CoreI18n._({
                   id: "7VW6TH" /* e.g., Respond casually. Use professional tone. Use short responses... */,
                 })}
-                onChange={(event) =>
-                  updateProfileField("customInstruction", event.target.value)
-                }
+                onChange={(event) => updateProfileField("customInstruction", event.target.value)}
               />
             </Stack>
             {!hostConfig.managed || hostConfig.allowUserAPIKey ? (
@@ -387,9 +365,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           ? profile
                           : {
                               ...profile,
-                              providerSettings: profile.providerSettings
-                                ? null
-                                : {},
+                              providerSettings: profile.providerSettings ? null : {},
                             },
                       );
                     }
@@ -588,8 +564,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         onConfirmed={() => {
                           setUserProfiles(
                             userProfiles.filter(
-                              (userProfile2) =>
-                                userProfile2.id !== userProfile.id,
+                              (userProfile2) => userProfile2.id !== userProfile.id,
                             ),
                           );
                         }}

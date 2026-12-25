@@ -2,13 +2,10 @@ import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquares
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { useLingui } from "@lingui/react";
 import { useRef, useState } from "react";
-import { ExpandDiagonalIcon } from "../../../shared/ui/CodeBlock.jsx";
+import { ExpandDiagonalIcon } from "./CodeBlock.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { TableViewerDialogView } from "./TableViewerDialogView.jsx";
-import {
-  TableActionButtons,
-  TableActionsRow,
-} from "./TableViewerDialogElements.jsx";
+import { TableActionButtons, TableActionsRow } from "./TableViewerDialogElements.jsx";
 import { useCopyTable } from "./tableViewerDialogHelpers.js";
 
 const buttonClassName =
@@ -67,11 +64,7 @@ export function TableViewerDialog({ className, children, ...rest }) {
         </TableActionButtons>
       </TableActionsRow>
       <div className="overflow-auto tm-table">
-        <table
-          ref={tableRef}
-          className={joinClassNames(className, "mt-0")}
-          {...rest}
-        >
+        <table ref={tableRef} className={joinClassNames(className, "mt-0")} {...rest}>
           {children}
         </table>
       </div>

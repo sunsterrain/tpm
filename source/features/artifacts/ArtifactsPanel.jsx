@@ -13,10 +13,7 @@ import {
   MENU_ITEM_CLASS,
 } from "../../shared/ui/TabButtonStyles.js";
 import { createMarkdownComponents } from "../chat/conversation/markdown/createMarkdownComponents.jsx";
-import {
-  REMARK_PLUGINS,
-  REHYPE_PLUGINS,
-} from "../chat/conversation/MessageRendering.js";
+import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../chat/conversation/MessageRendering.js";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { MathRenderer } from "../../shared/ui/MathRenderer.jsx";
@@ -27,7 +24,7 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { MenuTrigger } from "../../shared/ui/MenuTrigger.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { MutedChevronDown } from "../../shared/ui/icons/MutedChevronDown.jsx";
-import { SmallCheckIcon } from "../../shared/ui/icons/SmallCheckIcon.jsx";
+import { SmallCheckIcon } from "./ui/SmallCheckIcon.jsx";
 import {
   ArtifactAmountText,
   ArtifactMenuLabel,
@@ -79,9 +76,7 @@ function getHTMLArtifactFromToolMessage({ message, title } = {}) {
         source,
         inputParams:
           pluginResponse.inputParams ||
-          (typeof pluginResponse.data == "object"
-            ? pluginResponse.data?.inputParams
-            : null) ||
+          (typeof pluginResponse.data == "object" ? pluginResponse.data?.inputParams : null) ||
           null,
         title: title || "Artifact",
       }
@@ -99,8 +94,7 @@ function ArtifactsPanel({
   isExampleChat = false,
 }) {
   const chatRuntimeContext = useChatRuntimeContext();
-  const isMissing =
-    !isExampleChat && !chatRuntimeContext.userCanUse("artifacts");
+  const isMissing = !isExampleChat && !chatRuntimeContext.userCanUse("artifacts");
   const components = useMemo(
     () =>
       createMarkdownComponents({
@@ -116,9 +110,7 @@ function ArtifactsPanel({
     () => artifactsGroupsMap.get(PluginIdentityResult) || [],
     [artifactsGroupsMap, PluginIdentityResult],
   );
-  const index = artifactsGroup.findIndex(
-    (item) => item.uuid === selectedArtifact.uuid,
-  );
+  const index = artifactsGroup.findIndex((item) => item.uuid === selectedArtifact.uuid);
   const findPluginFunction = useCallback(
     (getArtifactsGroup) => {
       for (const item of getArtifactsGroup) {
@@ -157,61 +149,53 @@ function ArtifactsPanel({
     [selectedArtifact, selectedPluginFunction],
   );
   if (index === -1) return null;
-  const menuNode =
-    selectedPluginFunction?.hideUsageInUserConversation ? null : (
-      <ArtifactTitleDropdown>
-        <MenuTrigger
-          data-element-id="artifacts-panel-group-menu-button"
-          fullWidth
-          px="2.5"
-          className={joinClassNames(
-            "data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
-            BUTTON_BASE_CLASS,
-            TAB_BUTTON_HOVER_CLASS,
-          )}
+  const menuNode = selectedPluginFunction?.hideUsageInUserConversation ? null : (
+    <ArtifactTitleDropdown>
+      <MenuTrigger
+        data-element-id="artifacts-panel-group-menu-button"
+        fullWidth
+        px="2.5"
+        className={joinClassNames(
+          "data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
+          BUTTON_BASE_CLASS,
+          TAB_BUTTON_HOVER_CLASS,
+        )}
+      >
+        <ArtifactTitleText>{getTitle(selectedPluginFunction, selectedArtifact)}</ArtifactTitleText>
+        <MutedChevronDown />
+      </MenuTrigger>
+      <PopTransition>
+        <ArtifactsPanelGroup
+          data-element-id="artifacts-panel-group-menu"
+          modal={false}
+          className="max-h-[calc(100svh-100px)] start-4 end-4 sm:end-auto sm:start-0"
         >
-          <ArtifactTitleText>
-            {getTitle(selectedPluginFunction, selectedArtifact)}
-          </ArtifactTitleText>
-          <MutedChevronDown />
-        </MenuTrigger>
-        <PopTransition>
-          <ArtifactsPanelGroup
-            data-element-id="artifacts-panel-group-menu"
-            modal={false}
-            className="max-h-[calc(100svh-100px)] start-4 end-4 sm:end-auto sm:start-0"
-          >
-            {artifactOptions.map((artifactOption) => {
-              const matches = artifactOption.groupKey === PluginIdentityResult;
-              return (
-                <MenuItem key={artifactOption.groupKey}>
-                  <button
-                    data-element-id="artifacts-panel-group-menu-item"
-                    data-element-key={artifactOption.groupKey}
-                    type="button"
-                    aria-current={matches ? "true" : undefined}
-                    className={joinClassNames(
-                      MENU_ITEM_CLASS,
-                      matches ? "font-medium" : "",
-                    )}
-                    onClick={() => {
-                      if (!matches) {
-                        selectArtifact(artifactOption.latestArtifactUUID);
-                      }
-                    }}
-                  >
-                    <ArtifactMenuLabel>
-                      {artifactOption.label}
-                    </ArtifactMenuLabel>
-                    {matches ? <SmallCheckIcon /> : null}
-                  </button>
-                </MenuItem>
-              );
-            })}
-          </ArtifactsPanelGroup>
-        </PopTransition>
-      </ArtifactTitleDropdown>
-    );
+          {artifactOptions.map((artifactOption) => {
+            const matches = artifactOption.groupKey === PluginIdentityResult;
+            return (
+              <MenuItem key={artifactOption.groupKey}>
+                <button
+                  data-element-id="artifacts-panel-group-menu-item"
+                  data-element-key={artifactOption.groupKey}
+                  type="button"
+                  aria-current={matches ? "true" : undefined}
+                  className={joinClassNames(MENU_ITEM_CLASS, matches ? "font-medium" : "")}
+                  onClick={() => {
+                    if (!matches) {
+                      selectArtifact(artifactOption.latestArtifactUUID);
+                    }
+                  }}
+                >
+                  <ArtifactMenuLabel>{artifactOption.label}</ArtifactMenuLabel>
+                  {matches ? <SmallCheckIcon /> : null}
+                </button>
+              </MenuItem>
+            );
+          })}
+        </ArtifactsPanelGroup>
+      </PopTransition>
+    </ArtifactTitleDropdown>
+  );
   const versionNumber = index + 1;
   const length = artifactsGroup.length;
   const matches = versionNumber === 1;
@@ -289,11 +273,7 @@ function ArtifactsPanel({
         id: "CFUwAU" /* Close artifact panel */,
       })}
       onClick={onClose}
-      className={joinClassNames(
-        BUTTON_BASE_CLASS,
-        TAB_BUTTON_HOVER_CLASS,
-        "w-9 shrink-0",
-      )}
+      className={joinClassNames(BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS, "w-9 shrink-0")}
     >
       <CloseIcon className="w-5 h-5" />
     </button>
@@ -307,12 +287,10 @@ function ArtifactsPanel({
           <ArtifactPreviewAndToolbar
             pluginName={selectedArtifact.name}
             data={{
-              source:
-                artifactResult?.source || selectedArtifact.pluginResponse?.data,
+              source: artifactResult?.source || selectedArtifact.pluginResponse?.data,
               options: selectedArtifact.pluginResponse?.options,
               inputParams:
-                artifactResult?.inputParams ||
-                selectedArtifact.pluginResponse?.inputParams,
+                artifactResult?.inputParams || selectedArtifact.pluginResponse?.inputParams,
             }}
             contentHeight="max(400px, calc(100svh - 80px - var(--artifact-panel-top-padding, 0px)))"
             navbarItem={navbarItem}
@@ -333,11 +311,10 @@ function ArtifactsPanel({
             navbarTrailingActions={navbarTrailingActions}
             onUnpinArtifacts={onUnpinArtifacts}
           >
-            {(
-              selectedArtifact.pluginResponse?.data ||
-              selectedArtifact.content ||
-              ""
-            ).replace(/\{\{FORMAT_NOTE\}\}[\s\S]*\{\{\/FORMAT_NOTE\}\}$/, "")}
+            {(selectedArtifact.pluginResponse?.data || selectedArtifact.content || "").replace(
+              /\{\{FORMAT_NOTE\}\}[\s\S]*\{\{\/FORMAT_NOTE\}\}$/,
+              "",
+            )}
           </MathRenderer>
         ) : null}
       </div>

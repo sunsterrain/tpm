@@ -11,7 +11,7 @@ import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIco
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { detailEditButtonClasses } from "./modelsHelpers.js";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
@@ -25,9 +25,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { SlateNote } from "../../shared/ui/common/SlateNote.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { MediumBodyText } from "../../shared/ui/common/MediumBodyText.jsx";
 import {
   CapabilityIconFrame,
   DefaultCard,
@@ -227,7 +225,11 @@ export function ModelsDetailEditButton({
       <PricingSection>
         {selectedTab?.id === "overview" ? (
           <Column gap="4">
-            {modelInfo.details ? <SlateNote>{modelInfo.details}</SlateNote> : null}
+            {modelInfo.details ? (
+              <Text as="div" scale="sm" tone="body">
+                {modelInfo.details}
+              </Text>
+            ) : null}
             <Stack textSize="sm">
               <Column gap="4">
                 {[
@@ -310,7 +312,7 @@ export function ModelsDetailEditButton({
                         </span>
                       </span>
                     </Paragraph>
-                    <MediumBodyText>
+                    <Text as="div" tone="strong" weight="medium">
                       {modelInfo?.source ? (
                         modelPricingEntry?.prompt || modelPricingEntry?.completion ? (
                           <Row gap="4">
@@ -392,7 +394,7 @@ export function ModelsDetailEditButton({
                           )}
                         </>
                       )}
-                    </MediumBodyText>
+                    </Text>
                   </PricingGrid>
                 ) : null}
                 <Row gap="4" align="none">

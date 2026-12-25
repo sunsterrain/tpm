@@ -1,14 +1,14 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SecretInput } from "../../shared/ui/SecretInput.jsx";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
-import { isMaskedSecret } from "./Toolbox.js";
+import { isMaskedSecret } from "../../shared/utils/maskedSecrets.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { MutedCaptionBlock } from "../../shared/ui/common/MutedCaptionBlock.jsx";
 import { BlockFieldLabel } from "../../shared/ui/fields/BlockFieldLabel.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";
 
@@ -66,7 +66,9 @@ export function PluginUserSettingsForm({
                 {userSetting.required ? " *" : ""}
               </BlockFieldLabel>
               {userSetting.description ? (
-                <MutedCaptionBlock>{userSetting.description}</MutedCaptionBlock>
+                <Text as="div" scale="xs" tone="soft">
+                  {userSetting.description}
+                </Text>
               ) : null}
             </div>
             {showInput ? (
@@ -94,8 +96,7 @@ export function PluginUserSettingsForm({
                       </option>
                     ))}
                   </InsetSelectField>
-                ) : userSetting.type === "password" ||
-                  isMaskedSecret(entries[userSetting.name]) ? (
+                ) : userSetting.type === "password" || isMaskedSecret(entries[userSetting.name]) ? (
                   <SecretInput
                     data-element-id="plugins-user-settings-secret-input"
                     type={userSetting.type || "text"}

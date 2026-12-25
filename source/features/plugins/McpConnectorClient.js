@@ -1,5 +1,5 @@
 import { fetchUrl } from "../../shared/utils/PublicNetworkAddressValidation.js";
-import { fetchPublicUrl } from "../../services/storage/ChatStorage.jsx";
+import { fetchPublicUrl } from "../../services/storage/ChatStorage.js";
 
 export class McpConnectorFetchError extends Error {
   constructor(errorMessage) {
@@ -150,9 +150,7 @@ export const McpConnectorClient = class {
       return publicUrl;
     } catch (error) {
       if (error instanceof McpConnectorUpgradeRequiredError) throw error;
-      throw new McpConnectorFetchError(
-        "Unable to connect to MCP Connector server at " + this.url,
-      );
+      throw new McpConnectorFetchError("Unable to connect to MCP Connector server at " + this.url);
     }
   };
 };

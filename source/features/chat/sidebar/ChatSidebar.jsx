@@ -3,18 +3,12 @@ import { SidebarBeginningPart } from "./SidebarBeginningPart.jsx";
 import { SidebarMiddlePart } from "./SidebarMiddlePart.jsx";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { normalizeFolderOrder } from "./normalizeFolderOrder.js";
-import {
-  SORT_RECENT_FIRST,
-  sortChatsBySelectedOption,
-} from "./sortChatsBySelectedOption.js";
+import { SORT_RECENT_FIRST, sortChatsBySelectedOption } from "./sortChatsBySelectedOption.js";
 import { getChatModelIds } from "../generation/getChatModelIds.js";
 import { FolderDepthLines } from "./FolderDepthLines.jsx";
 import { NavSecuritySection } from "../../account/NavSecuritySection.jsx";
 import { SidebarChatItem } from "./SidebarChatItem.jsx";
-import {
-  useCompactSidebarLine,
-  useSidebarColorHue,
-} from "../../settings/appearancePreferences.js";
+import { useCompactSidebarLine, useSidebarColorHue } from "../../settings/appearancePreferences.js";
 import {
   useFolderCategoryExpanded,
   useDeletedFolderIDs,
@@ -26,10 +20,7 @@ import { RightToLeftLayoutUtilities } from "../../../i18n/RightToLeftLayoutUtili
 import { v4 as uuidv4 } from "uuid";
 import { MODEL_CATALOG } from "../../providers/providerCatalogConstants.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
-import {
-  useDebouncedValue,
-  useIsFirstRender,
-} from "../../../shared/hooks/InteractionHooks.js";
+import { useDebouncedValue, useIsFirstRender } from "../../../shared/hooks/InteractionHooks.js";
 import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.js";
 import { asArray } from "../../../shared/utils/data.js";
 import { isWideViewport } from "../../../shared/utils/browser.js";
@@ -53,11 +44,8 @@ import { ChatTagsDialog } from "./ChatTagsDialog.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { ShowMoreChatsButton } from "../../../shared/ui/buttons/ShowMoreChatsButton.jsx";
-import {
-  DemoInstanceLabel,
-  SidebarContentColumn,
-} from "./ChatSidebarElements.jsx";
+import { ShowMoreChatsButton } from "../ui/ShowMoreChatsButton.jsx";
+import { DemoInstanceLabel, SidebarContentColumn } from "./ChatSidebarElements.jsx";
 
 export const ChatSidebar = memo(function ChatSidebar({
   chats,
@@ -98,8 +86,7 @@ export const ChatSidebar = memo(function ChatSidebar({
   getAgentByID,
   setOpenSecurityPopup,
 }) {
-  const [folderCategoryExpanded, setFolderCategoryExpanded] =
-    useFolderCategoryExpanded(true);
+  const [folderCategoryExpanded, setFolderCategoryExpanded] = useFolderCategoryExpanded(true);
   const [isMounted, setIsMounted] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [clientX, setClientX] = useState(null);
@@ -119,8 +106,7 @@ export const ChatSidebar = memo(function ChatSidebar({
   const [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]);
   const [id, setId] = useState(null);
   const [compactSidebarLine] = useCompactSidebarLine(false);
-  const [savedFolderOpenState, setSavedFolderOpenState] =
-    useSavedFolderOpenState({});
+  const [savedFolderOpenState, setSavedFolderOpenState] = useSavedFolderOpenState({});
   const [selectedChatSortOption, setSelectedChatSortOption] =
     useSelectedChatSortOption(SORT_RECENT_FIRST);
   const [folderPicker, setFolderPicker] = useState(null);
@@ -132,15 +118,12 @@ export const ChatSidebar = memo(function ChatSidebar({
   const sidebarColorHue2 = Number.isInteger(hostConfig?.sidebarColorHue)
     ? hostConfig.sidebarColorHue
     : sidebarColorHue;
-  const moveToFolder = useCallback(
-    ({ onFolderSelected, excludedFolderIDs = [] }) => {
-      setFolderPicker({
-        onFolderSelected,
-        excludedFolderIDs,
-      });
-    },
-    [],
-  );
+  const moveToFolder = useCallback(({ onFolderSelected, excludedFolderIDs = [] }) => {
+    setFolderPicker({
+      onFolderSelected,
+      excludedFolderIDs,
+    });
+  }, []);
   const handleMoveToFolder = useCallback(
     (listedChat) => {
       moveToFolder({
@@ -175,18 +158,13 @@ export const ChatSidebar = memo(function ChatSidebar({
     (folder) => {
       const collectDescendantIDs = (id, items) => {
         const folderIDs = [];
-        for (const item of items.filter(
-          (childFolder) => childFolder.parentID === id,
-        )) {
+        for (const item of items.filter((childFolder) => childFolder.parentID === id)) {
           folderIDs.push(item.id);
           folderIDs.push(...collectDescendantIDs(item.id, items));
         }
         return folderIDs;
       };
-      const descendantIDs = collectDescendantIDs(
-        folder.id,
-        asArray(folderList),
-      );
+      const descendantIDs = collectDescendantIDs(folder.id, asArray(folderList));
       moveToFolder({
         onFolderSelected: async (targetFolderID) => {
           handleEdit2(folder.id, targetFolderID);
@@ -206,16 +184,10 @@ export const ChatSidebar = memo(function ChatSidebar({
     [folderPicker],
   );
   const getChats = useMemo(
-    () =>
-      chats.filter((chat) =>
-        viewArchivedChats ? chat.archivedAt : !chat.archivedAt,
-      ),
+    () => chats.filter((chat) => (viewArchivedChats ? chat.archivedAt : !chat.archivedAt)),
     [chats, viewArchivedChats],
   );
-  const getChats2 = useMemo(
-    () => chats.filter((chat) => chat.archivedAt),
-    [chats],
-  );
+  const getChats2 = useMemo(() => chats.filter((chat) => chat.archivedAt), [chats]);
   const filteredChats2 = useMemo(
     () => sortChatsBySelectedOption(getChats, selectedChatSortOption),
     [getChats, selectedChatSortOption],
@@ -236,8 +208,7 @@ export const ChatSidebar = memo(function ChatSidebar({
         const found =
           allModels.find((model) => model.id === chatModelId) ||
           MODEL_CATALOG.find((catalogModel) => catalogModel.id === chatModelId);
-        const modelInfo =
-          getChat.modelInfo?.id === chatModelId ? getChat.modelInfo : null;
+        const modelInfo = getChat.modelInfo?.id === chatModelId ? getChat.modelInfo : null;
         map.set(chatModelId, {
           id: chatModelId,
           title: found?.title || modelInfo?.title || chatModelId,
@@ -245,9 +216,7 @@ export const ChatSidebar = memo(function ChatSidebar({
         });
       }
     }
-    return Array.from(map.values()).sort((left, right) =>
-      left.title.localeCompare(right.title),
-    );
+    return Array.from(map.values()).sort((left, right) => left.title.localeCompare(right.title));
   }, [getChats, allModels]);
   const isFirstRender = useIsFirstRender();
   const [isSelecting, setIsSelecting] = useState(false);
@@ -282,8 +251,7 @@ export const ChatSidebar = memo(function ChatSidebar({
       (async () => {
         if (debouncedValue.trim().length >= 2) {
           const searchChatsResult = await searchChats(debouncedValue, {
-            onFilter: (chat) =>
-              viewArchivedChats ? chat.archivedAt : !chat.archivedAt,
+            onFilter: (chat) => (viewArchivedChats ? chat.archivedAt : !chat.archivedAt),
           });
           const sortChatsBySelectedOptionResult = sortChatsBySelectedOption(
             searchChatsResult.filteredChats,
@@ -296,13 +264,7 @@ export const ChatSidebar = memo(function ChatSidebar({
         }
       })();
     }
-  }, [
-    searchChats,
-    filteredChats2,
-    debouncedValue,
-    viewArchivedChats,
-    selectedChatSortOption,
-  ]);
+  }, [searchChats, filteredChats2, debouncedValue, viewArchivedChats, selectedChatSortOption]);
   const handleIconTextButtonClick = async () => {
     if (!((await onNewChatRequested()) !== chatID && isWideViewport())) {
       setSidebarOpen(false);
@@ -328,9 +290,7 @@ export const ChatSidebar = memo(function ChatSidebar({
   };
   const collectDescendantFolderIDs = useCallback((id, items) => {
     const folderIDs = [];
-    for (const item of items.filter(
-      (childFolder) => childFolder.parentID === id,
-    )) {
+    for (const item of items.filter((childFolder) => childFolder.parentID === id)) {
       folderIDs.push(item.id);
       folderIDs.push(...collectDescendantFolderIDs(item.id, items));
     }
@@ -338,13 +298,8 @@ export const ChatSidebar = memo(function ChatSidebar({
   }, []);
   const getDeletionCounts = useCallback(
     (id) => {
-      const items = [
-        id,
-        ...collectDescendantFolderIDs(id, asArray(folderList)),
-      ];
-      const filtered = getChats.filter((getChat) =>
-        items.includes(getChat.folderID),
-      );
+      const items = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
+      const filtered = getChats.filter((getChat) => items.includes(getChat.folderID));
       const subfoldersCount = items.length - 1;
       return {
         chatsCount: filtered.length,
@@ -355,14 +310,8 @@ export const ChatSidebar = memo(function ChatSidebar({
   );
   const handleEdit3 = useCallback(
     (id) => {
-      const items = [
-        id,
-        ...collectDescendantFolderIDs(id, asArray(folderList)),
-      ];
-      setDeletedFolderIDs((previousDeletedFolderIDs) => [
-        ...previousDeletedFolderIDs,
-        ...items,
-      ]);
+      const items = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
+      setDeletedFolderIDs((previousDeletedFolderIDs) => [...previousDeletedFolderIDs, ...items]);
       edit(asArray(folderList).filter((folder) => !items.includes(folder.id)));
       const mapped = getChats
         .filter((getChat) => items.includes(getChat.folderID))
@@ -371,14 +320,7 @@ export const ChatSidebar = memo(function ChatSidebar({
         onDeleteChats(mapped);
       }
     },
-    [
-      collectDescendantFolderIDs,
-      folderList,
-      getChats,
-      onDeleteChats,
-      setDeletedFolderIDs,
-      edit,
-    ],
+    [collectDescendantFolderIDs, folderList, getChats, onDeleteChats, setDeletedFolderIDs, edit],
   );
   const stopSelecting = () => {
     setIsSelecting(false);
@@ -386,12 +328,8 @@ export const ChatSidebar = memo(function ChatSidebar({
   };
   const updateState = useCallback(
     (targetChatID, event) => {
-      const chatIDIndex = id
-        ? visibleChatIDs.findIndex((chatID) => chatID === id)
-        : -1;
-      const index = visibleChatIDs.findIndex(
-        (chatID) => chatID === targetChatID,
-      );
+      const chatIDIndex = id ? visibleChatIDs.findIndex((chatID) => chatID === id) : -1;
+      const index = visibleChatIDs.findIndex((chatID) => chatID === targetChatID);
       if (event.shiftKey && chatIDIndex !== -1 && chatIDIndex !== index) {
         setSelectedChatIDs((previousItems) => {
           const items =
@@ -399,9 +337,7 @@ export const ChatSidebar = memo(function ChatSidebar({
               ? visibleChatIDs.slice(chatIDIndex, index + 1)
               : visibleChatIDs.slice(index, chatIDIndex + 1);
           const isMissing = !!selectedChatIDs.find((chatID) => chatID === id);
-          let filtered = previousItems.filter(
-            (previousItem) => !items.includes(previousItem),
-          );
+          let filtered = previousItems.filter((previousItem) => !items.includes(previousItem));
           if (isMissing) {
             filtered = [...filtered, ...items];
           }
@@ -410,9 +346,7 @@ export const ChatSidebar = memo(function ChatSidebar({
       } else {
         setSelectedChatIDs((previousItems) =>
           previousItems.includes(targetChatID)
-            ? previousItems.filter(
-                (previousItem) => previousItem !== targetChatID,
-              )
+            ? previousItems.filter((previousItem) => previousItem !== targetChatID)
             : [...previousItems, targetChatID],
         );
       }
@@ -466,13 +400,10 @@ export const ChatSidebar = memo(function ChatSidebar({
     const mapped = tags.map((tag) => tag.name);
     const filtered = searchResults.filteredChats.filter((filteredChat) => {
       const isMissing =
-        !mapped.length ||
-        filteredChat.tags?.find((tag) => mapped.includes(tag.name));
+        !mapped.length || filteredChat.tags?.find((tag) => mapped.includes(tag.name));
       const isMissing2 =
         !selectedModelIDs.length ||
-        getChatModelIds(filteredChat).some((chatModelId) =>
-          selectedModelIDs.includes(chatModelId),
-        );
+        getChatModelIds(filteredChat).some((chatModelId) => selectedModelIDs.includes(chatModelId));
       return isMissing && isMissing2;
     });
     return {
@@ -497,8 +428,7 @@ export const ChatSidebar = memo(function ChatSidebar({
   const folders = useMemo(
     () =>
       buildFolderTree(asArray(folderList)).map((item) => {
-        const childrenCount =
-          (handleForEach[item.id] || []).length + (item.children?.length || 0);
+        const childrenCount = (handleForEach[item.id] || []).length + (item.children?.length || 0);
         return {
           ...item,
           childrenCount,
@@ -510,9 +440,7 @@ export const ChatSidebar = memo(function ChatSidebar({
     (folder2) => {
       if (!folder2.parentID) return true;
       const found = folders.find((folder) => folder.id === folder2.parentID);
-      return (
-        !found || (!!savedFolderOpenState[found.id] && areParentsOpen(found))
-      );
+      return !found || (!!savedFolderOpenState[found.id] && areParentsOpen(found));
     },
     [folders, savedFolderOpenState],
   );
@@ -523,30 +451,16 @@ export const ChatSidebar = memo(function ChatSidebar({
         .filter((folder) => {
           const list = handleForEach[folder.id] || [];
           return (
-            (!searchText &&
-              !tags.length &&
-              !selectedModelIDs.length &&
-              !viewArchivedChats) ||
+            (!searchText && !tags.length && !selectedModelIDs.length && !viewArchivedChats) ||
             !!list.length
           );
         }),
-    [
-      folders,
-      handleForEach,
-      areParentsOpen,
-      searchText,
-      tags,
-      selectedModelIDs,
-      viewArchivedChats,
-    ],
+    [folders, handleForEach, areParentsOpen, searchText, tags, selectedModelIDs, viewArchivedChats],
   );
   const handleDeleteFolder = useCallback(
     (folder) => {
       const deletionCounts = getDeletionCounts(folder.id);
-      if (
-        deletionCounts.chatsCount === 0 &&
-        deletionCounts.subfoldersCount === 0
-      ) {
+      if (deletionCounts.chatsCount === 0 && deletionCounts.subfoldersCount === 0) {
         handleEdit3(folder.id);
       } else {
         setFolderDeletion({
@@ -559,19 +473,14 @@ export const ChatSidebar = memo(function ChatSidebar({
     },
     [getDeletionCounts, handleEdit3],
   );
-  const matchingChat = useMemo(
-    () => chats.find((chat) => chat.id === chatID),
-    [chats, chatID],
-  );
+  const matchingChat = useMemo(() => chats.find((chat) => chat.id === chatID), [chats, chatID]);
   useEffect(() => {
     if (!matchingChat) return;
     const folderID =
       matchingChat.folderID && handleForEach[matchingChat.folderID]
         ? matchingChat.folderID
         : "ROOT";
-    const index = (handleForEach[folderID] || [])?.findIndex(
-      (item) => item.id === matchingChat.id,
-    );
+    const index = (handleForEach[folderID] || [])?.findIndex((item) => item.id === matchingChat.id);
     if (index < 0) return;
     const { start = 0, end = 19 } = visibleRangeByFolder[folderID] || {};
     if (!(index >= start && index <= end)) {
@@ -619,10 +528,7 @@ export const ChatSidebar = memo(function ChatSidebar({
                   ...previousRecord,
                   [draggableContainer]: {
                     ...previousRecord[draggableContainer],
-                    start: Math.max(
-                      0,
-                      (previousRecord[draggableContainer]?.start || 0) - 20,
-                    ),
+                    start: Math.max(0, (previousRecord[draggableContainer]?.start || 0) - 20),
                   },
                 }));
               }}
@@ -765,9 +671,7 @@ export const ChatSidebar = memo(function ChatSidebar({
         const id = folder.id;
         const newFolderID = "fo-" + uuidv4();
         edit((items) => {
-          const sorted = [...items].sort(
-            (left, right) => (left.order || 0) - (right.order || 0),
-          );
+          const sorted = [...items].sort((left, right) => (left.order || 0) - (right.order || 0));
           const index = sorted.findIndex((item) => item.id === id);
           if (index === -1)
             return [
@@ -787,8 +691,7 @@ export const ChatSidebar = memo(function ChatSidebar({
               order: lastSelectedIndex,
             }));
           let amount = index + 1;
-          for (; amount < sorted.length && sorted[amount].parentID === id; )
-            amount++;
+          for (; amount < sorted.length && sorted[amount].parentID === id; ) amount++;
           const options = {
             id: newFolderID,
             title: i18n._({
@@ -799,22 +702,18 @@ export const ChatSidebar = memo(function ChatSidebar({
             syncedAt: null,
             parentID: id,
           };
-          return [
-            ...sorted.slice(0, amount),
-            options,
-            ...sorted.slice(amount),
-          ].map((item, index) => ({
-            ...item,
-            order: index,
-          }));
+          return [...sorted.slice(0, amount), options, ...sorted.slice(amount)].map(
+            (item, index) => ({
+              ...item,
+              order: index,
+            }),
+          );
         });
         setSavedFolderOpenState((previousSavedFolderOpenState) => ({
           ...previousSavedFolderOpenState,
           [id]: true,
         }));
-        setNewFolderIDs(
-          (previousState) => new Set([...previousState, newFolderID]),
-        );
+        setNewFolderIDs((previousState) => new Set([...previousState, newFolderID]));
       }}
       getAgentByID={getAgentByID}
       isNewlyCreated={newFolderIDs.has(folder.id)}
@@ -836,32 +735,22 @@ export const ChatSidebar = memo(function ChatSidebar({
     />
   );
   const Component = (folder) => (
-    <FolderRenderHeader
-      folder={folder}
-      renderHeader={renderHeader}
-      key={folder.id}
-    >
+    <FolderRenderHeader folder={folder} renderHeader={renderHeader} key={folder.id}>
       {savedFolderOpenState[folder.id] ? (
         <>
-          {visibleFolders
-            .filter((item) => item.parentID === folder.id)
-            .map(Component)}
+          {visibleFolders.filter((item) => item.parentID === folder.id).map(Component)}
           {renderFolderChildren(folder.id, folder.depth + 1)}
         </>
       ) : null}
     </FolderRenderHeader>
   );
-  const isWorkspaceBarHidden = !isChatFeatureEnabled(
-    "showWorkspaceBar",
-    hostConfig.chatFeatures,
-  );
+  const isWorkspaceBarHidden = !isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures);
   return (
     <SidebarContentColumn
       onTouchMove={(event) => {
         if (
           clientX &&
-          RightToLeftLayoutUtilities(event.touches[0].clientX - clientX) <
-            -100 &&
+          RightToLeftLayoutUtilities(event.touches[0].clientX - clientX) < -100 &&
           window.getSelection()?.toString?.() === ""
         ) {
           setSidebarOpen(false);

@@ -10,9 +10,9 @@ import { Trans } from "@lingui/react";
 import { DividerBlock } from "../../../shared/ui/common/DividerBlock.jsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
-import { ChatHeaderMenuPanel } from "../../../shared/ui/menus/ChatHeaderMenuPanel.jsx";
-import { ChatTitleMenuItem } from "../../../shared/ui/buttons/ChatTitleMenuItem.jsx";
-import { ChatTitleText } from "../../../shared/ui/text/ChatTitleText.jsx";
+import { ChatHeaderMenuPanel } from "../ui/ChatHeaderMenuPanel.jsx";
+import { ChatTitleMenuItem } from "../ui/ChatTitleMenuItem.jsx";
+import { ChatTitleText } from "../ui/ChatTitleText.jsx";
 import { HeaderMenuTrigger } from "../../../shared/ui/buttons/HeaderMenuTrigger.jsx";
 import { MutedChevronDown } from "../../../shared/ui/icons/MutedChevronDown.jsx";
 
@@ -27,10 +27,7 @@ export function ChatTitleMenuContainer({
   const chatFeatures = chatRuntimeContext.serverHostConfig?.chatFeatures;
   return (
     <Dropdown data-element-id="chat-title-menu-container" position="relative">
-      <HeaderMenuTrigger
-        data-element-id="chat-title-menu-button"
-        variant="toolbarLight"
-      >
+      <HeaderMenuTrigger data-element-id="chat-title-menu-button" variant="toolbarLight">
         <ChatTitleText>
           {chatTitle || (
             <i className="text-gray-500">

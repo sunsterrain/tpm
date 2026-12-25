@@ -1,10 +1,6 @@
 import * as StyledJsxStyle from "styled-jsx/style";
 import superjson from "superjson";
-import {
-  loadLocale,
-  resolveLocaleAlias,
-  captureAttributionFromUrl,
-} from "../i18n/Localization.js";
+import { loadLocale, resolveLocaleAlias, captureAttributionFromUrl } from "../i18n/Localization.js";
 import dynamic from "next/dynamic";
 import English from "../i18n/English.js";
 import { applyLocaleToDocument } from "../i18n/RightToLeftLayoutUtilities.js";
@@ -14,17 +10,17 @@ import { polyfillFindLastIndex } from "../shared/utils/browser.js";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { useEffect, useMemo } from "react";
-import { StorageDebug } from "../services/storage/StorageDebug.jsx";
+import { StorageDebug } from "../features/settings/StorageDebug.jsx";
 import { isMarketingRoute } from "../i18n/MarketingRouteCatalog.js";
 import { McpConnectorProvider } from "../features/plugins/McpConnectorProvider.jsx";
-import { PopupStackProvider } from "./PopupStackContext.jsx";
+import { PopupStackProvider } from "../shared/ui/PopupStackContext.jsx";
 import { SessionProvider } from "../services/sync/SessionProvider.jsx";
 import { HostedUserProvider } from "../features/account/HostedUserProvider.jsx";
 import { resolveStoredLocale } from "../i18n/LocaleCookie.js";
 import * as Font from "../shared/ui/Font.js";
 import { useRouter } from "next/router";
 import { Toaster } from "react-hot-toast";
-import { IS_SELF_HOSTED_BUILD } from "../services/storage/ChatStorage.jsx";
+import { IS_SELF_HOSTED_BUILD } from "../services/storage/ChatStorage.js";
 import { ServerHostConfigProvider } from "./ServerHostConfigContext.jsx";
 import { SiteLocationProvider } from "./SiteLocationContext.jsx";
 import { localeLoaders } from "./localeLoaders.js";
@@ -32,9 +28,7 @@ import { StorageErrorNotice } from "./StorageErrorNotice.jsx";
 import { map } from "./appProvidersHelpers.js";
 
 function LocaleMessagesLoader({ locale }) {
-  const LocaleLoader = Object.hasOwn(localeLoaders, locale)
-    ? localeLoaders[locale]
-    : null;
+  const LocaleLoader = Object.hasOwn(localeLoaders, locale) ? localeLoaders[locale] : null;
   if (LocaleLoader) {
     return <LocaleLoader />;
   }
@@ -61,19 +55,14 @@ if (Font.default.variable != null) {
 polyfillFindLastIndex();
 const LazyStaleVersionReloadDialog = dynamic(
   () =>
-    import("./StaleVersionReloadDialog.jsx").then(
-      (module) => module.StaleVersionReloadDialogApi,
-    ),
+    import("./StaleVersionReloadDialog.jsx").then((module) => module.StaleVersionReloadDialogApi),
   {
     ssr: false,
   },
 );
 
 const LazySaleBanner = dynamic(
-  () =>
-    import("../features/marketing/SaleBanner.jsx").then(
-      (module) => module.SaleBannerApi,
-    ),
+  () => import("../features/marketing/SaleBanner.jsx").then((module) => module.SaleBannerApi),
   {
     ssr: false,
   },
@@ -97,9 +86,7 @@ function activateLocale(locale) {
 }
 
 function App({ Component, pageProps = {} } = {}) {
-  const chatRuntimeContext = pageProps._superjson
-    ? superjson.deserialize(pageProps)
-    : pageProps;
+  const chatRuntimeContext = pageProps._superjson ? superjson.deserialize(pageProps) : pageProps;
   const { siteLocale, siteMessages, appLocale } = pageProps;
   const hasSiteLocale = !!siteLocale;
   const isMissing = !hasSiteLocale && !!appLocale;
@@ -134,10 +121,7 @@ function App({ Component, pageProps = {} } = {}) {
   if (isMissing) {
     activateLocale(appLocale);
   }
-  const siteI18n = useMemo(
-    () => null,
-    [hasSiteLocale, siteLocale, siteMessages],
-  );
+  const siteI18n = useMemo(() => null, [hasSiteLocale, siteLocale, siteMessages]);
   const appI18n = useMemo(() => null, [isMissing, appLocale]);
   const loadStoredLocale = async () => {
     const storedLocale = resolveStoredLocale();
@@ -148,15 +132,12 @@ function App({ Component, pageProps = {} } = {}) {
   const uRL = useRouter();
   if (uRL.query?.debugMode === "storage") return <StorageDebug />;
   const hasOrg = !!chatRuntimeContext?.org;
-  const isMissing5 =
-    !IS_SELF_HOSTED_BUILD && !hasOrg && isMarketingRoute(uRL.pathname);
+  const isMissing5 = !IS_SELF_HOSTED_BUILD && !hasOrg && isMarketingRoute(uRL.pathname);
   return uRL.pathname === "/sandbox" ? (
     <Component {...chatRuntimeContext} />
   ) : (
     <StorageErrorNotice>
-      <ServerHostConfigProvider
-        serverHostConfig={chatRuntimeContext.serverHostConfig}
-      >
+      <ServerHostConfigProvider serverHostConfig={chatRuntimeContext.serverHostConfig}>
         <SiteLocationProvider siteLocale={siteLocale}>
           <I18nProvider i18n={siteI18n || appI18n || i18n}>
             {isMissing ? <LocaleMessagesLoader locale={appLocale} /> : null}
@@ -175,10 +156,7 @@ function App({ Component, pageProps = {} } = {}) {
                           <div
                             className={
                               StyledJsxStyle.default.dynamic([
-                                [
-                                  "76792b7607d818f0",
-                                  [element.style.fontFamily],
-                                ],
+                                ["76792b7607d818f0", [element.style.fontFamily]],
                               ]) + " relative flow-root"
                             }
                           >
@@ -186,10 +164,7 @@ function App({ Component, pageProps = {} } = {}) {
                               {...chatRuntimeContext}
                               className={
                                 StyledJsxStyle.default.dynamic([
-                                  [
-                                    "76792b7607d818f0",
-                                    [element.style.fontFamily],
-                                  ],
+                                  ["76792b7607d818f0", [element.style.fontFamily]],
                                 ]) +
                                 " " +
                                 ((chatRuntimeContext &&

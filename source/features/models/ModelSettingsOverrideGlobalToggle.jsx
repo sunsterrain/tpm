@@ -9,9 +9,9 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { NewSystemInstruction } from "../../shared/ui/common/NewSystemInstruction.jsx";
+import { NewSystemInstruction } from "./ui/NewSystemInstruction.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { StrongSettingHeading } from "../../shared/ui/layout/StrongSettingHeading.jsx";
+import { StrongSettingHeading } from "./ui/StrongSettingHeading.jsx";
 
 export function ModelSettingsOverrideGlobalToggle({
   modelInfo,
@@ -67,9 +67,7 @@ export function ModelSettingsOverrideGlobalToggle({
         <Stack
           space="4"
           mt="6"
-          className={joinClassNames(
-            !overrideGlobalParams && "opacity-30 pointer-events-none",
-          )}
+          className={joinClassNames(!overrideGlobalParams && "opacity-30 pointer-events-none")}
         >
           <Column gap="2">
             <SplitRow wrapItems>
@@ -122,8 +120,7 @@ export function ModelSettingsOverrideGlobalToggle({
             modelParameters={modelParameters}
             onPatchModelParameters={setModelParameters}
             supportedParameters={
-              modelInfo.supportedParameters ||
-              parameterGroups[modelInfo.apiType]
+              modelInfo.supportedParameters || parameterGroups[modelInfo.apiType]
             }
             allowCustomParams={true}
           />

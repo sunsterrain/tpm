@@ -1,9 +1,6 @@
-import {
-  getMcpConnectOrigin,
-  isDevelopment,
-} from "../../services/browser/RuntimeEnvironment.js";
+import { getMcpConnectOrigin, isDevelopment } from "../../services/browser/RuntimeEnvironment.js";
 import Cookies from "js-cookie";
-import { APP_VERSION } from "../../services/storage/ChatStorage.jsx";
+import { APP_VERSION } from "../../services/storage/ChatStorage.js";
 import { getOrganizationURL } from "../../services/api/appUrls.js";
 
 export const mcpConnectFetch = async (url, requestOptions = {}) => {
@@ -27,9 +24,7 @@ export const computeTokenExpiryDate = (tokenCreatedAt, tokenData) => {
   const expires_in = tokenData.expires_in;
   return expires_in <= 0
     ? null
-    : new Date(
-        new Date(tokenCreatedAt).getTime() + 1e3 * expires_in,
-      ).toISOString();
+    : new Date(new Date(tokenCreatedAt).getTime() + 1e3 * expires_in).toISOString();
 };
 
 export const getOAuthClientMetadata = (orgInfo) => ({
@@ -37,9 +32,7 @@ export const getOAuthClientMetadata = (orgInfo) => ({
   title: "TypingMind - All-in-one AI Workspace",
   version: APP_VERSION || "1.0.0",
   redirectURI: orgInfo
-    ? (isDevelopment()
-        ? "http://localhost:9571"
-        : getOrganizationURL(orgInfo)) + "/oauth/callback"
+    ? (isDevelopment() ? "http://localhost:9571" : getOrganizationURL(orgInfo)) + "/oauth/callback"
     : isDevelopment()
       ? "http://localhost:8151"
       : window.location.origin,

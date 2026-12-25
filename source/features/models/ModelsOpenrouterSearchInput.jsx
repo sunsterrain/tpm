@@ -1,26 +1,20 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { Column } from "../../shared/ui/Column.jsx";
-import { SmallSlateCaption } from "../../shared/ui/common/SmallSlateCaption.jsx";
-import { TableHeaderCell } from "../../shared/ui/common/TableHeaderCell.jsx";
-import { PaddedCell } from "../../shared/ui/common/PaddedCell.jsx";
-import { MediumBodyText } from "../../shared/ui/common/MediumBodyText.jsx";
-import { MutedCaptionBlock } from "../../shared/ui/common/MutedCaptionBlock.jsx";
+import { TableHeaderCell } from "./ui/TableHeaderCell.jsx";
+import { PaddedCell } from "./ui/PaddedCell.jsx";
 import { TableCell } from "../../shared/ui/TableCell.jsx";
-import { ModelTableCell } from "../../shared/ui/common/ModelTableCell.jsx";
+import { ModelTableCell } from "./ui/ModelTableCell.jsx";
 import {
   ModelsOpenrouterModelItemtr,
   OpenRouterModelTable,
   OpenRouterTableHead,
 } from "./ModelsOpenrouterSearchInputElements.jsx";
 
-export function ModelsOpenrouterSearchInput({
-  models,
-  selectedOrModels,
-  setSelectedOrModels,
-}) {
+export function ModelsOpenrouterSearchInput({ models, selectedOrModels, setSelectedOrModels }) {
   const { _ } = useLingui();
   const [query, setQuery] = useState("");
   const selectedOrModels2 = useMemo(
@@ -47,7 +41,7 @@ export function ModelsOpenrouterSearchInput({
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
-      <SmallSlateCaption>
+      <Text as="div" scale="xs" tone="body">
         <Trans
           id="_-P8vA"
           /* Showing {0} of {1} models */ values={{
@@ -55,7 +49,7 @@ export function ModelsOpenrouterSearchInput({
             1: models.length,
           }}
         />
-      </SmallSlateCaption>
+      </Text>
       <OpenRouterModelTable>
         <table className="min-w-full bg-white dark:bg-slate-800">
           <OpenRouterTableHead>
@@ -110,8 +104,12 @@ export function ModelsOpenrouterSearchInput({
                     />
                   </PaddedCell>
                   <PaddedCell>
-                    <MediumBodyText>{orModel.title}</MediumBodyText>
-                    <MutedCaptionBlock>{orModel.modelID}</MutedCaptionBlock>
+                    <Text as="div" tone="strong" weight="medium">
+                      {orModel.title}
+                    </Text>
+                    <Text as="div" scale="xs" tone="soft">
+                      {orModel.modelID}
+                    </Text>
                   </PaddedCell>
                   <ModelTableCell>
                     <div>{(orModel.contextLength || 0).toLocaleString()}</div>
@@ -124,13 +122,11 @@ export function ModelsOpenrouterSearchInput({
                       ) : (
                         <>
                           <p>
-                            $
-                            {orModel.pricePerMillionTokens.prompt.toLocaleString()}{" "}
+                            ${orModel.pricePerMillionTokens.prompt.toLocaleString()}{" "}
                             <Trans id="JpDzEJ" /* / 1M input tokens */ />
                           </p>
                           <p>
-                            $
-                            {orModel.pricePerMillionTokens.completion.toLocaleString()}{" "}
+                            ${orModel.pricePerMillionTokens.completion.toLocaleString()}{" "}
                             <Trans id="eUWcyZ" /* / 1M output tokens */ />
                           </p>
                         </>

@@ -14,8 +14,8 @@ import { Text } from "../../../shared/ui/Text.jsx";
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { CenteredEmptyState } from "../../../shared/ui/layout/CenteredEmptyState.jsx";
-import { SnapshotLoadingSpinner } from "../../../shared/ui/icons/SnapshotLoadingSpinner.jsx";
+import { CenteredEmptyState } from "../ui/CenteredEmptyState.jsx";
+import { SnapshotLoadingSpinner } from "../ui/SnapshotLoadingSpinner.jsx";
 import {
   ChatSnapshotsCloudLoginButton,
   ChatSnapshotsItem,
@@ -25,11 +25,7 @@ import {
   SnapshotsLoadingRow,
 } from "./ChatSnapshotsListElements.jsx";
 
-export function ChatSnapshotsList({
-  chatID,
-  onRequestCloudLogin,
-  onViewSnapshot,
-}) {
+export function ChatSnapshotsList({ chatID, onRequestCloudLogin, onViewSnapshot }) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [snapshots, setSnapshots] = useState([]);
@@ -45,15 +41,12 @@ export function ChatSnapshotsList({
           const cloudToken = Cookies.get("typingmindcloud_token");
           const text = isAnonymousCloudUser() ? "" : resolveApiOrigin();
           try {
-            fetchResult = await fetch(
-              text + `/api/sync-v2/chats/${chatID}/snapshots`,
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: "Bearer " + cloudToken,
-                },
+            fetchResult = await fetch(text + `/api/sync-v2/chats/${chatID}/snapshots`, {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + cloudToken,
               },
-            );
+            });
           } catch (error) {
             setSnapshots([]);
             return;
@@ -64,16 +57,12 @@ export function ChatSnapshotsList({
           }
           if (fetchResult.status >= 400) {
             const responseData = await fetchResult.json();
-            const SnapshotErrorTranslationsResult = SnapshotErrorTranslations(
-              responseData.error,
-            );
+            const SnapshotErrorTranslationsResult = SnapshotErrorTranslations(responseData.error);
             if (SnapshotErrorTranslationsResult) {
               setErrorMessage(i18n._(SnapshotErrorTranslationsResult));
               return;
             }
-            setErrorMessage(
-              responseData.userMessage || i18n._(somethingWentWrongMessage),
-            );
+            setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
             return;
           }
           if (!fetchResult.ok) {
@@ -93,14 +82,7 @@ export function ChatSnapshotsList({
   }, [chatID, hasCloudTokenPayload]);
   if (!hasCloudTokenPayload) {
     return (
-      <Stack
-        layout="column"
-        align="center"
-        justify="center"
-        gap="4"
-        py="8"
-        textAlign="center"
-      >
+      <Stack layout="column" align="center" justify="center" gap="4" py="8" textAlign="center">
         <Box fill="slate" padding="4" rounded="full">
           <CloudFilledIcon className="w-8 h-8 text-slate-400 dark:text-slate-500" />
         </Box>

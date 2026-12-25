@@ -85,7 +85,7 @@ export const pickAllowedParameters = (parameters = {}, supportedParameters) => {
   return result;
 };
 
-export function OpenAIChatCompletionsAdapter(character) {
+export function getEnforcedModelParameters(character) {
   return character?.isEnforceDefaultModel && character?.isEnforceModelParameters
     ? character?.modelParameters
     : null;

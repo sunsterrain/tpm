@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { languageSwitcherToneClasses } from "./languageSwitcherToneClasses.js";
-import { dropdownAnchorClasses } from "../../shared/ui/styles/dropdownAnchorClasses.js";
+import { dropdownAnchorClasses } from "./ui/dropdownAnchorClasses.js";
 import { LocaleFlag } from "../../i18n/LocaleFlag.jsx";
 import { getLocaleFlag } from "../chat/ChatPage.jsx";
 import { setLocaleCookies } from "../../i18n/LocaleCookie.js";
@@ -21,18 +21,13 @@ import {
   SwitcherSelectedCheck,
 } from "./MarketingLanguageSwitcherElements.jsx";
 
-export function MarketingLanguageSwitcher({
-  tone = "light",
-  anchor = "bottom end",
-  className,
-}) {
+export function MarketingLanguageSwitcher({ tone = "light", anchor = "bottom end", className }) {
   const { _ } = useLingui();
   const router = useRouter();
   const { pageLocale, isMarketingPage } = useSiteLocale();
   const found =
-    SiteLocaleAndPathUtilities.SITE_LANGUAGES.find(
-      (item) => item.locale === pageLocale,
-    ) || SiteLocaleAndPathUtilities.SITE_LANGUAGES[0];
+    SiteLocaleAndPathUtilities.SITE_LANGUAGES.find((item) => item.locale === pageLocale) ||
+    SiteLocaleAndPathUtilities.SITE_LANGUAGES[0];
   if (isMarketingPage) {
     return (
       <Popover
@@ -81,10 +76,7 @@ export function MarketingLanguageSwitcher({
                   <MarketingLanguageSwitcherLink
                     data-element-id="marketing-language-switcher-link"
                     data-element-key={item.locale}
-                    href={SiteLocaleAndPathUtilities.getLocalizedPath(
-                      router.asPath,
-                      item.locale,
-                    )}
+                    href={SiteLocaleAndPathUtilities.getLocalizedPath(router.asPath, item.locale)}
                     hrefLang={item.locale}
                     lang={item.locale}
                     aria-current={matches ? "page" : undefined}

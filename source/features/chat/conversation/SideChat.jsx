@@ -6,7 +6,7 @@ import { i18n } from "@lingui/core";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { GrayDot } from "../../../shared/ui/common/GrayDot.jsx";
+import { GrayDot } from "../ui/GrayDot.jsx";
 import {
   CloseSection,
   SideChatArrowTile,
@@ -71,14 +71,8 @@ export function SideChat({
       const amount = event.clientX - resizeStartRef.current.x;
       const height = event.clientY - resizeStartRef.current.y;
       setRect({
-        width: Math.max(
-          300,
-          Math.min(800, resizeStartRef.current.width + amount),
-        ),
-        height: Math.max(
-          300,
-          Math.min(800, resizeStartRef.current.height + height),
-        ),
+        width: Math.max(300, Math.min(800, resizeStartRef.current.width + amount)),
+        height: Math.max(300, Math.min(800, resizeStartRef.current.height + height)),
       });
     };
     const handleMouseup = () => {

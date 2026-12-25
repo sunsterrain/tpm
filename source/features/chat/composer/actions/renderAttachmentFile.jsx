@@ -10,7 +10,7 @@ export function renderAttachmentFile(
     focusTextInput,
     chatFeatures,
     content,
-    edittingIndex,
+    editingIndex,
     fallbackModel,
     handleMessageContentUpdate,
     modelInfo,
@@ -37,9 +37,7 @@ export function renderAttachmentFile(
       onRemove={() => {
         chatUploadsRef.current.cancelUpload(attachmentFile);
         setDraftAttachments(
-          draftAttachments.filter(
-            (draftAttachment, draftIndex) => draftIndex !== index,
-          ),
+          draftAttachments.filter((draftAttachment, draftIndex) => draftIndex !== index),
         );
       }}
       onPasteAsText={async () => {
@@ -51,9 +49,7 @@ export function renderAttachmentFile(
               previousStateSet.add(attachmentFile.id);
               return previousStateSet;
             });
-            attachmentFileText = await fetchPresignedText(
-              attachmentFile.sync.url,
-            );
+            attachmentFileText = await fetchPresignedText(attachmentFile.sync.url);
           } catch (error) {
             console.error("error fetching attachment", error);
             toast.error(
@@ -77,14 +73,10 @@ export function renderAttachmentFile(
           const selectionStart = textInputRef.current?.selectionStart;
           const selectionEnd = textInputRef.current?.selectionEnd;
           handleMessageContentUpdate(
-            content.slice(0, selectionStart) +
-              attachmentFileText +
-              content.slice(selectionEnd),
+            content.slice(0, selectionStart) + attachmentFileText + content.slice(selectionEnd),
           );
           setDraftAttachments(
-            draftAttachments.filter(
-              (draftAttachment, draftIndex) => draftIndex !== index,
-            ),
+            draftAttachments.filter((draftAttachment, draftIndex) => draftIndex !== index),
           );
           setTimeout(() => {
             focusTextInput(true);
@@ -97,9 +89,7 @@ export function renderAttachmentFile(
         }
         handleMessageContentUpdate(attachmentFileText);
         setDraftAttachments(
-          draftAttachments.filter(
-            (draftAttachment, draftIndex) => draftIndex !== index,
-          ),
+          draftAttachments.filter((draftAttachment, draftIndex) => draftIndex !== index),
         );
         if (textInputRef.current) {
           setTimeout(() => {
@@ -108,15 +98,12 @@ export function renderAttachmentFile(
               textInputRef.current.value.length,
               textInputRef.current.value.length,
             );
-            textInputRef.current?.scrollTo?.(
-              0,
-              textInputRef.current.scrollHeight,
-            );
+            textInputRef.current?.scrollTo?.(0, textInputRef.current.scrollHeight);
           }, 300);
         }
       }}
       onRename={
-        edittingIndex === -1
+        editingIndex === -1
           ? (name) => {
               setDraftAttachments(
                 draftAttachments.map((draftAttachment, draftIndex) =>

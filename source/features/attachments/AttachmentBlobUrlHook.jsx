@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { SYNCABLE_BLOCK_TYPES } from "../../shared/constants/ApplicationConstants.js";
 import { readCachedFileBlob } from "./PresignedResourceFetch.js";
 import { getBlobPresignTokens } from "./getBlobPresignTokens.js";
-import { getBlobObjectURL } from "../../services/storage/ChatStorage.jsx";
+import { getBlobObjectURL } from "../../services/storage/ChatStorage.js";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import {
@@ -71,22 +71,16 @@ export function useAttachmentBlobUrl(attachment) {
         setError("Failed to load synced attachment.");
         setIsLoaded(true);
       }
-    } else if (attachment.metadata?.localBlobID)
-      await updateFlag(attachment.metadata.localBlobID);
+    } else if (attachment.metadata?.localBlobID) await updateFlag(attachment.metadata.localBlobID);
     else if (attachment.metadata?.memoryBlobURL) {
       setBlobURL(attachment.metadata.memoryBlobURL);
       setIsLoaded(true);
     } else {
-      if (
-        attachment.type === "tm_text_file" &&
-        typeof attachment.text == "string"
-      )
+      if (attachment.type === "tm_text_file" && typeof attachment.text == "string")
         return new Blob([attachment.text], {
           type: attachment.metadata?.type || "text/plain",
         });
-      if (
-        !(attachment.metadata?.base64 || typeof attachment.text == "string")
-      ) {
+      if (!(attachment.metadata?.base64 || typeof attachment.text == "string")) {
         setError("No valid blob source found for this attachment.");
       }
       setIsLoaded(true);

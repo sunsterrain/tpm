@@ -3,7 +3,7 @@ import { InfoCircleIcon } from "../../../shared/icons/InfoCircleIcon.jsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
-import { SidebarIconButton } from "../../../shared/ui/SidebarIconButton.jsx";
+import { SidebarIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.jsx";
 import { NarrowResponseIcon } from "./NarrowResponseIcon.jsx";
 import { WidenResponseIcon } from "./WidenResponseIcon.jsx";
@@ -19,10 +19,10 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { RedCornerDot } from "../../../shared/ui/common/RedCornerDot.jsx";
-import { CornerModelIcon } from "../../../shared/ui/text/CornerModelIcon.jsx";
-import { ResponseIconBadge } from "../../../shared/ui/text/ResponseIconBadge.jsx";
-import { ResponseToolButton } from "../../../shared/ui/icons/ResponseToolButton.jsx";
+import { RedCornerDot } from "../ui/RedCornerDot.jsx";
+import { CornerModelIcon } from "../ui/CornerModelIcon.jsx";
+import { ResponseIconBadge } from "../ui/ResponseIconBadge.jsx";
+import { ResponseToolButton } from "../ui/ResponseToolButton.jsx";
 import {
   DeleteSection,
   DeleteText,
@@ -97,16 +97,11 @@ export function ResponseItem({
           isHighlighted ? "sm:outline sm:outline-2 outline-blue-500" : "",
           widenResponse ? "sm:w-[800px]" : "sm:w-[600px]",
           muted && !isHighlighted ? "opacity-50 hover:opacity-100" : "",
-          isPrimary
-            ? "sm:border-green-500"
-            : "sm:border-gray-200 sm:dark:border-gray-600",
+          isPrimary ? "sm:border-green-500" : "sm:border-gray-200 sm:dark:border-gray-600",
         )}
       >
         <SplitRow mb="2">
-          <MultiResponseTitle
-            data-element-id="multi-response-title-button"
-            onClick={onTitleClick}
-          >
+          <MultiResponseTitle data-element-id="multi-response-title-button" onClick={onTitleClick}>
             <Text position="relative">
               {response.combined ? (
                 <ResponseIconBadge>
@@ -159,9 +154,7 @@ export function ResponseItem({
                 onClick={onClickSetPrimary}
                 className={joinClassNames(
                   "dark:hover:text-white/80",
-                  isPrimary
-                    ? "text-green-500"
-                    : "text-gray-400 hover:text-gray-500 ",
+                  isPrimary ? "text-green-500" : "text-gray-400 hover:text-gray-500 ",
                 )}
                 data-tooltip-id="global"
                 data-tooltip-content={_(
@@ -238,9 +231,7 @@ export function ResponseItem({
             showThinkingBlock={showThinkingBlock}
             lookupPluginByCallParam={lookupPluginByCallParam}
           />
-          {response.error ? (
-            <ResponseErrorText>{response.error}</ResponseErrorText>
-          ) : null}
+          {response.error ? <ResponseErrorText>{response.error}</ResponseErrorText> : null}
         </div>
         {readOnly ? null : loading ? (
           <Stack mt="2">

@@ -1,3 +1,4 @@
+import { StatusDot } from "../../shared/ui/StatusDot.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { CUSTOM_PROVIDER } from "../providers/ProviderCatalog.js";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
@@ -11,8 +12,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { SmallFaintSpan } from "../../shared/ui/common/SmallFaintSpan.jsx";
 import { AnimatedTabTrack } from "../../shared/ui/layout/AnimatedTabTrack.jsx";
-import { OrangeStatusDot } from "../../shared/ui/text/OrangeStatusDot.jsx";
-import { ProviderNameColumn } from "../../shared/ui/text/ProviderNameColumn.jsx";
+import { ProviderNameColumn } from "./ui/ProviderNameColumn.jsx";
 import { RoundIconSlot } from "../../shared/ui/text/RoundIconSlot.jsx";
 import {
   ProviderDisabledDot,
@@ -72,8 +72,7 @@ export const ProviderSettingsProviderList = ({
               </Text>
               <SmallFaintSpan>
                 {installedModelsCountByProviderID.all || 0}
-                {" /"} {modelsCountByProviderID.all || 0}{" "}
-                <Trans id="ZsLF7e" /* enabled */ />
+                {" /"} {modelsCountByProviderID.all || 0} <Trans id="ZsLF7e" /* enabled */ />
               </SmallFaintSpan>
             </ProviderNameColumn>
           </ProviderSettingsProviderSelectButton>
@@ -94,10 +93,7 @@ export const ProviderSettingsProviderList = ({
                 onClick={(event) => handleSelectProvider(provider.id, event)}
               >
                 <InlineRow gap="2">
-                  <ModelAndProviderIcons
-                    defaultURL={provider.iconURL}
-                    size="rounded-medium"
-                  />
+                  <ModelAndProviderIcons defaultURL={provider.iconURL} size="rounded-medium" />
                   <ProviderNameColumn>
                     <Text scale="sm" weight="medium">
                       {provider.title}
@@ -134,7 +130,7 @@ export const ProviderSettingsProviderList = ({
                     {checkProviderConfigured(provider.id) ? (
                       <ProviderEnabledDot />
                     ) : installedModelsCountByProviderID[provider.id] >= 1 ? (
-                      <OrangeStatusDot block />
+                      <StatusDot tone="warning" block />
                     ) : (
                       <ProviderDisabledDot />
                     )}

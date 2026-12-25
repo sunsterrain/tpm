@@ -1,18 +1,14 @@
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
-import {
-  formLabelClasses,
-  modelInputClasses,
-  defaultApiEndpoints,
-} from "../modelsHelpers.js";
+import { formLabelClasses, modelInputClasses, defaultApiEndpoints } from "../modelsHelpers.js";
 import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { RequiredLabel } from "../../../shared/ui/common/RequiredLabel.jsx";
-import { ModelFieldLabel } from "../../../shared/ui/blocks/ModelFieldLabel.jsx";
-import { InlineHelpIcon } from "../../../shared/ui/icons/InlineHelpIcon.jsx";
-import { MutedHintRow } from "../../../shared/ui/layout/MutedHintRow.jsx";
+import { RequiredLabel } from "../ui/RequiredLabel.jsx";
+import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
+import { InlineHelpIcon } from "../ui/InlineHelpIcon.jsx";
+import { MutedHintRow } from "../ui/MutedHintRow.jsx";
 
 export function ModelApiOptions({
   apiType,
@@ -260,9 +256,7 @@ export function ModelApiOptions({
               type="text"
               placeholder={getExamplePlaceholder("AKIAIOSFODNN7EXAMPLE")}
               className={modelInputClasses}
-              value={
-                filtered.find((item) => item.key === "awsAccessKey")?.value
-              }
+              value={filtered.find((item) => item.key === "awsAccessKey")?.value}
               onChange={(event) => {
                 setFiltered(
                   filtered.map((item) =>
@@ -284,13 +278,9 @@ export function ModelApiOptions({
             </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-secret-key-input"
-              placeholder={getExamplePlaceholder(
-                "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
-              )}
+              placeholder={getExamplePlaceholder("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
               className={modelInputClasses}
-              value={
-                filtered.find((item) => item.key === "awsSecretKey")?.value
-              }
+              value={filtered.find((item) => item.key === "awsSecretKey")?.value}
               onChange={(event) => {
                 setFiltered(
                   filtered.map((item) =>

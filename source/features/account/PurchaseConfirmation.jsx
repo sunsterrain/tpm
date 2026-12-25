@@ -2,10 +2,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { sleep } from "../../shared/utils/sleep.js";
 import { sorrySomethingWentWrongMessage } from "../../shared/constants/sorrySomethingWentWrongMessage.js";
-import {
-  AB_LANDING_CTA_KEY,
-  AB_PRICING_TIERS_KEY,
-} from "../marketing/experimentKeys.js";
+import { AB_LANDING_CTA_KEY, AB_PRICING_TIERS_KEY } from "../marketing/experimentKeys.js";
 import { readStoredAbVariant } from "../marketing/readStoredAbVariant.js";
 import { ThankYouLicenseNotFound } from "./ThankYouLicenseNotFound.jsx";
 import ConfettiExplosion from "react-confetti-explosion";
@@ -20,13 +17,10 @@ import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { PaddleThankYouCopyLicenseKeyButton } from "../../shared/ui/common/PaddleThankYouCopyLicenseKeyButton.jsx";
+import { PaddleThankYouCopyLicenseKeyButton } from "./ui/PaddleThankYouCopyLicenseKeyButton.jsx";
 import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import {
-  LoadingSection,
-  PurchaseConfirmationColumn,
-} from "./PurchaseConfirmationElements.jsx";
+import { LoadingSection, PurchaseConfirmationColumn } from "./PurchaseConfirmationElements.jsx";
 
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   const { i18n } = useLingui();
@@ -194,9 +188,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
                 />
               </Stack>
               <PaddleThankYouCopyLicenseKeyButton
-                onClick={() =>
-                  navigator.clipboard.writeText(responseData?.licenseKey)
-                }
+                onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
               >
                 {responseData?.licenseKey}
               </PaddleThankYouCopyLicenseKeyButton>
@@ -246,9 +238,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               />
             </Stack>
             <PaddleThankYouCopyLicenseKeyButton
-              onClick={() =>
-                navigator.clipboard.writeText(responseData?.licenseKey)
-              }
+              onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
             >
               {responseData?.licenseKey}
             </PaddleThankYouCopyLicenseKeyButton>

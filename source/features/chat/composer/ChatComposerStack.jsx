@@ -1,3 +1,12 @@
+import {
+  useWorkspaceOptions,
+  useChatPageActions,
+  useChatSession,
+  useComposerModel,
+  useComposerDraft,
+  useMessageActions,
+  useMessageSelection,
+} from "./context/composerContexts.js";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ModelPicker } from "../../models/picker/ModelPicker.jsx";
 import { ConversationActions } from "../conversation/ConversationActions.jsx";
@@ -6,36 +15,26 @@ import { EnabledPlugins } from "../../plugins/EnabledPlugins.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { ComposerToolbar } from "./ComposerToolbar.jsx";
 
-export function ChatComposerStack({
-  allowChangeModel,
-  appendReplyAndSubmit,
-  availableProviderToolIDs,
-  chatFeatures,
-  edittingIndex,
-  fallbackCharacter,
-  getModelInfo,
-  handleModelSettingsClick,
-  handleModelsSelected,
-  handleRegenerate,
-  inert,
-  hasDraftContent,
-  isNewChat,
-  loading,
-  messages,
-  modelInfo,
-  onGlobalModelSettingsClick,
-  onNewChatRequested,
-  onOpenPluginsSetings,
-  selectMode,
-  selectedMultimodelIDs,
-  showBuyButton,
-}) {
+export function ChatComposerStack() {
+  const { allowChangeModel, chatFeatures, showBuyButton } = useWorkspaceOptions();
+  const { onGlobalModelSettingsClick, onNewChatRequested, onOpenPluginsSettings } =
+    useChatPageActions();
+  const { messages, loading, isNewChat } = useChatSession();
+  const {
+    fallbackCharacter,
+    modelInfo,
+    getModelInfo,
+    selectedMultimodelIDs,
+    handleModelsSelected,
+    handleModelSettingsClick,
+    availableProviderToolIDs,
+  } = useComposerModel();
+  const { hasDraftContent, editingIndex, appendReplyAndSubmit, inert } = useComposerDraft();
+  const { regenerateLastMessage } = useMessageActions();
+  const { selectMode } = useMessageSelection();
+
   return (
-    <ComposerToolbar
-      inert={inert}
-      opacity={inert ? "half" : undefined}
-      grayscale={inert}
-    >
+    <ComposerToolbar inert={inert} opacity={inert ? "half" : undefined} grayscale={inert}>
       {isChatFeatureEnabled("modelSettings", chatFeatures) ||
       isChatFeatureEnabled("usePlugins", chatFeatures) ? (
         <Row gap="1">
@@ -44,15 +43,10 @@ export function ChatComposerStack({
               onModelSettingsClick={handleModelSettingsClick}
               onGlobalModelSettingsClick={onGlobalModelSettingsClick}
               fallbackModelIcon={modelInfo?.iconUrl}
-              allowChangeModel={
-                allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel
-              }
+              allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}
               isNewChat={isNewChat}
               selectedMultimodelIDs={selectedMultimodelIDs}
-              showMultiModelSelection={isChatFeatureEnabled(
-                "multiModels",
-                chatFeatures,
-              )}
+              showMultiModelSelection={isChatFeatureEnabled("multiModels", chatFeatures)}
               disabled={loading}
               onModelsSelected={handleModelsSelected}
             />
@@ -61,16 +55,14 @@ export function ChatComposerStack({
             <EnabledPlugins
               allowModifyPlugins={!fallbackCharacter?.isEnforceAssignedPlugins}
               onOpenPluginSettings={(event) => {
-                onOpenPluginsSetings(event);
+                onOpenPluginsSettings(event);
               }}
               hidePluginsOnMobile={showBuyButton}
               characterAssignedPlugins={fallbackCharacter?.assignedPlugins}
               availableProviderToolIDs={availableProviderToolIDs}
               selectedMultimodelIDs={selectedMultimodelIDs}
               getModelInfo={getModelInfo}
-              inactive={
-                selectedMultimodelIDs.length <= 1 && !modelInfo.pluginSupported
-              }
+              inactive={selectedMultimodelIDs.length <= 1 && !modelInfo.pluginSupported}
             />
           ) : null}
         </Row>
@@ -79,15 +71,13 @@ export function ChatComposerStack({
         noShrink
         transition="all"
         ms="auto"
-        clickThrough={hasDraftContent || loading || edittingIndex !== -1}
-        opacity={
-          hasDraftContent || loading || edittingIndex !== -1 ? "none" : "full"
-        }
+        clickThrough={hasDraftContent || loading || editingIndex !== -1}
+        opacity={hasDraftContent || loading || editingIndex !== -1 ? "none" : "full"}
         hidden={selectMode}
       >
         <ConversationActions
           messages={messages}
-          onRegenerate={handleRegenerate}
+          onRegenerate={regenerateLastMessage}
           onNewChatRequested={onNewChatRequested}
           appendReplyAndSubmit={appendReplyAndSubmit}
         />

@@ -5,7 +5,7 @@ export function replyToResponse(
   {
     persistMessages,
     createResponseGenerator,
-    readActiveModelParameters,
+    getActiveModelParameters,
     getErrorMessage,
     chatController,
     chatID,
@@ -52,8 +52,7 @@ export function replyToResponse(
                       content: items,
                       uuid: uuidv4(),
                       createdAt: new Date(),
-                      outputSettings:
-                        pickOutputSettings(activeModelParameters) || {},
+                      outputSettings: pickOutputSettings(activeModelParameters) || {},
                     },
                   ],
                 }
@@ -63,7 +62,7 @@ export function replyToResponse(
       : message,
   );
   persistMessages(mapped);
-  const callback24Result = readActiveModelParameters({
+  const replyModelParameters = getActiveModelParameters({
     modelID: found.model,
   });
   const responseGenerator = createResponseGenerator({
@@ -72,7 +71,7 @@ export function replyToResponse(
       responseID,
       messageUUID,
     },
-    customSystemPrompt: callback24Result.systemMessage,
+    customSystemPrompt: replyModelParameters.systemMessage,
   });
   chatController.setMultiResponseGenerator({
     generator: responseGenerator,
@@ -84,8 +83,7 @@ export function replyToResponse(
   for (const item of mapped) {
     if (item.uuid === messageUUID) {
       historyMessages.push(
-        ...(item.responses?.find((response) => response.id === responseID)
-          ?.messages || []),
+        ...(item.responses?.find((response) => response.id === responseID)?.messages || []),
       );
       break;
     }
@@ -95,7 +93,7 @@ export function replyToResponse(
     model: found.model,
     agentID: fallbackCharacter?.id,
     pluginUUIDs: pluginsInUse.map((item) => item.uuid),
-    generationParams: callback24Result,
+    generationParams: replyModelParameters,
     historyMessages,
     contextVariables: {
       chatID,

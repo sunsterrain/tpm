@@ -18,11 +18,11 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { FeatureItem } from "../../shared/ui/blocks/FeatureItem.jsx";
+import { FeatureItem } from "./ui/FeatureItem.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { RoundIconSlot } from "../../shared/ui/text/RoundIconSlot.jsx";
-import { SettingsSectionSummaryLine } from "../../shared/ui/text/SettingsSectionSummaryLine.jsx";
-import { SummaryChevron } from "../../shared/ui/icons/SummaryChevron.jsx";
+import { SettingsSectionSummaryLine } from "./ui/SettingsSectionSummaryLine.jsx";
+import { SummaryChevron } from "./ui/SummaryChevron.jsx";
 import {
   CloudStorageBuyButton,
   CloudStoragePlanCheckbox,
@@ -51,21 +51,18 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
     setIsDisabled(true);
     setBalanceText("");
     try {
-      const response = await fetch(
-        resolveApiOrigin() + "/api/cloud/storage/buy-more",
-        {
-          body: JSON.stringify({
-            storage,
-            redirect: window.location.href,
-            usePaddle,
-          }),
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
-          method: "POST",
+      const response = await fetch(resolveApiOrigin() + "/api/cloud/storage/buy-more", {
+        body: JSON.stringify({
+          storage,
+          redirect: window.location.href,
+          usePaddle,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
-      );
+        method: "POST",
+      });
       if (response.status >= 400) {
         const json = await response.json();
         const getUpgradeErrorMessage = (responseData) => {
@@ -77,12 +74,9 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
               : null;
             if (!date || Number.isNaN(date.getTime()))
               return i18n._(stripeCloudPlanEndsAtEndMessage);
-            const localeDateString = date.toLocaleDateString(
-              resolveI18nLocale(i18n),
-              {
-                dateStyle: "long",
-              },
-            );
+            const localeDateString = date.toLocaleDateString(resolveI18nLocale(i18n), {
+              dateStyle: "long",
+            });
             return i18n._({
               id: "KgVhl3" /* Your Stripe Cloud plan ends on {stripeEndDate}. You can buy storage here after that. */,
               values: {
@@ -296,9 +290,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
                 {item.features.map((feature) => (
                   <InlineRow gap="2" key={feature.name}>
                     <CurrentPlanCheck />
-                    <Text tone={feature.isHighlighted ? "positive" : "strong"}>
-                      {feature.name}
-                    </Text>
+                    <Text tone={feature.isHighlighted ? "positive" : "strong"}>{feature.name}</Text>
                   </InlineRow>
                 ))}
               </Text>
@@ -326,9 +318,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
           </span>
         </CloudStorageBuyButton>
       </SplitRow>
-      {balanceText ? (
-        <StorageBalanceText role="alert">{balanceText}</StorageBalanceText>
-      ) : null}
+      {balanceText ? <StorageBalanceText role="alert">{balanceText}</StorageBalanceText> : null}
       <FairUseBandwidthIncludedUpgraCard>
         <Trans
           id="vVFBZQ"

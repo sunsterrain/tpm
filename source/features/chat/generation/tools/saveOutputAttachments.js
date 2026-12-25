@@ -1,7 +1,7 @@
 import { ATTACHMENT_FILE_TYPES } from "../../../../shared/constants/ApplicationConstants.js";
 import { dataUrlToFile } from "../../../attachments/AttachmentContentBuilders.js";
 import { metrics } from "@sentry/browser";
-import { createMessageBlock } from "../../../../services/storage/ChatStorage.jsx";
+import { createMessageBlock } from "../../../../services/storage/ChatStorage.js";
 import { toAttachmentReference } from "../../../attachments/AttachmentReferenceResolver.js";
 
 export async function saveOutputAttachments({ blocks, source }) {

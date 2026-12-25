@@ -7,11 +7,8 @@ import { i18n } from "@lingui/core";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
-import { FolderChoiceIcon } from "../../../shared/ui/icons/FolderChoiceIcon.jsx";
-import {
-  FolderSelectItem,
-  FolderSelectRootButton,
-} from "./FolderSelectDialogElements.jsx";
+import { FolderChoiceIcon } from "../ui/FolderChoiceIcon.jsx";
+import { FolderSelectItem, FolderSelectRootButton } from "./FolderSelectDialogElements.jsx";
 
 export function FolderSelectDialog({
   open,

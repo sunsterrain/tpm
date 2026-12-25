@@ -17,12 +17,12 @@ import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { ContainedCardImage } from "../../shared/ui/common/ContainedCardImage.jsx";
-import { FeatureBlurb } from "../../shared/ui/blocks/FeatureBlurb.jsx";
+import { ContainedCardImage } from "./ui/ContainedCardImage.jsx";
+import { FeatureBlurb } from "./ui/FeatureBlurb.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { MemoryExplanationCard } from "../../shared/ui/layout/MemoryExplanationCard.jsx";
-import { MemoryScopeBadge } from "../../shared/ui/layout/MemoryScopeBadge.jsx";
-import { ResponsiveInfoCard } from "../../shared/ui/layout/ResponsiveInfoCard.jsx";
+import { MemoryExplanationCard } from "./ui/MemoryExplanationCard.jsx";
+import { MemoryScopeBadge } from "./ui/MemoryScopeBadge.jsx";
+import { ResponsiveInfoCard } from "./ui/ResponsiveInfoCard.jsx";
 import { ResponsiveTitleBar } from "../../shared/ui/layout/ResponsiveTitleBar.jsx";
 import {
   EnableMemoryCard,
@@ -63,8 +63,7 @@ function Memories() {
     ...DEFAULT_MEMORY_SETTINGS,
     ...(memorySettings || {}),
   };
-  const enableGlobal =
-    options.enableGlobal || options.enableAgent || options.enableProject;
+  const enableGlobal = options.enableGlobal || options.enableAgent || options.enableProject;
   const isMissing = !enableGlobal && !userMemories?.length;
   const matches = isMissing && selectedTab.id === "saved";
   const handleClick = () => {
@@ -86,9 +85,7 @@ function Memories() {
               <Trans id="v8o-Rn" /* Memory */ />
             </Heading>
             <MemoriesIntroduction>
-              <Trans
-                id="0x5sXY" /* Review the facts and notes AI remembers across your chats. */
-              />
+              <Trans id="0x5sXY" /* Review the facts and notes AI remembers across your chats. */ />
             </MemoriesIntroduction>
           </div>
           <ThemedButton
@@ -111,12 +108,7 @@ function Memories() {
             setSelectedTab={setSelectedTab}
           />
         )}
-        <Box
-          fullWidth
-          mt="6"
-          growWide
-          className={matches ? "flex" : "max-w-[800px]"}
-        >
+        <Box fullWidth mt="6" growWide className={matches ? "flex" : "max-w-[800px]"}>
           {selectedTab.id === "settings" ? (
             <SettingsMemoryGlobalToggle />
           ) : isMissing ? (
@@ -132,11 +124,7 @@ function Memories() {
                   id="PCtX1b" /* AI models identify relevant facts and notes throughout your conversations and save them to... */
                 />
               </MemoriesExplanation>
-              <ThemedButton
-                data-element-id="memory-enable-button"
-                mt="5"
-                onClick={handleClick}
-              >
+              <ThemedButton data-element-id="memory-enable-button" mt="5" onClick={handleClick}>
                 <Trans id="Vhf_iw" /* Enable memory */ />
               </ThemedButton>
             </GiveYourAiAMemoryColumn>
@@ -194,9 +182,7 @@ function Memories() {
                   aria-hidden="true"
                 />
                 <FeatureBlurb title={<Trans id="MqHdML" /* Global memory */ />}>
-                  <Trans
-                    id="XrtzXD" /* Shared across all chats, agents, and projects. */
-                  />
+                  <Trans id="XrtzXD" /* Shared across all chats, agents, and projects. */ />
                 </FeatureBlurb>
               </ResponsiveInfoCard>
               <ResponsiveInfoCard>
@@ -205,12 +191,8 @@ function Memories() {
                   alt={""}
                   aria-hidden="true"
                 />
-                <FeatureBlurb
-                  title={<Trans id="Ly46Ke" /* Agent scoped memory */ />}
-                >
-                  <Trans
-                    id="5YWVdq" /* Private to each agent for separate work histories. */
-                  />
+                <FeatureBlurb title={<Trans id="Ly46Ke" /* Agent scoped memory */ />}>
+                  <Trans id="5YWVdq" /* Private to each agent for separate work histories. */ />
                 </FeatureBlurb>
               </ResponsiveInfoCard>
               <ResponsiveInfoCard>
@@ -219,12 +201,8 @@ function Memories() {
                   alt={""}
                   aria-hidden="true"
                 />
-                <FeatureBlurb
-                  title={<Trans id="S57Hbx" /* Project scoped memory */ />}
-                >
-                  <Trans
-                    id="K9eg3N" /* Shared by every chat within the same project folder. */
-                  />
+                <FeatureBlurb title={<Trans id="S57Hbx" /* Project scoped memory */ />}>
+                  <Trans id="K9eg3N" /* Shared by every chat within the same project folder. */ />
                 </FeatureBlurb>
               </ResponsiveInfoCard>
             </ResponsiveGrid>

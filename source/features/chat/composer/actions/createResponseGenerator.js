@@ -5,7 +5,7 @@ import { RemoteModelResponseGenerator } from "../../generation/RemoteModelRespon
 import { loadSkillResourceFromLocalBlob } from "../../generation/ModelResponse.js";
 import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../../../../shared/constants/ApplicationConstants.js";
 import { getOrCreateCachedValue } from "../../../../services/api/ClientCache.js";
-import { getBlobAsDataURL } from "../../../../services/storage/ChatStorage.jsx";
+import { getBlobAsDataURL } from "../../../../services/storage/ChatStorage.js";
 import { getBlobPresignTokens } from "../../../attachments/getBlobPresignTokens.js";
 
 export function createResponseGenerator(
@@ -47,8 +47,7 @@ export function createResponseGenerator(
             ? {
                 ...modelInfo,
                 useTypingMindProxy: true,
-                expireTypingMindProxyAt:
-                  modelsSettings2Entry.expireTypingMindProxyAt,
+                expireTypingMindProxyAt: modelsSettings2Entry.expireTypingMindProxyAt,
               }
             : modelInfo;
         },
@@ -63,23 +62,18 @@ export function createResponseGenerator(
         getPluginByFunctionName: (allPluginID) =>
           allPlugins.find((plugin) => plugin.id === allPluginID),
         getPluginSettingValuesByUUID: (allPluginUUID) => {
-          const found = allPlugins.find(
-            (plugin) => plugin.uuid === allPluginUUID,
-          );
+          const found = allPlugins.find((plugin) => plugin.uuid === allPluginUUID);
           return (found && userPluginSettings[found.id]) || {};
         },
-        getPluginUserCredentialsByUUID: (pluginUUID) =>
-          pluginOAuthTokens?.[pluginUUID],
-        getSystemPrompt: () =>
-          customSystemPrompt ?? activeModelParameters.systemMessage,
+        getPluginUserCredentialsByUUID: (pluginUUID) => pluginOAuthTokens?.[pluginUUID],
+        getSystemPrompt: () => customSystemPrompt ?? activeModelParameters.systemMessage,
         getKnowledgeBaseIndex: listKnowledgeDocuments,
         getKnowledgeBaseQueryResult: searchKnowledge,
         getKnowledgeBaseChunksContent: readKnowledgeDocument,
         getMemoriesByEntity: getScopedMemories,
         getContextSummarySettings: async () => ({
           enabled: contextSummarySettings?.enabled ?? true,
-          prompt:
-            contextSummarySettings?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
+          prompt: contextSummarySettings?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
         }),
         cacheController: getOrCreateCachedValue,
         blobStorageController: {
@@ -115,14 +109,12 @@ export function createResponseGenerator(
         saveChatAttachments,
         getClientPluginSettings: () => {
           const result = {};
-          Object.entries(userPluginSettings).forEach(
-            ([key, userPluginSetting]) => {
-              const found = allPlugins.find((plugin) => plugin.id === key);
-              if (found) {
-                result[found.uuid] = userPluginSetting;
-              }
-            },
-          );
+          Object.entries(userPluginSettings).forEach(([key, userPluginSetting]) => {
+            const found = allPlugins.find((plugin) => plugin.id === key);
+            if (found) {
+              result[found.uuid] = userPluginSetting;
+            }
+          });
           return result;
         },
         getClientPluginCredentials: () => pluginOAuthTokens,

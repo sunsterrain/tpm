@@ -2,12 +2,8 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
-import {
-  initialSyncProgress,
-  syncPhaseOrder,
-  visibleSyncPhases,
-} from "../chat/ChatPage.jsx";
-import { RefreshIcon } from "../../services/storage/ChatStorage.jsx";
+import { initialSyncProgress, syncPhaseOrder, visibleSyncPhases } from "../chat/ChatPage.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import {
   appendProgressSample,
   estimateSyncEta,
@@ -26,7 +22,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { SyncDialogTitle } from "../../shared/ui/text/SyncDialogTitle.jsx";
+import { SyncDialogTitle } from "./ui/SyncDialogTitle.jsx";
 import {
   FirstSyncProgressBar,
   SlowSyncNotice,
@@ -169,13 +165,11 @@ export function InitialSync({ active, failedHint, footer }) {
               </SyncPercentText>
               <Text align="end" scale="sm" tone="grayMuted">
                 {(() => {
-                  if (matches)
-                    return <Trans id="e8n_SQ" /* Opening your workspace… */ />;
+                  if (matches) return <Trans id="e8n_SQ" /* Opening your workspace… */ />;
                   if (!matches2) return <Trans id="JD3In6" /* Starting… */ />;
                   if (secondsRemaining === null)
                     return <Trans id="eqG_ck" /* Estimating time left… */ />;
-                  if (secondsRemaining < 10)
-                    return <Trans id="SA5YVz" /* A few seconds left */ />;
+                  if (secondsRemaining < 10) return <Trans id="SA5YVz" /* A few seconds left */ />;
                   if (secondsRemaining < 55) {
                     const roundedSeconds = 5 * Math.round(secondsRemaining / 5);
                     return (
@@ -241,11 +235,7 @@ export function InitialSync({ active, failedHint, footer }) {
                 <Row as="li" gap="3" textSize="sm" key={syncPhase}>
                   <InlineRow noShrink box="5" justify="center">
                     {stepStatus === "done" ? (
-                      <CheckCircleFilledIcon
-                        width="20px"
-                        height="20px"
-                        className="text-blue-600"
-                      />
+                      <CheckCircleFilledIcon width="20px" height="20px" className="text-blue-600" />
                     ) : stepStatus === "active" ? (
                       <LoadingSpinner className="text-blue-600" />
                     ) : (
@@ -254,9 +244,7 @@ export function InitialSync({ active, failedHint, footer }) {
                   </InlineRow>
                   <Text
                     grow
-                    tone={
-                      stepStatus === "pending" ? "faintGray" : "grayStrongSoft"
-                    }
+                    tone={stepStatus === "pending" ? "faintGray" : "grayStrongSoft"}
                     weight={stepStatus === "active" ? "medium" : undefined}
                   >
                     {syncPhase === SYNC_PHASE.downloading ? (
@@ -270,9 +258,7 @@ export function InitialSync({ active, failedHint, footer }) {
                   {stepStatus === "active" ? (
                     <Text tabular tone="grayMuted">
                       {(() => {
-                        const completedChats = i18n.number(
-                          progress.completedChats,
-                        );
+                        const completedChats = i18n.number(progress.completedChats);
                         if (progress.totalChats > 0) {
                           const totalChats = i18n.number(progress.totalChats);
                           return (
@@ -285,8 +271,7 @@ export function InitialSync({ active, failedHint, footer }) {
                             />
                           );
                         }
-                        return progress.totalChats === null &&
-                          progress.completedChats > 0
+                        return progress.totalChats === null && progress.completedChats > 0
                           ? completedChats
                           : null;
                       })()}

@@ -27,18 +27,15 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
-import { EmptyStateText } from "../../shared/ui/common/EmptyStateText.jsx";
-import { InstalledMark } from "../../shared/ui/text/InstalledMark.jsx";
+import { EmptyStateText } from "./ui/EmptyStateText.jsx";
+import { InstalledMark } from "./ui/InstalledMark.jsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.jsx";
-import { SquareToolbarButton } from "../../shared/ui/buttons/SquareToolbarButton.jsx";
-import { StoreHeaderRow } from "../../shared/ui/layout/StoreHeaderRow.jsx";
-import { StoreInstallButton } from "../../shared/ui/buttons/StoreInstallButton.jsx";
-import { StoreItemCard } from "../../shared/ui/layout/StoreItemCard.jsx";
+import { SquareToolbarButton } from "./ui/SquareToolbarButton.jsx";
+import { StoreHeaderRow } from "./ui/StoreHeaderRow.jsx";
+import { StoreInstallButton } from "./ui/StoreInstallButton.jsx";
+import { StoreItemCard } from "./ui/StoreItemCard.jsx";
 import { TwoLineDescription } from "../../shared/ui/layout/TwoLineDescription.jsx";
-import {
-  OauthText,
-  PluginSettingsGrid,
-} from "./PluginsStoreSelectMultipleButtonElements.jsx";
+import { OauthText, PluginSettingsGrid } from "./PluginsStoreSelectMultipleButtonElements.jsx";
 
 export function PluginsStoreSelectMultipleButton({
   onSelected,
@@ -67,9 +64,7 @@ export function PluginsStoreSelectMultipleButton({
     setPlugin(plugin);
     onDetailChange?.(!!plugin);
   };
-  const filtered = pluginCatalog.filter(
-    (item) => !installedUUIDs.includes(item.uuid),
-  );
+  const filtered = pluginCatalog.filter((item) => !installedUUIDs.includes(item.uuid));
   const items = useMemo(
     () =>
       (showRow ? filtered : pluginCatalog)
@@ -77,12 +72,8 @@ export function PluginsStoreSelectMultipleButton({
         .filter(
           (item) =>
             searchQuery2 === "" ||
-            (item.title || "")
-              .toLowerCase()
-              .includes(searchQuery2.toLowerCase()) ||
-            (item.description || "")
-              .toLowerCase()
-              .includes(searchQuery2.toLowerCase()),
+            (item.title || "").toLowerCase().includes(searchQuery2.toLowerCase()) ||
+            (item.description || "").toLowerCase().includes(searchQuery2.toLowerCase()),
         ),
     [searchQuery2, showRow, filtered, showInternalPlugins],
   );
@@ -126,10 +117,7 @@ export function PluginsStoreSelectMultipleButton({
     </SplitButtonMenuButton>
   ) : null;
   return (
-    <Column
-      fullHeight={!(embedded && !plugin)}
-      minHeightZero={!(embedded && !plugin)}
-    >
+    <Column fullHeight={!(embedded && !plugin)} minHeightZero={!(embedded && !plugin)}>
       <StoreSectionHeader
         hidden={embedded}
         title={hideTitle || plugin ? null : <Trans id="ohUJJM" /* Plugins */ />}
@@ -293,8 +281,7 @@ export function PluginsStoreSelectMultipleButton({
                     if (allPlugins && installedUUIDs.includes(plugin.uuid)) {
                       const found = allPlugins.find(
                         (allPlugin) =>
-                          allPlugin.sourceUUID === plugin.uuid ||
-                          allPlugin.uuid === plugin.uuid,
+                          allPlugin.sourceUUID === plugin.uuid || allPlugin.uuid === plugin.uuid,
                       );
                       if (found?.isOrgPlugin) {
                         onSelectSingleUUID(plugin.uuid);
@@ -317,9 +304,7 @@ export function PluginsStoreSelectMultipleButton({
                           </Paragraph>
                           <Paragraph layout="rowStart" gap="1">
                             {plugin.authenticationType === "AUTH_TYPE_OAUTH" ? (
-                              <OauthText data-tooltip-id="client-plugin-tooltip">
-                                OAuth
-                              </OauthText>
+                              <OauthText data-tooltip-id="client-plugin-tooltip">OAuth</OauthText>
                             ) : null}
                           </Paragraph>
                         </Row>
@@ -341,15 +326,10 @@ export function PluginsStoreSelectMultipleButton({
                           onChange={() => {
                             if (selectedUUIDs.includes(plugin.uuid)) {
                               setSelectedUUIDs((previousUUIDs) =>
-                                previousUUIDs.filter(
-                                  (pluginUUID) => pluginUUID !== plugin.uuid,
-                                ),
+                                previousUUIDs.filter((pluginUUID) => pluginUUID !== plugin.uuid),
                               );
                             } else {
-                              setSelectedUUIDs((previousUUIDs) => [
-                                ...previousUUIDs,
-                                plugin.uuid,
-                              ]);
+                              setSelectedUUIDs((previousUUIDs) => [...previousUUIDs, plugin.uuid]);
                             }
                           }}
                         />

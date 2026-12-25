@@ -9,7 +9,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { ResponsiveCenteredRow } from "../../shared/ui/layout/ResponsiveCenteredRow.jsx";
-import { SlidingArrowRight } from "../../shared/ui/icons/SlidingArrowRight.jsx";
+import { SlidingArrowRight } from "./ui/SlidingArrowRight.jsx";
 import {
   HeroAnnouncementPill,
   HeroBackground,
@@ -28,14 +28,7 @@ import {
   TheBest0FrontendForAi0Section,
 } from "./LandingHeroElements.jsx";
 
-export function LandingHero({
-  title,
-  description,
-  intro,
-  ctaText,
-  benefits,
-  onBuyLicense,
-}) {
+export function LandingHero({ title, description, intro, ctaText, benefits, onBuyLicense }) {
   const { i18n, _ } = useLingui();
   return (
     <TheBest0FrontendForAi0Section as="section">
@@ -139,9 +132,7 @@ export function LandingHero({
       >
         {(
           benefits ||
-          landingBenefitMessages.map((landingBenefitMessage) =>
-            i18n._(landingBenefitMessage),
-          )
+          landingBenefitMessages.map((landingBenefitMessage) => i18n._(landingBenefitMessage))
         ).map((benefit) => (
           <HeroBenefitItem as="li" key={benefit}>
             <HeroBenefitCheck>

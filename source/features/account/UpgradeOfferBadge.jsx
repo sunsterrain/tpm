@@ -12,26 +12,19 @@ import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.jsx";
+import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.js";
 import { OfferIconBadge } from "../../shared/ui/text/OfferIconBadge.jsx";
 import {
   UpgradeOfferBadgeCloseButton,
   UpgradeOfferBadgeOpenButton,
 } from "./UpgradeOfferBadgeElements.jsx";
 
-export function UpgradeOfferBadge({
-  hostConfig,
-  licenseVerified,
-  licensePlan,
-  setOpenBuy,
-}) {
+export function UpgradeOfferBadge({ hostConfig, licenseVerified, licensePlan, setOpenBuy }) {
   const { _ } = useLingui();
   const ActivePromotionHookResult = useActivePromotion();
   const [isOwnApp, setIsOwnApp] = useState(false);
-  const [
-    dismissedUpgradeOfferPromotionIDs,
-    setDismissedUpgradeOfferPromotionIDs,
-  ] = useDismissedUpgradeOfferPromotionIDs({});
+  const [dismissedUpgradeOfferPromotionIDs, setDismissedUpgradeOfferPromotionIDs] =
+    useDismissedUpgradeOfferPromotionIDs({});
   useEffect(() => {
     setIsOwnApp(isOwnAppUrl(window.location.origin));
   }, []);
@@ -43,26 +36,13 @@ export function UpgradeOfferBadge({
           plan: licensePlan,
         })
       : null;
-  const hosted =
-    IS_SELF_HOSTED_BUILD || hostConfig.hosted || hostConfig.managed;
+  const hosted = IS_SELF_HOSTED_BUILD || hostConfig.hosted || hostConfig.managed;
   const isMissing = !!dismissedUpgradeOfferPromotionIDs?.[promotionId];
-  if (
-    !(
-      promotionUpgradePrice &&
-      licenseVerified === true &&
-      isOwnApp &&
-      !hosted &&
-      !isMissing
-    )
-  )
+  if (!(promotionUpgradePrice && licenseVerified === true && isOwnApp && !hosted && !isMissing))
     return null;
   const price = `$${formatPrice(promotionUpgradePrice.price)}`;
   return (
-    <Stack
-      position="relative"
-      padding="2"
-      data-element-id="upgrade-offer-badge"
-    >
+    <Stack position="relative" padding="2" data-element-id="upgrade-offer-badge">
       <UpgradeOfferBadgeOpenButton
         type="button"
         data-element-id="upgrade-offer-badge-open"
@@ -105,12 +85,10 @@ export function UpgradeOfferBadge({
           id: "yz7wBu" /* Close */,
         })}
         onClick={() =>
-          setDismissedUpgradeOfferPromotionIDs(
-            (previousDismissedUpgradeOfferPromotionIDs) => ({
-              ...(previousDismissedUpgradeOfferPromotionIDs || {}),
-              [promotionId]: true,
-            }),
-          )
+          setDismissedUpgradeOfferPromotionIDs((previousDismissedUpgradeOfferPromotionIDs) => ({
+            ...(previousDismissedUpgradeOfferPromotionIDs || {}),
+            [promotionId]: true,
+          }))
         }
       >
         <CloseIcon className="h-4 w-4" aria-hidden="true" />

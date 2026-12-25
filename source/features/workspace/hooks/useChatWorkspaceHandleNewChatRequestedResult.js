@@ -65,7 +65,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   setChats,
   setChatsLoaded,
   setCurrentTab,
-  setDefaultEdittingIndex,
+  setDefaultEditingIndex,
   setDeletedChatIDs,
   setEnabledPluginsMap,
   setIsWorkspaceReady,
@@ -112,14 +112,13 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
 }) {
   const [storedSidebarColorHue] = useSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
   const [resetOpenAIProxyAt, setResetOpenAIProxyAt] = useResetOpenAIProxyAt(0);
-  const [currentCompletionEndpoint, setCurrentCompletionEndpoint] =
-    useCurrentCompletionEndpoint("https://api.openai.com/v1/chat/completions");
+  const [currentCompletionEndpoint, setCurrentCompletionEndpoint] = useCurrentCompletionEndpoint(
+    "https://api.openai.com/v1/chat/completions",
+  );
   const [isCloudLoginOpen, setIsCloudLoginOpen] = useState(false);
   const isLicenseRequired =
     !isLandingPageOpen &&
-    (hostConfig.hosted
-      ? hostConfig.requireLicenseKey
-      : licenseVerified === false);
+    (hostConfig.hosted ? hostConfig.requireLicenseKey : licenseVerified === false);
   const sidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
     ? hostConfig?.sidebarColorHue
     : storedSidebarColorHue;
@@ -137,12 +136,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   });
   const remindBackup = useCallback(() => {
     const cloudToken = Cookies.get("typingmindcloud_token");
-    if (
-      licenseVerified &&
-      hasValidActiveProvider &&
-      !remindBackupDone &&
-      !cloudToken
-    ) {
+    if (licenseVerified && hasValidActiveProvider && !remindBackupDone && !cloudToken) {
       openBackupReminder();
     }
   }, [licenseVerified, remindBackupDone, hasValidActiveProvider]);
@@ -161,7 +155,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     scheduleSync,
     setChatID,
     setCurrentTab,
-    setDefaultEdittingIndex,
+    setDefaultEditingIndex,
     setDeletedChatIDs,
     setIsForkingChat,
     setLastOpenedChatID,
@@ -243,19 +237,11 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
         });
       }
     }
-  }, [
-    query,
-    characterFromLink,
-    findCharacterByID,
-    list,
-    hostConfig.loginRequired,
-  ]);
+  }, [query, characterFromLink, findCharacterByID, list, hostConfig.loginRequired]);
   useEffect(() => {
-    Object.entries(workspaceData.record).forEach(
-      ([key, recordResultRecordEntry]) => {
-        document.body.style.setProperty(key, recordResultRecordEntry);
-      },
-    );
+    Object.entries(workspaceData.record).forEach(([key, recordResultRecordEntry]) => {
+      document.body.style.setProperty(key, recordResultRecordEntry);
+    });
   }, [workspaceData.record]);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -330,9 +316,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
               [AB_LANDING_CTA_KEY]: orAssignAbVariant,
             });
           };
-          if (
-            !(isOwnAppUrl(window.location.origin) && !resolveStoredLocale())
-          ) {
+          if (!(isOwnAppUrl(window.location.origin) && !resolveStoredLocale())) {
             handleTrackVercelEvent();
             return;
           }
@@ -352,8 +336,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     }
   }, [hostConfig, licenseVerified]);
   const getChatData = useCallback(
-    async (targetChatID) =>
-      await chatStoreRef.current.getChatData(targetChatID),
+    async (targetChatID) => await chatStoreRef.current.getChatData(targetChatID),
     [],
   );
   const hasSendFirstMessage = () =>
@@ -405,9 +388,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
         const exp = licensePayload?.payload?.exp;
         if (exp) {
           const daysLeft = Math.floor((exp - Date.now() / 1e3) / 86400);
-          console.warn(
-            `License verification failed. Current expiration date: ${daysLeft} days. `,
-          );
+          console.warn(`License verification failed. Current expiration date: ${daysLeft} days. `);
           if (daysLeft < 3) {
             setIsServerLicenseExpired(true);
           }
@@ -461,11 +442,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   );
   const nowRef = useRef(Date.now());
   useEffect(() => {
-    if (
-      (serverHostConfig?.managed === true &&
-        !serverHostConfig?.requireLicenseKey) ||
-      !licenseKey
-    )
+    if ((serverHostConfig?.managed === true && !serverHostConfig?.requireLicenseKey) || !licenseKey)
       return;
     const interval = () => {
       nowRef.current = Date.now();
@@ -483,12 +460,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       clearInterval(intervalID);
       document.removeEventListener("visibilitychange", handleVisibilitychange);
     };
-  }, [
-    licenseKey,
-    interval2,
-    serverHostConfig?.managed,
-    serverHostConfig?.requireLicenseKey,
-  ]);
+  }, [licenseKey, interval2, serverHostConfig?.managed, serverHostConfig?.requireLicenseKey]);
   useEffect(() => {
     workspaceData.verifyLicenseKeyRef.current = () => {
       if (!lastVerifiedToken && licenseKey) {
@@ -521,28 +493,18 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   const openChat = useCallback(
     (chat, historyState, { replaceURL = true } = {}) => {
       if (replaceURL) {
-        window.history.replaceState(
-          historyState,
-          undefined,
-          "#chat=" + chat.id,
-        );
+        window.history.replaceState(historyState, undefined, "#chat=" + chat.id);
       }
       setChatID(chat.id);
       setCurrentTab("chat");
       setLastOpenedChatID(chat.id);
       setText(chat.title);
-      setDefaultEdittingIndex(-1);
+      setDefaultEditingIndex(-1);
       if (historyState?.search) {
         setShouldScrollToMessage(Date.now());
       }
     },
-    [
-      setChatID,
-      setLastOpenedChatID,
-      setText,
-      setDefaultEdittingIndex,
-      setShouldScrollToMessage,
-    ],
+    [setChatID, setLastOpenedChatID, setText, setDefaultEditingIndex, setShouldScrollToMessage],
   );
   return {
     hasSendFirstMessage,

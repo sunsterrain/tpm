@@ -3,7 +3,7 @@ import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { ConversationMessages } from "../chat/conversation/blocks/ConversationMessages.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { AttachmentViewerProvider } from "../attachments/AttachmentAndImageViewer.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
 import {
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
@@ -44,20 +44,12 @@ export function CharacterSummary({
   const [expandedMessageIDs, setExpandedMessageIDs] = useState(() => new Set());
   const character = chat?.character;
   const { getModelInfo } = useInstalledModels();
-  const found = (chat?.messages || []).find(
-    (message) => message.role === "system",
-  );
-  const items = useMemo(
-    () => chat?.linkedPlugins || found?.plugins || [],
-    [chat, found],
-  );
+  const found = (chat?.messages || []).find((message) => message.role === "system");
+  const items = useMemo(() => chat?.linkedPlugins || found?.plugins || [], [chat, found]);
   const userProfilePicURL =
     chat.userProfilePicURL || found?.userProfilePicURL || overrideUserAvatar;
   const trainingMessagesCount = useMemo(
-    () =>
-      (chat?.messages || []).filter(
-        (message) => message.type === "training-message",
-      ).length,
+    () => (chat?.messages || []).filter((message) => message.type === "training-message").length,
     [chat],
   );
   const toolResponsesByID = useMemo(
@@ -66,9 +58,7 @@ export function CharacterSummary({
         (chat.messages || [])
           .flatMap((message) =>
             message.type === "tm_multi_responses"
-              ? (message.responses || []).flatMap(
-                  (response) => response?.messages || [],
-                )
+              ? (message.responses || []).flatMap((response) => response?.messages || [])
               : message,
           )
           .filter((message) => message?.role === "tool" && message.tool_call_id)
@@ -84,9 +74,7 @@ export function CharacterSummary({
     setToolCall(toolCall);
   }, []);
   const handleArtifactSelect = useCallback((previousState2) => {
-    setExpandedMessageIDs((previousState) =>
-      new Set(previousState).add(previousState2),
-    );
+    setExpandedMessageIDs((previousState) => new Set(previousState).add(previousState2));
   }, []);
   const _ = useCallback(
     (call) => {
@@ -105,13 +93,10 @@ export function CharacterSummary({
       if (call.function)
         return plugins.find((plugin) =>
           Array.isArray(plugin.mcpDetails?.tools)
-            ? plugin.mcpDetails.tools.some(
-                (tool) => tool === call.function.name,
-              )
+            ? plugin.mcpDetails.tools.some((tool) => tool === call.function.name)
             : plugin.id === call.function.name ||
               getPluginFunctions(plugin).some(
-                (pluginFunction) =>
-                  pluginFunction.openaiSpec?.name === call.function.name,
+                (pluginFunction) => pluginFunction.openaiSpec?.name === call.function.name,
               ),
         );
     },
@@ -143,10 +128,7 @@ export function CharacterSummary({
         {character ? (
           <CurrentCharacterRow data-element-id="current-character">
             <Column align="center" justify="center" gap="4">
-              <ResolvedImageAndCharacterAvatar
-                character={character}
-                size="default"
-              />
+              <ResolvedImageAndCharacterAvatar character={character} size="default" />
               <Stack textAlign="center">
                 <Stack textSize="lg" weight="semibold" className="text-balance">
                   {character.title}
@@ -197,13 +179,10 @@ export function CharacterSummary({
                 suppressAvatar,
                 showAvatar = true,
               }) => {
-                const found = message.responses?.find(
-                  (response) => response?.id === responseID,
-                );
+                const found = message.responses?.find((response) => response?.id === responseID);
                 const model = message2.model || found?.model || chat.model;
                 const modelInfo = found?.modelInfo || getModelInfo(model);
-                const artifactsPinned =
-                  collapseArtifacts && !expandedMessageIDs.has(message2.uuid);
+                const artifactsPinned = collapseArtifacts && !expandedMessageIDs.has(message2.uuid);
                 return (
                   <Stack mb="2">
                     <ConversationMessages

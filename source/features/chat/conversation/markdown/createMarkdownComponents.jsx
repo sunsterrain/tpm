@@ -1,6 +1,6 @@
 import { DownloadDocumentIcon } from "../../../../shared/icons/DownloadDocumentIcon.jsx";
 import { topLevelDomains } from "./topLevelDomains.js";
-import { CodeBlock, MermaidDiagram } from "../../../../shared/ui/CodeBlock.jsx";
+import { CodeBlock, MermaidDiagram } from "../CodeBlock.jsx";
 import { ImageAltTextToggle } from "../ImageAltTextToggle.jsx";
 import { ImageContentBlock } from "../ImageContentBlock.jsx";
 import {
@@ -10,7 +10,7 @@ import {
 import { AdminDomainCheck } from "../../../account/AdminDomainCheck.jsx";
 import { TableViewerDialog } from "../TableViewerDialog.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { languages, Highlight } from "../../../../shared/ui/Highlight.jsx";
+import { languages, Highlight } from "../Highlight.jsx";
 import {
   CitationPill,
   ColorSwatch,
@@ -18,10 +18,7 @@ import {
   InlineCodeText,
 } from "./createMarkdownComponentsElements.jsx";
 
-export const createMarkdownComponents = ({
-  showTableActions,
-  showOpenInCodePen,
-} = {}) => ({
+export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen } = {}) => ({
   table: ({ node, inline, className, children, ...rest }) =>
     showTableActions ? (
       <TableViewerDialog className={className} {...rest}>
@@ -44,19 +41,13 @@ export const createMarkdownComponents = ({
           .toLowerCase()
           .match(/^[a-z0-9]+([\-_\.]{1}[a-z0-9]+)*\.[a-z]{2,5}$/)
       ) {
-        const topLevelDomain = domain
-          .trim()
-          .toUpperCase()
-          .split(".")
-          .slice(-1)[0];
+        const topLevelDomain = domain.trim().toUpperCase().split(".").slice(-1)[0];
         if (topLevelDomains.includes(topLevelDomain)) {
           items.push(<AdminDomainCheck domain={domain} key="check-domain" />);
         }
       }
       if (domain.trim().match(/#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})/)) {
-        const backgroundColor = domain
-          .trim()
-          .match(/#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})/)[0];
+        const backgroundColor = domain.trim().match(/#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})/)[0];
         items.push(
           <ColorSwatch
             style={{
@@ -83,9 +74,7 @@ export const createMarkdownComponents = ({
       const [sourceIndices, setSourceIndices] = decodeURIComponent(
         rest.href.replace("#tm-cite:", ""),
       ).split("|");
-      const items = setSourceIndices
-        ? setSourceIndices.split(",").filter(Boolean)
-        : [];
+      const items = setSourceIndices ? setSourceIndices.split(",").filter(Boolean) : [];
       return (
         <CitationPill data-source-indices={sourceIndices}>
           {items.slice(0, 3).map((item, index) => (
@@ -96,16 +85,14 @@ export const createMarkdownComponents = ({
               key={index}
             />
           ))}
-          {items.length > 3 ? (
-            <span className="text-[10px]">+{items.length - 3}</span>
-          ) : null}
+          {items.length > 3 ? <span className="text-[10px]">+{items.length - 3}</span> : null}
         </CitationPill>
       );
     }
     if (rest.href && rest.href.startsWith("#tm-file:")) {
-      const [fileIndex, fileName] = decodeURIComponent(
-        rest.href.replace("#tm-file:", ""),
-      ).split("|");
+      const [fileIndex, fileName] = decodeURIComponent(rest.href.replace("#tm-file:", "")).split(
+        "|",
+      );
       return (
         <DownloadPill data-file-index={fileIndex}>
           <DownloadDocumentIcon className="w-3 h-3" />
@@ -116,9 +103,7 @@ export const createMarkdownComponents = ({
       return (
         <ImageContentBlock
           inline={true}
-          attachmentID={decodeURIComponent(
-            rest.href.slice(TM_ATTACHMENT_HASH_PREFIX.length),
-          )}
+          attachmentID={decodeURIComponent(rest.href.slice(TM_ATTACHMENT_HASH_PREFIX.length))}
         >
           {children}
         </ImageContentBlock>
@@ -148,16 +133,11 @@ export const createMarkdownComponents = ({
     rest.src && rest.src.startsWith(TM_ATTACHMENT_HASH_PREFIX) ? (
       <ImageContentBlock
         renderVideo={true}
-        attachmentID={decodeURIComponent(
-          rest.src.slice(TM_ATTACHMENT_HASH_PREFIX.length),
-        )}
+        attachmentID={decodeURIComponent(rest.src.slice(TM_ATTACHMENT_HASH_PREFIX.length))}
         alt={rest.alt}
       />
     ) : (
-      <ImageAltTextToggle
-        className={(className || "") + " error-fallback-gray"}
-        {...rest}
-      />
+      <ImageAltTextToggle className={(className || "") + " error-fallback-gray"} {...rest} />
     ),
   pre({ node, children, ...rest }) {
     const parameters = node.children?.[0];
@@ -171,8 +151,8 @@ export const createMarkdownComponents = ({
       parameters.properties?.className?.includes("language-attachment")
     ) {
       const trimmed = parameters.children?.[0]?.value?.trim() || "";
-      const found = [TM_ATTACHMENT_HASH_PREFIX, TM_ATTACHMENT_URL_PREFIX].find(
-        (item) => trimmed.startsWith(item),
+      const found = [TM_ATTACHMENT_HASH_PREFIX, TM_ATTACHMENT_URL_PREFIX].find((item) =>
+        trimmed.startsWith(item),
       );
       const attachmentID = found ? trimmed.slice(found.length) : "";
       if (/^[A-Za-z0-9_-]+$/.test(attachmentID))
@@ -194,11 +174,7 @@ export const createMarkdownComponents = ({
     if (inline) return <InlineCodeText dir="ltr">{children}</InlineCodeText>;
     const language2 = languages.includes(language) ? language : "text";
     return (
-      <CodeBlock
-        code={children[0]}
-        language={language}
-        showOpenInCodePen={showOpenInCodePen}
-      >
+      <CodeBlock code={children[0]} language={language} showOpenInCodePen={showOpenInCodePen}>
         <Highlight
           language={language2}
           customStyle={{

@@ -12,12 +12,11 @@ import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { GrayBodyBlock } from "../../shared/ui/common/GrayBodyBlock.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.jsx";
-import { SmallLoadingSpinner } from "../../shared/ui/icons/SmallLoadingSpinner.jsx";
+import { SmallLoadingSpinner } from "./ui/SmallLoadingSpinner.jsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.jsx";
-import { StoreTitleRow } from "../../shared/ui/layout/StoreTitleRow.jsx";
+import { StoreTitleRow } from "./ui/StoreTitleRow.jsx";
 import {
   CurrentlyOnlyAccSection,
   CurrentlyOnlyAccText,
@@ -112,9 +111,7 @@ export function McpsStoreDetailBreadcrumbButton({
               <Heading level={4} weight="semibold" mb="2">
                 <Trans id="Nu4oKW" /* Description */ />
               </Heading>
-              <Paragraph tone="grayLabel">
-                {selectedServer.description}
-              </Paragraph>
+              <Paragraph tone="grayLabel">{selectedServer.description}</Paragraph>
             </div>
             {selectedServer.author ||
             selectedServer.documentation ||
@@ -159,8 +156,7 @@ export function McpsStoreDetailBreadcrumbButton({
                       >
                         <Trans id="TvY_XA" /* Documentation */ />
                       </TextLink>
-                      {(selectedServer.support ||
-                        selectedServer.privacyPolicy) && (
+                      {(selectedServer.support || selectedServer.privacyPolicy) && (
                         <Text tone="faintGray">•</Text>
                       )}
                     </>
@@ -176,9 +172,7 @@ export function McpsStoreDetailBreadcrumbButton({
                       >
                         <Trans id="XYLcNv" /* Support */ />
                       </TextLink>
-                      {selectedServer.privacyPolicy && (
-                        <Text tone="faintGray">•</Text>
-                      )}
+                      {selectedServer.privacyPolicy && <Text tone="faintGray">•</Text>}
                     </>
                   ) : null}
                   {selectedServer.privacyPolicy ? (
@@ -206,11 +200,7 @@ export function McpsStoreDetailBreadcrumbButton({
                   data-element-id="mcps-store-detail-warning-toggle-button"
                   onClick={() => setIsExpanded(!isExpanded)}
                 >
-                  {isExpanded ? (
-                    <WarningExpandedChevron />
-                  ) : (
-                    <WarningCollapsedChevron />
-                  )}
+                  {isExpanded ? <WarningExpandedChevron /> : <WarningCollapsedChevron />}
                   <Text tone="dangerStrong" scale="sm" weight="medium">
                     <Trans
                       id="2ie2kg"
@@ -233,14 +223,10 @@ export function McpsStoreDetailBreadcrumbButton({
                     {oauthCallbackURL ? (
                       <Stack mb="3">
                         <YourWorkspaceRedirectUrlText>
-                          <Trans
-                            id="xYbbJs" /* Your workspace redirect URL: */
-                          />
+                          <Trans id="xYbbJs" /* Your workspace redirect URL: */ />
                         </YourWorkspaceRedirectUrlText>
                         <Row gap="2">
-                          <OauthCallbackText>
-                            {oauthCallbackURL}
-                          </OauthCallbackText>
+                          <OauthCallbackText>{oauthCallbackURL}</OauthCallbackText>
                           <CopyContentButton content={oauthCallbackURL} />
                         </Row>
                       </Stack>
@@ -269,11 +255,8 @@ export function McpsStoreDetailBreadcrumbButton({
                               >
                                 <Trans id="TvY_XA" /* Documentation */ />
                               </TextLink>
-                              {(selectedServer.support ||
-                                selectedServer.author?.url) && (
-                                <span className="text-red-400 dark:text-red-500">
-                                  •
-                                </span>
+                              {(selectedServer.support || selectedServer.author?.url) && (
+                                <span className="text-red-400 dark:text-red-500">•</span>
                               )}
                             </>
                           ) : null}
@@ -289,9 +272,7 @@ export function McpsStoreDetailBreadcrumbButton({
                                 <Trans id="XYLcNv" /* Support */ />
                               </TextLink>
                               {selectedServer.author?.url && (
-                                <span className="text-red-400 dark:text-red-500">
-                                  •
-                                </span>
+                                <span className="text-red-400 dark:text-red-500">•</span>
                               )}
                             </>
                           ) : null}
@@ -323,7 +304,7 @@ export function McpsStoreDetailBreadcrumbButton({
                 <Heading level={4} weight="semibold" mb="1">
                   <Trans id="drkIWs" /* Connector URL */ />
                 </Heading>
-                <GrayBodyBlock>
+                <Text as="div" tone="grayLabel">
                   <TextLink
                     data-element-id="mcps-store-detail-url-link"
                     href={selectedServer.url}
@@ -334,7 +315,7 @@ export function McpsStoreDetailBreadcrumbButton({
                   >
                     {selectedServer.url}
                   </TextLink>
-                </GrayBodyBlock>
+                </Text>
               </div>
             ) : null}
             {selectedServer.toolNames && selectedServer.toolNames.length > 0 ? (

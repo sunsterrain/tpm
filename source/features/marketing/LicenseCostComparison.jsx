@@ -11,8 +11,8 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { ComparisonFeatureRow } from "../../shared/ui/layout/ComparisonFeatureRow.jsx";
-import { FeatureMarkSlot } from "../../shared/ui/text/FeatureMarkSlot.jsx";
+import { ComparisonFeatureRow } from "./ui/ComparisonFeatureRow.jsx";
+import { FeatureMarkSlot } from "./ui/FeatureMarkSlot.jsx";
 import {
   ChatGptPlusClaudeProRow,
   ChatGptPlusClaudeProSection,
@@ -76,39 +76,24 @@ export function LicenseCostComparison() {
             {licenseComparisonRows.map((licenseComparisonRow, index) => (
               <ResponsiveGrid columns={12} key={licenseComparisonRow.label.id}>
                 <ComparisonFeatureLabel
-                  className={joinClassNames(
-                    "col-span-3",
-                    index > 0 ? text : "",
-                  )}
+                  className={joinClassNames("col-span-3", index > 0 ? text : "")}
                 >
                   {i18n._(licenseComparisonRow.label)}
                 </ComparisonFeatureLabel>
                 <ComparisonFeatureRow
-                  className={joinClassNames(
-                    "col-span-5",
-                    index > 0 ? text : "",
-                  )}
+                  className={joinClassNames("col-span-5", index > 0 ? text : "")}
                 >
                   <span className="sm:mt-0.5">{textNode}</span>
                   <span>
-                    <FeatureDescription
-                      features={licenseComparisonRow.typingmind}
-                      i18n={i18n}
-                    />
+                    <FeatureDescription features={licenseComparisonRow.typingmind} i18n={i18n} />
                   </span>
                 </ComparisonFeatureRow>
                 <ComparisonFeatureRow
-                  className={joinClassNames(
-                    "col-span-4",
-                    index > 0 ? text : "",
-                  )}
+                  className={joinClassNames("col-span-4", index > 0 ? text : "")}
                 >
                   <span className="sm:mt-0.5">{textNode2}</span>
                   <span>
-                    <FeatureDescription
-                      features={licenseComparisonRow.subs}
-                      i18n={i18n}
-                    />
+                    <FeatureDescription features={licenseComparisonRow.subs} i18n={i18n} />
                   </span>
                 </ComparisonFeatureRow>
               </ResponsiveGrid>
@@ -118,12 +103,7 @@ export function LicenseCostComparison() {
         </Stack>
         <TypingMindList>
           {licenseComparisonRows.map((licenseComparisonRow) => (
-            <Stack
-              as="li"
-              padding="4"
-              space="3"
-              key={licenseComparisonRow.label.id}
-            >
+            <Stack as="li" padding="4" space="3" key={licenseComparisonRow.label.id}>
               <Paragraph scale="sm" weight="semibold" tone="bodyLight">
                 {i18n._(licenseComparisonRow.label)}
               </Paragraph>
@@ -141,10 +121,7 @@ export function LicenseCostComparison() {
                   </InlineRow>
                 </Row>
                 <Paragraph tone="ink" scale="sm" ps="6">
-                  <FeatureDescription
-                    features={licenseComparisonRow.typingmind}
-                    i18n={i18n}
-                  />
+                  <FeatureDescription features={licenseComparisonRow.typingmind} i18n={i18n} />
                 </Paragraph>
               </TypingMindCard>
               <Stack space="2" rounded="xl" px="3">
@@ -153,10 +130,7 @@ export function LicenseCostComparison() {
                   <span>ChatGPT Plus / Claude Pro</span>
                 </ChatGptPlusClaudeProRow>
                 <Paragraph tone="ink" scale="sm" ps="6">
-                  <FeatureDescription
-                    features={licenseComparisonRow.subs}
-                    i18n={i18n}
-                  />
+                  <FeatureDescription features={licenseComparisonRow.subs} i18n={i18n} />
                 </Paragraph>
               </Stack>
             </Stack>

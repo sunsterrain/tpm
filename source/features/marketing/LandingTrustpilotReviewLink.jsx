@@ -14,18 +14,14 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { SlidingArrowRight } from "../../shared/ui/icons/SlidingArrowRight.jsx";
+import { SlidingArrowRight } from "./ui/SlidingArrowRight.jsx";
 import {
   BuiltFor0ProUsers0Grid,
   BuiltFor0ProUsers0Heading,
   BuiltFor0ProUsers0Section,
 } from "./LandingTrustpilotReviewLinkElements.jsx";
 
-export function LandingTrustpilotReviewLink({
-  _,
-  p: handleThemedButtonClick,
-  ctaText,
-}) {
+export function LandingTrustpilotReviewLink({ _, p: handleThemedButtonClick, ctaText }) {
   return (
     <Stack as="section" space="10">
       <BuiltFor0ProUsers0Section

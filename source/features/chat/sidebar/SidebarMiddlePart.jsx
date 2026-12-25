@@ -8,7 +8,7 @@ import { ExpandVerticalIcon } from "../../../shared/icons/ExpandVerticalIcon.jsx
 import { CollapseVerticalIcon } from "../../../shared/icons/CollapseVerticalIcon.jsx";
 import { DroppableArea } from "./DroppableArea.jsx";
 import { v4 as uuidv4 } from "uuid";
-import { SidebarThemedIconButton } from "../../../shared/ui/SidebarIconButton.jsx";
+import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { asArray } from "../../../shared/utils/data.js";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -20,7 +20,7 @@ import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import { FolderMenuPanel } from "../../../shared/ui/menus/FolderMenuPanel.jsx";
-import { FolderMenuTrigger } from "../../../shared/ui/buttons/FolderMenuTrigger.jsx";
+import { FolderMenuTrigger } from "../ui/FolderMenuTrigger.jsx";
 import { NoResultsSection } from "./NoResultsSection.jsx";
 
 export function SidebarMiddlePart({
@@ -99,8 +99,7 @@ export function SidebarMiddlePart({
           <div
             onClick={() => {
               setFolderCategoryExpanded(
-                (previousFolderCategoryExpanded) =>
-                  !previousFolderCategoryExpanded,
+                (previousFolderCategoryExpanded) => !previousFolderCategoryExpanded,
               );
             }}
             data-element-id="folders-category-toggle-button"
@@ -175,8 +174,7 @@ export function SidebarMiddlePart({
                   });
                   setFolderCategoryExpanded(true);
                   setNewFolderIDs(
-                    (previousNewFolderIDs) =>
-                      new Set([...previousNewFolderIDs, text]),
+                    (previousNewFolderIDs) => new Set([...previousNewFolderIDs, text]),
                   );
                 }}
                 data-element-id="create-new-folder"
@@ -196,14 +194,8 @@ export function SidebarMiddlePart({
                   aria-label={i18n._({
                     id: "oQ_KtC" /* Folder actions */,
                   })}
-                  variant={
-                    resolvedSidebarTheme === "always-dark"
-                      ? "sidebarDark"
-                      : "sidebar"
-                  }
-                  mutedText={
-                    resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"
-                  }
+                  variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
+                  mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
                   className="group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto"
                   onClick={(event) => event.stopPropagation()}
                 >
@@ -221,19 +213,15 @@ export function SidebarMiddlePart({
                         data-element-id="sidebar-folders-expand-all-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
-                          const mapped = asArray(folderList).map(
-                            (folder) => folder.id,
-                          );
+                          const mapped = asArray(folderList).map((folder) => folder.id);
                           const options = {};
                           mapped.forEach((item) => {
                             options[item] = true;
                           });
-                          setSavedFolderOpenState(
-                            (previousSavedFolderOpenState) => ({
-                              ...previousSavedFolderOpenState,
-                              ...options,
-                            }),
-                          );
+                          setSavedFolderOpenState((previousSavedFolderOpenState) => ({
+                            ...previousSavedFolderOpenState,
+                            ...options,
+                          }));
                         }}
                         className={
                           "jsx-7078ffb922cb3c38 " +
@@ -243,10 +231,7 @@ export function SidebarMiddlePart({
                           ) || "")
                         }
                       >
-                        <ExpandVerticalIcon
-                          className="me-2 h-4 w-4"
-                          aria-hidden="true"
-                        />
+                        <ExpandVerticalIcon className="me-2 h-4 w-4" aria-hidden="true" />
                         <Trans id="OlAl5i" /* Expand all */ />
                       </button>
                     </MenuItem>
@@ -255,19 +240,15 @@ export function SidebarMiddlePart({
                         data-element-id="sidebar-folders-collapse-all-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
-                          const mapped = asArray(folderList).map(
-                            (folder) => folder.id,
-                          );
+                          const mapped = asArray(folderList).map((folder) => folder.id);
                           const options = {};
                           mapped.forEach((item) => {
                             options[item] = false;
                           });
-                          setSavedFolderOpenState(
-                            (previousSavedFolderOpenState) => ({
-                              ...previousSavedFolderOpenState,
-                              ...options,
-                            }),
-                          );
+                          setSavedFolderOpenState((previousSavedFolderOpenState) => ({
+                            ...previousSavedFolderOpenState,
+                            ...options,
+                          }));
                         }}
                         className={
                           "jsx-7078ffb922cb3c38 " +
@@ -277,10 +258,7 @@ export function SidebarMiddlePart({
                           ) || "")
                         }
                       >
-                        <CollapseVerticalIcon
-                          className="me-2 h-4 w-4"
-                          aria-hidden="true"
-                        />
+                        <CollapseVerticalIcon className="me-2 h-4 w-4" aria-hidden="true" />
                         <Trans id="qvWGzP" /* Collapse all */ />
                       </button>
                     </MenuItem>
@@ -321,9 +299,7 @@ export function SidebarMiddlePart({
                 <Trans id="nfEdoc" /* No chats yet */ />
               </Paragraph>
               <Paragraph className="jsx-7078ffb922cb3c38" scale="xs">
-                <Trans
-                  id="zOYG6Z" /* Click the button above to start a new chat */
-                />
+                <Trans id="zOYG6Z" /* Click the button above to start a new chat */ />
               </Paragraph>
             </div>
           )
@@ -338,9 +314,7 @@ export function SidebarMiddlePart({
                 .filter(
                   (folder) =>
                     !folder.parentID ||
-                    !visibleFolders.some(
-                      (visibleFolder) => visibleFolder.id === folder.parentID,
-                    ),
+                    !visibleFolders.some((visibleFolder) => visibleFolder.id === folder.parentID),
                 )
                 .map(renderFolder)
             : null}

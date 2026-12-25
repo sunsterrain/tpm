@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { WifiIcon } from "../../shared/icons/WifiIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { McpSetupPanel } from "../plugins/McpSetupPanel.jsx";
@@ -7,7 +8,6 @@ import { Trans } from "@lingui/react";
 import { useState } from "react";
 import { McpServersSetupConnectorButton } from "./McpServersSetupConnectorButton.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { GraySmallNote } from "../../shared/ui/common/GraySmallNote.jsx";
 import {
   GraySmallNoteColumn,
   SetupMcpConnectorSection,
@@ -18,11 +18,9 @@ export function SettingsMcpSetupButton({ onPluginShortcutClick }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <GraySmallNoteColumn>
-      <GraySmallNote>
-        <Trans
-          id="cBimSo" /* MCP enables LLMs to access custom tools and services. */
-        />
-      </GraySmallNote>
+      <Text as="div" scale="sm" tone="captionGray">
+        <Trans id="cBimSo" /* MCP enables LLMs to access custom tools and services. */ />
+      </Text>
       {savedMCPConnectorDetails ? (
         <Stack fullWidth>
           <McpServersSetupConnectorButton

@@ -3,22 +3,16 @@ import { useLingui, Trans } from "@lingui/react";
 import { McpConnectorDialog } from "./McpConnectorDialog.jsx";
 import { PluginOAuthAuthentication } from "./PluginOAuthAuthentication.jsx";
 import { DocumentFormatIcon } from "./documentFormatFeatures.jsx";
-import {
-  PluginOAuthCredentialsForm,
-  PluginOverview,
-} from "./PluginOAuthCredentialsForm.jsx";
+import { PluginOAuthCredentialsForm, PluginOverview } from "./PluginOAuthCredentialsForm.jsx";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.jsx";
 import { useUserMcpConnections } from "./useUserMcpConnections.js";
 import { useMemo, useState } from "react";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
 import { McpConnectorClient } from "./McpConnectorClient.js";
 import { TOOLBOX_PLUGIN } from "./Toolbox.js";
 import { getOAuthCallbackURL } from "./pluginConnections.js";
 import { McpToolsList } from "./McpToolsList.jsx";
-import {
-  McpConnectorSettings,
-  McpConnectorCredentialsForm,
-} from "./McpConnectorSettings.jsx";
+import { McpConnectorSettings, McpConnectorCredentialsForm } from "./McpConnectorSettings.jsx";
 import { PluginSettingTranslations } from "./PluginSettingTranslations.js";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
@@ -38,10 +32,7 @@ import {
   SourceRow,
   ThisPluginHasFunctionSSection,
 } from "./PluginDetailsAndSettingsElements.jsx";
-import {
-  useEnabledPluginsMap,
-  useUserPluginSettings,
-} from "./pluginPreferences.js";
+import { useEnabledPluginsMap, useUserPluginSettings } from "./pluginPreferences.js";
 
 const options = {
   toolbox_run_js: "JavaScript",
@@ -80,9 +71,7 @@ export function PluginDetailsAndSettings({ plugin }) {
     [userPluginSettings, plugin.id],
   );
   const connectionTestFunction = async ({ url, authToken }) => {
-    await new Promise((resolve) =>
-      setTimeout(resolve, 1e3 * Math.random() + 1e3),
-    );
+    await new Promise((resolve) => setTimeout(resolve, 1e3 * Math.random() + 1e3));
     const mcpConnectorClient = new McpConnectorClient({
       url,
       authToken,
@@ -114,9 +103,7 @@ export function PluginDetailsAndSettings({ plugin }) {
               )
                 ? "MCP Connector"
                 : null,
-              plugin.mcpHttpPlugin && userMcpConnection?.tools?.length
-                ? "Tools"
-                : null,
+              plugin.mcpHttpPlugin && userMcpConnection?.tools?.length ? "Tools" : null,
               !plugin.mcpHttpPlugin ? "Functions" : null,
             ]),
       ]
@@ -130,10 +117,7 @@ export function PluginDetailsAndSettings({ plugin }) {
               enabledPluginsMap[plugin.id]?.enabled &&
               !!plugin.userSettings &&
               plugin.userSettings.some((userSetting) => {
-                if (
-                  userSetting.required &&
-                  !userPluginSettings?.[plugin.id]?.[userSetting.name]
-                )
+                if (userSetting.required && !userPluginSettings?.[plugin.id]?.[userSetting.name])
                   return true;
               }),
           };
@@ -144,9 +128,7 @@ export function PluginDetailsAndSettings({ plugin }) {
   return (
     <Column fullHeight minHeightZero>
       <Stack noShrink>
-        {plugin.mcpHttpPlugin ? (
-          <McpConnectorDialog connectionID={plugin.id} />
-        ) : null}
+        {plugin.mcpHttpPlugin ? <McpConnectorDialog connectionID={plugin.id} /> : null}
         <TabBar
           data-element-id="plugins-settings-tab"
           tabList={tabList}
@@ -167,13 +149,7 @@ export function PluginDetailsAndSettings({ plugin }) {
                 />
               </Paragraph>
             ) : (
-              <Paragraph
-                layout="row"
-                justify="center"
-                tone="soft"
-                padding="4"
-                italic
-              >
+              <Paragraph layout="row" justify="center" tone="soft" padding="4" italic>
                 <Trans id="LQLgsn" /* Plugin overview not available */ />
               </Paragraph>
             )}
@@ -205,14 +181,13 @@ export function PluginDetailsAndSettings({ plugin }) {
                 disabledToolNames={userMcpConnection.disabledToolNames || []}
                 onChange={(event) => {
                   setUserMcpConnections((previousUserMcpConnections) =>
-                    previousUserMcpConnections.map(
-                      (previousUserMcpConnection) =>
-                        previousUserMcpConnection.id === userMcpConnection.id
-                          ? {
-                              ...previousUserMcpConnection,
-                              disabledToolNames: event,
-                            }
-                          : previousUserMcpConnection,
+                    previousUserMcpConnections.map((previousUserMcpConnection) =>
+                      previousUserMcpConnection.id === userMcpConnection.id
+                        ? {
+                            ...previousUserMcpConnection,
+                            disabledToolNames: event,
+                          }
+                        : previousUserMcpConnection,
                     ),
                   );
                 }}
@@ -232,15 +207,12 @@ export function PluginDetailsAndSettings({ plugin }) {
             </Stack>
             {pluginFunctions.map((pluginFunction) => (
               <Row mt="2" justify="start" gap="2" key={pluginFunction.id}>
-                {plugin.uuid === TOOLBOX_PLUGIN.uuid &&
-                options[pluginFunction.id] ? (
+                {plugin.uuid === TOOLBOX_PLUGIN.uuid && options[pluginFunction.id] ? (
                   <CenteredRow box="8" noShrink>
                     <DocumentFormatIcon name={options[pluginFunction.id]} />
                   </CenteredRow>
                 ) : (
-                  <McpConnectorSettings
-                    type={pluginFunction.implementationType}
-                  />
+                  <McpConnectorSettings type={pluginFunction.implementationType} />
                 )}
                 <Stack weight="medium" textSize="sm">
                   {pluginFunction.name}
@@ -272,8 +244,7 @@ export function PluginDetailsAndSettings({ plugin }) {
         ) : null}
         {id === "Auth" ? (
           <Column gap="4">
-            {plugin.authenticationType !== "AUTH_TYPE_OAUTH" ||
-            plugin.isServerPlugin ? null : (
+            {plugin.authenticationType !== "AUTH_TYPE_OAUTH" || plugin.isServerPlugin ? null : (
               <>
                 <Paragraph scale="xs" tone="soft">
                   <Trans
@@ -313,12 +284,7 @@ export function PluginDetailsAndSettings({ plugin }) {
 const remarkPlugins = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks];
 const components = {
   a: ({ node, inline, className, children, ...rest }) => (
-    <a
-      className={className}
-      {...rest}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a className={className} {...rest} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   ),

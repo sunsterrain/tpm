@@ -1,12 +1,9 @@
 import { listMessageEntries } from "../chatStorageHelpers.js";
-import { chatStorage } from "../ChatStorage.jsx";
+import { chatStorage } from "../ChatStorage.js";
 import { getLocalStorage } from "../Storage.js";
 
 export const removeUnusedOpenRouterImages = async () => {
-  if (
-    getLocalStorage().getItem("TM_MIGRATE_OPENROUTER_UNUSED_IMAGES") === "done"
-  )
-    return;
+  if (getLocalStorage().getItem("TM_MIGRATE_OPENROUTER_UNUSED_IMAGES") === "done") return;
   const allChatIDs = await chatStorage.getAllChatIDs();
   const updatedChatIDs = [];
   for (const item of allChatIDs) {
@@ -31,10 +28,7 @@ export const removeUnusedOpenRouterImages = async () => {
     }
   }
   if (updatedChatIDs.length > 0) {
-    console.log(
-      "Migrated Openrouter message images for chats:",
-      updatedChatIDs,
-    );
+    console.log("Migrated Openrouter message images for chats:", updatedChatIDs);
   }
   getLocalStorage().setItem("TM_MIGRATE_OPENROUTER_UNUSED_IMAGES", "done");
 };

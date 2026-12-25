@@ -2,7 +2,7 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
-import { RefreshIcon } from "../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { CloudIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
@@ -21,15 +21,15 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
-import { GreenBanner } from "../../shared/ui/common/GreenBanner.jsx";
+import { GreenBanner } from "./ui/GreenBanner.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { ConnectorArrowEnd } from "../../shared/ui/layout/ConnectorArrowEnd.jsx";
-import { ConnectorArrowStart } from "../../shared/ui/layout/ConnectorArrowStart.jsx";
-import { ConnectorDeviceColumn } from "../../shared/ui/layout/ConnectorDeviceColumn.jsx";
-import { ConnectorDeviceLabel } from "../../shared/ui/text/ConnectorDeviceLabel.jsx";
-import { ConnectorDeviceTile } from "../../shared/ui/layout/ConnectorDeviceTile.jsx";
-import { ConnectorLinkLine } from "../../shared/ui/layout/ConnectorLinkLine.jsx";
-import { ConnectorToolButton } from "../../shared/ui/icons/ConnectorToolButton.jsx";
+import { ConnectorArrowEnd } from "./ui/ConnectorArrowEnd.jsx";
+import { ConnectorArrowStart } from "./ui/ConnectorArrowStart.jsx";
+import { ConnectorDeviceColumn } from "./ui/ConnectorDeviceColumn.jsx";
+import { ConnectorDeviceLabel } from "./ui/ConnectorDeviceLabel.jsx";
+import { ConnectorDeviceTile } from "./ui/ConnectorDeviceTile.jsx";
+import { ConnectorLinkLine } from "./ui/ConnectorLinkLine.jsx";
+import { ConnectorToolButton } from "./ui/ConnectorToolButton.jsx";
 import {
   CheckingColumn,
   CloudConnectorIcon,
@@ -53,19 +53,12 @@ import {
   YourDeviceRow,
 } from "./ConnectorDialogElements.jsx";
 
-export function ConnectorDialog({
-  open,
-  setOpen,
-  onSelect,
-  currentConnectorID,
-}) {
+export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID }) {
   const { getAvailableConnectors } = useMcpClients();
   const { savedMCPConnectorDetails } = useMcpConnector();
   const { cloudTokenPayload } = useCloudToken();
   const availableConnectors = getAvailableConnectors();
-  const [availableConnectorID, setAvailableConnectorID] = useState(
-    currentConnectorID || null,
-  );
+  const [availableConnectorID, setAvailableConnectorID] = useState(currentConnectorID || null);
   const [isChecked, setIsChecked] = useState(false);
   const [statusByConnectorID, setStatusByConnectorID] = useState({});
   const [checkingByConnectorID, setCheckingByConnectorID] = useState({});
@@ -177,8 +170,7 @@ export function ConnectorDialog({
           onDoneClick={async () => {
             setShowMcpSetupPanel(false);
             const found = availableConnectors.find(
-              (availableConnector) =>
-                availableConnector.id === "MCP_CONNECTOR_PRIVATE",
+              (availableConnector) => availableConnector.id === "MCP_CONNECTOR_PRIVATE",
             );
             if (found) {
               await checkConnectorStatus(found);
@@ -201,8 +193,7 @@ export function ConnectorDialog({
               onLoggedIn={async () => {
                 setIsLoading(false);
                 const found = availableConnectors.find(
-                  (availableConnector) =>
-                    availableConnector.id === "MCP_CONNECTOR_TM_CLOUD",
+                  (availableConnector) => availableConnector.id === "MCP_CONNECTOR_TM_CLOUD",
                 );
                 if (found) {
                   await checkConnectorStatus(found);
@@ -289,8 +280,7 @@ export function ConnectorDialog({
                       <Row gap="2" weight="semibold" tone="grayStrong">
                         {availableConnector.id === "MCP_CONNECTOR_TM_CLOUD" ? (
                           <CloudConnectorIcon />
-                        ) : availableConnector.id ===
-                          "MCP_CONNECTOR_PRIVATE" ? (
+                        ) : availableConnector.id === "MCP_CONNECTOR_PRIVATE" ? (
                           <PrivateConnectorIcon />
                         ) : null}
                         <span>{availableConnector.name}</span>
@@ -303,25 +293,19 @@ export function ConnectorDialog({
                     </Stack>
                     {statusByConnectorID[availableConnector.id] ? (
                       <Row gap="2" shrinkNone>
-                        {statusByConnectorID[availableConnector.id] ===
-                        "checking" ? (
+                        {statusByConnectorID[availableConnector.id] === "checking" ? (
                           <>
                             <LoadingSpinner className="w-3 h-3 text-gray-400" />
                             <Text tone="gray" scale="xs">
                               <Trans id="pWT04I" /* Checking... */ />
                             </Text>
                           </>
-                        ) : statusByConnectorID[availableConnector.id] ===
-                          "ready" ? (
+                        ) : statusByConnectorID[availableConnector.id] === "ready" ? (
                           <>
                             <ConnectorToolButton
                               data-element-id="mcp-connector-refresh-button"
-                              onClick={(event) =>
-                                recheckConnector(event, availableConnector)
-                              }
-                              disabled={
-                                checkingByConnectorID[availableConnector.id]
-                              }
+                              onClick={(event) => recheckConnector(event, availableConnector)}
+                              disabled={checkingByConnectorID[availableConnector.id]}
                               className={joinClassNames(
                                 "hover:text-gray-600 dark:hover:text-gray-300",
                                 checkingByConnectorID[availableConnector.id] &&
@@ -334,9 +318,7 @@ export function ConnectorDialog({
                               <RefreshIcon
                                 className={joinClassNames(
                                   "w-3 h-3",
-                                  checkingByConnectorID[
-                                    availableConnector.id
-                                  ] && "animate-spin",
+                                  checkingByConnectorID[availableConnector.id] && "animate-spin",
                                 )}
                               />
                             </ConnectorToolButton>
@@ -345,17 +327,12 @@ export function ConnectorDialog({
                               <Trans id="oXOSPE" /* Online */ />
                             </OnlineText>
                           </>
-                        ) : statusByConnectorID[availableConnector.id] ===
-                          "not-ready" ? (
+                        ) : statusByConnectorID[availableConnector.id] === "not-ready" ? (
                           <>
                             <ConnectorToolButton
                               data-element-id="mcp-connector-refresh-button"
-                              onClick={(event) =>
-                                recheckConnector(event, availableConnector)
-                              }
-                              disabled={
-                                checkingByConnectorID[availableConnector.id]
-                              }
+                              onClick={(event) => recheckConnector(event, availableConnector)}
+                              disabled={checkingByConnectorID[availableConnector.id]}
                               className={joinClassNames(
                                 "hover:text-gray-600 dark:hover:text-gray-300",
                                 checkingByConnectorID[availableConnector.id] &&
@@ -368,17 +345,11 @@ export function ConnectorDialog({
                               <RefreshIcon
                                 className={joinClassNames(
                                   "w-3 h-3",
-                                  checkingByConnectorID[
-                                    availableConnector.id
-                                  ] && "animate-spin",
+                                  checkingByConnectorID[availableConnector.id] && "animate-spin",
                                 )}
                               />
                             </ConnectorToolButton>
-                            <Box
-                              box="3"
-                              rounded="full"
-                              className="bg-gray-400"
-                            />
+                            <Box box="3" rounded="full" className="bg-gray-400" />
                             <SetupRequiredText>
                               <Trans id="rrvhQC" /* Setup Required */ />
                             </SetupRequiredText>
@@ -445,8 +416,7 @@ export function ConnectorDialog({
                 </PrivateConnectorNote>
               </div>
             </GreenBanner>
-          ) : availableConnectorID &&
-            statusByConnectorID[availableConnectorID] === "not-ready" ? (
+          ) : availableConnectorID && statusByConnectorID[availableConnectorID] === "not-ready" ? (
             <LoginRequiredCard>
               <SplitRow gap="4">
                 <Stack grow>
@@ -537,8 +507,7 @@ export function ConnectorDialog({
                 }
               }}
               disabled={
-                !availableConnectorID ||
-                statusByConnectorID[availableConnectorID] !== "ready"
+                !availableConnectorID || statusByConnectorID[availableConnectorID] !== "ready"
               }
               className="px-6"
             >

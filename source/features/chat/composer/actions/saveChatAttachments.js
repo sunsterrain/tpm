@@ -1,5 +1,5 @@
 import { dataUrlToFile } from "../../../attachments/AttachmentContentBuilders.js";
-import { saveBlob } from "../../../../services/storage/ChatStorage.jsx";
+import { saveBlob } from "../../../../services/storage/ChatStorage.js";
 
 export async function saveChatAttachments({ chatController }, items) {
   const filesToUpload = [];

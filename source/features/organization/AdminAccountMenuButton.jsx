@@ -13,7 +13,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { AccountMenuPanel } from "../../shared/ui/menus/AccountMenuPanel.jsx";
-import { AdminMenuButton } from "../../shared/ui/buttons/AdminMenuButton.jsx";
+import { AdminMenuButton } from "./ui/AdminMenuButton.jsx";
 import {
   AdminAccountBadge,
   AdminAccountMenu,
@@ -60,9 +60,7 @@ export function AdminAccountMenuButton({ setOpenOrgUserProfilePopup }) {
       <EditInfoDropdown>
         <AdminAccountMenu data-element-id="admin-account-menu-button">
           <MoreVerticalIcon className="w-6 h-6" />
-          {user.profile?.firstName && user.profile?.lastName ? null : (
-            <AdminAlertDot />
-          )}
+          {user.profile?.firstName && user.profile?.lastName ? null : <AdminAlertDot />}
         </AdminAccountMenu>
         <PopTransition>
           <AccountMenuPanel
@@ -84,8 +82,7 @@ export function AdminAccountMenuButton({ setOpenOrgUserProfilePopup }) {
                     <span>
                       <Trans id="Dx6IaP" /* Edit Info */ />
                     </span>
-                    {user.profile?.firstName &&
-                    user.profile?.lastName ? null : (
+                    {user.profile?.firstName && user.profile?.lastName ? null : (
                       <AdminAlertPingDot />
                     )}
                   </AdminMenuButton>

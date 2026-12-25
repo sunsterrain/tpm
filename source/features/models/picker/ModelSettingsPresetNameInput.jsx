@@ -1,8 +1,6 @@
 import { useState } from "react";
-import {
-  PlusIcon,
-  PencilLineIcon,
-} from "../../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
+import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Row } from "../../../shared/ui/Row.jsx";
@@ -13,11 +11,7 @@ import {
   ModelSettingsPresetSaveButton,
 } from "./ModelSettingsPresetNameInputElements.jsx";
 
-export function ModelSettingsPresetNameInput({
-  existingPreset,
-  onSave,
-  onRename,
-}) {
+export function ModelSettingsPresetNameInput({ existingPreset, onSave, onRename }) {
   const [isRenaming, setIsRenaming] = useState(false);
   const [existingPresetName, setExistingPresetName] = useState("");
   const handleBlur = () => {

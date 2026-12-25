@@ -1,10 +1,8 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { v4 as uuidv4 } from "uuid";
-import {
-  PaperclipIcon,
-  saveBlob,
-} from "../../services/storage/ChatStorage.jsx";
+import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
+import { saveBlob } from "../../services/storage/ChatStorage.js";
 import { memo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { filesToAttachments } from "./AttachmentContentBuilders.js";
@@ -36,9 +34,7 @@ export const TrainingDataFileUploader = memo(function ({
             }
           : saveBlob,
       });
-      const mapped = items
-        .filter((item) => item instanceof Error)
-        .map((item) => item.message);
+      const mapped = items.filter((item) => item instanceof Error).map((item) => item.message);
       if (mapped.length) {
         const joined = mapped
           .map((item) =>
@@ -79,10 +75,9 @@ export const TrainingDataFileUploader = memo(function ({
           items.map(async (item, index) => {
             if (item instanceof Error) return item;
             const file = event.target.files[index];
-            const { blobURL, errorMessage, blobID } =
-              await uploadFileToCurrentUserStorage({
-                file,
-              });
+            const { blobURL, errorMessage, blobID } = await uploadFileToCurrentUserStorage({
+              file,
+            });
             if (errorMessage) throw Error(errorMessage);
             return {
               ...item,
@@ -133,11 +128,7 @@ export const TrainingDataFileUploader = memo(function ({
         cursor={isDisabled ? "default" : "pointer"}
         onClick={() => inputRef.current?.click()}
       >
-        {isDisabled ? (
-          <LoadingSpinner />
-        ) : (
-          <PaperclipIcon className="w-5 h-5" />
-        )}
+        {isDisabled ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
         <span>
           <Trans id="Vhdpu5" /* Select files */ />
         </span>
@@ -156,20 +147,9 @@ export const TrainingDataFileUploader = memo(function ({
   );
 });
 
-export function GearIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+export function GearIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <path
           d="M15.94,7.441h0l-1.062-.163c-.124-.424-.292-.831-.505-1.218l.636-.867c.368-.501,.316-1.185-.124-1.623l-.456-.456c-.438-.439-1.121-.491-1.624-.124l-.867,.637c-.387-.213-.794-.381-1.217-.505l-.164-1.063c-.095-.614-.614-1.06-1.235-1.06h-.645c-.621,0-1.141,.446-1.235,1.061l-.163,1.062c-.424,.124-.831,.292-1.218,.505l-.867-.636c-.502-.367-1.185-.315-1.623,.125l-.456,.456c-.439,.439-.491,1.122-.124,1.624l.637,.867c-.212,.387-.381,.794-.505,1.217l-1.063,.164c-.614,.095-1.06,.614-1.06,1.235v.645c0,.621,.446,1.141,1.061,1.235l1.062,.163c.124,.424,.292,.831,.505,1.218l-.636,.867c-.367,.501-.315,1.184,.125,1.623l.456,.456c.439,.44,1.123,.492,1.624,.124l.867-.637c.387,.212,.794,.381,1.217,.505l.164,1.063c.095,.614,.614,1.06,1.235,1.06h.645c.621,0,1.141-.446,1.235-1.061l.163-1.062c.424-.124,.831-.292,1.218-.505l.867,.636c.501,.368,1.184,.315,1.623-.124l.456-.456c.439-.439,.491-1.122,.124-1.624l-.637-.867c.213-.387,.381-.794,.505-1.217l1.063-.164c.614-.095,1.06-.614,1.06-1.235v-.645c0-.621-.446-1.141-1.06-1.235Zm-6.94,3.809c-1.243,0-2.25-1.007-2.25-2.25s1.007-2.25,2.25-2.25,2.25,1.007,2.25,2.25-1.007,2.25-2.25,2.25Z"

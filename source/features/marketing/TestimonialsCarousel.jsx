@@ -8,7 +8,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { TestimonialArrowButton } from "../../shared/ui/buttons/TestimonialArrowButton.jsx";
+import { TestimonialArrowButton } from "./ui/TestimonialArrowButton.jsx";
 import {
   FeaturedAuthorAvatar,
   FeaturedAuthorImage,
@@ -27,9 +27,7 @@ export function TestimonialsCarousel() {
   const pageCount = Math.ceil(testimonials.length / pageSize);
   useEffect(() => {
     const handleResize = () => {
-      setPageSize(
-        window.innerWidth <= 650 ? 1 : window.innerWidth <= 1024 ? 4 : 6,
-      );
+      setPageSize(window.innerWidth <= 650 ? 1 : window.innerWidth <= 1024 ? 4 : 6);
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -41,9 +39,7 @@ export function TestimonialsCarousel() {
         <TestimonialArrowButton
           data-element-id="testimonials-previous-button"
           onClick={() => {
-            setPageIndex(
-              (previousCount) => (previousCount - 1 + pageCount) % pageCount,
-            );
+            setPageIndex((previousCount) => (previousCount - 1 + pageCount) % pageCount);
           }}
           className={
             pageIndex === 0

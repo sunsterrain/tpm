@@ -20,10 +20,7 @@ import {
 } from "../models/modelPreferences.js";
 import { useCharacterSettings } from "../agents/agentPreferences.js";
 import { useUserProfiles } from "../account/accountPreferences.js";
-import {
-  useActionButtonsLabel,
-  useHiddenButtons,
-} from "../settings/appearancePreferences.js";
+import { useActionButtonsLabel, useHiddenButtons } from "../settings/appearancePreferences.js";
 import { useKeyboardShortcuts } from "../settings/appPreferences.js";
 import {
   useSuggestKeywords,
@@ -43,11 +40,9 @@ import {
   listMessageEntries,
   collectLocalBlobAttachments,
 } from "../../services/storage/chatStorageHelpers.js";
-import {
-  BookmarkBookIcon,
-  PaperclipIcon,
-  saveBlob,
-} from "../../services/storage/ChatStorage.jsx";
+import { BookmarkBookIcon } from "../../shared/icons/BookmarkBookIcon.jsx";
+import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
+import { saveBlob } from "../../services/storage/ChatStorage.js";
 import { getAppStorage } from "../../services/storage/Storage.js";
 import { loadExportArchive } from "../../shared/utils/files.js";
 import { keyboardShortcuts } from "../settings/settingsDefaults.js";
@@ -74,8 +69,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
   const [folderList3, setFolderList] = useFolderList([]);
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
-  const [keyboardShortcuts7, setKeyboardShortcuts] =
-    useKeyboardShortcuts(keyboardShortcuts);
+  const [keyboardShortcuts7, setKeyboardShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
   const [defaultSystemMessage, setDefaultSystemMessage] =
     useDefaultSystemMessage(defaultSystemPrompt);
@@ -86,13 +80,9 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const [searchEngine, setSearchEngine] = useSearchEngine("google");
   const [userProfiles3, setUserProfiles] = useUserProfiles([]);
   const [customModels3, setCustomModels] = useCustomModels([]);
-  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(
-    defaultUnpinnedActions,
-  );
-  const [actionButtonsLabel, setActionButtonsLabel] =
-    useActionButtonsLabel(true);
-  const [customSearchEngineID, setCustomSearchEngineID] =
-    useCustomSearchEngineID("");
+  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
+  const [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true);
+  const [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID("");
   const [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey("");
   const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
   const [pluginPresets, setPluginPresets] = usePluginPresets([]);
@@ -158,9 +148,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         pluginIDs.set(installedPlugin.id, uuidv4Result);
         if (
           !installedPlugin.sourceUUID &&
-          BuiltInPluginCatalog.some(
-            (item) => item.uuid === installedPlugin.uuid,
-          )
+          BuiltInPluginCatalog.some((item) => item.uuid === installedPlugin.uuid)
         ) {
           installedPlugin.sourceUUID = installedPlugin.uuid;
         }
@@ -176,17 +164,15 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         }
       });
       allData.userCharacters?.forEach((userCharacter) => {
-        Object.values(userCharacter.assignedPlugins || {}).forEach(
-          (assignedPlugin) => {
-            if (!assignedPlugin) return;
-            const newPluginUUID = assignedPlugin.uuid
-              ? pluginUUIDs.get(assignedPlugin.uuid)
-              : pluginIDs.get(assignedPlugin.id);
-            if (newPluginUUID) {
-              assignedPlugin.uuid = newPluginUUID;
-            }
-          },
-        );
+        Object.values(userCharacter.assignedPlugins || {}).forEach((assignedPlugin) => {
+          if (!assignedPlugin) return;
+          const newPluginUUID = assignedPlugin.uuid
+            ? pluginUUIDs.get(assignedPlugin.uuid)
+            : pluginIDs.get(assignedPlugin.id);
+          if (newPluginUUID) {
+            assignedPlugin.uuid = newPluginUUID;
+          }
+        });
         if (data?.attachmentsFile) {
           const restoredBlobIDs = new Map();
           userCharacter.trainingFiles?.forEach((trainingFile) => {
@@ -203,17 +189,13 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         folder.parentID = folderIDs.get(folder.parentID) || folder.parentID;
         if (folder.settings?.assignedAgentID) {
           folder.settings.assignedAgentID =
-            agentIDs.get(folder.settings.assignedAgentID) ||
-            folder.settings.assignedAgentID;
+            agentIDs.get(folder.settings.assignedAgentID) || folder.settings.assignedAgentID;
         }
         if (data?.attachmentsFile) {
           const restoredBlobIDs = new Map();
           folder.settings?.files?.forEach((file) => {
             if (file.metadata?.localBlobID) {
-              file.metadata.localBlobID = getNewBlobID(
-                file.metadata.localBlobID,
-                restoredBlobIDs,
-              );
+              file.metadata.localBlobID = getNewBlobID(file.metadata.localBlobID, restoredBlobIDs);
             }
           });
         }
@@ -224,10 +206,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       ]) {
         if (allData[storeKey]) {
           allData[storeKey] = Object.fromEntries(
-            Object.entries(allData[storeKey]).map(([key, entry]) => [
-              idMap.get(key) || key,
-              entry,
-            ]),
+            Object.entries(allData[storeKey]).map(([key, entry]) => [idMap.get(key) || key, entry]),
           );
         }
       }
@@ -249,54 +228,43 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         delete chat.savedControllerState;
         chat.folderID = folderIDs.get(chat.folderID) || chat.folderID;
         if (chat.character) {
-          chat.character.id =
-            agentIDs.get(chat.character.id) || chat.character.id;
+          chat.character.id = agentIDs.get(chat.character.id) || chat.character.id;
         }
         chat.linkedPlugins?.forEach((linkedPlugin) => {
-          linkedPlugin.uuid =
-            pluginUUIDs.get(linkedPlugin.uuid) || linkedPlugin.uuid;
+          linkedPlugin.uuid = pluginUUIDs.get(linkedPlugin.uuid) || linkedPlugin.uuid;
         });
         listMessageEntries(chat).forEach(({ message }) => {
           if (message.inlineCharacterInfo) {
             message.inlineCharacterInfo.id =
-              agentIDs.get(message.inlineCharacterInfo.id) ||
-              message.inlineCharacterInfo.id;
+              agentIDs.get(message.inlineCharacterInfo.id) || message.inlineCharacterInfo.id;
           }
           if (message.pluginUUID) {
-            message.pluginUUID =
-              pluginUUIDs.get(message.pluginUUID) || message.pluginUUID;
+            message.pluginUUID = pluginUUIDs.get(message.pluginUUID) || message.pluginUUID;
           }
           message.tool_calls?.forEach((tool_call) => {
             if (tool_call.pluginUUID) {
-              tool_call.pluginUUID =
-                pluginUUIDs.get(tool_call.pluginUUID) || tool_call.pluginUUID;
+              tool_call.pluginUUID = pluginUUIDs.get(tool_call.pluginUUID) || tool_call.pluginUUID;
             }
           });
           if (Array.isArray(message.content)) {
             message.content.forEach((item) => {
               if (item?.type === SKILL_RESOURCE_TYPE && item.skillUUID) {
-                item.skillUUID =
-                  pluginUUIDs.get(item.skillUUID) || item.skillUUID;
+                item.skillUUID = pluginUUIDs.get(item.skillUUID) || item.skillUUID;
               }
             });
           }
         });
-        Object.values(chat.attachmentRegistry || {}).forEach(
-          (attachmentRegistry) => {
-            if (attachmentRegistry?.source?.pluginUUID) {
-              attachmentRegistry.source.pluginUUID =
-                pluginUUIDs.get(attachmentRegistry.source.pluginUUID) ||
-                attachmentRegistry.source.pluginUUID;
-            }
-          },
-        );
+        Object.values(chat.attachmentRegistry || {}).forEach((attachmentRegistry) => {
+          if (attachmentRegistry?.source?.pluginUUID) {
+            attachmentRegistry.source.pluginUUID =
+              pluginUUIDs.get(attachmentRegistry.source.pluginUUID) ||
+              attachmentRegistry.source.pluginUUID;
+          }
+        });
         if (data?.attachmentsFile) {
           const restoredBlobIDs = new Map();
           for (const localBlobAttachment of collectLocalBlobAttachments(chat)) {
-            const newBlobID = getNewBlobID(
-              localBlobAttachment.localBlobID,
-              restoredBlobIDs,
-            );
+            const newBlobID = getNewBlobID(localBlobAttachment.localBlobID, restoredBlobIDs);
             for (const path of [
               localBlobAttachment.path,
               localBlobAttachment.duplicateBlobPath,
@@ -313,37 +281,28 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
                   }),
                 })
               )
-                throw Error(
-                  `Content not found for imported blob at path: ${path}`,
-                );
+                throw Error(`Content not found for imported blob at path: ${path}`);
             }
           }
         }
       });
       if (data?.attachmentsFile) {
-        await loadExportArchive(
-          data?.attachmentsFile,
-          async (entryPath, bytes) => {
-            if (entryPath.startsWith("attachments/")) {
-              const replaced = entryPath
-                .replace("attachments/", "")
-                .replace(".blob", "");
-              const blob = new Blob([bytes], {
-                type: bytes.type || "application/octet-stream",
+        await loadExportArchive(data?.attachmentsFile, async (entryPath, bytes) => {
+          if (entryPath.startsWith("attachments/")) {
+            const replaced = entryPath.replace("attachments/", "").replace(".blob", "");
+            const blob = new Blob([bytes], {
+              type: bytes.type || "application/octet-stream",
+            });
+            for (const item of blobIDs.get(replaced) || [uuidv4()])
+              await saveBlob({
+                blob,
+                id: item,
               });
-              for (const item of blobIDs.get(replaced) || [uuidv4()])
-                await saveBlob({
-                  blob,
-                  id: item,
-                });
-            }
-          },
-        );
+          }
+        });
       }
       if (allData.chats?.length > 0) {
-        await getAppStorage().setMany(
-          allData.chats.map((chat) => ["CHAT_" + chat.chatID, chat]),
-        );
+        await getAppStorage().setMany(allData.chats.map((chat) => ["CHAT_" + chat.chatID, chat]));
       }
       let folderList = [];
       if (allData.folders?.length) {
@@ -408,9 +367,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       let userProfiles2 = [];
       if (allData.userProfiles?.length) {
         let userProfile;
-        const { userProfiles } = migrateUserProfileAPIKeys(
-          allData.userProfiles,
-        );
+        const { userProfiles } = migrateUserProfileAPIKeys(allData.userProfiles);
         const profilesByID = {};
         userProfiles3.forEach((userProfile2) => {
           profilesByID[userProfile2.id] = userProfile2;
@@ -441,9 +398,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
             setPluginPresets((previousPluginPresets) => [
               ...previousPluginPresets.filter(
                 (previousPluginPreset) =>
-                  !presets.some(
-                    (preset) => preset.id === previousPluginPreset.id,
-                  ),
+                  !presets.some((preset) => preset.id === previousPluginPreset.id),
               ),
               ...presets,
             ]);
@@ -538,9 +493,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         },
         userInstalledModelIDs: (modelIDs) => {
           setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
-            Array.from(
-              new Set([...previousUserInstalledModelIDs, ...modelIDs]),
-            ),
+            Array.from(new Set([...previousUserInstalledModelIDs, ...modelIDs])),
           );
         },
       };

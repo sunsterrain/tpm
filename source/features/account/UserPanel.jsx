@@ -33,8 +33,8 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { SyncedCloudIcon } from "../../shared/ui/icons/SyncedCloudIcon.jsx";
-import { UserPanelLink } from "../../shared/ui/text/UserPanelLink.jsx";
+import { SyncedCloudIcon } from "./ui/SyncedCloudIcon.jsx";
+import { UserPanelLink } from "./ui/UserPanelLink.jsx";
 import {
   LogoutText,
   ManageCloudSyncRow,
@@ -53,23 +53,14 @@ export function UserPanel({
   setOpenSupportPopup,
   setOpenAPIKeysPopup,
 }) {
-  const { showLicenseKeyButton, showAPIKeysButton } =
-    getApiKeyButtonVisibility(hostConfig);
+  const { showLicenseKeyButton, showAPIKeysButton } = getApiKeyButtonVisibility(hostConfig);
   const [isOpen, setIsOpen] = useState(false);
-  const {
-    user,
-    loadUser,
-    logout,
-    cloudTokenPayload,
-    logoutCloudSyncOnly,
-    clearAllLocalData,
-  } = useHostedUser();
+  const { user, loadUser, logout, cloudTokenPayload, logoutCloudSyncOnly, clearAllLocalData } =
+    useHostedUser();
   const [isOrganizationLoginOpen, setIsOrganizationLoginOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const managed = hostConfig?.managed && !hostConfig.allowGuests;
-  const _ =
-    !user ||
-    (user?.externalUserID === "anonymous" && hostConfig?.publicModeAllowLogin);
+  const _ = !user || (user?.externalUserID === "anonymous" && hostConfig?.publicModeAllowLogin);
   const isMissing = !managed || cloudTokenPayload?.user;
   const user2 = user || hostConfig?.currentUser;
   const hasUser = useMemo(
@@ -280,9 +271,7 @@ export function UserPanel({
             )}
             {hostConfig.hosted ? (
               hostConfig?.links?.supportIframeURL ? (
-                <AdminSupportButton
-                  link={hostConfig?.links?.supportIframeURL}
-                />
+                <AdminSupportButton link={hostConfig?.links?.supportIframeURL} />
               ) : hostConfig?.links?.feedback ? (
                 <SendFeedbackButton link={hostConfig?.links?.feedback} />
               ) : null
@@ -297,10 +286,7 @@ export function UserPanel({
                 {hostConfig.hosted ? (
                   hostConfig.brand
                 ) : (
-                  <a
-                    data-element-id="user-panel-home-link"
-                    href="https://typingmind.com"
-                  >
+                  <a data-element-id="user-panel-home-link" href="https://typingmind.com">
                     TypingMind.com
                   </a>
                 )}{" "}
@@ -449,10 +435,7 @@ export function UserPanel({
               )}
             </div>
             <CenteredRow gap="2">
-              {isChatFeatureEnabled(
-                "changeUILanguage",
-                hostConfig.chatFeatures,
-              ) ? (
+              {isChatFeatureEnabled("changeUILanguage", hostConfig.chatFeatures) ? (
                 <LanguageButton />
               ) : null}
               <DarkModeButton />

@@ -9,7 +9,7 @@ import { resolveAttachmentParameters } from "../../../plugins/AttachmentParamete
 import { formatToolArguments } from "../../../plugins/pluginExecution.js";
 import { tryParseJson } from "../../../../shared/utils/data.js";
 import { describeAttachmentCommand } from "../../../attachments/AttachmentCommandRuntime.js";
-import { getPluginFunctions } from "../../../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../../../services/storage/ChatStorage.js";
 import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.jsx";
 import {
   ATTACHMENT_CMD_TYPE,
@@ -57,17 +57,12 @@ export function ToolUseDetailsButton({
     });
   })();
   const found2 = items?.find(
-    (item) =>
-      item.implementationType === "mcp" ||
-      item.implementationType === "mcp_http",
+    (item) => item.implementationType === "mcp" || item.implementationType === "mcp_http",
   );
   const taskDetails = (() => {
-    const tryParseJsonResult =
-      tryParseJson(toolCall?.function?.arguments) || {};
+    const tryParseJsonResult = tryParseJson(toolCall?.function?.arguments) || {};
     switch (
-      toolCall?.function?.name === MEMORY_COMMAND_FUNCTION_ID
-        ? tryParseJsonResult.command
-        : null
+      toolCall?.function?.name === MEMORY_COMMAND_FUNCTION_ID ? tryParseJsonResult.command : null
     ) {
       case MEMORY_COMMAND.HELP:
         return {
@@ -117,8 +112,7 @@ export function ToolUseDetailsButton({
             }),
         };
         try {
-          result.detail =
-            getMemoryTitleAndDescription(tryParseJsonResult).title;
+          result.detail = getMemoryTitleAndDescription(tryParseJsonResult).title;
         } catch {}
         return result;
       }
@@ -137,11 +131,7 @@ export function ToolUseDetailsButton({
   let detail = taskDetails
     ? taskDetails.detail
     : tryParseJsonResult?.[EXPLANATION_ARG_KEY] || commandDescription;
-  if (
-    !taskDetails &&
-    typeof task_description == "string" &&
-    task_description.trim()
-  ) {
+  if (!taskDetails && typeof task_description == "string" && task_description.trim()) {
     detail = task_description.trim();
   }
   return (
@@ -162,15 +152,11 @@ export function ToolUseDetailsButton({
             onClick={onToolCallClick}
             className="hover:underline cursor-pointer"
           >
-            <Text weight="semibold">
-              {plugin?.title || toolCall.function?.name}
-            </Text>
+            <Text weight="semibold">{plugin?.title || toolCall.function?.name}</Text>
             {items?.length > 1 && found ? (
               <span className="ms-1">{found.name}</span>
             ) : found2 ? (
-              <span className="ms-1">
-                {toolCall.annotations?.title || toolCall.function.name}
-              </span>
+              <span className="ms-1">{toolCall.annotations?.title || toolCall.function.name}</span>
             ) : null}
           </button>
         )}

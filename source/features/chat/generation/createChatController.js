@@ -4,15 +4,9 @@ import {
   listMessageEntries,
   collectLocalBlobAttachments,
 } from "../../../services/storage/chatStorageHelpers.js";
-import {
-  deleteBlob,
-  collectSyncedBlobs,
-} from "../../../services/storage/ChatStorage.jsx";
+import { deleteBlob, collectSyncedBlobs } from "../../../services/storage/ChatStorage.js";
 import { accumulateTokenUsage } from "./tokenUsage.js";
-import {
-  toPlainChatMessages,
-  getMessageText,
-} from "../conversation/messageText.js";
+import { toPlainChatMessages, getMessageText } from "../conversation/messageText.js";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import { builtInModels } from "../../providers/providerCatalogConstants.js";
 import { CUSTOM_PROVIDER } from "../../providers/ProviderCatalog.js";
@@ -82,8 +76,7 @@ export function createChatController() {
           this.removeGenerator(activeResponseGenerator);
         });
         activeResponseGenerator.on("tokenUsed", (tokenUsedEvent) => {
-          const captureAttributionFromUrlResult =
-            getCaptureAttributionFromUrl(tokenUsedEvent);
+          const captureAttributionFromUrlResult = getCaptureAttributionFromUrl(tokenUsedEvent);
           if (captureAttributionFromUrlResult) {
             trackVercelEvent("token-usage", captureAttributionFromUrlResult);
           }
@@ -108,10 +101,7 @@ export function createChatController() {
         throw Error("Only one main chat generator can be set at a time.");
       this._mainChatGenerator = mainChatGenerator;
       mainChatGenerator.on("messagesAdded", (items) => {
-        this.saveMessages((previousMessages) => [
-          ...previousMessages,
-          ...items,
-        ]);
+        this.saveMessages((previousMessages) => [...previousMessages, ...items]);
       });
       mainChatGenerator.on("started", () => {
         this.setLoading(true);
@@ -146,9 +136,7 @@ export function createChatController() {
               ? {
                   ...item,
                   responses: item.responses.map((response) =>
-                    response.id === responseID
-                      ? updateResponse(response)
-                      : response,
+                    response.id === responseID ? updateResponse(response) : response,
                   ),
                 }
               : item,
@@ -222,8 +210,7 @@ export function createChatController() {
           this._mainChatGenerator = null;
         }
         this._activeResponseGenerators = this._activeResponseGenerators.filter(
-          (_activeResponseGenerator) =>
-            _activeResponseGenerator.getID() !== generator.getID(),
+          (_activeResponseGenerator) => _activeResponseGenerator.getID() !== generator.getID(),
         );
         if (this._activeResponseGenerators.length === 0) {
           this._clearSavedControllerState();
@@ -254,15 +241,9 @@ export function createChatController() {
     };
     deleteAttachment = async ({ attachmentID, localBlobID, blobID }) =>
       await this.saveChat((chat) => {
-        const attachment = attachmentID
-          ? chat.attachmentRegistry?.[attachmentID]
-          : null;
-        const set = new Set(
-          [localBlobID, attachment?.metadata?.localBlobID].filter(Boolean),
-        );
-        const syncedBlobIDs = new Set(
-          [blobID, attachment?.sync?.blobID].filter(Boolean),
-        );
+        const attachment = attachmentID ? chat.attachmentRegistry?.[attachmentID] : null;
+        const set = new Set([localBlobID, attachment?.metadata?.localBlobID].filter(Boolean));
+        const syncedBlobIDs = new Set([blobID, attachment?.sync?.blobID].filter(Boolean));
         const isRemovedCard = (card) =>
           (card?.metadata?.localBlobID && set.has(card.metadata.localBlobID)) ||
           (card?.sync?.blobID && syncedBlobIDs.has(card.sync.blobID));
@@ -271,15 +252,12 @@ export function createChatController() {
           messages: structuredCloneResult,
         }).forEach(({ message }) => {
           if (Array.isArray(message.content)) {
-            message.content = message.content.filter(
-              (item) => !isRemovedCard(item),
-            );
+            message.content = message.content.filter((item) => !isRemovedCard(item));
           }
           if (Array.isArray(message.pluginResponse?.data?.cards)) {
-            message.pluginResponse.data.cards =
-              message.pluginResponse.data.cards.filter(
-                (card) => !isRemovedCard(card),
-              );
+            message.pluginResponse.data.cards = message.pluginResponse.data.cards.filter(
+              (card) => !isRemovedCard(card),
+            );
           }
           message.threads?.forEach((thread) => {
             if (Array.isArray(thread.userMessageContent)) {
@@ -311,10 +289,7 @@ export function createChatController() {
             ...chat.syncMetadata,
             deletedAttachmentIDs: sliced,
             deletedSyncedBlobIDs: Array.from(
-              new Set([
-                ...(chat.syncMetadata?.deletedSyncedBlobIDs || []),
-                ...syncedBlobIDs,
-              ]),
+              new Set([...(chat.syncMetadata?.deletedSyncedBlobIDs || []), ...syncedBlobIDs]),
             ).slice(-100),
           },
           updatedAt: new Date(),
@@ -359,14 +334,11 @@ export function createChatController() {
     };
     saveMessages = async (updater) => {
       this._sendEvent("messagesUpdated", updater);
-      const savedChats = await this._saveChatData(
-        this._chatID,
-        ({ messages = [] }) => ({
-          messages: typeof updater == "function" ? updater(messages) : updater,
-          updatedAt: new Date(),
-          syncedAt: null,
-        }),
-      );
+      const savedChats = await this._saveChatData(this._chatID, ({ messages = [] }) => ({
+        messages: typeof updater == "function" ? updater(messages) : updater,
+        updatedAt: new Date(),
+        syncedAt: null,
+      }));
       return savedChats[this._chatID]?.messages;
     };
     deleteMessageByUUID = async (messageUUID) => {
@@ -376,18 +348,13 @@ export function createChatController() {
       console.error("deleteMessageByUUID: messageUUID is required");
     };
     deleteMessagesByUUIDs = async (messageUUIDs) => {
-      if (
-        messageUUIDs &&
-        Array.isArray(messageUUIDs) &&
-        messageUUIDs.length !== 0
-      ) {
+      if (messageUUIDs && Array.isArray(messageUUIDs) && messageUUIDs.length !== 0) {
         return await this._saveChatData(this._chatID, (chat) => {
           const structuredCloneResult = structuredClone(chat);
           const items = listMessageEntries(structuredCloneResult);
           const messageUUIDsSet = new Set(messageUUIDs);
           const filtered = items.filter(
-            (item) =>
-              item.message.uuid && messageUUIDsSet.has(item.message.uuid),
+            (item) => item.message.uuid && messageUUIDsSet.has(item.message.uuid),
           );
           if (filtered.length === 0) return chat;
           const deletedMessageUUIDs = new Set();
@@ -398,13 +365,10 @@ export function createChatController() {
             message._markedForDeletion = true;
             if (message.type === "clear-context") {
               const parentArray = item.parentArray;
-              const index = parentArray.findIndex(
-                (parent) => parent === message,
-              );
+              const index = parentArray.findIndex((parent) => parent === message);
               for (
                 let previousIndex = index - 1;
-                previousIndex >= 0 &&
-                parentArray[previousIndex].type !== "clear-context";
+                previousIndex >= 0 && parentArray[previousIndex].type !== "clear-context";
                 previousIndex--
               ) {
                 parentArray[previousIndex] = {
@@ -452,9 +416,7 @@ export function createChatController() {
           ].filter((item, index, list) => list.indexOf(item) === index);
           collectLocalBlobAttachments({
             messages,
-          }).forEach((localBlobAttachment) =>
-            deleteBlob(localBlobAttachment.localBlobID),
-          );
+          }).forEach((localBlobAttachment) => deleteBlob(localBlobAttachment.localBlobID));
           const syncedBlobs = collectSyncedBlobs({
             messages,
           });
@@ -479,9 +441,7 @@ export function createChatController() {
           };
         });
       }
-      console.error(
-        "deleteMessagesByUUIDs: messageUUIDs must be a non-empty array",
-      );
+      console.error("deleteMessagesByUUIDs: messageUUIDs must be a non-empty array");
     };
     deleteResponseItem = async ({ messageUUID, responseID }) => {
       if (messageUUID && responseID) {
@@ -498,36 +458,26 @@ export function createChatController() {
             );
             return chat;
           }
-          const matchingResponse = message.responses.find(
-            (response) => response.id === responseID,
-          );
+          const matchingResponse = message.responses.find((response) => response.id === responseID);
           if (!matchingResponse) {
             console.error(
               `deleteResponseItem: response ${responseID} not found in message ${messageUUID}`,
             );
             return chat;
           }
-          message.responses = message.responses.filter(
-            (response) => response.id !== responseID,
-          );
+          message.responses = message.responses.filter((response) => response.id !== responseID);
           message.primaryResponseID =
-            responseID === message.primaryResponseID
-              ? null
-              : message.primaryResponseID;
+            responseID === message.primaryResponseID ? null : message.primaryResponseID;
           const matches = message.responses.length === 0;
           if (matches) {
             found.parentArray.splice(
-              found.parentArray.findIndex(
-                (parent) => parent.uuid === messageUUID,
-              ),
+              found.parentArray.findIndex((parent) => parent.uuid === messageUUID),
               1,
             );
           }
           collectLocalBlobAttachments({
             messages: matchingResponse.messages,
-          }).forEach((localBlobAttachment) =>
-            deleteBlob(localBlobAttachment.localBlobID),
-          );
+          }).forEach((localBlobAttachment) => deleteBlob(localBlobAttachment.localBlobID));
           const syncedBlobs = collectSyncedBlobs({
             messages: matchingResponse.messages,
           });
@@ -539,10 +489,7 @@ export function createChatController() {
               ...chat.syncMetadata,
               deletedMessageUUIDs: matches
                 ? Array.from(
-                    new Set([
-                      ...(chat.syncMetadata?.deletedMessageUUIDs || []),
-                      messageUUID,
-                    ]),
+                    new Set([...(chat.syncMetadata?.deletedMessageUUIDs || []), messageUUID]),
                   ).slice(-100)
                 : chat.syncMetadata?.deletedMessageUUIDs,
               deletedSyncedBlobIDs: Array.from(
@@ -552,10 +499,7 @@ export function createChatController() {
                 ]),
               ).slice(-100),
               deletedResponseIDs: Array.from(
-                new Set([
-                  ...(chat.syncMetadata?.deletedResponseIDs || []),
-                  responseID,
-                ]),
+                new Set([...(chat.syncMetadata?.deletedResponseIDs || []), responseID]),
               ).slice(-100),
             },
             updatedAt: new Date(),
@@ -563,29 +507,21 @@ export function createChatController() {
           };
         });
       }
-      console.error(
-        "deleteResponseItem: messageUUID and responseID are required",
-      );
+      console.error("deleteResponseItem: messageUUID and responseID are required");
     };
     reloadMessages = () =>
       this._getLatestChatWithLock((chat) => {
         if (chat) {
           this._sendEvent("messagesUpdated", chat.messages || []);
           this._attachmentRegistry = chat.attachmentRegistry || {};
-          this._sendEvent(
-            "attachmentRegistryUpdated",
-            this._attachmentRegistry,
-          );
+          this._sendEvent("attachmentRegistryUpdated", this._attachmentRegistry);
         }
       });
     reloadChatAttachmentRegistry = () =>
       this._getLatestChatWithLock((chat) => {
         if (chat) {
           this._attachmentRegistry = chat.attachmentRegistry || {};
-          this._sendEvent(
-            "attachmentRegistryUpdated",
-            this._attachmentRegistry,
-          );
+          this._sendEvent("attachmentRegistryUpdated", this._attachmentRegistry);
         }
       });
     setLoading = (isGenerating) => {
@@ -606,30 +542,27 @@ export function createChatController() {
     };
     generateChatTitle = async ({ messages, modelID, prompt }) => {
       try {
-        const firstResponseMessage =
-          await this.newGenerator().getFirstResponseMessage({
-            model: modelID,
-            historyMessages: [
-              {
-                role: "user",
-                content: [
-                  "<CHAT_HISTORY>",
-                  toPlainChatMessages(messages)
-                    .map((plainChatMessage) =>
-                      [
-                        plainChatMessage.role === "user"
-                          ? "User: "
-                          : "Assistant: ",
-                        getMessageText(plainChatMessage.content).trim(),
-                      ].join(""),
-                    )
-                    .join("\n\n"),
-                  "</CHAT_HISTORY>\n",
-                  prompt,
-                ].join("\n"),
-              },
-            ],
-          });
+        const firstResponseMessage = await this.newGenerator().getFirstResponseMessage({
+          model: modelID,
+          historyMessages: [
+            {
+              role: "user",
+              content: [
+                "<CHAT_HISTORY>",
+                toPlainChatMessages(messages)
+                  .map((plainChatMessage) =>
+                    [
+                      plainChatMessage.role === "user" ? "User: " : "Assistant: ",
+                      getMessageText(plainChatMessage.content).trim(),
+                    ].join(""),
+                  )
+                  .join("\n\n"),
+                "</CHAT_HISTORY>\n",
+                prompt,
+              ].join("\n"),
+            },
+          ],
+        });
         if (!firstResponseMessage) return null;
         const joined = getMessageText(firstResponseMessage.content)
           .trim()
@@ -663,14 +596,11 @@ export function createChatController() {
       const modelInfo = this._getModelInfo(usage.model);
       if (modelInfo && !modelInfo.system) {
         this.saveChat((chat) => {
-          const accumulateTokenUsageResult = accumulateTokenUsage(
-            chat.tokenUsage,
-            {
-              ...usage,
-              chatID: this._chatID,
-              modelInfo,
-            },
-          );
+          const accumulateTokenUsageResult = accumulateTokenUsage(chat.tokenUsage, {
+            ...usage,
+            chatID: this._chatID,
+            modelInfo,
+          });
           this._sendEvent("tokenUsageUpdated", accumulateTokenUsageResult);
           return {
             ...chat,
@@ -700,9 +630,7 @@ export function createChatController() {
       chatID: this._chatID,
       isLoading: this._isLoading,
       activeResponseGenerators: this._activeResponseGenerators
-        .map((_activeResponseGenerator) =>
-          _activeResponseGenerator.getSerializedState(),
-        )
+        .map((_activeResponseGenerator) => _activeResponseGenerator.getSerializedState())
         .filter(Boolean),
       mainChatGeneratorID: this._mainChatGenerator?.getID() || null,
     });

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { DemoMessageBubble } from "../../shared/ui/text/DemoMessageBubble.jsx";
+import { DemoMessageBubble } from "./ui/DemoMessageBubble.jsx";
 import { DemoTextColumn } from "../../shared/ui/text/DemoTextColumn.jsx";
 import {
   AssistantLogo,
@@ -93,10 +93,7 @@ export const AlternatingArrows = () => {
               skeleton
               rounded="full"
               fill="inkFaint"
-              className={joinClassNames(
-                "h-2",
-                side === "left" ? "w-3/4" : "w-full",
-              )}
+              className={joinClassNames("h-2", side === "left" ? "w-3/4" : "w-full")}
             />{" "}
           </DemoTextColumn>
         </DemoMessageBubble>

@@ -3,10 +3,7 @@ import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import {
-  isMaskedSecret,
-  getMaskedSecretSuffix,
-} from "../../features/plugins/Toolbox.js";
+import { isMaskedSecret, getMaskedSecretSuffix } from "../utils/maskedSecrets.js";
 import { joinClassNames } from "../utils/joinClassNames.js";
 import { Stack } from "./Stack.jsx";
 import { Row } from "./Row.jsx";
@@ -93,10 +90,7 @@ export function SecretInput({
         autoComplete="new-password"
         data-1p-ignore={true}
         data-lpignore="true"
-        className={joinClassNames(
-          className,
-          autoFocus ? "pe-28" : matches ? "pe-12" : "",
-        )}
+        className={joinClassNames(className, autoFocus ? "pe-28" : matches ? "pe-12" : "")}
         placeholder={placeholder}
         required={!isMasked && required}
         disabled={disabled}

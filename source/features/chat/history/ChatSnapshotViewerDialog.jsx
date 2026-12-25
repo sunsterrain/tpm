@@ -2,7 +2,7 @@ import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { useEffect, useState } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
-import { RefreshIcon } from "../../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../../shared/icons/RefreshIcon.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { SnapshotErrorTranslations } from "../../../i18n/SnapshotErrorTranslations.js";
 import { resolveApiOrigin } from "../../../services/api/appUrls.js";
@@ -19,20 +19,11 @@ import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";
 import { Heading } from "../../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { MobileOnlyText } from "../../../shared/ui/common/MobileOnlyText.jsx";
-import { CenteredEmptyState } from "../../../shared/ui/layout/CenteredEmptyState.jsx";
-import { SnapshotLoadingSpinner } from "../../../shared/ui/icons/SnapshotLoadingSpinner.jsx";
-import {
-  ChatSnapshotColumn,
-  SnapshotLoadingRow,
-} from "./ChatSnapshotViewerDialogElements.jsx";
+import { CenteredEmptyState } from "../ui/CenteredEmptyState.jsx";
+import { SnapshotLoadingSpinner } from "../ui/SnapshotLoadingSpinner.jsx";
+import { ChatSnapshotColumn, SnapshotLoadingRow } from "./ChatSnapshotViewerDialogElements.jsx";
 
-export function ChatSnapshotViewerDialog({
-  open,
-  setOpen,
-  chatID,
-  snapshotID,
-  onRestore,
-}) {
+export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, onRestore }) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [snapshot, setSnapshot] = useState(null);
@@ -56,16 +47,12 @@ export function ChatSnapshotViewerDialog({
           );
           if (response.status >= 400) {
             const responseData = await response.json();
-            const SnapshotErrorTranslationsResult = SnapshotErrorTranslations(
-              responseData.error,
-            );
+            const SnapshotErrorTranslationsResult = SnapshotErrorTranslations(responseData.error);
             if (SnapshotErrorTranslationsResult) {
               setErrorMessage(i18n._(SnapshotErrorTranslationsResult));
               return;
             }
-            setErrorMessage(
-              responseData.userMessage || i18n._(somethingWentWrongMessage),
-            );
+            setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
             return;
           }
           if (!response.ok) {
@@ -84,9 +71,7 @@ export function ChatSnapshotViewerDialog({
     }
   }, [open, chatID, snapshotID]);
   const chat = snapshot?.data;
-  const localeString = snapshot?.createdAt
-    ? new Date(snapshot.createdAt).toLocaleString()
-    : "";
+  const localeString = snapshot?.createdAt ? new Date(snapshot.createdAt).toLocaleString() : "";
   return (
     <AppDialog
       data-element-id="chat-snapshot-viewer-dialog"

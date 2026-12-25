@@ -1,12 +1,10 @@
-import {
-  EqualsIcon,
-  RefreshIcon,
-  PlusIcon,
-  BookmarkBookIcon,
-  MagicWandIcon,
-  PaperclipIcon,
-  PencilLineIcon,
-} from "../../services/storage/ChatStorage.jsx";
+import { EqualsIcon } from "../../shared/icons/EqualsIcon.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
+import { BookmarkBookIcon } from "../../shared/icons/BookmarkBookIcon.jsx";
+import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
+import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
+import { PencilLineIcon } from "../../shared/icons/PencilLineIcon.jsx";
 import {
   SearchIcon,
   ShareIcon,

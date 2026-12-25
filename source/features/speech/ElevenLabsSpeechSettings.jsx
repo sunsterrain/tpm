@@ -8,7 +8,7 @@ import { PlusIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
 import {
   DEFAULT_ELEVEN_MODEL_ID,
   resolveElevenModelID,
-} from "../../services/storage/ChatStorage.jsx";
+} from "../../services/storage/ChatStorage.js";
 import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
 import { v4 as uuidv4 } from "uuid";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -20,12 +20,9 @@ import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { RedSmallNote } from "../../shared/ui/common/RedSmallNote.jsx";
-import { GreenSmallBlock } from "../../shared/ui/common/GreenSmallBlock.jsx";
-import { LinkIconButton } from "../../shared/ui/common/LinkIconButton.jsx";
+import { LinkIconButton } from "./ui/LinkIconButton.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { GrayCaption } from "../../shared/ui/common/GrayCaption.jsx";
-import { RangeEndLabels } from "../../shared/ui/blocks/RangeEndLabels.jsx";
+import { RangeEndLabels } from "./ui/RangeEndLabels.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
@@ -54,12 +51,8 @@ export function ElevenLabsSpeechSettings({
   const [elevenStability, setElevenStability] = useElevenStability(0.75);
   const [elevenClarity, setElevenClarity] = useElevenClarity(0.75);
   const [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL");
-  const [elevenModelID, setElevenModelID] = useElevenModelID(
-    DEFAULT_ELEVEN_MODEL_ID,
-  );
-  const elevenModelID2 = resolveElevenModelID(
-    speechSettings?.elevenModelID ?? elevenModelID,
-  );
+  const [elevenModelID, setElevenModelID] = useElevenModelID(DEFAULT_ELEVEN_MODEL_ID);
+  const elevenModelID2 = resolveElevenModelID(speechSettings?.elevenModelID ?? elevenModelID);
   const [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey("");
   const [elevenCustomVoices, setElevenCustomVoices] = useElevenCustomVoices([]);
   const [voices, setVoices] = useState(ElevenLabsVoiceCatalog.voices);
@@ -76,8 +69,7 @@ export function ElevenLabsSpeechSettings({
         return;
       }
       const response = await fetch(
-        chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
-          useOrgEndpoint
+        chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey || useOrgEndpoint
           ? "/api/hosted-users/voice/voices"
           : "https://api.elevenlabs.io/v1/voices",
         {
@@ -94,9 +86,7 @@ export function ElevenLabsSpeechSettings({
         var voices = json.voices;
         if (
           !speechSettings &&
-          ![...voices, ...elevenCustomVoices]
-            .map((item) => item.voice_id)
-            .includes(elevenVoice)
+          ![...voices, ...elevenCustomVoices].map((item) => item.voice_id).includes(elevenVoice)
         ) {
           setElevenCustomVoices((previousElevenCustomVoices) => [
             ...previousElevenCustomVoices,
@@ -130,10 +120,7 @@ export function ElevenLabsSpeechSettings({
       });
       if (response.status >= 400) {
         const json = await response.json();
-        setErrorMessage(
-          (json.detail && json.detail.message) ||
-            i18n._(somethingWentWrongMessage),
-        );
+        setErrorMessage((json.detail && json.detail.message) || i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
@@ -160,62 +147,65 @@ export function ElevenLabsSpeechSettings({
           />
         </Box>
       )}
-      {!chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey &&
-        !speechSettings && (
-          <Stack space="1">
-            <FieldLabel weight="semibold" fixed>
-              <span className={elevenAPIKey ? "" : "text-red-500"}>
-                <Trans id="gJaAE1" /* ElevenLabs API Key */ />
+      {!chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey && !speechSettings && (
+        <Stack space="1">
+          <FieldLabel weight="semibold" fixed>
+            <span className={elevenAPIKey ? "" : "text-red-500"}>
+              <Trans id="gJaAE1" /* ElevenLabs API Key */ />
+            </span>
+            : (
+            <TextLink
+              data-element-id="settings-elevenlabs-register-link"
+              href="https://beta.elevenlabs.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="link"
+            >
+              <Trans id="JhXfkQ" /* Register Here */ />
+            </TextLink>
+            )
+          </FieldLabel>
+          <CenteredRow gap="2">
+            <RaisedTextField
+              data-element-id="settings-elevenlabs-api-key-input"
+              type="password"
+              disabled={isDisabled}
+              placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              variant="raised"
+              autoComplete="off"
+              value={elevenAPIKey}
+              onChange={(event) => setElevenAPIKey(event.target.value)}
+            />
+            <ActionButton
+              data-element-id="settings-elevenlabs-check-key-button"
+              onClick={() => testVoice()}
+              type="submit"
+              disabled={isDisabled}
+              gap="2"
+              className="flex-shrink-0"
+            >
+              <span>
+                <Trans id="hlKjs_" /* Check Key */ />
               </span>
-              : (
-              <TextLink
-                data-element-id="settings-elevenlabs-register-link"
-                href="https://beta.elevenlabs.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="link"
-              >
-                <Trans id="JhXfkQ" /* Register Here */ />
-              </TextLink>
-              )
-            </FieldLabel>
-            <CenteredRow gap="2">
-              <RaisedTextField
-                data-element-id="settings-elevenlabs-api-key-input"
-                type="password"
-                disabled={isDisabled}
-                placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-                variant="raised"
-                autoComplete="off"
-                value={elevenAPIKey}
-                onChange={(event) => setElevenAPIKey(event.target.value)}
-              />
-              <ActionButton
-                data-element-id="settings-elevenlabs-check-key-button"
-                onClick={() => testVoice()}
-                type="submit"
-                disabled={isDisabled}
-                gap="2"
-                className="flex-shrink-0"
-              >
-                <span>
-                  <Trans id="hlKjs_" /* Check Key */ />
-                </span>
-              </ActionButton>
-            </CenteredRow>
-            {errorMessage ? <RedSmallNote>{errorMessage}</RedSmallNote> : null}
-            {isTestSuccessful ? (
-              <GreenSmallBlock>
-                <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
-              </GreenSmallBlock>
-            ) : null}
-            <Stack textSize="xs" tone="captionGray" my="4">
-              <Trans
-                id="UIpYys" /* Note: You pay for your own API usage directly to ElevenLabs. API requests to ElevenLabs ar... */
-              />
-            </Stack>
+            </ActionButton>
+          </CenteredRow>
+          {errorMessage ? (
+            <Text as="div" scale="sm" tone="error">
+              {errorMessage}
+            </Text>
+          ) : null}
+          {isTestSuccessful ? (
+            <Text as="div" scale="sm" tone="successLight">
+              <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
+            </Text>
+          ) : null}
+          <Stack textSize="xs" tone="captionGray" my="4">
+            <Trans
+              id="UIpYys" /* Note: You pay for your own API usage directly to ElevenLabs. API requests to ElevenLabs ar... */
+            />
           </Stack>
-        )}
+        </Stack>
+      )}
       <CenteredRow gap="2">
         <FieldLabel weight="semibold" fixed>
           <Trans id="cKuv8v" /* Voice: */ />
@@ -315,8 +305,7 @@ export function ElevenLabsSpeechSettings({
                     value={elevenCustomVoice.voice_id}
                     onChange={(event) => {
                       const elevenCustomVoicesCopy = [...elevenCustomVoices];
-                      elevenCustomVoicesCopy[index].voice_id =
-                        event.target.value;
+                      elevenCustomVoicesCopy[index].voice_id = event.target.value;
                       setElevenCustomVoices(elevenCustomVoicesCopy);
                     }}
                   />
@@ -380,9 +369,7 @@ export function ElevenLabsSpeechSettings({
                   : setElevenModelID(event.target.value)
               }
             >
-              <option value="eleven_multilingual_v2">
-                Eleven Multilingual v2
-              </option>
+              <option value="eleven_multilingual_v2">Eleven Multilingual v2</option>
               <option value="eleven_turbo_v2">Eleven Turbo v2</option>
               <option value="eleven_turbo_v2_5">Eleven Turbo v2.5</option>
               <option value="eleven_flash_v2">Eleven Flash v2</option>
@@ -422,11 +409,11 @@ export function ElevenLabsSpeechSettings({
                 end={<Trans id="3xm05L" /* More stable */ />}
               />
             </Stack>
-            <GrayCaption>
+            <Text as="div" scale="xs" tone="captionGray">
               <Trans
                 id="6sxUIo" /* Increasing stability will make the voice more consistent between re-generations, but it ca... */
               />
-            </GrayCaption>
+            </Text>
             {elevenModelID2 === "eleven_v3" &&
               ![0, 0.5, 1].includes(
                 parseFloat(speechSettings?.elevenStability ?? elevenStability),
@@ -469,11 +456,11 @@ export function ElevenLabsSpeechSettings({
                 end={<Trans id="yx_fMc" /* High */ />}
               />
             </Stack>
-            <GrayCaption>
+            <Text as="div" scale="xs" tone="captionGray">
               <Trans
                 id="1RkbIp" /* High enhancement boosts overall voice clarity and target speaker similarity. Very high val... */
               />
-            </GrayCaption>
+            </Text>
           </Stack>
         </>
       ) : null}

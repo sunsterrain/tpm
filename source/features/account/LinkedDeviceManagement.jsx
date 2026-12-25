@@ -26,7 +26,7 @@ import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { RedFieldError } from "../../shared/ui/common/RedFieldError.jsx";
+import { RedFieldError } from "./ui/RedFieldError.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { DeviceKeyRow } from "./DeviceKeyRow.jsx";
 import { useLicenseKey } from "./accountPreferences.js";
@@ -51,14 +51,12 @@ export function LinkedDeviceManagement({
   const isMissing =
     !chatRuntimeContext.serverHostConfig?.requireLicenseKey &&
     items.includes(licensePayload?.payload?.plan);
-  const manageLink =
-    chatRuntimeContext.serverHostConfig?.licenseServerConfig?.manageLink;
+  const manageLink = chatRuntimeContext.serverHostConfig?.licenseServerConfig?.manageLink;
   const href = manageLink || `${getIndividualAppUrl()}/license-manager`;
   const recoverLink =
     chatRuntimeContext.serverHostConfig?.licenseServerConfig?.recoverLink ||
     `${getIndividualAppUrl()}/license-manager`;
-  const hasLicenseServerConfig =
-    !!chatRuntimeContext.serverHostConfig?.licenseServerConfig;
+  const hasLicenseServerConfig = !!chatRuntimeContext.serverHostConfig?.licenseServerConfig;
   const isMissing3 = !!manageLink && href !== recoverLink;
   const styledTextInputRef = useRef();
   useMountEffect(() => {
@@ -97,10 +95,8 @@ export function LinkedDeviceManagement({
     try {
       setIsDisabled(true);
       setErrorMessage("");
-      const handleToUpperCase = (licenseKey) =>
-        (licenseKey || "").trim().toUpperCase();
-      const matches =
-        handleToUpperCase(licenseKey) !== handleToUpperCase(licenseKey2);
+      const handleToUpperCase = (licenseKey) => (licenseKey || "").trim().toUpperCase();
+      const matches = handleToUpperCase(licenseKey) !== handleToUpperCase(licenseKey2);
       const keyAsNewDevice = await requestLicenseActivation({
         key: licenseKey,
         asNewDevice: matches,
@@ -186,9 +182,7 @@ export function LinkedDeviceManagement({
                   variant="underline"
                   href="https://www.typingmind.com/faqs"
                 >
-                  <Trans
-                    id="vXqHoZ" /* → See FAQs for more information on device limits. */
-                  />
+                  <Trans id="vXqHoZ" /* → See FAQs for more information on device limits. */ />
                 </TextLink>
               </div>
             </Column>,
@@ -229,9 +223,7 @@ export function LinkedDeviceManagement({
     <div className="max-w-lg">
       {showThemedButton ? null : (
         <Paragraph mt="0.5" className={`${MUTED_TEXT_CLASS}`}>
-          <Trans
-            id="sevoZH" /* Enter your license key to unlock all premium features. */
-          />
+          <Trans id="sevoZH" /* Enter your license key to unlock all premium features. */ />
         </Paragraph>
       )}
       {licenseError ? (
@@ -311,10 +303,7 @@ export function LinkedDeviceManagement({
             value={licenseKey}
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={(event) => {
-              if (
-                event.key === "Enter" &&
-                !(licenseKey && licenseKey.startsWith("sk-"))
-              ) {
+              if (event.key === "Enter" && !(licenseKey && licenseKey.startsWith("sk-"))) {
                 event.preventDefault();
                 handleClick();
               }
@@ -335,9 +324,7 @@ export function LinkedDeviceManagement({
           </a>
         </Paragraph>
       ) : null}
-      {errorMessage ? (
-        <RedFieldError role="alert">{errorMessage}</RedFieldError>
-      ) : null}
+      {errorMessage ? <RedFieldError role="alert">{errorMessage}</RedFieldError> : null}
       {licenseKey && licenseKey.startsWith("sk-") ? (
         <Paragraph mt="1.5" scale="sm" tone="danger" role="alert">
           <Trans
@@ -378,11 +365,7 @@ export function LinkedDeviceManagement({
             <ThemedButton
               data-element-id="settings-license-activate-button"
               size="compact"
-              disabled={
-                isDisabled ||
-                !licenseKey ||
-                (licenseKey && licenseKey.startsWith("sk-"))
-              }
+              disabled={isDisabled || !licenseKey || (licenseKey && licenseKey.startsWith("sk-"))}
               onClick={handleClick}
             >
               {isDisabled ? (

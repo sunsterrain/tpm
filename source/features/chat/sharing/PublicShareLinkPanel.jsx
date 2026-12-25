@@ -5,7 +5,7 @@ import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
 import { BoldErrorMessage } from "../../../shared/ui/layout/BoldErrorMessage.jsx";
 import { RaisedTextField } from "../../../shared/ui/fields/RaisedTextField.jsx";
-import { ShareDoneHeading } from "../../../shared/ui/layout/ShareDoneHeading.jsx";
+import { ShareDoneHeading } from "../ui/ShareDoneHeading.jsx";
 
 export function PublicShareLinkPanel({
   link,

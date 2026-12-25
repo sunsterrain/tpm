@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ObjectPathPatcher } from "../../shared/utils/ObjectPathPatcher.js";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
@@ -12,13 +13,10 @@ import {
   DELETE_ALL_CONFIRM_TEXT,
 } from "./settingsPanelHelpers.js";
 import { fetchPresignedBlob } from "../attachments/PresignedResourceFetch.js";
-import { getAllBlobIDs, getBlob } from "../../services/storage/ChatStorage.jsx";
+import { getAllBlobIDs, getBlob } from "../../services/storage/ChatStorage.js";
 import { readZipEntryAsString } from "../../shared/utils/files.js";
 import { IS_TYPINGMIND_MAC_APP } from "../../shared/utils/browser.js";
-import {
-  OpenInNewIcon,
-  SaveDownloadIcon,
-} from "../../shared/icons/ReactIconsMediumPack.js";
+import { OpenInNewIcon, SaveDownloadIcon } from "../../shared/icons/ReactIconsMediumPack.js";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { format } from "date-fns";
@@ -29,14 +27,13 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { RedBlock } from "../../shared/ui/common/RedBlock.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Label } from "../../shared/ui/Label.jsx";
-import { ButtonImportIcon } from "../../shared/ui/icons/ButtonImportIcon.jsx";
-import { ButtonServerIcon } from "../../shared/ui/icons/ButtonServerIcon.jsx";
+import { ButtonImportIcon } from "./ui/ButtonImportIcon.jsx";
+import { ButtonServerIcon } from "./ui/ButtonServerIcon.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
-import { SettingsSmallButton } from "../../shared/ui/buttons/SettingsSmallButton.jsx";
+import { SettingsSmallButton } from "./ui/SettingsSmallButton.jsx";
 import {
   DataSettingsHeading,
   ExportLogoRow,
@@ -48,12 +45,8 @@ import {
   SettingsDataImportOpenaiButton,
 } from "./SettingsDataCalculateButtonElements.jsx";
 
-function getItems(
-  itemsToChunk,
-  { chunkSize = 500, maxJSONSize = 0x6400000 } = {},
-) {
-  if (!Array.isArray(itemsToChunk) || itemsToChunk.length === 0)
-    return itemsToChunk;
+function getItems(itemsToChunk, { chunkSize = 500, maxJSONSize = 0x6400000 } = {}) {
+  if (!Array.isArray(itemsToChunk) || itemsToChunk.length === 0) return itemsToChunk;
   const chunks = [];
   let number = 0;
   for (; number < itemsToChunk.length; ) {
@@ -66,9 +59,7 @@ function getItems(
       maxJSONSize2 = sizeof(sliced);
     }
     if (maxJSONSize2 > maxJSONSize && sliced.length === 1) {
-      console.warn(
-        `Single item at index ${number} exceeds size limit (${maxJSONSize2} bytes)`,
-      );
+      console.warn(`Single item at index ${number} exceeds size limit (${maxJSONSize2} bytes)`);
     }
     chunks.push(sliced);
     number = endIndex;
@@ -90,9 +81,7 @@ function parseImportedChats(items) {
           const createdAt = error.message.create_time
             ? new Date(1e3 * error.message.create_time)
             : new Date();
-          const updatedAt = error.update_time
-            ? new Date(1e3 * error.update_time)
-            : createdAt;
+          const updatedAt = error.update_time ? new Date(1e3 * error.update_time) : createdAt;
           messages.unshift({
             id: error.id,
             role,
@@ -243,17 +232,10 @@ export function SettingsDataCalculateButton({
                             if (Array.isArray(parsed)) {
                               items.push(...parsed);
                             } else {
-                              console.warn(
-                                "Invalid chunk data, expected array:",
-                                parsed,
-                              );
+                              console.warn("Invalid chunk data, expected array:", parsed);
                             }
                           } catch (error) {
-                            console.error(
-                              "Failed to parse chunk JSON:",
-                              error,
-                              chunk,
-                            );
+                            console.error("Failed to parse chunk JSON:", error, chunk);
                           }
                         }
                         parsed.data.chats = items;
@@ -335,8 +317,7 @@ export function SettingsDataCalculateButton({
                     const targetResult = event.target.result;
                     try {
                       const parsed = JSON.parse(targetResult);
-                      const { failedChats, validChats } =
-                        parseImportedChats(parsed);
+                      const { failedChats, validChats } = parseImportedChats(parsed);
                       onImportData({
                         success: {
                           data: {
@@ -404,12 +385,7 @@ export function SettingsDataCalculateButton({
             }}
           >
             {exportSectionOptions.map((exportSectionOption) => (
-              <Label
-                layout="row"
-                align="center"
-                spaceX="2"
-                key={exportSectionOption.id}
-              >
+              <Label layout="row" align="center" spaceX="2" key={exportSectionOption.id}>
                 <SettingsDataExportOption
                   data-element-id="settings-data-export-option-checkbox"
                   data-element-key={exportSectionOption.id}
@@ -471,10 +447,8 @@ export function SettingsDataCalculateButton({
                   else {
                     const date = new Date();
                     const text =
-                      chatRuntimeContext.serverHostConfig?.displayBrand ===
-                        "TypingMind" ||
-                      chatRuntimeContext.serverHostConfig?.displayBrand ===
-                        "Typing Mind"
+                      chatRuntimeContext.serverHostConfig?.displayBrand === "TypingMind" ||
+                      chatRuntimeContext.serverHostConfig?.displayBrand === "Typing Mind"
                         ? "_typingmind"
                         : chatRuntimeContext.serverHostConfig?.subdomain
                           ? "_" + chatRuntimeContext.serverHostConfig?.subdomain
@@ -492,14 +466,8 @@ export function SettingsDataCalculateButton({
                           `attachments/${item}.blob`,
                           async () => await getBlob(item),
                         );
-                      const blobEntries = await collectBlobEntries(
-                        exportPayload.data,
-                      );
-                      for (
-                        let index = 0;
-                        index < blobEntries.length;
-                        index += 10
-                      ) {
+                      const blobEntries = await collectBlobEntries(exportPayload.data);
+                      for (let index = 0; index < blobEntries.length; index += 10) {
                         const length = blobEntries.length;
                         setProgressText(
                           CoreI18n._({
@@ -521,9 +489,7 @@ export function SettingsDataCalculateButton({
                               return;
                             }
                             try {
-                              const presignedBlob = await fetchPresignedBlob(
-                                item.sync.url,
-                              );
+                              const presignedBlob = await fetchPresignedBlob(item.sync.url);
                               const { localBlobID, metadata, blobPaths } = item;
                               for (const blobPath of blobPaths)
                                 ObjectPathPatcher({
@@ -541,9 +507,7 @@ export function SettingsDataCalculateButton({
                                 `attachments/${item.localBlobID}.blob`,
                                 async () => presignedBlob,
                                 {
-                                  mimeType:
-                                    item.metadata?.type ||
-                                    "application/octet-stream",
+                                  mimeType: item.metadata?.type || "application/octet-stream",
                                 },
                               );
                             } catch (error) {
@@ -621,11 +585,11 @@ export function SettingsDataCalculateButton({
           </SettingsSmallButton>
           {exportedData ? (
             <Stack mt="4">
-              <RedBlock>
+              <Text as="div" tone="error">
                 <Trans
                   id="oyye2v" /* Click the button below to copy the exported data, then save it to a .json file. */
                 />
-              </RedBlock>
+              </Text>
               <Stack mt="1">
                 <ActionButton
                   data-element-id="settings-data-copy-button"
@@ -647,9 +611,7 @@ export function SettingsDataCalculateButton({
                     </span>
                   ) : (
                     <span>
-                      <Trans
-                        id="CI0KMI" /* Copy export data to clipboard (JSON) */
-                      />
+                      <Trans id="CI0KMI" /* Copy export data to clipboard (JSON) */ />
                     </span>
                   )}
                 </ActionButton>
@@ -734,9 +696,7 @@ export function SettingsDataCalculateButton({
         </Box>
       )}
       {onViewArchivedChats ? (
-        <SettingsArchivedChatsViewButtonView
-          onViewArchivedChats={onViewArchivedChats}
-        />
+        <SettingsArchivedChatsViewButtonView onViewArchivedChats={onViewArchivedChats} />
       ) : null}
     </div>
   );

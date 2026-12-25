@@ -2,7 +2,7 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LazyRenderContainer } from "../../shared/ui/LazyRenderContainer.jsx";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
-import { SidebarIconButton } from "../../shared/ui/SidebarIconButton.jsx";
+import { SidebarIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import {
   IMPORT_STEP_PREPARING,
@@ -19,7 +19,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { Highlight } from "../../shared/ui/Highlight.jsx";
+import { Highlight } from "../chat/conversation/Highlight.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { SummaryLine } from "../../shared/ui/SummaryLine.jsx";
 import { DialogIconTile } from "../../shared/ui/layout/DialogIconTile.jsx";

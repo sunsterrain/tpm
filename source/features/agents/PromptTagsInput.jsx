@@ -4,11 +4,8 @@ import { v4 as uuidv4 } from "uuid";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { RoomyTextField } from "../../shared/ui/fields/RoomyTextField.jsx";
-import {
-  TagInputSuggestionList,
-  TagInputTagItem,
-} from "./PromptTagsInputElements.jsx";
+import { RoomyTextField } from "./ui/RoomyTextField.jsx";
+import { TagInputSuggestionList, TagInputTagItem } from "./PromptTagsInputElements.jsx";
 
 export const PromptTagsInput = ({
   suggestions = [],
@@ -43,12 +40,8 @@ export const PromptTagsInput = ({
     () =>
       tagName.trim()
         ? suggestions
-            .filter(
-              (suggestion) => !tags.find((tag) => tag.name === suggestion.name),
-            )
-            .filter((suggestion) =>
-              suggestion.name.toLowerCase().includes(tagName.toLowerCase()),
-            )
+            .filter((suggestion) => !tags.find((tag) => tag.name === suggestion.name))
+            .filter((suggestion) => suggestion.name.toLowerCase().includes(tagName.toLowerCase()))
             .slice(0, 10)
         : suggestions,
     [tagName, tags, suggestions],
@@ -57,9 +50,7 @@ export const PromptTagsInput = ({
     () =>
       !!allowNew &&
       !!tagName.trim() &&
-      !suggestions.some(
-        (suggestion) => suggestion.name.toLowerCase() === tagName.toLowerCase(),
-      ),
+      !suggestions.some((suggestion) => suggestion.name.toLowerCase() === tagName.toLowerCase()),
     [tagName, allowNew, suggestions],
   );
   useEffect(() => {
@@ -93,11 +84,7 @@ export const PromptTagsInput = ({
       };
     }
     if (
-      !tags.find(
-        (tag) =>
-          tag.id === text.id ||
-          tag.name.toLowerCase() === text.name.toLowerCase(),
-      )
+      !tags.find((tag) => tag.id === text.id || tag.name.toLowerCase() === text.name.toLowerCase())
     ) {
       setTags([...tags, text]);
       setTagName("");
@@ -112,11 +99,9 @@ export const PromptTagsInput = ({
   };
   useEffect(() => {
     if (highlightedIndex > -1) {
-      document
-        .querySelector("#tag-suggestions > li[aria-selected=true]")
-        ?.scrollIntoView({
-          block: "nearest",
-        });
+      document.querySelector("#tag-suggestions > li[aria-selected=true]")?.scrollIntoView({
+        block: "nearest",
+      });
     }
   }, [highlightedIndex]);
   return (
@@ -189,12 +174,7 @@ export const PromptTagsInput = ({
                 }
                 return;
               }
-              if (
-                event.key === "Backspace" &&
-                !tagName &&
-                allowBackspace &&
-                tags.length > 0
-              ) {
+              if (event.key === "Backspace" && !tagName && allowBackspace && tags.length > 0) {
                 updateTags(tags.length - 1);
                 return;
               }

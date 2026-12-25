@@ -6,13 +6,7 @@ import { startAuthentication } from "@simplewebauthn/browser";
 import { captureException } from "@sentry/browser";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import {
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import Cookies from "js-cookie";
 import {
   changeLocale,
@@ -33,7 +27,7 @@ import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { SpacedRule } from "../../shared/ui/common/SpacedRule.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { BoldErrorMessage } from "../../shared/ui/layout/BoldErrorMessage.jsx";
-import { CompactPrimaryButton } from "../../shared/ui/buttons/CompactPrimaryButton.jsx";
+import { CompactPrimaryButton } from "./ui/CompactPrimaryButton.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
 import {
   FasterLoginWithPasskeysSection,
@@ -235,16 +229,13 @@ export function CloudLoginForm({
       let startAuthenticationResult;
       setLoginMethod("passkey");
       setIsDisabled(true);
-      const response = await fetch(
-        resolveApiOrigin() + "/api/cloud/account/passkeys/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
+      const response = await fetch(resolveApiOrigin() + "/api/cloud/account/passkeys/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
-      );
+      });
       if (!response.ok) {
         toast.error(
           CoreI18n._({
@@ -456,9 +447,7 @@ export function CloudLoginForm({
             my="4"
             transition="opacity"
             clickThrough={isDisabled && loginMethod === "passkey"}
-            opacity={
-              isDisabled && loginMethod === "passkey" ? "none" : undefined
-            }
+            opacity={isDisabled && loginMethod === "passkey" ? "none" : undefined}
           >
             {useAltLogin ? (
               <BoldErrorMessage tone="warning">
@@ -496,9 +485,7 @@ export function CloudLoginForm({
             />
             {allowChangeEmail ? (
               <Stack textSize="xs" tone="captionGray" mt="1">
-                <Trans
-                  id="sJ6OIn" /* If you already have an account, this will log you in. */
-                />
+                <Trans id="sJ6OIn" /* If you already have an account, this will log you in. */ />
               </Stack>
             ) : null}
             <Stack mt="2">
@@ -515,16 +502,10 @@ export function CloudLoginForm({
                 <CompactPrimaryButton
                   data-element-id="login-send-email-button"
                   onClick={handleClick2}
-                  disabled={
-                    isDisabled || isQueued || isWaitingForCaptcha || !email
-                  }
+                  disabled={isDisabled || isQueued || isWaitingForCaptcha || !email}
                   fullWidth
                 >
-                  {isDisabled || isQueued ? (
-                    <LoadingSpinner />
-                  ) : (
-                    <AccountLocaleAndAuthIcons />
-                  )}
+                  {isDisabled || isQueued ? <LoadingSpinner /> : <AccountLocaleAndAuthIcons />}
                   {isQueued ? (
                     <Trans id="QOq-NN" /* Verifying… */ />
                   ) : (
@@ -538,9 +519,7 @@ export function CloudLoginForm({
             <Box
               transition="opacity"
               clickThrough={isDisabled && loginMethod === "email"}
-              opacity={
-                isDisabled && loginMethod === "email" ? "none" : undefined
-              }
+              opacity={isDisabled && loginMethod === "email" ? "none" : undefined}
             >
               <SpacedRule />
               <CenteredRow my="4" gap="2">

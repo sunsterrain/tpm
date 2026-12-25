@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { useEffect, useState } from "react";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
-import { StorageDebug } from "../../services/storage/StorageDebug.jsx";
+import { StorageDebug } from "./StorageDebug.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { Heading } from "../../shared/ui/Heading.jsx";
@@ -9,8 +9,8 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { GaugeEndMark } from "../../shared/ui/layout/GaugeEndMark.jsx";
-import { StorageGaugeTrack } from "../../shared/ui/layout/StorageGaugeTrack.jsx";
+import { GaugeEndMark } from "./ui/GaugeEndMark.jsx";
+import { StorageGaugeTrack } from "./ui/StorageGaugeTrack.jsx";
 import {
   DebugPagesSection,
   StorageStatsDebugPagesButton,
@@ -81,17 +81,13 @@ export function StorageStatsReportToggleButton() {
             <SplitRow>
               <div>
                 <Trans id="2iTmdZ" /* Local Storage: */ />{" "}
-                <b>
-                  {(storageStats.usedSpace / 1024 / 1024).toFixed(2) + " MB"}
-                </b>
+                <b>{(storageStats.usedSpace / 1024 / 1024).toFixed(2) + " MB"}</b>
                 {" ("}
                 {storageStats.usagePercentage}%)
               </div>
               <div>
                 <Trans id="ml4bvW" /* Limit: */ />{" "}
-                <b>
-                  {(storageStats.totalSpace / 1024 / 1024).toFixed(2) + " MB"}
-                </b>{" "}
+                <b>{(storageStats.totalSpace / 1024 / 1024).toFixed(2) + " MB"}</b>{" "}
               </div>
             </SplitRow>
           </div>
@@ -115,17 +111,13 @@ export function StorageStatsReportToggleButton() {
                 <Trans id="bV4ePT" /* IndexedDB: */ />{" "}
                 <b>
                   {LocalizedFileSizeFormatter(
-                    storageEstimate?.usageDetails?.indexedDB ||
-                      storageEstimate?.usage ||
-                      0,
+                    storageEstimate?.usageDetails?.indexedDB || storageEstimate?.usage || 0,
                   )}
                 </b>{" "}
               </div>
               <div>
                 <Trans id="ml4bvW" /* Limit: */ />{" "}
-                <b>
-                  {LocalizedFileSizeFormatter(storageEstimate.quota || 0)}
-                </b>{" "}
+                <b>{LocalizedFileSizeFormatter(storageEstimate.quota || 0)}</b>{" "}
               </div>
             </SplitRow>
           </div>

@@ -22,8 +22,7 @@ import { SettingsInternalPromptsSideChatModelSelect } from "./SettingsInternalPr
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { SmallSlateCaptionLight } from "../../shared/ui/common/SmallSlateCaptionLight.jsx";
-import { NestedNote } from "../../shared/ui/common/NestedNote.jsx";
+import { NestedNote } from "./ui/NestedNote.jsx";
 import { DisclosureGroup } from "../../shared/ui/common/DisclosureGroup.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import {
@@ -33,20 +32,17 @@ import {
 
 export function SettingsPanelView() {
   const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
-  const [titleGenerationSettings, setTitleGenerationSettings] =
-    useTitleGenerationSettings({
-      prompt: chatTitlePrompt,
-      model: "",
-    });
-  const [contextSummarySettings, setContextSummarySettings] =
-    useContextSummarySettings({
-      enabled: true,
-      prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
-    });
-  const [finalizeResponseSettings, setFinalizeResponseSettings] =
-    useFinalizeResponseSettings({
-      prompt: FINALIZE_RESPONSES_PROMPT,
-    });
+  const [titleGenerationSettings, setTitleGenerationSettings] = useTitleGenerationSettings({
+    prompt: chatTitlePrompt,
+    model: "",
+  });
+  const [contextSummarySettings, setContextSummarySettings] = useContextSummarySettings({
+    enabled: true,
+    prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
+  });
+  const [finalizeResponseSettings, setFinalizeResponseSettings] = useFinalizeResponseSettings({
+    prompt: FINALIZE_RESPONSES_PROMPT,
+  });
   const [sideChatSettings, setSideChatSettings] = useSideChatSettings({
     model: "",
   });
@@ -54,11 +50,11 @@ export function SettingsPanelView() {
   const chatRuntimeContext = useChatRuntimeContext();
   return (
     <Stack space="4">
-      <SmallSlateCaptionLight>
+      <Text as="div" scale="xs" tone="bodyLight">
         {i18n._({
           id: "lO8gYi" /* Manage internal prompts used by TypingMind in various features. */,
         })}
-      </SmallSlateCaptionLight>
+      </Text>
       {isChatFeatureEnabled(
         "useAutoGenerateChatTitle",
         chatRuntimeContext.serverHostConfig?.chatFeatures,
@@ -86,12 +82,10 @@ export function SettingsPanelView() {
                 modelOptions={installedModels}
                 initialValues={titleGenerationSettings}
                 onUpdate={(event, fieldValue) =>
-                  setTitleGenerationSettings(
-                    (previousTitleGenerationSettings) => ({
-                      ...previousTitleGenerationSettings,
-                      [event]: fieldValue,
-                    }),
-                  )
+                  setTitleGenerationSettings((previousTitleGenerationSettings) => ({
+                    ...previousTitleGenerationSettings,
+                    [event]: fieldValue,
+                  }))
                 }
               />
             </NestedNote>
@@ -126,25 +120,20 @@ export function SettingsPanelView() {
               <SettingsContextSummaryResetButton
                 initialValues={contextSummarySettings}
                 onUpdate={(event, fieldValue) =>
-                  setContextSummarySettings(
-                    (previousContextSummarySettings) => ({
-                      ...(previousContextSummarySettings || {
-                        enabled: true,
-                        prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
-                      }),
-                      [event]: fieldValue,
+                  setContextSummarySettings((previousContextSummarySettings) => ({
+                    ...(previousContextSummarySettings || {
+                      enabled: true,
+                      prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
                     }),
-                  )
+                    [event]: fieldValue,
+                  }))
                 }
               />
             </NestedNote>
           ) : null}
         </div>
       )}
-      {isChatFeatureEnabled(
-        "multiModels",
-        chatRuntimeContext.serverHostConfig?.chatFeatures,
-      ) ? (
+      {isChatFeatureEnabled("multiModels", chatRuntimeContext.serverHostConfig?.chatFeatures) ? (
         <DisclosureGroup>
           <summary className="cursor-pointer">
             <Row gapX="2">
@@ -169,14 +158,12 @@ export function SettingsPanelView() {
             <SettingsFinalizeResponseResetButton
               initialValues={finalizeResponseSettings}
               onUpdate={(event, fieldValue) =>
-                setFinalizeResponseSettings(
-                  (previousFinalizeResponseSettings) => ({
-                    ...(previousFinalizeResponseSettings || {
-                      prompt: FINALIZE_RESPONSES_PROMPT,
-                    }),
-                    [event]: fieldValue,
+                setFinalizeResponseSettings((previousFinalizeResponseSettings) => ({
+                  ...(previousFinalizeResponseSettings || {
+                    prompt: FINALIZE_RESPONSES_PROMPT,
                   }),
-                )
+                  [event]: fieldValue,
+                }))
               }
             />
           </NestedNote>

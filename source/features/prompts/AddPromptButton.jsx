@@ -26,8 +26,8 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { BlueCheckbox } from "../../shared/ui/common/BlueCheckbox.jsx";
-import { TagsEmptyNote } from "../../shared/ui/text/TagsEmptyNote.jsx";
+import { BlueCheckbox } from "./ui/BlueCheckbox.jsx";
+import { TagsEmptyNote } from "./ui/TagsEmptyNote.jsx";
 import {
   ActivePromptTag,
   AddPromptRow,

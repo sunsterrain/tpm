@@ -1,10 +1,7 @@
+import { Text } from "../../../../shared/ui/Text.jsx";
 import { ChevronRightIcon } from "../../../../shared/icons/ChevronRightIcon.jsx";
 import { LabeledCheckbox } from "../../../../shared/ui/LabeledCheckbox.jsx";
-import {
-  MessageItem,
-  IncompleteResponseNotice,
-  ContentBlock,
-} from "../MessageContent.jsx";
+import { MessageItem, IncompleteResponseNotice, ContentBlock } from "../MessageContent.jsx";
 import {
   SearchSourcesPopover,
   ResponseTruncatedNotice,
@@ -20,7 +17,7 @@ import { MathRenderer } from "../../../../shared/ui/MathRenderer.jsx";
 import { isHtmlOrMarkdownToolMessage } from "../messages.js";
 import { RawContentPreview } from "../../../../shared/icons/ReactIconsSingleGlyph.jsx";
 import { BranchSplitIcon } from "../../../../shared/icons/EditChatAndExternalLinkIcons.jsx";
-import { PaperclipIcon } from "../../../../services/storage/ChatStorage.jsx";
+import { PaperclipIcon } from "../../../../shared/icons/PaperclipIcon.jsx";
 import { Trans } from "@lingui/react";
 import { Tooltip } from "react-tooltip";
 import { UserMessageView } from "./UserMessageView.jsx";
@@ -30,8 +27,7 @@ import { ToolUseDetailsButton } from "./ToolUseDetailsButton.jsx";
 import { ResponseCitationsToggleButton } from "./ResponseCitationsToggleButton.jsx";
 import { WebsearchSourcesButton } from "./WebsearchSourcesButton.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { GrayCaptionBlock } from "../../../../shared/ui/common/GrayCaptionBlock.jsx";
-import { GrayItalicNote } from "../../../../shared/ui/common/GrayItalicNote.jsx";
+import { GrayItalicNote } from "../../ui/GrayItalicNote.jsx";
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
 import { Box } from "../../../../shared/ui/Box.jsx";
 import {
@@ -178,9 +174,7 @@ export function ResponseBlock({
             />
           </ResponseSelectPanel>
         ) : null}
-        {isPinned && (
-          <PushPinSymbolPinFilledIcon data-element-id="push-pin-symbol" />
-        )}
+        {isPinned && <PushPinSymbolPinFilledIcon data-element-id="push-pin-symbol" />}
         {!showAvatar || invisibleAvatar || selectMode ? null : (
           <Box
             data-element-id="chat-avatar-container"
@@ -199,14 +193,10 @@ export function ResponseBlock({
             showEdit={showEdit}
             editDisabled={editDisabled}
             showCopy={
-              message.type !== "attachment" &&
-              message.type !== "tool-response" &&
-              rawContent.length
+              message.type !== "attachment" && message.type !== "tool-response" && rawContent.length
             }
             showRawButton={message.role === "assistant"}
-            showPlayButton={
-              message.role === "assistant" && audioEnabled && hasMessageText
-            }
+            showPlayButton={message.role === "assistant" && audioEnabled && hasMessageText}
             showRaw={showRaw}
             setShowRaw={setShowRaw}
             showDeleteButton={message.role !== "system"}
@@ -252,7 +242,7 @@ export function ResponseBlock({
                         )}
                       </Stack>
                       {message.metadata ? (
-                        <GrayCaptionBlock>
+                        <Text as="div" scale="xs" tone="captionGray">
                           <Trans
                             id="IPXOXm"
                             /* {0} characters */ values={{
@@ -266,7 +256,7 @@ export function ResponseBlock({
                               0: message.metadata.estimatedTokens,
                             }}
                           />
-                        </GrayCaptionBlock>
+                        </Text>
                       ) : null}
                     </div>
                   </DocumentAttachedRow>
@@ -328,9 +318,7 @@ export function ResponseBlock({
                       }}
                     />
                   </Stack>
-                  <RawContentPreview
-                    rawContent={message.function_call?.arguments}
-                  />
+                  <RawContentPreview rawContent={message.function_call?.arguments} />
                 </>
               ) : null}
               {rendersTools && message.tool_calls ? (
@@ -338,9 +326,7 @@ export function ResponseBlock({
                   <Stack tone="captionGray" textSize="xs" mb="1">
                     <Trans id="d8cGhk" /* Tool Call: */ />
                   </Stack>
-                  <RawContentPreview
-                    rawContent={JSON.stringify(message.tool_calls, null, 2)}
-                  />
+                  <RawContentPreview rawContent={JSON.stringify(message.tool_calls, null, 2)} />
                 </>
               ) : null}
             </div>
@@ -361,22 +347,17 @@ export function ResponseBlock({
                 }[fontSize] || "",
               )}
             >
-              {rendersThinking &&
-              message.reasoning_content &&
-              showThinkingBlock ? (
+              {rendersThinking && message.reasoning_content && showThinkingBlock ? (
                 <ThinkingBlockView
                   durationSeconds={Math.round(
-                    (message._reasoning_finish - message._reasoning_start) /
-                      1e3,
+                    (message._reasoning_finish - message._reasoning_start) / 1e3,
                   )}
                   renderTextContent={renderTextContent}
                   content={message.reasoning_content}
                 />
               ) : null}
               {message.type === "tool-response" ? (
-                showPinArtifact &&
-                artifactsPinned &&
-                isHtmlOrMarkdownToolMessage(message) ? (
+                showPinArtifact && artifactsPinned && isHtmlOrMarkdownToolMessage(message) ? (
                   <ArtifactCardsAndSearchSources
                     plugin={plugin}
                     version={artifactVersion}
@@ -390,11 +371,7 @@ export function ResponseBlock({
                     rehypePlugins={REHYPE_PLUGINS}
                     components={components}
                   >
-                    {(
-                      message.pluginResponse?.data ||
-                      message.content ||
-                      ""
-                    ).replace(
+                    {(message.pluginResponse?.data || message.content || "").replace(
                       /\{\{FORMAT_NOTE\}\}[\s\S]*\{\{\/FORMAT_NOTE\}\}$/,
                       "",
                     )}
@@ -413,9 +390,7 @@ export function ResponseBlock({
                           }
                         : message.pluginResponse?.data
                     }
-                    onPinArtifact={
-                      showPinArtifact ? handlePinArtifact : undefined
-                    }
+                    onPinArtifact={showPinArtifact ? handlePinArtifact : undefined}
                     onShareArtifact={onShareArtifact}
                   />
                 ) : message.pluginResponse?.type === "cards" ? (
@@ -442,9 +417,7 @@ export function ResponseBlock({
                         ))}
                       </Stack>
                     ) : (
-                      <RawContentPreview
-                        rawContent={rawContent.replace("<<<<<<\n", "").trim()}
-                      />
+                      <RawContentPreview rawContent={rawContent.replace("<<<<<<\n", "").trim()} />
                     )}
                   </details>
                 )
@@ -454,9 +427,7 @@ export function ResponseBlock({
                     <WebsearchCallsBlockView calls={message.webSearch.calls} />
                   ) : null}
                   {message.content &&
-                  (rendersContent ||
-                    rendersThinking ||
-                    rendersProviderTools) ? (
+                  (rendersContent || rendersThinking || rendersProviderTools) ? (
                     Array.isArray(message.content) ? (
                       getContent.map(renderBlock)
                     ) : rendersContent ? (
@@ -489,23 +460,17 @@ export function ResponseBlock({
                         </Using00Section>
                       </Using00Row>
                     ) : null}
-                    {rendersTools &&
-                    message.tool_calls &&
-                    Array.isArray(message.tool_calls)
+                    {rendersTools && message.tool_calls && Array.isArray(message.tool_calls)
                       ? message.tool_calls
                           .filter((tool_call) => to(tool_call))
                           .map((toolCall, index) => {
-                            const toolResultMessage =
-                              getToolResultMessage?.(toolCall);
-                            const hasError =
-                              toolResultMessage?.format === "error";
+                            const toolResultMessage = getToolResultMessage?.(toolCall);
+                            const hasError = toolResultMessage?.format === "error";
                             return (
                               <ToolUseDetailsButton
                                 toolCall={toolCall}
                                 hasError={hasError}
-                                lookupPluginByCallParam={
-                                  lookupPluginByCallParam
-                                }
+                                lookupPluginByCallParam={lookupPluginByCallParam}
                                 onToolCallClick={() => {
                                   onToolCallClick?.({
                                     toolCall,
@@ -531,9 +496,7 @@ export function ResponseBlock({
               )}
               {rendersContent && message.citations?.length ? (
                 <Stack data-element-id="citations-block" mt="2">
-                  <ResponseCitationsToggleButton
-                    citations={message.citations}
-                  />
+                  <ResponseCitationsToggleButton citations={message.citations} />
                 </Stack>
               ) : null}
               {rendersContent && sources.length && showActions ? (
@@ -553,9 +516,7 @@ export function ResponseBlock({
           {message.threads?.length ? (
             <ResponseFooterRow
               clickThrough={disabled || message.contextClearedAt}
-              opacity={
-                disabled || message.contextClearedAt ? "half" : undefined
-              }
+              opacity={disabled || message.contextClearedAt ? "half" : undefined}
             >
               <button
                 data-element-id="response-thread-previous-button"
@@ -592,9 +553,7 @@ export function ResponseBlock({
           ) : null}
         </Stack>
         {reason ? <ResponseTruncatedNotice reason={reason} /> : null}
-        {isTruncated && message.finish === "incomplete" ? (
-          <IncompleteResponseNotice />
-        ) : null}
+        {isTruncated && message.finish === "incomplete" ? <IncompleteResponseNotice /> : null}
       </ResponseBlockCard>
       {sources.length > 0 || fileAttachments.length > 0 ? (
         <SearchSourcesPopover

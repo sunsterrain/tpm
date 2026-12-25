@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { ItalicEmptyNote } from "../../../shared/ui/layout/ItalicEmptyNote.jsx";
+import { ItalicEmptyNote } from "../ui/ItalicEmptyNote.jsx";
 import {
   ChatMinimapContent,
   ChatMinimapMessage,
@@ -61,9 +61,7 @@ export function ChatMinimap({
       (message.type === "tm_multi_responses"
         ? getMessageText(
             message.responses.find(
-              (response) =>
-                response.id ===
-                (message.primaryResponseID || message.responses[0]?.id),
+              (response) => response.id === (message.primaryResponseID || message.responses[0]?.id),
             )?.messages?.[0]?.content,
           )
         : getMessageText(message.content)) || "";
@@ -76,9 +74,7 @@ export function ChatMinimap({
           message.type !== "character-welcome-message" &&
           message.type !== "training-message" &&
           (!debouncedState ||
-            getMessageText2(message)
-              ?.toLowerCase()
-              .includes(debouncedState.toLowerCase())),
+            getMessageText2(message)?.toLowerCase().includes(debouncedState.toLowerCase())),
       )
       .map((message) => {
         let amount;
@@ -86,22 +82,14 @@ export function ChatMinimap({
         if (debouncedState) {
           const excerptStart = Math.max(
             0,
-            messageText.toLowerCase().indexOf(debouncedState.toLowerCase()) -
-              20,
+            messageText.toLowerCase().indexOf(debouncedState.toLowerCase()) - 20,
           );
-          const excerptEnd = Math.max(
-            excerptStart + 50,
-            excerptStart + debouncedState.length + 20,
-          );
+          const excerptEnd = Math.max(excerptStart + 50, excerptStart + debouncedState.length + 20);
           amount =
             (excerptStart > 0 ? "... " : "") +
             messageText.slice(excerptStart, excerptEnd) +
             (excerptEnd < messageText.length ? " ..." : "");
-        } else
-          amount =
-            messageText.length > 50
-              ? messageText.slice(0, 50) + "..."
-              : messageText;
+        } else amount = messageText.length > 50 ? messageText.slice(0, 50) + "..." : messageText;
         return {
           ...message,
           content: amount,
@@ -176,11 +164,7 @@ export function ChatMinimap({
             </ItalicEmptyNote>
           ) : (
             items.map((item) => (
-              <LazyRenderContainer
-                disabled={items.length < 100}
-                minHeight={56}
-                key={item.uuid}
-              >
+              <LazyRenderContainer disabled={items.length < 100} minHeight={56} key={item.uuid}>
                 <ChatMinimapMessage
                   data-element-id="chat-minimap-message-button"
                   data-element-key={item.uuid}
@@ -203,19 +187,14 @@ export function ChatMinimap({
                         />
                       ) : (
                         <>
-                          <UserFilledIcon
-                            className={joinClassNames("w-4 h-4 inline-block")}
-                          />
+                          <UserFilledIcon className={joinClassNames("w-4 h-4 inline-block")} />
                         </>
                       )
                     ) : (
                       <ModelAndProviderIcons
                         size="size6"
                         model={item.model}
-                        defaultURL={
-                          getModelInfo(item.model)?.iconUrl ||
-                          DEFAULT_FAVICON_URL
-                        }
+                        defaultURL={getModelInfo(item.model)?.iconUrl || DEFAULT_FAVICON_URL}
                       />
                     )}
                   </UserProfileRow>
@@ -230,10 +209,7 @@ export function ChatMinimap({
                         "dd MMM yyyy, HH:mm:ss",
                       )}
                     >
-                      {formatLocalizedDate(
-                        new Date(item.updatedAt || item.createdAt),
-                        "HH:mm",
-                      )}
+                      {formatLocalizedDate(new Date(item.updatedAt || item.createdAt), "HH:mm")}
                     </MinimapDate>
                   ) : null}
                 </ChatMinimapMessage>

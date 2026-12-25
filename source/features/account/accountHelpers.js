@@ -6,11 +6,8 @@ import {
 import { i18n as CoreI18n } from "@lingui/core";
 import { getTrackingApiOrigin } from "../../services/browser/RuntimeEnvironment.js";
 import { v4 as uuidv4 } from "uuid";
-import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.jsx";
-import {
-  roundToBillions,
-  UsageLimitUtilities_w,
-} from "./UsageLimitUtilities.js";
+import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.js";
+import { roundToBillions, UsageLimitUtilities_w } from "./UsageLimitUtilities.js";
 
 const options = {
   day: {
@@ -127,10 +124,7 @@ export function formatPaddleAmount(total, currencyCode) {
   return `${currencyCode || "USD"} ${fixed}`;
 }
 
-export function formatStripeAmount(
-  subscriptionItemAmount,
-  subscriptionItemCurrency,
-) {
+export function formatStripeAmount(subscriptionItemAmount, subscriptionItemCurrency) {
   const fixed = (Number(subscriptionItemAmount) / 100).toFixed(2);
   return `${(subscriptionItemCurrency || "USD").toUpperCase()} ${fixed}`;
 }
@@ -295,8 +289,7 @@ export const TRACKING_FIELD_CODES = {
 
 const renameKeysDeep = (source, keyMap) => {
   if (source == null || typeof source != "object") return source;
-  if (Array.isArray(source))
-    return source.map((item) => renameKeysDeep(item, keyMap));
+  if (Array.isArray(source)) return source.map((item) => renameKeysDeep(item, keyMap));
   const result = {};
   for (const [key, entryValue] of Object.entries(source))
     result[keyMap[key] || key] = renameKeysDeep(entryValue, keyMap);
@@ -344,9 +337,7 @@ export const handlePagehide = () => {
       const storedValue = window.localStorage.getItem(text);
       if (
         storedValue &&
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          storedValue,
-        )
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(storedValue)
       )
         return storedValue;
       const uuidv4Result = uuidv4();
@@ -421,10 +412,7 @@ function trackVercelAnalyticsEvent(name, trackedEvent) {
   }
 }
 
-export const trackVercelEvent = (
-  eventName,
-  captureAttributionFromUrlResult,
-) => {
+export const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => {
   if (!IS_SELF_HOSTED_BUILD) {
     !trackVercelAnalyticsEvent(eventName, captureAttributionFromUrlResult);
     items.push({

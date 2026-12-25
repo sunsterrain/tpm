@@ -3,12 +3,9 @@ import { formLabelClasses, modelInputClasses } from "../modelsHelpers.js";
 import { Trans } from "@lingui/react";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
-import { RequiredLabel } from "../../../shared/ui/common/RequiredLabel.jsx";
+import { RequiredLabel } from "../ui/RequiredLabel.jsx";
 import { RemoveTextButton } from "../../../shared/ui/buttons/RemoveTextButton.jsx";
-import {
-  CustomModelIcon,
-  ModelIconLabel,
-} from "./CustomModelNameInputElements.jsx";
+import { CustomModelIcon, ModelIconLabel } from "./CustomModelNameInputElements.jsx";
 
 export function CustomModelNameInput({
   formatExample,

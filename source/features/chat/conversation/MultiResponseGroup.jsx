@@ -2,11 +2,8 @@ import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.jsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.jsx";
-import {
-  useWidenMultiResponse,
-  useContentWidth,
-} from "../../settings/appearancePreferences.js";
-import { PlusIcon } from "../../../services/storage/ChatStorage.jsx";
+import { useWidenMultiResponse, useContentWidth } from "../../settings/appearancePreferences.js";
+import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
@@ -19,12 +16,12 @@ import { ResponseItem } from "./ResponseItem.jsx";
 import { StreamingResponse } from "./StreamingResponse.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { RedCornerDot } from "../../../shared/ui/common/RedCornerDot.jsx";
-import { AddResponseCard } from "../../../shared/ui/menus/AddResponseCard.jsx";
-import { AddResponseTrigger } from "../../../shared/ui/buttons/AddResponseTrigger.jsx";
-import { CornerModelIcon } from "../../../shared/ui/text/CornerModelIcon.jsx";
-import { FloatingArrowButton } from "../../../shared/ui/buttons/FloatingArrowButton.jsx";
-import { ResponseIconBadge } from "../../../shared/ui/text/ResponseIconBadge.jsx";
+import { RedCornerDot } from "../ui/RedCornerDot.jsx";
+import { AddResponseCard } from "../ui/AddResponseCard.jsx";
+import { AddResponseTrigger } from "../ui/AddResponseTrigger.jsx";
+import { CornerModelIcon } from "../ui/CornerModelIcon.jsx";
+import { FloatingArrowButton } from "../ui/FloatingArrowButton.jsx";
+import { ResponseIconBadge } from "../ui/ResponseIconBadge.jsx";
 import {
   AddModelTile,
   GroupErrorText,
@@ -61,13 +58,9 @@ export function MultiResponseGroup({
   readOnly = false,
 }) {
   const { _: translate } = useLingui();
-  const [widenMultiResponse, setWidenMultiResponse] =
-    useWidenMultiResponse(false);
+  const [widenMultiResponse, setWidenMultiResponse] = useWidenMultiResponse(false);
   const [contentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);
-  const items = useMemo(
-    () => (message.responses || []).filter(Boolean),
-    [message.responses],
-  );
+  const items = useMemo(() => (message.responses || []).filter(Boolean), [message.responses]);
   const [_, setActiveResponseID] = useState(
     searchMatchedResponseID || message.primaryResponseID || items[0]?.id,
   );
@@ -76,10 +69,7 @@ export function MultiResponseGroup({
   );
   const [id, setId] = useState(null);
   const [expandedResponses, setExpandedResponses] = useState({});
-  const handleFindIndex = useMemo(
-    () => items.findIndex((item) => item.id === _),
-    [items, _],
-  );
+  const handleFindIndex = useMemo(() => items.findIndex((item) => item.id === _), [items, _]);
   const matches = handleFindIndex > 0;
   const matches2 = handleFindIndex < items.length - 1;
   const divRef = useRef(null);
@@ -185,10 +175,7 @@ export function MultiResponseGroup({
         },
     ]),
   );
-  const scrollToResponse = (
-    id,
-    { horizontalOnly = false, behavior = "smooth" } = {},
-  ) => {
+  const scrollToResponse = (id, { horizontalOnly = false, behavior = "smooth" } = {}) => {
     if (!id) return;
     const tryScroll = (attemptsLeft) => {
       const elementById = document.getElementById("response-" + id);
@@ -217,24 +204,19 @@ export function MultiResponseGroup({
         }, 2e3);
       }
       if (horizontalOnly) return;
-      const scrollContainer = document.querySelector(
-        '[data-element-id="chat-space-middle-part"]',
-      );
+      const scrollContainer = document.querySelector('[data-element-id="chat-space-middle-part"]');
       if (scrollContainer) {
         const elements = elementById.querySelectorAll(
           '[data-element-id="response-block"][data-message-role="user"]',
         );
         const lastContentElement = elements[elements.length - 1];
         const contentElement =
-          elementById.querySelector(
-            '[data-element-id="multi-response-content"]',
-          ) || elementById;
+          elementById.querySelector('[data-element-id="multi-response-content"]') || elementById;
         const scrollTop = scrollContainer.scrollTop;
         const rect = scrollContainer.getBoundingClientRect();
         const amount =
           scrollTop +
-          ((lastContentElement || contentElement).getBoundingClientRect().top -
-            rect.top) -
+          ((lastContentElement || contentElement).getBoundingClientRect().top - rect.top) -
           128;
         const matches = Math.abs(scrollTop - amount) < 5;
         requestAnimationFrame(() => {
@@ -282,15 +264,9 @@ export function MultiResponseGroup({
     const current = divRef.current;
     if (!current || searchMatchedResponseID) return;
     const NumberResult = Number(
-      window
-        .getComputedStyle(current, null)
-        ?.getPropertyValue("padding-left")
-        ?.replace("px", ""),
+      window.getComputedStyle(current, null)?.getPropertyValue("padding-left")?.replace("px", ""),
     );
-    const left = Math.min(
-      (current.scrollWidth - current.clientWidth) / 2,
-      NumberResult,
-    );
+    const left = Math.min((current.scrollWidth - current.clientWidth) / 2, NumberResult);
     current.scrollTo({
       left,
       behavior: "auto",
@@ -302,9 +278,7 @@ export function MultiResponseGroup({
     <div
       data-element-id="multi-response-group"
       data-element-key={message.uuid}
-      className={joinClassNames(
-        message.contextClearedAt ? "opacity-50 hover:opacity-100" : "",
-      )}
+      className={joinClassNames(message.contextClearedAt ? "opacity-50 hover:opacity-100" : "")}
     >
       <Stack
         mb="2"
@@ -409,9 +383,7 @@ export function MultiResponseGroup({
                   }}
                   className={joinClassNames(
                     "sm:p-2 border-b-2",
-                    item.id === _
-                      ? "border-blue-500"
-                      : "border-transparent hover:border-blue-300",
+                    item.id === _ ? "border-blue-500" : "border-transparent hover:border-blue-300",
                   )}
                   key={item.id}
                 >
@@ -471,20 +443,15 @@ export function MultiResponseGroup({
                           >
                             <ModelSearchInput
                               onSelected={(event) => {
-                                const onAddNewResponseClickedResult =
-                                  onAddNewResponseClicked({
-                                    messageUUID: message.uuid,
-                                    modelID: event.id,
-                                  });
+                                const onAddNewResponseClickedResult = onAddNewResponseClicked({
+                                  messageUUID: message.uuid,
+                                  modelID: event.id,
+                                });
                                 close();
                                 setTimeout(() => {
-                                  setActiveResponseID(
-                                    onAddNewResponseClickedResult.id,
-                                  );
+                                  setActiveResponseID(onAddNewResponseClickedResult.id);
                                   setLoading(true);
-                                  scrollToResponse(
-                                    onAddNewResponseClickedResult.id,
-                                  );
+                                  scrollToResponse(onAddNewResponseClickedResult.id);
                                   setId(onAddNewResponseClickedResult.id);
                                 }, 100);
                               }}
@@ -529,9 +496,7 @@ export function MultiResponseGroup({
                                     finalizePrompt,
                                   });
                                 close();
-                                setActiveResponseID(
-                                  onAddFinalizeResponseClickedResult.id,
-                                );
+                                setActiveResponseID(onAddFinalizeResponseClickedResult.id);
                                 setHasSearchMatchedResponseID(false);
                                 setLoading(true);
                               }}

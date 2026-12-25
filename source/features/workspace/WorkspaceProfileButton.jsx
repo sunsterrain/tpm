@@ -10,7 +10,7 @@ import { Trans } from "@lingui/react";
 import { UserProfileImage } from "../account/UserProfileImage.jsx";
 import { UserPanel } from "../account/UserPanel.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
-import { CenteredPopover } from "../../shared/ui/menus/CenteredPopover.jsx";
+import { CenteredPopover } from "./ui/CenteredPopover.jsx";
 import {
   ProfilePopoverCard,
   ProfileWarningBadge,
@@ -32,14 +32,12 @@ export function WorkspaceProfileButton({
 }) {
   const { syncError, syncLoading, syncStats } = useSession();
   const { cloudTokenPayload } = useHostedUser();
-  const hasAPIKey2 =
-    hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp";
+  const hasAPIKey2 = hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp";
   const amount = syncStats?.lastSyncAt
     ? (Date.now() - new Date(syncStats.lastSyncAt).getTime()) / 6e4
     : null;
   const isMissing =
-    hasAPIKey2 &&
-    (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5));
+    hasAPIKey2 && (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5));
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <CenteredPopover>
@@ -67,19 +65,11 @@ export function WorkspaceProfileButton({
             <ScreenReaderText>
               <Trans id="WzMCru" /* User Profile */ />
             </ScreenReaderText>
-            <div
-              className={joinClassNames(
-                "absolute bottom-1",
-                small ? "end-0" : "end-1",
-              )}
-            >
+            <div className={joinClassNames("absolute bottom-1", small ? "end-0" : "end-1")}>
               <SyncStatusIndicator />
             </div>
           </WorkspaceProfileButtonFrame>
-          <WorkspaceUserPanel
-            data-element-id="workspace-user-panel"
-            anchor="top end"
-          >
+          <WorkspaceUserPanel data-element-id="workspace-user-panel" anchor="top end">
             <ProfilePopoverCard
               style={{
                 background:

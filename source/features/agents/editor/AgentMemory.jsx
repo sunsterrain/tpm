@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
 import { PlusIcon } from "../../../shared/icons/ReactIconsLargeSolidPack.js";
@@ -14,12 +15,10 @@ import { Column } from "../../../shared/ui/Column.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";
 import { AmberNotice } from "../../../shared/ui/common/AmberNotice.jsx";
-import { GrayCaptionBlock } from "../../../shared/ui/common/GrayCaptionBlock.jsx";
-import { OrangeNote } from "../../../shared/ui/common/OrangeNote.jsx";
-import { OneTrainingExampleBlock } from "../../../shared/ui/common/OneTrainingExampleBlock.jsx";
+import { OneTrainingExampleBlock } from "../ui/OneTrainingExampleBlock.jsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
 import { AttachmentChipRow } from "../../../shared/ui/layout/AttachmentChipRow.jsx";
-import { FormGroupCaption } from "../../../shared/ui/text/FormGroupCaption.jsx";
+import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
 import {
   AgentsEditorTrainingDataAccessSelect,
   AgentsEditorTrainingExampleAssistantText,
@@ -110,22 +109,21 @@ export function AgentMemory({
               id: "cy9hKy" /* Training files */,
             }),
             indicator: () => {
-              if (trainingFiles?.length > 0)
-                return renderSpan(trainingFiles.length);
+              if (trainingFiles?.length > 0) return renderSpan(trainingFiles.length);
             },
             children: (
               <div>
-                <GrayCaptionBlock>
+                <Text as="div" scale="xs" tone="captionGray">
                   <Trans
                     id="-H4f9W" /* Upload documents to help the AI agent understand your domain knowledge better. The documen... */
                   />{" "}
-                </GrayCaptionBlock>
+                </Text>
                 {showOrgUserVisibilityLabel ? (
-                  <OrangeNote>
+                  <Text as="div" scale="xs" tone="warning">
                     <Trans
                       id="QOj7An" /* Your users will not see the training files you uploaded. */
                     />
-                  </OrangeNote>
+                  </Text>
                 ) : null}
                 {defaultModel && isEnforceDefaultModel ? null : (
                   <Stack textSize="xs" tone="error" my="2">
@@ -142,8 +140,7 @@ export function AgentMemory({
                     onAttachmentsParsed={(event) => {
                       if (
                         trainingFiles.reduce(
-                          (accumulator, item) =>
-                            accumulator + item.metadata?.estimatedTokens || 0,
+                          (accumulator, item) => accumulator + item.metadata?.estimatedTokens || 0,
                           0,
                         ) +
                           event.reduce(
@@ -192,9 +189,7 @@ export function AgentMemory({
                         showDownload={true}
                         onRemove={() => {
                           setState((items) =>
-                            items.filter(
-                              (file, fileIndex) => fileIndex !== index,
-                            ),
+                            items.filter((file, fileIndex) => fileIndex !== index),
                           );
                           addTrainingFiles([attachmentFile]);
                         }}
@@ -223,8 +218,7 @@ export function AgentMemory({
                     ? _({
                         id: "7M6lLY" /* Access with tags */,
                       })
-                    : trainingDataAcessibility === "ALL" ||
-                        trainingDataAcessibility === undefined
+                    : trainingDataAcessibility === "ALL" || trainingDataAcessibility === undefined
                       ? _({
                           id: "y24CQi" /* Access all data */,
                         })
@@ -234,30 +228,19 @@ export function AgentMemory({
               <Stack space="5">
                 <AgentsEditorTrainingDataAccessSelect
                   data-element-id="agents-editor-training-data-access-select"
-                  value={
-                    trainingDataAcessibility === undefined
-                      ? "ALL"
-                      : trainingDataAcessibility
-                  }
+                  value={trainingDataAcessibility === undefined ? "ALL" : trainingDataAcessibility}
                   onChange={(event) => {
                     setTrainingDataAcessibility(event.target.value);
-                    if (
-                      event.target.value !==
-                      TRAINING_DATA_ACCESSIBILITY.WITH_TAGS
-                    ) {
+                    if (event.target.value !== TRAINING_DATA_ACCESSIBILITY.WITH_TAGS) {
                       setTags([]);
                     }
                   }}
                 >
                   <option value={TRAINING_DATA_ACCESSIBILITY.NONE}>
-                    <Trans
-                      id="F4BUzD" /* NOT allow to access to any data in knowledge base */
-                    />
+                    <Trans id="F4BUzD" /* NOT allow to access to any data in knowledge base */ />
                   </option>
                   <option value={TRAINING_DATA_ACCESSIBILITY.ALL}>
-                    <Trans
-                      id="u6njmO" /* Allow access to all data in knowledge base */
-                    />
+                    <Trans id="u6njmO" /* Allow access to all data in knowledge base */ />
                   </option>
                   <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
                     <Trans
@@ -265,8 +248,7 @@ export function AgentMemory({
                     />
                   </option>
                 </AgentsEditorTrainingDataAccessSelect>
-                {trainingDataAcessibility ===
-                TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
+                {trainingDataAcessibility === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                   <Stack space="3">
                     <Stack weight="semibold">
                       <Trans id="eS4XLX" /* Training Data Tags */ />
@@ -327,11 +309,11 @@ export function AgentMemory({
               <>
                 <div>
                   {showOrgUserVisibilityLabel ? (
-                    <OrangeNote>
+                    <Text as="div" scale="xs" tone="warning">
                       <Trans
                         id="38yscL" /* Your users will not see the endpoints and the content of the Dynamic Context. */
                       />
-                    </OrangeNote>
+                    </Text>
                   ) : null}
                 </div>
                 <DynamicContextEndpointEditor
@@ -350,23 +332,20 @@ export function AgentMemory({
           id: "ZFQJCK" /* Few-shot prompting */,
         }),
         indicator: () => {
-          if (trainingExamples?.length > 0)
-            return renderSpan(trainingExamples.length);
+          if (trainingExamples?.length > 0) return renderSpan(trainingExamples.length);
         },
         children: (
           <>
-            <GrayCaptionBlock>
+            <Text as="div" scale="xs" tone="captionGray">
               <Trans
                 id="o_o9PY" /* Few-shot prompting is a technique to help the AI agent learn how to respond to users in a... */
               />
               {showOrgUserVisibilityLabel ? (
-                <OrangeNote>
-                  <Trans
-                    id="81-Izy" /* Your users will not see these prompts */
-                  />
-                </OrangeNote>
+                <Text as="div" scale="xs" tone="warning">
+                  <Trans id="81-Izy" /* Your users will not see these prompts */ />
+                </Text>
               ) : null}
-            </GrayCaptionBlock>
+            </Text>
             {trainingExamples.length > 0 ? (
               <div>
                 <Stack space="4">
@@ -386,8 +365,7 @@ export function AgentMemory({
                             onConfirmed={() => {
                               setTrainingExamples((previousTrainingExamples) =>
                                 previousTrainingExamples.filter(
-                                  (example, exampleIndex) =>
-                                    exampleIndex !== index,
+                                  (example, exampleIndex) => exampleIndex !== index,
                                 ),
                               );
                             }}
@@ -434,8 +412,7 @@ export function AgentMemory({
                           onChange={(event) => {
                             setTrainingExamples((previousTrainingExamples) => {
                               const nextItems = [...previousTrainingExamples];
-                              nextItems[index].assistantText =
-                                event.target.value;
+                              nextItems[index].assistantText = event.target.value;
                               return nextItems;
                             });
                           }}

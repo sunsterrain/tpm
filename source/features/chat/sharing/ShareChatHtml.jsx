@@ -7,7 +7,7 @@ import RemarkGfmRemarkGfm from "remark-gfm";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { PillButton } from "../../../shared/ui/PillButton.jsx";
-import { BorderedPre } from "../../../shared/ui/common/BorderedPre.jsx";
+import { BorderedPre } from "../ui/BorderedPre.jsx";
 
 function ShareChatHtml({ chatData }) {
   const [isCopied, setIsCopied] = useState(false);
@@ -49,8 +49,7 @@ function ShareChatHtml({ chatData }) {
             const element = window.document.createElement("a");
             element.setAttribute(
               "href",
-              "data:text/plain;charset=utf-8," +
-                encodeURIComponent(getShareHTML()),
+              "data:text/plain;charset=utf-8," + encodeURIComponent(getShareHTML()),
             );
             element.setAttribute("download", `chat-${chatData.chatID}.html`);
             element.click();

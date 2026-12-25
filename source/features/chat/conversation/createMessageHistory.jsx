@@ -1,14 +1,5 @@
-import {
-  forwardRef,
-  useCallback,
-  useImperativeHandle,
-  useMemo,
-  useState,
-} from "react";
-import {
-  useFontSize,
-  useContentWidth,
-} from "../../settings/appearancePreferences.js";
+import { forwardRef, useCallback, useImperativeHandle, useMemo, useState } from "react";
+import { useFontSize, useContentWidth } from "../../settings/appearancePreferences.js";
 import { useCustomNumberMessagesToLoad } from "../chatPreferences.js";
 import { ConversationMessages } from "./blocks/ConversationMessages.jsx";
 import { hasTextContent } from "./MessageContent.jsx";
@@ -27,8 +18,8 @@ import classNames from "classnames";
 import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { AssistantTypingIndicator } from "./AssistantTypingIndicator.jsx";
-import { LazyRenderInView } from "../../../shared/ui/LazyRenderInView.jsx";
-import { RuleLine } from "../../../shared/ui/common/RuleLine.jsx";
+import { LazyRenderInView } from "../ui/LazyRenderInView.jsx";
+import { RuleLine } from "../ui/RuleLine.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { HistoryDateText } from "./HistoryDateText.jsx";
@@ -47,7 +38,7 @@ export function createMessageHistory() {
       installedModels,
       chatScrollerRef,
       chatFeatures,
-      edittingIndex,
+      editingIndex,
       highlightedMessageIndex,
       matchedResponseID,
       showPlayButton,
@@ -96,10 +87,7 @@ export function createMessageHistory() {
       DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
     );
     const int = parseInt(customNumberMessagesToLoad);
-    const showThinkingBlock = isChatFeatureEnabled(
-      "showThinkingProcess",
-      chatFeatures,
-    );
+    const showThinkingBlock = isChatFeatureEnabled("showThinkingProcess", chatFeatures);
     const [visibleRange, setVisibleRange] = useState(
       int
         ? {
@@ -123,15 +111,7 @@ export function createMessageHistory() {
         (message4?.role === "user" ? message4.inlineCharacterInfo : undefined),
     };
     const visibleActions = useMemo(
-      () => [
-        "copy",
-        "show-raw",
-        "fork",
-        "play",
-        "delete",
-        "exclude-context",
-        "regenerate",
-      ],
+      () => ["copy", "show-raw", "fork", "play", "delete", "exclude-context", "regenerate"],
       [],
     );
     const showMoreMessages = useCallback(
@@ -160,9 +140,7 @@ export function createMessageHistory() {
       (messageUUID) => {
         if (!messageUUID) return;
         setMessageUUID(messageUUID);
-        const index = messages.findIndex(
-          (message) => message.uuid === messageUUID,
-        );
+        const index = messages.findIndex((message) => message.uuid === messageUUID);
         const matches = index < visibleRange.start || index > visibleRange.end;
         if (matches && int) {
           setVisibleRange({
@@ -174,9 +152,7 @@ export function createMessageHistory() {
           const element =
             document.querySelector(`.message-id-${messageUUID}`) ||
             document.querySelector(`.message-index-${index}`) ||
-            document.querySelector(
-              `[data-activity-message-uuids~="${CSS.escape(messageUUID)}"]`,
-            );
+            document.querySelector(`[data-activity-message-uuids~="${CSS.escape(messageUUID)}"]`);
           if (!element) return;
           element.scrollIntoView(
             matches
@@ -242,10 +218,7 @@ export function createMessageHistory() {
             <RuleLine />
             <HistoryDateText>
               {messages[0].createdAt
-                ? formatLocalizedDate(
-                    new Date(messages[0].createdAt),
-                    "dd MMM yyyy",
-                  )
+                ? formatLocalizedDate(new Date(messages[0].createdAt), "dd MMM yyyy")
                 : null}
             </HistoryDateText>
             <RuleLine />
@@ -287,28 +260,19 @@ export function createMessageHistory() {
           expandAllActivityGroups={selectMode}
           visibleRange={visibleRange}
           renderAvatar={
-            selectMode
-              ? null
-              : (avatarCharacter) => renderAvatar(avatarCharacter || options)
+            selectMode ? null : (avatarCharacter) => renderAvatar(avatarCharacter || options)
           }
           contentWidth={contentWidth}
           activityGroupClassName="-mx-2"
           lookupPluginByCallParam={lookupPluginByCallParam}
-          renderMessage={({
-            message,
-            index,
-            renderOnly,
-            suppressAvatar,
-            streaming = false,
-          }) => {
+          renderMessage={({ message, index, renderOnly, suppressAvatar, streaming = false }) => {
             const message2 = streaming ? options : message;
             const matches =
               streaming &&
               renderOnly === "content" &&
               hasTextContent(message2) &&
               message2.content === message4?.content;
-            if (index > visibleRange.end || index < visibleRange.start)
-              return null;
+            if (index > visibleRange.end || index < visibleRange.start) return null;
             const isLastMessageInThread = index === messages.length - 1;
             const isTmMultiResponses = message2.type === "tm_multi_responses";
             const uuid = message2.uuid;
@@ -325,21 +289,17 @@ export function createMessageHistory() {
                 (message.inlineCharacterInfo
                   ? findCharacterByID(message.inlineCharacterInfo?.id)
                   : null) || character;
-              const isActivityPart = ["thinking", "provider-tools"].includes(
-                renderOnly,
-              );
+              const isActivityPart = ["thinking", "provider-tools"].includes(renderOnly);
               return (
                 <ArtifactErrorBoundary>
                   <ConversationMessages
-                    onlyShowActions={
-                      isTmMultiResponses ? visibleActions : undefined
-                    }
+                    onlyShowActions={isTmMultiResponses ? visibleActions : undefined}
                     showAvatar={showAvatar}
                     renderOnlyPart={renderOnly}
                     showActions={!isStreaming && !isActivityPart && undefined}
                     invisibleAvatar={suppressAvatar}
                     index={index}
-                    isEditting={!isStreaming && index === edittingIndex}
+                    isEditting={!isStreaming && index === editingIndex}
                     renderAvatar={renderAvatar}
                     modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
                     lookupPluginByCallParam={lookupPluginByCallParam}
@@ -374,18 +334,14 @@ export function createMessageHistory() {
                           character2?.speechSettings?.autoSpeech))
                     }
                     onSpeechSettingClick={
-                      character2?.isEnforceSpeechSettings
-                        ? null
-                        : onSpeechSettingClick
+                      character2?.isEnforceSpeechSettings ? null : onSpeechSettingClick
                     }
                     speechSettings={character2?.speechSettings}
                     audioEnabled={audioEnabled}
                     fontSize={fontSize}
                     onPinMessage={onPinMessage}
                     isPinned={message.isPinned}
-                    artifactsPinned={
-                      artifactsPinned && isHtmlOrMarkdownToolMessage(message)
-                    }
+                    artifactsPinned={artifactsPinned && isHtmlOrMarkdownToolMessage(message)}
                     onPinArtifact={handlePinArtifact}
                     onArtifactSelect={selectArtifact}
                     artifactVersion={artifactVersions.get(message.uuid)}
@@ -411,10 +367,7 @@ export function createMessageHistory() {
                     showKnowledgeBaseResults={showKnowledgeBaseResults}
                     showOpenInCodePen={showOpenInCodePen}
                     showThinkingBlock={showThinkingBlock}
-                    showContextSummary={isChatFeatureEnabled(
-                      "showContextSummary",
-                      chatFeatures,
-                    )}
+                    showContextSummary={isChatFeatureEnabled("showContextSummary", chatFeatures)}
                     changeExcludeContextStatus={onExcludeFromContext}
                     selectMode={!isStreaming && selectMode}
                     responseSelected={selectedMessageUUIDs.has(message.uuid)}
@@ -431,25 +384,17 @@ export function createMessageHistory() {
                   className={classNames(
                     "-mx-2 rounded-lg",
                     matches ? "opacity-0" : "",
-                    edittingIndex > -1 && index > edittingIndex
-                      ? "opacity-50"
-                      : "",
+                    editingIndex > -1 && index > editingIndex ? "opacity-50" : "",
                     `message-index-${index}`,
                     `message-id-${message2.uuid}`,
                   )}
-                  id={
-                    index === highlightedMessageIndex
-                      ? "highlighted-message"
-                      : undefined
-                  }
+                  id={index === highlightedMessageIndex ? "highlighted-message" : undefined}
                   key={undefined}
                 >
                   {isTmMultiResponses ? (
                     <MultiResponseGroup
                       searchMatchedResponseID={
-                        index === highlightedMessageIndex
-                          ? matchedResponseID
-                          : undefined
+                        index === highlightedMessageIndex ? matchedResponseID : undefined
                       }
                       showThinkingBlock={showThinkingBlock}
                       lookupPluginByCallParam={lookupPluginByCallParam}
@@ -459,14 +404,9 @@ export function createMessageHistory() {
                       message={message2}
                       onSetPrimaryResponse={setPrimaryResponse}
                       onDeleteResponseItem={onDeleteResponseItem}
-                      onAddFinalizeResponseClicked={
-                        onAddFinalizeResponseClicked
-                      }
+                      onAddFinalizeResponseClicked={onAddFinalizeResponseClicked}
                       onAddNewResponseClicked={onAddNewResponseClicked}
-                      showModelSelection={isChatFeatureEnabled(
-                        "modelSettings",
-                        chatFeatures,
-                      )}
+                      showModelSelection={isChatFeatureEnabled("modelSettings", chatFeatures)}
                       onResponseReplied={onResponseReplied}
                       onShowResponseInfo={onShowResponseInfo}
                       showMultiResponseInfo={showMultiResponseInfo}
@@ -485,9 +425,7 @@ export function createMessageHistory() {
                   {streaming && renderOnly === "content" ? (
                     loading &&
                     hasTextContent(message3) &&
-                    !(
-                      message3?.tool_calls?.length || message3?.function_call
-                    ) ? (
+                    !(message3?.tool_calls?.length || message3?.function_call) ? (
                       <Stack
                         mx="auto"
                         mt="4"
@@ -508,8 +446,7 @@ export function createMessageHistory() {
             };
             return index >= messages.length - 1 ||
               messages.length < 100 ||
-              Math.min(visibleRange.end, messages.length) - visibleRange.start <
-                100 ||
+              Math.min(visibleRange.end, messages.length) - visibleRange.start < 100 ||
               int === 0 ? (
               renderDiv()
             ) : (

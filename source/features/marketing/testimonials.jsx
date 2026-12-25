@@ -1,4 +1,4 @@
-import { HighlightedText } from "../../shared/ui/HighlightedText.jsx";
+import { HighlightedText } from "./ui/HighlightedText.jsx";
 
 export const testimonials = [
   {
@@ -6,18 +6,16 @@ export const testimonials = [
       <blockquote>
         <p>My go-to ChatGPT client.</p>
         <p>
-          <HighlightedText>
-            I have entirely switched to TypingMind
-          </HighlightedText>{" "}
+          <HighlightedText>I have entirely switched to TypingMind</HighlightedText>{" "}
           {"from the normal ChatGPT client."}
         </p>
         <p>
-          I find the responses are typically faster than ChatGPT, which is
-          probably due to the fact that you connect your own API key.
+          I find the responses are typically faster than ChatGPT, which is probably due to the fact
+          that you connect your own API key.
         </p>
         <p>
-          You can put chats in folders, search them, switch between all sorts of
-          models... it's awesome.
+          You can put chats in folders, search them, switch between all sorts of models... it's
+          awesome.
         </p>
       </blockquote>
     ),
@@ -35,13 +33,11 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          <HighlightedText>
-            This is the best ChatGPT client and I tested so many!
-          </HighlightedText>
+          <HighlightedText>This is the best ChatGPT client and I tested so many!</HighlightedText>
         </p>
         <p>
-          So much better than the OpenAI user interface. Added my gpt4 API to
-          bypass the 25 message cap PLUS have a better user experience.
+          So much better than the OpenAI user interface. Added my gpt4 API to bypass the 25 message
+          cap PLUS have a better user experience.
         </p>
       </blockquote>
     ),
@@ -52,21 +48,18 @@ export const testimonials = [
     },
     size: "medium",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=626577",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=626577",
   },
   {
     quote: (
       <blockquote>
         <p>
-          TypingMind provides customizable features, themes, layout and prompt
-          tuning which makes session more simpler and interactive.
+          TypingMind provides customizable features, themes, layout and prompt tuning which makes
+          session more simpler and interactive.
         </p>
         <p>
           {"The"}{" "}
-          <HighlightedText>
-            intutuive and polished interface makes it easy to use
-          </HighlightedText>{" "}
+          <HighlightedText>intutuive and polished interface makes it easy to use</HighlightedText>{" "}
           {"and apply. This gives a prompt response and smoother experience."}
         </p>
         <p>I really recommend that.</p>
@@ -91,10 +84,7 @@ export const testimonials = [
           <HighlightedText>I use it every day</HighlightedText>
           {" way more often than I use ChatGPT."}{" "}
         </p>
-        <p>
-          TypingMind is the first app on my bookmark bar for a reason - it's
-          just that great!
-        </p>
+        <p>TypingMind is the first app on my bookmark bar for a reason - it's just that great!</p>
       </blockquote>
     ),
     author: {
@@ -111,16 +101,13 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          <HighlightedText>
-            It's incredibly powerful and flexible
-          </HighlightedText>
-          . It's like an AI Swiss Army Knife. It allows me to centralize all my
-          interactions with the different models. [...]
+          <HighlightedText>It's incredibly powerful and flexible</HighlightedText>. It's like an AI
+          Swiss Army Knife. It allows me to centralize all my interactions with the different
+          models. [...]
         </p>
         <p>
-          I recommend it enthusiastically to anyone working with all the
-          different LLMs and every one of them that follows my advice loves
-          using it.
+          I recommend it enthusiastically to anyone working with all the different LLMs and every
+          one of them that follows my advice loves using it.
         </p>
       </blockquote>
     ),
@@ -131,8 +118,7 @@ export const testimonials = [
     },
     size: "large",
     source: "capterra",
-    sourceLink:
-      "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6208289/",
+    sourceLink: "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6208289/",
   },
   {
     quote: (
@@ -160,12 +146,10 @@ export const testimonials = [
       <blockquote>
         <p>I bought it and love it!</p>
         <p>
-          I already made boring things (like writing performance reviews) fun by
-          rewriting them as one of the ”characters”.
+          I already made boring things (like writing performance reviews) fun by rewriting them as
+          one of the ”characters”.
           <p>
-            <HighlightedText>
-              Adding it to my home screen is perfect.
-            </HighlightedText>
+            <HighlightedText>Adding it to my home screen is perfect.</HighlightedText>
           </p>
         </p>
       </blockquote>
@@ -177,20 +161,17 @@ export const testimonials = [
     },
     size: "small",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=590161",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=590161",
   },
   {
     quote: (
       <blockquote>
         <p>
-          What I like most is its simplicity and user-focused design that makes
-          it efficent and distraction free tool for writing and note taking.
+          What I like most is its simplicity and user-focused design that makes it efficent and
+          distraction free tool for writing and note taking.
         </p>
         <p>
-          <HighlightedText>
-            The interface is user friendly and clean
-          </HighlightedText>{" "}
+          <HighlightedText>The interface is user friendly and clean</HighlightedText>{" "}
           {
             "thus minimizing distractions.It is a quick response tool that makes it an outstanding. [...]"
           }
@@ -212,8 +193,8 @@ export const testimonials = [
       <blockquote>
         <p>Excellent product</p>
         <p>
-          <HighlightedText>Continuously updated</HighlightedText>, with search,
-          folders, prompts, and agents to make using GPT-4 much easier.
+          <HighlightedText>Continuously updated</HighlightedText>, with search, folders, prompts,
+          and agents to make using GPT-4 much easier.
         </p>
       </blockquote>
     ),
@@ -225,8 +206,7 @@ export const testimonials = [
     gradient: "pink",
     size: "small",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=660305",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=660305",
   },
   {
     quote: (
@@ -237,8 +217,8 @@ export const testimonials = [
           {"since I stumbled upon it a year ago."}
         </p>
         <p>
-          If you are into AI and want to bring your interaction to a completely
-          new level, you should give it a try.
+          If you are into AI and want to bring your interaction to a completely new level, you
+          should give it a try.
         </p>
       </blockquote>
     ),
@@ -255,12 +235,8 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          {
-            "Typing Mind is a no-code interface that has many valuable features which"
-          }{" "}
-          <HighlightedText>
-            I've used extensively for internal team
-          </HighlightedText>{" "}
+          {"Typing Mind is a no-code interface that has many valuable features which"}{" "}
+          <HighlightedText>I've used extensively for internal team</HighlightedText>{" "}
           {"members and clients [...]."}
         </p>
       </blockquote>
@@ -279,11 +255,10 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          <HighlightedText>TypingMind is a versatile tool</HighlightedText>,
-          which is easy to interact and communicate. It helps in making
-          initutive and interact designs. The versatility of tool helps in
-          making text, image, voice. User feedback enhances my performance
-          [...].
+          <HighlightedText>TypingMind is a versatile tool</HighlightedText>, which is easy to
+          interact and communicate. It helps in making initutive and interact designs. The
+          versatility of tool helps in making text, image, voice. User feedback enhances my
+          performance [...].
         </p>
       </blockquote>
     ),
@@ -302,14 +277,10 @@ export const testimonials = [
       <blockquote>
         <p>
           {"This tool is "}
-          <HighlightedText>absolutely amazing</HighlightedText>! Ever since I
-          snagged it during the early bird phase, it has been my absolute
-          favorite.
+          <HighlightedText>absolutely amazing</HighlightedText>! Ever since I snagged it during the
+          early bird phase, it has been my absolute favorite.
         </p>
-        <p>
-          And let me tell you, it just keeps getting better with all those
-          regular updates.
-        </p>
+        <p>And let me tell you, it just keeps getting better with all those regular updates.</p>
         <p>I'm totally in love with it!</p>
       </blockquote>
     ),
@@ -321,8 +292,7 @@ export const testimonials = [
     size: "small",
     gradient: "blue",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=1145775",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=1145775",
   },
   {
     quote: (
@@ -331,12 +301,12 @@ export const testimonials = [
           <HighlightedText>10/10 would recommend to anyone</HighlightedText>.
         </p>
         <p>
-          We started using TypingMind when it was giving out team licenses and
-          our team uses it every day!
+          We started using TypingMind when it was giving out team licenses and our team uses it
+          every day!
         </p>{" "}
         <p>
-          I use it for my product management work and quite simply put I'd be
-          quite disappointed if it went away.
+          I use it for my product management work and quite simply put I'd be quite disappointed if
+          it went away.
         </p>
       </blockquote>
     ),
@@ -353,16 +323,14 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          <HighlightedText>
-            I can’t overstate how valuable TypingMind is
-          </HighlightedText>{" "}
+          <HighlightedText>I can’t overstate how valuable TypingMind is</HighlightedText>{" "}
           {
             "for abstracting AI models at the API level—letting you switch seamlessly instead of locking into each model’s native interface."
           }
         </p>
         <p>
-          Over the last year, I’ve jumped effortlessly between OAI’s GPT-4o to
-          Anthropic’s Sonnet to now Gemini 2.0 and OAI's o1 for my workflows.
+          Over the last year, I’ve jumped effortlessly between OAI’s GPT-4o to Anthropic’s Sonnet to
+          now Gemini 2.0 and OAI's o1 for my workflows.
         </p>
       </blockquote>
     ),
@@ -379,26 +347,18 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          {
-            "I'm extremely happy with TypingMind and have recommended it to several people."
-          }{" "}
-          <HighlightedText>
-            They care about their users and deliver great support
-          </HighlightedText>
+          {"I'm extremely happy with TypingMind and have recommended it to several people."}{" "}
+          <HighlightedText>They care about their users and deliver great support</HighlightedText>
           {"."}{" "}
           <HighlightedText>
             They ship features fast and are responsive to suggestions
           </HighlightedText>
-          {"."}{" "}
-          <HighlightedText>
-            This is an essential product at our company
-          </HighlightedText>{" "}
+          {"."} <HighlightedText>This is an essential product at our company</HighlightedText>{" "}
           {"[...]"}
         </p>
         <p>
-          I've found it to be an affordable way to bring AI assistance to my
-          team at a price that's better than ChatGPT. Better options for
-          managing teams.
+          I've found it to be an affordable way to bring AI assistance to my team at a price that's
+          better than ChatGPT. Better options for managing teams.
         </p>
       </blockquote>
     ),
@@ -408,17 +368,13 @@ export const testimonials = [
     },
     size: "large",
     source: "capterra",
-    sourceLink:
-      "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6199867/",
+    sourceLink: "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6199867/",
   },
   {
     quote: (
       <blockquote>
         <p>Very cool stuff.</p>
-        <p>
-          I'm not heavy AI user. And I'm using it only for GPT and tried for
-          Dall-E.
-        </p>
+        <p>I'm not heavy AI user. And I'm using it only for GPT and tried for Dall-E.</p>
         <p>I like preset AI agents which make responses much more relevant.</p>
         <p>
           {"Also, it "}
@@ -427,10 +383,7 @@ export const testimonials = [
             "- it's much cheaper to use OpenAI API then use GPT subscription. And TypingMind license is lifetime."
           }
         </p>
-        <p>
-          Recommend you if you are using GPT. I'm pretty sure it's fine for
-          other AI APIs.
-        </p>
+        <p>Recommend you if you are using GPT. I'm pretty sure it's fine for other AI APIs.</p>
       </blockquote>
     ),
     author: {
@@ -459,16 +412,15 @@ export const testimonials = [
     },
     size: "small",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=620637",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=620637",
   },
   {
     quote: (
       <blockquote>
         <p>Awesome software!</p>
         <p>
-          <HighlightedText>I use it every day</HighlightedText>, much better
-          than the native ChatGPT interface.
+          <HighlightedText>I use it every day</HighlightedText>, much better than the native ChatGPT
+          interface.
         </p>
       </blockquote>
     ),
@@ -499,8 +451,7 @@ export const testimonials = [
     },
     size: "small",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=625846",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=625846",
   },
   {
     quote: (
@@ -509,8 +460,8 @@ export const testimonials = [
         <p>I discovered TypingMind on Setapp and am really impressed.</p>
         <p>
           {"It makes using ChatGPT so much more"}{" "}
-          <HighlightedText>user-friendly and flexible</HighlightedText>. Thank
-          you for a terrific app.
+          <HighlightedText>user-friendly and flexible</HighlightedText>. Thank you for a terrific
+          app.
         </p>
       </blockquote>
     ),
@@ -521,23 +472,21 @@ export const testimonials = [
     },
     size: "small",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=645742",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=645742",
   },
   {
     quote: (
       <blockquote>
         <p>
           <HighlightedText>
-            The support and communications has been excellent. They routinely
-            update software and release updated models.
+            The support and communications has been excellent. They routinely update software and
+            release updated models.
           </HighlightedText>
         </p>
         <p>
-          I like that I don't have to maintain monthly subscriptions with
-          multiple services like ChatGPT, Anthropic, and Google. Instead, I can
-          just access various models using my APIs. I can also set up folders to
-          organize my chats. And there is a mechanism where I can save my
+          I like that I don't have to maintain monthly subscriptions with multiple services like
+          ChatGPT, Anthropic, and Google. Instead, I can just access various models using my APIs. I
+          can also set up folders to organize my chats. And there is a mechanism where I can save my
           prompts or use a community one.
         </p>
       </blockquote>
@@ -548,8 +497,7 @@ export const testimonials = [
     },
     size: "medium",
     source: "capterra",
-    sourceLink:
-      "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6309310/",
+    sourceLink: "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6309310/",
   },
   {
     quote: (
@@ -558,8 +506,7 @@ export const testimonials = [
           <HighlightedText>Just terrific!</HighlightedText>
         </p>
         <p>
-          There's integration with Codepen, Google Search and others. Some of
-          the features include:
+          There's integration with Codepen, Google Search and others. Some of the features include:
         </p>
         <ul>
           <li>- No repetitive login</li>
@@ -580,23 +527,20 @@ export const testimonials = [
     },
     size: "large",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=604704",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=604704",
   },
   {
     quote: (
       <blockquote>
         <p>
-          <HighlightedText>
-            Outstanding front-end for chat-based AI systems
-          </HighlightedText>
+          <HighlightedText>Outstanding front-end for chat-based AI systems</HighlightedText>
         </p>
         <p>
           {
             "I've been a user and evangelist from very early on. TypingMind's features, implementation,"
           }{" "}
-          <HighlightedText>speed of development</HighlightedText>, attention to
-          the community, etc. is top notch.
+          <HighlightedText>speed of development</HighlightedText>, attention to the community, etc.
+          is top notch.
         </p>
         <p>
           {
@@ -616,27 +560,19 @@ export const testimonials = [
     size: "large",
     gradient: "orange",
     source: "capterra",
-    sourceLink:
-      "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6203514/",
+    sourceLink: "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6203514/",
   },
   {
     quote: (
       <blockquote>
         <p>Absolutely loved the search chat feature!</p>
+        <p>It allows you to quickly find specific conversations within the chat history</p>
         <p>
-          It allows you to quickly find specific conversations within the chat
-          history
-        </p>
-        <p>
-          No more scrolling endlessly to find that one important message or
-          piece of information.
+          No more scrolling endlessly to find that one important message or piece of information.
         </p>
         <p>
           {"The chat search feature"}{" "}
-          <HighlightedText>
-            saves valuable time and enhances productivity
-          </HighlightedText>
-          .
+          <HighlightedText>saves valuable time and enhances productivity</HighlightedText>.
         </p>
       </blockquote>
     ),
@@ -647,15 +583,13 @@ export const testimonials = [
     },
     size: "medium",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=621532",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=621532",
   },
   {
     quote: (
       <blockquote>
         <p>
-          {"Grab it for your"}{" "}
-          <HighlightedText>productivity boost!</HighlightedText>
+          {"Grab it for your"} <HighlightedText>productivity boost!</HighlightedText>
         </p>
         <p>Get rid typing word by word of ChatGPT, clean UI.</p>
         <p>It just does what it say, grab it for your productivity boost.</p>
@@ -669,8 +603,7 @@ export const testimonials = [
     size: "small",
     source: "producthunt",
     gradient: "green",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=587723",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=587723",
   },
   {
     quote: (
@@ -679,8 +612,8 @@ export const testimonials = [
           <HighlightedText>Wow!! Very clean and sleek UI!</HighlightedText>
         </p>
         <p>
-          Myself a software engineer working primarily on the frontend side, I'm
-          already a fan of TypingMind's side bar.
+          Myself a software engineer working primarily on the frontend side, I'm already a fan of
+          TypingMind's side bar.
         </p>
       </blockquote>
     ),
@@ -691,8 +624,7 @@ export const testimonials = [
     },
     size: "small",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=615401",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=615401",
   },
   {
     quote: (
@@ -703,8 +635,7 @@ export const testimonials = [
           {
             "I was lucky to get API access to GPT-4 early on and the author of this app had it updated right away to add support and is"
           }{" "}
-          <HighlightedText>always adding amazing updates</HighlightedText>{" "}
-          {"to it."}
+          <HighlightedText>always adding amazing updates</HighlightedText> {"to it."}
         </p>
         <p>So worth it.</p>
       </blockquote>
@@ -715,15 +646,13 @@ export const testimonials = [
     },
     size: "medium",
     source: "producthunt",
-    sourceLink:
-      "https://www.producthunt.com/products/typing-mind/reviews?review=600814",
+    sourceLink: "https://www.producthunt.com/products/typing-mind/reviews?review=600814",
   },
   {
     quote: (
       <blockquote>
         <p>
-          {"It's been very"}{" "}
-          <HighlightedText>cost effective to pay by token</HighlightedText>{" "}
+          {"It's been very"} <HighlightedText>cost effective to pay by token</HighlightedText>{" "}
           {"rather than a monthly subscription fee for the different models."}
         </p>
         <p>
@@ -733,9 +662,9 @@ export const testimonials = [
           }
         </p>
         <p>
-          The interface is clean and intuitive and the cloud sync is great for
-          working across multiple computers. The developer is very responsive
-          and quickly integrates new features as they come out.
+          The interface is clean and intuitive and the cloud sync is great for working across
+          multiple computers. The developer is very responsive and quickly integrates new features
+          as they come out.
         </p>
       </blockquote>
     ),
@@ -745,16 +674,15 @@ export const testimonials = [
     },
     size: "large",
     source: "capterra",
-    sourceLink:
-      "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6245483/",
+    sourceLink: "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6245483/",
   },
   {
     quote: (
       <blockquote>
         <p>
-          TypingMind consolidates most of the popular language models into one
-          interface, runs locally if you want it to, and obfuscates the need for
-          monthly subscriptions and their limitations.
+          TypingMind consolidates most of the popular language models into one interface, runs
+          locally if you want it to, and obfuscates the need for monthly subscriptions and their
+          limitations.
         </p>
         <p>
           {
@@ -771,8 +699,7 @@ export const testimonials = [
     },
     size: "medium",
     source: "capterra",
-    sourceLink:
-      "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6204230/",
+    sourceLink: "https://www.capterra.com/p/10014630/TypingMind/reviews/Capterra___6204230/",
   },
   {
     quote: (
@@ -789,10 +716,7 @@ export const testimonials = [
         </p>
         <p>
           {"Dope features, crazy integrations,"}{" "}
-          <HighlightedText>
-            constantly updated with new features
-          </HighlightedText>
-          .
+          <HighlightedText>constantly updated with new features</HighlightedText>.
         </p>
         <p>Not using it? You are NGMI clearly...</p>
       </blockquote>
@@ -810,20 +734,14 @@ export const testimonials = [
     quote: (
       <blockquote>
         <b>
-          <HighlightedText>
-            Powerful, convenient and easy to use LLM interface
-          </HighlightedText>
+          <HighlightedText>Powerful, convenient and easy to use LLM interface</HighlightedText>
         </b>
         <p>
           {
             "Typing Mind is easy to use and brings together a powerful feature set, enabling you to leverage multiple different LLMs (via there APIs) all in one place. The ability to save prompts is a real time saver for repetitive tasks. The knowledge base is a real gem, enabling you to create a broad, persistent context for your chats. I am loving the experience and appreciate the"
           }{" "}
-          <HighlightedText>
-            new features that are constantly being rolled out.
-          </HighlightedText>{" "}
-          {
-            "What's more, I am still just scratching the surface of what Typing Mind can do."
-          }
+          <HighlightedText>new features that are constantly being rolled out.</HighlightedText>{" "}
+          {"What's more, I am still just scratching the surface of what Typing Mind can do."}
         </p>
       </blockquote>
     ),
@@ -862,9 +780,7 @@ export const testimonials = [
       <blockquote>
         <b>Typing Mind has always kept at the...</b>
         <p>
-          {
-            "Typing Mind has always kept at the forefront of helping my business use AI."
-          }{" "}
+          {"Typing Mind has always kept at the forefront of helping my business use AI."}{" "}
           <HighlightedText>I love that the payment is one off</HighlightedText>.
         </p>
       </blockquote>
@@ -889,10 +805,10 @@ export const testimonials = [
           <HighlightedText>
             I can use all the large language models and just pay API prices
           </HighlightedText>
-          . My usage is huge but it cost me 10 or $15 a month tops to do what
-          would cost me a minimum of $60 a month if I had subscriptions to
-          ChatGPT, Claude and Gemini. I can't see any downside to using typing
-          mind. I can't see why anyone would pay for multiple subscriptions.
+          . My usage is huge but it cost me 10 or $15 a month tops to do what would cost me a
+          minimum of $60 a month if I had subscriptions to ChatGPT, Claude and Gemini. I can't see
+          any downside to using typing mind. I can't see why anyone would pay for multiple
+          subscriptions.
         </p>
       </blockquote>
     ),
@@ -911,9 +827,9 @@ export const testimonials = [
           <HighlightedText>
             I've been a TypingMind customer ever since it originally launched
           </HighlightedText>
-          , [...] The product you see today. A lot of the features Tony built
-          into this app is pretty much all the things these bigger companies
-          like OpenAI and Anthropic built into Claude and ChatGPT. [...]
+          , [...] The product you see today. A lot of the features Tony built into this app is
+          pretty much all the things these bigger companies like OpenAI and Anthropic built into
+          Claude and ChatGPT. [...]
         </p>
       </blockquote>
     ),
@@ -950,9 +866,9 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          <HighlightedText>Typing Mind is awesome</HighlightedText>. Thanks to
-          Tyler Fisk and Sara Davison for recommending. When the best in the
-          business recommend it you don't ask. You just do it.
+          <HighlightedText>Typing Mind is awesome</HighlightedText>. Thanks to Tyler Fisk and Sara
+          Davison for recommending. When the best in the business recommend it you don't ask. You
+          just do it.
         </p>
       </blockquote>
     ),
@@ -968,19 +884,14 @@ export const testimonials = [
     quote: (
       <blockquote>
         <p>
-          {
-            "Really nice chat UI! Over the years, there were so many new features so"
-          }{" "}
+          {"Really nice chat UI! Over the years, there were so many new features so"}{" "}
           <HighlightedText>
-            TypingMind is always up to date with the latest and greatest stuff
-            in the AI sphere
+            TypingMind is always up to date with the latest and greatest stuff in the AI sphere
           </HighlightedText>
-          . For example, lately MCP support has been added and it's flawless and
-          awesome!
+          . For example, lately MCP support has been added and it's flawless and awesome!
         </p>
         <p>
-          Also, I love how easy it is to add custom LLM providers to test out
-          unknown providers.
+          Also, I love how easy it is to add custom LLM providers to test out unknown providers.
         </p>
       </blockquote>
     ),
@@ -1000,9 +911,7 @@ export const testimonials = [
           {
             "Typingmind is what made my AI Journey the best; why, you may ask. All the other software is constantly changing and not part of the workflow. You need always to open a webpage to get and use it - that doesn't add up. With Typing Mind as a PWA, it's always available—on mobile, desktop apps, and the web. The good part is that"
           }{" "}
-          <HighlightedText>
-            every workflow is just there with the proper UX
-          </HighlightedText>{" "}
+          <HighlightedText>every workflow is just there with the proper UX</HighlightedText>{" "}
           {"and the ability to work with multiple LLMS, outputs, and agents."}
         </p>
       </blockquote>
@@ -1020,8 +929,7 @@ export const testimonials = [
       <blockquote>
         <p>An impeccable AI tool!</p>
         <p>
-          {"TypingMind is the most useful and"}{" "}
-          <HighlightedText>my goto AI tool</HighlightedText>
+          {"TypingMind is the most useful and"} <HighlightedText>my goto AI tool</HighlightedText>
           {
             " because it is so user- friendly and provides access to all AI Large Language Models (LLMs) under a single interface. It is constantly being updated, enhanced, and refined to upgrade the user experience of the software and whenever newer LLMs are being rolled out. I can't recommend this fantastic AI software enough! Keep up the great work!"
           }

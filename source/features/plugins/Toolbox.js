@@ -101,10 +101,7 @@ function truncateToolOutput(match, maxLength = number) {
 }
 
 export const truncateTextsToBudget = (items) => {
-  if (
-    items.reduce((accumulator, item) => accumulator + item.length, 0) <= number
-  )
-    return items;
+  if (items.reduce((accumulator, item) => accumulator + item.length, 0) <= number) return items;
   const map = new Map();
   let remainingBudget = number;
   const sorted = items
@@ -124,9 +121,7 @@ export const joinTextsWithinBudget = (props) => {
   const mapped = filtered.map((item) => String(item.text ?? ""));
   const truncateTextsToBudgetResult = truncateTextsToBudget(mapped);
   if (truncateTextsToBudgetResult === mapped) return props;
-  const map = new Map(
-    filtered.map((item, index) => [item, truncateTextsToBudgetResult[index]]),
-  );
+  const map = new Map(filtered.map((item, index) => [item, truncateTextsToBudgetResult[index]]));
   return props.map((prop) => {
     const truncatedText = map.get(prop);
     return truncatedText === undefined || truncatedText === prop.text
@@ -660,8 +655,7 @@ Network access is disabled by default.`,
       type: "enum",
       values: ["Disabled", "Enabled"],
       defaultValue: "Disabled",
-      description:
-        "Allow Toolbox to make network requests. Disabled by default.",
+      description: "Allow Toolbox to make network requests. Disabled by default.",
     },
   ],
   pluginFunctions: [TOOLBOX_RUN_JS_FUNCTION, TOOLBOX_RUN_PYTHON_TOOL],
@@ -695,19 +689,13 @@ const PLUGIN_OAUTH_CREDENTIAL_FIELDS = [
   },
 ];
 
-export const resolveVariableDefaults = (
-  pluginSettingValues,
-  userSettings = [],
-) => {
+export const resolveVariableDefaults = (pluginSettingValues, userSettings = []) => {
   const result = {};
   const mapped = PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name);
   for (const item of [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS].filter(
     (field) => !mapped.includes(field?.name),
   )) {
-    if (
-      item.name in pluginSettingValues &&
-      pluginSettingValues[item.name] !== ""
-    ) {
+    if (item.name in pluginSettingValues && pluginSettingValues[item.name] !== "") {
       result[item.name] = pluginSettingValues[item.name];
     } else if ("defaultValue" in item) {
       result[item.name] = item.defaultValue;
@@ -726,26 +714,6 @@ export const getPasswordVariableNames = (userSettings = []) =>
   [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS]
     .filter((item) => item?.type === "password")
     .map((item) => item.name);
-
-const MASKED_SECRET_PREFIX = "__TM_MASKED_SECRET__";
-const maskSecret = (secret) => {
-  if (!secret) return secret;
-  const StringResult = String(secret);
-  return (
-    MASKED_SECRET_PREFIX +
-    (StringResult.length > 3 ? StringResult.slice(-3) : "")
-  );
-};
-
-export const isMaskedSecret = (lastSentValue) =>
-  typeof lastSentValue == "string" &&
-  lastSentValue.startsWith(MASKED_SECRET_PREFIX);
-
-new Set(PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name));
-export const getMaskedSecretSuffix = (lastSentValue) =>
-  isMaskedSecret(lastSentValue)
-    ? lastSentValue.slice(MASKED_SECRET_PREFIX.length)
-    : "";
 
 export const getOverrideSyncEndpoint = () => getSyncEndpoint().endpoint;
 const set = new Set([502, 503, 504]);
@@ -852,9 +820,7 @@ export const fetchSyncEndpoint = async ({ path, init = {} }) => {
     else throw error;
   }
   connectionAttempt = Date.now() + 3e5;
-  console.warn(
-    `Sync host ${endpoint} failed (${reason}): using the current origin for 5 minutes`,
-  );
+  console.warn(`Sync host ${endpoint} failed (${reason}): using the current origin for 5 minutes`);
   return fetchSyncFallback({
     path,
     init,

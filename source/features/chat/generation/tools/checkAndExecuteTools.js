@@ -1,9 +1,6 @@
 import { getToolCallsFromMessage } from "../../conversation/messages.js";
 import { getPluginResponseData } from "../../../plugins/pluginExecution.js";
-import {
-  PluginTimeoutError,
-  UnsupportedPluginModelError,
-} from "../ModelResponse.js";
+import { PluginTimeoutError, UnsupportedPluginModelError } from "../ModelResponse.js";
 import {
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
@@ -13,7 +10,7 @@ import {
   MEMORY_PLUGIN_UUID,
   MEMORY_COMMAND_FUNCTION_ID,
 } from "../../../agents/MemoryCommandRuntime.js";
-import { getPluginFunctions } from "../../../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../../../services/storage/ChatStorage.js";
 import { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.js";
 import {
   SKILL_PLUGIN_UUID,
@@ -63,25 +60,17 @@ export async function checkAndExecuteTools({
             );
           const arguments2 = item.function.arguments;
           const originalFuncName =
-            functionNamePluginMap[item.function.name]?.originalFuncName ||
-            item.function.name;
-          const pluginUUID =
-            functionNamePluginMap[originalFuncName]?.pluginUUID;
+            functionNamePluginMap[item.function.name]?.originalFuncName || item.function.name;
+          const pluginUUID = functionNamePluginMap[originalFuncName]?.pluginUUID;
           const executeTool = async () => {
-            const plugin =
-              pluginUUID &&
-              plugins.find((plugin) => plugin.uuid === pluginUUID);
-            if (!plugin)
-              throw Error(
-                `Handler for function ${originalFuncName} not found.`,
-              );
+            const plugin = pluginUUID && plugins.find((plugin) => plugin.uuid === pluginUUID);
+            if (!plugin) throw Error(`Handler for function ${originalFuncName} not found.`);
             const _ = {
               [SEARCH_KB_PLUGIN.uuid]: {
                 [SEARCH_KB_PLUGIN.id]: this._knowledgeBaseHandler,
               },
               [READ_KB_DOCUMENT_PLUGIN.uuid]: {
-                [READ_KB_DOCUMENT_PLUGIN.id]:
-                  this._knowledgeBaseChunksContentHandler,
+                [READ_KB_DOCUMENT_PLUGIN.id]: this._knowledgeBaseChunksContentHandler,
               },
               [ATTACHMENTS_PLUGIN.uuid]: {
                 [ATTACHMENTS_PLUGIN.id]: this._attachmentCmdHandler,
@@ -100,12 +89,8 @@ export async function checkAndExecuteTools({
                 [MEMORY_COMMAND_FUNCTION_ID]: this._memoryCmdHandler,
               },
             };
-            const toolHandler =
-              _[plugin.uuid]?.[originalFuncName] || this._pluginHandler;
-            if (
-              this.checkPluginUsageLimit &&
-              !(await this.checkPluginUsageLimit(pluginUUID))
-            )
+            const toolHandler = _[plugin.uuid]?.[originalFuncName] || this._pluginHandler;
+            if (this.checkPluginUsageLimit && !(await this.checkPluginUsageLimit(pluginUUID)))
               return this._toolErrorMessage({
                 name: item.function.name,
                 callID: item.id,
@@ -129,8 +114,7 @@ export async function checkAndExecuteTools({
             );
             const found = pluginFunctions.find(
               (pluginFunction) =>
-                pluginFunction.id ===
-                functionNamePluginMap[originalFuncName].pluginFunctionID,
+                pluginFunction.id === functionNamePluginMap[originalFuncName].pluginFunctionID,
             );
             return await toolHandler({
               callID: item.id,

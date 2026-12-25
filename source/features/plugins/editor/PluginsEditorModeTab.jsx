@@ -3,7 +3,7 @@ import { StyledTextarea } from "../../../shared/ui/StyledTextarea.jsx";
 import { StyledTextInput } from "../../../shared/ui/StyledTextInput.jsx";
 import { TabBar } from "../../../shared/ui/TabBar.jsx";
 import { PluginsPermissionCheckboxView } from "../PluginStoreElements.jsx";
-import { PlusIcon } from "../../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { DynamicContextEndpointEditor } from "../../agents/DynamicContextEndpointEditor.jsx";
 import {
   EXAMPLE_USER_SETTINGS,
@@ -34,14 +34,14 @@ import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
 import { PluginsEditorSectionItem } from "./PluginsEditorSectionItem.jsx";
 import { PluginsEditorSectionToggleButton } from "./PluginsEditorSectionToggleButton.jsx";
 import { CoverImage } from "../../../shared/ui/common/CoverImage.jsx";
-import { HairlineSpan } from "../../../shared/ui/common/HairlineSpan.jsx";
+import { HairlineSpan } from "../ui/HairlineSpan.jsx";
 import { Button } from "../../../shared/ui/Button.jsx";
-import { SettingsSectionSummary } from "../../../shared/ui/blocks/SettingsSectionSummary.jsx";
+import { SettingsSectionSummary } from "../ui/SettingsSectionSummary.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { EditorGroupCaption } from "../../../shared/ui/text/EditorGroupCaption.jsx";
-import { IndentedFormSection } from "../../../shared/ui/layout/IndentedFormSection.jsx";
+import { EditorGroupCaption } from "../ui/EditorGroupCaption.jsx";
+import { IndentedFormSection } from "../ui/IndentedFormSection.jsx";
 import { LargeAvatarTile } from "../../../shared/ui/layout/LargeAvatarTile.jsx";
-import { SectionChevron } from "../../../shared/ui/icons/SectionChevron.jsx";
+import { SectionChevron } from "../ui/SectionChevron.jsx";
 import {
   AuthenticationSettingsGroup,
   PluginsEditorFillExampleSettingsTextLink,
@@ -116,10 +116,7 @@ export function PluginsEditorModeTab({
             <EditorGroupCaption>
               <Trans id="a-arkZ" /* General information */ />
             </EditorGroupCaption>
-            <PluginsEditorSectionItem
-              data-element-key="name-description"
-              open={true}
-            >
+            <PluginsEditorSectionItem data-element-key="name-description" open={true}>
               <PluginsEditorSectionToggleButton>
                 <SectionChevron />
                 <span>
@@ -183,10 +180,7 @@ export function PluginsEditorModeTab({
                         value={src}
                         onChange={(event) => handleUploaded(event.target.value)}
                       />
-                      <ImageUploader
-                        onUploaded={handleUploaded}
-                        disabled={loading || readOnly}
-                      />
+                      <ImageUploader onUploaded={handleUploaded} disabled={loading || readOnly} />
                     </Column>
                   </Stack>
                 </Row>
@@ -215,9 +209,7 @@ export function PluginsEditorModeTab({
                     })}
                     autoComplete="off"
                     value={overviewMarkdown}
-                    onChange={(event) =>
-                      setOverviewMarkdown(event.target.value)
-                    }
+                    onChange={(event) => setOverviewMarkdown(event.target.value)}
                     rows={5}
                   />
                 </Stack>
@@ -230,9 +222,7 @@ export function PluginsEditorModeTab({
               <Trans id="tEYN0-" /* Settings & authentication */ />
             </EditorGroupCaption>
             <PluginsEditorSectionItem data-element-key="user-settings">
-              <SettingsSectionSummary
-                title={<Trans id="lcDO4m" /* User settings */ />}
-              >
+              <SettingsSectionSummary title={<Trans id="lcDO4m" /* User settings */ />}>
                 {tryParseJson(json)?.length ? (
                   <Trans
                     id="OgxyfT"
@@ -302,11 +292,8 @@ export function PluginsEditorModeTab({
               </IndentedFormSection>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="authentication">
-              <SettingsSectionSummary
-                title={<Trans id="P8fBlG" /* Authentication */ />}
-              >
-                {mapped.find((item) => item.value === authenticationType)
-                  ?.label ||
+              <SettingsSectionSummary title={<Trans id="P8fBlG" /* Authentication */ />}>
+                {mapped.find((item) => item.value === authenticationType)?.label ||
                   _({
                     id: "EdQY6l" /* None */,
                   })}
@@ -315,9 +302,7 @@ export function PluginsEditorModeTab({
                 <PrefixedSelect
                   data-element-id="plugins-editor-auth-type-select"
                   value={authenticationType}
-                  onChange={(event) =>
-                    setAuthenticationType(event.target.value)
-                  }
+                  onChange={(event) => setAuthenticationType(event.target.value)}
                   disabled={loading || readOnly}
                   options={mapped}
                 />
@@ -325,10 +310,7 @@ export function PluginsEditorModeTab({
                   <AuthenticationSettingsGroup>
                     {authenticationType === "AUTH_TYPE_OAUTH" ? (
                       <Stack space="2">
-                        <Stack
-                          mt="1"
-                          className={joinClassNames(MUTED_TEXT_CLASS)}
-                        >
+                        <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                           <Trans
                             id="p_gs19" /* Set up your OAuth connection for this plugin. The user will need to authenticate before us... */
                           />
@@ -346,10 +328,7 @@ export function PluginsEditorModeTab({
                         />
                       </Stack>
                     ) : authenticationType === "AUTH_TYPE_API_KEY" ? (
-                      <Stack
-                        space="2"
-                        className={joinClassNames(WARNING_NOTICE_CLASS)}
-                      >
+                      <Stack space="2" className={joinClassNames(WARNING_NOTICE_CLASS)}>
                         <Stack weight="semibold">
                           <Trans id="CcJuiO" /* API Key Authentication */ />
                         </Stack>
@@ -402,9 +381,7 @@ export function PluginsEditorModeTab({
               </IndentedFormSection>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="permissions">
-              <SettingsSectionSummary
-                title={<Trans id="9cDpsw" /* Permissions */ />}
-              >
+              <SettingsSectionSummary title={<Trans id="9cDpsw" /* Permissions */ />}>
                 {permissions.length ? (
                   <Trans
                     id="dB_Iw4"
@@ -438,9 +415,7 @@ export function PluginsEditorModeTab({
               <Trans id="TwnPwd" /* Context & functions */ />
             </EditorGroupCaption>
             <PluginsEditorSectionItem data-element-key="context">
-              <SettingsSectionSummary
-                title={<Trans id="M73whl" /* Context */ />}
-              >
+              <SettingsSectionSummary title={<Trans id="M73whl" /* Context */ />}>
                 {dynamicContextEndpoints.length ? (
                   <Trans
                     id="6ki7F2"
@@ -472,9 +447,7 @@ export function PluginsEditorModeTab({
               </IndentedFormSection>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="functions">
-              <SettingsSectionSummary
-                title={<Trans id="xbRJgw" /* Plugin functions */ />}
-              >
+              <SettingsSectionSummary title={<Trans id="xbRJgw" /* Plugin functions */ />}>
                 <Trans
                   id="EXq5NQ"
                   /* {0} functions */ values={{
@@ -501,15 +474,12 @@ export function PluginsEditorModeTab({
                         if (
                           pluginFunction.id !== "LEGACY_DEFAULT_FUNCTION" ||
                           pluginFunctions.find(
-                            (pluginFunction) =>
-                              pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
+                            (pluginFunction) => pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
                           )
                         ) {
                           setPluginFunctions((previousPluginFunctions) =>
                             previousPluginFunctions.map((existingItem) =>
-                              existingItem.id === event.id
-                                ? event
-                                : existingItem,
+                              existingItem.id === event.id ? event : existingItem,
                             ),
                           );
                         } else {
@@ -522,14 +492,11 @@ export function PluginsEditorModeTab({
                       onDelete={() => {
                         setPluginFunctions((previousPluginFunctions) =>
                           previousPluginFunctions.filter(
-                            (candidateFunction) =>
-                              candidateFunction.id !== pluginFunction.id,
+                            (candidateFunction) => candidateFunction.id !== pluginFunction.id,
                           ),
                         );
                       }}
-                      showDeleteButton={
-                        getPluginFunctions.length > 1 && !readOnly
-                      }
+                      showDeleteButton={getPluginFunctions.length > 1 && !readOnly}
                       key={pluginFunction.id}
                     />
                   ))}

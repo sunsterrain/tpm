@@ -10,10 +10,7 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { pluginFunctionTypeOptions } from "./pluginsHelpers.js";
 import { v4 as uuidv4 } from "uuid";
-import {
-  DANGER_BUTTON_CLASS,
-  MUTED_TEXT_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+import { DANGER_BUTTON_CLASS, MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
@@ -39,12 +36,9 @@ import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.jsx";
 import { GrowingTextColumn } from "../../shared/ui/text/GrowingTextColumn.jsx";
-import { OutlinedFormGroup } from "../../shared/ui/layout/OutlinedFormGroup.jsx";
+import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.jsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.jsx";
-import {
-  FunctionJsonView,
-  PluginsFunctionExpandButton,
-} from "./PluginFunctionsElements.jsx";
+import { FunctionJsonView, PluginsFunctionExpandButton } from "./PluginFunctionsElements.jsx";
 
 export function PluginFunctions({
   pluginFunction,
@@ -64,23 +58,15 @@ export function PluginFunctions({
   }));
   const [isCollapsed, setIsCollapsed] = useState(!defaultExpanded);
   const [name, setName] = useState(pluginFunction.name || "");
-  const [type, setType] = useState(
-    pluginFunction.implementationType || "javascript",
-  );
+  const [type, setType] = useState(pluginFunction.implementationType || "javascript");
   const [json, setJson] = useState(
-    pluginFunction.openaiSpec
-      ? JSON.stringify(pluginFunction.openaiSpec, null, 2)
-      : "",
+    pluginFunction.openaiSpec ? JSON.stringify(pluginFunction.openaiSpec, null, 2) : "",
   );
   const [code, setCode] = useState(pluginFunction.code || "");
-  const [networkAccess, setNetworkAccess] = useState(
-    pluginFunction.networkAccess,
-  );
+  const [networkAccess, setNetworkAccess] = useState(pluginFunction.networkAccess);
   const [httpAction, setHttpAction] = useState(pluginFunction.httpAction);
   const [details, setDetails] = useState(pluginFunction.mcpDetails);
-  const [outputType, setOutputType] = useState(
-    pluginFunction.outputType || "respond_to_ai",
-  );
+  const [outputType, setOutputType] = useState(pluginFunction.outputType || "respond_to_ai");
   const [savedFunction, setSavedFunction] = useState({
     ...pluginFunction,
   });
@@ -100,17 +86,7 @@ export function PluginFunctions({
       mcpDetails: details,
       outputType,
     }),
-    [
-      pluginFunction.id,
-      name,
-      type,
-      json,
-      code,
-      networkAccess,
-      httpAction,
-      details,
-      outputType,
-    ],
+    [pluginFunction.id, name, type, json, code, networkAccess, httpAction, details, outputType],
   );
   const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
   useEffect(() => {
@@ -119,12 +95,7 @@ export function PluginFunctions({
         PluginImportAndValidation.validatePluginFunction(debouncedValue);
         onChange(debouncedValue);
       } catch (error) {
-        if (
-          !(
-            error instanceof
-            PluginImportAndValidation.PluginFunctionValidationError
-          )
-        )
+        if (!(error instanceof PluginImportAndValidation.PluginFunctionValidationError))
           throw error;
       }
     }
@@ -165,8 +136,7 @@ export function PluginFunctions({
       }),
     },
   ];
-  const matches =
-    stableStringify(elevenAPIKey) !== stableStringify(savedFunction);
+  const matches = stableStringify(elevenAPIKey) !== stableStringify(savedFunction);
   return isCollapsed ? (
     <PluginsFunctionExpandButton
       data-element-id="plugins-function-expand-button"
@@ -178,20 +148,13 @@ export function PluginFunctions({
       <GrowingTextColumn>
         <TruncatedTitle>{pluginFunction.name}</TruncatedTitle>
         <Text scale="xs" tone="soft">
-          {
-            mapped.find(
-              (item) => item.value === pluginFunction.implementationType,
-            )?.label
-          }
+          {mapped.find((item) => item.value === pluginFunction.implementationType)?.label}
         </Text>
       </GrowingTextColumn>
       <CollapsedChevron />
     </PluginsFunctionExpandButton>
   ) : (
-    <OutlinedFormGroup
-      data-element-id="plugins-function-item"
-      data-element-key={pluginFunction.id}
-    >
+    <OutlinedFormGroup data-element-id="plugins-function-item" data-element-key={pluginFunction.id}>
       <WrappingRow align="center" justify="between" gap="3">
         <Row gap="3" minZero>
           <McpConnectorSettings type={type} />
@@ -248,14 +211,9 @@ export function PluginFunctions({
                 text="sm"
                 onClick={() => {
                   try {
-                    PluginImportAndValidation.validatePluginFunction(
-                      elevenAPIKey,
-                    );
+                    PluginImportAndValidation.validatePluginFunction(elevenAPIKey);
                   } catch (error) {
-                    if (
-                      error instanceof
-                      PluginImportAndValidation.PluginFunctionValidationError
-                    ) {
+                    if (error instanceof PluginImportAndValidation.PluginFunctionValidationError) {
                       toast.error(
                         handleI18nMessage({
                           i18n,
@@ -327,9 +285,7 @@ export function PluginFunctions({
                 {" *"}
               </>
             }
-            hint={
-              <Trans id="fK6jx0" /* Human readable name for the function */ />
-            }
+            hint={<Trans id="fK6jx0" /* Human readable name for the function */ />}
           />
           <StyledTextInput
             dir="ltr"
@@ -350,9 +306,7 @@ export function PluginFunctions({
                 {" *"}
               </>
             }
-            hint={
-              <Trans id="LUiMR7" /* Choose how the function will be run. */ />
-            }
+            hint={<Trans id="LUiMR7" /* Choose how the function will be run. */ />}
           />
           <PrefixedSelect
             data-element-id="plugins-function-implementation-select"
@@ -416,8 +370,7 @@ export function PluginFunctions({
               type="button"
               onClick={() => {
                 if (
-                  json.trim() !==
-                    JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) &&
+                  json.trim() !== JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) &&
                   (!json.trim() ||
                     window.confirm(
                       translate({
@@ -501,9 +454,7 @@ export function PluginFunctions({
               labelClassName="text-sm"
               label={<Trans id="F-nyPd" /* Allow network access */ />}
               description={
-                <Trans
-                  id="_2Dnct" /* When disabled, the sandbox restricts network access. */
-                />
+                <Trans id="_2Dnct" /* When disabled, the sandbox restricts network access. */ />
               }
             />
           </Stack>

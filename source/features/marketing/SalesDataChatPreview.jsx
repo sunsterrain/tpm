@@ -3,8 +3,6 @@ import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Trans } from "@lingui/react";
 import { LandingStatusIcon } from "./LandingStatusIcon.jsx";
 import { SkeletonBar } from "../../shared/ui/common/SkeletonBar.jsx";
-import { SkeletonBarFaint } from "../../shared/ui/common/SkeletonBarFaint.jsx";
-import { SkeletonBarHalf } from "../../shared/ui/common/SkeletonBarHalf.jsx";
 import { DemoPanelColumn } from "../../shared/ui/layout/DemoPanelColumn.jsx";
 import {
   SalesPreviewAvatar,
@@ -24,9 +22,7 @@ export const SalesDataChatPreview = () => (
         />
       </SalesPreviewAvatar>
       <Text weight="medium">
-        <Trans
-          id="mOH1Sj" /* Let me retrieve your sales data in 2025 for you */
-        />
+        <Trans id="mOH1Sj" /* Let me retrieve your sales data in 2025 for you */ />
       </Text>
     </InlineRow>
     <InlineRow ms="7" gap="2" scale="xs">
@@ -38,9 +34,9 @@ export const SalesDataChatPreview = () => (
     <SalesPreviewColumn>
       <SalesSkeletonFaint />
       <SkeletonBar />
-      <SkeletonBarFaint />
+      <SkeletonBar faint />
       <SalesSkeletonLine />
-      <SkeletonBarHalf />
+      <SkeletonBar faint half />
     </SalesPreviewColumn>
   </DemoPanelColumn>
 );

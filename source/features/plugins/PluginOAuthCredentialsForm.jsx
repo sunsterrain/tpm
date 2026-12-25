@@ -11,7 +11,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ProseBlock } from "../../shared/ui/common/ProseBlock.jsx";
-import { FieldTitle } from "../../shared/ui/blocks/FieldTitle.jsx";
+import { FieldTitle } from "./ui/FieldTitle.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import {
   PluginOverviewText,
@@ -34,8 +34,7 @@ export function PluginOAuthCredentialsForm({
   const [clientID2, setClientID] = useState(clientID);
   const [clientSecret2, setClientSecret] = useState(clientSecret);
   const isMissing =
-    !sharedOAuthConnection &&
-    (clientID2 !== clientID || clientSecret2 !== clientSecret);
+    !sharedOAuthConnection && (clientID2 !== clientID || clientSecret2 !== clientSecret);
   return (
     <Column gap="4">
       {sharedOAuthConnection ? (
@@ -48,14 +47,8 @@ export function PluginOAuthCredentialsForm({
       <Stack space="2">
         {getCallbackURL ? (
           <Column gap="2">
-            <FieldTitle
-              label={
-                <Trans id="cPsPnt" /* OAuth Callback URL for this plugin */ />
-              }
-            >
-              <Trans
-                id="0WKTdg" /* This URL is only valid for the current plugin. */
-              />
+            <FieldTitle label={<Trans id="cPsPnt" /* OAuth Callback URL for this plugin */ />}>
+              <Trans id="0WKTdg" /* This URL is only valid for the current plugin. */ />
             </FieldTitle>
             <input
               data-element-id="plugins-oauth-credentials-redirect-url-input"
@@ -68,9 +61,7 @@ export function PluginOAuthCredentialsForm({
         ) : null}
         <Column gap="2">
           <FieldTitle label={<Trans id="FHJMtd" /* OAuth Client ID */ />}>
-            <Trans
-              id="adLo0Q" /* Get the client ID from your OAuth provider. */
-            />
+            <Trans id="adLo0Q" /* Get the client ID from your OAuth provider. */ />
           </FieldTitle>
           <input
             data-element-id="plugins-oauth-credentials-client-id-input"
@@ -88,9 +79,7 @@ export function PluginOAuthCredentialsForm({
         </Column>
         <Column gap="2">
           <FieldTitle label={<Trans id="EAEmSC" /* OAuth Client Secret */ />}>
-            <Trans
-              id="oKCuHn" /* Get the client secret from your OAuth provider. */
-            />
+            <Trans id="oKCuHn" /* Get the client secret from your OAuth provider. */ />
           </FieldTitle>
           <SecretInput
             data-element-id="plugins-oauth-credentials-client-secret-input"
@@ -139,10 +128,7 @@ export function PluginOAuthCredentialsForm({
 
 export function PluginOverview({ plugin }) {
   const matches = plugin.uuid === TOOLBOX_PLUGIN.uuid;
-  const remarkPlugins = useMemo(
-    () => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks],
-    [],
-  );
+  const remarkPlugins = useMemo(() => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks], []);
   const components = useMemo(
     () => ({
       table: ({ node, inline, className, children, ...rest }) => (
@@ -153,12 +139,7 @@ export function PluginOverview({ plugin }) {
         </Stack>
       ),
       a: ({ node, inline, className, children, ...rest }) => (
-        <a
-          className={className}
-          {...rest}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className={className} {...rest} target="_blank" rel="noopener noreferrer">
           {children}
         </a>
       ),

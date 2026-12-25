@@ -5,20 +5,13 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
 import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
-import { RangeEndLabels } from "../../shared/ui/blocks/RangeEndLabels.jsx";
+import { RangeEndLabels } from "./ui/RangeEndLabels.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
-import { SliderFieldLabel } from "../../shared/ui/fields/SliderFieldLabel.jsx";
+import { SliderFieldLabel } from "./ui/SliderFieldLabel.jsx";
 import { SpeechUnsupportedNotice } from "./SpeechUnsupportedNotice.jsx";
-import {
-  useBrowserVoice,
-  useBrowserVoiceRate,
-  useBrowserVoicePitch,
-} from "./speechPreferences.js";
+import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.js";
 
-export function BrowserSpeechSettings({
-  speechSettings,
-  handleChangeSpeechSetting,
-}) {
+export function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
   const [isSpeechSupported, setIsSpeechSupported] = useState(false);
   const [voices, setVoices] = useState([]);
   const [browserVoice, setBrowserVoice] = useBrowserVoice();
@@ -29,20 +22,11 @@ export function BrowserSpeechSettings({
       setIsSpeechSupported(true);
       handleVoiceschanged();
       if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
-        window.speechSynthesis.addEventListener(
-          "voiceschanged",
-          handleVoiceschanged,
-        );
+        window.speechSynthesis.addEventListener("voiceschanged", handleVoiceschanged);
       }
       return () => {
-        if (
-          window.speechSynthesis &&
-          window.speechSynthesis.removeEventListener
-        ) {
-          window.speechSynthesis.removeEventListener(
-            "voiceschanged",
-            handleVoiceschanged,
-          );
+        if (window.speechSynthesis && window.speechSynthesis.removeEventListener) {
+          window.speechSynthesis.removeEventListener("voiceschanged", handleVoiceschanged);
         }
       };
     }
@@ -86,9 +70,7 @@ export function BrowserSpeechSettings({
           </CompactSelectField>
         </CenteredRow>
         <Stack textSize="xs">
-          <Trans
-            id="CvvaRA" /* Note: some voices have different character limits. */
-          />
+          <Trans id="CvvaRA" /* Note: some voices have different character limits. */ />
         </Stack>
       </Stack>
       <Stack space="2">
@@ -184,9 +166,7 @@ export function BrowserSpeechSettings({
     </Stack>
   ) : (
     <SpeechUnsupportedNotice>
-      <Trans
-        id="Wzyks2" /* Your browser does not support speech synthesis. */
-      />
+      <Trans id="Wzyks2" /* Your browser does not support speech synthesis. */ />
     </SpeechUnsupportedNotice>
   );
 }

@@ -27,8 +27,8 @@ import { CenteredErrorNote } from "../../../shared/ui/layout/CenteredErrorNote.j
 import { CenteredLoadingArea } from "../../../shared/ui/layout/CenteredLoadingArea.jsx";
 import { GrayTableCell } from "../../../shared/ui/common/GrayTableCell.jsx";
 import { LoadingOverlay } from "../../../shared/ui/layout/LoadingOverlay.jsx";
-import { SharedLinksHeaderCell } from "../../../shared/ui/common/SharedLinksHeaderCell.jsx";
-import { TableRowCheckbox } from "../../../shared/ui/fields/TableRowCheckbox.jsx";
+import { SharedLinksHeaderCell } from "../ui/SharedLinksHeaderCell.jsx";
+import { TableRowCheckbox } from "../ui/TableRowCheckbox.jsx";
 import {
   ManageSharedLinksClearSelectionButton,
   ManageSharedLinksItemOpenLink,
@@ -122,8 +122,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
     setErrorMessage(null);
     try {
       const response = await fetch(
-        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-          "/api/shared-links",
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/api/shared-links",
         {
           headers: {
             "Content-Type": "application/json",
@@ -258,11 +257,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   <Text weight="semibold">
                     <Trans id="Dil_yn" /* Total: */ />
                   </Text>{" "}
-                  {isDisabled ? (
-                    <LoadingSpinner />
-                  ) : (
-                    <span>{items.length}</span>
-                  )}
+                  {isDisabled ? <LoadingSpinner /> : <span>{items.length}</span>}
                 </Row>
               </Row>
               <SelectedLinksRow
@@ -301,9 +296,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     className="mx-2"
                     onConfirmed={() => {
                       _({
-                        ids: Object.keys(selectedIDs).filter(
-                          (item) => selectedIDs[item],
-                        ),
+                        ids: Object.keys(selectedIDs).filter((item) => selectedIDs[item]),
                       });
                     }}
                   >
@@ -359,17 +352,11 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                           sort.order === "asc" ? "-scale-y-100" : "",
                         )}
                       >
-                        <ChevronDownIcon
-                          className="h-5 w-5"
-                          aria-hidden="true"
-                        />
+                        <ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
                       </span>
                     </button>
                   </SharedLinksHeaderCell>
-                  <SharedLinksHeaderCell
-                    scope="col"
-                    className="py-3.5 w-[182px]"
-                  >
+                  <SharedLinksHeaderCell scope="col" className="py-3.5 w-[182px]">
                     <button
                       data-element-id="manage-shared-links-sort-created-button"
                       type="button"
@@ -386,10 +373,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                           sort.order === "asc" ? "-scale-y-100" : "",
                         )}
                       >
-                        <ChevronDownIcon
-                          className="h-5 w-5"
-                          aria-hidden="true"
-                        />
+                        <ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
                       </span>
                     </button>
                   </SharedLinksHeaderCell>

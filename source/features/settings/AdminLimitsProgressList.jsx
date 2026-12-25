@@ -1,6 +1,6 @@
 import { adminTableHeaderClasses } from "./settingsPanelHelpers.js";
-import { RefreshIcon } from "../../services/storage/ChatStorage.jsx";
-import { SidebarThemedIconButton } from "../../shared/ui/SidebarIconButton.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
+import { SidebarThemedIconButton } from "./ui/SidebarIconButton.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { useLingui, Trans } from "@lingui/react";
 import { UsageLimitEntityRow } from "./UsageLimitEntityRow.jsx";
@@ -17,19 +17,10 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
       <DividedTable data-element-id="admin-limits-progress-list">
         <thead>
           <tr>
-            <th
-              scope="col"
-              className={joinClassNames(
-                adminTableHeaderClasses,
-                "w-28 text-start",
-              )}
-            >
+            <th scope="col" className={joinClassNames(adminTableHeaderClasses, "w-28 text-start")}>
               <Trans id="yRkqG9" /* Limit */ />
             </th>
-            <th
-              scope="col"
-              className={joinClassNames(adminTableHeaderClasses, "text-start")}
-            >
+            <th scope="col" className={joinClassNames(adminTableHeaderClasses, "text-start")}>
               <UsageRow>
                 <Trans id="7FaY4u" /* Usage */ />
                 <SidebarThemedIconButton
@@ -73,9 +64,7 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
                 <UsageLimitRuleRow
                   entity={entity}
                   rule={rule}
-                  isFirstOfMetric={
-                    index === 0 || rules[index - 1].limitBy !== rule.limitBy
-                  }
+                  isFirstOfMetric={index === 0 || rules[index - 1].limitBy !== rule.limitBy}
                   key={rule.id}
                 />
               ))}

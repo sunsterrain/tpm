@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import { ThinkingSummary } from "../../../shared/ui/text/ThinkingSummary.jsx";
+import { ThinkingSummary } from "../ui/ThinkingSummary.jsx";
 import {
   FinalizeChevron,
   FinalizeInstructionDetailsFrame,

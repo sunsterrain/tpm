@@ -1,18 +1,15 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
-import { MagicWandIcon } from "../../services/storage/ChatStorage.jsx";
+import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Box } from "../../shared/ui/Box.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
-import { CanvasRewriteOptionButton } from "../../shared/ui/buttons/CanvasRewriteOptionButton.jsx";
-import { EditorDropdown } from "../../shared/ui/menus/EditorDropdown.jsx";
-import { EditorMenuPanel } from "../../shared/ui/menus/EditorMenuPanel.jsx";
-import {
-  RewriteButton,
-  RewriteOptionsMenuButton,
-} from "./CanvasRewriteActionsElements.jsx";
+import { CanvasRewriteOptionButton } from "./ui/CanvasRewriteOptionButton.jsx";
+import { EditorDropdown } from "./ui/EditorDropdown.jsx";
+import { EditorMenuPanel } from "./ui/EditorMenuPanel.jsx";
+import { RewriteButton, RewriteOptionsMenuButton } from "./CanvasRewriteActionsElements.jsx";
 
 export const CanvasRewriteActions = ({
   loading,

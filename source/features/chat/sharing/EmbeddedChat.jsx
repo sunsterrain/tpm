@@ -4,10 +4,8 @@ import { useLingui, Trans } from "@lingui/react";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.jsx";
 import { useGenerator } from "../generation/useGenerator.js";
-import {
-  useScreenWakeLock,
-  BroomIcon,
-} from "../../../services/browser/ScreenWakeLockAndIcon.jsx";
+import { useScreenWakeLock } from "../../../services/browser/useScreenWakeLock.js";
+import { BroomIcon } from "../../../shared/icons/BroomIcon.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getPluginResponseData } from "../../plugins/pluginExecution.js";
 import { tryParseJson } from "../../../shared/utils/data.js";
@@ -19,7 +17,7 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { ItalicEmptyNote } from "../../../shared/ui/layout/ItalicEmptyNote.jsx";
+import { ItalicEmptyNote } from "../ui/ItalicEmptyNote.jsx";
 import {
   EmbeddedErrorBox,
   EmbeddedMessages,
@@ -47,9 +45,7 @@ export function EmbeddedChat({
   const [model, setModel] = useState(defaultModel);
   const [isDisabled, setIsDisabled] = useState(false);
   const [addedMessages, setAddedMessages] = useState([]);
-  const [attachmentRegistry, setAttachmentRegistry] = useState(
-    initialAttachmentRegistry,
-  );
+  const [attachmentRegistry, setAttachmentRegistry] = useState(initialAttachmentRegistry);
   const attachmentRegistryRef = useRef(attachmentRegistry);
   const [chatID, setChatID] = useState(uuidv4);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -114,14 +110,7 @@ export function EmbeddedChat({
       );
     });
     return generator;
-  }, [
-    chatID,
-    plugins,
-    pluginsUserSettings,
-    scrollToBottom,
-    createGenerator,
-    _,
-  ]);
+  }, [chatID, plugins, pluginsUserSettings, scrollToBottom, createGenerator, _]);
   useEffect(
     () => () => {
       generatorRef.current?.stop();
@@ -132,8 +121,7 @@ export function EmbeddedChat({
     (toolCall) =>
       addedMessages.find(
         (addedMessage) =>
-          addedMessage.role === "tool" &&
-          addedMessage.tool_call_id === toolCall?.id,
+          addedMessage.role === "tool" && addedMessage.tool_call_id === toolCall?.id,
       ),
     [addedMessages],
   );
@@ -161,9 +149,7 @@ export function EmbeddedChat({
         : toolCall.function
           ? plugins.find((plugin) =>
               Array.isArray(plugin.mcpDetails?.tools)
-                ? plugin.mcpDetails.tools.some(
-                    (tool) => tool === toolCall.function.name,
-                  )
+                ? plugin.mcpDetails.tools.some((tool) => tool === toolCall.function.name)
                 : plugin.id === toolCall.function.name,
             )
           : undefined,
@@ -290,19 +276,12 @@ export function EmbeddedChat({
                 getGenerator().run({
                   model,
                   pluginUUIDs: plugins.map((plugin) => plugin.uuid),
-                  historyMessages: [
-                    ...implicitHistoryMessages,
-                    ...addedMessages,
-                    options,
-                  ],
+                  historyMessages: [...implicitHistoryMessages, ...addedMessages, options],
                   contextVariables: {
                     chatID,
                   },
                 });
-                setAddedMessages((previousItems) => [
-                  ...previousItems,
-                  options,
-                ]);
+                setAddedMessages((previousItems) => [...previousItems, options]);
                 scrollToBottom();
                 setIsDisabled(true);
                 setErrorMessage(null);

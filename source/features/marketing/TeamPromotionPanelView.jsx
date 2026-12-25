@@ -1,7 +1,7 @@
 import { trustedBrandLogos } from "./teamPromotionPanelConstants.js";
 import { Trans } from "@lingui/react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { PartnerLogoSprite } from "../../shared/ui/icons/PartnerLogoSprite.jsx";
+import { PartnerLogoSprite } from "./ui/PartnerLogoSprite.jsx";
 import {
   Businesses0WorldwideHavCard,
   Businesses0WorldwideHavColumn,
@@ -28,18 +28,12 @@ export function TeamPromotionPanelView() {
           <div className="flex marquee-track">
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
               <CenteredRow noShrink px="5" pxMd="8" key={`a-${index}`}>
-                <PartnerLogoSprite
-                  src={trustedBrandLogo.src}
-                  alt={trustedBrandLogo.name}
-                />
+                <PartnerLogoSprite src={trustedBrandLogo.src} alt={trustedBrandLogo.name} />
               </CenteredRow>
             ))}
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
               <CenteredRow noShrink px="5" pxMd="8" key={`b-${index}`}>
-                <PartnerLogoSprite
-                  src={trustedBrandLogo.src}
-                  alt={trustedBrandLogo.name}
-                />
+                <PartnerLogoSprite src={trustedBrandLogo.src} alt={trustedBrandLogo.name} />
               </CenteredRow>
             ))}
           </div>

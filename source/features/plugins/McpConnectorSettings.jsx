@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { GlobeIcon } from "../../shared/icons/GlobeIcon.jsx";
 import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
@@ -8,10 +9,8 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { GrayCaption } from "../../shared/ui/common/GrayCaption.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
-import { GreenSmallBlock } from "../../shared/ui/common/GreenSmallBlock.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
@@ -32,9 +31,7 @@ export function McpConnectorSettings({ type }) {
       ) : type === "http" ? (
         <GlobeIcon className="w-4 h-4" />
       ) : (
-        <McpTypeInitials>
-          {type?.substring(0, 2).toUpperCase() || "?"}
-        </McpTypeInitials>
+        <McpTypeInitials>{type?.substring(0, 2).toUpperCase() || "?"}</McpTypeInitials>
       )}
     </McpTypeTile>
   );
@@ -49,9 +46,7 @@ export function McpConnectorCredentialsForm({
   const { _ } = useLingui();
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [connectorURL, setConnectorURL] = useState(
-    credentials?.connectorURL || "",
-  );
+  const [connectorURL, setConnectorURL] = useState(credentials?.connectorURL || "");
   const [connectorAuthToken, setConnectorAuthToken] = useState(
     credentials?.connectorAuthToken || "",
   );
@@ -91,7 +86,7 @@ export function McpConnectorCredentialsForm({
         <Stack weight="medium">
           <Trans id="FDKbTp" /* MCP Connector Config */ />
         </Stack>
-        <GrayCaption>
+        <Text as="div" scale="xs" tone="captionGray">
           <Trans
             id="syvk9G"
             /* Learn more about <0>how to use MCP Connector</0> */ components={{
@@ -106,7 +101,7 @@ export function McpConnectorCredentialsForm({
               ),
             }}
           />
-        </GrayCaption>
+        </Text>
       </Stack>
       <ConnectorUrlCard
         className={joinClassNames(
@@ -151,9 +146,9 @@ export function McpConnectorCredentialsForm({
           </Stack>
         </Stack>
         {connectionTestFunction && hasNoConnectionTestFunction ? (
-          <GreenSmallBlock>
+          <Text as="div" scale="sm" tone="successLight">
             <Trans id="_8WJU7" /* MCP servers tested successfully! */ />
-          </GreenSmallBlock>
+          </Text>
         ) : null}
         {errorMessage ? (
           <Box textSize="sm" tone="error" lineClamp="3">
@@ -192,9 +187,7 @@ export function McpConnectorCredentialsForm({
                 variant="success"
                 gap="2"
                 padding="compact"
-                disabled={
-                  disabled || !hasNoConnectionTestFunction || showLoadingSpinner
-                }
+                disabled={disabled || !hasNoConnectionTestFunction || showLoadingSpinner}
               >
                 <span>
                   <Trans id="tfDRzk" /* Save */ />

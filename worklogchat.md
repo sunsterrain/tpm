@@ -2772,3 +2772,17 @@ Froze the baseline (`recovery-baseline`), added the architecture report and the 
 User: post the codebase you have so far here, also has the documentation been updated as well on what you are doing?
 
 It had not been for this round. Rewrote HANDOFF sections 1, 3 and 9, added section 24, rewrote the README's status, checks and documentation list, added the evidence entry. Packaged as `tpm-rebuild-9.zip`. Next: phase 4, the chat composer.
+
+## Session 2026-12-25: composer, UI folders, import rules
+
+User: when i run the the test-account command the terminal seems to just be stuck and nothing happens
+
+The script now prints a line per screen. Packaged as `tpm-rebuild-10.zip`.
+
+User: yes for the run test-account command ti says "Signed-in screens match" so everything looks okay.. continue working
+
+Split the chat composer into hooks and scoped contexts, added `test-messages`, moved about 310 single-feature pieces from `shared/ui` into their features, added import rules, and passed the workspace and custom model form state as one object each instead of 128 and 78 props.
+
+User: post the current codebase and any commands that need to be run.
+
+Packaged as `tpm-rebuild-11.zip`. Next: types for the core data, then the remaining wide calls (`ResponseBlock`, `ChatComposer`).

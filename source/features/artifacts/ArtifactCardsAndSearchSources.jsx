@@ -31,7 +31,7 @@ import { AttachmentChevron } from "../../shared/ui/icons/AttachmentChevron.jsx";
 import { CardTitle } from "../../shared/ui/text/CardTitle.jsx";
 import { InlineAlertIcon } from "../../shared/ui/icons/InlineAlertIcon.jsx";
 import { ToolCallSummaryRow } from "../../shared/ui/layout/ToolCallSummaryRow.jsx";
-import { ToolResultText } from "../../shared/ui/text/ToolResultText.jsx";
+import { ToolResultText } from "./ui/ToolResultText.jsx";
 import { TruncatedCaption } from "../../shared/ui/text/TruncatedCaption.jsx";
 import {
   ArtifactAreaError,
@@ -58,11 +58,7 @@ export function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
     });
   const { versionNumber, versionCount } = version || {};
   return (
-    <ArtifactCard
-      data-element-id="artifact-card-button"
-      type="button"
-      onClick={onClick}
-    >
+    <ArtifactCard data-element-id="artifact-card-button" type="button" onClick={onClick}>
       <ArtifactIconTile>
         {isMissing ? (
           <PluginIcon plugin={plugin} size="regular" />
@@ -105,9 +101,7 @@ export function ResponseTruncatedNotice({ message, reason = "answer" }) {
   );
   const liElement2 = (
     <li key="split-task">
-      <Trans
-        id="u2ZV2Q" /* Ask for a shorter answer, or split the task into smaller steps. */
-      />
+      <Trans id="u2ZV2Q" /* Ask for a shorter answer, or split the task into smaller steps. */ />
     </li>
   );
   const liElement3 = (
@@ -242,9 +236,7 @@ export class ArtifactErrorBoundary extends React.default.Component {
   render() {
     return this.state.hasError ? (
       <ArtifactAreaError>
-        <Trans
-          id="8fAjC9" /* Failed to display this area. Please contact support. */
-        />
+        <Trans id="8fAjC9" /* Failed to display this area. Please contact support. */ />
       </ArtifactAreaError>
     ) : (
       this.props.children
@@ -252,11 +244,7 @@ export class ArtifactErrorBoundary extends React.default.Component {
   }
 }
 
-export function SearchSourcesPopover({
-  containerRef,
-  webSearchSources,
-  fileAttachments,
-}) {
+export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttachments }) {
   const [popoverState, setPopoverState] = useState({
     visible: false,
     x: 0,
@@ -330,11 +318,7 @@ export function SearchSourcesPopover({
           .map((item) => webSearchSources[item])
           .filter(Boolean);
         if (filtered.length) {
-          const {
-            x: popoverX,
-            y: popoverY,
-            openAbove,
-          } = getPopoverPosition(element);
+          const { x: popoverX, y: popoverY, openAbove } = getPopoverPosition(element);
           setPopoverState({
             visible: true,
             x: popoverX,
@@ -354,11 +338,7 @@ export function SearchSourcesPopover({
         const items = Array.isArray(fileAttachments) ? fileAttachments : [];
         const item = !isNaN(int) && int >= 0 ? items[int] : null;
         if (item) {
-          const {
-            x: popoverX,
-            y: popoverY,
-            openAbove,
-          } = getPopoverPosition(fileElement);
+          const { x: popoverX, y: popoverY, openAbove } = getPopoverPosition(fileElement);
           setPopoverState({
             visible: true,
             x: popoverX,
@@ -394,8 +374,7 @@ export function SearchSourcesPopover({
   ]);
   if (
     popoverState.visible &&
-    ((popoverState.popupType === "webSearch" &&
-      popoverState.sources.length > 0) ||
+    ((popoverState.popupType === "webSearch" && popoverState.sources.length > 0) ||
       (popoverState.popupType === "file" && popoverState.file))
   ) {
     return (
@@ -420,10 +399,7 @@ export function SearchSourcesPopover({
         {popoverState.openAbove ? null : <div className="h-2" />}
         <SourcePopoverCard>
           {popoverState.popupType === "webSearch" ? (
-            <WebSearchSourcesList
-              sources={popoverState.sources}
-              compact={true}
-            />
+            <WebSearchSourcesList sources={popoverState.sources} compact={true} />
           ) : null}
           {popoverState.popupType === "file" && popoverState.file ? (
             <AttachmentAndImageViewer
@@ -462,9 +438,7 @@ function resolveStoredCard(card, storedCards) {
 export function ArtifactCards({ cards, title }) {
   const { attachmentRegistry } = useAttachmentViewer();
   const { getImageProps } = useViewableImageProps();
-  const filtered = cards
-    .map((card) => resolveStoredCard(card, attachmentRegistry))
-    .filter(Boolean);
+  const filtered = cards.map((card) => resolveStoredCard(card, attachmentRegistry)).filter(Boolean);
   const getImageProps2 = ({ card, src }) =>
     getImageProps({
       src,
@@ -507,9 +481,7 @@ export function ArtifactCards({ cards, title }) {
               </div>
             ) : (
               <>
-                {card.icon ? (
-                  <img src={card.icon} className="w-8 h-8 m-0 rounded-md" />
-                ) : null}
+                {card.icon ? <img src={card.icon} className="w-8 h-8 m-0 rounded-md" /> : null}
                 <Stack truncate>
                   <Stack weight="semibold" truncate>
                     {card.title}
@@ -542,9 +514,7 @@ export function ArtifactCards({ cards, title }) {
           ) : (
             <PluginsResponseCardItem
               data-element-id="plugins-response-card-item"
-              data-element-key={
-                card.id || card.image?.url || card.metadata?.name
-              }
+              data-element-key={card.id || card.image?.url || card.metadata?.name}
               className={joinClassNames("shadow max-w-[450px]", text)}
               key={card.id || index}
             >
@@ -574,8 +544,7 @@ function Component({ status }) {
 function getStatus({ content, callID }) {
   if (!Array.isArray(content) || !callID) return RUNNING_STATUS;
   const found = content.find(
-    (item) =>
-      item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && item?.callID === callID,
+    (item) => item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && item?.callID === callID,
   );
   if (!found) return RUNNING_STATUS;
   const output = found.output;
@@ -589,9 +558,7 @@ export function ToolCodeBlock({ block, content }) {
   const text = code.length > 100 ? `${code.slice(0, 100)}...` : code;
   const toolCallResult = Array.isArray(content)
     ? content.find(
-        (item) =>
-          item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
-          item?.callID === block?.id,
+        (item) => item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && item?.callID === block?.id,
       )
     : null;
   const status = getStatus({
@@ -600,16 +567,10 @@ export function ToolCodeBlock({ block, content }) {
   });
   const found =
     (getProviderTools() || []).find(
-      (providerTool) =>
-        providerTool.providerToolID === "PROVIDER_CODE_EXECUTION",
+      (providerTool) => providerTool.providerToolID === "PROVIDER_CODE_EXECUTION",
     ) || null;
   return (
-    <Stack
-      data-element-id="provider-tool-call-block"
-      fullWidth
-      mb="2"
-      key={block?.id}
-    >
+    <Stack data-element-id="provider-tool-call-block" fullWidth mb="2" key={block?.id}>
       <ProviderToolCallToggle
         data-element-id="provider-tool-call-toggle-button"
         type="button"

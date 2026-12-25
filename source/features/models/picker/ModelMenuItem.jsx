@@ -1,14 +1,14 @@
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { PlusIcon } from "../../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { ModelSelectionIconButton } from "../../../shared/ui/icons/ModelSelectionIconButton.jsx";
-import { MenuChoiceRow } from "../../../shared/ui/layout/MenuChoiceRow.jsx";
+import { ModelSelectionIconButton } from "../ui/ModelSelectionIconButton.jsx";
+import { MenuChoiceRow } from "../ui/MenuChoiceRow.jsx";
 import { ModelAndProviderIcons } from "../ModelAndProviderIcons.jsx";
 import { ModelCapabilityIndicators } from "../ModelCapabilityIndicators.jsx";
 import { ModelPickerDismissModelButton } from "./ModelPickerElements.jsx";

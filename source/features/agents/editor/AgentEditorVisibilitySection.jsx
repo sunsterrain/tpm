@@ -5,7 +5,7 @@ import { AdminLimitsAssignedLimitItem } from "../AdminLimitsAssignedLimitItem.js
 import { LIMIT_BY } from "../../account/UsageLimitUtilities.js";
 import { AgentsWidgetDirectUrlLink } from "../AgentsWidgetDirectUrlLink.jsx";
 import { AgentsEditorVisibilitySelect } from "./AgentsEditorVisibilitySelect.jsx";
-import { FormGroupCaption } from "../../../shared/ui/text/FormGroupCaption.jsx";
+import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
 import { VisibilityLoadingText } from "./VisibilityLoadingText.jsx";
 
 export function AgentEditorVisibilitySection({

@@ -4,7 +4,7 @@ import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import {
   handleEndpointVariables,
   MAX_DYNAMIC_CONTEXT_ENDPOINTS,
@@ -70,27 +70,22 @@ export function DynamicContextEndpointEditor({
               setDynamicContextEndpoints((previousDynamicContextEndpoints) =>
                 previousDynamicContextEndpoints.filter(
                   (previousDynamicContextEndpoint) =>
-                    previousDynamicContextEndpoint.id !==
-                    dynamicContextEndpoint.id,
+                    previousDynamicContextEndpoint.id !== dynamicContextEndpoint.id,
                 ),
               );
             }}
             hasUserIDVariable={isOrgAdmin}
             hasCharacterIDVariable={hasCharacterIDVariable}
-            testFunction={
-              isOrgAdmin ? testDynamicContextEndpoint : handleEndpointVariables
-            }
+            testFunction={isOrgAdmin ? testDynamicContextEndpoint : handleEndpointVariables}
             onFieldChange={(event, fieldValue) => {
               setDynamicContextEndpoints((previousDynamicContextEndpoints) =>
-                previousDynamicContextEndpoints.map(
-                  (previousDynamicContextEndpoint) =>
-                    previousDynamicContextEndpoint.id ===
-                    dynamicContextEndpoint.id
-                      ? {
-                          ...previousDynamicContextEndpoint,
-                          [event]: fieldValue,
-                        }
-                      : previousDynamicContextEndpoint,
+                previousDynamicContextEndpoints.map((previousDynamicContextEndpoint) =>
+                  previousDynamicContextEndpoint.id === dynamicContextEndpoint.id
+                    ? {
+                        ...previousDynamicContextEndpoint,
+                        [event]: fieldValue,
+                      }
+                    : previousDynamicContextEndpoint,
                 ),
               );
             }}
@@ -100,26 +95,23 @@ export function DynamicContextEndpointEditor({
           />
         ))}
         <div>
-          {readOnly ? null : MAX_DYNAMIC_CONTEXT_ENDPOINTS >
-            dynamicContextEndpoints.length ? (
+          {readOnly ? null : MAX_DYNAMIC_CONTEXT_ENDPOINTS > dynamicContextEndpoints.length ? (
             <Button
               data-element-id="dynamic-context-add-endpoint-button"
               type="button"
               onClick={() => {
-                setDynamicContextEndpoints(
-                  (previousDynamicContextEndpoints) => [
-                    ...previousDynamicContextEndpoints,
-                    {
-                      id: uuidv4(),
-                      name: "",
-                      url: "",
-                      source: defaultSource,
-                      method: "GET",
-                      cacheRefreshPolicy: "REFRESH_NEVER",
-                      cacheDurationHours: 1,
-                    },
-                  ],
-                );
+                setDynamicContextEndpoints((previousDynamicContextEndpoints) => [
+                  ...previousDynamicContextEndpoints,
+                  {
+                    id: uuidv4(),
+                    name: "",
+                    url: "",
+                    source: defaultSource,
+                    method: "GET",
+                    cacheRefreshPolicy: "REFRESH_NEVER",
+                    cacheDurationHours: 1,
+                  },
+                ]);
               }}
               layout="inlineRow"
               gap="1.5"

@@ -1,3 +1,13 @@
+import {
+  useWorkspaceOptions,
+  useChatPageActions,
+  useChatSession,
+  useComposerModel,
+  useComposerDraft,
+  useComposerTools,
+  useMessageActions,
+  useChatPanels,
+} from "./context/composerContexts.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { ModelSettingsDialog } from "../../models/ModelSettingsDialog.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
@@ -33,614 +43,113 @@ import {
   PinnedMessagesHeading,
 } from "./ChatSpaceBackgroundElements.jsx";
 
-export function ChatSpaceBackground({
-  ActivePromotionHookResult,
-  messageHistoryRef,
-  activePanel,
-  allPlugins,
-  allowChangeModel,
-  allowCustomModel,
-  allowResetCharacter,
-  allowToShowCostEstimation,
-  appendReplyAndSubmit,
-  artifactVersions,
-  artifactsGroupsMap,
-  assistantTitle,
-  attachmentRegistry,
-  availableProviderToolIDs,
-  buttonRef,
-  characterListButtonRef,
-  selectCharacter,
-  selectModel,
-  focusTextInput,
-  getWelcomeMessages,
-  getMainResponse,
-  ensureReadyToSend,
-  clearErrors,
-  ensureLicensedFeatures,
-  splitQueuedContent,
-  saveEditedMessage,
-  submitMessage: handleThemedButtonClick,
-  createChatTitle,
-  selectPrompt,
-  selectNextPlaceholder,
-  startEditingMessage: handleEditMessage,
-  togglePinnedMessage: handlePinMessage,
-  checkIsExampleChat,
-  scrollToMessageIndex,
-  cancelWaitingSend,
-  openDraftEditor,
-  setSideChatSettings,
-  canUseTemporaryChats,
-  character,
-  chatController,
-  chatFeatures,
-  chatID,
-  chatTitle,
-  closePanel,
-  content,
-  streamedContent,
-  contentWidth,
-  count,
-  currentFolder,
-  customBrandSection,
-  db,
-  deltaMessage,
-  divRef,
-  characterListRef,
-  chatMessagesScrollerRef,
-  promptLibraryRef,
-  composerAreaRef,
-  composerContainerRef,
-  dx,
-  dy,
-  edittingIndex,
-  enableBackgroundMode,
-  enableFloatingToolbar,
-  enableKB,
-  endDateShort,
-  enterToSend,
-  estimatedCost,
-  fallbackCharacter,
-  fallbackModel,
-  findCharacterByID,
-  isAppDialogOpen,
-  viewedCharacter,
-  isMessageSplitEnabled,
-  isVoiceInputOpen: isVoiceInputButtonOpen,
-  isHeaderBusy,
-  isOutputSettingsOpen,
-  isCharacterListOpen,
-  hasSeenPromotion,
-  isPromptLibraryOpen,
-  isLicenseRequired,
-  isTextInputFocused,
-  fontSize2: fontSize,
-  footerMessage,
-  getModelInfo,
-  getRootProps,
-  getToolResultMessage,
-  handleClose,
-  handleExcludeFromContext,
-  handleExit,
-  handleGetAIResponse,
-  handleIncludeInContext,
-  handleInvertSelections,
-  handleMessageContentUpdate,
-  handleMessageSelected,
-  handleModelSettingsClick,
-  handleModelsSelected,
-  handleRegenerate,
-  handleRegenerateTitleClicked,
-  handleSelectAll,
-  handleViewSnapshot,
-  handleWebSearchSourcesClick,
-  hasUsageLimits,
-  cancelEditing,
-  stopGenerators,
-  addDraftAttachments: handleAttachmentsParsed,
-  handleComposerSelection: handleSelected,
-  setKnowledgeBaseEnabled,
-  hiddenInputActions,
-  inert,
-  initialChatSystemMessage,
-  inputQueue,
-  installedModels,
-  isChatFeatureEnabledResult,
-  isChatFeatureEnabledResult2,
-  isChatFeatureEnabledResult3,
-  isChatFeatureEnabledResult4,
-  isDragActive,
-  hasDraftContent,
-  hasOutputSettings,
-  shouldShowDraftEditorButton,
-  usesManagedKeysOnly,
-  canUseOwnKeys,
-  canToggleThinking,
-  isNewChat,
-  isOpen: isOutputSettingsDialogOpen,
-  isModelSettingsDialogOpen,
-  isPinnedMessagesOpen,
-  isChatLimitsDialogOpen,
-  isOpen5: openToolCall,
-  isPromptPreviewOpen,
-  isChatSnapshotViewerDialogOpen,
-  isTemporaryChat,
-  sideChats,
-  supportedReasoningEfforts,
-  pluginsInUse,
-  loading,
-  lookupPluginByCallParam,
-  isAnonymousUser,
-  isDraftEditorOpen,
-  isChatInfoOpen,
-  canSelectMessages,
-  hasCharacterLimit,
-  maxLength,
-  memories,
-  memories2,
-  lastMessage: message,
-  messageIndex,
-  messages,
-  model,
-  modelInfo,
-  modelParameters,
-  onCreateNewChatInFolder,
-  onDeleteChat,
-  onEditChatTitle,
-  onExportChat,
-  onGlobalModelSettingsClick,
-  onNewChatRequested,
-  onNotification,
-  onOpenManageSharedLinks,
-  onOpenPluginsSetings,
-  onOpenProjectSettings,
-  onOpenShareChatPopup,
-  onRequestCloudLogin,
-  onRestoreToNewChat,
-  onSidebarMenuClick,
-  onSpeechSettingClick,
-  openEditorClicked,
-  orgForcedCharacter,
-  orgModelSettings,
-  orgPrompts,
-  os,
-  outputCustomInstructions,
-  outputFormat,
-  outputLanguage,
-  outputStyle,
-  outputTone,
-  percentOff,
-  persisted,
-  pinArtifacts,
-  plugin,
-  preloadChatData,
-  record: sourcesDialog,
-  isSendWaitingRef,
-  chatUploadsRef,
-  uploadButtonRef: uploadDocumentButtonRef,
-  textInputRef,
-  renderAvatar,
-  renderShortcut,
-  requireSelectCharacterBeforeChat,
-  response,
-  responseModels,
-  results,
-  searchEngine,
-  searchTarget,
-  selectArtifact,
-  selectMode,
-  selectedArtifact,
-  selectedMessageUUIDs,
-  selectedMultimodelIDs,
-  setCharacter,
-  setChatTitle,
-  setEnableBackgroundMode,
-  setEnterToSend,
-  setIsAppDialogOpen,
-  setViewedCharacter,
-  setIsMessageSplitEnabled,
-  setIsVoiceInputOpen,
-  setIsHeaderBusy,
-  setIsOutputSettingsOpen,
-  setIsCharacterListOpen,
-  setHasSeenPromotion,
-  setIsPromptLibraryOpen,
-  setIsTextInputFocused,
-  setIsInputMultiline,
-  setHiddenInputActions,
-  setIsOpen,
-  setIsModelSettingsDialogOpen,
-  setIsPinnedMessagesOpen,
-  setIsChatLimitsDialogOpen,
-  setOpenToolCall,
-  setIsPromptPreviewOpen,
-  setIsChatSnapshotViewerDialogOpen,
-  setSideChats,
-  setModel,
-  setModelParameters,
-  setOpenBuy,
-  setOpenCharacterList,
-  setOpenEditorClicked,
-  setOutputCustomInstructions,
-  setOutputFormat,
-  setOutputLanguage,
-  setOutputStyle,
-  setOutputTone,
-  setPinArtifacts,
-  setPlugin,
-  setRecord,
-  setResponse,
-  setSelectedMessageUUIDs,
-  setSelectedMultimodelIDs,
-  setSelectedPrompt,
-  setPluginInputRequest,
-  setDraftAttachments,
-  setPendingUploads,
-  setViewedImage,
-  setIsStreaming: setStreaming,
-  setActiveSystemMessage: setSystemMessage,
-  showBuyButton,
-  showEstimatedCost,
-  showFirstMsgTooltip,
-  showKnowledgeBaseResults,
-  showModelPicker,
-  showNavBar,
-  showOpenInCodePen,
-  showPlayButton,
-  showWelcomeMessage,
-  sidebarOpen,
-  skippedMessagesCount,
-  snapshotID,
-  selectedPrompt,
-  agentError: modelInfo2,
-  pluginInputRequest,
-  draftAttachments,
-  pendingUploads,
-  uploadProgressByFile,
-  failedUploads,
-  viewedImage,
-  activeThinkingOptions,
-  isStreaming: streaming,
-  systemCharacters,
-  activeSystemMessage: systemMessage,
-  systemModels,
-  text,
-  agentErrorType,
-  pinnedAgents: align,
-  router,
-  toolInfoLookup,
-  useClientSideModel,
-  currentUserProfile,
-  attachmentTotals,
-  toggleChatInfo: handleToggleChatInfo,
-  activeBotAvatarURL,
-  messageCharacterLimit,
-  updateThinkingOptions,
-  sideChatModel,
-  clientSideModel,
-  isProviderConfigured,
-  clearChatContext: handleClearContext,
-  deleteMessage: handleDeleteMessage,
-  regenerateMessage: handleRegenerateMessage,
-  excludeFromContext,
-  setMessageThreadIndex: handleSetMessageThreadIndex,
-  resetChat: handleResetChat,
-  openToolCall: handleToolCallClick,
-  showResponseInfo: handleShowResponseInfo,
-  markCompleted: handleCompleted,
-  canContinueResponse,
-  choosePrimaryResponse: setPrimaryResponse,
-  combineResponses: handleAddFinalizeResponseClicked,
-  addModelResponse: handleAddNewResponseClicked,
-  replyToResponse: handleResponseReplied,
-  regenerateResponseReply: handleRegenerateResponseMessage,
-  removeResponseItem: handleDeleteResponseItem,
-  getActiveGenerator: getGeneratorByResponseID,
-  forkChat: handleForkChat,
-  pinnedChatMessages: pinnedMessages,
-  openPinnedMessages,
-  openShareChatPopup: handleShareChat,
-  shareArtifact,
-  changeIsTemporaryChat: setIsTemporaryChat,
-  voiceAutoSend,
-  welcomeMessage,
-}) {
+export function ChatSpaceBackground() {
+  const {
+    allPlugins,
+    allowChangeModel,
+    allowCustomModel,
+    allowToShowCostEstimation,
+    chatFeatures,
+    orgModelSettings,
+    systemModels,
+    enableFloatingToolbar,
+  } = useWorkspaceOptions();
+  const { onOpenManageSharedLinks, onRestoreToNewChat } = useChatPageActions();
+  const {
+    chatID,
+    chatTitle,
+    messages,
+    isStreaming,
+    setIsStreaming,
+    canUseTemporaryChats,
+    activeSystemMessage,
+    setActiveSystemMessage,
+  } = useChatSession();
+  const {
+    fallbackCharacter,
+    findCharacterByID,
+    modelInfo,
+    fallbackModel,
+    getModelInfo,
+    modelParameters,
+    setModelParameters,
+    selectedMultimodelIDs,
+    setSelectedMultimodelIDs,
+    responseModels,
+    showModelPicker,
+    selectModel,
+    pluginsInUse,
+    lookupPluginByCallParam,
+    sideChatModel,
+  } = useComposerModel();
+  const {
+    handleMessageContentUpdate,
+    inputQueue,
+    messageCharacterLimit,
+    hasCharacterLimit,
+    selectPrompt,
+    selectedPrompt,
+    focusTextInput,
+  } = useComposerDraft();
+  const {
+    setIsPromptLibraryOpen,
+    outputCustomInstructions,
+    setOutputCustomInstructions,
+    outputFormat,
+    setOutputFormat,
+    outputLanguage,
+    setOutputLanguage,
+    outputStyle,
+    setOutputStyle,
+    outputTone,
+    setOutputTone,
+  } = useComposerTools();
+  const { getToolResultMessage } = useMessageActions();
+  const {
+    viewedImage,
+    setViewedImage,
+    viewedCharacter,
+    setViewedCharacter,
+    viewedCharacterMemories,
+    sideChats,
+    setSideChats,
+    setSideChatSettings,
+    snapshotID,
+    isChatSnapshotViewerDialogOpen,
+    setIsChatSnapshotViewerDialogOpen,
+    isPromptPreviewOpen,
+    setIsPromptPreviewOpen,
+    isChatLimitsDialogOpen,
+    setIsChatLimitsDialogOpen,
+    isPinnedMessagesOpen,
+    setIsPinnedMessagesOpen,
+    isModelSettingsDialogOpen,
+    setIsModelSettingsDialogOpen,
+    isOutputSettingsDialogOpen,
+    setIsOutputSettingsDialogOpen,
+    openedToolCall,
+    setOpenedToolCall,
+    responseInfo,
+    setResponseInfo,
+    webSearchSources,
+    setWebSearchSources,
+    pluginInputRequest,
+    setPluginInputRequest,
+  } = useChatPanels();
+
   const character2 = viewedCharacter ? findCharacterByID(viewedCharacter.id) : undefined;
   const modelInfo3 = character2?.isEnforceDefaultModel
     ? getModelInfo(character2?.defaultModel)
     : null;
   return (
     <ChatSpaceBackgroundCard data-element-id="chat-space-background">
-      <ChatConversationColumn
-        ActivePromotionHookResult={ActivePromotionHookResult}
-        messageHistoryRef={messageHistoryRef}
-        allPlugins={allPlugins}
-        allowChangeModel={allowChangeModel}
-        allowResetCharacter={allowResetCharacter}
-        allowToShowCostEstimation={allowToShowCostEstimation}
-        appendReplyAndSubmit={appendReplyAndSubmit}
-        artifactVersions={artifactVersions}
-        assistantTitle={assistantTitle}
-        availableProviderToolIDs={availableProviderToolIDs}
-        buttonRef={buttonRef}
-        characterListButtonRef={characterListButtonRef}
-        selectCharacter={selectCharacter}
-        selectModel={selectModel}
-        focusTextInput={focusTextInput}
-        getWelcomeMessages={getWelcomeMessages}
-        getMainResponse={getMainResponse}
-        ensureReadyToSend={ensureReadyToSend}
-        clearErrors={clearErrors}
-        ensureLicensedFeatures={ensureLicensedFeatures}
-        splitQueuedContent={splitQueuedContent}
-        saveEditedMessage={saveEditedMessage}
-        handleThemedButtonClick={handleThemedButtonClick}
-        createChatTitle={createChatTitle}
-        selectPrompt={selectPrompt}
-        selectNextPlaceholder={selectNextPlaceholder}
-        handleEditMessage={handleEditMessage}
-        handlePinMessage={handlePinMessage}
-        checkIsExampleChat={checkIsExampleChat}
-        cancelWaitingSend={cancelWaitingSend}
-        openDraftEditor={openDraftEditor}
-        canUseTemporaryChats={canUseTemporaryChats}
-        character={character}
-        chatFeatures={chatFeatures}
-        chatID={chatID}
-        chatTitle={chatTitle}
-        content={content}
-        streamedContent={streamedContent}
-        contentWidth={contentWidth}
-        count={count}
-        currentFolder={currentFolder}
-        customBrandSection={customBrandSection}
-        db={db}
-        deltaMessage={deltaMessage}
-        divRef={divRef}
-        characterListRef={characterListRef}
-        chatMessagesScrollerRef={chatMessagesScrollerRef}
-        promptLibraryRef={promptLibraryRef}
-        composerAreaRef={composerAreaRef}
-        composerContainerRef={composerContainerRef}
-        dx={dx}
-        dy={dy}
-        edittingIndex={edittingIndex}
-        enableBackgroundMode={enableBackgroundMode}
-        enableKB={enableKB}
-        endDateShort={endDateShort}
-        enterToSend={enterToSend}
-        estimatedCost={estimatedCost}
-        fallbackCharacter={fallbackCharacter}
-        fallbackModel={fallbackModel}
-        findCharacterByID={findCharacterByID}
-        isAppDialogOpen={isAppDialogOpen}
-        isMessageSplitEnabled={isMessageSplitEnabled}
-        isVoiceInputButtonOpen={isVoiceInputButtonOpen}
-        isHeaderBusy={isHeaderBusy}
-        isOutputSettingsOpen={isOutputSettingsOpen}
-        isCharacterListOpen={isCharacterListOpen}
-        hasSeenPromotion={hasSeenPromotion}
-        isPromptLibraryOpen={isPromptLibraryOpen}
-        isLicenseRequired={isLicenseRequired}
-        isTextInputFocused={isTextInputFocused}
-        fontSize2={fontSize}
-        footerMessage={footerMessage}
-        getModelInfo={getModelInfo}
-        getRootProps={getRootProps}
-        getToolResultMessage={getToolResultMessage}
-        handleExcludeFromContext={handleExcludeFromContext}
-        handleExit={handleExit}
-        handleIncludeInContext={handleIncludeInContext}
-        handleInvertSelections={handleInvertSelections}
-        handleMessageContentUpdate={handleMessageContentUpdate}
-        handleMessageSelected={handleMessageSelected}
-        handleModelSettingsClick={handleModelSettingsClick}
-        handleModelsSelected={handleModelsSelected}
-        handleRegenerate={handleRegenerate}
-        handleRegenerateTitleClicked={handleRegenerateTitleClicked}
-        handleSelectAll={handleSelectAll}
-        handleWebSearchSourcesClick={handleWebSearchSourcesClick}
-        hasUsageLimits={hasUsageLimits}
-        cancelEditing={cancelEditing}
-        stopGenerators={stopGenerators}
-        handleAttachmentsParsed={handleAttachmentsParsed}
-        handleSelected={handleSelected}
-        setEnabled={setKnowledgeBaseEnabled}
-        hiddenInputActions={hiddenInputActions}
-        inert={inert}
-        initialChatSystemMessage={initialChatSystemMessage}
-        installedModels={installedModels}
-        isChatFeatureEnabledResult={isChatFeatureEnabledResult}
-        isChatFeatureEnabledResult2={isChatFeatureEnabledResult2}
-        isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
-        isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
-        isDragActive={isDragActive}
-        hasDraftContent={hasDraftContent}
-        hasOutputSettings={hasOutputSettings}
-        shouldShowDraftEditorButton={shouldShowDraftEditorButton}
-        usesManagedKeysOnly={usesManagedKeysOnly}
-        canUseOwnKeys={canUseOwnKeys}
-        canToggleThinking={canToggleThinking}
-        isNewChat={isNewChat}
-        isTemporaryChat={isTemporaryChat}
-        supportedReasoningEfforts={supportedReasoningEfforts}
-        loading={loading}
-        lookupPluginByCallParam={lookupPluginByCallParam}
-        isAnonymousUser={isAnonymousUser}
-        isDraftEditorOpen={isDraftEditorOpen}
-        isChatInfoOpen={isChatInfoOpen}
-        canSelectMessages={canSelectMessages}
-        maxLength={maxLength}
-        memories={memories}
-        lastMessage={message}
-        messageIndex={messageIndex}
-        messages={messages}
-        modelInfo={modelInfo}
-        modelParameters={modelParameters}
-        onCreateNewChatInFolder={onCreateNewChatInFolder}
-        onDeleteChat={onDeleteChat}
-        onEditChatTitle={onEditChatTitle}
-        onExportChat={onExportChat}
-        onGlobalModelSettingsClick={onGlobalModelSettingsClick}
-        onNewChatRequested={onNewChatRequested}
-        onNotification={onNotification}
-        onOpenPluginsSetings={onOpenPluginsSetings}
-        onOpenProjectSettings={onOpenProjectSettings}
-        onOpenShareChatPopup={onOpenShareChatPopup}
-        onSidebarMenuClick={onSidebarMenuClick}
-        onSpeechSettingClick={onSpeechSettingClick}
-        openEditorClicked={openEditorClicked}
-        orgForcedCharacter={orgForcedCharacter}
-        orgModelSettings={orgModelSettings}
-        orgPrompts={orgPrompts}
-        os={os}
-        percentOff={percentOff}
-        persisted={persisted}
-        pinArtifacts={pinArtifacts}
-        plugin={plugin}
-        preloadChatData={preloadChatData}
-        isSendWaitingRef={isSendWaitingRef}
-        chatUploadsRef={chatUploadsRef}
-        uploadDocumentButtonRef={uploadDocumentButtonRef}
-        textInputRef={textInputRef}
-        renderAvatar={renderAvatar}
-        renderShortcut={renderShortcut}
-        requireSelectCharacterBeforeChat={requireSelectCharacterBeforeChat}
-        responseModels={responseModels}
-        results={results}
-        searchEngine={searchEngine}
-        searchTarget={searchTarget}
-        selectArtifact={selectArtifact}
-        selectMode={selectMode}
-        selectedMessageUUIDs={selectedMessageUUIDs}
-        selectedMultimodelIDs={selectedMultimodelIDs}
-        setCharacter={setCharacter}
-        setChatTitle={setChatTitle}
-        setEnableBackgroundMode={setEnableBackgroundMode}
-        setEnterToSend={setEnterToSend}
-        setIsAppDialogOpen={setIsAppDialogOpen}
-        setIsMessageSplitEnabled={setIsMessageSplitEnabled}
-        setIsVoiceInputOpen={setIsVoiceInputOpen}
-        setIsHeaderBusy={setIsHeaderBusy}
-        setIsOutputSettingsOpen={setIsOutputSettingsOpen}
-        setIsCharacterListOpen={setIsCharacterListOpen}
-        setHasSeenPromotion={setHasSeenPromotion}
-        setIsPromptLibraryOpen={setIsPromptLibraryOpen}
-        setIsTextInputFocused={setIsTextInputFocused}
-        setIsInputMultiline={setIsInputMultiline}
-        setHiddenInputActions={setHiddenInputActions}
-        setIsOpen={setIsOpen}
-        setIsModelSettingsDialogOpen={setIsModelSettingsDialogOpen}
-        setIsChatLimitsDialogOpen={setIsChatLimitsDialogOpen}
-        setIsPromptPreviewOpen={setIsPromptPreviewOpen}
-        setModel={setModel}
-        setOpenBuy={setOpenBuy}
-        setOpenCharacterList={setOpenCharacterList}
-        setOpenEditorClicked={setOpenEditorClicked}
-        setPinArtifacts={setPinArtifacts}
-        setPlugin={setPlugin}
-        setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-        setSelectedPrompt={setSelectedPrompt}
-        setDraftAttachments={setDraftAttachments}
-        setPendingUploads={setPendingUploads}
-        showBuyButton={showBuyButton}
-        showEstimatedCost={showEstimatedCost}
-        showFirstMsgTooltip={showFirstMsgTooltip}
-        showKnowledgeBaseResults={showKnowledgeBaseResults}
-        showNavBar={showNavBar}
-        showOpenInCodePen={showOpenInCodePen}
-        showPlayButton={showPlayButton}
-        showWelcomeMessage={showWelcomeMessage}
-        sidebarOpen={sidebarOpen}
-        skippedMessagesCount={skippedMessagesCount}
-        modelInfo2={modelInfo2}
-        draftAttachments={draftAttachments}
-        pendingUploads={pendingUploads}
-        uploadProgressByFile={uploadProgressByFile}
-        failedUploads={failedUploads}
-        activeThinkingOptions={activeThinkingOptions}
-        systemCharacters={systemCharacters}
-        systemModels={systemModels}
-        text={text}
-        agentErrorType={agentErrorType}
-        align={align}
-        router={router}
-        useClientSideModel={useClientSideModel}
-        currentUserProfile={currentUserProfile}
-        attachmentTotals={attachmentTotals}
-        handleToggleChatInfo={handleToggleChatInfo}
-        messageCharacterLimit={messageCharacterLimit}
-        updateThinkingOptions={updateThinkingOptions}
-        clientSideModel={clientSideModel}
-        isProviderConfigured={isProviderConfigured}
-        handleClearContext={handleClearContext}
-        handleDeleteMessage={handleDeleteMessage}
-        handleRegenerateMessage={handleRegenerateMessage}
-        excludeFromContext={excludeFromContext}
-        handleSetMessageThreadIndex={handleSetMessageThreadIndex}
-        handleResetChat={handleResetChat}
-        handleToolCallClick={handleToolCallClick}
-        handleShowResponseInfo={handleShowResponseInfo}
-        handleCompleted={handleCompleted}
-        canContinueResponse={canContinueResponse}
-        setPrimaryResponse={setPrimaryResponse}
-        handleAddFinalizeResponseClicked={handleAddFinalizeResponseClicked}
-        handleAddNewResponseClicked={handleAddNewResponseClicked}
-        handleResponseReplied={handleResponseReplied}
-        handleRegenerateResponseMessage={handleRegenerateResponseMessage}
-        handleDeleteResponseItem={handleDeleteResponseItem}
-        getGeneratorByResponseID={getGeneratorByResponseID}
-        handleForkChat={handleForkChat}
-        pinnedMessages={pinnedMessages}
-        openPinnedMessages={openPinnedMessages}
-        handleShareChat={handleShareChat}
-        shareArtifact={shareArtifact}
-        setIsTemporaryChat={setIsTemporaryChat}
-        voiceAutoSend={voiceAutoSend}
-        welcomeMessage={welcomeMessage}
-      />
-      <ChatComposerChatRightPanel
-        activePanel={activePanel}
-        allowToShowCostEstimation={allowToShowCostEstimation}
-        artifactsGroupsMap={artifactsGroupsMap}
-        attachmentRegistry={attachmentRegistry}
-        checkIsExampleChat={checkIsExampleChat}
-        chatController={chatController}
-        chatID={chatID}
-        chatTitle={chatTitle}
-        closePanel={closePanel}
-        content={content}
-        currentFolder={currentFolder}
-        edittingIndex={edittingIndex}
-        estimatedCost={estimatedCost}
-        handleClose={handleClose}
-        handleGetAIResponse={handleGetAIResponse}
-        handleMessageContentUpdate={handleMessageContentUpdate}
-        handleMessageSelected={handleMessageSelected}
-        handleRegenerateTitleClicked={handleRegenerateTitleClicked}
-        handleViewSnapshot={handleViewSnapshot}
-        isTemporaryChat={isTemporaryChat}
-        isAnonymousUser={isAnonymousUser}
-        isDraftEditorOpen={isDraftEditorOpen}
-        isChatInfoOpen={isChatInfoOpen}
-        maxLength={maxLength}
-        messages={messages}
-        modelInfo={modelInfo}
-        modelParameters={modelParameters}
-        onRequestCloudLogin={onRequestCloudLogin}
-        selectArtifact={selectArtifact}
-        selectedArtifact={selectedArtifact}
-        selectedMultimodelIDs={selectedMultimodelIDs}
-        setPinArtifacts={setPinArtifacts}
-        toolInfoLookup={toolInfoLookup}
-        shareArtifact={shareArtifact}
-      />
+      <ChatConversationColumn />
+      <ChatComposerChatRightPanel />
       {isChatFeatureEnabled("modelSettings", chatFeatures) && (
         <ModelSettingsDialog
           showSystemMessage={isChatFeatureEnabled("systemMessage", chatFeatures)}
-          systemMessage={systemMessage}
-          setSystemMessage={setSystemMessage}
+          systemMessage={activeSystemMessage}
+          setSystemMessage={setActiveSystemMessage}
           open={isModelSettingsDialogOpen}
           setOpen={setIsModelSettingsDialogOpen}
           modelInfo={modelInfo}
@@ -653,8 +162,8 @@ export function ChatSpaceBackground({
           }}
           modelParameters={modelParameters}
           onUpdateModelParameters={setModelParameters}
-          streaming={streaming}
-          setStreaming={setStreaming}
+          streaming={isStreaming}
+          setStreaming={setIsStreaming}
           allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}
           allowCustomModel={allowCustomModel}
           modelEnabledMap={orgModelSettings}
@@ -671,30 +180,17 @@ export function ChatSpaceBackground({
         <PinnedMessagesHeading>
           <Trans id="AURbCJ" /* Pinned Messages */ />
         </PinnedMessagesHeading>
-        <PinnedMessages
-          allPlugins={allPlugins}
-          handlePinMessage={handlePinMessage}
-          scrollToMessageIndex={scrollToMessageIndex}
-          contentWidth={contentWidth}
-          fontSize2={fontSize}
-          handleWebSearchSourcesClick={handleWebSearchSourcesClick}
-          lookupPluginByCallParam={lookupPluginByCallParam}
-          messages={messages}
-          renderAvatar={renderAvatar}
-          setIsPinnedMessagesOpen={setIsPinnedMessagesOpen}
-          showKnowledgeBaseResults={showKnowledgeBaseResults}
-          showOpenInCodePen={showOpenInCodePen}
-        />
+        <PinnedMessages />
       </AppDialog>
       <WebSearchSourcesDialog
-        open={sourcesDialog.open}
+        open={webSearchSources.open}
         setOpen={(open) =>
-          setRecord((previousRecord) => ({
+          setWebSearchSources((previousRecord) => ({
             ...previousRecord,
             open,
           }))
         }
-        sources={sourcesDialog.sources}
+        sources={webSearchSources.sources}
       />
       <AppDialog
         data-element-id="chat-agent-info-dialog"
@@ -711,24 +207,12 @@ export function ChatSpaceBackground({
             showDetails={true}
             modelTitle={modelInfo3?.title}
             showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)}
-            memories={memories2}
+            memories={viewedCharacterMemories}
             canUseTemporaryChats={canUseTemporaryChats}
           />
         ) : null}
       </AppDialog>
-      <ChatModelInfoDialog
-        allPlugins={allPlugins}
-        canUseTemporaryChats={canUseTemporaryChats}
-        chatFeatures={chatFeatures}
-        customBrandSection={customBrandSection}
-        fallbackCharacter={fallbackCharacter}
-        getModelInfo={getModelInfo}
-        memories={memories}
-        model={model}
-        responseModels={responseModels}
-        setModel={setModel}
-        activeBotAvatarURL={activeBotAvatarURL}
-      />
+      <ChatModelInfoDialog />
       {isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) && (
         <ChatLimitsDialog
           open={isChatLimitsDialogOpen}
@@ -745,7 +229,7 @@ export function ChatSpaceBackground({
       ) : null}
       <OutputSettingsDialog
         open={isOutputSettingsDialogOpen}
-        setOpen={setIsOpen}
+        setOpen={setIsOutputSettingsDialogOpen}
         outputFormat={outputFormat}
         setOutputFormat={setOutputFormat}
         outputTone={outputTone}
@@ -761,14 +245,14 @@ export function ChatSpaceBackground({
       />
       <AppDialog
         data-element-id="chat-tool-call-detail-dialog"
-        open={openToolCall}
-        setOpen={setOpenToolCall}
+        open={openedToolCall}
+        setOpen={setOpenedToolCall}
         extraWide={true}
         position="top"
       >
-        {openToolCall ? (
+        {openedToolCall ? (
           <ToolCallDetails
-            toolCall={openToolCall?.toolCall}
+            toolCall={openedToolCall?.toolCall}
             lookupPluginByCallParam={lookupPluginByCallParam}
             getToolResultMessage={getToolResultMessage}
           />
@@ -907,14 +391,14 @@ export function ChatSpaceBackground({
         ) : null}
       </AppDialog>
       <ResponseStatsDialog
-        open={!!response}
+        open={!!responseInfo}
         setOpen={(open) => {
           if (!open) {
-            setResponse(null);
+            setResponseInfo(null);
           }
         }}
-        response={response}
-        modelInfo={response ? getModelInfo(response.model) : undefined}
+        response={responseInfo}
+        modelInfo={responseInfo ? getModelInfo(responseInfo.model) : undefined}
         showCostEstimation={allowToShowCostEstimation}
       />
       {viewedImage ? (

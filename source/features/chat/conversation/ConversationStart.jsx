@@ -12,10 +12,7 @@ import { PlatformShortcut } from "../PlatformShortcut.js";
 import { useShortcutRenderer } from "../useShortcutRenderer.js";
 import { useHiddenButtons } from "../../settings/appearancePreferences.js";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.js";
-import {
-  useShowEstimatedCost,
-  useShowContextLengthIndicator,
-} from "../chatPreferences.js";
+import { useShowEstimatedCost, useShowContextLengthIndicator } from "../chatPreferences.js";
 import { conversationStartActions } from "../ChatPage.jsx";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.js";
@@ -35,12 +32,12 @@ import { Button } from "../../../shared/ui/Button.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
-import { ChatHeaderMenuPanel } from "../../../shared/ui/menus/ChatHeaderMenuPanel.jsx";
-import { HoverInfoIcon } from "../../../shared/ui/icons/HoverInfoIcon.jsx";
-import { PinActionButton } from "../../../shared/ui/icons/PinActionButton.jsx";
-import { PinnedIcon } from "../../../shared/ui/icons/PinnedIcon.jsx";
-import { PinnedMessageButton } from "../../../shared/ui/buttons/PinnedMessageButton.jsx";
-import { UnpinnedIcon } from "../../../shared/ui/icons/UnpinnedIcon.jsx";
+import { ChatHeaderMenuPanel } from "../ui/ChatHeaderMenuPanel.jsx";
+import { HoverInfoIcon } from "../ui/HoverInfoIcon.jsx";
+import { PinActionButton } from "../ui/PinActionButton.jsx";
+import { PinnedIcon } from "../ui/PinnedIcon.jsx";
+import { PinnedMessageButton } from "../ui/PinnedMessageButton.jsx";
+import { UnpinnedIcon } from "../ui/UnpinnedIcon.jsx";
 import {
   ChatHeaderMoreButton,
   ChatHeaderTemporaryChatButton,
@@ -81,9 +78,7 @@ export const ConversationStart = memo(function ConversationStart({
   onToggleChatInfo,
 }) {
   const [keyboardShortcuts2] = useKeyboardShortcuts(keyboardShortcuts);
-  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(
-    defaultUnpinnedActions,
-  );
+  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
   const chatRuntimeContext = useChatRuntimeContext();
   const { chatFeatures } = chatRuntimeContext.serverHostConfig || {};
   const [showEstimatedCost] = useShowEstimatedCost(false);
@@ -110,10 +105,7 @@ export const ConversationStart = memo(function ConversationStart({
     selectedMultimodelIDs,
   });
   const isMissing = !persisted && messages.length === 0 && !currentFolder;
-  const isChatFeatureEnabledResult = isChatFeatureEnabled(
-    "actionButtons",
-    chatFeatures,
-  );
+  const isChatFeatureEnabledResult = isChatFeatureEnabled("actionButtons", chatFeatures);
   const isChatInfoEnabled = isChatFeatureEnabled("showChatInfo", chatFeatures);
   const filtered = conversationStartActions.filter((conversationStartAction) =>
     conversationStartAction.id === "chat-info"
@@ -121,10 +113,7 @@ export const ConversationStart = memo(function ConversationStart({
       : conversationStartAction.id === "select-mode"
         ? onToggleSelectMode != null
         : !!isChatFeatureEnabledResult &&
-          !!isChatFeatureEnabled(
-            `actionButtons.${conversationStartAction.id}`,
-            chatFeatures,
-          ),
+          !!isChatFeatureEnabled(`actionButtons.${conversationStartAction.id}`, chatFeatures),
   );
   const runAction = (id, event) => {
     if (id === "share") {
@@ -449,10 +438,7 @@ export const ConversationStart = memo(function ConversationStart({
           ) : null}
           {chatRuntimeContext.serverHostConfig?.allowAnonymousUse &&
           chatRuntimeContext.serverHostConfig?.publicModeAllowLogin ? (
-            <HostedUserMenu
-              small={true}
-              hostConfig={chatRuntimeContext.serverHostConfig}
-            />
+            <HostedUserMenu small={true} hostConfig={chatRuntimeContext.serverHostConfig} />
           ) : null}
         </CenteredRow>
       </CurrentChatTitle>

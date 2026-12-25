@@ -8,10 +8,7 @@ import {
   BLOCK_SOURCE,
   collectLocalBlobAttachments,
 } from "../../../services/storage/chatStorageHelpers.js";
-import {
-  getBlobObjectURL,
-  collectSyncedBlobs,
-} from "../../../services/storage/ChatStorage.jsx";
+import { getBlobObjectURL, collectSyncedBlobs } from "../../../services/storage/ChatStorage.js";
 import { getAppStorage } from "../../../services/storage/Storage.js";
 import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.js";
 import {
@@ -21,8 +18,7 @@ import {
 } from "../chatPreferences.js";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
 
-const getLocaleString = (count) =>
-  count == null ? "0" : count.toLocaleString("en-US");
+const getLocaleString = (count) => (count == null ? "0" : count.toLocaleString("en-US"));
 
 function ChatFilesPanel({
   chatID,
@@ -61,9 +57,7 @@ function ChatFilesPanel({
     selectedMultimodelIDs,
   });
   const totalTokens = estimatedCost?.totalTokens || 0;
-  const createdAt = messages.find(
-    (message) => message.role === "user",
-  )?.createdAt;
+  const createdAt = messages.find((message) => message.role === "user")?.createdAt;
   const panelTabs = [
     {
       label: sharedI18n._({
@@ -131,31 +125,28 @@ function ChatFilesPanel({
     const chat = {
       messages,
     };
-    Object.entries(attachmentRegistry || {}).forEach(
-      ([attachmentID, attachmentRegistryEntry]) => {
-        if (attachmentRegistryEntry.source?.kind === BLOCK_SOURCE.INTERNAL) {
-          internalFiles.push(attachmentRegistryEntry);
-          return;
-        }
-        const blobID =
-          attachmentRegistryEntry.sync?.blobID ||
-          attachmentRegistryEntry.metadata?.localBlobID;
-        if (blobID && !map.has(blobID)) {
-          map.set(blobID, {
-            attachmentID,
-            createdAt: attachmentRegistryEntry.createdAt,
-            ...(attachmentRegistryEntry.sync?.blobID && {
-              blobID: attachmentRegistryEntry.sync.blobID,
-            }),
-            ...(attachmentRegistryEntry.metadata?.localBlobID && {
-              localBlobID: attachmentRegistryEntry.metadata.localBlobID,
-            }),
-            metadata: attachmentRegistryEntry.metadata,
-            syncURL: attachmentRegistryEntry.sync?.url,
-          });
-        }
-      },
-    );
+    Object.entries(attachmentRegistry || {}).forEach(([attachmentID, attachmentRegistryEntry]) => {
+      if (attachmentRegistryEntry.source?.kind === BLOCK_SOURCE.INTERNAL) {
+        internalFiles.push(attachmentRegistryEntry);
+        return;
+      }
+      const blobID =
+        attachmentRegistryEntry.sync?.blobID || attachmentRegistryEntry.metadata?.localBlobID;
+      if (blobID && !map.has(blobID)) {
+        map.set(blobID, {
+          attachmentID,
+          createdAt: attachmentRegistryEntry.createdAt,
+          ...(attachmentRegistryEntry.sync?.blobID && {
+            blobID: attachmentRegistryEntry.sync.blobID,
+          }),
+          ...(attachmentRegistryEntry.metadata?.localBlobID && {
+            localBlobID: attachmentRegistryEntry.metadata.localBlobID,
+          }),
+          metadata: attachmentRegistryEntry.metadata,
+          syncURL: attachmentRegistryEntry.sync?.url,
+        });
+      }
+    });
     collectLocalBlobAttachments(chat).forEach((localBlobAttachment) => {
       const { localBlobID, metadata, messageUUID } = localBlobAttachment;
       if (messageUUID && localBlobID && !map.has(localBlobID)) {
@@ -191,10 +182,7 @@ function ChatFilesPanel({
     return {
       attachments: array.filter((item) => !hasInternalBlob(item)),
       internalDataSize: internalFiles.length
-        ? internalFiles.reduce(
-            (accumulator, item) => accumulator + (item.metadata?.size || 0),
-            0,
-          )
+        ? internalFiles.reduce((accumulator, item) => accumulator + (item.metadata?.size || 0), 0)
         : null,
     };
   }, [messages, attachmentRegistry]);

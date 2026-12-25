@@ -1,3 +1,8 @@
+import {
+  useWorkspaceOptions,
+  useComposerModel,
+  useComposerDraft,
+} from "./context/composerContexts.js";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
@@ -10,29 +15,29 @@ import {
   MessagesWillBeQueuedSection,
 } from "./ChatInputAttachmentListElements.jsx";
 
-export function ChatInputAttachmentList({
-  allowToShowCostEstimation,
-  focusTextInput,
-  splitQueuedContent,
-  chatFeatures,
-  content,
-  edittingIndex,
-  fallbackModel,
-  isMessageSplitEnabled,
-  handleMessageContentUpdate,
-  inert,
-  modelInfo,
-  chatUploadsRef,
-  textInputRef,
-  setIsMessageSplitEnabled,
-  setDraftAttachments,
-  setPendingUploads,
-  showEstimatedCost,
-  draftAttachments,
-  pendingUploads,
-  uploadProgressByFile,
-  failedUploads,
-}) {
+export function ChatInputAttachmentList() {
+  const { allowToShowCostEstimation, chatFeatures } = useWorkspaceOptions();
+  const { modelInfo, fallbackModel } = useComposerModel();
+  const {
+    draftContent,
+    handleMessageContentUpdate,
+    editingIndex,
+    draftAttachments,
+    setDraftAttachments,
+    pendingUploads,
+    setPendingUploads,
+    failedUploads,
+    uploadProgressByFile,
+    chatUploadsRef,
+    isMessageSplitEnabled,
+    setIsMessageSplitEnabled,
+    splitQueuedContent,
+    textInputRef,
+    focusTextInput,
+    inert,
+    showEstimatedCost,
+  } = useComposerDraft();
+
   return (
     <div inert={inert} className={inert ? "opacity-50" : ""}>
       {draftAttachments.length ? (
@@ -46,8 +51,8 @@ export function ChatInputAttachmentList({
                 allowToShowCostEstimation,
                 focusTextInput,
                 chatFeatures,
-                content,
-                edittingIndex,
+                content: draftContent,
+                editingIndex,
                 fallbackModel,
                 handleMessageContentUpdate,
                 modelInfo,
@@ -67,7 +72,7 @@ export function ChatInputAttachmentList({
           )}
         </WrappingAttachmentRow>
       ) : null}
-      {isMessageSplitEnabled && (content || "").indexOf("\n----") > -1 ? (
+      {isMessageSplitEnabled && (draftContent || "").indexOf("\n----") > -1 ? (
         <MessagesWillBeQueuedSection>
           <InfoCircleIcon className="w-5 h-5 flex-shrink-0" />
           <Column gap="1">
@@ -75,7 +80,7 @@ export function ChatInputAttachmentList({
               <Trans
                 id="A8sVYP"
                 /* {0} messages will be queued */ values={{
-                  0: splitQueuedContent(content).queueItems?.length + 1 || 0,
+                  0: splitQueuedContent(draftContent).queueItems?.length + 1 || 0,
                 }}
               />{" "}
               <ChatInputQueueDisableButton

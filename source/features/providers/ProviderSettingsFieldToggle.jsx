@@ -5,8 +5,8 @@ import { ProviderSettingsSecretEditButton } from "./ProviderSettingsSecretEditBu
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { ProviderFieldLabel } from "../../shared/ui/fields/ProviderFieldLabel.jsx";
-import { ProviderSettingField } from "../../shared/ui/fields/ProviderSettingField.jsx";
+import { ProviderFieldLabel } from "./ui/ProviderFieldLabel.jsx";
+import { ProviderSettingField } from "./ui/ProviderSettingField.jsx";
 
 export function ProviderSettingsFieldToggle({
   provider,
@@ -36,8 +36,7 @@ export function ProviderSettingsFieldToggle({
     </Paragraph>
   ) : null;
   if (setting.type === "boolean") {
-    const isMissing =
-      typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
+    const isMissing = typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
     return (
       <Stack layout="row" align="center" gap="3">
         <Column grow>

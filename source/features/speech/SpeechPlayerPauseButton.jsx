@@ -1,9 +1,5 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import {
-  useBrowserVoice,
-  useBrowserVoiceRate,
-  useBrowserVoicePitch,
-} from "./speechPreferences.js";
+import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.js";
 import { useClampedSpeechVolume } from "./speechPlayerHelpers.js";
 import {
   PauseIcon,
@@ -13,13 +9,9 @@ import {
 import { Trans } from "@lingui/react";
 import { useRef, useState } from "react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { SpeechPlayerButton } from "../../shared/ui/buttons/SpeechPlayerButton.jsx";
+import { SpeechPlayerButton } from "./ui/SpeechPlayerButton.jsx";
 
-export function SpeechPlayerPauseButton({
-  content,
-  onStopped,
-  speechSettings,
-}) {
+export function SpeechPlayerPauseButton({ content, onStopped, speechSettings }) {
   const [browserVoice, setBrowserVoice] = useBrowserVoice();
   const [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1);
   const [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
@@ -50,13 +42,10 @@ export function SpeechPlayerPauseButton({
   const startSpeaking = async () => {
     try {
       return new Promise((resolve, reject) => {
-        speechSynthesisUtteranceRef.current =
-          new window.SpeechSynthesisUtterance();
+        speechSynthesisUtteranceRef.current = new window.SpeechSynthesisUtterance();
         speechSynthesisUtteranceRef.current.text = content;
-        const browserVoiceRate2 =
-          speechSettings?.browserVoiceRate ?? browserVoiceRate;
-        const browserVoicePitch2 =
-          speechSettings?.browserVoicePitch ?? browserVoicePitch;
+        const browserVoiceRate2 = speechSettings?.browserVoiceRate ?? browserVoiceRate;
+        const browserVoicePitch2 = speechSettings?.browserVoicePitch ?? browserVoicePitch;
         speechSynthesisUtteranceRef.current.volume = volume;
         speechSynthesisUtteranceRef.current.rate =
           browserVoiceRate2 < 0.1 ? 0.1 : browserVoiceRate2;
@@ -65,9 +54,7 @@ export function SpeechPlayerPauseButton({
         speechSynthesisUtteranceRef.current.voice = window.speechSynthesis
           .getVoices()
           .filter(function (voice) {
-            return (
-              voice.voiceURI === (speechSettings?.browserVoice ?? browserVoice)
-            );
+            return voice.voiceURI === (speechSettings?.browserVoice ?? browserVoice);
           })[0];
         speechSynthesisUtteranceRef.current.addEventListener("end", (event) => {
           resolve();

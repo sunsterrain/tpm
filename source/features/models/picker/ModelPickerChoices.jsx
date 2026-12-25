@@ -3,7 +3,7 @@ import { Trans } from "@lingui/react";
 import { useMemo } from "react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { DividerBlock } from "../../../shared/ui/common/DividerBlock.jsx";
-import { MenuSectionLabel } from "../../../shared/ui/common/MenuSectionLabel.jsx";
+import { MenuSectionLabel } from "../ui/MenuSectionLabel.jsx";
 import { MenuEmptyNote } from "../../../shared/ui/layout/MenuEmptyNote.jsx";
 import { MenuScrollSection } from "../../../shared/ui/layout/MenuScrollSection.jsx";
 import { filterByTitleSearch } from "../../../shared/utils/text.js";
@@ -41,10 +41,7 @@ export function ModelPickerChoices({
     <MenuScrollSection gap="2">
       {showSearch ? (
         <div className="flex-none">
-          <ModelPickerSearchInput
-            searchKeyword={searchKeyword}
-            onChange={onSearchKeywordChange}
-          />
+          <ModelPickerSearchInput searchKeyword={searchKeyword} onChange={onSearchKeywordChange} />
         </div>
       ) : null}
       <Stack overflow="yAuto" scrollbar grow>
@@ -90,10 +87,7 @@ export function ModelPickerChoices({
         ) : null}
         {installedModels.length === 0 ? (
           <MenuItem disabled={true} key="no-models">
-            <MenuEmptyNote
-              data-element-id="model-picker-no-models-item"
-              onClick={() => {}}
-            >
+            <MenuEmptyNote data-element-id="model-picker-no-models-item" onClick={() => {}}>
               <Trans
                 id="6mBsKp" /* No models available. Navigate to the 'Models' page to enable more. */
               />

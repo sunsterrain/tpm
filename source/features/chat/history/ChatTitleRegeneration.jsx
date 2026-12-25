@@ -3,15 +3,11 @@ import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
-import { RefreshIcon } from "../../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../../shared/icons/RefreshIcon.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { RegenerateTitleButton } from "../../../shared/ui/icons/RegenerateTitleButton.jsx";
+import { RegenerateTitleButton } from "../ui/RegenerateTitleButton.jsx";
 
-export function ChatTitleRegeneration({
-  chatTitle,
-  onRegenerateTitleClicked,
-  containerClassName,
-}) {
+export function ChatTitleRegeneration({ chatTitle, onRegenerateTitleClicked, containerClassName }) {
   const [isDisabled, setIsDisabled] = useState(false);
   const handleClick = async () => {
     if (!isDisabled && onRegenerateTitleClicked) {
@@ -54,11 +50,7 @@ export function ChatTitleRegeneration({
         disabled={isDisabled}
         aria-busy={isDisabled}
       >
-        {isDisabled ? (
-          <LoadingSpinner className="w-4 h-4" />
-        ) : (
-          <RefreshIcon className="w-4 h-4" />
-        )}
+        {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : <RefreshIcon className="w-4 h-4" />}
       </RegenerateTitleButton>
     </div>
   );

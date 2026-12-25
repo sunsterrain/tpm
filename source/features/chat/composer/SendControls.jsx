@@ -1,3 +1,4 @@
+import { useChatSession, useComposerModel, useComposerDraft } from "./context/composerContexts.js";
 import { ChevronUpIcon } from "../../../shared/icons/ChevronUpIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
@@ -22,34 +23,35 @@ import {
   SendButton,
 } from "./SendControlsElements.jsx";
 
-export function SendControls({
-  loading,
-  edittingIndex,
-  hasDraftContent,
-  handleThemedButtonClick,
-  inert,
-  attachmentTotals,
-  cancelWaitingSend,
-  focusTextInput,
-  lF: clientSideModel,
-  handleThemedButtonClick2,
-  messages,
-  enterToSend,
-  setEnterToSend,
-  handleMessageContentUpdate,
-  textInputRef,
-  submitMessage,
-  content,
-  draftAttachments,
-  on,
-}) {
+export function SendControls() {
+  const { messages, loading } = useChatSession();
+  const { clientSideModel } = useComposerModel();
+  const {
+    draftContent,
+    handleMessageContentUpdate,
+    hasDraftContent,
+    editingIndex,
+    draftAttachments,
+    attachmentTotals,
+    submitMessage,
+    saveEditedMessage,
+    cancelEditing,
+    stopGenerators,
+    cancelWaitingSend,
+    textInputRef,
+    focusTextInput,
+    enterToSend,
+    setEnterToSend,
+    inert,
+  } = useComposerDraft();
+
   return (
     <Row justify="end" gap="1">
-      {loading && edittingIndex === -1 && !hasDraftContent ? (
+      {loading && editingIndex === -1 && !hasDraftContent ? (
         <ThemedButton
           theme="red"
           size="compact"
-          onClick={handleThemedButtonClick}
+          onClick={stopGenerators}
           data-element-id="stop-button"
         >
           <span>
@@ -59,11 +61,7 @@ export function SendControls({
       ) : null}
       {inert ? (
         <Stack layout="inline" rounded="md" align="stretch">
-          <SendButton
-            type="button"
-            disabled={true}
-            data-element-id="send-button"
-          >
+          <SendButton type="button" disabled={true} data-element-id="send-button">
             <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span role="status">
               <Trans id="GxkJXS" /* Uploading... */ />
@@ -91,10 +89,10 @@ export function SendControls({
           </CancelPendingSendButton>
         </Stack>
       ) : loading ? (
-        hasDraftContent && edittingIndex === -1 && clientSideModel ? (
+        hasDraftContent && editingIndex === -1 && clientSideModel ? (
           <ThemedButton
             size="compact"
-            onClick={handleThemedButtonClick2}
+            onClick={submitMessage}
             disabled={!hasDraftContent || inert}
             data-element-id="send-button"
             truncate
@@ -103,28 +101,26 @@ export function SendControls({
             <Trans id="b24kPi" /* Queue */ />
           </ThemedButton>
         ) : null
-      ) : edittingIndex > -1 || hasDraftContent ? (
+      ) : editingIndex > -1 || hasDraftContent ? (
         <div>
           <Stack layout="inline" rounded="md" align="stretch">
             <ThemedButton
               size="compact"
-              onClick={handleThemedButtonClick2}
+              onClick={submitMessage}
               disabled={!hasDraftContent || inert}
               data-element-id="send-button"
               truncate
-              joined={edittingIndex === -1 ? "start" : undefined}
+              joined={editingIndex === -1 ? "start" : undefined}
             >
-              {edittingIndex > -1 ? (
+              {editingIndex > -1 ? (
                 <>
-                  {messages[edittingIndex].role === "user" ? (
+                  {messages[editingIndex].role === "user" ? (
                     <span>
-                      <Trans id="6exX-8" /* Regenerate */ />{" "}
-                      <PlatformShortcut>↵</PlatformShortcut>
+                      <Trans id="6exX-8" /* Regenerate */ /> <PlatformShortcut>↵</PlatformShortcut>
                     </span>
                   ) : (
                     <span>
-                      <Trans id="EkH9pt" /* Update */ />{" "}
-                      <PlatformShortcut>↵</PlatformShortcut>
+                      <Trans id="EkH9pt" /* Update */ /> <PlatformShortcut>↵</PlatformShortcut>
                     </span>
                   )}
                 </>
@@ -134,7 +130,7 @@ export function SendControls({
                 })
               )}
             </ThemedButton>
-            {edittingIndex === -1 ? (
+            {editingIndex === -1 ? (
               <Dropdown position="relative" layout="row">
                 <MoreOptions
                   as={MenuButton}
@@ -148,10 +144,7 @@ export function SendControls({
                   </ScreenReaderText>
                   <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
                 </MoreOptions>
-                <ChatInputOptions
-                  data-element-id="chat-input-options-menu"
-                  anchor="top end"
-                >
+                <ChatInputOptions data-element-id="chat-input-options-menu" anchor="top end">
                   <EnterToSendGrid>
                     <MenuItem>
                       <ChatInputEnterToSendToggle
@@ -193,17 +186,17 @@ export function SendControls({
           </Stack>
         </div>
       ) : null}
-      {!inert && edittingIndex > -1 ? (
+      {!inert && editingIndex > -1 ? (
         <>
-          {messages[edittingIndex].role === "user" ? (
+          {messages[editingIndex].role === "user" ? (
             <ThemedButton
               theme="slate"
               size="compact"
               data-element-id="replace-only-button"
               onClick={() =>
-                submitMessage({
-                  edittingIndex,
-                  content,
+                saveEditedMessage({
+                  editingIndex,
+                  content: draftContent,
                   attachmentFiles: draftAttachments,
                   regenerate: false,
                 })
@@ -216,21 +209,19 @@ export function SendControls({
               truncate
             >
               <span>
-                <Trans id="fqSfXY" /* Replace */ />{" "}
-                <PlatformShortcut>⌥↵</PlatformShortcut>
+                <Trans id="fqSfXY" /* Replace */ /> <PlatformShortcut>⌥↵</PlatformShortcut>
               </span>
             </ThemedButton>
           ) : null}
           <ThemedButton
             theme="transparent"
             size="compact"
-            onClick={on}
+            onClick={cancelEditing}
             disabled={loading}
             data-element-id="cancel-edit-message-button"
             truncate
           >
-            <Trans id="dEgA5A" /* Cancel */ />{" "}
-            <PlatformShortcut>⎋</PlatformShortcut>
+            <Trans id="dEgA5A" /* Cancel */ /> <PlatformShortcut>⎋</PlatformShortcut>
           </ThemedButton>
         </>
       ) : null}

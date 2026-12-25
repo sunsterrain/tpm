@@ -5,9 +5,9 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { i18n } from "@lingui/core";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { OverlapRow } from "../../shared/ui/common/OverlapRow.jsx";
-import { OverlappingIconBadge } from "../../shared/ui/layout/OverlappingIconBadge.jsx";
-import { PluginMenuRow } from "../../shared/ui/layout/PluginMenuRow.jsx";
+import { OverlapRow } from "./ui/OverlapRow.jsx";
+import { OverlappingIconBadge } from "./ui/OverlappingIconBadge.jsx";
+import { PluginMenuRow } from "./ui/PluginMenuRow.jsx";
 import {
   PluginPresetEditButton,
   PresetActiveMark,

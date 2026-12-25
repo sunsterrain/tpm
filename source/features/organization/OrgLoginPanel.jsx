@@ -20,15 +20,12 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { OrDivider } from "../../shared/ui/blocks/OrDivider.jsx";
+import { OrDivider } from "./ui/OrDivider.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
-import { BackArrowIcon } from "../../shared/ui/icons/BackArrowIcon.jsx";
-import { InlineExclamationIcon } from "../../shared/ui/icons/InlineExclamationIcon.jsx";
-import { SmallWarningIcon } from "../../shared/ui/icons/SmallWarningIcon.jsx";
-import {
-  OrgLoginAccountIcon,
-  OrgLoginAccountRow,
-} from "./OrgLoginPanelElements.jsx";
+import { BackArrowIcon } from "./ui/BackArrowIcon.jsx";
+import { InlineExclamationIcon } from "./ui/InlineExclamationIcon.jsx";
+import { SmallWarningIcon } from "./ui/SmallWarningIcon.jsx";
+import { OrgLoginAccountIcon, OrgLoginAccountRow } from "./OrgLoginPanelElements.jsx";
 
 export function OrgLoginPanel({
   value: isSsoSelected,
@@ -122,8 +119,7 @@ export function OrgLoginPanel({
                       }}
                     />
                   </Stack>
-                  {!hostConfig.alternativeLoginSupported ||
-                  useAltLogin ? null : (
+                  {!hostConfig.alternativeLoginSupported || useAltLogin ? null : (
                     <MutedText>
                       <Trans
                         id="4-9ATe"
@@ -143,12 +139,7 @@ export function OrgLoginPanel({
                     </MutedText>
                   )}
                   {organizationLoginFailedMessage ? (
-                    <Row
-                      role="alert"
-                      gap="2"
-                      my="3"
-                      className={joinClassNames(ERROR_NOTICE_CLASS)}
-                    >
+                    <Row role="alert" gap="2" my="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
                       <SmallWarningIcon />
                       {organizationLoginFailedMessage}
                     </Row>
@@ -203,9 +194,7 @@ export function OrgLoginPanel({
                       data-element-id="org-login-email-input"
                       type="email"
                       ref={styledTextInputRef2}
-                      autoComplete={
-                        passkeySignIn.available ? "username webauthn" : "email"
-                      }
+                      autoComplete={passkeySignIn.available ? "username webauthn" : "email"}
                       disabled={signingIn || !allowChangeEmail}
                       placeholder="example@gmail.com"
                       value={email}
@@ -271,9 +260,7 @@ export function OrgLoginPanel({
                                 disabled={isSubmitting}
                               >
                                 {isSubmitting ? <LoadingSpinner /> : null}
-                                <Trans
-                                  id="IN-NvY" /* Send verification email */
-                                />
+                                <Trans id="IN-NvY" /* Send verification email */ />
                               </ThemedButton>
                             </Stack>
                           </>
@@ -282,12 +269,7 @@ export function OrgLoginPanel({
                     </Row>
                   ) : null}
                   {loginErrorMessage ? (
-                    <Row
-                      role="alert"
-                      gap="2"
-                      my="3"
-                      className={joinClassNames(ERROR_NOTICE_CLASS)}
-                    >
+                    <Row role="alert" gap="2" my="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
                       <SmallWarningIcon />
                       {loginErrorMessage}
                     </Row>
@@ -300,13 +282,7 @@ export function OrgLoginPanel({
                       height="11"
                       theme="slate"
                       onClick={requestLoginEmail}
-                      disabled={
-                        signingIn ||
-                        isQueued ||
-                        hasCaptchaError ||
-                        !email ||
-                        isSubmitting
-                      }
+                      disabled={signingIn || isQueued || hasCaptchaError || !email || isSubmitting}
                     >
                       {isBusy || isQueued ? <LoadingSpinner /> : null}
                       <span>{message}</span>
@@ -371,10 +347,7 @@ export function OrgLoginPanel({
                 </OrDivider>
               ) : null}
               {hostConfig.oauthConnections.map((oauthConnection) => (
-                <LoginOauthButton
-                  connection={oauthConnection}
-                  key={oauthConnection.id}
-                />
+                <LoginOauthButton connection={oauthConnection} key={oauthConnection.id} />
               ))}
             </div>
           ) : null}
@@ -456,11 +429,7 @@ export function OrgLoginPanel({
       hostConfig.allowLoginWithEmail ||
       hostConfig.allowGoogleLogin ||
       hostConfig.oauthConnections?.length ? null : (
-        <Stack
-          textAlign="center"
-          mt="4"
-          className={joinClassNames(ERROR_NOTICE_CLASS)}
-        >
+        <Stack textAlign="center" mt="4" className={joinClassNames(ERROR_NOTICE_CLASS)}>
           <Trans
             id="_6BsWs" /* There are no login options available. Please contact the admin of this instance for more i... */
           />

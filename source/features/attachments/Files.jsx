@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
 import { OpenBookIcon } from "../../shared/icons/OpenBookIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -17,12 +18,11 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { RedBlock } from "../../shared/ui/common/RedBlock.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
-import { IndentedStack } from "../../shared/ui/common/IndentedStack.jsx";
+import { IndentedStack } from "./ui/IndentedStack.jsx";
 import { List } from "../../shared/ui/List.jsx";
-import { AccentIconBadge } from "../../shared/ui/layout/AccentIconBadge.jsx";
+import { AccentIconBadge } from "./ui/AccentIconBadge.jsx";
 import { CenteredDialogText } from "../../shared/ui/layout/CenteredDialogText.jsx";
 import { ResponsiveTitleBar } from "../../shared/ui/layout/ResponsiveTitleBar.jsx";
 import {
@@ -50,20 +50,15 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
     try {
       setShowLoadingSpinner(true);
       setErrorMessage("");
-      const response = await fetch(
-        resolveApiOrigin() + "/api/cloud/knowledge/portal",
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
+      const response = await fetch(resolveApiOrigin() + "/api/cloud/knowledge/portal", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
-      );
+      });
       if (response.status >= 400) {
         const responseData = await response.json();
-        setErrorMessage(
-          responseData.userMessage || i18n._(somethingWentWrongMessage),
-        );
+        setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
         return;
       }
       if (!response.ok) {
@@ -109,14 +104,15 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
         {cloudTokenPayload ? (
           <>
             {src ? (
-              <iframe
-                className="flex-grow border-t border-gray-200"
-                src={src}
-              />
+              <iframe className="flex-grow border-t border-gray-200" src={src} />
             ) : (
               <CenteredRow fullWidth fullHeight>
                 {showLoadingSpinner ? <LoadingSpinner /> : null}
-                {errorMessage ? <RedBlock>{errorMessage}</RedBlock> : null}
+                {errorMessage ? (
+                  <Text as="div" tone="error">
+                    {errorMessage}
+                  </Text>
+                ) : null}
               </CenteredRow>
             )}
           </>
@@ -135,9 +131,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 </div>
               </Stack>
               <CloudLoginPrompt>
-                <Trans
-                  id="Oal4RA" /* Login to TypingMind Cloud to get started */
-                />
+                <Trans id="Oal4RA" /* Login to TypingMind Cloud to get started */ />
               </CloudLoginPrompt>
               <ThemedButton
                 data-element-id="kb-files-enable-cloud-button"
@@ -230,10 +224,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             </IndentedStack>
           </Stack>
           <GoToAgentsPageColumn>
-            <ThemedButton
-              data-element-id="kb-files-guide-agents-button"
-              onClick={goToAgentPage}
-            >
+            <ThemedButton data-element-id="kb-files-guide-agents-button" onClick={goToAgentPage}>
               <span>
                 <Trans id="ItbKtc" /* Go to Agents page */ />
               </span>

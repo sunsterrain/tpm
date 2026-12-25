@@ -2,14 +2,11 @@ import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import {
-  useSentFirstMessage,
-  useDismissedOnboarding,
-} from "../account/accountPreferences.js";
+import { useSentFirstMessage, useDismissedOnboarding } from "../account/accountPreferences.js";
 import ConfettiExplosion from "react-confetti-explosion";
-import { ExpandDiagonalIcon } from "../../shared/ui/CodeBlock.jsx";
+import { ExpandDiagonalIcon } from "../chat/conversation/CodeBlock.jsx";
 import { CollapseDiagonalIcon } from "../attachments/AttachmentAndImageViewer.jsx";
-import { SidebarThemedIconButton } from "../../shared/ui/SidebarIconButton.jsx";
+import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { isWideViewport } from "../../shared/utils/browser.js";
 import { useIsFirstRender } from "../../shared/hooks/InteractionHooks.js";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
@@ -44,11 +41,9 @@ export function OnboardingChecklist({
 }) {
   const { hasValidActiveProvider } = useProviders();
   const [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false);
-  const [dismissedOnboarding, setDismissedOnboarding] =
-    useDismissedOnboarding(false);
+  const [dismissedOnboarding, setDismissedOnboarding] = useDismissedOnboarding(false);
   const { cloudTokenPayload } = useHostedUser();
-  const [showSidebarThemedIconButton, setShowSidebarThemedIconButton] =
-    useState(false);
+  const [showSidebarThemedIconButton, setShowSidebarThemedIconButton] = useState(false);
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const isMissing = !!cloudTokenPayload?.user;
   const [showCenteredRow, setShowCenteredRow] = useState(false);
@@ -65,8 +60,7 @@ export function OnboardingChecklist({
     },
     {
       id: "FIRST_MESSAGE",
-      value:
-        sentFirstMessage || (cloudTokenPayload && cloudTokenPayload.iat < iat),
+      value: sentFirstMessage || (cloudTokenPayload && cloudTokenPayload.iat < iat),
       name: i18n._({
         id: "QEQlnV" /* Send your first message */,
       }),
@@ -206,9 +200,7 @@ export function OnboardingChecklist({
             <CenteredRow gapX="0.5" shrinkNone className="overflow-visible">
               <SidebarThemedIconButton
                 data-element-id="onboarding-checklist-minimize-button"
-                onClick={() =>
-                  setShowSidebarThemedIconButton(!showSidebarThemedIconButton)
-                }
+                onClick={() => setShowSidebarThemedIconButton(!showSidebarThemedIconButton)}
                 icon={CollapseDiagonalIcon}
                 size="small"
                 aria-label={i18n._({
@@ -255,9 +247,7 @@ export function OnboardingChecklist({
           {showSidebarThemedIconButton ? (
             <SidebarThemedIconButton
               data-element-id="onboarding-checklist-expand-button"
-              onClick={() =>
-                setShowSidebarThemedIconButton(!showSidebarThemedIconButton)
-              }
+              onClick={() => setShowSidebarThemedIconButton(!showSidebarThemedIconButton)}
               icon={ExpandDiagonalIcon}
               size="small"
               aria-label={i18n._({

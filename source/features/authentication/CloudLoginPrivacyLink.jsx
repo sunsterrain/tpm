@@ -1,12 +1,9 @@
 import { CloudIcon } from "../../shared/icons/ReactIconsLargeSolidPack.js";
 import { Trans } from "@lingui/react";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { CheckedItem } from "../../shared/ui/blocks/CheckedItem.jsx";
+import { CheckedItem } from "./ui/CheckedItem.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import {
-  TypingMindCloudColumn,
-  TypingMindCloudHeading,
-} from "./CloudLoginPrivacyLinkElements.jsx";
+import { TypingMindCloudColumn, TypingMindCloudHeading } from "./CloudLoginPrivacyLinkElements.jsx";
 
 export function CloudLoginPrivacyLink() {
   return (

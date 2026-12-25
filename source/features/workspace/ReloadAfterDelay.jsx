@@ -3,7 +3,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { FullScreenMessage } from "../../shared/ui/layout/FullScreenMessage.jsx";
+import { FullScreenMessage } from "./ui/FullScreenMessage.jsx";
 
 export function ReloadAfterDelay() {
   useEffect(() => {
@@ -17,14 +17,10 @@ export function ReloadAfterDelay() {
         <Trans id="eNdQmV" /* Sorry... */ />
       </div>
       <Stack weight="medium" tone="captionGray" textAlign="center">
-        <Trans
-          id="ZbgGUE" /* The server is experiencing a temporary problem. */
-        />
+        <Trans id="ZbgGUE" /* The server is experiencing a temporary problem. */ />
         <br />
         <br />
-        <Trans
-          id="rKxkPC" /* This page will automatically refresh shortly. */
-        />
+        <Trans id="rKxkPC" /* This page will automatically refresh shortly. */ />
         <br />
         <br />
         <CenteredRow>

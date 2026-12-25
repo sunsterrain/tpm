@@ -7,7 +7,7 @@ import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
-import { SidebarThemedIconButton } from "../../shared/ui/SidebarIconButton.jsx";
+import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -19,7 +19,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { ListSectionToggle } from "../../shared/ui/blocks/ListSectionToggle.jsx";
+import { ListSectionToggle } from "./ui/ListSectionToggle.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { BulkActionsTrigger } from "../../shared/ui/buttons/BulkActionsTrigger.jsx";
@@ -27,10 +27,10 @@ import { ListActionMenuItem } from "../../shared/ui/buttons/ListActionMenuItem.j
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.jsx";
 import { MoreActionsPanel } from "../../shared/ui/menus/MoreActionsPanel.jsx";
 import { MoreActionsTrigger } from "../../shared/ui/buttons/MoreActionsTrigger.jsx";
-import { PluginDisclosurePanel } from "../../shared/ui/layout/PluginDisclosurePanel.jsx";
+import { PluginDisclosurePanel } from "./ui/PluginDisclosurePanel.jsx";
 import { ScrollingMenuPanel } from "../../shared/ui/menus/ScrollingMenuPanel.jsx";
 import { SelectionCountBadge } from "../../shared/ui/text/SelectionCountBadge.jsx";
-import { StoreEmptyNote } from "../../shared/ui/layout/StoreEmptyNote.jsx";
+import { StoreEmptyNote } from "./ui/StoreEmptyNote.jsx";
 import {
   NoInstalledPluginsSection,
   PluginsManagerStoreTabFrame,
@@ -126,10 +126,7 @@ export function PluginsManagerStoreTab({
             <MoreActionsTrigger data-element-id="plugins-manager-options-menu-button">
               <MenuDotsIcon />
             </MoreActionsTrigger>
-            <MoreActionsPanel
-              data-element-id="plugins-manager-options-menu"
-              className="w-[160px]"
-            >
+            <MoreActionsPanel data-element-id="plugins-manager-options-menu" className="w-[160px]">
               <MenuItem>
                 <ListActionMenuItem
                   data-element-id="plugins-manager-bulk-mode-menu-item"
@@ -147,10 +144,7 @@ export function PluginsManagerStoreTab({
           <Row justify="end" gap="2">
             <LabeledCheckbox
               data-element-id="plugins-manager-select-all-checkbox"
-              checked={
-                filtered.length > 0 &&
-                selectedPluginIDs.size === filtered.length
-              }
+              checked={filtered.length > 0 && selectedPluginIDs.size === filtered.length}
               onChange={(event) => {
                 if (event.target.checked) {
                   setState(new Set(filtered.map((item) => item.uuid)));
@@ -159,12 +153,7 @@ export function PluginsManagerStoreTab({
                 }
               }}
             />
-            <Dropdown
-              position="relative"
-              grow="fill"
-              fullWidth
-              key="bulk-action-menu"
-            >
+            <Dropdown position="relative" grow="fill" fullWidth key="bulk-action-menu">
               <BulkActionsTrigger
                 data-element-id="plugins-manager-bulk-actions-menu-button"
                 disabled={!selectedPluginIDs.size}
@@ -179,10 +168,7 @@ export function PluginsManagerStoreTab({
                   <ChevronDownIcon className="w-5 h-5" />
                 </Text>
               </BulkActionsTrigger>
-              <ScrollingMenuPanel
-                data-element-id="plugins-manager-bulk-actions-menu"
-                gap="1"
-              >
+              <ScrollingMenuPanel data-element-id="plugins-manager-bulk-actions-menu" gap="1">
                 <MenuItem>
                   <ListActionMenuItem
                     data-element-id="plugins-manager-bulk-enable-menu-item"

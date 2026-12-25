@@ -13,9 +13,9 @@ import { i18n } from "@lingui/core";
 import { useMemo, useRef, useState } from "react";
 import { PluginsNavPluginMenuItem } from "./PluginsNavPluginMenuItem.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { OverlapRow } from "../../shared/ui/common/OverlapRow.jsx";
+import { OverlapRow } from "./ui/OverlapRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { OverlappingIconBadge } from "../../shared/ui/layout/OverlappingIconBadge.jsx";
+import { OverlappingIconBadge } from "./ui/OverlappingIconBadge.jsx";
 
 function isPresetActive({ preset, allPlugins, enabledPluginsMap }) {
   const mapped = getPresetPlugins({
@@ -40,15 +40,10 @@ function getNextPresetTitle(presets) {
   return `Preset ${amount}`;
 }
 
-function usePluginPresetSelection({
-  allPlugins = [],
-  unavailablePluginUUIDs = [],
-} = {}) {
+function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = [] } = {}) {
   const [pluginPresets, setPluginPresets] = usePluginPresets([]);
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
-  const filtered = allPlugins.filter(
-    (plugin) => !unavailablePluginUUIDs.includes(plugin.uuid),
-  );
+  const filtered = allPlugins.filter((plugin) => !unavailablePluginUUIDs.includes(plugin.uuid));
   return {
     pluginPresets,
     enabledPluginUUIDs: getEnabledPlugins({
@@ -62,9 +57,7 @@ function usePluginPresetSelection({
           (previousPluginPreset) => previousPluginPreset.id === chosenPreset.id,
         )
           ? previousPluginPresets.map((previousPluginPreset) =>
-              previousPluginPreset.id === chosenPreset.id
-                ? chosenPreset
-                : previousPluginPreset,
+              previousPluginPreset.id === chosenPreset.id ? chosenPreset : previousPluginPreset,
             )
           : [...previousPluginPresets, chosenPreset],
       );
@@ -72,8 +65,7 @@ function usePluginPresetSelection({
     deletePreset: (previousPluginPresetID) => {
       setPluginPresets((previousPluginPresets) =>
         previousPluginPresets.filter(
-          (previousPluginPreset) =>
-            previousPluginPreset.id !== previousPluginPresetID,
+          (previousPluginPreset) => previousPluginPreset.id !== previousPluginPresetID,
         ),
       );
     },
@@ -149,16 +141,14 @@ export function EnabledPlugins({
     setEnabledPluginsMap,
   } = useAvailablePlugins();
   const [searchKeyword, setSearchKeyword] = useState("");
-  const [enabledPluginsOnOpen, setEnabledPluginsOnOpen] =
-    useState(enabledPluginsMap);
+  const [enabledPluginsOnOpen, setEnabledPluginsOnOpen] = useState(enabledPluginsMap);
   const ref = useRef(null);
   const [keyboardShortcuts5] = useKeyboardShortcuts(keyboardShortcuts);
   const [preset, setPreset] = useState(null);
   const _ = useMemo(
     () =>
       [...filterByTitleOrDescription(allPlugins, searchKeyword)].sort(
-        (left, right) =>
-          Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
+        (left, right) => Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
       ),
     [allPlugins, searchKeyword],
   );
@@ -171,16 +161,13 @@ export function EnabledPlugins({
     [_, enabledPluginsOnOpen],
   );
   const providerPlugins = useMemo(
-    () =>
-      items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
+    () => items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
     [items],
   );
   const availableToolIDs = useMemo(
     () =>
       new Set(
-        Array.isArray(availableProviderToolIDs)
-          ? availableProviderToolIDs.filter(Boolean)
-          : [],
+        Array.isArray(availableProviderToolIDs) ? availableProviderToolIDs.filter(Boolean) : [],
       ),
     [availableProviderToolIDs],
   );
@@ -191,9 +178,9 @@ export function EnabledPlugins({
           .filter(Boolean)
           .filter(
             (item) =>
-              !(
-                Array.isArray(item.providerTools) ? item.providerTools : []
-              ).includes(providerToolID),
+              !(Array.isArray(item.providerTools) ? item.providerTools : []).includes(
+                providerToolID,
+              ),
           )
           .map((item) => item.title || item.id)
       : [];
@@ -232,8 +219,7 @@ export function EnabledPlugins({
     () =>
       items.filter(
         (item) =>
-          item.pluginType === "PLUGIN_TYPE_MCP" ||
-          item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
+          item.pluginType === "PLUGIN_TYPE_MCP" || item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
       ),
     [items],
   );
@@ -259,11 +245,7 @@ export function EnabledPlugins({
   const Component = (props) => {
     const reversed = props.slice(0, 3).reverse();
     return (
-      <Row
-        data-element="enabled-plugins-indicator"
-        gapX="1.5"
-        grayscale={inactive}
-      >
+      <Row data-element="enabled-plugins-indicator" gapX="1.5" grayscale={inactive}>
         <OverlapRow>
           {reversed.map((plugin) => {
             const matches =
@@ -283,12 +265,7 @@ export function EnabledPlugins({
           })}
         </OverlapRow>
         {props.length > 3 && (
-          <Text
-            data-element-id="enabled-plugins-count"
-            tone="strong"
-            scale="sm"
-            leading="none"
-          >
+          <Text data-element-id="enabled-plugins-count" tone="strong" scale="sm" leading="none">
             +{props.length - 3}
           </Text>
         )}
@@ -297,9 +274,7 @@ export function EnabledPlugins({
   };
   const renderPluginsNavPluginMenuItem = (plugin) => {
     const titles =
-      plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"
-        ? getTitles(plugin.providerToolID)
-        : [];
+      plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ? getTitles(plugin.providerToolID) : [];
     return (
       <PluginsNavPluginMenuItem
         plugin={plugin}
@@ -323,9 +298,7 @@ export function EnabledPlugins({
       />
     );
   };
-  const filtered = (
-    characterAssignedPlugins ? Object.values(characterAssignedPlugins) : []
-  )
+  const filtered = (characterAssignedPlugins ? Object.values(characterAssignedPlugins) : [])
     .filter(Boolean)
     .filter((item) => item.id);
   return (

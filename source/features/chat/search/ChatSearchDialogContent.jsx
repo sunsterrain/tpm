@@ -1,4 +1,5 @@
-import { TitleWithDescription } from "../../../shared/ui/TitleWithDescription.jsx";
+import { StatusDot } from "../../../shared/ui/StatusDot.jsx";
+import { TitleWithDescription } from "../ui/TitleWithDescription.jsx";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { Combobox, Switch } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -8,19 +9,18 @@ import { Column } from "../../../shared/ui/Column.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
-import { OrangeDot } from "../../../shared/ui/common/OrangeDot.jsx";
-import { KeyboardKey } from "../../../shared/ui/common/KeyboardKey.jsx";
-import { ResultGroup } from "../../../shared/ui/blocks/ResultGroup.jsx";
+import { KeyboardKey } from "../ui/KeyboardKey.jsx";
+import { ResultGroup } from "../ui/ResultGroup.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { OptionList } from "../../../shared/ui/OptionList.jsx";
-import { HoverInfoIcon } from "../../../shared/ui/icons/HoverInfoIcon.jsx";
-import { PinActionButton } from "../../../shared/ui/icons/PinActionButton.jsx";
-import { PinnedIcon } from "../../../shared/ui/icons/PinnedIcon.jsx";
+import { HoverInfoIcon } from "../ui/HoverInfoIcon.jsx";
+import { PinActionButton } from "../ui/PinActionButton.jsx";
+import { PinnedIcon } from "../ui/PinnedIcon.jsx";
 import { SearchBarFrame } from "../../../shared/ui/layout/SearchBarFrame.jsx";
 import { SearchFieldIcon } from "../../../shared/ui/icons/SearchFieldIcon.jsx";
-import { SearchResultOption } from "../../../shared/ui/menus/SearchResultOption.jsx";
+import { SearchResultOption } from "../ui/SearchResultOption.jsx";
 import { ToggleKnob } from "../../../shared/ui/text/ToggleKnob.jsx";
-import { UnpinnedIcon } from "../../../shared/ui/icons/UnpinnedIcon.jsx";
+import { UnpinnedIcon } from "../ui/UnpinnedIcon.jsx";
 import {
   DisableField,
   EscSection,
@@ -111,9 +111,7 @@ export function ChatSearchDialogContent({
                 <div className="h-[300px] mt-2">
                   {searchText.length < 2 ? (
                     <Paragraph layout="center" tone="soft">
-                      <Trans
-                        id="4elSI1" /* Type 2 or more characters to search... */
-                      />
+                      <Trans id="4elSI1" /* Type 2 or more characters to search... */ />
                     </Paragraph>
                   ) : chatResults.filteredChats?.length ||
                     libraryResults.prompts?.length ||
@@ -144,9 +142,7 @@ export function ChatSearchDialogContent({
                         </ResultGroup>
                       )}
                       {libraryResults.prompts?.length > 0 && (
-                        <ResultGroup
-                          title={<Trans id="Qmr3jO" /* Prompts */ />}
-                        >
+                        <ResultGroup title={<Trans id="Qmr3jO" /* Prompts */ />}>
                           {libraryResults.prompts.map((prompt) => (
                             <div key={prompt.id}>
                               <SearchResultOption
@@ -160,12 +156,10 @@ export function ChatSearchDialogContent({
                               >
                                 <TitleWithDescription
                                   title={
-                                    libraryResults.highlighted[prompt.id]
-                                      ?.title || prompt.title
+                                    libraryResults.highlighted[prompt.id]?.title || prompt.title
                                   }
                                   description={
-                                    libraryResults.highlighted[prompt.id]
-                                      ?.description ||
+                                    libraryResults.highlighted[prompt.id]?.description ||
                                     prompt.description?.substring(0, 50)
                                   }
                                 />
@@ -175,9 +169,7 @@ export function ChatSearchDialogContent({
                         </ResultGroup>
                       )}
                       {libraryResults.characters?.length > 0 && (
-                        <ResultGroup
-                          title={<Trans id="uHkL3b" /* AI Agents */ />}
-                        >
+                        <ResultGroup title={<Trans id="uHkL3b" /* AI Agents */ />}>
                           {libraryResults.characters.map((character) => (
                             <div key={character.id}>
                               <SearchResultOption
@@ -191,12 +183,11 @@ export function ChatSearchDialogContent({
                               >
                                 <TitleWithDescription
                                   title={
-                                    libraryResults.highlighted[character.id]
-                                      ?.title || character.title
+                                    libraryResults.highlighted[character.id]?.title ||
+                                    character.title
                                   }
                                   description={
-                                    libraryResults.highlighted[character.id]
-                                      ?.description ||
+                                    libraryResults.highlighted[character.id]?.description ||
                                     character.description?.substring(0, 50)
                                   }
                                 />
@@ -258,9 +249,8 @@ export function ChatSearchDialogContent({
                           <SearchResultRow>
                             <navItem.icon className="w-[18px] h-[18px] shrink-0" />
                             <span>{i18n._(navItem.titleMsg)}</span>
-                            {navItem.id === "open-output-settings" &&
-                            hasOutputEffect ? (
-                              <OrangeDot />
+                            {navItem.id === "open-output-settings" && hasOutputEffect ? (
+                              <StatusDot tone="attention" />
                             ) : null}
                             {renderShortcut && navItem.shortcutID ? (
                               <Text weight="normal" tone="soft" scale="xs">
@@ -283,20 +273,13 @@ export function ChatSearchDialogContent({
                               onPointerDown={(event) => {
                                 event.stopPropagation();
                                 event.preventDefault();
-                                setHiddenInputActions(
-                                  (previousHiddenInputActions) =>
-                                    previousHiddenInputActions.includes(
-                                      navItem.id,
-                                    )
-                                      ? previousHiddenInputActions.filter(
-                                          (previousHiddenInputAction) =>
-                                            previousHiddenInputAction !==
-                                            navItem.id,
-                                        )
-                                      : [
-                                          ...previousHiddenInputActions,
-                                          navItem.id,
-                                        ],
+                                setHiddenInputActions((previousHiddenInputActions) =>
+                                  previousHiddenInputActions.includes(navItem.id)
+                                    ? previousHiddenInputActions.filter(
+                                        (previousHiddenInputAction) =>
+                                          previousHiddenInputAction !== navItem.id,
+                                      )
+                                    : [...previousHiddenInputActions, navItem.id],
                                 );
                               }}
                               onClick={(event) => {
@@ -314,8 +297,7 @@ export function ChatSearchDialogContent({
                       ))}
                     </div>
                   ) : null}
-                  {matchingNavItems?.length > 0 &&
-                  matchingToggleItems?.length > 0 ? (
+                  {matchingNavItems?.length > 0 && matchingToggleItems?.length > 0 ? (
                     <SearchResultDivider aria-hidden="true" />
                   ) : null}
                   {matchingToggleItems?.length > 0 ? (
@@ -371,8 +353,7 @@ export function ChatSearchDialogContent({
                               <ToggleKnob
                                 aria-hidden="true"
                                 style={{
-                                  transform: toggleActions[toggleItem.id]
-                                    .enabled
+                                  transform: toggleActions[toggleItem.id].enabled
                                     ? "translateX(19px)"
                                     : "translateX(3px)",
                                 }}
@@ -401,20 +382,13 @@ export function ChatSearchDialogContent({
                               onPointerDown={(event) => {
                                 event.stopPropagation();
                                 event.preventDefault();
-                                setHiddenInputActions(
-                                  (previousHiddenInputActions) =>
-                                    previousHiddenInputActions.includes(
-                                      toggleItem.id,
-                                    )
-                                      ? previousHiddenInputActions.filter(
-                                          (previousHiddenInputAction) =>
-                                            previousHiddenInputAction !==
-                                            toggleItem.id,
-                                        )
-                                      : [
-                                          ...previousHiddenInputActions,
-                                          toggleItem.id,
-                                        ],
+                                setHiddenInputActions((previousHiddenInputActions) =>
+                                  previousHiddenInputActions.includes(toggleItem.id)
+                                    ? previousHiddenInputActions.filter(
+                                        (previousHiddenInputAction) =>
+                                          previousHiddenInputAction !== toggleItem.id,
+                                      )
+                                    : [...previousHiddenInputActions, toggleItem.id],
                                 );
                               }}
                               onClick={(event) => {

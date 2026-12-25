@@ -1,4 +1,4 @@
-import { chatStorage } from "../storage/ChatStorage.jsx";
+import { chatStorage } from "../storage/ChatStorage.js";
 
 export const deleteAllSyncBases = async () => {
   try {

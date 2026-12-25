@@ -7,15 +7,10 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { OpenBookIcon } from "../../shared/icons/OpenBookIcon.jsx";
 import { PluginsEditorModeTab } from "./editor/PluginsEditorModeTab.jsx";
 import { authTypeOptions, PluginValidationError } from "./pluginsHelpers.js";
-import {
-  RefreshIcon,
-  PlusIcon,
-  getPluginFunctions,
-} from "../../services/storage/ChatStorage.jsx";
-import {
-  ERROR_NOTICE_CLASS,
-  WARNING_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
+import { ERROR_NOTICE_CLASS, WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice.jsx";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { v4 as uuidv4 } from "uuid";
@@ -79,15 +74,11 @@ export function PluginEditor({
     },
   ];
   const [tabID, setTabID] = useState("manually");
-  const [pluginFunctions2, setPluginFunctions] = useState(
-    plugin.pluginFunctions || [],
-  );
+  const [pluginFunctions2, setPluginFunctions] = useState(plugin.pluginFunctions || []);
   const [permissions, setPermissions] = useState(plugin.permissions || []);
   const [pluginTitle, setPluginTitle] = useState(plugin.title);
   const [src, setSrc] = useState(plugin.iconURL);
-  const [overviewMarkdown2, setOverviewMarkdown] = useState(
-    plugin.overviewMarkdown,
-  );
+  const [overviewMarkdown2, setOverviewMarkdown] = useState(plugin.overviewMarkdown);
   const [json, setJson] = useState(
     plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null,
   );
@@ -103,9 +94,7 @@ export function PluginEditor({
   );
   const [error, setError] = useState(null);
   const [pluginFunctionID, setPluginFunctionID] = useState(null);
-  const [pluginJSON, setPluginJSON] = useState(
-    plugin ? JSON.stringify(plugin, null, 2) : "",
-  );
+  const [pluginJSON, setPluginJSON] = useState(plugin ? JSON.stringify(plugin, null, 2) : "");
   const { links } = useChatRuntimeContext().serverHostConfig || {};
   const runTestHttpAction = async (httpActionToTest, testVariables = {}) => {
     let parsedVariables;
@@ -231,10 +220,7 @@ export function PluginEditor({
     if (
       PluginImportAndValidation.parsedVariablesFromSpec({}, userSettings)
         .map((item) => `{${item}}`)
-        .some(
-          (item) =>
-            !item.match(PluginImportAndValidation.PLUGIN_VARIABLES_REGEX),
-        )
+        .some((item) => !item.match(PluginImportAndValidation.PLUGIN_VARIABLES_REGEX))
     )
       throw new PluginValidationError(
         _({
@@ -310,9 +296,7 @@ export function PluginEditor({
   const additionalVariables = [
     ...PluginImportAndValidation.parsedVariablesFromSpec(null, json),
     ...extraHTTPActionVariables,
-    ...(authenticationType2 === "AUTH_TYPE_OAUTH"
-      ? ["OAUTH_PLUGIN_ACCESS_TOKEN"]
-      : []),
+    ...(authenticationType2 === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
   ];
   const draftPlugin = useMemo(() => {
     try {
@@ -456,10 +440,7 @@ export function PluginEditor({
                 </span>
               </ThemedButton>
               {isSystemPlugin ? null : (
-                <ThemedButton
-                  data-element-id="plugins-editor-save-button"
-                  onClick={handleClick}
-                >
+                <ThemedButton data-element-id="plugins-editor-save-button" onClick={handleClick}>
                   <CheckIcon className="w-4 h-4" />
                   <span>
                     <Trans id="tfDRzk" /* Save */ />
@@ -534,11 +515,7 @@ export function PluginEditor({
               <Trans id="A7RLct" /* Test & preview */ />
             </Box>
             {plugin2 ? (
-              <Stack
-                position="relative"
-                grow
-                className="min-h-[calc(100vh-50px)]"
-              >
+              <Stack position="relative" grow className="min-h-[calc(100vh-50px)]">
                 {hasUnsavedChanges ? (
                   <PreviewOutdatedRow>
                     <Text tone="amber" weight="semibold">
@@ -556,10 +533,7 @@ export function PluginEditor({
                     </ThemedButton>
                   </PreviewOutdatedRow>
                 ) : null}
-                <PluginsPreviewSettingsButton
-                  plugin={plugin2}
-                  key={previewKey}
-                />
+                <PluginsPreviewSettingsButton plugin={plugin2} key={previewKey} />
               </Stack>
             ) : (
               <ShowPluginPreviewSection>

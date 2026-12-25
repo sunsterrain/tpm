@@ -10,18 +10,17 @@ import { MenuItem } from "@headlessui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { SlateBodyParagraph } from "../../shared/ui/common/SlateBodyParagraph.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { TrailingMutedText } from "../../shared/ui/common/TrailingMutedText.jsx";
+import { TrailingMutedText } from "./ui/TrailingMutedText.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
-import { AnchoredMenuPanel } from "../../shared/ui/menus/AnchoredMenuPanel.jsx";
-import { ChipIconButton } from "../../shared/ui/buttons/ChipIconButton.jsx";
-import { CompactCloseIcon } from "../../shared/ui/icons/CompactCloseIcon.jsx";
-import { DangerMenuItem } from "../../shared/ui/buttons/DangerMenuItem.jsx";
-import { DestructiveConfirmButton } from "../../shared/ui/buttons/DestructiveConfirmButton.jsx";
-import { MistPanel } from "../../shared/ui/layout/MistPanel.jsx";
-import { SmallTrashIcon } from "../../shared/ui/icons/SmallTrashIcon.jsx";
+import { AnchoredMenuPanel } from "./ui/AnchoredMenuPanel.jsx";
+import { ChipIconButton } from "./ui/ChipIconButton.jsx";
+import { CompactCloseIcon } from "./ui/CompactCloseIcon.jsx";
+import { DangerMenuItem } from "./ui/DangerMenuItem.jsx";
+import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.jsx";
+import { MistPanel } from "./ui/MistPanel.jsx";
+import { SmallTrashIcon } from "./ui/SmallTrashIcon.jsx";
 import {
   CloudFilesBulkActionsMenu,
   SelectionCount,
@@ -50,16 +49,13 @@ export function CloudFilesClearSelectionButton({
   setIsDeleteDialogOpen,
 }) {
   return (
-    <MistPanel
-      justify="between"
-      className="@[600px]:flex-row @[600px]:items-center"
-    >
+    <MistPanel justify="between" className="@[600px]:flex-row @[600px]:items-center">
       {matches && length > 0 ? null : matches ? (
-        <SlateBodyParagraph>
+        <Text as="p" scale="sm" tone="bodyLight">
           <Trans
             id="QQv0M7" /* ⚠ Deleted items will be stored for 30 days before being permanently erased */
           />
-        </SlateBodyParagraph>
+        </Text>
       ) : (
         <Column gap="2">
           <Paragraph leading="none" scale="base" weight="medium">
@@ -105,9 +101,7 @@ export function CloudFilesClearSelectionButton({
               <ConfirmationButton
                 data-element-id="cloud-files-bulk-permanent-delete-button"
                 onConfirmed={() => {
-                  handleScheduleSync(
-                    files.filter((item) => selectedFiles[item.id]),
-                  );
+                  handleScheduleSync(files.filter((item) => selectedFiles[item.id]));
                 }}
                 disabled={length === 0 || isBusy || id}
                 variant="red"
@@ -152,9 +146,7 @@ export function CloudFilesClearSelectionButton({
               <DestructiveConfirmButton
                 data-element-id="cloud-files-bulk-restore-button"
                 onClick={async () => {
-                  const filtered = files.filter(
-                    (item) => selectedFiles[item.id],
-                  );
+                  const filtered = files.filter((item) => selectedFiles[item.id]);
                   await deleteCloudFiles(filtered);
                 }}
                 disabled={length === 0 || isBusy || pendingFileID}
@@ -178,9 +170,7 @@ export function CloudFilesClearSelectionButton({
               <ConfirmationButton
                 data-element-id="cloud-files-bulk-delete-button"
                 onConfirmed={() => {
-                  handleScheduleSync3(
-                    files.filter((item) => selectedFiles[item.id]),
-                  );
+                  handleScheduleSync3(files.filter((item) => selectedFiles[item.id]));
                 }}
                 disabled={length === 0 || isBusy || busyFileID}
                 variant="red"

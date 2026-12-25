@@ -1,9 +1,6 @@
 import Cookies from "js-cookie";
 import { captureException, metrics } from "@sentry/browser";
-import {
-  createSyncProgressReporter,
-  parseSyncResponse,
-} from "./SyncResponseParser.js";
+import { createSyncProgressReporter, parseSyncResponse } from "./SyncResponseParser.js";
 import {
   buildSyncChangeSet,
   collectMatchingResourceIds,
@@ -14,10 +11,7 @@ import {
 } from "../../features/attachments/attachmentUploads.js";
 import { clearAllStorageEntries } from "../storage/legacyStorage.js";
 import { roundTokenUsage } from "../../features/chat/generation/tokenUsageHelpers.js";
-import {
-  defaultExportSelections,
-  SYNC_SECTIONS,
-} from "../../features/backup/dataTypes.js";
+import { defaultExportSelections, SYNC_SECTIONS } from "../../features/backup/dataTypes.js";
 import { tryParseJson } from "../../shared/utils/data.js";
 import ExampleChatData from "../../features/chat/history/ExampleChatData.js";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -36,7 +30,7 @@ import { saveSyncBases } from "./saveSyncBases.js";
 import { mergeMessages } from "./mergeMessages.js";
 import { compareChatsForSync } from "./compareChatsForSync.js";
 import { logResolvedChatConflict } from "./logResolvedChatConflict.js";
-import { withChatLock, chatStorage } from "../storage/ChatStorage.jsx";
+import { withChatLock, chatStorage } from "../storage/ChatStorage.js";
 import { settleChatUploads } from "./settleChatUploads.js";
 import { SyncUploadError, UnexpectedUploadError } from "./Session.js";
 
@@ -142,8 +136,7 @@ export async function sync(
   setSyncStatus("started");
   eventEmitterRef.current?.emit("syncStarted");
   const syncProgressReporter = createSyncProgressReporter({
-    onProgress: (progress) =>
-      eventEmitterRef.current?.emit("syncProgress", progress),
+    onProgress: (progress) => eventEmitterRef.current?.emit("syncProgress", progress),
   });
   const matches = new Date(lastSyncAt).getTime() === 0;
   const settingsEnabledMap = {
@@ -155,9 +148,7 @@ export async function sync(
     setSyncLoading(true);
     setState("");
     let blobUploadStatus = null;
-    const exceedsStorageAllowanceResult = exceedsStorageAllowance(
-      syncStats || {},
-    );
+    const exceedsStorageAllowanceResult = exceedsStorageAllowance(syncStats || {});
     if (settingsEnabledMap.attachments && !exceedsStorageAllowanceResult) {
       blobUploadStatus = await handleUploadLocalBlobs();
     }
@@ -218,15 +209,11 @@ export async function sync(
       blobUploadStatus,
     }));
     const maxSyncPayloadSize = serverHostConfig?.maxSyncPayloadSize || 4e6;
-    const gzipUpload =
-      syncStats?.apis?.gzipUpload && typeof CompressionStream !== "undefined";
+    const gzipUpload = syncStats?.apis?.gzipUpload && typeof CompressionStream !== "undefined";
     const gzipSyncBuffer =
-      syncStats?.apis?.gzipSyncBuffer &&
-      typeof CompressionStream !== "undefined";
+      syncStats?.apis?.gzipSyncBuffer && typeof CompressionStream !== "undefined";
     const getBlob = (json) =>
-      new Response(
-        new Blob([json]).stream().pipeThrough(new CompressionStream("gzip")),
-      ).blob();
+      new Response(new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
     const getBlob2 = async (json) => (gzipUpload ? getBlob(json) : json);
     async function uploadSyncBuffer() {
       const json = JSON.stringify({
@@ -251,8 +238,7 @@ export async function sync(
       });
       if (errorMessage) {
         if (error) throw new SyncUploadError(errorMessage);
-        else
-          throw new UnexpectedUploadError("Unexpected error: " + errorMessage);
+        else throw new UnexpectedUploadError("Unexpected error: " + errorMessage);
       }
       return "BLOB_BUFFER/" + blobKey;
     }
@@ -264,9 +250,8 @@ export async function sync(
     );
     const callback16Result2 = callback16Result;
     if (
-      (typeof callback16Result2 == "string"
-        ? callback16Result2.length
-        : callback16Result2.size) > maxSyncPayloadSize
+      (typeof callback16Result2 == "string" ? callback16Result2.length : callback16Result2.size) >
+      maxSyncPayloadSize
     ) {
       if (allData.chatPatches?.length) {
         var epochResult;
@@ -384,15 +369,10 @@ export async function sync(
         window.location.reload();
         return;
       }
-      if (
-        syncEndpoint.status === 413 ||
-        responseData?.error === "sync_payload_too_large"
-      ) {
+      if (syncEndpoint.status === 413 || responseData?.error === "sync_payload_too_large") {
         setState(i18n._(thisSyncTooMuchDataToMessage));
       } else {
-        setState(
-          responseData?.userMessage || i18n._(thereErrorSyncingDataMessage),
-        );
+        setState(responseData?.userMessage || i18n._(thereErrorSyncingDataMessage));
       }
       setSyncStatus("error");
       setSyncInitiatedOnDevice(true);
@@ -417,10 +397,7 @@ export async function sync(
       onItem: syncProgressReporter.onItemReceived,
     });
     if (!syncResponse.lastSyncAt) {
-      console.error(
-        "lastSyncAt is missing, probably due to interupted request",
-        syncResponse,
-      );
+      console.error("lastSyncAt is missing, probably due to interupted request", syncResponse);
       setState("Sync request is interrupted, please try again.");
       setSyncStatus("error");
       setSyncInitiatedOnDevice(true);
@@ -431,11 +408,7 @@ export async function sync(
       ["deletedChatIDs", "TM_useDeletedChatIDs", setDeletedChatIDs],
       ["deletedFolderIDs", "TM_useDeletedFolderIDs", setDeletedFolderIDs],
       ["deletedPromptIDs", "TM_useDeletedPromptIDs", setDeletedPromptIDs],
-      [
-        "deletedCharacterIDs",
-        "TM_useDeletedCharacterIDs",
-        setDeletedCharacterIDs,
-      ],
+      ["deletedCharacterIDs", "TM_useDeletedCharacterIDs", setDeletedCharacterIDs],
       ["deletedPluginIDs", "TM_useDeletedPluginIDs", setDeletedPluginIDs],
       ["deletedMemoryIDs", "TM_useDeletedMemoryIDs", setDeletedMemoryIDs],
     ]) {
@@ -464,14 +437,14 @@ export async function sync(
       checksumServerDiff,
     } = syncResponse;
     const el = new Map([
-      ...[
-        ...(allData.failedChatIDs || []),
-        ...(syncResponse.failedChatIDs || []),
-      ].map((item) => [item, "save_failed"]),
-      ...[
-        ...(allData.ignoredChatIDs || []),
-        ...(syncResponse.ignoredChatIDs || []),
-      ].map((item) => [item, "too_large"]),
+      ...[...(allData.failedChatIDs || []), ...(syncResponse.failedChatIDs || [])].map((item) => [
+        item,
+        "save_failed",
+      ]),
+      ...[...(allData.ignoredChatIDs || []), ...(syncResponse.ignoredChatIDs || [])].map((item) => [
+        item,
+        "too_large",
+      ]),
     ]);
     const updatedChatByID = new Map(
       (updatedChats || []).map((updatedChat) => [
@@ -494,11 +467,7 @@ export async function sync(
       const chatID = item.chatID || item.id;
       const knownChat = updatedChatByID.get(chatID);
       if (
-        !(
-          knownChat?.deletedAt ||
-          ackedChatIDs.has(chatID) ||
-          unackedPatchChatIdSet.has(chatID)
-        )
+        !(knownChat?.deletedAt || ackedChatIDs.has(chatID) || unackedPatchChatIdSet.has(chatID))
       ) {
         items.push(chatID);
         if (!(el.has(chatID) || retryChatIDs.has(chatID))) {
@@ -511,16 +480,9 @@ export async function sync(
         el.delete(knownChatID);
       }
     }
-    const chatIDsToSync = new Set([
-      ...el.keys(),
-      ...retryChatIDs,
-      ...unackedPatchChatIdSet,
-    ]);
+    const chatIDsToSync = new Set([...el.keys(), ...retryChatIDs, ...unackedPatchChatIdSet]);
     if (items.length) {
-      console.warn(
-        "Some chats were not processed by the server during sync.",
-        items,
-      );
+      console.warn("Some chats were not processed by the server during sync.", items);
       metrics.count("unprocessed_chats_sync", items.length);
     }
     if (newToken) {
@@ -556,10 +518,7 @@ export async function sync(
         }
         const matches = localChat.syncedAt === null;
         if (matches) {
-          if (
-            localChat.folderID === undefined &&
-            remoteChat.folderID !== undefined
-          ) {
+          if (localChat.folderID === undefined && remoteChat.folderID !== undefined) {
             localChat.folderID = remoteChat.folderID;
           }
           remoteChat.tokenUsage = roundTokenUsage(remoteChat.tokenUsage);
@@ -619,8 +578,7 @@ export async function sync(
       resync,
     });
     if (updatedFolders && updatedFolders.length) {
-      const storedFolders =
-        tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
+      const storedFolders = tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
       const mergedFolders = [
         ...updatedFolders.map((updatedFolder) => ({
           ...updatedFolder.data,
@@ -636,9 +594,7 @@ export async function sync(
             index === list.findIndex((folder) => folder.id === mergedFolder.id),
         )
         .filter((mergedFolder) => !mergedFolder.deletedAt)
-        .filter(
-          (mergedFolder) => tryParseJsonResult.indexOf(mergedFolder.id) === -1,
-        )
+        .filter((mergedFolder) => tryParseJsonResult.indexOf(mergedFolder.id) === -1)
         .map((mergedFolder) => ({
           ...mergedFolder,
           chatIDs: undefined,
@@ -656,8 +612,7 @@ export async function sync(
           ...previousPrompts,
         ]
           .filter(
-            (item, index, list) =>
-              index === list.findIndex((prompt) => prompt.id === item.id),
+            (item, index, list) => index === list.findIndex((prompt) => prompt.id === item.id),
           )
           .filter((item) => !item.deletedAt)
           .filter((item) => deletedPromptIDs.indexOf(item.id) === -1),
@@ -690,8 +645,7 @@ export async function sync(
           ...previousInstalledPlugins,
         ]
           .filter(
-            (item, index, list) =>
-              index === list.findIndex((plugin) => plugin.uuid === item.uuid),
+            (item, index, list) => index === list.findIndex((plugin) => plugin.uuid === item.uuid),
           )
           .filter((item) => !item.deletedAt)
           .filter((item) => deletedPluginIDs.indexOf(item.uuid) === -1),
@@ -710,8 +664,7 @@ export async function sync(
           ...previousUserMemories2,
         ]
           .filter(
-            (item, index, list) =>
-              index === list.findIndex((memory) => memory.id === item.id),
+            (item, index, list) => index === list.findIndex((memory) => memory.id === item.id),
           )
           .filter((item) => !item.deletedAt)
           .filter((item) => deletedMemoryIDs.indexOf(item.id) === -1);
@@ -868,12 +821,8 @@ export async function sync(
           if (Array.isArray(hiddenModelIDs)) {
             appliedRemoteSettingsRef.current.userInstalledModelIDs = true;
             setUserInstalledModelIDs((previousUserInstalledModelIDs) => {
-              const previousUserInstalledModelIDSet = new Set(
-                previousUserInstalledModelIDs,
-              );
-              hiddenModelIDs.forEach((item) =>
-                previousUserInstalledModelIDSet.delete(item),
-              );
+              const previousUserInstalledModelIDSet = new Set(previousUserInstalledModelIDs);
+              hiddenModelIDs.forEach((item) => previousUserInstalledModelIDSet.delete(item));
               return Array.from(previousUserInstalledModelIDSet);
             });
           }
@@ -953,8 +902,7 @@ export async function sync(
     syncProgressReporter.onFinished();
     setSyncStatus("ready");
     setSyncInitiatedOnDevice(true);
-    const isMissing =
-      exceedsStorageAllowanceResult && !exceedsStorageAllowance(syncResponse);
+    const isMissing = exceedsStorageAllowanceResult && !exceedsStorageAllowance(syncResponse);
     const matches4 = unackedPatchChatIdSet.size > 0 && droppedBasesDeleted;
     if (isMissing || matches4) {
       scheduleSync();
@@ -978,13 +926,8 @@ export async function sync(
       checksumMatched === false &&
       checksumServerDiff
     ) {
-      console.debug(
-        "Inconsistent server/client data detected!",
-        checksumServerDiff,
-      );
-      const matchingResourceIds = await collectMatchingResourceIds(
-        checksumServerDiff.missing,
-      );
+      console.debug("Inconsistent server/client data detected!", checksumServerDiff);
+      const matchingResourceIds = await collectMatchingResourceIds(checksumServerDiff.missing);
       console.debug("server missing items", matchingResourceIds);
       for (const item of matchingResourceIds) {
         if (item.type === "chat") {
@@ -1039,16 +982,14 @@ export async function sync(
           );
         } else if (item.type === "memory") {
           await setUserMemories((previousUserMemories) =>
-            (Array.isArray(previousUserMemories)
-              ? previousUserMemories
-              : []
-            ).map((previousUserMemory) =>
-              previousUserMemory.id === item.id
-                ? {
-                    ...previousUserMemory,
-                    syncedAt: null,
-                  }
-                : previousUserMemory,
+            (Array.isArray(previousUserMemories) ? previousUserMemories : []).map(
+              (previousUserMemory) =>
+                previousUserMemory.id === item.id
+                  ? {
+                      ...previousUserMemory,
+                      syncedAt: null,
+                    }
+                  : previousUserMemory,
             ),
           );
         }

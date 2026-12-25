@@ -3,7 +3,7 @@ import { fetchSyncEndpoint } from "../plugins/Toolbox.js";
 import { cloneValue } from "../../shared/utils/data.js";
 import { v4 as uuidv4 } from "uuid";
 import { dataUrlToFile } from "./AttachmentContentBuilders.js";
-import { saveBlob, getBlob } from "../../services/storage/ChatStorage.jsx";
+import { saveBlob, getBlob } from "../../services/storage/ChatStorage.js";
 import { fetchPresignedBlob } from "./PresignedResourceFetch.js";
 
 export async function uploadChatFile({
@@ -23,13 +23,11 @@ export async function uploadChatFile({
       error: "empty_file",
       errorMessage: `File "${file.name}" is empty (zero bytes). Please select a valid file.`,
     };
-  const cloudToken =
-    Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
+  const cloudToken = Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
   if (!cloudToken)
     return {
       error: "not_authenticated",
-      errorMessage:
-        "Cloud Sync account not found. Please log in and try again.",
+      errorMessage: "Cloud Sync account not found. Please log in and try again.",
     };
   try {
     const init = {
@@ -63,8 +61,7 @@ export async function uploadChatFile({
     if (error instanceof TypeError)
       return {
         error: "network_error",
-        errorMessage:
-          "Network error. Please check your internet connection and try again.",
+        errorMessage: "Network error. Please check your internet connection and try again.",
       };
     throw error;
   }
@@ -88,8 +85,7 @@ export async function uploadChatFile({
     }
     throw Error(`Failed to get pre-signed URL (Status: ${fetchResult.status})`);
   }
-  const { putUrl, url, fields, blobURL, blobID, blobKey } =
-    await fetchResult.json();
+  const { putUrl, url, fields, blobURL, blobID, blobKey } = await fetchResult.json();
   return await new Promise((resolve, reject) => {
     const xMLHttpRequest = new XMLHttpRequest();
     xMLHttpRequest.upload.addEventListener("progress", (event) => {
@@ -108,10 +104,7 @@ export async function uploadChatFile({
         const responseText = xMLHttpRequest.responseText;
         let text = "Upload failed";
         try {
-          const fromString = new DOMParser().parseFromString(
-            responseText,
-            "text/xml",
-          );
+          const fromString = new DOMParser().parseFromString(responseText, "text/xml");
           const textContent = fromString.querySelector("Code")?.textContent;
           const textContent2 = fromString.querySelector("Message")?.textContent;
           if (textContent && textContent2) {
@@ -167,10 +160,7 @@ export async function uploadChatFile({
   });
 }
 
-export const uploadAttachment = async (
-  trainingFile,
-  { shouldUpload, uploadEndpoint } = {},
-) => {
+export const uploadAttachment = async (trainingFile, { shouldUpload, uploadEndpoint } = {}) => {
   if (!trainingFile) return null;
   const cloneValueResult = cloneValue(trainingFile);
   cloneValueResult.id = uuidv4();
@@ -221,8 +211,7 @@ export const uploadAttachment = async (
       const blob = await getBlob(cloneValueResult.metadata.localBlobID);
       const file = new File(
         [blob],
-        cloneValueResult.metadata?.name ||
-          `file_${cloneValueResult.metadata.localBlobID}`,
+        cloneValueResult.metadata?.name || `file_${cloneValueResult.metadata.localBlobID}`,
         {
           type: blob.type,
         },
@@ -232,11 +221,7 @@ export const uploadAttachment = async (
         uploadEndpoint,
       });
       if (error) {
-        console.error(
-          "Failed to upload cloned attachment",
-          errorMessage,
-          error,
-        );
+        console.error("Failed to upload cloned attachment", errorMessage, error);
         throw Error("Failed to upload cloned attachment: " + errorMessage);
       }
       cloneValueResult.metadata.localBlobID = undefined;
@@ -248,11 +233,7 @@ export const uploadAttachment = async (
     }
     return cloneValueResult;
   } catch (error) {
-    console.error(
-      "Failed to clone training file attachment",
-      error,
-      trainingFile,
-    );
+    console.error("Failed to clone training file attachment", error, trainingFile);
     throw error;
   }
 };
@@ -283,7 +264,5 @@ export const summarizeAttachmentSizes = (items) => {
   };
 };
 
-export const exceedsStorageAllowance = ({
-  totalUsageBytes,
-  limitUsageBytes,
-} = {}) => totalUsageBytes / limitUsageBytes > 1.1;
+export const exceedsStorageAllowance = ({ totalUsageBytes, limitUsageBytes } = {}) =>
+  totalUsageBytes / limitUsageBytes > 1.1;

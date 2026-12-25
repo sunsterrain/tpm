@@ -1,6 +1,6 @@
 import * as Jszip from "jszip";
 import { v4 as uuidv4 } from "uuid";
-import { collectSyncedBlobs } from "../../services/storage/ChatStorage.jsx";
+import { collectSyncedBlobs } from "../../services/storage/ChatStorage.js";
 import { getBlobPresignTokens } from "../attachments/getBlobPresignTokens.js";
 
 export const mcpServersConfigExample = `{
@@ -75,11 +75,7 @@ export class ZipBatchWriter {
             options.compressionOptions.level = 6;
           }
           this.metadata[item.path].type = item.options.mimeType || "text/plain";
-        } else if (
-          typeof text != "object" ||
-          text instanceof Blob ||
-          text instanceof ArrayBuffer
-        ) {
+        } else if (typeof text != "object" || text instanceof Blob || text instanceof ArrayBuffer) {
           if (text instanceof Blob) {
             options.binary = true;
             if (this._isCompressedType(mimeType)) {
@@ -318,10 +314,7 @@ export const collectBlobEntries = async (allData) => {
   }
   const filtered = Array.from(map.values())
     .map((item) => item.sync)
-    .filter(
-      (sync) =>
-        sync?.url && new URL(sync.url).origin !== window.location.origin,
-    );
+    .filter((sync) => sync?.url && new URL(sync.url).origin !== window.location.origin);
   const presignTokensByBlobID = new Map();
   (await getBlobPresignTokens(filtered)).forEach((blobPresignToken) => {
     presignTokensByBlobID.set(blobPresignToken.blobID, blobPresignToken.url);
@@ -331,8 +324,7 @@ export const collectBlobEntries = async (allData) => {
     sync: {
       ...item.sync,
       url:
-        item.sync?.url &&
-        new URL(item.sync.url).origin === window.location.origin
+        item.sync?.url && new URL(item.sync.url).origin === window.location.origin
           ? item.sync.url
           : presignTokensByBlobID.get(item.sync?.blobID),
     },

@@ -52,9 +52,9 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { SaveAiCharacterChangesButton } from "../../shared/ui/common/SaveAiCharacterChangesButton.jsx";
+import { SaveAiCharacterChangesButton } from "./ui/SaveAiCharacterChangesButton.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
-import { WideSolidButton } from "../../shared/ui/buttons/WideSolidButton.jsx";
+import { WideSolidButton } from "./ui/WideSolidButton.jsx";
 import {
   AgentsCreateMenu,
   AgentsHistoryVersionCancelButton,

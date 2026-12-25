@@ -16,14 +16,14 @@ import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { MenuSectionToggle } from "../../shared/ui/blocks/MenuSectionToggle.jsx";
+import { MenuSectionToggle } from "./ui/MenuSectionToggle.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { HeaderMenuTrigger } from "../../shared/ui/buttons/HeaderMenuTrigger.jsx";
 import { MenuChevronDown } from "../../shared/ui/icons/MenuChevronDown.jsx";
 import { MenuEmptyNote } from "../../shared/ui/layout/MenuEmptyNote.jsx";
-import { MenuLockedNote } from "../../shared/ui/layout/MenuLockedNote.jsx";
+import { MenuLockedNote } from "./ui/MenuLockedNote.jsx";
 import { MenuScrollSection } from "../../shared/ui/layout/MenuScrollSection.jsx";
 import {
   DisableAllPluginsButton,
@@ -70,10 +70,7 @@ export function PluginsNavMenuButton({
   setActivatePlugins,
 }) {
   return (
-    <Dropdown
-      position="fromSmall"
-      className={hidePluginsOnMobile ? "hidden sm:block" : ""}
-    >
+    <Dropdown position="fromSmall" className={hidePluginsOnMobile ? "hidden sm:block" : ""}>
       {({ open }) => (
         <>
           <PluginPresetDialog
@@ -101,9 +98,7 @@ export function PluginsNavMenuButton({
                   justify="center"
                   className={joinClassNames(
                     "p-[4px]",
-                    activatePlugins
-                      ? "bg-blue-600"
-                      : "dark:bg-slate-400 bg-slate-900/50",
+                    activatePlugins ? "bg-blue-600" : "dark:bg-slate-400 bg-slate-900/50",
                   )}
                 >
                   <ModularGridIcon className="text-white h-4 w-4" />
@@ -130,13 +125,7 @@ export function PluginsNavMenuButton({
                   ? "modelList"
                   : undefined
               }
-              fullHeightAuto={
-                !(
-                  allPlugins.length > 7 &&
-                  activatePlugins &&
-                  allowModifyPlugins
-                )
-              }
+              fullHeightAuto={!(allPlugins.length > 7 && activatePlugins && allowModifyPlugins)}
               className="sm:mx-0"
             >
               <Column tone="strong" fullHeight gap="2">
@@ -218,9 +207,7 @@ export function PluginsNavMenuButton({
                                       preset={preset}
                                       members={members}
                                       active={active}
-                                      disabled={
-                                        !activatePlugins || !!disabledReason
-                                      }
+                                      disabled={!activatePlugins || !!disabledReason}
                                       disabledReason={disabledReason}
                                       onApply={applyPreset}
                                       onEdit={setPreset}
@@ -244,9 +231,7 @@ export function PluginsNavMenuButton({
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {enabledPlugins.map(
-                                  renderPluginsNavPluginMenuItem,
-                                )}
+                                {enabledPlugins.map(renderPluginsNavPluginMenuItem)}
                               </DisclosurePanel>
                             </>
                           )}
@@ -263,9 +248,7 @@ export function PluginsNavMenuButton({
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {otherPlugins.map(
-                                  renderPluginsNavPluginMenuItem,
-                                )}
+                                {otherPlugins.map(renderPluginsNavPluginMenuItem)}
                               </DisclosurePanel>
                             </>
                           )}
@@ -299,9 +282,7 @@ export function PluginsNavMenuButton({
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {skillPlugins.map(
-                                  renderPluginsNavPluginMenuItem,
-                                )}
+                                {skillPlugins.map(renderPluginsNavPluginMenuItem)}
                               </DisclosurePanel>
                             </>
                           )}
@@ -318,17 +299,13 @@ export function PluginsNavMenuButton({
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {providerPlugins.map(
-                                  renderPluginsNavPluginMenuItem,
-                                )}
+                                {providerPlugins.map(renderPluginsNavPluginMenuItem)}
                               </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
-                      {searchKeyword &&
-                      plugins.length === 0 &&
-                      getPluginPresets.length === 0 ? (
+                      {searchKeyword && plugins.length === 0 && getPluginPresets.length === 0 ? (
                         <MenuEmptyNote py="4">
                           <Trans
                             id="a7C1a-"
@@ -344,9 +321,7 @@ export function PluginsNavMenuButton({
                 <Column antialiased gap="2" fixedSize>
                   {allowModifyPlugins ? null : (
                     <MenuLockedNote>
-                      <Trans
-                        id="bPwU1X" /* Plugins are locked for this chat */
-                      />
+                      <Trans id="bPwU1X" /* Plugins are locked for this chat */ />
                     </MenuLockedNote>
                   )}
                   {activatePlugins && inactive ? (

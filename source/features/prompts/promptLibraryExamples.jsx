@@ -2,26 +2,15 @@ import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { StrokePath } from "../../shared/ui/StrokePath.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
-import { ExampleQuote } from "../../shared/ui/text/ExampleQuote.jsx";
+import { ExampleQuote } from "./ui/ExampleQuote.jsx";
 import { LOCAL_DATE_VARIABLE } from "./settingsHelpers.js";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
 import { TagIcon } from "../../shared/icons/TagIcon.jsx";
 import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.jsx";
 
-export function PencilSparkleIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+export function PencilSparkleIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <StrokePath d="M2.75,15.25s3.599-.568,4.546-1.515c.947-.947,7.327-7.327,7.327-7.327,.837-.837,.837-2.194,0-3.03-.837-.837-2.194-.837-3.03,0,0,0-6.38,6.38-7.327,7.327s-1.515,4.546-1.515,4.546h0Z" />
         <path
@@ -36,14 +25,7 @@ export function PencilSparkleIcon({
           data-stroke="none"
           stroke="none"
         />
-        <circle
-          cx="7.75"
-          cy="1.75"
-          r=".75"
-          fill="currentColor"
-          data-stroke="none"
-          stroke="none"
-        />
+        <circle cx="7.75" cy="1.75" r=".75" fill="currentColor" data-stroke="none" stroke="none" />
       </g>
     </SvgIcon>
   );
@@ -101,9 +83,7 @@ export const promptEditorExamples = [
         </ExampleQuote>
       </>,
       <>
-        <Trans
-          id="pj8DgC" /* You can mention multiple agents using queue syntax: */
-        />
+        <Trans id="pj8DgC" /* You can mention multiple agents using queue syntax: */ />
         <ExampleQuote>
           <span>
             <Trans
@@ -190,20 +170,9 @@ export const promptEditorExamples = [
   },
 ];
 
-export function PromptLibraryIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+export function PromptLibraryIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <rect
           height="5.5"

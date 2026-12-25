@@ -8,7 +8,7 @@ import {
 import { i18n } from "@lingui/core";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { CarouselArrowButton } from "../../shared/ui/buttons/CarouselArrowButton.jsx";
+import { CarouselArrowButton } from "./ui/CarouselArrowButton.jsx";
 import {
   AgentsMobileCategoryItemFrame,
   CategoryBackArrow,

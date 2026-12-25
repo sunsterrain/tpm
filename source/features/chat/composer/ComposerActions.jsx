@@ -1,13 +1,19 @@
+import {
+  useWorkspaceOptions,
+  useChatSession,
+  useComposerModel,
+  useComposerDraft,
+  useComposerTools,
+  useChatPanels,
+} from "./context/composerContexts.js";
 import { ChatbotIcon } from "../../../shared/icons/ChatbotIcon.jsx";
 import { SearchShortcutButton } from "../search/SearchShortcutButton.jsx";
 import { composerActionButtonClasses } from "./composerActionButtonClasses.js";
 import { MessageCostEstimate } from "../conversation/MessageCostEstimate.jsx";
-import {
-  PencilLineIcon,
-  MagicWandIcon,
-  BookmarkBookIcon,
-  PlusIcon,
-} from "../../../services/storage/ChatStorage.jsx";
+import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
+import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
+import { BookmarkBookIcon } from "../../../shared/icons/BookmarkBookIcon.jsx";
+import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { UploadDocumentButtonView } from "../../attachments/UploadDocumentButtonView.jsx";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import { isWideViewport } from "../../../shared/utils/browser.js";
@@ -22,80 +28,82 @@ import { Text } from "../../../shared/ui/Text.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.jsx";
-import {
-  ComposerAlertDot,
-  OpenAiAgentsSection,
-} from "./ComposerActionsElements.jsx";
+import { ComposerAlertDot, OpenAiAgentsSection } from "./ComposerActionsElements.jsx";
 
-export function ComposerActions({
-  inert,
-  edittingIndex,
-  isChatFeatureEnabledResult,
-  handleSelected,
-  setIsOutputSettingsOpen,
-  systemCharacters,
-  orgPrompts,
-  orgModelSettings,
-  systemModels,
-  selectModel,
-  chatFeatures,
-  orgForcedCharacter,
-  allowChangeModel,
-  fallbackCharacter,
-  hiddenInputActions,
-  characterListButtonRef,
-  setIsCharacterListOpen,
-  buttonRef,
-  setIsPromptLibraryOpen,
-  setIsOpen,
-  hasOutputSettings,
-  uploadDocumentButtonRef,
-  handleAttachmentsParsed,
-  messages,
-  isSendWaitingRef,
-  content,
-  voiceAutoSend,
-  loading,
-  handleMessageContentUpdate,
-  textInputRef,
-  focusTextInput,
-  ensureReadyToSend,
-  appendReplyAndSubmit,
-  setIsVoiceInputOpen,
-  isVoiceInputButtonOpen,
-  renderShortcut,
-  canUseOwnKeys,
-  enableKB,
-  setEnableKB,
-  canToggleThinking,
-  activeThinkingOptions,
-  modelParameters,
-  supportedReasoningEfforts,
-  handleUpdateThinkingOptions,
-  modelInfo,
-  enableBackgroundMode,
-  setEnableBackgroundMode,
-  shouldShowDraftEditorButton,
-  openEditor,
-  setOpenEditorClicked,
-  openEditorClicked,
-  fallbackModel,
-  allowToShowCostEstimation,
-  showEstimatedCost,
-}) {
+export function ComposerActions() {
+  const {
+    allowChangeModel,
+    allowToShowCostEstimation,
+    chatFeatures,
+    orgForcedCharacter,
+    orgModelSettings,
+    orgPrompts,
+    systemCharacters,
+    systemModels,
+    canUseCommunityPrompts,
+  } = useWorkspaceOptions();
+  const { messages, loading } = useChatSession();
+  const {
+    fallbackCharacter,
+    modelInfo,
+    fallbackModel,
+    modelParameters,
+    selectModel,
+    handleComposerSelection,
+  } = useComposerModel();
+  const {
+    draftContent,
+    handleMessageContentUpdate,
+    editingIndex,
+    addDraftAttachments,
+    appendReplyAndSubmit,
+    isSendWaitingRef,
+    ensureReadyToSend,
+    textInputRef,
+    focusTextInput,
+    renderShortcut,
+    voiceAutoSend,
+    inert,
+    showEstimatedCost,
+  } = useComposerDraft();
+  const {
+    hiddenInputActions,
+    enableBackgroundMode,
+    setEnableBackgroundMode,
+    enableKB,
+    setKnowledgeBaseEnabled,
+    canUseOwnKeys,
+    canToggleThinking,
+    supportedReasoningEfforts,
+    activeThinkingOptions,
+    updateThinkingOptions,
+    isVoiceInputOpen,
+    setIsVoiceInputOpen,
+    openEditorClicked,
+    setOpenEditorClicked,
+    shouldShowDraftEditorButton,
+    openDraftEditor,
+    uploadDocumentButtonRef,
+    promptLibraryButtonRef,
+    setIsPromptLibraryOpen,
+    characterListButtonRef,
+    setIsCharacterListOpen,
+    setIsOutputSettingsOpen,
+    hasOutputSettings,
+  } = useComposerTools();
+  const { setIsOutputSettingsDialogOpen } = useChatPanels();
+
   return (
     <GrowingLabelRow
       inert={inert}
-      className={joinClassNames(
-        inert ? "opacity-50 grayscale" : "scroll-indicator-gradient",
-      )}
+      className={joinClassNames(inert ? "opacity-50 grayscale" : "scroll-indicator-gradient")}
     >
       <OpenAiAgentsSection>
-        {edittingIndex === -1 ? (
+        {editingIndex === -1 ? (
           <SearchShortcutButton
             className={composerActionButtonClasses.default}
-            canUseCommunityPrompts={isChatFeatureEnabledResult}
-            onSelected={handleSelected}
+            canUseCommunityPrompts={canUseCommunityPrompts}
+            onSelected={handleComposerSelection}
             controlled={true}
             setOpen={setIsOutputSettingsOpen}
             systemCharacters={systemCharacters}
@@ -103,22 +111,16 @@ export function ComposerActions({
             modelEnabledMap={orgModelSettings}
             systemModels={systemModels}
             setModel={selectModel}
-            showPromptsLibrary={isChatFeatureEnabled(
-              "promptLibrary",
-              chatFeatures,
-            )}
+            showPromptsLibrary={isChatFeatureEnabled("promptLibrary", chatFeatures)}
             showCharacters={
-              isChatFeatureEnabled("pickCharacters", chatFeatures) &&
-              !orgForcedCharacter
+              isChatFeatureEnabled("pickCharacters", chatFeatures) && !orgForcedCharacter
             }
-            allowChangeModel={
-              allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel
-            }
+            allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}
           >
             <PlusIcon className="w-5 h-5 shrink-0" />
           </SearchShortcutButton>
         ) : null}
-        {edittingIndex === -1 &&
+        {editingIndex === -1 &&
         isChatFeatureEnabled("pickCharacters", chatFeatures) &&
         !hiddenInputActions.includes("open-ai-characters") ? (
           <button
@@ -145,12 +147,12 @@ export function ComposerActions({
             </ScreenReaderText>
           </button>
         ) : null}
-        {edittingIndex === -1 &&
+        {editingIndex === -1 &&
         isChatFeatureEnabled("promptLibrary", chatFeatures) &&
         !hiddenInputActions.includes("open-prompt-library") ? (
           <button
             data-element-id="chat-input-prompt-library-button"
-            ref={buttonRef}
+            ref={promptLibraryButtonRef}
             aria-label={i18n._({
               id: "YlMBWw" /* Open prompt library */,
             })}
@@ -172,7 +174,7 @@ export function ComposerActions({
             </ScreenReaderText>
           </button>
         ) : null}
-        {edittingIndex === -1 &&
+        {editingIndex === -1 &&
         isChatFeatureEnabled("outputSettings", chatFeatures) &&
         !hiddenInputActions.includes("open-output-settings") ? (
           <button
@@ -185,7 +187,7 @@ export function ComposerActions({
             })}
             data-tooltip-id="global"
             onClick={() => {
-              setIsOpen(true);
+              setIsOutputSettingsDialogOpen(true);
               trackVercelEvent("pinned-input-actions", {
                 type: "output-settings",
               });
@@ -204,9 +206,9 @@ export function ComposerActions({
         {isChatFeatureEnabled("uploadDocument", chatFeatures) ? (
           <UploadDocumentButtonView
             ref={uploadDocumentButtonRef}
-            onAttachmentsParsed={handleAttachmentsParsed}
+            onAttachmentsParsed={addDraftAttachments}
             className={joinClassNames(
-              edittingIndex !== -1 && messages[edittingIndex]?.role === "user"
+              editingIndex !== -1 && messages[editingIndex]?.role === "user"
                 ? null
                 : hiddenInputActions.includes("upload-files")
                   ? "hidden"
@@ -223,20 +225,13 @@ export function ComposerActions({
         {isChatFeatureEnabled("voiceInput", chatFeatures) ? (
           <VoiceInputButton
             onCompleted={(event, options) => {
-              if (
-                !isSendWaitingRef.current &&
-                (event = (content || "") + event)
-              ) {
+              if (!isSendWaitingRef.current && (event = (draftContent || "") + event)) {
                 if (!voiceAutoSend || loading || options?.preventAutoSend) {
                   handleMessageContentUpdate(event);
                   setTimeout(() => {
                     if (textInputRef.current) {
                       focusTextInput(true);
-                      textInputRef.current.setSelectionRange(
-                        event.length,
-                        event.length,
-                        "forward",
-                      );
+                      textInputRef.current.setSelectionRange(event.length, event.length, "forward");
                     }
                   }, 300);
                 } else {
@@ -246,7 +241,7 @@ export function ComposerActions({
               }
             }}
             className={joinClassNames(
-              edittingIndex !== -1
+              editingIndex !== -1
                 ? "hidden sm:flex"
                 : hiddenInputActions.includes("voice-input")
                   ? "hidden"
@@ -254,7 +249,7 @@ export function ComposerActions({
               composerActionButtonClasses.default,
             )}
             setOpen={setIsVoiceInputOpen}
-            open={isVoiceInputButtonOpen}
+            open={isVoiceInputOpen}
             shortcut={renderShortcut("openVoiceInput")}
             onTrack={() => {
               trackVercelEvent("pinned-input-actions", {
@@ -263,13 +258,11 @@ export function ComposerActions({
             }}
           />
         ) : null}
-        {edittingIndex === -1 &&
-        canUseOwnKeys &&
-        !hiddenInputActions.includes("toggle-kb") ? (
+        {editingIndex === -1 && canUseOwnKeys && !hiddenInputActions.includes("toggle-kb") ? (
           <div>
             <ToggleKbButton
               enableKB={enableKB}
-              setEnableKB={setEnableKB}
+              setEnableKB={setKnowledgeBaseEnabled}
               onTrack={() => {
                 trackVercelEvent("pinned-input-actions", {
                   type: "toggle-kb",
@@ -278,7 +271,7 @@ export function ComposerActions({
             />
           </div>
         ) : null}
-        {edittingIndex === -1 &&
+        {editingIndex === -1 &&
         !hiddenInputActions.includes("toggle-thinking") &&
         canToggleThinking ? (
           <div>
@@ -288,7 +281,7 @@ export function ComposerActions({
                 reasoningEffort: modelParameters.reasoningEffort,
               }}
               supportedReasoningEfforts={supportedReasoningEfforts}
-              onUpdateThinkingOptions={handleUpdateThinkingOptions}
+              onUpdateThinkingOptions={updateThinkingOptions}
               onTrack={() => {
                 trackVercelEvent("pinned-input-actions", {
                   type: "toggle-thinking",
@@ -297,7 +290,7 @@ export function ComposerActions({
             />
           </div>
         ) : null}
-        {edittingIndex === -1 &&
+        {editingIndex === -1 &&
         modelInfo?.backgroundSupported &&
         isChatFeatureEnabled("showBackgroundMode", chatFeatures) &&
         !hiddenInputActions.includes("toggle-background-mode") ? (
@@ -314,8 +307,7 @@ export function ComposerActions({
           </div>
         ) : null}
         {shouldShowDraftEditorButton ||
-        (edittingIndex === -1 &&
-          !hiddenInputActions.includes("open-editor")) ? (
+        (editingIndex === -1 && !hiddenInputActions.includes("open-editor")) ? (
           <button
             data-element-id="chat-input-open-editor-button"
             type="button"
@@ -331,7 +323,7 @@ export function ComposerActions({
             }
             data-tooltip-id={shouldShowDraftEditorButton ? undefined : "global"}
             onClick={() => {
-              openEditor();
+              openDraftEditor();
               setOpenEditorClicked(true);
               trackVercelEvent("pinned-input-actions", {
                 type: "open-editor",
@@ -349,9 +341,7 @@ export function ComposerActions({
               <Text
                 scale="sm"
                 nowrap
-                className={joinClassNames(
-                  openEditorClicked ? "" : "animate-activity-text",
-                )}
+                className={joinClassNames(openEditorClicked ? "" : "animate-activity-text")}
               >
                 <Trans id="-2KIdc" /* Open Editor */ />
               </Text>
@@ -359,9 +349,9 @@ export function ComposerActions({
           </button>
         ) : null}
       </OpenAiAgentsSection>
-      {content.length && isWideViewport() ? (
+      {draftContent.length && isWideViewport() ? (
         <MessageCostEstimate
-          content={content}
+          content={draftContent}
           model={fallbackModel}
           showEstimatedCost={
             isChatFeatureEnabled("showChatInfo", chatFeatures) &&

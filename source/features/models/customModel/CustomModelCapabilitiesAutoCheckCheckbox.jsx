@@ -7,7 +7,7 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { ModelSectionHeading } from "../../../shared/ui/blocks/ModelSectionHeading.jsx";
+import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
 
 export function CustomModelCapabilitiesAutoCheckCheckbox({
   capabilitiesAutoCheck,
@@ -165,9 +165,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             </ModelSectionHeading>
           </SplitRow>
           <Paragraph mt="1" scale="xs" tone="gray">
-            <Trans
-              id="Gb8AS4" /* Select provider-native tools that this model supports. */
-            />
+            <Trans id="Gb8AS4" /* Select provider-native tools that this model supports. */ />
           </Paragraph>
           <Stack mt="3" space="3">
             {providerToolDefinitions.map((providerToolDefinition) =>
@@ -177,16 +175,13 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
                 setEnabled: () => {
                   setProviderTools((previousProviderTools) =>
                     previousProviderTools.includes(providerToolDefinition.id)
-                      ? previousProviderTools.filter(
-                          (item) => item !== providerToolDefinition.id,
-                        )
+                      ? previousProviderTools.filter((item) => item !== providerToolDefinition.id)
                       : [...previousProviderTools, providerToolDefinition.id],
                   );
                 },
                 label: providerToolDefinition.name,
                 description: providerToolDefinition.shortDescription,
-                checkValue:
-                  response.result?.providerTools?.[providerToolDefinition.id],
+                checkValue: response.result?.providerTools?.[providerToolDefinition.id],
               }),
             )}
           </Stack>
@@ -217,23 +212,15 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
                     enabled: to.includes(parameterDefinition.id),
                     setEnabled: () => {
                       setSupportedParameters((previousSupportedParameters) =>
-                        previousSupportedParameters.includes(
-                          parameterDefinition.id,
-                        )
+                        previousSupportedParameters.includes(parameterDefinition.id)
                           ? previousSupportedParameters.filter(
                               (id) => id !== parameterDefinition.id,
                             )
-                          : [
-                              ...previousSupportedParameters,
-                              parameterDefinition.id,
-                            ],
+                          : [...previousSupportedParameters, parameterDefinition.id],
                       );
                     },
                     label: parameterDefinition.title,
-                    checkValue:
-                      response.result?.supportedParameters?.[
-                        parameterDefinition.id
-                      ],
+                    checkValue: response.result?.supportedParameters?.[parameterDefinition.id],
                   })}
                   <span
                     data-tooltip-id="global"

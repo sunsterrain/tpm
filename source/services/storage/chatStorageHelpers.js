@@ -1,6 +1,6 @@
 import * as Lodash from "lodash";
 import { getMessageText } from "../../features/chat/conversation/messageText.js";
-import { ChatStorageView } from "./ChatStorageElements.jsx";
+import { highlightMatches as ChatStorageView } from "../../shared/ui/highlightMatches.jsx";
 
 export const BLOCK_SOURCE = {
   USER_UPLOAD: "user_upload",
@@ -12,8 +12,7 @@ export const BLOCK_SOURCE = {
 export const createSearchRegex = (text) =>
   RegExp(`(${Lodash.default.escapeRegExp(text.trim())})`, "iu");
 
-export const matchesPattern = (chatTitle, searchRegex) =>
-  chatTitle.search(searchRegex) !== -1;
+export const matchesPattern = (chatTitle, searchRegex) => chatTitle.search(searchRegex) !== -1;
 
 const withResponseMessages = (message) => [
   message,
@@ -45,8 +44,7 @@ const getExcerptAroundMatch = (messageText, searchRegex) => {
 
 function getAttachmentNames(matchedChat) {
   const filtered = Object.values(matchedChat.attachmentRegistry || {}).filter(
-    (attachmentRegistry) =>
-      attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
+    (attachmentRegistry) => attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
   );
   for (const message of matchedChat.messages || []) {
     for (const message2 of withResponseMessages(message)) {
@@ -65,22 +63,15 @@ export const getChatSearchMatch = (chat, searchRegex) => {
   const callback5Result = handleFindIndex(messages, searchRegex);
   const messageText =
     callback5Result === -1
-      ? getAttachmentNames(chat).find((item) =>
-          matchesPattern(item, searchRegex),
-        )
+      ? getAttachmentNames(chat).find((item) => matchesPattern(item, searchRegex))
       : getMessageText2(messages[callback5Result]);
   return matchesPatternResult || messageText !== undefined
     ? {
-        title: matchesPatternResult
-          ? ChatStorageView(chatTitle, searchRegex)
-          : undefined,
+        title: matchesPatternResult ? ChatStorageView(chatTitle, searchRegex) : undefined,
         preview:
           messageText === undefined
             ? undefined
-            : ChatStorageView(
-                getExcerptAroundMatch(messageText, searchRegex),
-                searchRegex,
-              ),
+            : ChatStorageView(getExcerptAroundMatch(messageText, searchRegex), searchRegex),
       }
     : null;
 };
@@ -93,9 +84,7 @@ export const listMessageEntries = (chat, { includeHistory = false } = {}) => {
       const message = messages[index];
       if (!message) continue;
       const path = [...parentPath, index];
-      const history2 = includeHistory
-        ? [...history, ...messages.slice(0, index + 1)]
-        : undefined;
+      const history2 = includeHistory ? [...history, ...messages.slice(0, index + 1)] : undefined;
       items.push({
         message,
         parentArray,
@@ -117,9 +106,7 @@ export const listMessageEntries = (chat, { includeHistory = false } = {}) => {
         });
       }
       if (Array.isArray(message.responses)) {
-        const history2 = includeHistory
-          ? [...history, ...messages.slice(0, index)]
-          : undefined;
+        const history2 = includeHistory ? [...history, ...messages.slice(0, index)] : undefined;
         message.responses.forEach((response, index) => {
           if (Array.isArray(response.messages)) {
             listMessageEntries(
@@ -138,12 +125,10 @@ export const listMessageEntries = (chat, { includeHistory = false } = {}) => {
 };
 
 export const listRegistryAttachments = (chat) =>
-  Object.entries(chat?.attachmentRegistry || {}).map(
-    ([key, attachmentRegistryEntry]) => ({
-      attachment: attachmentRegistryEntry,
-      path: ["attachmentRegistry", key],
-    }),
-  );
+  Object.entries(chat?.attachmentRegistry || {}).map(([key, attachmentRegistryEntry]) => ({
+    attachment: attachmentRegistryEntry,
+    path: ["attachmentRegistry", key],
+  }));
 
 export const collectLocalBlobAttachments = (chat) => {
   const items = listMessageEntries(chat);
@@ -167,16 +152,10 @@ export const collectLocalBlobAttachments = (chat) => {
             path: [...path, "content", index],
             messageUUID: message.uuid,
           };
-          if (
-            message.role === "tool" &&
-            Array.isArray(message.pluginResponse?.data?.content)
-          ) {
-            const pluginResponseDataContentIndex =
-              message.pluginResponse.data.content.findIndex(
-                (contentPart) =>
-                  contentPart.metadata?.localBlobID ===
-                  item.metadata.localBlobID,
-              );
+          if (message.role === "tool" && Array.isArray(message.pluginResponse?.data?.content)) {
+            const pluginResponseDataContentIndex = message.pluginResponse.data.content.findIndex(
+              (contentPart) => contentPart.metadata?.localBlobID === item.metadata.localBlobID,
+            );
             if (pluginResponseDataContentIndex !== -1) {
               options.duplicateBlobPath = [
                 ...path,
@@ -221,13 +200,7 @@ export const collectLocalBlobAttachments = (chat) => {
               localBlobAttachments.push({
                 localBlobID: item.metadata.localBlobID,
                 metadata: item.metadata,
-                path: [
-                  ...path,
-                  "threads",
-                  index,
-                  "userMessageContent",
-                  partIndex,
-                ],
+                path: [...path, "threads", index, "userMessageContent", partIndex],
               });
             }
           });

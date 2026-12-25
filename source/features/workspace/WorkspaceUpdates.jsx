@@ -10,8 +10,8 @@ import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { CenteredFeedMessage } from "../../shared/ui/layout/CenteredFeedMessage.jsx";
-import { UpdateIconBadge } from "../../shared/ui/layout/UpdateIconBadge.jsx";
+import { CenteredFeedMessage } from "./ui/CenteredFeedMessage.jsx";
+import { UpdateIconBadge } from "./ui/UpdateIconBadge.jsx";
 import {
   NewVersionFooter,
   UpdateLinkArrow,
@@ -53,18 +53,12 @@ export function WorkspaceUpdates({
           <Trans id="3ePd3I" /* What's new */ />
         </Heading>
       </WhatsNewSection>
-      <UpdatesScrollArea
-        ref={divRef}
-        tabIndex={-1}
-        aria-busy={isMessageSkeletonOpen}
-      >
+      <UpdatesScrollArea ref={divRef} tabIndex={-1} aria-busy={isMessageSkeletonOpen}>
         <ResponsiveGrid columns={1} position="relative">
           <MessageSkeleton
             visible={isMessageSkeletonOpen}
             className={
-              isMessageSkeletonOpen
-                ? "col-start-1 row-start-1"
-                : "absolute inset-0 overflow-hidden"
+              isMessageSkeletonOpen ? "col-start-1 row-start-1" : "absolute inset-0 overflow-hidden"
             }
           />
           <UpdatesContent opacity={isMessageSkeletonOpen ? "none" : "full"}>
@@ -73,10 +67,7 @@ export function WorkspaceUpdates({
                 <Trans id="Z3FXyt" /* Loading... */ />
               </ScreenReaderText>
             ) : matches ? (
-              <ol
-                data-element-id="workspace-changelog-update-list"
-                className="space-y-0.5"
-              >
+              <ol data-element-id="workspace-changelog-update-list" className="space-y-0.5">
                 {updates.map((update) => (
                   <li
                     data-element-id="workspace-changelog-update-item"

@@ -3,10 +3,7 @@ import { useState } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
 import { ShareOutlineIcon } from "../../../shared/icons/ReactIconsMediumPack.js";
 import { collectLocalBlobAttachments } from "../../../services/storage/chatStorageHelpers.js";
-import {
-  getBlobAsDataURL,
-  getPluginFunctions,
-} from "../../../services/storage/ChatStorage.jsx";
+import { getBlobAsDataURL, getPluginFunctions } from "../../../services/storage/ChatStorage.js";
 import { collectReferencedAttachmentIds } from "../../attachments/AttachmentReferenceResolver.js";
 import { cloneValue } from "../../../shared/utils/data.js";
 import { md5Hash } from "../../../shared/utils/encryption.js";
@@ -31,11 +28,10 @@ import { FieldLabel } from "../../../shared/ui/FieldLabel.jsx";
 import { List } from "../../../shared/ui/List.jsx";
 import { BoldErrorMessage } from "../../../shared/ui/layout/BoldErrorMessage.jsx";
 import { RaisedTextField } from "../../../shared/ui/fields/RaisedTextField.jsx";
-import { ShareDoneHeading } from "../../../shared/ui/layout/ShareDoneHeading.jsx";
+import { ShareDoneHeading } from "../ui/ShareDoneHeading.jsx";
 
 function findPluginOfToolCall({ plugins, toolCall }) {
-  if (toolCall?.pluginUUID)
-    return plugins.find((plugin) => plugin.uuid === toolCall.pluginUUID);
+  if (toolCall?.pluginUUID) return plugins.find((plugin) => plugin.uuid === toolCall.pluginUUID);
   const name = toolCall?.function?.name;
   if (name)
     return plugins.find((plugin) =>
@@ -60,11 +56,7 @@ function hidePluginUsageInMessages({ messages, plugins }) {
   });
 }
 
-export function CloudShare({
-  chatData,
-  onOpenManageSharedLinks,
-  showManageSharedLinks,
-}) {
+export function CloudShare({ chatData, onOpenManageSharedLinks, showManageSharedLinks }) {
   const [responseData, setResponseData] = useState(null);
   const [isShareLinkCopied, setIsShareLinkCopied] = useState(false);
   const [isDeleteLinkCopied, setIsDeleteLinkCopied] = useState(false);
@@ -78,9 +70,7 @@ export function CloudShare({
     setIsSharing(true);
     setUserMessage("");
     try {
-      const apiOrigin = getApiOrigin(
-        chatRuntimeContext.serverHostConfig?.orgURL,
-      );
+      const apiOrigin = getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL);
       const cloneValueResult = cloneValue(chatData);
       cloneValueResult.messages = hidePluginUsageInMessages({
         messages: cloneValueResult.messages,
@@ -91,19 +81,16 @@ export function CloudShare({
         collectReferencedAttachmentIds(cloneValueResult.messages),
       );
       let hasMissingAttachment = false;
-      for (const localBlobAttachment of collectLocalBlobAttachments(
-        cloneValueResult,
-      )) {
-        const blobAsDataURL = await getBlobAsDataURL(
-          localBlobAttachment.localBlobID,
-        ).catch((error) => {
-          console.error("Failed to read shared chat attachment", error);
-          return null;
-        });
-        for (const path of [
-          localBlobAttachment.path,
-          localBlobAttachment.duplicateBlobPath,
-        ].filter(Boolean))
+      for (const localBlobAttachment of collectLocalBlobAttachments(cloneValueResult)) {
+        const blobAsDataURL = await getBlobAsDataURL(localBlobAttachment.localBlobID).catch(
+          (error) => {
+            console.error("Failed to read shared chat attachment", error);
+            return null;
+          },
+        );
+        for (const path of [localBlobAttachment.path, localBlobAttachment.duplicateBlobPath].filter(
+          Boolean,
+        ))
           ObjectPathPatcher({
             object: cloneValueResult,
             path,
@@ -145,9 +132,7 @@ export function CloudShare({
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        setUserMessage(
-          responseData.userMessage || i18n._(somethingWentWrongMessage),
-        );
+        setUserMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
         setIsSharing(false);
         return;
       }
@@ -206,9 +191,7 @@ export function CloudShare({
           <Stack my="4">
             <SplitRow>
               <Stack textSize="sm" weight="semibold" my="2">
-                <Trans
-                  id="uYL3GC" /* Your Public Link: (tap below to copy) */
-                />
+                <Trans id="uYL3GC" /* Your Public Link: (tap below to copy) */ />
               </Stack>
               <div>
                 {isShareLinkCopied
@@ -222,9 +205,7 @@ export function CloudShare({
               data-element-id="cloud-share-share-link-input"
               onClick={() => {
                 setIsShareLinkCopied(true);
-                navigator.clipboard?.writeText(
-                  apiOrigin + responseData.shareLink,
-                );
+                navigator.clipboard?.writeText(apiOrigin + responseData.shareLink);
               }}
               value={apiOrigin + responseData.shareLink}
               readOnly={true}
@@ -247,9 +228,7 @@ export function CloudShare({
               data-element-id="cloud-share-delete-link-input"
               onClick={() => {
                 setIsDeleteLinkCopied(true);
-                navigator.clipboard?.writeText(
-                  apiOrigin + responseData.deleteLink,
-                );
+                navigator.clipboard?.writeText(apiOrigin + responseData.deleteLink);
               }}
               value={apiOrigin + responseData.deleteLink}
               readOnly={true}
@@ -313,9 +292,7 @@ export function CloudShare({
                 onChange={() => setIsChecked(!isChecked)}
               />
               <span>
-                <Trans
-                  id="ow9Olb" /* I understand my chat will be made public */
-                />
+                <Trans id="ow9Olb" /* I understand my chat will be made public */ />
               </span>
             </FieldLabel>
           </CenteredRow>

@@ -11,9 +11,9 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { ConnectionField } from "../../shared/ui/fields/ConnectionField.jsx";
-import { ConnectionSecretInput } from "../../shared/ui/fields/ConnectionSecretInput.jsx";
-import { FormFieldLabel } from "../../shared/ui/fields/FormFieldLabel.jsx";
+import { ConnectionField } from "./ui/ConnectionField.jsx";
+import { ConnectionSecretInput } from "./ui/ConnectionSecretInput.jsx";
+import { FormFieldLabel } from "./ui/FormFieldLabel.jsx";
 import { RemoveTextButton } from "../../shared/ui/buttons/RemoveTextButton.jsx";
 import {
   CallbackUrlText,
@@ -28,12 +28,7 @@ import {
   McpNewHeaderAddButton,
 } from "./McpConnectionFormElements.jsx";
 
-export function McpConnectionForm({
-  onClose,
-  onSubmit,
-  connection,
-  callbackURL,
-}) {
+export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }) {
   const { _: translate } = useLingui();
   const hasConnection = !!connection;
   const [url, setUrl] = useState("");
@@ -166,12 +161,7 @@ export function McpConnectionForm({
             })}
       </McpFormHeading>
       {errorMessage ? <McpFormError>{errorMessage}</McpFormError> : null}
-      <Stack
-        as="form"
-        data-element-id="mcp-new-connection-form"
-        onSubmit={handleSubmit}
-        space="4"
-      >
+      <Stack as="form" data-element-id="mcp-new-connection-form" onSubmit={handleSubmit} space="4">
         <Row className="flex-row" gap="2">
           <Row gap="4">
             {src ? (
@@ -306,9 +296,7 @@ export function McpConnectionForm({
                           data-element-id="mcp-new-header-name-input"
                           type="text"
                           value={headerRow.key}
-                          onChange={(event) =>
-                            updateItems(index, "key", event.target.value)
-                          }
+                          onChange={(event) => updateItems(index, "key", event.target.value)}
                           placeholder={translate({
                             id: "HUk3sK" /* Header name */,
                           })}
@@ -318,9 +306,7 @@ export function McpConnectionForm({
                           data-element-id="mcp-new-header-value-input"
                           type="text"
                           value={headerRow.value}
-                          onChange={(event) =>
-                            updateItems(index, "value", event)
-                          }
+                          onChange={(event) => updateItems(index, "value", event)}
                           placeholder={translate({
                             id: "odaos8" /* Header value */,
                           })}
@@ -332,9 +318,7 @@ export function McpConnectionForm({
                             type="button"
                             onClick={() => {
                               setHeaderRows(
-                                headerRows.filter(
-                                  (row, rowIndex) => rowIndex !== index,
-                                ),
+                                headerRows.filter((row, rowIndex) => rowIndex !== index),
                               );
                             }}
                             padding="cozy"

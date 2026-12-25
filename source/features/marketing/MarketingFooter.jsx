@@ -32,7 +32,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { Anchor } from "../../shared/ui/Anchor.jsx";
-import { FullSizeSprite } from "../../shared/ui/icons/FullSizeSprite.jsx";
+import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
 import { PingRing } from "../../shared/ui/text/PingRing.jsx";
 import {
   CopyrightAllRigColumn,
@@ -175,11 +175,7 @@ export function MarketingFooter({
                   </CenteredRow>
                 </div>
                 <Column className="md:col-span-2" gap="2" gapLg="4">
-                  <Paragraph
-                    layout="start"
-                    scale="sm"
-                    className="text-slate-200"
-                  >
+                  <Paragraph layout="start" scale="sm" className="text-slate-200">
                     <Trans
                       id="1eJWrj" /* Get notified about new features and future giveaways by subscribing to our newsletter 👇 */
                     />
@@ -208,9 +204,7 @@ export function MarketingFooter({
                     <PageFooterNewsletterSubmitButton
                       data-element-id="page-footer-newsletter-submit-button"
                       type="submit"
-                      disabled={
-                        isSubmitting || (showOnVerifyRefreshKey && !cfToken)
-                      }
+                      disabled={isSubmitting || (showOnVerifyRefreshKey && !cfToken)}
                     >
                       {isSubmitting
                         ? _({
@@ -221,10 +215,7 @@ export function MarketingFooter({
                           })}
                     </PageFooterNewsletterSubmitButton>
                     {showOnVerifyRefreshKey ? (
-                      <TurnstileWidget
-                        onVerify={onVerify}
-                        refreshKey={refreshKey}
-                      />
+                      <TurnstileWidget onVerify={onVerify} refreshKey={refreshKey} />
                     ) : null}
                   </WrappingRow>
                 </Column>
@@ -272,12 +263,7 @@ export function MarketingFooter({
                   <Trans id="Y5Q-jJ" /* Your personal AI workspace */ />
                 </Paragraph>
               </Column>
-              <Row
-                as="ul"
-                position="relative"
-                layer="10"
-                extraClassName="flex-row"
-              >
+              <Row as="ul" position="relative" layer="10" extraClassName="flex-row">
                 {socialLinks.map((socialLink) => (
                   <li className="-ms-2" key={socialLink.name}>
                     <PageFooterSocialLink
@@ -308,13 +294,7 @@ export function MarketingFooter({
                   </Text>
                 </li>
                 {REVIEW_SITE_BADGES.map(({ name, stars, smallLogo }) => (
-                  <Row
-                    as="li"
-                    gap="2"
-                    textSize="sm"
-                    cursor="default"
-                    key={name}
-                  >
+                  <Row as="li" gap="2" textSize="sm" cursor="default" key={name}>
                     <Text block w="5" noShrink>
                       <FullSizeSprite src={smallLogo} />
                     </Text>

@@ -13,8 +13,8 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { RecordingActionButton } from "../../shared/ui/buttons/RecordingActionButton.jsx";
-import { RecordingControlPill } from "../../shared/ui/layout/RecordingControlPill.jsx";
+import { RecordingActionButton } from "./ui/RecordingActionButton.jsx";
+import { RecordingControlPill } from "./ui/RecordingControlPill.jsx";
 import {
   SorryYourBrowserDeviceDoesNoSection,
   StartTalkingCard,
@@ -22,16 +22,11 @@ import {
   VoiceRecordingTextIndicatorCard,
 } from "./VoiceRecordingIconIndicatorViewElements.jsx";
 
-export function VoiceRecorder({
-  startRecordOnMount,
-  onCancel,
-  onTextAvailable,
-}) {
+export function VoiceRecorder({ startRecordOnMount, onCancel, onTextAvailable }) {
   const [isListening, setIsListening] = useState(false);
   const [interimText, setInterimText] = useState("");
   const [index, setIndex] = useState("");
-  const [isRecognitionUnavailable, setIsRecognitionUnavailable] =
-    useState(false);
+  const [isRecognitionUnavailable, setIsRecognitionUnavailable] = useState(false);
   const [voiceLanguage] = useVoiceLanguage("en-US");
   const ref = useRef(null);
   const isListeningRef = useRef(false);
@@ -49,10 +44,8 @@ export function VoiceRecorder({
       ref.current.onstart = function () {};
       ref.current.onresult = function (recognitionEvent) {
         for (
-          var index =
-              previousTextRef.current + (previousTextRef.current ? "\n" : ""),
-            interimText =
-              previousTextRef.current + (previousTextRef.current ? "\n" : ""),
+          var index = previousTextRef.current + (previousTextRef.current ? "\n" : ""),
+            interimText = previousTextRef.current + (previousTextRef.current ? "\n" : ""),
             resultIndex = recognitionEvent.resultIndex;
           resultIndex < recognitionEvent.results.length;
           ++resultIndex
@@ -119,9 +112,7 @@ export function VoiceRecorder({
   const updateFlag = (isCancelled) => {
     isListeningRef.current = false;
     const amount =
-      interimText && !index.includes(interimText.trim())
-        ? index + " " + interimText.trim()
-        : index;
+      interimText && !index.includes(interimText.trim()) ? index + " " + interimText.trim() : index;
     setIsListening(false);
     ref.current?.stop();
     if (!isCancelled) {
@@ -132,9 +123,7 @@ export function VoiceRecorder({
     <div>
       <Stack textAlign="center" my="2">
         <RecordingControlPill data-element-id="voice-recording-icon-indicator">
-          <MicrophoneIcon
-            className={"w-8 h-8 " + (isListening ? "animate-listening" : "")}
-          />
+          <MicrophoneIcon className={"w-8 h-8 " + (isListening ? "animate-listening" : "")} />
         </RecordingControlPill>
         {isListening ? (
           <VoiceRecordingTextIndicatorCard data-element-id="voice-recording-text-indicator">

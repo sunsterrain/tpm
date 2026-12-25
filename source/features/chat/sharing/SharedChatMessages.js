@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createSearchRegex } from "../../../services/storage/chatStorageHelpers.js";
-import { findSearchMatchInChat } from "../../../services/storage/ChatStorage.jsx";
+import { findSearchMatchInChat } from "../../../services/storage/ChatStorage.js";
 import { useInstalledPlugins } from "../../plugins/useInstalledPlugins.js";
 import { useUserCharacters } from "../../agents/useUserCharacters.js";
 
@@ -24,10 +24,9 @@ export function SharedChatMessages({
           return;
         }
         if (chatData.character) {
-          const found = [
-            ...(systemCharacters || []),
-            ...(userCharacters || []),
-          ].find((item) => item.id === chatData.character.id);
+          const found = [...(systemCharacters || []), ...(userCharacters || [])].find(
+            (item) => item.id === chatData.character.id,
+          );
           if (found) {
             chatData.character = found;
           }

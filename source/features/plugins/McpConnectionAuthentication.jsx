@@ -1,9 +1,6 @@
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.jsx";
-import {
-  SidebarIconButton,
-  SidebarThemedIconButton,
-} from "../../shared/ui/SidebarIconButton.jsx";
+import { SidebarIconButton, SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { ArrowUpRightIcon } from "../../shared/icons/ArrowUpRightIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -11,7 +8,7 @@ import { Popover } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
-import { RefreshIcon } from "../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { handleRemoveItem } from "../chat/generation/handleRemoveItem.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { TokenExpirationStatus } from "./TokenExpirationStatus.jsx";
@@ -22,9 +19,9 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { ConnectionStatusRow } from "../../shared/ui/layout/ConnectionStatusRow.jsx";
+import { ConnectionStatusRow } from "./ui/ConnectionStatusRow.jsx";
 import { IconPopoverTrigger } from "../../shared/ui/buttons/IconPopoverTrigger.jsx";
-import { SpinningRefreshIcon } from "../../shared/ui/icons/SpinningRefreshIcon.jsx";
+import { SpinningRefreshIcon } from "./ui/SpinningRefreshIcon.jsx";
 import {
   McpAccountPicture,
   McpConnectionConnectorButton,
@@ -57,8 +54,7 @@ export function McpConnectionAuthentication({
   }, [connection.accessExpiredAt]);
   const expirationInfo = useMemo(() => {
     if (!connection.accessExpiredAt) return null;
-    const amount =
-      new Date(connection.accessExpiredAt).getTime() - date.getTime();
+    const amount = new Date(connection.accessExpiredAt).getTime() - date.getTime();
     const matches = amount <= 0;
     let remainingTime = _({
       id: "M1RnFv" /* Expired */,
@@ -113,8 +109,7 @@ export function McpConnectionAuthentication({
     if (authURL && !isAuthorizing) {
       setIsAuthorizing(true);
       try {
-        const initiateOAuthAndWaitForCallbackResult =
-          await handleRemoveItem(authURL);
+        const initiateOAuthAndWaitForCallbackResult = await handleRemoveItem(authURL);
         if (initiateOAuthAndWaitForCallbackResult.error) {
           const error_description =
             initiateOAuthAndWaitForCallbackResult.error_description ||
@@ -179,9 +174,7 @@ export function McpConnectionAuthentication({
           padding="4"
           rounded="xl"
           className={joinClassNames(
-            authURL
-              ? "bg-yellow-50 dark:bg-yellow-400/20"
-              : "bg-blue-50 dark:bg-blue-400/20",
+            authURL ? "bg-yellow-50 dark:bg-yellow-400/20" : "bg-blue-50 dark:bg-blue-400/20",
           )}
         >
           <Stack grow>
@@ -191,9 +184,7 @@ export function McpConnectionAuthentication({
                   <Trans id="TOWTDS" /* Authentication Required */ />
                 </p>
                 <Paragraph tone="warningInk" scale="xs" mt="1">
-                  <Trans
-                    id="zoFe7D" /* This connection requires OAuth authentication. */
-                  />
+                  <Trans id="zoFe7D" /* This connection requires OAuth authentication. */ />
                 </Paragraph>
               </Stack>
             ) : isConnected ? null : (
@@ -229,9 +220,7 @@ export function McpConnectionAuthentication({
                   )}
                 </Paragraph>
                 <Paragraph tone="heading" scale="xs" mt="1">
-                  <Trans
-                    id="iF3hpY" /* Connect to discover available tools. */
-                  />
+                  <Trans id="iF3hpY" /* Connect to discover available tools. */ />
                 </Paragraph>
               </Stack>
             )}
@@ -456,12 +445,8 @@ export function McpConnectionAuthentication({
                         fullWidth
                         scale="sm"
                         align="start"
-                        cursor={
-                          isDisconnecting || disabled ? "notAllowed" : undefined
-                        }
-                        opacity={
-                          isDisconnecting || disabled ? "half" : undefined
-                        }
+                        cursor={isDisconnecting || disabled ? "notAllowed" : undefined}
+                        opacity={isDisconnecting || disabled ? "half" : undefined}
                       >
                         {isDisconnecting ? (
                           <>

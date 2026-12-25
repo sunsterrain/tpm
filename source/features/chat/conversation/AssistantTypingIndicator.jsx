@@ -1,17 +1,13 @@
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { AssistantTypingIcon } from "./AssistantTypingIcon.jsx";
-import { AnimatedEllipsis } from "../../../shared/ui/AnimatedEllipsis.jsx";
+import { AnimatedEllipsis } from "../ui/AnimatedEllipsis.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Transition } from "@headlessui/react";
 import { Fragment, useEffect, useState } from "react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 
-export function AssistantTypingIndicator({
-  loading,
-  isAssistantTyping,
-  assistantTitle,
-}) {
+export function AssistantTypingIndicator({ loading, isAssistantTyping, assistantTitle }) {
   const { _ } = useLingui();
   const [show, setShow] = useState(false);
   const assistantName =

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
 import { readFileAsDataURL } from "../../attachments/AttachmentContentBuilders.js";
-import { getBlobAsDataURL } from "../../../services/storage/ChatStorage.jsx";
+import { getBlobAsDataURL } from "../../../services/storage/ChatStorage.js";
 import { extractAttachmentRefIds } from "../../attachments/AttachmentReferenceResolver.js";
 import { shareTypes } from "../../backup/dataTypes.js";
 import { formatBytes } from "../../../shared/utils/text.js";
@@ -24,7 +24,7 @@ import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { FieldLabel } from "../../../shared/ui/FieldLabel.jsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { ShareFieldLabel } from "../../../shared/ui/fields/ShareFieldLabel.jsx";
+import { ShareFieldLabel } from "../ui/ShareFieldLabel.jsx";
 import {
   ShareArtifactDescriptionText,
   ShareArtifactHeading,
@@ -87,10 +87,7 @@ export function ShareArtifact({
           };
         } else {
           metadata.base64 = attachmentRegistryEntry?.metadata?.base64;
-          if (
-            !metadata.base64 &&
-            attachmentRegistryEntry?.metadata?.localBlobID
-          ) {
+          if (!metadata.base64 && attachmentRegistryEntry?.metadata?.localBlobID) {
             metadata.base64 = await getBlobAsDataURL(
               attachmentRegistryEntry.metadata.localBlobID,
             ).catch((error) => {
@@ -98,12 +95,7 @@ export function ShareArtifact({
               return null;
             });
           }
-          if (
-            !(
-              metadata.base64 ||
-              typeof attachmentRegistryEntry?.text != "string"
-            )
-          ) {
+          if (!(metadata.base64 || typeof attachmentRegistryEntry?.text != "string")) {
             metadata.base64 = await readFileAsDataURL(
               new Blob([attachmentRegistryEntry.text], {
                 type: metadata.type || "text/plain",
@@ -127,8 +119,7 @@ export function ShareArtifact({
         };
       }
       const response = await fetch(
-        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-          "/api/cloud/shared_artifacts",
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/api/cloud/shared_artifacts",
         {
           body: JSON.stringify({
             source,
@@ -155,10 +146,7 @@ export function ShareArtifact({
       if (response.status >= 400) {
         const responseData = await response.json();
         const NumberResult = Number(responseData.maxShares);
-        if (
-          responseData.error === "artifact_share_daily_limit" &&
-          NumberResult > 0
-        ) {
+        if (responseData.error === "artifact_share_daily_limit" && NumberResult > 0) {
           setErrorMessage(
             CoreI18n._({
               id: "Uf_P20" /* You can share up to {maxShares} artifacts in 24 hours. Try again later. */,
@@ -197,10 +185,7 @@ export function ShareArtifact({
           setIsStorageLimitReached(true);
         }
         const NumberResult2 = Number(responseData.maxBytes);
-        if (
-          responseData.error === "artifact_storage_limit" &&
-          NumberResult2 > 0
-        ) {
+        if (responseData.error === "artifact_storage_limit" && NumberResult2 > 0) {
           const formatBytesResult = formatBytes(NumberResult2);
           setErrorMessage(
             CoreI18n._({
@@ -212,9 +197,7 @@ export function ShareArtifact({
           );
           return;
         }
-        setErrorMessage(
-          responseData.userMessage || i18n._(somethingWentWrongMessage),
-        );
+        setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
         return;
       }
       if (!response.ok) {
@@ -223,9 +206,7 @@ export function ShareArtifact({
       }
       const responseData = await response.json();
       const artifactURL =
-        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-        "/artifacts/" +
-        responseData.id;
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/artifacts/" + responseData.id;
       setShareURL(artifactURL);
     } catch (error) {
       setErrorMessage(i18n._(somethingWentWrongMessage));
@@ -251,9 +232,7 @@ export function ShareArtifact({
         </ShareArtifactHeading>
         <Paragraph mt="1" scale="sm" tone="grayMuted">
           {shareURL ? (
-            <Trans
-              id="zSQM3H" /* Anyone with this link can view a snapshot of the artifact. */
-            />
+            <Trans id="zSQM3H" /* Anyone with this link can view a snapshot of the artifact. */ />
           ) : (
             <Trans
               id="aoLbaE" /* Create a public link to this snapshot. Later edits in your chat will not update the link. */

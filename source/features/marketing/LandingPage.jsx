@@ -34,19 +34,19 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { GradientDot } from "../../shared/ui/common/GradientDot.jsx";
-import { BottomBannerImage } from "../../shared/ui/common/BottomBannerImage.jsx";
+import { GradientDot } from "./ui/GradientDot.jsx";
+import { BottomBannerImage } from "./ui/BottomBannerImage.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
-import { GradientDotBadge } from "../../shared/ui/blocks/GradientDotBadge.jsx";
-import { LandingFadeSlide } from "../../shared/ui/layout/LandingFadeSlide.jsx";
-import { LandingFrostedBackdrop } from "../../shared/ui/layout/LandingFrostedBackdrop.jsx";
-import { LandingRingBadge } from "../../shared/ui/layout/LandingRingBadge.jsx";
-import { LandingScreenshotFrame } from "../../shared/ui/layout/LandingScreenshotFrame.jsx";
-import { LandingScreenshotInset } from "../../shared/ui/layout/LandingScreenshotInset.jsx";
-import { LandingSection } from "../../shared/ui/layout/LandingSection.jsx";
-import { LandingSquareFigure } from "../../shared/ui/layout/LandingSquareFigure.jsx";
+import { GradientDotBadge } from "./ui/GradientDotBadge.jsx";
+import { LandingFadeSlide } from "./ui/LandingFadeSlide.jsx";
+import { LandingFrostedBackdrop } from "./ui/LandingFrostedBackdrop.jsx";
+import { LandingRingBadge } from "./ui/LandingRingBadge.jsx";
+import { LandingScreenshotFrame } from "./ui/LandingScreenshotFrame.jsx";
+import { LandingScreenshotInset } from "./ui/LandingScreenshotInset.jsx";
+import { LandingSection } from "./ui/LandingSection.jsx";
+import { LandingSquareFigure } from "./ui/LandingSquareFigure.jsx";
 import { ResponsiveCenteredRow } from "../../shared/ui/layout/ResponsiveCenteredRow.jsx";
-import { SlidingArrowRight } from "../../shared/ui/icons/SlidingArrowRight.jsx";
+import { SlidingArrowRight } from "./ui/SlidingArrowRight.jsx";
 import {
   AgentsFeatureCard,
   FeatureGroupList,
@@ -116,29 +116,16 @@ export function LandingPage({
     trackVercelEvent("landing-get-lifetime-license-clicked");
     setOpenBuy(true);
   };
-  function LandingFeatureTabs({
-    title,
-    items,
-    className,
-    showImageFirst = false,
-  }) {
+  function LandingFeatureTabs({ title, items, className, showImageFirst = false }) {
     const [openIndex, setOpenIndex] = useState(0);
     return (
       <Stack space="10" maxWidth="6xl" mx="auto">
         <LandingSectionTitle>{title}</LandingSectionTitle>
         <LandingFeatureGrid className={joinClassNames(className)}>
-          <Column
-            gapY="2"
-            className={joinClassNames(
-              showImageFirst ? "sm:order-2" : "sm:order-1",
-            )}
-          >
+          <Column gapY="2" className={joinClassNames(showImageFirst ? "sm:order-2" : "sm:order-1")}>
             {items.map((item, index) => (
               <Stack position="relative" group key={index}>
-                <details
-                  open={openIndex === index}
-                  className={joinClassNames("group no-marker")}
-                >
+                <details open={openIndex === index} className={joinClassNames("group no-marker")}>
                   <LandingFeatureTabSummary
                     data-element-id="landing-feature-tab"
                     data-element-key={item.id}
@@ -266,11 +253,7 @@ export function LandingPage({
                 weight={featureGroup?.type === "group" ? "semibold" : undefined}
                 className={joinClassNames(
                   "text-slate-100",
-                  featureGroup?.type === "group"
-                    ? index === 0
-                      ? ""
-                      : "mt-5"
-                    : "",
+                  featureGroup?.type === "group" ? (index === 0 ? "" : "mt-5") : "",
                 )}
                 key={index}
               >
@@ -297,9 +280,7 @@ export function LandingPage({
   }
   const renderBanner = () => (
     <>
-      {withBanner ? (
-        <LandingSaleBannerButton onClick={handleThemedButtonClick} />
-      ) : null}
+      {withBanner ? <LandingSaleBannerButton onClick={handleThemedButtonClick} /> : null}
       {withHero ? (
         <>
           <div
@@ -310,11 +291,7 @@ export function LandingPage({
           />
           <LandingLogoSection>
             <LandingLogoRow>
-              <LandingLogoImage
-                decoding="async"
-                src="/logo.png"
-                alt="TypingMind"
-              />
+              <LandingLogoImage decoding="async" src="/logo.png" alt="TypingMind" />
               <div className="text-base md:text-xl">
                 <LandingLogoTyping>Typing</LandingLogoTyping>
                 <LandingLogoMind>Mind</LandingLogoMind>
@@ -329,9 +306,7 @@ export function LandingPage({
                     data-tooltip-content={_({
                       id: "VSZEwA" /* Explore our solution for teams */,
                     })}
-                    href={localizeHref(
-                      "https://custom.typingmind.com/?ref=typingmind",
-                    )}
+                    href={localizeHref("https://custom.typingmind.com/?ref=typingmind")}
                   >
                     <Trans id="2OR4ny" /* For Teams */ />
                   </LandingTeamSolutionLink>
@@ -424,11 +399,7 @@ export function LandingPage({
           <LandingSectionSpacer />
         </>
       ) : null}
-      <LandingBuyLicenseButton
-        p={handleThemedButtonClick}
-        ctaText={ctaText}
-        _={_}
-      />
+      <LandingBuyLicenseButton p={handleThemedButtonClick} ctaText={ctaText} _={_} />
       <LandingSectionSpacer />
       <TrustedBySection as="section">
         <TrustedByColumn>
@@ -706,11 +677,7 @@ export function LandingPage({
         </ThemedButton>
       </PowerfulFeaturesSection>
       <LandingSectionSpacer />
-      <LandingTrustpilotReviewLink
-        _={_}
-        p={handleThemedButtonClick}
-        ctaText={ctaText}
-      />
+      <LandingTrustpilotReviewLink _={_} p={handleThemedButtonClick} ctaText={ctaText} />
       <LandingSectionSpacer />
       <LandingSection space="8">
         <LandingRingBadge mx="auto">
@@ -782,8 +749,7 @@ export function LandingPage({
               description: _({
                 id: "7yyLtw" /* Give your AI agent a voice with text-to-speech capabilities. Enable natural voice interact... */,
               }),
-              image:
-                "/assets/landing-page/add-text-to-speech-to-ai-agents.webp",
+              image: "/assets/landing-page/add-text-to-speech-to-ai-agents.webp",
             },
             {
               text: _({
@@ -905,11 +871,7 @@ export function LandingPage({
               />
             </PrivacyFirst0AiWorkspace0Heading>
             <LandingSideFigure>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/assets/landing-page/McnjaoL.webp"
-              />
+              <img loading="lazy" decoding="async" src="/assets/landing-page/McnjaoL.webp" />
             </LandingSideFigure>
           </Column>
           <Column gap="8" mtAt860="16">
@@ -944,9 +906,7 @@ export function LandingPage({
             ].map((item, index) => (
               <Column textAlign="start" gap="1" key={index}>
                 <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
-                <h5 className="text-2xl sm:text-3xl font-medium">
-                  {item.title}
-                </h5>
+                <h5 className="text-2xl sm:text-3xl font-medium">{item.title}</h5>
                 <p className="text-slate-600">{item.description}</p>
               </Column>
             ))}

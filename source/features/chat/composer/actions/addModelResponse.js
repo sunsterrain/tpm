@@ -4,7 +4,7 @@ export function addModelResponse(
   {
     persistMessages,
     createResponseGenerator,
-    readActiveModelParameters,
+    getActiveModelParameters,
     getErrorMessage,
     chatController,
     chatID,
@@ -34,7 +34,7 @@ export function addModelResponse(
         : item,
     ),
   );
-  const activeModelParameters = readActiveModelParameters({
+  const activeModelParameters = getActiveModelParameters({
     modelID: result.model,
   });
   const responseGenerator = createResponseGenerator({

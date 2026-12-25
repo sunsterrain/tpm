@@ -6,10 +6,10 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { ShrinkableStartBox } from "../../../shared/ui/common/ShrinkableStartBox.jsx";
-import { ContainedImage } from "../../../shared/ui/common/ContainedImage.jsx";
-import { SettingExplanation } from "../../../shared/ui/layout/SettingExplanation.jsx";
-import { SettingsOutlineCard } from "../../../shared/ui/layout/SettingsOutlineCard.jsx";
+import { ShrinkableStartBox } from "../ui/ShrinkableStartBox.jsx";
+import { ContainedImage } from "../ui/ContainedImage.jsx";
+import { SettingExplanation } from "../ui/SettingExplanation.jsx";
+import { SettingsOutlineCard } from "../ui/SettingsOutlineCard.jsx";
 import {
   AgentMemoryIcon,
   AgentMemoryPicture,
@@ -53,10 +53,7 @@ export function SettingsMemoryGlobalToggle() {
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
                 <Row gapX="2" pe="2">
-                  <GlobeIcon
-                    className="h-6 w-6 shrink-0 text-green-500"
-                    aria-hidden="true"
-                  />
+                  <GlobeIcon className="h-6 w-6 shrink-0 text-green-500" aria-hidden="true" />
                   <div>
                     {i18n._({
                       id: "MqHdML" /* Global memory */,
@@ -78,11 +75,7 @@ export function SettingsMemoryGlobalToggle() {
             </SettingExplanation>
           </ShrinkableStartBox>
           <GlobalMemoryPicture>
-            <ContainedImage
-              src="/assets/memory/global-memory.svg"
-              alt={""}
-              aria-hidden="true"
-            />
+            <ContainedImage src="/assets/memory/global-memory.svg" alt={""} aria-hidden="true" />
           </GlobalMemoryPicture>
         </ResponsiveGrid>
       </SettingsOutlineCard>
@@ -126,11 +119,7 @@ export function SettingsMemoryGlobalToggle() {
             </SettingExplanation>
           </ShrinkableStartBox>
           <AgentMemoryPicture>
-            <ContainedImage
-              src="/assets/memory/agent-memory.svg"
-              alt={""}
-              aria-hidden="true"
-            />
+            <ContainedImage src="/assets/memory/agent-memory.svg" alt={""} aria-hidden="true" />
           </AgentMemoryPicture>
         </ResponsiveGrid>
       </SettingsOutlineCard>
@@ -174,11 +163,7 @@ export function SettingsMemoryGlobalToggle() {
             </SettingExplanation>
           </ShrinkableStartBox>
           <ProjectMemoryPicture>
-            <ContainedImage
-              src="/assets/memory/project-memory.svg"
-              alt={""}
-              aria-hidden="true"
-            />
+            <ContainedImage src="/assets/memory/project-memory.svg" alt={""} aria-hidden="true" />
           </ProjectMemoryPicture>
         </ResponsiveGrid>
       </SettingsOutlineCard>

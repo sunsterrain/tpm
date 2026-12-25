@@ -17,30 +17,27 @@ import { Button } from "../../shared/ui/Button.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { TrailingMutedText } from "../../shared/ui/common/TrailingMutedText.jsx";
+import { TrailingMutedText } from "./ui/TrailingMutedText.jsx";
 import { DividedTable } from "../../shared/ui/common/DividedTable.jsx";
 import { RelativePaddedHeaderCell } from "../../shared/ui/common/RelativePaddedHeaderCell.jsx";
-import { SemiboldHeaderCell } from "../../shared/ui/common/SemiboldHeaderCell.jsx";
+import { SemiboldHeaderCell } from "./ui/SemiboldHeaderCell.jsx";
 import { RelativeHeaderCell } from "../../shared/ui/common/RelativeHeaderCell.jsx";
-import { DividedTableBody } from "../../shared/ui/common/DividedTableBody.jsx";
+import { DividedTableBody } from "./ui/DividedTableBody.jsx";
 import { RelativePaddedCell } from "../../shared/ui/common/RelativePaddedCell.jsx";
-import { MutedTableCell } from "../../shared/ui/common/MutedTableCell.jsx";
+import { MutedTableCell } from "./ui/MutedTableCell.jsx";
 import { NarrowTableCell } from "../../shared/ui/common/NarrowTableCell.jsx";
-import { BackButton } from "../../shared/ui/blocks/BackButton.jsx";
+import { BackButton } from "./ui/BackButton.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { CenteredErrorNote } from "../../shared/ui/layout/CenteredErrorNote.jsx";
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.jsx";
-import { ChipIconButton } from "../../shared/ui/buttons/ChipIconButton.jsx";
-import { CompactCloseIcon } from "../../shared/ui/icons/CompactCloseIcon.jsx";
+import { ChipIconButton } from "./ui/ChipIconButton.jsx";
+import { CompactCloseIcon } from "./ui/CompactCloseIcon.jsx";
 import { GrayTableCell } from "../../shared/ui/common/GrayTableCell.jsx";
-import { HeaderSortIndicator } from "../../shared/ui/common/HeaderSortIndicator.jsx";
+import { HeaderSortIndicator } from "./ui/HeaderSortIndicator.jsx";
 import { LoadingOverlay } from "../../shared/ui/layout/LoadingOverlay.jsx";
-import { SmallTrashIcon } from "../../shared/ui/icons/SmallTrashIcon.jsx";
+import { SmallTrashIcon } from "./ui/SmallTrashIcon.jsx";
 import { UnderlinedTabButton } from "../../shared/ui/buttons/UnderlinedTabButton.jsx";
-import {
-  SharedLinksItemOpenLinkText,
-  SharedLinksTypeList,
-} from "./SharedLinksElements.jsx";
+import { SharedLinksItemOpenLinkText, SharedLinksTypeList } from "./SharedLinksElements.jsx";
 
 export function SharedLinks({ onBackButtonClicked }) {
   const { i18n } = useLingui();
@@ -139,8 +136,7 @@ export function SharedLinks({ onBackButtonClicked }) {
     setErrorMessage(null);
     try {
       const response = await fetch(
-        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-          "/api/shared-links",
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/api/shared-links",
         {
           headers: {
             "Content-Type": "application/json",
@@ -247,15 +243,9 @@ export function SharedLinks({ onBackButtonClicked }) {
           </Row>
         ))}
       </SharedLinksTypeList>
-      {errorMessage ? (
-        <CenteredErrorNote>{errorMessage}</CenteredErrorNote>
-      ) : null}
+      {errorMessage ? <CenteredErrorNote>{errorMessage}</CenteredErrorNote> : null}
       {sortedItems.length > 0 ? (
-        <Stack
-          layout="column"
-          gapY="4"
-          opacity={isLoading ? "muted" : undefined}
-        >
+        <Stack layout="column" gapY="4" opacity={isLoading ? "muted" : undefined}>
           <SplitRow
             gap="4"
             rounded="xl"
@@ -423,9 +413,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                         {item.title}
                       </Paragraph>
                     </GrayTableCell>
-                    <MutedTableCell>
-                      {new Date(item.createdAt).toLocaleString()}
-                    </MutedTableCell>
+                    <MutedTableCell>{new Date(item.createdAt).toLocaleString()}</MutedTableCell>
                     <NarrowTableCell>
                       <Row justify="end" spaceX="4">
                         <div>

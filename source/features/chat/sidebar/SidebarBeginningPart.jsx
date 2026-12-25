@@ -10,16 +10,13 @@ import { ArchiveDownloadIcon } from "../../agents/SkillInstallationDialog.jsx";
 import { CloseThinIcon } from "../../../shared/icons/ReactIconsMediumPack.js";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import { SearchIcon } from "../../../shared/icons/ClockSearchAndUtilityIcons.jsx";
-import { SidebarThemedIconButton } from "../../../shared/ui/SidebarIconButton.jsx";
-import {
-  getHueBackgroundColor,
-  nameToHexColor,
-} from "../../../shared/utils/colors.js";
+import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
+import { getHueBackgroundColor, nameToHexColor } from "../../../shared/utils/colors.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { MenuItem } from "@headlessui/react";
-import { IconTextButton } from "../../../shared/ui/IconTextButton.jsx";
+import { IconTextButton } from "../ui/IconTextButton.jsx";
 import { ChatBubbleIcon } from "../../../shared/icons/ChatBubbleIcon.jsx";
 import { UserProfileImage } from "../../account/UserProfileImage.jsx";
 import { ChatFilterSort } from "./ChatFilterSort.jsx";
@@ -208,10 +205,8 @@ export function SidebarBeginningPart({
           <div
             className={
               "jsx-7078ffb922cb3c38 " +
-              (joinClassNames(
-                "opacity-100 w-auto",
-                "flex items-center shrink-0 transition-all",
-              ) || "")
+              (joinClassNames("opacity-100 w-auto", "flex items-center shrink-0 transition-all") ||
+                "")
             }
           >
             {isSelecting ? (
@@ -263,9 +258,7 @@ export function SidebarBeginningPart({
                 data-element-key={tag.id}
                 onClick={(event) => {
                   setTags((previousTags) =>
-                    previousTags.filter(
-                      (previousTag) => previousTag.name !== tag.name,
-                    ),
+                    previousTags.filter((previousTag) => previousTag.name !== tag.name),
                   );
                 }}
                 style={{
@@ -278,9 +271,7 @@ export function SidebarBeginningPart({
               </SidebarTagFilterButton>
             ))}
             {selectedModelIDs.map((selectedModelID) => {
-              const found = models.find(
-                (model) => model.id === selectedModelID,
-              );
+              const found = models.find((model) => model.id === selectedModelID);
               return (
                 <SidebarModelFilterButton
                   data-element-id="sidebar-model-filter-button"
@@ -288,8 +279,7 @@ export function SidebarBeginningPart({
                   onClick={() => {
                     setSelectedModelIDs((previousSelectedModelIDs) =>
                       previousSelectedModelIDs.filter(
-                        (previousSelectedModelID) =>
-                          previousSelectedModelID !== selectedModelID,
+                        (previousSelectedModelID) => previousSelectedModelID !== selectedModelID,
                       ),
                     );
                   }}
@@ -310,8 +300,7 @@ export function SidebarBeginningPart({
               data-element-id="sidebar-select-all-checkbox"
               type="checkbox"
               checked={
-                selectedChatIDs.length > 0 &&
-                selectedChatIDs.length === filteredChats.length
+                selectedChatIDs.length > 0 && selectedChatIDs.length === filteredChats.length
               }
               onChange={() => {
                 if (selectedChatIDs.length !== filteredChats.length) {
@@ -349,10 +338,7 @@ export function SidebarBeginningPart({
                     ({selectedChatIDs.length})
                   </span>
                 </InlineRow>
-                <ChevronDownIcon
-                  className="w-[18px] h-[18px] flex-shrink-0"
-                  aria-hidden="true"
-                />
+                <ChevronDownIcon className="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true" />
               </SidebarBulkActionMenu>
               <PopTransition>
                 <AccountMenuPanel
@@ -370,9 +356,7 @@ export function SidebarBeginningPart({
                             onFolderSelected: async (targetFolderID) => {
                               await moveChatsToFolder(
                                 selectedChatIDs,
-                                targetFolderID === "ROOT"
-                                  ? null
-                                  : targetFolderID,
+                                targetFolderID === "ROOT" ? null : targetFolderID,
                               );
                               stopSelecting();
                             },
@@ -386,10 +370,7 @@ export function SidebarBeginningPart({
                           ) || "")
                         }
                       >
-                        <FolderMoveIcon
-                          className="w-4 h-4"
-                          aria-hidden="true"
-                        />
+                        <FolderMoveIcon className="w-4 h-4" aria-hidden="true" />
                         <span className="jsx-7078ffb922cb3c38">
                           <Trans id="_DMBqC" /* Move To Folder */ />
                         </span>
@@ -411,10 +392,7 @@ export function SidebarBeginningPart({
                             ) || "")
                           }
                         >
-                          <ArchiveBoxIcon
-                            className="w-4 h-4"
-                            aria-hidden="true"
-                          />
+                          <ArchiveBoxIcon className="w-4 h-4" aria-hidden="true" />
                           <span className="jsx-7078ffb922cb3c38">
                             <Trans id="5JOLV9" /* Unarchive */ />
                           </span>
@@ -436,10 +414,7 @@ export function SidebarBeginningPart({
                             ) || "")
                           }
                         >
-                          <ArchiveDownloadIcon
-                            className="w-4 h-4"
-                            aria-hidden="true"
-                          />
+                          <ArchiveDownloadIcon className="w-4 h-4" aria-hidden="true" />
                           <span className="jsx-7078ffb922cb3c38">
                             <Trans id="B495Gs" /* Archive */ />
                           </span>
@@ -460,10 +435,7 @@ export function SidebarBeginningPart({
                           ) || "")
                         }
                       >
-                        <DocumentExportIcon
-                          className="w-4 h-4"
-                          aria-hidden="true"
-                        />
+                        <DocumentExportIcon className="w-4 h-4" aria-hidden="true" />
                         <span className="jsx-7078ffb922cb3c38">
                           <Trans id="GS-Mus" /* Export */ />
                         </span>

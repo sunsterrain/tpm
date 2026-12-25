@@ -4,7 +4,7 @@ import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { ShuffleIcon } from "../../shared/icons/ShuffleIcon.jsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { SidebarIconButton } from "../../shared/ui/SidebarIconButton.jsx";
+import { SidebarIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import {
   SmallWarningTriangleIcon,
   SmallStackedDocumentsIcon,
@@ -17,7 +17,7 @@ import { resolveI18nLocale } from "./accountHelpers.js";
 import { ShareIcon } from "../../shared/icons/ClockSearchAndUtilityIcons.jsx";
 import { resourceTypes, DATA_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.js";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
-import { RefreshIcon } from "../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.js";
 import { useSession } from "../../services/sync/Session.js";
 import { useLingui, Trans } from "@lingui/react";
@@ -31,15 +31,15 @@ import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { DividedColumn } from "../../shared/ui/common/DividedColumn.jsx";
-import { DarkIconBadge } from "../../shared/ui/common/DarkIconBadge.jsx";
+import { DarkIconBadge } from "./ui/DarkIconBadge.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
-import { AnchoredMenuPanel } from "../../shared/ui/menus/AnchoredMenuPanel.jsx";
-import { DangerMenuItem } from "../../shared/ui/buttons/DangerMenuItem.jsx";
-import { ExpandingRowButton } from "../../shared/ui/buttons/ExpandingRowButton.jsx";
-import { MistPanel } from "../../shared/ui/layout/MistPanel.jsx";
-import { SmallChevronRight } from "../../shared/ui/icons/SmallChevronRight.jsx";
-import { SyncMenuButton } from "../../shared/ui/buttons/SyncMenuButton.jsx";
-import { TinyGroupCaption } from "../../shared/ui/text/TinyGroupCaption.jsx";
+import { AnchoredMenuPanel } from "./ui/AnchoredMenuPanel.jsx";
+import { DangerMenuItem } from "./ui/DangerMenuItem.jsx";
+import { ExpandingRowButton } from "./ui/ExpandingRowButton.jsx";
+import { MistPanel } from "./ui/MistPanel.jsx";
+import { SmallChevronRight } from "./ui/SmallChevronRight.jsx";
+import { SyncMenuButton } from "./ui/SyncMenuButton.jsx";
+import { TinyGroupCaption } from "./ui/TinyGroupCaption.jsx";
 import {
   LastSyncText,
   SettingsCloudSyncButton,

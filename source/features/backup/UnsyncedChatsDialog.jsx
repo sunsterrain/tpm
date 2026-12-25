@@ -4,7 +4,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useLastRemindedUnsyncedChats } from "./syncPreferences.js";
 import { ModelAndProviderIcons } from "../models/ModelAndProviderIcons.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { chatStorage } from "../../services/storage/ChatStorage.jsx";
+import { chatStorage } from "../../services/storage/ChatStorage.js";
 import { useSession } from "../../services/sync/Session.js";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -22,12 +22,7 @@ import {
   UnsyncedChatsList,
 } from "./UnsyncedChatsDialogElements.jsx";
 
-export function UnsyncedChatsDialog({
-  open,
-  setOpen,
-  onChatSelected,
-  onExportChats,
-}) {
+export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportChats }) {
   const { syncDetails } = useSession();
   const [, setLastRemindedUnsyncedChats] = useLastRemindedUnsyncedChats(0);
   const [items, setUnsyncedChats] = useState([]);
@@ -35,10 +30,7 @@ export function UnsyncedChatsDialog({
   const [errorMessage, setErrorMessage] = useState("");
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const unsyncedChats = syncDetails?.unsyncedChats;
-  const list = useMemo(
-    () => (unsyncedChats || []).map(({ chatID }) => chatID),
-    [unsyncedChats],
-  );
+  const list = useMemo(() => (unsyncedChats || []).map(({ chatID }) => chatID), [unsyncedChats]);
   const chatIDSet = useMemo(
     () =>
       new Set(
@@ -157,9 +149,7 @@ export function UnsyncedChatsDialog({
                     </Text>
                     <Text tone="captionGray" breakWords maxWidth="full">
                       {chatIDSet.has(unsyncedChat.chatID || unsyncedChat.id) ? (
-                        <Trans
-                          id="Rn8CeS" /* This chat exceeds the sync size limit. */
-                        />
+                        <Trans id="Rn8CeS" /* This chat exceeds the sync size limit. */ />
                       ) : (
                         <Trans
                           id="sS9ydK" /* This chat contains data that cannot be saved to the cloud. Export a backup to keep a copy. */
@@ -187,11 +177,7 @@ export function UnsyncedChatsDialog({
             onClick={handleClick}
             disabled={showLoadingSpinner || showRow}
           >
-            {showLoadingSpinner ? (
-              <LoadingSpinner />
-            ) : (
-              <ArrowUpIcon className="w-4 h-4" />
-            )}
+            {showLoadingSpinner ? <LoadingSpinner /> : <ArrowUpIcon className="w-4 h-4" />}
             <span>
               <Trans id="_j9Vjn" /* Export Backup */ />
             </span>

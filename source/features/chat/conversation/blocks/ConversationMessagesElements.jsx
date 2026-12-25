@@ -1,6 +1,6 @@
 import { Box } from "../../../../shared/ui/Box.jsx";
 import { LoadingSpinner } from "../../../../shared/icons/LoadingSpinner.jsx";
-import { MagicWandIcon } from "../../../../services/storage/ChatStorage.jsx";
+import { MagicWandIcon } from "../../../../shared/icons/MagicWandIcon.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 
 export function AnsweredUsingYourConnectedAccoCard(props) {
@@ -57,15 +57,7 @@ export function ContextSummaryHeading(props) {
 
 export function ContextSummaryText(props) {
   return (
-    <Box
-      tone="grayMuted"
-      padding="4"
-      textSize="xs"
-      textAlign="start"
-      mt="2"
-      preLine
-      {...props}
-    />
+    <Box tone="grayMuted" padding="4" textSize="xs" textAlign="start" mt="2" preLine {...props} />
   );
 }
 

@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo } from "react";
@@ -10,17 +11,16 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
-import { HintBlock } from "../../shared/ui/common/HintBlock.jsx";
+import { HintBlock } from "./ui/HintBlock.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { SmallSlateCaption } from "../../shared/ui/common/SmallSlateCaption.jsx";
 import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.jsx";
-import { ParameterField } from "../../shared/ui/blocks/ParameterField.jsx";
-import { TotalRow } from "../../shared/ui/blocks/TotalRow.jsx";
+import { ParameterField } from "./ui/ParameterField.jsx";
+import { TotalRow } from "./ui/TotalRow.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { ModelParameterField } from "../../shared/ui/fields/ModelParameterField.jsx";
-import { ModelParameterSelect } from "../../shared/ui/fields/ModelParameterSelect.jsx";
-import { SafetySettingLink } from "../../shared/ui/buttons/SafetySettingLink.jsx";
+import { ModelParameterField } from "./ui/ModelParameterField.jsx";
+import { ModelParameterSelect } from "./ui/ModelParameterSelect.jsx";
+import { SafetySettingLink } from "./ui/SafetySettingLink.jsx";
 import {
   ContextLimitHint,
   ModelSettingsContextLimitResetButton,
@@ -181,10 +181,7 @@ export function ModelParametersEditor({
       Object.fromEntries(
         supportedParameters
           .filter((supportedParameter) => typeof supportedParameter == "object")
-          .map((supportedParameter) => [
-            supportedParameter.name,
-            supportedParameter,
-          ]),
+          .map((supportedParameter) => [supportedParameter.name, supportedParameter]),
       ),
     [supportedParameters],
   );
@@ -192,9 +189,7 @@ export function ModelParametersEditor({
     () =>
       parameterDefinitionsByName.reasoningEffort?.options
         ? REASONING_EFFORT_OPTIONS.filter((item) =>
-            parameterDefinitionsByName.reasoningEffort.options.includes(
-              item.value,
-            ),
+            parameterDefinitionsByName.reasoningEffort.options.includes(item.value),
           )
         : REASONING_EFFORT_OPTIONS,
     [parameterDefinitionsByName],
@@ -202,8 +197,7 @@ export function ModelParametersEditor({
   const isMissing =
     !reasoningEffort ||
     reasoningEffortOptions.some(
-      (reasoningEffortOption) =>
-        reasoningEffortOption.value === reasoningEffort,
+      (reasoningEffortOption) => reasoningEffortOption.value === reasoningEffort,
     );
   return (
     <fieldset disabled={readOnly} className="space-y-4">
@@ -696,9 +690,7 @@ export function ModelParametersEditor({
             )
           }
           hint={
-            <Trans
-              id="LSy-DK" /* The maximum number of tokens to generate before stopping. */
-            />
+            <Trans id="LSy-DK" /* The maximum number of tokens to generate before stopping. */ />
           }
         >
           {maxTokens !== null && (
@@ -807,8 +799,7 @@ export function ModelParametersEditor({
                           className={joinClassNames(
                             "col-span-2",
                             index === 0 && "!text-start !col-span-1",
-                            index === items.length - 1 &&
-                              "!text-end !col-span-1",
+                            index === items.length - 1 && "!text-end !col-span-1",
                           )}
                           key={presetOption.label}
                         >
@@ -847,16 +838,14 @@ export function ModelParametersEditor({
         >
           {promptCachingEnabled ? (
             <Column gap="2">
-              <SmallSlateCaption>
+              <Text as="div" scale="xs" tone="body">
                 <Trans
                   id="4D6PdY" /* The extended caching option comes with a higher cost compared to the standard option, but... */
                 />
-              </SmallSlateCaption>
+              </Text>
               <ModelParameterSelect
                 data-element-id="promt-caching-select"
-                value={
-                  promptCachingEnabled === "extended" ? "extended" : "standard"
-                }
+                value={promptCachingEnabled === "extended" ? "extended" : "standard"}
                 onChange={(event) =>
                   onPatchModelParameters({
                     promptCachingEnabled: event.target.value,
@@ -945,10 +934,7 @@ export function ModelParametersEditor({
                 </option>
               )}
               {reasoningEffortOptions.map((reasoningEffortOption) => (
-                <option
-                  value={reasoningEffortOption.value}
-                  key={reasoningEffortOption.value}
-                >
+                <option value={reasoningEffortOption.value} key={reasoningEffortOption.value}>
                   {i18n._(reasoningEffortOption.label)}
                 </option>
               ))}
@@ -1019,17 +1005,13 @@ export function ModelParametersEditor({
                 })
               }
             >
-              {(
-                parameterDefinitionsByName.imageSize?.options || [
-                  "1K",
-                  "2K",
-                  "4K",
-                ]
-              ).map((imageSizeOption) => (
-                <option value={imageSizeOption} key={imageSizeOption}>
-                  {imageSizeOption}
-                </option>
-              ))}
+              {(parameterDefinitionsByName.imageSize?.options || ["1K", "2K", "4K"]).map(
+                (imageSizeOption) => (
+                  <option value={imageSizeOption} key={imageSizeOption}>
+                    {imageSizeOption}
+                  </option>
+                ),
+              )}
             </ModelParameterSelect>
           )}
         </ParameterField>

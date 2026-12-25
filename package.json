@@ -11,9 +11,10 @@
     "recover": "node scripts/regenerate.mjs",
     "audit-source": "node scripts/check-tree.mjs source",
     "architecture": "node --stack-size=8000 scripts/architecture.mjs",
-    "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 7 --max-props 246",
+    "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 7 --max-props 73 --import-rules",
     "orphans": "node scripts/orphans.mjs source",
     "test-models": "node scripts/model-picker.mjs ../src",
+    "test-messages": "node scripts/message-actions.mjs ../src",
     "test-send": "node scripts/send-message.mjs",
     "test-start": "node scripts/startup.mjs --verify",
     "test-account": "node scripts/account-screens.mjs"

@@ -1,29 +1,22 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { chatTitlePrompt } from "../chat/generation/prompts.js";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
-import { BlueSummary } from "../../shared/ui/common/BlueSummary.jsx";
+import { BlueSummary } from "./ui/BlueSummary.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { BodyText } from "../../shared/ui/common/BodyText.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";
-import { InsetTextArea } from "../../shared/ui/fields/InsetTextArea.jsx";
-import { SelectHint } from "../../shared/ui/layout/SelectHint.jsx";
+import { InsetTextArea } from "./ui/InsetTextArea.jsx";
+import { SelectHint } from "./ui/SelectHint.jsx";
 
-export function SettingsTitleGenerationModelSelect({
-  modelOptions,
-  initialValues,
-  onUpdate,
-}) {
+export function SettingsTitleGenerationModelSelect({ modelOptions, initialValues, onUpdate }) {
   const { _ } = useLingui();
   const [inputText, setInputText] = useState(initialValues?.model || "");
   const [chatTitlePrompt2, setChatTitlePrompt2] = useState(
     initialValues?.prompt || chatTitlePrompt,
   );
   const modelTitlesByID = useMemo(
-    () =>
-      Object.fromEntries(
-        modelOptions.map((modelOption) => [modelOption.id, modelOption]),
-      ),
+    () => Object.fromEntries(modelOptions.map((modelOption) => [modelOption.id, modelOption])),
     [modelOptions],
   );
   return (
@@ -33,9 +26,9 @@ export function SettingsTitleGenerationModelSelect({
       </BlueSummary>
       <div>
         <Stack mt="2">
-          <BodyText>
+          <Text as="div" scale="sm" tone="strong">
             <Trans id="IYfgnQ" /* Model for title generation */ />
-          </BodyText>
+          </Text>
           <SelectHint>
             <Trans
               id="_WLkpC" /* By default, the app will select an optimized model for title generation. You can override... */

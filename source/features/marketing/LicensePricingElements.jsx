@@ -1,6 +1,6 @@
 import { Anchor } from "../../shared/ui/Anchor.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { BrandLogo } from "../../shared/ui/BrandLogo.jsx";
+import { BrandLogo } from "./ui/BrandLogo.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
@@ -41,13 +41,7 @@ export function PricingChangeLicenseKeyButton(props) {
 
 export function LovedBy20641HappyCustomersSection(props) {
   return (
-    <Stack
-      mt="12"
-      position="relative"
-      className="-mx-4 sm:-mx-6"
-      overflow="hidden"
-      {...props}
-    />
+    <Stack mt="12" position="relative" className="-mx-4 sm:-mx-6" overflow="hidden" {...props} />
   );
 }
 
@@ -74,16 +68,7 @@ export function ShowLessSection(props) {
 }
 
 export function ShowLessRow(props) {
-  return (
-    <Row
-      mt="4"
-      position="relative"
-      layer="10"
-      justify="center"
-      align="none"
-      {...props}
-    />
-  );
+  return <Row mt="4" position="relative" layer="10" justify="center" align="none" {...props} />;
 }
 
 export function MoreWaysToBuyHeading(props) {
@@ -177,23 +162,12 @@ export function LicenseDiscountText(props) {
 }
 
 export function OriginalPriceText(props) {
-  return (
-    <Text
-      position="relative"
-      scale="base"
-      weight="medium"
-      tone="bodyLight"
-      {...props}
-    />
-  );
+  return <Text position="relative" scale="base" weight="medium" tone="bodyLight" {...props} />;
 }
 
 export function PricingBulkLicenseBuyButton(props) {
   return (
-    <ThemedButton
-      className="col-span-2 row-start-3 sm:col-auto sm:row-auto sm:w-fit"
-      {...props}
-    />
+    <ThemedButton className="col-span-2 row-start-3 sm:col-auto sm:row-auto sm:w-fit" {...props} />
   );
 }
 
@@ -224,15 +198,7 @@ export function ForTeamsColumn(props) {
 }
 
 export function ForTeamsHeading(props) {
-  return (
-    <Heading
-      level={3}
-      scale="lg"
-      className="sm:text-xl"
-      weight="semibold"
-      {...props}
-    />
-  );
+  return <Heading level={3} scale="lg" className="sm:text-xl" weight="semibold" {...props} />;
 }
 
 export function ExploreTeamsSection(props) {
@@ -279,34 +245,17 @@ export function ContinuouslyUpdatedHeading(props) {
 }
 
 export function PricingFeatureColumns(props) {
-  return (
-    <Box fullWidth gapX="10" className="columns-1 sm:columns-2" {...props} />
-  );
+  return <Box fullWidth gapX="10" className="columns-1 sm:columns-2" {...props} />;
 }
 
 export function PricingFeatureGroup(props) {
   return (
-    <Stack
-      mb="6"
-      className="break-inside-avoid"
-      cursor="default"
-      textAlign="start"
-      {...props}
-    />
+    <Stack mb="6" className="break-inside-avoid" cursor="default" textAlign="start" {...props} />
   );
 }
 
 export function PricingFeatureHeading(props) {
-  return (
-    <Heading
-      level={3}
-      className="pb-1"
-      scale="xs"
-      weight="semibold"
-      tone="soft"
-      {...props}
-    />
-  );
+  return <Heading level={3} className="pb-1" scale="xs" weight="semibold" tone="soft" {...props} />;
 }
 
 export function PricingBrandLogo(props) {

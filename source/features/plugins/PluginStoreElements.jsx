@@ -4,7 +4,7 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { ThemedBadge } from "../../shared/ui/ThemedBadge.jsx";
 import { AddPluginButton, SearchExpandButton } from "./PluginsElements.jsx";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Heading } from "../../shared/ui/Heading.jsx";
@@ -14,11 +14,7 @@ import { useState } from "react";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
 import { SearchIcon } from "../../shared/icons/ClockSearchAndUtilityIcons.jsx";
 
-export function PluginsPermissionCheckboxView({
-  permissions,
-  setPermissions,
-  disabled,
-}) {
+export function PluginsPermissionCheckboxView({ permissions, setPermissions, disabled }) {
   if (PLUGIN_PERMISSION_OPTIONS.length === 0) return null;
   return (
     <Stack space="4">
@@ -30,9 +26,7 @@ export function PluginsPermissionCheckboxView({
           onChange={() => {
             const id = item.id;
             if ((permissions || []).includes(id)) {
-              setPermissions(
-                (permissions || []).filter((permission) => permission !== id),
-              );
+              setPermissions((permissions || []).filter((permission) => permission !== id));
             } else {
               setPermissions([...(permissions || []), id]);
             }
@@ -78,12 +72,7 @@ export function AddToStoreCardButton({
   );
 }
 
-export function StoreSectionHeader({
-  title,
-  leading,
-  children,
-  hidden = false,
-}) {
+export function StoreSectionHeader({ title, leading, children, hidden = false }) {
   if (!hidden && (title || leading || children)) {
     return (
       <Column
@@ -92,9 +81,7 @@ export function StoreSectionHeader({
         noShrink
         className={joinClassNames(
           "lg:flex-row lg:items-center",
-          leading
-            ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6"
-            : "pb-6",
+          leading ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6" : "pb-6",
         )}
       >
         {title ? (
@@ -123,12 +110,7 @@ export function StoreSectionHeader({
   return null;
 }
 
-export function ExpandingSearchInput({
-  value: searchText,
-  placeholder,
-  onBlur,
-  ...rest
-}) {
+export function ExpandingSearchInput({ value: searchText, placeholder, onBlur, ...rest }) {
   const { _ } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
   const restEntry =

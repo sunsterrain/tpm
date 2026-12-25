@@ -21,12 +21,12 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
-import { EmptyStateText } from "../../shared/ui/common/EmptyStateText.jsx";
+import { EmptyStateText } from "./ui/EmptyStateText.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { SmallLoadingSpinner } from "../../shared/ui/icons/SmallLoadingSpinner.jsx";
+import { SmallLoadingSpinner } from "./ui/SmallLoadingSpinner.jsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.jsx";
-import { SquareToolbarButton } from "../../shared/ui/buttons/SquareToolbarButton.jsx";
-import { StoreHeaderRow } from "../../shared/ui/layout/StoreHeaderRow.jsx";
+import { SquareToolbarButton } from "./ui/SquareToolbarButton.jsx";
+import { StoreHeaderRow } from "./ui/StoreHeaderRow.jsx";
 
 export function SkillsStoreSelectMultipleButton({
   onSelected,
@@ -84,9 +84,7 @@ export function SkillsStoreSelectMultipleButton({
     }
   };
   const isDisabled = installingIDs.size > 0;
-  const filtered = skillCatalog.filter(
-    (item) => !installedUUIDs.includes(item.uuid),
-  );
+  const filtered = skillCatalog.filter((item) => !installedUUIDs.includes(item.uuid));
   const visibleSkills = useMemo(() => {
     const items = multiSelectMode ? filtered : skillCatalog;
     if (searchQuery2 === "") return items;
@@ -128,10 +126,7 @@ export function SkillsStoreSelectMultipleButton({
     </ThemedButton>
   ) : null;
   return (
-    <Column
-      fullHeight={!(embedded && !plugin)}
-      minHeightZero={!(embedded && !plugin)}
-    >
+    <Column fullHeight={!(embedded && !plugin)} minHeightZero={!(embedded && !plugin)}>
       <StoreSectionHeader
         hidden={embedded}
         title={hideTitle || plugin ? null : <Trans id="PCSkw2" /* Skills */ />}
@@ -190,11 +185,7 @@ export function SkillsStoreSelectMultipleButton({
               theme="slate"
               disabled={installingIDs.has(plugin.uuid)}
             >
-              {installingIDs.has(plugin.uuid) ? (
-                <SmallLoadingSpinner />
-              ) : (
-                <SmallPlusIcon />
-              )}
+              {installingIDs.has(plugin.uuid) ? <SmallLoadingSpinner /> : <SmallPlusIcon />}
               <Trans id="TKQ7K-" /* Install */ />
             </ThemedButton>
           </StoreHeaderRow>
@@ -232,9 +223,7 @@ export function SkillsStoreSelectMultipleButton({
                   disabled={selectedUUIDs.length === 0 || isDisabled}
                   theme="green"
                 >
-                  {isDisabled ? (
-                    <LoadingSpinner className="text-white" />
-                  ) : null}
+                  {isDisabled ? <LoadingSpinner className="text-white" /> : null}
                   <span>
                     {isDisabled ? null : (
                       <>
@@ -288,11 +277,9 @@ export function SkillsStoreSelectMultipleButton({
                     onCardClick={() => {
                       const matchingAllPlugin = allPlugins?.find(
                         (allPlugin) =>
-                          allPlugin.sourceUUID === plugin.uuid ||
-                          allPlugin.uuid === plugin.uuid,
+                          allPlugin.sourceUUID === plugin.uuid || allPlugin.uuid === plugin.uuid,
                       );
-                      if (matchingAllPlugin)
-                        onSelectSingleUUID(matchingAllPlugin.uuid);
+                      if (matchingAllPlugin) onSelectSingleUUID(matchingAllPlugin.uuid);
                       else {
                         setPlugin(plugin);
                         onDetailChange?.(true);
@@ -302,9 +289,7 @@ export function SkillsStoreSelectMultipleButton({
                       const uuid = plugin.uuid;
                       setSelectedUUIDs((previousSelectedUUIDs) =>
                         previousSelectedUUIDs.includes(uuid)
-                          ? previousSelectedUUIDs.filter(
-                              (selectedUUID) => selectedUUID !== uuid,
-                            )
+                          ? previousSelectedUUIDs.filter((selectedUUID) => selectedUUID !== uuid)
                           : [...previousSelectedUUIDs, uuid],
                       );
                     }}

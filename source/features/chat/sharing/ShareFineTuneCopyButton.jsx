@@ -4,19 +4,14 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { PillButton } from "../../../shared/ui/PillButton.jsx";
-import { Highlight } from "../../../shared/ui/Highlight.jsx";
+import { Highlight } from "../conversation/Highlight.jsx";
 
 export function ShareFineTuneCopyButton({ chatData }) {
   const [isCopied, setIsCopied] = useState(false);
   const getJson = () =>
     JSON.stringify({
       messages: chatData.messages.map((message) =>
-        Lodash.default.pick(message, [
-          "role",
-          "content",
-          "function_call",
-          "name",
-        ]),
+        Lodash.default.pick(message, ["role", "content", "function_call", "name"]),
       ),
     });
   return (
@@ -49,13 +44,9 @@ export function ShareFineTuneCopyButton({ chatData }) {
             const element = window.document.createElement("a");
             element.setAttribute(
               "href",
-              "data:application/json;charset=utf-8," +
-                encodeURIComponent(getJson()),
+              "data:application/json;charset=utf-8," + encodeURIComponent(getJson()),
             );
-            element.setAttribute(
-              "download",
-              `messages-${chatData.chatID}.json`,
-            );
+            element.setAttribute("download", `messages-${chatData.chatID}.json`);
             element.click();
           }}
         >

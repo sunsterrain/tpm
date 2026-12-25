@@ -5,59 +5,63 @@ import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { ModelHeaders } from "./ModelHeaders.jsx";
 
 export function CustomModelEditorStack({
+  form,
   Component,
   _,
   formatExample: getExamplePlaceholder,
   renderDiv,
-  getParameterGroup,
-  enabled,
-  capabilitiesAutoCheck,
   parameterDefinitions,
   locked,
-  response,
-  setEnabled,
-  setCapabilitiesAutoCheck,
-  setVisionSupported,
-  setPdfSupported,
-  setExternalImageURLSupported,
-  setSystemMessageSupported,
-  setStreamOutputSupported,
-  setThinkingSupported,
-  setPromptCachingSupported,
-  setProviderTools,
-  setProxyExpiryHours,
-  setEndpoint,
-  setSupportedParameters,
-  setApiType,
-  setFilteredHeaderRows,
-  setBodyRows,
-  setAuthType,
-  setFiltered,
-  setPluginSupported,
   showClaudeBedrockOption,
   showProxyOptions,
-  visionSupported,
-  pdfSupported,
-  externalImageURLSupported,
-  systemMessageSupported,
-  streamOutputSupported,
-  thinkingSupported,
-  promptCachingSupported,
-  providerTools,
-  proxyExpiryHours,
-  endpoint,
-  to,
-  apiType,
-  filteredHeaderRows,
-  bodyRows,
-  authType,
-  filtered,
-  pluginSupported,
-  id,
 }) {
+  const {
+    getParameterGroup,
+    enabled,
+    capabilitiesAutoCheck,
+    response,
+    setEnabled,
+    setCapabilitiesAutoCheck,
+    setVisionSupported,
+    setPdfSupported,
+    setExternalImageURLSupported,
+    setSystemMessageSupported,
+    setStreamOutputSupported,
+    setThinkingSupported,
+    setPromptCachingSupported,
+    setProviderTools,
+    setProxyExpiryHours,
+    setEndpoint,
+    setSupportedParameters,
+    setApiType,
+    setFilteredHeaderRows,
+    setBodyRows,
+    setAuthType,
+    setFiltered,
+    setPluginSupported,
+    visionSupported,
+    pdfSupported,
+    externalImageURLSupported,
+    systemMessageSupported,
+    streamOutputSupported,
+    thinkingSupported,
+    promptCachingSupported,
+    providerTools,
+    proxyExpiryHours,
+    endpoint,
+    supportedParameters,
+    apiType,
+    filteredHeaderRows,
+    bodyRows,
+    authType,
+    filtered,
+    pluginSupported,
+    selectedTabID,
+  } = form;
+
   return (
     <Stack pt="4">
-      {id === "authentication" ? (
+      {selectedTabID === "authentication" ? (
         <ModelApiOptions
           apiType={apiType}
           setState={setAuthType}
@@ -74,7 +78,7 @@ export function CustomModelEditorStack({
           _={_}
           filtered={filtered}
         />
-      ) : id === "capabilities" ? (
+      ) : selectedTabID === "capabilities" ? (
         <CustomModelCapabilitiesAutoCheckCheckbox
           capabilitiesAutoCheck={capabilitiesAutoCheck}
           setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
@@ -103,10 +107,10 @@ export function CustomModelEditorStack({
           Q10={parameterDefinitions}
           getParameterGroup={getParameterGroup}
           apiType={apiType}
-          to={to}
+          to={supportedParameters}
           setSupportedParameters={setSupportedParameters}
         />
-      ) : id === "pricing" ? (
+      ) : selectedTabID === "pricing" ? (
         <ResponsiveGrid
           columns={{
             base: 1,
@@ -140,7 +144,7 @@ export function CustomModelEditorStack({
             }),
           })}
         </ResponsiveGrid>
-      ) : id === "advanced" ? (
+      ) : selectedTabID === "advanced" ? (
         <ModelHeaders
           filteredHeaderRows={filteredHeaderRows}
           _={_}

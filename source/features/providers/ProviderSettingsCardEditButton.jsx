@@ -22,7 +22,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { GuideIconLink } from "../../shared/ui/text/GuideIconLink.jsx";
-import { ProviderCardLabel } from "../../shared/ui/fields/ProviderCardLabel.jsx";
+import { ProviderCardLabel } from "./ui/ProviderCardLabel.jsx";
 import {
   ProviderOptionalSettings,
   ProviderSettingsCardAdvancedButton,
@@ -49,14 +49,10 @@ export function ProviderSettingsCardEditButton({
 }) {
   const { i18n, _: translate } = useLingui();
   const [showChevronDownIcon, setShowChevronDownIcon] = useState(false);
-  const found = requiredSettings.find(
-    (requiredSetting) => settings?.[requiredSetting.name],
-  );
+  const found = requiredSettings.find((requiredSetting) => settings?.[requiredSetting.name]);
   const canClearSettings = !!found;
   const matches = canClearSettings && draftSettings[found.name] === undefined;
-  const htmlFor = requiredSettings[0]
-    ? provider.id + requiredSettings[0].name
-    : undefined;
+  const htmlFor = requiredSettings[0] ? provider.id + requiredSettings[0].name : undefined;
   const _ =
     canClearSettings &&
     !!onTestConnection &&
@@ -90,9 +86,7 @@ export function ProviderSettingsCardEditButton({
           disabled={loading}
           showEditButton={false}
           autoFocus={autoFocus && index === 0}
-          onChange={(event) =>
-            onSettingFieldChange?.(requiredSetting.name, event)
-          }
+          onChange={(event) => onSettingFieldChange?.(requiredSetting.name, event)}
           key={requiredSetting.name}
         />
       ))}
@@ -138,16 +132,10 @@ export function ProviderSettingsCardEditButton({
       <Column
         gap="2"
         className={joinClassNames(
-          variant === "popup"
-            ? ""
-            : "md:flex-row md:items-center md:justify-between",
+          variant === "popup" ? "" : "md:flex-row md:items-center md:justify-between",
         )}
       >
-        <Row
-          gap="2"
-          fitHeight
-          className={variant === "popup" ? "shrink-0" : "w-full md:w-[190px]"}
-        >
+        <Row gap="2" fitHeight className={variant === "popup" ? "shrink-0" : "w-full md:w-[190px]"}>
           {variant === "popup" ? (
             <ProviderCardLabel htmlFor={htmlFor}>
               {translateApiSettingText({
@@ -160,13 +148,8 @@ export function ProviderSettingsCardEditButton({
             </ProviderCardLabel>
           ) : (
             <>
-              <ModelAndProviderIcons
-                size="rounded-medium"
-                defaultURL={provider.iconURL}
-              />
-              <ProviderCardLabel htmlFor={htmlFor}>
-                {provider.title}
-              </ProviderCardLabel>
+              <ModelAndProviderIcons size="rounded-medium" defaultURL={provider.iconURL} />
+              <ProviderCardLabel htmlFor={htmlFor}>{provider.title}</ProviderCardLabel>
             </>
           )}
           {provider.guideURL ? (
@@ -204,9 +187,7 @@ export function ProviderSettingsCardEditButton({
             data-element-id="provider-settings-card-advanced-button"
             type="button"
             disabled={loading}
-            onClick={() =>
-              setShowChevronDownIcon((previousFlag) => !previousFlag)
-            }
+            onClick={() => setShowChevronDownIcon((previousFlag) => !previousFlag)}
             underlineOnHover={!loading}
           >
             {showChevronDownIcon ? (
@@ -229,9 +210,7 @@ export function ProviderSettingsCardEditButton({
                   savedValue={settings?.[optionalSetting.name]}
                   draftValue={draftSettings[optionalSetting.name]}
                   disabled={loading}
-                  onChange={(event) =>
-                    onSettingFieldChange?.(optionalSetting.name, event)
-                  }
+                  onChange={(event) => onSettingFieldChange?.(optionalSetting.name, event)}
                   key={optionalSetting.name}
                 />
               ))}
@@ -243,9 +222,7 @@ export function ProviderSettingsCardEditButton({
         <Row
           gap="2"
           mt="2"
-          className={joinClassNames(
-            variant === "popup" ? "flex-row-reverse" : "md:ps-[198px]",
-          )}
+          className={joinClassNames(variant === "popup" ? "flex-row-reverse" : "md:ps-[198px]")}
           align="none"
         >
           <>

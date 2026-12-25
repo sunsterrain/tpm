@@ -26,10 +26,8 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { RedSemiboldText } from "../../shared/ui/common/RedSemiboldText.jsx";
-import { GreenSemiboldText } from "../../shared/ui/common/GreenSemiboldText.jsx";
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.jsx";
-import { EndpointMethodBadge } from "../../shared/ui/common/EndpointMethodBadge.jsx";
+import { EndpointMethodBadge } from "./ui/EndpointMethodBadge.jsx";
 import { GrowingTextColumn } from "../../shared/ui/text/GrowingTextColumn.jsx";
 import { MethodFieldColumn } from "../../shared/ui/layout/MethodFieldColumn.jsx";
 import { ResponsiveFormRow } from "../../shared/ui/layout/ResponsiveFormRow.jsx";
@@ -108,10 +106,7 @@ export function EndpointList({
     >
       <WrappingRow align="center" justify="between" gap="3">
         <Row gap="3" minZero>
-          <ThemedBadge
-            theme="default-light"
-            className="dark:bg-white/10 dark:text-white"
-          >
+          <ThemedBadge theme="default-light" className="dark:bg-white/10 dark:text-white">
             {endpoint.source === "static"
               ? _({
                   id: "xeiujy" /* Text */,
@@ -368,10 +363,7 @@ export function EndpointList({
                   disabled={showLoadingSpinner || disabled}
                   value={endpoint.cacheDurationHours}
                   onChange={(event) => {
-                    onFieldChange(
-                      "cacheDurationHours",
-                      Number(event.target.value),
-                    );
+                    onFieldChange("cacheDurationHours", Number(event.target.value));
                   }}
                   options={Array.from({
                     length: 24,
@@ -411,12 +403,12 @@ export function EndpointList({
           {errorMessage ? (
             <Stack space="2">
               {errorMessage.error ? (
-                <RedSemiboldText>
+                <Text as="div" scale="sm" tone="danger" weight="semibold">
                   <Trans id="sCG3Yu" /* Endpoint Test Failed: */ />
-                </RedSemiboldText>
+                </Text>
               ) : (
                 <>
-                  <GreenSemiboldText>
+                  <Text as="div" scale="sm" tone="positive" weight="semibold">
                     <Trans id="Wagt7O" /* Endpoint Test Success: */ />
                     {" ("}
                     <Trans
@@ -426,7 +418,7 @@ export function EndpointList({
                       }}
                     />
                     )
-                  </GreenSemiboldText>
+                  </Text>
                   <MutedText>
                     <Trans
                       id="mIHRS_" /* Note: The content of the API response will be injected to the system prompt, keep your API... */
@@ -475,9 +467,7 @@ export function EndpointList({
         </>
       ) : (
         <>
-          <EndpointMethodBadge theme="default-light">
-            {endpoint.method}
-          </EndpointMethodBadge>
+          <EndpointMethodBadge theme="default-light">{endpoint.method}</EndpointMethodBadge>
           <GrowingTextColumn>
             <TruncatedTitle>{endpoint.name}</TruncatedTitle>
             <Text scale="xs" tone="soft" truncate>

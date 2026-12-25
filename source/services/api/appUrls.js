@@ -1,4 +1,4 @@
-import { IS_SELF_HOSTED_BUILD } from "../storage/ChatStorage.jsx";
+import { IS_SELF_HOSTED_BUILD } from "../storage/ChatStorage.js";
 import {
   isDevelopment,
   getCloudUrl,
@@ -17,10 +17,7 @@ export const resolveApiOrigin = (orgURL) =>
         : getCloudUrl();
 
 export const getApiOrigin = (orgURL) => resolveApiOrigin(orgURL);
-export function getOrganizationURL(
-  organization,
-  { allowCustomDomain = true } = {},
-) {
+export function getOrganizationURL(organization, { allowCustomDomain = true } = {}) {
   let hostname;
   let text = "https";
   if (organization) {
@@ -31,8 +28,7 @@ export function getOrganizationURL(
       }
     } else {
       const INSTANCE_BASE_HOSTNAME = isDevelopment()
-        ? SharedEnvironment.sharedEnv.INSTANCE_BASE_HOSTNAME ||
-          "typingcloud.local:18151"
+        ? SharedEnvironment.sharedEnv.INSTANCE_BASE_HOSTNAME || "typingcloud.local:18151"
         : getInstanceBaseHostname();
       hostname = `${organization.subdomain}.${INSTANCE_BASE_HOSTNAME}`;
     }

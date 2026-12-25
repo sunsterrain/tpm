@@ -7,7 +7,7 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Row } from "../../shared/ui/Row.jsx";
-import { SmallWarningIcon } from "../../shared/ui/icons/SmallWarningIcon.jsx";
+import { SmallWarningIcon } from "./ui/SmallWarningIcon.jsx";
 
 function getGoogleSignInErrorMessage(errorCode) {
   switch (errorCode) {
@@ -40,11 +40,7 @@ export function OrgLoginGoogleButton() {
     if (searchParam) {
       setErrorMessage(i18n._(getGoogleSignInErrorMessage(searchParam)));
       uRL.searchParams.delete(GOOGLE_LOGIN_ERROR_PARAM);
-      window.history.replaceState(
-        window.history.state,
-        "",
-        uRL.pathname + uRL.search + uRL.hash,
-      );
+      window.history.replaceState(window.history.state, "", uRL.pathname + uRL.search + uRL.hash);
     }
   }, [i18n]);
   useEffect(() => {
@@ -96,23 +92,14 @@ export function OrgLoginGoogleButton() {
         {isDisabled ? (
           <LoadingSpinner />
         ) : (
-          <img
-            className="h-5 w-5"
-            src="/assets/oauth-logos/google.svg"
-            alt={""}
-          />
+          <img className="h-5 w-5" src="/assets/oauth-logos/google.svg" alt={""} />
         )}
         <span>
           <Trans id="oZyG4C" /* Continue with Google */ />
         </span>
       </ThemedButton>
       {errorMessage ? (
-        <Row
-          role="alert"
-          gap="2"
-          mt="3"
-          className={joinClassNames(ERROR_NOTICE_CLASS)}
-        >
+        <Row role="alert" gap="2" mt="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
           <SmallWarningIcon />
           {errorMessage}
         </Row>

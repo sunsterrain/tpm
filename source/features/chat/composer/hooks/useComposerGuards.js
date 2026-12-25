@@ -30,8 +30,8 @@ export function useComposerGuards({
   selectedMultimodelIDs,
   setIsLicenseRequired,
   setInputQueue,
-  setPlugin,
-  setText,
+  setPluginNeedingSignIn,
+  setAgentErrorText,
   setAgentErrorType,
   draftAttachments,
   pendingUploads,
@@ -44,10 +44,7 @@ export function useComposerGuards({
     () =>
       chatController
         .getActiveGenerators()
-        ?.filter(
-          (activeGenerator) =>
-            activeGenerator.getMetadata()?.type === "GEN_MULTI_RESPONSE",
-        )
+        ?.filter((activeGenerator) => activeGenerator.getMetadata()?.type === "GEN_MULTI_RESPONSE")
         .reduce((accumulator, activeGenerator) => {
           const responseID = activeGenerator.getMetadata()?.responseID;
           if (responseID) {
@@ -123,8 +120,8 @@ export function useComposerGuards({
           pluginsInUse,
           modelInfo,
           queueDelaySeconds,
-          setPlugin,
-          setText,
+          setPluginNeedingSignIn,
+          setAgentErrorText,
           activeThinkingOptions,
           currentUserProfile,
           activeMemorySettings,
@@ -156,8 +153,7 @@ export function useComposerGuards({
     ],
   );
   const isProviderConfigured = useMemo(
-    () =>
-      !modelInfo.providerID || checkProviderConfigured(modelInfo.providerID),
+    () => !modelInfo.providerID || checkProviderConfigured(modelInfo.providerID),
     [modelInfo?.providerID, checkProviderConfigured],
   );
   const ensureReadyToSend = ({ allowPendingAttachments = false } = {}) => {
@@ -171,7 +167,7 @@ export function useComposerGuards({
         onUnauthorized();
       } else {
         window.document.getElementById("enter-api-key-btn")?.click();
-        setText(
+        setAgentErrorText(
           CoreI18n._({
             id: "rvyFY9" /* Please enter your API key to get started. */,
           }),
@@ -182,7 +178,7 @@ export function useComposerGuards({
     }
   };
   const clearErrors = () => {
-    setText("");
+    setAgentErrorText("");
     setAgentErrorType("");
   };
   const ensureLicensedFeatures = () => {
@@ -193,7 +189,7 @@ export function useComposerGuards({
       fallbackCharacter.premium &&
       !chatRuntimeContext.userCanUse("premiumCharacters")
     ) {
-      setText(
+      setAgentErrorText(
         CoreI18n._({
           id: "QJz_m1" /* Please buy a license to start chatting with this character. */,
         }),
@@ -205,12 +201,10 @@ export function useComposerGuards({
       return false;
     }
     if (
-      draftAttachments.some(
-        (draftAttachment) => draftAttachment.type === "image_url",
-      ) &&
+      draftAttachments.some((draftAttachment) => draftAttachment.type === "image_url") &&
       !chatRuntimeContext.userCanUse("vision")
     ) {
-      setText(
+      setAgentErrorText(
         CoreI18n._({
           id: "tb6hYw" /* Uploading images requires a license with the Premium plan. Please buy or upgrade your lice... */,
         }),
@@ -221,12 +215,9 @@ export function useComposerGuards({
       }, 300);
       return false;
     }
-    if (
-      !(draftAttachments.length > 0) ||
-      !!chatRuntimeContext.userCanUse("uploadDocuments")
-    )
+    if (!(draftAttachments.length > 0) || !!chatRuntimeContext.userCanUse("uploadDocuments"))
       return true;
-    setText(
+    setAgentErrorText(
       CoreI18n._({
         id: "k39Ghd" /* Uploading documents requires a license. Please buy a license to continue using this featur... */,
       }),
@@ -258,7 +249,7 @@ export function useComposerGuards({
   return {
     getActiveResponseGenerators,
     requestMultiResponses,
-    getMainResponse: getMainResponse,
+    getMainResponse,
     ensureReadyToSend,
     clearErrors,
     ensureLicensedFeatures,

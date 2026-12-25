@@ -25,15 +25,15 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { YellowNoticeColumn } from "../../shared/ui/common/YellowNoticeColumn.jsx";
-import { BackButton } from "../../shared/ui/blocks/BackButton.jsx";
+import { BackButton } from "./ui/BackButton.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Box } from "../../shared/ui/Box.jsx";
 import { AnimatedTabTrack } from "../../shared/ui/layout/AnimatedTabTrack.jsx";
 import { CenteredLoadingArea } from "../../shared/ui/layout/CenteredLoadingArea.jsx";
-import { ConfirmCancelButton } from "../../shared/ui/buttons/ConfirmCancelButton.jsx";
-import { ConfirmInputField } from "../../shared/ui/fields/ConfirmInputField.jsx";
-import { ConfirmWarningIcon } from "../../shared/ui/icons/ConfirmWarningIcon.jsx";
-import { DestructiveConfirmButton } from "../../shared/ui/buttons/DestructiveConfirmButton.jsx";
+import { ConfirmCancelButton } from "./ui/ConfirmCancelButton.jsx";
+import { ConfirmInputField } from "./ui/ConfirmInputField.jsx";
+import { ConfirmWarningIcon } from "./ui/ConfirmWarningIcon.jsx";
+import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.jsx";
 import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.jsx";
 import {
   ChatsRow,
@@ -65,9 +65,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
   const [totalSize, setTotalSize] = useState(0);
   const [errorMessage, setErrorMessage] = useState(null);
   const [cloudFiles, setCloudFiles] = useState([]);
-  const [selectedDeletedType, setSelectedDeletedType] = useState(
-    defaultCloudFilesSection,
-  );
+  const [selectedDeletedType, setSelectedDeletedType] = useState(defaultCloudFilesSection);
   const ref = useRef({});
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [confirmText, setConfirmText] = useState("");
@@ -148,21 +146,17 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     try {
       if (
         !(
-          await fetch(
-            getApiOrigin(serverHostConfig?.orgURL) +
-              "/api/cloud/storage/delete",
-            {
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-              },
-              method: "POST",
-              body: JSON.stringify({
-                ids: files.map((item) => item.id),
-                type: dataType,
-              }),
+          await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/delete", {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
             },
-          )
+            method: "POST",
+            body: JSON.stringify({
+              ids: files.map((item) => item.id),
+              type: dataType,
+            }),
+          })
         ).ok
       ) {
         setErrorMessage(i18n._(somethingWentWrongMessage));
@@ -193,21 +187,17 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     try {
       if (
         !(
-          await fetch(
-            getApiOrigin(serverHostConfig?.orgURL) +
-              "/api/cloud/storage/delete",
-            {
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-              },
-              method: "POST",
-              body: JSON.stringify({
-                isDeleteAll: true,
-                type: dataType,
-              }),
+          await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/delete", {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
             },
-          )
+            method: "POST",
+            body: JSON.stringify({
+              isDeleteAll: true,
+              type: dataType,
+            }),
+          })
         ).ok
       ) {
         setErrorMessage(i18n._(somethingWentWrongMessage));
@@ -240,21 +230,17 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     try {
       if (
         !(
-          await fetch(
-            getApiOrigin(serverHostConfig?.orgURL) +
-              "/api/cloud/storage/restore",
-            {
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-              },
-              method: "POST",
-              body: JSON.stringify({
-                ids: files.map((item) => item.id),
-                type: selectedDeletedType,
-              }),
+          await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/restore", {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
             },
-          )
+            method: "POST",
+            body: JSON.stringify({
+              ids: files.map((item) => item.id),
+              type: selectedDeletedType,
+            }),
+          })
         ).ok
       ) {
         setErrorMessage(i18n._(somethingWentWrongMessage));
@@ -293,8 +279,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       if (
         !(
           await fetch(
-            getApiOrigin(serverHostConfig?.orgURL) +
-              "/api/cloud/storage/permanent-delete",
+            getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/permanent-delete",
             {
               headers: {
                 "Content-Type": "application/json",
@@ -347,49 +332,31 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       selectedDeletedType: options.selectedDeletedType ?? selectedDeletedType,
     });
   }
-  const fetchFiles = async ({
-    page,
-    sort,
-    selectedType,
-    selectedDeletedType,
-  }) => {
+  const fetchFiles = async ({ page, sort, selectedType, selectedDeletedType }) => {
     try {
       setErrorMessage(null);
-      const response = await fetch(
-        getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage",
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
-          method: "POST",
-          body: JSON.stringify({
-            offset: 50 * page,
-            limit: 50,
-            orderBy: sort?.sortBy,
-            orderDir: sort?.order,
-            type: selectedType,
-            deletedType:
-              selectedType === resourceTypes.RECENTLY_DELETED
-                ? selectedDeletedType
-                : null,
-          }),
+      const response = await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
-      );
+        method: "POST",
+        body: JSON.stringify({
+          offset: 50 * page,
+          limit: 50,
+          orderBy: sort?.sortBy,
+          orderDir: sort?.order,
+          type: selectedType,
+          deletedType: selectedType === resourceTypes.RECENTLY_DELETED ? selectedDeletedType : null,
+        }),
+      });
       if (!response.ok) throw Error("Error on getting storage data");
       const json = await response.json();
       setCloudFiles(json.items);
       setTotalCount(json.count);
       setTotalSize(json.totalSize);
       if (selectedType === resourceTypes.RECENTLY_DELETED) {
-        const rememberLoadedPage = ({
-          deletedType,
-          files,
-          totalResult,
-          totalSize,
-          page,
-          sort,
-        }) => {
+        const rememberLoadedPage = ({ deletedType, files, totalResult, totalSize, page, sort }) => {
           ref.current[deletedType] = {
             files,
             totalResult,
@@ -448,8 +415,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     setIsDisabled(false);
   };
   const length = Object.values(selectedFiles).filter(Boolean).length;
-  const isDeletingEveryFile =
-    cloudFiles.length > 0 && length === cloudFiles.length && !matches;
+  const isDeletingEveryFile = cloudFiles.length > 0 && length === cloudFiles.length && !matches;
   useEffect(() => {
     if (!isDeletingEveryFile && isDeleteDialogOpen) {
       setIsDeleteDialogOpen(false);
@@ -478,9 +444,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       </Column>
       {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
       {isDeleteDialogOpen ? (
-        <WarningConfirmCard
-          opacity={isBusy || isDeleting ? "muted" : undefined}
-        >
+        <WarningConfirmCard opacity={isBusy || isDeleting ? "muted" : undefined}>
           <Row align="start" gap="3">
             <ConfirmWarningIcon aria-hidden="true" />
             <YellowNoticeColumn>
@@ -523,9 +487,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                     confirmText.trim().toLowerCase() !== deleteAllConfirmPhrase
                   }
                 >
-                  <span
-                    className={joinClassNames(isDeleting ? "opacity-0" : "")}
-                  >
+                  <span className={joinClassNames(isDeleting ? "opacity-0" : "")}>
                     <Trans id="XHovrD" /* Yes, Delete all */ />
                   </span>
                   {isDeleting ? (
@@ -578,12 +540,8 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               data-element-id="cloud-files-type-tab"
               data-element-key={item.value}
               tone={selectedDeletedType === item.value ? "strong" : "label"}
-              fill={
-                selectedDeletedType === item.value ? "slateGlass" : undefined
-              }
-              highlight={
-                selectedDeletedType === item.value ? undefined : "glassSoft"
-              }
+              fill={selectedDeletedType === item.value ? "slateGlass" : undefined}
+              highlight={selectedDeletedType === item.value ? undefined : "glassSoft"}
               key={item.value}
             >
               <CloudFilesTypeButton

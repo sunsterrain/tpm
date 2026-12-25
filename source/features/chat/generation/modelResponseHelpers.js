@@ -1,5 +1,5 @@
 import { isSkillPlugin } from "../../agents/skills.js";
-import { getBlob, saveBlob } from "../../../services/storage/ChatStorage.jsx";
+import { getBlob, saveBlob } from "../../../services/storage/ChatStorage.js";
 import { getBlobPresignTokens } from "../../attachments/getBlobPresignTokens.js";
 import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.js";
 import { v4 as uuidv4 } from "uuid";
@@ -23,11 +23,7 @@ export function normalizeJSONValue(json, jsonKey) {
   if (json && typeof json.toJSON == "function") {
     json = json.toJSON(jsonKey);
   }
-  if (
-    json !== undefined &&
-    typeof json != "function" &&
-    typeof json != "symbol"
-  )
+  if (json !== undefined && typeof json != "function" && typeof json != "symbol")
     return typeof json != "number" || Number.isFinite(json) ? json : null;
 }
 
@@ -55,22 +51,14 @@ const getFetchableSkillSyncUrl = async (sync) => {
 
 export const hydrateSkillPluginBlob = async (skillPlugin) => {
   if (!(await skillPluginNeedsBlobHydration(skillPlugin))) return skillPlugin;
-  const fetchableSkillSyncUrl = await getFetchableSkillSyncUrl(
-    skillPlugin.skill.sync,
-  );
+  const fetchableSkillSyncUrl = await getFetchableSkillSyncUrl(skillPlugin.skill.sync);
   if (!fetchableSkillSyncUrl) {
-    console.warn(
-      "Skipping skill blob hydration: no fetchable URL",
-      skillPlugin.uuid,
-    );
+    console.warn("Skipping skill blob hydration: no fetchable URL", skillPlugin.uuid);
     return skillPlugin;
   }
   const presignedBlob = await fetchPresignedBlob(fetchableSkillSyncUrl);
   if (!presignedBlob?.size) {
-    console.warn(
-      "Skipping skill blob hydration: empty download",
-      skillPlugin.uuid,
-    );
+    console.warn("Skipping skill blob hydration: empty download", skillPlugin.uuid);
     return skillPlugin;
   }
   const localBlobID = uuidv4();
@@ -88,8 +76,7 @@ export const hydrateSkillPluginBlob = async (skillPlugin) => {
 };
 
 export const persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
-  const items =
-    (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [];
+  const items = (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [];
   let hasChanged = false;
   const mapped = items.map((item) => {
     if (item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID) {

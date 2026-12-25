@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { FailedMarkIcon } from "../../shared/ui/icons/FailedMarkIcon.jsx";
+import { FailedMarkIcon } from "./ui/FailedMarkIcon.jsx";
 import {
   ContextSourceTag,
   ContextSuccessIcon,
@@ -22,12 +22,8 @@ export function DynamicContextResultsExpandButton({ results }) {
   const { i18n } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
   const [contextResult, setContextResult] = useState(null);
-  const hasMatchingResult = results.some(
-    (response) => response.status === "pending",
-  );
-  const hasMatchingResult2 = results.some(
-    (response) => response.status === "error",
-  );
+  const hasMatchingResult = results.some((response) => response.status === "pending");
+  const hasMatchingResult2 = results.some((response) => response.status === "error");
   return (
     <div>
       <Stack pxAt750="2">
@@ -72,9 +68,7 @@ export function DynamicContextResultsExpandButton({ results }) {
         {isExpanded ? (
           <UnnamedContextSection>
             {results.map((contextResult) => {
-              const localeString = (
-                contextResult.details?.result?.length || 0
-              ).toLocaleString();
+              const localeString = (contextResult.details?.result?.length || 0).toLocaleString();
               return (
                 <Row justify="start" gap="2" key={contextResult.source.id}>
                   {contextResult.status === "pending" ? (
@@ -86,9 +80,7 @@ export function DynamicContextResultsExpandButton({ results }) {
                   ) : null}
                   <ContextSourceTag>
                     {dynamicContextSourceLabels[contextResult.source.type]
-                      ? i18n._(
-                          dynamicContextSourceLabels[contextResult.source.type],
-                        )
+                      ? i18n._(dynamicContextSourceLabels[contextResult.source.type])
                       : contextResult.source.type}
                   </ContextSourceTag>
                   <DynamicContextResultDetailsButton
@@ -103,11 +95,7 @@ export function DynamicContextResultsExpandButton({ results }) {
                         })}
                     </Text>
                     {contextResult.details?.result?.length ? (
-                      <Text
-                        tone="slateMuted"
-                        scale="xs"
-                        className="dark:text-white/70"
-                      >
+                      <Text tone="slateMuted" scale="xs" className="dark:text-white/70">
                         <Trans
                           id="8P3dUL"
                           /* ({charCount} chars) */ values={{

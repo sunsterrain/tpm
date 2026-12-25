@@ -21,8 +21,8 @@ export async function generateMainResponse(
     pluginsInUse,
     modelInfo,
     queueDelaySeconds,
-    setPlugin,
-    setText,
+    setPluginNeedingSignIn,
+    setAgentErrorText,
     activeThinkingOptions,
     currentUserProfile,
     activeMemorySettings,
@@ -34,7 +34,7 @@ export async function generateMainResponse(
   try {
     clearErrors();
     chatController.setLoading(true);
-    setPlugin(null);
+    setPluginNeedingSignIn(null);
     const responseGenerator = createResponseGenerator({
       metadata: {
         type: "GEN_MAIN_CHAT",
@@ -67,7 +67,7 @@ export async function generateMainResponse(
     if (!(error.message === "The user aborted a request.")) {
       if (window.navigator.onLine) {
         console.error(error);
-        setText(
+        setAgentErrorText(
           i18n._(networkTroubleMessage) +
             CoreI18n._({
               id: "bTghXz" /* Technical detail: */,
@@ -80,7 +80,7 @@ export async function generateMainResponse(
           },
         });
       } else
-        setText(
+        setAgentErrorText(
           CoreI18n._({
             id: "-Obvhr" /* You appear to be offline. Please check your internet connection and try again. */,
           }),

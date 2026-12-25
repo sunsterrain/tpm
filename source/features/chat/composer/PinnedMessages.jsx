@@ -1,25 +1,23 @@
+import {
+  useWorkspaceOptions,
+  useChatSession,
+  useComposerModel,
+  useMessageActions,
+  useChatPanels,
+} from "./context/composerContexts.js";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
-import {
-  ChatPinnedMessageItem,
-  UnpinMessageIcon,
-} from "./PinnedMessagesElements.jsx";
+import { ChatPinnedMessageItem, UnpinMessageIcon } from "./PinnedMessagesElements.jsx";
 
-export function PinnedMessages({
-  allPlugins,
-  handlePinMessage,
-  scrollToMessageIndex,
-  contentWidth,
-  fontSize2: fontSize,
-  handleWebSearchSourcesClick,
-  lookupPluginByCallParam,
-  messages,
-  renderAvatar,
-  setIsPinnedMessagesOpen,
-  showKnowledgeBaseResults,
-  showOpenInCodePen,
-}) {
+export function PinnedMessages() {
+  const { allPlugins, showOpenInCodePen, showKnowledgeBaseResults, fontSize, contentWidth } =
+    useWorkspaceOptions();
+  const { messages, scrollToMessageIndex } = useChatSession();
+  const { lookupPluginByCallParam } = useComposerModel();
+  const { togglePinnedMessage, handleWebSearchSourcesClick, renderAvatar } = useMessageActions();
+  const { setIsPinnedMessagesOpen } = useChatPanels();
+
   return (
     <Stack mt="6" mb="8">
       {messages
@@ -47,8 +45,7 @@ export function PinnedMessages({
                 message.function_call || message.role === "function"
                   ? allPlugins.find(
                       (plugin) =>
-                        plugin.id === message.function_call?.name ||
-                        plugin.id === message.name,
+                        plugin.id === message.function_call?.name || plugin.id === message.name,
                     )
                   : null
               }
@@ -61,7 +58,7 @@ export function PinnedMessages({
             />
             <ConfirmationButton
               data-element-id="chat-pinned-message-unpin-button"
-              onConfirmed={() => handlePinMessage(message.index)}
+              onConfirmed={() => togglePinnedMessage(message.index)}
               position="absolute"
               layer="10"
               className="-top-2 -end-2"

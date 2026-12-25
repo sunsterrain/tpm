@@ -5,7 +5,7 @@ import {
   MAX_CHATS_PER_DELTA_UPLOAD,
   isRevisionDerivedFrom,
   hashMessages,
-} from "../storage/ChatStorage.jsx";
+} from "../storage/ChatStorage.js";
 
 export const saveSyncBases = async ({ epoch, updatedChats }) => {
   if (!isValidSyncEpoch(epoch) || !updatedChats?.length) return;

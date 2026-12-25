@@ -13,7 +13,7 @@ import { cloneValue } from "../../shared/utils/data.js";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
 import { isPluginAllowed } from "./pluginDefinitions.js";
 import { getOAuthClientMetadata } from "./pluginConnections.js";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";
@@ -30,9 +30,9 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { GrayCountBadge } from "../../shared/ui/text/GrayCountBadge.jsx";
-import { PluginTitleHeading } from "../../shared/ui/text/PluginTitleHeading.jsx";
-import { PluginToolbarButton } from "../../shared/ui/buttons/PluginToolbarButton.jsx";
+import { GrayCountBadge } from "./ui/GrayCountBadge.jsx";
+import { PluginTitleHeading } from "./ui/PluginTitleHeading.jsx";
+import { PluginToolbarButton } from "./ui/PluginToolbarButton.jsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.jsx";
 import { WideScreenPlaceholder } from "../../shared/ui/layout/WideScreenPlaceholder.jsx";
 import { BackBox } from "./BackBox.jsx";
@@ -189,10 +189,7 @@ export function PluginsManagerBackButton({
                   enabled={!!enabledPluginsMap[plugin.id]?.enabled}
                   setEnabled={(enabled) => {
                     if (
-                      !isPluginAllowed(
-                        plugin,
-                        chatRuntimeContext.userCanUse("unlimitedPlugins"),
-                      ) &&
+                      !isPluginAllowed(plugin, chatRuntimeContext.userCanUse("unlimitedPlugins")) &&
                       enabled
                     )
                       setShowUpgradeNotice(true);
@@ -208,17 +205,12 @@ export function PluginsManagerBackButton({
                   }}
                   label={
                     <PluginTitleHeading>
-                      <InlineRow
-                        box="8"
-                        extraClassName="justify-center"
-                        noShrink
-                      >
+                      <InlineRow box="8" extraClassName="justify-center" noShrink>
                         <PluginIcon size="medium" plugin={plugin} />
                       </InlineRow>
                       <Text truncate>{plugin.title}</Text>
                       {getPluginFunctions(plugin).find(
-                        (pluginFunction) =>
-                          pluginFunction.implementationType === "mcp",
+                        (pluginFunction) => pluginFunction.implementationType === "mcp",
                       ) ? (
                         <GrayCountBadge noShrink>MCP</GrayCountBadge>
                       ) : null}
@@ -232,9 +224,7 @@ export function PluginsManagerBackButton({
                 plugin.isOrgPlugin ||
                 !isChatFeatureEnabled("addNewPlugins", chatFeatures) ? null : (
                   <Row ms="auto" justify="end" gap="2">
-                    {plugin.system ||
-                    plugin.mcpHttpPlugin ||
-                    isSkillPlugin(plugin) ? null : (
+                    {plugin.system || plugin.mcpHttpPlugin || isSkillPlugin(plugin) ? null : (
                       <PluginToolbarButton
                         data-element-id="plugins-manager-share-button"
                         aria-label={i18n._({
@@ -266,8 +256,7 @@ export function PluginsManagerBackButton({
                         <EditPencilIcon className="w-5 h-5" />
                       </PluginToolbarButton>
                     )}
-                    {plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ||
-                    isBulkUpdating ? null : (
+                    {plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" || isBulkUpdating ? null : (
                       <ConfirmationButton
                         data-element-id="plugins-manager-uninstall-button"
                         as="div"
@@ -311,10 +300,7 @@ export function PluginsManagerBackButton({
                 {isSkillPlugin(plugin) ? (
                   <SkillResourcesTree plugin={plugin} key={selectedUUID} />
                 ) : (
-                  <PluginDetailsAndSettings
-                    plugin={plugin}
-                    key={selectedUUID}
-                  />
+                  <PluginDetailsAndSettings plugin={plugin} key={selectedUUID} />
                 )}
               </Stack>
             </>

@@ -1,20 +1,14 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { PlayIcon } from "../../shared/icons/PlayIcon.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { useLingui, Trans } from "@lingui/react";
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useState,
-} from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { SpeechPlayerPauseButton } from "./SpeechPlayerPauseButton.jsx";
 import { ElevenLabsSpeechPlayer } from "./ElevenLabsSpeechPlayer.jsx";
 import { OpenAISpeechPlayer } from "./OpenAISpeechPlayer.jsx";
-import { RedBlock } from "../../shared/ui/common/RedBlock.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import {
   AudioControlSettingsButton,
@@ -180,7 +174,11 @@ export const SpeechPlayer = forwardRef(function (
           useOrgEndpoint={isOrgAdmin}
         />
       ) : null}
-      {errorMessage ? <RedBlock>{errorMessage}</RedBlock> : null}
+      {errorMessage ? (
+        <Text as="div" tone="error">
+          {errorMessage}
+        </Text>
+      ) : null}
       {onSettingClick ? (
         <AudioControlSettingsButton
           data-element-id="audio-control-settings-button"

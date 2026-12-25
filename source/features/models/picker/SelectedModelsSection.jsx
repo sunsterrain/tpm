@@ -3,14 +3,10 @@ import { MinusIcon } from "../../../shared/icons/MinusIcon.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { ModelSelectionIconButton } from "../../../shared/ui/icons/ModelSelectionIconButton.jsx";
+import { ModelSelectionIconButton } from "../ui/ModelSelectionIconButton.jsx";
 import { ModelAndProviderIcons } from "../ModelAndProviderIcons.jsx";
 import { ModelCapabilityIndicators } from "../ModelCapabilityIndicators.jsx";
-import {
-  SelectedModelList,
-  SelectedModelRow,
-  SelectedModelTitle,
-} from "./ModelPickerElements.jsx";
+import { SelectedModelList, SelectedModelRow, SelectedModelTitle } from "./ModelPickerElements.jsx";
 import { ModelSettingsPresetNameInput } from "./ModelSettingsPresetNameInput.jsx";
 
 export function SelectedModelsSection({
@@ -44,9 +40,7 @@ export function SelectedModelsSection({
               defaultURL={modelInfo.iconUrl}
               size="size6"
             />
-            <SelectedModelTitle title={modelInfo.title}>
-              {modelInfo.title}
-            </SelectedModelTitle>
+            <SelectedModelTitle title={modelInfo.title}>{modelInfo.title}</SelectedModelTitle>
           </SelectedModelRow>
           <Row pe="2" gap="3">
             <ModelCapabilityIndicators modelInfo={modelInfo} />

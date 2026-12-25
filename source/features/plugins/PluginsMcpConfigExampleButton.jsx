@@ -14,14 +14,9 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { OutlinedFormGroup } from "../../shared/ui/layout/OutlinedFormGroup.jsx";
+import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.jsx";
 
-export function PluginsMcpConfigExampleButton({
-  details = {},
-  setDetails,
-  variables,
-  disabled,
-}) {
+export function PluginsMcpConfigExampleButton({ details = {}, setDetails, variables, disabled }) {
   const { _ } = useLingui();
   const [json, setJson] = useState(
     details?.serverConfig ? JSON.stringify(details.serverConfig, null, 2) : "",
@@ -70,9 +65,7 @@ export function PluginsMcpConfigExampleButton({
           }
           hint={
             <>
-              <Trans
-                id="ECF1fC" /* Must contains exactly one server configuration. */
-              />{" "}
+              <Trans id="ECF1fC" /* Must contains exactly one server configuration. */ />{" "}
               <Trans id="TJCWpw" /* Available variables */ />
               {":"}{" "}
               {variables.length
@@ -123,8 +116,7 @@ export function PluginsMcpConfigExampleButton({
           <ParserOverridingErrorMessageView json={json} parser={parser} />
         </div>
       </Stack>
-      {stableStringify(tryParseJsonResult) !==
-      stableStringify(details?.serverConfig || "") ? (
+      {stableStringify(tryParseJsonResult) !== stableStringify(details?.serverConfig || "") ? (
         <WrappingRow align="center" gap="2">
           <ThemedButton
             data-element-id="plugins-mcp-config-save-button"
@@ -155,11 +147,7 @@ export function PluginsMcpConfigExampleButton({
             data-element-id="plugins-mcp-config-discard-button"
             theme="light-slate"
             onClick={() => {
-              setJson(
-                details?.serverConfig
-                  ? JSON.stringify(details?.serverConfig, null, 2)
-                  : "",
-              );
+              setJson(details?.serverConfig ? JSON.stringify(details?.serverConfig, null, 2) : "");
             }}
             disabled={disabled}
             text="sm"

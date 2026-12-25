@@ -3,8 +3,8 @@ import { getBlockTypeOptions } from "./canvasHelpers.js";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
-import { EditorMenuPanel } from "../../shared/ui/menus/EditorMenuPanel.jsx";
-import { TinyChevronDown } from "../../shared/ui/icons/TinyChevronDown.jsx";
+import { EditorMenuPanel } from "./ui/EditorMenuPanel.jsx";
+import { TinyChevronDown } from "./ui/TinyChevronDown.jsx";
 import {
   BlockTypeOptionButton,
   BlockTypeSymbol,
@@ -14,9 +14,8 @@ import {
 export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
   const blockTypeOptions = getBlockTypeOptions();
   const found =
-    blockTypeOptions.find(
-      (blockTypeOption) => blockTypeOption.type === blockType,
-    ) || blockTypeOptions[0];
+    blockTypeOptions.find((blockTypeOption) => blockTypeOption.type === blockType) ||
+    blockTypeOptions[0];
   return (
     <Dropdown position="relative" layout="row" noShrink>
       {({ open }) => (
@@ -34,24 +33,15 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
             <BlockTypeSymbol>{found.symbol}</BlockTypeSymbol>
             <TinyChevronDown />
           </TextStyleMenuButton>
-          <EditorMenuPanel
-            modal={false}
-            portal={true}
-            anchor="bottom start"
-            width="44"
-          >
+          <EditorMenuPanel modal={false} portal={true} anchor="bottom start" width="44">
             {blockTypeOptions.map((blockTypeOption) => (
               <MenuItem key={blockTypeOption.type}>
                 <BlockTypeOptionButton
                   type="button"
                   onClick={() => onSelect(blockTypeOption.type)}
-                  fill={
-                    found.type === blockTypeOption.type ? "grayDim" : undefined
-                  }
+                  fill={found.type === blockTypeOption.type ? "grayDim" : undefined}
                 >
-                  <span className={blockTypeOption.preview}>
-                    {blockTypeOption.label}
-                  </span>
+                  <span className={blockTypeOption.preview}>{blockTypeOption.label}</span>
                   {found.type === blockTypeOption.type ? (
                     <CheckIcon className="h-3.5 w-3.5 shrink-0" />
                   ) : null}

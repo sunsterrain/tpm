@@ -1,11 +1,7 @@
 import { uploadChatFile } from "../../features/attachments/attachmentUploads.js";
 import { tryParseJson } from "../../shared/utils/data.js";
 import { getLocalStorage } from "../storage/Storage.js";
-import {
-  chatStorage,
-  getBlob,
-  recordBlobUploadOnChat,
-} from "../storage/ChatStorage.jsx";
+import { chatStorage, getBlob, recordBlobUploadOnChat } from "../storage/ChatStorage.js";
 import PQueue from "p-queue";
 import { captureException } from "@sentry/browser";
 import { SyncUploadError, UnexpectedUploadError } from "./Session.js";
@@ -16,8 +12,7 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
   let uploaded = 0;
   let blobLocationDescription = "";
   try {
-    const folderList =
-      tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
+    const folderList = tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
     const items = [];
     await chatStorage.scanAllLocalBlobs(async (localBlob) => {
       items.push(localBlob);
@@ -37,19 +32,14 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
           const localBlobID = item.localBlobID;
           if (
             item.source === "blob_source_draft" ||
-            (item.source === "blob_source_skill" &&
-              item.plugin?.skill?.sync?.blobID)
+            (item.source === "blob_source_skill" && item.plugin?.skill?.sync?.blobID)
           )
             return;
           const blob = await getBlob(localBlobID);
           if (!blob) return;
-          const file = new File(
-            [blob],
-            item.metadata?.name || `file_${localBlobID}`,
-            {
-              type: blob.type,
-            },
-          );
+          const file = new File([blob], item.metadata?.name || `file_${localBlobID}`, {
+            type: blob.type,
+          });
           if (!file.size) {
             console.warn("Found empty file, skip upload", item.metadata);
             return;
@@ -57,11 +47,9 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
           total += 1;
           const matches = file.size >= maxUploadSize;
           if (isRateLimited || matches) return;
-          const { blobURL, error, errorMessage, blobID } = await uploadChatFile(
-            {
-              file,
-            },
-          );
+          const { blobURL, error, errorMessage, blobID } = await uploadChatFile({
+            file,
+          });
           if (errorMessage) {
             if (error === "storage_limit_exceeded") {
               maxUploadSize = Math.min(maxUploadSize, file.size);
@@ -69,9 +57,7 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
               isRateLimited = true;
             }
             if (error) throw new SyncUploadError(errorMessage);
-            throw new UnexpectedUploadError(
-              "Unexpected upload error: " + errorMessage,
-            );
+            throw new UnexpectedUploadError("Unexpected upload error: " + errorMessage);
           }
           uploaded += 1;
           if (item.source === "blob_source_chat") {
@@ -99,16 +85,12 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
               },
             });
             if (item.path[0] === "attachmentRegistry") {
-              eventEmitterRef.current?.emit(
-                "syncChatAttachmentRegistryUpdated",
-                id,
-              );
+              eventEmitterRef.current?.emit("syncChatAttachmentRegistryUpdated", id);
             }
           } else if (item.source === "blob_source_agent") {
             const agent = item.agent;
             const found = (agent.trainingFiles || []).find(
-              (trainingFile) =>
-                trainingFile.metadata?.localBlobID === localBlobID,
+              (trainingFile) => trainingFile.metadata?.localBlobID === localBlobID,
             );
             if (!found)
               throw new SyncUploadError(
@@ -125,16 +107,12 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
               [agent.id]: agent,
             });
           } else if (item.source === "blob_source_project") {
-            const found = folderList.find(
-              (folder) => folder.id === item.project?.id,
-            );
+            const found = folderList.find((folder) => folder.id === item.project?.id);
             const found2 = (found?.settings?.files || []).find(
               (file) => file.metadata?.localBlobID === localBlobID,
             );
             if (!found2)
-              throw new SyncUploadError(
-                "File not found for the blob source: " + localBlobID,
-              );
+              throw new SyncUploadError("File not found for the blob source: " + localBlobID);
             found2.metadata.localBlobID = undefined;
             found2.sync = {
               at: new Date(),
@@ -148,9 +126,7 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
             const uuid = item.plugin?.uuid;
             const skill = item.plugin?.skill;
             if (!uuid || !skill || skill.localBlobID !== localBlobID)
-              throw new SyncUploadError(
-                `Skill resource bundle not found for blob: ${localBlobID}`,
-              );
+              throw new SyncUploadError(`Skill resource bundle not found for blob: ${localBlobID}`);
             await chatStorage.bulkUpdateInstalledPlugins({
               [uuid]: {
                 skill: {
@@ -165,16 +141,13 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
               },
             });
           } else {
-            captureException(
-              Error("Unhandled blob source during sync upload"),
-              {
-                extra: {
-                  source: item.source,
-                  localBlobID,
-                  blobLocationDescription: item.blobLocationDescription,
-                },
+            captureException(Error("Unhandled blob source during sync upload"), {
+              extra: {
+                source: item.source,
+                localBlobID,
+                blobLocationDescription: item.blobLocationDescription,
               },
-            );
+            });
             throw new SyncUploadError(
               `Unsupported blob source "${item.source}" — blob was uploaded but not linked.`,
             );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RefreshIcon } from "../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";

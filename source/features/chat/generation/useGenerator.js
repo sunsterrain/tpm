@@ -2,10 +2,7 @@ import { RemoteModelResponseGenerator } from "./RemoteModelResponseGenerator.js"
 import { ModelResponseGenerator } from "./ModelResponseGenerator.js";
 import { loadSkillResourceFromLocalBlob } from "./ModelResponse.js";
 import { getOrCreateCachedValue } from "../../../services/api/ClientCache.js";
-import {
-  getBlobAsDataURL,
-  getBlobAsFile,
-} from "../../../services/storage/ChatStorage.jsx";
+import { getBlobAsDataURL, getBlobAsFile } from "../../../services/storage/ChatStorage.js";
 import { useInstalledPlugins } from "../../plugins/useInstalledPlugins.js";
 import { useProviders } from "../../providers/useProviders.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
@@ -36,8 +33,7 @@ export const useGenerator = () => {
       pluginsUserSettings = {},
       getChatAttachmentRegistry,
       saveChatAttachments,
-      getProviderWithSettingsByID:
-        getProviderWithSettingsByID2 = getProviderWithSettingsByID,
+      getProviderWithSettingsByID: getProviderWithSettingsByID2 = getProviderWithSettingsByID,
     } = {}) => {
       const uuid = uuidv4();
       return usesServerKeys
@@ -73,9 +69,7 @@ export const useGenerator = () => {
             }),
             getPluginByUUID: (pluginUUID) =>
               plugins.find((plugin) => plugin.uuid === pluginUUID) ||
-              items.find(
-                (item) => item.uuid === pluginUUID && isSkillPlugin(item),
-              ),
+              items.find((item) => item.uuid === pluginUUID && isSkillPlugin(item)),
             loadSkillResource: loadSkillResourceFromLocalBlob,
             ...(plugins.length
               ? {
@@ -117,10 +111,7 @@ export const useGenerator = () => {
     availableModels: useMemo(
       () =>
         chatRuntimeContext.isAdminPanel
-          ? [
-              ...MODEL_CATALOG,
-              ...(chatRuntimeContext.serverOrg?.systemModels || []),
-            ]
+          ? [...MODEL_CATALOG, ...(chatRuntimeContext.serverOrg?.systemModels || [])]
           : allModels.filter((model) => model.installed),
       [allModels, chatRuntimeContext],
     ),

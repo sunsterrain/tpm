@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -24,8 +25,6 @@ import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
-import { RedSemiboldText } from "../../shared/ui/common/RedSemiboldText.jsx";
-import { GreenSemiboldText } from "../../shared/ui/common/GreenSemiboldText.jsx";
 import { MethodFieldColumn } from "../../shared/ui/layout/MethodFieldColumn.jsx";
 import { ResponsiveFormRow } from "../../shared/ui/layout/ResponsiveFormRow.jsx";
 import {
@@ -36,9 +35,7 @@ import {
 function isJSONObject(json) {
   try {
     const parsed = JSON.parse(json);
-    return (
-      typeof parsed == "object" && parsed !== null && !Array.isArray(parsed)
-    );
+    return typeof parsed == "object" && parsed !== null && !Array.isArray(parsed);
   } catch {
     return false;
   }
@@ -90,8 +87,7 @@ export function PluginsActionVariablesDocsLink({
     }
     setIsDisabled(false);
   };
-  const methodHasBody = (inputValue) =>
-    ["POST", "PUT", "PATCH"].includes(inputValue);
+  const methodHasBody = (inputValue) => ["POST", "PUT", "PATCH"].includes(inputValue);
   return (
     <Stack space="4" padding="4" className={joinClassNames(CARD_BORDER_CLASS)}>
       <MutedText>
@@ -134,10 +130,7 @@ export function PluginsActionVariablesDocsLink({
                 value={httpAction.method}
                 onChange={(event) => {
                   onFieldChange("method", event.target.value);
-                  if (
-                    !methodHasBody(event.target.value) &&
-                    httpAction.hasBody
-                  ) {
+                  if (!methodHasBody(event.target.value) && httpAction.hasBody) {
                     onFieldChange("hasBody", false);
                   }
                 }}
@@ -296,12 +289,10 @@ export function PluginsActionVariablesDocsLink({
                           engine: event.target.value,
                         });
                       }}
-                      options={responseTransformOptions.map(
-                        (responseTransformOption) => ({
-                          ...responseTransformOption,
-                          label: i18n._(responseTransformOption.label),
-                        }),
-                      )}
+                      options={responseTransformOptions.map((responseTransformOption) => ({
+                        ...responseTransformOption,
+                        label: i18n._(responseTransformOption.label),
+                      }))}
                     />
                   </ProcessingEngineSection>
                   {httpAction.resultTransform?.engine === "jmes" ? (
@@ -412,12 +403,12 @@ export function PluginsActionVariablesDocsLink({
       {errorMessage ? (
         <Stack space="2">
           {errorMessage.error ? (
-            <RedSemiboldText>
+            <Text as="div" scale="sm" tone="danger" weight="semibold">
               <Trans id="sCG3Yu" /* Endpoint Test Failed: */ />
-            </RedSemiboldText>
+            </Text>
           ) : (
             <>
-              <GreenSemiboldText>
+              <Text as="div" scale="sm" tone="positive" weight="semibold">
                 <Trans id="Wagt7O" /* Endpoint Test Success: */ />
                 {" ("}
                 <Trans
@@ -427,7 +418,7 @@ export function PluginsActionVariablesDocsLink({
                   }}
                 />
                 )
-              </GreenSemiboldText>
+              </Text>
             </>
           )}
           {errorMessage.error ? (

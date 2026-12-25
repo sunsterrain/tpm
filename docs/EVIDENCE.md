@@ -284,3 +284,7 @@ Digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. Unit 
 ## After the baseline: feature folders and import loops (2026-12-25)
 
 Digest `deb07efefbbc4346100550638c7f5706fa7a2c2c7c26fc1d1df6c8c5b058b06d`. Unit tests 337 of 337, `audit-source` 2196 files and 0 issues, orphans 0, `check-architecture` (1 import loop of 7 files, widest call 246 props), build, `npm test` (2701, 417, 2636 on both sides), `test-send`, `test-models` and `test-start` passed in the Linux sandbox (Node 24). `source/` is maintained by hand from the tag `recovery-baseline` on, so this digest cannot be reproduced with `npm run recover`. Not run: `test-account`, `recover`.
+
+## Composer, feature UI folders, import rules, grouped props (2026-12-25)
+
+Digest `0729874aba3f06dd26ad75c803d468983c8df4fcd007d5df189b45c82581010e`. Unit tests 341 of 341, `audit-source` 2190 files and 0 issues, orphans 0, `check-architecture` (0 import rule violations, 1 loop of 7 files, widest call 73 props), build, `npm test` (2701, 417, 2636 on both sides), `test-send`, `test-models` and `test-start` passed in the Linux sandbox (Node 24). `test-messages` passed five times in a row after one earlier run that did not finish with a match; its cause is unknown. Not run: `test-account`, `recover`.

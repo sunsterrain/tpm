@@ -13,13 +13,12 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
-import { MonoBlock } from "../../shared/ui/common/MonoBlock.jsx";
+import { MonoBlock } from "./ui/MonoBlock.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { GrayCaptionBlock } from "../../shared/ui/common/GrayCaptionBlock.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { CommandSnippetRow } from "../../shared/ui/layout/CommandSnippetRow.jsx";
-import { GreenCheckIcon } from "../../shared/ui/icons/GreenCheckIcon.jsx";
-import { StatusMessageRow } from "../../shared/ui/layout/StatusMessageRow.jsx";
+import { CommandSnippetRow } from "./ui/CommandSnippetRow.jsx";
+import { GreenCheckIcon } from "./ui/GreenCheckIcon.jsx";
+import { StatusMessageRow } from "./ui/StatusMessageRow.jsx";
 import {
   ConnectorChoiceCard,
   ConnectorChoiceHeader,
@@ -342,9 +341,7 @@ export function McpSetupLearnMoreLink({
               <div>
                 <FieldLabel weight="semibold" scale="sm">
                   <span>
-                    <Trans
-                      id="HcoErl" /* Run this command on your remote server: */
-                    />
+                    <Trans id="HcoErl" /* Run this command on your remote server: */ />
                   </span>{" "}
                   <TextLink
                     data-element-id="mcp-setup-remote-help-link"
@@ -484,11 +481,11 @@ export function McpSetupLearnMoreLink({
                 </Text>
                 <CopyContentButton content={npxCommand} />
               </CommandSnippetRow>
-              <GrayCaptionBlock>
+              <Text as="div" scale="xs" tone="captionGray">
                 <Trans
                   id="oBPgv1" /* Make sure to run this on the same device as you are running TypingMind. The connection wil... */
                 />
-              </GrayCaptionBlock>
+              </Text>
               {connectionStatus === "waiting" ? (
                 <StatusMessageRow>
                   <LoadingSpinner />{" "}

@@ -1,7 +1,7 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
 import {
@@ -58,9 +58,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
   const [ids, setIds] = useState([]);
   const [showSplitRow, setShowSplitRow] = useState(false);
   const length = ids.length;
-  const filtered = builtInAgents.filter(
-    (builtInAgent) => !installedIDs.includes(builtInAgent.id),
-  );
+  const filtered = builtInAgents.filter((builtInAgent) => !installedIDs.includes(builtInAgent.id));
   const matches = filtered.length > 0;
   return (
     <div>
@@ -175,11 +173,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
           ) : null}
           <Stack my="4" space="8">
             {agentsByCategory.map((item) => (
-              <div
-                className="scroll-mt-32 md:scroll-mt-[7.3rem]"
-                id={item.id}
-                key={item.id}
-              >
+              <div className="scroll-mt-32 md:scroll-mt-[7.3rem]" id={item.id} key={item.id}>
                 <Stack textSize="2xl" weight="semibold" mb="4">
                   {item.title}
                 </Stack>
@@ -197,18 +191,13 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                       <SplitRow overflow="hidden">
                         <StoreAgentCardBody>
                           <Stack shrinkNone>
-                            <ResolvedImageAndCharacterAvatar
-                              character={character}
-                              size="medium"
-                            />
+                            <ResolvedImageAndCharacterAvatar character={character} size="medium" />
                           </Stack>
                           <Stack fullWidth>
                             <Row justify="start" gap="1" wrapItems>
                               <Stack weight="semibold">{character.title}</Stack>
                             </Row>
-                            <StoreAgentDescription>
-                              {character.description}
-                            </StoreAgentDescription>
+                            <StoreAgentDescription>{character.description}</StoreAgentDescription>
                           </Stack>
                         </StoreAgentCardBody>
                         <Stack padding="4">
@@ -225,15 +214,11 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                                 if (ids.includes(character.id)) {
                                   setIds((previousItems) =>
                                     previousItems.filter(
-                                      (previousItem) =>
-                                        previousItem !== character.id,
+                                      (previousItem) => previousItem !== character.id,
                                     ),
                                   );
                                 } else {
-                                  setIds((previousItems) => [
-                                    ...previousItems,
-                                    character.id,
-                                  ]);
+                                  setIds((previousItems) => [...previousItems, character.id]);
                                 }
                               }}
                             />

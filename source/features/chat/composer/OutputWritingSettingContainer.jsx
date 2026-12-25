@@ -1,9 +1,9 @@
+import { StatusDot } from "../../../shared/ui/StatusDot.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { OrangeDot } from "../../../shared/ui/common/OrangeDot.jsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
-import { NameFieldLabel } from "../../../shared/ui/blocks/NameFieldLabel.jsx";
-import { DarkSelectField } from "../../../shared/ui/fields/DarkSelectField.jsx";
+import { NameFieldLabel } from "../ui/NameFieldLabel.jsx";
+import { DarkSelectField } from "../ui/DarkSelectField.jsx";
 
 export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
   return (
@@ -14,7 +14,7 @@ export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
       >
         {outputStyle !== "" ? (
           <>
-            <OrangeDot />
+            <StatusDot tone="attention" />
             <LinkButton
               data-element-id="output-writing-setting-reset-button"
               onClick={() => {

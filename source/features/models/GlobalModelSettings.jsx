@@ -20,9 +20,9 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { OrangeSmallNote } from "../../shared/ui/common/OrangeSmallNote.jsx";
-import { NewSystemInstruction } from "../../shared/ui/common/NewSystemInstruction.jsx";
+import { NewSystemInstruction } from "./ui/NewSystemInstruction.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { StrongSettingHeading } from "../../shared/ui/layout/StrongSettingHeading.jsx";
+import { StrongSettingHeading } from "./ui/StrongSettingHeading.jsx";
 import { DefaultPrimaryModelText } from "./DefaultPrimaryModelText.jsx";
 
 export function GlobalModelSettings() {
@@ -30,8 +30,7 @@ export function GlobalModelSettings() {
   const [defaultSystemMessage, setDefaultSystemMessage] =
     useDefaultSystemMessage(defaultSystemPrompt);
   const [streaming, setStreaming] = useStreaming(true);
-  const { defaultModelParameters, setDefaultModelParameters } =
-    useDefaultModelParameterSettings();
+  const { defaultModelParameters, setDefaultModelParameters } = useDefaultModelParameterSettings();
   const [inputText, setInputText] = useState(defaultSystemMessage);
   const serverHostConfig = useChatRuntimeContext().serverHostConfig;
   const isChatFeatureEnabledResult = isChatFeatureEnabled(
@@ -60,9 +59,7 @@ export function GlobalModelSettings() {
             model={model}
             setModel={(model) => {
               setDefaultModel(
-                isMultiModel
-                  ? [model, ...defaultModel.filter((item) => item !== model)]
-                  : model,
+                isMultiModel ? [model, ...defaultModel.filter((item) => item !== model)] : model,
               );
             }}
             allModels={installedModels}

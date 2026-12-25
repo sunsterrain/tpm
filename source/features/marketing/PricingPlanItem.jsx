@@ -1,7 +1,7 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { discountPercentage } from "./discountPercentage.js";
 import { PRICING_TOOLTIP_ID } from "./PricingTooltip.jsx";
-import { BrandLogo } from "../../shared/ui/BrandLogo.jsx";
+import { BrandLogo } from "./ui/BrandLogo.jsx";
 import { LicenseGuarantees } from "./LicenseGuarantees.jsx";
 import { KeyIcon } from "../../shared/icons/KeyIcon.jsx";
 import { ArrowDownIcon } from "../../shared/icons/ArrowDownIcon.jsx";
@@ -23,7 +23,7 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { MobileOnlyText } from "../../shared/ui/common/MobileOnlyText.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { PriceStrikeLine } from "../../shared/ui/text/PriceStrikeLine.jsx";
+import { PriceStrikeLine } from "./ui/PriceStrikeLine.jsx";
 import {
   OriginalPriceText,
   PlanArrowIcon,
@@ -154,9 +154,7 @@ export function PricingPlanItem({
                   <PlanDiscountRibbon percent={discountPercentage(plan)} />
                 ) : null}
                 <PlanSummaryColumn
-                  className={joinClassNames(
-                    "col-start-1 row-start-1 sm:col-auto sm:row-auto",
-                  )}
+                  className={joinClassNames("col-start-1 row-start-1 sm:col-auto sm:row-auto")}
                 >
                   <Row justifySm="center" gap="2">
                     {plan.icon}
@@ -190,9 +188,7 @@ export function PricingPlanItem({
                         </PlanPriceRow>
                       </Stack>
                     ) : (
-                      <div className="text-center text-4xl font-extrabold">
-                        ${plan.price}
-                      </div>
+                      <div className="text-center text-4xl font-extrabold">${plan.price}</div>
                     )}
                   </Stack>
                   {plan?.subtitle ? (
@@ -200,9 +196,7 @@ export function PricingPlanItem({
                       {i18n._(plan.subtitle)}
                     </Paragraph>
                   ) : null}
-                  {plan?.originalPrice ? (
-                    <PlanCountdown promotion={promotion} />
-                  ) : null}
+                  {plan?.originalPrice ? <PlanCountdown promotion={promotion} /> : null}
                 </PlanSummaryColumn>
                 <ThemedButton
                   data-element-id="pricing-plan-buy-button"
@@ -216,20 +210,14 @@ export function PricingPlanItem({
                   {plan.name}
                 </ThemedButton>
                 <PlanPriceNote>
-                  <PlanFeaturesHeading>
-                    {i18n._(plan.featuresHeading)}
-                  </PlanFeaturesHeading>
+                  <PlanFeaturesHeading>{i18n._(plan.featuresHeading)}</PlanFeaturesHeading>
                   <Stack as="ul" space="1">
                     {plan.features.map((feature) => (
                       <Stack as="li" cursor="default" key={feature.name.id}>
                         <Row
-                          data-tooltip-id={
-                            feature?.tooltip ? PRICING_TOOLTIP_ID : undefined
-                          }
+                          data-tooltip-id={feature?.tooltip ? PRICING_TOOLTIP_ID : undefined}
                           data-tooltip-content={
-                            feature.tooltip
-                              ? i18n._(feature.tooltip)
-                              : undefined
+                            feature.tooltip ? i18n._(feature.tooltip) : undefined
                           }
                           gap="1"
                           className={joinClassNames(
@@ -242,9 +230,7 @@ export function PricingPlanItem({
                           <Paragraph scale="sm">
                             {feature.shortName ? (
                               <>
-                                <MobileOnlyText>
-                                  {i18n._(feature.shortName)}
-                                </MobileOnlyText>
+                                <MobileOnlyText>{i18n._(feature.shortName)}</MobileOnlyText>
                                 <Text hidden from="smallInline">
                                   {i18n._(feature.name)}
                                 </Text>
@@ -332,9 +318,7 @@ export function PricingPlanItem({
             <ArrowDownIcon
               className={joinClassNames(
                 "w-4 h-4 transition-transform duration-300",
-                isExpanded
-                  ? "rotate-180"
-                  : "group-hover:translate-y-0.5 duration-200",
+                isExpanded ? "rotate-180" : "group-hover:translate-y-0.5 duration-200",
               )}
             />
             <Trans id="qCo0Wf" /* Compare all plan features */ />

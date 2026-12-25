@@ -23,10 +23,7 @@ import {
   getBillingEnvironment,
 } from "../../services/browser/RuntimeEnvironment.js";
 import { trackVercelEvent } from "../account/accountHelpers.js";
-import {
-  captureAttributionFromUrl,
-  getAttributionParams,
-} from "../../i18n/Localization.js";
+import { captureAttributionFromUrl, getAttributionParams } from "../../i18n/Localization.js";
 import SharedEnvironment from "../../services/api/SharedEnvironment.js";
 import { useActivePromotion } from "./useActivePromotion.js";
 import { getActivePromotion } from "./PromotionPricingRules.js";
@@ -50,10 +47,10 @@ import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { StrongText } from "../../shared/ui/common/StrongText.jsx";
+import { StrongText } from "./ui/StrongText.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Box } from "../../shared/ui/Box.jsx";
-import { PriceStrikeLine } from "../../shared/ui/text/PriceStrikeLine.jsx";
+import { PriceStrikeLine } from "./ui/PriceStrikeLine.jsx";
 import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.jsx";
 import {
   BulkLicenseGrid,
@@ -85,11 +82,7 @@ import {
   WrappingRowBox,
 } from "./LicensePricingElements.jsx";
 
-export function LicensePricing({
-  onChangeLicenseKey,
-  licensePayload,
-  showBranding = true,
-}) {
+export function LicensePricing({ onChangeLicenseKey, licensePayload, showBranding = true }) {
   const { i18n, _ } = useLingui();
   const { localizeHref, rememberPageLocale } = useSiteLocale();
   const [licenseKey, setLicenseKey] = useLicenseKey("");
@@ -141,9 +134,7 @@ export function LicensePricing({
       return;
     }
     const match = document.cookie.match(/(?:^|;\s*)tm_referral=([^;]+)/);
-    const decodeURIComponentResult = match
-      ? decodeURIComponent(match[1])
-      : null;
+    const decodeURIComponentResult = match ? decodeURIComponent(match[1]) : null;
     const storedReferralCode = (() => {
       try {
         return window.localStorage.getItem("tmReferralCode") || null;
@@ -151,8 +142,7 @@ export function LicensePricing({
         return null;
       }
     })();
-    const tmReferralCode =
-      decodeURIComponentResult || storedReferralCode || null;
+    const tmReferralCode = decodeURIComponentResult || storedReferralCode || null;
     const storedAbVariant = readStoredAbVariant(AB_LANDING_CTA_KEY);
     const storedAbVariant2 = readStoredAbVariant(AB_PRICING_TIERS_KEY);
     const customData = {
@@ -196,9 +186,7 @@ export function LicensePricing({
         : {}),
     });
   };
-  const isPaidLicensePlan = paidLicensePlans.includes(
-    licensePayload?.payload?.plan,
-  );
+  const isPaidLicensePlan = paidLicensePlans.includes(licensePayload?.payload?.plan);
   return (
     <Box tone="strong" antialiased>
       {licenseKey && onChangeLicenseKey && !isBuyingAnother ? (
@@ -242,9 +230,7 @@ export function LicensePricing({
                   }}
                 />
               </div>
-              {isPaidLicensePlan ? (
-                <UpgradeLicenseButton licensePayload={licensePayload} />
-              ) : null}
+              {isPaidLicensePlan ? <UpgradeLicenseButton licensePayload={licensePayload} /> : null}
             </Stack>
           ) : null}
           <ThemedButton
@@ -297,11 +283,9 @@ export function LicensePricing({
               )}
             >
               <div className="columns-1 sm:columns-2 gap-4">
-                {(x ? customerReviews : customerReviews.slice(0, 10)).map(
-                  (testimonial, index) => (
-                    <TestimonialCard testimonial={testimonial} key={index} />
-                  ),
-                )}
+                {(x ? customerReviews : customerReviews.slice(0, 10)).map((testimonial, index) => (
+                  <TestimonialCard testimonial={testimonial} key={index} />
+                ))}
               </div>
             </div>
             {customerReviews.length > 8 ? (
@@ -384,9 +368,7 @@ export function LicensePricing({
                   handleRememberPageLocale({
                     name: "Bulk License",
                     id: "bulk_license",
-                    paddlePriceID:
-                      SharedEnvironment.sharedEnv
-                        .NEXT_PUBLIC_PADDLE_BULK_PRICE_ID,
+                    paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_BULK_PRICE_ID,
                   });
                 }}
               >
@@ -459,9 +441,7 @@ export function LicensePricing({
         <PricingFeatureColumns>
           {pricingSections.map((pricingSection) => (
             <PricingFeatureGroup key={pricingSection.title.id}>
-              <PricingFeatureHeading>
-                {i18n._(pricingSection.title)}
-              </PricingFeatureHeading>
+              <PricingFeatureHeading>{i18n._(pricingSection.title)}</PricingFeatureHeading>
               <ul>
                 {pricingSection.items.map((PricingSectionItem) => (
                   <SplitRow as="li" py="1.5" key={PricingSectionItem.label.id}>
@@ -504,11 +484,7 @@ export function LicensePricing({
                               {logo.text}
                             </span>
                           ) : (
-                            <PricingBrandLogo
-                              name={logo.sprite}
-                              alt={logo.alt}
-                              key={logo.alt}
-                            />
+                            <PricingBrandLogo name={logo.sprite} alt={logo.alt} key={logo.alt} />
                           ),
                         )}
                       </InlineRow>

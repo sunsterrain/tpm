@@ -1,16 +1,14 @@
 import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../../shared/constants/ApplicationConstants.js";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { BlueSummary } from "../../shared/ui/common/BlueSummary.jsx";
+import { BlueSummary } from "./ui/BlueSummary.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { InsetTextArea } from "../../shared/ui/fields/InsetTextArea.jsx";
+import { InsetTextArea } from "./ui/InsetTextArea.jsx";
 
 export function SettingsContextSummaryResetButton({ initialValues, onUpdate }) {
   const { _ } = useLingui();
-  const [prompt, setPrompt] = useState(
-    initialValues?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
-  );
+  const [prompt, setPrompt] = useState(initialValues?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT);
   return (
     <details>
       <BlueSummary>

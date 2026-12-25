@@ -4,7 +4,7 @@ import { PromptTagsInput } from "../PromptTagsInput.jsx";
 import { handleTagsOrgUserGroups } from "../agentsPageHelpers.js";
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { AssignmentSelect } from "../../../shared/ui/fields/AssignmentSelect.jsx";
+import { AssignmentSelect } from "../ui/AssignmentSelect.jsx";
 
 export function AgentsEditorVisibilitySelect({
   _,
@@ -20,13 +20,7 @@ export function AgentsEditorVisibilitySelect({
     <>
       <AssignmentSelect
         data-element-id="agents-editor-visibility-select"
-        value={
-          isLimitedToTags
-            ? isExcludedForUserTags
-              ? "exceptTags"
-              : "onlyTags"
-            : "all"
-        }
+        value={isLimitedToTags ? (isExcludedForUserTags ? "exceptTags" : "onlyTags") : "all"}
         onChange={(event) => {
           const inputValue = event.target.value;
           if (inputValue === "exceptTags") {
@@ -47,9 +41,7 @@ export function AgentsEditorVisibilitySelect({
           <Trans id="29GlL_" /* Visible only to users in specific groups */ />
         </option>
         <option value="exceptTags">
-          <Trans
-            id="wZORIX" /* Visible to all users except users from specific groups */
-          />
+          <Trans id="wZORIX" /* Visible to all users except users from specific groups */ />
         </option>
       </AssignmentSelect>
       {isLimitedToTags ? (

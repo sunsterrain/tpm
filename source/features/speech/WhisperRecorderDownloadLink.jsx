@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { useEffect, useRef, useState } from "react";
@@ -27,12 +28,11 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { RedSmallNote } from "../../shared/ui/common/RedSmallNote.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";
-import { RecordingActionButton } from "../../shared/ui/buttons/RecordingActionButton.jsx";
-import { RecordingControlPill } from "../../shared/ui/layout/RecordingControlPill.jsx";
+import { RecordingActionButton } from "./ui/RecordingActionButton.jsx";
+import { RecordingControlPill } from "./ui/RecordingControlPill.jsx";
 import {
   ListeningCard,
   ListeningColumn,
@@ -71,8 +71,7 @@ export function WhisperRecorderDownloadLink({
     getProviderSettingsByID("openai")?.whisperEndpoint ||
     "https://api.openai.com/v1/audio/transcriptions";
   const [azureWhisperAPIKey, setAzureWhisperAPIKey] = useAzureWhisperAPIKey("");
-  const [azureWhisperEndpoint, setAzureWhisperEndpoint] =
-    useAzureWhisperEndpoint("");
+  const [azureWhisperEndpoint, setAzureWhisperEndpoint] = useAzureWhisperEndpoint("");
   const [azureWhisperPrompt, setAzureWhisperPrompt] = useAzureWhisperPrompt("");
   useEffect(() => {
     isMountedRef.current = true;
@@ -103,8 +102,7 @@ export function WhisperRecorderDownloadLink({
       transcribeService !== speechRecognitionProviders.OPENAI_WHISPER ||
       openAIAPIKey ||
       (chatRuntimeContext.serverHostConfig?.managed &&
-        chatRuntimeContext.serverHostConfig?.externalAuthConfig?.type !==
-          "setapp")
+        chatRuntimeContext.serverHostConfig?.externalAuthConfig?.type !== "setapp")
     ) {
       if (window.navigator.mediaDevices) {
         setIsRecording(true);
@@ -116,8 +114,7 @@ export function WhisperRecorderDownloadLink({
           .then(function (result) {
             const audioContext = new AudioContext();
             streamRef.current = result;
-            const mediaStreamSource =
-              audioContext.createMediaStreamSource(result);
+            const mediaStreamSource = audioContext.createMediaStreamSource(result);
             ref.current = new window.WebAudioRecorder(mediaStreamSource, {
               workerDir: "/lib/audio-recorder/js/",
               encoding: "mp3",
@@ -298,8 +295,7 @@ export function WhisperRecorderDownloadLink({
         return;
       }
       const responseData = await fetchResult.json();
-      if (onTextAvailable)
-        onTextAvailable(responseData.text, transcriptOptions);
+      if (onTextAvailable) onTextAvailable(responseData.text, transcriptOptions);
       else {
         setTranscript(responseData.text);
         setShowCenteredRow(false);
@@ -370,7 +366,11 @@ export function WhisperRecorderDownloadLink({
         </TranscribingRow>
       ) : null}
       {transcript ? <TranscriptBox>{transcript}</TranscriptBox> : null}
-      {errorMessage ? <RedSmallNote>{errorMessage}</RedSmallNote> : null}
+      {errorMessage ? (
+        <Text as="div" scale="sm" tone="error">
+          {errorMessage}
+        </Text>
+      ) : null}
       {href && (
         <WhisperRecorderDownloadLinkFrame
           data-element-id="whisper-recorder-download-link"

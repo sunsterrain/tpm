@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
-import { saveBlob } from "../../../services/storage/ChatStorage.jsx";
+import { saveBlob } from "../../../services/storage/ChatStorage.js";
 
 export async function prepareTrainingFiles({ _, getAgentData }) {
   const agentData = getAgentData();
@@ -9,8 +9,7 @@ export async function prepareTrainingFiles({ _, getAgentData }) {
       let blob;
       const memoryBlobURL = trainingFile.metadata?.memoryBlobURL;
       if (!memoryBlobURL) return trainingFile;
-      const localBlobID =
-        trainingFile.metadata?.localBlobID || trainingFile.id || uuidv4();
+      const localBlobID = trainingFile.metadata?.localBlobID || trainingFile.id || uuidv4();
       const name =
         trainingFile.metadata?.name ||
         _({

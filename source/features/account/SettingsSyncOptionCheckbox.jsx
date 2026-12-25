@@ -11,16 +11,12 @@ import { SmallFaintSpan } from "../../shared/ui/common/SmallFaintSpan.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Label } from "../../shared/ui/Label.jsx";
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.jsx";
-import { SettingsSectionSummaryLine } from "../../shared/ui/text/SettingsSectionSummaryLine.jsx";
-import { SummaryChevron } from "../../shared/ui/icons/SummaryChevron.jsx";
-import {
-  SyncOptionGrid,
-  SyncSettingsDetails,
-} from "./SettingsSyncOptionCheckboxElements.jsx";
+import { SettingsSectionSummaryLine } from "./ui/SettingsSectionSummaryLine.jsx";
+import { SummaryChevron } from "./ui/SummaryChevron.jsx";
+import { SyncOptionGrid, SyncSettingsDetails } from "./SettingsSyncOptionCheckboxElements.jsx";
 
 export function SettingsSyncOptionCheckbox() {
-  const [syncSettingsEnabledMap, setSyncSettingsEnabledMap] =
-    useSyncSettingsEnabledMap({});
+  const [syncSettingsEnabledMap, setSyncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const [syncSettingsEnabledMapOpen, setSyncSettingsEnabledMapOpen] =
     useSyncSettingsEnabledMapOpen(false);
   const { i18n } = useLingui();
@@ -33,9 +29,7 @@ export function SettingsSyncOptionCheckbox() {
             <Trans id="sfnZ-f" /* Sync Settings */ />
           </Text>
           <SmallFaintSpan>
-            <Trans
-              id="HPQQEj" /* Choose what data to sync across your devices */
-            />
+            <Trans id="HPQQEj" /* Choose what data to sync across your devices */ />
           </SmallFaintSpan>
         </Text>
         <SummaryChevron />
@@ -55,9 +49,7 @@ export function SettingsSyncOptionCheckbox() {
               layout="row"
               align="center"
               gapX="2"
-              className={joinClassNames(
-                syncOptionSection.fullWidth && "xs:col-span-2",
-              )}
+              className={joinClassNames(syncOptionSection.fullWidth && "xs:col-span-2")}
               key={syncOptionSection.id}
             >
               <CheckboxField

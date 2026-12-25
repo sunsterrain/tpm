@@ -3,35 +3,39 @@ import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { formLabelClasses, modelInputClasses } from "../modelsHelpers.js";
 import { Trans } from "@lingui/react";
 import { CustomModelNameInput } from "./CustomModelNameInput.jsx";
-import { RequiredLabel } from "../../../shared/ui/common/RequiredLabel.jsx";
-import { ModelFieldLabel } from "../../../shared/ui/blocks/ModelFieldLabel.jsx";
+import { RequiredLabel } from "../ui/RequiredLabel.jsx";
+import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 
 export function CustomModelIdInput({
+  form,
   _,
   formatExample,
-  setModelTitle,
-  el,
   isFlag,
   locked,
   setIsFlag,
-  setSrc,
-  setCustomModelDescription,
-  setContextLength,
-  setModelID,
   showDescriptionInput,
   showIconInput,
-  src,
   uploadIconAsPublic,
-  customModelDescription,
-  contextLength,
-  modelID,
 }) {
+  const {
+    setModelTitle,
+    el: modelTitle,
+    setSrc,
+    setCustomModelDescription,
+    setContextLength,
+    setModelID,
+    src,
+    customModelDescription,
+    contextLength,
+    modelID,
+  } = form;
+
   return (
     <Stack space="3">
       <CustomModelNameInput
         formatExample={formatExample}
         setModelTitle={setModelTitle}
-        el={el}
+        el={modelTitle}
         isFlag={isFlag}
         locked={locked}
         setIsFlag={setIsFlag}
@@ -75,9 +79,7 @@ export function CustomModelIdInput({
             className={modelInputClasses}
             autoComplete="off"
             value={contextLength}
-            onChange={(event) =>
-              setContextLength(Number(event.target.value) || 0)
-            }
+            onChange={(event) => setContextLength(Number(event.target.value) || 0)}
             disabled={locked}
             required={true}
           />

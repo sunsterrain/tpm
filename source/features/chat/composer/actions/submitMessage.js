@@ -1,5 +1,5 @@
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.js";
-import { createMessageBlock } from "../../../../services/storage/ChatStorage.jsx";
+import { createMessageBlock } from "../../../../services/storage/ChatStorage.js";
 import { toAttachmentReference } from "../../../attachments/AttachmentReferenceResolver.js";
 import { trackVercelEvent } from "../../../account/accountHelpers.js";
 
@@ -12,10 +12,10 @@ export async function submitMessage({
   saveEditedMessage,
   character,
   content,
-  edittingIndex,
+  editingIndex,
   enableBackgroundMode,
   isMessageSplitEnabled,
-  handleClose,
+  closePanelAndFocus,
   handleMessageContentUpdate,
   loading,
   isDraftEditorOpen,
@@ -43,13 +43,13 @@ export async function submitMessage({
     isSendWaitingRef.current = true;
     setInert(true);
     if (isDraftEditorOpen) {
-      handleClose();
+      closePanelAndFocus();
     }
     return;
   }
-  if (edittingIndex > -1) {
+  if (editingIndex > -1) {
     saveEditedMessage({
-      edittingIndex,
+      editingIndex,
       content,
       attachmentFiles: draftAttachments,
       regenerate: true,
@@ -101,9 +101,7 @@ export async function submitMessage({
       ],
     };
   const mentionedTitle = callback36ResultContent.match(/@\[([^\]]+)\]/)?.[1];
-  const callback22Result = mentionedTitle
-    ? findCharacterByTitle(mentionedTitle)
-    : character;
+  const callback22Result = mentionedTitle ? findCharacterByTitle(mentionedTitle) : character;
   if (callback22Result) {
     message.inlineCharacterInfo = {
       id: callback22Result.id,
@@ -115,7 +113,7 @@ export async function submitMessage({
     attachments: mapped,
   });
   if (isDraftEditorOpen) {
-    handleClose();
+    closePanelAndFocus();
   }
   handleMessageContentUpdate("");
   setDraftAttachments([]);

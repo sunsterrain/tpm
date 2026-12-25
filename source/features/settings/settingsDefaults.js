@@ -1,4 +1,4 @@
-import { DEFAULT_ELEVEN_MODEL_ID } from "../../services/storage/ChatStorage.jsx";
+import { DEFAULT_ELEVEN_MODEL_ID } from "../../services/storage/ChatStorage.js";
 
 export const keyboardShortcuts = {
   search: "K",
@@ -14,14 +14,7 @@ export const keyboardShortcuts = {
   toggleTempChat: "T",
 };
 
-export const OPENAI_SPEECH_VOICES = [
-  "alloy",
-  "echo",
-  "fable",
-  "onyx",
-  "nova",
-  "shimmer",
-];
+export const OPENAI_SPEECH_VOICES = ["alloy", "echo", "fable", "onyx", "nova", "shimmer"];
 
 export const speechRecognitionProviders = {
   BROWSER: "browser",

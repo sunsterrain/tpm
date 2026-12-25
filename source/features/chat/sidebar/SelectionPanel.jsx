@@ -17,7 +17,7 @@ import { MenuItem } from "@headlessui/react";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
-import { SelectionActionButton } from "../../../shared/ui/buttons/SelectionActionButton.jsx";
+import { SelectionActionButton } from "../ui/SelectionActionButton.jsx";
 import {
   HideMenuCard,
   QuoteSection,
@@ -53,9 +53,7 @@ function getSelectedText(selection) {
     )?.textContent;
     if (textContent == null) return;
     const displayElement = katexElement.closest(".katex-display");
-    const replacementElement = document.createElement(
-      displayElement ? "div" : "span",
-    );
+    const replacementElement = document.createElement(displayElement ? "div" : "span");
     replacementElement.style.whiteSpace = "pre";
     replacementElement.textContent = `$$${textContent.trim()}$$`;
     (displayElement || katexElement).replaceWith(replacementElement);
@@ -94,10 +92,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
     const handleEvent = async (event) => {
       setTimeout(() => {
         const selection = window.getSelection();
-        if (
-          selection.toString().trim().length > 0 &&
-          selection.rangeCount > 0
-        ) {
+        if (selection.toString().trim().length > 0 && selection.rangeCount > 0) {
           let target = event.target;
           let isInsideTarget = false;
           for (; target; ) {

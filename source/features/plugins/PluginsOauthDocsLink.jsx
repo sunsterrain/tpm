@@ -5,10 +5,7 @@ import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { oauthBodyFormatOptions } from "./pluginsHelpers.js";
-import {
-  CARD_BORDER_CLASS,
-  MUTED_TEXT_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+import { CARD_BORDER_CLASS, MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
@@ -19,7 +16,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { FieldCaption } from "../../shared/ui/blocks/FieldCaption.jsx";
+import { FieldCaption } from "./ui/FieldCaption.jsx";
 import { OauthDebugLogsNote } from "./OauthDebugLogsNote.jsx";
 
 export function PluginsOauthDocsLink({
@@ -31,28 +28,19 @@ export function PluginsOauthDocsLink({
   isAdmin,
 }) {
   const { i18n, _: translate } = useLingui();
-  const [sharedOAuthConnectionID2, setSharedOAuthConnectionID] = useState(
-    sharedOAuthConnectionID,
-  );
+  const [sharedOAuthConnectionID2, setSharedOAuthConnectionID] = useState(sharedOAuthConnectionID);
   const [scopes, setScopes] = useState(oauthConfig?.scopes || "");
-  const [contentType, setContentType] = useState(
-    oauthConfig?.contentType || "json",
-  );
+  const [contentType, setContentType] = useState(oauthConfig?.contentType || "json");
   const [tokenURL, setTokenURL] = useState(oauthConfig?.tokenURL || "");
-  const [authorizationURL, setAuthorizationURL] = useState(
-    oauthConfig?.authorizationURL || "",
-  );
-  const [accessType, setAccessType] = useState(
-    oauthConfig?.accessType || "offline",
-  );
+  const [authorizationURL, setAuthorizationURL] = useState(oauthConfig?.authorizationURL || "");
+  const [accessType, setAccessType] = useState(oauthConfig?.accessType || "offline");
   const [prompt, setPrompt] = useState(oauthConfig?.prompt || "");
   const matches = sharedOAuthConnectionID2 === null;
   const isDisabled = !matches;
   const sharedConnection = useMemo(() => {
     if (sharedOAuthConnectionID2 !== null) {
       sharedOAuthConnections?.find(
-        (sharedOAuthConnection) =>
-          sharedOAuthConnection.id === sharedOAuthConnectionID2,
+        (sharedOAuthConnection) => sharedOAuthConnection.id === sharedOAuthConnectionID2,
       );
     }
   }, [sharedOAuthConnectionID2, sharedOAuthConnections]);
@@ -111,9 +99,7 @@ export function PluginsOauthDocsLink({
           <PrefixedSelect
             data-element-id="plugins-oauth-source-select"
             value={sharedOAuthConnectionID2 || ""}
-            onChange={(event) =>
-              setSharedOAuthConnectionID(event.target.value || null)
-            }
+            onChange={(event) => setSharedOAuthConnectionID(event.target.value || null)}
             options={[
               {
                 value: "",

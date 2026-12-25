@@ -1,31 +1,27 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { useStreaming } from "../models/modelPreferences.js";
 import {
   useEnableFloatingToolbar,
   useFloatingToolbarPosition,
 } from "../canvas/canvasPreferences.js";
-import {
-  useEnhancedRendering,
-  useCustomNumberMessagesToLoad,
-} from "../chat/chatPreferences.js";
+import { useEnhancedRendering, useCustomNumberMessagesToLoad } from "../chat/chatPreferences.js";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../chat/history/chatList.js";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { IndentedColumn } from "../../shared/ui/common/IndentedColumn.jsx";
-import { BodyText } from "../../shared/ui/common/BodyText.jsx";
+import { IndentedColumn } from "./ui/IndentedColumn.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";
-import { TallInsetField } from "../../shared/ui/fields/TallInsetField.jsx";
+import { TallInsetField } from "./ui/TallInsetField.jsx";
 
 export function SettingsDisplayStreamToggle() {
   const [streaming, setStreaming] = useStreaming(true);
   const [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true);
-  const [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] =
-    useCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD);
-  const [enableFloatingToolbar, setEnableFloatingToolbar] =
-    useEnableFloatingToolbar(true);
-  const [floatingToolbarPosition, setFloatingToolbarPosition] =
-    useFloatingToolbarPosition("top");
+  const [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] = useCustomNumberMessagesToLoad(
+    DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
+  );
+  const [enableFloatingToolbar, setEnableFloatingToolbar] = useEnableFloatingToolbar(true);
+  const [floatingToolbarPosition, setFloatingToolbarPosition] = useFloatingToolbarPosition("top");
   return (
     <div>
       <Stack space="4">
@@ -74,16 +70,14 @@ export function SettingsDisplayStreamToggle() {
           })}
           enabled={!!parseInt(customNumberMessagesToLoad)}
           setEnabled={(enabled) => {
-            setCustomNumberMessagesToLoad(
-              enabled ? DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD : 0,
-            );
+            setCustomNumberMessagesToLoad(enabled ? DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD : 0);
           }}
         />
         {parseInt(customNumberMessagesToLoad) ? (
           <IndentedColumn>
-            <BodyText>
+            <Text as="div" scale="sm" tone="strong">
               <Trans id="50-Rqx" /* Number of messages to show per page */ />
-            </BodyText>
+            </Text>
             <TallInsetField
               data-element-id="settings-display-messages-to-load-input"
               type="number"
@@ -113,9 +107,9 @@ export function SettingsDisplayStreamToggle() {
         />
         {enableFloatingToolbar ? (
           <IndentedColumn>
-            <BodyText>
+            <Text as="div" scale="sm" tone="strong">
               <Trans id="aVHK3q" /* Toolbar position */ />
-            </BodyText>
+            </Text>
             <InsetSelectField
               data-element-id="settings-display-floating-toolbar-position-select"
               value={floatingToolbarPosition}

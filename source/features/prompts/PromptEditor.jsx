@@ -1,9 +1,10 @@
+import { StatusDot } from "../../shared/ui/StatusDot.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { promptEditorExamples } from "./promptLibraryExamples.jsx";
 import { EMPTY_TAGS, EMPTY_USER_TAGS } from "./settingsHelpers.js";
 import { PromptTagsInput } from "../agents/PromptTagsInput.jsx";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
@@ -14,14 +15,12 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { IconButton } from "../../shared/ui/IconButton.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { GreenStatusDot } from "../../shared/ui/common/GreenStatusDot.jsx";
-import { GrayStatusDot } from "../../shared/ui/common/GrayStatusDot.jsx";
-import { InlineCode } from "../../shared/ui/common/InlineCode.jsx";
+import { InlineCode } from "./ui/InlineCode.jsx";
 import { SpacedDisclosure } from "../../shared/ui/common/SpacedDisclosure.jsx";
 import { CaptionedHeading } from "../../shared/ui/common/CaptionedHeading.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { PromptGroupCaption } from "../../shared/ui/text/PromptGroupCaption.jsx";
-import { PromptTextArea } from "../../shared/ui/fields/PromptTextArea.jsx";
+import { PromptGroupCaption } from "./ui/PromptGroupCaption.jsx";
+import { PromptTextArea } from "./ui/PromptTextArea.jsx";
 import {
   AddNewPromptTitle,
   InUseRow,
@@ -57,10 +56,7 @@ export function PromptEditor({
 }) {
   const { i18n, _: translate } = useLingui();
   const userGroupsByID = useMemo(
-    () =>
-      Object.fromEntries(
-        orgUserGroups.map((orgUserGroup) => [orgUserGroup.id, orgUserGroup]),
-      ),
+    () => Object.fromEntries(orgUserGroups.map((orgUserGroup) => [orgUserGroup.id, orgUserGroup])),
     [orgUserGroups],
   );
   const hasPromptItem = !!promptItem;
@@ -210,12 +206,12 @@ export function PromptEditor({
           <InUseRow>
             {hasPromptItem ? (
               <>
-                <GreenStatusDot />
+                <StatusDot tone="success" />
                 <Trans id="Opr5hc" /* In-use */ />
               </>
             ) : (
               <>
-                <GrayStatusDot />
+                <StatusDot tone="idle" />
                 <Trans id="eneWvv" /* Draft */ />
               </>
             )}
@@ -293,11 +289,7 @@ export function PromptEditor({
             <CaptionedHeading
               data-element-id="add-new-prompt-description"
               title={<Trans id="Nu4oKW" /* Description */ />}
-              caption={
-                <Trans
-                  id="CfuxA4" /* Describe what the prompt does for the user. */
-                />
-              }
+              caption={<Trans id="CfuxA4" /* Describe what the prompt does for the user. */ />}
             />
             <PromptTextArea
               data-element-id="add-new-prompt-description-input"
@@ -377,11 +369,7 @@ export function PromptEditor({
                 <PromptLibraryFormVisibilitySelect
                   data-element-id="prompt-library-form-visibility-select"
                   value={
-                    isLimitedToGroups
-                      ? isExcludedForUserTags
-                        ? "exceptTags"
-                        : "onlyTags"
-                      : "all"
+                    isLimitedToGroups ? (isExcludedForUserTags ? "exceptTags" : "onlyTags") : "all"
                   }
                   onChange={(event) => {
                     const inputValue = event.target.value;

@@ -5,7 +5,7 @@ import { StartBorderedBlock } from "../../../shared/ui/common/StartBorderedBlock
 import { ModelParametersEditor } from "../../models/ModelParametersEditor.jsx";
 import { parameterGroups } from "../../models/modelDefaults.js";
 import { AgentsEditorAssignModelCheckbox } from "./AgentsEditorAssignModelCheckbox.jsx";
-import { FormGroupCaption } from "../../../shared/ui/text/FormGroupCaption.jsx";
+import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
 
 export function AgentEditorStack({
   _,
@@ -40,8 +40,7 @@ export function AgentEditorStack({
           if (isEnforceDefaultModel)
             return renderSpan(
               agentEditorStateItems?.find(
-                (agentEditorStateItem) =>
-                  agentEditorStateItem?.id === defaultModel,
+                (agentEditorStateItem) => agentEditorStateItem?.id === defaultModel,
               )?.title,
             );
         },

@@ -1,10 +1,7 @@
 import { tryParseJson, jsonByteLength } from "../../shared/utils/data.js";
-import {
-  getAppStorage,
-  getLocalStorage,
-} from "../../services/storage/Storage.js";
+import { getAppStorage, getLocalStorage } from "../../services/storage/Storage.js";
 import { Toolbox } from "../plugins/Toolbox.js";
-import { chatStorage } from "../../services/storage/ChatStorage.jsx";
+import { chatStorage } from "../../services/storage/ChatStorage.js";
 import { examplesFolderId } from "../chat/history/chatList.js";
 import { SYNC_SECTIONS } from "./dataTypes.js";
 
@@ -19,8 +16,7 @@ export const buildSyncChangeSet = async ({
   skipBigChats = true,
   skipChatUploads = false,
 } = {}) => {
-  const tryParseJsonResult =
-    tryParseJson(localStorage.getItem("TM_useStateUpdateHistory")) || {};
+  const tryParseJsonResult = tryParseJson(localStorage.getItem("TM_useStateUpdateHistory")) || {};
   const result = {
     updateHistory: tryParseJsonResult,
     deviceInstanceID: await getAppStorage().get("INSTANCE_ID"),
@@ -59,13 +55,10 @@ export const buildSyncChangeSet = async ({
       result.ignoredCount = result.ignoredChatIDs.length;
       filtered = items;
     }
-    const list =
-      tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
+    const list = tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
     result.chats = filtered;
     result.deletedChatIDs = list;
-    const filtered2 = (
-      tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || []
-    )
+    const filtered2 = (tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [])
       .map((item) => {
         toolbox.addItemID(item.id);
         return item;
@@ -76,16 +69,10 @@ export const buildSyncChangeSet = async ({
       tryParseJson(getLocalStorage().getItem("TM_useDeletedFolderIDs")) || [];
     result.folders = filtered2;
     result.deletedFolderIDs = deletedFolderIDs;
-    number +=
-      filtered.length +
-      length +
-      filtered2.length +
-      list.length +
-      deletedFolderIDs.length;
+    number += filtered.length + length + filtered2.length + list.length + deletedFolderIDs.length;
   }
   if (settingsEnabledMap.prompts) {
-    const list =
-      tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [];
+    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [];
     const filtered = ((await getAppStorage().get("TM_useUserPrompts")) || [])
       .map((userPrompt) => {
         toolbox.addItemID(userPrompt.id);
@@ -97,9 +84,7 @@ export const buildSyncChangeSet = async ({
     number += filtered.length + list.length;
   }
   if (settingsEnabledMap.characters) {
-    const list =
-      tryParseJson(getLocalStorage().getItem("TM_useDeletedCharacterIDs")) ||
-      [];
+    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedCharacterIDs")) || [];
     const filtered = ((await getAppStorage().get("TM_useUserCharacters")) || [])
       .map((userCharacter) => {
         toolbox.addItemID(userCharacter.id);
@@ -111,11 +96,8 @@ export const buildSyncChangeSet = async ({
     number += filtered.length + list.length;
   }
   if (settingsEnabledMap.plugins) {
-    const list =
-      tryParseJson(getLocalStorage().getItem("TM_useDeletedPluginIDs")) || [];
-    const filtered = (
-      (await getAppStorage().get("TM_useInstalledPlugins")) || []
-    )
+    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedPluginIDs")) || [];
+    const filtered = ((await getAppStorage().get("TM_useInstalledPlugins")) || [])
       .map((installedPlugin) => {
         toolbox.addItemID(installedPlugin.uuid);
         return installedPlugin;
@@ -126,13 +108,9 @@ export const buildSyncChangeSet = async ({
     number += filtered.length + list.length;
   }
   if (settingsEnabledMap.preferences) {
-    const list =
-      tryParseJson(getLocalStorage().getItem("TM_useDeletedMemoryIDs")) || [];
-    const storedUserMemories =
-      (await getAppStorage().get("TM_useUserMemories")) || [];
-    const filtered = (
-      Array.isArray(storedUserMemories) ? storedUserMemories : []
-    )
+    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedMemoryIDs")) || [];
+    const storedUserMemories = (await getAppStorage().get("TM_useUserMemories")) || [];
+    const filtered = (Array.isArray(storedUserMemories) ? storedUserMemories : [])
       .map((userMemory) => {
         toolbox.addItemID(userMemory.id);
         return userMemory;
@@ -143,21 +121,16 @@ export const buildSyncChangeSet = async ({
     number += filtered.length + list.length;
   }
   result.userSettings = {};
-  for (const item of SYNC_SECTIONS.filter(
-    (section) => section !== "apiKeys" || !skipAPIKeys,
-  )) {
+  for (const item of SYNC_SECTIONS.filter((section) => section !== "apiKeys" || !skipAPIKeys)) {
     if (settingsEnabledMap[item]) {
       for (const userSettingKey of Object.keys(userSettings).filter(
         (userSettingKey) => userSettings[userSettingKey].section === item,
       )) {
         const userSetting = userSettings[userSettingKey];
-        const lastSyncBySection = lastSyncBySections
-          ? lastSyncBySections[item]
-          : lastSyncAt;
+        const lastSyncBySection = lastSyncBySections ? lastSyncBySections[item] : lastSyncAt;
         if (
           !lastSyncBySection ||
-          new Date(tryParseJsonResult[userSettingKey]) >
-            new Date(lastSyncBySection)
+          new Date(tryParseJsonResult[userSettingKey]) > new Date(lastSyncBySection)
         ) {
           if (userSetting.localStorageKey)
             result.userSettings[userSettingKey] = tryParseJson(
@@ -167,10 +140,7 @@ export const buildSyncChangeSet = async ({
             result.userSettings[userSettingKey] = await getAppStorage().get(
               userSetting.indexDBStorageKey,
             );
-          else
-            throw Error(
-              `Setting ${userSettingKey} does not have storage key defined.`,
-            );
+          else throw Error(`Setting ${userSettingKey} does not have storage key defined.`);
         }
       }
     }
@@ -185,16 +155,11 @@ export const buildSyncChangeSet = async ({
 
 export const collectMatchingResourceIds = async (items) => {
   const allChatIDs = await chatStorage.getAllChatIDs();
-  const folders =
-    tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
-  const storedUserPrompts =
-    (await getAppStorage().get("TM_useUserPrompts")) || [];
-  const storedUserCharacters =
-    (await getAppStorage().get("TM_useUserCharacters")) || [];
-  const storedInstalledPlugins =
-    (await getAppStorage().get("TM_useInstalledPlugins")) || [];
-  const storedUserMemories =
-    (await getAppStorage().get("TM_useUserMemories")) || [];
+  const folders = tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
+  const storedUserPrompts = (await getAppStorage().get("TM_useUserPrompts")) || [];
+  const storedUserCharacters = (await getAppStorage().get("TM_useUserCharacters")) || [];
+  const storedInstalledPlugins = (await getAppStorage().get("TM_useInstalledPlugins")) || [];
+  const storedUserMemories = (await getAppStorage().get("TM_useUserMemories")) || [];
   const resourceGroups = [
     {
       type: "chat",
@@ -214,9 +179,7 @@ export const collectMatchingResourceIds = async (items) => {
     },
     {
       type: "plugin",
-      ids: storedInstalledPlugins.map(
-        (installedPlugin) => installedPlugin.uuid,
-      ),
+      ids: storedInstalledPlugins.map((installedPlugin) => installedPlugin.uuid),
     },
     {
       type: "memory",

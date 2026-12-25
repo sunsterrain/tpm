@@ -8,7 +8,7 @@ import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { SelectField } from "../../shared/ui/SelectField.jsx";
 import { SummaryLine } from "../../shared/ui/SummaryLine.jsx";
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
-import { PlusIcon } from "../../services/storage/ChatStorage.jsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { MinusIcon } from "../../shared/icons/MinusIcon.jsx";
 import { List } from "../../shared/ui/List.jsx";
 
@@ -48,18 +48,11 @@ export function PromptTitleRow(props) {
 }
 
 export function PromptStarredIcon(props) {
-  return (
-    <StarFilledIcon
-      className="w-5 h-5 md:w-4 md:h-4 text-yellow-500 shrink-0"
-      {...props}
-    />
-  );
+  return <StarFilledIcon className="w-5 h-5 md:w-4 md:h-4 text-yellow-500 shrink-0" {...props} />;
 }
 
 export function PromptUnstarredIcon(props) {
-  return (
-    <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" {...props} />
-  );
+  return <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" {...props} />;
 }
 
 export function InUseRow(props) {
@@ -96,9 +89,7 @@ export function AddNewPromptTitle(props) {
 }
 
 export function PromptSettingsIcon(props) {
-  return (
-    <SettingsGearIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" {...props} />
-  );
+  return <SettingsGearIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" {...props} />;
 }
 
 export function PromptLibraryFormVisibilitySelect(props) {
@@ -182,15 +173,5 @@ export function PromptExampleCloseIcon(props) {
 }
 
 export function PromptExampleList(props) {
-  return (
-    <List
-      layout="column"
-      gapY="2"
-      py="2"
-      ps="7"
-      pe="3"
-      marker="disc"
-      {...props}
-    />
-  );
+  return <List layout="column" gapY="2" py="2" ps="7" pe="3" marker="disc" {...props} />;
 }

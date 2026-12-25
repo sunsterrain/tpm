@@ -5,10 +5,7 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import {
-  MUTED_TEXT_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+import { MUTED_TEXT_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.js";
@@ -25,7 +22,7 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
-import { SmallClipboardIcon } from "../../shared/ui/icons/SmallClipboardIcon.jsx";
+import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.jsx";
 import {
   DownloadColumn,
   ManualKeyRow,
@@ -154,9 +151,9 @@ export function MfaRecoveryCodesPanel({
 function getAccountNameFromTotpURL(url) {
   try {
     return (
-      decodeURIComponent(
-        new URL(url).pathname.replace(/^\/+totp\//, "").replace(/^\//, ""),
-      ).split(":")[0] || null
+      decodeURIComponent(new URL(url).pathname.replace(/^\/+totp\//, "").replace(/^\//, "")).split(
+        ":",
+      )[0] || null
     );
   } catch (error) {
     return null;
@@ -320,9 +317,7 @@ export function MfaRecoveryCodesSetupPanel({
         </DialogSectionHeading>
         <MutedText as="p">
           {setupStep === "proof" ? (
-            <Trans
-              id="bQXkWP" /* Confirm it's you before you add an authenticator app. */
-            />
+            <Trans id="bQXkWP" /* Confirm it's you before you add an authenticator app. */ />
           ) : (
             <Trans
               id="T2RepC" /* Scan this QR code with an authenticator app on your phone, such as Google Authenticator, M... */
@@ -382,9 +377,7 @@ export function MfaRecoveryCodesSetupPanel({
                 />
               ) : hasQRCodeFailed ? (
                 <QrCodeErrorText>
-                  <Trans
-                    id="BO_nbg" /* Couldn't show the QR code. Enter the key instead. */
-                  />
+                  <Trans id="BO_nbg" /* Couldn't show the QR code. Enter the key instead. */ />
                 </QrCodeErrorText>
               ) : (
                 <LoadingSpinner />
@@ -395,10 +388,7 @@ export function MfaRecoveryCodesSetupPanel({
                 <FormLabel as="div">
                   <Trans id="5Onwpd" /* Setup key */ />
                 </FormLabel>
-                <Paragraph
-                  mt="0.5"
-                  className={joinClassNames(MUTED_TEXT_CLASS)}
-                >
+                <Paragraph mt="0.5" className={joinClassNames(MUTED_TEXT_CLASS)}>
                   <Trans
                     id="SaiVRo" /* If you can't scan the QR code, enter this key in your authenticator app. */
                   />

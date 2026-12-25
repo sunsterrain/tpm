@@ -1,9 +1,18 @@
+import {
+  useWorkspaceOptions,
+  useChatPageActions,
+  useChatSession,
+  useComposerModel,
+  useChatHeaderActions,
+  useMessageSelection,
+  useChatPanels,
+} from "./context/composerContexts.js";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { IndentListIcon } from "../../../shared/icons/IndentListIcon.jsx";
 import { ConversationStart } from "../conversation/ConversationStart.jsx";
 import { SaleCouponButton } from "../../marketing/SaleCouponButton.jsx";
 import { GiftIcon } from "../../account/AccountIconsAndCards.jsx";
-import { RefreshIcon } from "../../../services/storage/ChatStorage.jsx";
+import { RefreshIcon } from "../../../shared/icons/RefreshIcon.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { isWideViewport } from "../../../shared/utils/browser.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
@@ -16,10 +25,10 @@ import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { HeaderOfferText } from "../../../shared/ui/text/HeaderOfferText.jsx";
+import { HeaderOfferText } from "../ui/HeaderOfferText.jsx";
 import { OfferIconBadge } from "../../../shared/ui/text/OfferIconBadge.jsx";
-import { PhoneOfferCaption } from "../../../shared/ui/text/PhoneOfferCaption.jsx";
-import { RegenerateTitleButton } from "../../../shared/ui/icons/RegenerateTitleButton.jsx";
+import { PhoneOfferCaption } from "../ui/PhoneOfferCaption.jsx";
+import { RegenerateTitleButton } from "../ui/RegenerateTitleButton.jsx";
 import {
   BreadcrumbSlash,
   BuyALicenseText,
@@ -37,60 +46,63 @@ import {
   OpenSidebarSection,
 } from "./ChatHeaderElements.jsx";
 
-export function ChatHeader({
-  chatFeatures,
-  onSidebarMenuClick,
-  sidebarOpen,
-  currentFolder: folder,
-  isChatFeatureEnabledResult: showMemories,
-  findCharacterByID,
-  onOpenProjectSettings,
-  onCreateNewChatInFolder,
-  isNewChat,
-  persisted,
-  chatTitle,
-  setIsAppDialogOpen,
-  onDeleteChat,
-  chatID,
-  onOpenShareChatPopup,
-  onExportChat,
-  isAppDialogOpen,
-  setChatTitle,
-  preloadChatData,
-  onEditChatTitle,
-  isHeaderBusy,
-  setIsHeaderBusy,
-  generateChatTitle,
-  messages,
-  showBuyButton,
-  campaign,
-  setOpenBuy,
-  setHasSeenPromotion,
-  hasSeenPromotion,
-  percentOff,
-  endDateShort,
-  showNavBar,
-  isChatInfoOpen,
-  handleToggleChatInfo,
-  handleRegenerateTitleClicked,
-  modelInfo,
-  allowToShowCostEstimation,
-  pinnedMessages,
-  openPinnedMessages,
-  estimatedCost,
-  handleMessageSelected,
-  currentUserProfile,
-  selectedMultimodelIDs,
-  handleShareChat,
-  handleResetChat,
-  handleClearContext,
-  isTemporaryChat,
-  setIsTemporaryChat,
-  canUseTemporaryChats,
-  selectMode,
-  canSelectMessages,
-  handleExit,
-}) {
+export function ChatHeader() {
+  const {
+    allowToShowCostEstimation,
+    chatFeatures,
+    activePromotion,
+    endDateShort,
+    percentOff,
+    hasSeenPromotion,
+    setHasSeenPromotion,
+    currentUserProfile,
+    showBuyButton,
+    canUseMemory,
+  } = useWorkspaceOptions();
+  const {
+    onCreateNewChatInFolder,
+    onDeleteChat,
+    onEditChatTitle,
+    onExportChat,
+    onOpenProjectSettings,
+    onOpenShareChatPopup,
+    onSidebarMenuClick,
+    setOpenBuy,
+    preloadChatData,
+    sidebarOpen,
+    showNavBar,
+  } = useChatPageActions();
+  const {
+    chatID,
+    chatTitle,
+    setChatTitle,
+    currentFolder,
+    messages,
+    isNewChat,
+    persisted,
+    isTemporaryChat,
+    canUseTemporaryChats,
+    estimatedCost,
+  } = useChatSession();
+  const { findCharacterByID, modelInfo, selectedMultimodelIDs } = useComposerModel();
+  const {
+    createChatTitle,
+    clearChatContext,
+    resetChat,
+    handleRegenerateTitleClicked,
+    pinnedChatMessages,
+    openPinnedMessages,
+    openShareChatPopup,
+    changeIsTemporaryChat,
+    toggleChatInfo,
+    isHeaderBusy,
+    setIsHeaderBusy,
+    isAppDialogOpen,
+    setIsAppDialogOpen,
+  } = useChatHeaderActions();
+  const { selectMode, canSelectMessages, toggleSelectMode } = useMessageSelection();
+  const { isChatInfoOpen, handleMessageSelected } = useChatPanels();
+
   return (
     <OpenSidebarCard>
       <OpenSidebarSection>
@@ -102,38 +114,30 @@ export function ChatHeader({
             })}
             className={joinClassNames(
               "p-2.5",
-              isChatFeatureEnabled("showWorkspaceBar", chatFeatures)
-                ? "md:hidden"
-                : "",
+              isChatFeatureEnabled("showWorkspaceBar", chatFeatures) ? "md:hidden" : "",
             )}
             onClick={onSidebarMenuClick}
             onTouchEnd={onSidebarMenuClick}
           >
             <IndentListIcon
-              className={joinClassNames(
-                sidebarOpen ? "" : "rotate-180",
-                "w-6 h-6 shrink-0",
-              )}
+              className={joinClassNames(sidebarOpen ? "" : "rotate-180", "w-6 h-6 shrink-0")}
             />
           </ChatOpenSidebar>
         ) : null}
-        {folder && isWideViewport() ? (
+        {currentFolder && isWideViewport() ? (
           <>
             <ProjectInfo
-              folder={folder}
-              showMemories={showMemories}
-              showSettingsAndDetails={isChatFeatureEnabled(
-                "useProjectSettings",
-                chatFeatures,
-              )}
+              folder={currentFolder}
+              showMemories={canUseMemory}
+              showSettingsAndDetails={isChatFeatureEnabled("useProjectSettings", chatFeatures)}
               findCharacterByID={findCharacterByID}
               onEditFolderName={() => {
                 if (onOpenProjectSettings) {
-                  onOpenProjectSettings(folder.id);
+                  onOpenProjectSettings(currentFolder.id);
                 }
               }}
               onNewChatInFolder={() => {
-                onCreateNewChatInFolder(folder);
+                onCreateNewChatInFolder(currentFolder);
               }}
             />
             <BreadcrumbSlash>/</BreadcrumbSlash>
@@ -164,8 +168,7 @@ export function ChatHeader({
                 setIsAppDialogOpen(open);
                 if (!open) {
                   setChatTitle(
-                    (previousChatTitle) =>
-                      preloadChatData?.chatTitle || previousChatTitle,
+                    (previousChatTitle) => preloadChatData?.chatTitle || previousChatTitle,
                   );
                 }
               }}
@@ -205,7 +208,7 @@ export function ChatHeader({
                       event.preventDefault();
                       setIsHeaderBusy(true);
                       try {
-                        const chatTitle = await generateChatTitle(messages);
+                        const chatTitle = await createChatTitle(messages);
                         if (chatTitle) {
                           setChatTitle(chatTitle);
                         }
@@ -244,8 +247,7 @@ export function ChatHeader({
                     onClick={() => {
                       setIsAppDialogOpen(false);
                       setChatTitle(
-                        (previousChatTitle) =>
-                          preloadChatData?.chatTitle || previousChatTitle,
+                        (previousChatTitle) => preloadChatData?.chatTitle || previousChatTitle,
                       );
                     }}
                     disabled={isHeaderBusy}
@@ -266,7 +268,7 @@ export function ChatHeader({
             id="nav-buy-button"
             className={joinClassNames(
               "bg-gradient-to-r isolate sm:h-12 sm:ps-2 sm:pe-3 shadow-red-500/25 hover:-translate-y-0.5 hover:shadow-red-500/35 active:translate-y-0 active:shadow-red-500/20",
-              campaign
+              activePromotion
                 ? "border-pink-300/70 from-pink-500 to-red-600"
                 : "border-red-300/70 from-red-600 via-rose-600 to-orange-500",
             )}
@@ -280,10 +282,10 @@ export function ChatHeader({
               <GiftIcon className="h-5 w-5" aria-hidden="true" />
               {hasSeenPromotion ? null : <OfferPingRing aria-hidden="true" />}
             </OfferIconBadge>
-            {campaign ? (
+            {activePromotion ? (
               <HeaderOfferText>
                 <OfferCouponText>
-                  <SaleCouponButton campaign={campaign} />
+                  <SaleCouponButton campaign={activePromotion} />
                 </OfferCouponText>
                 <OffEndsEndDateSText>
                   <Trans
@@ -325,30 +327,30 @@ export function ChatHeader({
       {showNavBar ? (
         <ConversationStart
           isChatInfoOpen={isChatInfoOpen}
-          onToggleChatInfo={handleToggleChatInfo}
+          onToggleChatInfo={toggleChatInfo}
           onRegenerateTitleClicked={handleRegenerateTitleClicked}
           modelInfo={modelInfo}
           showCostEstimation={allowToShowCostEstimation}
           messages={messages}
-          pinnedMessages={pinnedMessages}
+          pinnedMessages={pinnedChatMessages}
           onOpenPinnedMessages={openPinnedMessages}
           showBuyButton={showBuyButton}
-          hasSaleBuyButton={!!campaign}
+          hasSaleBuyButton={!!activePromotion}
           estimatedCost={estimatedCost}
           onMessageSelected={handleMessageSelected}
           chatTitle={chatTitle}
           userProfilePicURL={currentUserProfile?.picURL}
           selectedMultimodelIDs={selectedMultimodelIDs}
-          onShareChat={handleShareChat}
-          onResetChat={handleResetChat}
-          onClearContext={handleClearContext}
+          onShareChat={openShareChatPopup}
+          onResetChat={resetChat}
+          onClearContext={clearChatContext}
           isTemporaryChat={isTemporaryChat}
-          setIsTemporaryChat={setIsTemporaryChat}
+          setIsTemporaryChat={changeIsTemporaryChat}
           showTemporaryChatToggle={canUseTemporaryChats}
           persisted={persisted}
-          currentFolder={folder}
+          currentFolder={currentFolder}
           selectMode={selectMode}
-          onToggleSelectMode={canSelectMessages ? handleExit : undefined}
+          onToggleSelectMode={canSelectMessages ? toggleSelectMode : undefined}
         />
       ) : null}
     </OpenSidebarCard>

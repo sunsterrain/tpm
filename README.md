@@ -1,6 +1,6 @@
 # TypingMind: recovered Next.js client
 
-**Status, December 25, 2026.** Recovery from the shipped build is finished and frozen as the git tag `recovery-baseline`. `source/` is now maintained by hand and is being simplified: feature folders are in place and all import loops but one are gone; the chat composer, the UI elements and TypeScript are next. See [section 24 of the handoff](HANDOFF.md#24-from-recovered-source-to-maintainable-application-2026-12-25).
+**Status, December 25, 2026.** Recovery from the shipped build is finished and frozen as the git tag `recovery-baseline`. `source/` is now maintained by hand and is being simplified: feature folders are in place, all import loops but one are gone, the chat composer is split into hooks, and import rules are enforced. Types for the core data are next. See [section 24 of the handoff](HANDOFF.md#24-from-recovered-source-to-maintainable-application-2026-12-25).
 
 | Folder | Holds |
 |---|---|
@@ -79,6 +79,7 @@ npm run build
 npm test                # landing, trial, editor and mobile views against the original
 npm run test-send       # one message to a mocked provider, no network
 npm run test-models     # the model picker, click by click
+npm run test-messages   # edit, regenerate, delete, queue, stop, fork, reset
 npm run test-account    # signed-in screens, made-up account, about 14 minutes
 ```
 

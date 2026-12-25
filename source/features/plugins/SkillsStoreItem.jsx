@@ -7,8 +7,8 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { InstalledMark } from "../../shared/ui/text/InstalledMark.jsx";
-import { StoreItemCard } from "../../shared/ui/layout/StoreItemCard.jsx";
+import { InstalledMark } from "./ui/InstalledMark.jsx";
+import { StoreItemCard } from "./ui/StoreItemCard.jsx";
 import { TwoLineDescription } from "../../shared/ui/layout/TwoLineDescription.jsx";
 import { SkillsStoreItemInstallButton } from "./SkillsStoreItemInstallButton.jsx";
 
@@ -37,9 +37,7 @@ export function SkillsStoreItem({
             <Paragraph scale="sm" weight="semibold" lineClamp="2">
               {plugin.title}
             </Paragraph>
-            <TwoLineDescription>
-              {plugin.skill?.description || ""}
-            </TwoLineDescription>
+            <TwoLineDescription>{plugin.skill?.description || ""}</TwoLineDescription>
           </Stack>
         </Row>
         {multiSelectMode ? (
@@ -73,11 +71,7 @@ export function SkillsStoreItem({
               }}
               disabled={installing}
             >
-              {installing ? (
-                <LoadingSpinner />
-              ) : (
-                <Trans id="TKQ7K-" /* Install */ />
-              )}
+              {installing ? <LoadingSpinner /> : <Trans id="TKQ7K-" /* Install */ />}
             </SkillsStoreItemInstallButton>
           )}
         </div>

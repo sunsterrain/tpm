@@ -10,7 +10,7 @@ import {
 } from "../../../shared/constants/ApplicationConstants.js";
 import { getMessageText } from "./messageText.js";
 import { tryParseJson } from "../../../shared/utils/data.js";
-import { getPluginFunctions } from "../../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../../services/storage/ChatStorage.js";
 import { useLingui, Trans } from "@lingui/react";
 import { ToolboxCodeInput } from "../../plugins/ToolboxCodeInput.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -22,7 +22,7 @@ import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { TOOLBOX_PLUGIN } from "../../plugins/Toolbox.js";
-import { ToolResultScrollArea } from "../../../shared/ui/layout/ToolResultScrollArea.jsx";
+import { ToolResultScrollArea } from "../ui/ToolResultScrollArea.jsx";
 import {
   ErrorHeading,
   ErrorRow,
@@ -33,11 +33,7 @@ import {
   ToolCallTitle,
 } from "./ToolCallDetailsElements.jsx";
 
-export function ToolCallDetails({
-  toolCall,
-  lookupPluginByCallParam,
-  getToolResultMessage,
-}) {
+export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResultMessage }) {
   const { i18n, _: translate } = useLingui();
   if (!toolCall) return null;
   const plugin = lookupPluginByCallParam?.(toolCall);
@@ -51,17 +47,15 @@ export function ToolCallDetails({
   const startedAt = toolResultMessage?.toolExecution?.startedAt;
   const finishedAt = toolResultMessage?.toolExecution?.finishedAt;
   const matches2 =
-    Number.isFinite(startedAt) &&
-    Number.isFinite(finishedAt) &&
-    finishedAt >= startedAt;
+    Number.isFinite(startedAt) && Number.isFinite(finishedAt) && finishedAt >= startedAt;
   const durationSeconds = matches2
     ? i18n.number((finishedAt - startedAt) / 1e3, {
         maximumFractionDigits: 3,
       })
     : null;
   const messageText = getMessageText(toolResultMessage?.content);
-  const isPluginOutput = [TM_PLUGIN_OUTPUT_TYPE, PLUGIN_OUTPUT_TYPE].some(
-    (item) => (messageText || "").startsWith(`<${item}`),
+  const isPluginOutput = [TM_PLUGIN_OUTPUT_TYPE, PLUGIN_OUTPUT_TYPE].some((item) =>
+    (messageText || "").startsWith(`<${item}`),
   );
   const items = isPluginOutput
     ? (toolResultMessage?.pluginResponse?.files || []).filter(
@@ -80,9 +74,7 @@ export function ToolCallDetails({
       : null;
   const getJson = (messageText) => {
     const parsedJson = tryParseJson(messageText);
-    return parsedJson != null
-      ? JSON.stringify(parsedJson, null, 2)
-      : messageText;
+    return parsedJson != null ? JSON.stringify(parsedJson, null, 2) : messageText;
   };
   const json = getJson(arguments2);
   const content = matches
@@ -93,12 +85,8 @@ export function ToolCallDetails({
       })
     : "";
   const _ = !matches && !isPluginOutput && !!messageText;
-  const title =
-    toolCall.annotations?.title ||
-    pluginFunction?.name ||
-    toolCall.function?.name;
-  const sectionClassName =
-    "overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700";
+  const title = toolCall.annotations?.title || pluginFunction?.name || toolCall.function?.name;
+  const sectionClassName = "overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700";
   const containerClassName =
     "flex items-center justify-between gap-3 px-4 py-2 border-b border-gray-200 dark:border-gray-700";
   const codeClassName =
@@ -119,9 +107,7 @@ export function ToolCallDetails({
                 })}
             </ToolCallTitle>
             {toolCall.function?.name ? (
-              <ToolCallFunctionName>
-                {toolCall.function.name}
-              </ToolCallFunctionName>
+              <ToolCallFunctionName>{toolCall.function.name}</ToolCallFunctionName>
             ) : null}
           </Stack>
         </Row>
@@ -173,10 +159,7 @@ export function ToolCallDetails({
           <Heading level={4} scale="sm" weight="medium">
             <Trans id="XU5AOg" /* Input */ />
           </Heading>
-          <CopyContentButton
-            data-element-id="tool-call-input-copy-button"
-            content={json}
-          />
+          <CopyContentButton data-element-id="tool-call-input-copy-button" content={json} />
         </div>
         {language && typeof input?.code == "string" ? (
           <ToolboxCodeInput input={input} language={language} />
@@ -243,14 +226,9 @@ export function ToolCallDetails({
               <AlertCircleIcon className="w-4 h-4" />
               <Trans id="SlfejT" /* Error */ />
             </ErrorHeading>
-            <CopyContentButton
-              data-element-id="tool-call-error-copy-button"
-              content={content}
-            />
+            <CopyContentButton data-element-id="tool-call-error-copy-button" content={content} />
           </ErrorRow>
-          <pre className={`${codeClassName} text-red-700 dark:text-red-300`}>
-            {content}
-          </pre>
+          <pre className={`${codeClassName} text-red-700 dark:text-red-300`}>{content}</pre>
         </ErrorSection>
       ) : null}
     </Stack>

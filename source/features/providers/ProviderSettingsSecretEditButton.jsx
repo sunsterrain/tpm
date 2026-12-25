@@ -5,11 +5,8 @@ import { maskSecret } from "./ProviderCatalog.js";
 import { useLingui } from "@lingui/react";
 import { useEffect, useRef } from "react";
 import { translateApiSettingText } from "./translateApiSettingText.js";
-import { ProviderSettingField } from "../../shared/ui/fields/ProviderSettingField.jsx";
-import {
-  MaskedSecretText,
-  SavedSecretRow,
-} from "./ProviderSettingsSecretEditButtonElements.jsx";
+import { ProviderSettingField } from "./ui/ProviderSettingField.jsx";
+import { MaskedSecretText, SavedSecretRow } from "./ProviderSettingsSecretEditButtonElements.jsx";
 
 export function ProviderSettingsSecretEditButton({
   provider,

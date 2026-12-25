@@ -1,6 +1,6 @@
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
-import { SidebarIconButton } from "../../shared/ui/SidebarIconButton.jsx";
+import { SidebarIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -15,14 +15,14 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
-import { GreenCard } from "../../shared/ui/common/GreenCard.jsx";
+import { GreenCard } from "./ui/GreenCard.jsx";
 import { StrokePath } from "../../shared/ui/StrokePath.jsx";
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { ClampedItemDescription } from "../../shared/ui/text/ClampedItemDescription.jsx";
-import { SkillSelectionLink } from "../../shared/ui/buttons/SkillSelectionLink.jsx";
+import { SkillSelectionLink } from "./ui/SkillSelectionLink.jsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.jsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.jsx";
-import { WrappingBaselineRow } from "../../shared/ui/layout/WrappingBaselineRow.jsx";
+import { WrappingBaselineRow } from "./ui/WrappingBaselineRow.jsx";
 import {
   GitHubRepoOrFolderLabel,
   ReadyToInstallRow,
@@ -79,11 +79,7 @@ export function SkillInstallationDialog({
           onClick={onInstall}
           disabled={installing || installCount === 0}
         >
-          {installing ? (
-            <LoadingSpinner className="text-white" />
-          ) : (
-            <SmallPlusIcon />
-          )}
+          {installing ? <LoadingSpinner className="text-white" /> : <SmallPlusIcon />}
           <Text nowrap>
             {installing ? (
               matches ? (
@@ -167,9 +163,7 @@ export function SkillUrlInput({ url, setUrl, disabled }) {
 export function SkillPreview({ preview }) {
   const { catalogueEntry, repackagedBlob, resourceZipSize } = preview;
   const skill = catalogueEntry?.skill || {};
-  const size = Number.isFinite(resourceZipSize)
-    ? resourceZipSize
-    : repackagedBlob?.size;
+  const size = Number.isFinite(resourceZipSize) ? resourceZipSize : repackagedBlob?.size;
   return (
     <GreenCard>
       <ReadyToInstallRow>
@@ -223,11 +217,8 @@ export function SkillPreviewList({
 }) {
   const { _: translate } = useLingui();
   const completedNames2 = completedNames || new Set();
-  const filtered = previews
-    .map((preview) => preview.catalogueEntry?.skill?.name)
-    .filter(Boolean);
-  const matches =
-    filtered.length > 0 && filtered.every((item) => selectedNames.has(item));
+  const filtered = previews.map((preview) => preview.catalogueEntry?.skill?.name).filter(Boolean);
+  const matches = filtered.length > 0 && filtered.every((item) => selectedNames.has(item));
   const allFilteredMatch = filtered.every((item) => !selectedNames.has(item));
   return (
     <GreenCard>
@@ -265,9 +256,7 @@ export function SkillPreviewList({
         {previews.map((preview) => {
           const { catalogueEntry, repackagedBlob, resourceZipSize } = preview;
           const skill = catalogueEntry?.skill || {};
-          const size = Number.isFinite(resourceZipSize)
-            ? resourceZipSize
-            : repackagedBlob?.size;
+          const size = Number.isFinite(resourceZipSize) ? resourceZipSize : repackagedBlob?.size;
           const isChecked = selectedNames.has(skill.name);
           const name = skill.name && installingName === skill.name;
           const _ = skill.name && completedNames2.has(skill.name);
@@ -305,9 +294,7 @@ export function SkillPreviewList({
                     onChange={() => {
                       const name = skill.name;
                       setSelectedNames((previousSelectedNames) => {
-                        const previousSelectedNamesSet = new Set(
-                          previousSelectedNames,
-                        );
+                        const previousSelectedNamesSet = new Set(previousSelectedNames);
                         if (previousSelectedNamesSet.has(name)) {
                           previousSelectedNamesSet.delete(name);
                         } else {
@@ -331,9 +318,7 @@ export function SkillPreviewList({
                   ) : null}
                 </WrappingBaselineRow>
                 {skill.description ? (
-                  <ClampedItemDescription>
-                    {skill.description}
-                  </ClampedItemDescription>
+                  <ClampedItemDescription>{skill.description}</ClampedItemDescription>
                 ) : null}
                 {size ? (
                   <WrappingRow gap="1.5" pt="0.5">
@@ -356,20 +341,9 @@ export function SkillPreviewList({
   );
 }
 
-export function ArchiveDownloadIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+export function ArchiveDownloadIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <StrokePath d="m14.75,6.75v6.5c0,1.105-.895,2-2,2h-7.5c-1.105,0-2-.895-2-2v-7" />
         <rect

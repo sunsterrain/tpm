@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
-import { RoundAvatar } from "../../shared/ui/common/RoundAvatar.jsx";
+import { RoundAvatar } from "./ui/RoundAvatar.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { PulsingHint } from "../../shared/ui/common/PulsingHint.jsx";
-import { DemoIconTile } from "../../shared/ui/text/DemoIconTile.jsx";
+import { PulsingHint } from "./ui/PulsingHint.jsx";
+import { DemoIconTile } from "./ui/DemoIconTile.jsx";
 import { DemoPanelColumn } from "../../shared/ui/layout/DemoPanelColumn.jsx";
-import { DemoPromptBubble } from "../../shared/ui/text/DemoPromptBubble.jsx";
-import { FullSizeSprite } from "../../shared/ui/icons/FullSizeSprite.jsx";
+import { DemoPromptBubble } from "./ui/DemoPromptBubble.jsx";
+import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
 import { DeepResearch0ResearchPlanText } from "./DeepResearchDemoElements.jsx";
 
 export const DeepResearchDemo = () => {
@@ -19,9 +19,7 @@ export const DeepResearchDemo = () => {
       setActiveSection((previousCount) => {
         const amount = previousCount + 1;
         if (amount <= 8) {
-          setVisibleSections(
-            (previousState) => new Set([...previousState, amount]),
-          );
+          setVisibleSections((previousState) => new Set([...previousState, amount]));
           return amount;
         }
         setVisibleSections(new Set());
@@ -43,12 +41,7 @@ export const DeepResearchDemo = () => {
     );
   return (
     <DemoPanelColumn cursor="default">
-      <span
-        className={handleJoinClassNames(
-          1,
-          "flex items-center gap-2 text-sm text-slate-600",
-        )}
-      >
+      <span className={handleJoinClassNames(1, "flex items-center gap-2 text-sm text-slate-600")}>
         <RoundAvatar>
           <FullSizeSprite src="/assets/ai-characters/casey.webp" />
         </RoundAvatar>
@@ -96,14 +89,10 @@ export const DeepResearchDemo = () => {
           </InlineRow>
         </span>
         <span className={handleJoinClassNames(4, "ms-8")}>
-          <Trans
-            id="lPYh4j" /* Here is the planned approach for this research task: */
-          />
+          <Trans id="lPYh4j" /* Here is the planned approach for this research task: */ />
         </span>
         <span className={handleJoinClassNames(5, "ms-8")}>...</span>
-        <span
-          className={handleJoinClassNames(6, "ms-8 flex items-center gap-1")}
-        >
+        <span className={handleJoinClassNames(6, "ms-8 flex items-center gap-1")}>
           <DemoIconTile>
             <img
               loading="lazy"
@@ -120,9 +109,7 @@ export const DeepResearchDemo = () => {
             />
           </Text>
         </span>
-        <span
-          className={handleJoinClassNames(7, "ms-8 flex items-center gap-1")}
-        >
+        <span className={handleJoinClassNames(7, "ms-8 flex items-center gap-1")}>
           <DemoIconTile>
             <img
               loading="lazy"
@@ -139,9 +126,7 @@ export const DeepResearchDemo = () => {
             />
           </Text>
         </span>
-        <span
-          className={handleJoinClassNames(8, "ms-8 flex items-center gap-1")}
-        >
+        <span className={handleJoinClassNames(8, "ms-8 flex items-center gap-1")}>
           <DemoIconTile>
             <img
               loading="lazy"

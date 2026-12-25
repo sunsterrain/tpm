@@ -33,7 +33,7 @@ import { LoginMfaSupportEmailLink } from "./LoginMfaSupportEmailLink.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
-import { TrustShieldIcon } from "../../shared/ui/icons/TrustShieldIcon.jsx";
+import { TrustShieldIcon } from "./ui/TrustShieldIcon.jsx";
 import { LoginMfaLostAccessHelpMutedText } from "./MfaLoginElements.jsx";
 
 export function MfaLogin({
@@ -52,12 +52,9 @@ export function MfaLogin({
   const [json, setJson] = useState(null);
   const [isDisabled, setIsDisabled] = useState(false);
   const allowAuthenticator = !methods || methods.includes("totp");
-  const [event, setEvent] = useState(
-    allowAuthenticator ? "totp" : "recovery_code",
-  );
+  const [event, setEvent] = useState(allowAuthenticator ? "totp" : "recovery_code");
   const allowRecoveryCode = !methods || methods.includes("recovery_code");
-  const [allowAuthenticator2, setAllowAuthenticator] =
-    useState(allowAuthenticator);
+  const [allowAuthenticator2, setAllowAuthenticator] = useState(allowAuthenticator);
   const [_, setHasPasskeySupport] = useState(false);
   const [isPasskeySupportChecked, setIsPasskeySupportChecked] = useState(false);
   const [isDisabled2, setIsDisabled2] = useState(false);
@@ -66,11 +63,7 @@ export function MfaLogin({
     const isPasskeySupportedResult = isPasskeySupported();
     setHasPasskeySupport(isPasskeySupportedResult);
     setIsPasskeySupportChecked(true);
-    if (
-      isPasskeySupportedResult &&
-      !allowAuthenticator &&
-      methods?.includes("passkey")
-    ) {
+    if (isPasskeySupportedResult && !allowAuthenticator && methods?.includes("passkey")) {
       handleThemedButtonClick({
         isAutomatic: true,
       });
@@ -79,8 +72,7 @@ export function MfaLogin({
   const isMissing = _ && !!methods?.includes("passkey");
   const isMissing2 = isMissing && !allowAuthenticator;
   const isMissing3 = isMissing2 && !allowAuthenticator2;
-  const isMissing4 =
-    isPasskeySupportChecked && !allowAuthenticator && !isMissing;
+  const isMissing4 = isPasskeySupportChecked && !allowAuthenticator && !isMissing;
   const updateFlag = ({ json }) => {
     setIsSessionExpired(MFA_EXPIRED_ERRORS.includes(json?.error));
   };
@@ -216,9 +208,7 @@ export function MfaLogin({
         </FormTitle>
         {matches ? (
           <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-            <Trans
-              id="oV0MEr" /* Get new codes so that you always have a way to log in. */
-            />
+            <Trans id="oV0MEr" /* Get new codes so that you always have a way to log in. */ />
           </Paragraph>
         ) : null}
         {matches ? (
@@ -433,34 +423,24 @@ export function MfaLogin({
           </>
         )
       ) : (
-        <div
-          data-element-id="login-mfa-checking-methods"
-          className="min-h-[9rem]"
-        />
+        <div data-element-id="login-mfa-checking-methods" className="min-h-[9rem]" />
       )}
       {!isSessionExpired && (hasLostAccessHelp || matches) ? (
-        <LoginMfaLostAccessHelpMutedText
-          as="p"
-          data-element-id="login-mfa-lost-access-help"
-        >
+        <LoginMfaLostAccessHelpMutedText as="p" data-element-id="login-mfa-lost-access-help">
           {(() => {
             if (lostAccessHelp === "support")
               return matches ? (
                 <Trans
                   id="m5F5Wx"
                   /* As the workspace owner, if you've lost your recovery codes too, contact TypingMind support... */ components={{
-                    0: (
-                      <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />
-                    ),
+                    0: <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />,
                   }}
                 />
               ) : (
                 <Trans
                   id="kKArvs"
                   /* Lost access? As the workspace owner, contact TypingMind support at <0>support@typingmind.c... */ components={{
-                    0: (
-                      <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />
-                    ),
+                    0: <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />,
                   }}
                 />
               );
@@ -529,9 +509,7 @@ export function MfaLogin({
               );
             }
             return (
-              <Trans
-                id="_dz42L" /* Lost access? Ask your workspace admin to reset your 2FA. */
-              />
+              <Trans id="_dz42L" /* Lost access? Ask your workspace admin to reset your 2FA. */ />
             );
           })()}
         </LoginMfaLostAccessHelpMutedText>

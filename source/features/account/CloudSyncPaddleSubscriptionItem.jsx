@@ -17,13 +17,10 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { MutedCaptionBlock } from "../../shared/ui/common/MutedCaptionBlock.jsx";
-import { SlateSpan } from "../../shared/ui/common/SlateSpan.jsx";
-import { RedSmallBlock } from "../../shared/ui/common/RedSmallBlock.jsx";
-import { MediumSlateParagraph } from "../../shared/ui/common/MediumSlateParagraph.jsx";
-import { QuantityStepButton } from "../../shared/ui/buttons/QuantityStepButton.jsx";
-import { SubscriptionCard } from "../../shared/ui/layout/SubscriptionCard.jsx";
-import { SubscriptionStatusTag } from "../../shared/ui/layout/SubscriptionStatusTag.jsx";
+import { MediumSlateParagraph } from "./ui/MediumSlateParagraph.jsx";
+import { QuantityStepButton } from "./ui/QuantityStepButton.jsx";
+import { SubscriptionCard } from "./ui/SubscriptionCard.jsx";
+import { SubscriptionStatusTag } from "./ui/SubscriptionStatusTag.jsx";
 import {
   CancelledRow,
   CancelledSection,
@@ -171,15 +168,9 @@ export function CloudSyncPaddleSubscriptionItem({
           </PlansText>
           <Column gap="1.5" textSize="sm" tone="heading">
             {subscriptionItems.map((subscriptionItem, index) => (
-              <SplitRow
-                align="start"
-                gap="3"
-                key={subscriptionItem.product?.id || index}
-              >
+              <SplitRow align="start" gap="3" key={subscriptionItem.product?.id || index}>
                 <Text minZero breakWords>
-                  {subscriptionItem.product?.name || (
-                    <Trans id="HX5SVx" /* Item */ />
-                  )}
+                  {subscriptionItem.product?.name || <Trans id="HX5SVx" /* Item */ />}
                   {subscriptionItem.quantity > 1 ? (
                     <Text tone="soft">
                       {" "}
@@ -192,8 +183,7 @@ export function CloudSyncPaddleSubscriptionItem({
                   {formatPaddleAmount(
                     Number(subscriptionItem.price?.unitPrice?.amount || 0) *
                       (subscriptionItem.quantity || 1),
-                    subscriptionItem.price?.unitPrice?.currencyCode ||
-                      currencyCode,
+                    subscriptionItem.price?.unitPrice?.currencyCode || currencyCode,
                   )}
                 </Text>
               </SplitRow>
@@ -213,24 +203,22 @@ export function CloudSyncPaddleSubscriptionItem({
         </Column>
       ) : null}
       {matches && subscription?.currentBillingPeriod?.endsAt ? (
-        <MutedCaptionBlock>
+        <Text as="div" scale="xs" tone="soft">
           <Trans id="FP9FYD" /* Subscription ends at */ />
           {":"}{" "}
-          <SlateSpan>
-            {new Date(subscription.currentBillingPeriod.endsAt).toLocaleString(
-              i18nLocale,
-            )}
-          </SlateSpan>
-        </MutedCaptionBlock>
+          <Text tone="heading">
+            {new Date(subscription.currentBillingPeriod.endsAt).toLocaleString(i18nLocale)}
+          </Text>
+        </Text>
       ) : null}
       {!matches && subscription?.nextBilledAt ? (
-        <MutedCaptionBlock>
+        <Text as="div" scale="xs" tone="soft">
           <Trans id="nusEoP" /* Next billing date */ />
           {":"}{" "}
-          <SlateSpan>
+          <Text tone="heading">
             {new Date(subscription.nextBilledAt).toLocaleString(i18nLocale)}
-          </SlateSpan>
-        </MutedCaptionBlock>
+          </Text>
+        </Text>
       ) : null}
       {isPlanEditorOpen ? (
         <SelectAPlanColumn>
@@ -239,10 +227,7 @@ export function CloudSyncPaddleSubscriptionItem({
               <Paragraph scale="sm" weight="medium">
                 <Trans id="lS-PQK" /* Select a plan: */ />
               </Paragraph>
-              <Column
-                data-element-id="cloud-sync-subscription-plan-list"
-                gap="2"
-              >
+              <Column data-element-id="cloud-sync-subscription-plan-list" gap="2">
                 {filtered.map((plan) => (
                   <CloudSyncSubscriptionPlanItem
                     data-element-id="cloud-sync-subscription-plan-item"
@@ -314,22 +299,16 @@ export function CloudSyncPaddleSubscriptionItem({
                               data-element-id="cloud-sync-subscription-quantity-decrease-button"
                               type="button"
                               disabled={selectedQuantity <= 1}
-                              onClick={() =>
-                                changeQuantity(selectedQuantity - 1)
-                              }
+                              onClick={() => changeQuantity(selectedQuantity - 1)}
                             >
                               −
                             </QuantityStepButton>
-                            <SelectedQuantityText>
-                              {selectedQuantity}
-                            </SelectedQuantityText>
+                            <SelectedQuantityText>{selectedQuantity}</SelectedQuantityText>
                             <QuantityStepButton
                               data-element-id="cloud-sync-subscription-quantity-increase-button"
                               type="button"
                               disabled={selectedQuantity >= 10}
-                              onClick={() =>
-                                changeQuantity(selectedQuantity + 1)
-                              }
+                              onClick={() => changeQuantity(selectedQuantity + 1)}
                             >
                               +
                             </QuantityStepButton>
@@ -385,7 +364,11 @@ export function CloudSyncPaddleSubscriptionItem({
                   <Trans id="WdmJIX" /* Loading preview... */ />
                 </LoadingPreviewRow>
               ) : null}
-              {errorText ? <RedSmallBlock>{errorText}</RedSmallBlock> : null}
+              {errorText ? (
+                <Text as="div" scale="sm" tone="error">
+                  {errorText}
+                </Text>
+              ) : null}
               {responseData ? (
                 <PlanChangeDetailsColumn>
                   {responseData.immediateTransaction ? (
@@ -393,36 +376,32 @@ export function CloudSyncPaddleSubscriptionItem({
                       <MediumSlateParagraph>
                         <Trans id="2qsVHx" /* Plan change details: */ />
                       </MediumSlateParagraph>
-                      {responseData.immediateTransaction.lineItems?.map(
-                        (lineItem, index) => (
-                          <SplitRow key={index} align="none">
-                            <span>
-                              {lineItem.productName}
-                              {lineItem.quantity > 1
-                                ? ` x ${lineItem.quantity}`
-                                : null}
-                              {lineItem.proration ? (
-                                <Text tone="faint">
-                                  {" "}
-                                  {"("}
-                                  {lineItem.proration.billingPeriod ? (
-                                    `${new Date(lineItem.proration.billingPeriod.startsAt).toLocaleDateString(i18nLocale)} – ${new Date(lineItem.proration.billingPeriod.endsAt).toLocaleDateString(i18nLocale)}`
-                                  ) : (
-                                    <Trans id="ZqIqFk" /* prorated */ />
-                                  )}
-                                  )
-                                </Text>
-                              ) : null}
-                            </span>
-                            <span>
-                              {formatPaddleAmount(
-                                lineItem.totals.total,
-                                lineItem.totals.currencyCode,
-                              )}
-                            </span>
-                          </SplitRow>
-                        ),
-                      )}
+                      {responseData.immediateTransaction.lineItems?.map((lineItem, index) => (
+                        <SplitRow key={index} align="none">
+                          <span>
+                            {lineItem.productName}
+                            {lineItem.quantity > 1 ? ` x ${lineItem.quantity}` : null}
+                            {lineItem.proration ? (
+                              <Text tone="faint">
+                                {" "}
+                                {"("}
+                                {lineItem.proration.billingPeriod ? (
+                                  `${new Date(lineItem.proration.billingPeriod.startsAt).toLocaleDateString(i18nLocale)} – ${new Date(lineItem.proration.billingPeriod.endsAt).toLocaleDateString(i18nLocale)}`
+                                ) : (
+                                  <Trans id="ZqIqFk" /* prorated */ />
+                                )}
+                                )
+                              </Text>
+                            ) : null}
+                          </span>
+                          <span>
+                            {formatPaddleAmount(
+                              lineItem.totals.total,
+                              lineItem.totals.currencyCode,
+                            )}
+                          </span>
+                        </SplitRow>
+                      ))}
                     </Column>
                   ) : null}
                   {responseData.recurringTransactionDetails ? (
@@ -435,9 +414,7 @@ export function CloudSyncPaddleSubscriptionItem({
                           <SplitRow key={index} align="none">
                             <span>
                               {lineItem.productName}
-                              {lineItem.quantity > 1
-                                ? ` x ${lineItem.quantity}`
-                                : null}
+                              {lineItem.quantity > 1 ? ` x ${lineItem.quantity}` : null}
                             </span>
                             <span>
                               {formatPaddleAmount(
@@ -456,25 +433,19 @@ export function CloudSyncPaddleSubscriptionItem({
                             </span>
                             <span>
                               {formatPaddleAmount(
-                                responseData.recurringTransactionDetails.totals
-                                  .tax,
-                                responseData.recurringTransactionDetails.totals
-                                  .currencyCode,
+                                responseData.recurringTransactionDetails.totals.tax,
+                                responseData.recurringTransactionDetails.totals.currencyCode,
                               )}
                             </span>
                           </TaxRow>
                           <SplitRow weight="medium" align="none">
                             <span>
-                              <Trans
-                                id="aQchvP" /* Total per billing cycle */
-                              />
+                              <Trans id="aQchvP" /* Total per billing cycle */ />
                             </span>
                             <span>
                               {formatPaddleAmount(
-                                responseData.recurringTransactionDetails.totals
-                                  .total,
-                                responseData.recurringTransactionDetails.totals
-                                  .currencyCode,
+                                responseData.recurringTransactionDetails.totals.total,
+                                responseData.recurringTransactionDetails.totals.currencyCode,
                               )}
                             </span>
                           </SplitRow>
@@ -518,15 +489,13 @@ export function CloudSyncPaddleSubscriptionItem({
                       ) : null}
                       {responseData.updateSummary.result ? (
                         <Paragraph weight="medium">
-                          {responseData.updateSummary.result.action ===
-                          "credit" ? (
+                          {responseData.updateSummary.result.action === "credit" ? (
                             <Trans
                               id="7pz1wv"
                               /* Result: A credit of <0>{0}</0> will be added to your account. */ values={{
                                 0: formatPaddleAmount(
                                   responseData.updateSummary.result.amount,
-                                  responseData.updateSummary.result
-                                    .currencyCode,
+                                  responseData.updateSummary.result.currencyCode,
                                 ),
                               }}
                               components={{
@@ -563,7 +532,9 @@ export function CloudSyncPaddleSubscriptionItem({
                     </ThemedButton>
                   </Row>
                   {errorMessage ? (
-                    <RedSmallBlock>{errorMessage}</RedSmallBlock>
+                    <Text as="div" scale="sm" tone="error">
+                      {errorMessage}
+                    </Text>
                   ) : null}
                 </PlanChangeDetailsColumn>
               ) : null}

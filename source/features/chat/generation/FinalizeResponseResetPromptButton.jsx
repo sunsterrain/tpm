@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
 import { useFinalizeResponseSettings } from "../chatPreferences.js";
 import { useServerHostConfig } from "../../../application/ServerHostConfigContext.jsx";
@@ -7,16 +8,12 @@ import { useState } from "react";
 import { ModelSearchInput } from "../../models/ModelSearchInput.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
-import { MutedCaptionBlock } from "../../../shared/ui/common/MutedCaptionBlock.jsx";
 import {
   FinalizeInstructionSection,
   FinalizePromptTextArea,
 } from "./FinalizeResponseResetPromptButtonElements.jsx";
 
-export function FinalizeResponseResetPromptButton({
-  availableModels,
-  onSelected,
-}) {
+export function FinalizeResponseResetPromptButton({ availableModels, onSelected }) {
   const { _ } = useLingui();
   const [finalizeResponseSettings] = useFinalizeResponseSettings({
     prompt: FINALIZE_RESPONSES_PROMPT,
@@ -76,11 +73,9 @@ export function FinalizeResponseResetPromptButton({
         pt={isEditingPrompt ? "3" : undefined}
         borderTop={isEditingPrompt}
       >
-        <MutedCaptionBlock>
-          <Trans
-            id="K-g2a5" /* Select the model that generates the finalized response: */
-          />
-        </MutedCaptionBlock>
+        <Text as="div" scale="xs" tone="soft">
+          <Trans id="K-g2a5" /* Select the model that generates the finalized response: */ />
+        </Text>
         <ModelSearchInput
           onSelected={(event) =>
             onSelected({

@@ -1,4 +1,4 @@
-import { getBlob } from "../../../services/storage/ChatStorage.jsx";
+import { getBlob } from "../../../services/storage/ChatStorage.js";
 import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.js";
 import { readSkillBundleFile } from "../../agents/skillBundles.js";
 import { createDynamicContextManager } from "./createDynamicContextManager.js";
@@ -9,15 +9,9 @@ import { wrapperBootstrap } from "./wrapperBootstrap.js";
 import { createSkillResourceCache } from "./createSkillResourceCache.js";
 import { deleteSkillPluginBlobs } from "./deleteSkillPluginBlobs.js";
 import { ensureSkillPluginBlobHydrated } from "./ensureSkillPluginBlobHydrated.js";
-import {
-  stripFileAttachmentTags,
-  getMessageText,
-} from "../conversation/messageText.js";
+import { stripFileAttachmentTags, getMessageText } from "../conversation/messageText.js";
 import { isSkillPlugin } from "../../agents/skills.js";
-import {
-  normalizeJSONValue,
-  REDACTED_PLACEHOLDER,
-} from "./modelResponseHelpers.js";
+import { normalizeJSONValue, REDACTED_PLACEHOLDER } from "./modelResponseHelpers.js";
 
 let sharedWrapper;
 export const DynamicContextManager = createDynamicContextManager();
@@ -94,10 +88,7 @@ const redactOAuthRequestParams = (requestParams) => {
     };
     for (const headerKey of Object.keys(headers)) {
       const lowerCased = headerKey.toLowerCase();
-      if (
-        lowerCased === "authorization" ||
-        lowerCased === "proxy-authorization"
-      ) {
+      if (lowerCased === "authorization" || lowerCased === "proxy-authorization") {
         headers[headerKey] = REDACTED_PLACEHOLDER;
       }
     }
@@ -109,8 +100,7 @@ const redactOAuthRequestParams = (requestParams) => {
   return result;
 };
 
-export const getOAuthStorageKey = (queryState) =>
-  `client_oauth_state_${queryState}`;
+export const getOAuthStorageKey = (queryState) => `client_oauth_state_${queryState}`;
 
 export const toPluginAuthRequiredDescriptor = (plugin) =>
   plugin
@@ -178,9 +168,7 @@ export class MCPConnectionTokenRefreshError extends Error {
 
 const estimateFileAttachmentCharacters = (attachment) => {
   const { metadata = {} } = attachment;
-  return (
-    metadata?.characters || metadata?.size || attachment?.text?.length || 0
-  );
+  return metadata?.characters || metadata?.size || attachment?.text?.length || 0;
 };
 
 const getFileAttachmentsCharacterLength = (messageContent) =>
@@ -192,11 +180,7 @@ const getFileAttachmentsCharacterLength = (messageContent) =>
             typeof item == "object" &&
             ["tm_text_file", "tm_blob_file"].includes(item.type),
         )
-        .reduce(
-          (accumulator, item) =>
-            accumulator + estimateFileAttachmentCharacters(item),
-          0,
-        )
+        .reduce((accumulator, item) => accumulator + estimateFileAttachmentCharacters(item), 0)
     : 0;
 
 export const getLastHumanMessage = (items = []) => {
@@ -210,9 +194,7 @@ export const getLastHumanMessage = (items = []) => {
 
 const getLastHumanMessageCharacterLength = (messages = []) => {
   const { message, text } = getLastHumanMessage(messages);
-  return (
-    (text?.length || 0) + getFileAttachmentsCharacterLength(message?.content)
-  );
+  return (text?.length || 0) + getFileAttachmentsCharacterLength(message?.content);
 };
 
 export const resolveEffectiveAgentAndModel = async ({
@@ -223,9 +205,7 @@ export const resolveEffectiveAgentAndModel = async ({
   getModelByID,
 }) => {
   const inlineCharacterInfo = lastUserMessage?.inlineCharacterInfo;
-  const effectiveAgent = inlineCharacterInfo
-    ? await getAgentByID(inlineCharacterInfo.id)
-    : agent;
+  const effectiveAgent = inlineCharacterInfo ? await getAgentByID(inlineCharacterInfo.id) : agent;
   const agentEnforcedModelInfo = effectiveAgent?.isEnforceDefaultModel
     ? await getModelByID(effectiveAgent.defaultModel)
     : null;
@@ -238,9 +218,7 @@ export const resolveEffectiveAgentAndModel = async ({
 
 export const MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
 export function completesStream({ event, data }) {
-  return (
-    event === "messagesAdded" && data.some((item) => item.role === "assistant")
-  );
+  return event === "messagesAdded" && data.some((item) => item.role === "assistant");
 }
 
 export function encodeFinalMessage(streamEvent, previous) {
@@ -268,10 +246,7 @@ function createModelResponseStreamEncoder() {
   let previous = null;
   return (streamEvent) => {
     if (completesStream(streamEvent)) {
-      const encodeFinalMessageResult = encodeFinalMessage(
-        streamEvent,
-        previous,
-      );
+      const encodeFinalMessageResult = encodeFinalMessage(streamEvent, previous);
       previous = null;
       return encodeFinalMessageResult;
     }
@@ -342,10 +317,7 @@ export function getPluginSandboxCSP(networkAccess) {
 
 export function executionBootstrap() {
   window.addEventListener("message", async (event) => {
-    if (
-      event.source === window.parent &&
-      event.data?.type === "typingmind-plugin-execute"
-    ) {
+    if (event.source === window.parent && event.data?.type === "typingmind-plugin-execute") {
       try {
         window.__TYPINGMIND_PLUGIN_PARENT_ORIGIN__ = event.data.parentOrigin;
         await eval(event.data.code);
@@ -396,9 +368,7 @@ export function getWrapper() {
     ready: promise,
     clients,
     destroy() {
-      const sandboxErrorResult = sandboxError(
-        "Plugin sandbox wrapper was removed or reloaded.",
-      );
+      const sandboxErrorResult = sandboxError("Plugin sandbox wrapper was removed or reloaded.");
       mutationObserver.disconnect();
       iframe.onload = null;
       iframe.onerror = null;
@@ -461,18 +431,10 @@ export function destroySession(session) {
 export function scheduleExpiration(session) {
   clearTimeout(session.expirationTimer);
   session.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
-  session.expirationTimer = setTimeout(
-    () => destroySession(session),
-    SESSION_IDLE_TIMEOUT,
-  );
+  session.expirationTimer = setTimeout(() => destroySession(session), SESSION_IDLE_TIMEOUT);
 }
 
-export async function executeInSession({
-  session,
-  id,
-  untrustedCode,
-  timeout,
-}) {
+export async function executeInSession({ session, id, untrustedCode, timeout }) {
   try {
     return await session.sandbox.execute({
       id,
@@ -504,15 +466,10 @@ const skillResourceCache = createSkillResourceCache({
 export const loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
   const skill = skillPlugin?.skill || {};
   const name = skill.name || skillPlugin?.id || "unknown";
-  if (
-    (Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : []).length ===
-    0
-  )
+  if ((Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : []).length === 0)
     throw Error(`Skill "${name}" has no bundled resources to read.`);
-  const ensureSkillPluginBlobHydratedResult =
-    await ensureSkillPluginBlobHydrated(skillPlugin);
-  const localBlobID = (ensureSkillPluginBlobHydratedResult?.skill || {})
-    .localBlobID;
+  const ensureSkillPluginBlobHydratedResult = await ensureSkillPluginBlobHydrated(skillPlugin);
+  const localBlobID = (ensureSkillPluginBlobHydratedResult?.skill || {}).localBlobID;
   if (!localBlobID)
     throw Error(
       `Skill "${name}" is not fully installed on this device (missing local resource bundle). Reinstall the skill from the Plugins panel and try again.`,

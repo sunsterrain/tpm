@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import {
   useSidebarColorHue,
   useCompactSidebarLine,
@@ -9,38 +10,27 @@ import {
   DEFAULT_CONTENT_WIDTH,
 } from "../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "./useResolvedSidebarTheme.js";
-import {
-  DEFAULT_SIDEBAR_COLOR_HUE,
-  hueToColor,
-} from "../../shared/utils/colors.js";
+import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../../shared/utils/colors.js";
 import { useTheme } from "../../application/useTheme.js";
 import { Trans } from "@lingui/react";
-import { SemiboldBodyText } from "../../shared/ui/common/SemiboldBodyText.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";
-import { TwoColumnSetting } from "../../shared/ui/layout/TwoColumnSetting.jsx";
+import { TwoColumnSetting } from "./ui/TwoColumnSetting.jsx";
 import { SettingsAppearanceSidebarColorButton } from "./SettingsAppearanceSidebarColorButton.jsx";
 
-export function SettingsAppearanceThemeSelect({
-  isOrg = false,
-  onClickChangeSidebarColor,
-}) {
+export function SettingsAppearanceThemeSelect({ isOrg = false, onClickChangeSidebarColor }) {
   const { themeMode, setThemeMode } = useTheme();
   const [sidebarColorHue] = useSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
-  const [resolvedSidebarTheme, setResolvedSidebarTheme] =
-    useResolvedSidebarTheme(FOLLOW_APP_THEME);
-  const [compactSidebarLine, setCompactSidebarLine] =
-    useCompactSidebarLine(false);
+  const [resolvedSidebarTheme, setResolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
+  const [compactSidebarLine, setCompactSidebarLine] = useCompactSidebarLine(false);
   const [fontSize, setFontSize] = useFontSize("small");
-  const [contentWidth, setContentWidth] = useContentWidth(
-    DEFAULT_CONTENT_WIDTH,
-  );
+  const [contentWidth, setContentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);
   return (
     <div>
       <TwoColumnSetting>
-        <SemiboldBodyText>
+        <Text as="div" scale="sm" tone="strong" weight="semibold">
           <Trans id="rg8lHb" /* App theme */ />
-        </SemiboldBodyText>
+        </Text>
         <InsetSelectField
           data-element-id="settings-appearance-theme-select"
           value={themeMode}
@@ -60,9 +50,9 @@ export function SettingsAppearanceThemeSelect({
         </InsetSelectField>
         {isOrg ? null : (
           <>
-            <SemiboldBodyText>
+            <Text as="div" scale="sm" tone="strong" weight="semibold">
               <Trans id="NZBPIj" /* Sidebar theme */ />
-            </SemiboldBodyText>
+            </Text>
             <Row gap="3">
               <InsetSelectField
                 data-element-id="settings-appearance-sidebar-theme-select"
@@ -97,9 +87,9 @@ export function SettingsAppearanceThemeSelect({
             </Row>
           </>
         )}
-        <SemiboldBodyText>
+        <Text as="div" scale="sm" tone="strong" weight="semibold">
           <Trans id="qqeojV" /* Sidebar style */ />
-        </SemiboldBodyText>
+        </Text>
         <InsetSelectField
           data-element-id="settings-appearance-sidebar-density-select"
           value={compactSidebarLine ? "1" : ""}
@@ -114,9 +104,9 @@ export function SettingsAppearanceThemeSelect({
             <Trans id="9S4Fiy" /* Compact */ />
           </option>
         </InsetSelectField>
-        <SemiboldBodyText>
+        <Text as="div" scale="sm" tone="strong" weight="semibold">
           <Trans id="q3il6U" /* Font size */ />
-        </SemiboldBodyText>
+        </Text>
         <InsetSelectField
           data-element-id="settings-appearance-font-size-select"
           value={fontSize}
@@ -140,16 +130,14 @@ export function SettingsAppearanceThemeSelect({
             <Trans id="tIa0nY" /* Extra Extra Large */ />
           </option>
         </InsetSelectField>
-        <SemiboldBodyText>
+        <Text as="div" scale="sm" tone="strong" weight="semibold">
           <Trans id="OkoORa" /* Chat content width */ />
-        </SemiboldBodyText>
+        </Text>
         <InsetSelectField
           data-element-id="settings-appearance-content-width-select"
           value={contentWidth}
           onChange={(event) => {
-            setContentWidth(
-              Number(event.target.value) || DEFAULT_CONTENT_WIDTH,
-            );
+            setContentWidth(Number(event.target.value) || DEFAULT_CONTENT_WIDTH);
           }}
         >
           <option value="0">

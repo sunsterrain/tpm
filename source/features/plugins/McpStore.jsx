@@ -23,14 +23,14 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
-import { EmptyStateText } from "../../shared/ui/common/EmptyStateText.jsx";
+import { EmptyStateText } from "./ui/EmptyStateText.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { ScrollingListColumn } from "../../shared/ui/layout/ScrollingListColumn.jsx";
+import { ScrollingListColumn } from "./ui/ScrollingListColumn.jsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.jsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.jsx";
-import { SquareToolbarButton } from "../../shared/ui/buttons/SquareToolbarButton.jsx";
-import { StoreInstallButton } from "../../shared/ui/buttons/StoreInstallButton.jsx";
-import { StoreTitleRow } from "../../shared/ui/layout/StoreTitleRow.jsx";
+import { SquareToolbarButton } from "./ui/SquareToolbarButton.jsx";
+import { StoreInstallButton } from "./ui/StoreInstallButton.jsx";
+import { StoreTitleRow } from "./ui/StoreTitleRow.jsx";
 import { McpStoreItemTitle, McpsStoreItem } from "./McpStoreElements.jsx";
 
 export function McpStore({
@@ -101,8 +101,7 @@ export function McpStore({
       openSettings: true,
     });
   const mapped = filteredServers.map((server) => server.url);
-  const isChecked =
-    mapped.length > 0 && mapped.every((item) => selectedTools.includes(item));
+  const isChecked = mapped.length > 0 && mapped.every((item) => selectedTools.includes(item));
   const buttonNode = (
     <SquareToolbarButton
       data-element-id="mcps-store-select-multiple-button"
@@ -235,9 +234,7 @@ export function McpStore({
                 data-element-id="mcps-store-install-selected-button"
                 onClick={() => {
                   handleAddConnections(
-                    McpIntegrationCatalog.filter((item) =>
-                      selectedTools.includes(item.url),
-                    ),
+                    McpIntegrationCatalog.filter((item) => selectedTools.includes(item.url)),
                   );
                   setSelectedTools([]);
                   setShowRow(false);
@@ -333,9 +330,7 @@ export function McpStore({
                         const url = server.url;
                         setSelectedTools((previousItems) =>
                           previousItems.includes(url)
-                            ? previousItems.filter(
-                                (previousItem) => previousItem !== url,
-                              )
+                            ? previousItems.filter((previousItem) => previousItem !== url)
                             : [...previousItems, url],
                         );
                       }}

@@ -11,7 +11,7 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { CenteredMutedText } from "../../shared/ui/common/CenteredMutedText.jsx";
+import { CenteredMutedText } from "./ui/CenteredMutedText.jsx";
 import { OptionList } from "../../shared/ui/OptionList.jsx";
 import { ComboboxInputFrame } from "../../shared/ui/layout/ComboboxInputFrame.jsx";
 import { ComboboxOptionDescription } from "../../shared/ui/layout/ComboboxOptionDescription.jsx";
@@ -29,9 +29,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
     () =>
       isChatFeatureEnabled("defaultCharacters", chatFeatures)
         ? userCharacters || []
-        : (userCharacters || []).filter(
-            (userCharacter) => userCharacter.type !== "system",
-          ),
+        : (userCharacters || []).filter((userCharacter) => userCharacter.type !== "system"),
     [chatFeatures, userCharacters],
   );
   const allCharacters = useMemo(
@@ -49,12 +47,8 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
       debouncedValue
         ? allCharacters.filter(
             (character) =>
-              character.title
-                .toLowerCase()
-                .includes(debouncedValue.toLowerCase()) ||
-              (character.description || "")
-                .toLowerCase()
-                .includes(debouncedValue.toLowerCase()),
+              character.title.toLowerCase().includes(debouncedValue.toLowerCase()) ||
+              (character.description || "").toLowerCase().includes(debouncedValue.toLowerCase()),
           )
         : allCharacters,
     [debouncedValue, allCharacters],
@@ -154,24 +148,16 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                     className={({ focus }) =>
                       joinClassNames(
                         "p-2 cursor-default select-none rounded-xl",
-                        focus &&
-                          "bg-slate-900/10 transition-colors dark:bg-white/20",
+                        focus && "bg-slate-900/10 transition-colors dark:bg-white/20",
                       )
                     }
                     value={character}
                     key={character.id}
                   >
                     <Row justify="start" textAlign="start" gap="2">
-                      <ResolvedImageAndCharacterAvatar
-                        size="rounded-small"
-                        character={character}
-                      />
-                      <ComboboxOptionTitle>
-                        {character.title}
-                      </ComboboxOptionTitle>
-                      <ComboboxOptionDescription>
-                        {character.description}
-                      </ComboboxOptionDescription>
+                      <ResolvedImageAndCharacterAvatar size="rounded-small" character={character} />
+                      <ComboboxOptionTitle>{character.title}</ComboboxOptionTitle>
+                      <ComboboxOptionDescription>{character.description}</ComboboxOptionDescription>
                     </Row>
                   </ComboboxOption>
                 ))}

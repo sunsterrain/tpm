@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.jsx";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { hasRequiredPluginSettings } from "./pluginDefinitions.js";
 import { MenuItem } from "@headlessui/react";
@@ -7,8 +7,8 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { GrayCountBadge } from "../../shared/ui/text/GrayCountBadge.jsx";
-import { PluginMenuRow } from "../../shared/ui/layout/PluginMenuRow.jsx";
+import { GrayCountBadge } from "./ui/GrayCountBadge.jsx";
+import { PluginMenuRow } from "./ui/PluginMenuRow.jsx";
 import { PluginErrorDot } from "./PluginErrorDot.jsx";
 
 export function PluginsNavPluginMenuItem({
