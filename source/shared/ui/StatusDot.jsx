@@ -7,6 +7,9 @@ const TONES = {
   warning: "bg-orange-500 shrink-0",
 };
 
-export function StatusDot({ tone, ...props }) {
-  return <span className={`w-2 h-2 rounded-full ${TONES[tone]}`} {...props} />;
+// `block` is for a dot inside running text: an inline span without content has no size there.
+export function StatusDot({ tone, block, ...props }) {
+  return (
+    <span className={`${block ? "block " : ""}w-2 h-2 rounded-full ${TONES[tone]}`} {...props} />
+  );
 }

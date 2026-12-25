@@ -292,3 +292,7 @@ Digest `0729874aba3f06dd26ad75c803d468983c8df4fcd007d5df189b45c82581010e`. Unit 
 ## Types, smaller screens, no import loops or exceptions (2026-12-25)
 
 Digest `fbef5a47c2c10300cc95ad900bfe0c857134b057a08e8adfb0b46df6e20e7635`. Run on this tree: `typecheck`, `audit-source` 2225 files and 0 issues, orphans 0, `check-architecture` (0 import rule violations and no exceptions, 0 loops, widest call 62 props). Not run on this tree: build, unit tests, every browser comparison, `recover`. They go to the owner with `tpm-rebuild-12.zip`. Results from earlier states of this round, and what they do not cover, are in HANDOFF section 24.
+
+## Provider list dot, button sweep (2026-12-25)
+
+Digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`. Run on this tree: `typecheck`, `audit-source` 2225 files and 0 issues, orphans 0, `check-architecture` (0 violations, 0 loops), `check-props` 0 lost props (on the tree before it finds the two faults that were fixed). Short sweep cases ran against an older build only. Not run on this tree: build, unit tests, the full browser comparisons, `recover`. They go to the owner with `tpm-rebuild-14.zip`. Causes of the owner's 21 differences are in HANDOFF section 24.

@@ -73,7 +73,7 @@ export function PluginsListItem({
           }) ? (
           <StatusDot tone="connected" />
         ) : (
-          <StatusDot tone="warning" fill="dot" />
+          <StatusDot tone="warning" />
         )
       ) : (
         <PluginDisabledDot />

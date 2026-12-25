@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2225 files, 0 audit issues, 0 orphans, digest `fbef5a47c2c10300cc95ad900bfe0c857134b057a08e8adfb0b46df6e20e7635`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2225 files, 0 audit issues, 0 orphans, digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -39,11 +39,12 @@ Open **http://localhost:3000**. In another terminal run `npm run test-start` wit
 | `npm run orphans -- --strict` | No file is unreachable from a page | |
 | `npm run typecheck` | Checks the type files in `shared/types` and the code that uses them | |
 | `npm run check-architecture` | Fails when import loops or prop lists get larger than today's limits, or a file imports across a forbidden boundary | |
+| `npm run check-props` | Fails when a component is given a prop that it neither uses nor passes on to a valid HTML attribute | |
 | `npm test` | Compares landing, trial, editor, mobile and 404 views with the original | a build, `../src` |
 | `npm run test-send` | Sends a message to a mocked provider and compares request and reply | a build, `../src` |
 | `npm run test-models` | Opens the model picker and compares it with the original click by click | a build, `../src` |
 | `npm run test-messages` | Edits, regenerates, deletes, queues, stops, forks and resets a chat and compares each step with the original | a build, `../src` |
-| `npm run test-editors` | Steps through the plugin and agent editors and compares each screen with the original. `-- --sweep` presses many more buttons and is known to report differences, see section 24 | a build, `../src` |
+| `npm run test-editors` | Steps through the plugin and agent editors and compares each screen with the original. `-- --sweep` presses every button on every tab instead; `--only=text` limits that to buttons whose id contains the text | a build, `../src` |
 | `npm run test-account` | Compares the signed-in screens, about 14 minutes | a build, `../src` |
 
 The comparison tests start their own servers and read `source/out`, so build first.
@@ -155,7 +156,7 @@ Section 24 has the detail.
 
 1. **Run the checks.** The last round changed the message view, account security, cloud subscription, plugin and agent editors, composer dialogs, canvas editor and chat search. Section 24 lists what has not been run since.
 2. **Try by hand what no test covers:** the canvas editor (images, custom blocks, switching to Markdown and back), highlighted matches in chat search, importing and resetting settings.
-3. **Button sweep differences.** `npm run test-editors -- --sweep` reported 12 differences, most of them unexplained. See section 24.
+3. **Run the button sweep again.** The owner's run had 20 differences in 61 cases. All first differences are explained and fixed, but each case stops at its first one, so later ones could still appear. See section 24.
 4. **Feature components still in `shared/ui`.** Move one when the code around it changes.
 5. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
 6. **Optional: names.** `isAppDialogOpen` and `setOpenLicenseKey` in `useChatWorkspaceView.js`, `ApplicationConstants` (a single number), the `MemoryCommandRuntime_*` constants.
@@ -493,11 +494,26 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `fbef5a47c2c10300cc95ad900bfe0c857134b057a08e8adfb0b46df6e20e7635`. Only the quick checks were run: `typecheck`, `audit-source` (2225 files, 0 issues), `orphans` (0), `check-architecture`.
+Digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`. Only the quick checks were run: `typecheck`, `audit-source` (2225 files, 0 issues), `orphans` (0), `check-architecture`, `check-props`.
 
 ### Not run on this tree
 
 `build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors`, `test-start`, `test-account`, `recover`, and a clean unpack. The owner runs builds and tests from now on: finish the code changes, hand over the package with the commands, and wait for the results.
+
+### Button sweep, 2026-12-25
+
+The owner ran `test-editors` before the last source change. The plugin editor matched (29 steps). The agent editor differed at the start, and the sweep had 20 differences in 61 cases.
+
+| Cases | Cause | Fix |
+|---|---|---|
+| Agent editor and 11 sweep cases, all at the start | The welcome dialog was still closing, or the chat input had no focus. After the dialog closes the input gets the focus back or not by chance: 1 of 4 opens in the original, 3 of 4 in the rebuild. Its placeholder depends on it | The test waits for the dialog and focuses the input |
+| `plugins-switch-disabled` | **A fault in the rebuild:** the orange dot in the provider list had lost its `block` class, so it had no size. The plugin list also put a stray `fill` attribute on the page | `StatusDot` takes `block`; the attribute is gone. `check-props` now finds this kind of fault |
+| 8 settings cases, storage limit | The browser derives the limit from the free disk space | The test gives a fixed value |
+| The same 8, used space | The key `TM_useChatUniqeTags`, 192 characters, saved in one app and not in the other | The test starts with the key saved |
+
+The last one is a quirk of the original that the rebuild keeps. `refreshChats` in `useChatWorkspaceRecord.js` sets a flag inside a state updater and reads it straight after, so the tags of the sample chats are saved only when React runs the updater at once. With a slowed processor the original saved them in 3 of 4 starts and the rebuild in 2 of 4. When it goes wrong, tags can be missing from the sidebar filter. Fixing it would be a change in behaviour, so it is the owner's choice.
+
+After the test changes, three short sweep cases that had differed match (`chat-header-temporary-chat-button`, `chat-folder-new-chat-button`, `settings-data-calculate-button`). They ran against a build from before the dot fix, and `plugins-switch-disabled` still differed there, as it should. The dot fix has not been seen in a browser.
 
 ### Run on earlier states of this round
 
@@ -514,6 +530,6 @@ These results are from before the last edits (composer dialogs, `useModelSetting
 | Account security, `tpm-rebuild-11.zip` against the new code (not against the original) | 253 screens, 526 clicks, 0 differences |
 | `test-editors -- --sweep`, stopped before the end | 27 match, 12 differ. Ten are on the start screen, at least three of them in the chat input. Its placeholder depends on focus, so timing is possible, not proven. One is the sale countdown plus a repeated class. One is probably an empty class |
 
-The sweep now ignores the countdown and repeated or empty classes, and prints which attribute differs. It has not been run since.
+The sweep now ignores the countdown and repeated or empty classes, and prints which attribute differs. The owner's run above came after that.
 
 Owner's reports, 2026-12-25: on `tpm-rebuild-10.zip` "Signed-in screens match"; on `tpm-rebuild-11.zip` "everything builds and tests fine". Those checks did not open the agent editor, so they did not show the crash above.

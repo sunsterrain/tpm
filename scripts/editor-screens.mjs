@@ -1,12 +1,14 @@
 // Opens the plugin and agent editors in two static exports, takes the same steps in both and
 // compares the page after each one. `--sweep` instead clicks every button on every workspace tab,
-// each from a fresh page, and compares what opens.
-// Usage: node scripts/editor-screens.mjs [--sweep] [original] [rebuilt]
+// each from a fresh page, and compares what opens. `--only=text` limits the sweep to buttons whose id
+// contains that text.
+// Usage: node scripts/editor-screens.mjs [--sweep [--only=text]] [original] [rebuilt]
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { progress } from "./progress.mjs";
 
 const sweep = process.argv.includes("--sweep");
+const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length) || "";
 const [original = "../src", rebuilt = "source/out"] = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 
 const models = [
@@ -29,6 +31,14 @@ const models = [
   systemMessageSupported: true,
   streamOutputSupported: true,
 }));
+
+// The tags of the sample chats. The app saves them only when React runs one update at once, so whether
+// they are there after the start is chance, in the original too. Starting with them saved removes that.
+const tags = [
+  { id: "ad30e0a1-2eec-457c-8929-aff1b03a4e43", name: "Coding" },
+  { id: "082e7fe1-e53f-493b-8ad9-3ac3a012182c", name: "Data analysis" },
+  { id: "86b837eb-7534-42b0-b798-d116a1891e2b", name: "Game" },
+];
 
 // [kind, element id, value]. "every" clicks each match in turn; "options" picks each choice.
 const flows = {
@@ -72,20 +82,36 @@ async function openApp(root) {
   const origin = `http://localhost:${server.server.address().port}`;
   const newPage = async () => {
     const context = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
-    await context.addInitScript((customModels) => {
-      let seed = 7; // the app picks random avatars
-      Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      localStorage.setItem("ab_landing_cta", "a");
-      localStorage.setItem("TM_useCustomModels", JSON.stringify(customModels));
-      localStorage.setItem("TM_useDefaultModel", JSON.stringify(customModels[0].id));
-      localStorage.setItem("TM_useUserInstalledModelIDs", JSON.stringify(customModels.map((model) => model.id)));
-    }, models);
+    await context.addInitScript(
+      ([customModels, chatTags]) => {
+        let seed = 7; // the app picks random avatars
+        Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        // The browser derives the storage limit from the free disk space, which changes between two pages.
+        const estimate = { usage: 1048576, quota: 1073741824, usageDetails: { indexedDB: 1048576 } };
+        StorageManager.prototype.estimate = async () => ({ ...estimate, usageDetails: { ...estimate.usageDetails } });
+        localStorage.setItem("ab_landing_cta", "a");
+        localStorage.setItem("TM_useCustomModels", JSON.stringify(customModels));
+        localStorage.setItem("TM_useDefaultModel", JSON.stringify(customModels[0].id));
+        localStorage.setItem("TM_useUserInstalledModelIDs", JSON.stringify(customModels.map((model) => model.id)));
+        localStorage.setItem("TM_useChatUniqeTags", JSON.stringify(chatTags));
+      },
+      [models, tags],
+    );
     await context.route("**/*", (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
     const page = await context.newPage();
     page.errors = [];
     page.on("pageerror", (error) => page.errors.push(error.message.slice(0, 150)));
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     await page.locator(`#headlessui-portal-root ${byID("landing-try-free-button")}`).click({ timeout: 60000 });
+    // Once the dialog has faded out the chat input sometimes gets the focus back and sometimes not, in both
+    // apps, and its placeholder depends on it. So it is focused here. A page that never gets this far is
+    // still compared, so it shows up as a difference.
+    const input = page.locator(byID("chat-input-textbox"));
+    await page
+      .waitForFunction(() => !document.querySelector("#headlessui-portal-root"), null, { timeout: 10000 })
+      .then(() => page.waitForTimeout(300)) // the app moves the focus itself in this time
+      .then(() => input.focus({ timeout: 5000 }))
+      .catch(() => {});
     return page;
   };
   return { newPage, close: () => server.server.close() };
@@ -126,16 +152,27 @@ async function pageText(page) {
   return text;
 }
 
+// What the app has saved, as key -> number of characters. Only printed, to explain a difference.
+const saved = (page) => page.evaluate(() => Object.fromEntries(Object.entries(localStorage).map(([key, value]) => [key, value.length])));
+
+function printSaved(left, right) {
+  const keys = [...new Set([...Object.keys(left), ...Object.keys(right)])].filter((key) => left[key] !== right[key]);
+  if (keys.length)
+    console.log(`  saved data, characters in original / rebuilt: ${keys.map((key) => `${key} ${left[key] ?? "none"} / ${right[key] ?? "none"}`).join(", ")}`);
+}
+
 async function runFlow(app, steps, label) {
   progress(`${label}: opening the app`);
   const page = await app.newPage();
   const shots = [["start", await pageText(page), ""]];
+  shots.saved = [await saved(page)];
   let step = 0;
   const take = async (name, action) => {
     let failed = "";
     await action().catch((error) => (failed = ` NOT DONE: ${error.message.split("\n")[0]}`));
     progress(`${label}: ${step} of ${steps.length}, ${name}`);
     shots.push([name + failed, await pageText(page), page.errors.join("; ")]);
+    shots.saved.push(await saved(page));
   };
   const timeout = 4000;
   for (const [kind, id, value] of steps) {
@@ -188,6 +225,7 @@ function compare(name, left, right) {
     print("original", partsA, partsB);
     print("rebuilt ", partsB, partsA);
   }
+  printSaved(left.saved[different] || {}, right.saved[different] || {});
 }
 
 const apps = [await openApp(original), await openApp(rebuilt)];
@@ -215,12 +253,15 @@ else {
     const fresh = ids.filter((one) => !seen.has(one) && !one.startsWith("workspace-tab-"));
     for (const [index, id] of fresh.entries()) {
       seen.add(id);
+      if (!id.includes(only)) continue;
       const label = `${place}, button ${index + 1} of ${fresh.length}`;
       compare(`${tab || "start"} > ${id}`, ...(await both(label, [...(tab ? [["click", tab]] : []), ["click", id]])));
     }
-    if (tab && !ids.length) compare(tab, ...(await both(place, [["click", tab]])));
+    if (tab && !ids.length && !only) compare(tab, ...(await both(place, [["click", tab]])));
   }
-  console.log(`${seen.size} buttons on ${tabs.length + 1} tabs`);
+  const pressed = [...seen].filter((id) => id.includes(only)).length;
+  console.log(`${pressed} buttons on ${tabs.length + 1} tabs`);
+  if (!pressed) failures++; // a misspelt --only must not look like a pass
 }
 await browser.close();
 apps.forEach((app) => app.close());

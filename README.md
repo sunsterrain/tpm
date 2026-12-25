@@ -75,6 +75,7 @@ In this order. The comparison checks need the original export at `../src` and Ch
 npm run typecheck
 npm run audit-source
 npm run check-architecture
+npm run check-props     # no component is given a prop it ignores
 npm run build           # before the rest: they test the built app
 npm run test-unit
 npm test                # landing, trial, editor and mobile views against the original
@@ -82,10 +83,13 @@ npm run test-send       # one message to a mocked provider, no network
 npm run test-models     # the model picker, click by click
 npm run test-messages   # edit, regenerate, delete, queue, stop, fork, reset
 npm run test-editors    # plugin and agent editors, screen by screen
+npm run test-editors -- --sweep   # presses every button on every tab
 npm run test-account    # signed-in screens, made-up account, about 14 minutes
 ```
 
 The tests print a timed line for each step while they run, such as `[0:27] original: 4 of 22 done, editing cancelled`. If one step takes longer than 15 seconds they print `still working` with the time since the last step. These lines are information only; the result is at the end.
+
+To repeat one case of the button sweep, add part of the button's id: `npm run test-editors -- --sweep --only=settings-data`.
 
 With `npm start` running in another terminal, `npm run test-start` checks startup.
 

@@ -2804,3 +2804,7 @@ Wrote the last type (user settings), fixed the two test scripts, and updated the
 User: okay so some of the npm run "test" commands take a long time and dont show any progress, make the tests show current progress as they are running isntead of showing nothing until they are done
 
 Added `scripts/progress.mjs` and `scripts/unit-progress.mjs` and used them in every test script and in `recover`. What the tests compare did not change, and `source/` did not change. Started each browser test briefly to see its lines; `test-send` was the only one of the comparison tests that ran to the end. Packaged as `tpm-rebuild-13.zip`. Next: the owner's results, then HANDOFF section 9.
+
+User: here is the output from the the npm run test-editor command (plugins 29 steps match, agents different at the start), and here is the output from the expanded command (the sweep one) that you gave (61 buttons on 8 tabs, 20 different)
+
+Traced every first difference. One was a fault in the rebuild: the orange dot in the provider list had no size. Fixed it, removed a stray attribute in the plugin list, and added `check-props`, which finds this kind of fault. The others came from the test: focus, free disk space and one saved value that depends on timing in the original too. Fixed the test and added `--only`. Ran the quick checks and a few single sweep cases. Packaged as `tpm-rebuild-14.zip`. Next: the owner's results, then HANDOFF section 9.
