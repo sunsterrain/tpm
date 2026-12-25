@@ -20,6 +20,8 @@ import { Heading } from "../../components/ui/Heading.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { Highlight as SharedHighlight } from "../../Highlight.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { SummaryLine } from "../../components/ui/SummaryLine.jsx";
 export function ImportDataDialogView({
   open,
   setOpen,
@@ -45,9 +47,18 @@ export function ImportDataDialogView({
       delayMount={true}
     >
       <Row gap="3">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0 bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+        <Stack
+          tone="link"
+          fill="blue"
+          box="10"
+          layout="row"
+          align="center"
+          justify="center"
+          rounded="xl"
+          shrinkNone
+        >
           <UploadIcon className="w-5 h-5" aria-hidden="true" />
-        </div>
+        </Stack>
         <Stack minZero>
           <Heading scale="lg" weight="semibold" tone="strong">
             <Trans id="FhMhTR" /* Import Data */ />
@@ -77,17 +88,24 @@ export function ImportDataDialogView({
             className = "text-red-600 dark:text-red-400";
           }
           return (
-            <div className="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            <Stack
+              tone="label"
+              layout="row"
+              align="start"
+              gap="3"
+              textSize="sm"
+              className="sm:text-base"
+            >
               {StatusIcon ? (
                 <StatusIcon
                   className={`w-5 h-5 mt-0.5 flex-shrink-0 ${className}`}
                   aria-hidden="true"
                 />
               ) : null}
-              <Paragraph minZero className="break-words">
+              <Paragraph minZero breakWords>
                 {statusMessage}
               </Paragraph>
-            </div>
+            </Stack>
           );
         })()}
         {matches ? (
@@ -107,7 +125,8 @@ export function ImportDataDialogView({
                   gap="3"
                   rounded="xl"
                   bordered
-                  className="border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-white/5"
+                  line="slate"
+                  fill="mist"
                   padding="3"
                   minZero
                   key={item.key}
@@ -117,12 +136,17 @@ export function ImportDataDialogView({
                     aria-hidden="true"
                   />
                   <Stack minZero>
-                    <div className="text-base font-semibold tabular-nums text-slate-900 dark:text-white">
+                    <Box
+                      tone="strong"
+                      textSize="base"
+                      weight="semibold"
+                      tabular
+                    >
                       {item.count.toLocaleString(i18n.locale)}
-                    </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                    </Box>
+                    <Box tone="soft" textSize="xs" truncate>
                       {item.label}
-                    </div>
+                    </Box>
                   </Stack>
                 </Row>
               );
@@ -155,9 +179,11 @@ export function ImportDataDialogView({
             data-element-id="import-data-skipped-chats-panel"
             className="!mt-4"
           >
-            <summary
+            <SummaryLine
               data-element-id="import-data-skipped-chats-toggle-button"
-              className="text-center hover:underline cursor-pointer"
+              layout="center"
+              cursor="pointer"
+              underlineOnHover
             >
               <Trans
                 id="Ada8m-"
@@ -165,7 +191,7 @@ export function ImportDataDialogView({
                   0: data?.fail?.length,
                 }}
               />
-            </summary>
+            </SummaryLine>
             <Stack mt="4" space="4" fullWidth>
               {data?.fail.map((item, index) => (
                 <details
@@ -174,16 +200,18 @@ export function ImportDataDialogView({
                   className={""}
                   key={item.id}
                 >
-                  <summary
+                  <SummaryLine
                     data-element-id="import-data-skipped-chat-toggle-button"
-                    className="max-w-[300px] mx-auto  hover:underline cursor-pointer"
+                    cursor="pointer"
+                    underlineOnHover
+                    className="max-w-[300px] mx-auto"
                   >
                     {item.title ||
                       item.id ||
                       CoreI18n._({
                         id: "e43Ana" /* (Untitled) */,
                       })}
-                  </summary>
+                  </SummaryLine>
                   <LazyRenderContainer minHeight={200} className="mt-1">
                     <div>
                       <SharedHighlight

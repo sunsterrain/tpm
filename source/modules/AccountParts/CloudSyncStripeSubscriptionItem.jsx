@@ -119,7 +119,8 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
       data-element-key={subscription.id}
       rounded="lg"
       bordered
-      className="border-slate-200 dark:border-white/10 bg-white dark:bg-white/5"
+      line="slateGlass"
+      fill="glass"
       padding="4"
       gap="1"
     >
@@ -141,20 +142,44 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
           </span>
           {!matches && quantity > 1 ? ` x ${quantity}` : null}
           {matches2 ? (
-            <div className="text-xs text-white px-2 py-1 bg-red-500 rounded-md inline-block">
+            <Stack
+              layout="inlineBlock"
+              rounded="md"
+              textSize="xs"
+              px="2"
+              py="1"
+              tone="white"
+              fill="dot"
+            >
               <Trans id="vv7kpg" /* Cancelled */ />
-            </div>
+            </Stack>
           ) : matches3 ? (
-            <div className="text-xs text-white px-2 py-1 bg-green-500 rounded-md inline-block">
+            <Stack
+              layout="inlineBlock"
+              rounded="md"
+              textSize="xs"
+              px="2"
+              py="1"
+              tone="white"
+              fill="green"
+            >
               <Trans id="F6pfE9" /* Active */ />
-            </div>
+            </Stack>
           ) : (
-            <div className="text-xs text-white px-2 py-1 bg-gray-500 rounded-md inline-block">
+            <Stack
+              layout="inlineBlock"
+              rounded="md"
+              textSize="xs"
+              px="2"
+              py="1"
+              tone="white"
+              className="bg-gray-500"
+            >
               {translateSubscriptionStatus({
                 i18n,
                 status,
               })}
-            </div>
+            </Stack>
           )}
         </Stack>
         <LinkButton
@@ -190,26 +215,17 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
         </SmallSlateCaptionLight>
       ) : null}
       {matches ? (
-        <Column
-          textSize="xs"
-          className="text-slate-600 dark:text-slate-300"
-          gap="1"
-        >
+        <Column textSize="xs" tone="bodyLight" gap="1">
           <MediumSlateParagraph>
             <Trans id="GuBBqJ" /* Plans: */ />
           </MediumSlateParagraph>
           {data.map((dataEntry, index) => (
-            <SplitRow
-              align="start"
-              gap="2"
-              className="ps-2"
-              key={dataEntry.id || index}
-            >
-              <Text minZero className="break-words">
+            <SplitRow align="start" gap="2" ps="2" key={dataEntry.id || index}>
+              <Text minZero breakWords>
                 {getCloudStoragePlanName(getSubscriptionItemProduct(dataEntry))}
                 {dataEntry.quantity > 1 ? ` x ${dataEntry.quantity}` : null}
               </Text>
-              <Text noShrink className="tabular-nums">
+              <Text noShrink tabular>
                 {formatStripeAmount(
                   getSubscriptionItemAmount(dataEntry) *
                     (dataEntry.quantity || 1),
@@ -223,7 +239,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
             gap="2"
             pt="1"
             borderTop
-            className="border-slate-200 dark:border-white/10"
+            line="slateGlass"
             weight="medium"
             extraClassName="text-slate-800 dark:text-slate-100"
           >
@@ -250,7 +266,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
         </SmallSlateCaptionLight>
       ) : null}
       {text ? (
-        <Stack textSize="sm" className="text-red-500" textAlign="center">
+        <Stack textSize="sm" tone="error" textAlign="center">
           {text}
         </Stack>
       ) : null}

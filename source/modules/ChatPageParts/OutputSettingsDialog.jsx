@@ -89,7 +89,7 @@ export function OutputSettingsDialog({
         />
         <ThemedButton
           data-element-id="output-settings-done-button"
-          className="w-full"
+          fullWidth
           onClick={() => setOpen2(false)}
         >
           <Trans id="DPfwMq" /* Done */ />

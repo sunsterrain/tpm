@@ -194,7 +194,8 @@ export function MfaProofCancelButton({
           data-element-id="mfa-proof-passkey-button"
           theme={submitTheme}
           disabled={isDisabled || disabled}
-          className={fullWidthSubmit ? "w-full !h-11" : ""}
+          fullWidth={fullWidthSubmit}
+          height={fullWidthSubmit ? "11" : undefined}
           onClick={handleClick}
         >
           {isDisabled ? <LoadingSpinner /> : null}
@@ -204,7 +205,8 @@ export function MfaProofCancelButton({
           <ThemedButton
             data-element-id="mfa-proof-cancel-button"
             theme="transparent"
-            className="w-full !h-11"
+            fullWidth
+            height="11"
             onClick={onCancel}
             disabled={isDisabled}
           >

@@ -1,6 +1,7 @@
 import { RadialSpinnerIcon } from "../icons/RadialSpinnerIcon.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatPage.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function IconTextButton({
   icon: Icon,
   iconPosition = "first",
@@ -47,13 +48,17 @@ export function IconTextButton({
       onClick={onClick}
       {...rest}
     >
-      <span
-        className={joinClassNames(
-          "absolute inset-0 w-full transition-opacity -z-0",
+      <Text
+        position="absolute"
+        fullWidth
+        edges="all"
+        transition="opacity"
+        behind
+        className={
           loading
             ? "bg-white opacity-25"
-            : "opacity-0 sm:hover:opacity-100 sm:hover:bg-white/20 active:bg-white/25",
-        )}
+            : "opacity-0 sm:hover:opacity-100 sm:hover:bg-white/20 active:bg-white/25"
+        }
       />
       {Icon &&
         iconPosition === "first" &&
@@ -68,9 +73,13 @@ export function IconTextButton({
           />
         ))}
       {text && (
-        <span
+        <Text
+          tone="white"
+          weight="semibold"
+          layout="center"
+          leading="tight"
           className={joinClassNames(
-            "text-center text-white font-semibold sm:leading-normal leading-tight",
+            "sm:leading-normal",
             size === "medium" ? "text-sm sm:text-base" : "",
             Icon &&
               size === "medium" &&
@@ -79,7 +88,7 @@ export function IconTextButton({
           )}
         >
           {text}
-        </span>
+        </Text>
       )}
       {Icon &&
         iconPosition === "last" &&

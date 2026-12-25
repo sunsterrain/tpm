@@ -6,6 +6,7 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function ReviewRatings() {
   const { i18n, _ } = useLingui();
   return (
@@ -23,8 +24,8 @@ export function ReviewRatings() {
           <Column align="center" gap="2" key={reviewRating.name}>
             <CenteredRow>
               <AwardLeaf />
-              <div className="w-[106px] text-center text-slate-900 dark:text-white">
-                <Paragraph nowrap className="text-[11px]" weight="semibold">
+              <Box tone="strong" textAlign="center" className="w-[106px]">
+                <Paragraph nowrap scale="fine" weight="semibold">
                   {i18n._(reviewRating.title)}
                 </Paragraph>
                 <Paragraph scale="sm" weight="semibold">
@@ -35,7 +36,7 @@ export function ReviewRatings() {
                     }}
                   />
                 </Paragraph>
-              </div>
+              </Box>
               <AwardLeaf mirrored={true} />
             </CenteredRow>
             <Row gap="1.5">

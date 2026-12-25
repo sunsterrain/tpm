@@ -1,6 +1,6 @@
 # TypingMind reconstruction — engineering handoff
 
-**Checkpoint: 2026-12-25, Linux sandbox (Node 24); earlier macOS (Node 22.23.5). Current tree: `bf` (section 22).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
+**Checkpoint: 2026-12-25, Linux sandbox (Node 24); earlier macOS (Node 22.23.5). Current tree: `bg` (section 22).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
 
 ## 1. Resume here
 
@@ -11,7 +11,7 @@ The objective is an independent, editable Next.js app, not a wrapper or a decomp
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
-| Active application | `source/` | 1391 audit files (1385 module `.jsx` files), 0 audit issues, 0 orphans. Equals the output of regeneration `ak` (digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02`); `al` from the same input produced the same digest. Rollback copies of the previous tree (regeneration `ag`) are `/home/user/modules.pre-ak` and `/home/user/recovery.pre-ak.json` on the machine that ran the work only. |
+| Active application | `source/` | Tree `bg`: 1542 audit files, 0 audit issues, 0 orphans, digest `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`. See section 22 for what was checked. |
 | Verified candidate | none pending | Candidate `c` is now the active source. Earlier `pass1` is superseded. |
 | Latest tools | `scripts/` | New role names, auth-header mapping and the extended tidy step are all used by the active source. |
 
@@ -306,9 +306,9 @@ Component survey: see `docs/COMPONENT-SURVEY.md`, "Regeneration aw (promoted as 
 
 Results: the active tree is regeneration `ax`, digest `64c73cb5366743f91bcec7c1584d5cd625fc411e00bef687a71bd4f93dfe118a`; regeneration `ay` gave the same digest, and the promoted tree digests to the same value. Regeneration `aw` stopped at the appearance check on the measuring textarea described above; after the fix its parity run matched, and it was not promoted. On the promoted tree: unit tests 247 of 247, audit-source 1487 files and 0 issues, orphans 0 (1487 modules), utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, `npm run test-start` (with `npm start` running) no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads, and parity matched (49 33 296, appearance entries 2701 417 2636) on the second and third of three runs. The prerendered page keeps the same preload and script tags as `av` (1 and 40). The first parity run on the promoted tree failed once on the mobile dark look: at element 283 of 2457, a 390-pixel-wide block at y 440 was 102 tall in the original and 56 tall in the rebuilt page, with every following element in the same place. It did not repeat in the next two runs or in the `ax` and `ay` candidate runs, so it is recorded as an open timing flake, not fixed and not explained. Rollbacks outside the project: `modules.pre-ax` and `recovery.pre-ax.json`.
 
-## 22. Reusable components, native imports, readable names (2026-12-22, regenerations `ba`, `bb`, `bc` and `be`; `bf` on 2026-12-25)
+## 22. Reusable components, native imports, readable names (2026-12-22, regenerations `ba`, `bb`, `bc` and `be`; `bf` and `bg` on 2026-12-25)
 
-Ten passes were added after `ns-calls` in `scripts/regenerate.mjs`:
+Twelve passes were added after `ns-calls` in `scripts/regenerate.mjs`:
 
 | Pass | What it reverses | Result |
 |---|---|---|
@@ -322,19 +322,40 @@ Ten passes were added after `ns-calls` in `scripts/regenerate.mjs`:
 | `give-names.mjs` | Stand-in names (`value3`, `callback`, `flag2`) and minified props; hand choices in `scripts/hand-names.json` | 6595 variables renamed; the rest go to `hand-locals.mjs` |
 | `shared-helpers.mjs` | Private copies of the class joiner become `joinClassNames`; hand-inlined icons become the `@heroicons/react` icon with the same path | 18 joiners, 4 icons |
 | `message-comments.mjs` | Writes the English text beside every translation id, as a comment | 500 files, 5221 messages |
-| `hand-locals.mjs` | Runs last on the finished tree. Names chosen by reading each file, in `scripts/hand-locals.json`; setters, call results and list entries follow the name they belong to | 2424 names chosen (2053 in `locals`, 371 in `more`), 1056 followed, 10 generic names left on purpose |
+| `hand-locals.mjs` | Runs after the other naming passes. Names chosen by reading each file, in `scripts/hand-locals.json`; setters, call results and list entries follow the name they belong to | 2424 names chosen (2053 in `locals`, 371 in `more`), 1056 followed, 10 generic names left on purpose |
+| `looks.mjs` | Runs last. Long class lists and raw Headless UI menus, popovers, inputs and rows become components whose props say what the classes were for (names in `scripts/looks-table.mjs`) | 429 files; elements outside `components/ui` with 5 or more classes 1468 to 605 |
 
 The passes in this table are covered by the unit tests in `tests/` (some share a file: `presets`, `class-components` and `local-calls` are in `readable-components.test.mjs`). Classes may be reordered, never added or lost, so the appearance is unchanged.
 
-Rebuild: `npm run recover -- --input ../src --output ../rebuild-6`. The last line must end in `41c4d47354c59e799f20e2bcb08f87b040121f71401fafc65aed63918e7fe6ba`. The output folder must not exist yet.
+Rebuild: `npm run recover -- --input ../src --output ../rebuild-7`. The last line must end in `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`. The output folder must not exist yet.
 
-Digests: `ba` `35896abdd1bebd541b89959fab11d3db01075722bc73dca47b8a791766c16532` (rebuilt from the original export on the owner's Mac with the same result), `bb` `621d67ade1dd537035bdded8e4c15e1f3e961686973b3d567b823bd9997eaab0`, `bc` `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402`, `be` `48db6eda59ef88be45ffb88265b6836546a7dae70fb68c6f6e942656721b35d1`, `bf` (active) `41c4d47354c59e799f20e2bcb08f87b040121f71401fafc65aed63918e7fe6ba`.
+Digests: `ba` `35896abdd1bebd541b89959fab11d3db01075722bc73dca47b8a791766c16532` (rebuilt from the original export on the owner's Mac with the same result), `bb` `621d67ade1dd537035bdded8e4c15e1f3e961686973b3d567b823bd9997eaab0`, `bc` `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402`, `be` `48db6eda59ef88be45ffb88265b6836546a7dae70fb68c6f6e942656721b35d1`, `bf` `41c4d47354c59e799f20e2bcb08f87b040121f71401fafc65aed63918e7fe6ba`, `bg` (active) `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`.
 
-Matched on this tree (`bf`, 2026-12-25, Linux sandbox, Node 24): unit tests 299 of 299 (six of them are skipped unless the original export is at `../src`), `check-tree` (1517 files, 0 issues), `orphans --strict` 0, `next build`, `npm test` (appearance on landing, trial and mobile dark, landing controls, trial text, multiline input, rich editor), and the mocked send-message check. The original for these comparisons was `src/` from the public TypingMind/typingmind repository (commit `7e7be57`), the same static build `FyICPhe88Xy1iSb6TIEv7`.
+Checked on this tree (`bg`, 2026-12-25, Linux sandbox, Node 24): unit tests 306 of 306 (six are skipped unless the original export is at `../src`), `check-tree` (1542 files, 0 issues), `orphans --strict` 0, `next build`, `npm test` (appearance entries 2701, 417, 2636), the mocked send-message check, `test-start` with the server running, and 2851 class combinations compared before and after the looks pass with 0 differences. Applying the looks pass again to the same input gives the same digest.
+
+Not run on this tree: the full rebuild from the original export, and the signed-in comparison (`npm run test-account`). The signed-in comparison was clean on the first version of this round (39 screens, 22258 elements, 23 requests; and 12 screens, 6728 elements, 8 requests; 0 differences in both). The second looks round and the `process` import fix came after it.
+
+**Long commands go to the owner.** The full rebuild (13 minutes or more) and `npm run test-account` (about 14 minutes) are not run in the sandbox. Hand over the command and the expected output; the owner runs it and reports back.
+
+The original for these comparisons is `src/` from the public TypingMind/typingmind repository (commit `7e7be57`), static build `FyICPhe88Xy1iSb6TIEv7`.
+
+**Looks pass (2026-12-25, `bg`).** `bf` still had elements such as `<MenuButton className={joinClassNames(...)}>` with long class lists, for example in `ModelPicker`. `scripts/looks.mjs` turns them into components:
+
+- `MenuTrigger`, `MenuPanel`, `PopoverTrigger`, `PopoverCard`, `OptionList`, `OptionRow`, `ComboboxField`, `GrowingTextArea`, `Dropdown` and `PopTransition` replace raw Headless UI parts.
+- `Anchor`, `TableCell`, `TableHeader`, `SummaryLine`, `Preformatted`, `CodeText`, `Label`, `List`, `DialogTitleText` and `Box` replace plain elements with named classes.
+- `Stack`, `Text`, `Button`, `Field` and `ThemedButton` gained option names for class groups that were still written out.
+
+An element keeps its set of classes, its props and its place in the React tree. Classes without a name stay in `className`. The pass stops when one name would stand for two sets of classes. It reads formatted code, so it runs between two prettier passes. To name more, add to `scripts/looks-table.mjs`.
+
+What is left: 605 elements with 5 or more classes, mostly one-off designs (landing page, pricing, sidebar) and icons, and 2518 with 1 to 4 classes. A name for a one-off list would say less than the classes do.
+
+**Signed-in comparison.** `npm run test-account` (`scripts/account-screens.mjs`) signs in with a made-up account through the real email and code form, opens the screens that need an account, and compares visible text, element boxes, styles, page errors and requests with the original. All `/api/` calls are answered locally with fixed data; other non-local requests are aborted.
+
+**Leftover imports.** The bundler's `process` import became the plain global, and three bare `import "process"` lines that remained (`ModelResponse`, `PresignedResourceFetch`, `DynamicContextManager`) are now dropped by `shared-helpers.mjs`. `check-tree` would have stopped a full rebuild on them.
 
 Second naming round (2026-12-25, `bf`): the remaining generic names were read in context and named in the `more` table of `scripts/hand-locals.json` (182 files). It runs after `locals`, and its places (`value#2`) count what `locals` leaves. Only names changed: the pass compares the code before and after and stops on any other difference. Less certain names, inferred from little context: `isAppDialogOpen`, `recordPromptUse`, `isRequestPending`, `lastLicenseReminderAt`, the `pluginID` in `ChatComposer` and the `tag` in the training examples. A formatting check on the 89 multi-line objects that contain a renamed variable found none that a rebuild would be expected to lay out differently.
 
-Not verified: screens behind a login, live AI providers, cloud sync, licence activation and payments are not opened by any check. Names are inferred, and 10 local variables (in 9 files, named `value` or `handler`) keep that name because it is accurate there or is the real prop name. The previous record said 406 in 199 files; a recount before this round found 380 in 189, and the difference is not explained. The full rebuild from the original export has not been repeated for `be` or `bf`: `be` comes from the steps after the module recovery, run on the recovered files of `ba`, and `bf` is `be` with the `more` table applied and the changed files reformatted. The command above settles it.
+Not verified: live AI providers, real cloud sync, licence activation and payments. Screens behind a login are only compared with a made-up account and fixed answers. Names are inferred, and 10 local variables (in 9 files, named `value` or `handler`) keep that name because it is accurate there or is the real prop name. The previous record said 406 in 199 files; a recount before this round found 380 in 189, and the difference is not explained. The full rebuild from the original export has not been repeated for `be`, `bf` or `bg`: `be` comes from the steps after the module recovery, run on the recovered files of `ba`, and `bf` is `be` with the `more` table applied and the changed files reformatted. `bg` is `bf` with the `process` import fix, then the looks pass and prettier. The command above settles it.
 
 Fixed on the way: scripts did nothing when the project folder name contained a space or `%20` (they now compare with `pathToFileURL`, enforced by `tests/folder-names.test.mjs`), and the appearance check waits for the page to settle.
 

@@ -22,7 +22,7 @@ import { SidebarThemedIconButton } from "../ui/SidebarIconButton.jsx";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import {
   arrayMove,
   SortableContext,
@@ -41,6 +41,9 @@ import { IconButton } from "../components/ui/IconButton.jsx";
 import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { Dragging as SharedDragging, Handle } from "../Dragging.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -169,7 +172,14 @@ export function ModelList({
               setIds(null);
               setShowHandle(false);
             }}
-            className="antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
+            hoverFill="redPressed"
+            rounded="xl"
+            weight="semibold"
+            padding="wide"
+            antialiased
+            tone="white"
+            fill="redStrong"
+            h="10"
             confirmText={() => (
               <span
                 data-tooltip-id="global"
@@ -214,30 +224,40 @@ export function ModelList({
               disabled={updateModelSettingLoading}
             />
             {searchText || !showMoreActionButtons ? null : (
-              <Menu
+              <Dropdown
                 data-element-id="models-list-more-actions-menu"
-                as="div"
-                className="relative -ms-px block"
+                position="relative"
+                layout="block"
+                joined
               >
                 {({ open }) => (
                   <>
-                    <MenuButton
+                    <MenuTrigger
                       data-element-id="models-list-more-actions-menu-button"
-                      className={joinClassNames(
-                        open ? "bg-slate-900/20 dark:bg-white/20" : "",
-                        "disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 transition-colors h-11 flex items-center justify-center aspect-square rounded-xl hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25",
-                      )}
+                      greyWhenDisabled="dark"
+                      variant="toolbar"
+                      layout="rowCenter"
+                      rounded="xl"
+                      transition="colors"
+                      box="square"
+                      h="11"
+                      fill={open ? "slateGlassStrong" : undefined}
                       disabled={updateModelSettingLoading}
                     >
                       <ScreenReaderText>
                         <Trans id="aR3Jrq" /* Open options */ />
                       </ScreenReaderText>
                       <MoreVerticalIcon className="w-5 h-5 shrink-0" />
-                    </MenuButton>
-                    <MenuItems
+                    </MenuTrigger>
+                    <MenuPanel
                       data-element-id="models-list-more-actions-menu-items"
                       modal={false}
-                      className="rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
+                      surface="popup"
+                      placement="end"
+                      rounded="xl"
+                      padding="2"
+                      offset="1"
+                      layer="20"
                     >
                       <MenuItem>
                         <MenuItemButton
@@ -252,7 +272,7 @@ export function ModelList({
                           gap="2"
                           scale="base"
                           padding="md"
-                          className="disabled:hover:bg-transparent"
+                          disabledFill="hoverClear"
                         >
                           <SortDescendingIcon className="w-5 h-5" />
                           <Text nowrap>
@@ -273,7 +293,7 @@ export function ModelList({
                           gap="2"
                           scale="base"
                           padding="md"
-                          className="disabled:hover:bg-transparent"
+                          disabledFill="hoverClear"
                           disabled={!filtered.length}
                         >
                           <ListLayoutIcon className="w-5 h-5" />
@@ -282,10 +302,10 @@ export function ModelList({
                           </Text>
                         </MenuItemButton>
                       </MenuItem>
-                    </MenuItems>
+                    </MenuPanel>
                   </>
                 )}
-              </Menu>
+              </Dropdown>
             )}
           </CenteredRow>
           {showLabeledCheckbox ? (
@@ -302,32 +322,67 @@ export function ModelList({
                 }}
                 disabled={isDeleting}
               />
-              <Menu
+              <Dropdown
                 data-element-id="models-list-bulk-action-menu"
-                as="div"
-                className="relative w-full min-w-0 grow"
+                grow="fillMinZero"
+                position="relative"
+                fullWidth
                 key="bulk-action-menu"
               >
-                <MenuButton
+                <MenuTrigger
                   data-element-id="models-list-bulk-action-menu-button"
                   disabled={!size || isDeleting}
-                  className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
+                  greyWhenDisabled="dark"
+                  layout="inlineRow"
+                  tone="strong"
+                  rounded="xl"
+                  gap="2"
+                  fullWidth
+                  padding="iconMd"
+                  wrap="nowrap"
+                  truncate
+                  disabledCursor
+                  fill="slateMist"
+                  group
+                  outlineColor="blue"
+                  py="2.5"
+                  justify="between"
+                  className="dark:bg-white/20"
                 >
                   <InlineRow gap="2" px="2" minZero>
                     <Text truncate>
                       <Trans id="knMzjB" /* Bulk action */ />
                     </Text>
-                    <span className="flex items-center justify-center px-1.5 min-w-5 shrink-0 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
+                    <Text
+                      layout="row"
+                      fill="slateGlassStrong"
+                      scale="sm"
+                      noShrink
+                      rounded="full"
+                      px="1.5"
+                      justify="center"
+                      className="min-w-5 group-disabled:text-neutral-200 h-5 dark:group-disabled:text-neutral-400"
+                    >
                       <span>{size}</span>
-                    </span>
+                    </Text>
                   </InlineRow>
                   <Text padding="0.5">
                     <ChevronDownIcon className="w-5 h-5" />
                   </Text>
-                </MenuButton>
-                <MenuItems
+                </MenuTrigger>
+                <MenuPanel
                   data-element-id="models-list-bulk-action-menu-items"
-                  className="dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] overflow-hidden custom-scrollbar mt-1 rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 absolute z-20 w-[220px] max-h-72 flex flex-col gap-2 focus:outline-none"
+                  surface="popup"
+                  layout="column"
+                  rounded="xl"
+                  padding="2"
+                  placement="floating"
+                  offset="1"
+                  layer="20"
+                  gap="2"
+                  scroll="hidden"
+                  maxHeight="list"
+                  className="custom-scrollbar w-[220px]"
                 >
                   <MenuItem>
                     {({ focus }) => (
@@ -344,8 +399,10 @@ export function ModelList({
                         layout="row"
                         gap="2"
                         transition="colors"
+                        tone="red"
+                        fadedWhenDisabled
                         className={joinClassNames(
-                          "disabled:opacity-50 hover:bg-red-600 text-red-600 active:bg-red-600/25",
+                          "hover:bg-red-600 active:bg-red-600/25",
                           focus ? "bg-red-600 text-white" : "text-red-500",
                           isConfirmingDelete && "!bg-red-500 text-white",
                         )}
@@ -364,8 +421,8 @@ export function ModelList({
                       </IconButton>
                     )}
                   </MenuItem>
-                </MenuItems>
-              </Menu>
+                </MenuPanel>
+              </Dropdown>
               <SidebarThemedIconButton
                 data-element-id="models-list-bulk-action-close-button"
                 onClick={() => {
@@ -381,13 +438,7 @@ export function ModelList({
         </Stack>
       )}
       {searchText && items.length === 0 ? (
-        <Stack
-          textSize="sm"
-          my="4"
-          antialiased
-          textAlign="center"
-          className="text-slate-600 dark:text-slate-400"
-        >
+        <Stack textSize="sm" my="4" antialiased textAlign="center" tone="body">
           <Trans id="N89cp7" /* No models found for */ />
           {' "'}
           {searchText}"
@@ -413,19 +464,15 @@ export function ModelList({
             overflow="yAuto"
             minHeightZero
             scrollbar
-            className={joinClassNames(
-              "flex-grow",
-              className,
-              showHandle ? "space-y-2" : "",
-            )}
+            growWide
+            space={showHandle ? "2" : undefined}
+            className={joinClassNames(className)}
           >
             <Column
               data-element-id="models-list-list"
               fullWidth
-              className={joinClassNames(
-                showHandle ? "gap-2" : " gap-1",
-                modelListClassName,
-              )}
+              gap={showHandle ? "2" : "1"}
+              className={joinClassNames(modelListClassName)}
             >
               {items.map((modelInfo) => {
                 const showCustomParamsIndicator =
@@ -460,8 +507,8 @@ export function ModelList({
                             rounded="xl"
                             px="2"
                             py="1"
+                            transition="all"
                             className={joinClassNames(
-                              "transition-all",
                               itemClassName,
                               showLabeledCheckbox
                                 ? state.has(modelInfo.id)
@@ -526,7 +573,8 @@ export function ModelList({
                                     <Text
                                       title={modelInfo.title}
                                       minZero
-                                      className="line-clamp-2 break-words"
+                                      breakWords
+                                      lineClamp="2"
                                       scale="sm"
                                       weight="semibold"
                                       tone="strong"
@@ -537,7 +585,7 @@ export function ModelList({
                                     {matches ? (
                                       <Text
                                         noShrink
-                                        className="leading-5"
+                                        leading="5"
                                         scale="xs"
                                         weight="semibold"
                                         extraClassName="text-green-500"
@@ -550,7 +598,9 @@ export function ModelList({
                                         mt="0.5"
                                         noShrink
                                         padding="0.5"
-                                        className="text-white bg-green-600 dark:bg-green-500"
+                                        tone="white"
+                                        fill="greenStrong"
+                                        className="dark:bg-green-500"
                                         rounded="full"
                                         extraClassName="justify-center"
                                         data-tooltip-id="global"
@@ -583,12 +633,8 @@ export function ModelList({
                             <Row
                               position="relative"
                               spaceX="2"
-                              className={joinClassNames(
-                                "ms-auto",
-                                showLabeledCheckbox
-                                  ? "pointer-events-none"
-                                  : "",
-                              )}
+                              ms="auto"
+                              clickThrough={showLabeledCheckbox}
                             >
                               {showHandle ? (
                                 <Handle className="w-5 h-5" />

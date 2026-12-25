@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { IS_SELF_HOSTED_BUILD } from "../ChatStorage.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function UpgradeOfferBadge({
   hostConfig,
   licenseVerified,
@@ -56,20 +57,44 @@ export function UpgradeOfferBadge({
       padding="2"
       data-element-id="upgrade-offer-badge"
     >
-      <button
+      <Button
         type="button"
         data-element-id="upgrade-offer-badge-open"
         onClick={() => setOpenBuy(true)}
-        className="flex w-full items-center gap-2 rounded-lg border border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 py-2 ps-2 pe-9 text-start text-sm text-white shadow-lg shadow-red-500/25 transition-colors hover:from-pink-800 hover:to-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        layout="row"
+        rounded="lg"
+        gap="2"
+        fullWidth
+        transition="colors"
+        scale="sm"
+        padding="y2"
+        align="start"
+        border
+        outlineOffset
+        ring
+        tone="white"
+        shadow="lg"
+        ps="2"
+        pe="9"
+        outlineColor="white"
+        outlineWidth="2"
+        className="border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 shadow-red-500/25 hover:from-pink-800 hover:to-red-800"
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
+        <Text
+          layout="row"
+          box="8"
+          noShrink
+          rounded="lg"
+          justify="center"
+          className="bg-white/15 ring-1 ring-white/25"
+        >
           <GemIcon className="h-5 w-5" aria-hidden="true" />
-        </span>
+        </Text>
         <Text minZero dir="auto">
           <Text block weight="semibold">
             <Trans id="XZFk-E" /* Upgrade to Premium */ />
           </Text>
-          <Text block scale="xs" className="text-white">
+          <Text block scale="xs" tone="white">
             {ActivePromotionHookResult.isCyberMonday ? (
               <Trans
                 id="i0NUMm"
@@ -87,8 +112,8 @@ export function UpgradeOfferBadge({
             )}
           </Text>
         </Text>
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
         data-element-id="upgrade-offer-badge-close"
         aria-label={_({
@@ -106,10 +131,21 @@ export function UpgradeOfferBadge({
             }),
           )
         }
-        className="absolute end-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        layout="rowCenter"
+        box="7"
+        insetTo="middle"
+        rounded="md"
+        transition="colors"
+        position="absolute"
+        ring
+        tone="whiteSoft"
+        outlineColor="white"
+        outlineWidth="2"
+        hoverTone="white"
+        className="end-3 hover:bg-white/15"
       >
         <CloseIcon className="h-4 w-4" aria-hidden="true" />
-      </button>
+      </Button>
     </Stack>
   );
 }

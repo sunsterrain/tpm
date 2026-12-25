@@ -474,7 +474,7 @@ function CodeBlockIcon(props) {
 }
 function LabelActiveView({ label, active, disabled, onClick, children }) {
   return (
-    <button
+    <Button
       type="button"
       aria-label={label}
       aria-pressed={active}
@@ -483,13 +483,17 @@ function LabelActiveView({ label, active, disabled, onClick, children }) {
       data-tooltip-content={label}
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
-      className={joinClassNames(
-        "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50",
-        active ? "bg-gray-200 dark:bg-zinc-700" : "",
-      )}
+      layout="rowCenter"
+      focusOutline="blueStrong"
+      box="7"
+      rounded="lg"
+      noShrink
+      fadedWhenDisabled
+      fill={active ? "grayZincStrong" : undefined}
+      className="enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700"
     >
       {children}
-    </button>
+    </Button>
   );
 }
 function getBlockTypeOptions() {
@@ -598,7 +602,7 @@ function logEditorError(error) {
 import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-import { joinClassNames } from "./ui/joinClassNames.jsx";
+import { Button } from "./components/ui/Button.jsx";
 const useCanvasPrompts = createPersistedState("useCanvasPrompts");
 const Canvas = ({
   onMessageContentUpdate,

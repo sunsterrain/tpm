@@ -55,8 +55,8 @@ export function UserProfileImage({ className }) {
         align="center"
         justify="center"
         rounded="lg"
+        tone="white"
         className={joinClassNames(
-          "text-white",
           className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
         )}
       >

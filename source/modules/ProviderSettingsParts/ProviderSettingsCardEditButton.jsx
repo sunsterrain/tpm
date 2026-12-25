@@ -23,6 +23,8 @@ import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function ProviderSettingsCardEditButton({
   provider,
   settings,
@@ -68,7 +70,7 @@ export function ProviderSettingsCardEditButton({
     ) : null;
   const centeredRowNode =
     loading && !editing ? (
-      <CenteredRow className="h-9 w-9">
+      <CenteredRow box="9">
         <LoadingSpinner width={20} height={20} />
       </CenteredRow>
     ) : (
@@ -114,9 +116,7 @@ export function ProviderSettingsCardEditButton({
             <EditPencilIcon className="w-5 h-5" />
           </button>
         ) : null}
-        {centeredRowNode ? (
-          <div className="hidden md:flex">{centeredRowNode}</div>
-        ) : null}
+        {centeredRowNode ? <Box from="medium">{centeredRowNode}</Box> : null}
       </Row>
     ) : null;
   return (
@@ -142,10 +142,8 @@ export function ProviderSettingsCardEditButton({
       >
         <Row
           gap="2"
-          className={joinClassNames(
-            "h-fit",
-            variant === "popup" ? "shrink-0" : "w-full md:w-[190px]",
-          )}
+          fitHeight
+          className={variant === "popup" ? "shrink-0" : "w-full md:w-[190px]"}
         >
           {variant === "popup" ? (
             <FieldLabel
@@ -181,12 +179,15 @@ export function ProviderSettingsCardEditButton({
             </>
           )}
           {provider.guideURL ? (
-            <a
+            <Anchor
               data-element-id="provider-settings-card-guide-link"
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-slate-400 transition-colors hover:text-blue-600 dark:text-slate-500 dark:hover:text-blue-400"
+              tone="faint"
+              hoverTone="accent"
+              noShrink
+              transition="colors"
               data-tooltip-id="global"
               data-tooltip-content={translate({
                 id: "R70oN4" /* Learn how to get your API key */,
@@ -196,10 +197,12 @@ export function ProviderSettingsCardEditButton({
               })}
             >
               <ExternalLinkIcon className="w-4 h-4" />
-            </a>
+            </Anchor>
           ) : null}
           {centeredRowNode ? (
-            <div className="ms-auto shrink-0 md:hidden">{centeredRowNode}</div>
+            <Box noShrink ms="auto" className="md:hidden">
+              {centeredRowNode}
+            </Box>
           ) : null}
         </Row>
         <Row minZero grow gap="2">
@@ -220,10 +223,9 @@ export function ProviderSettingsCardEditButton({
             layout="row"
             gap="1.5"
             scale="xs"
-            className={joinClassNames(
-              "text-blue-600 disabled:opacity-50 dark:text-blue-400",
-              loading ? "" : "hover:underline",
-            )}
+            tone="link"
+            fadedWhenDisabled
+            underlineOnHover={!loading}
           >
             {showChevronDownIcon ? (
               <ChevronDownIcon width={12} height={12} />
@@ -237,7 +239,14 @@ export function ProviderSettingsCardEditButton({
             )}
           </Button>
           {showChevronDownIcon ? (
-            <div className="ms-1.5 space-y-4 border-s border-slate-200 ps-4 pt-3 dark:border-white/10">
+            <Box
+              line="slateGlass"
+              space="4"
+              pt="3"
+              ps="4"
+              ms="1.5"
+              sideLine="start"
+            >
               {optionalSettings.map((optionalSetting) => (
                 <ProviderSettingsFieldToggle
                   provider={provider}
@@ -251,7 +260,7 @@ export function ProviderSettingsCardEditButton({
                   key={optionalSetting.name}
                 />
               ))}
-            </div>
+            </Box>
           ) : null}
         </div>
       ) : null}
@@ -270,7 +279,8 @@ export function ProviderSettingsCardEditButton({
               type="submit"
               theme="slate"
               disabled={loading}
-              className="flex-1 md:flex-none"
+              grow="equal"
+              className="md:flex-none"
             >
               {loading ? (
                 <LoadingSpinner width={16} height={16} />
@@ -288,7 +298,8 @@ export function ProviderSettingsCardEditButton({
               type="button"
               theme="transparent"
               disabled={loading}
-              className="flex-1 md:flex-none"
+              grow="equal"
+              className="md:flex-none"
               onClick={onCancel}
             >
               <Trans id="dEgA5A" /* Cancel */ />

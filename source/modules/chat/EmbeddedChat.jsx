@@ -19,7 +19,6 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 function EmbeddedChat({
   plugins = [],
   pluginsUserSettings = {},
@@ -169,12 +168,10 @@ function EmbeddedChat({
       gap="4"
       padding="4"
       fullHeight
-      className={joinClassNames(
-        "bg-white dark:bg-white/5",
-        withBorders
-          ? "border border-slate-200 dark:border-white/10 rounded-xl"
-          : "",
-      )}
+      fill="glass"
+      line={withBorders ? "slateGlass" : undefined}
+      rounded={withBorders ? "xl" : undefined}
+      bordered={withBorders}
       style={{
         maxHeight: maxHeight || "80vh",
       }}
@@ -190,7 +187,7 @@ function EmbeddedChat({
                 {plugins.map((plugin) => (
                   <Stack
                     textSize="sm"
-                    className="text-slate-500"
+                    tone="slateMuted"
                     layout="inline"
                     align="center"
                     justify="start"
@@ -208,7 +205,7 @@ function EmbeddedChat({
           )}
           {showModelPicker ? (
             <Row justify="end">
-              <Row justify="end" gap="2" className="max-w-sm">
+              <Row justify="end" gap="2" maxWidth="sm">
                 <ModelSelector
                   model={model}
                   setModel={(model) => {
@@ -246,7 +243,7 @@ function EmbeddedChat({
       ) : null}
       <Stack
         ref={divRef}
-        className="max-w-2xl"
+        maxWidth="2xl"
         mx="auto"
         fullWidth
         extraClassName="flex-grow"
@@ -256,7 +253,7 @@ function EmbeddedChat({
         {items.length === 0 ? (
           <Stack
             textAlign="center"
-            className="text-slate-500 dark:text-slate-400"
+            tone="soft"
             px="4"
             pb="4"
             pt="1"

@@ -21,6 +21,7 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
   const { _ } = useLingui();
   const items = useMemo(() => getBuiltInAgents(), []);
@@ -91,7 +92,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                 </LinkButton>
               ) : null}
             </CenteredRow>
-            <CenteredRow gap="2" className="whitespace-nowrap">
+            <CenteredRow gap="2" nowrap>
               <ActionButton
                 data-element-id="agents-store-install-selected-button"
                 onClick={() => {
@@ -135,7 +136,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
         ) : (
           <SplitRow gap="2" wrapItems>
             {matches ? (
-              <CenteredRow gap="4" className="whitespace-nowrap">
+              <CenteredRow gap="4" nowrap>
                 <LinkButton
                   data-element-id="agents-store-select-multiple-button"
                   onClick={() => setShowSplitRow(true)}
@@ -156,7 +157,9 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
               scale="field"
               rounded="md"
               layout="none"
-              className="ms-auto dark:border-white/20 disabled:text-gray-500 sm:w-auto"
+              ms="auto"
+              disabledTone="gray"
+              className="dark:border-white/20 sm:w-auto"
               placeholder={_({
                 id: "NQ-qi8" /* Search agents... */,
               })}
@@ -167,9 +170,9 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
         )}
         <ContainerBox overflow="auto" my="2">
           {elevenAPIKey && handleFilterAgentsBySearch.length === 0 ? (
-            <div className="text-center text-gray-500">
+            <Box textAlign="center" tone="captionGray">
               <Trans id="pvU-A0" /* No agents found */ />
-            </div>
+            </Box>
           ) : null}
           <Stack my="4" space="8">
             {agentsByCategory.map((item) => (
@@ -178,7 +181,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                 id={item.id}
                 key={item.id}
               >
-                <Stack className="text-2xl" weight="semibold" mb="4">
+                <Stack textSize="2xl" weight="semibold" mb="4">
                   {item.title}
                 </Stack>
                 <ResponsiveGrid
@@ -191,8 +194,12 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                   gap={4}
                 >
                   {item.data.map((character) => (
-                    <div
-                      className="rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group"
+                    <Box
+                      line="slate"
+                      highlight="glass"
+                      rounded="xl"
+                      bordered
+                      group
                       key={character.id}
                     >
                       <SplitRow overflow="hidden">
@@ -210,7 +217,8 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                             <Stack
                               weight="normal"
                               textSize="xs"
-                              className="text-gray-500 line-clamp-2"
+                              tone="captionGray"
+                              lineClamp="2"
                               mt="1"
                             >
                               {character.description}
@@ -264,7 +272,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                           )}
                         </Stack>
                       </SplitRow>
-                    </div>
+                    </Box>
                   ))}
                 </ResponsiveGrid>
               </div>

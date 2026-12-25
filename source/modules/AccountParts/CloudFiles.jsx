@@ -30,6 +30,8 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
 import { BackButton } from "../components/blocks/BackButton.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function CloudFiles({ dataType, onBackButtonClicked }) {
   const { scheduleSync, syncStats } = useSession();
   const { i18n } = useLingui();
@@ -457,11 +459,14 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
       </Column>
       {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
       {isDeleteDialogOpen ? (
-        <div
-          className={joinClassNames(
-            isBusy || isDeleting ? "opacity-70" : "",
-            "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl",
-          )}
+        <Box
+          line="yellow"
+          padding="4"
+          rounded="xl"
+          bordered
+          fill="warning"
+          opacity={isBusy || isDeleting ? "muted" : undefined}
+          className="dark:bg-yellow-900/30"
         >
           <Row align="start" gap="3">
             <WarningTriangleIcon
@@ -489,10 +494,22 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                     }}
                   />
                 </p>
-                <input
+                <Field
                   data-element-id="cloud-files-delete-all-confirm-input"
                   type="text"
-                  className="sm:text-sm text-base border border-slate-300 dark:border-white/30 py-2.5 disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 px-3 grow sm:min-w-[300px] h-full rounded-lg"
+                  text="fine"
+                  greyWhenDisabled
+                  tone="strong"
+                  hint="slate"
+                  rounded="lg"
+                  padding="x3"
+                  fill="slatePlain"
+                  py="2.5"
+                  fullHeight
+                  lineColor="slate"
+                  bordered
+                  disabledCursor="default"
+                  className="dark:border-white/30 dark:bg-white/20 grow sm:min-w-[300px]"
                   value={confirmText}
                   onChange={(event) => setConfirmText(event.target.value)}
                   disabled={isBusy || isDeleting}
@@ -513,7 +530,8 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   position="relative"
                   overflowHidden
                   outlineOffset
-                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 bg-red-600 text-white focus-visible:outline-red-600"
+                  variant="red"
+                  greyWhenDisabled="light"
                   onClick={() => handleScheduleSync2()}
                   disabled={
                     isBusy ||
@@ -527,9 +545,9 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                     <Trans id="XHovrD" /* Yes, Delete all */ />
                   </span>
                   {isDeleting ? (
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <Box edges="center" position="absolute">
                       <LoadingSpinner />
-                    </div>
+                    </Box>
                   ) : null}
                 </Button>
                 <Button
@@ -546,7 +564,11 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   position="relative"
                   overflowHidden
                   outlineOffset
-                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
+                  greyWhenDisabled="light"
+                  fill="ink"
+                  tone="white"
+                  outlineColor="slate"
+                  className="dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75"
                   onClick={() => {
                     setIsDeleteDialogOpen(false);
                     setConfirmText("");
@@ -558,7 +580,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               </Row>
             </YellowNoticeColumn>
           </Row>
-        </div>
+        </Box>
       ) : null}
       {matches ? (
         <Row
@@ -597,12 +619,14 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               position="relative"
               rounded="xl"
               shrinkNone
-              className={joinClassNames(
-                "transition-all",
-                selectedDeletedType === item.value
-                  ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white"
-                  : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300",
-              )}
+              transition="all"
+              tone={selectedDeletedType === item.value ? "strong" : "label"}
+              fill={
+                selectedDeletedType === item.value ? "slateGlass" : undefined
+              }
+              highlight={
+                selectedDeletedType === item.value ? undefined : "glassSoft"
+              }
               key={item.value}
             >
               <IconButton
@@ -650,7 +674,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           {dataType === resourceTypes.BLOB ? (
             <Row
               fullWidth
-              className="text-slate-700 dark:text-slate-300"
+              tone="label"
               padding="3"
               extraClassName="bg-slate-100 dark:bg-slate-800"
               rounded="lg"
@@ -699,12 +723,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           </Stack>
         )
       ) : (
-        <Stack
-          pb="8"
-          pt="8"
-          textAlign="center"
-          className="text-slate-600 dark:text-slate-400"
-        >
+        <Stack pb="8" pt="8" textAlign="center" tone="body">
           <Trans id="Ev2r9A" /* No results */ />
         </Stack>
       )}

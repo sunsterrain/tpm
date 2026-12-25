@@ -91,7 +91,10 @@ export function PluginOauthDisconnectButton({ plugin }) {
         <ConfirmationButton
           data-element-id="plugin-oauth-disconnect-button"
           onConfirmed={handleConfirmed}
-          className="text-red-500 italic enabled:hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+          tone="error"
+          fadedWhenDisabled
+          blockedWhenDisabled
+          className="italic enabled:hover:underline"
           confirmText={() => (
             <Text
               data-tooltip-id="global"
@@ -99,7 +102,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
                 id: "GdhD7H" /* Click again to confirm */,
               })}
               tone="error"
-              className="hover:underline"
+              underlineOnHover
             >
               <Trans id="Aqw8Kb" /* Sure? */ />
             </Text>

@@ -31,7 +31,7 @@ export function SettingsMemoryGlobalToggle() {
       <Stack
         rounded="2xl"
         bordered
-        className="border-slate-200"
+        line="slateLight"
         padding="4"
         extraClassName="dark:border-slate-700"
         paddingSm="5"
@@ -52,7 +52,7 @@ export function SettingsMemoryGlobalToggle() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <Row gapX="2" className="pe-2">
+                <Row gapX="2" pe="2">
                   <GlobeIcon
                     className="h-6 w-6 shrink-0 text-green-500"
                     aria-hidden="true"
@@ -71,12 +71,7 @@ export function SettingsMemoryGlobalToggle() {
                 })
               }
             />
-            <Stack
-              mt="2"
-              textSize="sm"
-              weight="normal"
-              className="text-slate-600 dark:text-slate-400"
-            >
+            <Stack mt="2" textSize="sm" weight="normal" tone="body">
               {i18n._({
                 id: "Rx6gcY" /* Included in every chat, including chats without an agent or project. */,
               })}
@@ -102,7 +97,7 @@ export function SettingsMemoryGlobalToggle() {
       <Stack
         rounded="2xl"
         bordered
-        className="border-slate-200"
+        line="slateLight"
         padding="4"
         extraClassName="dark:border-slate-700"
         paddingSm="5"
@@ -123,7 +118,7 @@ export function SettingsMemoryGlobalToggle() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <Row gapX="2" className="pe-2">
+                <Row gapX="2" pe="2">
                   <ChatbotIcon
                     className="h-6 w-6 shrink-0 text-purple-600 dark:text-purple-400"
                     aria-hidden="true"
@@ -142,12 +137,7 @@ export function SettingsMemoryGlobalToggle() {
                 })
               }
             />
-            <Stack
-              mt="2"
-              textSize="sm"
-              weight="normal"
-              className="text-slate-600 dark:text-slate-400"
-            >
+            <Stack mt="2" textSize="sm" weight="normal" tone="body">
               {i18n._({
                 id: "Ha1Lvj" /* Added alongside global memories only in chats with that agent. Each agent keeps its own me... */,
               })}
@@ -173,7 +163,7 @@ export function SettingsMemoryGlobalToggle() {
       <Stack
         rounded="2xl"
         bordered
-        className="border-slate-200"
+        line="slateLight"
         padding="4"
         extraClassName="dark:border-slate-700"
         paddingSm="5"
@@ -194,7 +184,7 @@ export function SettingsMemoryGlobalToggle() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <Row gapX="2" className="pe-2">
+                <Row gapX="2" pe="2">
                   <FolderFilledIcon
                     className="h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400"
                     aria-hidden="true"
@@ -213,12 +203,7 @@ export function SettingsMemoryGlobalToggle() {
                 })
               }
             />
-            <Stack
-              mt="2"
-              textSize="sm"
-              weight="normal"
-              className="text-slate-600 dark:text-slate-400"
-            >
+            <Stack mt="2" textSize="sm" weight="normal" tone="body">
               {i18n._({
                 id: "EN3KdA" /* Added alongside global memories only in chats within that project. Each project keeps its... */,
               })}

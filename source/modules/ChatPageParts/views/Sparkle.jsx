@@ -1,4 +1,5 @@
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 function SparkleIcon({
   className = "",
   width = "18px",
@@ -20,8 +21,10 @@ function SparkleIcon({
   );
 }
 export const Sparkle = ({ id, x: left, y: top, color, delay, scale }) => (
-  <div
-    className="pointer-events-none absolute z-20"
+  <Box
+    position="absolute"
+    layer="20"
+    clickThrough
     style={{
       left,
       top,
@@ -37,5 +40,5 @@ export const Sparkle = ({ id, x: left, y: top, color, delay, scale }) => (
         color,
       }}
     />
-  </div>
+  </Box>
 );

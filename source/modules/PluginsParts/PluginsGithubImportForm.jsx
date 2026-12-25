@@ -40,7 +40,7 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
       mt="2"
       space="2"
     >
-      <Column responsiveRow className="sm:items-center" gap="2">
+      <Column responsiveRow alignSm="center" gap="2">
         <StyledTextInput
           data-element-id="plugin-url-input"
           name="url"
@@ -57,7 +57,7 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
           type="submit"
           disabled={isDisabled}
           data-element-id="continue-import-plugin-button"
-          className="shrink-0"
+          noShrink
         >
           {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
           <span>

@@ -1,18 +1,18 @@
-import { DialogTitle } from "@headlessui/react";
 import { joinClassNames } from "./joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
+import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
 export function DialogSectionHeading({ inDialog, className, children }) {
   return inDialog ? (
-    <DialogTitle
+    <DialogTitleText
       as="h2"
-      className={joinClassNames(
-        "text-xl font-semibold text-slate-900 dark:text-white",
-        className,
-      )}
+      tone="strong"
+      scale="xl"
+      weight="semibold"
+      className={joinClassNames(className)}
     >
       {children}
-    </DialogTitle>
+    </DialogTitleText>
   ) : (
     <Heading
       level={4}

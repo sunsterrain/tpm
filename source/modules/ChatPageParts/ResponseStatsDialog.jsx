@@ -48,7 +48,7 @@ export function ResponseStatsDialog({
         <Column align="start" justify="center" gap="8">
           <Column gap="2">
             {createdAt ? (
-              <Row className="text-slate-500 dark:text-slate-400" gap="2">
+              <Row tone="soft" gap="2">
                 <span>
                   <Trans id="YeUQpx" /* Created at */ />:
                 </span>
@@ -58,7 +58,7 @@ export function ResponseStatsDialog({
               </Row>
             ) : null}
             {createdAt2 ? (
-              <Row className="text-slate-500 dark:text-slate-400" gap="2">
+              <Row tone="soft" gap="2">
                 <span className="min-w-[71px]">
                   <Trans id="JGvwnU" /* Last used */ />:
                 </span>
@@ -69,7 +69,7 @@ export function ResponseStatsDialog({
             ) : null}
           </Column>
           <Stack fullWidth space="2">
-            <Heading className="tracking-tight" weight="medium">
+            <Heading tracking="tight" weight="medium">
               <Trans id="2NbyY_" /* Statistics */ />
             </Heading>
             <ResponsiveGrid
@@ -88,7 +88,7 @@ export function ResponseStatsDialog({
               </StatPanel>
               <StatPanel title={<Trans id="vXYLWC" /* Total tokens spent */ />}>
                 {formatTokenCount(tokenUsage.totalTokens)}{" "}
-                <Text scale="xs" className="font-normal" tone="soft">
+                <Text scale="xs" weight="normal" tone="soft">
                   <Trans id="RMz1kh" /* (estimated) */ />
                 </Text>
               </StatPanel>

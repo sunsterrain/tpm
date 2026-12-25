@@ -11,31 +11,45 @@ import { Row } from "../../components/ui/Row.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function PluginOAuthCredentialsFormView() {
   const { i18n, _ } = useLingui();
   const { serverHostConfig } = useChatRuntimeContext();
   const managed = serverHostConfig?.managed;
   return (
     <Stack space="5">
-      <div className="flex items-center gap-4 rounded-xl bg-gradient-to-br from-blue-50 to-white p-4 dark:from-blue-500/10 dark:to-white/[0.02]">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm ring-1 ring-blue-100 dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/20">
+      <Stack
+        layout="row"
+        align="center"
+        gap="4"
+        padding="4"
+        rounded="xl"
+        className="bg-gradient-to-br from-blue-50 to-white dark:from-blue-500/10 dark:to-white/[0.02]"
+      >
+        <Stack
+          tone="link"
+          box="12"
+          layout="row"
+          align="center"
+          justify="center"
+          noShrink
+          rounded="xl"
+          fill="white"
+          shadow="sm"
+          className="ring-1 ring-blue-100 dark:bg-blue-400/10 dark:ring-blue-400/20"
+        >
           <OpenPackageIcon className="h-7 w-7" />
-        </div>
+        </Stack>
         <div>
           <h3 className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100">
             <Trans id="F-LOPH" /* TypingMind Toolbox */ />
           </h3>
-          <Paragraph className="m-0" mt="1" scale="sm" tone="soft">
+          <Paragraph flushMargin mt="1" scale="sm" tone="soft">
             <Trans id="-IKaP2" /* A powerful toolbox for everyday tasks. */ />
           </Paragraph>
         </div>
-      </div>
-      <Paragraph
-        className="m-0"
-        scale="sm"
-        extraClassName="leading-6"
-        tone="body"
-      >
+      </Stack>
+      <Paragraph flushMargin scale="sm" extraClassName="leading-6" tone="body">
         <Trans
           id="XUSmtV" /* Toolbox gives your AI the tools to work with files, analyze data, and create documents, me... */
         />{" "}
@@ -63,12 +77,18 @@ export function PluginOAuthCredentialsFormView() {
             className="flex items-center gap-3 rounded-lg border border-slate-200/80 bg-white p-3 text-sm text-slate-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
             key={title.id}
           >
-            <span
+            <Text
               aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-50 text-slate-500 dark:bg-white/5 dark:text-slate-400"
+              tone="soft"
+              layout="row"
+              fill="mist"
+              box="8"
+              noShrink
+              rounded="lg"
+              justify="center"
             >
               <_Viewa className="h-5 w-5" />
-            </span>
+            </Text>
             <Stack minZero>
               <span>{i18n._(title)}</span>
               <WrappingRow mt="2" gap="1.5">
@@ -84,7 +104,7 @@ export function PluginOAuthCredentialsFormView() {
         align="start"
         gap="3"
         borderTop
-        className="border-slate-200"
+        line="slateLight"
         pt="4"
         extraClassName="dark:border-white/10"
       >
@@ -93,7 +113,7 @@ export function PluginOAuthCredentialsFormView() {
           className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400"
         />
         <Paragraph
-          className="m-0"
+          flushMargin
           scale="xs"
           extraClassName="leading-6"
           tone="soft"

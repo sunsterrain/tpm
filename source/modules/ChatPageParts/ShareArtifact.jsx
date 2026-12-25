@@ -23,6 +23,9 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function ShareArtifact({
   source,
   inputParams,
@@ -262,14 +265,22 @@ export function ShareArtifact({
             >
               <Trans id="6YtxFj" /* Name */ />
             </FieldLabel>
-            <input
+            <Field
               data-element-id="share-artifact-name-input"
               type="text"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
               disabled={showLoadingSpinner || isMissing}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800"
+              line="grayZinc"
+              padding="row"
+              focusLine="blueRing"
+              rounded="xl"
+              layout="none"
+              fullWidth
+              text="sm"
+              fill="zincDeepDark"
+              lifted
             />
           </div>
           <div>
@@ -281,7 +292,7 @@ export function ShareArtifact({
             >
               <Trans id="Nu4oKW" /* Description */ />
             </FieldLabel>
-            <textarea
+            <TextAreaField
               data-element-id="share-artifact-description-textarea"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
@@ -291,7 +302,16 @@ export function ShareArtifact({
               placeholder={CoreI18n._({
                 id: "IsDQOH" /* Optional. Shown on the public page. */,
               })}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 resize-y"
+              line="grayZinc"
+              padding="row"
+              focusLine="blueRing"
+              rounded="xl"
+              layout="none"
+              fullWidth
+              text="sm"
+              fill="zincDeepDark"
+              lifted
+              className="resize-y"
             />
           </div>
         </Stack>
@@ -310,16 +330,27 @@ export function ShareArtifact({
               ) : null}
             </SplitRow>
             <Row gap="2" align="none">
-              <input
+              <Field
                 data-element-id="share-artifact-link-input"
                 onClick={handleClick2}
-                className="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 cursor-pointer"
+                line="grayZinc"
+                padding="row"
+                focusLine="blueRing"
+                rounded="xl"
+                layout="none"
+                text="sm"
+                grow
+                fill="zincDeepDark"
+                minZero
+                lifted
+                className="cursor-pointer"
                 value={shareURL}
                 readOnly={true}
               />
               <ThemedButton
                 data-element-id="share-artifact-copy-button"
-                className="shrink-0 h-10"
+                noShrink
+                className="h-10"
                 onClick={handleClick2}
               >
                 <CopyIcon className="w-4 h-4" width="16px" height="16px" />
@@ -350,7 +381,7 @@ export function ShareArtifact({
       ) : (
         <ThemedButton
           data-element-id="share-artifact-create-link-button"
-          className="w-full"
+          fullWidth
           disabled={showLoadingSpinner || isMissing}
           onClick={handleClick3}
         >
@@ -371,10 +402,12 @@ export function ShareArtifact({
         </ThemedButton>
       )}
       {text ? (
-        <div
+        <Box
           role="alert"
           data-element-id="share-artifact-error"
-          className="text-sm font-medium text-red-600 dark:text-red-400"
+          tone="danger"
+          textSize="sm"
+          weight="medium"
         >
           {text}
           {isStorageLimitReached && showManageSharedLinks ? (
@@ -391,7 +424,7 @@ export function ShareArtifact({
               </LinkButton>
             </>
           ) : null}
-        </div>
+        </Box>
       ) : null}
     </Stack>
   );

@@ -6,14 +6,16 @@ import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { ArrowDownFromBarIcon, PlatformShortcut } from "../../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuButton, MenuItem } from "@headlessui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
-import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Dropdown } from "../../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function SendControls({
   loading,
   edittingIndex,
@@ -61,12 +63,17 @@ export function SendControls({
             scale="sm"
             padding="narrow"
             antialiased
-            className="h-9 rounded-s-lg leading-5 text-slate-600 dark:text-slate-300 sm:px-3.5"
+            tone="bodyLight"
+            h="9"
+            leading="5"
+            className="rounded-s-lg sm:px-3.5"
           >
             <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span role="status">
               <Trans id="GxkJXS" /* Uploading... */ />
-              <span className="ms-1 tabular-nums">{attachmentTotals}%</span>
+              <Text tabular ms="1">
+                {attachmentTotals}%
+              </Text>
             </span>
           </Button>
           <Button
@@ -94,7 +101,12 @@ export function SendControls({
             align="center"
             antialiased
             outlineOffset
-            className="leading-5 rounded-s-none !px-0 aspect-square border-s border-slate-300 text-slate-600 hover:bg-black/5 active:bg-black/10 dark:border-neutral-700 dark:text-slate-300 dark:hover:bg-white/10 dark:active:bg-white/15 dark:focus-visible:outline-slate-400"
+            tone="bodyLight"
+            leading="5"
+            joined="end"
+            squareAspect
+            sideLine="start"
+            className="!px-0 border-slate-300 hover:bg-black/5 active:bg-black/10 dark:border-neutral-700 dark:hover:bg-white/10 dark:active:bg-white/15 dark:focus-visible:outline-slate-400"
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
           </Button>
@@ -106,7 +118,7 @@ export function SendControls({
             onClick={handleThemedButtonClick2}
             disabled={!isMissing || inert}
             data-element-id="send-button"
-            className="truncate"
+            truncate
           >
             <ArrowDownFromBarIcon className="w-4 h-4" />
             <Trans id="b24kPi" /* Queue */ />
@@ -120,10 +132,8 @@ export function SendControls({
               onClick={handleThemedButtonClick2}
               disabled={!isMissing || inert}
               data-element-id="send-button"
-              className={joinClassNames(
-                edittingIndex === -1 ? "rounded-e-none" : "",
-                "truncate",
-              )}
+              truncate
+              joined={edittingIndex === -1 ? "start" : undefined}
             >
               {edittingIndex > -1 ? (
                 <>
@@ -146,24 +156,28 @@ export function SendControls({
               )}
             </ThemedButton>
             {edittingIndex === -1 ? (
-              <Menu as="div" className="relative flex">
+              <Dropdown position="relative" layout="row">
                 <ThemedButton
                   as={MenuButton}
                   size="compact"
                   data-element-id="more-options-button"
                   disabled={!isMissing || inert}
-                  className="data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"
+                  joined="end"
+                  className="data-[open]:bg-blue-800 !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"
                 >
                   <ScreenReaderText>
                     <Trans id="aR3Jrq" /* Open options */ />
                   </ScreenReaderText>
                   <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
                 </ThemedButton>
-                <MenuItems
+                <MenuPanel
                   data-element-id="chat-input-options-menu"
                   transition={true}
                   anchor="top end"
-                  className="z-50 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+                  fade
+                  layer="50"
+                  quiet
+                  className="data-[closed]:scale-95 data-[closed]:transform data-[enter]:duration-100 data-[leave]:duration-75"
                 >
                   <ResponsiveGrid
                     columns={1}
@@ -198,7 +212,7 @@ export function SendControls({
                           });
                         }}
                         antialiased
-                        className="text-slate-900 dark:text-white"
+                        tone="strong"
                         rounded="lg"
                         scale="sm"
                         weight="normal"
@@ -213,8 +227,8 @@ export function SendControls({
                       </IconButton>
                     </MenuItem>
                   </ResponsiveGrid>
-                </MenuItems>
-              </Menu>
+                </MenuPanel>
+              </Dropdown>
             ) : null}
           </Stack>
         </div>
@@ -239,7 +253,7 @@ export function SendControls({
               data-tooltip-content={i18n._({
                 id: "alTZor" /* Edit the message without regenerating the rest of the conversation. */,
               })}
-              className="truncate"
+              truncate
             >
               <span>
                 <Trans id="fqSfXY" /* Replace */ />{" "}
@@ -253,7 +267,7 @@ export function SendControls({
             onClick={handleThemedButtonClick3}
             disabled={loading}
             data-element-id="cancel-edit-message-button"
-            className="truncate"
+            truncate
           >
             <Trans id="dEgA5A" /* Cancel */ />{" "}
             <PlatformShortcut>⎋</PlatformShortcut>

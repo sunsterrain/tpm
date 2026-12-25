@@ -17,7 +17,6 @@ import "./plugins/McpConnectorClient.jsx";
 import { v4 as uuidv4 } from "uuid";
 import "./state/SharedEnvironment.jsx";
 import { ATTACHMENT_REF_TYPE } from "./chat/AttachmentReferenceResolver.jsx";
-import "process";
 import "./plugins/PluginVariableInterpolation.jsx";
 import "./state/PublicNetworkAddressValidation.jsx";
 import { handleZipSourcePath } from "./ChatUtilities.jsx";

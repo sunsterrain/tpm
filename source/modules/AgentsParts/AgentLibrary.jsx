@@ -40,7 +40,7 @@ import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AgentEditor } from "./AgentEditor.jsx";
@@ -57,6 +57,10 @@ import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { SaveAiCharacterChangesButton } from "../components/common/SaveAiCharacterChangesButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 export function AgentLibrary({
   onCharacterSelected,
   systemCharacters,
@@ -332,9 +336,13 @@ export function AgentLibrary({
       aria-label={text || tooltipContent}
     >
       <_Viewa className="h-[18px] w-[18px] shrink-0 text-gray-400 group-hover:text-black dark:group-hover:text-white transition-all group-disabled:text-gray-200 dark:group-disabled:text-gray-600 group-disabled:select-none" />
-      <span className="text-gray-600 dark:text-gray-200 group-hover:text-black dark:group-hover:text-white transition-all">
+      <Text
+        tone="grayQuiet"
+        transition="all"
+        className="group-hover:text-black dark:group-hover:text-white"
+      >
         {text}
-      </span>
+      </Text>
     </button>
   );
   const renderDiv = ({ className }) => (
@@ -451,21 +459,40 @@ export function AgentLibrary({
     element.click();
   };
   const renderMenu = () => (
-    <Menu as="div" className="relative -ms-px block">
-      <MenuButton
+    <Dropdown position="relative" layout="block" joined>
+      <MenuTrigger
         data-element-id="create-chatacter"
-        className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors p-2.5 rounded-xl rounded-s-none border-s border-black border-opacity-40 inline-flex justify-center items-center gap-2 overflow-hidden text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 h-10"
+        variant="solid"
+        layout="inlineCenter"
+        rounded="xl"
+        gap="2"
+        transition="colors"
+        overflowHidden
+        outlineOffset
+        h="10"
+        joined="end"
+        sideLine="start"
+        className="p-2.5 border-black border-opacity-40"
         disabled={isDisabled}
       >
         <ScreenReaderText>
           <Trans id="aR3Jrq" /* Open options */ />
         </ScreenReaderText>
         <ChevronDownIcon className="w-6 h-6" aria-hidden="true" />
-      </MenuButton>
-      <MenuItems
+      </MenuTrigger>
+      <MenuPanel
         data-element-id="agents-create-menu"
         modal={false}
-        className="absolute end-0 z-20 -me-1 mt-2 origin-top-right rounded-lg bg-white ring-1 shadow-md ring-black ring-opacity-5 dark:ring-white/[15%] focus:outline-none dark:bg-[--main-dark-popup-color]"
+        ring="black"
+        placement="end"
+        fill="popup"
+        rounded="lg"
+        offset="2"
+        layer="20"
+        grow="topEnd"
+        quiet
+        shadow="md"
+        className="-me-1 dark:ring-white/[15%]"
       >
         <Stack padding="1">
           <MenuItem>
@@ -476,7 +503,8 @@ export function AgentLibrary({
               scale="sm"
               padding="md"
               wrap="nowrap"
-              className="rounded-[5px] text-slate-900 justify-end hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"
+              tone="strong"
+              className="rounded-[5px] justify-end hover:bg-slate-100 dark:hover:bg-white/20"
               onClick={handleClick2}
               disabled={isDisabled}
             >
@@ -490,8 +518,8 @@ export function AgentLibrary({
             </Button>
           </MenuItem>
         </Stack>
-      </MenuItems>
-    </Menu>
+      </MenuPanel>
+    </Dropdown>
   );
   const updateItems = useCallback(
     async (editingCharacterID) => {
@@ -571,9 +599,18 @@ export function AgentLibrary({
         </Stack>
       ) : (
         <div>
-          <div
+          <Box
             data-element-id="character-list-header"
-            className="z-10 px-6 py-4 hidden lg:flex items-center justify-between gap-5 lg:sticky top-0 bg-white dark:bg-[--main-dark-color]"
+            fill="main"
+            align="center"
+            justify="between"
+            gap="5"
+            px="6"
+            py="4"
+            hidden
+            layer="10"
+            insetTo="top"
+            className="lg:flex lg:sticky"
           >
             {renderDiv({
               className: "space-y-1",
@@ -598,7 +635,11 @@ export function AgentLibrary({
                     align="center"
                     wrap="nowrap"
                     outlineOffset
-                    className="py-2.5 sm:text-base leading-normal rounded-e-none h-10"
+                    h="10"
+                    py="2.5"
+                    scaleSm="base"
+                    leading="normal"
+                    joined="start"
                   >
                     <Trans id="1DAtaq" /* Create AI agent */ />
                   </Button>
@@ -618,13 +659,24 @@ export function AgentLibrary({
                 </ThemedButton>
               ) : null}
             </Row>
-          </div>
+          </Box>
           {renderDiv({
             className: "block lg:hidden px-6 pt-4 space-y-1",
           })}
-          <div
+          <Stack
             data-element-id="sticky-agent-header-mobile"
-            className="block lg:hidden px-6 pt-4 pb-1.5 lg:py-4 bg-white dark:bg-[--main-dark-color] sticky top-0 w-full z-10 space-y-2"
+            fill="main"
+            layout="block"
+            space="2"
+            fullWidth
+            position="sticky"
+            pyLg="4"
+            pb="1.5"
+            pt="4"
+            px="6"
+            layer="10"
+            insetTo="top"
+            className="lg:hidden"
           >
             <SplitRow gap="2" wrapItems align="none">
               {renderSearchInput({
@@ -655,7 +707,12 @@ export function AgentLibrary({
                         align="center"
                         wrap="nowrap"
                         outlineOffset
-                        className="py-2.5 sm:text-base leading-normal rounded-e-none flex-grow self-stretch h-10"
+                        h="10"
+                        py="2.5"
+                        scaleSm="base"
+                        leading="normal"
+                        joined="start"
+                        className="flex-grow self-stretch"
                       >
                         <span>
                           <Trans id="1DAtaq" /* Create AI agent */ />
@@ -686,7 +743,7 @@ export function AgentLibrary({
                 selectedCategory={selectedCategory}
               />
             )}
-          </div>
+          </Stack>
           <StaticCategoryNavigation
             mustSignIn={mustSignIn}
             showAgents={showAgents}
@@ -832,17 +889,30 @@ export function AgentLibrary({
                         <Trans id="vHfdKp" /* Rollback */ />
                       </span>
                     </SaveAiCharacterChangesButton>
-                    <button
+                    <Button
                       data-element-id="agents-history-version-cancel-button"
                       onClick={() => {
                         setState(null);
                       }}
-                      className="-me-2 sm:me-0 aspect-square h-fit sm:h-auto sm:aspect-auto inline-flex items-center p-2 sm:px-4 sm:py-2 border border-transparent text-sm font-medium rounded-md text-gray-900 sm:bg-gray-200 dark:text-white hover:bg-gray-300 dark:sm:bg-gray-700 dark:hover:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:cursor-not-allowed dark:focus-visible:ring-offset-black transition-colors whitespace-nowrap gap-1"
+                      layout="inlineRow"
+                      tone="grayStrong"
+                      rounded="md"
+                      weight="medium"
+                      gap="1"
+                      transition="colors"
+                      scale="sm"
+                      padding="iconMd"
+                      box="square"
+                      wrap="nowrap"
+                      border
+                      blockedWhenDisabled
+                      line="transparent"
+                      className="-me-2 sm:me-0 h-fit sm:h-auto sm:aspect-auto sm:px-4 sm:py-2 sm:bg-gray-200 hover:bg-gray-300 dark:sm:bg-gray-700 dark:hover:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 dark:focus-visible:ring-offset-black"
                     >
                       <span>
                         <Trans id="dEgA5A" /* Cancel */ />
                       </span>
-                    </button>
+                    </Button>
                   </>
                 )}
               </Row>

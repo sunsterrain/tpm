@@ -7,8 +7,7 @@ import { PencilLineIcon } from "../../ChatStorage.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { Trans } from "@lingui/react";
-import TextareaAutosize from "react-textarea-autosize";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -20,6 +19,11 @@ import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
 import { CaptionedHeading } from "../../components/common/CaptionedHeading.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { GrowingTextArea } from "../../components/ui/GrowingTextArea.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
 export function AgentIdentity({
   agentEditorRenderers,
   inputRef,
@@ -78,7 +82,10 @@ export function AgentIdentity({
                   scale="roomy"
                   rounded="md"
                   layout="animated"
-                  className="border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
+                  line="gray"
+                  focusLine="blueRing"
+                  fill="zincDark"
+                  focusLineDark="blue"
                   value={agentEditorState}
                   onChange={(event) => setState(event.target.value)}
                   disabled={agentEditorStateFlag || isUpdating}
@@ -97,10 +104,17 @@ export function AgentIdentity({
                   />
                   <div>{renderFieldset("description")}</div>
                 </SplitRow>
-                <TextareaAutosize
+                <GrowingTextArea
                   data-element-id="ai-characters-description-input"
                   disabled={agentEditorStateFlag || isUpdating}
-                  className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                  scale="roomy"
+                  layout="animated"
+                  line="gray"
+                  focusLine="blueRing"
+                  rounded="md"
+                  fill="zincDark"
+                  block
+                  focusLineDark="blue"
                   rows={2}
                   placeholder={_({
                     id: "XBquZG" /* E.g., A life coach who can help you set and achieve personal and professional goals. */,
@@ -136,19 +150,32 @@ export function AgentIdentity({
                 </div>
               </Stack>
               <Row justify="start" gap="2" fullWidth>
-                <div className="relative group/avatar w-20 h-20 shrink-0">
+                <Box
+                  noShrink
+                  position="relative"
+                  w="20"
+                  className="group/avatar h-20"
+                >
                   <ResolvedImageAndCharacterAvatar
                     character={{
                       avatarURL: agentEditorState3,
                     }}
                   />
                   {agentEditorStateFlag2 || agentEditorStateFlag3 ? (
-                    <span className="bg-white/60 flex items-center justify-center w-full h-full absolute top-0 start-0">
+                    <Text
+                      layout="row"
+                      edges="topStart"
+                      position="absolute"
+                      fullWidth
+                      justify="center"
+                      fullHeight
+                      className="bg-white/60"
+                    >
                       <RadialSpinnerIcon className="w-5 h-5" />
-                    </span>
+                    </Text>
                   ) : null}
                   <Menu>
-                    <MenuButton
+                    <MenuTrigger
                       data-element-id="agents-editor-avatar-button"
                       disabled={
                         agentEditorStateFlag3 ||
@@ -156,37 +183,65 @@ export function AgentIdentity({
                         agentEditorStateFlag ||
                         isUpdating
                       }
-                      className="text-slate-900 disabled:hover:bg-gray-200 disabled:text-neutral-400 dark:disabled:text-neutral-500 -me-1 -mb-1.5 absolute bottom-0 end-0 p-1.5 rounded-full bg-slate-200 hover:bg-slate-300 transition-colors flex items-center justify-center"
+                      layout="rowCenter"
+                      mutedWhenDisabled
+                      edges="bottomEnd"
+                      rounded="full"
+                      transition="colors"
+                      padding="iconLg"
+                      position="absolute"
+                      tone="slateStrong"
+                      fill="slatePlain"
+                      className="disabled:hover:bg-gray-200 -me-1 -mb-1.5 hover:bg-slate-300"
                     >
                       <PencilLineIcon className="w-5 h-5" />
-                    </MenuButton>
-                    <MenuItems
+                    </MenuTrigger>
+                    <MenuPanel
                       data-element-id="agents-editor-avatar-menu"
                       modal={false}
                       anchor={{
                         to: "left end",
                       }}
-                      className="mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] z-50 w-44 rounded-xl bg-white shadow-lg focus:outline-none"
+                      surface="popup"
+                      rounded="xl"
+                      padding="2"
+                      anchorGap="4"
+                      layer="50"
+                      width="44"
+                      flushSides
                     >
                       <div>
                         <MenuItem>
-                          <button
+                          <Button
                             data-element-id="agents-editor-avatar-rotate-menu-item"
                             onClick={() => {
                               setFlag(true);
                               setState3(pickRandomAvatarUrl());
                               setTimeout(() => setFlag(false), 200);
                             }}
-                            className="data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center gap-2 px-2 py-2.5 sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                            layout="row"
+                            hoverFill="glass"
+                            focusRow="glass"
+                            rounded="tenPx"
+                            weight="normal"
+                            gap="2"
+                            fullWidth
+                            transition="colors"
+                            scale="base"
+                            padding="chip"
+                            cursor="pointer"
+                            py="2.5"
+                            scaleSm="sm"
+                            className="active:bg-slate-900/[15%] dark:active:bg-white/25"
                           >
                             <ShuffleIcon className="w-5 h-5" />
                             <Trans id="inqLC_" /* Rotate avatar */ />
-                          </button>
+                          </Button>
                         </MenuItem>
                       </div>
-                    </MenuItems>
+                    </MenuPanel>
                   </Menu>
-                </div>
+                </Box>
                 <Stack fullWidth space="2">
                   <CaptionedHeading
                     data-element-id="ai-characters-pictureurl"
@@ -198,7 +253,7 @@ export function AgentIdentity({
                     }
                   />
                   <CenteredRow fullWidth gap="2">
-                    <input
+                    <Field
                       dir="ltr"
                       data-element-id="ai-characters-pictureurl-input"
                       disabled={
@@ -207,7 +262,15 @@ export function AgentIdentity({
                         agentEditorStateFlag2 ||
                         agentEditorStateFlag3
                       }
-                      className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 w-full border border-gray-300 dark:border-gray-500 focus:ring-1 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none dark:focus:ring-blue-500 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                      scale="roomy"
+                      layout="animated"
+                      focusLine="blue"
+                      line="gray"
+                      dimmedWhenDisabled="dark"
+                      greyWhenDisabled
+                      rounded="md"
+                      fill="zincDark"
+                      className="focus:ring-1"
                       rows={2}
                       placeholder={_({
                         id: "vXtlks" /* https:// */,
@@ -276,7 +339,11 @@ export function AgentIdentity({
                   scale="roomy"
                   rounded="md"
                   layout="animated"
-                  className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
+                  line="gray"
+                  focusLine="blueRing"
+                  fill="zincDark"
+                  block
+                  focusLineDark="blue"
                   rows={10}
                   placeholder={_({
                     id: "mLbNlk" /* E.g., You are a life coach, you help the user identify and achieve their goals, motivate t... */,
@@ -288,7 +355,7 @@ export function AgentIdentity({
                 {agentEditorState4 ? (
                   <Stack
                     textSize="xs"
-                    className="text-gray-500"
+                    tone="captionGray"
                     mt="1"
                     textAlign="end"
                   >

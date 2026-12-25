@@ -32,7 +32,7 @@ export function LandingBuyLicenseButton({
             }}
           />
         </DialogHeading>
-        <Paragraph className="text-slate-700" scale="base">
+        <Paragraph tone="slateBody" scale="base">
           <Trans
             id="T3k0W8" /* More than 20,641+ customers have set up their own personal AI workspaces. */
           />
@@ -41,7 +41,8 @@ export function LandingBuyLicenseButton({
           data-element-id="landing-buy-license-button"
           data-element-key="customer-count"
           onClick={handleThemedButtonClick}
-          className="group w-fit"
+          group
+          fitWidth
         >
           {ctaText ||
             _({
@@ -68,9 +69,15 @@ export function LandingBuyLicenseButton({
               className="absolute self-center mx-auto inset-0 w-[300px] aspect-square -z-0 opacity-30"
               src="/assets/landing-page/MnchKmmaK.webp"
             />
-            <span className="w-8 h-8 rounded-lg overflow-hidden relative z-10">
+            <Text
+              box="8"
+              rounded="lg"
+              position="relative"
+              layer="10"
+              overflowHidden
+            >
               <img loading="lazy" decoding="async" src="/logo.png" />
-            </span>
+            </Text>
             <OrbitingCircles radius={50} duration={20}>
               <SquareBox20>
                 <SpriteImage
@@ -161,7 +168,7 @@ export function LandingBuyLicenseButton({
           })}
           contentSectionClassName="overflow-hidden h-fit"
         >
-          <Stack className="w-2/3" squareAspect overflow="hidden" mx="auto">
+          <Stack w="2/3" squareAspect overflow="hidden" mx="auto">
             <img
               loading="lazy"
               decoding="async"

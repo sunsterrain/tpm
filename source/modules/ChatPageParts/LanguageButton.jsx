@@ -78,7 +78,13 @@ export function LanguageButton({ languages, renderTrigger }) {
           cursor="default"
           outlineOffset
           ring
-          className="bg-white/20 text-white group min-w-0 hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-white"
+          tone="white"
+          fill="whiteGlassStrong"
+          group
+          outlineColor="white"
+          outlineWidth="2"
+          minWidthNone
+          className="hover:bg-white/40"
         >
           {getLocaleFlag(found?.locale) ? (
             <LocaleView locale={found.locale} size="small" />

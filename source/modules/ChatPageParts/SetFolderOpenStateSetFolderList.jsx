@@ -9,6 +9,7 @@ import { i18n } from "@lingui/core";
 import { DragOverlay } from "@dnd-kit/core";
 import { ChatFolder } from "./ChatFolder.jsx";
 import { Dragging } from "../Dragging.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export const SetFolderOpenStateSetFolderList = ({
   children,
   setFolderOpenState,
@@ -131,9 +132,9 @@ export const SetFolderOpenStateSetFolderList = ({
     const chat = state.data?.current?.chat;
     if (chat) {
       return (
-        <div className="select-none opacity-50">
+        <Box opacity="half" unselectable>
           <SidebarChatItem chat={chat} />
-        </div>
+        </Box>
       );
     }
     return null;

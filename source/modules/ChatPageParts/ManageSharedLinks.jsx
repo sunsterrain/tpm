@@ -24,6 +24,10 @@ import { RelativePaddedCell } from "../components/common/RelativePaddedCell.jsx"
 import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { TableCell } from "../components/ui/TableCell.jsx";
+import { TableHeader } from "../components/ui/TableHeader.jsx";
 export function ManageSharedLinks({ open, setOpen, initialType }) {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
@@ -185,13 +189,24 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       closeButtonClassName={isBusy ? "opacity-50" : ""}
     >
       {isBusy && (
-        <div className="absolute top-0 start-0 w-full h-full bg-opacity-5 bg-black flex items-center justify-center z-10" />
+        <Stack
+          edges="topStart"
+          layout="row"
+          align="center"
+          justify="center"
+          fullWidth
+          position="absolute"
+          fullHeight
+          fill="black"
+          layer="10"
+          className="bg-opacity-5"
+        />
       )}
       <Row
         fullWidth
         mb="4"
         mt="6"
-        className={joinClassNames(isBusy ? "opacity-70" : "")}
+        opacity={isBusy ? "muted" : undefined}
         align="none"
       >
         <Stack mx="auto" overflow="hidden">
@@ -200,7 +215,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
             justify="start"
             gap="2"
             overflow="auto"
-            className="whitespace-nowrap"
+            nowrap
             pt="1"
             pb="3"
           >
@@ -233,8 +248,11 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 scale="sm"
                 padding="cozy"
                 border
+                focusOutline="none"
+                w="fit"
+                justify="between"
                 className={joinClassNames(
-                  "w-fit focus:outline-none justify-between disabled:pointer-events-none",
+                  "disabled:pointer-events-none",
                   character === item.value
                     ? "bg-blue-100 hover:bg-blue-200 text-black border-blue-500 dark:bg-gray-700 dark:text-white"
                     : "bg-gray-100 hover:bg-gray-200 border-transparent dark:bg-gray-800 dark:text-gray-300 text-gray-700",
@@ -242,7 +260,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 disabled={isDisabled}
                 key={item.value}
               >
-                <InlineRow className="justify-center" gap="2">
+                <InlineRow justify="center" gap="2">
                   {item.label}
                 </InlineRow>
               </Button>
@@ -251,7 +269,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         </Stack>
       </Row>
       {state && (
-        <Stack textSize="sm" textAlign="center" className="text-red-500" my="4">
+        <Stack textSize="sm" textAlign="center" tone="error" my="4">
           {state}
         </Stack>
       )}
@@ -262,10 +280,8 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
               <Row
                 position="absolute"
                 fullHeight
-                className={joinClassNames(
-                  "top-0 start-0",
-                  length > 0 ? "opacity-0 -z-10" : "",
-                )}
+                edges="topStart"
+                className={length > 0 ? "opacity-0 -z-10" : ""}
               >
                 <Row spaceX="1">
                   <Text weight="semibold">
@@ -283,18 +299,22 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 textSize="sm"
                 px="2"
                 py="1.5"
+                fill="grayMist"
                 className={joinClassNames(
-                  "bg-gray-100 dark:bg-zinc-700",
+                  "dark:bg-zinc-700",
                   length > 0 ? "opacity-1" : "opacity-0 pointer-events-none",
                 )}
               >
-                <div
+                <Box
                   data-element-id="manage-shared-links-clear-selection-button"
-                  className="hover:bg-gray-200 dark:hover:bg-zinc-600 rounded-full me-1 cursor-pointer"
+                  rounded="full"
+                  cursor="pointer"
+                  me="1"
+                  className="hover:bg-gray-200 dark:hover:bg-zinc-600"
                   onClick={() => updateRecord(false)}
                 >
                   <SmallCloseIcon className="text-gray-500 dark:text-zinc-100 w-6 h-6" />
-                </div>
+                </Box>
                 <Paragraph tone="captionGray" className="dark:text-zinc-100">
                   <Trans
                     id="7HsnfO"
@@ -308,13 +328,15 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   :
                 </Paragraph>
                 {isBusy && !id ? (
-                  <Stack mx="4" className="text-gray-500" weight="semibold">
+                  <Stack mx="4" tone="captionGray" weight="semibold">
                     <LoadingSpinner />
                   </Stack>
                 ) : (
                   <ConfirmationButton
                     data-element-id="manage-shared-links-delete-selected-button"
-                    className="text-red-500 mx-2 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400"
+                    variant="linkStrong"
+                    tone="error"
+                    className="mx-2"
                     onConfirmed={() => {
                       _({
                         ids: Object.keys(selectedIDs).filter(
@@ -331,7 +353,9 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
             <SplitRow>
               <ConfirmationButton
                 data-element-id="manage-shared-links-delete-all-button"
-                className="text-red-500 mx-2 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400"
+                variant="linkStrong"
+                tone="error"
+                className="mx-2"
                 onConfirmed={() => {
                   _({
                     isDeleteAll: true,
@@ -357,9 +381,14 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                       }}
                     />
                   </RelativePaddedHeaderCell>
-                  <th
+                  <TableHeader
                     scope="col"
-                    className="px-3 py-3.5 text-start text-sm font-semibold text-gray-900 dark:text-white"
+                    tone="grayStrong"
+                    scale="sm"
+                    weight="semibold"
+                    layout="start"
+                    px="3"
+                    className="py-3.5"
                   >
                     <button
                       data-element-id="manage-shared-links-sort-title-button"
@@ -383,10 +412,15 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         />
                       </span>
                     </button>
-                  </th>
-                  <th
+                  </TableHeader>
+                  <TableHeader
                     scope="col"
-                    className="px-3 py-3.5 text-start text-sm font-semibold text-gray-900 dark:text-white w-[182px]"
+                    tone="grayStrong"
+                    scale="sm"
+                    weight="semibold"
+                    layout="start"
+                    px="3"
+                    className="py-3.5 w-[182px]"
                   >
                     <button
                       data-element-id="manage-shared-links-sort-created-button"
@@ -410,7 +444,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         />
                       </span>
                     </button>
-                  </th>
+                  </TableHeader>
                   <RelativeHeaderCell scope="col" />
                 </tr>
               </thead>
@@ -440,22 +474,24 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         }}
                       />
                     </RelativePaddedCell>
-                    <td
-                      className={joinClassNames(
-                        "px-3 py-4 text-sm text-gray-500",
-                      )}
-                    >
-                      <p className="font-medium text-gray-900 dark:text-white">
+                    <TableCell tone="captionGray" scale="sm" px="3" py="4">
+                      <Paragraph tone="grayStrong" weight="medium">
                         {item.title}
-                      </p>
-                    </td>
-                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      </Paragraph>
+                    </TableCell>
+                    <TableCell
+                      tone="captionGray"
+                      scale="sm"
+                      nowrap
+                      px="3"
+                      py="4"
+                    >
                       {new Date(item.createdAt).toLocaleString()}
-                    </td>
+                    </TableCell>
                     <NarrowTableCell>
                       <Row justify="end" spaceX="4">
                         <div>
-                          <a
+                          <Anchor
                             data-element-id="manage-shared-links-item-open-link"
                             href={
                               character === shareTypes.CHAT
@@ -466,12 +502,17 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                                     ? `/artifacts/${item.id}`
                                     : `/plugins/${item.id}`
                             }
-                            className="font-semibold text-blue-500 hover:underline flex items-center justify-center gap-1"
+                            layout="row"
+                            tone="accentLight"
+                            weight="semibold"
+                            gap="1"
+                            justify="center"
+                            underlineOnHover
                             target="_blank"
                             onClick={(event) => event.stopPropagation()}
                           >
                             <Trans id="LuXP9q" /* Access */ />
-                          </a>
+                          </Anchor>
                         </div>
                         <Stack position="relative">
                           {id === item.id && (
@@ -479,17 +520,17 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                               fullWidth
                               position="absolute"
                               fullHeight
-                              className={joinClassNames("start-0 top-0")}
+                              edges="topStart"
                             >
                               <LoadingSpinner />
                             </CenteredRow>
                           )}
                           <ConfirmationButton
                             data-element-id="manage-shared-links-item-delete-button"
-                            className={joinClassNames(
-                              "text-red-500 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400 min-w-[44px]",
-                              id === item.id ? "opacity-0" : "",
-                            )}
+                            variant="linkStrong"
+                            tone="error"
+                            opacity={id === item.id ? "none" : undefined}
+                            className="min-w-[44px]"
                             onConfirmed={async () => {
                               setId(item.id);
                               await _({

@@ -14,15 +14,17 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { List } from "../components/ui/List.jsx";
 export function LicenseCostComparison() {
   const { i18n, _ } = useLingui();
   const textNode = (
-    <Text layout="inlineFlex" noShrink className="items-center justify-center">
+    <Text layout="inlineFlex" noShrink justify="center" alignItems="center">
       <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
     </Text>
   );
   const textNode2 = (
-    <Text layout="inlineFlex" noShrink className="items-center justify-center">
+    <Text layout="inlineFlex" noShrink justify="center" alignItems="center">
       <CircleLineIcon className="w-4 h-4 text-orange-400 dark:text-orange-300" />
     </Text>
   );
@@ -33,19 +35,26 @@ export function LicenseCostComparison() {
         <Heading scale="xl2" className="sm:text-3xl" weight="semibold">
           <Trans id="6nIz3E" /* One license vs. monthly subscriptions */ />
         </Heading>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <Paragraph tone="bodyLight" scale="sm" className="sm:text-base">
           <Trans
             id="vzMeTv"
             /* How TypingMind compares to <0>ChatGPT Plus and Claude Pro</0> */ components={{
               0: <Text inlineBlock />,
             }}
           />
-        </p>
+        </Paragraph>
       </Stack>
       <div className="bg-white dark:bg-[#09090b]">
         <Stack position="relative" hidden className="sm:block">
           <ResponsiveGrid columns={12}>
-            <div className="col-span-3 px-5 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300" />
+            <Box
+              tone="bodyLight"
+              textSize="sm"
+              weight="semibold"
+              px="5"
+              py="4"
+              className="col-span-3"
+            />
             <Row
               gap="2"
               mx="auto"
@@ -74,12 +83,7 @@ export function LicenseCostComparison() {
               <Trans id="8bo68k" /* ChatGPT Plus/Claude Pro */ />
             </Stack>
           </ResponsiveGrid>
-          <Stack
-            overflow="hidden"
-            rounded="2xl"
-            bordered
-            className="border-slate-900/10 dark:border-white/10"
-          >
+          <Stack overflow="hidden" rounded="2xl" bordered line="glass">
             {licenseComparisonRows.map((licenseComparisonRow, index) => (
               <ResponsiveGrid columns={12} key={licenseComparisonRow.label.id}>
                 <Stack
@@ -135,12 +139,24 @@ export function LicenseCostComparison() {
               </ResponsiveGrid>
             ))}
           </Stack>
-          <div
+          <Box
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 start-[25%] w-[41.6667%] rounded-2xl border-2 border-blue-500"
+            position="absolute"
+            rounded="2xl"
+            line="blue"
+            edges="row"
+            clickThrough
+            sideLine="thick"
+            className="start-[25%] w-[41.6667%]"
           />
         </Stack>
-        <ul className="sm:hidden overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10">
+        <List
+          line="glass"
+          rounded="2xl"
+          overflow="hidden"
+          bordered
+          from="onlyPhone"
+        >
           {licenseComparisonRows.map((licenseComparisonRow) => (
             <Stack
               as="li"
@@ -148,14 +164,17 @@ export function LicenseCostComparison() {
               space="3"
               key={licenseComparisonRow.label.id}
             >
-              <Paragraph
-                scale="sm"
-                weight="semibold"
-                className="text-slate-600 dark:text-slate-300"
-              >
+              <Paragraph scale="sm" weight="semibold" tone="bodyLight">
                 {i18n._(licenseComparisonRow.label)}
               </Paragraph>
-              <div className="space-y-2 rounded-2xl border-2 border-blue-600 dark:border-blue-400 p-3">
+              <Box
+                space="2"
+                padding="3"
+                rounded="2xl"
+                line="blueStrong"
+                sideLine="thick"
+                className="dark:border-blue-400"
+              >
                 <Row gap="1.5" textSize="base" weight="semibold">
                   {textNode}
                   <InlineRow gap="1">
@@ -168,33 +187,28 @@ export function LicenseCostComparison() {
                     TypingMind
                   </InlineRow>
                 </Row>
-                <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
+                <Paragraph tone="ink" scale="sm" ps="6">
                   <FeatureDescription
                     features={licenseComparisonRow.typingmind}
                     i18n={i18n}
                   />
-                </p>
-              </div>
+                </Paragraph>
+              </Box>
               <Stack space="2" rounded="xl" px="3">
-                <Row
-                  gap="1.5"
-                  textSize="base"
-                  weight="semibold"
-                  className="text-slate-700 dark:text-slate-300"
-                >
+                <Row gap="1.5" textSize="base" weight="semibold" tone="label">
                   {textNode2}
                   <span>ChatGPT Plus / Claude Pro</span>
                 </Row>
-                <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
+                <Paragraph tone="ink" scale="sm" ps="6">
                   <FeatureDescription
                     features={licenseComparisonRow.subs}
                     i18n={i18n}
                   />
-                </p>
+                </Paragraph>
               </Stack>
             </Stack>
           ))}
-        </ul>
+        </List>
       </div>
     </Stack>
   );

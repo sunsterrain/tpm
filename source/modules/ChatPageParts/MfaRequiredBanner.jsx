@@ -2,7 +2,6 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import "../ChatPage.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { MFA_STATUS_CHANGED_EVENT } from "../account/MfaVerificationForm.jsx";
 import {
@@ -81,14 +80,14 @@ export function MfaRequiredBanner({
           textSize="sm"
           px="3"
           py="2"
-          className={joinClassNames(
-            "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
-            fullWidth ? "w-full" : "rounded-lg",
-          )}
+          fill="blue"
+          fullWidth={fullWidth}
+          rounded={fullWidth ? undefined : "lg"}
+          className="text-blue-700 dark:text-blue-400"
         >
           <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
           <Row minZero grow wrapItems gapX="3" gapY="1">
-            <Paragraph minZero className="break-words" py="1.5">
+            <Paragraph minZero breakWords py="1.5">
               {workspaceName && formatMfaRequirementDateResult ? (
                 <Trans
                   id="zReXaF"
@@ -113,7 +112,11 @@ export function MfaRequiredBanner({
             <ThemedButton
               data-element-id="mfa-required-banner-set-up-button"
               theme="slate"
-              className="!h-8 shrink-0 !rounded-lg !px-3 !text-xs"
+              text="xs"
+              height="8"
+              corners="lg"
+              px="3"
+              noShrink
               onClick={() => {
                 if (onOpenSecurity) {
                   onOpenSecurity();
@@ -135,7 +138,8 @@ export function MfaRequiredBanner({
             layout="inlineCenter"
             box="9"
             noShrink
-            className="-me-1 hover:bg-blue-100 focus-visible:outline-blue-600 dark:hover:bg-blue-500/20"
+            outlineColor="blue"
+            className="-me-1 hover:bg-blue-100 dark:hover:bg-blue-500/20"
             onClick={() => {
               try {
                 window.localStorage.setItem(mfaBannerDismissedKey, "1");

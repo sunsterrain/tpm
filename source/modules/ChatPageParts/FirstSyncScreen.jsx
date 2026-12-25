@@ -12,6 +12,7 @@ import { Fragment, useEffect, useRef } from "react";
 import { InitialSync } from "./InitialSync.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function FirstSyncScreen({ open }) {
   const { user, logout } = useHostedUser();
   const { syncStatus } = useSession();
@@ -53,9 +54,14 @@ export function FirstSyncScreen({ open }) {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-white dark:bg-gray-950 sm:bg-gray-50 sm:dark:bg-gray-900" />
+            <Box
+              position="fixed"
+              fill="white"
+              edges="all"
+              className="dark:bg-gray-950 sm:bg-gray-50 sm:dark:bg-gray-900"
+            />
           </TransitionChild>
-          <div className="fixed inset-0 overflow-y-auto">
+          <Box position="fixed" overflow="yAuto" edges="all">
             <CenteredRow className="min-h-full" padding="4" paddingSm="6">
               <TransitionChild
                 as={Fragment}
@@ -79,7 +85,16 @@ export function FirstSyncScreen({ open }) {
                     }
                     footer={
                       email || matches ? (
-                        <div className="mt-8 border-t border-gray-100 pt-4 text-center text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
+                        <Box
+                          tone="grayMuted"
+                          textSize="xs"
+                          textAlign="center"
+                          mt="8"
+                          pt="4"
+                          borderTop
+                          line="grayFaint"
+                          className="dark:border-gray-800"
+                        >
                           {email ? (
                             <Trans
                               id="fLuooo"
@@ -100,14 +115,14 @@ export function FirstSyncScreen({ open }) {
                               <Trans id="FgAxTj" /* Log out */ />
                             </LinkButton>
                           ) : null}
-                        </div>
+                        </Box>
                       ) : null
                     }
                   />
                 </DialogPanel>
               </TransitionChild>
             </CenteredRow>
-          </div>
+          </Box>
         </Dialog>
       </Transition>
     </>

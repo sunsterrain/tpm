@@ -187,6 +187,9 @@ import { CenteredActions } from "./components/ui/CenteredActions.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
+import { Box } from "./components/ui/Box.jsx";
+import { List } from "./components/ui/List.jsx";
+import { SummaryLine } from "./components/ui/SummaryLine.jsx";
 const useProviderSettings2 = createPersistedState("useProviderSettings");
 const messageMLMCnb = {
   id: "MLMCnb" /* Could not connect to the API from your browser. This could be a network issue or adblock.... */,
@@ -285,14 +288,22 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
     <div>
       <Stack mb="4">
         {isAPIKeyOptional ? (
-          <div className="text-xs my-4 bg-green-500 text-white p-2 rounded-md shadow">
+          <Box
+            padding="2"
+            rounded="md"
+            textSize="xs"
+            my="4"
+            tone="white"
+            fill="green"
+            className="shadow"
+          >
             <Trans
               id="Gnota0"
               /* <0>Note:</0> Enter API Key is optional. You have access to some free models by default. On... */ components={{
                 0: <b />,
               }}
             />
-          </div>
+          </Box>
         ) : null}
         <Stack textSize="sm" my="4">
           <Trans
@@ -315,10 +326,10 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
           <CenteredActions my="2" spaceX="2" />
           <Stack my="4" textAlign="center" weight="semibold">
             <details>
-              <summary className="my-4 cursor-pointer hover:underline">
+              <SummaryLine my="4" cursor="pointer" underlineOnHover>
                 <Trans id="1xrXA1" /* API Key not working? Click Here. */ />
-              </summary>
-              <ul className="list-disc ps-4 text-start space-y-4">
+              </SummaryLine>
+              <List space="4" textAlign="start" ps="4" marker="disc">
                 <li>
                   <Trans
                     id="OpIDIK"
@@ -340,7 +351,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                     id="tOO5PC" /* A ChatGPT Plus Subscription is NOT needed. */
                   />
                 </li>
-              </ul>
+              </List>
             </details>
           </Stack>
           <Stack textAlign="center">

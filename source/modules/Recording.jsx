@@ -23,7 +23,8 @@ const VoiceLanguageSelectView = () => {
       variant="ringGrayPlain"
       scale="selectCompact"
       rounded="md"
-      className="border-0 focus:ring-2"
+      noBorder
+      className="focus:ring-2"
       value={voiceLanguage}
       onChange={(event) => setVoiceLanguage(event.target.value)}
     >

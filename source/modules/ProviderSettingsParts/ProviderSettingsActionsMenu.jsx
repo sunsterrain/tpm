@@ -7,9 +7,12 @@ import {
 } from "../ProviderSettings.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuButton, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
 export function ProviderSettingsActionsMenu({
   disabled = false,
   canTestConnection = false,
@@ -30,10 +33,10 @@ export function ProviderSettingsActionsMenu({
   const text =
     "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-base transition-colors disabled:opacity-50";
   return (
-    <Menu
+    <Dropdown
       data-element-id="provider-settings-actions-menu"
-      as="div"
-      className="relative flex"
+      position="relative"
+      layout="row"
     >
       <MenuButton
         data-element-id="provider-settings-actions-menu-button"
@@ -45,16 +48,21 @@ export function ProviderSettingsActionsMenu({
         </ScreenReaderText>
         <MoreVerticalIcon className="w-5 h-5" />
       </MenuButton>
-      <MenuItems
+      <MenuPanel
         data-element-id="provider-settings-actions-menu-list"
         anchor="bottom end"
         modal={false}
-        className="z-20 mt-1 min-w-52 rounded-xl bg-white p-1 shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-[--main-dark-popup-color] dark:ring-white/[15%]"
+        surface="popup"
+        rounded="xl"
+        padding="1"
+        offset="1"
+        layer="20"
+        className="min-w-52"
       >
         {canTestConnection ? (
           <MenuItem as={Fragment}>
             {({ close }) => (
-              <button
+              <Button
                 data-element-id="provider-settings-test-connection-menu-item"
                 type="button"
                 disabled={disabled}
@@ -63,17 +71,13 @@ export function ProviderSettingsActionsMenu({
                   setIsConfirming(false);
                   close();
                 }}
-                className={joinClassNames(
-                  text,
-                  "text-slate-900 dark:text-white",
-                  disabled
-                    ? ""
-                    : "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20",
-                )}
+                tone="strong"
+                focusRow={disabled ? undefined : "glass"}
+                className={joinClassNames(text)}
               >
                 <FillSecondaryfillView className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400" />
                 <Trans id="e2zZ3E" /* Test connection */ />
-              </button>
+              </Button>
             )}
           </MenuItem>
         ) : null}
@@ -113,7 +117,7 @@ export function ProviderSettingsActionsMenu({
             )}
           </MenuItem>
         ) : null}
-      </MenuItems>
-    </Menu>
+      </MenuPanel>
+    </Dropdown>
   );
 }

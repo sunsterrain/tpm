@@ -8,6 +8,7 @@ import { ChatComposerStack } from "./ChatComposerStack.jsx";
 import { ChatConversationStarterItem } from "./ChatConversationStarterItem.jsx";
 import { ChatInputAttachmentList } from "./ChatInputAttachmentList.jsx";
 import { ChatSpaceEndPart } from "./ChatSpaceEndPart.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ChatComposerSection({
   allowChangeModel,
   allowToShowCostEstimation,
@@ -127,10 +128,13 @@ export function ChatComposerSection({
   voiceAutoSend,
 }) {
   return (
-    <div
-      className={joinClassNames(
-        "@container/chat-composer mx-auto w-full hide-when-print transition-all pt-2.5",
-      )}
+    <Box
+      fullWidth
+      mx="auto"
+      pt="2.5"
+      transition="all"
+      noPrint
+      className="@container/chat-composer"
       style={{
         maxWidth: contentWidth,
       }}
@@ -153,9 +157,14 @@ export function ChatComposerSection({
               : "",
           )}
         >
-          <div className="col-span-full text-xs font-medium text-slate-500 dark:text-slate-400">
+          <Box
+            tone="soft"
+            textSize="xs"
+            weight="medium"
+            className="col-span-full"
+          >
             <Trans id="eP1iDc" /* Try asking */ />
-          </div>
+          </Box>
           {fallbackCharacter.conversationStarters.map(
             (conversationStarter, index) => (
               <DelayedTransition
@@ -332,6 +341,6 @@ export function ChatComposerSection({
         clientSideModel={clientSideModel}
         voiceAutoSend={voiceAutoSend}
       />
-    </div>
+    </Box>
   );
 }

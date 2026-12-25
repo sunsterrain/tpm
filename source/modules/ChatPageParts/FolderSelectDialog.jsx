@@ -7,6 +7,7 @@ import { Column } from "../components/ui/Column.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function FolderSelectDialog({
   open,
   setOpen,
@@ -50,10 +51,12 @@ export function FolderSelectDialog({
         {folders.map((folder) => {
           const isDisabled = excludedFolderIDs.includes(folder.id);
           return (
-            <div
+            <Box
               data-element-id="folder-select-item"
               data-element-key={folder.id}
-              className="relative sticky bg-white dark:bg-zinc-950"
+              position="relative"
+              fill="white"
+              className="sticky dark:bg-zinc-950"
               style={{
                 top: `${40 * folder.depth}px`,
               }}
@@ -90,7 +93,7 @@ export function FolderSelectDialog({
                   </Text>
                 </InlineRow>
               </button>
-            </div>
+            </Box>
           );
         })}
       </Column>

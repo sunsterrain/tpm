@@ -14,7 +14,8 @@ export const TemporaryChatPreview = () => (
     justify="center"
   >
     <Text
-      className="bg-slate-900 text-white"
+      tone="white"
+      className="bg-slate-900"
       px="2.5"
       py="1.5"
       rounded="full"
@@ -23,13 +24,13 @@ export const TemporaryChatPreview = () => (
     >
       <Trans id="fcu9l_" /* Temporary Chat */ />
     </Text>
-    <Text scale="xs" className="text-slate-600">
+    <Text scale="xs" tone="captionSlate">
       <Trans id="NXJNUg" /* This chat won't appear in your history */ />
     </Text>
-    <Text flex className="flex-col" gap="2" fullWidth>
+    <Text flex column gap="2" fullWidth>
       <SkeletonBarFaint />
-      <span className="w-2/3 h-2.5 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500" />
-      <span className="w-3/4 h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500" />
+      <Text skeleton rounded="full" fill="inkSoft" w="2/3" className="h-2.5" />
+      <Text skeleton rounded="full" fill="inkFaint" className="w-3/4 h-2.5" />
       <SkeletonBar />
       <SkeletonBarHalf />
     </Text>

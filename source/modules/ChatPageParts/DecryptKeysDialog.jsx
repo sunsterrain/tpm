@@ -167,7 +167,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
             data-element-id="api-keys-decrypt-unlock-button"
             type="submit"
             disabled={!password}
-            className="w-full"
+            fullWidth
           >
             <LockIcon className="w-4 h-4" />
             <span>

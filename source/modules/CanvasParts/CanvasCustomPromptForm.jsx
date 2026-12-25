@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useLexicalComposerContext, markSelection } from "../Canvas.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export const CanvasCustomPromptForm = ({ onSubmit, onCancel }) => {
   const [promptText, setPromptText] = useState("");
   const [lexicalComposerContext] = useLexicalComposerContext();
@@ -26,20 +26,27 @@ export const CanvasCustomPromptForm = ({ onSubmit, onCancel }) => {
         event.preventDefault();
         onSubmit(promptText);
       }}
-      className="h-9"
+      h="9"
       fullWidth
       minZero
       gap="2"
       align="none"
     >
-      <input
+      <Field
         ref={inputRef}
         value={promptText}
         type="text"
         onChange={(event) => setPromptText(event.target.value)}
-        className={joinClassNames(
-          "relative p-0 px-2 block min-w-0 flex-1 rounded-md border-0 text-gray-900 placeholder:text-gray-400 resize-none bg-transparent dark:text-white main-chat-input focus:ring-0",
-        )}
+        tone="gray"
+        rounded="md"
+        grow
+        fixedSize
+        fill="clear"
+        px="2"
+        block
+        noBorder
+        minZero
+        className="relative p-0 placeholder:text-gray-400 main-chat-input focus:ring-0"
         placeholder={i18n._({
           id: "9oAIYm" /* Enter your prompt */,
         })}
@@ -59,13 +66,16 @@ export const CanvasCustomPromptForm = ({ onSubmit, onCancel }) => {
         >
           <Trans id="p1BFMF" /* → Send */ />
         </Button>
-        <button
+        <Button
           type="button"
           onClick={onCancel}
-          className="text-red-500 hover:underline text-sm font-semibold"
+          weight="semibold"
+          scale="sm"
+          tone="error"
+          underlineOnHover
         >
           <Trans id="dEgA5A" /* Cancel */ />
-        </button>
+        </Button>
       </Row>
     </Row>
   );

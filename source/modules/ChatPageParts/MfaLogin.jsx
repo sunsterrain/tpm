@@ -225,7 +225,9 @@ export function MfaLogin({
           <Column mt="4" gap="2">
             <ThemedButton
               data-element-id="login-mfa-get-new-codes-button"
-              className="!h-11 w-full !text-sm"
+              fullWidth
+              text="sm"
+              height="11"
               theme="slate"
               disabled={isDisabled}
               onClick={() =>
@@ -239,7 +241,9 @@ export function MfaLogin({
             </ThemedButton>
             <ThemedButton
               data-element-id="login-mfa-skip-new-codes-button"
-              className="!h-11 w-full !text-sm"
+              fullWidth
+              text="sm"
+              height="11"
               theme="transparent"
               disabled={isDisabled}
               onClick={() =>
@@ -254,7 +258,10 @@ export function MfaLogin({
         ) : (
           <ThemedButton
             data-element-id="login-mfa-continue-button"
-            className="mt-4 !h-11 w-full !text-sm"
+            fullWidth
+            text="sm"
+            height="11"
+            mt="4"
             theme="slate"
             disabled={isDisabled}
             onClick={() =>
@@ -288,7 +295,10 @@ export function MfaLogin({
           </WarningAlert>
           <ThemedButton
             data-element-id="login-mfa-start-over-button"
-            className="mt-4 !h-11 w-full !text-sm"
+            fullWidth
+            text="sm"
+            height="11"
+            mt="4"
             theme="slate"
             onClick={onStartOver}
           >
@@ -335,7 +345,8 @@ export function MfaLogin({
               <ThemedButton
                 data-element-id="login-mfa-passkey-button"
                 theme="slate"
-                className="w-full !h-11"
+                fullWidth
+                height="11"
                 disabled={isDisabled2}
                 onClick={() => handleThemedButtonClick()}
               >
@@ -349,7 +360,8 @@ export function MfaLogin({
               <ThemedButton
                 data-element-id="login-mfa-passkey-cancel-button"
                 theme="transparent"
-                className="w-full !h-11"
+                fullWidth
+                height="11"
                 disabled={isDisabled2}
                 onClick={onStartOver}
               >
@@ -399,7 +411,8 @@ export function MfaLogin({
                     data-element-id="login-mfa-use-passkey-button"
                     layout="inlineRow"
                     gap="2"
-                    className={joinClassNames("py-1", LINK_BUTTON_CLASS)}
+                    padding="y1"
+                    className={joinClassNames(LINK_BUTTON_CLASS)}
                     disabled={loading || isDisabled2}
                     onClick={() => {
                       if (isMissing2) {

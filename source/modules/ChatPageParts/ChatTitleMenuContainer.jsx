@@ -6,18 +6,15 @@ import { DocumentExportIcon } from "../ChatPage.jsx";
 import { ShareIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { Fragment } from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { DividerBlock } from "../components/common/DividerBlock.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
 export function ChatTitleMenuContainer({
   chatTitle,
   onEditChatTitle,
@@ -28,14 +25,19 @@ export function ChatTitleMenuContainer({
   const chatRuntimeContext = useChatRuntimeContext();
   const chatFeatures = chatRuntimeContext.serverHostConfig?.chatFeatures;
   return (
-    <Menu
-      as="div"
-      data-element-id="chat-title-menu-container"
-      className="relative"
-    >
-      <MenuButton
+    <Dropdown data-element-id="chat-title-menu-container" position="relative">
+      <MenuTrigger
         data-element-id="chat-title-menu-button"
-        className="dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/10 active:bg-slate-900/15 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors"
+        variant="toolbarLight"
+        layout="inlineCenter"
+        mutedWhenDisabled
+        slateOutline
+        rounded="lg"
+        transition="colors"
+        padding="iconMd"
+        cursor="default"
+        outlineOffset
+        gapX="1.5"
       >
         <Text
           tone="strong"
@@ -53,20 +55,21 @@ export function ChatTitleMenuContainer({
           className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0"
           aria-hidden="true"
         />
-      </MenuButton>
-      <Transition
-        as={Fragment}
-        enter="transition ease-out duration-100"
-        enterFrom="transform opacity-0 scale-95"
-        enterTo="transform opacity-100 scale-100"
-        leave="transition ease-in duration-75"
-        leaveFrom="transform opacity-100 scale-100"
-        leaveTo="transform opacity-0 scale-95"
-      >
-        <MenuItems
+      </MenuTrigger>
+      <PopTransition>
+        <MenuPanel
           data-element-id="chat-title-menu"
           anchor="bottom start"
-          className="flex flex-col justify-center w-52 mt-1 z-50 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] absolute top-full rounded-xl bg-white shadow-lg focus:outline-none"
+          surface="popup"
+          layout="columnCenter"
+          placement="below"
+          rounded="xl"
+          padding="2"
+          anchorGap="1"
+          offset="1"
+          layer="50"
+          width="52"
+          flushSides
         >
           <MenuItem>
             <MenuItemButton
@@ -88,7 +91,7 @@ export function ChatTitleMenuContainer({
               antialiased
               outlineOffset
               grow
-              className="gap-x-2"
+              gapX="2"
             >
               <EditPencilIcon className="w-[18px] h-[18px]" />
               <span>
@@ -117,7 +120,7 @@ export function ChatTitleMenuContainer({
                 antialiased
                 outlineOffset
                 grow
-                className="gap-x-2"
+                gapX="2"
               >
                 <ShareIcon className="w-[18px] h-[18px]" />
                 <span>
@@ -146,7 +149,7 @@ export function ChatTitleMenuContainer({
               antialiased
               outlineOffset
               grow
-              className="gap-x-2"
+              gapX="2"
             >
               <DocumentExportIcon className="w-[18px] h-[18px]" />
               <span>
@@ -161,7 +164,23 @@ export function ChatTitleMenuContainer({
               onConfirmed={(event) => {
                 onDeleteChat?.();
               }}
-              className="text-red-600 dark:text-red-400 text-start flex-1 text-sm font-normal antialiased data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-2 flex items-center gap-x-2 truncate"
+              variant="menuDanger"
+              mutedWhenDisabled
+              menuFocus
+              layout="row"
+              padding="slim"
+              slateOutline
+              rounded="lg"
+              weight="normal"
+              fullWidth
+              scale="sm"
+              align="start"
+              cursor="pointer"
+              truncate
+              antialiased
+              outlineOffset
+              grow
+              gapX="2"
               confirmText={() => (
                 <span>
                   <Trans id="Aqw8Kb" /* Sure? */ />
@@ -174,8 +193,8 @@ export function ChatTitleMenuContainer({
               </span>
             </ConfirmationButton>
           </MenuItem>
-        </MenuItems>
-      </Transition>
-    </Menu>
+        </MenuPanel>
+      </PopTransition>
+    </Dropdown>
   );
 }

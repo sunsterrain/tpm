@@ -12,7 +12,8 @@
     "audit-source": "node scripts/check-tree.mjs",
     "orphans": "node scripts/orphans.mjs source",
     "test-send": "node scripts/send-message.mjs",
-    "test-start": "node scripts/startup.mjs --verify"
+    "test-start": "node scripts/startup.mjs --verify",
+    "test-account": "node scripts/account-screens.mjs"
   },
   "dependencies": {
     "@babel/core": "^7.29.20",
@@ -66,7 +67,6 @@
     "p-queue": "7.3.4",
     "papaparse": "^5.7.2",
     "pdfjs-dist": "^4.4.168",
-    "process": "^0.11.10",
     "prop-types": "^15.8.1",
     "qrcode": "^1.5.4",
     "react": "19.2.3",

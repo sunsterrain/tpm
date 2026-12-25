@@ -5,6 +5,7 @@ import { i18n } from "@lingui/core";
 import { useState } from "react";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function ChatTitleRegeneration({
   chatTitle,
   onRegenerateTitleClicked,
@@ -28,18 +29,17 @@ function ChatTitleRegeneration({
           "antialiased text-sm font-semibold flex items-center justify-start gap-2",
       )}
     >
-      <span
-        className={joinClassNames(
-          "[unicode-bidi:plaintext]",
-          isDisabled ? "opacity-50 animate-pulse" : "",
-        )}
+      <Text
+        opacity={isDisabled ? "half" : undefined}
+        pulse={isDisabled}
+        className="[unicode-bidi:plaintext]"
       >
         {chatTitle || (
           <i>
             <Trans id="q2-WzE" /* New Chat */ />
           </i>
         )}
-      </span>
+      </Text>
       <IconButton
         data-element-id="chat-header-regenerate-title-button"
         aria-label={i18n._({
@@ -52,7 +52,9 @@ function ChatTitleRegeneration({
         onClick={handleClick}
         disabled={isDisabled}
         aria-busy={isDisabled}
-        className="disabled:bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
+        fadedWhenDisabled
+        blockedWhenDisabled
+        disabledFill="clear"
         box="square"
         rounded="lg"
         extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"

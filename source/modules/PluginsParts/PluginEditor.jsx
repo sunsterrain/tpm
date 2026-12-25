@@ -37,6 +37,8 @@ import { Column } from "../components/ui/Column.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginEditor({
   plugin,
   onCanceled,
@@ -351,7 +353,7 @@ export function PluginEditor({
           gapX="1.5"
           gapY="1"
           textSize="sm"
-          className="text-slate-600 dark:text-slate-400"
+          tone="body"
         >
           <OpenBookIcon className="w-4 h-4 shrink-0" />
           <span>
@@ -530,9 +532,9 @@ export function PluginEditor({
         />
         <Stack fullWidth className="min-h-[calc(100vh-50px)]" pb="2">
           <Column fullHeight gap="4">
-            <div className="text-base font-semibold text-slate-900 dark:text-white">
+            <Box tone="strong" textSize="base" weight="semibold">
               <Trans id="A7RLct" /* Test & preview */ />
-            </div>
+            </Box>
             {plugin2 ? (
               <Stack
                 position="relative"
@@ -542,7 +544,8 @@ export function PluginEditor({
                 {hasUnsavedChanges ? (
                   <WrappingRow
                     position="absolute"
-                    className="inset-0 z-10"
+                    layer="10"
+                    edges="all"
                     align="center"
                     justify="center"
                     gap="3"
@@ -550,9 +553,9 @@ export function PluginEditor({
                     extraClassName="bg-white/60 dark:bg-black/60 backdrop-blur-sm"
                     textSize="sm"
                   >
-                    <span className="font-semibold text-amber-600 dark:text-amber-400">
+                    <Text tone="amber" weight="semibold">
                       <Trans id="ZSVW8C" /* Preview outdated */ />
-                    </span>
+                    </Text>
                     <ThemedButton
                       data-element-id="plugins-editor-refresh-preview-button"
                       theme="light-slate"

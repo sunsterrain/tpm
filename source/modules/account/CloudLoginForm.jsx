@@ -36,7 +36,7 @@ import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { SpacedRule } from "../components/common/SpacedRule.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
 const messageFWsBTs = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
@@ -355,11 +355,11 @@ function CloudLoginForm({
           <Stack my="4">
             <KeyVerticalIcon className="w-16 h-16 mx-auto text-green-600" />
           </Stack>
-          <div className="my-4 text-center text-gray-600 dark:text-gray-300">
+          <Box tone="grayLight" textAlign="center" my="4">
             <Trans
               id="xSdr2m" /* Add a passkey to your account for faster and more secure login. No more waiting for email... */
             />
-          </div>
+          </Box>
           <CenteredActions gap="2">
             <ThemedButton
               data-element-id="login-add-passkey-button"
@@ -394,7 +394,7 @@ function CloudLoginForm({
               textSize="lg"
               padding="2"
               textAlign="center"
-              className="bg-gray-100"
+              fill="grayMist"
               my="2"
               rounded="md"
               extraClassName="dark:bg-gray-700"
@@ -415,7 +415,8 @@ function CloudLoginForm({
               layout="none"
               padding="y2"
               fullWidth
-              className="px-3 text-xl text-center"
+              px="3"
+              className="text-xl text-center"
               value={code}
               onChange={(event) => setCode(event.target.value)}
               onKeyDown={(event) => {
@@ -448,7 +449,7 @@ function CloudLoginForm({
           {_ && (
             <Stack
               textAlign="center"
-              className="text-red-500"
+              tone="error"
               textSize="sm"
               weight="semibold"
               my="2"
@@ -489,7 +490,10 @@ function CloudLoginForm({
               padding="cozy"
               border
               disabledCursor
-              className="border-transparent text-black disabled:bg-gray-400 disabled:text-white dark:text-white"
+              tone="black"
+              line="transparent"
+              disabledFill="gray"
+              className="disabled:text-white"
             >
               <Trans id="dEgA5A" /* Cancel */ />
             </Button>
@@ -497,22 +501,14 @@ function CloudLoginForm({
         </div>
       ) : (
         <div>
-          <div
-            className={joinClassNames(
-              "my-4",
-              "transition-opacity",
-              isDisabled && text === "passkey"
-                ? "opacity-0 pointer-events-none"
-                : "",
-            )}
+          <Box
+            my="4"
+            transition="opacity"
+            clickThrough={isDisabled && text === "passkey"}
+            opacity={isDisabled && text === "passkey" ? "none" : undefined}
           >
             {useAltLogin ? (
-              <Stack
-                className="text-orange-500"
-                textSize="sm"
-                weight="semibold"
-                my="2"
-              >
+              <Stack tone="warning" textSize="sm" weight="semibold" my="2">
                 <Trans
                   id="UQfGo_" /* Using alternative email server. Please enter your email and click send login code again. */
                 />
@@ -535,7 +531,8 @@ function CloudLoginForm({
               scale="field"
               rounded="md"
               layout="none"
-              className="disabled:text-gray-500 dark:border-zinc-500"
+              disabledTone="gray"
+              className="dark:border-zinc-500"
               value={defaultEmail2}
               onChange={(event) => {
                 setDefaultEmail2(event.target.value);
@@ -549,7 +546,7 @@ function CloudLoginForm({
               }}
             />
             {allowChangeEmail ? (
-              <Stack textSize="xs" className="text-gray-500" mt="1">
+              <Stack textSize="xs" tone="captionGray" mt="1">
                 <Trans
                   id="sJ6OIn" /* If you already have an account, this will log you in. */
                 />
@@ -566,7 +563,7 @@ function CloudLoginForm({
             {_ && (
               <Stack
                 textAlign="center"
-                className="text-red-500"
+                tone="error"
                 textSize="sm"
                 weight="semibold"
                 my="2"
@@ -610,15 +607,12 @@ function CloudLoginForm({
                 </Button>
               </CenteredRow>
             )}
-          </div>
+          </Box>
           {showPasskeyOption ? (
-            <div
-              className={joinClassNames(
-                "transition-opacity",
-                isDisabled && text === "email"
-                  ? "opacity-0 pointer-events-none"
-                  : "",
-              )}
+            <Box
+              transition="opacity"
+              clickThrough={isDisabled && text === "email"}
+              opacity={isDisabled && text === "email" ? "none" : undefined}
             >
               <SpacedRule />
               <CenteredRow my="4" gap="2">
@@ -645,7 +639,7 @@ function CloudLoginForm({
                   <Trans id="91gK4_" /* Login with Passkey */ />
                 </Button>
               </CenteredRow>
-            </div>
+            </Box>
           ) : null}
         </div>
       )}

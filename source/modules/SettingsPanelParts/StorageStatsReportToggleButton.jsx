@@ -10,6 +10,8 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function StorageStatsReportToggleButton() {
   const [state, setState] = useState(null);
   const [storageEstimate, setStorageEstimate] = useState(null);
@@ -74,11 +76,16 @@ export function StorageStatsReportToggleButton() {
               overflow="hidden"
               position="relative"
             >
-              <div
+              <Box
                 style={{
                   width: `${(state.usedSpace / state.totalSpace) * 100}%`,
                 }}
-                className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
+                edges="topStart"
+                fullWidth
+                position="absolute"
+                fill="dot"
+                insetTo="bottom"
+                className="h-4"
               />
             </Stack>
             <SplitRow>
@@ -113,11 +120,16 @@ export function StorageStatsReportToggleButton() {
               overflow="hidden"
               position="relative"
             >
-              <div
+              <Box
                 style={{
                   width: `${(storageEstimate.usage / storageEstimate.quota) * 100}%`,
                 }}
-                className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
+                edges="topStart"
+                fullWidth
+                position="absolute"
+                fill="dot"
+                insetTo="bottom"
+                className="h-4"
               />
             </Stack>
             <SplitRow>
@@ -142,7 +154,7 @@ export function StorageStatsReportToggleButton() {
         </Stack>
       ) : null}
       {chatRuntimeContext.serverHostConfig?.managed ? null : (
-        <Stack textSize="xs" my="2" className="text-red-500">
+        <Stack textSize="xs" my="2" tone="error">
           <Trans
             id="vbl882"
             /* Please export and backup your chats regularly to avoid data lost! <0>Learn how to protect... */ components={{
@@ -158,16 +170,14 @@ export function StorageStatsReportToggleButton() {
           />
         </Stack>
       )}
-      <Stack
-        mt="6"
-        borderTop
-        className="border-gray-200 dark:border-zinc-700"
-        pt="4"
-      >
-        <button
+      <Stack mt="6" borderTop line="zinc" pt="4">
+        <Button
           data-element-id="storage-stats-debug-pages-button"
           type="button"
-          className="flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+          layout="row"
+          tone="gray"
+          scale="sm"
+          className="hover:text-gray-900 dark:hover:text-white"
           onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
         >
           <ChevronRightIcon
@@ -176,9 +186,9 @@ export function StorageStatsReportToggleButton() {
             className={`me-1 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
           />
           <Trans id="7lIehl" /* Debug pages */ />
-        </button>
+        </Button>
         {isExpanded ? (
-          <Stack mt="2" className="ms-5" textSize="sm">
+          <Stack mt="2" ms="5" textSize="sm">
             <TextLink
               data-element-id="storage-stats-debug-storage-link"
               href="/debug/storage"

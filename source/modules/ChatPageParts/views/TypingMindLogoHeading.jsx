@@ -4,6 +4,7 @@ import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
+import { Box } from "../../components/ui/Box.jsx";
 export function TypingMindLogoHeading({ align = "center" }) {
   return (
     <CenteredRow
@@ -39,14 +40,14 @@ export function TypingMindLogoHeading({ align = "center" }) {
             <Text tone="strong" weight="bold" className="font-inter leading-10">
               Typing
             </Text>
-            <span className="text-blue-600 dark:text-blue-400 font-bold font-inter leading-10">
+            <Text tone="link" weight="bold" className="font-inter leading-10">
               Mind
-            </span>
+            </Text>
           </div>
         </Stack>
-        <div className="text-base text-gray-500">
+        <Box textSize="base" tone="captionGray">
           <Trans id="LyDP_G" /* The best frontend for AI */ />
-        </div>
+        </Box>
       </Stack>
     </CenteredRow>
   );

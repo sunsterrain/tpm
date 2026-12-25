@@ -26,7 +26,7 @@ export function AgentEditorStack({
       <Paragraph
         px="2"
         scale="sm"
-        className="cursor-default"
+        cursor="default"
         tone="captionGray"
         weight="semibold"
       >

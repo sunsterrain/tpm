@@ -143,25 +143,31 @@ export function SettingsPanelView() {
         <DisclosureGroup>
           <summary className="cursor-pointer">
             <Row gapX="2">
-              <CenteredRow className="h-6 w-10" shrinkNone>
+              <CenteredRow w="10" className="h-6" shrinkNone>
                 <ChevronRightIcon
                   className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90 dark:text-slate-400"
                   width="16px"
                   height="16px"
                 />
               </CenteredRow>
-              <div className="flex w-full flex-col gap-0.5 text-slate-900 leading-5 dark:text-white">
+              <Stack
+                layout="column"
+                tone="strong"
+                gap="0.5"
+                fullWidth
+                leading="5"
+              >
                 <Text scale="sm" weight="medium">
                   {i18n._({
                     id: "59gGH5" /* Finalize multi-model responses */,
                   })}
                 </Text>
-                <Text scale="sm" className="font-normal" tone="body">
+                <Text scale="sm" weight="normal" tone="body">
                   {i18n._({
                     id: "AYaPRG" /* The default instruction used when combining all responses of a multi-model chat into a sin... */,
                   })}
                 </Text>
-              </div>
+              </Stack>
             </Row>
           </summary>
           <NestedNote>

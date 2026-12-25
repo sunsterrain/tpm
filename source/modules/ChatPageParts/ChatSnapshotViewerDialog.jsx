@@ -91,7 +91,7 @@ export function ChatSnapshotViewerDialog({
       <Column className="h-[80vh]">
         <Column
           responsiveRow
-          className="sm:items-center"
+          alignSm="center"
           justify="between"
           gap="3"
           pb="4"
@@ -121,7 +121,7 @@ export function ChatSnapshotViewerDialog({
               disabled={!chat}
             >
               <RefreshIcon className="w-4 h-4" />
-              <Text hidden className="sm:inline">
+              <Text hidden from="smallInline">
                 <Trans id="EHhaDa" /* Restore as new chat */ />
               </Text>
               <MobileOnlyText>

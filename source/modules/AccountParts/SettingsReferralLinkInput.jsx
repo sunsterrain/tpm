@@ -21,6 +21,12 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Label } from "../components/ui/Label.jsx";
+import { List } from "../components/ui/List.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function SettingsReferralLinkInput() {
   const [isLoading, setIsLoading] = useState(true);
   const [state, setState] = useState(null);
@@ -82,12 +88,22 @@ export function SettingsReferralLinkInput() {
     return (
       <div>
         <AccountView4 />
-        <div className="text-sm text-red-600 dark:text-red-400 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20">
+        <Box
+          tone="danger"
+          fill="red"
+          rounded="xl"
+          textSize="sm"
+          px="4"
+          py="3"
+          bordered
+          line="danger"
+          className="dark:border-red-500/20"
+        >
           {state ||
             i18n._({
               id: "fWsBTs" /* Something went wrong. Please try again. */,
             })}
-        </div>
+        </Box>
       </div>
     );
   const { link, friendsPurchased, totalGBEarned, recentReferrals } = referral;
@@ -139,20 +155,37 @@ export function SettingsReferralLinkInput() {
           friendsPurchased={friendsPurchased}
         />
       </ResponsiveGrid>
-      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+      <Label
+        tone="soft"
+        caps
+        layout="block"
+        textSize="xs"
+        weight="semibold"
+        mb="2"
+      >
         <Trans id="GLkg7p" /* Your unique link */ />
-      </label>
+      </Label>
       <Stack position="relative" mb="3">
-        <input
+        <Field
           data-element-id="settings-referral-link-input"
           ref={inputRef}
           type="text"
           readOnly={true}
           value={link}
           onClick={(event) => event.target.select()}
-          className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-sm placeholder:text-slate-400 dark:placeholder:text-slate-400 ps-4 pe-28 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-12 w-full font-mono truncate"
+          layout="filled"
+          fill="slate"
+          tone="strong"
+          rounded="xl"
+          fullWidth
+          text="sm"
+          ps="4"
+          h="12"
+          hint="slateLight"
+          mono
+          className="dark:placeholder:text-slate-400 pe-28 grow truncate"
         />
-        <button
+        <Button
           data-element-id="settings-referral-copy-button"
           type="button"
           onClick={handleClick}
@@ -166,10 +199,18 @@ export function SettingsReferralLinkInput() {
                   id: "y1eoq1" /* Copy link */,
                 })
           }
-          className="absolute end-1.5 top-1.5 bottom-1.5 px-3 inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600"
+          hoverFill="suffix"
+          layout="inlineCenter"
+          tone="heading"
+          rounded="lg"
+          transition="colors"
+          padding="narrow"
+          position="absolute"
+          outlineColor="blue"
+          className="end-1.5 top-1.5 bottom-1.5"
         >
           <CopyIcon className="w-4 h-4" />
-          <Text className="ms-2" scale="sm" weight="semibold">
+          <Text ms="2" scale="sm" weight="semibold">
             {isCopied
               ? i18n._({
                   id: "PiH3UR" /* Copied! */,
@@ -178,7 +219,7 @@ export function SettingsReferralLinkInput() {
                   id: "he3ygx" /* Copy */,
                 })}
           </Text>
-        </button>
+        </Button>
       </Stack>
       <ResponsiveGrid columns={3} gap={2} mb="8">
         <AccountActionButton
@@ -242,78 +283,88 @@ export function SettingsReferralLinkInput() {
             level={4}
             scale="xs"
             weight="semibold"
-            className="uppercase tracking-wide"
+            caps
             tone="soft"
             mb="2"
           >
             <Trans id="MVQNt0" /* Recent referrals */ />
           </Heading>
-          <ul className="divide-y divide-slate-200 dark:divide-white/10 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
+          <List
+            divide="glass"
+            line="slateGlass"
+            rounded="2xl"
+            overflow="hidden"
+            bordered
+          >
             {recentReferrals.map((recentReferral, index) => (
-              <SplitRow
-                as="li"
-                px="4"
-                py="3"
-                className="bg-white dark:bg-zinc-900"
-                key={index}
-              >
+              <SplitRow as="li" px="4" py="3" fill="page" key={index}>
                 <Row gap="3" minZero>
-                  <span className="w-8 h-8 rounded-full bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center text-xs font-bold flex-shrink-0">
-                    +0.5
-                  </span>
                   <Text
-                    scale="sm"
-                    className="text-slate-700 dark:text-slate-200"
-                    truncate
+                    tone="positive"
+                    layout="row"
+                    box="8"
+                    scale="xs"
+                    weight="bold"
+                    rounded="full"
+                    justify="center"
+                    shrinkNone
+                    className="bg-green-50 dark:bg-green-500/10"
                   >
+                    +0.5
+                  </Text>
+                  <Text scale="sm" tone="heading" truncate>
                     {recentReferral.maskedEmail}
                   </Text>
                 </Row>
-                <Text scale="xs" tone="soft" className="ms-2 flex-shrink-0">
+                <Text scale="xs" tone="soft" ms="2" shrinkNone>
                   {recentReferral.createdAt
                     ? new Date(recentReferral.createdAt).toLocaleDateString()
                     : ""}
                 </Text>
               </SplitRow>
             ))}
-          </ul>
+          </List>
         </div>
       ) : (
         <Stack
           rounded="2xl"
           bordered
-          className="border-dashed border-slate-300 dark:border-white/10"
+          dashed
+          className="border-slate-300 dark:border-white/10"
           px="6"
           py="8"
           textAlign="center"
         >
-          <div className="mx-auto w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-slate-500 flex items-center justify-center mb-3">
+          <Stack
+            tone="faint"
+            fill="slateSoft"
+            box="10"
+            layout="row"
+            align="center"
+            justify="center"
+            rounded="xl"
+            mb="3"
+            mx="auto"
+          >
             <GiftIcon width="20px" height="20px" />
-          </div>
-          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
+          </Stack>
+          <Paragraph
+            tone="bodyLight"
+            scale="sm"
+            maxWidth="sm"
+            className="mx-auto"
+          >
             <Trans
               id="PWOdIg" /* No referrals yet. Share your link to get started — every friend who buys a license adds 0.... */
             />
-          </p>
+          </Paragraph>
         </Stack>
       )}
-      <Stack
-        mt="6"
-        pt="4"
-        borderTop
-        className="border-slate-200 dark:border-white/10"
-      >
-        <Heading
-          level={4}
-          scale="xs"
-          weight="semibold"
-          className="uppercase tracking-wide"
-          tone="soft"
-          mb="2"
-        >
+      <Stack mt="6" pt="4" borderTop line="slateGlass">
+        <Heading level={4} scale="xs" weight="semibold" caps tone="soft" mb="2">
           <Trans id="4Y5H-g" /* Terms */ />
         </Heading>
-        <ul className="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 list-disc ps-5">
+        <List tone="soft" space="1.5" textSize="xs" ps="5" marker="disc">
           <li>
             <Trans
               id="IhPzAI"
@@ -330,7 +381,7 @@ export function SettingsReferralLinkInput() {
               id="B7Vt1l" /* The 0.5 GB bonus will be removed from your account if your friend requests a refund for th... */
             />
           </li>
-        </ul>
+        </List>
       </Stack>
     </div>
   );

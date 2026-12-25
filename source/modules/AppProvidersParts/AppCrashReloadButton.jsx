@@ -5,6 +5,8 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function AppCrashReloadButton() {
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
   const [json, setJson] = useState("");
@@ -19,7 +21,7 @@ export function AppCrashReloadButton() {
   };
   const localeString = json.length.toLocaleString(i18n.locale);
   return (
-    <Stack my="4" className="max-w-xl" mx="auto">
+    <Stack my="4" maxWidth="xl" mx="auto">
       <Stack textAlign="center">
         <ActionButton
           data-element-id="app-crash-reload-button"
@@ -45,14 +47,18 @@ export function AppCrashReloadButton() {
         data-element-id="app-crash-recovery-options-panel"
         className="space-y-8 text-center p-4 rounded-md border border-gray-200 my-4"
       >
-        <summary
+        <SummaryLine
           data-element-id="app-crash-recovery-options-toggle-button"
-          className="my-4 text-lg font-semibold cursor-pointer hover:underline"
+          scale="lg"
+          weight="semibold"
+          my="4"
+          cursor="pointer"
+          underlineOnHover
         >
           {i18n._({
             id: "fkybqT" /* View Recovery Options */,
           })}
-        </summary>
+        </SummaryLine>
         <div>
           <ActionButton
             data-element-id="app-crash-dump-data-button"
@@ -88,9 +94,13 @@ export function AppCrashReloadButton() {
                 })}
               </Text>
             </Stack>
-            <textarea
+            <TextAreaField
               data-element-id="app-crash-data-dump-textarea"
-              className="w-full h-64 p-2 border border-gray-200 rounded-md"
+              rounded="md"
+              fullWidth
+              bordered
+              p="2"
+              className="h-64 border-gray-200"
               value={json}
             />
           </Stack>
@@ -111,13 +121,13 @@ export function AppCrashReloadButton() {
               })}
             </span>
           </ActionButton>
-          <Stack textSize="sm" my="2" className="text-red-500">
+          <Stack textSize="sm" my="2" tone="error">
             {i18n._({
               id: "UNK4YR" /* This will return the app to its factory settings. All local data will be deleted and the a... */,
             })}
           </Stack>
           {isConfirmingClear ? (
-            <Stack textSize="sm" my="2" className="text-red-500">
+            <Stack textSize="sm" my="2" tone="error">
               {i18n._({
                 id: "hDPtsF" /* Are you sure you want to do this? This will cause data loss! */,
               })}

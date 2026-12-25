@@ -8,6 +8,8 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function component(
   { _, enabled2: enabled, locked, response },
   { key, enabled: enabled3, setEnabled, label, description, checkValue },
@@ -79,23 +81,23 @@ export function component(
         shrinkNone
         fullWidth
       >
-        <span
-          className={joinClassNames(
-            "inline-flex shrink-0 h-6 w-11 items-center justify-center",
-            statusDetails.className,
-          )}
+        <Text
+          layout="inlineCenter"
+          noShrink
+          w="11"
+          className={joinClassNames("h-6", statusDetails.className)}
           data-tooltip-id="global"
           data-tooltip-content={statusDetails.tooltip}
           data-tooltip-place="top"
         >
           {statusDetails.icon}
-        </span>
+        </Text>
         <Stack fullWidth>
           <div className="ms-2">{label}</div>
           {description ? (
-            <div className="ms-2 text-gray-500 text-xs w-full">
+            <Box fullWidth textSize="xs" tone="captionGray" ms="2">
               {description}
-            </div>
+            </Box>
           ) : null}
         </Stack>
       </Stack>

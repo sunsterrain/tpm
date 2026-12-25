@@ -4,7 +4,6 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ExternalLinkIcon } from "../icons/ExternalLinkIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import "../ChatPage.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { handleI18nText } from "../ProviderSettings.jsx";
 import { splitProviderSettings, maskSecret } from "../ProviderCatalog.jsx";
@@ -19,6 +18,8 @@ import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function ProviderFormField({
   provider,
   settings,
@@ -92,7 +93,7 @@ export function ProviderFormField({
                 text: setting.label,
               })}
               {required ? (
-                <Text tone="error" className="ms-1">
+                <Text tone="error" ms="1">
                   *
                 </Text>
               ) : null}
@@ -101,7 +102,8 @@ export function ProviderFormField({
               <Paragraph
                 scale="xs"
                 tone="body"
-                className="leading-5 text-balance"
+                leading="5"
+                className="text-balance"
               >
                 {handleI18nText({
                   i18n,
@@ -147,18 +149,21 @@ export function ProviderFormField({
               text: setting.label,
             })}
             {required ? (
-              <Text tone="error" className="ms-1">
+              <Text tone="error" ms="1">
                 *
               </Text>
             ) : null}
           </span>
           {provider.guideURL && showGuideURL ? (
-            <a
+            <Anchor
               data-element-id="provider-settings-form-guide-link"
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"
+              tone="faint"
+              hoverTone="accentLight"
+              noShrink
+              transition="colors"
               data-tooltip-id="global"
               data-tooltip-content={CoreI18n._({
                 id: "R70oN4" /* Learn how to get your API key */,
@@ -168,11 +173,11 @@ export function ProviderFormField({
               })}
             >
               <ExternalLinkIcon width={14} height={14} />
-            </a>
+            </Anchor>
           ) : null}
         </FieldLabel>
         {setting.description ? (
-          <Paragraph scale="xs" tone="body" className="leading-5">
+          <Paragraph scale="xs" tone="body" leading="5">
             {handleI18nText({
               i18n,
               text: setting.description,
@@ -180,12 +185,31 @@ export function ProviderFormField({
           </Paragraph>
         ) : null}
         {isMissing ? (
-          <div className="mt-2 rounded-xl h-11 w-full overflow-hidden text-start cursor-text bg-slate-200/60 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow border-none focus:ring-inset py-2 border border-gray-300  sm:text-sm dark:border-gray-500 dark:bg-zinc-700  flex items-center gap-2 min-w-0">
+          <Stack
+            textSize="field"
+            tone="strong"
+            layout="row"
+            align="center"
+            gap="2"
+            fullWidth
+            minZero
+            rounded="xl"
+            textAlign="start"
+            mt="2"
+            px="3"
+            py="2"
+            overflow="hidden"
+            bordered
+            line="medium"
+            h="11"
+            growToFill
+            className="cursor-text bg-slate-200/60 dark:bg-white/10 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:ring-blue-600 focus:ring-2 border-none focus:ring-inset dark:border-gray-500 dark:bg-zinc-700"
+          >
             <Text dir="ltr" truncate>
               {maskSecretResult}
             </Text>
             {isMissing2 ? (
-              <button
+              <Button
                 data-element-id="provider-settings-form-change-button"
                 type="button"
                 disabled={disabled}
@@ -200,15 +224,16 @@ export function ProviderFormField({
                     isPassword: matches,
                   })
                 }
-                className={joinClassNames(
-                  "ms-auto text-blue-500 whitespace-nowrap disabled:opacity-50",
-                  disabled ? "" : "hover:underline",
-                )}
+                wrap="nowrap"
+                tone="accentLight"
+                fadedWhenDisabled
+                ms="auto"
+                underlineOnHover={!disabled}
               >
                 <Trans id="o-XJ9D" /* Change */ />
-              </button>
+              </Button>
             ) : null}
-          </div>
+          </Stack>
         ) : (
           <Row mt="2" gap="2" align="none">
             <Field
@@ -222,7 +247,8 @@ export function ProviderFormField({
               padding="x4"
               fullWidth
               text="sm"
-              className="h-11 placeholder:opacity-50"
+              h="11"
+              className="placeholder:opacity-50"
               value={draftSetting2}
               onChange={(event) =>
                 handleSettingFieldChange({
@@ -286,10 +312,10 @@ export function ProviderFormField({
             transition="colors"
             scale="xs"
             antialiased
-            className={joinClassNames(
-              "text-blue-600 dark:text-blue-500 disabled:opacity-50",
-              disabled ? "" : "hover:underline",
-            )}
+            tone="accent"
+            fadedWhenDisabled
+            underlineOnHover={!disabled}
+            className="dark:text-blue-500"
           >
             <span>
               {showChevronUpIcon ? (
@@ -310,14 +336,22 @@ export function ProviderFormField({
             )}
           </Button>
           {showChevronUpIcon ? (
-            <div className="pt-2 border-s border-slate-200 dark:border-slate-800 ms-1.5 ps-4 space-y-4">
+            <Box
+              space="4"
+              pt="2"
+              line="slateLight"
+              ps="4"
+              ms="1.5"
+              sideLine="start"
+              className="dark:border-slate-800"
+            >
               {optionalSettings.map((optionalSetting) =>
                 renderStack({
                   setting: optionalSetting,
                   required: false,
                 }),
               )}
-            </div>
+            </Box>
           ) : null}
         </Stack>
       ) : null}

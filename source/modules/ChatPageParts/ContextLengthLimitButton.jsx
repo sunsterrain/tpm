@@ -3,17 +3,21 @@ import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ContextLengthLimitButton({ skippedMessagesCount, model }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <Stack px="4" textAlign="end" mt="6">
-      <button
+      <Button
         data-element-id="context-length-limit-button"
         onClick={() => setIsOpen(true)}
-        className="text-gray-500 text-xs italic text-end hover:underline"
+        scale="xs"
+        tone="captionGray"
+        underlineOnHover
+        className="italic text-end"
       >
         <Trans id="OI8spO" /* Context length limit reached */ />
-      </button>
+      </Button>
       <AppDialog
         data-element-id="context-length-limit-dialog"
         open={isOpen}

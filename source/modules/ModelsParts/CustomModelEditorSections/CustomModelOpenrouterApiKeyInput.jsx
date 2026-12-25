@@ -48,7 +48,8 @@ export function CustomModelOpenrouterApiKeyInput({
             data-element-id="custom-model-openrouter-load-button"
             onClick={handleClick}
             disabled={isDisabled || !openRouterAPIKey}
-            className="!h-11 flex-shrink-0"
+            height="11"
+            className="flex-shrink-0"
           >
             {isDisabled ? <LoadingSpinner /> : null}
             <span>
@@ -56,13 +57,7 @@ export function CustomModelOpenrouterApiKeyInput({
             </span>
           </ThemedButton>
         </Column>
-        <Row
-          mt="2"
-          align="start"
-          gap="1.5"
-          textSize="xs"
-          className="text-gray-500 dark:text-gray-400"
-        >
+        <Row mt="2" align="start" gap="1.5" textSize="xs" tone="grayMuted">
           <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
           <p>
             <Trans

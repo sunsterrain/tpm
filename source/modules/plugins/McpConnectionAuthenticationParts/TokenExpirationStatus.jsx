@@ -11,7 +11,7 @@ export function TokenExpirationStatus({ expirationInfo }) {
       data-tooltip-content={_({
         id: "2YNPhJ" /* This MCP server does not support OAuth token refresh. You will need to manually re-authent... */,
       })}
-      className="ms-2"
+      ms="2"
       layout="inlineFlex"
       extraClassName="items-center"
       gap="1"
@@ -24,14 +24,14 @@ export function TokenExpirationStatus({ expirationInfo }) {
           </span>
         </>
       ) : (
-        <span className="text-gray-600 dark:text-gray-400">
+        <Text tone="gray">
           <Trans
             id="N4l-VD"
             /* (expires in {remainingTime}) */ values={{
               remainingTime,
             }}
           />
-        </span>
+        </Text>
       )}
     </Text>
   );

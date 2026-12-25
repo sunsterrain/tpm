@@ -28,6 +28,7 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function GlobalModelSettings() {
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
   const [defaultSystemMessage, setDefaultSystemMessage] =
@@ -59,7 +60,7 @@ export function GlobalModelSettings() {
           layout="row"
           gap="2"
           antialiased
-          className="leading-5"
+          leading="5"
         >
           {isMultiModel ? (
             <Trans id="r_OXi2" /* Default primary model */ />
@@ -67,7 +68,7 @@ export function GlobalModelSettings() {
             <Trans id="OtTlfU" /* Default model */ />
           )}
         </Paragraph>
-        <div className="max-w-md w-full">
+        <Box fullWidth maxWidth="md">
           <ModelSelector
             model={model}
             setModel={(model) => {
@@ -79,7 +80,7 @@ export function GlobalModelSettings() {
             }}
             allModels={installedModels}
           />
-        </div>
+        </Box>
       </Column>
       {isChatFeatureEnabledResult ? (
         <Column gap="2">
@@ -89,7 +90,8 @@ export function GlobalModelSettings() {
               textSize="sm"
               weight="semibold"
               gap="2"
-              className="text-slate-900 leading-5 dark:text-white"
+              tone="strong"
+              leading="5"
             >
               <Trans id="WUMeSt" /* System instruction */ />{" "}
               <LinkButton
@@ -122,7 +124,17 @@ export function GlobalModelSettings() {
                 onConfirmed={() =>
                   setDefaultSystemMessage2(defaultSystemMessage)
                 }
-                className="text-sm sm:text-base whitespace-nowrap antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
+                hoverFill="redPressed"
+                rounded="xl"
+                weight="semibold"
+                scale="sm"
+                padding="wide"
+                wrap="nowrap"
+                antialiased
+                tone="white"
+                fill="redStrong"
+                h="10"
+                scaleSm="base"
                 confirmText={() => (
                   <span
                     data-tooltip-id="global"

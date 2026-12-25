@@ -17,9 +17,20 @@ import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 function McpConnectorSettings({ type }) {
   return (
-    <div className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white">
+    <Stack
+      fill="slate"
+      box="8"
+      layout="row"
+      align="center"
+      justify="center"
+      noShrink
+      rounded="full"
+      tone="slateBody"
+      className="dark:text-white"
+    >
       {type === "mcp" || type === "mcp_http" ? (
         <HammerIcon className="w-4 h-4" />
       ) : type === "javascript" ? (
@@ -28,7 +39,7 @@ function McpConnectorSettings({ type }) {
         <GlobeIcon className="w-4 h-4" />
       ) : (
         <Text
-          className="text-[10px]"
+          scale="tiny"
           weight="semibold"
           extraClassName="bg-blue-100 text-blue-800"
           px="1.5"
@@ -38,7 +49,7 @@ function McpConnectorSettings({ type }) {
           {type?.substring(0, 2).toUpperCase() || "?"}
         </Text>
       )}
-    </div>
+    </Stack>
   );
 }
 function McpConnectorCredentialsForm({
@@ -108,9 +119,17 @@ function McpConnectorCredentialsForm({
           />
         </GrayCaption>
       </Stack>
-      <div
+      <Box
+        fill="raised"
+        space="4"
+        padding="4"
+        rounded="lg"
+        textSize="sm"
+        bordered
+        line="medium"
+        shadow="md"
         className={joinClassNames(
-          "text-sm space-y-4 p-4 rounded-lg border border-gray-300 dark:border-gray-500 bg-white dark:bg-zinc-800 shadow-md",
+          "dark:border-gray-500",
           hasUnsavedChanges() ? "outline outline-2 outline-orange-500" : "",
         )}
       >
@@ -130,7 +149,8 @@ function McpConnectorCredentialsForm({
               scale="field"
               rounded="md"
               layout="none"
-              className="dark:border-gray-500 dark:focus:border-blue-500"
+              focusLineDark="blue"
+              className="dark:border-gray-500"
               autoComplete="off"
               value={connectorURL}
               onChange={(event) => setConnectorURL(event.target.value)}
@@ -160,7 +180,9 @@ function McpConnectorCredentialsForm({
           </GreenSmallBlock>
         ) : null}
         {text ? (
-          <div className="text-red-500 text-sm line-clamp-3">{text}</div>
+          <Box textSize="sm" tone="error" lineClamp="3">
+            {text}
+          </Box>
         ) : null}
         {hasUnsavedChanges() ? (
           <SplitRow gap="2" my="4">
@@ -220,7 +242,7 @@ function McpConnectorCredentialsForm({
             </ActionButton>
           </SplitRow>
         ) : null}
-      </div>
+      </Box>
     </Stack>
   );
 }

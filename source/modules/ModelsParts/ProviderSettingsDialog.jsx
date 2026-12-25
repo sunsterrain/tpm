@@ -214,7 +214,8 @@ export const ProviderSettingsDialog = ({
               onClick={onClose}
               disabled={loading}
               theme="slate"
-              className="flex-1 md:flex-none"
+              grow="equal"
+              className="md:flex-none"
             >
               <Trans id="yz7wBu" /* Close */ />
             </ThemedButton>

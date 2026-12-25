@@ -7,7 +7,9 @@ export function LoginOauthButton({ connection }) {
       <ThemedButton
         data-element-id="login-oauth-button"
         data-element-key={connection.id}
-        className="!h-11 w-full !text-sm"
+        fullWidth
+        text="sm"
+        height="11"
         theme="outline"
         onClick={() => {
           window.localStorage.setItem("returnURL", window.location.href);

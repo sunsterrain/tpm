@@ -30,6 +30,8 @@ import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function StaticCategoryNavigation({
   mustSignIn,
   showAgents,
@@ -73,15 +75,25 @@ export function StaticCategoryNavigation({
                 data-element-id="static-category-navigation"
               >
                 {filteredAgents.map((agent) => (
-                  <button
+                  <Button
                     data-element-id="agents-category-nav-item"
                     data-element-key={agent.id}
                     onClick={() => handleSelectAgent(agent.id)}
+                    padding="slim"
+                    rounded="md"
+                    weight="medium"
+                    fullWidth
+                    transition="all"
+                    scale="sm"
+                    align="start"
+                    cursor="default"
+                    truncate
+                    outlineColor="blueBright"
                     className={joinClassNames(
+                      "max-w-[180px] dark:hover:bg-gray-600/70",
                       selectedCategory === agent.id
                         ? "bg-blue-100 dark:bg-gray-600/70"
                         : "hover:bg-gray-200",
-                      "text-sm w-full truncate max-w-[180px] text-start font-medium cursor-default px-2 py-2 transition-all rounded-md dark:hover:bg-gray-600/70 focus-visible:outline-blue-500",
                     )}
                     aria-current={selectedCategory === agent.id || undefined}
                     key={agent.id}
@@ -92,7 +104,7 @@ export function StaticCategoryNavigation({
                         0: agent.title,
                       }}
                     />
-                  </button>
+                  </Button>
                 ))}
               </Column>
             </Viewport>
@@ -111,7 +123,19 @@ export function StaticCategoryNavigation({
             {filteredAgents?.length > 0 ? (
               <>
                 <Row justify="end" spaceX="4" mb="2">
-                  <div className="text-gray-500 opacity-0 pointer-events-none @[640px]:pointer-events-auto @[640px]:opacity-100 hover:bg-gray-100 group flex sm:justify-center rounded transition-colors w-fit dark:hover:bg-zinc-700">
+                  <Stack
+                    hoverFill="grayZinc"
+                    layout="row"
+                    rounded="base"
+                    fitWidth
+                    group
+                    tone="captionGray"
+                    transition="colors"
+                    clickThrough
+                    opacity="none"
+                    justifySm="center"
+                    className="@[640px]:pointer-events-auto @[640px]:opacity-100"
+                  >
                     {[
                       {
                         id: "list",
@@ -137,7 +161,7 @@ export function StaticCategoryNavigation({
                         <item.icon className="h-4 w-4 shrink-0" />
                       </button>
                     ))}
-                  </div>
+                  </Stack>
                   <select
                     data-element-id="sort-characters"
                     className="block w-fit rounded-md py-1.5 ps-2 pe-8 text-gray-700 dark:text-white border border-gray-200 dark:border-zinc-600 dark:bg-zinc-800 text-sm focus:ring-0 focus:border-gray-200 dark:focus:border-zinc-600"
@@ -166,9 +190,9 @@ export function StaticCategoryNavigation({
                       key={agent.id}
                     >
                       <Row group mb="4">
-                        <div className="text-2xl font-semibold">
+                        <Box textSize="2xl" weight="semibold">
                           {agent.title}
-                        </div>
+                        </Box>
                       </Row>
                       {((
                         agents,
@@ -178,13 +202,15 @@ export function StaticCategoryNavigation({
                       ) => {
                         const items = sortAgents(agents, characterListSortBy);
                         return (
-                          <div
-                            className={joinClassNames(
-                              "",
+                          <Stack
+                            layout="grid"
+                            gap="4"
+                            columns="1"
+                            className={
                               characterListLayout === "list"
-                                ? "grid grid-cols-1 gap-4"
-                                : "grid @[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4 grid-cols-1 gap-4",
-                            )}
+                                ? ""
+                                : "@[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4"
+                            }
                           >
                             {items.map((character) => {
                               const length =
@@ -194,7 +220,7 @@ export function StaticCategoryNavigation({
                                 character.type !== "system" &&
                                 showButtons.includes("edit");
                               return (
-                                <div
+                                <Stack
                                   data-element-id="one-ai-character-block"
                                   data-element-key={character.id}
                                   onClick={() => {
@@ -202,12 +228,19 @@ export function StaticCategoryNavigation({
                                       setEditingCharacter(character);
                                     }
                                   }}
-                                  className={joinClassNames(
-                                    length
-                                      ? "cursor-pointer"
-                                      : "cursor-default",
-                                    "border w-full border-gray-200 rounded-xl overflow-hidden p-4 text-start flex flex-col items-start justify-between hover:shadow-md transition-all dark:border-gray-600",
-                                  )}
+                                  layout="column"
+                                  line="grayMid"
+                                  align="start"
+                                  justify="between"
+                                  fullWidth
+                                  padding="4"
+                                  rounded="xl"
+                                  textAlign="start"
+                                  overflow="hidden"
+                                  bordered
+                                  transition="all"
+                                  cursor={length ? "pointer" : "default"}
+                                  className="hover:shadow-md"
                                   key={character.id}
                                 >
                                   <Row
@@ -228,7 +261,7 @@ export function StaticCategoryNavigation({
                                       gap="1"
                                     >
                                       <SplitRow
-                                        className="leading-5"
+                                        leading="5"
                                         textSize="lg"
                                         weight="semibold"
                                         fullWidth
@@ -239,20 +272,27 @@ export function StaticCategoryNavigation({
                                         </div>
                                         {character.premium &&
                                         !canUsePremiumAgents ? (
-                                          <span
+                                          <Text
                                             data-tooltip-id="global"
                                             data-tooltip-content={i18n._({
                                               id: "gmIkCC" /* This is a premium agent. Please buy a license to chat with it. */,
                                             })}
-                                            className="ms-auto text-orange-500"
+                                            tone="warning"
+                                            ms="auto"
                                           >
                                             <LockFilledIcon className="h-4 w-4 shrink-0" />
-                                          </span>
+                                          </Text>
                                         ) : null}
                                       </SplitRow>
-                                      <div className="text-xs text-gray-500 mb-auto whitespace-pre-line line-clamp-2">
+                                      <Box
+                                        textSize="xs"
+                                        tone="captionGray"
+                                        lineClamp="2"
+                                        preLine
+                                        className="mb-auto"
+                                      >
                                         {character.description}
-                                      </div>
+                                      </Box>
                                     </Column>
                                   </Row>
                                   <SplitRow
@@ -261,7 +301,8 @@ export function StaticCategoryNavigation({
                                     pt="3.5"
                                     fullWidth
                                     borderTop
-                                    className="border-gray-100 dark:border-zinc-800"
+                                    line="grayFaint"
+                                    className="dark:border-zinc-800"
                                   >
                                     {showButtons && showButtons.length ? (
                                       <Row
@@ -366,7 +407,9 @@ export function StaticCategoryNavigation({
                                               scheduleSync();
                                               deleteAllCharacterVersions();
                                             }}
-                                            className="text-red-500 p-1.5 focus-visible:outline-red-500"
+                                            padding="iconLg"
+                                            tone="error"
+                                            outlineColor="red"
                                             confirmText={() => (
                                               <Text
                                                 aria-label={i18n._({
@@ -377,7 +420,7 @@ export function StaticCategoryNavigation({
                                                 })}
                                                 data-tooltip-id="global"
                                                 padding="1.5"
-                                                className="-m-1.5"
+                                                pull="1.5"
                                                 scale="sm"
                                                 weight="medium"
                                                 block
@@ -389,7 +432,7 @@ export function StaticCategoryNavigation({
                                               </Text>
                                             )}
                                           >
-                                            <span
+                                            <Text
                                               aria-label={i18n._({
                                                 id: "t_YqKh" /* Remove */,
                                               })}
@@ -397,24 +440,33 @@ export function StaticCategoryNavigation({
                                                 id: "t_YqKh" /* Remove */,
                                               })}
                                               data-tooltip-id="global"
-                                              className="p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"
+                                              tone="grayFaint"
+                                              block
+                                              padding="1.5"
+                                              pull="1.5"
+                                              className="hover:text-red-500 dark:hover:text-red-500"
                                             >
                                               <TrashIcon className="h-[18px] w-[18px]" />
-                                            </span>
+                                            </Text>
                                           </ConfirmationButton>
                                         ) : null}
                                         {showButtons?.includes("add") ? null : (
-                                          <button
+                                          <Button
                                             data-element-id="agents-card-pin-button"
                                             data-element-key={character.id}
+                                            padding="iconLg"
+                                            outlineOffset
+                                            blockedWhenDisabled
+                                            outlineColor="blueBright"
+                                            disabledTone="pale"
                                             className={joinClassNames(
+                                              "disabled:select-none",
                                               isAgentPinned({
                                                 character,
                                                 characterSettings,
                                               })
                                                 ? "text-blue-500 opacity-100"
                                                 : "text-gray-400 hover:text-black dark:hover:text-white",
-                                              "p-1.5 focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none",
                                             )}
                                             id={`pin-character-${character.id}`}
                                             onClick={(event) => {
@@ -505,11 +557,11 @@ export function StaticCategoryNavigation({
                                             ) : (
                                               <PinOutlineIcon className="w-[18px] h-[18px]" />
                                             )}
-                                          </button>
+                                          </Button>
                                         )}
                                       </Row>
                                     ) : null}
-                                    <button
+                                    <Button
                                       data-element-id="chat-with-agent-button"
                                       onClick={() => {
                                         setTimeout(() => {
@@ -533,15 +585,30 @@ export function StaticCategoryNavigation({
                                         boxShadow:
                                           "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
                                       }}
-                                      className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
+                                      padding="tight"
+                                      tone="grayQuiet"
+                                      fill="grayDim"
+                                      hoverFill="grayStrong"
+                                      hoverTone="black"
+                                      rounded="full"
+                                      weight="medium"
+                                      transition="all"
+                                      scale="xs"
+                                      wrap="nowrap"
+                                      outlineOffset
+                                      blockedWhenDisabled
+                                      ms="auto"
+                                      outlineColor="blueBright"
+                                      disabledTone="pale"
+                                      className="disabled:select-none"
                                     >
                                       <Trans id="Qy8_Ab" /* Chat now */ />
-                                    </button>
+                                    </Button>
                                   </SplitRow>
-                                </div>
+                                </Stack>
                               );
                             })}
-                          </div>
+                          </Stack>
                         );
                       })(agent.data, {
                         showButtons: allowEditCreate

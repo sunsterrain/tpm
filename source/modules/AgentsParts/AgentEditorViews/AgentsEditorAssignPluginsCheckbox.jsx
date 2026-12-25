@@ -9,6 +9,9 @@ import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function AgentsEditorAssignPluginsCheckbox({
   agentEditorRenderers,
   _,
@@ -32,7 +35,7 @@ export function AgentsEditorAssignPluginsCheckbox({
       <Paragraph
         px="2"
         scale="sm"
-        className="cursor-default"
+        cursor="default"
         tone="captionGray"
         weight="semibold"
       >
@@ -71,15 +74,19 @@ export function AgentsEditorAssignPluginsCheckbox({
               }}
             />
             {enabled ? (
-              <div className="space-y-5 ps-4">
+              <Box space="5" ps="4">
                 {agentEditorStateValue.length > 0 ? (
                   <Stack space="2">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-red-500">
+                    <Box caps textSize="xs" weight="semibold" tone="error">
                       <Trans id="jqzUyM" /* Unavailable */ />
-                      <span className="ms-1 font-medium normal-case tracking-normal">
+                      <Text
+                        weight="medium"
+                        ms="1"
+                        className="normal-case tracking-normal"
+                      >
                         ({agentEditorStateValue.length})
-                      </span>
-                    </div>
+                      </Text>
+                    </Box>
                     <Stack space="2">
                       {agentEditorStateValue.map((item) => (
                         <SplitRow gap="2" key={item.id}>
@@ -100,7 +107,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                                 <span className="line-through">
                                   {item.title || item.id}
                                 </span>{" "}
-                                <button
+                                <Button
                                   data-element-id="agents-editor-unavailable-plugin-remove-button"
                                   data-element-key={item.id}
                                   type="button"
@@ -113,14 +120,17 @@ export function AgentsEditorAssignPluginsCheckbox({
                                       return result;
                                     });
                                   }}
-                                  className="text-sm font-semibold text-red-600 hover:underline"
+                                  weight="semibold"
+                                  scale="sm"
+                                  tone="red"
+                                  underlineOnHover
                                   data-tooltip-id="global"
                                   data-tooltip-content={_({
                                     id: "jGH3eg" /* This item is no longer available. */,
                                   })}
                                 >
                                   <Trans id="t_YqKh" /* Remove */ />
-                                </button>
+                                </Button>
                               </span>
                             }
                             enabled={true}
@@ -168,7 +178,8 @@ export function AgentsEditorAssignPluginsCheckbox({
                     mx="auto"
                     textAlign="center"
                     bordered
-                    className="border-dashed dark:border-zinc-700"
+                    dashed
+                    className="dark:border-zinc-700"
                     padding="3"
                     rounded="md"
                     extraClassName="text-gray-500"
@@ -187,7 +198,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                     </TextLink>
                   </WrappingRow>
                 ) : null}
-              </div>
+              </Box>
             ) : null}
           </>
         ),

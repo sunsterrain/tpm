@@ -192,7 +192,7 @@ export function SettingsAzureWhisperAdvancedButton() {
               </GreenSmallBlock>
             ) : null}
           </Stack>
-          <Stack textSize="xs" className="text-gray-500" my="4">
+          <Stack textSize="xs" tone="captionGray" my="4">
             <Trans
               id="743mE0" /* Note: You pay for your own API usage directly to Azure. API requests to Azure are sent dir... */
             />

@@ -40,6 +40,7 @@ import { SettingsExtensionsLearnMoreLink } from "./SettingsExtensionsLearnMoreLi
 import { Stack } from "../components/ui/Stack.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function SettingsPanelContent({
   userDataStoreRef,
   onStartChangeApparanceSettings,
@@ -66,7 +67,7 @@ export function SettingsPanelContent({
     !!user2 &&
     user2.externalUserID !== "anonymous";
   return (
-    <div className="text-sm max-w-4xl">
+    <Box textSize="sm" maxWidth="4xl">
       <SettingsNavigation
         sections={[
           {
@@ -366,6 +367,6 @@ export function SettingsPanelContent({
               ]),
         ]}
       />
-    </div>
+    </Box>
   );
 }

@@ -49,7 +49,7 @@ export function PromotionCountdown({ className, promotion = null }) {
       )}
     >
       <Trans id="NuXUDA" /* Ends in */ />{" "}
-      <Text weight="semibold" className="tabular-nums">
+      <Text weight="semibold" tabular>
         {_({
           id: "88vBQO" /* {days}d {hours}h {minutes}m {seconds}s */,
           values: {

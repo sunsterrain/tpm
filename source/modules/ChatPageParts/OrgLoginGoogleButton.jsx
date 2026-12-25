@@ -87,7 +87,9 @@ export function OrgLoginGoogleButton() {
     <div>
       <ThemedButton
         data-element-id="org-login-google-button"
-        className="!h-11 w-full !text-sm"
+        fullWidth
+        text="sm"
+        height="11"
         theme="outline"
         onClick={handleClick}
         disabled={isDisabled}

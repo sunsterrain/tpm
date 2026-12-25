@@ -17,55 +17,54 @@ export const AlternatingArrows = () => {
   }, []);
   return (
     <CenteredRow fullWidth fullHeight padding="6">
-      <Text flex className="flex-col" gap="2" fullWidth>
+      <Text flex column gap="2" fullWidth>
         <InlineRow
           gap="2"
           padding="3"
-          className={joinClassNames(
-            "bg-blue-600 h-fit rounded-2xl transition-all",
-            text === "left" ? "w-2/3" : "w-1/2",
-          )}
+          fill="accent"
+          transition="all"
+          w={text === "left" ? "2/3" : "1/2"}
+          className="h-fit rounded-2xl"
         >
-          <Text
-            className="overflow-hidden w-7 h-7"
-            rounded="full"
-            noShrink
-            block
-          >
+          <Text box="7" overflowHidden rounded="full" noShrink block>
             <img
               loading="lazy"
               decoding="async"
               src="https://custom.typingmind.com/assets/testimonials/tonydinh.png"
             />
           </Text>
-          <Text flex className="flex-col" gap="1" fullWidth>
-            <span
-              className={joinClassNames(
-                text === "left" ? "w-2/3" : "w-full",
-                "animate-pulse h-2 bg-white/80 rounded-xl transition-all",
-              )}
+          <Text flex column gap="1" fullWidth>
+            <Text
+              rounded="xl"
+              transition="all"
+              pulse
+              w={text === "left" ? "2/3" : undefined}
+              fullWidth={!(text === "left")}
+              className="h-2 bg-white/80"
             />
-            <span
-              className={joinClassNames(
-                text === "left" ? "w-full" : "w-1/2",
-                "animate-pulse h-2 bg-white/90 rounded-xl transition-all",
-              )}
+            <Text
+              rounded="xl"
+              transition="all"
+              pulse
+              fullWidth={text === "left"}
+              w={text === "left" ? undefined : "1/2"}
+              className="h-2 bg-white/90"
             />
           </Text>
         </InlineRow>
         <InlineRow
           gap="1"
-          className="text-slate-900 text-start"
+          tone="slateStrong"
+          align="start"
           scale="sm"
           weight="semibold"
         >
           <Text
             rounded="full"
             padding="1"
-            className={joinClassNames(
-              "transition-all",
-              text === "left" ? "bg-slate-900/20 animate-pulse" : "bg-white",
-            )}
+            transition="all"
+            fill={text === "left" ? "inkMid" : "white"}
+            pulse={text === "left"}
           >
             <ChevronLeftIcon className="w-4 h-4" />
           </Text>
@@ -76,10 +75,9 @@ export const AlternatingArrows = () => {
           <Text
             rounded="full"
             padding="1"
-            className={joinClassNames(
-              "transition-all",
-              text === "right" ? "bg-slate-900/20 animate-pulse" : "bg-white",
-            )}
+            transition="all"
+            fill={text === "right" ? "inkMid" : "white"}
+            pulse={text === "right"}
           >
             <ChevronRightIcon className="w-4 h-4" />
           </Text>
@@ -89,14 +87,15 @@ export const AlternatingArrows = () => {
           padding="3"
           fullWidth
           flex
-          className="items-start"
+          alignItems="start"
           gap="2"
           grow
           extraClassName="flex-grow h-full bg-slate-900/5 rounded-xl"
         >
           <Text
             padding="0.5"
-            className="bg-white w-7 h-7"
+            box="7"
+            fill="white"
             rounded="full"
             extraClassName="overflow-hidden"
             noShrink
@@ -109,23 +108,30 @@ export const AlternatingArrows = () => {
               alt="Mistral"
             />
           </Text>
-          <Text fullWidth layout="start" flex gap="2" className="flex-col">
-            <span
-              className={joinClassNames(
-                text === "left" ? "w-2/3" : "w-full",
-                "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
-              )}
+          <Text fullWidth layout="start" flex gap="2" column>
+            <Text
+              skeleton
+              rounded="full"
+              fill="inkFaint"
+              w={text === "left" ? "2/3" : undefined}
+              fullWidth={!(text === "left")}
+              className="h-2"
             />
-            <span
-              className={joinClassNames(
-                text === "left" ? "w-full" : "w-1/2",
-                "h-2 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500",
-              )}
+            <Text
+              skeleton
+              rounded="full"
+              fill="inkSoft"
+              fullWidth={text === "left"}
+              w={text === "left" ? undefined : "1/2"}
+              className="h-2"
             />
-            <span
+            <Text
+              skeleton
+              rounded="full"
+              fill="inkFaint"
               className={joinClassNames(
+                "h-2",
                 text === "left" ? "w-3/4" : "w-full",
-                "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
               )}
             />{" "}
           </Text>

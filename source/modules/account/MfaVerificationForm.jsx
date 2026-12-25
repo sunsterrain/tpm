@@ -413,7 +413,8 @@ function MfaCodeForm({
           type="submit"
           theme={submitTheme}
           disabled={loading || disabled || !matches2}
-          className={fullWidthSubmit ? "w-full !h-11" : ""}
+          fullWidth={fullWidthSubmit}
+          height={fullWidthSubmit ? "11" : undefined}
         >
           {loading ? <LoadingSpinner /> : null}
           {submitLabel}
@@ -422,7 +423,8 @@ function MfaCodeForm({
           <ThemedButton
             data-element-id="mfa-cancel-button"
             theme="transparent"
-            className="w-full !h-11"
+            fullWidth
+            height="11"
             onClick={onCancel}
             disabled={loading}
           >

@@ -2,6 +2,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { ConversationMessages } from "../../MessageContent.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { CloseCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function PinnedMessages({
   allPlugins,
   handlePinMessage,
@@ -25,12 +26,15 @@ export function PinnedMessages({
         }))
         .filter((item) => item.isPinned)
         .map((message) => (
-          <div
+          <Box
             data-element-id="chat-pinned-message-item"
             data-element-key={message.uuid}
-            className={
-              "my-4 relative hover:first:[&>div]:bg-[unset] bg-gray-50 hover:bg-gray-100 rounded-md cursor-pointer\n                    dark:bg-zinc-800 dark:hover:bg-zinc-600\n                  "
-            }
+            position="relative"
+            rounded="md"
+            my="4"
+            cursor="pointer"
+            fill="grayFaint"
+            className="hover:first:[&>div]:bg-[unset] hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-600"
             onClick={() => {
               setIsOpen(false);
               scrollToMessageIndex(message.index);
@@ -61,7 +65,9 @@ export function PinnedMessages({
             <ConfirmationButton
               data-element-id="chat-pinned-message-unpin-button"
               onConfirmed={() => handlePinMessage(message.index)}
-              className="absolute -top-2 -end-2 z-10"
+              position="absolute"
+              layer="10"
+              className="-top-2 -end-2"
             >
               <CloseCircleIcon
                 className={
@@ -69,7 +75,7 @@ export function PinnedMessages({
                 }
               />
             </ConfirmationButton>
-          </div>
+          </Box>
         ))}
     </Stack>
   );

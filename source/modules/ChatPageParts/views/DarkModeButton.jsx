@@ -24,7 +24,11 @@ export function DarkModeButton() {
       scale="xs"
       padding="mini"
       cursor="default"
-      className="bg-white/20 text-white group hover:bg-white/40 space-x-2"
+      tone="white"
+      fill="whiteGlassStrong"
+      group
+      spaceX="2"
+      className="hover:bg-white/40"
     >
       {themeMode === "dark" ? (
         <MoonIcon

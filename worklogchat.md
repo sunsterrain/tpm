@@ -2734,3 +2734,17 @@ Ran terminal command: cd '/Users/holographvoid/Downloads/typingmind-main 3/next-
 User: okay keep going
 
 Read the variables that still had a generic name and chose 371 names in 182 files (`more` in `scripts/hand-locals.json`); 74 setters and similar names followed. 10 were kept on purpose. Added a unit test for the second table. Results, digest and open items are in HANDOFF section 22.
+
+## Session 2026-12-25: class lists to props, signed-in comparison (`bg`)
+
+User: okay keep going
+
+Added `scripts/account-screens.mjs` (`npm run test-account`): signs in with a made-up account and compares the signed-in screens with the original.
+
+User: i still see many components that need to be reversed like in modelpicker i see (four excerpts from `ModelPicker`)
+
+Added `scripts/looks.mjs` and `scripts/looks-table.mjs` and applied them across the app in two rounds: 1468 elements with 5 or more classes, then 773, then 605. Dropped three leftover `import "process"` lines that `check-tree` would have stopped on.
+
+User: from now on, for that command or any command that takes that long, just give me the code and I will run the command and tell you the result, just like the long build command., anyway, keep going.
+
+Rule recorded in HANDOFF section 22. The signed-in comparison was stopped before it gave a result for the final tree. Checks run and not run, and the digest, are in HANDOFF section 22.

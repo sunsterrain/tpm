@@ -4,6 +4,7 @@ import { CloudIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Trans } from "@lingui/react";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { CheckedItem } from "../../components/blocks/CheckedItem.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function CloudLoginPrivacyLink() {
   return (
     <Column
@@ -14,12 +15,13 @@ export function CloudLoginPrivacyLink() {
       padding="8"
       gapSm="8"
       fullHeight
-      className="text-white bg-gradient-to-br from-blue-700 to-blue-600"
+      tone="white"
+      className="bg-gradient-to-br from-blue-700 to-blue-600"
     >
       <Heading
         scale="xl"
         weight="semibold"
-        className="tracking-wide"
+        tracking="wide"
         layout="rowStart"
         gap="2"
       >
@@ -28,7 +30,7 @@ export function CloudLoginPrivacyLink() {
           <Trans id="Ie5XDH" /* TypingMind Cloud */ />
         </span>
       </Heading>
-      <div className="hidden sm:block">
+      <Box from="small">
         <CheckedItem>
           <Trans id="2UeFj9" /* Backup & sync data across devices */ />
         </CheckedItem>
@@ -41,8 +43,8 @@ export function CloudLoginPrivacyLink() {
         <CheckedItem>
           <Trans id="sW2vKi" /* Start for free, upgrade any time */ />
         </CheckedItem>
-      </div>
-      <div className="text-xs opacity-50">
+      </Box>
+      <Box textSize="xs" opacity="half">
         <TextLink
           data-element-id="cloud-login-privacy-link"
           target="_blank"
@@ -60,7 +62,7 @@ export function CloudLoginPrivacyLink() {
         >
           <Trans id="xowcRf" /* Terms of Service */ />
         </TextLink>
-      </div>
+      </Box>
     </Column>
   );
 }

@@ -30,6 +30,7 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Box } from "../components/ui/Box.jsx";
 const useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
 const useUserPluginSettings = createPersistedState("useUserPluginSettings");
 const options = {
@@ -163,7 +164,7 @@ function PluginDetailsAndSettings({ plugin }) {
             ) : (
               <Paragraph
                 layout="row"
-                className="justify-center"
+                justify="center"
                 tone="soft"
                 padding="4"
                 italic
@@ -215,12 +216,7 @@ function PluginDetailsAndSettings({ plugin }) {
           </>
         ) : null}
         {id === "Functions" ? (
-          <Stack
-            className="bg-slate-50 dark:bg-white/5"
-            padding="4"
-            rounded="xl"
-            mt="2"
-          >
+          <Stack fill="mist" padding="4" rounded="xl" mt="2">
             <Stack mb="4" textSize="sm">
               <Trans
                 id="8fB6mm"
@@ -233,7 +229,7 @@ function PluginDetailsAndSettings({ plugin }) {
               <Row mt="2" justify="start" gap="2" key={getPluginFunction.id}>
                 {plugin.uuid === TOOLBOX_PLUGIN.uuid &&
                 options[getPluginFunction.id] ? (
-                  <CenteredRow className="h-8 w-8" noShrink>
+                  <CenteredRow box="8" noShrink>
                     <NameView name={options[getPluginFunction.id]} />
                   </CenteredRow>
                 ) : (
@@ -324,11 +320,11 @@ const components = {
 function PluginSkillInstructions({ plugin }) {
   const body = plugin?.skill?.body;
   return body ? (
-    <div className="prose prose-sm dark:prose-invert max-w-full bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
+    <Box prose="small" fill="mist" padding="4" rounded="xl" maxWidth="full">
       <MathRenderer remarkPlugins={remarkPlugins} components={components}>
         {body}
       </MathRenderer>
-    </div>
+    </Box>
   ) : (
     <Paragraph scale="sm" italic tone="soft" padding="4" layout="center">
       <Trans id="TqX6uB" /* This skill has no instructions. */ />
@@ -339,7 +335,7 @@ function PluginSkillOverview({ plugin }) {
   const skill = plugin?.skill || {};
   return (
     <section className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
-      <div className="text-sm prose prose-sm dark:prose-invert max-w-full">
+      <Box prose="small" textSize="sm" maxWidth="full">
         {skill.description ? (
           <p className="whitespace-pre-wrap">{skill.description}</p>
         ) : (
@@ -347,7 +343,7 @@ function PluginSkillOverview({ plugin }) {
             <Trans id="nsi5FV" /* No description provided. */ />
           </Paragraph>
         )}
-      </div>
+      </Box>
       {skill.compatibility || skill.sourceURL ? (
         <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
           {skill.compatibility ? (

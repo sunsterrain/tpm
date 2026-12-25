@@ -6,6 +6,7 @@ import {
 } from "../Canvas.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Box } from "../components/ui/Box.jsx";
 export const CanvasSelectionToolbar = ({ editorRef, children }) => {
   const [lexicalComposerContext] = useLexicalComposerContext();
   const [isVisible, setIsVisible] = useState(false);
@@ -121,9 +122,9 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
   }, [isVisible]);
   return isVisible && editorRef.current
     ? createPortal(
-        <div ref={divRef} className="absolute z-10 top-0 start-0">
+        <Box ref={divRef} edges="topStart" position="absolute" layer="10">
           {children}
-        </div>,
+        </Box>,
         editorRef.current,
       )
     : null;

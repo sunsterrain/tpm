@@ -21,14 +21,8 @@ import "../ChatUtilities.jsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
-import { Fragment, useState } from "react";
+import { MenuItem } from "@headlessui/react";
+import { useState } from "react";
 import { CanvasSelectionToolbar } from "./CanvasSelectionToolbar.jsx";
 import { CanvasRewriteActions } from "./CanvasRewriteActions.jsx";
 import { CanvasFormattingToolbar } from "./CanvasFormattingToolbar.jsx";
@@ -36,6 +30,11 @@ import { CanvasCustomPromptForm } from "./CanvasCustomPromptForm.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { VerticalRule } from "../components/common/VerticalRule.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function EditorToolbar({
   onClose,
   onRewrite,
@@ -175,7 +174,15 @@ export function EditorToolbar({
           )}
         </CanvasSelectionToolbar>
       )}
-      <div className="relative min-h-[44px] flex flex-col justify-center bg-white dark:bg-zinc-900 border-b border-gray-200">
+      <Stack
+        layout="column"
+        fill="page"
+        justify="center"
+        position="relative"
+        borderBottom
+        line="light"
+        className="min-h-[44px]"
+      >
         <div className={state ? "invisible" : undefined}>
           <CanvasFormattingToolbar
             disabled={loading || isRaw}
@@ -260,7 +267,17 @@ export function EditorToolbar({
                 <ReplyIcon className="h-4 w-4 -scale-x-100" />
               </LabelActiveView>
             </Row>
-            <div className="ms-auto h-9 shrink-0 flex border border-gray-300 dark:border-gray-500 rounded-md overflow-hidden">
+            <Stack
+              layout="row"
+              noShrink
+              rounded="md"
+              overflow="hidden"
+              bordered
+              line="medium"
+              ms="auto"
+              h="9"
+              className="dark:border-gray-500"
+            >
               <Button
                 type="button"
                 onClick={onToggleEditor}
@@ -268,7 +285,7 @@ export function EditorToolbar({
                 padding="chip"
                 scale="xs"
                 wrap="nowrap"
-                className="enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700"
+                hoverFill="toolbar"
                 weight="semibold"
                 extraClassName="disabled:opacity-50"
               >
@@ -279,30 +296,36 @@ export function EditorToolbar({
                 )}
               </Button>
               <VerticalRule />
-              <Menu as="div" className="relative flex text-start ms-auto z-10">
-                <MenuButton
+              <Dropdown
+                position="relative"
+                layout="row"
+                align="start"
+                pushEnd
+                layer="10"
+              >
+                <MenuTrigger
                   disabled={loading}
                   aria-label={i18n._({
                     id: "xAKWtG" /* Editor options */,
                   })}
-                  className="px-2 enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 disabled:opacity-50"
+                  hoverFill="toolbar"
+                  padding="chip"
+                  fadedWhenDisabled
                 >
                   <MoreVerticalIcon className="w-4 h-4" />
-                </MenuButton>
-                <Transition
-                  as={Fragment}
-                  enter="transition ease-out duration-100"
-                  enterFrom="transform opacity-0 scale-95"
-                  enterTo="transform opacity-100 scale-100"
-                  leave="transition ease-in duration-75"
-                  leaveFrom="transform opacity-100 scale-100"
-                  leaveTo="transform opacity-0 scale-95"
-                >
-                  <MenuItems
+                </MenuTrigger>
+                <PopTransition>
+                  <MenuPanel
                     modal={false}
                     portal={true}
                     anchor="bottom center"
-                    className="overflow-hidden z-[70] mt-2 origin-top-right divide-y divide-gray-100 dark:divide-gray-700 rounded-md bg-white dark:bg-zinc-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                    surface="divided"
+                    rounded="md"
+                    offset="2"
+                    layer="70"
+                    grow="topEnd"
+                    scroll="hidden"
+                    className="dark:divide-gray-700"
                   >
                     <div className="inline-flex flex-col">
                       {[
@@ -403,10 +426,9 @@ export function EditorToolbar({
                             cursor="pointer"
                             wrap="nowrap"
                             disabledCursor
-                            className={joinClassNames(
-                              "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700 disabled:opacity-50",
-                              item.className,
-                            )}
+                            focusRow="gray"
+                            fadedWhenDisabled
+                            className={joinClassNames(item.className)}
                             key={item.label}
                           >
                             {item.label}
@@ -414,9 +436,9 @@ export function EditorToolbar({
                         </MenuItem>
                       ))}
                     </div>
-                  </MenuItems>
-                </Transition>
-              </Menu>
+                  </MenuPanel>
+                </PopTransition>
+              </Dropdown>
               <VerticalRule />
               {loading ? (
                 <Row px="2">
@@ -434,11 +456,11 @@ export function EditorToolbar({
                   <Trans id="DPfwMq" /* Done */ />
                 </Button>
               )}
-            </div>
+            </Stack>
           </CanvasFormattingToolbar>
         </div>
         {state ? (
-          <Row position="absolute" className="inset-0" py="2">
+          <Row position="absolute" edges="all" py="2">
             <CanvasCustomPromptForm
               onSubmit={(event) => {
                 requestRewrite({
@@ -451,7 +473,7 @@ export function EditorToolbar({
             />
           </Row>
         ) : null}
-      </div>
+      </Stack>
     </fieldset>
   );
 }

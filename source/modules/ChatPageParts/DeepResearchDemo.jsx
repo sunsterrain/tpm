@@ -60,7 +60,7 @@ export const DeepResearchDemo = () => {
         <Text
           layout="start"
           flex
-          className="leading-none"
+          leading="none"
           weight="medium"
           px="2.5"
           py="1.5"
@@ -72,14 +72,14 @@ export const DeepResearchDemo = () => {
         </Text>
       </span>
       <span className={handleJoinClassNames(2, "flex items-center gap-1")}>
-        <span className="w-6 h-6 block">
+        <Text box="6" block>
           <img
             loading="lazy"
             decoding="async"
             src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
           />
-        </span>
-        <Text scale="xs" weight="medium" className="text-slate-600">
+        </Text>
+        <Text scale="xs" weight="medium" tone="captionSlate">
           <Trans id="KwCGoz" /* Deep Research › */ />
         </Text>
       </span>
@@ -87,21 +87,21 @@ export const DeepResearchDemo = () => {
         layout="start"
         scale="xs"
         flex
-        className="flex-col"
+        column
         gap="2"
         extraClassName="text-slate-600"
       >
         <span className={handleJoinClassNames(3, "flex items-center gap-2")}>
-          <span className="w-6 h-6 block">
+          <Text box="6" block>
             <img
               loading="lazy"
               decoding="async"
               src="https://custom.typingmind.com/assets/models/openrouterai.png"
             />
-          </span>
+          </Text>
           <InlineRow gap="1">
             <Text
-              className="w-5 h-5"
+              box="5"
               block
               extraClassName="bg-slate-900/10"
               padding="0.5"
@@ -133,7 +133,7 @@ export const DeepResearchDemo = () => {
           className={handleJoinClassNames(6, "ms-8 flex items-center gap-1")}
         >
           <Text
-            className="w-5 h-5"
+            box="5"
             block
             extraClassName="bg-slate-900/10"
             padding="0.5"
@@ -158,7 +158,7 @@ export const DeepResearchDemo = () => {
           className={handleJoinClassNames(7, "ms-8 flex items-center gap-1")}
         >
           <Text
-            className="w-5 h-5"
+            box="5"
             block
             extraClassName="bg-slate-900/10"
             padding="0.5"
@@ -183,7 +183,7 @@ export const DeepResearchDemo = () => {
           className={handleJoinClassNames(8, "ms-8 flex items-center gap-1")}
         >
           <Text
-            className="w-5 h-5"
+            box="5"
             block
             extraClassName="bg-slate-900/10"
             padding="0.5"

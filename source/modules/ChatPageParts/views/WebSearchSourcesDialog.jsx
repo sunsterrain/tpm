@@ -15,12 +15,7 @@ export function WebSearchSourcesDialog({ open, setOpen, sources }) {
         <WebSearchSourcesListView
           sources={sources}
           emptyState={
-            <Stack
-              textSize="sm"
-              className="text-gray-500 dark:text-gray-400"
-              textAlign="center"
-              py="8"
-            >
+            <Stack textSize="sm" tone="grayMuted" textAlign="center" py="8">
               <Trans id="iTXWx-" /* No sources available. */ />
             </Stack>
           }

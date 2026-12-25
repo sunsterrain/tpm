@@ -8,6 +8,8 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { TableCell } from "../components/ui/TableCell.jsx";
+import { TableHeader } from "../components/ui/TableHeader.jsx";
 export function PlansRenderBuyButton({ plans, renderBuyButton }) {
   const { i18n, _ } = useLingui();
   const checkCircleFilledIconNode = (
@@ -32,13 +34,18 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
       <table className="w-full min-w-[320px] text-start border-separate border-spacing-0">
         <thead>
           <tr>
-            <th className={joinClassNames(text, "w-2/5 px-2 sm:px-3 py-3")} />
+            <TableHeader
+              px="2"
+              py="3"
+              className={joinClassNames("w-2/5 sm:px-3", text)}
+            />
             {plans.map((plan) => (
-              <th
-                className={joinClassNames(
-                  text,
-                  "px-2 sm:px-3 py-3 align-top text-center",
-                )}
+              <TableHeader
+                layout="center"
+                px="2"
+                py="3"
+                vertical="top"
+                className={joinClassNames("sm:px-3", text)}
                 key={plan.id}
               >
                 <Stack space="2">
@@ -51,19 +58,25 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                   </Stack>
                   {renderBuyButton ? renderBuyButton(plan) : null}
                 </Stack>
-              </th>
+              </TableHeader>
             ))}
           </tr>
         </thead>
         <tbody>
           {planFeatures.flatMap((planFeature) => [
             <tr key={"group-" + planFeature.title.id}>
-              <td
+              <TableCell
                 colSpan={plans.length + 1}
-                className="rounded-lg bg-slate-100 dark:bg-white/20 px-3 sm:px-4 py-2 sm:py-2.5 text-sm font-semibold"
+                scale="sm"
+                weight="semibold"
+                rounded="lg"
+                px="3"
+                py="2"
+                fill="slateMist"
+                className="dark:bg-white/20 sm:px-4 sm:py-2.5"
               >
                 {i18n._(planFeature.title)}
-              </td>
+              </TableCell>
             </tr>,
             ...planFeature.features.map((feature, index) => {
               const className = index
@@ -71,11 +84,12 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                 : "";
               return (
                 <tr key={feature.name.id}>
-                  <td
-                    className={joinClassNames(
-                      className,
-                      "px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-slate-800 dark:text-slate-200",
-                    )}
+                  <TableCell
+                    tone="ink"
+                    scale="sm"
+                    px="3"
+                    py="2.5"
+                    className={joinClassNames("sm:px-4 sm:py-3", className)}
                   >
                     <span
                       data-tooltip-id={
@@ -92,37 +106,37 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                     >
                       {i18n._(feature.name)}
                     </span>
-                  </td>
-                  <td
-                    className={joinClassNames(
-                      className,
-                      "px-2 sm:px-3 py-2.5 sm:py-3 text-center",
-                    )}
+                  </TableCell>
+                  <TableCell
+                    layout="center"
+                    px="2"
+                    py="2.5"
+                    className={joinClassNames("sm:px-3 sm:py-3", className)}
                   >
                     {feature.standard
                       ? checkCircleFilledIconNode
                       : widthHeightNode}
-                  </td>
-                  <td
-                    className={joinClassNames(
-                      className,
-                      "px-2 sm:px-3 py-2.5 sm:py-3 text-center",
-                    )}
+                  </TableCell>
+                  <TableCell
+                    layout="center"
+                    px="2"
+                    py="2.5"
+                    className={joinClassNames("sm:px-3 sm:py-3", className)}
                   >
                     {feature.extended
                       ? checkCircleFilledIconNode
                       : widthHeightNode}
-                  </td>
-                  <td
-                    className={joinClassNames(
-                      className,
-                      "px-2 sm:px-3 py-2.5 sm:py-3 text-center",
-                    )}
+                  </TableCell>
+                  <TableCell
+                    layout="center"
+                    px="2"
+                    py="2.5"
+                    className={joinClassNames("sm:px-3 sm:py-3", className)}
                   >
                     {feature.premium
                       ? checkCircleFilledIconNode
                       : widthHeightNode}
-                  </td>
+                  </TableCell>
                 </tr>
               );
             }),

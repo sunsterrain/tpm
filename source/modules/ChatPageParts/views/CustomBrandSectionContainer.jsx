@@ -2,6 +2,8 @@ import { useTheme } from "../../Theme.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
   const { isDarkMode } = useTheme();
   return (
@@ -33,19 +35,29 @@ export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
               data-element-id="brand-icon"
               className="rounded-lg w-12 h-12 object-cover"
             />
-            <div
+            <Stack
               data-element-id="brand-name"
-              className="font-semibold text-4xl sm:text-5xl text-black dark:text-white flex items-center justify-center gap-2"
+              tone="black"
+              layout="row"
+              align="center"
+              justify="center"
+              gap="2"
+              weight="semibold"
+              className="text-4xl sm:text-5xl"
             >
               <span>{hostConfig.brand}</span>
-            </div>
+            </Stack>
           </CenteredRow>
-          <div
+          <Box
             data-element-id="brand-tagline"
-            className="text-center my-4 font-light text-base sm:text-xl sm:my-6 text-black dark:text-white"
+            tone="black"
+            textSize="base"
+            textAlign="center"
+            my="4"
+            className="font-light sm:text-xl sm:my-6"
           >
             {hostConfig.tagline}
-          </div>
+          </Box>
         </div>
       )}
     </CenteredRow>

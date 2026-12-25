@@ -13,11 +13,14 @@ import "../ChatUtilities.jsx";
 import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.jsx";
 import { useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { Popover } from "@headlessui/react";
 import { useRouter } from "next/router";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 export function MarketingLanguageSwitcher({
   tone = "light",
   anchor = "bottom end",
@@ -37,7 +40,7 @@ export function MarketingLanguageSwitcher({
         data-element-key={tone}
         className={joinClassNames("relative", className)}
       >
-        <PopoverButton
+        <PopoverTrigger
           data-element-id="marketing-language-switcher-button"
           aria-label={_({
             id: "yIvxGy" /* Language: {0} */,
@@ -45,10 +48,15 @@ export function MarketingLanguageSwitcher({
               0: found.nativeName,
             },
           })}
-          className={joinClassNames(
-            "flex items-center gap-1.5 rounded-md px-2 py-2 text-sm transition-colors focus:outline-none focus-visible:outline-2",
-            languageSwitcherToneClasses[tone],
-          )}
+          layout="row"
+          padding="slim"
+          rounded="md"
+          gap="1.5"
+          transition="colors"
+          scale="sm"
+          focusOutline="none"
+          outlineWidth="2"
+          className={joinClassNames(languageSwitcherToneClasses[tone])}
         >
           {getLocaleFlag(found.locale) ? (
             <LocaleView locale={found.locale} size="small" />
@@ -57,12 +65,19 @@ export function MarketingLanguageSwitcher({
           )}
           <span>{found.nativeName}</span>
           <ChevronDownIcon className="h-3 w-3 shrink-0 opacity-70" />
-        </PopoverButton>
-        <PopoverPanel
+        </PopoverTrigger>
+        <PopoverCard
           data-element-id="marketing-language-switcher-panel"
           unmount={false}
+          rounded="xl"
+          padding="2"
+          placement="floating"
+          layer="70"
+          textSize="sm"
+          quiet
+          shadow="lg"
           className={joinClassNames(
-            "absolute w-[min(360px,calc(100vw-2rem))] text-sm p-2 ring-1 ring-slate-200 rounded-xl bg-white shadow-lg focus:outline-none z-[70]",
+            "w-[min(360px,calc(100vw-2rem))] ring-1 ring-slate-200 bg-white",
             dropdownAnchorClasses[anchor],
           )}
         >
@@ -78,7 +93,7 @@ export function MarketingLanguageSwitcher({
               const matches = item.locale === pageLocale;
               return (
                 <li key={item.locale}>
-                  <a
+                  <Anchor
                     data-element-id="marketing-language-switcher-link"
                     data-element-key={item.locale}
                     href={SiteLocaleAndPathUtilities.getLocalizedPath(
@@ -88,17 +103,24 @@ export function MarketingLanguageSwitcher({
                     hrefLang={item.locale}
                     lang={item.locale}
                     aria-current={matches ? "page" : undefined}
-                    className={joinClassNames(
-                      "w-full rounded-lg px-2 py-2 flex items-center gap-2 text-sm text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-2 focus-visible:outline-slate-500",
-                      matches ? "font-medium" : null,
-                    )}
+                    layout="row"
+                    tone="slateStrong"
+                    scale="sm"
+                    gap="2"
+                    rounded="lg"
+                    px="2"
+                    py="2"
+                    fullWidth
+                    weight={matches ? "medium" : undefined}
+                    className="hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
                     onClick={() => setLocaleCookies(item.locale)}
                   >
                     <InlineRow
                       aria-hidden="true"
                       noShrink
                       position="relative"
-                      className="h-5 w-5 justify-center"
+                      box="5"
+                      justify="center"
                     >
                       <LocaleView locale={item.locale} size="small" />
                       {matches ? (
@@ -106,12 +128,12 @@ export function MarketingLanguageSwitcher({
                       ) : null}
                     </InlineRow>
                     <Text truncate>{item.nativeName}</Text>
-                  </a>
+                  </Anchor>
                 </li>
               );
             })}
           </ResponsiveGrid>
-        </PopoverPanel>
+        </PopoverCard>
       </Popover>
     );
   }

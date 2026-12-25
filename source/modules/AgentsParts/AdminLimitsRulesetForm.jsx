@@ -10,7 +10,6 @@ import "../ChatUtilities.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { DialogTitle } from "@headlessui/react";
 import { useState } from "react";
 import { AdminLimitsRuleItem } from "./AdminLimitsRuleItem.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -21,6 +20,7 @@ import {
   LIMIT_RULE_TYPE,
   normalizeRuleNumbers,
 } from "../providers/UsageLimitUtilities.jsx";
+import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
 export const AdminLimitsRulesetForm = ({
   group,
   title,
@@ -110,15 +110,20 @@ export const AdminLimitsRulesetForm = ({
       rounded="xl"
       bordered
       antialiased
-      className={joinClassNames("border-slate-200 bg-white", className)}
+      line="slateLight"
+      fill="white"
+      className={joinClassNames(className)}
     >
       {title ? (
-        <DialogTitle
+        <DialogTitleText
           as="h3"
-          className="text-2xl text-center font-semibold text-slate-900 dark:text-white"
+          tone="strong"
+          scale="xl2"
+          weight="semibold"
+          layout="center"
         >
           {title}
-        </DialogTitle>
+        </DialogTitleText>
       ) : null}
       <FieldLabel layout="column" gap="2">
         <FormTitle as="span">

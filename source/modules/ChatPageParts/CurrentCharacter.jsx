@@ -22,7 +22,6 @@ import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAnd
 import { i18n } from "@lingui/core";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
-import { DialogTitle } from "@headlessui/react";
 import { AgentMemoriesPopover } from "./AgentMemoriesPopover.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
@@ -30,6 +29,8 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
 export function CurrentCharacter({
   character,
   installedPlugins = [],
@@ -116,7 +117,7 @@ export function CurrentCharacter({
           maxWidth: contentWidth,
         }}
       >
-        <div
+        <Stack
           role="button"
           tabIndex={0}
           data-element-id="current-character-details-button"
@@ -131,7 +132,16 @@ export function CurrentCharacter({
               onOpenDetails?.();
             }
           }}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2 text-start transition-colors sm:hover:bg-slate-900/5 active:bg-slate-900/10 focus-visible:outline-blue-600 sm:dark:hover:bg-white/5 dark:active:bg-white/10"
+          layout="row"
+          align="center"
+          gap="3"
+          grow
+          minZero
+          padding="2"
+          rounded="xl"
+          textAlign="start"
+          transition="colors"
+          className="sm:hover:bg-slate-900/5 active:bg-slate-900/10 focus-visible:outline-blue-600 sm:dark:hover:bg-white/5 dark:active:bg-white/10"
         >
           <ResolvedImageAndCharacterAvatar
             character={character}
@@ -157,7 +167,7 @@ export function CurrentCharacter({
             <Text
               role="img"
               aria-label={unavailableMessage}
-              className="ms-auto"
+              ms="auto"
               noShrink
               padding="1"
               tone="danger"
@@ -168,28 +178,24 @@ export function CurrentCharacter({
               />
             </Text>
           ) : null}
-        </div>
+        </Stack>
         {length > 0 ? <AgentMemoriesPopover memories={memories} /> : null}
       </Stack>
     );
   }
   const mapped = items.map(
     ({ assignedPlugin, unsupportedModelNames, available, label, key }) => (
-      <div
-        className={joinClassNames(
-          smallLabelClasses,
-          available
-            ? "text-slate-900 dark:text-white"
-            : "text-red-600 dark:text-red-400",
-        )}
+      <Box
+        tone={available ? "strong" : "danger"}
+        className={joinClassNames(smallLabelClasses)}
         data-tooltip-id={text + key}
         tabIndex={available ? undefined : 0}
         key={key}
       >
         {available ? (
-          <span className="w-4 h-4 flex items-center justify-center">
+          <Text layout="row" box="4" justify="center">
             <PluginIcon plugin={assignedPlugin} />
-          </span>
+          </Text>
         ) : (
           <WarningTriangleIcon className="w-4 h-4" />
         )}
@@ -210,7 +216,7 @@ export function CurrentCharacter({
             )}
           </Tooltip>
         )}
-      </div>
+      </Box>
     ),
   );
   const speechSource = character.speechSettings?.speechSource;
@@ -242,7 +248,7 @@ export function CurrentCharacter({
           id: "scu3wk" /* Model */,
         }),
         value: (
-          <Text layout="inlineFlex" className="items-center" gap="1.5">
+          <Text layout="inlineFlex" alignItems="center" gap="1.5">
             <span>{modelTitle}</span>
             <Text
               data-tooltip-id="global"
@@ -271,10 +277,7 @@ export function CurrentCharacter({
             {items
               .filter(({ available }) => !available)
               .map(({ unsupportedModelNames, label, key }) => (
-                <div
-                  className="text-xs text-red-600 dark:text-red-400"
-                  key={key}
-                >
+                <Box tone="danger" textSize="xs" key={key}>
                   {unsupportedModelNames ? (
                     <Trans
                       id="BQuDlk"
@@ -291,7 +294,7 @@ export function CurrentCharacter({
                       }}
                     />
                   )}
-                </div>
+                </Box>
               ))}
           </Column>
         ),
@@ -378,19 +381,24 @@ export function CurrentCharacter({
             size="default"
           />
           <Stack minZero>
-            <DialogTitle
+            <DialogTitleText
               as="div"
-              className="text-lg font-semibold text-slate-900 dark:text-white"
+              tone="strong"
+              scale="lg"
+              weight="semibold"
             >
               {character.title}
-            </DialogTitle>
+            </DialogTitleText>
             {character.description ? (
-              <div
+              <Box
                 data-element-id="current-character-description"
-                className="mt-1 whitespace-pre-line text-sm text-slate-600 dark:text-slate-400"
+                tone="body"
+                textSize="sm"
+                mt="1"
+                preLine
               >
                 {character.description}
-              </div>
+              </Box>
             ) : null}
           </Stack>
         </Row>
@@ -400,13 +408,27 @@ export function CurrentCharacter({
               const _Viewt = item.icon;
               return (
                 <Row align="start" gap="3" py="1.5" textSize="sm" key={item.id}>
-                  <div className="flex min-h-6 w-36 shrink-0 items-center gap-2 text-slate-600 dark:text-slate-400">
+                  <Stack
+                    tone="body"
+                    layout="row"
+                    align="center"
+                    gap="2"
+                    noShrink
+                    className="min-h-6 w-36"
+                  >
                     <_Viewt className="h-4 w-4 shrink-0" />
                     <span>{item.label}</span>
-                  </div>
-                  <div className="flex min-h-6 min-w-0 flex-1 items-center text-slate-900 dark:text-white">
+                  </Stack>
+                  <Stack
+                    tone="strong"
+                    layout="row"
+                    align="center"
+                    grow
+                    minZero
+                    className="min-h-6"
+                  >
                     {item.value}
-                  </div>
+                  </Stack>
                 </Row>
               );
             })}
@@ -423,19 +445,26 @@ export function CurrentCharacter({
       align="center"
       justify="center"
       mb="8"
-      className="max-w-lg"
+      maxWidth="lg"
       mx="auto"
     >
       <Column align="center" justify="center" gap="4" antialiased>
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
         <Stack textAlign="center">
           <div className={showResetButtons ? "md:px-20" : ""}>
-            <div className="relative inline-block">
+            <Stack layout="inlineBlock" position="relative">
               <Stack textSize="lg" weight="semibold" className="text-balance">
                 {character.title}
               </Stack>
               {showResetButtons ? (
-                <div className="mt-1 flex items-center justify-center md:absolute md:start-full md:top-1/2 md:mt-0 md:ms-1.5 md:-translate-y-1/2">
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="center"
+                  mtMd="0"
+                  mt="1"
+                  className="md:absolute md:start-full md:top-1/2 md:ms-1.5 md:-translate-y-1/2"
+                >
                   {allowChange ? (
                     <button
                       type="button"
@@ -468,17 +497,20 @@ export function CurrentCharacter({
                   >
                     <HistoryRefreshIcon className="w-5 h-5 md:w-4 md:h-4" />
                   </button>
-                </div>
+                </Stack>
               ) : null}
-            </div>
+            </Stack>
           </div>
           {character.description ? (
-            <div
+            <Box
               data-element-id="current-character-description"
-              className="mt-2 text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line"
+              tone="body"
+              textSize="sm"
+              mt="2"
+              preLine
             >
               {character.description}
-            </div>
+            </Box>
           ) : null}
           <CenteredRow
             mt="3"
@@ -490,21 +522,20 @@ export function CurrentCharacter({
           >
             {mapped}
             {isMissing ? (
-              <div
+              <Box
                 data-tooltip-id="global"
                 data-tooltip-content={i18n._({
                   id: "k5Es8x" /* This AI agent has an assigned voice */,
                 })}
-                className={joinClassNames(
-                  smallLabelClasses,
-                  "text-slate-900 dark:text-white cursor-default",
-                )}
+                tone="strong"
+                cursor="default"
+                className={joinClassNames(smallLabelClasses)}
               >
                 <SpeakerWavesIcon className="w-4 h-4" />
                 <span>
                   <Trans id="KAXSwC" /* Voice */ />
                 </span>
-              </div>
+              </Box>
             ) : null}
             {length > 0 ? (
               <AgentMemoriesPopover memories={memories} showCount={true} />

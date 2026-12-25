@@ -27,6 +27,7 @@ import { Field } from "../components/ui/Field.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { List } from "../components/ui/List.jsx";
 export function CloudShare({
   chatData,
   onOpenManageSharedLinks,
@@ -227,12 +228,7 @@ export function CloudShare({
           </Stack>
           <Stack my="4">
             <SplitRow>
-              <Stack
-                textSize="sm"
-                weight="semibold"
-                my="2"
-                className="text-red-500"
-              >
+              <Stack textSize="sm" weight="semibold" my="2" tone="error">
                 <Trans id="J5C0cq" /* To delete the link above, go here: */ />
               </Stack>
               <div>
@@ -265,12 +261,12 @@ export function CloudShare({
               <Trans
                 id="iUoYrq"
                 /* Share to <0>Cloud</0> */ components={{
-                  0: <Text weight="semibold" className="text-blue-500" />,
+                  0: <Text weight="semibold" tone="accentLight" />,
                 }}
               />
             </b>
           </Paragraph>
-          <ul className="list-disc ps-4">
+          <List ps="4" marker="disc">
             <Stack as="li" my="2">
               <Trans
                 id="tAhtTZ"
@@ -304,14 +300,9 @@ export function CloudShare({
                 }}
               />
             </Stack>
-          </ul>
+          </List>
           {userMessage && (
-            <Stack
-              className="text-red-500"
-              textSize="sm"
-              weight="semibold"
-              my="2"
-            >
+            <Stack tone="error" textSize="sm" weight="semibold" my="2">
               {userMessage}
             </Stack>
           )}

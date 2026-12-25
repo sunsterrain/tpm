@@ -18,6 +18,8 @@ import { Text } from "../components/ui/Text.jsx";
 import { SemiboldSmallText } from "../components/common/SemiboldSmallText.jsx";
 import { CodeOutput } from "../components/common/CodeOutput.jsx";
 import { RedSemiboldText } from "../components/common/RedSemiboldText.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Preformatted } from "../components/ui/Preformatted.jsx";
 export function PluginsPreviewSettingsButton({ plugin }) {
   const { i18n, _ } = useLingui();
   const [cachedPluginPreviewSettings, setCachedPluginPreviewSettings] =
@@ -38,12 +40,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
   const length = (plugin.userSettings || []).length;
   return (
     <Column fullHeight gap="4">
-      <Stack
-        rounded="xl"
-        bordered
-        className="border-slate-200 dark:border-white/10"
-        padding="2"
-      >
+      <Stack rounded="xl" bordered line="slateGlass" padding="2">
         <SplitRow gap="2">
           <Button
             data-element-id="plugins-preview-settings-button"
@@ -57,7 +54,8 @@ export function PluginsPreviewSettingsButton({ plugin }) {
             scale="base"
             padding="slim"
             align="start"
-            className="min-w-0 text-slate-900 dark:text-white"
+            tone="strong"
+            minWidthNone
           >
             {areSettingsOpen ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -85,23 +83,17 @@ export function PluginsPreviewSettingsButton({ plugin }) {
               )}
             </ThemedBadge>
             {hasRequiredPluginSettingsResult ? null : (
-              <div className="bg-red-500 w-2 h-2 rounded-full" />
+              <Box box="2" rounded="full" fill="dot" />
             )}
           </Button>
           {hasRequiredPluginSettingsResult ? null : (
-            <Text
-              noShrink
-              className="pe-2"
-              scale="sm"
-              weight="semibold"
-              tone="danger"
-            >
+            <Text noShrink pe="2" scale="sm" weight="semibold" tone="danger">
               <Trans id="lbiCCY" /* Settings required */ />
             </Text>
           )}
         </SplitRow>
         {areSettingsOpen ? (
-          <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+          <Stack ps="7" pe="2" pt="2" pb="2" space="4">
             <PluginUserSettingsForm
               userSettings={(plugin.userSettings || []).map((setting) =>
                 PluginSettingTranslations({
@@ -170,12 +162,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
         ) : null}
       </Stack>
       {hasRequiredPluginSettingsResult ? (
-        <Stack
-          rounded="xl"
-          bordered
-          className="border-slate-200 dark:border-white/10"
-          padding="2"
-        >
+        <Stack rounded="xl" bordered line="slateGlass" padding="2">
           <Button
             data-element-id="plugins-preview-debug-button"
             onClick={() =>
@@ -189,7 +176,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
             scale="base"
             padding="slim"
             align="start"
-            className="text-slate-900 dark:text-white"
+            tone="strong"
           >
             {showChevronRightIcon ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -202,7 +189,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
           </Button>
           {showChevronRightIcon ? (
             state ? (
-              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
                 {state.functionArguments ? (
                   <Stack space="2">
                     <SemiboldSmallText>
@@ -220,13 +207,22 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                     <RedSemiboldText>
                       <Trans id="4BITzH" /* Error: */ />
                     </RedSemiboldText>
-                    <pre className="text-xs whitespace-pre-wrap break-words bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400 p-3 rounded-xl overflow-auto max-h-[400px]">
+                    <Preformatted
+                      tone="dangerInk"
+                      fill="red"
+                      wrapText="keepAndWrap"
+                      scale="xs"
+                      rounded="xl"
+                      padding="3"
+                      scroll="auto"
+                      maxHeight="400"
+                    >
                       <code>
                         {typeof state.error == "string"
                           ? state.error
                           : JSON.stringify(state.error, null, 2)}
                       </code>
-                    </pre>
+                    </Preformatted>
                   </Stack>
                 ) : null}
                 {state.toolResponse ? (
@@ -245,24 +241,35 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                 ) : null}
               </Stack>
             ) : (
-              <div className="ps-7 pe-2 pt-2 pb-2 text-sm text-slate-500 dark:text-slate-400">
+              <Box tone="soft" textSize="sm" pb="2" pt="2" ps="7" pe="2">
                 <Trans
                   id="PLLAHC" /* Click on a plugin call in the chat message to see debug info. */
                 />
-              </div>
+              </Box>
             )
           ) : null}
         </Stack>
       ) : null}
-      <div className="grow relative">
+      <Box position="relative" growToFill>
         {hasRequiredPluginSettingsResult ? null : (
-          <div className="absolute inset-0 bg-white/90 dark:bg-black/90 rounded-lg shadow-sm overflow-hidden z-10 flex items-center justify-center">
-            <div className="text-gray-500 font-semibold">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            position="absolute"
+            rounded="lg"
+            overflow="hidden"
+            layer="10"
+            edges="all"
+            shadow="sm"
+            className="bg-white/90 dark:bg-black/90"
+          >
+            <Box weight="semibold" tone="captionGray">
               <Trans
                 id="Nyr9NK" /* Enter all required settings to start preview. */
               />
-            </div>
-          </div>
+            </Box>
+          </Stack>
         )}
         <EmbeddedChat
           plugins={[plugin]}
@@ -274,7 +281,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
             setShowChevronRightIcon(true);
           }}
         />
-      </div>
+      </Box>
     </Column>
   );
 }

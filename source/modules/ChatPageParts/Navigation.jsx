@@ -12,6 +12,7 @@ import { keyboardShortcuts, isWideViewport } from "../ChatUtilities.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function Navigation({
   showNav = true,
   showWorkspaceBar = true,
@@ -113,9 +114,9 @@ export function Navigation({
       )}
     >
       {isResizing ? (
-        <div className="fixed inset-0 z-[100] cursor-col-resize" />
+        <Box position="fixed" cursor="resize" layer="100" edges="all" />
       ) : null}
-      <div
+      <Box
         data-element-id="nav-container"
         style={{
           ...(!sidebarOpen && !isResizing
@@ -125,15 +126,19 @@ export function Navigation({
               }
             : {}),
         }}
+        edges="bottomStart"
+        fullWidth
+        position="fixed"
+        layer="60"
+        opacity={isSidebarReady ? undefined : "none"}
         className={joinClassNames(
+          "pb-[--workspace-height] md:pb-0",
           isResizing ? "" : "transition sm:delay-150 duration-300",
-          "z-[60] fixed w-full pb-[--workspace-height] md:pb-0 bottom-0 start-0",
           renderNav
             ? sidebarOpen
               ? "md:w-[--sidebar-width] bottom-0 top-0 translate-x-0"
               : "md:w-[--workspace-width] bottom-0 top-0 translate-x-[-100%] rtl:translate-x-full md:translate-x-0 rtl:md:translate-x-0"
             : "md:w-[--workspace-width] h-[--workspace-height] md:h-svh",
-          isSidebarReady ? "" : "opacity-0",
         )}
       >
         {renderWorkspace
@@ -142,16 +147,20 @@ export function Navigation({
               setSidebarOpen: setFlag,
             })
           : null}
-        <div
+        <Box
           data-element-id="nav-sidebar-container"
+          fullWidth
+          position="fixed"
+          overflow="hidden"
+          edges="all"
+          transition={isResizing ? undefined : "some"}
+          duration={isResizing ? undefined : "300"}
+          hidden={!(currentTab === "chat")}
           className={joinClassNames(
-            isResizing ? "" : "transition duration-300",
-            "overflow-hidden",
+            "md:static md:w-auto",
             sidebarOpen
               ? "translate-x-0 opacity-100"
               : "translate-x-[-100%] rtl:translate-x-full opacity-0",
-            "fixed inset-0 w-full md:static md:w-auto",
-            currentTab === "chat" ? "" : "hidden",
           )}
         >
           {renderNav
@@ -161,25 +170,35 @@ export function Navigation({
                 closeDesktopSidebar,
               })
             : null}
-        </div>
+        </Box>
         {sidebarOpen && renderNav ? (
-          <div
+          <Box
             onMouseDown={handleMouseDown}
-            className="hidden md:flex absolute top-0 bottom-0 w-2 cursor-col-resize items-center justify-center z-[70] hover:bg-blue-500/50 active:bg-blue-500/70 transition-colors"
+            from="medium"
+            align="center"
+            justify="center"
+            position="absolute"
+            cursor="resize"
+            layer="70"
+            transition="colors"
+            insetTo="top"
+            className="bottom-0 w-2 hover:bg-blue-500/50 active:bg-blue-500/70"
             style={{
               insetInlineEnd: "-4px",
             }}
           />
         ) : null}
-      </div>
-      <div
+      </Box>
+      <Box
         data-element-id="main-content-area"
+        grow
+        ps="0"
+        from={sidebarOpen && currentTab === "chat" ? "medium" : undefined}
+        layout={sidebarOpen && currentTab === "chat" ? undefined : "row"}
         className={joinClassNames(
-          "flex-1 flex-col md:pb-0",
+          "flex-col md:pb-0 md:ps-[--current-sidebar-width]",
           isResizing ? "" : "transition-[padding] duration-300",
           currentTab === "chat" ? "" : " pb-[--workspace-height]",
-          "ps-0 md:ps-[--current-sidebar-width]",
-          sidebarOpen && currentTab === "chat" ? "hidden md:flex" : "flex",
         )}
         onTouchMove={(event) => {
           if (!state) return;
@@ -214,7 +233,7 @@ export function Navigation({
           setSidebarOpen: setFlag,
           closeDesktopSidebar,
         })}
-      </div>
+      </Box>
     </div>
   ) : (
     children({

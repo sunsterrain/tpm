@@ -1,5 +1,6 @@
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function FolderRenderHeader({ folder, renderHeader, children }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: folder.id,
@@ -55,21 +56,30 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
           listeners,
           attributes,
         })}
-        <div
+        <Box
           ref={droppable2.setNodeRef}
-          className="absolute inset-x-0 top-0 h-1/4 pointer-events-none"
+          position="absolute"
+          clickThrough
+          insetTo="top"
+          className="inset-x-0 h-1/4"
           aria-hidden="true"
         />
-        <div
+        <Box
           ref={droppable3.setNodeRef}
-          className="absolute inset-x-0 bottom-0 h-1/4 pointer-events-none"
+          position="absolute"
+          clickThrough
+          insetTo="bottom"
+          className="inset-x-0 h-1/4"
           aria-hidden="true"
         />
       </Stack>
       {children}
-      <div
+      <Box
         ref={droppable4.setNodeRef}
-        className="absolute inset-x-0 bottom-0 h-3 pointer-events-none"
+        position="absolute"
+        clickThrough
+        insetTo="bottom"
+        className="inset-x-0 h-3"
         aria-hidden="true"
       />
       {droppable2.isOver || droppable3.isOver || droppable4.isOver ? (

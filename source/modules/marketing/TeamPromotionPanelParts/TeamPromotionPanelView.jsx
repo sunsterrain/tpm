@@ -5,11 +5,12 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function TeamPromotionPanelView() {
   return (
     <Stack as="section" position="relative" py="8" pyMd="10" overflow="hidden">
       <Column
-        className="max-w-5xl"
+        maxWidth="5xl"
         mx="auto"
         extraClassName="md:flex-row"
         align="center"
@@ -18,7 +19,7 @@ export function TeamPromotionPanelView() {
         px="4"
         pxSm="6"
       >
-        <div className="text-white shrink-0 text-center md:text-start">
+        <Box noShrink textAlign="center" tone="white" className="md:text-start">
           <Paragraph
             scale="xs"
             className="sm:text-sm"
@@ -32,7 +33,7 @@ export function TeamPromotionPanelView() {
               }}
             />
           </Paragraph>
-        </div>
+        </Box>
         <Stack
           position="relative"
           grow

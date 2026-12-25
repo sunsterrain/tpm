@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react";
 import { useEffect, useState } from "react";
+import { Button } from "../components/ui/Button.jsx";
 function SaleCouponButton({ campaign }) {
   return campaign.isCyberMonday ? (
     <Trans id="hj7X66" /* Cyber Monday */ />
@@ -24,7 +25,7 @@ function CouponCodeCopyButton({ code }) {
     }
   };
   return (
-    <button
+    <Button
       type="button"
       data-element-id="pricing-sale-copy-code-button"
       onClick={handleClick}
@@ -44,7 +45,18 @@ function CouponCodeCopyButton({ code }) {
               id: "oRH1PC" /* Copy code */,
             },
       )}
-      className="inline-grid rounded-md border border-dashed border-white/70 bg-white/15 px-1.5 py-0.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      rounded="md"
+      weight="semibold"
+      transition="colors"
+      scale="xs"
+      border
+      outlineOffset
+      ring
+      tone="white"
+      outlineColor="white"
+      outlineWidth="2"
+      px="1.5"
+      className="inline-grid border-dashed border-white/70 bg-white/15 py-0.5 font-mono hover:bg-white/25"
     >
       <span
         className={
@@ -60,7 +72,7 @@ function CouponCodeCopyButton({ code }) {
           <Trans id="6V3Ea3" /* Copied */ />
         </span>
       ) : null}
-    </button>
+    </Button>
   );
 }
 export { SaleCouponButton };

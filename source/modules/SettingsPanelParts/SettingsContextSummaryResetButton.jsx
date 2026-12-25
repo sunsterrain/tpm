@@ -42,7 +42,8 @@ export function SettingsContextSummaryResetButton({ initialValues, onUpdate }) {
           layout="plain"
           fullWidth
           text="base"
-          className="p-3 h-full"
+          fullHeight
+          p="3"
           value={prompt}
           onChange={(event) => {
             setPrompt(event.target.value);

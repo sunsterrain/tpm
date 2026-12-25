@@ -1,11 +1,11 @@
 import { Column } from "../../components/ui/Column.jsx";
 import { ChatHeader } from "../ChatComposerViews/ChatHeader.jsx";
 import { ConversationBody } from "../ChatComposerViews/ConversationBody.jsx";
-import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { BulkChatActions } from "../BulkChatActions.jsx";
 import { ChatComposerSection } from "./ChatComposerSection.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ChatConversationColumn({
   ActivePromotionHookResult,
   _ViewlSRef,
@@ -416,13 +416,17 @@ export function ChatConversationColumn({
         count={count}
       />
       {requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat ? (
-        <div
-          className={joinClassNames("z-30 w-full transition-all duration-300")}
-        >
-          <div className="p-4 text-center text-gray-500 bg-white dark:bg-gray-950">
+        <Box fullWidth layer="30" transition="all" duration="300">
+          <Box
+            padding="4"
+            textAlign="center"
+            tone="captionGray"
+            fill="white"
+            className="dark:bg-gray-950"
+          >
             <Trans id="rSHV7E" /* To get started, select an AI agent */ />
-          </div>
-        </div>
+          </Box>
+        </Box>
       ) : null}
       {selectMode ? (
         <BulkChatActions
@@ -437,18 +441,17 @@ export function ChatConversationColumn({
           onExit={handleExit}
         />
       ) : null}
-      <div
+      <Box
         ref={composerAreaRef}
-        className={joinClassNames(
-          "z-30 transition-all duration-300 px-4",
+        px="4"
+        layer="30"
+        transition="all"
+        duration="300"
+        hidden={
           checkIsExampleChat() ||
-            (requireSelectCharacterBeforeChat &&
-              !fallbackCharacter &&
-              isNewChat)
-            ? "hidden"
-            : "",
-          selectMode || isDraftEditorOpen ? "hidden" : "",
-        )}
+          (requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat)
+        }
+        className={selectMode || isDraftEditorOpen ? "hidden" : ""}
       >
         <ChatComposerSection
           allowChangeModel={allowChangeModel}
@@ -568,7 +571,7 @@ export function ChatConversationColumn({
           clientSideModel={clientSideModel}
           voiceAutoSend={voiceAutoSend}
         />
-      </div>
+      </Box>
     </Column>
   );
 }

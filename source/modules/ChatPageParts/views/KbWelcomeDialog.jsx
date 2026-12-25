@@ -23,8 +23,8 @@ export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }) {
         src="/assets/search-kb-demo-dark.png"
         className="hidden dark:block w-full aspect-[1623/690]"
       />
-      <Stack className="max-w-xl" mx="auto" textAlign="center" textSize="sm">
-        <Stack my="4" className="text-gray-500" space="2">
+      <Stack maxWidth="xl" mx="auto" textAlign="center" textSize="sm">
+        <Stack my="4" tone="captionGray" space="2">
           <div>
             <Trans
               id="WKTsgj" /* Upload or connect your data. AI agents can lookup documents from your knowledge base when... */

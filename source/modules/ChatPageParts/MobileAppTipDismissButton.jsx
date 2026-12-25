@@ -12,7 +12,7 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function MobileAppTipDismissButton({ requestShowTip }) {
   const [show, setShow] = useState(false);
   const [installMobileTipDismissed, setInstallMobileTipDismissed] =
@@ -38,14 +38,19 @@ export function MobileAppTipDismissButton({ requestShowTip }) {
   if (installMobileTipDismissed || managed) return null;
   return (
     <Transition show={show}>
-      <div
-        className={joinClassNames(
-          "transition duration-300",
-          "fixed bottom-10 end-10 bg-white p-4 rounded-xl shadow-lg border border-gray-200 z-[100] max-w-md",
-          "data-[closed]:opacity-0",
-          "data-[enter]:data-[closed]:translate-y-[calc(100%+100px)]",
-          "data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
-        )}
+      <Box
+        toast="slideUp"
+        position="fixed"
+        padding="4"
+        rounded="xl"
+        bordered
+        line="light"
+        fill="white"
+        layer="100"
+        shadow="lg"
+        maxWidth="md"
+        duration="300"
+        className="bottom-10 end-10 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]"
       >
         <div className={""}>
           <SplitRow mb="2">
@@ -80,7 +85,7 @@ export function MobileAppTipDismissButton({ requestShowTip }) {
                 />
               </div>
               <SplitRow
-                className="bg-gray-100"
+                fill="grayMist"
                 rounded="lg"
                 px="4"
                 py="2"
@@ -93,7 +98,7 @@ export function MobileAppTipDismissButton({ requestShowTip }) {
             </Stack>
           </CenteredRow>
         </div>
-      </div>
+      </Box>
     </Transition>
   );
 }

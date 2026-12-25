@@ -29,6 +29,8 @@ import { Button } from "../components/ui/Button.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function ModelSettingsDialog({
   open,
   setOpen,
@@ -116,7 +118,14 @@ export function ModelSettingsDialog({
           ) : null}
           <Stack space="4" mt="4">
             {isMultiModelMode ? (
-              <div className="border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl">
+              <Box
+                line="yellow"
+                padding="4"
+                rounded="xl"
+                bordered
+                fill="warning"
+                className="dark:bg-yellow-900/30"
+              >
                 <Row gap="2">
                   <InfoCircleIcon
                     className="h-5 w-5 text-yellow-500 shrink-0"
@@ -130,7 +139,7 @@ export function ModelSettingsDialog({
                     </p>
                   </YellowNoticeColumn>
                 </Row>
-              </div>
+              </Box>
             ) : null}
             {allowChangeModel ? (
               <Stack space="2">
@@ -155,7 +164,12 @@ export function ModelSettingsDialog({
             {showSystemMessage ? (
               <div>
                 <SplitRow>
-                  <div className="block text-sm font-medium leading-6">
+                  <Stack
+                    layout="block"
+                    textSize="sm"
+                    weight="medium"
+                    leading="6"
+                  >
                     <Trans id="MfdckZ" /* Initial System Instruction */ />{" "}
                     <LinkButton
                       data-element-id="model-settings-system-instruction-reset-button"
@@ -164,7 +178,7 @@ export function ModelSettingsDialog({
                     >
                       (<Trans id="L-rMC9" /* Reset to default */ />)
                     </LinkButton>
-                  </div>
+                  </Stack>
                   <TextLink
                     data-element-id="model-settings-system-instruction-help-link"
                     className="text-xs"
@@ -180,12 +194,19 @@ export function ModelSettingsDialog({
                     {" →"}
                   </TextLink>
                 </SplitRow>
-                <textarea
+                <TextAreaField
                   data-element-id="new-system-instruction"
                   placeholder={i18n._({
                     id: "rHUldn" /* You are a helpful AI assistant. */,
                   })}
-                  className="mt-2 block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-800 dark:text-white disabled:text-gray-500"
+                  variant="ringed"
+                  scale="selectCompact"
+                  layout="borderless"
+                  rounded="md"
+                  fill="zincDeepDark"
+                  mt="2"
+                  disabledTone="gray"
+                  className="dark:ring-gray-500 dark:focus:ring-blue-500"
                   value={systemMessage2}
                   rows={3}
                   onChange={(event) => setSystemMessage2(event.target.value)}
@@ -245,7 +266,7 @@ export function ModelSettingsDialog({
             ) : null}
           </Stack>
           {_ ? (
-            <Stack className="text-red-500" textSize="sm" mt="2">
+            <Stack tone="error" textSize="sm" mt="2">
               {_}
             </Stack>
           ) : null}
@@ -286,7 +307,10 @@ export function ModelSettingsDialog({
               wrap="nowrap"
               border
               disabledCursor
-              className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200"
+              tone="grayInk"
+              line="transparent"
+              focusRingColor="blue"
+              disabledFill="gray"
             >
               <Trans id="dEgA5A" /* Cancel */ />
             </Button>

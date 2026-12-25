@@ -135,14 +135,15 @@ export function createConversationActions() {
             scale="xs"
             wrap="nowrap"
             noShrink
+            group
+            h="9"
             className={joinClassNames(
-              "h-9 group",
               item.buttonStyle ||
                 "dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
             )}
             key={item.id}
           >
-            <span
+            <Text
               data-tooltip-id="global"
               data-tooltip-content={
                 i18n._(messageActionLabels[item.label]) +
@@ -150,16 +151,27 @@ export function createConversationActions() {
                   ? ` (${renderShortcut(shortcutNames[item.id])})`
                   : "")
               }
-              className="w-9 aspect-square @[640px]/chat-composer:hidden flex items-center justify-center"
+              layout="row"
+              w="9"
+              justify="center"
+              squareAspect
+              className="@[640px]/chat-composer:hidden"
             >
               <item.icon className="w-[18px] h-[18px] transition-all" />
-            </span>
-            <span className="ps-2.5 pe-3.5 w-auto aspect-auto hidden @[640px]/chat-composer:flex items-center justify-center">
+            </Text>
+            <Text
+              hidden
+              ps="2.5"
+              w="auto"
+              justify="center"
+              alignItems="center"
+              className="pe-3.5 aspect-auto @[640px]/chat-composer:flex"
+            >
               <item.icon className="w-[18px] h-[18px] transition-all" />
               <Text
                 inlineBlock
                 antialiased
-                className="ms-1.5"
+                ms="1.5"
                 layout="center"
                 scale="sm"
                 weight="semibold"
@@ -167,7 +179,7 @@ export function createConversationActions() {
               >
                 {i18n._(messageActionLabels[item.label])}
               </Text>
-            </span>
+            </Text>
           </Button>
         ))}
       </Row>

@@ -10,6 +10,9 @@ import { Column } from "../components/ui/Column.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { CodeText } from "../components/ui/CodeText.jsx";
 export function AgentsWidgetDirectUrlLink({
   character,
   instanceBaseURL,
@@ -57,14 +60,17 @@ export function AgentsWidgetDirectUrlLink({
           <LinkIcon className="h-5 w-5" />
           <Trans id="jgVkKn" /* Chat via a direct URL */ />
         </Paragraph>
-        <a
+        <Anchor
           data-element-id="agents-widget-direct-url-link"
           href={instanceBaseURL + `?agent=${character.id}`}
           target="_blank"
-          className="text-blue-500 cursor-pointer underline ms-7"
+          tone="accentLight"
+          ms="7"
+          cursor="pointer"
+          underline
         >
           {instanceBaseURL + `?agent=${character.id}`}
-        </a>
+        </Anchor>
       </Column>
       {isOrgAdmin ? (
         <Column gap="1">
@@ -72,7 +78,7 @@ export function AgentsWidgetDirectUrlLink({
             <CodeBracketsIcon className="h-5 w-5" />
             <Trans id="fr9vN2" /* Chat via public API */ />
           </Paragraph>
-          <div className="text-sm text-gray-600 mb-2 ms-7">
+          <Box textSize="sm" mb="2" ms="7" className="text-gray-600">
             <Trans
               id="f8mmPH" /* Note: Replace X-API-KEY with your actual API key. */
             />{" "}
@@ -85,19 +91,28 @@ export function AgentsWidgetDirectUrlLink({
             >
               <Trans id="cfRkDx" /* View API documentation */ />
             </TextLink>
-          </div>
-          <div className="bg-gray-200 p-2 whitespace-nowrap overflow-auto ms-7">
+          </Box>
+          <Box
+            padding="2"
+            overflow="auto"
+            ms="7"
+            nowrap
+            className="bg-gray-200"
+          >
             <pre>
-              <code className="w-fit text-sm">{text}</code>
+              <CodeText scale="sm" w="fit">
+                {text}
+              </CodeText>
             </pre>
-          </div>
+          </Box>
           <CenteredRow
             mt="2"
             rounded="xl"
             px="2"
             py="1"
             bordered
-            className="border-gray-300 shadow-sm"
+            line="medium"
+            shadow="sm"
             fitWidth
             extraClassName="ms-7"
           >
@@ -108,7 +123,7 @@ export function AgentsWidgetDirectUrlLink({
               gap="1"
               scale="sm"
               align="center"
-              className="w-24"
+              w="24"
               onClick={() => handleWriteText(text)}
             >
               <CodeBracketsIcon className="size-4" />

@@ -7,6 +7,8 @@ import { Trans } from "@lingui/react";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function ModelSettingsPresetNameInput({
   existingPreset,
   onSave,
@@ -19,12 +21,20 @@ export function ModelSettingsPresetNameInput({
     setExistingPresetName("");
   };
   return existingPreset ? (
-    <Row gap="2" textSize="sm" className="text-slate-600 dark:text-slate-400">
+    <Row gap="2" textSize="sm" tone="body">
       {isRenaming ? (
-        <input
+        <Field
           data-element-id="model-settings-preset-name-input"
           autoFocus={true}
-          className="bg-transparent border-0 rounded-md px-2 py-1 text-sm text-slate-900 dark:text-white w-full max-w-[220px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[--main-dark-popup-color]"
+          tone="strong"
+          rounded="md"
+          fullWidth
+          text="sm"
+          fill="clear"
+          py="1"
+          px="2"
+          noBorder
+          className="max-w-[220px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[--main-dark-popup-color]"
           value={existingPresetName}
           onChange={(event) => {
             setExistingPresetName(event.target.value);
@@ -51,10 +61,12 @@ export function ModelSettingsPresetNameInput({
       ) : (
         <>
           <Text truncate>{existingPreset.name}</Text>
-          <button
+          <Button
             data-element-id="model-settings-preset-rename-button"
             type="button"
-            className="flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-slate-700 dark:hover:text-slate-100"
+            layout="rowCenter"
+            tone="slateMuted"
+            className="dark:text-slate-300 hover:text-slate-700 dark:hover:text-slate-100"
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
               id: "D75sQI" /* Rename preset */,
@@ -70,7 +82,7 @@ export function ModelSettingsPresetNameInput({
             })}
           >
             <PencilLineIcon className="w-4 h-4" />
-          </button>
+          </Button>
         </>
       )}
     </Row>

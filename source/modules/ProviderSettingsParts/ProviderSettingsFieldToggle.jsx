@@ -6,6 +6,7 @@ import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function ProviderSettingsFieldToggle({
   provider,
   setting,
@@ -33,7 +34,7 @@ export function ProviderSettingsFieldToggle({
     </FieldLabel>
   );
   const paragraphNode = setting.description ? (
-    <Paragraph scale="xs" className="leading-5" tone="body">
+    <Paragraph scale="xs" leading="5" tone="body">
       {translateApiSettingText({
         i18n,
         text: setting.description,
@@ -79,12 +80,23 @@ export function ProviderSettingsFieldToggle({
     <Stack layout="column">
       {fieldLabelNode}
       {paragraphNode}
-      <input
+      <Field
         dir="ltr"
         data-element-id="provider-settings-field-input"
         data-element-key={setting.name}
         id={amount}
-        className="mt-2 h-11 w-full rounded-xl border-none bg-slate-100 px-3 text-sm text-slate-900 placeholder:text-slate-400 placeholder:opacity-70 focus:ring-0 disabled:cursor-default disabled:text-neutral-400 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500"
+        fill="slate"
+        tone="strong"
+        rounded="xl"
+        padding="x3"
+        fullWidth
+        text="sm"
+        borderless
+        h="11"
+        hint="slateLight"
+        mt="2"
+        disabledCursor="default"
+        className="placeholder:opacity-70 focus:ring-0 disabled:text-neutral-400 dark:placeholder:text-slate-500"
         value={matches ? draftValue : savedValue || ""}
         onChange={(event) => onChange(event.target.value)}
         type="text"

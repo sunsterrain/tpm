@@ -7,10 +7,10 @@ import { AppDialog } from "../Dialog.jsx";
 import { MFA_OPEN_SECURITY_SESSION_KEY } from "../account/MfaVerificationForm.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { DialogTitle } from "@headlessui/react";
 import { useCallback, useState } from "react";
 import { useMfaVerificationStatus } from "./handleEnabled.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
 export function AccountDialog({
   target,
   setTarget,
@@ -63,12 +63,9 @@ export function AccountDialog({
       showCloseButton={false}
     >
       <SplitRow mb="5" gap="3">
-        <DialogTitle
-          as="h2"
-          className="text-xl font-semibold text-slate-900 dark:text-white"
-        >
+        <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
           <Trans id="AeXO77" /* Account */ />
-        </DialogTitle>
+        </DialogTitleText>
         {isBusy ? null : (
           <ThemedButton
             data-element-id="account-dialog-close-button"

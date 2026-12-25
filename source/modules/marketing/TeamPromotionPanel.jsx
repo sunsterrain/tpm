@@ -89,6 +89,8 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 const items = [
   {
     icon: UserGroupIcon,
@@ -175,9 +177,22 @@ function TeamPromotionPanel({ inApp = false }) {
       className={joinClassNames(inApp ? "sm:min-h-screen py-20" : "py-28")}
     >
       <Column px="4" pxSm="6" align="center" gap="5" mx="auto">
-        <div className="text-white leading-none w-fit flex items-center rounded-xl font-semibold bg-gradient-to-br from-blue-500 to-cyan-500 whitespace-nowrap text-sm px-3 py-1.5">
+        <Stack
+          layout="row"
+          align="center"
+          rounded="xl"
+          textSize="sm"
+          weight="semibold"
+          px="3"
+          py="1.5"
+          fitWidth
+          tone="white"
+          leading="none"
+          nowrap
+          className="bg-gradient-to-br from-blue-500 to-cyan-500"
+        >
           <Trans id="CUhBpp" /* ✨ Introducing TypingMind for Teams */ />
-        </div>
+        </Stack>
         <h2 className="max-w-4xl text-center text-4xl sm:text-6xl font-semibold">
           <Trans
             id="UOJwwX"
@@ -187,10 +202,14 @@ function TeamPromotionPanel({ inApp = false }) {
             }}
           />
         </h2>
-        <p
+        <Paragraph
+          tone="slateBody"
+          scale="base"
+          layout="center"
+          maxWidth="2xl"
           className={joinClassNames(
+            "mx-auto",
             inApp ? "dark:text-slate-200" : "",
-            "text-center text-slate-700 text-base max-w-2xl mx-auto",
           )}
         >
           <Trans
@@ -199,7 +218,7 @@ function TeamPromotionPanel({ inApp = false }) {
               0: <Text inlineBlock />,
             }}
           />
-        </p>
+        </Paragraph>
         <ThemedButton
           data-element-id="team-ad-learn-more-link"
           as="a"
@@ -228,7 +247,8 @@ function TeamPromotionPanel({ inApp = false }) {
           gapLg="6"
           px="4"
           fullWidth
-          className="max-w-full xl:justify-center"
+          maxWidth="full"
+          className="xl:justify-center"
           align="none"
         >
           {items.map((item) => {
@@ -242,18 +262,23 @@ function TeamPromotionPanel({ inApp = false }) {
                 align="center"
                 px="2"
                 py="3"
-                className="gap-[1.125rem] transition"
+                transition="some"
+                className="gap-[1.125rem]"
                 cursor="pointer"
                 extraClassName="min-w-[6rem]"
                 noShrink
                 onClick={() => setState(item)}
                 key={item.name}
               >
-                <div
-                  className={joinClassNames(
-                    matches ? "opacity-0" : "opacity-100",
-                    "flex items-center justify-center border border-white bg-white/40 w-12 h-12 rounded-[14px] backdrop-blur-xl transition-opacity",
-                  )}
+                <Stack
+                  box="12"
+                  layout="row"
+                  align="center"
+                  justify="center"
+                  bordered
+                  transition="opacity"
+                  opacity={matches ? "none" : "full"}
+                  className="border-white bg-white/40 rounded-[14px] backdrop-blur-xl"
                   style={{
                     boxShadow: "rgba(2, 2, 16, 0.06) 0px 3px 4px 0px",
                   }}
@@ -264,30 +289,37 @@ function TeamPromotionPanel({ inApp = false }) {
                       "h-6 w-6 shrink-0 text-slate-600",
                     )}
                   />
-                </div>
+                </Stack>
                 <Text
                   scale="xs"
                   weight="semibold"
                   nowrap
-                  className={joinClassNames(
-                    "transition-colors",
-                    inApp ? "dark:text-slate-100" : "",
-                    matches ? "text-black" : "text-slate-500",
-                  )}
+                  transition="colors"
+                  tone={matches ? "blackPlain" : "slateMuted"}
+                  className={inApp ? "dark:text-slate-100" : ""}
                 >
                   {i18n._(item.label)}
                 </Text>
                 {matches ? (
-                  <div className="absolute top-[0.4rem] overflow-hidden flex justify-center items-center w-[3.5rem] h-[3.5rem] rounded-[18px] p-[1px] bg-gradient-to-b from-white to-blue-600 shadow-sm z-10">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    position="absolute"
+                    overflow="hidden"
+                    layer="10"
+                    shadow="sm"
+                    className="top-[0.4rem] w-[3.5rem] h-[3.5rem] rounded-[18px] p-[1px] bg-gradient-to-b from-white to-blue-600"
+                  >
                     <CenteredRow
-                      className="bg-blue-600"
+                      fill="accent"
                       fullWidth
                       fullHeight
                       extraClassName="rounded-[18px]"
                     >
                       <item.icon className="h-[1.6rem] w-[1.6rem] shrink-0 text-white" />
                     </CenteredRow>
-                  </div>
+                  </Stack>
                 ) : null}
               </Column>
             );
@@ -299,14 +331,30 @@ function TeamPromotionPanel({ inApp = false }) {
             mx="auto"
             className={joinClassNames(inApp ? "sm:w-3/4" : "max-w-[58rem]")}
           >
-            <div className="p-1.5 md:p-2.5 rounded-xl md:rounded-3xl  bg-white/30 backdrop-blur border border-white shadow-xl">
-              <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 bg-gray-50/80 backdrop-blur-xl rounded-t-2xl border-b border-gray-100">
+            <Box
+              padding="1.5"
+              rounded="xl"
+              paddingMd="2.5"
+              bordered
+              shadow="xl"
+              className="md:rounded-3xl bg-white/30 backdrop-blur border-white"
+            >
+              <Box
+                from="medium"
+                align="center"
+                gap="2.5"
+                px="3.5"
+                py="1.5"
+                borderBottom
+                line="grayFaint"
+                className="bg-gray-50/80 backdrop-blur-xl rounded-t-2xl"
+              >
                 <Row gap="1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                  <Text box="2.5" rounded="full" className="bg-[#ff5f57]" />
+                  <Text box="2.5" rounded="full" className="bg-[#febc2e]" />
+                  <Text box="2.5" rounded="full" className="bg-[#28c840]" />
                 </Row>
-                <Row gap="1" className="ms-0.5 text-gray-400/70">
+                <Row gap="1" ms="0.5" className="text-gray-400/70">
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -331,7 +379,7 @@ function TeamPromotionPanel({ inApp = false }) {
                     />
                   </svg>
                 </Row>
-                <Row gap="2.5" className="ms-0.5 text-gray-300/70">
+                <Row gap="2.5" ms="0.5" className="text-gray-300/70">
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -367,7 +415,8 @@ function TeamPromotionPanel({ inApp = false }) {
                     px="3"
                     py="0.5"
                     bordered
-                    className="bg-white/70 backdrop-blur text-gray-500 min-w-[220px] border-gray-200/60"
+                    tone="captionGray"
+                    className="bg-white/70 backdrop-blur min-w-[220px] border-gray-200/60"
                   >
                     <svg
                       className="w-2.5 h-2.5 text-gray-400/80 shrink-0"
@@ -384,9 +433,13 @@ function TeamPromotionPanel({ inApp = false }) {
                     </span>
                   </CenteredRow>
                 </Row>
-              </div>
-              <div
-                className="relative w-full rounded-b-lg overflow-hidden md:rounded-b-2xl md:rounded-t-none rounded-lg md:rounded-2xl"
+              </Box>
+              <Box
+                fullWidth
+                position="relative"
+                rounded="lg"
+                overflow="hidden"
+                className="rounded-b-lg md:rounded-b-2xl md:rounded-t-none md:rounded-2xl"
                 style={{
                   aspectRatio: "3160 / 1496",
                 }}
@@ -408,8 +461,8 @@ function TeamPromotionPanel({ inApp = false }) {
                     key={item.name}
                   />
                 ))}
-              </div>
-            </div>
+              </Box>
+            </Box>
           </Stack>
         </Stack>
         <TeamPromotionPanelView />

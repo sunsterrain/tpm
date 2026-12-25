@@ -44,20 +44,20 @@ export function PluginsListItem({
       )}
     >
       {isBulkActionMode ? (
-        <span className="flex items-center justify-center w-4 h-4 flex-shrink-0">
+        <Text layout="row" box="4" justify="center" shrinkNone>
           <LabeledCheckbox
             data-element-id="plugins-list-item-checkbox"
             checked={isSelected}
             disabled={isDisabled}
             onChange={() => {}}
           />
-        </span>
+        </Text>
       ) : null}
       <Text layout="rowStart" gap="2" minZero grow className="flex-row">
-        <span className="flex items-center justify-center w-4 h-4 text-base flex-shrink-0">
+        <Text layout="row" box="4" scale="base" justify="center" shrinkNone>
           <PluginIcon plugin={plugin} />
-        </span>
-        <Text scale="sm" tone="strong" className="transition-colors" truncate>
+        </Text>
+        <Text scale="sm" tone="strong" transition="colors" truncate>
           {plugin.title}
         </Text>
       </Text>
@@ -67,7 +67,7 @@ export function PluginsListItem({
           plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ? (
             <GreenBulletDot />
           ) : (
-            <span className="w-2 h-2 bg-orange-500 rounded-full shrink-0" />
+            <Text box="2" noShrink rounded="full" fill="orange" />
           )
         ) : (plugin.isOrgPlugin && plugin.isServerPlugin) ||
           hasRequiredPluginSettings(plugin, {
@@ -75,10 +75,10 @@ export function PluginsListItem({
           }) ? (
           <GreenBulletDot />
         ) : (
-          <span className="w-2 h-2 bg-red-500 rounded-full shrink-0" />
+          <Text box="2" noShrink rounded="full" fill="dot" />
         )
       ) : (
-        <span className="w-2 h-2 bg-gray-500 rounded-full shrink-0" />
+        <Text box="2" noShrink rounded="full" className="bg-gray-500" />
       )}
     </button>
   );

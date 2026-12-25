@@ -22,6 +22,8 @@ import { RedBlock } from "./components/common/RedBlock.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { ContainerBox } from "./components/ui/ContainerBox.jsx";
 import { IndentedStack } from "./components/common/IndentedStack.jsx";
+import { Box } from "./components/ui/Box.jsx";
+import { List } from "./components/ui/List.jsx";
 const messageFWsBTs = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
@@ -86,7 +88,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="yWH3P0" /* Knowledge Base */ />{" "}
               </span>
             </Heading>
-            <Stack className="text-gray-500" textSize="sm" mt="2">
+            <Stack tone="captionGray" textSize="sm" mt="2">
               <Trans
                 id="qgyLhK" /* Connect data sources to create a knowledge base for your AI agents */
               />
@@ -96,7 +98,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             data-element-id="kb-files-guide-button"
             onClick={() => setIsOpen(true)}
             theme="blue"
-            className="whitespace-nowrap"
+            nowrap
           >
             <span>
               <Trans id="8AULTO" /* How it works */ />
@@ -118,18 +120,13 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             )}
           </>
         ) : (
-          <Column align="center" justify="center" className="flex-grow">
+          <Column align="center" justify="center" growWide>
             <img
               src="/assets/kb-connections-small.png"
               className="w-full max-w-[467px] aspect-[895/467]"
             />
-            <Stack
-              className="max-w-xl"
-              mx="auto"
-              textAlign="center"
-              textSize="sm"
-            >
-              <Stack my="4" className="text-gray-500" space="2">
+            <Stack maxWidth="xl" mx="auto" textAlign="center" textSize="sm">
+              <Stack my="4" tone="captionGray" space="2">
                 <div>
                   <Trans
                     id="XviHNU" /* Upload or connect your data. AI agents can lookup documents from your knowledge base when... */
@@ -150,7 +147,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   <Trans id="CYhTmg" /* Enable TypingMind Cloud */ />
                 </span>
               </ThemedButton>
-              <Stack textSize="sm" className="text-gray-500" my="4">
+              <Stack textSize="sm" tone="captionGray" my="4">
                 <TextLink
                   data-element-id="kb-files-docs-link"
                   href="https://docs.typingmind.com/knowledge-base-(rag)"
@@ -175,14 +172,20 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
         wide={true}
       >
         <ContainerBox antialiased space="5" spaceSm="7">
-          <Stack textAlign="center" weight="semibold" className="text-2xl">
+          <Stack textAlign="center" weight="semibold" textSize="2xl">
             <Trans id="8AULTO" /* How it works */ />
           </Stack>
           <Stack textSize="base" space="2">
             <Row gap="2">
-              <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
+              <Box
+                padding="1.5"
+                rounded="full"
+                tone="white"
+                fill="accent"
+                fitHeight
+              >
                 <OpenBookIcon className="w-4 h-4" />
-              </div>
+              </Box>
               <Paragraph scale="lg" weight="semibold">
                 <Trans id="QTYFtz" /* How to enable Knowledge Base */ />
               </Paragraph>
@@ -193,7 +196,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   id="FPqUH0" /* Toggle the Knowledge Base icon in the chat box to enable or disable the AI from searching... */
                 />
               </p>
-              <div className="border overflow-hidden border-slate-200 dark:border-slate-700 w-[250px] @[400px]:w-[320px] aspect-[756/226] mx-auto rounded-2xl">
+              <Box
+                line="slate"
+                rounded="2xl"
+                mx="auto"
+                overflow="hidden"
+                bordered
+                className="w-[250px] @[400px]:w-[320px] aspect-[756/226]"
+              >
                 <img
                   src="/assets/enable-search-knowledge-base-guide.png"
                   className="w-full"
@@ -201,20 +211,26 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                     id: "m3Q4rl" /* Enable search knowledge base demo */,
                   })}
                 />
-              </div>
+              </Box>
             </IndentedStack>
           </Stack>
           <Stack textSize="base" space="2">
             <Row gap="2">
-              <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
+              <Box
+                padding="1.5"
+                rounded="full"
+                tone="white"
+                fill="accent"
+                fitHeight
+              >
                 <ChatbotIcon className="w-4 h-4" />
-              </div>
+              </Box>
               <Paragraph scale="lg" weight="semibold">
                 <Trans id="QP1jA8" /* How to use with AI Agents */ />
               </Paragraph>
             </Row>
             <IndentedStack>
-              <ul className="list-disc space-y-2 ms-4">
+              <List space="2" ms="4" marker="disc">
                 {[
                   i18n._({
                     id: "ThcfT_" /* Go to Agents → Select an AI agent → Edit */,
@@ -228,12 +244,12 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 ].map((item) => (
                   <li key={item}>{item}</li>
                 ))}
-              </ul>
+              </List>
             </IndentedStack>
           </Stack>
           <Column
             borderTop
-            className="border-slate-200 dark:border-slate-700"
+            line="slate"
             pt="5"
             extraClassName="sm:pt-7"
             textAlign="center"

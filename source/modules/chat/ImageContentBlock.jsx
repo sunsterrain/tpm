@@ -148,12 +148,7 @@ function ImageContentBlock({
   }
   if (!attachment) {
     return (
-      <Text
-        layout="inlineFlex"
-        className="items-center"
-        gap="1"
-        tone="grayMuted"
-      >
+      <Text layout="inlineFlex" alignItems="center" gap="1" tone="grayMuted">
         <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
         <span>{children || alt || attachmentID}</span>
       </Text>

@@ -14,7 +14,7 @@ import Cookies from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { captureException } from "@sentry/browser";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { useCallback, useEffect, useState } from "react";
 import { CloudSubscription } from "./CloudSubscription.jsx";
 import { CloudSyncStripeSubscriptionItem } from "./CloudSyncStripeSubscriptionItem.jsx";
@@ -32,6 +32,10 @@ import { IconButton } from "../components/ui/IconButton.jsx";
 import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
 export function SettingsCloudAccountSyncButton({
   cloudUser,
   showSyncSettings,
@@ -217,14 +221,9 @@ export function SettingsCloudAccountSyncButton({
   };
   return (
     <Stack space="5">
-      <Column
-        gap="4"
-        padding="4"
-        className="bg-slate-50 dark:bg-white/5"
-        rounded="xl"
-      >
+      <Column gap="4" padding="4" fill="mist" rounded="xl">
         <SplitRow gap="2">
-          <Paragraph className="leading-none" scale="base" weight="medium">
+          <Paragraph leading="none" scale="base" weight="medium">
             <Trans id="AeXO77" /* Account */ />
           </Paragraph>
           <IconButton
@@ -248,7 +247,8 @@ export function SettingsCloudAccountSyncButton({
             box="square"
             antialiased
             outlineOffset
-            className="text-slate-900 dark:text-white focus-visible:outline-slate-600"
+            tone="strong"
+            outlineColor="slateMid"
           >
             <RefreshIcon
               className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`}
@@ -257,23 +257,47 @@ export function SettingsCloudAccountSyncButton({
         </SplitRow>
         <Row textAlign="start" gap="2" fitWidth>
           <UserOutlineIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-300" />
-          <Text flex className="flex-col" grow>
-            <Text tone="strong" className="break-all">
+          <Text flex column grow>
+            <Text tone="strong" breakAll>
               {cloudUser?.email || cloudUser?.externalUserID}
             </Text>
           </Text>
-          <Menu as="div" className="relative">
-            <MenuButton
+          <Dropdown position="relative">
+            <MenuTrigger
               data-element-id="settings-cloud-account-menu-button"
               disabled={isDisabled}
-              className="-ms-1 text-slate-900 dark:text-white hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/10 dark:active:bg-white/20 antialiased p-2 rounded-lg justify-center items-center gap-1.5 inline-flex text-center text-sm font-semibold leading-5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors focus-visible:outline-slate-600 aspect-square"
+              variant="ghost"
+              layout="inlineCenter"
+              mutedWhenDisabled
+              tone="strong"
+              rounded="lg"
+              weight="semibold"
+              gap="1.5"
+              transition="colors"
+              scale="sm"
+              padding="iconMd"
+              box="square"
+              align="center"
+              antialiased
+              outlineOffset
+              outlineColor="slateMid"
+              leading="5"
+              disabledFill="grayLight"
+              className="-ms-1"
             >
               <MoreVerticalIcon className="w-3.5 h-3.5" />
-            </MenuButton>
-            <MenuItems
+            </MenuTrigger>
+            <MenuPanel
               data-element-id="settings-cloud-account-menu"
               anchor="bottom end"
-              className="mt-1 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 max-w-[200px] sm:min-w-[200px] rounded-[16px] bg-white shadow-lg focus:outline-none"
+              surface="popup"
+              placement="below"
+              rounded="panel"
+              padding="2"
+              anchorGap="4"
+              offset="1"
+              layer="50"
+              className="max-w-[200px] sm:min-w-[200px]"
             >
               <MenuItem>
                 <Button
@@ -285,7 +309,7 @@ export function SettingsCloudAccountSyncButton({
                   fullWidth
                   rounded="tenPx"
                   antialiased
-                  className="flex-none"
+                  fixedSize
                   layout="row"
                   gap="2"
                   truncate
@@ -316,7 +340,7 @@ export function SettingsCloudAccountSyncButton({
                   cursor="pointer"
                   truncate
                   antialiased
-                  className="flex-none"
+                  fixedSize
                 >
                   {isDisabled ? (
                     <LoadingSpinner />
@@ -342,15 +366,15 @@ export function SettingsCloudAccountSyncButton({
                     cursor="pointer"
                     truncate
                     antialiased
-                    className="flex-none"
+                    fixedSize
                   >
                     <TrashIcon className="w-4 h-4 shrink-0" />
                     <Trans id="ZDGm40" /* Delete account */ />
                   </MenuItemButton>
                 </MenuItem>
               ) : null}
-            </MenuItems>
-          </Menu>
+            </MenuPanel>
+          </Dropdown>
         </Row>
         {loading && !loaded ? (
           <Stack layout="row" align="center" justify="center" py="2">
@@ -374,10 +398,19 @@ export function SettingsCloudAccountSyncButton({
             ))}
             {items.length + _.length > 0 ? (
               <DisclosureGroup>
-                <summary className="cursor-pointer flex flex-row items-center justify-start gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+                <SummaryLine
+                  layout="rowStart"
+                  tone="soft"
+                  hoverTone="body"
+                  scale="sm"
+                  gap="2"
+                  transition="colors"
+                  cursor="pointer"
+                  className="flex-row"
+                >
                   <ChevronRightIcon className="w-3 h-3 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
                   <Trans id="WaWtCC" /* Show inactive subscriptions */ />
-                </summary>
+                </SummaryLine>
                 <Stack mt="3" space="5">
                   {_.map((subscription, index) => (
                     <CloudSubscription

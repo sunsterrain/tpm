@@ -65,12 +65,7 @@ export function UsageLimitProgress({ userID }) {
         />
       ) : null}
       {data && !matches ? (
-        <Stack
-          py="8"
-          textAlign="center"
-          textSize="sm"
-          className="text-slate-600 dark:text-slate-300"
-        >
+        <Stack py="8" textAlign="center" textSize="sm" tone="bodyLight">
           {userID ? (
             <Trans id="2DlS4f" /* No usage limits apply to this user. */ />
           ) : (

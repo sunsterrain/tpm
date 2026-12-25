@@ -17,6 +17,7 @@ import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ChatSnapshotsList({
   chatID,
   onRequestCloudLogin,
@@ -91,14 +92,14 @@ export function ChatSnapshotsList({
         py="8"
         textAlign="center"
       >
-        <div className="p-4 rounded-full bg-slate-100 dark:bg-white/10">
+        <Box fill="slate" padding="4" rounded="full">
           <CloudFilledIcon className="w-8 h-8 text-slate-400 dark:text-slate-500" />
-        </div>
+        </Box>
         <Stack space="2">
           <Paragraph weight="medium" tone="strong">
             <Trans id="j1yyns" /* Cloud Sync Required */ />
           </Paragraph>
-          <Paragraph scale="sm" tone="soft" className="max-w-xs">
+          <Paragraph scale="sm" tone="soft" maxWidth="xs">
             <Trans
               id="-sVqkY" /* Login with Cloud Sync to store backup and access chat history snapshots. */
             />
@@ -166,17 +167,19 @@ export function ChatSnapshotsList({
   }
   return (
     <Stack space="2">
-      <div className="text-sm text-slate-500 dark:text-slate-400 px-2">
+      <Box tone="soft" textSize="sm" px="2">
         <Trans
           id="GsuenF"
           /* {0} snapshots available */ values={{
             0: items.length,
           }}
         />
-      </div>
-      <div
+      </Box>
+      <Stack
         data-element-id="chat-snapshots-list"
-        className="flex flex-col divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px] overflow-y-auto"
+        layout="column"
+        overflow="yAuto"
+        className="divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px]"
       >
         {items.map((item) => (
           <SplitRow
@@ -185,7 +188,7 @@ export function ChatSnapshotsList({
             py="2"
             px="2"
             gap="4"
-            className="hover:bg-slate-50 dark:hover:bg-white/5"
+            hoverFill="mist"
             rounded="lg"
             extraClassName="transition-colors"
             key={item.id}
@@ -228,7 +231,7 @@ export function ChatSnapshotsList({
             </LinkButton>
           </SplitRow>
         ))}
-      </div>
+      </Stack>
     </Stack>
   );
 }

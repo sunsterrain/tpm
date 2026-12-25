@@ -171,17 +171,31 @@ const SpeechPlayer = forwardRef(function (
   return (
     <Row justify="start" gap="2" wrapItems fullWidth group>
       {isPlaying ? null : (
-        <button
+        <Button
           data-element-id="in-message-play-button"
           onClick={handleClick}
           type="submit"
-          className="dark:border-slate-600 dark:text-white dark:hover:bg-white/5 dark:active:bg-white/10 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 focus-visible:outline-slate-500 text-slate-900 tts-play-button ps-2.5 pe-3.5 h-9 rounded-lg border border-slate-400 text-center text-sm font-semibold leading-5 flex items-center justify-center gap-x-1.5 transition-all"
+          layout="rowCenter"
+          tone="strong"
+          line="slateDeep"
+          slateOutline
+          rounded="lg"
+          weight="semibold"
+          transition="all"
+          scale="sm"
+          align="center"
+          border
+          gapX="1.5"
+          ps="2.5"
+          h="9"
+          leading="5"
+          className="dark:hover:bg-white/5 dark:active:bg-white/10 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 tts-play-button pe-3.5"
         >
           <PlayIcon className="w-[18px] h-[18px] shrink-0" />
           <span>
             <Trans id="T91vKp" /* Play */ />
           </span>
-        </button>
+        </Button>
       )}
       {speechSource2 === "browser" ? (
         isPlaying ? (

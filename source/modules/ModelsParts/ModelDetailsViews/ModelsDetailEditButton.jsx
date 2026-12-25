@@ -16,7 +16,7 @@ import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuButton, MenuItem } from "@headlessui/react";
 import { Fragment } from "react";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -31,6 +31,9 @@ import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { SlateNote } from "../../components/common/SlateNote.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MediumBodyText } from "../../components/common/MediumBodyText.jsx";
+import { Dropdown } from "../../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { Preformatted } from "../../components/ui/Preformatted.jsx";
 export function ModelsDetailEditButton({
   modelInfo,
   isDefault,
@@ -87,12 +90,22 @@ export function ModelsDetailEditButton({
                 {modelInfo.title}
               </Text>
               {isDefault ? (
-                <div className="cursor-default flex items-center gap-1 ps-1.5 pe-2 py-1 bg-green-100 text-green-700 rounded-full dark:bg-green-500/20 dark:text-green-200">
+                <Stack
+                  layout="row"
+                  align="center"
+                  gap="1"
+                  rounded="full"
+                  py="1"
+                  cursor="default"
+                  ps="1.5"
+                  pe="2"
+                  className="bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-200"
+                >
                   <CheckIcon className="w-4 h-4" />
                   <Text scale="xs" weight="semibold">
                     <Trans id="ovBPCi" /* Default */ />
                   </Text>
-                </div>
+                </Stack>
               ) : null}
             </Row>
           </Row>
@@ -128,7 +141,8 @@ export function ModelsDetailEditButton({
                   data-element-id="models-detail-delete-button"
                   onConfirmed={onDelete}
                   type="submit"
-                  className={joinClassNames("px-2.5", detailEditButtonClasses)}
+                  px="2.5"
+                  className={joinClassNames(detailEditButtonClasses)}
                   data-tooltip-id="global"
                   data-tooltip-content={translate({
                     id: "cnGeoo" /* Delete */,
@@ -146,12 +160,13 @@ export function ModelsDetailEditButton({
                   onClick={onSetDefault}
                   theme="slate"
                   size="size10"
-                  className={joinClassNames(
-                    "w-fit whitespace-nowrap",
+                  nowrap
+                  fitWidth
+                  className={
                     showAddMultipleModelsAsDefault
                       ? "!rounded-e-none !px-3"
-                      : "",
-                  )}
+                      : ""
+                  }
                   disabled={isDuplicating || updateModelSettingLoading}
                   data-tooltip-id="global"
                   data-tooltip-content={translate({
@@ -167,10 +182,11 @@ export function ModelsDetailEditButton({
                 </ThemedButton>
               ) : null}
               {isMissing && showAddMultipleModelsAsDefault ? (
-                <Menu
+                <Dropdown
                   data-element-id="models-detail-multi-default-menu"
-                  as="div"
-                  className="relative flex border-s border-gray-200"
+                  position="relative"
+                  layout="row"
+                  className="border-s border-gray-200"
                 >
                   <MenuButton
                     data-element-id="models-detail-multi-default-menu-button"
@@ -181,7 +197,10 @@ export function ModelsDetailEditButton({
                       disabled={isDuplicating || updateModelSettingLoading}
                       theme="slate"
                       size="size10"
-                      className="w-fit whitespace-nowrap rounded-s-none !px-3"
+                      px="3"
+                      nowrap
+                      fitWidth
+                      joined="end"
                     >
                       <ScreenReaderText>
                         <Trans id="2Tlx3a" /* Open default model actions */ />
@@ -189,10 +208,16 @@ export function ModelsDetailEditButton({
                       <ChevronDownIcon className="w-5 h-5" />
                     </ThemedButton>
                   </MenuButton>
-                  <MenuItems
+                  <MenuPanel
                     data-element-id="models-detail-multi-default-menu-items"
                     anchor="bottom end"
-                    className="z-50 mt-1 ring-1 ring-slate-200 dark:ring-white/[15%] rounded-xl bg-white shadow-lg focus:outline-none p-1 flex flex-col gap-1 dark:bg-[--main-dark-popup-color]"
+                    surface="popup"
+                    layout="column"
+                    rounded="xl"
+                    padding="1"
+                    offset="1"
+                    layer="50"
+                    gap="1"
                   >
                     <MenuItem as={Fragment}>
                       <Button
@@ -206,9 +231,8 @@ export function ModelsDetailEditButton({
                         padding="cozy"
                         align="start"
                         antialiased
-                        className={joinClassNames(
-                          "text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20",
-                        )}
+                        tone="strong"
+                        focusRow="glass"
                       >
                         {isDefault ? (
                           <>
@@ -231,8 +255,8 @@ export function ModelsDetailEditButton({
                         )}
                       </Button>
                     </MenuItem>
-                  </MenuItems>
-                </Menu>
+                  </MenuPanel>
+                </Dropdown>
               ) : null}
             </Row>
           </Row>
@@ -328,7 +352,8 @@ export function ModelsDetailEditButton({
                       <Paragraph
                         weight="medium"
                         tone="strong"
-                        className="break-words sm:break-normal"
+                        breakWords
+                        className="sm:break-normal"
                       >
                         {item.value}
                       </Paragraph>
@@ -577,9 +602,17 @@ export function ModelsDetailEditButton({
                       <ClipboardIcon className="w-5 h-5" />
                     )}
                   </button>
-                  <pre className="text-xs p-3 bg-slate-900/10 dark:bg-white/10 rounded-xl whitespace-pre-wrap w-full overflow-auto">
+                  <Preformatted
+                    fill="slateGlass"
+                    scale="xs"
+                    rounded="xl"
+                    padding="3"
+                    fullWidth
+                    scroll="auto"
+                    wrapText="keepLoose"
+                  >
                     {JSON.stringify(modelInfo, null, 2)}
-                  </pre>
+                  </Preformatted>
                 </Stack>
               ) : null}
             </Stack>

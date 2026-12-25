@@ -176,7 +176,7 @@ export function FetchedAudioPlayer({
     <CenteredRow
       textSize="xs"
       weight="semibold"
-      className="text-gray-500"
+      tone="captionGray"
       gap="2"
       padding="2"
     >
@@ -213,7 +213,7 @@ export function FetchedAudioPlayer({
         )
       ) : null}
       {state ? (
-        <Stack textSize="xs" weight="semibold" className="text-red-500">
+        <Stack textSize="xs" weight="semibold" tone="error">
           {state}
         </Stack>
       ) : null}

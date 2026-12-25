@@ -7,14 +7,12 @@ import {
   VIEWER_ICON_SIZE_CLASS,
 } from "../AttachmentAndImageViewer.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import {
-  Transition,
-  Dialog,
-  DialogPanel,
-  DialogTitle,
-} from "@headlessui/react";
+import { Transition, Dialog, DialogPanel } from "@headlessui/react";
 import { useCallback, useRef, useState } from "react";
 import { Row } from "../../components/ui/Row.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { DialogTitleText } from "../../components/ui/DialogTitleText.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function TableViewerDialogView({ children, onClose }) {
   const { _ } = useLingui();
   const tableRef = useRef(null);
@@ -39,9 +37,16 @@ export function TableViewerDialogView({ children, onClose }) {
             gapSm="3"
             pxSm="4"
           >
-            <DialogTitle className="min-w-0 flex-1 truncate px-1 text-sm font-medium">
+            <DialogTitleText
+              scale="sm"
+              weight="medium"
+              truncate
+              px="1"
+              minZero
+              grow
+            >
               <Trans id="4hJhzz" /* Table */ />
-            </DialogTitle>
+            </DialogTitleText>
             <Row noShrink gap="1">
               <button
                 data-element-id="table-viewer-copy-button"
@@ -78,7 +83,7 @@ export function TableViewerDialogView({ children, onClose }) {
               </button>
             </Row>
           </Row>
-          <div
+          <Stack
             data-element-id="table-viewer-backdrop-panel"
             onPointerDown={(event) => {
               ref.current = event.target === event.currentTarget;
@@ -88,17 +93,30 @@ export function TableViewerDialogView({ children, onClose }) {
                 handleDialogClose();
               }
             }}
-            className="flex min-h-0 flex-1 p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
+            layout="row"
+            grow
+            padding="2"
+            paddingSm="6"
+            minHeightZero
+            duration="200"
+            className="pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
           >
-            <div
+            <Box
               dir="auto"
-              className="prose tm-table m-auto max-h-full max-w-full overflow-auto rounded-lg bg-white p-4 dark:prose-invert dark:bg-slate-900 sm:p-6"
+              prose="full"
+              padding="4"
+              rounded="lg"
+              paddingSm="6"
+              overflow="auto"
+              fill="white"
+              maxWidth="full"
+              className="tm-table m-auto max-h-full dark:bg-slate-900"
             >
               <table ref={tableRef} className="my-0">
                 {children}
               </table>
-            </div>
-          </div>
+            </Box>
+          </Stack>
         </DialogPanel>
       </Dialog>
     </Transition>

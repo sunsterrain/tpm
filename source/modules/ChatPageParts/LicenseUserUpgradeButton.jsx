@@ -7,6 +7,7 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function LicenseUserUpgradeButton({
   licensePayload,
   cloudTokenPayload,
@@ -15,7 +16,7 @@ export function LicenseUserUpgradeButton({
   return (
     <div>
       <Stack
-        className="text-white/80"
+        tone="whiteSoft"
         weight="semibold"
         layout="inline"
         align="center"
@@ -88,13 +89,13 @@ export function LicenseUserUpgradeButton({
         )}
       </Stack>
       {cloudTokenPayload?.user ? (
-        <div className="text-white/50 text-xs break-all">
+        <Box textSize="xs" tone="whiteFaint" breakAll>
           {cloudTokenPayload?.user?.email}
-        </div>
+        </Box>
       ) : (
-        <div className="text-white/50 text-xs">
+        <Box textSize="xs" tone="whiteFaint">
           <Trans id="rpu3w-" /* Login to sync your data across devices */ />
-        </div>
+        </Box>
       )}
     </div>
   );

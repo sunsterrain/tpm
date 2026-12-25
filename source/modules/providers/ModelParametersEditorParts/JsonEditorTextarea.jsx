@@ -1,11 +1,11 @@
 import { useState } from "react";
 import "../ModelParametersEditor.jsx";
-import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { ActionButton } from "../../components/ui/ActionButton.jsx";
+import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
 export function JsonEditorTextarea({
   defaultValue,
   onChange,
@@ -27,25 +27,33 @@ export function JsonEditorTextarea({
   return (
     <div>
       {matches ? (
-        <Stack textSize="xs" className="text-orange-500" mb="1">
+        <Stack textSize="xs" tone="warning" mb="1">
           <Trans id="ICsA6P" /* You have unsaved changes */ />
         </Stack>
       ) : null}
       {jsonObjectOnly && !isMissing ? (
-        <Stack textSize="xs" className="text-red-500" mb="1">
+        <Stack textSize="xs" tone="error" mb="1">
           <Trans id="TlBnce" /* Content must be a valid JSON object */ />
         </Stack>
       ) : null}
-      <textarea
+      <TextAreaField
         data-element-id="json-editor-textarea"
         type="text"
         placeholder={'{ "max_tokens": 1000 }'}
-        className={joinClassNames(
-          "w-full px-3 py-1.5 border rounded-md shadow-sm focus:outline-none sm:text-sm dark:bg-zinc-700  disabled:text-gray-500",
+        padding="rowTight"
+        rounded="md"
+        layout="none"
+        fullWidth
+        fill="zincDark"
+        lifted
+        bordered
+        scaleSm="sm"
+        disabledTone="gray"
+        className={
           matches
             ? "border-orange-500 dark:border-orange-900/20 focus:ring-orange-500 focus:border-orange-500 "
-            : "border-gray-300 dark:border-white/20 focus:ring-blue-500 focus:border-blue-500 ",
-        )}
+            : "border-gray-300 dark:border-white/20 focus:ring-blue-500 focus:border-blue-500 "
+        }
         value={defaultValue2}
         autoComplete="off"
         onChange={(event) => setDefaultValue2(event.target.value)}

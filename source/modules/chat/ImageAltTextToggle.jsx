@@ -4,6 +4,7 @@ import { ReactIconsPair } from "../icons/ReactIconsPair.jsx";
 import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
 function ImageAltTextToggle({ ...rest }) {
   const [isAltTextShown, setIsAltTextShown] = useState(false);
   const imgRef = useRef(null);
@@ -13,9 +14,19 @@ function ImageAltTextToggle({ ...rest }) {
       {rest.alt ? (
         <>
           {isAltTextShown ? (
-            <span className="absolute block inset-0 text-white p-4 bg-black/90 overflow-auto p-4 text-sm z-10">
+            <Text
+              tone="white"
+              scale="sm"
+              block
+              padding="4"
+              position="absolute"
+              layer="10"
+              edges="all"
+              scroll="auto"
+              className="bg-black/90"
+            >
               {rest.alt}
-            </span>
+            </Text>
           ) : null}
           <Button
             data-element-id="image-alt-text-toggle-button"
@@ -26,25 +37,40 @@ function ImageAltTextToggle({ ...rest }) {
             scale="xs"
             padding="mini"
             position="absolute"
-            className="bg-gray-500/50 text-white start-2 bottom-2 hover:bg-gray-500 active:bg-gray-600 z-20"
+            tone="white"
+            layer="20"
+            edge="start2"
+            className="bg-gray-500/50 bottom-2 hover:bg-gray-500 active:bg-gray-600"
           >
             <Trans id="u2HO_d" /* ALT */ />
           </Button>
         </>
       ) : null}
       {hasLoadFailed ? (
-        <a
+        <Anchor
           data-element-id="image-open-link"
           href={IsHttpUrl(rest.src) ? rest.src : undefined}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-8 my-4 text-xs text-gray-500 font-medium rounded-md bg-black/5 text-center flex items-center justify-center gap-1 flex-wrap hover:bg-black/10 active:bg-black/20 transition-colors cursor-pointer"
+          layout="row"
+          tone="captionGray"
+          scale="xs"
+          weight="medium"
+          gap="1"
+          rounded="md"
+          my="4"
+          px="4"
+          transition="colors"
+          align="center"
+          justify="center"
+          cursor="pointer"
+          className="py-8 bg-black/5 flex-wrap hover:bg-black/10 active:bg-black/20"
         >
           <ReactIconsPair className="w-4 h-4 text-red-500" />
           <span>
             <Trans id="nL-HHD" /* Image failed to load */ />
           </span>
-        </a>
+        </Anchor>
       ) : (
         <img
           ref={imgRef}

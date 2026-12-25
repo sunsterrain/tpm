@@ -108,13 +108,7 @@ export function ModelApiOptions({
             required={true}
           />
           {defaultApiEndpoints[apiType] ? (
-            <Row
-              mt="2"
-              align="start"
-              gap="1.5"
-              textSize="xs"
-              className="text-gray-500 dark:text-gray-400"
-            >
+            <Row mt="2" align="start" gap="1.5" textSize="xs" tone="grayMuted">
               <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
               <p className="break-all">
                 <Trans

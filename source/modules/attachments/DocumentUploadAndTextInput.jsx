@@ -1,6 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { AttachmentAndImageViewer } from "../chat/AttachmentAndImageViewer.jsx";
-import TextareaAutosize from "react-textarea-autosize";
 import { toast } from "react-hot-toast";
 import { useLingui, Trans } from "@lingui/react";
 import { fileToAttachment } from "./AttachmentContentBuilders.jsx";
@@ -61,6 +60,7 @@ import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { GrowingTextArea } from "../components/ui/GrowingTextArea.jsx";
 const UploadDocumentButtonView = createUploadDocumentButtonView();
 const DocumentUploadAndTextInput = forwardRef(function (
   {
@@ -233,9 +233,18 @@ const DocumentUploadAndTextInput = forwardRef(function (
             }}
           />
         </CenteredRow>
-        <TextareaAutosize
+        <GrowingTextArea
           data-element-id="simple-chat-message-input"
-          className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full resize-none max-h-[200px] sm:text-sm"
+          layout="filled"
+          text="fine"
+          fill="slate"
+          tone="strong"
+          rounded="xl"
+          padding="x4"
+          fullWidth
+          fixedSize
+          hint="slateLight"
+          className="dark:placeholder:text-slate-400 grow max-h-[200px]"
           ref={ref}
           autoFocus={true}
           placeholder={translate({

@@ -18,6 +18,7 @@ function ModelAndProviderIconsView({ className }) {
 import { OpenAIModelIcon } from "./ModelAndProviderIconsParts/OpenAIModelIcon.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function ModelAndProviderIconsView2({ size }) {
   return (
     <img
@@ -72,9 +73,15 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
   }
   if (model?.startsWith("gemini") || model?.startsWith("gemma-")) {
     return (
-      <div
+      <Stack
+        layout="row"
+        align="center"
+        justify="center"
+        noShrink
+        overflow="hidden"
+        fill="white"
         className={joinClassNames(
-          "overflow-hidden flex items-center justify-center shrink-0 bg-white dark:bg-zinc-600",
+          "dark:bg-zinc-600",
           size === "rounded-medium"
             ? "w-8 h-8 rounded-full"
             : size === "medium"
@@ -96,7 +103,7 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
           src="/assets/gemini.webp"
           className="w-full h-full object-contain"
         />
-      </div>
+      </Stack>
     );
   }
   if (

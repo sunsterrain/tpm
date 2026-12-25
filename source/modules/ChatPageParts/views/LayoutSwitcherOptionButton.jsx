@@ -14,10 +14,9 @@ export function LayoutSwitcherOptionButton({
     <Row
       gap="1"
       fitWidth
-      className={joinClassNames(
-        "sm:justify-center transition-colors",
-        className,
-      )}
+      transition="colors"
+      justifySm="center"
+      className={joinClassNames(className)}
       align="none"
     >
       {CHAT_LAYOUT_OPTIONS.map((item) => (

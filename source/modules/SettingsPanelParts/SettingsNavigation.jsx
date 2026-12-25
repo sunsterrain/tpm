@@ -45,7 +45,8 @@ export function SettingsNavigation({ sections = [] }) {
               tone="soft"
               scale="xs"
               weight="semibold"
-              className={joinClassNames("ps-2", index > 0 ? "mt-4" : "")}
+              ps="2"
+              mt={index > 0 ? "4" : undefined}
               key={section.label}
             >
               {section.label}
@@ -62,8 +63,9 @@ export function SettingsNavigation({ sections = [] }) {
                 transition="colors"
                 align="start"
                 cursor="default"
+                tone="strong"
                 className={joinClassNames(
-                  "text-slate-900 dark:text-white my-1",
+                  "my-1",
                   isMobile && openSections[section.label]
                     ? "bg-slate-900/15 dark:bg-white/20"
                     : isMobile

@@ -6,6 +6,8 @@ import { readCachedFileBlob } from "./PresignedResourceFetch.jsx";
 import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { getBlobObjectURL } from "../ChatStorage.jsx";
 import { Column } from "../components/ui/Column.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function useAttachmentBlobUrl(attachment) {
   const [blobURL, setBlobURL] = useState(null);
   const [error, setError] = useState(false);
@@ -127,13 +129,42 @@ function AttachmentBlobUrlHook({
   if (error && !passErrorToChildren) {
     return (
       <div>
-        <div className="w-fit relative group/attachment dark:border-slate-700 dark:bg-slate-950/90 gap-2 h-full p-2 border border-slate-200 border-1 bg-white flex items-center justify-center rounded-[8px]">
-          <div className="dark:text-slate-400 dark:bg-white/10 text-slate-600 h-[44px] aspect-square bg-slate-100 rounded flex items-center justify-center flex-shrink-0">
+        <Stack
+          line="slate"
+          layout="row"
+          align="center"
+          justify="center"
+          gap="2"
+          position="relative"
+          padding="2"
+          bordered
+          fullHeight
+          fitWidth
+          fill="white"
+          className="group/attachment dark:bg-slate-950/90 border-1 rounded-[8px]"
+        >
+          <Stack
+            tone="body"
+            fill="slate"
+            layout="row"
+            align="center"
+            justify="center"
+            rounded="base"
+            shrinkNone
+            squareAspect
+            className="h-[44px]"
+          >
             <WarningTriangleIcon className="w-5 h-5 text-red-500" />
-          </div>
+          </Stack>
           <Column>
             <Column align="start" className="max-w-[300px]">
-              <div className="dark:text-white text-slate-900 text-sm font-medium leading-5 truncate">
+              <Box
+                tone="strong"
+                textSize="sm"
+                weight="medium"
+                truncate
+                leading="5"
+              >
                 {attachment.metadata?.name ? (
                   <span>{attachment.metadata?.name}</span>
                 ) : (
@@ -141,13 +172,13 @@ function AttachmentBlobUrlHook({
                     <Trans id="KtqjcQ" /* Unknown Attachment */ />
                   </span>
                 )}
-              </div>
-              <div className="dark:text-white text-slate-900 text-xs leading-tight">
+              </Box>
+              <Box tone="strong" textSize="xs" leading="tight">
                 <Trans id="_p3htb" /* Unable to load attachment. */ />
-              </div>
+              </Box>
             </Column>
           </Column>
-        </div>
+        </Stack>
       </div>
     );
   }

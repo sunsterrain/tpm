@@ -31,6 +31,7 @@ import { TextLink } from "../components/ui/TextLink.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { RedFieldError } from "../components/common/RedFieldError.jsx";
+import { Box } from "../components/ui/Box.jsx";
 const useLicenseKey2 = createPersistedState("useLicenseKey");
 const messageFWsBTs2 = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
@@ -237,10 +238,7 @@ function LinkedDeviceManagement({
         </Paragraph>
       )}
       {licenseError ? (
-        <div
-          className="mt-4 text-sm text-red-600 dark:text-red-400"
-          role="alert"
-        >
+        <Box tone="danger" textSize="sm" mt="4" role="alert">
           {licenseError.limitReached ? (
             <div>
               <Trans
@@ -281,12 +279,22 @@ function LinkedDeviceManagement({
               })}
             </div>
           ) : null}
-        </div>
+        </Box>
       ) : null}
       <Stack mt="4" className={`${DISABLED_FIELDS_CLASS}`}>
         {showThemedButton ? (
-          <div className="flex items-center gap-3 h-11 px-4 rounded-xl bg-slate-100 dark:bg-white/10 text-base text-slate-900 dark:text-white">
-            <Text className="grow" truncate>
+          <Stack
+            tone="strong"
+            fill="slate"
+            layout="row"
+            align="center"
+            gap="3"
+            rounded="xl"
+            textSize="base"
+            px="4"
+            h="11"
+          >
+            <Text growToFill truncate>
               ••••••••••••{licenseKey2.slice(-4)}
             </Text>
             <TextLinkButton
@@ -301,7 +309,7 @@ function LinkedDeviceManagement({
             >
               <Trans id="D0qSd_" /* Change key */ />
             </TextLinkButton>
-          </div>
+          </Stack>
         ) : (
           <StyledTextInput
             data-element-id="settings-license-key-input"
@@ -401,7 +409,7 @@ function LinkedDeviceManagement({
         </>
       )}
       {licensePayload ? (
-        <div className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+        <Box tone="body" textSize="sm" mt="4">
           <Trans
             id="2LLYJB"
             /* You are on the <0>{0}</0> plan */ values={{
@@ -411,7 +419,7 @@ function LinkedDeviceManagement({
               0: <b className="font-semibold text-slate-900 dark:text-white" />,
             }}
           />
-        </div>
+        </Box>
       ) : null}
       <div>
         {showThemedButton || isMissing3 ? (
@@ -421,7 +429,8 @@ function LinkedDeviceManagement({
                 data-element-id="settings-license-buy-button"
                 theme="slate"
                 size="compact"
-                className="flex-1 whitespace-nowrap"
+                nowrap
+                grow="equal"
                 onClick={() => {
                   onBuyOrUpgrade?.();
                 }}
@@ -440,7 +449,8 @@ function LinkedDeviceManagement({
               data-element-id="settings-license-manage-link"
               theme="light-slate"
               size="compact"
-              className="flex-1 whitespace-nowrap"
+              nowrap
+              grow="equal"
               target="_blank"
               rel="noopener noreferrer"
               href={href}

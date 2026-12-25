@@ -1,5 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
+import { Box } from "../../components/ui/Box.jsx";
 export function SearchResultDetails({ result }) {
   return (
     <div>
@@ -12,9 +13,17 @@ export function SearchResultDetails({ result }) {
             <Stack my="2" weight="semibold">
               <Trans id="7RHUPf" /* Content: */ />
             </Stack>
-            <div className="whitespace-pre-line font-mono bg-gray-100 dark:bg-gray-800 p-4 rounded-md max-h-[400px] overflow-auto">
+            <Box
+              fill="grayLight"
+              padding="4"
+              rounded="md"
+              overflow="auto"
+              preLine
+              mono
+              className="max-h-[400px]"
+            >
               {result.details.result}
-            </div>
+            </Box>
           </div>
         ) : null}
       </div>

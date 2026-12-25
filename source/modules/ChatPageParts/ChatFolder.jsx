@@ -5,7 +5,7 @@ import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   FolderDepthLines,
   FolderOpenIcon,
@@ -23,14 +23,7 @@ import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { i18n } from "@lingui/core";
-import TextareaAutosize from "react-textarea-autosize";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
@@ -40,6 +33,11 @@ import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { GrowingTextArea } from "../components/ui/GrowingTextArea.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -150,7 +148,8 @@ export const ChatFolder = ({
               setOpen(!open);
             }
           }}
-          className="ps-2 py-2"
+          padding="y2"
+          ps="2"
           cursor="default"
           layout="rowStart"
           extraClassName="space-x-2 min-w-0"
@@ -163,13 +162,14 @@ export const ChatFolder = ({
             <FolderFilledIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
           )}
           <InlineRow
-            className="space-y-1 text-start"
+            align="start"
+            className="space-y-1"
             fullWidth
             minZero
             extraClassName="justify-center"
           >
             {showCenteredRow ? (
-              <TextareaAutosize
+              <GrowingTextArea
                 data-element-id="chat-folder-title-textarea"
                 dir="auto"
                 type="text"
@@ -186,11 +186,16 @@ export const ChatFolder = ({
                   }
                 }}
                 onChange={(event) => setState(event.target.value)}
+                text="fine"
+                rounded="sm"
+                fullWidth
+                weight="medium"
+                noBorder
                 className={joinClassNames(
+                  "px-0.5 py-px ring-2 ring-blue-600 focus:ring-2",
                   resolvedSidebarTheme === "always-dark"
                     ? "text-white bg-gray-900"
                     : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
-                  "text-base sm:text-sm font-medium rounded px-0.5 py-px border-0 ring-2 ring-blue-600 focus:ring-2 w-full",
                 )}
               />
             ) : (
@@ -219,12 +224,13 @@ export const ChatFolder = ({
                   nowrap
                   rounded="full"
                   px="1"
-                  className={joinClassNames(
-                    "ms-1 justify-center",
+                  ms="1"
+                  justify="center"
+                  className={
                     resolvedSidebarTheme === "always-dark"
                       ? "text-white/70 bg-white/10"
-                      : "text-slate-900/70 bg-slate-900/10 dark:bg-white/10 dark:text-white/70",
-                  )}
+                      : "text-slate-900/70 bg-slate-900/10 dark:bg-white/10 dark:text-white/70"
+                  }
                 >
                   {folder.childrenCount ?? 0}
                 </InlineRow>
@@ -232,7 +238,7 @@ export const ChatFolder = ({
                 model ||
                 folder.settings?.systemMessage?.length ||
                 folder.settings?.files?.length ? (
-                  <Row gap="0.5" className="ms-2 opacity-70">
+                  <Row gap="0.5" ms="2" opacity="muted">
                     {folder.settings?.assignedAgentID ? (
                       <ResolvedImageAndCharacterAvatar
                         character={getAgentByID(
@@ -268,7 +274,7 @@ export const ChatFolder = ({
         </Button>
         <div>
           {showCenteredRow ? (
-            <CenteredRow gapX="0" gapXSm="0.5" className="pe-2">
+            <CenteredRow gapX="0" gapXSm="0.5" pe="2">
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-confirm-button"
                 onClick={handleClick}
@@ -289,7 +295,15 @@ export const ChatFolder = ({
               />
             </CenteredRow>
           ) : (
-            <div className="flex items-center justify-center gap-x-0.5 pe-2 sm:opacity-0 group-hover:opacity-100 transition">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              gapX="0.5"
+              transition="some"
+              pe="2"
+              className="sm:opacity-0 group-hover:opacity-100"
+            >
               <SidebarThemedIconButton
                 data-element-id="chat-folder-new-chat-button"
                 onClick={() => {
@@ -306,33 +320,37 @@ export const ChatFolder = ({
                 })}
                 size="small"
               />
-              <Menu as="div" className="relative inline-block text-start">
-                <MenuButton
+              <Dropdown position="relative" layout="inline" align="start">
+                <MenuTrigger
                   data-element-id="chat-folder-menu-button"
-                  className={joinClassNames(
+                  layout="rowCenter"
+                  rounded="md"
+                  transition="all"
+                  padding="icon"
+                  box="square"
+                  cursor="default"
+                  variant={
                     resolvedSidebarTheme === "always-dark"
-                      ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
-                      : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
-                    "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all",
-                  )}
+                      ? "sidebarDark"
+                      : "sidebar"
+                  }
+                  mutedText={
+                    resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"
+                  }
                   onClick={(event) => event.stopPropagation()}
                 >
                   <MoreVerticalIcon className="w-4 h-4" />
-                </MenuButton>
-                <Transition
-                  as={Fragment}
-                  enter="transition ease-out duration-100"
-                  enterFrom="transform opacity-0 scale-95"
-                  enterTo="transform opacity-100 scale-100"
-                  leave="transition ease-in duration-75"
-                  leaveFrom="transform opacity-100 scale-100"
-                  leaveTo="transform opacity-0 scale-95"
-                >
-                  <MenuItems
+                </MenuTrigger>
+                <PopTransition>
+                  <MenuPanel
                     data-element-id="chat-folder-menu"
                     modal={false}
                     anchor="bottom end"
-                    className="z-[70] rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-lg ring-opacity-5 focus:outline-none  ring-1 ring-slate-200 dark:ring-white/[15%] p-2"
+                    surface="popup"
+                    rounded="xl"
+                    padding="2"
+                    layer="70"
+                    className="ring-opacity-5"
                   >
                     <MenuItem>
                       <Button
@@ -347,9 +365,8 @@ export const ChatFolder = ({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "text-slate-900 dark:text-white group",
-                        )}
+                        tone="strong"
+                        group
                       >
                         <FolderPlusIcon
                           className="me-2 h-4 w-4"
@@ -375,9 +392,8 @@ export const ChatFolder = ({
                           fullWidth
                           scale="sm"
                           padding="slim"
-                          className={joinClassNames(
-                            "text-slate-900 dark:text-white group",
-                          )}
+                          tone="strong"
+                          group
                         >
                           <SettingsGearIcon
                             className="me-2 h-4 w-4"
@@ -400,9 +416,8 @@ export const ChatFolder = ({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "text-slate-900 dark:text-white group",
-                        )}
+                        tone="strong"
+                        group
                       >
                         <EditPencilIcon
                           className="me-2 h-4 w-4"
@@ -425,9 +440,8 @@ export const ChatFolder = ({
                           fullWidth
                           scale="sm"
                           padding="slim"
-                          className={joinClassNames(
-                            "text-slate-900 dark:text-white group",
-                          )}
+                          tone="strong"
+                          group
                         >
                           <FolderMoveIcon
                             className="me-2 h-4 w-4"
@@ -449,9 +463,9 @@ export const ChatFolder = ({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "data-[focus]:bg-red-600 data-[focus]:text-white text-red-600 group",
-                        )}
+                        tone="red"
+                        group
+                        className="data-[focus]:bg-red-600 data-[focus]:text-white"
                       >
                         <TrashIcon
                           className="me-2 h-4 w-4"
@@ -460,10 +474,10 @@ export const ChatFolder = ({
                         <Trans id="cnGeoo" /* Delete */ />
                       </Button>
                     </MenuItem>
-                  </MenuItems>
-                </Transition>
-              </Menu>
-            </div>
+                  </MenuPanel>
+                </PopTransition>
+              </Dropdown>
+            </Stack>
           )}
         </div>
       </div>
@@ -472,7 +486,8 @@ export const ChatFolder = ({
           data-element-id="chat-folder-empty-panel"
           position="relative"
           mt="1"
-          className={joinClassNames("ps-6", compactStyle ? "" : "gap-y-2")}
+          ps="6"
+          gapY={compactStyle ? undefined : "2"}
         >
           <FolderDepthLines depth={1} />
           <CenteredActions

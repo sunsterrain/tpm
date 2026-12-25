@@ -118,6 +118,8 @@ import "./ChatWorkspaceHooks/useChatWorkspacePart.jsx";
 import "./ChatWorkspaceHooks/useChatWorkspaceHandleExportChats.jsx";
 import "./ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequestedResult.jsx";
 import { useChatWorkspaceView } from "./ChatWorkspaceHooks/useChatWorkspaceView.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Preformatted } from "../components/ui/Preformatted.jsx";
 export function ChatWorkspace({ fatalError = false }) {
   const {
     character,
@@ -265,14 +267,20 @@ export function ChatWorkspace({ fatalError = false }) {
         justify="center"
         gap="2"
         padding="4"
-        className="min-h-screen bg-[#f2edeb]"
+        minScreen
+        className="bg-[#f2edeb]"
       >
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
           <CenteredRow gap="2">
             <img src="/assets/setapp-logo-vector.svg" className="h-48" />
           </CenteredRow>
         ) : null}
-        <div className="font-semibold text-gray-500 text-center tracking-wide">
+        <Box
+          textAlign="center"
+          weight="semibold"
+          tone="captionGray"
+          className="tracking-wide"
+        >
           <span>
             <Trans
               id="mX4AEN"
@@ -285,7 +293,8 @@ export function ChatWorkspace({ fatalError = false }) {
           <br />
           <Text
             layout="inlineFlex"
-            className="items-center justify-center"
+            justify="center"
+            alignItems="center"
             gap="2"
           >
             <Trans id="cQKduU" /* Please try to reload the app. */ />
@@ -297,14 +306,14 @@ export function ChatWorkspace({ fatalError = false }) {
           />
           <br />
           <br />
-        </div>
+        </Box>
         <details className="max-w-lg mx-auto space-y-2">
           <summary className="text-gray-500">
-            <span className="hover:underline cursor-pointer font-semibold">
+            <Text weight="semibold" cursor="pointer" underlineOnHover>
               <Trans id="dxFcof" /* View Full Error */ />
-            </span>
+            </Text>
           </summary>
-          <Stack fullWidth space="2" className="text-black">
+          <Stack fullWidth space="2" tone="blackPlain">
             <Stack weight="semibold" textSize="sm">
               {hostConfig.externalAuthError?.message}
             </Stack>
@@ -316,9 +325,14 @@ export function ChatWorkspace({ fatalError = false }) {
                 justify="start"
                 gap="2"
               >
-                <div className="w-2 h-2 bg-red-500 rounded-full">
-                  <div className="w-2 h-2 bg-red-500 rounded-full animate-ping" />
-                </div>
+                <Box box="2" rounded="full" fill="dot">
+                  <Box
+                    box="2"
+                    rounded="full"
+                    fill="dot"
+                    className="animate-ping"
+                  />
+                </Box>
                 <div>
                   {hostConfig.externalAuthError?.endpoint}
                   {" ("}
@@ -326,20 +340,26 @@ export function ChatWorkspace({ fatalError = false }) {
                 </div>
               </Row>
             ) : null}
-            <pre className="bg-gray-200 font-mono overflow-auto max-h-[200px] text-xs p-2">
+            <Preformatted
+              scale="xs"
+              mono
+              scroll="auto"
+              maxHeight="200"
+              className="bg-gray-200 p-2"
+            >
               {hostConfig.externalAuthError?.reason}
-            </pre>
+            </Preformatted>
           </Stack>
         </details>
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
           <Stack
             padding="4"
             textAlign="center"
-            className="max-w-lg"
+            maxWidth="lg"
             mx="auto"
             space="2"
           >
-            <Stack textSize="xs" className="text-gray-500" my="4">
+            <Stack textSize="xs" tone="captionGray" my="4">
               <Trans
                 id="M1bUR8" /* This is a temporary error with Setapp authentication. If it takes too long, you can still... */
               />
@@ -357,9 +377,10 @@ export function ChatWorkspace({ fatalError = false }) {
         justify="center"
         gap="4"
         padding="6"
-        className="min-h-screen bg-gray-100"
+        fill="grayMist"
+        minScreen
       >
-        <Stack weight="medium" textAlign="center" className="text-gray-700">
+        <Stack weight="medium" textAlign="center" tone="grayPlain">
           <Trans
             id="F7-g6U" /* Sorry, your browser does not support embedded content. (Third-party cookies are disabled) */
           />
@@ -400,12 +421,14 @@ export function ChatWorkspace({ fatalError = false }) {
         justify="center"
         gap="4"
         padding="6"
-        className="min-h-screen bg-gray-100"
+        fill="grayMist"
+        minScreen
       >
         <Stack
           weight="medium"
           textAlign="center"
-          className="text-gray-700 max-w-md"
+          tone="grayPlain"
+          maxWidth="md"
           mx="auto"
         >
           <Trans
@@ -415,7 +438,8 @@ export function ChatWorkspace({ fatalError = false }) {
         <Stack
           weight="medium"
           textAlign="center"
-          className="text-gray-700 max-w-md"
+          tone="grayPlain"
+          maxWidth="md"
           mx="auto"
         >
           <div>

@@ -9,6 +9,7 @@ import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function SkillsStoreItem({
   plugin,
   installed,
@@ -27,7 +28,8 @@ export function SkillsStoreItem({
       gap="2"
       rounded="xl"
       bordered
-      className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
+      line="slate"
+      highlight="glass"
       group
       cursor="pointer"
       onClick={onCardClick}
@@ -38,12 +40,12 @@ export function SkillsStoreItem({
             <PluginIcon plugin={plugin} size="medium" />
           </Stack>
           <Stack fullWidth space="1">
-            <Paragraph scale="sm" weight="semibold" className="line-clamp-2">
+            <Paragraph scale="sm" weight="semibold" lineClamp="2">
               {plugin.title}
             </Paragraph>
-            <div className="font-normal text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+            <Box tone="soft" textSize="xs" weight="normal" lineClamp="2">
               {plugin.skill?.description || ""}
-            </div>
+            </Box>
           </Stack>
         </Row>
         {multiSelectMode ? (
@@ -91,7 +93,11 @@ export function SkillsStoreItem({
               wrap="nowrap"
               border
               disabledCursor
-              className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:bg-transparent disabled:text-slate-500 dark:disabled:text-slate-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
+              variant="toolbar"
+              line="slateDeep"
+              h="9"
+              disabledFill="clear"
+              className="disabled:text-slate-500 dark:disabled:text-slate-400 dark:text-white"
             >
               {installing ? (
                 <LoadingSpinner />

@@ -2,9 +2,10 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatPage.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function LandingStatusIcon({ className }) {
   return (
-    <div className="relative block w-[18px] h-[18px]">
+    <Stack layout="block" position="relative" className="w-[18px] h-[18px]">
       <SvgIcon
         aria-hidden="true"
         fill="currentColor"
@@ -46,6 +47,6 @@ export function LandingStatusIcon({ className }) {
           <StrokePath d="M7.75 12.75C10.5114 12.75 12.75 10.5114 12.75 7.75C12.75 4.98858 10.5114 2.75 7.75 2.75C4.98858 2.75 2.75 4.98858 2.75 7.75C2.75 10.5114 4.98858 12.75 7.75 12.75Z" />
         </g>
       </SvgIcon>
-    </div>
+    </Stack>
   );
 }

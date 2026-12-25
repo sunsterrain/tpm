@@ -35,7 +35,8 @@ export function ApiKeysUnlockButton({ setOpenDecrypt }) {
   ) {
     return (
       <CenteredRow
-        className="bg-red-900 text-white"
+        tone="white"
+        className="bg-red-900"
         padding="2"
         textSize="xs"
         weight="medium"

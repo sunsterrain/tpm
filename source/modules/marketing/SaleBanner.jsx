@@ -11,6 +11,9 @@ import {
 } from "../i18n/MarketingRouteCatalog.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 const text = "--sale-banner-height";
 function SaleBanner() {
   const { _ } = useLingui();
@@ -47,13 +50,20 @@ function SaleBanner() {
   if (!isMissing) return null;
   const { percentOff, code, endDate, endDateShort } = campaign;
   return (
-    <div
+    <Stack
       role="region"
       aria-label={_({
         id: "yHdbuH" /* Sale */,
       })}
       data-element-id="marketing-sale-banner-panel"
-      className="sticky top-0 z-[60] flex h-9 items-center bg-gradient-to-r from-pink-500 to-red-600 text-white"
+      layout="row"
+      align="center"
+      position="sticky"
+      tone="white"
+      layer="60"
+      insetTo="top"
+      h="9"
+      className="bg-gradient-to-r from-pink-500 to-red-600"
     >
       <Row
         grow
@@ -62,16 +72,20 @@ function SaleBanner() {
         gapX="2"
         gapXSm="2.5"
         overflow="hidden"
-        className="[justify-content:safe_center] whitespace-nowrap ps-3 sm:ps-10 sm:text-sm"
+        ps="3"
+        nowrap
+        className="[justify-content:safe_center] sm:ps-10 sm:text-sm"
       >
-        <a
+        <Anchor
           href={localizedPath(BUY_PATH)}
           dir="auto"
           data-element-id="marketing-sale-banner-offer-link"
-          className="font-bold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          weight="bold"
+          underlineOnHover
+          className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
           <span aria-hidden="true">{"🎉 "}</span>
-          <Text hidden className="sm:inline">
+          <Text hidden from="smallInline">
             <SaleCouponButton campaign={campaign} />
             {" ·"}{" "}
           </Text>
@@ -81,9 +95,9 @@ function SaleBanner() {
               percentOff,
             }}
           />
-        </a>
+        </Anchor>
         <span aria-hidden="true">·</span>
-        <Text layout="inlineFlex" className="items-center" gap="1.5">
+        <Text layout="inlineFlex" alignItems="center" gap="1.5">
           <Text hidden className="lg:inline">
             <Trans id="G5u0JQ" /* Use code */ />
           </Text>
@@ -108,16 +122,26 @@ function SaleBanner() {
             />
           </span>
         </span>
-        <a
+        <Anchor
           href={localizedPath(BUY_PATH)}
           data-element-id="marketing-sale-banner-cta-link"
-          className="hidden items-center gap-1 rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-red-600 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+          tone="red"
+          scale="xs"
+          weight="semibold"
+          gap="1"
+          rounded="md"
+          px="2"
+          py="0.5"
+          hidden
+          fill="white"
+          alignItems="center"
+          className="hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
         >
           <Trans id="ADdmVT" /* Get the deal */ />
           <ArrowRightIcon className="h-3 w-3" />
-        </a>
+        </Anchor>
       </Row>
-      <button
+      <Button
         type="button"
         onClick={() => {
           try {
@@ -134,11 +158,20 @@ function SaleBanner() {
           id: "1QfxQT" /* Dismiss */,
         })}
         data-element-id="marketing-sale-banner-dismiss-button"
-        className="me-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-white/90 hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:me-2"
+        layout="rowCenter"
+        box="7"
+        rounded="md"
+        noShrink
+        ring
+        me="1"
+        outlineColor="white"
+        outlineWidth="2"
+        hoverTone="white"
+        className="text-white/90 hover:bg-white/15 sm:me-2"
       >
         <CloseIcon className="h-4 w-4" />
-      </button>
-    </div>
+      </Button>
+    </Stack>
   );
 }
 const SaleBannerApi = {

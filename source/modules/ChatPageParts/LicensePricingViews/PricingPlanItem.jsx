@@ -30,6 +30,7 @@ import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MobileOnlyText } from "../../components/common/MobileOnlyText.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function PricingPlanItem({
   showBranding,
   callback: translate,
@@ -44,13 +45,11 @@ export function PricingPlanItem({
 }) {
   return (
     <section>
-      <Column position="relative" className="isolate" pb="6" gap="6">
+      <Column position="relative" isolate pb="6" gap="6">
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-full rounded-t-3xl bg-gradient-to-r from-cyan-50 via-blue-200/70 to-yellow-100/60 dark:from-purple-400/25 dark:via-blue-500/25 dark:to-yellow-300/15" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-56 rounded-t-3xl bg-[linear-gradient(to_bottom,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 bottom-0 -z-10 block h-40 bg-[linear-gradient(to_top,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_top,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
-        <CenteredRow
-          className={joinClassNames(showBranding ? "sm:justify-between" : "")}
-        >
+        <CenteredRow justifySm={showBranding ? "between" : undefined}>
           {showBranding ? (
             <Stack hidden className="sm:flex" align="center" gap="2">
               <img
@@ -62,7 +61,7 @@ export function PricingPlanItem({
               />
               <Text scale="lg" weight="bold">
                 Typing
-                <span className="text-blue-600 dark:text-blue-400">Mind</span>
+                <Text tone="link">Mind</Text>
               </Text>
             </Stack>
           ) : null}
@@ -73,7 +72,9 @@ export function PricingPlanItem({
             px="3"
             py="1.5"
             fitWidth
-            className="max-w-full whitespace-nowrap bg-green-500/10 dark:bg-green-500/20"
+            maxWidth="full"
+            nowrap
+            className="bg-green-500/10 dark:bg-green-500/20"
           >
             <img
               src="/assets/onboarding/four-half-stars-trustpilot.svg"
@@ -111,12 +112,12 @@ export function PricingPlanItem({
           <DialogHeading scale="xl3" className="sm:text-4xl">
             <Trans id="Wc4YZZ" /* Get a lifetime license */ />
           </DialogHeading>
-          <div className="text-base text-center text-slate-600 dark:text-slate-300">
+          <Box tone="bodyLight" textSize="base" textAlign="center">
             <div>
               <Trans id="4KL39D" /* Buy once, use forever */ />
             </div>
             {campaign ? <PricingSaleHeadlinePanel campaign={campaign} /> : null}
-          </div>
+          </Box>
         </Stack>
         <Stack space="2">
           <ResponsiveGrid
@@ -132,15 +133,24 @@ export function PricingPlanItem({
             className="sm:grid-rows-[auto_auto_1fr]"
           >
             {plans.map((plan) => (
-              <div
+              <Stack
                 data-element-id="pricing-plan-item"
                 data-element-key={plan.id}
+                layout="grid"
+                fullWidth
+                position="relative"
+                rounded="2xl"
+                gapX="2"
+                gapY="3"
+                mx="auto"
+                fill="white"
+                transition="all"
+                maxWidth="sm"
                 className={joinClassNames(
+                  "dark:bg-[#09090b] sm:max-w-none grid-cols-[minmax(0,45fr)_minmax(0,55fr)] sm:grid-cols-[minmax(0,1fr)] sm:grid-rows-subgrid sm:row-span-3 sm:gap-y-2",
                   plan?.isPopular
-                    ? "border-2 border-sky-500 shadow-md rounded-2xl p-[15px]"
-                    : "border border-slate-900/10 dark:border-white/15 rounded-2xl p-4",
-                  "bg-white dark:bg-[#09090b]",
-                  "relative w-full max-w-sm sm:max-w-none mx-auto transition-all grid grid-cols-[minmax(0,45fr)_minmax(0,55fr)] gap-x-2 gap-y-3 sm:grid-cols-[minmax(0,1fr)] sm:grid-rows-subgrid sm:row-span-3 sm:gap-y-2",
+                    ? "border-2 border-sky-500 shadow-md p-[15px]"
+                    : "border border-slate-900/10 dark:border-white/15 p-4",
                 )}
                 key={plan.name}
               >
@@ -159,16 +169,22 @@ export function PricingPlanItem({
                     "col-start-1 row-start-1 sm:col-auto sm:row-auto",
                   )}
                 >
-                  <Row className="sm:justify-center" gap="2">
+                  <Row justifySm="center" gap="2">
                     {plan.icon}
-                    <p className="text-slate-700 dark:text-slate-300 text-start sm:text-center text-lg sm:text-base font-semibold">
+                    <Paragraph
+                      tone="label"
+                      scale="lg"
+                      weight="semibold"
+                      layout="start"
+                      className="sm:text-center sm:text-base"
+                    >
                       <Trans
                         id="J_hVSQ"
                         /* {0} */ values={{
                           0: plan.name,
                         }}
                       />
-                    </p>
+                    </Paragraph>
                   </Row>
                   <Stack space="2">
                     {plan?.originalPrice ? (
@@ -197,7 +213,7 @@ export function PricingPlanItem({
                             nowrap
                             scale="xl"
                             weight="medium"
-                            className="text-slate-600 dark:text-slate-300"
+                            tone="bodyLight"
                           >
                             ${plan.originalPrice}
                             <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
@@ -211,11 +227,7 @@ export function PricingPlanItem({
                     )}
                   </Stack>
                   {plan?.subtitle ? (
-                    <Paragraph
-                      layout="center"
-                      scale="sm"
-                      className="text-slate-600 dark:text-slate-300"
-                    >
+                    <Paragraph layout="center" scale="sm" tone="bodyLight">
                       {i18n._(plan.subtitle)}
                     </Paragraph>
                   ) : null}
@@ -228,7 +240,8 @@ export function PricingPlanItem({
                 </Column>
                 <ThemedButton
                   data-element-id="pricing-plan-buy-button"
-                  className="group col-span-2 row-start-2 sm:col-auto sm:row-auto"
+                  group
+                  className="col-span-2 row-start-2 sm:col-auto sm:row-auto"
                   theme={plan?.isPopular ? "blue" : "slate"}
                   onClick={() => handleRememberPageLocale(plan)}
                 >
@@ -238,7 +251,7 @@ export function PricingPlanItem({
                 </ThemedButton>
                 <div className="col-start-2 row-start-1 sm:col-auto sm:row-auto sm:space-y-2 sm:mt-2">
                   <Paragraph
-                    className="sm:block"
+                    from="small"
                     hidden
                     scale="xs"
                     weight="medium"
@@ -273,7 +286,7 @@ export function PricingPlanItem({
                                 <MobileOnlyText>
                                   {i18n._(feature.shortName)}
                                 </MobileOnlyText>
-                                <Text hidden className="sm:inline">
+                                <Text hidden from="smallInline">
                                   {i18n._(feature.name)}
                                 </Text>
                               </>
@@ -283,17 +296,18 @@ export function PricingPlanItem({
                           </Paragraph>
                         </Row>
                         {feature?.logos ? (
-                          <WrappingRow
-                            align="center"
-                            gap="1"
-                            className="ps-4"
-                            pt="1"
-                          >
+                          <WrappingRow align="center" gap="1" ps="4" pt="1">
                             {feature.logos.map((logo, index) => (
-                              <span
+                              <Text
+                                noShrink
+                                rounded="full"
+                                fill="white"
+                                overflowHidden
+                                justify="center"
+                                alignItems="center"
                                 className={joinClassNames(
+                                  "h-3.5 w-3.5",
                                   index >= 5 ? "hidden sm:flex" : "flex",
-                                  "overflow-hidden h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-white",
                                 )}
                                 key={logo.alt}
                               >
@@ -302,7 +316,7 @@ export function PricingPlanItem({
                                   alt={logo.alt}
                                   className="h-full w-full"
                                 />
-                              </span>
+                              </Text>
                             ))}
                           </WrappingRow>
                         ) : null}
@@ -310,10 +324,20 @@ export function PricingPlanItem({
                     ))}
                   </Stack>
                 </div>
-              </div>
+              </Stack>
             ))}
           </ResponsiveGrid>
-          <div className="mx-auto flex items-center justify-center gap-x-1 flex-wrap text-xs text-slate-500 dark:text-slate-400 text-center max-w-xl mx-auto">
+          <Stack
+            layout="wrap"
+            tone="soft"
+            align="center"
+            justify="center"
+            textSize="xs"
+            textAlign="center"
+            gapX="1"
+            mx="auto"
+            maxWidth="xl"
+          >
             <Trans
               id="6INKCX" /* * Price does not include API costs and additional cloud storage */
             />{" "}
@@ -337,7 +361,7 @@ export function PricingPlanItem({
                 <Trans id="UCLeG0" /* Terms of service */ />
               </LocalizedLink>
             </div>
-          </div>
+          </Stack>
         </Stack>
         <LicenseGuarantees />
       </Column>
@@ -347,7 +371,7 @@ export function PricingPlanItem({
             <ThemedButton
               data-element-id="pricing-have-license-key-button"
               onClick={() => onChangeLicenseKey()}
-              className="!text-sm"
+              text="sm"
               theme="transparent"
             >
               <KeyIcon className="w-3.5 h-3.5" />
@@ -356,7 +380,8 @@ export function PricingPlanItem({
           ) : null}
           <ThemedButton
             data-element-id="pricing-compare-plans-button"
-            className="!text-sm group"
+            text="sm"
+            group
             theme="transparent"
             aria-expanded={isExpanded}
             onClick={() => setIsExpanded((wasExpanded) => !wasExpanded)}
@@ -381,12 +406,15 @@ export function PricingPlanItem({
                 <ThemedButton
                   data-element-id="pricing-comparison-buy-button"
                   data-element-key={plan.id}
-                  className="w-full !h-9 !px-2 !text-sm"
+                  fullWidth
+                  text="sm"
+                  height="9"
+                  px="2"
                   theme={theme}
                   onClick={() => handleRememberPageLocale(plan)}
                 >
                   <Trans id="jlui7X" /* Buy */ />
-                  <Text hidden className="sm:inline">
+                  <Text hidden from="smallInline">
                     {plan.name}
                   </Text>
                 </ThemedButton>

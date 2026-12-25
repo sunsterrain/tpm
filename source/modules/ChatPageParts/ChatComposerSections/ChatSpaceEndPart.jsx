@@ -122,7 +122,9 @@ export function ChatSpaceEndPart({
           py="1"
           truncate
           fitWidth
-          className="text-white bg-blue-600 rounded-ss-lg rounded-se-lg leading-4"
+          tone="white"
+          fill="accent"
+          className="rounded-ss-lg rounded-se-lg leading-4"
         >
           <span>
             <Trans id="QjH-ZX" /* Edit message */ />
@@ -274,7 +276,7 @@ export function ChatSpaceEndPart({
       {messageCharacterLimit ||
       footerMessage ||
       isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
-        <CenteredRow wrapItems className="text-gray-500" gap="2" px="4" pb="2">
+        <CenteredRow wrapItems tone="captionGray" gap="2" px="4" pb="2">
           {hasDraftContent && messageCharacterLimit ? (
             <Stack textSize="xs" textAlign="center">
               ({content?.length || 0}/{maxLength})

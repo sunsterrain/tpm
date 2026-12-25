@@ -1,3 +1,5 @@
+import { ordered } from "../components/ui/ordered.js";
+import { THEMED_BUTTON_LOOKS } from "./themedButtonLooks.js";
 import { joinClassNames } from "./joinClassNames.jsx";
 import { forwardRef } from "react";
 const ThemedButtonWithRef = forwardRef(function (
@@ -5,12 +7,12 @@ const ThemedButtonWithRef = forwardRef(function (
     children,
     theme = "blue",
     size = "default",
-    className,
     as: _Viewi = "button",
-    ...rest
+    ...props
   },
   ref,
 ) {
+  const { className, rest } = ordered(props, THEMED_BUTTON_LOOKS);
   const options = {
     transparent:
       "text-black/80 hover:text-black hover:bg-slate-200 dark:hover:bg-slate-700 focus-visible:outline-slate-900 dark:focus-visible:outline-white dark:text-white/80 dark:hover:text-white disabled:bg-transparent dark:disabled:bg-transparent",

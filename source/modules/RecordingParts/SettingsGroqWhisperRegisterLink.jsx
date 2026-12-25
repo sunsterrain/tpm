@@ -124,7 +124,7 @@ export function SettingsGroqWhisperRegisterLink() {
               <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
             </GreenSmallBlock>
           ) : null}
-          <Stack textSize="xs" className="text-gray-500" my="4">
+          <Stack textSize="xs" tone="captionGray" my="4">
             <Trans
               id="YCZmv6" /* Note: You pay for your own API usage directly to Groq. API requests to Groq are sent direc... */
             />
@@ -154,7 +154,7 @@ export function SettingsGroqWhisperRegisterLink() {
               scale="selectCompact"
               rounded="md"
               layout="borderless"
-              className="border-gray-300"
+              lineColor="gray300"
               value={groqWhisperModel}
               onChange={(event) => setGroqWhisperModel(event.target.value)}
             >

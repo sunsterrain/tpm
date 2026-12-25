@@ -4,6 +4,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { handleTagsOrgUserGroups } from "../../Agents.jsx";
 import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function AgentsEditorVisibilitySelect({
   _,
   orgUserGroups,
@@ -59,7 +60,7 @@ export function AgentsEditorVisibilitySelect({
           <Stack weight="semibold">
             <Trans id="FLoqsu" /* User Groups */ />
           </Stack>
-          <div className="relative z-10">
+          <Box position="relative" layer="10">
             <PromptTagsInput
               data-element-id="agents-editor-user-groups-input"
               tags={handleTagsOrgUserGroups({
@@ -76,7 +77,7 @@ export function AgentsEditorVisibilitySelect({
                 id: "H7uKqh" /* Select groups */,
               })}
             />
-          </div>
+          </Box>
           {orgUserGroups?.length ? null : (
             <ErrorMessage mt="1">
               <Trans

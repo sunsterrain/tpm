@@ -75,7 +75,7 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
   }
   if (isProxyEnabled) {
     return (
-      <Stack my="4" weight="semibold" textSize="sm" className="text-green-500">
+      <Stack my="4" weight="semibold" textSize="sm" tone="successLight">
         <Trans
           id="ksODI8" /* TypingMind AI Gateway enabled. Click "Regenerate" to try again. */
         />
@@ -85,7 +85,7 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
   return (
     <Stack
       my="4"
-      className="text-red-500"
+      tone="error"
       weight="medium"
       textSize="sm"
       extraClassName="bg-red-50 border-red-200"

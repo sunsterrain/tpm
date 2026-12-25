@@ -15,17 +15,14 @@ import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { useTextDirection } from "../i18n/TextDirectionHook.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import {
-  Popover,
-  PopoverButton,
-  PopoverPanel,
-  Transition,
-} from "@headlessui/react";
+import { Popover, Transition } from "@headlessui/react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 export function ChangelogButton({
   showChangelog,
   currentVersion,
@@ -156,7 +153,7 @@ export function ChangelogButton({
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
         <>
-          <PopoverButton
+          <PopoverTrigger
             aria-label={label}
             data-element-id="workspace-changelog-button"
             data-tooltip-id="global"
@@ -165,6 +162,14 @@ export function ChangelogButton({
             data-tooltip-place={inlineEndPlace}
             onPointerEnter={beforeEnter}
             onFocus={beforeEnter}
+            layout="rowCenter"
+            box="9"
+            rounded="tenPx"
+            transition="colors"
+            cursor="default"
+            noShrink
+            position="relative"
+            noOutline
             className={joinClassNames(
               (({ sidebarTheme, open }) =>
                 sidebarTheme === "always-dark"
@@ -179,23 +184,36 @@ export function ChangelogButton({
                   open,
                 },
               ),
-              "relative flex h-9 w-9 shrink-0 cursor-default items-center justify-center rounded-[10px] transition-colors focus:outline-0",
             )}
           >
             <RocketIcon className="h-[18px] w-[18px] shrink-0" />
             {newVersionAvailable ? (
-              <span className="absolute bottom-1.5 end-1.5 flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75 motion-reduce:animate-none" />
+              <Text
+                box="2"
+                flex
+                position="absolute"
+                className="bottom-1.5 end-1.5"
+              >
+                <Text
+                  layout="inlineFlex"
+                  rounded="full"
+                  position="absolute"
+                  fullWidth
+                  opacity="dim"
+                  ping
+                  fullHeight
+                  className="bg-blue-500 motion-reduce:animate-none"
+                />
                 <Text
                   position="relative"
                   layout="inlineFlex"
-                  className="h-2 w-2"
+                  box="2"
                   rounded="full"
                   extraClassName="bg-blue-500"
                 />
-              </span>
+              </Text>
             ) : null}
-          </PopoverButton>
+          </PopoverTrigger>
           <Transition
             as={Fragment}
             beforeEnter={beforeEnter}
@@ -206,12 +224,16 @@ export function ChangelogButton({
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 translate-y-1"
           >
-            <PopoverPanel
+            <PopoverCard
               data-element-id="workspace-changelog-panel"
               anchor={isWideViewport() ? "right end" : "top end"}
+              surface="popup"
+              layout="column"
+              rounded="2xl"
+              layer="70"
               className={joinClassNames(
+                "[--anchor-gap:20px] [--anchor-padding:8px] w-[calc(100vw-16px)] sm:w-[380px]",
                 small ? "md:[--anchor-gap:15px]" : "md:[--anchor-gap:25px]",
-                "[--anchor-gap:20px] [--anchor-padding:8px] z-[70] flex w-[calc(100vw-16px)] flex-col rounded-2xl bg-white shadow-lg ring-1 ring-slate-200 focus:outline-none sm:w-[380px] dark:bg-[--main-dark-popup-color] dark:ring-white/[15%]",
               )}
             >
               {showChangelog ? (
@@ -228,7 +250,7 @@ export function ChangelogButton({
                   <NewVersionAlert />
                 </Stack>
               )}
-            </PopoverPanel>
+            </PopoverCard>
           </Transition>
         </>
       )}

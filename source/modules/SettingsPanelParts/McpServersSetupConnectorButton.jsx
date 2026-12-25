@@ -28,6 +28,9 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { GrayCaption } from "../components/common/GrayCaption.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function McpServersSetupConnectorButton({
   onSetupConnector,
   onPluginShortcutClick,
@@ -133,7 +136,7 @@ export function McpServersSetupConnectorButton({
     setDraftMCPServersJSON(savedMCPServersJSON);
   };
   return (
-    <Column align="start" justify="start" gap="4" className="grow">
+    <Column align="start" justify="start" gap="4" growToFill>
       {showSplitRow ? (
         <SplitRow gap="2" fullWidth>
           <div>
@@ -227,13 +230,13 @@ export function McpServersSetupConnectorButton({
         </LinkButton>
       ) : null}
       {text ? (
-        <Stack className="text-red-500" textSize="sm" fullWidth>
+        <Stack tone="error" textSize="sm" fullWidth>
           {text}
         </Stack>
       ) : null}
       {showSplitRow ? (
         <Stack position="relative" fullWidth fullHeight>
-          <button
+          <Button
             data-element-id="mcp-servers-format-json-button"
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
@@ -257,16 +260,37 @@ export function McpServersSetupConnectorButton({
                 );
               }
             }}
-            className="absolute end-2 top-2 text-slate-800 dark:text-white ms-2 p-2 bg-white shadow rounded-md inline-flex items-center justify-center hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-sm active:bg-slate-200 dark:active:bg-slate-700 gap-2"
+            layout="inlineCenter"
+            focusRing
+            fill="whiteGrayDeep"
+            hoverFill="gray"
+            rounded="md"
+            gap="2"
+            scale="sm"
+            padding="iconMd"
+            position="absolute"
+            ms="2"
+            focusRingColor="blue"
+            edge="top2"
+            className="end-2 text-slate-800 dark:text-white shadow active:bg-slate-200 dark:active:bg-slate-700"
           >
             <MagicWandIcon className="w-4 h-4" />
-          </button>
-          <textarea
+          </Button>
+          <TextAreaField
             data-element-id="mcp-servers-json-textarea"
             rows={15}
             disabled={isDisabled}
+            layout="filled"
+            fill="slate"
+            rounded="xl"
+            padding="x4"
+            fullWidth
+            text="sm"
+            hint="slateLight"
+            fullHeight
+            mono
             className={joinClassNames(
-              "bg-slate-100 dark:bg-white/10 placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full font-mono text-sm py-4 h-full disabled:text-slate-500",
+              "dark:placeholder:text-slate-400 grow py-4 disabled:text-slate-500",
               text ? "text-red-500" : "text-slate-900 dark:text-white",
             )}
             placeholder={mcpServersConfigExample}
@@ -282,17 +306,26 @@ export function McpServersSetupConnectorButton({
           fullWidth
           position="relative"
           fullHeight
-          className={joinClassNames(
-            isDisabled ? "opacity-50 pointer-events-none " : "",
-          )}
+          clickThrough={isDisabled}
+          opacity={isDisabled ? "half" : undefined}
         >
           <Stack space="2">
             {_.length === 0 ? (
-              <div className="text-slate-500 text-sm w-full p-4 text-center border-2 border-slate-300 border-dashed rounded-lg dark:bg-white/10 dark:border-slate-600">
+              <Box
+                fullWidth
+                padding="4"
+                rounded="lg"
+                textSize="sm"
+                textAlign="center"
+                tone="slateMuted"
+                dashed
+                sideLine="thick"
+                className="border-slate-300 dark:bg-white/10 dark:border-slate-600"
+              >
                 <Trans
                   id="lVU8r2" /* No MCP active servers. Click Edit Servers to add one. */
                 />
-              </div>
+              </Box>
             ) : (
               <SplitRow gap="2" wrapItems>
                 <Row justify="start" gap="2">
@@ -305,7 +338,7 @@ export function McpServersSetupConnectorButton({
                     data-element-id="mcp-servers-plugins-shortcut-button"
                     onClick={onPluginShortcutClick}
                     layout="inlineRow"
-                    className="justify-start"
+                    justify="start"
                     gap="2"
                     rounded="xl"
                     extraClassName="hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/20"
@@ -333,10 +366,19 @@ export function McpServersSetupConnectorButton({
                 (allPlugin) => allPlugin.uuid === item.id,
               );
               return (
-                <div
+                <Stack
                   data-element-id="mcp-servers-item"
                   data-element-key={item.id}
-                  className="p-4 border border-slate-300 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-between gap-2"
+                  tone="strong"
+                  fill="slate"
+                  layout="row"
+                  align="center"
+                  justify="between"
+                  gap="2"
+                  padding="4"
+                  rounded="lg"
+                  bordered
+                  className="border-slate-300"
                   key={item.id}
                 >
                   <Row justify="start" gap="2">
@@ -364,7 +406,9 @@ export function McpServersSetupConnectorButton({
                     <ConfirmationButton
                       data-element-id="mcp-servers-stop-button"
                       disabled={isDisabled}
-                      className="text-red-500 font-medium hover:underline"
+                      weight="medium"
+                      tone="error"
+                      underlineOnHover
                       onConfirmed={async () => {
                         await stopServer(item.id);
                         await handleThemedButtonClick();
@@ -373,7 +417,7 @@ export function McpServersSetupConnectorButton({
                       <Trans id="e2tFG2" /* Stop Server */ />
                     </ConfirmationButton>
                   )}
-                </div>
+                </Stack>
               );
             })}
           </Stack>

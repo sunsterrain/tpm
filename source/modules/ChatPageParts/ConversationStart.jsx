@@ -2,7 +2,7 @@ import { PinFilledIcon } from "../icons/PinFilledIcon.jsx";
 import { PinOutlineIcon } from "../icons/PinOutlineIcon.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { Fragment, memo, useCallback, useRef, useState } from "react";
+import { memo, useCallback, useRef, useState } from "react";
 import {
   EMPTY_PINNED_MESSAGES,
   emptyEstimatedCost,
@@ -30,13 +30,7 @@ import {
 } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import { HostedUserMenu } from "./HostedUserMenu.jsx";
 import { ChatMinimap } from "./ChatMinimap.jsx";
@@ -47,6 +41,10 @@ import { Button } from "../components/ui/Button.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function createConversationStart() {
   return memo(function ({
     modelInfo,
@@ -210,7 +208,8 @@ export function createConversationStart() {
         fullWidth
         minZero
         padding="2"
-        className="min-h-[54px] border-bottom-2 border-gray-200 backdrop-blur-md"
+        line="light"
+        className="min-h-[54px] border-bottom-2 backdrop-blur-md"
       >
         <Row
           data-element-id="current-chat-title"
@@ -218,8 +217,10 @@ export function createConversationStart() {
           fullWidth
           weight="semibold"
           gapX="2"
+          tone="black"
+          ms="auto"
           className={joinClassNames(
-            "ms-auto ps-[52px] text-black dark:text-white",
+            "ps-[52px]",
             showBuyButton && hasSaleBuyButton ? "pe-40 sm:pe-52" : "",
             showBuyButton && !hasSaleBuyButton ? "pe-32 sm:pe-48" : "",
           )}
@@ -250,15 +251,14 @@ export function createConversationStart() {
                 position="relative"
                 outlineOffset
                 disabledCursor
-                className={joinClassNames(
-                  "h-9 group",
-                  isMissing
-                    ? "hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
-                    : "",
+                group
+                h="9"
+                variant={isMissing ? "toolbar" : undefined}
+                className={
                   isTemporaryChat
                     ? "px-2 text-slate-900 dark:text-white bg-slate-900/20 dark:bg-white/20"
-                    : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
-                )}
+                    : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                }
                 onClick={() => {
                   if (isMissing) {
                     setIsTemporaryChat(!isTemporaryChat);
@@ -296,12 +296,21 @@ export function createConversationStart() {
                 box="9"
                 position="relative"
                 outlineOffset
-                className="group aspect-square"
+                group
+                squareAspect
               >
                 <PinIcon className="w-[18px] h-[18px] shrink-0" />
-                <span className="font-normal text-xs bg-slate-500 text-white rounded-full w-4 h-4 -bottom-0.5 -end-0.5 absolute">
+                <Text
+                  box="4"
+                  tone="white"
+                  scale="xs"
+                  weight="normal"
+                  rounded="full"
+                  position="absolute"
+                  className="bg-slate-500 -bottom-0.5 -end-0.5"
+                >
                   {pinnedMessages.length}
-                </span>
+                </Text>
               </Button>
             )}
             {filtered.length > 0 && messages?.length > 0 ? (
@@ -332,7 +341,9 @@ export function createConversationStart() {
                         noShrink
                         position="relative"
                         outlineOffset
-                        className="aria-pressed:bg-slate-900/10 dark:aria-pressed:bg-white/10 h-9 w-auto"
+                        h="9"
+                        w="auto"
+                        className="aria-pressed:bg-slate-900/10 dark:aria-pressed:bg-white/10"
                         key={item.id}
                       >
                         {showCostEstimation &&
@@ -341,20 +352,35 @@ export function createConversationStart() {
                           <Text
                             tone="soft"
                             scale="xs"
-                            className="font-normal"
+                            weight="normal"
                           >{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
                         ) : null}
                         {showContextLengthIndicator ? (
-                          <span
+                          <Text
                             style={{
                               backgroundImage: contextLengthImage,
                             }}
-                            className="bg-slate-400 dark:bg-slate-500 relative inline-flex items-center justify-center rounded-full w-5 h-5 transition-all group font-semibold text-xs aspect-square"
+                            layout="inlineCenter"
+                            box="5"
+                            scale="xs"
+                            weight="semibold"
+                            rounded="full"
+                            position="relative"
+                            transition="all"
+                            squareAspect
+                            group
+                            className="bg-slate-400 dark:bg-slate-500"
                           >
-                            <span className="w-3.5 h-3.5 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center">
+                            <Text
+                              layout="row"
+                              rounded="full"
+                              fill="white"
+                              justify="center"
+                              className="w-3.5 h-3.5 dark:bg-slate-900"
+                            >
                               <InfoIcon className="w-3 h-3" />
-                            </span>
-                          </span>
+                            </Text>
+                          </Text>
                         ) : (
                           <CommentAlertIcon className="w-[18px] h-[18px] shrink-0" />
                         )}
@@ -375,7 +401,7 @@ export function createConversationStart() {
                         scale="xs"
                         box="9"
                         outlineOffset
-                        className="group"
+                        group
                         data-tooltip-id="global"
                         data-tooltip-content={
                           i18n._(messageActionLabels[item.label]) +
@@ -392,38 +418,43 @@ export function createConversationStart() {
                 <Menu>
                   {({ open, close }) => (
                     <div>
-                      <MenuButton
+                      <MenuTrigger
                         data-element-id="chat-header-more-button"
-                        className={joinClassNames(
-                          open
-                            ? "bg-slate-900/20 dark:bg-white/20"
-                            : "dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25",
-                          "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 inline-flex items-center justify-center w-9 aspect-square rounded-lg transition-colors",
-                        )}
+                        layout="inlineCenter"
+                        mutedWhenDisabled
+                        slateOutline
+                        rounded="lg"
+                        transition="colors"
+                        box="square"
+                        outlineOffset
+                        gapX="1.5"
+                        w="9"
+                        variant={open ? "highlighted" : "toolbar"}
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
                           id: "JcD7qf" /* More actions */,
                         })}
                       >
                         <ChevronDownIcon className="w-[18px] h-[18px] shrink-0" />
-                      </MenuButton>
-                      <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-100"
-                        enterFrom="transform opacity-0 scale-95"
-                        enterTo="transform opacity-100 scale-100"
-                        leave="transition ease-in duration-75"
-                        leaveFrom="transform opacity-100 scale-100"
-                        leaveTo="transform opacity-0 scale-95"
-                      >
-                        <MenuItems
+                      </MenuTrigger>
+                      <PopTransition>
+                        <MenuPanel
                           data-element-id="chat-header-more-menu"
                           anchor="bottom end"
-                          className="flex flex-col justify-center w-64 mt-2 z-50 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] absolute top-full rounded-xl bg-white shadow-lg focus:outline-none"
+                          surface="popup"
+                          layout="columnCenter"
+                          placement="below"
+                          rounded="xl"
+                          padding="2"
+                          anchorGap="1"
+                          offset="2"
+                          layer="50"
+                          width="64"
+                          flushSides
                         >
                           {filtered.map((item) => (
                             <MenuItem key={item.id}>
-                              <div
+                              <Stack
                                 onClick={(event) => {
                                   runAction(item.id, event);
                                   if (item.id === "minimap") {
@@ -432,7 +463,18 @@ export function createConversationStart() {
                                 }}
                                 data-element-key={item.id}
                                 data-element-id={item.dataElementID || item.id}
-                                className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full justify-between text-slate-900 dark:text-white cursor-pointer rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 px-2 py-1 flex items-center gap-x-1"
+                                hoverFill="glassPressed"
+                                tone="strong"
+                                layout="row"
+                                align="center"
+                                justify="between"
+                                fullWidth
+                                rounded="lg"
+                                gapX="1"
+                                px="2"
+                                py="1"
+                                cursor="pointer"
+                                className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
                               >
                                 <CenteredRow gapX="2" truncate>
                                   <item.icon className="w-[18px] h-[18px] shrink-0" />
@@ -440,14 +482,14 @@ export function createConversationStart() {
                                     layout="start"
                                     grow
                                     scale="sm"
-                                    className="font-normal"
+                                    weight="normal"
                                     antialiased
                                   >
                                     {i18n._(messageActionLabels[item.label])}
                                   </Text>
                                   {options[shortcutNames[item.id]] ? (
                                     <Text
-                                      className="font-normal"
+                                      weight="normal"
                                       tone="soft"
                                       scale="xs"
                                     >
@@ -510,11 +552,11 @@ export function createConversationStart() {
                                     )}
                                   </IconButton>
                                 </Row>
-                              </div>
+                              </Stack>
                             </MenuItem>
                           ))}
-                        </MenuItems>
-                      </Transition>
+                        </MenuPanel>
+                      </PopTransition>
                     </div>
                   )}
                 </Menu>

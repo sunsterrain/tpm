@@ -36,7 +36,7 @@ export function AssistantTypingIndicator({
       >
         <div>
           <Stack rounded="lg" mb="2" padding="4">
-            <Row textSize="sm" className="text-gray-500" spaceX="2">
+            <Row textSize="sm" tone="captionGray" spaceX="2">
               {isAssistantTyping ? <AssistantTypingIcon /> : <LoadingSpinner />}
               <div>
                 {isAssistantTyping ? (

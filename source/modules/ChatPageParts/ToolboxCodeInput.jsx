@@ -6,6 +6,9 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Highlight as SharedHighlight } from "../Highlight.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { CodeText } from "../components/ui/CodeText.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function ToolboxCodeInput({ input, language }) {
   const packages = language === "python" ? input.packages : input.libraries;
   const items = Array.isArray(packages)
@@ -23,9 +26,9 @@ export function ToolboxCodeInput({ input, language }) {
       <Stack space="3" px="4" py="3" textSize="xs">
         {typeof input.task_description == "string" &&
         input.task_description.trim() ? (
-          <p className="break-words text-sm leading-6 text-gray-900 dark:text-gray-100">
+          <Paragraph tone="grayStrongSoft" scale="sm" leading="6" breakWords>
             {input.task_description}
-          </p>
+          </Paragraph>
         ) : null}
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2">
           {filteredAttachmentIDs.length ? (
@@ -55,12 +58,18 @@ export function ToolboxCodeInput({ input, language }) {
               </dt>
               <dd className="flex min-w-0 flex-wrap gap-1.5">
                 {items.map((item) => (
-                  <code
-                    className="max-w-full break-all rounded bg-gray-100 px-1.5 py-0.5 text-gray-700 dark:bg-gray-800 dark:text-gray-200"
+                  <CodeText
+                    tone="grayBody"
+                    fill="grayLight"
+                    rounded="base"
+                    px="1.5"
+                    py="0.5"
+                    maxWidth="full"
+                    breakAll
                     key={item}
                   >
                     {item}
-                  </code>
+                  </CodeText>
                 ))}
               </dd>
             </>
@@ -79,7 +88,7 @@ export function ToolboxCodeInput({ input, language }) {
       </Stack>
       <SplitRow
         borderTop
-        className="border-gray-200"
+        line="light"
         px="4"
         py="1"
         extraClassName="dark:border-gray-700"
@@ -89,8 +98,10 @@ export function ToolboxCodeInput({ input, language }) {
         </Text>
         <CopyContentButton content={input.code} />
       </SplitRow>
-      <div
-        className="max-h-96 overflow-auto bg-gray-50 dark:bg-gray-900/50"
+      <Box
+        overflow="auto"
+        fill="grayFaint"
+        className="max-h-96 dark:bg-gray-900/50"
         dir="ltr"
       >
         <SharedHighlight
@@ -120,7 +131,7 @@ export function ToolboxCodeInput({ input, language }) {
         >
           {input.code}
         </SharedHighlight>
-      </div>
+      </Box>
     </Stack>
   );
 }

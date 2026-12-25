@@ -34,11 +34,17 @@ function PluginOAuthCredentialsForm({
   return (
     <Column gap="4">
       {sharedOAuthConnection ? (
-        <p className="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 rounded-xl p-4">
+        <Paragraph
+          tone="heading"
+          fill="mist"
+          scale="sm"
+          rounded="xl"
+          padding="4"
+        >
           <Trans
             id="Uq12gN" /* This plugin is using a shared OAuth connection. You can edit the connection settings in th... */
           />
-        </p>
+        </Paragraph>
       ) : null}
       <Stack space="2">
         {getCallbackURL ? (
@@ -109,7 +115,7 @@ function PluginOAuthCredentialsForm({
             });
           }}
           theme="blue"
-          className="w-fit"
+          fitWidth
           disabled={disabled || !isMissing}
         >
           <Trans id="YqNpok" /* Save credentials */ />
@@ -154,8 +160,14 @@ const options = {
 function NameView({ name }) {
   const option = options[name];
   return (
-    <span
-      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-slate-200/70"
+    <Text
+      layout="row"
+      box="6"
+      noShrink
+      rounded="full"
+      fill="white"
+      justify="center"
+      className="ring-1 ring-slate-200/70"
       data-tooltip-id="global"
       data-tooltip-content={name}
       aria-label={name}
@@ -164,7 +176,7 @@ function NameView({ name }) {
       <svg aria-hidden="true" className="h-4 w-4" width="16" height="16">
         <use href={`/assets/toolbox/sprite.svg#${option}`} />
       </svg>
-    </span>
+    </Text>
   );
 }
 const documentFormatFeatures = [
@@ -294,6 +306,9 @@ import { Row } from "../components/ui/Row.jsx";
 import { ProseBlock } from "../components/common/ProseBlock.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { FieldTitle } from "../components/blocks/FieldTitle.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function PluginOverview({ plugin }) {
   const matches = plugin.uuid === TOOLBOX_PLUGIN.uuid;
   const remarkPlugins = useMemo(
@@ -323,10 +338,10 @@ function PluginOverview({ plugin }) {
     [],
   );
   return (
-    <div
-      className={
-        matches ? undefined : "bg-slate-50 dark:bg-white/5 p-4 rounded-xl"
-      }
+    <Box
+      fill={matches ? undefined : "mist"}
+      padding={matches ? undefined : "4"}
+      rounded={matches ? undefined : "xl"}
     >
       {plugin.deprecatedMessage ? (
         <div
@@ -348,7 +363,7 @@ function PluginOverview({ plugin }) {
           </MathRenderer>
         </ProseBlock>
       )}
-    </div>
+    </Box>
   );
 }
 export { documentFormatFeatures, NameView };

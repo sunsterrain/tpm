@@ -148,6 +148,16 @@ run(
   "warn",
   "source/modules",
 );
+// Long class lists and raw menus, popovers, inputs and rows become component props (scripts/looks.mjs, names in
+// scripts/looks-table.mjs). It reads formatted code, so it runs between two prettier passes.
+step("looks", "source/modules");
+run(
+  "node_modules/prettier/bin/prettier.cjs",
+  "--write",
+  "--log-level",
+  "warn",
+  "source/modules",
+);
 step("check-tree", "source/modules");
 step("orphans", "source", "--strict");
 rename("source/modules/index.json", "source/recovery.json");

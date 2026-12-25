@@ -1,7 +1,6 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { testimonials, HandleAltView } from "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { useEffect, useState } from "react";
@@ -12,6 +11,7 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
 export function TestimonialsCarousel() {
   const { _ } = useLingui();
   const [count, setCount] = useState(0);
@@ -29,7 +29,7 @@ export function TestimonialsCarousel() {
   }, []);
   return (
     <Stack mx="auto" space="4">
-      <Row className="ms-auto text-slate-900" justify="end" gap="2">
+      <Row tone="slateStrong" ms="auto" justify="end" gap="2">
         <Button
           data-element-id="testimonials-previous-button"
           onClick={() => {
@@ -40,12 +40,13 @@ export function TestimonialsCarousel() {
           rounded="full"
           transition="all"
           border
-          className={joinClassNames(
-            "py-2 border-slate-200",
+          padding="y2"
+          line="slateLight"
+          className={
             count === 0
               ? "px-2 opacity-50"
-              : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75",
-          )}
+              : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75"
+          }
           aria-label={_({
             id: "pRjlio" /* Previous testimonials */,
           })}
@@ -61,12 +62,13 @@ export function TestimonialsCarousel() {
           rounded="full"
           transition="all"
           border
-          className={joinClassNames(
-            "py-2 border-slate-200",
+          padding="y2"
+          line="slateLight"
+          className={
             count === pageCount - 1
               ? "px-2 opacity-50"
-              : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75",
-          )}
+              : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75"
+          }
           aria-label={_({
             id: "AK0FOm" /* Next testimonials */,
           })}
@@ -88,7 +90,10 @@ export function TestimonialsCarousel() {
               mb="4"
               mbSm="6"
               bordered
-              className="border-slate-200 bg-white shadow-sm break-inside-avoid"
+              line="slateLight"
+              fill="white"
+              shadow="sm"
+              className="break-inside-avoid"
               key={index}
             >
               <SplitRow mb="4">
@@ -101,16 +106,17 @@ export function TestimonialsCarousel() {
                     squareAspect
                   >
                     {testimonial.author.avatar ? (
-                      <div className="h-12 w-12 rounded-full block shrink-0">
+                      <Stack box="12" layout="block" noShrink rounded="full">
                         <HandleAltView
                           handle={testimonial.author.avatar}
                           alt={testimonial.author.name}
                           className="block h-12 w-12 rounded-full bg-gray-50"
                         />
-                      </div>
+                      </Stack>
                     ) : (
                       <CenteredRow
-                        className="bg-black h-12 w-12"
+                        box="12"
+                        fill="black"
                         rounded="full"
                         extraClassName="text-white"
                         weight="semibold"
@@ -119,11 +125,20 @@ export function TestimonialsCarousel() {
                         {testimonial.author.name.slice(0, 2)}
                       </CenteredRow>
                     )}
-                    <a
+                    <Anchor
                       data-element-id="testimonials-source-link"
                       href={testimonial.sourceLink}
                       target="_blank"
-                      className="absolute -end-1 -bottom-1 w-fit bg-white border border-white p-0.5 flex items-center justify-center aspect-square rounded-full"
+                      layout="row"
+                      rounded="full"
+                      padding="0.5"
+                      position="absolute"
+                      fill="white"
+                      border
+                      w="fit"
+                      justify="center"
+                      squareAspect
+                      className="-end-1 -bottom-1 border-white"
                     >
                       <SpriteImage
                         className="block w-3 h-3 rounded-full"
@@ -143,13 +158,13 @@ export function TestimonialsCarousel() {
                                       : null
                         }
                       />
-                    </a>
+                    </Anchor>
                   </CenteredRow>
                   <div>
                     <Heading level={3} weight="medium" scale="base">
                       {testimonial.author.name}
                     </Heading>
-                    <Paragraph className="text-slate-600" scale="xs">
+                    <Paragraph tone="captionSlate" scale="xs">
                       {testimonial.author.username}
                     </Paragraph>
                   </div>

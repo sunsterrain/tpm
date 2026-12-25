@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Description, DialogTitle } from "@headlessui/react";
+import { Description } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "../Dialog.jsx";
 import { useServerHostConfig } from "./ServerHostConfigContext.jsx";
@@ -14,6 +14,7 @@ import {
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
 const isReleasedVersion = (text) =>
   typeof text == "string" && text !== "" && text !== "DEV";
 const parseVersionNumber = (number) => {
@@ -274,12 +275,9 @@ function StaleVersionReloadDialog() {
         textAlign="center"
         className="outline-none"
       >
-        <DialogTitle
-          as="h2"
-          className="text-xl font-semibold text-slate-900 dark:text-white"
-        >
+        <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
           <Trans id="zBrSTo" /* Update required */ />
-        </DialogTitle>
+        </DialogTitleText>
         <Description className="space-y-2 text-sm font-normal text-slate-600 dark:text-slate-400">
           <Text block>
             <Trans

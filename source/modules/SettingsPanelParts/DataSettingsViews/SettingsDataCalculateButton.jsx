@@ -35,6 +35,8 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { RedBlock } from "../../components/common/RedBlock.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { Field } from "../../components/ui/Field.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Label } from "../../components/ui/Label.jsx";
 export function SettingsDataCalculateButton({
   title,
   x: isDataCalculated,
@@ -237,7 +239,11 @@ export function SettingsDataCalculateButton({
           padding="mini"
           border
           disabledCursor
-          className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
+          tone="white"
+          line="transparent"
+          shadow="sm"
+          disabledFill="gray"
+          className="bg-orange-600 hover:bg-orange-700 focus:ring-orange-500"
           disabled={isProcessing}
         >
           <ServerIcon className="w-4 h-4 me-2" />
@@ -355,13 +361,15 @@ export function SettingsDataCalculateButton({
                 <Trans id="-wwQdk" /* Import From OpenAI */ />
               </span>
             </ActionButton>
-            <button
+            <Button
               data-element-id="settings-data-openai-guide-button"
               onClick={() => setFlag5((wasOpen) => !wasOpen)}
-              className="text-blue-500 hover:text-blue-700 text-center"
+              align="center"
+              tone="accentLight"
+              hoverTone="accentStrong"
             >
               <Trans id="IHD_ra" /* How to export data from OpenAI? */ />
-            </button>
+            </Button>
           </Row>
         ) : null}
       </Row>
@@ -378,7 +386,7 @@ export function SettingsDataCalculateButton({
         </Stack>
       )}
       {isProcessing && progressText ? (
-        <Stack my="2" textSize="sm" className="text-blue-500">
+        <Stack my="2" textSize="sm" tone="accentLight">
           {progressText}
         </Stack>
       ) : null}
@@ -398,15 +406,19 @@ export function SettingsDataCalculateButton({
             fullWidth
           >
             {exportSectionOptions.map((exportSectionOption) => (
-              <label
-                className="flex items-center space-x-2"
+              <Label
+                layout="row"
+                align="center"
+                spaceX="2"
                 key={exportSectionOption.id}
               >
-                <input
+                <Field
                   data-element-id="settings-data-export-option-checkbox"
                   data-element-key={exportSectionOption.id}
                   type="checkbox"
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 disabled:bg-gray-400 disabled:cursor-default disabled:hover:bg-gray-400"
+                  check="blue"
+                  disabledCursor="default"
+                  className="disabled:bg-gray-400 disabled:hover:bg-gray-400"
                   checked={exportSelections[exportSectionOption.id] ?? false}
                   onChange={() => {
                     let id;
@@ -419,7 +431,7 @@ export function SettingsDataCalculateButton({
                   disabled={isProcessing}
                 />
                 <span>{exportSectionOption.label}</span>
-              </label>
+              </Label>
             ))}
           </ResponsiveGrid>
           <ActionButton
@@ -697,7 +709,7 @@ export function SettingsDataCalculateButton({
       )}
       {downloadLinks.length ? (
         <div>
-          <Heading level={3} weight="bold" className="text-orange-500">
+          <Heading level={3} weight="bold" tone="warning">
             <Trans
               id="MggrI5" /* The data is too large to export in one file. It will be split into multiple files. */
             />
@@ -727,7 +739,7 @@ export function SettingsDataCalculateButton({
       ) : null}
       {showDeleteConfirmation ? (
         <Stack my="4">
-          <Stack textSize="sm" className="text-red-500" my="4">
+          <Stack textSize="sm" tone="error" my="4">
             <Trans
               id="GQvvxI"
               /* This will delete all of your local data from this device, including your chat messages, pr... */ values={{
@@ -773,7 +785,11 @@ export function SettingsDataCalculateButton({
           </ActionButton>
         </Stack>
       ) : null}
-      {errorMessage && <div className="text-red-500 my-4">{errorMessage}</div>}
+      {errorMessage && (
+        <Box my="4" tone="error">
+          {errorMessage}
+        </Box>
+      )}
       {onViewArchivedChats ? (
         <SettingsArchivedChatsViewButtonView
           onViewArchivedChats={onViewArchivedChats}

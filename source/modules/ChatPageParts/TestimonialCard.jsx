@@ -13,20 +13,38 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function TestimonialCard({ testimonial, showSource = true }) {
   const isTestimonialBadgeSource = testimonialBadgeSources.includes(
     testimonial.source,
   );
   return (
-    <div className="cursor-default break-inside-avoid mb-4 space-y-4 p-4 rounded-2xl bg-white shadow-sm border border-slate-900/10 dark:bg-black dark:border-white/15">
+    <Box
+      space="4"
+      padding="4"
+      rounded="2xl"
+      mb="4"
+      bordered
+      cursor="default"
+      fill="white"
+      shadow="sm"
+      className="break-inside-avoid border-slate-900/10 dark:bg-black dark:border-white/15"
+    >
       <Row gap="2">
-        <div className="w-7 h-7 shrink-0 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <Box
+          box="7"
+          noShrink
+          rounded="full"
+          overflow="hidden"
+          fill="slateMist"
+          className="dark:bg-slate-800"
+        >
           <HandleAltView
             handle={testimonial.author.handle}
             alt={testimonial.author.name}
             className="block h-full w-full"
           />
-        </div>
+        </Box>
         <Stack minZero>
           <Paragraph truncate weight="semibold">
             {testimonial.author.name}
@@ -36,7 +54,7 @@ export function TestimonialCard({ testimonial, showSource = true }) {
           </Paragraph>
         </Stack>
         {showSource ? (
-          <Column className="fade-in ms-auto" noShrink align="end" gap="1.5">
+          <Column ms="auto" className="fade-in" noShrink align="end" gap="1.5">
             <StarRating
               size="h-3 w-3"
               rating={5}
@@ -47,8 +65,9 @@ export function TestimonialCard({ testimonial, showSource = true }) {
             />
             <InlineRow
               noShrink
+              justify="center"
               className={joinClassNames(
-                "justify-center h-3.5 w-3.5",
+                "h-3.5 w-3.5",
                 isTestimonialBadgeSource
                   ? "bg-blue-950 rounded-full overflow-hidden"
                   : "",
@@ -63,9 +82,9 @@ export function TestimonialCard({ testimonial, showSource = true }) {
           </Column>
         ) : null}
       </Row>
-      <Column gap="1.5" className="text-slate-700 dark:text-slate-300">
+      <Column gap="1.5" tone="label">
         {testimonial.body}
       </Column>
-    </div>
+    </Box>
   );
 }

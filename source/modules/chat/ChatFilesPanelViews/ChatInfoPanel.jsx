@@ -26,6 +26,7 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 import { StatPanel } from "../../components/blocks/StatPanel.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ChatInfoPanel({
   tabs,
   selectedTab,
@@ -77,7 +78,7 @@ export function ChatInfoPanel({
       })}
       fullHeight
       minHeightZero
-      className="text-slate-900 dark:text-white"
+      tone="strong"
     >
       <Row noShrink gap="2" px="4" pt="2">
         <TabBar
@@ -98,7 +99,7 @@ export function ChatInfoPanel({
           layout="rowCenter"
           box="9"
           noShrink
-          className="hover:bg-slate-900/10 dark:hover:bg-white/10"
+          hoverFill="glassSoft"
         >
           <CloseIcon className="h-5 w-5" />
         </Button>
@@ -175,12 +176,7 @@ export function ChatInfoPanel({
                 containerClassName="leading-6 text-base font-semibold flex items-center gap-2"
               />
               {currentFolder ? (
-                <WrappingRow
-                  textSize="sm"
-                  align="center"
-                  gap="2"
-                  className="text-slate-500 dark:text-slate-400"
-                >
+                <WrappingRow textSize="sm" align="center" gap="2" tone="soft">
                   <span>
                     <Trans id="kNqMMd" /* Folder */ />:
                   </span>
@@ -190,11 +186,7 @@ export function ChatInfoPanel({
                 </WrappingRow>
               ) : null}
               {createdAt ? (
-                <WrappingRow
-                  className="text-slate-500 dark:text-slate-400"
-                  align="center"
-                  gap="2"
-                >
+                <WrappingRow tone="soft" align="center" gap="2">
                   <span>
                     <Trans id="YeUQpx" /* Created at */ />:
                   </span>
@@ -204,11 +196,7 @@ export function ChatInfoPanel({
                 </WrappingRow>
               ) : null}
               {lastAssistantMessage?.createdAt ? (
-                <WrappingRow
-                  className="text-slate-500 dark:text-slate-400"
-                  align="center"
-                  gap="2"
-                >
+                <WrappingRow tone="soft" align="center" gap="2">
                   <span className="min-w-[71px]">
                     <Trans id="JGvwnU" /* Last used */ />:
                   </span>
@@ -218,20 +206,11 @@ export function ChatInfoPanel({
                 </WrappingRow>
               ) : null}
               {selectedMultimodelIDs.length > 1 ? null : (
-                <WrappingRow
-                  textSize="sm"
-                  align="center"
-                  gap="2"
-                  className="text-slate-500 dark:text-slate-400"
-                >
+                <WrappingRow textSize="sm" align="center" gap="2" tone="soft">
                   <p>
                     <Trans id="Xi_nPV" /* Current context length */ />:
                   </p>
-                  <Row
-                    className="text-slate-900 dark:text-white"
-                    gap="1"
-                    weight="medium"
-                  >
+                  <Row tone="strong" gap="1" weight="medium">
                     <CenteredRow
                       style={
                         showContextLengthIndicator
@@ -242,7 +221,8 @@ export function ChatInfoPanel({
                       }
                       rounded="full"
                       padding="1"
-                      className="bg-slate-300 w-4 h-4"
+                      box="4"
+                      className="bg-slate-300"
                     />
                     <Trans
                       id="BnhXW8"
@@ -250,7 +230,7 @@ export function ChatInfoPanel({
                         currentContextLength,
                       }}
                     />
-                    <Text scale="xs" className="font-normal" tone="soft">
+                    <Text scale="xs" weight="normal" tone="soft">
                       ({currentContextLengthPercent}%)
                     </Text>
                   </Row>
@@ -258,7 +238,7 @@ export function ChatInfoPanel({
               )}
             </Column>
             <Stack fullWidth space="2">
-              <Heading className="tracking-tight" weight="medium">
+              <Heading tracking="tight" weight="medium">
                 <Trans id="2NbyY_" /* Statistics */ />
               </Heading>
               <ResponsiveGrid columns={2} gap={2}>
@@ -272,7 +252,7 @@ export function ChatInfoPanel({
                   title={<Trans id="vXYLWC" /* Total tokens spent */ />}
                 >
                   {getLocaleString(totalTokens)}{" "}
-                  <Text scale="xs" className="font-normal" tone="soft">
+                  <Text scale="xs" weight="normal" tone="soft">
                     <Trans id="RMz1kh" /* (estimated) */ />
                   </Text>
                 </StatPanel>
@@ -295,7 +275,7 @@ export function ChatInfoPanel({
                         cursor="default"
                         justify="start"
                         gap="1"
-                        className="text-slate-500 dark:text-slate-400"
+                        tone="soft"
                       >
                         <Trans id="NoNwIX" /* Inactive */ />
                         <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0" />
@@ -312,7 +292,7 @@ export function ChatInfoPanel({
                         textSize="base"
                         justify="start"
                         gap="1"
-                        className="text-slate-500 dark:text-slate-400"
+                        tone="soft"
                       >
                         0
                         <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0" />
@@ -330,7 +310,7 @@ export function ChatInfoPanel({
                       textSize="base"
                       justify="start"
                       gap="1"
-                      className="text-slate-500 dark:text-slate-400"
+                      tone="soft"
                     >
                       0
                       <AlertCircleIcon className="sm:inline-block hidden w-3.5 h-3.5 shrink-0" />
@@ -349,9 +329,9 @@ export function ChatInfoPanel({
                     <Paragraph scale="sm" tone="soft" layout="row" gap="1">
                       <Trans id="ytTeWV" /* Estimated size */ />
                     </Paragraph>
-                    <div className="font-semibold text-base text-slate-900 dark:text-white">
+                    <Box tone="strong" textSize="base" weight="semibold">
                       {count ? formatBytes(count) : 0}
-                    </div>
+                    </Box>
                   </Panel>
                 )}
                 {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
@@ -379,9 +359,9 @@ export function ChatInfoPanel({
             </Stack>
             {createdAt ? (
               <Stack fullWidth space="2">
-                <Heading className="tracking-tight" weight="medium">
+                <Heading tracking="tight" weight="medium">
                   <Trans id="__nm2_" /* Models */ />
-                  <Text className="ms-1" scale="sm" tone="soft">
+                  <Text ms="1" scale="sm" tone="soft">
                     ({usedModels?.length})
                   </Text>
                 </Heading>
@@ -400,7 +380,7 @@ export function ChatInfoPanel({
                         className="flex-wrap items-baseline"
                         gap="1"
                       >
-                        <Text className="break-words" minZero>
+                        <Text breakWords minZero>
                           {item?.title}
                         </Text>
                         <Text scale="sm" tone="soft" truncate>

@@ -11,6 +11,8 @@ import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { TableCell } from "../components/ui/TableCell.jsx";
 export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
   const { i18n, _ } = useLingui();
   const metricLabel = (({ rule, entity, i18n }) =>
@@ -42,11 +44,11 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
         isFirstOfMetric ? "border-t border-slate-100 dark:border-white/5" : ""
       }
     >
-      <td className="p-3 text-sm font-medium text-slate-900 dark:text-white">
+      <TableCell tone="strong" scale="sm" weight="medium" padding="3">
         {isFirstOfMetric ? metricLabel : null}
-      </td>
-      <td className="p-3 text-sm text-slate-600 dark:text-slate-300">
-        <Stack mx="auto" fullWidth className="max-w-2xl">
+      </TableCell>
+      <TableCell tone="bodyLight" scale="sm" padding="3">
+        <Stack mx="auto" fullWidth maxWidth="2xl">
           <SplitRow className="items-baseline" gap="3" align="none">
             <Row minZero className="items-baseline" gapX="2" align="none">
               <Text minZero truncate>
@@ -90,17 +92,18 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
             <Text
               weight="medium"
               noShrink
-              className={joinClassNames(
-                number >= 100
-                  ? "text-red-600"
-                  : "text-slate-900 dark:text-white",
-              )}
+              tone={number >= 100 ? "red" : "strong"}
             >
               {number > 0 ? `${Math.max(1, Math.floor(number))}%` : "0%"}
             </Text>
           </SplitRow>
-          <div
-            className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/20"
+          <Box
+            fullWidth
+            rounded="full"
+            mt="1.5"
+            overflow="hidden"
+            fill="slatePlain"
+            className="h-2 dark:bg-white/20"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
@@ -115,8 +118,8 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
             <Stack
               rounded="full"
               fullHeight
+              transition="all"
               className={joinClassNames(
-                "transition-all",
                 number >= 100
                   ? "bg-red-500"
                   : number >= 80
@@ -127,14 +130,14 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
                 width: `${number}%`,
               }}
             />
-          </div>
+          </Box>
         </Stack>
-      </td>
-      <td className="p-3 text-start text-sm text-slate-600 dark:text-slate-300 whitespace-nowrap">
+      </TableCell>
+      <TableCell tone="bodyLight" scale="sm" layout="start" nowrap padding="3">
         {rule.resetAt
           ? formatLocalizedDate(new Date(rule.resetAt), "PPp")
           : "—"}
-      </td>
+      </TableCell>
     </tr>
   );
 }

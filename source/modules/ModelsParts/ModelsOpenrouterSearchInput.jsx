@@ -9,6 +9,7 @@ import { TableHeaderCell } from "../components/common/TableHeaderCell.jsx";
 import { PaddedCell } from "../components/common/PaddedCell.jsx";
 import { MediumBodyText } from "../components/common/MediumBodyText.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
+import { TableCell } from "../components/ui/TableCell.jsx";
 export function ModelsOpenrouterSearchInput({
   models,
   selectedOrModels,
@@ -116,10 +117,10 @@ export function ModelsOpenrouterSearchInput({
                     <MediumBodyText>{orModel.title}</MediumBodyText>
                     <MutedCaptionBlock>{orModel.modelID}</MutedCaptionBlock>
                   </PaddedCell>
-                  <td className="py-2 px-4 text-sm text-slate-700 dark:text-slate-300">
+                  <TableCell tone="label" scale="sm" px="4" py="2">
                     <div>{(orModel.contextLength || 0).toLocaleString()}</div>
-                  </td>
-                  <td className="py-2 px-4 text-sm whitespace-nowrap text-slate-700 dark:text-slate-300">
+                  </TableCell>
+                  <TableCell tone="label" scale="sm" nowrap px="4" py="2">
                     {orModel.pricePerMillionTokens ? (
                       orModel.pricePerMillionTokens.prompt === 0 &&
                       orModel.pricePerMillionTokens.completion === 0 ? (
@@ -141,31 +142,25 @@ export function ModelsOpenrouterSearchInput({
                     ) : (
                       <Trans id="5ELsGs" /* Pricing varied */ />
                     )}
-                  </td>
+                  </TableCell>
                 </tr>
               ))
             ) : query ? (
               <tr>
-                <td
-                  colSpan={4}
-                  className="p-4 text-slate-600 dark:text-slate-400 text-center"
-                >
+                <TableCell colSpan={4} tone="body" layout="center" padding="4">
                   <Trans
                     id="EjHlKW"
                     /* No models found for "{query}" */ values={{
                       query,
                     }}
                   />
-                </td>
+                </TableCell>
               </tr>
             ) : (
               <tr>
-                <td
-                  colSpan={4}
-                  className="p-4 text-slate-600 dark:text-slate-400 text-center"
-                >
+                <TableCell colSpan={4} tone="body" layout="center" padding="4">
                   <Trans id="1xVZkL" /* No models found */ />
-                </td>
+                </TableCell>
               </tr>
             )}
           </tbody>

@@ -27,6 +27,7 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
+import { CodeText } from "../components/ui/CodeText.jsx";
 function MfaRecoveryCodesPanel({
   codes,
   entryName,
@@ -86,12 +87,13 @@ function MfaRecoveryCodesPanel({
           </li>
         ))}
       </ol>
-      <Column mt="5" gap="2" responsiveRow className="sm:items-center">
+      <Column mt="5" gap="2" responsiveRow alignSm="center">
         <Row gap="2" align="none">
           <ThemedButton
             data-element-id="mfa-recovery-codes-download-button"
             theme="light-slate"
-            className="grow sm:grow-0"
+            grow="fill"
+            className="sm:grow-0"
             onClick={() => {
               const blob = new Blob([formatRecoveryCodesTextResult], {
                 type: "text/plain",
@@ -119,7 +121,8 @@ function MfaRecoveryCodesPanel({
           <ThemedButton
             data-element-id="mfa-recovery-codes-copy-button"
             theme="light-slate"
-            className="grow sm:grow-0"
+            grow="fill"
+            className="sm:grow-0"
             onClick={handleClick}
           >
             <ClipboardIcon className="h-4 w-4 shrink-0" />
@@ -360,7 +363,19 @@ function MfaRecoveryCodesSetupPanel({
             className="sm:items-start"
             gapSm="5"
           >
-            <div className="flex h-40 w-40 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10">
+            <Stack
+              line="slateGlass"
+              layout="row"
+              align="center"
+              justify="center"
+              noShrink
+              padding="1"
+              rounded="xl"
+              bordered
+              fill="white"
+              w="40"
+              className="h-40"
+            >
               {src && !isStarting ? (
                 <img
                   src={src}
@@ -374,7 +389,7 @@ function MfaRecoveryCodesSetupPanel({
                   px="2"
                   layout="center"
                   scale="xs"
-                  className="text-slate-600"
+                  tone="captionSlate"
                 >
                   <Trans
                     id="BO_nbg" /* Couldn't show the QR code. Enter the key instead. */
@@ -383,7 +398,7 @@ function MfaRecoveryCodesSetupPanel({
               ) : (
                 <LoadingSpinner />
               )}
-            </div>
+            </Stack>
             <Stack minZero grow space="3" textSize="sm">
               <div>
                 <FormLabel as="div">
@@ -401,13 +416,19 @@ function MfaRecoveryCodesSetupPanel({
                   mt="1.5"
                   gap="2"
                   rounded="xl"
-                  className="bg-slate-100"
+                  fill="slateMist"
                   py="1"
                   extraClassName="ps-3 pe-1 dark:bg-white/10"
                 >
-                  <code
+                  <CodeText
                     data-element-id="mfa-setup-key"
-                    className="min-h-[2.5rem] min-w-0 flex-1 break-words font-mono text-sm text-slate-900 dark:text-white"
+                    tone="strong"
+                    scale="sm"
+                    minZero
+                    grow
+                    breakWords
+                    mono
+                    className="min-h-[2.5rem]"
                   >
                     {json2?.secret
                       ? ((secret = json2.secret),
@@ -416,7 +437,7 @@ function MfaRecoveryCodesSetupPanel({
                           .match(/.{1,4}/g)
                           ?.join(" ") || secret)
                       : " "}
-                  </code>
+                  </CodeText>
                   <ThemedButton
                     data-element-id="mfa-setup-copy-key-button"
                     size="compact"

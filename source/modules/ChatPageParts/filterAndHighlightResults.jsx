@@ -1,3 +1,4 @@
+import { Text } from "../components/ui/Text.jsx";
 export const filterAndHighlightResults = (
   items,
   text,
@@ -25,9 +26,9 @@ export const filterAndHighlightResults = (
           const index = lowerCased2.indexOf(lowerCased);
           titleParts.push(
             item.title.substring(0, index),
-            <span className="bg-yellow-500 text-black">
+            <Text tone="blackPlain" fill="yellow">
               {item.title.substring(index, index + text.length)}
-            </span>,
+            </Text>,
             item.title.substring(index + text.length),
           );
           highlighted[item.id].title = titleParts;
@@ -39,9 +40,9 @@ export const filterAndHighlightResults = (
             index > 50
               ? "..." + item.description.substring(index - 20, index)
               : item.description.substring(0, index),
-            <span className="bg-yellow-500 text-black">
+            <Text tone="blackPlain" fill="yellow">
               {item.description.substring(index, index + text.length)}
-            </span>,
+            </Text>,
             item.description.substring(index + text.length),
           );
           highlighted[item.id].description = descriptionParts;

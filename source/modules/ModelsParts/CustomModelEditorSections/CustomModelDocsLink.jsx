@@ -3,6 +3,7 @@ import { Row } from "../../components/ui/Row.jsx";
 import { Trans } from "@lingui/react";
 import { ExternalLinkIcon } from "../../icons/ExternalLinkIcon.jsx";
 import { resetCustomModelForm } from "../CustomModelEditorHandlers/resetCustomModelForm.jsx";
+import { Anchor } from "../../components/ui/Anchor.jsx";
 export function CustomModelDocsLink({
   _,
   callback2: setModelTitle,
@@ -41,7 +42,15 @@ export function CustomModelDocsLink({
   id,
 }) {
   return (
-    <div className="mb-3 pb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-slate-200 dark:border-white/20">
+    <Stack
+      layout="column"
+      line="slateGlassStrong"
+      gap="3"
+      mb="3"
+      pb="3"
+      borderBottom
+      className="md:flex-row md:items-center md:justify-between"
+    >
       <Row gap="2">
         <h1 className="text-xl font-bold tracking-tight">
           {isMissing ? (
@@ -50,12 +59,15 @@ export function CustomModelDocsLink({
             <Trans id="d2W4ef" /* Add Custom Model */ />
           )}
         </h1>
-        <a
+        <Anchor
           data-element-id="custom-model-docs-link"
           href="https://docs.typingmind.com/manage-and-connect-ai-models#custom-models"
           target="_blank"
           rel="noopener"
-          className="shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"
+          tone="faint"
+          hoverTone="accentLight"
+          noShrink
+          transition="colors"
           data-tooltip-id="global"
           data-tooltip-content={_({
             id: "gxcccc" /* Learn how to add a custom model */,
@@ -65,7 +77,7 @@ export function CustomModelDocsLink({
           })}
         >
           <ExternalLinkIcon width={18} height={18} />
-        </a>
+        </Anchor>
       </Row>
       {isMissing ? null : (
         <Row
@@ -73,16 +85,11 @@ export function CustomModelDocsLink({
           antialiased
           shrinkNone
           justify="start"
-          className="max-w-full"
+          maxWidth="full"
           overflow="xAuto"
           align="none"
         >
-          <Stack
-            layout="inline"
-            padding="1"
-            className="bg-gray-100 dark:bg-gray-800"
-            rounded="lg"
-          >
+          <Stack layout="inline" padding="1" fill="grayLight" rounded="lg">
             {items.map((item) =>
               resetCustomModelForm(
                 {
@@ -125,6 +132,6 @@ export function CustomModelDocsLink({
           </Stack>
         </Row>
       )}
-    </div>
+    </Stack>
   );
 }

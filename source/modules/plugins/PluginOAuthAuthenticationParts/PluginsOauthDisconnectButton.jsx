@@ -19,26 +19,24 @@ export function PluginsOauthDisconnectButton({
   ) : (
     <Column gap="2">
       {authenticated ? (
-        <SplitRow
-          gap="4"
-          className="bg-slate-50 dark:bg-white/5"
-          padding="4"
-          rounded="xl"
-        >
-          <Paragraph
-            grow
-            layout="row"
-            gap="1"
-            scale="sm"
-            className="text-slate-700 dark:text-slate-200"
-          >
+        <SplitRow gap="4" fill="mist" padding="4" rounded="xl">
+          <Paragraph grow layout="row" gap="1" scale="sm" tone="heading">
             <SidebarIconButton className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
             <Trans id="v6qdxF" /* You are connected. */ />
           </Paragraph>
           <ConfirmationButton
             data-element-id="plugins-oauth-disconnect-button"
             onConfirmed={onDisconnect}
-            className="h-10 px-4 rounded-xl text-sm font-semibold whitespace-nowrap text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 inline-flex items-center justify-center transition-colors"
+            layout="inlineCenter"
+            tone="danger"
+            hoverFill="danger"
+            rounded="xl"
+            weight="semibold"
+            transition="colors"
+            scale="sm"
+            padding="wide"
+            wrap="nowrap"
+            h="10"
           >
             <Trans id="-K0AvT" /* Disconnect */ />
           </ConfirmationButton>
@@ -50,11 +48,7 @@ export function PluginsOauthDisconnectButton({
           padding="4"
           rounded="xl"
         >
-          <Paragraph
-            grow
-            scale="sm"
-            className="text-slate-700 dark:text-slate-200"
-          >
+          <Paragraph grow scale="sm" tone="heading">
             <Trans
               id="ABRN9T" /* You are not connected. Please authenticate to use this plugin. */
             />
@@ -63,7 +57,7 @@ export function PluginsOauthDisconnectButton({
             data-element-id="plugins-oauth-authenticate-button"
             onClick={onAuthenticate}
             theme="slate"
-            className="whitespace-nowrap"
+            nowrap
           >
             <ArrowRightIcon className="w-5 h-5" />
             <Trans id="OiEBnL" /* Authenticate now */ />

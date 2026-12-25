@@ -22,7 +22,7 @@ import "./PluginPresetMenuItem.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { OverlapRow } from "../components/common/OverlapRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function EnabledPlugins({
   onOpenPluginSettings,
   allowModifyPlugins,
@@ -260,7 +260,7 @@ export function EnabledPlugins({
       <Row
         data-element="enabled-plugins-indicator"
         gapX="1.5"
-        className={joinClassNames(inactive ? "grayscale" : "")}
+        grayscale={inactive}
       >
         <OverlapRow>
           {reversed.map((plugin) => {
@@ -269,17 +269,22 @@ export function EnabledPlugins({
               plugin.providerToolID &&
               !availableToolIDs.has(plugin.providerToolID);
             return (
-              <div
+              <Stack
                 data-element-id="enabled-plugin-icon"
                 data-element-key={plugin.uuid}
-                className={joinClassNames(
-                  "p-[3px] flex items-center justify-center rounded-full bg-slate-200 ring-1 ring-white dark:bg-slate-800 dark:ring-white/10 z-10",
-                  matches ? "opacity-50" : "",
-                )}
+                ringLine="white"
+                layout="row"
+                align="center"
+                justify="center"
+                rounded="full"
+                fill="slatePlain"
+                layer="10"
+                opacity={matches ? "half" : undefined}
+                className="p-[3px] dark:bg-slate-800"
                 key={plugin.uuid}
               >
                 <PluginIcon plugin={plugin} size="extra-small" />
-              </div>
+              </Stack>
             );
           })}
         </OverlapRow>
@@ -288,7 +293,7 @@ export function EnabledPlugins({
             data-element-id="enabled-plugins-count"
             tone="strong"
             scale="sm"
-            className="leading-none"
+            leading="none"
           >
             +{props.length - 3}
           </Text>

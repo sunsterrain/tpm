@@ -27,6 +27,7 @@ import { Button } from "../components/ui/Button.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Dragging as SharedDragging, Handle } from "../Dragging.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function PinnedCharacters({
   systemCharacters = [],
   onCharacterSelected,
@@ -103,7 +104,7 @@ export function PinnedCharacters({
             layout="inline"
             justify="between"
             fullWidth
-            className={joinClassNames(isEditing ? "" : "items-center")}
+            align={isEditing ? undefined : "center"}
           >
             <Row
               group
@@ -114,15 +115,22 @@ export function PinnedCharacters({
               )}
               align="none"
             >
-              <div className="whitespace-nowrap text-base md:text-lg font-semibold leading-7 flex items-center font-inter">
+              <Stack
+                layout="row"
+                align="center"
+                textSize="base"
+                weight="semibold"
+                nowrap
+                className="md:text-lg leading-7 font-inter"
+              >
                 <Trans id="NTiTcj" /* Your AI agents */ />
-              </div>
+              </Stack>
               {isEditing ? (
-                <div className="text-xs text-slate-600 dark:text-slate-400 leading-4">
+                <Box tone="body" textSize="xs" className="leading-4">
                   <Trans
                     id="CjQccY" /* Tips: Drag to reorder your current AI agents */
                   />
-                </div>
+                </Box>
               ) : null}
               {allowOpen && !isEditing ? (
                 <LayoutSwitcherOptionButtonView
@@ -148,11 +156,14 @@ export function PinnedCharacters({
                     layout="row"
                     scale="sm"
                     outlineOffset
-                    className="h-9 leading-5 px-3.5 focus-visible:outline-slate-600 dark:outline-slate-400"
+                    h="9"
+                    outlineColor="slateMid"
+                    leading="5"
+                    className="px-3.5 dark:outline-slate-400"
                   >
                     <Trans id="dEgA5A" /* Cancel */ />
                   </Button>
-                  <button
+                  <Button
                     data-element-id="agents-pinned-save-button"
                     onClick={() => {
                       setPinnedCharacterOrder(items);
@@ -189,10 +200,18 @@ export function PinnedCharacters({
                         setIsEditing(false);
                       }, 100);
                     }}
-                    className="h-9 leading-5 text-sm font-semibold flex items-center px-3.5 rounded-lg bg-blue-600 text-white hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 focus-visible:outline-offset-2"
+                    variant="blue"
+                    layout="row"
+                    rounded="lg"
+                    weight="semibold"
+                    scale="sm"
+                    outlineOffset
+                    h="9"
+                    leading="5"
+                    className="px-3.5"
                   >
                     <Trans id="tfDRzk" /* Save */ />
-                  </button>
+                  </Button>
                 </Row>
               ) : (
                 <Row className="h-6" justify="start" gap="4">
@@ -259,7 +278,7 @@ export function PinnedCharacters({
               >
                 {sortedCharacters.map((character) => (
                   <SortableItem id={character.id} key={character.id}>
-                    <div
+                    <Stack
                       data-element-id="single-character-container"
                       data-element-key={character.id}
                       tabIndex="0"
@@ -273,11 +292,20 @@ export function PinnedCharacters({
                           _(character);
                         }
                       }}
+                      layout="inline"
+                      fullWidth
+                      position="relative"
+                      rounded="lg"
+                      fullHeight
+                      group
+                      justify={
+                        pinnedCharacterLayout === "list" ? "start" : "center"
+                      }
+                      align={
+                        pinnedCharacterLayout === "list" ? undefined : "center"
+                      }
                       className={joinClassNames(
-                        "h-full min-h-[76px]",
-                        pinnedCharacterLayout === "list"
-                          ? "w-full inline-flex justify-start relative group rounded-lg"
-                          : "w-full inline-flex justify-center items-center relative group rounded-lg",
+                        "min-h-[76px]",
                         isEditing
                           ? "hover:bg-slate-900/10 dark:hover:bg-white/20 border border-solid shadow-sm border-slate-200 dark:border-slate-700 cursor-grab"
                           : "cursor-pointer",
@@ -303,16 +331,16 @@ export function PinnedCharacters({
                           <CenteredRow
                             position="absolute"
                             rounded="full"
-                            className={joinClassNames(
-                              "text-slate-600 dark:text-slate-400",
+                            tone="body"
+                            className={
                               pinnedCharacterLayout === "list"
                                 ? "top-1/2 -translate-y-1/2 start-1"
-                                : "top-1.5 start-1.5",
-                            )}
+                                : "top-1.5 start-1.5"
+                            }
                           >
                             <Handle className="w-[18px] h-[18px] shrink-0" />
                           </CenteredRow>
-                          <button
+                          <Button
                             data-element-id="agents-pinned-unpin-button"
                             data-element-key={character.id}
                             onClick={(event) => {
@@ -329,19 +357,27 @@ export function PinnedCharacters({
                                 ),
                               );
                             }}
-                            className="top-1 end-1 absolute p-0.5 rounded-full hover:bg-slate-900/10 active:bg-slate-900/25 text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 items-center justify-center flex"
+                            layout="rowCenter"
+                            tone="strong"
+                            hoverFill="glass"
+                            rounded="full"
+                            padding="square2"
+                            position="absolute"
+                            className="top-1 end-1 active:bg-slate-900/25 dark:active:bg-white/25"
                           >
                             <CloseIcon className="w-[18px] h-[18px]" />
-                          </button>
+                          </Button>
                         </>
                       ) : null}
                       <Stack
                         fullHeight
-                        className={joinClassNames(
+                        align="center"
+                        justify="start"
+                        className={
                           pinnedCharacterLayout === "list"
-                            ? "flex items-center justify-start gap-4"
-                            : "inline-flex flex-col justify-start items-center gap-2",
-                        )}
+                            ? "flex gap-4"
+                            : "inline-flex flex-col gap-2"
+                        }
                       >
                         <div
                           className={joinClassNames(
@@ -359,36 +395,48 @@ export function PinnedCharacters({
                             }
                           />
                         </div>
-                        <div
-                          className={joinClassNames(
-                            pinnedCharacterLayout === "list"
-                              ? "flex-col justify-start items-start gap-1 inline-flex"
-                              : "flex-col justify-start items-start gap-1 flex",
-                          )}
+                        <Box
+                          align="start"
+                          justify="start"
+                          gap="1"
+                          layout={
+                            pinnedCharacterLayout === "list" ? "inline" : "row"
+                          }
+                          className="flex-col"
                         >
-                          <div
+                          <Box
                             data-element-id="character-title"
+                            tone="strong"
+                            textSize="base"
+                            weight="semibold"
+                            lineClamp="1"
                             className={joinClassNames(
+                              "font-inter",
                               pinnedCharacterLayout === "list"
-                                ? "font-semibold text-slate-900 dark:text-white text-base font-inter line-clamp-1"
-                                : "font-semibold text-slate-900 dark:text-white text-base font-inter text-center self-stretch line-clamp-1",
+                                ? ""
+                                : "text-center self-stretch",
                             )}
                           >
                             {character.title}
-                          </div>
-                          <div
+                          </Box>
+                          <Box
                             data-element-id="character-description"
-                            className={joinClassNames(
+                            tone="body"
+                            textSize="xs"
+                            weight="normal"
+                            lineClamp="2"
+                            textAlign={
                               pinnedCharacterLayout === "list"
-                                ? "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter"
-                                : "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter text-center",
-                            )}
+                                ? undefined
+                                : "center"
+                            }
+                            className="font-inter"
                           >
                             {character.description}
-                          </div>
-                        </div>
+                          </Box>
+                        </Box>
                       </Stack>
-                    </div>
+                    </Stack>
                   </SortableItem>
                 ))}
               </div>

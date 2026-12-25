@@ -522,7 +522,7 @@ export function OrganizationLogin({
     organizationLoginFailedMessage2 || passkeySignIn.error;
   if (pendingTrust) {
     return (
-      <Stack mx="auto" fullWidth className="max-w-md">
+      <Stack mx="auto" fullWidth maxWidth="md">
         <TrustConnection
           maskedEmail={pendingTrust.maskedEmail}
           connectionType={pendingTrust.connectionType}
@@ -538,7 +538,7 @@ export function OrganizationLogin({
   }
   if (_) {
     return (
-      <Stack mx="auto" fullWidth className="max-w-md">
+      <Stack mx="auto" fullWidth maxWidth="md">
         <MfaLogin
           workspaceName={hostConfig.name}
           adminContactEmail={_.adminContactEmail}

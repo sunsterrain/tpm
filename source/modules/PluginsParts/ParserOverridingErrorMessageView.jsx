@@ -24,7 +24,7 @@ export const ParserOverridingErrorMessageView = ({
   }, [DebouncedValueHookResult]);
   if (text) {
     return (
-      <Stack className="text-red-500" textSize="sm" mt="1">
+      <Stack tone="error" textSize="sm" mt="1">
         {handleI18nMessage({
           i18n,
           message: text,

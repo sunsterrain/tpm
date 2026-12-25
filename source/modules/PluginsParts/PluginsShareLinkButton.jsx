@@ -143,12 +143,7 @@ export function PluginsShareLinkButton({
         </div>
       )}
       {text ? (
-        <Stack
-          textSize="sm"
-          weight="semibold"
-          className="text-red-500"
-          textAlign="center"
-        >
+        <Stack textSize="sm" weight="semibold" tone="error" textAlign="center">
           {text}
         </Stack>
       ) : null}

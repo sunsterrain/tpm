@@ -3,7 +3,6 @@ import "../Models.jsx";
 import { CUSTOM_PROVIDER } from "../ProviderCatalog.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { AppsIcon } from "../icons/ProhibitedAndGridIcons.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
@@ -14,6 +13,7 @@ import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { SmallFaintSpan } from "../components/common/SmallFaintSpan.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export const ProviderSettingsProviderList = ({
   providers,
   selectedProviderID,
@@ -42,9 +42,15 @@ export const ProviderSettingsProviderList = ({
   const found = providers.find((provider) => provider.id === providerID);
   return (
     <>
-      <div
+      <Stack
         data-element-id="provider-settings-provider-list"
-        className="flex flex-row gap-2 overflow-x-auto pb-2 custom-scrollbar lg:h-full lg:flex-col lg:gap-1 lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0"
+        layout="row"
+        gap="2"
+        gapLg="1"
+        pb="2"
+        overflow="xAuto"
+        scrollbar
+        className="flex-row lg:h-full lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0"
       >
         <Row
           data-element-id="provider-settings-provider-item"
@@ -53,26 +59,30 @@ export const ProviderSettingsProviderList = ({
           position="relative"
           rounded="xl"
           shrinkNone
-          className={joinClassNames(
-            "transition-all",
-            selectedProviderID === "all"
-              ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white"
-              : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300",
-          )}
+          transition="all"
+          tone={selectedProviderID === "all" ? "strong" : "label"}
+          fill={selectedProviderID === "all" ? "slateGlass" : undefined}
+          highlight={selectedProviderID === "all" ? undefined : "glassSoft"}
         >
           <ProviderSettingsProviderSelectButton
             onClick={(event) => {
               handleSelectProvider("all", event);
             }}
           >
-            <span className="bg-slate-900/10 dark:bg-white/10 rounded-full w-8 h-8 flex items-center justify-center">
+            <Text
+              layout="row"
+              fill="slateGlass"
+              box="8"
+              rounded="full"
+              justify="center"
+            >
               <AppsIcon className="w-[18px] h-[18px]" />
-            </span>
+            </Text>
             <Text
               grow
               gap="0.5"
               flex
-              className="flex-col"
+              column
               truncate
               extraClassName="items-start"
             >
@@ -97,12 +107,10 @@ export const ProviderSettingsProviderList = ({
               position="relative"
               rounded="xl"
               shrinkNone
-              className={joinClassNames(
-                "transition-all",
-                matches
-                  ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white"
-                  : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300",
-              )}
+              transition="all"
+              tone={matches ? "strong" : "label"}
+              fill={matches ? "slateGlass" : undefined}
+              highlight={matches ? undefined : "glassSoft"}
               key={provider.id}
             >
               <ProviderSettingsProviderSelectButton
@@ -117,7 +125,7 @@ export const ProviderSettingsProviderList = ({
                     grow
                     gap="0.5"
                     flex
-                    className="flex-col"
+                    column
                     truncate
                     extraClassName="items-start"
                   >
@@ -134,7 +142,7 @@ export const ProviderSettingsProviderList = ({
                   </Text>
                 </InlineRow>
               </ProviderSettingsProviderSelectButton>
-              <Row className="pe-2" py="2" extraClassName="ms-auto">
+              <Row pe="2" py="2" extraClassName="ms-auto">
                 {provider.id !== CUSTOM_PROVIDER.id ? (
                   <Text
                     padding="1"
@@ -158,7 +166,8 @@ export const ProviderSettingsProviderList = ({
                     ) : installedModelsCountByProviderID[provider.id] >= 1 ? (
                       <Text
                         block
-                        className="w-2 h-2 bg-orange-500"
+                        box="2"
+                        fill="orange"
                         rounded="full"
                         noShrink
                       />
@@ -175,7 +184,7 @@ export const ProviderSettingsProviderList = ({
                       event.stopPropagation();
                       setProviderID(provider.id);
                     }}
-                    className="h-9"
+                    h="9"
                     box="square"
                     layout="rowCenter"
                     rounded="lg"
@@ -193,7 +202,7 @@ export const ProviderSettingsProviderList = ({
             </Row>
           );
         })}
-      </div>
+      </Stack>
       <ProviderSettingsDialog
         provider={found}
         settings={settingsByProviderID[found?.id]}

@@ -127,3 +127,17 @@ Each of these appears only twice, so a shared component would mostly move markup
 Uses of the bare primitives fell from 1066 to 505 (`Text`), 2299 to 1139 (`Stack`) and 399 to 187 (`Button`). The rest are one-off combinations, where a name would say less than the options do.
 
 The earlier rule "nothing is reordered" was relaxed by the owner: class order may change when the look does not. The set of classes on an element is still checked to be the same.
+
+## Tree `bg`: class lists become props
+
+`scripts/looks.mjs` (names in `scripts/looks-table.mjs`) changed 429 files.
+
+| Outside `components/ui` | `bf` | `bg` |
+|---|---|---|
+| Elements with 5 or more classes | 1468 | 605 |
+
+2518 elements with 1 to 4 classes remain in `bg`.
+
+New in `components/ui/`: `Anchor`, `Box`, `CodeText`, `ComboboxField`, `DialogTitleText`, `Dropdown`, `GrowingTextArea`, `Label`, `List`, `MenuPanel`, `MenuTrigger`, `OptionList`, `OptionRow`, `PopTransition`, `PopoverCard`, `PopoverTrigger`, `Preformatted`, `SummaryLine`, `TableCell`, `TableHeader`.
+
+Left as they are: one-off layouts in `LandingPage`, `LicensePricing`, `PricingPlanItem`, `SidebarBeginningPart`, `OnboardingChecklist` and `ConnectorDialog`, and most icon sizes.

@@ -5,6 +5,7 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { ComposerTextArea } from "../ChatComposerViews/ComposerTextArea.jsx";
 import { ChatInputActions } from "./ChatInputActions.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function InputRow({
   allowChangeModel,
   allowToShowCostEstimation,
@@ -106,14 +107,31 @@ export function InputRow({
       className={joinClassNames()}
     >
       {showFirstMsgTooltip ? (
-        <div className="up-down-animation absolute -top-14 start-1/3 z-[100]">
-          <div className="relative rounded-xl bg-blue-600 px-5 py-3 text-white z-50">
+        <Box
+          position="absolute"
+          layer="100"
+          className="up-down-animation -top-14 start-1/3"
+        >
+          <Box
+            position="relative"
+            rounded="xl"
+            px="5"
+            py="3"
+            tone="white"
+            fill="accent"
+            layer="50"
+          >
             <Paragraph scale="sm" weight="medium">
               <Trans id="irQm94" /* Enter your message here */ />
             </Paragraph>
-            <div className="absolute -bottom-1 left-1/2 h-3 w-3 -translate-x-1/2 transform rotate-45 bg-blue-600" />
-          </div>
-        </div>
+            <Box
+              box="3"
+              position="absolute"
+              fill="accent"
+              className="-bottom-1 left-1/2 -translate-x-1/2 transform rotate-45"
+            />
+          </Box>
+        </Box>
       ) : null}
       <ComposerTextArea
         inert={inert}

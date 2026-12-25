@@ -62,7 +62,7 @@ export function CountIcon({ count, icon }) {
     return <FillSecondaryfillView5 width="18px" height="18px" />;
   }
   return (
-    <InlineRow className="flex-col w-[18px]">
+    <InlineRow column className="w-[18px]">
       {Array.from({
         length: count,
       }).map((item, index) => (

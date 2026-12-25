@@ -96,36 +96,31 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               className="h-56 w-full object-cover sm:h-[250px]"
             />
           </div>
-          <Heading
-            mt="6"
-            scale="xl"
-            weight="semibold"
-            className="text-slate-900"
-          >
+          <Heading mt="6" scale="xl" weight="semibold" tone="slateStrong">
             {isMissing
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
           </Heading>
           {isMissing && hostConfig.currentUserCanStartTrial ? (
-            <Paragraph mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" tone="captionSlate">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Choose a plan to continue using your AI
               workspace.
             </Paragraph>
           ) : isMissing ? (
-            <Paragraph mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" tone="captionSlate">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan
               to continue using your AI workspace.
             </Paragraph>
           ) : hostConfig.currentUserCanStartTrial ? (
-            <Paragraph mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" tone="captionSlate">
               {"Please start your "}
               <b>14-day free trial</b>
               {" to continue using"} <b>{hostConfig.name}</b>.
             </Paragraph>
           ) : (
-            <Paragraph mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" tone="captionSlate">
               {"Ask a workspace admin to start the "}
               <b>14-day free trial</b>
               {" to continue using "}
@@ -137,7 +132,8 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               data-element-id="admin-unauth-subscribe-link"
               as="a"
               href="/admin/billing/subscribe"
-              className="mt-6 w-full"
+              fullWidth
+              mt="6"
             >
               {isMissing ? "Choose a plan" : "Start 14-day free trial"}
               <ArrowRightIcon className="h-4 w-4 shrink-0" />
@@ -145,7 +141,8 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
           ) : (
             <ThemedButton
               data-element-id="admin-unauth-dismiss-button"
-              className="mt-6 w-full"
+              fullWidth
+              mt="6"
               onClick={() => setOpen(false)}
             >
               Got it

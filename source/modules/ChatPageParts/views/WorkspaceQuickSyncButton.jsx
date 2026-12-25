@@ -26,7 +26,10 @@ export function WorkspaceQuickSyncButton() {
       layout="rowCenter"
       box="8"
       cursor="default"
-      className="hover:bg-white/20 transition text-white/70 hover:text-white"
+      tone="whiteMuted"
+      hoverFill="white"
+      hoverTone="white"
+      className="transition"
     >
       <span className="-scale-x-100">
         <SyncIcon className="w-5 h-5" />

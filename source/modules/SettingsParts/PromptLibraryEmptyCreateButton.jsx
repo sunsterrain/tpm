@@ -14,7 +14,7 @@ export function PromptLibraryEmptyCreateButton({
   onBrowseClick,
 }) {
   return (
-    <Stack fullWidth className="max-w-md" mx="auto" px="4">
+    <Stack fullWidth maxWidth="md" mx="auto" px="4">
       <Stack textAlign="center" mb="6">
         <Heading
           level={3}
@@ -61,8 +61,18 @@ export function PromptLibraryEmptyCreateButton({
         mt="20"
       >
         {promptLibraryEmptyActions.map((promptLibraryEmptyAction, index) => (
-          <div
-            className="bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-gray-100 dark:border-zinc-700 px-3 py-2.5 flex items-center gap-2"
+          <Stack
+            fill="raised"
+            layout="row"
+            align="center"
+            gap="2"
+            rounded="xl"
+            px="3"
+            py="2.5"
+            bordered
+            line="grayFaint"
+            shadow="sm"
+            className="dark:border-zinc-700"
             key={index}
           >
             <CenteredRow
@@ -72,14 +82,10 @@ export function PromptLibraryEmptyCreateButton({
             >
               <promptLibraryEmptyAction.icon className="w-3.5 h-3.5 text-white" />
             </CenteredRow>
-            <Text
-              weight="medium"
-              className="text-gray-700 dark:text-gray-200"
-              scale="sm"
-            >
+            <Text weight="medium" tone="grayBody" scale="sm">
               {promptLibraryEmptyAction.label}
             </Text>
-          </div>
+          </Stack>
         ))}
       </ResponsiveGrid>
     </Stack>

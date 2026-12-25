@@ -32,7 +32,7 @@ export function RemindUnsyncedChatsReviewButton({
       <Stack padding="2" textSize="xs">
         <WrappingRow align="center" gap="2">
           <span>⚠️</span>
-          <Paragraph className="text-orange-500" minZero grow>
+          <Paragraph tone="warning" minZero grow>
             <Trans
               id="vu7M43"
               /* {0} chats could not be synced. Your local copies are still available. */ values={{
@@ -60,7 +60,8 @@ export function RemindUnsyncedChatsReviewButton({
               setLastRemindedUnsyncedChats(Date.now());
             }}
             cursor="default"
-            className="text-white/50 hover:text-red-500"
+            tone="whiteFaint"
+            className="hover:text-red-500"
             transition="all"
             layout="rowCenter"
             noShrink

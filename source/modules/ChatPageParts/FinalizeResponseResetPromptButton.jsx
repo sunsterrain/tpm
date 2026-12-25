@@ -1,6 +1,5 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
 import { useFinalizeResponseSettings } from "../ChatPage.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { FINALIZE_RESPONSES_PROMPT } from "../state/ApplicationConstants.jsx";
@@ -10,6 +9,7 @@ import { ModelSearchInput } from "./ModelSearchInput.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function FinalizeResponseResetPromptButton({
   availableModels,
   onSelected,
@@ -29,12 +29,7 @@ export function FinalizeResponseResetPromptButton({
     <Stack space="3">
       {isEditingPrompt ? (
         <Stack space="2">
-          <Stack
-            textSize="sm"
-            weight="medium"
-            className="text-slate-900 dark:text-white"
-            spaceX="1"
-          >
+          <Stack textSize="sm" weight="medium" tone="strong" spaceX="1">
             <span>
               <Trans id="Ha21G-" /* Finalize instruction */ />
             </span>
@@ -49,7 +44,7 @@ export function FinalizeResponseResetPromptButton({
               </LinkButton>
             ) : null}
           </Stack>
-          <textarea
+          <TextAreaField
             autoFocus={true}
             data-element-id="finalize-prompt-input"
             rows={3}
@@ -58,7 +53,14 @@ export function FinalizeResponseResetPromptButton({
             placeholder={_({
               id: "RswDuF" /* E.g., Combine the best parts of each response into one answer. */,
             })}
-            className="w-full border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl p-3 text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 font-normal leading-normal"
+            variant="soft15"
+            layout="filled"
+            text="fine"
+            rounded="xl"
+            fullWidth
+            font="normal"
+            leading="normal"
+            p="3"
           />
         </Stack>
       ) : (
@@ -75,11 +77,9 @@ export function FinalizeResponseResetPromptButton({
       )}
       <Stack
         space="2"
-        className={joinClassNames(
-          isEditingPrompt
-            ? "border-t border-gray-200 dark:border-gray-600 pt-3"
-            : "",
-        )}
+        line={isEditingPrompt ? "grayMid" : undefined}
+        pt={isEditingPrompt ? "3" : undefined}
+        borderTop={isEditingPrompt}
       >
         <MutedCaptionBlock>
           <Trans

@@ -7,38 +7,36 @@ import {
 } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { Trans } from "@lingui/react";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
-import { Fragment } from "react";
+import { MenuItem } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
 export function AdminAccountMenuButton({ setOpenOrgUserProfilePopup }) {
   const { user, logout } = useHostedUser();
   return (
     <Row align="start" fullWidth>
       <div className="self-center me-2">
-        <CenteredRow className="w-8 h-8 bg-white/20" shrinkNone rounded="full">
+        <CenteredRow box="8" fill="whiteGlassStrong" shrinkNone rounded="full">
           <AccountIcon className="h-4 w-4 text-white" />
         </CenteredRow>
       </div>
       <Stack truncate>
-        <Stack className="block" weight="semibold" mb="0.5">
+        <Stack layout="block" weight="semibold" mb="0.5">
           {user.profile?.firstName && user.profile?.lastName ? (
             `${[user.profile?.firstName, user.profile?.lastName].join(" ")}`
           ) : (
             <Trans id="qhwV2C" /* My Account */ />
           )}
         </Stack>
-        <Stack className="break-all" textSize="sm" truncate>
+        <Stack breakAll textSize="sm" truncate>
           {user?.externalUserData?.provider ? (
             <Text scale="sm">
               <Trans
@@ -56,29 +54,42 @@ export function AdminAccountMenuButton({ setOpenOrgUserProfilePopup }) {
           )}
         </Stack>
       </Stack>
-      <Menu as="div" className="relative flex text-start ms-auto">
-        <MenuButton
+      <Dropdown position="relative" layout="row" align="start" pushEnd>
+        <MenuTrigger
           data-element-id="admin-account-menu-button"
-          className="relative -me-1 text-gray-100 hover:text-white transition-all inline-block group-hover:inline-block p-0.5 rounded-full hover:bg-white/20 cursor-pointer"
+          rounded="full"
+          transition="all"
+          padding="square2"
+          cursor="pointer"
+          position="relative"
+          hoverFill="white"
+          hoverTone="white"
+          className="-me-1 text-gray-100 inline-block group-hover:inline-block"
         >
           <MoreVerticalIcon className="w-6 h-6" />
           {user.profile?.firstName && user.profile?.lastName ? null : (
-            <div className="absolute top-0 end-1 w-1.5 h-1.5 rounded-full bg-orange-500" />
+            <Box
+              box="1.5"
+              position="absolute"
+              rounded="full"
+              fill="orange"
+              insetTo="top"
+              className="end-1"
+            />
           )}
-        </MenuButton>
-        <Transition
-          as={Fragment}
-          enter="transition ease-out duration-100"
-          enterFrom="transform opacity-0 scale-95"
-          enterTo="transform opacity-100 scale-100"
-          leave="transition ease-in duration-75"
-          leaveFrom="transform opacity-100 scale-100"
-          leaveTo="transform opacity-0 scale-95"
-        >
-          <MenuItems
+        </MenuTrigger>
+        <PopTransition>
+          <MenuPanel
             data-element-id="admin-account-menu"
             modal={false}
-            className="absolute z-40 end-0 mt-2 origin-top-right -top-1/2 divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+            surface="light"
+            placement="end"
+            rowLines
+            rounded="md"
+            offset="2"
+            layer="40"
+            grow="topEnd"
+            className="-top-1/2"
           >
             <Stack px="1" py="1">
               <MenuItem>
@@ -103,7 +114,14 @@ export function AdminAccountMenuButton({ setOpenOrgUserProfilePopup }) {
                     </span>
                     {user.profile?.firstName &&
                     user.profile?.lastName ? null : (
-                      <div className="absolute top-2 start-3 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                      <Box
+                        box="1.5"
+                        position="absolute"
+                        rounded="full"
+                        fill="orange"
+                        edge="top2"
+                        className="start-3"
+                      />
                     )}
                   </Button>
                 )}
@@ -135,9 +153,9 @@ export function AdminAccountMenuButton({ setOpenOrgUserProfilePopup }) {
                 )}
               </MenuItem>
             </Stack>
-          </MenuItems>
-        </Transition>
-      </Menu>
+          </MenuPanel>
+        </PopTransition>
+      </Dropdown>
     </Row>
   );
 }

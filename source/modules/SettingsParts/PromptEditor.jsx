@@ -17,7 +17,6 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import TextareaAutosize from "react-textarea-autosize";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -35,6 +34,10 @@ import "../components/common/GrayCaptionBlock.jsx";
 import { InlineCode } from "../components/common/InlineCode.jsx";
 import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
 import { CaptionedHeading } from "../components/common/CaptionedHeading.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { GrowingTextArea } from "../components/ui/GrowingTextArea.jsx";
+import { List } from "../components/ui/List.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
 export function PromptEditor({
   promptItem,
   onAdd,
@@ -171,11 +174,24 @@ export function PromptEditor({
   })}}}`;
   return (
     <ContainerBox>
-      <div
+      <Stack
         data-element-id="prompt-editor-header"
+        fill="main"
+        layout="row"
+        align="center"
+        justify="between"
+        gap="2"
+        fullWidth
+        position="fixed"
+        px="4"
+        py="3"
+        pxSm="6"
+        borderBottom
+        layer="10"
+        insetTo="top"
         className={joinClassNames(
+          "@[640px]:sticky @[640px]:gap-5 dark:border-zinc-700",
           editorHeaderClassName,
-          "px-4 sm:px-6 bg-white dark:bg-[--main-dark-color] fixed @[640px]:sticky top-0 z-10 flex w-full items-center justify-between gap-2 @[640px]:gap-5 border-b dark:border-zinc-700 py-3",
         )}
       >
         <Column minZero truncate>
@@ -199,7 +215,7 @@ export function PromptEditor({
                 onClick={() => setFavoritedAt(!favoritedAt)}
                 variant="menu"
                 rounded="lg"
-                className="md:p-1 md:rounded-md"
+                compactFrom="medium"
                 aria-label={translate({
                   id: "6Ki4Pv" /* Favorite */,
                 })}
@@ -239,10 +255,10 @@ export function PromptEditor({
               disabled={loading}
             >
               {loading && <LoadingSpinner />}
-              <Text className="sm:block" hidden>
+              <Text from="small" hidden>
                 <Trans id="IUwGEM" /* Save Changes */ />
               </Text>
-              <Text block className="sm:hidden">
+              <Text block from="onlyPhone">
                 <Trans id="tfDRzk" /* Save */ />
               </Text>
             </ThemedButton>
@@ -267,7 +283,7 @@ export function PromptEditor({
             <Trans id="dEgA5A" /* Cancel */ />
           </ThemedButton>
         </Row>
-      </div>
+      </Stack>
       <Stack
         layout="grid"
         gap="8"
@@ -284,7 +300,7 @@ export function PromptEditor({
             layout="row"
             gap="2"
             scale="sm"
-            className="cursor-default"
+            cursor="default"
             tone="captionGray"
             weight="semibold"
           >
@@ -312,7 +328,12 @@ export function PromptEditor({
               scale="roomy"
               rounded="md"
               layout="animated"
-              className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700 disabled:opacity-50"
+              line="gray"
+              focusLineDark="blueStrong"
+              fill="zincDark"
+              block
+              focusRing="blueStrong"
+              disabledOpacity="50"
             />
           </Stack>
           <Stack space="2">
@@ -325,7 +346,7 @@ export function PromptEditor({
                 />
               }
             />
-            <TextareaAutosize
+            <GrowingTextArea
               data-element-id="add-new-prompt-description-input"
               type="text"
               placeholder={translate({
@@ -335,7 +356,15 @@ export function PromptEditor({
               onChange={(event) => setDescription(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
-              className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
+              scale="roomy"
+              layout="animated"
+              line="gray"
+              focusLineDark="blueStrong"
+              rounded="md"
+              fill="zincDark"
+              block
+              focusRing="blueStrong"
+              disabledOpacity="50"
             />
           </Stack>
           <Stack space="2">
@@ -365,9 +394,17 @@ export function PromptEditor({
                 />
               }
             />
-            <TextareaAutosize
+            <GrowingTextArea
               data-element-id="add-new-prompt-input"
-              className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
+              scale="roomy"
+              layout="animated"
+              line="gray"
+              focusLineDark="blueStrong"
+              rounded="md"
+              fill="zincDark"
+              block
+              focusRing="blueStrong"
+              disabledOpacity="50"
               minRows={14}
               value={prompt}
               onChange={(event) => setPrompt(event.target.value)}
@@ -384,7 +421,7 @@ export function PromptEditor({
             layout="row"
             gap="2"
             scale="sm"
-            className="cursor-default"
+            cursor="default"
             tone="captionGray"
             weight="semibold"
           >
@@ -414,7 +451,11 @@ export function PromptEditor({
                   scale="roomy"
                   rounded="md"
                   layout="animated"
-                  className="border border-gray-300 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700"
+                  fill="zincDark"
+                  lineColor="gray300"
+                  bordered
+                  focusRing="blueStrong"
+                  className="focus:border-blue-600"
                   value={
                     isLimitedToGroups
                       ? isExcludedForUserTags
@@ -477,15 +518,22 @@ export function PromptEditor({
             )}
           </Column>
           <SpacedDisclosure open={true}>
-            <summary
-              className={
-                "cursor-default w-full rounded-md py-2 flex items-center gap-1 text-base font-medium [&[data-state=open]>svg]:rotate-90 transition-all"
-              }
+            <SummaryLine
+              layout="row"
+              scale="base"
+              weight="medium"
+              gap="1"
+              rounded="md"
+              py="2"
+              fullWidth
+              transition="all"
+              cursor="default"
+              turnsIcon
             >
               <ChevronRightIcon className="w-5 h-5 md:w-4 md:h-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:group-open:-rotate-90" />
               <Trans id="x4f8pZ" /* Tips */ />
-            </summary>
-            <div className="ps-5 pe-2">
+            </SummaryLine>
+            <Box ps="5" pe="2">
               <Column gap="5">
                 <Stack space="4">
                   {promptEditorExamples.map((promptEditorExample) => (
@@ -493,12 +541,31 @@ export function PromptEditor({
                       className="group/details no-marker overflow-hidden"
                       key={promptEditorExample.id}
                     >
-                      <summary className="rounded-lg transition-colors flex w-full items-center justify-between dark:bg-zinc-700 bg-gray-100 p-3 text-sm font-medium hover:bg-gray-200 cursor-default">
+                      <SummaryLine
+                        layout="row"
+                        scale="sm"
+                        weight="medium"
+                        rounded="lg"
+                        padding="3"
+                        fullWidth
+                        fill="grayMist"
+                        transition="colors"
+                        justify="between"
+                        cursor="default"
+                        className="dark:bg-zinc-700 hover:bg-gray-200"
+                      >
                         {i18n._(promptEditorExample.title)}
                         <PlusIcon className="w-5 h-5 md:w-4 md:h-4 group-open/details:hidden block transition-all" />
                         <MinusIcon className="w-5 h-5 md:w-4 md:h-4 group-open/details:block hidden transition-all" />
-                      </summary>
-                      <ul className="ps-7 pe-3 py-2 list-disc flex flex-col gap-y-2">
+                      </SummaryLine>
+                      <List
+                        layout="column"
+                        gapY="2"
+                        py="2"
+                        ps="7"
+                        pe="3"
+                        marker="disc"
+                      >
                         {promptEditorExample.content.map((item, index) => (
                           <li
                             className="text-sm dark:text-gray-200 text-gray-700 space-y-1.5"
@@ -507,12 +574,12 @@ export function PromptEditor({
                             {item}
                           </li>
                         ))}
-                      </ul>
+                      </List>
                     </details>
                   ))}
                 </Stack>
               </Column>
-            </div>
+            </Box>
           </SpacedDisclosure>
         </Column>
       </Stack>

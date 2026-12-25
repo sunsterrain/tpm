@@ -29,6 +29,7 @@ import { LinkIconButton } from "../components/common/LinkIconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { GrayCaption } from "../components/common/GrayCaption.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
+import { Box } from "../components/ui/Box.jsx";
 const messageFWsBTs = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
@@ -149,11 +150,11 @@ function ElevenLabsSpeechSettings({
       {elevenAPIKey ||
       chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
       speechSettings ? null : (
-        <div className="text-xs text-red-500">
+        <Box textSize="xs" tone="error">
           <Trans
             id="jF__iB" /* Please enter your ElevenLabs API key to start using text-to-speech. */
           />
-        </div>
+        </Box>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey &&
         !speechSettings && (
@@ -207,7 +208,7 @@ function ElevenLabsSpeechSettings({
                 <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
               </GreenSmallBlock>
             ) : null}
-            <Stack textSize="xs" className="text-gray-500" my="4">
+            <Stack textSize="xs" tone="captionGray" my="4">
               <Trans
                 id="UIpYys" /* Note: You pay for your own API usage directly to ElevenLabs. API requests to ElevenLabs ar... */
               />
@@ -331,7 +332,9 @@ function ElevenLabsSpeechSettings({
                   />
                   <ConfirmationButton
                     data-element-id="settings-elevenlabs-custom-voice-remove-button"
-                    className="text-red-500 font-semibold min-w-[55px]"
+                    weight="semibold"
+                    tone="error"
+                    className="min-w-[55px]"
                     onConfirmed={() => {
                       const elevenCustomVoices2 = [...elevenCustomVoices];
                       elevenCustomVoices2.splice(index, 1);
@@ -441,11 +444,21 @@ function ElevenLabsSpeechSettings({
               ![0, 0.5, 1].includes(
                 parseFloat(speechSettings?.elevenStability ?? elevenStability),
               ) && (
-                <div className="text-xs text-red-600 dark:text-red-500 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 rounded-lg p-2 mt-2">
+                <Box
+                  line="redSoft"
+                  padding="2"
+                  rounded="lg"
+                  textSize="xs"
+                  mt="2"
+                  bordered
+                  tone="red"
+                  fill="danger"
+                  className="dark:text-red-500 dark:bg-red-900/10"
+                >
                   <Trans
                     id="dgxHR7" /* ⚠️ Eleven v3 model only supports Stability values of 0, 0.5, or 1. Please adjust the slide... */
                   />
-                </div>
+                </Box>
               )}
           </Stack>
           <Stack space="1">

@@ -60,6 +60,9 @@ import { GradientDot } from "../components/common/GradientDot.jsx";
 import { BottomBannerImage } from "../components/common/BottomBannerImage.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { GradientDotBadge } from "../components/blocks/GradientDotBadge.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
 export function LandingPage({
   open,
   setOpen,
@@ -83,7 +86,7 @@ export function LandingPage({
   function _Viewf({ title, items, className, showImageFirst = false }) {
     const [count, setCount] = useState(0);
     return (
-      <Stack space="10" className="max-w-6xl" mx="auto">
+      <Stack space="10" maxWidth="6xl" mx="auto">
         <h2 className="mx-auto text-center text-5xl sm:text-6xl font-semibold">
           {title}
         </h2>
@@ -107,41 +110,65 @@ export function LandingPage({
                   open={count === index}
                   className={joinClassNames("group no-marker")}
                 >
-                  <summary
+                  <SummaryLine
                     data-element-id="landing-feature-tab"
                     data-element-key={item.id}
                     onClick={(event) => {
                       event.preventDefault();
                       setCount(index);
                     }}
-                    className={joinClassNames(
-                      "text-xl w-full py-2 text-start transition-colors cursor-pointer list-none",
+                    scale="xl"
+                    layout="start"
+                    py="2"
+                    fullWidth
+                    transition="colors"
+                    cursor="pointer"
+                    marker="none"
+                    className={
                       count === index
                         ? "font-semibold text-slate-900"
-                        : "font-medium text-slate-600 border-b border-slate-200",
-                    )}
+                        : "font-medium text-slate-600 border-b border-slate-200"
+                    }
                   >
                     {item.text}
-                  </summary>
-                  <div
+                  </SummaryLine>
+                  <Box
+                    textAlign="start"
+                    pb="2"
+                    tone="captionSlate"
+                    transition="all"
+                    duration="300"
                     className={joinClassNames(
                       count === index ? "border-b-2 border-slate-900" : "",
-                      "text-start pb-2 text-slate-600 transition-all duration-300",
                       count === index
                         ? "opacity-100 max-h-40"
                         : "opacity-0 max-h-0 overflow-hidden",
                     )}
                   >
                     {item.description}
-                  </div>
-                  <div className="@[1000px]:hidden block relative w-full h-full max-w-xl mx-auto my-4 aspect-[1420/1080]">
-                    <div
-                      className={joinClassNames(
-                        "bg-slate-200 rounded-2xl overflow-hidden aspect-[1420/1080] mx-auto absolute inset-0 transition-opacity duration-300",
-                        count === index
-                          ? "opacity-100"
-                          : "opacity-0 pointer-events-none",
-                      )}
+                  </Box>
+                  <Stack
+                    layout="block"
+                    fullWidth
+                    position="relative"
+                    mx="auto"
+                    my="4"
+                    fullHeight
+                    maxWidth="xl"
+                    className="@[1000px]:hidden aspect-[1420/1080]"
+                  >
+                    <Box
+                      position="absolute"
+                      rounded="2xl"
+                      mx="auto"
+                      overflow="hidden"
+                      fill="slatePlain"
+                      edges="all"
+                      transition="opacity"
+                      duration="300"
+                      opacity={count === index ? "full" : "none"}
+                      clickThrough={!(count === index)}
+                      className="aspect-[1420/1080]"
                     >
                       <Stack
                         position="relative"
@@ -149,11 +176,18 @@ export function LandingPage({
                         fullHeight
                         padding="2"
                       >
-                        <div className="bg-white/20 inset-0 w-full h-full absolute -z-0 aspect-[1420/1080]" />
+                        <Box
+                          fullWidth
+                          position="absolute"
+                          fullHeight
+                          fill="whiteGlassStrong"
+                          edges="all"
+                          className="-z-0 aspect-[1420/1080]"
+                        />
                         <Stack
                           overflow="hidden"
                           noShrink
-                          className="z-10"
+                          layer="10"
                           position="relative"
                           extraClassName="aspect-[1420/1080]"
                           fullWidth
@@ -168,37 +202,59 @@ export function LandingPage({
                           />
                         </Stack>
                       </Stack>
-                    </div>
-                  </div>
+                    </Box>
+                  </Stack>
                 </details>
                 {count !== index && (
-                  <div className="absolute bottom-0 start-0 w-full h-[2px] overflow-hidden">
+                  <Box
+                    edges="bottomStart"
+                    fullWidth
+                    position="absolute"
+                    overflow="hidden"
+                    className="h-[2px]"
+                  >
                     <div className="w-full h-full bg-slate-900 -translate-x-full group-hover:translate-x-0 rtl:translate-x-full transition-transform duration-300 ease-out" />
-                  </div>
+                  </Box>
                 )}
               </Stack>
             ))}
           </Column>
-          <div
+          <Box
+            fullWidth
+            position="relative"
+            fullHeight
+            hidden
             className={joinClassNames(
+              "@[1000px]:block min-h-[300px] aspect-[1420/1080]",
               showImageFirst ? "sm:order-1" : "sm:order-2",
-              "@[1000px]:block hidden relative w-full h-full min-h-[300px] aspect-[1420/1080]",
             )}
           >
             {items.map((item, index) => (
-              <div
-                className={joinClassNames(
-                  "bg-slate-200 rounded-2xl overflow-hidden aspect-[1420/1080] mx-auto absolute inset-0 transition-opacity duration-300",
-                  count === index
-                    ? "opacity-100"
-                    : "opacity-0 pointer-events-none",
-                )}
+              <Box
+                position="absolute"
+                rounded="2xl"
+                mx="auto"
+                overflow="hidden"
+                fill="slatePlain"
+                edges="all"
+                transition="opacity"
+                duration="300"
+                opacity={count === index ? "full" : "none"}
+                clickThrough={!(count === index)}
+                className="aspect-[1420/1080]"
                 key={index}
               >
                 <Stack position="relative" fullWidth fullHeight padding="2">
-                  <div className="bg-white/20 inset-0 w-full h-full absolute -z-0 aspect-[1420/1080]" />
+                  <Box
+                    fullWidth
+                    position="absolute"
+                    fullHeight
+                    fill="whiteGlassStrong"
+                    edges="all"
+                    className="-z-0 aspect-[1420/1080]"
+                  />
                   <Stack
-                    className="z-10"
+                    layer="10"
                     position="relative"
                     extraClassName="aspect-[1420/1080]"
                     fullWidth
@@ -213,16 +269,17 @@ export function LandingPage({
                     />
                   </Stack>
                 </Stack>
-              </div>
+              </Box>
             ))}
-          </div>
+          </Box>
         </Stack>
         <CenteredRow mx="auto" fullWidth>
           <ThemedButton
             data-element-id="landing-buy-license-button"
             data-element-key="feature-showcase"
             onClick={handleThemedButtonClick}
-            className="group w-fit"
+            group
+            fitWidth
           >
             {ctaText ||
               _({
@@ -264,7 +321,7 @@ export function LandingPage({
             msOverflowStyle: "thin",
             scrollbarColor: "#4b5563 #1a1c1f",
           }}
-          className="max-w-6xl"
+          maxWidth="6xl"
           mx="auto"
           overflow="xAuto"
         >
@@ -274,11 +331,11 @@ export function LandingPage({
                 as="li"
                 align="start"
                 mb="1"
+                transition="all"
+                textSize={featureGroup?.type === "group" ? "base" : "sm"}
+                weight={featureGroup?.type === "group" ? "semibold" : undefined}
                 className={joinClassNames(
-                  "text-slate-100 transition-all",
-                  featureGroup?.type === "group"
-                    ? "text-base font-semibold"
-                    : "text-sm",
+                  "text-slate-100",
                   featureGroup?.type === "group"
                     ? index === 0
                       ? ""
@@ -296,7 +353,8 @@ export function LandingPage({
           data-element-id="landing-buy-license-button"
           data-element-key="all-features"
           onClick={handleThemedButtonClick}
-          className="group w-fit"
+          group
+          fitWidth
         >
           {ctaText ||
             _({
@@ -320,7 +378,7 @@ export function LandingPage({
               withPopup ? "rounded-t-2xl sm:rounded-t-[45px] " : "",
             )}
           />
-          <Stack px="4" className="z-[60]" mt="12" mtSm="24">
+          <Stack px="4" layer="60" mt="12" mtSm="24">
             <Stack
               justify="start"
               align="center"
@@ -335,17 +393,25 @@ export function LandingPage({
                 className="flex-col rounded-lg md:rounded-lg w-8 h-8 md:w-8 md:h-8 justify-start items-start inline-flex object-cover"
               />
               <div className="text-base md:text-xl">
-                <span className="text-slate-900 font-bold font-inter leading-10">
+                <Text
+                  tone="slateStrong"
+                  weight="bold"
+                  className="font-inter leading-10"
+                >
                   Typing
-                </span>
-                <span className="text-blue-600 font-bold font-inter leading-10">
+                </Text>
+                <Text
+                  tone="accent"
+                  weight="bold"
+                  className="font-inter leading-10"
+                >
                   Mind
-                </span>
+                </Text>
               </div>
               {showFloatingTeamAd ? (
                 <>
                   <div className="h-6 w-[2px] bg-gray-300" />
-                  <a
+                  <Anchor
                     data-element-id="landing-team-solution-link"
                     target="_blank"
                     data-tooltip-id="global"
@@ -355,10 +421,18 @@ export function LandingPage({
                     href={localizeHref(
                       "https://custom.typingmind.com/?ref=typingmind",
                     )}
-                    className="block text-sm md:text-lg text-gray-400 font-semibold hover:text-gray-600 transition hover:border-b-blue-500 border-gray-400 hover:border-solid border-transparent border-b -mb-[2px] group"
+                    tone="grayFaint"
+                    scale="sm"
+                    weight="semibold"
+                    block
+                    line="transparent"
+                    transition="some"
+                    group
+                    sideLine="bottom"
+                    className="md:text-lg hover:text-gray-600 hover:border-b-blue-500 border-gray-400 hover:border-solid -mb-[2px]"
                   >
                     <Trans id="2OR4ny" /* For Teams */ />
-                  </a>
+                  </Anchor>
                 </>
               ) : null}
             </Stack>
@@ -379,14 +453,15 @@ export function LandingPage({
                     id="JkIU05"
                     /* The best <0> frontend for AI</0> */ components={{
                       0: (
-                        <span
+                        <Text
                           style={{
                             color: "#3b82f6",
                             backgroundImage:
                               "linear-gradient(45deg, #3b82f6 33%, #2563eb 39%, #1d4ed8 10%, #1d4ed8 45%)",
                             WebkitTextFillColor: "transparent",
                           }}
-                          className="bg-clip-text text-transparent inline-block"
+                          gradient
+                          inlineBlock
                         />
                       ),
                     }}
@@ -410,7 +485,9 @@ export function LandingPage({
                   data-element-id="landing-buy-license-button"
                   data-element-key="hero"
                   onClick={handleThemedButtonClick}
-                  className="group !h-12 !px-5 sm:!px-6"
+                  height="12"
+                  group
+                  className="!px-5 sm:!px-6"
                 >
                   {ctaText ||
                     _({
@@ -439,7 +516,14 @@ export function LandingPage({
                     align="center"
                     antialiased
                     outlineOffset
-                    className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 sm:text-base leading-normal disabled:text-neutral-400 disabled:bg-gray-200 h-10"
+                    mutedText="light"
+                    h="10"
+                    outlineColor="slate"
+                    scaleSm="base"
+                    leading="normal"
+                    hoverTone="blackPlain"
+                    disabledFill="grayLight"
+                    className="text-black/80 hover:bg-slate-200"
                   >
                     <Trans id="XjMylT" /* Try for free */ />
                   </Button>
@@ -462,7 +546,7 @@ export function LandingPage({
                     })}
                   />
                 </div>
-                <Paragraph scale="sm" className="text-slate-600" layout="start">
+                <Paragraph scale="sm" tone="captionSlate" layout="start">
                   <Trans
                     id="POlfVr"
                     /* <0>20,641+</0> happy customers use TypingMind daily */ components={{
@@ -496,7 +580,7 @@ export function LandingPage({
         spaceSm="16"
         extraClassName="text-white"
       >
-        <Column space="3" mx="auto" className="max-w-2xl" gap="1">
+        <Column space="3" mx="auto" maxWidth="2xl" gap="1">
           <Heading
             level={3}
             scale="xl2"
@@ -523,13 +607,13 @@ export function LandingPage({
         >
           {landingCustomerLogos.map((landingCustomerLogo, index) => (
             <CenteredRow className="-m-2 md:-m-4" key={index}>
-              <div className="w-24 sm:w-28 grayscale aspect-square">
+              <Box squareAspect w="24" grayscale className="sm:w-28">
                 <SpriteImage
                   src={landingCustomerLogo.src}
                   alt={landingCustomerLogo.name}
                   className="block w-24 sm:w-28 aspect-square"
                 />
-              </div>
+              </Box>
             </CenteredRow>
           ))}
         </ResponsiveGrid>
@@ -537,7 +621,7 @@ export function LandingPage({
           data-element-id="landing-buy-license-button"
           data-element-key="trusted-organizations"
           onClick={handleThemedButtonClick}
-          className="group"
+          group
         >
           {ctaText ||
             _({
@@ -548,7 +632,7 @@ export function LandingPage({
       </Stack>
       <Stack
         py="32"
-        className="bg-slate-50"
+        fill="slateFaint"
         px="4"
         pxSm="6"
         pxLg="8"
@@ -565,20 +649,20 @@ export function LandingPage({
               id="z2hWhS"
               /* Bring more value to <0> every token</0> */ components={{
                 0: (
-                  <span
+                  <Text
                     style={{
                       color: "#3b82f6",
                       backgroundImage:
                         "linear-gradient(45deg, #3b82f6 33%, #2563eb 39%, #1d4ed8 10%, #1d4ed8 45%)",
                       WebkitTextFillColor: "transparent",
                     }}
-                    className="bg-clip-text text-transparent"
+                    gradient
                   />
                 ),
               }}
             />
           </h2>
-          <Paragraph className="text-slate-700" scale="base">
+          <Paragraph tone="slateBody" scale="base">
             <Trans
               id="CtE3I_" /* Advanced features to give you more control and power, effortlessly doubling your productiv... */
             />
@@ -813,7 +897,8 @@ export function LandingPage({
           data-element-id="landing-buy-license-button"
           data-element-key="chat-management"
           onClick={handleThemedButtonClick}
-          className="group w-fit"
+          group
+          fitWidth
         >
           {ctaText ||
             _({
@@ -939,7 +1024,8 @@ export function LandingPage({
           pxSm="6"
           pxLg="8"
           fullWidth
-          className="max-w-none xl:max-w-5xl"
+          maxWidth="none"
+          className="xl:max-w-5xl"
           mx="auto"
         >
           <ResponsiveGrid
@@ -1001,10 +1087,10 @@ export function LandingPage({
                 align="none"
               >
                 <item.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
-                <Text className="sm:block" hidden>
+                <Text from="small" hidden>
                   {item.text}
                 </Text>
-                <Text block className="sm:hidden">
+                <Text block from="onlyPhone">
                   {item.shorterText}
                 </Text>
               </Row>
@@ -1016,7 +1102,8 @@ export function LandingPage({
           data-element-id="landing-buy-license-button"
           data-element-key="plugins"
           onClick={handleThemedButtonClick}
-          className="group w-fit"
+          group
+          fitWidth
         >
           {ctaText ||
             _({
@@ -1026,14 +1113,7 @@ export function LandingPage({
         </ThemedButton>
       </Stack>
       <LandingSectionSpacer />
-      <Stack
-        px="4"
-        pxSm="6"
-        pxLg="8"
-        mx="auto"
-        space="10"
-        className="max-w-6xl"
-      >
+      <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" maxWidth="6xl">
         <ResponsiveGrid
           columns={{
             base: 1,
@@ -1060,13 +1140,18 @@ export function LandingPage({
                 }}
               />
             </Heading>
-            <div className="ms-8 @[860px]:block hidden w-[300px] aspect-square">
+            <Box
+              squareAspect
+              hidden
+              ms="8"
+              className="@[860px]:block w-[300px]"
+            >
               <img
                 loading="lazy"
                 decoding="async"
                 src="/assets/landing-page/McnjaoL.webp"
               />
-            </div>
+            </Box>
           </Column>
           <Column gap="8" mtAt860="16">
             {[
@@ -1112,7 +1197,9 @@ export function LandingPage({
           data-element-id="landing-buy-license-button"
           data-element-key="security"
           onClick={handleThemedButtonClick}
-          className="w-fit mx-auto group"
+          group
+          fitWidth
+          mx="auto"
         >
           {ctaText ||
             _({
@@ -1129,7 +1216,7 @@ export function LandingPage({
         pxLg="8"
         mx="auto"
         space="10"
-        className="max-w-6xl"
+        maxWidth="6xl"
       >
         <Column textAlign="start" gap="4">
           <GradientDotBadge>
@@ -1151,7 +1238,7 @@ export function LandingPage({
               <h2 className="text-5xl sm:text-6xl font-semibold">
                 <Trans id="43OfE5" /* What our customers say */ />
               </h2>
-              <Paragraph className="text-slate-700" scale="base">
+              <Paragraph tone="slateBody" scale="base">
                 <Trans
                   id="xigP7E" /* With hundreds of thousands of productive users using TypingMind daily, here's what they ha... */
                 />
@@ -1165,7 +1252,9 @@ export function LandingPage({
           data-element-id="landing-buy-license-button"
           data-element-key="testimonials"
           onClick={handleThemedButtonClick}
-          className="w-fit mx-auto group"
+          group
+          fitWidth
+          mx="auto"
         >
           {ctaText ||
             _({
@@ -1202,11 +1291,17 @@ export function LandingPage({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-black bg-opacity-60 transition-opacity" />
+            <Box
+              position="fixed"
+              fill="black"
+              edges="all"
+              transition="opacity"
+              className="bg-opacity-60"
+            />
           </TransitionChild>
           <ContainerBox className="antialiased fixed inset-0">
             <Row
-              className="text-slate-900"
+              tone="slateStrong"
               align="end"
               justify="center"
               textAlign="center"

@@ -85,15 +85,14 @@ function MfaMethodChooser({
                   noShrink
                   rounded="full"
                   mt="0.5"
-                  className={joinClassNames(
-                    "h-5 w-5 justify-center border",
-                    checked
-                      ? "border-blue-600 bg-blue-600"
-                      : "border-slate-400 bg-slate-100 dark:border-slate-600 dark:bg-white/10",
-                  )}
+                  box="5"
+                  border
+                  justify="center"
+                  fill={checked ? "accent" : "slate"}
+                  line={checked ? "blueStrong" : "slateDeep"}
                 >
                   {checked ? (
-                    <span className="h-2 w-2 rounded-full bg-white" />
+                    <Text box="2" rounded="full" fill="white" />
                   ) : null}
                 </InlineRow>
                 <Text minZero grow>

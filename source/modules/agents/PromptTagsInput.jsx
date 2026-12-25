@@ -5,6 +5,8 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { List } from "../components/ui/List.jsx";
 const PromptTagsInput = ({
   suggestions = [],
   tags,
@@ -124,7 +126,8 @@ const PromptTagsInput = ({
                 data-element-id="tag-input-tag-item"
                 data-element-key={tag.id}
                 bordered
-                className="border-gray-300 dark:border-gray-500"
+                line="medium"
+                className="dark:border-gray-500"
                 rounded="md"
                 px="2"
                 py="0.5"
@@ -165,7 +168,7 @@ const PromptTagsInput = ({
           </WrappingRow>
         ) : null}
         <Stack position="relative" fullWidth>
-          <input
+          <Field
             data-element-id={inputElementID}
             ref={inputRef}
             type="text"
@@ -224,20 +227,36 @@ const PromptTagsInput = ({
               setShowSuggestions(true);
             }}
             placeholder={placeholder2}
-            className={joinClassNames(
-              "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700 dark:border-gray-500 dark:focus:border-blue-500",
-              inputClassName,
-            )}
+            variant="raisedLight"
+            scale="roomy"
+            layout="animated"
+            rounded="md"
+            focusLineDark="blue"
+            className={joinClassNames("dark:border-gray-500", inputClassName)}
             aria-label={placeholder2}
             aria-autocomplete="list"
             aria-controls="tag-suggestions"
           />
           {showSuggestions && (items.length > 0 || canCreateTag) && (
-            <ul
+            <List
               data-element-id="tag-input-suggestion-list"
               ref={ulRef}
               id="tag-suggestions"
-              className="z-10 mt-1 absolute top-full start-0 w-full bg-white dark:bg-zinc-900 border border-gray-200 dark:border-gray-600 shadow-lg rounded-lg overflow-hidden text-black dark:text-white font-medium max-h-60 overflow-y-auto"
+              tone="black"
+              line="grayMid"
+              fill="page"
+              fullWidth
+              position="absolute"
+              rounded="lg"
+              weight="medium"
+              mt="1"
+              overflow="hidden"
+              bordered
+              layer="10"
+              edges="start"
+              shadow="lg"
+              scroll="y"
+              className="top-full max-h-60"
               role="listbox"
             >
               {items.map((item, index) => (
@@ -282,7 +301,7 @@ const PromptTagsInput = ({
                   <span className="opacity-70">{newTagText2}</span> {tagName}
                 </li>
               )}
-            </ul>
+            </List>
           )}
         </Stack>
       </Stack>

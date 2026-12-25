@@ -267,7 +267,7 @@ export function PluginsOauthDocsLink({
               );
             }}
             type="submit"
-            className="!text-sm"
+            text="sm"
           >
             <CheckIcon className="w-4 h-4" />
             <span>
@@ -287,7 +287,7 @@ export function PluginsOauthDocsLink({
               setAccessType(oauthConfig?.accessType || "offline");
             }}
             type="submit"
-            className="!text-sm"
+            text="sm"
           >
             <CloseIcon className="w-4 h-4" />
             <span>

@@ -20,6 +20,7 @@ import { Field } from "../components/ui/Field.jsx";
 import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function McpConnectionForm({
   onClose,
   onSubmit,
@@ -149,12 +150,12 @@ export function McpConnectionForm({
     }
   };
   return (
-    <Stack space="4" fullWidth className="max-w-xl" mx="auto">
+    <Stack space="4" fullWidth maxWidth="xl" mx="auto">
       <Heading
         level={3}
         scale="lg"
         weight="semibold"
-        className="text-gray-900 dark:text-gray-100"
+        tone="grayStrongSoft"
         mb="4"
       >
         {isMissing
@@ -166,9 +167,18 @@ export function McpConnectionForm({
             })}
       </Heading>
       {text ? (
-        <p className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
+        <Paragraph
+          tone="dangerInk"
+          fill="redSoft"
+          line="redSoft"
+          scale="sm"
+          rounded="base"
+          px="4"
+          py="3"
+          border
+        >
           {text}
-        </p>
+        </Paragraph>
       ) : null}
       <Stack
         as="form"
@@ -187,24 +197,35 @@ export function McpConnectionForm({
                 className="w-14 h-14 rounded-lg object-cover border border-slate-900/20 dark:border-white/20"
               />
             ) : (
-              <div className="p-4 text-sm text-slate-600 dark:text-slate-400 border border-slate-900/20 dark:border-white/20 rounded-lg border-dashed">
+              <Box
+                tone="body"
+                padding="4"
+                rounded="lg"
+                textSize="sm"
+                bordered
+                dashed
+                className="border-slate-900/20 dark:border-white/20"
+              >
                 <Trans id="wwu18a" /* Icon */ />
-              </div>
+              </Box>
             )}
             <ImageUploader
               onUploaded={(event) => setSrc(event)}
               onLoadingStateChanged={(event) => {}}
             />
             {src && (
-              <button
+              <Button
                 data-element-id="mcp-new-icon-remove-button"
                 type="button"
                 onClick={() => setSrc("")}
-                className="text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
+                tone="danger"
+                hoverTone="dangerSoft"
+                scale="sm"
+                focusOutline="none"
                 disabled={locked}
               >
                 <Trans id="t_YqKh" /* Remove */ />
-              </button>
+              </Button>
             )}
           </Row>
         </Row>
@@ -305,7 +326,7 @@ export function McpConnectionForm({
             layout="row"
             gap="2"
             scale="sm"
-            className="focus:outline-none"
+            focusOutline="none"
           >
             {showChevronDownIcon ? (
               <ChevronDownIcon className="w-3 h-3" />
@@ -317,7 +338,7 @@ export function McpConnectionForm({
             </span>
           </Button>
           {showChevronDownIcon && (
-            <Stack mt="3" space="6" className="ps-7">
+            <Stack mt="3" space="6" ps="7">
               <Stack space="3">
                 <ConfigurableToggleSwitch
                   data-element-id="mcp-new-headers-toggle"
@@ -340,7 +361,7 @@ export function McpConnectionForm({
                         data-element-key={item.id}
                         responsiveRow
                         gap="2"
-                        className="sm:items-center"
+                        alignSm="center"
                         key={item.id}
                       >
                         <Field
@@ -373,7 +394,7 @@ export function McpConnectionForm({
                           disabled={locked}
                         />
                         {items.length > 1 && (
-                          <button
+                          <Button
                             data-element-id="mcp-new-header-remove-button"
                             type="button"
                             onClick={() => {
@@ -383,11 +404,16 @@ export function McpConnectionForm({
                                 ),
                               );
                             }}
-                            className="self-start sm:self-auto px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
+                            padding="cozy"
+                            tone="danger"
+                            hoverTone="dangerSoft"
+                            scale="sm"
+                            focusOutline="none"
+                            className="self-start sm:self-auto"
                             disabled={locked}
                           >
                             <Trans id="t_YqKh" /* Remove */ />
-                          </button>
+                          </Button>
                         )}
                       </Column>
                     ))}
@@ -444,7 +470,10 @@ export function McpConnectionForm({
                             px="3"
                             py="2"
                             grow
-                            className="font-mono bg-gray-100 dark:bg-gray-700 dark:text-gray-200 break-all"
+                            fill="grayDim"
+                            breakAll
+                            mono
+                            className="dark:text-gray-200"
                           >
                             {callbackURL}
                           </Text>

@@ -343,7 +343,7 @@ function BlockView({ block }) {
     return (
       <Text
         layout="inlineFlex"
-        className="items-center"
+        alignItems="center"
         gap="1"
         tone="grayMuted"
         scale="xs"

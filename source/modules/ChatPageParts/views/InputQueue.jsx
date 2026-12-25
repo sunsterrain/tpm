@@ -7,16 +7,19 @@ import {
 } from "../../icons/ReactIconsStrokePack.jsx";
 import { Trans } from "@lingui/react";
 import { getMessageText } from "../../ChatUtilities.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function InputQueue({ inputQueue }) {
   return (
-    <div className="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 text-gray-900 p-4 shadow-md rounded-md space-y-2 max-w-[200px]">
+    <Box
+      fill="grayDim"
+      space="2"
+      padding="4"
+      rounded="md"
+      shadow="md"
+      className="dark:text-gray-200 text-gray-900 max-w-[200px]"
+    >
       <SplitRow gap="2">
-        <Row
-          weight="semibold"
-          justify="start"
-          gap="2"
-          className="text-gray-500"
-        >
+        <Row weight="semibold" justify="start" gap="2" tone="captionGray">
           <ReactIconsStrokePack_O className="w-5 h-5" />
           <span>
             <Trans id="b24kPi" /* Queue */ />
@@ -24,8 +27,17 @@ export function InputQueue({ inputQueue }) {
         </Row>
       </SplitRow>
       {inputQueue.map((item, index) => (
-        <div
-          className="my-1 py-1 px-2 rounded border border-gray-200 truncate text-sm bg-white dark:bg-gray-900 dark:border-gray-700"
+        <Box
+          line="gray"
+          rounded="base"
+          textSize="sm"
+          my="1"
+          px="2"
+          py="1"
+          bordered
+          truncate
+          fill="white"
+          className="dark:bg-gray-900"
           key={index}
         >
           {index === 0 ? (
@@ -34,8 +46,8 @@ export function InputQueue({ inputQueue }) {
             <MessagePauseIcon className="w-4 h-4 inline" />
           )}{" "}
           {getMessageText(item.content)}
-        </div>
+        </Box>
       ))}
-    </div>
+    </Box>
   );
 }

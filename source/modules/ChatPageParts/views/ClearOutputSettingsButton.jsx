@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { Trans } from "@lingui/react";
+import { Button } from "../../components/ui/Button.jsx";
 export function ClearOutputSettingsButton({
   setOutputTone,
   setOutputLanguage,
@@ -21,12 +22,24 @@ export function ClearOutputSettingsButton({
     setOutputCustomInstructions,
   ]);
   return (
-    <button
+    <Button
       data-element-id="clear-output-settings-button"
       onClick={handleClick}
-      className="transition-colors hover:bg-blue-600/20 active:bg-blue-600/25 focus-visible:outline-blue-600 py-2.5 w-full px-4 rounded-xl ring-1 ring-inset ring-blue-600 dark:ring-blue-400 justify-center items-center gap text-center text-blue-600 dark:text-blue-400 text-base font-semibold leading-normal"
+      padding="action"
+      tone="link"
+      ringLine="blue"
+      rounded="xl"
+      weight="semibold"
+      fullWidth
+      transition="colors"
+      scale="base"
+      align="center"
+      outlineColor="blue"
+      justify="center"
+      leading="normal"
+      className="hover:bg-blue-600/20 active:bg-blue-600/25 ring-inset dark:ring-blue-400 items-center gap"
     >
       <Trans id="L-rMC9" /* Reset to default */ />
-    </button>
+    </Button>
   );
 }

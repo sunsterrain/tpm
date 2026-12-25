@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function SettingsInternalPromptsSideChatModelSelect({
   modelOptions,
   initialValues,
@@ -17,15 +18,10 @@ export function SettingsInternalPromptsSideChatModelSelect({
   );
   return (
     <div>
-      <div className="text-sm font-medium text-slate-900 dark:text-white">
+      <Box tone="strong" textSize="sm" weight="medium">
         <Trans id="GT89Hv" /* Model for side chat (Ask...) */ />
-      </div>
-      <Stack
-        mt="1"
-        className="text-slate-500 dark:text-slate-400"
-        textSize="xs"
-        fullWidth
-      >
+      </Box>
+      <Stack mt="1" tone="soft" textSize="xs" fullWidth>
         <Trans
           id="jkzfTH" /* The model used when you select text in a chat and click "Ask...". By default, side chats u... */
         />
@@ -36,7 +32,7 @@ export function SettingsInternalPromptsSideChatModelSelect({
         scale="selectTall"
         rounded="lg"
         layout="plain"
-        className="mt-1"
+        mt="1"
         value={modelTitlesByID[state] ? state : ""}
         onChange={(event) => {
           setState(event.target.value);

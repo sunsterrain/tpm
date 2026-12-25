@@ -2,6 +2,7 @@ import { joinClassNames } from "./joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Label } from "../components/ui/Label.jsx";
 export function PrefixedSelect({
   id,
   value: selectedValue,
@@ -15,15 +16,25 @@ export function PrefixedSelect({
 }) {
   const text = prefix ? `${prefix}: ` : "";
   return text ? (
-    <label
+    <Label
+      fill="slate"
+      layout="inline"
+      align="center"
+      fullWidth
+      minZero
+      position="relative"
+      rounded="xl"
+      overflow="hidden"
+      h="11"
+      growToFill
       className={joinClassNames(
-        "relative inline-flex w-full min-w-0 grow items-center overflow-hidden bg-slate-100 dark:bg-white/10 rounded-xl h-11 focus-within:ring-2 focus-within:ring-blue-600",
+        "focus-within:ring-2 focus-within:ring-blue-600",
         containerClassName,
       )}
     >
       <Text
         noShrink
-        className="ps-4"
+        ps="4"
         scale="base"
         tone="soft"
         nowrap
@@ -48,13 +59,14 @@ export function PrefixedSelect({
           </option>
         ))}
       </select>
-    </label>
+    </Label>
   ) : (
     <Stack
       fullWidth
       minZero
       position="relative"
-      className={joinClassNames("grow", containerClassName)}
+      growToFill
+      className={joinClassNames(containerClassName)}
     >
       <select
         className={joinClassNames(

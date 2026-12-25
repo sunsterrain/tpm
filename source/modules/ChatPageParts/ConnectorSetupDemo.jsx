@@ -69,8 +69,9 @@ export const ConnectorSetupDemo = () => (
       <Row
         gap="1.5"
         position="absolute"
+        layer="10"
         className={joinClassNames(
-          "z-10 max-w-[120px]",
+          "max-w-[120px]",
           item.position?.transform || "",
         )}
         style={{
@@ -82,7 +83,7 @@ export const ConnectorSetupDemo = () => (
         key={item.name}
       >
         <Text
-          className="w-8 h-8"
+          box="8"
           rounded="md"
           extraClassName="overflow-hidden"
           noShrink
@@ -94,40 +95,74 @@ export const ConnectorSetupDemo = () => (
             className="block w-full h-full object-cover"
           />
         </Text>
-        <Text flex className="items-start flex-col" gap="0.5">
+        <Text flex alignItems="start" column gap="0.5">
           <Text
             layout="start"
             nowrap
             scale="xs"
             weight="medium"
-            className="text-slate-500 leading-tight"
+            tone="slateMuted"
+            leading="tight"
           >
             {item.name}
           </Text>
         </Text>
       </Row>
     ))}
-    <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[240px] shrink-0 aspect-square" />
-    <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/80 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[350px] shrink-0 aspect-square" />
-    <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/60 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[450px] shrink-0 aspect-square" />
+    <Text
+      edges="center"
+      noShrink
+      rounded="full"
+      position="absolute"
+      fill="clear"
+      line="slateLight"
+      squareAspect
+      className="border-[1px] border-dashed w-[240px]"
+    />
+    <Text
+      edges="center"
+      noShrink
+      rounded="full"
+      position="absolute"
+      fill="clear"
+      squareAspect
+      className="border-[1px] border-dashed border-slate-200/80 w-[350px]"
+    />
+    <Text
+      edges="center"
+      noShrink
+      rounded="full"
+      position="absolute"
+      fill="clear"
+      squareAspect
+      className="border-[1px] border-dashed border-slate-200/60 w-[450px]"
+    />
     <InlineRow
       weight="medium"
       gap="2"
       px="3"
       py="2.5"
       position="relative"
-      className="shadow-2xl bg-slate-900 text-white rounded-xl z-10"
+      tone="white"
+      rounded="xl"
+      layer="10"
+      className="shadow-2xl bg-slate-900"
     >
       <WifiIcon className="w-4 h-4" />{" "}
       <Trans id="CBXVBx" /* Setup connector */ />
     </InlineRow>
-    <span
+    <Text
       style={{
         background: "#3feefb",
         background:
           "radial-gradient(circle, rgba(63, 238, 251, 0.2) 0%, rgba(252, 70, 107, 0.02) 40%, rgba(255, 255, 255, 1) 80%)",
       }}
-      className="absolute inset-0 w-[400px] aspect-square shrink-0 rounded-full left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2"
+      edges="center"
+      noShrink
+      rounded="full"
+      position="absolute"
+      squareAspect
+      className="inset-0 w-[400px]"
     />
   </CenteredRow>
 );

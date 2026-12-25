@@ -1,12 +1,12 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { Trans } from "@lingui/react";
 import { useState } from "react";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function McpToolsList({
   tools,
   disabledToolNames = [],
@@ -39,7 +39,7 @@ function McpToolsList({
               minZero
               align="start"
               gap="2"
-              className="bg-slate-50 dark:bg-white/5"
+              fill="mist"
               padding="3"
               rounded="xl"
               overflow="hidden"
@@ -79,7 +79,8 @@ function McpToolsList({
                             scale="xs"
                             px="2"
                             py="0.5"
-                            className="bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300"
+                            tone="dangerSoft"
+                            className="bg-red-100 dark:bg-red-900"
                             rounded="md"
                           >
                             <Trans id="MmvxuN" /* Destructive */ />
@@ -98,13 +99,13 @@ function McpToolsList({
                         <Paragraph
                           tone="body"
                           scale="xs"
-                          className={joinClassNames(
-                            "line-clamp-2 break-words whitespace-normal",
-                          )}
+                          breakWords
+                          lineClamp="2"
+                          className="whitespace-normal"
                         >
                           {tool.description}
                         </Paragraph>
-                        <button
+                        <Button
                           data-element-id="mcp-tools-item-show-more-button"
                           onClick={() => {
                             setState((previousState) => {
@@ -113,25 +114,32 @@ function McpToolsList({
                               return set;
                             });
                           }}
-                          className="absolute end-0 bottom-0 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline bg-gray-50 dark:bg-gray-800 ps-1 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500 [box-shadow:-4px_0_4px_4px_rgba(249,250,251,1)] dark:[box-shadow:-4px_0_4px_4px_rgba(31,41,55,1)]"
+                          variant="linkHover"
+                          edges="bottomEnd"
+                          scale="xs"
+                          position="absolute"
+                          focusOutline="none"
+                          fill="grayFaint"
+                          ps="1"
+                          underlineOnHover
+                          focusRingColor="blue"
+                          className="dark:hover:text-blue-300 dark:bg-gray-800 focus:ring-2 focus:ring-offset-1 [box-shadow:-4px_0_4px_4px_rgba(249,250,251,1)] dark:[box-shadow:-4px_0_4px_4px_rgba(31,41,55,1)]"
                         >
                           <Trans id="fMPkxb" /* Show more */ />
-                        </button>
+                        </Button>
                       </Stack>
                     ) : (
                       <>
                         <Paragraph
                           tone="body"
                           scale="xs"
-                          className={joinClassNames(
-                            "break-words whitespace-pre-wrap",
-                            !isExpanded && "line-clamp-2",
-                          )}
+                          wrapText="keepAndWrap"
+                          lineClamp={!isExpanded ? "2" : undefined}
                         >
                           {tool.description}
                         </Paragraph>
                         {tool.description.length > 100 && isExpanded && (
-                          <button
+                          <Button
                             data-element-id="mcp-tools-item-show-less-button"
                             onClick={() => {
                               setState((previousState) => {
@@ -140,10 +148,15 @@ function McpToolsList({
                                 return set;
                               });
                             }}
-                            className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline mt-1 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500"
+                            variant="linkHover"
+                            scale="xs"
+                            focusOutline="none"
+                            underlineOnHover
+                            focusRingColor="blue"
+                            className="dark:hover:text-blue-300 mt-1 focus:ring-2 focus:ring-offset-1"
                           >
                             <Trans id="6lGV3K" /* Show less */ />
-                          </button>
+                          </Button>
                         )}
                       </>
                     )}

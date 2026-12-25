@@ -18,7 +18,7 @@ export async function exportChats({ chatStoreRef, serverHostConfig }, chatIDs) {
     });
     try {
       toast((toastItem) => (
-        <SplitRow gap="2" className="text-red-500" weight="semibold">
+        <SplitRow gap="2" tone="error" weight="semibold">
           <Text scale="sm">
             <Trans
               id="p6dT0Z" /* Please click the "Copy JSON" button to copy the export data */

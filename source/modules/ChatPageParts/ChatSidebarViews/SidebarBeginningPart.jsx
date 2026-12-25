@@ -20,18 +20,11 @@ import {
 } from "../../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { IconTextButton } from "../IconTextButton.jsx";
 import { ChatBubbleIcon } from "../ChatBubbleIcon.jsx";
 import { UserProfileImage } from "../UserProfileImage.jsx";
 import { ChatFilterSort } from "../ChatFilterSort.jsx";
-import { Fragment } from "react";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
@@ -42,6 +35,10 @@ import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Dropdown } from "../../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../../components/ui/PopTransition.jsx";
 export function SidebarBeginningPart({
   resolvedSidebarTheme,
   handleIconTextButtonClick,
@@ -146,7 +143,8 @@ export function SidebarBeginningPart({
           )}
         </ContainerBox>
         <Stack
-          className="jsx-7078ffb922cb3c38 h-11"
+          h="11"
+          className="jsx-7078ffb922cb3c38"
           justify="start"
           align="center"
           gap="2"
@@ -289,7 +287,9 @@ export function SidebarBeginningPart({
                 scale="xs"
                 cursor="default"
                 wrap="nowrap"
-                className="jsx-7078ffb922cb3c38 text-white px-1 py-[2px] rounded-sm hover:opacity-70"
+                tone="white"
+                px="1"
+                className="jsx-7078ffb922cb3c38 py-[2px] rounded-sm hover:opacity-70"
                 key={tag.id}
               >
                 <span className="jsx-7078ffb922cb3c38">{tag.name}</span>
@@ -301,7 +301,7 @@ export function SidebarBeginningPart({
                 (model) => model.id === selectedModelID,
               );
               return (
-                <button
+                <Button
                   data-element-id="sidebar-model-filter-button"
                   data-element-key={selectedModelID}
                   onClick={() => {
@@ -312,14 +312,22 @@ export function SidebarBeginningPart({
                       ),
                     );
                   }}
-                  className="jsx-7078ffb922cb3c38 cursor-default bg-slate-500 text-white text-xs space-x-1 flex items-center px-1 py-[2px] rounded-sm whitespace-nowrap max-w-full hover:opacity-70"
+                  layout="row"
+                  gap="space1"
+                  scale="xs"
+                  cursor="default"
+                  wrap="nowrap"
+                  tone="white"
+                  maxWidth="full"
+                  px="1"
+                  className="jsx-7078ffb922cb3c38 bg-slate-500 py-[2px] rounded-sm hover:opacity-70"
                   key={selectedModelID}
                 >
                   <Text className="jsx-7078ffb922cb3c38" truncate>
                     {found?.title || selectedModelID}
                   </Text>
                   <CloseIcon className="w-3 h-3 shrink-0" />
-                </button>
+                </Button>
               );
             })}
           </WrappingRow>
@@ -346,14 +354,30 @@ export function SidebarBeginningPart({
               scale="box"
               rounded="lg"
               layout="none"
-              className="jsx-7078ffb922cb3c38 appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+              focusLine="none"
+              plainLook
+              className="jsx-7078ffb922cb3c38"
             />
-            <Menu as="div" className="relative w-full grow">
-              <MenuButton
+            <Dropdown position="relative" grow="fill" fullWidth>
+              <MenuTrigger
                 data-element-id="sidebar-bulk-action-menu-button"
                 disabled={!selectedChatIDs.length}
+                layout="rowCenter"
+                rounded="lg"
+                weight="semibold"
+                fullWidth
+                transition="all"
+                scale="sm"
+                align="center"
+                cursor="default"
+                border
+                gapX="1.5"
+                group
+                pe="2.5"
+                h="9"
+                disabledFill="clear"
                 className={joinClassNames(
-                  "w-full rounded-lg border ps-3.5 pe-2.5 group flex items-center justify-center h-9 text-center text-sm font-semibold leading-tight gap-x-1.5 transition-all cursor-default disabled:bg-transparent",
+                  "ps-3.5 leading-tight",
                   resolvedSidebarTheme === "always-dark"
                     ? "hover:bg-gray-500 disabled:border-neutral-600 disabled:text-neutral-500 border-slate-600 text-white hover:bg-white/20 active:bg-white/25"
                     : "text-slate-900 border-slate-400 hover:bg-slate-900/10 active:bg-slate-900/15 disabled:text-neutral-400 disabled:border-neutral-300 dark:disabled:border-neutral-600 dark:disabled:text-neutral-500 dark:border-slate-600 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25",
@@ -379,20 +403,19 @@ export function SidebarBeginningPart({
                   className="w-[18px] h-[18px] flex-shrink-0"
                   aria-hidden="true"
                 />
-              </MenuButton>
-              <Transition
-                as={Fragment}
-                enter="transition ease-out duration-100"
-                enterFrom="transform opacity-0 scale-95"
-                enterTo="transform opacity-100 scale-100"
-                leave="transition ease-in duration-75"
-                leaveFrom="transform opacity-100 scale-100"
-                leaveTo="transform opacity-0 scale-95"
-              >
-                <MenuItems
+              </MenuTrigger>
+              <PopTransition>
+                <MenuPanel
                   data-element-id="sidebar-bulk-action-menu"
                   modal={false}
-                  className="absolute z-40 end-0 start-0 top-full mt-2 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                  surface="light"
+                  placement="belowStart"
+                  rowLines
+                  rounded="md"
+                  offset="2"
+                  layer="40"
+                  grow="topEnd"
+                  className="end-0"
                 >
                   <Stack className="jsx-7078ffb922cb3c38" px="1" py="1">
                     <MenuItem>
@@ -534,9 +557,9 @@ export function SidebarBeginningPart({
                       </button>
                     </MenuItem>
                   </Stack>
-                </MenuItems>
-              </Transition>
-            </Menu>
+                </MenuPanel>
+              </PopTransition>
+            </Dropdown>
           </Row>
         )}
       </div>

@@ -15,6 +15,8 @@ import { TermLabel } from "../components/common/TermLabel.jsx";
 import { TermValue } from "../components/common/TermValue.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { List } from "../components/ui/List.jsx";
 const options = {
   year: "numeric",
   month: "short",
@@ -68,10 +70,7 @@ function PasskeyManagement({
           </p>
         ) : null}
         {items.length > 0 ? (
-          <ul
-            data-element-id="user-security-passkey-list"
-            className="divide-y divide-slate-200 dark:divide-white/10"
-          >
+          <List data-element-id="user-security-passkey-list" divide="glass">
             {items.map((item) => (
               <Column
                 as="li"
@@ -80,17 +79,15 @@ function PasskeyManagement({
                 gap="1"
                 py="2.5"
                 responsiveRow
-                className="sm:items-center sm:justify-between"
+                alignSm="center"
+                justifySm="between"
                 gapSm="4"
                 key={item.id}
               >
                 <Stack minZero grow>
-                  <div
-                    title={item.name}
-                    className="line-clamp-2 break-words text-slate-900 dark:text-white"
-                  >
+                  <Box title={item.name} tone="strong" breakWords lineClamp="2">
                     {item.name}
-                  </div>
+                  </Box>
                   <div>
                     {item.lastUsedAt ? (
                       <Trans
@@ -170,7 +167,7 @@ function PasskeyManagement({
                 </Row>
               </Column>
             ))}
-          </ul>
+          </List>
         ) : null}
         {addPasskeyHint ? (
           <Paragraph
@@ -186,7 +183,8 @@ function PasskeyManagement({
             data-element-id="user-security-add-passkey-button"
             layout="inlineRow"
             gap="1"
-            className={joinClassNames("mt-2 -mb-2.5 py-2.5", LINK_BUTTON_CLASS)}
+            py="2.5"
+            className={joinClassNames("mt-2 -mb-2.5", LINK_BUTTON_CLASS)}
             onClick={onAdd}
           >
             <PlusIcon className="h-4 w-4" aria-hidden="true" />

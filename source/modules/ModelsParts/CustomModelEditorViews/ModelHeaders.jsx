@@ -18,6 +18,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 import { ModelSectionHeading } from "../../components/blocks/ModelSectionHeading.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ModelHeaders({
   filteredHeaderRows,
   _,
@@ -88,7 +89,17 @@ export function ModelHeaders({
               </div>
               <ConfirmationButton
                 data-element-id="custom-model-header-delete-button"
-                className="flex-shrink-0 h-11 w-11 inline-flex items-center justify-center rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-xs font-semibold"
+                layout="inlineCenter"
+                hoverFill="danger"
+                rounded="xl"
+                weight="semibold"
+                transition="colors"
+                scale="xs"
+                tone="grayFaint"
+                h="11"
+                w="11"
+                hoverTone="danger"
+                className="flex-shrink-0"
                 onConfirmed={() => {
                   const items = [...filteredHeaderRows];
                   items.splice(index, 1);
@@ -204,7 +215,17 @@ export function ModelHeaders({
               />
               <ConfirmationButton
                 data-element-id="custom-model-body-param-delete-button"
-                className="flex-shrink-0 h-11 w-11 inline-flex items-center justify-center rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-xs font-semibold"
+                layout="inlineCenter"
+                hoverFill="danger"
+                rounded="xl"
+                weight="semibold"
+                transition="colors"
+                scale="xs"
+                tone="grayFaint"
+                h="11"
+                w="11"
+                hoverTone="danger"
+                className="flex-shrink-0"
                 onConfirmed={() => {
                   const items = [...bodyRows];
                   items.splice(index, 1);
@@ -263,7 +284,7 @@ export function ModelHeaders({
               })}
             />
             {enabled ? (
-              <div className="ms-12 ps-1 space-y-2">
+              <Box space="2" ps="1" ms="12">
                 <ModelFieldLabel>
                   <Trans id="1x1o1C" /* TypingMind AI Gateway Expiration */ />
                 </ModelFieldLabel>
@@ -327,7 +348,7 @@ export function ModelHeaders({
                     />
                   )}
                 </Paragraph>
-              </div>
+              </Box>
             ) : null}
           </Stack>
         </section>

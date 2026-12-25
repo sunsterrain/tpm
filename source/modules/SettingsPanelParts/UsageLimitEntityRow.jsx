@@ -1,14 +1,21 @@
 import "../SettingsPanel.jsx";
 import { LIMIT_BY } from "../providers/UsageLimitUtilities.jsx";
 import { useLingui } from "@lingui/react";
+import { TableHeader } from "../components/ui/TableHeader.jsx";
 export function UsageLimitEntityRow({ entity }) {
   const { i18n, _ } = useLingui();
   return (
     <tr className="bg-slate-50 dark:bg-white/5">
-      <th
+      <TableHeader
         scope="colgroup"
         colSpan={3}
-        className="truncate px-3 py-3 text-start text-sm font-semibold text-slate-900 dark:text-white"
+        tone="strong"
+        scale="sm"
+        weight="semibold"
+        layout="start"
+        truncate
+        px="3"
+        py="3"
       >
         {(({ entity, i18n }) => {
           const typeLabel = (({ entity, i18n }) =>
@@ -50,7 +57,7 @@ export function UsageLimitEntityRow({ entity }) {
           entity,
           i18n,
         })}
-      </th>
+      </TableHeader>
     </tr>
   );
 }

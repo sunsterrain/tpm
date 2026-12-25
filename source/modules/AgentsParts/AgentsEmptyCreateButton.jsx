@@ -10,7 +10,7 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
   return (
     <CenteredRow>
-      <Stack fullWidth className="max-w-lg" mx="auto" px="4">
+      <Stack fullWidth maxWidth="lg" mx="auto" px="4">
         <Stack textAlign="center" mb="6">
           <Heading
             level={3}
@@ -47,8 +47,18 @@ export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
           mt="20"
         >
           {emptyCreateButtonOptions.map((emptyCreateButtonOption, index) => (
-            <div
-              className="bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-gray-100 dark:border-zinc-700 px-3 py-2.5 flex items-center gap-2"
+            <Stack
+              fill="raised"
+              layout="row"
+              align="center"
+              gap="2"
+              rounded="xl"
+              px="3"
+              py="2.5"
+              bordered
+              line="grayFaint"
+              shadow="sm"
+              className="dark:border-zinc-700"
               key={index}
             >
               <CenteredRow
@@ -58,14 +68,10 @@ export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
               >
                 <emptyCreateButtonOption.icon className="w-3.5 h-3.5 text-white" />
               </CenteredRow>
-              <Text
-                weight="medium"
-                className="text-gray-700 dark:text-gray-200"
-                scale="sm"
-              >
+              <Text weight="medium" tone="grayBody" scale="sm">
                 {emptyCreateButtonOption.label}
               </Text>
-            </div>
+            </Stack>
           ))}
         </ResponsiveGrid>
       </Stack>

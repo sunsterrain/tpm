@@ -6,6 +6,9 @@ import { captureException } from "@sentry/browser";
 import { AppCrashReloadButton } from "./AppCrashReloadButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { CodeText } from "../components/ui/CodeText.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
 export function createStorageErrorNotice() {
   return class StorageErrorNotice extends ea.default.Component {
     constructor(props) {
@@ -69,26 +72,32 @@ export function createStorageErrorNotice() {
             gap="4"
             padding="4"
             mx="auto"
-            className="min-h-screen max-w-4xl"
+            maxWidth="4xl"
+            minScreen
           >
             <div className="text-5xl">📦</div>
             <Stack
               textSize="xl"
               textAlign="center"
               weight="semibold"
-              className="text-red-600"
+              tone="red"
             >
               {i18n._({
                 id: "I95uOr" /* Unexpected Storage Error */,
               })}
             </Stack>
-            <div className="text-start w-full bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3 text-sm text-yellow-900 dark:text-yellow-100">
-              <Stack
-                mt="1"
-                textSize="xs"
-                className="text-yellow-800 dark:text-yellow-200"
-                space="2"
-              >
+            <Box
+              line="yellowSoft"
+              fill="yellowSoft"
+              fullWidth
+              padding="3"
+              rounded="base"
+              textSize="sm"
+              textAlign="start"
+              bordered
+              className="text-yellow-900 dark:text-yellow-100"
+            >
+              <Stack mt="1" textSize="xs" tone="warningInk" space="2">
                 <p>
                   {i18n._({
                     id: "nIDxP7" /* Your browser has a strict storage limit. Please follow these steps to move your data to a... */,
@@ -112,7 +121,7 @@ export function createStorageErrorNotice() {
                   </li>
                 </ol>
               </Stack>
-            </div>
+            </Box>
             <Stack fullWidth>
               <StorageDebug />
             </Stack>
@@ -120,39 +129,48 @@ export function createStorageErrorNotice() {
         );
       }
       return (
-        <Column
-          align="center"
-          justify="center"
-          padding="4"
-          className="min-h-screen"
-        >
+        <Column align="center" justify="center" padding="4" minScreen>
           <div className="text-7xl">💥</div>
-          <div className="text-red-500 font-semibold ">
+          <Box weight="semibold" tone="error">
             {i18n._({
               id: "2a1XZX" /* Oops! The app has been corrupted due to an unexpected error. Opening the console log may r... */,
             })}
-          </div>
+          </Box>
           {this.state.error && (
-            <div className="max-w-2xl mx-auto">
+            <Box mx="auto" maxWidth="2xl">
               <details className="block w-full mt-10">
-                <summary className="cursor-pointer hover:underline">
+                <SummaryLine cursor="pointer" underlineOnHover>
                   {i18n._({
                     id: "sdqPbk" /* View Technical Details */,
                   })}
-                </summary>
-                <code className="my-2 text-xs overflow-auto max-w-full px-2 block font-semibold">
+                </SummaryLine>
+                <CodeText
+                  scale="xs"
+                  weight="semibold"
+                  block
+                  my="2"
+                  px="2"
+                  maxWidth="full"
+                  scroll="auto"
+                >
                   {this.state.error.message}
-                </code>
-                <code
-                  className="my-2 text-xs overflow-auto max-w-full px-2 block whitespace-pre-line"
+                </CodeText>
+                <CodeText
+                  scale="xs"
+                  block
+                  my="2"
+                  px="2"
+                  preLine
+                  maxWidth="full"
+                  scroll="auto"
                   style={{
                     height: 300,
                   }}
                 >
                   {this.state.error.stack}
-                </code>
+                </CodeText>
               </details>
-            </div>
+            </Box>
           )}
           <AppCrashReloadButton />
         </Column>

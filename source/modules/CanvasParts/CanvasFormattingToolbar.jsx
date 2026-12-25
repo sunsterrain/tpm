@@ -44,6 +44,7 @@ import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function CanvasFormattingToolbar({
   disabled,
   extraFormatting,
@@ -402,7 +403,7 @@ export function CanvasFormattingToolbar({
           </Stack>
         </Row>
         <Row
-          className="ms-auto"
+          ms="auto"
           noShrink
           gap="1"
           extraClassName="@[50rem]/editor-toolbar:gap-2"
@@ -417,7 +418,7 @@ export function CanvasFormattingToolbar({
           gap="2"
           rounded="lg"
           bordered
-          className="border-gray-200"
+          line="light"
           padding="2"
           extraClassName="dark:border-zinc-700"
           onSubmit={(event) => {
@@ -440,7 +441,7 @@ export function CanvasFormattingToolbar({
             }
           }}
         >
-          <input
+          <Field
             aria-label={i18n._({
               id: "roAe2K" /* Link URL */,
             })}
@@ -448,7 +449,13 @@ export function CanvasFormattingToolbar({
             value={linkURL}
             onChange={(event) => setLinkURL(event.target.value)}
             placeholder="https://"
-            className="min-w-0 flex-1 rounded-md border-gray-300 bg-transparent text-sm dark:border-zinc-600"
+            rounded="md"
+            text="sm"
+            grow
+            fill="clear"
+            minZero
+            lineColor="gray300"
+            className="dark:border-zinc-600"
           />
           <Button
             type="submit"
@@ -461,13 +468,15 @@ export function CanvasFormattingToolbar({
             <Trans id="DB8zMK" /* Apply */ />
           </Button>
           {toolbarState.link ? (
-            <button
+            <Button
               type="button"
               onClick={() => applyLink(null)}
-              className="px-2 text-xs text-red-600 dark:text-red-400"
+              tone="danger"
+              scale="xs"
+              padding="chip"
             >
               <Trans id="484LKL" /* Remove link */ />
-            </button>
+            </Button>
           ) : null}
           <button
             type="button"

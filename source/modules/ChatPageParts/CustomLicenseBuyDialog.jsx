@@ -6,6 +6,8 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function CustomLicenseBuyDialog({
   open,
   licensePayload,
@@ -38,9 +40,9 @@ export function CustomLicenseBuyDialog({
       {licenseKey && handleClick && !isBuyingAnother ? (
         <Stack my="2" textAlign="center">
           <Stack textSize="sm" textAlign="center" my="2">
-            <div className="text-green-500 font-bold">
+            <Box weight="bold" tone="successLight">
               <Trans id="nAl9s9" /* Thank you for your purchase! */ />
-            </div>
+            </Box>
             <div className="text-gray-500">
               <Trans
                 id="WQv9_K"
@@ -87,11 +89,17 @@ export function CustomLicenseBuyDialog({
               scale="base"
               padding="narrow"
               border
-              className="py-3 border-transparent shadow-sm text-white bg-green-600 focus:ring-indigo-500 hover:bg-green-500 group"
+              tone="white"
+              line="transparent"
+              fill="greenStrong"
+              shadow="sm"
+              group
+              py="3"
+              className="focus:ring-indigo-500 hover:bg-green-500"
             >
-              <span className="group-hover:scale-125 transition-all me-2">
+              <Text transition="all" me="2" className="group-hover:scale-125">
                 →
-              </span>{" "}
+              </Text>{" "}
               <Trans id="lAkf2Q" /* Buy Another */ />
             </Button>
           </Stack>

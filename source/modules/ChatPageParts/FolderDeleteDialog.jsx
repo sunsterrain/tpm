@@ -70,12 +70,7 @@ export function FolderDeleteDialog({
             }}
           />
         </Text>
-        <Stack
-          textAlign="center"
-          textSize="sm"
-          className="text-gray-600 dark:text-gray-400"
-          mb="4"
-        >
+        <Stack textAlign="center" textSize="sm" tone="gray" mb="4">
           {message}
         </Stack>
         <ThemedButton
@@ -87,7 +82,8 @@ export function FolderDeleteDialog({
             setOpen(false);
           }}
           theme="red"
-          className="w-full cursor-default"
+          fullWidth
+          className="cursor-default"
         >
           <Trans id="cnGeoo" /* Delete */ />
         </ThemedButton>
@@ -95,7 +91,8 @@ export function FolderDeleteDialog({
           data-element-id="folder-delete-cancel-button"
           onClick={() => setOpen(false)}
           theme="transparent"
-          className="w-full cursor-default"
+          fullWidth
+          className="cursor-default"
         >
           <Trans id="dEgA5A" /* Cancel */ />
         </ThemedButton>

@@ -39,6 +39,9 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { AmberNotice } from "../components/common/AmberNotice.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function ProjectSettings({
   folder,
   onSaved,
@@ -210,12 +213,7 @@ export function ProjectSettings({
   const isMissing = !chatRuntimeContext.userCanUse("project");
   const renderColumn = ({ title, description }) => (
     <Column gap="1" antialiased>
-      <Paragraph
-        scale="sm"
-        weight="semibold"
-        className="leading-6"
-        tone="strong"
-      >
+      <Paragraph scale="sm" weight="semibold" leading="6" tone="strong">
         {title}
       </Paragraph>
       <Paragraph tone="body" scale="xs">
@@ -231,11 +229,11 @@ export function ProjectSettings({
           aria-hidden="true"
         />
         <Stack grow minZero>
-          <div className="text-slate-600 dark:text-slate-400 text-xs">
+          <Box tone="body" textSize="xs">
             <Trans id="e0NrBM" /* Project */ />
-          </div>
+          </Box>
           {isEditingTitle ? (
-            <input
+            <Field
               data-element-id="project-settings-title-input"
               type="text"
               value={folderTitle}
@@ -251,14 +249,21 @@ export function ProjectSettings({
                 }
               }}
               autoFocus={true}
-              className="px-2 py-0.5 text-base font-semibold text-slate-900 dark:text-white bg-transparent border-b border-blue-500 outline-none rounded-md w-full"
+              tone="strong"
+              rounded="md"
+              fullWidth
+              text="base"
+              weight="semibold"
+              fill="clear"
+              px="2"
+              className="py-0.5 border-b border-blue-500 outline-none"
             />
           ) : (
             <Row
               data-element-id="project-settings-title-edit-button"
               textSize="base"
               weight="semibold"
-              className="text-slate-900 dark:text-white"
+              tone="strong"
               cursor="pointer"
               extraClassName="hover:text-blue-600 dark:hover:text-blue-400"
               group
@@ -273,11 +278,11 @@ export function ProjectSettings({
           )}
         </Stack>
       </Row>
-      <div className="text-slate-600 dark:text-slate-400">
+      <Box tone="body">
         <Trans
           id="0_N6LP" /* Every chat within the project will have access to the system instructions and documents as... */
         />
-      </div>
+      </Box>
       {isMissing ? <FeatureUpgradeNotice /> : null}
       <ResponsiveGrid
         columns={{
@@ -295,12 +300,24 @@ export function ProjectSettings({
               id: "g6OdIQ" /* This will be appended to the system instruction for all chats in this project. Note that t... */,
             }),
           })}
-          <textarea
+          <TextAreaField
             data-element-id="new-system-instruction"
             placeholder={i18n._({
               id: "ktuiaA" /* E.g., Use ReactJS/TailwindCSS for all code output. */,
             })}
-            className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none w-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl p-2.5 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base sm:text-sm font-normal leading-normal mt-2 flex-grow min-h-[280px] max-h-[400px] block"
+            variant="soft15"
+            layout="filled"
+            dimmedWhenDisabled="dark"
+            text="fine"
+            greyWhenDisabled
+            rounded="xl"
+            fullWidth
+            font="normal"
+            mt="2"
+            leading="normal"
+            block
+            growWide
+            className="p-2.5 min-h-[280px] max-h-[400px]"
             value={systemMessage2}
             onChange={(event) => setSystemMessage2(event.target.value)}
             disabled={isMissing}
@@ -446,9 +463,15 @@ export function ProjectSettings({
           </Column>
           {showDynamicContextSection ? (
             <div>
-              <div className="text-sm font-semibold leading-6 text-slate-900 dark:text-white antialiased">
+              <Box
+                tone="strong"
+                textSize="sm"
+                weight="semibold"
+                antialiased
+                leading="6"
+              >
                 <Trans id="tonI3H" /* Dynamic context */ />
-              </div>
+              </Box>
               <DynamicContextEndpointEditor
                 disabled={isMissing}
                 dynamicContextEndpoints={dynamicContextEndpoints}
@@ -479,7 +502,17 @@ export function ProjectSettings({
               setEnabled(enabled2),
               setIsEditingTitle(false))
             }
-            className="text-sm sm:text-base whitespace-nowrap antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
+            hoverFill="redPressed"
+            rounded="xl"
+            weight="semibold"
+            scale="sm"
+            padding="wide"
+            wrap="nowrap"
+            antialiased
+            tone="white"
+            fill="redStrong"
+            h="10"
+            scaleSm="base"
             confirmText={() => (
               <span
                 data-tooltip-id="global"

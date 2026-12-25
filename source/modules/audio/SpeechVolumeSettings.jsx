@@ -22,6 +22,7 @@ import { SelectField } from "../components/ui/SelectField.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { StartBorderedBlock } from "../components/common/StartBorderedBlock.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
+import { Box } from "../components/ui/Box.jsx";
 function SpeechVolumeSettingView() {
   const [clampedSpeechVolume, setClampedSpeechVolume] =
     useClampedSpeechVolume();
@@ -141,11 +142,15 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
         <BrowserSpeechSettings />
       ) : (
         <Stack space="4">
-          <div className="text-center text-gray-500 text-orange-500">
+          <Box
+            textAlign="center"
+            tone="captionGray"
+            className="text-orange-500"
+          >
             <Trans
               id="M-BBlf" /* Text-to-speech is disabled. Please select a Speech API above to enable. */
             />
-          </div>
+          </Box>
         </Stack>
       )}
       {speechSource === "disabled" ? null : <SpeechVolumeSettingView />}

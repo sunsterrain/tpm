@@ -16,6 +16,7 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldBodyText } from "../components/common/SemiboldBodyText.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
 import { Row } from "../components/ui/Row.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SettingsAppearanceThemeSelect({
   isOrg = false,
   onClickChangeSidebarColor,
@@ -83,7 +84,7 @@ export function SettingsAppearanceThemeSelect({
               </SelectField>
               {isOrg ? null : (
                 <Row gap="2" noShrink>
-                  <button
+                  <Button
                     data-element-id="settings-appearance-sidebar-color-button"
                     onClick={() => {
                       onClickChangeSidebarColor();
@@ -94,7 +95,11 @@ export function SettingsAppearanceThemeSelect({
                         level: 20,
                       }),
                     }}
-                    className="w-10 h-10 block rounded-lg border-0 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600"
+                    ringLine="gray"
+                    box="10"
+                    rounded="lg"
+                    layout="block"
+                    className="border-0 dark:ring-gray-500 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600"
                   />
                 </Row>
               )}

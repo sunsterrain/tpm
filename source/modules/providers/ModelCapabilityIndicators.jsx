@@ -116,7 +116,7 @@ function ModelCapabilityIndicators({ modelInfo }) {
             0: formatTokenCount(modelInfo.contextLength),
           },
         })}
-        className="text-slate-700 dark:text-slate-300"
+        tone="label"
         justify="start"
       >
         <Text scale="xs">{formatTokenCount(modelInfo.contextLength)}</Text>

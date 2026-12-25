@@ -25,7 +25,11 @@ export function MultiResponseReplyButton({ onSend }) {
           gap="2"
           scale="sm"
           disabledCursor
-          className="text-gray-500 hover:underline justify-start disabled:hover:no-underline disabled:opacity-50"
+          tone="captionGray"
+          fadedWhenDisabled
+          justify="start"
+          underlineOnHover
+          className="disabled:hover:no-underline"
         >
           <ReplyIcon />
           <span>

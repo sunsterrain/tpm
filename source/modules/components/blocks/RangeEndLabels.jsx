@@ -2,7 +2,7 @@
 import { SplitRow } from "../ui/SplitRow.jsx";
 export function RangeEndLabels({ start, end }) {
   return (
-    <SplitRow className="text-gray-500" textSize="xs">
+    <SplitRow tone="captionGray" textSize="xs">
       <div>{start}</div>
       <div>{end}</div>
     </SplitRow>

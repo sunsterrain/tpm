@@ -34,6 +34,10 @@ import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.j
 import { TextButton } from "../../components/common/TextButton.jsx";
 import { SortIndicator } from "../../components/common/SortIndicator.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Anchor } from "../../components/ui/Anchor.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Field } from "../../components/ui/Field.jsx";
+import { TableCell } from "../../components/ui/TableCell.jsx";
 export function CloudFilesSelectAllCheckbox({
   isBusy,
   length,
@@ -66,11 +70,18 @@ export function CloudFilesSelectAllCheckbox({
           <thead>
             <tr>
               <RelativePaddedHeaderCell scope="col">
-                <input
+                <Field
                   data-element-id="cloud-files-select-all-checkbox"
                   disabled={isBusy}
                   type="checkbox"
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0 disabled:opacity-50"
+                  centered
+                  focusLine="none"
+                  variant="soft"
+                  scale="box"
+                  rounded="lg"
+                  layout="none"
+                  plainLook
+                  disabledOpacity="50"
                   checked={length === files.length}
                   onChange={(event) => {
                     updateSelectedFiles(event.target.checked);
@@ -85,10 +96,11 @@ export function CloudFilesSelectAllCheckbox({
                 )}
               </SemiboldHeaderCell>
               <NoWrapHeaderCell scope="col">
-                <a
+                <Anchor
                   data-element-id="cloud-files-sort-size-link"
                   href="#"
-                  className="items-center gap-2 inline-flex"
+                  layout="inlineRow"
+                  gap="2"
                   onClick={() => changeSort("size")}
                 >
                   <Trans id="Cj2Gtd" /* Size */ />
@@ -98,13 +110,14 @@ export function CloudFilesSelectAllCheckbox({
                     inactiveClassName="invisible text-gray-500"
                     ascending={sort.order === "asc"}
                   />
-                </a>
+                </Anchor>
               </NoWrapHeaderCell>
               <NoWrapHeaderCell scope="col">
-                <a
+                <Anchor
                   data-element-id="cloud-files-sort-date-link"
                   href="#"
-                  className="inline-flex items-center gap-2"
+                  layout="inlineRow"
+                  gap="2"
                   onClick={() =>
                     matches ? changeSort("deletedAt") : changeSort("syncedAt")
                   }
@@ -126,7 +139,7 @@ export function CloudFilesSelectAllCheckbox({
                     inactiveClassName="invisible"
                     ascending={sort.order === "asc"}
                   />
-                </a>
+                </Anchor>
               </NoWrapHeaderCell>
               <RelativeHeaderCell scope="col" />
             </tr>
@@ -146,11 +159,18 @@ export function CloudFilesSelectAllCheckbox({
                 key={item.id}
               >
                 <RelativePaddedCell>
-                  <input
+                  <Field
                     data-element-id="cloud-files-select-checkbox"
                     disabled={isBusy}
                     type="checkbox"
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0 disabled:opacity-50"
+                    centered
+                    focusLine="none"
+                    variant="soft"
+                    scale="box"
+                    rounded="lg"
+                    layout="none"
+                    plainLook
+                    disabledOpacity="50"
                     checked={selectedFiles[item.id]}
                     onChange={(event) => {
                       event.stopPropagation();
@@ -158,7 +178,7 @@ export function CloudFilesSelectAllCheckbox({
                     }}
                   />
                 </RelativePaddedCell>
-                <td className="p-3 text-sm">
+                <TableCell scale="sm" padding="3">
                   {dataType !== resourceTypes.BLOB ? (
                     <Paragraph scale="sm" tone="strong">
                       {item.chatTitle ||
@@ -180,7 +200,7 @@ export function CloudFilesSelectAllCheckbox({
                         let match;
                         return (
                           <Row gapX="3">
-                            <button
+                            <Button
                               data-element-id="cloud-files-open-button"
                               onClick={(event) => {
                                 event.stopPropagation();
@@ -189,10 +209,13 @@ export function CloudFilesSelectAllCheckbox({
                                 }
                               }}
                               disabled={!blobURL}
-                              className="rounded-full hover:bg-slate-900/10 dark:hover:bg-white/10 p-1 disabled:opacity-50"
+                              hoverFill="glassSoft"
+                              rounded="full"
+                              padding="icon"
+                              fadedWhenDisabled
                             >
                               <DownloadIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400" />
-                            </button>
+                            </Button>
                             {item.contentType?.startsWith("image") ? (
                               blobURL ? (
                                 <div>
@@ -257,7 +280,7 @@ export function CloudFilesSelectAllCheckbox({
                       }}
                     </AttachmentBlobUrlHook>
                   )}
-                </td>
+                </TableCell>
                 <MutedTableCell>
                   <span>{LocalizedFileSizeFormatter(item.size)}</span>
                 </MutedTableCell>
@@ -267,7 +290,13 @@ export function CloudFilesSelectAllCheckbox({
                     : new Date(item.syncedAt).toLocaleString()}
                 </MutedTableCell>
                 {matches ? (
-                  <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[160px]">
+                  <TableCell
+                    tone="soft"
+                    scale="sm"
+                    nowrap
+                    padding="3"
+                    className="min-w-[160px]"
+                  >
                     <Row justify="end" gap="3">
                       <Stack position="relative">
                         {id === item.id ? (
@@ -277,9 +306,8 @@ export function CloudFilesSelectAllCheckbox({
                         ) : (
                           <ConfirmationButton
                             data-element-id="cloud-files-permanent-delete-button"
-                            className={joinClassNames(
-                              "text-red-600 dark:text-red-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
-                            )}
+                            variant="linkStrong"
+                            tone="danger"
                             disabled={isBusy}
                             onConfirmed={async () => {
                               setState(item.id);
@@ -294,7 +322,7 @@ export function CloudFilesSelectAllCheckbox({
                                 })}
                                 tone="danger"
                                 weight="semibold"
-                                className="hover:underline"
+                                underlineOnHover
                               >
                                 <Trans id="Aqw8Kb" /* Sure? */ />
                               </Text>
@@ -310,11 +338,10 @@ export function CloudFilesSelectAllCheckbox({
                             <LoadingSpinner />
                           </CenteredRow>
                         ) : (
-                          <button
+                          <Button
                             data-element-id="cloud-files-restore-button"
-                            className={joinClassNames(
-                              "text-green-600 dark:text-green-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
-                            )}
+                            variant="linkStrong"
+                            tone="positive"
                             disabled={isBusy}
                             onClick={async (event) => {
                               event.stopPropagation();
@@ -324,13 +351,19 @@ export function CloudFilesSelectAllCheckbox({
                             }}
                           >
                             <Trans id="yKu_3Y" /* Restore */ />
-                          </button>
+                          </Button>
                         )}
                       </Stack>
                     </Row>
-                  </td>
+                  </TableCell>
                 ) : (
-                  <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[80px]">
+                  <TableCell
+                    tone="soft"
+                    scale="sm"
+                    nowrap
+                    padding="3"
+                    className="min-w-[80px]"
+                  >
                     <Row justify="end">
                       <Stack position="relative">
                         {busyFileID === item.id && (
@@ -338,17 +371,16 @@ export function CloudFilesSelectAllCheckbox({
                             fullWidth
                             position="absolute"
                             fullHeight
-                            className={joinClassNames("start-0 top-0")}
+                            edges="topStart"
                           >
                             <LoadingSpinner />
                           </CenteredRow>
                         )}
                         <ConfirmationButton
                           data-element-id="cloud-files-delete-button"
-                          className={joinClassNames(
-                            "text-red-600 dark:text-red-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
-                            busyFileID === item.id ? "opacity-0" : "",
-                          )}
+                          variant="linkStrong"
+                          tone="danger"
+                          opacity={busyFileID === item.id ? "none" : undefined}
                           disabled={isBusy}
                           onConfirmed={async () => {
                             setState2(item.id);
@@ -360,7 +392,7 @@ export function CloudFilesSelectAllCheckbox({
                         </ConfirmationButton>
                       </Stack>
                     </Row>
-                  </td>
+                  </TableCell>
                 )}
               </tr>
             ))}
@@ -373,7 +405,7 @@ export function CloudFilesSelectAllCheckbox({
         justify="between"
         padding="3"
         borderTop
-        className="border-slate-900/10 dark:border-white/10"
+        line="glass"
       >
         <SlateBodyParagraph>
           <Trans
@@ -390,7 +422,7 @@ export function CloudFilesSelectAllCheckbox({
             }}
           />
         </SlateBodyParagraph>
-        <div className="ms-auto flex gap-x-5 text-slate-600 dark:text-slate-300">
+        <Stack tone="bodyLight" layout="row" gapX="5" ms="auto">
           <TextButton
             data-element-id="cloud-files-first-page-button"
             onClick={() => changePage(0)}
@@ -436,7 +468,7 @@ export function CloudFilesSelectAllCheckbox({
           >
             <DoubleChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
           </TextButton>
-        </div>
+        </Stack>
       </WrappingRow>
     </div>
   );

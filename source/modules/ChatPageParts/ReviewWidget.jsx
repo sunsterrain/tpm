@@ -21,6 +21,9 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export const ReviewWidget = ({ requestShowTip }) => {
   const chatRuntimeContext = useChatRuntimeContext();
   const [reviewMetrics, setReviewMetrics] = useReviewMetrics({});
@@ -107,18 +110,30 @@ export const ReviewWidget = ({ requestShowTip }) => {
   if (!chatRuntimeContext?.lastVerifiedToken || managed) return null;
   return (
     <Transition show={!!src}>
-      <div
+      <Box
         data-element-id="review-widget-panel"
+        toast="slideUp"
+        edges="bottomEnd"
+        position="fixed"
+        padding="4"
+        paddingSm="0"
+        layer="100"
+        maxWidth="full"
+        duration="300"
         className={joinClassNames(
+          "sm:pb-6 sm:pe-6 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
           !isFrameLoaded && src && "!duration-0 opacity-0 pointer-events-none",
-          "transition duration-300 fixed bottom-0 end-0 z-[100] max-w-full p-4 sm:p-0 sm:pb-6 sm:pe-6",
           showHeading ? "w-[550px]" : "w-[400px]",
-          "data-[closed]:opacity-0",
-          "data-[enter]:data-[closed]:translate-y-[calc(100%+100px)]",
-          "data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
         )}
       >
-        <div className="shadow-xl rounded-xl bg-[#4380FF] p-4 text-white relative">
+        <Box
+          position="relative"
+          padding="4"
+          rounded="xl"
+          tone="white"
+          shadow="xl"
+          className="bg-[#4380FF]"
+        >
           <SplitRow>
             {showHeading ? (
               <Heading level={3} scale="lg" fullWidth layout="center">
@@ -142,7 +157,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                 </div>
               </Row>
             )}
-            <button
+            <Button
               data-element-id="review-widget-close-button"
               onClick={() => {
                 setSrc(null);
@@ -150,16 +165,27 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   trackVercelEvent("close-review-widget");
                 }
               }}
+              rounded="full"
+              padding="icon"
+              tone="white"
+              hoverFill="whitePlain"
+              hoverTone="blackPlain"
               className={joinClassNames(
+                "duration-200",
                 showHeading && "absolute end-4",
-                "text-white p-1 rounded-full hover:bg-white hover:text-black duration-200",
               )}
             >
               <CloseThinIcon size={20} />
-            </button>
+            </Button>
           </SplitRow>
           <Row justify="center" align="none">
-            <div className="border-t border-gray-300 w-1/4 my-4 opacity-50" />
+            <Box
+              my="4"
+              borderTop
+              line="medium"
+              opacity="half"
+              className="w-1/4"
+            />
           </Row>
           <Stack
             rounded="lg"
@@ -190,7 +216,8 @@ export const ReviewWidget = ({ requestShowTip }) => {
                     trackVercelEvent("snooze-review-widget");
                   }}
                   type="button"
-                  className="text-white/80 hover:text-white"
+                  tone="whiteSoft"
+                  hoverTone="white"
                   layout="row"
                   gap="1"
                 >
@@ -204,7 +231,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
           </Stack>
           {showHeading || showColumn ? null : (
             <Stack textAlign="center">
-              <Paragraph scale="sm" className="opacity-75">
+              <Paragraph scale="sm" opacity="dim">
                 <Trans
                   id="kIKiOK" /* Your sastifaction is our top priority! */
                 />
@@ -214,31 +241,41 @@ export const ReviewWidget = ({ requestShowTip }) => {
               </Heading>
               <Row justify="center" gap="4" mt="4" align="none">
                 <Column align="center" gap="1">
-                  <button
+                  <Button
                     data-element-id="review-widget-good-experience-button"
                     onClick={() => {
                       setShowHeading(true);
                       trackVercelEvent("good-experience-feedback");
                     }}
-                    className="bg-white/25 hover:bg-white hover:text-black rounded-md flex items-center justify-center w-12 h-12 duration-300"
+                    layout="rowCenter"
+                    box="12"
+                    rounded="md"
+                    hoverFill="whitePlain"
+                    hoverTone="blackPlain"
+                    className="bg-white/25 duration-300"
                   >
                     <SmileIcon size={32} />
-                  </button>
+                  </Button>
                   <Text scale="sm">
                     <Trans id="OEEQKT" /* Good */ />
                   </Text>
                 </Column>
                 <Column align="center" gap="1">
-                  <button
+                  <Button
                     data-element-id="review-widget-bad-experience-button"
                     onClick={() => {
                       setShowColumn(true);
                       trackVercelEvent("bad-experience-feedback");
                     }}
-                    className="bg-white/25 hover:bg-white hover:text-black rounded-md flex items-center justify-center w-12 h-12 duration-300"
+                    layout="rowCenter"
+                    box="12"
+                    rounded="md"
+                    hoverFill="whitePlain"
+                    hoverTone="blackPlain"
+                    className="bg-white/25 duration-300"
                   >
                     <FrownIcon size={32} />
-                  </button>
+                  </Button>
                   <Text scale="sm">
                     <Trans id="-f5Tkb" /* Bad */ />
                   </Text>
@@ -251,26 +288,39 @@ export const ReviewWidget = ({ requestShowTip }) => {
               <Heading level={3} scale="lg" weight="medium">
                 <Trans id="n8BVEC" /* Thanks for sharing! */ />
               </Heading>
-              <Paragraph mt="1" scale="sm" className="opacity-75">
+              <Paragraph mt="1" scale="sm" opacity="dim">
                 <Trans
                   id="J59eBU" /* Let us know how we can make your experience better. */
                 />
               </Paragraph>
-              <a
+              <Anchor
                 data-element-id="review-widget-ideas-link"
                 onClick={() => {
                   setSrc(null);
                 }}
                 href="https://typingmind.com/ideas"
                 target="_blank"
-                className="mt-4 sm:justify-normal justify-center sm:w-fit w-full transition-colors flex items-center px-3 py-2 text-sm font-medium rounded-md text-white bg-black/80 hover:bg-black focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:bg-gray-400 gap-2 truncate"
+                layout="row"
+                tone="white"
+                scale="sm"
+                weight="medium"
+                gap="2"
+                truncate
+                rounded="md"
+                mt="4"
+                px="3"
+                py="2"
+                fullWidth
+                transition="colors"
+                justify="center"
+                className="sm:justify-normal sm:w-fit bg-black/80 hover:bg-black focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:bg-gray-400"
               >
                 <Trans id="LDzfVJ" /* Send Feedback */ />
-              </a>
+              </Anchor>
             </Column>
           ) : null}
-        </div>
-      </div>
+        </Box>
+      </Box>
     </Transition>
   );
 };

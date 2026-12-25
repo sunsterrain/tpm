@@ -15,7 +15,6 @@ import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function ModelDetails({
   onEdit,
   onDelete,
@@ -59,12 +58,12 @@ export function ModelDetails({
   const Component = ({ price, label, tooltip, id }) => (
     <InlineRow
       gap="1"
-      className={joinClassNames(
-        "cursor-default",
+      cursor="default"
+      className={
         tooltip
           ? "underline underline-offset-2 decoration-dashed decoration-slate-400"
-          : "",
-      )}
+          : ""
+      }
       data-tooltip-id="global"
       data-tooltip-content={label + (tooltip ? ` (${tooltip})` : "")}
     >

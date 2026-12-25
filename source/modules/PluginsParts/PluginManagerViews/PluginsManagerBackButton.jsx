@@ -34,6 +34,7 @@ import { Heading } from "../../components/ui/Heading.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function PluginsManagerBackButton({
   selectedUUID,
   isEditMode,
@@ -65,7 +66,7 @@ export function PluginsManagerBackButton({
   return (
     <div className="w-full sm:h-full sm:flex sm:flex-col sm:min-h-0">
       {!selectedUUID || isEditMode || preSelectedPlugin ? null : (
-        <div className="sm:hidden mb-2">
+        <Box mb="2" from="onlyPhone">
           <ThemedButton
             data-element-id="plugins-manager-back-button"
             onClick={handleThemedButtonClick}
@@ -76,7 +77,7 @@ export function PluginsManagerBackButton({
               <Trans id="iH8pgl" /* Back */ />
             </span>
           </ThemedButton>
-        </div>
+        </Box>
       )}
       {selectedUUID || showPluginsStore ? null : (
         <Stack
@@ -89,9 +90,9 @@ export function PluginsManagerBackButton({
           fullWidth
           mx="auto"
         >
-          <div className="w-20 aspect-square dark:opacity-80">
+          <Box squareAspect w="20" className="dark:opacity-80">
             <img src="/assets/modellist-icon.webp" />
-          </div>
+          </Box>
           <Paragraph tone="soft" scale="xs" antialiased>
             <Trans id="DDexfM" /* Select a plugin to view its settings */ />
           </Paragraph>
@@ -218,7 +219,7 @@ export function PluginsManagerBackButton({
                       minZero
                     >
                       <InlineRow
-                        className="w-8 h-8"
+                        box="8"
                         extraClassName="justify-center"
                         noShrink
                       >
@@ -231,7 +232,8 @@ export function PluginsManagerBackButton({
                       ) ? (
                         <Text
                           noShrink
-                          className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+                          tone="grayInk"
+                          fill="gray"
                           scale="xs"
                           weight="medium"
                           px="1.5"
@@ -250,7 +252,7 @@ export function PluginsManagerBackButton({
                 plugin.internalPlugin ||
                 plugin.isOrgPlugin ||
                 !isChatFeatureEnabled("addNewPlugins", chatFeatures) ? null : (
-                  <Row className="ms-auto" justify="end" gap="2">
+                  <Row ms="auto" justify="end" gap="2">
                     {plugin.system ||
                     plugin.mcpHttpPlugin ||
                     isSkillPlugin(plugin) ? null : (
@@ -275,7 +277,12 @@ export function PluginsManagerBackButton({
                         transition="colors"
                         box="square"
                         disabledCursor
-                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
+                        tone="strong"
+                        mutedText="light"
+                        h="10"
+                        outlineColor="slate"
+                        disabledFill="clear"
+                        className="hover:bg-slate-900/20 active:bg-slate-900/25"
                       >
                         <ShareIcon className="w-5 h-5" />
                       </Button>
@@ -294,7 +301,12 @@ export function PluginsManagerBackButton({
                         transition="colors"
                         box="square"
                         disabledCursor
-                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
+                        tone="strong"
+                        mutedText="light"
+                        h="10"
+                        outlineColor="slate"
+                        disabledFill="clear"
+                        className="hover:bg-slate-900/20 active:bg-slate-900/25"
                       >
                         <EditPencilIcon className="w-5 h-5" />
                       </Button>

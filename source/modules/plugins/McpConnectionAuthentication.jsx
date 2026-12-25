@@ -4,7 +4,7 @@ import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ArrowUpRightIcon } from "../icons/ArrowUpRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { Popover } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
@@ -21,6 +21,10 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 function McpConnectionAuthentication({
   connection,
   isConnected,
@@ -180,11 +184,7 @@ function McpConnectionAuthentication({
                 <p className="text-yellow-900 dark:text-yellow-200 font-medium">
                   <Trans id="TOWTDS" /* Authentication Required */ />
                 </p>
-                <Paragraph
-                  className="text-yellow-800 dark:text-yellow-200"
-                  scale="xs"
-                  mt="1"
-                >
+                <Paragraph tone="warningInk" scale="xs" mt="1">
                   <Trans
                     id="zoFe7D" /* This connection requires OAuth authentication. */
                   />
@@ -192,7 +192,7 @@ function McpConnectionAuthentication({
               </Stack>
             ) : isConnected ? null : (
               <Stack textSize="sm">
-                <p className="text-slate-700 dark:text-slate-200 font-medium">
+                <Paragraph tone="heading" weight="medium">
                   {onViaTextClicked ? (
                     <Trans
                       id="3Q-hC7"
@@ -201,10 +201,14 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <button
+                          <Button
                             data-element-id="mcp-connection-connector-button"
                             onClick={onViaTextClicked}
-                            className="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-200 font-medium cursor-pointer"
+                            tone="link"
+                            weight="medium"
+                            cursor="pointer"
+                            underline
+                            className="hover:text-blue-800 dark:hover:text-blue-200"
                           />
                         ),
                       }}
@@ -216,20 +220,14 @@ function McpConnectionAuthentication({
                         via,
                       }}
                       components={{
-                        0: (
-                          <span className="text-slate-700 dark:text-slate-200 font-medium" />
-                        ),
+                        0: <Text tone="heading" weight="medium" />,
                       }}
                     />
                   ) : (
                     <Trans id="uy_Hat" /* Connection Required */ />
                   )}
-                </p>
-                <Paragraph
-                  className="text-slate-700 dark:text-slate-200"
-                  scale="xs"
-                  mt="1"
-                >
+                </Paragraph>
+                <Paragraph tone="heading" scale="xs" mt="1">
                   <Trans
                     id="iF3hpY" /* Connect to discover available tools. */
                   />
@@ -243,7 +241,7 @@ function McpConnectionAuthentication({
               onClick={handleClick}
               disabled={isAuthorizing || disabled}
               theme="slate"
-              className="whitespace-nowrap"
+              nowrap
             >
               {isAuthorizing ? (
                 <>
@@ -263,7 +261,7 @@ function McpConnectionAuthentication({
               onClick={handleClick2}
               disabled={isConnecting || disabled}
               theme="slate"
-              className="whitespace-nowrap"
+              nowrap
             >
               {isConnecting ? (
                 <>
@@ -281,12 +279,7 @@ function McpConnectionAuthentication({
         </SplitRow>
       ) : null}
       {isConnected ? (
-        <SplitRow
-          gap="4"
-          className="bg-slate-50 dark:bg-white/5"
-          padding="4"
-          rounded="xl"
-        >
+        <SplitRow gap="4" fill="mist" padding="4" rounded="xl">
           <Row grow align="start" gap="3">
             {connection.openID?.picture ? (
               <img
@@ -303,7 +296,7 @@ function McpConnectionAuthentication({
                 }}
               />
             ) : null}
-            <div className="text-slate-700 dark:text-slate-200 text-sm flex-1">
+            <Box tone="heading" grow textSize="sm">
               <Paragraph layout="row" gap="1">
                 <SidebarIconButton className="w-4 h-4 text-green-600 dark:text-green-400" />
                 {via ? (
@@ -332,9 +325,7 @@ function McpConnectionAuthentication({
                         via,
                       }}
                       components={{
-                        0: (
-                          <span className="text-blue-600 dark:text-blue-400 font-medium" />
-                        ),
+                        0: <Text tone="link" weight="medium" />,
                       }}
                     />
                   )
@@ -415,7 +406,7 @@ function McpConnectionAuthentication({
                   <TokenExpirationStatus expirationInfo={expirationInfo} />
                 </Paragraph>
               ) : null}
-            </div>
+            </Box>
           </Row>
           <Row gap="2">
             <SidebarThemedIconButton
@@ -433,20 +424,34 @@ function McpConnectionAuthentication({
             <Popover className="relative">
               {({ open, close }) => (
                 <>
-                  <PopoverButton
+                  <PopoverTrigger
                     data-element-id="mcp-connection-more-button"
-                    className="dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500 p-2 rounded-lg cursor-default justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors"
+                    variant="sidebarStrong"
+                    layout="inlineCenter"
+                    mutedText="sidebarStrong"
+                    rounded="lg"
+                    transition="colors"
+                    padding="iconMd"
+                    box="square"
+                    cursor="default"
+                    outlineColor="blue"
                     disabled={disabled}
                     aria-label={_({
                       id: "JcD7qf" /* More actions */,
                     })}
                   >
                     <MoreVerticalIcon className="w-5 h-5" />
-                  </PopoverButton>
-                  <PopoverPanel
+                  </PopoverTrigger>
+                  <PopoverCard
                     data-element-id="mcp-connection-more-menu"
                     anchor="bottom end"
-                    className="z-[60] mt-2 bg-white dark:bg-slate-800 shadow-lg rounded-lg border border-slate-200 dark:border-slate-700 py-1 min-w-[180px]"
+                    line="slate"
+                    rounded="lg"
+                    padding="y1"
+                    offset="2"
+                    layer="60"
+                    shadow="lg"
+                    className="bg-white dark:bg-slate-800 min-w-[180px]"
                   >
                     <Stack px="1">
                       <ConfirmationButton
@@ -456,11 +461,21 @@ function McpConnectionAuthentication({
                           close();
                         }}
                         disabled={isDisconnecting || disabled}
-                        className={joinClassNames(
-                          "w-full text-start px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2 rounded-md",
-                          (isDisconnecting || disabled) &&
-                            "opacity-50 cursor-not-allowed",
-                        )}
+                        layout="row"
+                        padding="md"
+                        tone="danger"
+                        hoverFill="danger"
+                        rounded="md"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        align="start"
+                        cursor={
+                          isDisconnecting || disabled ? "notAllowed" : undefined
+                        }
+                        opacity={
+                          isDisconnecting || disabled ? "half" : undefined
+                        }
                       >
                         {isDisconnecting ? (
                           <>
@@ -476,7 +491,7 @@ function McpConnectionAuthentication({
                         )}
                       </ConfirmationButton>
                     </Stack>
-                  </PopoverPanel>
+                  </PopoverCard>
                 </>
               )}
             </Popover>

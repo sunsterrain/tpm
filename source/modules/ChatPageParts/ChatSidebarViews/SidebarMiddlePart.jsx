@@ -14,19 +14,16 @@ import { SidebarThemedIconButton } from "../../ui/SidebarIconButton.jsx";
 import { asArray } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
-import { Fragment } from "react";
+import { MenuItem } from "@headlessui/react";
 import { SetFolderOpenStateSetFolderList } from "../SetFolderOpenStateSetFolderList.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Dropdown } from "../../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../../components/ui/PopTransition.jsx";
 export function SidebarMiddlePart({
   chatsLoaded,
   searchKeyword,
@@ -194,36 +191,41 @@ export function SidebarMiddlePart({
                   id: "LVG0PJ" /* Create new folder */,
                 })}
               />
-              <Menu as="div" className="relative inline-block text-start">
-                <MenuButton
+              <Dropdown position="relative" layout="inline" align="start">
+                <MenuTrigger
                   data-element-id="sidebar-folders-menu-button"
                   aria-label={i18n._({
                     id: "oQ_KtC" /* Folder actions */,
                   })}
-                  className={joinClassNames(
+                  layout="rowCenter"
+                  rounded="md"
+                  transition="all"
+                  padding="icon"
+                  box="square"
+                  cursor="default"
+                  variant={
                     resolvedSidebarTheme === "always-dark"
-                      ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
-                      : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
-                    "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
-                  )}
+                      ? "sidebarDark"
+                      : "sidebar"
+                  }
+                  mutedText={
+                    resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"
+                  }
+                  className="group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto"
                   onClick={(event) => event.stopPropagation()}
                 >
                   <MoreVerticalIcon className="w-4 h-4" />
-                </MenuButton>
-                <Transition
-                  as={Fragment}
-                  enter="transition ease-out duration-100"
-                  enterFrom="transform opacity-0 scale-95"
-                  enterTo="transform opacity-100 scale-100"
-                  leave="transition ease-in duration-75"
-                  leaveFrom="transform opacity-100 scale-100"
-                  leaveTo="transform opacity-0 scale-95"
-                >
-                  <MenuItems
+                </MenuTrigger>
+                <PopTransition>
+                  <MenuPanel
                     data-element-id="sidebar-folders-menu"
                     modal={false}
                     anchor="bottom end"
-                    className="z-[70] rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-lg ring-opacity-5 focus:outline-none  ring-1 ring-slate-200 dark:ring-white/[15%] p-2"
+                    surface="popup"
+                    rounded="xl"
+                    padding="2"
+                    layer="70"
+                    className="ring-opacity-5"
                   >
                     <MenuItem>
                       <button
@@ -293,9 +295,9 @@ export function SidebarMiddlePart({
                         <Trans id="qvWGzP" /* Collapse all */ />
                       </button>
                     </MenuItem>
-                  </MenuItems>
-                </Transition>
-              </Menu>
+                  </MenuPanel>
+                </PopTransition>
+              </Dropdown>
             </CenteredRow>
           </div>
         )}

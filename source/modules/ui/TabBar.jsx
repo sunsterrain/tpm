@@ -56,8 +56,9 @@ export function TabBar({
             cursor="pointer"
             position="relative"
             disabledCursor
+            mutedText="light"
             className={joinClassNames(
-              "py-4 disabled:text-neutral-400",
+              "py-4",
               selectedTab?.id === tab.id
                 ? joinClassNames("border-b-2", option.active)
                 : joinClassNames(
@@ -73,15 +74,31 @@ export function TabBar({
             </Text>
             {tab.hasIndicator ? (
               tab.indicatorStatus === "error" ? (
-                <span
-                  className={joinClassNames(
-                    "absolute top-4 end-0 bg-red-500 w-2 h-2 rounded-full",
-                  )}
+                <Text
+                  box="2"
+                  rounded="full"
+                  position="absolute"
+                  fill="dot"
+                  edges="end"
+                  className="top-4"
                 >
-                  <span className="absolute inset-0 bg-red-500 rounded-full animate-ping" />
-                </span>
+                  <Text
+                    rounded="full"
+                    position="absolute"
+                    fill="dot"
+                    edges="all"
+                    ping
+                  />
+                </Text>
               ) : (
-                <span className="absolute top-4 end-0 bg-green-500 w-2 h-2 rounded-full" />
+                <Text
+                  box="2"
+                  rounded="full"
+                  position="absolute"
+                  fill="green"
+                  edges="end"
+                  className="top-4"
+                />
               )
             ) : null}
           </Button>

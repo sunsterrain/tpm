@@ -25,8 +25,13 @@ export function LanguageOption({ language, selected, switching, onSelect }) {
       border
       outlineOffset
       ring
+      padding="y2"
+      outlineColor="blue"
+      outlineWidth="2"
+      px="2.5"
+      minWidthNone
       className={joinClassNames(
-        "min-h-14 min-w-0 px-2.5 py-2 focus-visible:outline-2 focus-visible:outline-blue-600",
+        "min-h-14",
         selected
           ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:border-blue-500 dark:bg-blue-500/10 dark:ring-blue-500"
           : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/5",
@@ -36,7 +41,9 @@ export function LanguageOption({ language, selected, switching, onSelect }) {
         aria-hidden="true"
         noShrink
         position="relative"
-        className="h-6 w-5 justify-center"
+        w="5"
+        justify="center"
+        className="h-6"
       >
         <LocaleView locale={locale} size="small" />
         {selected ? (

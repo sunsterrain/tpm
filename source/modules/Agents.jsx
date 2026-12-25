@@ -162,7 +162,18 @@ function AgentsView3({ className }) {
 }
 function UsedByLimitsView({ usedByLimits }) {
   return (
-    <ul className="ms-1.5 border-s border-slate-200 ps-4 space-y-2 text-sm text-slate-600 max-h-60 overflow-auto custom-scrollbar">
+    <List
+      space="2"
+      textSize="sm"
+      overflow="auto"
+      scrollbar
+      tone="captionSlate"
+      line="slateLight"
+      ps="4"
+      ms="1.5"
+      sideLine="start"
+      className="max-h-60"
+    >
       {usedByLimits.map((usedByLimit) => (
         <Stack as="li" minZero key={usedByLimit.id}>
           <Text weight="semibold" tone="strong">
@@ -173,7 +184,7 @@ function UsedByLimitsView({ usedByLimits }) {
             : null}
         </Stack>
       ))}
-    </ul>
+    </List>
   );
 }
 const limitTimeUnits = [
@@ -446,6 +457,7 @@ import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 import { joinClassNames } from "./ui/joinClassNames.jsx";
+import { List } from "./components/ui/List.jsx";
 function Agents({ onCharacterSelected, systemCharacters, onShare }) {
   const [showAddCharacter, setShowAddCharacter] = useState(false);
   const [editingCharacter, setEditingCharacter] = useState(null);

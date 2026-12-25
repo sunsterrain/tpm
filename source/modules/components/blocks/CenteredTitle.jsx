@@ -3,7 +3,7 @@ import { Heading } from "../ui/Heading.jsx";
 export function CenteredTitle({ children }) {
   return (
     <Heading
-      className="text-center"
+      align="center"
       scale="xl"
       weight="bold"
       layout="row"

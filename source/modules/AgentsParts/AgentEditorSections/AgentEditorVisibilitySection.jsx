@@ -6,6 +6,7 @@ import { AdminLimitsAssignedLimitItem } from "../AdminLimitsAssignedLimitItem.js
 import { LIMIT_BY } from "../../providers/UsageLimitUtilities.jsx";
 import { AgentsWidgetDirectUrlLink } from "../AgentsWidgetDirectUrlLink.jsx";
 import { AgentsEditorVisibilitySelect } from "./AgentsEditorVisibilitySelect.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function AgentEditorVisibilitySection({
   _,
   renderSpan,
@@ -34,7 +35,7 @@ export function AgentEditorVisibilitySection({
       <Paragraph
         px="2"
         scale="sm"
-        className="cursor-default"
+        cursor="default"
         tone="captionGray"
         weight="semibold"
       >
@@ -85,9 +86,14 @@ export function AgentEditorVisibilitySection({
             indicator: () => (
               <>
                 {agentEditorStateFlag2 ? (
-                  <span className="group-open:hidden ms-1 sm:ms-2 inline-flex items-center text-gray-500 dark:text-gray-400">
+                  <Text
+                    tone="grayMuted"
+                    layout="inlineRow"
+                    ms="1"
+                    className="group-open:hidden sm:ms-2"
+                  >
                     <LoadingSpinner className="h-4 w-4" />
-                  </span>
+                  </Text>
                 ) : null}
                 {limits?.length > 0 ? renderSpan(limits.length) : null}
               </>

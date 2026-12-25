@@ -2,6 +2,7 @@ import "../ChatPage.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { Children } from "react";
+import { Box } from "../components/ui/Box.jsx";
 export function OrbitingCircles({
   className,
   children,
@@ -18,12 +19,16 @@ export function OrbitingCircles({
   const text = `w-[${2 * radius}px]`;
   return (
     <>
-      <div
-        className={joinClassNames(
-          text,
-          orbitClassName,
-          "z-10 rounded-full border border-dashed absolute self-center mx-auto inset-x-0 aspect-square",
-        )}
+      <Box
+        position="absolute"
+        rounded="full"
+        mx="auto"
+        bordered
+        squareAspect
+        layer="10"
+        insetTo="sides"
+        dashed
+        className={joinClassNames("self-center", text, orbitClassName)}
       />
       {Children.map(children, (child, index) => {
         const angle = (360 / Children.count(children)) * index;

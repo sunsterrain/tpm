@@ -21,6 +21,7 @@ import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { ParameterField } from "../components/blocks/ParameterField.jsx";
 import { TotalRow } from "../components/blocks/TotalRow.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Field } from "../components/ui/Field.jsx";
 const items = [
   {
     label: "none",
@@ -220,12 +221,7 @@ function ModelParametersEditor({
               </LinkButton>
             )}
           </div>
-          <Stack
-            textSize="xs"
-            className="text-slate-600 dark:text-slate-400"
-            mt="1"
-            mb="2"
-          >
+          <Stack textSize="xs" tone="body" mt="1" mb="2">
             <Trans
               id="k2UV77" /* The number of messages to include in the context for the AI assistant. When set to 1, the... */
             />
@@ -329,10 +325,7 @@ function ModelParametersEditor({
                   })
                 }
               />
-              <SplitRow
-                weight="semibold"
-                className="text-slate-600 dark:text-slate-400"
-              >
+              <SplitRow weight="semibold" tone="body">
                 <div>
                   <Trans id="6LWacs" /* Precise */ />
                 </div>
@@ -632,10 +625,18 @@ function ModelParametersEditor({
           }
         >
           {topK !== null && (
-            <input
+            <Field
               data-element-id="model-settings-top-k-input"
               type="number"
-              className="mt-2 block w-full rounded-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-slate-200 dark:ring-white/20 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-700 dark:text-white disabled:text-slate-600 dark:text-slate-400"
+              scale="field"
+              layout="borderless"
+              tone="gray"
+              rounded="lg"
+              fill="zincDark"
+              mt="2"
+              leading="sm6"
+              focusRing="blueStrong"
+              className="ring-1 ring-inset ring-slate-200 dark:ring-white/20 disabled:text-slate-600 dark:text-slate-400"
               value={topK}
               min={parameterDefinitionsByName.topK?.min ?? 0}
               max={parameterDefinitionsByName.topK?.max}
@@ -704,10 +705,18 @@ function ModelParametersEditor({
           }
         >
           {maxTokens !== null && (
-            <input
+            <Field
               data-element-id="model-settings-max-tokens-input"
               type="number"
-              className="mt-2 block w-full rounded-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-slate-200 dark:ring-white/20 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-700 dark:text-white disabled:text-slate-600 dark:text-slate-400"
+              scale="field"
+              layout="borderless"
+              tone="gray"
+              rounded="lg"
+              fill="zincDark"
+              mt="2"
+              leading="sm6"
+              focusRing="blueStrong"
+              className="ring-1 ring-inset ring-slate-200 dark:ring-white/20 disabled:text-slate-600 dark:text-slate-400"
               value={maxTokens}
               min={parameterDefinitionsByName.maxTokens?.min ?? 0}
               max={parameterDefinitionsByName.maxTokens?.max}
@@ -780,7 +789,14 @@ function ModelParametersEditor({
             />
           </HintBlock>
           {safetySettings !== null && (
-            <div className="border-s border-slate-200 dark:border-slate-700 ps-4 mt-4 flex flex-col gap-y-4">
+            <Stack
+              layout="column"
+              line="slate"
+              gapY="4"
+              mt="4"
+              ps="4"
+              sideLine="start"
+            >
               {SAFETY_CATEGORIES.map((item) => (
                 <FieldLabel layout="block" key={item.name}>
                   <Row
@@ -836,7 +852,7 @@ function ModelParametersEditor({
                   </Row>
                 </FieldLabel>
               ))}
-            </div>
+            </Stack>
           )}
         </div>
       )}

@@ -56,14 +56,15 @@ export function LandingTrustpilotReviewLink({
                 id="4IY4DM"
                 /* Built for <0>pro users</0> */ components={{
                   0: (
-                    <span
+                    <Text
                       style={{
                         color: "#3b82f6",
                         backgroundImage:
                           "linear-gradient(-45deg, #3b82f6 33%, #2563eb 39%, #1d4ed8 10%, #1d4ed8 45%)",
                         WebkitTextFillColor: "transparent",
                       }}
-                      className="bg-clip-text text-transparent inline-block"
+                      gradient
+                      inlineBlock
                     />
                   ),
                 }}
@@ -71,7 +72,7 @@ export function LandingTrustpilotReviewLink({
             </Heading>
           </Column>
           <Column cursor="default" textAlign="start" gap="2">
-            <Text className="w-24" block noShrink>
+            <Text w="24" block noShrink>
               <img
                 loading="lazy"
                 decoding="async"
@@ -91,7 +92,7 @@ export function LandingTrustpilotReviewLink({
                 href="https://www.trustpilot.com/reviews/65da3b4692c1f432e0f9f207"
                 target="_blank"
               >
-                <Text className="w-20" block>
+                <Text w="20" block>
                   <img
                     loading="lazy"
                     decoding="async"
@@ -194,7 +195,8 @@ export function LandingTrustpilotReviewLink({
           data-element-id="landing-buy-license-button"
           data-element-key="deep-research"
           onClick={handleThemedButtonClick}
-          className="group w-fit"
+          group
+          fitWidth
         >
           {ctaText ||
             _({

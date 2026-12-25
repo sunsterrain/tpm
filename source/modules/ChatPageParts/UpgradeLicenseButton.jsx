@@ -19,6 +19,7 @@ import { getBillingEnvironment } from "../state/RuntimeEnvironment.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
+import { Box } from "../components/ui/Box.jsx";
 export function UpgradeLicenseButton() {
   const { i18n, _ } = useLingui();
   const [licenseKey] = useLicenseKey("");
@@ -127,7 +128,7 @@ export function UpgradeLicenseButton() {
         data-element-id="upgrade-license-button"
         onClick={handleClick}
         disabled={isDisabled}
-        className="!text-sm"
+        text="sm"
       >
         <span>
           <Trans id="XZFk-E" /* Upgrade to Premium */ />
@@ -139,7 +140,9 @@ export function UpgradeLicenseButton() {
         )}
       </ThemedButton>
       {state && (
-        <div className="text-red-600 dark:text-red-400 text-sm">{state}</div>
+        <Box tone="danger" textSize="sm">
+          {state}
+        </Box>
       )}
     </div>
   );

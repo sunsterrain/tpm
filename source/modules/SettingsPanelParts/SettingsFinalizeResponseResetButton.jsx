@@ -40,7 +40,7 @@ export function SettingsFinalizeResponseResetButton({
         layout="plain"
         fullWidth
         text="base"
-        className="p-3"
+        p="3"
         value={prompt}
         onChange={(event) => {
           setPrompt(event.target.value);

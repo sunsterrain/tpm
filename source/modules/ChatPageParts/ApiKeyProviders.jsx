@@ -21,6 +21,7 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   const { getProviderInfoByID, getProviderSettingsByID } = useProviders();
   const [autoFocus, setAutoFocus] = useState(false);
@@ -123,12 +124,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
       <>
         {showCenteredRow ? (
           <CenteredRow>
-            <Stack
-              className="text-green-500"
-              textSize="sm"
-              weight="semibold"
-              my="2"
-            >
+            <Stack tone="successLight" textSize="sm" weight="semibold" my="2">
               <Trans id="f0rbKh" /* Awesome! You can start chatting now! */ />
             </Stack>
             <ConfettiExplosion />
@@ -151,7 +147,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             onSubmit={handleSubmit}
           >
             <Heading
-              className="text-center"
+              align="center"
               scale="xl"
               weight="bold"
               layout="row"
@@ -224,7 +220,9 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               />
             </Stack>
             {text ? (
-              <div className="mt-4 text-sm text-red-500 break-all">{text}</div>
+              <Box textSize="sm" mt="4" tone="error" breakAll>
+                {text}
+              </Box>
             ) : null}
             <CenteredActions mt="4" spaceX="2">
               <ActionButton
@@ -251,7 +249,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                 scale="sm"
                 weight="medium"
                 rounded="md"
-                className="text-gray-500"
+                tone="captionGray"
                 focusRing
                 extraClassName="focus:ring-blue-500"
                 gap="space1"

@@ -103,7 +103,8 @@ const promptEditorExamples = [
         <Trans id="frYjym" /* Example: */ />
         <Text
           mt="2"
-          className="border-s-2 ps-3"
+          ps="3"
+          sideLine="startThick"
           flex
           extraClassName="flex-col"
           italic
@@ -137,7 +138,8 @@ const promptEditorExamples = [
         <Trans id="frYjym" /* Example: */ />
         <Text
           mt="2"
-          className="border-s-2 ps-3"
+          ps="3"
+          sideLine="startThick"
           flex
           extraClassName="flex-col"
           italic
@@ -153,7 +155,8 @@ const promptEditorExamples = [
         />
         <Text
           mt="2"
-          className="border-s-2 ps-3"
+          ps="3"
+          sideLine="startThick"
           flex
           extraClassName="flex-col"
           italic
@@ -183,7 +186,7 @@ const promptEditorExamples = [
         <span>
           <Trans id="KNAO8j" /* Your custom variables: */ />
         </span>
-        <Text className="ps-3" block>
+        <Text ps="3" block>
           <Trans
             id="vA-O22"
             /* Use <0>{CUSTOM_VARIABLE_SAMPLE}</0> for dynamic content in templates */ values={{
@@ -194,11 +197,12 @@ const promptEditorExamples = [
             }}
           />
         </Text>
-        <Text className="ps-3" block>
+        <Text ps="3" block>
           <Trans id="frYjym" /* Example: */ />
           <Text
             mt="2"
-            className="border-s-2 ps-3"
+            ps="3"
+            sideLine="startThick"
             flex
             extraClassName="flex-col"
             italic
@@ -219,7 +223,7 @@ const promptEditorExamples = [
         <span>
           <Trans id="LUtQ1M" /* System variables: */ />
         </span>
-        <Text className="ps-3" block>
+        <Text ps="3" block>
           <Trans
             id="Zi1WCC"
             /* Use the exact variable <0>{LOCAL_DATE_VARIABLE}</0> to allow the AI to retrieve the curren... */ values={{
@@ -230,11 +234,12 @@ const promptEditorExamples = [
             }}
           />
         </Text>
-        <Text className="ps-3" block>
+        <Text ps="3" block>
           <Trans id="frYjym" /* Example: */ />
           <Text
             mt="2"
-            className="border-s-2 ps-3"
+            ps="3"
+            sideLine="startThick"
             flex
             extraClassName="flex-col"
             italic
@@ -391,6 +396,8 @@ import { Text } from "./components/ui/Text.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
+import { Button } from "./components/ui/Button.jsx";
+import { Field } from "./components/ui/Field.jsx";
 const useDeletedPromptIDs = createPersistedState("useDeletedPromptIDs");
 const usePromptSettings = createPersistedState("usePromptSettings");
 const usePromptLibrarySortBy = createPersistedState("usePromptLibrarySortBy");
@@ -528,14 +535,18 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         )}
       />
       {text ? (
-        <span className="text-gray-600 dark:text-gray-200 group-hover/button:text-black dark:group-hover/button:text-white transition-all">
+        <Text
+          tone="grayQuiet"
+          transition="all"
+          className="group-hover/button:text-black dark:group-hover/button:text-white"
+        >
           {text}
-        </span>
+        </Text>
       ) : null}
     </button>
   );
   const Component = ({ prompt }) => (
-    <button
+    <Button
       data-element-id="prompt-library-use-button"
       onClick={() => {
         if (prompt.isOrgPrompt) {
@@ -567,10 +578,25 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       style={{
         boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
       }}
-      className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
+      padding="tight"
+      tone="grayQuiet"
+      fill="grayDim"
+      hoverFill="grayStrong"
+      hoverTone="black"
+      rounded="full"
+      weight="medium"
+      transition="all"
+      scale="xs"
+      wrap="nowrap"
+      outlineOffset
+      blockedWhenDisabled
+      ms="auto"
+      outlineColor="blueBright"
+      disabledTone="pale"
+      className="disabled:select-none"
     >
       <Trans id="v5uSXR" /* Use now */ />
-    </button>
+    </Button>
   );
   const getButton = ({ prompt }) =>
     renderButton({
@@ -629,7 +655,9 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           prompt.id,
         ]);
       }}
-      className="text-red-500 p-1.5 focus-visible:outline-red-500"
+      padding="iconLg"
+      tone="error"
+      outlineColor="red"
       confirmText={() => (
         <Text
           aria-label={sharedI18n._({
@@ -640,7 +668,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           })}
           data-tooltip-id="global"
           padding="1.5"
-          className="-m-1.5"
+          pull="1.5"
           scale="sm"
           weight="medium"
           block
@@ -650,26 +678,39 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         </Text>
       )}
     >
-      <span
+      <Text
         data-tooltip-id="global"
         data-tooltip-content={sharedI18n._({
           id: "cnGeoo" /* Delete */,
         })}
-        className="p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"
+        tone="grayFaint"
+        block
+        padding="1.5"
+        pull="1.5"
+        className="hover:text-red-500 dark:hover:text-red-500"
       >
         <TrashIcon className="h-[18px] w-[18px]" />
-      </span>
+      </Text>
     </ConfirmationButton>
   );
   const renderStack = () => (
     <Stack position="relative" fullWidth>
-      <input
+      <Field
         data-element-id="prompt-library-search-input"
         type="text"
         placeholder={sharedI18n._({
           id: "9Bfco2" /* Search your prompts */,
         })}
-        className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
+        text="fine"
+        rounded="lg"
+        padding="y2"
+        fullWidth
+        ps="9"
+        pe="3"
+        fill="zincDeepDark"
+        lineColor="gray300"
+        bordered
+        className="dark:border-gray-700"
         value={searchText}
         onChange={(event) => setSearchText(event.target.value)}
         onKeyDown={(event) => {
@@ -679,9 +720,18 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           }
         }}
       />
-      <span className="flex items-center justify-center absolute self-center start-0 inset-y-0 text-gray-500 ps-3">
+      <Text
+        layout="row"
+        tone="captionGray"
+        position="absolute"
+        edges="row"
+        ps="3"
+        insetTo="start"
+        justify="center"
+        className="self-center"
+      >
         <SearchIcon className="w-4 h-4 shrink-0" />
-      </span>
+      </Text>
     </Stack>
   );
   return (

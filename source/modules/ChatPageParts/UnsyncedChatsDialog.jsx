@@ -14,6 +14,8 @@ import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function UnsyncedChatsDialog({
   open,
   setOpen,
@@ -119,15 +121,23 @@ export function UnsyncedChatsDialog({
               <LoadingSpinner />
             </Row>
           ) : (
-            <div
+            <Stack
               data-element-id="unsynced-chats-list"
-              className="flex flex-col max-h-[50vh] overflow-y-auto overflow-x-hidden -mx-2"
+              layout="column"
+              overflow="yAuto"
+              className="max-h-[50vh] overflow-x-hidden -mx-2"
             >
               {items.map((item) => (
-                <button
+                <Button
                   data-element-id="unsynced-chats-chat-item"
                   data-element-key={item.chatID || item.id}
-                  className="flex space-x-2 text-start group hover:bg-gray-100 dark:hover:bg-gray-600 p-2 rounded-lg"
+                  rounded="lg"
+                  layout="plainRow"
+                  padding="iconMd"
+                  align="start"
+                  group
+                  spaceX="2"
+                  className="hover:bg-gray-100 dark:hover:bg-gray-600"
                   onClick={() => {
                     onChatSelected(item);
                     setOpen(false);
@@ -135,23 +145,23 @@ export function UnsyncedChatsDialog({
                   key={item.chatID || item.id}
                 >
                   <span>
-                    <div className="text-gray-300 h-9 w-9 flex-shrink-0">
+                    <Box box="9" shrinkNone tone="grayPale">
                       <ModelAndProviderIcons
                         size="medium"
                         model={item.model}
                         defaultURL={item.modelInfo?.iconUrl}
                       />
-                    </div>
+                    </Box>
                   </span>
-                  <Text flex className="flex-col" fullWidth minZero>
-                    <Text weight="semibold" truncate className="max-w-full">
+                  <Text flex column fullWidth minZero>
+                    <Text weight="semibold" truncate maxWidth="full">
                       {item.chatTitle || (
                         <i>
                           <Trans id="q2-WzE" /* New Chat */ />
                         </i>
                       )}
                     </Text>
-                    <span className="text-gray-500 break-words max-w-full">
+                    <Text tone="captionGray" breakWords maxWidth="full">
                       {getChatIDSet.has(item.chatID || item.id) ? (
                         <Trans
                           id="Rn8CeS" /* This chat exceeds the sync size limit. */
@@ -161,11 +171,11 @@ export function UnsyncedChatsDialog({
                           id="sS9ydK" /* This chat contains data that cannot be saved to the cloud. Export a backup to keep a copy. */
                         />
                       )}
-                    </span>
+                    </Text>
                   </Text>
-                </button>
+                </Button>
               ))}
-            </div>
+            </Stack>
           )}
         </Stack>
       ) : null}

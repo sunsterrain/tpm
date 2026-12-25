@@ -1,11 +1,5 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import {
-  Combobox,
-  ComboboxButton,
-  ComboboxInput,
-  ComboboxOptions,
-  ComboboxOption,
-} from "@headlessui/react";
+import { Combobox, ComboboxButton } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import { useMemo, useState } from "react";
@@ -15,6 +9,11 @@ import { Row } from "../components/ui/Row.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { ComboboxField } from "../components/ui/ComboboxField.jsx";
+import { OptionList } from "../components/ui/OptionList.jsx";
+import { OptionRow } from "../components/ui/OptionRow.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -84,7 +83,14 @@ function ModelSelector({
         fullWidth
         align="none"
       >
-        <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
+        <Box
+          insetTo="middle"
+          position="absolute"
+          clickThrough
+          ps="0.5"
+          edge="start2"
+          className="transform"
+        >
           {found ? (
             <ModelAndProviderIcons
               model={found.id}
@@ -94,7 +100,7 @@ function ModelSelector({
           ) : (
             <ModelAndProviderIcons size="rounded-small" />
           )}
-        </div>
+        </Box>
         <ComboboxButton
           data-element-id="model-select-button"
           disabled={disabled || allModels.length === 0}
@@ -105,7 +111,7 @@ function ModelSelector({
           </ScreenReaderText>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
-        <ComboboxInput
+        <ComboboxField
           data-element-id="model-search-input"
           disabled={disabled || allModels.length === 0}
           displayValue={(selectedModel) => selectedModel?.title || ""}
@@ -119,20 +125,35 @@ function ModelSelector({
                   id: "cxgWdM" /* Search models */,
                 },
           )}
-          className={joinClassNames(
-            "w-full flex-grow disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl ps-[45px] pe-8 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 font-normal leading-normal",
-            size === "small" ? "text-base sm:text-sm py-3" : "text-base py-2.5",
-            inputClassName,
-          )}
+          variant="soft15"
+          layout="filled"
+          dimmedWhenDisabled="dark"
+          greyWhenDisabled
+          rounded="xl"
+          fullWidth
+          text="base"
+          font="normal"
+          pe="8"
+          leading="normal"
+          growWide
+          py={size === "small" ? "3" : "2.5"}
+          scaleSm={size === "small" ? "sm" : undefined}
+          className={joinClassNames("ps-[45px]", inputClassName)}
         />
       </Row>
-      <ComboboxOptions
+      <OptionList
         data-element-id="model-select-options"
         anchor={{
           to: "bottom start",
           gap: 10,
         }}
-        className="flex flex-col ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none overflow-hidden p-2 absolute z-[210] [--anchor-max-height:388px]"
+        surface="popup"
+        layout="column"
+        rounded="xl"
+        padding="2"
+        placement="floating"
+        scroll="hidden"
+        className="z-[210] [--anchor-max-height:388px]"
         modal={false}
         style={{
           width: "var(--input-width)",
@@ -140,20 +161,31 @@ function ModelSelector({
       >
         <Stack overflow="auto" scrollbar>
           {items.map((item) => (
-            <ComboboxOption
+            <OptionRow
               data-element-id="model-picker-model-item"
               data-element-key={item.id}
-              className="text-slate-900 dark:text-white relative cursor-default select-none p-2 rounded-xl"
+              tone="strong"
+              padding="2"
+              cursor="default"
+              noSelect
+              position="relative"
+              className="rounded-xl"
               value={item}
               key={item.id}
             >
               {({ selected, focus }) => (
                 <>
-                  <span
-                    className={joinClassNames(
-                      focus ? "bg-slate-900/10 dark:bg-white/20" : "",
-                      "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
-                    )}
+                  <Text
+                    underneath="hover"
+                    layout="row"
+                    rounded="xl"
+                    position="absolute"
+                    fullWidth
+                    edges="row"
+                    pe="2"
+                    insetTo="end"
+                    behind
+                    className={focus ? "bg-slate-900/10 dark:bg-white/20" : ""}
                   />
                   <Row gap="2">
                     <ModelAndProviderIcons
@@ -161,24 +193,34 @@ function ModelSelector({
                       defaultURL={item.iconUrl}
                       size="rounded-small"
                     />
-                    <span
-                      className={joinClassNames(
-                        selected ? "font-semibold" : "font-normal",
-                        size === "small" ? "text-base sm:text-sm" : "text-base",
-                        "block truncate antialiased text-slate-900 dark:text-white",
-                      )}
+                    <Text
+                      tone="strong"
+                      scale="base"
+                      truncate
+                      block
+                      antialiased
+                      weight={selected ? "semibold" : "normal"}
+                      className={size === "small" ? "sm:text-sm" : ""}
                     >
                       {item.title}
-                    </span>
+                    </Text>
                   </Row>
                   {selected ? (
-                    <span className="text-blue-600 dark:text-blue-500 absolute inset-y-0 end-0 flex items-center pe-2">
+                    <Text
+                      layout="row"
+                      tone="accent"
+                      position="absolute"
+                      edges="row"
+                      pe="2"
+                      insetTo="end"
+                      className="dark:text-blue-500"
+                    >
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    </Text>
                   ) : null}
                 </>
               )}
-            </ComboboxOption>
+            </OptionRow>
           ))}
           {items.length === 0 && text !== "" && (
             <Stack
@@ -186,7 +228,7 @@ function ModelSelector({
               antialiased
               cursor="default"
               padding="2"
-              className="text-slate-600 dark:text-slate-400"
+              tone="body"
             >
               <Trans id="ensdru" /* Nothing found for */ />
               {' "'}
@@ -194,7 +236,7 @@ function ModelSelector({
             </Stack>
           )}
         </Stack>
-      </ComboboxOptions>
+      </OptionList>
     </Combobox>
   );
 }

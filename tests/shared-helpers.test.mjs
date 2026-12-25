@@ -36,3 +36,14 @@ test("a function that joins differently is left alone", () => {
   const code = 'function cx(...names) {\n  return names.filter(Boolean).join(",");\n}\nexport const A = cx("a", "b");\n';
   assert.match(share({ "a/A.jsx": code }).read("a/A.jsx"), /join\(","\)/);
 });
+
+test("the bundler's `process` import becomes the plain global", () => {
+  const r = share({
+    "Env.jsx": 'import * as P from "process";\nexport const env = { get APP_ENV() { return P.default.env.APP_ENV; } };\n',
+    "Taken.jsx": 'import * as P from "process";\nexport const run = (process) => process(P.default.env.APP_ENV);\n',
+    "Whole.jsx": 'import * as P from "process";\nexport const all = P;\n',
+  });
+  assert.match(r.read("Env.jsx"), /^export const env = .* return process\.env\.APP_ENV; /);
+  assert.equal(r.stats.process, 1);
+  for (const f of ["Taken.jsx", "Whole.jsx"]) assert.match(r.read(f), /import \* as P from "process"/);
+});

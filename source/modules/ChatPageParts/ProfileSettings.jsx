@@ -270,7 +270,16 @@ export function ProfileSettings({ hostConfig, onDone }) {
               />
             </Stack>
             <Row align="start" gap="4">
-              <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
+              <Stack
+                fill="slate"
+                layout="row"
+                align="center"
+                justify="center"
+                noShrink
+                rounded="xl"
+                overflow="hidden"
+                className="w-[72px] h-[72px] text-slate-400"
+              >
                 {selectedProfile.picURL ? (
                   <img
                     src={selectedProfile.picURL}
@@ -280,7 +289,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 ) : (
                   <UserOutlineIcon className="h-8 w-8" />
                 )}
-              </div>
+              </Stack>
               <Stack minZero grow space="2">
                 <FormLabel data-element-id="profile-setting-image">
                   <Trans id="evVq27" /* Profile image */ />
@@ -473,7 +482,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 >
                   <Stack position="relative">
                     {found?.id === userProfile.id ? (
-                      <button
+                      <Button
                         data-element-id="profile-setting-deselect-profile-button"
                         type="button"
                         aria-label={CoreI18n._({
@@ -483,11 +492,19 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         data-tooltip-content={CoreI18n._({
                           id: "8J70rq" /* Click to deselect the profile */,
                         })}
-                        className="absolute top-2 end-2 z-10 -m-2 rounded-full p-2 text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 focus-visible:outline-blue-600"
+                        tone="positive"
+                        rounded="full"
+                        padding="iconMd"
+                        position="absolute"
+                        layer="10"
+                        outlineColor="blue"
+                        edge="top2"
+                        pull="2"
+                        className="end-2 hover:text-green-700 dark:hover:text-green-300"
                         onClick={handleClick}
                       >
                         <CheckCircleFilledIcon className="h-5 w-5" />
-                      </button>
+                      </Button>
                     ) : null}
                     <Button
                       data-element-id="profile-setting-select-profile-button"
@@ -510,7 +527,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       overflowHidden
                       outlineOffset
                       ring
-                      className="border-slate-200 dark:border-slate-700 h-full group hover:bg-slate-900/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-600"
+                      line="slate"
+                      group
+                      outlineColor="blue"
+                      outlineWidth="2"
+                      fullHeight
+                      className="hover:bg-slate-900/5 dark:hover:bg-white/5"
                       onClick={() => {
                         setUserProfiles(
                           userProfiles.map((userProfile2) => ({
@@ -562,7 +584,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       layout="row"
                       gap="1"
                       fullWidth
-                      className="justify-center"
+                      justify="center"
                     >
                       {hasMatchingProviderSetting(userProfile) ? (
                         <span
@@ -597,7 +619,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         box="square"
                         outlineOffset
                         ring
-                        className="h-9 hover:bg-slate-900/10 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-600"
+                        hoverFill="glassSoft"
+                        h="9"
+                        outlineColor="blue"
+                        outlineWidth="2"
                         onClick={() => {
                           setSelectedProfile(userProfile);
                         }}
@@ -620,7 +645,16 @@ export function ProfileSettings({ hostConfig, onDone }) {
                             ),
                           );
                         }}
-                        className="h-9 px-2.5 flex items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                        layout="rowCenter"
+                        hoverFill="glassSoft"
+                        rounded="lg"
+                        transition="colors"
+                        outlineOffset
+                        ring
+                        h="9"
+                        outlineColor="blue"
+                        outlineWidth="2"
+                        px="2.5"
                         confirmText={() => (
                           <Text
                             data-tooltip-id="global"
@@ -657,7 +691,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 box="square"
                 cursor="pointer"
                 border
-                className="border-dashed border-blue-600 dark:border-blue-400 group hover:bg-slate-900/5 dark:hover:bg-white/5"
+                line="blueStrong"
+                group
+                className="border-dashed dark:border-blue-400 hover:bg-slate-900/5 dark:hover:bg-white/5"
                 onClick={() => {
                   const selectedProfile = {
                     id: uuidv4(),

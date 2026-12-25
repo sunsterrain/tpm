@@ -293,13 +293,7 @@ function McpConnectorDialog({ connectionID }) {
       {found ? (
         <Stack mt="4">
           {showRow ? (
-            <Row
-              justify="end"
-              gap="2"
-              textSize="sm"
-              className="text-slate-500 dark:text-slate-400"
-              mb="2"
-            >
+            <Row justify="end" gap="2" textSize="sm" tone="soft" mb="2">
               <LoadingSpinner />
               <span>
                 <Trans id="7AVlR_" /* Authenticating, please wait... */ />

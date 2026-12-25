@@ -42,6 +42,8 @@ import { Column } from "../components/ui/Column.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export const MarkdownEditor = ({
   defaultValue,
   value,
@@ -186,7 +188,7 @@ export const MarkdownEditor = ({
           </Stack>
         </AppDialog>
         {isRaw ? (
-          <textarea
+          <TextAreaField
             data-element-id="markdown-editor-raw-textarea"
             ref={textareaRef}
             aria-label={i18n._({
@@ -220,18 +222,27 @@ export const MarkdownEditor = ({
               };
               handleChange(event.target.value);
             }}
-            className="mt-4 min-h-[240px] w-full grow resize-none border-0 bg-transparent p-2 font-mono text-sm text-inherit outline-none focus:ring-0"
+            fullWidth
+            text="sm"
+            fixedSize
+            fill="clear"
+            mt="4"
+            mono
+            noBorder
+            p="2"
+            className="min-h-[240px] grow text-inherit outline-none focus:ring-0"
           />
         ) : null}
         <RichTextPlugin
           contentEditable={
-            <div
+            <Box
               data-element-id="markdown-editor-rich-panel"
               ref={editorRef}
-              className={joinClassNames(
-                "markdown-editor mt-4 relative grow",
-                isRaw ? "hidden" : "",
-              )}
+              position="relative"
+              mt="4"
+              growToFill
+              hidden={isRaw}
+              className="markdown-editor"
               onClick={() => {
                 setCount((previousCount) => previousCount + 1);
               }}
@@ -240,7 +251,7 @@ export const MarkdownEditor = ({
                 data-element-id="markdown-editor-rich-input"
                 className="markdown-editor-content isolate prose outline-none p-2 dark:prose-invert break-words prose-sm tm-table !max-w-none"
               />
-            </div>
+            </Box>
           }
           ErrorBoundary={LexicalErrorBoundary}
         />

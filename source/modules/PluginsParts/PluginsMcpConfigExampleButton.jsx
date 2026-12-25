@@ -57,13 +57,7 @@ export function PluginsMcpConfigExampleButton({
     } catch (error) {}
   }, [json, parser]);
   return (
-    <Stack
-      space="4"
-      padding="4"
-      rounded="xl"
-      bordered
-      className="border-slate-200 dark:border-white/10"
-    >
+    <Stack space="4" padding="4" rounded="xl" bordered line="slateGlass">
       <Stack space="2">
         <FieldHeading
           label={
@@ -148,7 +142,7 @@ export function PluginsMcpConfigExampleButton({
                   })
             }
             disabled={disabled || !handleParser}
-            className="!text-sm"
+            text="sm"
           >
             <CheckIcon className="w-4 h-4" />
             <span>
@@ -166,7 +160,7 @@ export function PluginsMcpConfigExampleButton({
               );
             }}
             disabled={disabled}
-            className="!text-sm"
+            text="sm"
           >
             <CloseIcon className="w-4 h-4" />
             <span>

@@ -181,9 +181,17 @@ export function CustomModelEditor({
     <div>
       <ModelFieldLabel>{label}</ModelFieldLabel>
       <Stack position="relative">
-        <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
+        <Stack
+          layout="row"
+          align="center"
+          position="absolute"
+          edges="row"
+          clickThrough
+          ps="3"
+          insetTo="start"
+        >
           <Text tone="captionGray">$</Text>
-        </div>
+        </Stack>
         <input
           data-element-id="custom-model-pricing-input"
           data-element-key={id}
@@ -203,11 +211,19 @@ export function CustomModelEditor({
           }
           disabled={locked}
         />
-        <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3">
+        <Stack
+          layout="row"
+          align="center"
+          position="absolute"
+          edges="row"
+          clickThrough
+          pe="3"
+          insetTo="end"
+        >
           <Text tone="captionGray" scale="xs">
             <Trans id="Ks7fJG" /* / 1M tokens */ />
           </Text>
-        </div>
+        </Stack>
       </Stack>
     </div>
   );
@@ -351,9 +367,22 @@ export function CustomModelEditor({
           />
         </Paragraph>
       ) : null}
-      <div
+      <Stack
         ref={divRef}
-        className="sticky bottom-0 z-10 flex flex-col gap-3 flex-wrap -mx-1 mt-4 px-1 pt-4 pb-1 border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-zinc-900"
+        layout="column"
+        line="gray"
+        fill="page"
+        gap="3"
+        position="sticky"
+        mt="4"
+        pb="1"
+        pt="4"
+        px="1"
+        borderTop
+        wrapItems
+        layer="10"
+        insetTo="bottom"
+        className="-mx-1"
       >
         {text ? (
           <Paragraph scale="sm" tone="danger">
@@ -407,7 +436,7 @@ export function CustomModelEditor({
             </ThemedButton>
           )}
         </Row>
-      </div>
+      </Stack>
     </Stack>
   );
 }

@@ -4,15 +4,7 @@ import { PinOutlineIcon } from "../../icons/PinOutlineIcon.jsx";
 import { TitleWithDescription } from "../../ChatPage.jsx";
 import { SearchIcon } from "../../icons/ClockSearchAndUtilityIcons.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
-import {
-  Combobox,
-  ComboboxInput,
-  ComboboxOptions,
-  ComboboxOption,
-  Field,
-  Label,
-  Switch,
-} from "@headlessui/react";
+import { Combobox, Field, Label, Switch } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -27,6 +19,9 @@ import { IconButton } from "../../components/ui/IconButton.jsx";
 import { KeyboardKey } from "../../components/common/KeyboardKey.jsx";
 import { ResultGroup } from "../../components/blocks/ResultGroup.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { ComboboxField } from "../../components/ui/ComboboxField.jsx";
+import { OptionList } from "../../components/ui/OptionList.jsx";
+import { OptionRow } from "../../components/ui/OptionRow.jsx";
 export function SearchInput({
   closeSearch,
   onSelected,
@@ -68,16 +63,17 @@ export function SearchInput({
       {({ activeOption }) => (
         <Column gap="2" className="max-h-[calc(100vh-200px)]">
           {isChatFeatureEnabled("commandK", chatFeatures) ? (
-            <Row
-              shrinkNone
-              antialiased
-              rounded="xl"
-              position="relative"
-              className="h-11"
-            >
-              <ComboboxInput
+            <Row shrinkNone antialiased rounded="xl" position="relative" h="11">
+              <ComboboxField
                 data-element-id="search-input"
-                className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
+                variant="insetSelect"
+                layout="plain"
+                rounded="xl"
+                fullWidth
+                text="base"
+                ps="10"
+                pe="2"
+                fullHeight
                 type="search"
                 onChange={(event) => {
                   setText(event.target.value);
@@ -101,11 +97,13 @@ export function SearchInput({
             </Row>
           ) : null}
           <Stack overflow="yAuto" scrollbar>
-            <ComboboxOptions
+            <OptionList
               data-element-id="search-results-list"
               as="div"
               static={true}
-              className="w-full text-base focus:outline-none sm:text-sm"
+              textSize="fine"
+              width="full"
+              quiet
             >
               {searchText.length >= 1 ? (
                 <div className="h-[300px] mt-2">
@@ -124,11 +122,18 @@ export function SearchInput({
                         <ResultGroup title={<Trans id="__nm2_" /* Models */ />}>
                           {matchingChats.map((item) => (
                             <div key={item.id}>
-                              <ComboboxOption
+                              <OptionRow
                                 data-element-id="search-model-option"
                                 data-element-key={item.id}
                                 as="div"
-                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                highlight="popup"
+                                text="menu"
+                                padding="menu"
+                                tone="strong"
+                                rounded="tenPx"
+                                gap="2"
+                                cursor="default"
+                                transition="colors"
                                 value={item}
                               >
                                 <TitleWithDescription
@@ -139,7 +144,7 @@ export function SearchInput({
                                     },
                                   })}
                                 />
-                              </ComboboxOption>
+                              </OptionRow>
                             </div>
                           ))}
                         </ResultGroup>
@@ -150,11 +155,18 @@ export function SearchInput({
                         >
                           {libraryResults.prompts.map((prompt) => (
                             <div key={prompt.id}>
-                              <ComboboxOption
+                              <OptionRow
                                 data-element-id="search-prompt-option"
                                 data-element-key={prompt.id}
                                 as="div"
-                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                highlight="popup"
+                                text="menu"
+                                padding="menu"
+                                tone="strong"
+                                rounded="tenPx"
+                                gap="2"
+                                cursor="default"
+                                transition="colors"
                                 value={{
                                   ...prompt,
                                   type: "prompt",
@@ -171,7 +183,7 @@ export function SearchInput({
                                     prompt.description?.substring(0, 50)
                                   }
                                 />
-                              </ComboboxOption>
+                              </OptionRow>
                             </div>
                           ))}
                         </ResultGroup>
@@ -182,11 +194,18 @@ export function SearchInput({
                         >
                           {libraryResults.characters.map((character) => (
                             <div key={character.id}>
-                              <ComboboxOption
+                              <OptionRow
                                 data-element-id="search-agent-option"
                                 data-element-key={character.id}
                                 as="div"
-                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                highlight="popup"
+                                text="menu"
+                                padding="menu"
+                                tone="strong"
+                                rounded="tenPx"
+                                gap="2"
+                                cursor="default"
+                                transition="colors"
                                 value={{
                                   ...character,
                                   type: "character",
@@ -203,7 +222,7 @@ export function SearchInput({
                                     character.description?.substring(0, 50)
                                   }
                                 />
-                              </ComboboxOption>
+                              </OptionRow>
                             </div>
                           ))}
                         </ResultGroup>
@@ -212,11 +231,18 @@ export function SearchInput({
                         <ResultGroup title={<Trans id="8Q-lLG" /* Chats */ />}>
                           {chatResults.filteredChats.map((filteredChat) => (
                             <div key={filteredChat.id}>
-                              <ComboboxOption
+                              <OptionRow
                                 data-element-id="search-chat-option"
                                 data-element-key={filteredChat.id}
                                 as="div"
-                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                highlight="popup"
+                                text="menu"
+                                padding="menu"
+                                tone="strong"
+                                rounded="tenPx"
+                                gap="2"
+                                cursor="default"
+                                transition="colors"
                                 value={filteredChat}
                               >
                                 <TitleWithDescription
@@ -234,7 +260,7 @@ export function SearchInput({
                                     filteredChat.preview?.substring(0, 50)
                                   }
                                 />
-                              </ComboboxOption>
+                              </OptionRow>
                             </div>
                           ))}
                         </ResultGroup>
@@ -252,11 +278,18 @@ export function SearchInput({
                   {matchingNavItems?.length > 0 ? (
                     <div>
                       {matchingNavItems.map((item) => (
-                        <ComboboxOption
+                        <OptionRow
                           data-element-key={item.id}
                           data-element-id={`search-action-${item.id}`}
                           as="div"
-                          className="data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                          highlight="popup"
+                          layout="between"
+                          text="menu"
+                          rounded="tenPx"
+                          gap="2"
+                          fullWidth
+                          cursor="pointer"
+                          transition="colors"
                           value={{
                             action: item.id,
                           }}
@@ -266,7 +299,7 @@ export function SearchInput({
                             px="2"
                             py="2.5"
                             gap="2"
-                            className="text-start"
+                            align="start"
                             grow
                             scale="sm"
                             extraClassName="font-normal"
@@ -279,11 +312,7 @@ export function SearchInput({
                               <OrangeDot />
                             ) : null}
                             {renderShortcut && item.shortcutID ? (
-                              <Text
-                                className="font-normal"
-                                tone="soft"
-                                scale="xs"
-                              >
+                              <Text weight="normal" tone="soft" scale="xs">
                                 {renderShortcut(item.shortcutID)}
                               </Text>
                             ) : null}
@@ -335,24 +364,37 @@ export function SearchInput({
                               )}
                             </IconButton>
                           </Stack>
-                        </ComboboxOption>
+                        </OptionRow>
                       ))}
                     </div>
                   ) : null}
                   {matchingNavItems?.length > 0 &&
                   matchingToggleItems?.length > 0 ? (
-                    <span
+                    <Text
                       aria-hidden="true"
-                      className="border-t border-slate-200 dark:border-slate-700 my-2 block"
+                      line="slate"
+                      block
+                      my="2"
+                      className="border-t"
                     />
                   ) : null}
                   {matchingToggleItems?.length > 0 ? (
                     <div>
                       {matchingToggleItems.map((item) => (
-                        <div
+                        <Stack
                           data-element-id="search-toggle-action-item"
                           data-element-key={item.id}
-                          className="gap-1 flex items-center justify-between cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] sm:text-sm font-normal text-base active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                          highlight="menuRow"
+                          textSize="field"
+                          tone="strong"
+                          layout="row"
+                          align="center"
+                          justify="between"
+                          gap="1"
+                          rounded="tenPx"
+                          weight="normal"
+                          cursor="default"
+                          transition="colors"
                           key={item.id}
                         >
                           <Field className="flex-1 flex items-center flex-shrink-0 gap-x-2">
@@ -368,11 +410,7 @@ export function SearchInput({
                                 />
                               ) : null}
                               {renderShortcut && item.shortcutID ? (
-                                <Text
-                                  className="font-normal"
-                                  tone="soft"
-                                  scale="xs"
-                                >
+                                <Text weight="normal" tone="soft" scale="xs">
                                   {renderShortcut(item.shortcutID)}
                                 </Text>
                               ) : null}
@@ -402,18 +440,23 @@ export function SearchInput({
                                     })}{" "}
                                 {i18n._(item.titleMsg)}
                               </ScreenReaderText>
-                              <span
+                              <Text
                                 aria-hidden="true"
                                 style={{
                                   transform: toggleActions[item.id].enabled
                                     ? "translateX(19px)"
                                     : "translateX(3px)",
                                 }}
+                                box="4"
+                                rounded="full"
+                                inlineBlock
+                                transition="all"
+                                clickThrough
                                 className={joinClassNames(
+                                  "transform ring-0 duration-200 ease-in-out",
                                   toggleActions[item.id].enabled
                                     ? "bg-white"
                                     : "bg-slate-600 dark:bg-slate-400",
-                                  "h-4 w-4 pointer-events-none inline-block transition-all transform rounded-full ring-0 duration-200 ease-in-out",
                                 )}
                               />
                             </Switch>
@@ -457,7 +500,7 @@ export function SearchInput({
                               layout="inlineCenter"
                               transition="colors"
                               outlineOffset
-                              className="w-fit"
+                              w="fit"
                             >
                               {hiddenInputActions.includes(item.id) ? (
                                 <PinOutlineIcon className="w-[18px] h-[18px] shrink-0" />
@@ -466,13 +509,13 @@ export function SearchInput({
                               )}
                             </IconButton>
                           </Stack>
-                        </div>
+                        </Stack>
                       ))}
                     </div>
                   ) : null}
                 </>
               )}
-            </ComboboxOptions>
+            </OptionList>
           </Stack>
           {showFooter && (
             <Stack

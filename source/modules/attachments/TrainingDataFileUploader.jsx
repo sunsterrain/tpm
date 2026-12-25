@@ -6,7 +6,6 @@ import { memo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { PaperclipIcon } from "../ChatStorage.jsx";
 import { filesToAttachments } from "./AttachmentContentBuilders.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useFileUploader } from "../ModelResponse.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
@@ -136,10 +135,12 @@ const TrainingDataFileUploader = memo(function ({
         transition="all"
         noShrink
         disabledCursor
-        className={joinClassNames(
-          "py-1 px-1 text-blue-500 hover:text-blue-600 disabled:text-gray-500",
-          isDisabled ? "cursor-default" : "cursor-pointer",
-        )}
+        padding="y1"
+        tone="accentLight"
+        px="1"
+        disabledTone="gray"
+        cursor={isDisabled ? "default" : "pointer"}
+        className="hover:text-blue-600"
         onClick={() => inputRef.current?.click()}
       >
         {isDisabled ? (

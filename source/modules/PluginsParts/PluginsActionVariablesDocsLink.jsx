@@ -120,12 +120,7 @@ export function PluginsActionVariablesDocsLink({
       </MutedText>
       {hideDetails ? null : (
         <>
-          <Column
-            responsiveRow
-            align="stretch"
-            className="sm:items-end"
-            gap="3"
-          >
+          <Column responsiveRow align="stretch" alignSm="end" gap="3">
             <Stack noShrink fullWidth className="sm:w-40" space="2">
               <FormLabel as="div">
                 <Trans id="bHXYoC" /* HTTP Method */ />
@@ -381,7 +376,7 @@ export function PluginsActionVariablesDocsLink({
             runTest();
           }}
           type="submit"
-          className="!text-sm"
+          text="sm"
           disabled={isDisabled}
         >
           {isDisabled ? (

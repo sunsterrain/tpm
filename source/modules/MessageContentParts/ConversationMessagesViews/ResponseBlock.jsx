@@ -34,6 +34,9 @@ import { Row } from "../../components/ui/Row.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { GrayItalicNote } from "../../components/common/GrayItalicNote.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { SummaryLine } from "../../components/ui/SummaryLine.jsx";
 export function ResponseBlock({
   message,
   showAvatar,
@@ -111,24 +114,30 @@ export function ResponseBlock({
 }) {
   return (
     <ArtifactErrorBoundary>
-      <div
+      <Box
         data-element-id="response-block"
         data-element-key={message.uuid}
         data-message-role={message.role}
+        position="relative"
+        mx="auto"
+        py="2"
+        group
+        transition="all"
+        pe="2"
+        ps={(showAvatar && !selectMode) || selectMode ? "12" : "2"}
+        opacity={message.contextClearedAt && !selectMode ? "half" : undefined}
+        cursor={selectMode ? "pointer" : undefined}
+        rounded={selectMode ? undefined : "2xl"}
         className={joinClassNames(
-          (showAvatar && !selectMode) || selectMode ? "ps-12" : "ps-2",
-          "pe-2 relative response-block scroll-mt-32 py-2 group",
-          message.contextClearedAt && !selectMode ? "opacity-50" : "",
+          "response-block scroll-mt-32",
+          selectMode && responseSelected
+            ? "bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+            : "",
           isPinned
             ? "bg-yellow-50 hover:bg-yellow-50 dark:bg-opacity-10 dark:bg-yellow-300 is-pinned my-6"
             : renderOnlyPart !== "thinking"
               ? "hover:bg-[rgba(0,0,0,0.02)] dark:hover:bg-white/5"
               : "",
-          selectMode && responseSelected
-            ? "bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-50 dark:hover:bg-blue-900/20"
-            : "",
-          selectMode ? "cursor-pointer" : " rounded-2xl",
-          "mx-auto transition-all",
         )}
         style={{
           maxWidth: contentWidth,
@@ -144,9 +153,12 @@ export function ResponseBlock({
         }
       >
         {selectMode ? (
-          <div
+          <Box
             data-element-id="response-select-panel"
-            className="absolute top-2 start-2 z-10"
+            position="absolute"
+            layer="10"
+            edge="top2"
+            className="start-2"
             onClick={(event) => event.stopPropagation()}
           >
             <LabeledCheckbox
@@ -160,7 +172,7 @@ export function ResponseBlock({
               }}
               containerClassName="relative z-10"
             />
-          </div>
+          </Box>
         ) : null}
         {isPinned && (
           <PinFilledIcon
@@ -169,12 +181,14 @@ export function ResponseBlock({
           />
         )}
         {!showAvatar || invisibleAvatar || selectMode ? null : (
-          <div
+          <Box
             data-element-id="chat-avatar-container"
-            className={joinClassNames("absolute top-2 start-2")}
+            position="absolute"
+            edge="top2"
+            className="start-2"
           >
             {renderAvatar?.(message)}
-          </div>
+          </Box>
         )}
         {!isEditting && showActions && !selectMode && inView ? (
           <MessageItem
@@ -224,14 +238,22 @@ export function ResponseBlock({
                 <div>
                   <Row
                     textSize="sm"
-                    className="text-gray-500"
+                    tone="captionGray"
                     align="start"
                     justify="start"
                     gap="2"
                   >
-                    <div className="w-9 h-9 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center flex-shrink-0">
+                    <Stack
+                      fill="gray"
+                      box="9"
+                      layout="row"
+                      align="center"
+                      justify="center"
+                      rounded="md"
+                      shrinkNone
+                    >
                       <PaperclipIcon className="w-4 h-4" />
-                    </div>
+                    </Stack>
                     <div>
                       <Stack weight="semibold">
                         {message.metadata?.name ? (
@@ -272,30 +294,38 @@ export function ResponseBlock({
               )}
               {isEditting ? (
                 <>
-                  <Stack
-                    my="2"
-                    className="text-slate-600 dark:text-slate-400"
-                    textSize="xs"
-                    weight="normal"
-                  >
+                  <Stack my="2" tone="body" textSize="xs" weight="normal">
                     <Trans
                       id="1w2Cpf" /* If you want to preserve this conversation, you can start a new chat from this point. */
                     />
                   </Stack>
-                  <button
+                  <Button
                     data-element-id="fork-chat-button"
                     onClick={() =>
                       onForkChat(index, {
                         defaultEditting: true,
                       })
                     }
-                    className="dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 focus-visible:outline-offset-2 focus-visible:outline-slate-500 hover:bg-slate-900/80 active:bg-slate-900/75 h-9 text-center text-white text-sm font-semibold leading-5 ps-2.5 pe-3.5 bg-slate-900 rounded-lg fork-chat-button inline-flex items-center justify-center transition-all group space-x-1.5"
+                    variant="ink"
+                    layout="inlineCenter"
+                    slateOutline
+                    rounded="lg"
+                    weight="semibold"
+                    transition="all"
+                    scale="sm"
+                    align="center"
+                    outlineOffset
+                    group
+                    ps="2.5"
+                    h="9"
+                    leading="5"
+                    className="pe-3.5 fork-chat-button space-x-1.5"
                   >
                     <BranchSplitIcon className="w-[18px] h-[18px]" />
                     <span>
                       <Trans id="JRJf8U" /* Fork Chat */ />
                     </span>
-                  </button>
+                  </Button>
                   <Tooltip anchorSelect=".fork-chat-button" place="top">
                     <Trans id="d9HU83" /* Start a new chat from here */ />
                   </Tooltip>
@@ -306,7 +336,7 @@ export function ResponseBlock({
             <div>
               {message.content !== null ? (
                 <>
-                  <Stack className="text-gray-500" textSize="xs" mb="1">
+                  <Stack tone="captionGray" textSize="xs" mb="1">
                     <Trans id="Fi2lyo" /* Raw response: */ />
                   </Stack>
                   <RawContentPreview rawContent={rawContent} />
@@ -314,7 +344,7 @@ export function ResponseBlock({
               ) : null}
               {isMissing3 && message.function_call ? (
                 <>
-                  <Stack className="text-gray-500" textSize="xs" mb="1">
+                  <Stack tone="captionGray" textSize="xs" mb="1">
                     <Trans
                       id="to1iY8"
                       /* Function Call: <0>{functionCallName}</0> */ values={{
@@ -332,7 +362,7 @@ export function ResponseBlock({
               ) : null}
               {isMissing3 && message.tool_calls ? (
                 <>
-                  <Stack className="text-gray-500" textSize="xs" mb="1">
+                  <Stack tone="captionGray" textSize="xs" mb="1">
                     <Trans id="d8cGhk" /* Tool Call: */ />
                   </Stack>
                   <RawContentPreview
@@ -420,13 +450,19 @@ export function ResponseBlock({
                   />
                 ) : (
                   <details>
-                    <summary className="hover:underline cursor-pointer font-semibold text-gray-500 text-sm">
+                    <SummaryLine
+                      tone="captionGray"
+                      scale="sm"
+                      weight="semibold"
+                      cursor="pointer"
+                      underlineOnHover
+                    >
                       <span>
                         <Trans id="RD6AE9" /* Result */ />
                       </span>
                       <Stack
                         truncate
-                        className="italic"
+                        italic
                         textSize="xs"
                         fullWidth
                         weight="normal"
@@ -435,7 +471,7 @@ export function ResponseBlock({
                           ? message.content
                           : JSON.stringify(message.content)}
                       </Stack>
-                    </summary>
+                    </SummaryLine>
                     {Array.isArray(message.content) ? (
                       <Stack my="4" space="2">
                         {message.content.map((block, index) => (
@@ -473,15 +509,23 @@ export function ResponseBlock({
                   >
                     {isMissing3 && message.function_call ? (
                       <Row align="start" justify="start" gap="2" fullWidth>
-                        <div className="w-9 h-9 bg-gray-200 rounded-md  flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-700 overflow-hidden">
-                          <PluginIcon size="regular" plugin={functionInfo} />
-                        </div>
                         <Stack
-                          textSize="xs"
-                          className="text-slate-600 dark:text-slate-400"
-                          truncate
-                          fullWidth
+                          fill="gray"
+                          box="9"
+                          layout="row"
+                          align="center"
+                          justify="center"
+                          rounded="md"
+                          overflow="hidden"
+                          group
+                          tone="captionGray"
+                          transition="all"
+                          fixedSize
+                          className="active:bg-gray-200"
                         >
+                          <PluginIcon size="regular" plugin={functionInfo} />
+                        </Stack>
+                        <Stack textSize="xs" tone="body" truncate fullWidth>
                           <div>
                             <Trans
                               id="fgipLP"
@@ -566,12 +610,12 @@ export function ResponseBlock({
               gap="1"
               textSize="sm"
               mt="2"
-              className={joinClassNames(
-                "text-gray-500 -ms-10 sm:ms-0",
-                disabled || message.contextClearedAt
-                  ? "opacity-50 pointer-events-none"
-                  : "",
-              )}
+              tone="captionGray"
+              clickThrough={disabled || message.contextClearedAt}
+              opacity={
+                disabled || message.contextClearedAt ? "half" : undefined
+              }
+              className="-ms-10 sm:ms-0"
             >
               <button
                 data-element-id="response-thread-previous-button"
@@ -611,7 +655,7 @@ export function ResponseBlock({
         {isTruncated && message.finish === "incomplete" ? (
           <MessageContentView />
         ) : null}
-      </div>
+      </Box>
       {sources.length > 0 || fileAttachments.length > 0 ? (
         <SearchSourcesPopover
           containerRef={containerRef}

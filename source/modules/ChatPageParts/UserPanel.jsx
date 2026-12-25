@@ -41,6 +41,7 @@ import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
 export function UserPanel({
   hostConfig,
   setOpenBackupSync,
@@ -103,7 +104,10 @@ export function UserPanel({
                 padding="icon"
                 box="square"
                 cursor="default"
-                className="h-11 md:h-14 px-0.5 md:py-2 flex-col bg-white/20 focus:outline-0"
+                fill="whiteGlassStrong"
+                h="11"
+                noOutline
+                className="md:h-14 px-0.5 md:py-2 flex-col"
               >
                 <UserProfileImage />
                 <ScreenReaderText>
@@ -128,18 +132,27 @@ export function UserPanel({
               ) : (
                 <ConfirmationButton
                   data-element-id="user-panel-logout-button"
-                  className="cursor-default text-red-400"
+                  cursor="default"
+                  className="text-red-400"
                   onConfirmed={handleConfirmed}
                 >
-                  <span
+                  <Text
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "nOhz3x" /* Logout */,
                     })}
-                    className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/20 transition hover:text-red-500 text-white/50 cursor-default"
+                    layout="row"
+                    box="10"
+                    tone="whiteFaint"
+                    rounded="full"
+                    transition="some"
+                    justify="center"
+                    cursor="default"
+                    hoverFill="whiteGlassPlain"
+                    className="hover:text-red-500"
                   >
                     <SignInIcon className="w-5 h-5 -ms-1" />
-                  </span>
+                  </Text>
                 </ConfirmationButton>
               )
             ) : null}
@@ -185,7 +198,7 @@ export function UserPanel({
               cloudTokenPayload?.user ? (
                 <SplitRow
                   fullWidth
-                  className="text-white/80"
+                  tone="whiteSoft"
                   rounded="md"
                   extraClassName="bg-white/10"
                   gap="0"
@@ -197,7 +210,7 @@ export function UserPanel({
                     padding="md"
                     grow
                     align="start"
-                    className="hover:bg-white/20"
+                    hoverFill="white"
                     transition="colors"
                     rounded="md"
                     layout="rowStart"
@@ -208,7 +221,7 @@ export function UserPanel({
                       <Trans id="l51yT8" /* Manage Cloud Sync */ />
                     </span>
                   </Button>
-                  <InlineRow gap="1" className="w-10 h-8 justify-center">
+                  <InlineRow gap="1" h="8" w="10" justify="center">
                     <WorkspaceQuickSyncButton />
                     <SyncStatusIndicator />
                   </InlineRow>
@@ -275,31 +288,53 @@ export function UserPanel({
                   </span>
                 </GlassMenuButton>
                 {licensePayload?.payload?.plan && (
-                  <a
+                  <Anchor
                     data-element-id="user-panel-apps-link"
                     href="/apps"
                     target="_blank"
-                    className="cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2"
+                    layout="rowStart"
+                    tone="whiteSoft"
+                    gap="2"
+                    rounded="md"
+                    px="4"
+                    py="2"
+                    fullWidth
+                    fill="whiteGlass"
+                    transition="colors"
+                    align="start"
+                    cursor="default"
+                    hoverFill="whiteGlassPlain"
                   >
                     <InstallDesktopIcon className="h-4 w-4 text-gray-300 shrink-0" />
                     <Trans id="n4vt3Q" /* Download app */ />
-                  </a>
+                  </Anchor>
                 )}
               </Row>
             )}
             {hostConfig.hosted || hostConfig.managed ? null : (
               <Row gap="2">
-                <a
+                <Anchor
                   data-element-id="user-panel-teams-link"
                   href="https://custom.typingmind.com?utm_source=tm_for_team"
                   target="_blank"
-                  className="cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2"
+                  layout="rowStart"
+                  tone="whiteSoft"
+                  gap="2"
+                  rounded="md"
+                  px="4"
+                  py="2"
+                  fullWidth
+                  fill="whiteGlass"
+                  transition="colors"
+                  align="start"
+                  cursor="default"
+                  hoverFill="whiteGlassPlain"
                 >
                   <img src="/logo.png" className="h-4 w-4 rounded-sm" />
                   <span>
                     <Trans id="qKkQ0P" /* TypingMind for Teams */ />
                   </span>
-                </a>
+                </Anchor>
               </Row>
             )}
             {hostConfig.hosted ? (
@@ -317,11 +352,7 @@ export function UserPanel({
         <Stack padding="4">
           <SplitRow gap="2">
             <div className="text-[11px] leading-4">
-              <Stack
-                className="text-white/50"
-                weight="normal"
-                textAlign="start"
-              >
+              <Stack tone="whiteFaint" weight="normal" textAlign="start">
                 {hostConfig.hosted ? (
                   hostConfig.brand
                 ) : (
@@ -437,11 +468,7 @@ export function UserPanel({
                   ) : null}
                 </div>
               ) : (
-                <Stack
-                  className="text-white/50"
-                  textAlign="start"
-                  weight="normal"
-                >
+                <Stack tone="whiteFaint" textAlign="start" weight="normal">
                   <TextLink
                     data-element-id="user-panel-privacy-link"
                     variant="hoverUnderline"

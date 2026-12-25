@@ -8,6 +8,7 @@ import { RangeSlider } from "../components/ui/RangeSlider.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
+import { Box } from "../components/ui/Box.jsx";
 const useBrowserVoice = createPersistedState("useBrowserVoice");
 const useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate");
 const useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
@@ -179,11 +180,16 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
       </Stack>
     </Stack>
   ) : (
-    <div className="text-gray-500 p-4 text-center text-red-500">
+    <Box
+      padding="4"
+      textAlign="center"
+      tone="captionGray"
+      className="text-red-500"
+    >
       <Trans
         id="Wzyks2" /* Your browser does not support speech synthesis. */
       />
-    </div>
+    </Box>
   );
 }
 export { BrowserSpeechSettings };

@@ -89,7 +89,7 @@ export function SideChat({
 
 `;
   return (
-    <div
+    <Stack
       data-element-id="side-chat-window"
       style={{
         left: `${state.x}px`,
@@ -97,9 +97,19 @@ export function SideChat({
         width: `${rect.width}px`,
         height: `${rect.height}px`,
       }}
-      className="fixed bg-white border border-gray-300 rounded-2xl shadow-lg z-[200] overflow-hidden flex items-center justify-center flex-col dark:bg-black dark:border-gray-600"
+      layout="column"
+      line="grayStrong"
+      align="center"
+      justify="center"
+      position="fixed"
+      rounded="2xl"
+      overflow="hidden"
+      bordered
+      fill="white"
+      shadow="lg"
+      className="z-[200] dark:bg-black"
     >
-      <div
+      <Stack
         onMouseDown={(event) => {
           setIsDragging(true);
           ref.current = {
@@ -107,7 +117,19 @@ export function SideChat({
             y: event.clientY - state.y,
           };
         }}
-        className="cursor-move select-none px-4 py-4 bg-gray-50 border-b border-gray-200 rounded-t-xl flex items-center justify-center relative shrink-0 w-full dark:bg-gray-900 dark:border-gray-700"
+        line="gray"
+        fill="codeGray"
+        layout="row"
+        align="center"
+        justify="center"
+        fullWidth
+        noShrink
+        position="relative"
+        px="4"
+        py="4"
+        borderBottom
+        unselectable
+        className="cursor-move rounded-t-xl"
       >
         <Row gap="1" align="none">
           <GrayDot />
@@ -126,7 +148,9 @@ export function SideChat({
             padding="icon"
             cursor="pointer"
             position="absolute"
-            className="end-2 top-1/2 -translate-y-1/2 hover:bg-gray-200 dark:hover:bg-gray-700"
+            insetTo="middle"
+            edge="end2"
+            className="hover:bg-gray-200 dark:hover:bg-gray-700"
             aria-label={i18n._({
               id: "yz7wBu" /* Close */,
             })}
@@ -134,8 +158,8 @@ export function SideChat({
             <CloseIcon />
           </IconButton>
         )}
-      </div>
-      <Stack textSize="sm" className="grow" fullWidth>
+      </Stack>
+      <Stack textSize="sm" growToFill fullWidth>
         <EmbeddedChat
           maxHeight={`${rect.height - 40}px`}
           defaultModel={modelID}
@@ -154,7 +178,7 @@ export function SideChat({
           }}
         />
       </Stack>
-      <div
+      <Stack
         onMouseDown={(event) => {
           event.stopPropagation();
           setIsResizing(true);
@@ -165,13 +189,22 @@ export function SideChat({
             y: event.clientY,
           };
         }}
-        className="absolute bottom-0 right-0 w-6 h-6 pb-1 pr-1 cursor-se-resize group text-gray-300 flex items-center justify-center dark:text-gray-600"
+        box="6"
+        layout="row"
+        align="center"
+        justify="center"
+        position="absolute"
+        pb="1"
+        group
+        tone="grayPale"
+        insetTo="bottom"
+        className="right-0 pr-1 cursor-se-resize dark:text-gray-600"
         style={{
           touchAction: "none",
         }}
       >
         <ArrowTurnRightIcon className="scale-x-[-1] scale-y-[-1]" />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

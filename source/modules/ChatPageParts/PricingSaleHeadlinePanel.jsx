@@ -5,16 +5,32 @@ import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function PricingSaleHeadlinePanel({ campaign }) {
   const { percentOff, code, endDate, endDateShort } = campaign;
   return (
-    <div
+    <Box
       data-element-id="pricing-sale-headline-panel"
-      className="mx-auto mt-4 w-fit max-w-full rounded-2xl bg-gradient-to-r from-pink-500 to-red-600 px-3 py-2.5 text-center text-white sm:px-4 shadow-md shadow-red-500/20"
+      rounded="2xl"
+      textAlign="center"
+      mt="4"
+      mx="auto"
+      px="3"
+      py="2.5"
+      pxSm="4"
+      fitWidth
+      tone="white"
+      shadow="md"
+      maxWidth="full"
+      className="bg-gradient-to-r from-pink-500 to-red-600 shadow-red-500/20"
     >
-      <div
+      <Box
         dir="auto"
-        className="whitespace-nowrap text-xs font-bold leading-6 min-[360px]:text-sm sm:text-lg"
+        textSize="xs"
+        weight="bold"
+        leading="6"
+        nowrap
+        className="min-[360px]:text-sm sm:text-lg"
       >
         <Text hidden className="min-[360px]:inline" aria-hidden="true">
           {"🎉"}{" "}
@@ -27,26 +43,26 @@ export function PricingSaleHeadlinePanel({ campaign }) {
             percentOff,
           }}
         />
-      </div>
+      </Box>
       <CenteredRow
         mt="1"
         gapX="1.5"
-        className="whitespace-nowrap"
+        nowrap
         textSize="xs"
         extraClassName="text-white/90 sm:text-sm"
       >
-        <Text layout="inlineFlex" className="items-center" gap="1.5" nowrap>
-          <Text hidden className="sm:inline">
+        <Text layout="inlineFlex" alignItems="center" gap="1.5" nowrap>
+          <Text hidden from="smallInline">
             <Trans id="G5u0JQ" /* Use code */ />
           </Text>
-          <span className="hidden min-[360px]:inline sm:hidden">
+          <Text hidden from="onlyPhone" className="min-[360px]:inline">
             <Trans id="n1gUug" /* Code */ />
-          </span>
+          </Text>
           <CouponCodeCopyButton code={code} />
         </Text>
         <span aria-hidden="true">·</span>
         <Text nowrap>
-          <Text hidden className="sm:inline">
+          <Text hidden from="smallInline">
             <Trans
               id="Q-niJN"
               /* Ends {endDate} */ values={{
@@ -64,6 +80,6 @@ export function PricingSaleHeadlinePanel({ campaign }) {
           </MobileOnlyText>
         </Text>
       </CenteredRow>
-    </div>
+    </Box>
   );
 }

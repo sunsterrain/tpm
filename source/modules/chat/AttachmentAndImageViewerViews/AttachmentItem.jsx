@@ -14,6 +14,8 @@ import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Field } from "../../components/ui/Field.jsx";
 export function AttachmentItem({
   attachmentFile,
   metadata: $10,
@@ -50,11 +52,24 @@ export function AttachmentItem({
   onRemove,
 }) {
   return (
-    <div
+    <Stack
       data-element-id="attachment-item"
       data-element-key={attachmentFile.id || $10.localBlobID}
+      tone="strong"
+      fill="glass"
+      layout="row"
+      align="center"
+      gap="3"
+      position="relative"
+      padding="2"
+      rounded="xl"
+      bordered
+      line="slateLight"
+      transition="colors"
+      maxWidth="full"
+      isolate
       className={joinClassNames(
-        "group/attachment relative isolate flex max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 text-slate-900 transition-colors dark:border-white/15 dark:bg-white/5 dark:text-white",
+        "group/attachment dark:border-white/15",
         fullWidth ? "w-full" : "w-72",
         isMissing &&
           "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
@@ -86,10 +101,24 @@ export function AttachmentItem({
           position="absolute"
           outlineOffset
           ring
-          className="inset-0 z-10 focus-visible:outline-2 focus-visible:outline-blue-500"
+          layer="10"
+          edges="all"
+          outlineColor="blueBright"
+          outlineWidth="2"
         />
       ) : null}
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
+      <Stack
+        tone="soft"
+        fill="slate"
+        layout="row"
+        align="center"
+        justify="center"
+        noShrink
+        rounded="lg"
+        overflow="hidden"
+        h="11"
+        w="11"
+      >
         {loading ? (
           <LoadingSpinner className="h-5 w-5" />
         ) : error ? (
@@ -106,11 +135,11 @@ export function AttachmentItem({
         ) : (
           <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />
         )}
-      </div>
+      </Stack>
       <Stack minZero grow>
         <Row minZero gap="1">
           {isRenaming ? (
-            <input
+            <Field
               data-element-id="attachment-name-input"
               ref={inputRef}
               value={metadataName}
@@ -121,21 +150,22 @@ export function AttachmentItem({
               onChange={(event) => setText(event.target.value)}
               onBlur={handleBlur}
               onKeyDown={handleKeyDown}
-              className="min-w-0 w-full rounded border border-slate-300 bg-transparent px-1 py-0.5 text-sm outline-none focus:border-blue-500 dark:border-slate-600"
+              rounded="sm"
+              fullWidth
+              text="sm"
+              fill="clear"
+              minZero
+              lineColor="slate"
+              bordered
+              className="px-1 py-0.5 outline-none focus:border-blue-500 dark:border-slate-600"
             />
           ) : (
-            <Text
-              truncate
-              scale="sm"
-              weight="medium"
-              className="leading-5"
-              title={name}
-            >
+            <Text truncate scale="sm" weight="medium" leading="5" title={name}>
               {name}
             </Text>
           )}
           {$10.source === "clipboard" && onRename && !isRenaming ? (
-            <button
+            <Button
               data-element-id="attachment-rename-button"
               type="button"
               onClick={handleGlobal}
@@ -146,13 +176,19 @@ export function AttachmentItem({
               data-tooltip-content={_({
                 id: "2wxgft" /* Rename */,
               })}
-              className="relative z-20 shrink-0 rounded p-1 text-slate-400 hover:bg-slate-900/10 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+              hoverFill="glassSoft"
+              rounded="sm"
+              padding="icon"
+              noShrink
+              position="relative"
+              layer="20"
+              className="text-slate-400 hover:text-slate-700 dark:hover:text-white"
             >
               <EditPencilIcon className="h-3.5 w-3.5" />
-            </button>
+            </Button>
           ) : null}
           {showDownload ? (
-            <button
+            <Button
               data-element-id="attachment-download-button"
               type="button"
               onClick={() =>
@@ -167,10 +203,14 @@ export function AttachmentItem({
               data-tooltip-content={_({
                 id: "mzI_c-" /* Download */,
               })}
-              className="ms-1 shrink-0 text-slate-500 transition-colors hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+              tone="soft"
+              hoverTone="body"
+              transition="colors"
+              noShrink
+              ms="1"
             >
               <DownloadIcon className="h-4 w-4" />
-            </button>
+            </Button>
           ) : null}
           {showPasteAsText &&
           onPasteAsText &&
@@ -192,7 +232,7 @@ export function AttachmentItem({
             </LinkButton>
           ) : null}
         </Row>
-        <div className="mt-0.5 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <Box tone="soft" textSize="xs" mt="0.5" truncate leading="5">
           {error ? (
             errorContent
           ) : (
@@ -256,12 +296,12 @@ export function AttachmentItem({
               ) : null}
             </>
           ) : null}
-        </div>
+        </Box>
       </Stack>
       {showError ? (
         <Text
           position="relative"
-          className="z-20"
+          layer="20"
           noShrink
           extraClassName="text-amber-500"
           data-tooltip-id="global"
@@ -288,6 +328,6 @@ export function AttachmentItem({
           <CloseIcon className="h-3.5 w-3.5" />
         </AttachmentRemoveButton>
       ) : null}
-    </div>
+    </Stack>
   );
 }

@@ -151,7 +151,7 @@ function PluginUserSettingsForm({
           disabled={!hasChanges || showLoadingSpinner || readOnly}
           type="submit"
           theme="blue"
-          className="w-fit"
+          fitWidth
         >
           {showLoadingSpinner ? <LoadingSpinner /> : null}
           <span>

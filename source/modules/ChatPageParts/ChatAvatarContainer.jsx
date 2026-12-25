@@ -6,6 +6,7 @@ import {
 } from "../MessageContent.jsx";
 import { ActivityGroup } from "./ActivityGroup.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function ChatAvatarContainer({
   messages,
   loading,
@@ -102,12 +103,14 @@ export function ChatAvatarContainer({
                 }}
               >
                 {showAvatar && !callback2Result && renderAvatar ? (
-                  <div
+                  <Box
                     data-element-id="chat-avatar-container"
-                    className="absolute top-2 start-2"
+                    position="absolute"
+                    edge="top2"
+                    className="start-2"
                   >
                     {renderAvatar(isMissing ? undefined : error.message)}
-                  </div>
+                  </Box>
                 ) : null}
                 <ActivityGroup
                   group={group2}

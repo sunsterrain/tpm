@@ -19,6 +19,8 @@ import { Text } from "../components/ui/Text.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Label } from "../components/ui/Label.jsx";
 export function AdminLimitsRuleItem({
   rules,
   setRules,
@@ -72,7 +74,7 @@ export function AdminLimitsRuleItem({
               min={1}
             />
           </div>
-          <label className="grow min-w-0 w-36">
+          <Label minZero growToFill className="w-36">
             <ScreenReaderText>
               <Trans id="CgohER" /* Rule type */ />
             </ScreenReaderText>
@@ -102,13 +104,13 @@ export function AdminLimitsRuleItem({
                 label: i18n._(option.label),
               }))}
             />
-          </label>
+          </Label>
           {rule.limitCheckIn === LIMIT_CHECK_IN.PERIOD ? (
             <>
-              <Text scale="sm" className="text-slate-600">
+              <Text scale="sm" tone="captionSlate">
                 <Trans id="m8lilg" /* every */ />
               </Text>
-              <div className="w-20 shrink-0">
+              <Box noShrink w="20">
                 <StyledTextInput
                   data-element-id="admin-limits-rule-period-input"
                   type="number"
@@ -127,7 +129,7 @@ export function AdminLimitsRuleItem({
                   min={1}
                   max={MAX_TIME_VALUE_BY_UNIT[rule.timeUnit]}
                 />
-              </div>
+              </Box>
               <FieldLabel className="w-28" fixed>
                 <ScreenReaderText>
                   <Trans id="D6Omt7" /* Period unit */ />
@@ -196,7 +198,10 @@ export function AdminLimitsRuleItem({
             transition="colors"
             padding="chip"
             noShrink
-            className="h-11 min-w-11 text-slate-500 hover:text-red-600 hover:bg-red-50"
+            tone="slateMuted"
+            h="11"
+            hoverTone="danger"
+            className="min-w-11 hover:bg-red-50"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "cnGeoo" /* Delete */,
@@ -239,7 +244,8 @@ export function AdminLimitsRuleItem({
         }}
         layout="inlineRow"
         gap="1"
-        className={joinClassNames("py-2", LINK_BUTTON_CLASS)}
+        padding="y2"
+        className={joinClassNames(LINK_BUTTON_CLASS)}
       >
         <PlusIcon className="w-4 h-4" />
         <span>

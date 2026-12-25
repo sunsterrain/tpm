@@ -33,8 +33,10 @@ export function PluginsNavPluginMenuItem({
         weight="normal"
         px="2"
         py="1.5"
+        rounded="tenPx"
+        transition="colors"
         className={joinClassNames(
-          "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] sm:text-sm transition-colors",
+          "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 sm:text-sm",
           disabled
             ? "opacity-50 cursor-not-allowed"
             : "cursor-pointer active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10",
@@ -53,7 +55,8 @@ export function PluginsNavPluginMenuItem({
               (pluginFunction) => pluginFunction.implementationType === "mcp",
             ) ? (
               <Text
-                className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+                tone="grayInk"
+                fill="gray"
                 scale="xs"
                 weight="medium"
                 px="1.5"
@@ -68,7 +71,12 @@ export function PluginsNavPluginMenuItem({
             hasRequiredPluginSettings(plugin, {
               userPluginSettings,
             }) ? null : (
-              <span className="w-2 h-2 bg-red-600 dark:bg-red-500 rounded-full" />
+              <Text
+                box="2"
+                rounded="full"
+                fill="redStrong"
+                className="dark:bg-red-500"
+              />
             )}
           </CenteredRow>
           <ConfigurableToggleSwitch

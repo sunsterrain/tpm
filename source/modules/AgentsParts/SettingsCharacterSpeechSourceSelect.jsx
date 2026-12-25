@@ -15,6 +15,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function SettingsCharacterSpeechSourceSelect({
   isOrgAdmin,
   speechSettings,
@@ -87,7 +88,13 @@ export function SettingsCharacterSpeechSourceSelect({
           </option>
         ) : null}
       </SelectField>
-      <div className="ps-4 mt-4 border-s-2 space-y-4 dark:border-zinc-600">
+      <Box
+        space="4"
+        mt="4"
+        ps="4"
+        sideLine="startThick"
+        className="dark:border-zinc-600"
+      >
         {speechSource === "elevenlabs" ? (
           <ElevenLabsSpeechSettings
             showAdvanced={showAdvanced}
@@ -167,7 +174,7 @@ export function SettingsCharacterSpeechSourceSelect({
             }}
           />
         )}
-      </div>
+      </Box>
     </Stack>
   );
 }

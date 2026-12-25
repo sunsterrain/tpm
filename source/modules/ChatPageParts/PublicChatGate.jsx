@@ -5,6 +5,8 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [isMemberLogin, setIsMemberLogin] = useState(false);
@@ -92,39 +94,43 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       gap="4"
       textAlign="center"
       px="6"
-      className="min-h-dvh bg-white"
+      fill="white"
+      className="min-h-dvh"
     >
       {text ? (
         <>
-          <p role="alert" className="max-w-sm text-sm text-red-600">
+          <Paragraph role="alert" tone="red" scale="sm" maxWidth="sm">
             {text}
-          </p>
+          </Paragraph>
           <ThemedButton
             data-element-id="public-chat-session-retry-button"
             onClick={() => {
               setText("");
               setCount((previousCount) => previousCount + 1);
             }}
-            className="!text-sm"
+            text="sm"
           >
             <Trans id="KDw4GX" /* Try again */ />
           </ThemedButton>
         </>
       ) : (
-        <Row role="status" gap="2" textSize="sm" className="text-slate-600">
+        <Row role="status" gap="2" textSize="sm" tone="captionSlate">
           <LoadingSpinner className="h-4 w-4" />
           <Trans id="N4vnGT" /* Opening chat… */ />
         </Row>
       )}
       {allowMemberLogin ? (
-        <button
+        <Button
           type="button"
           data-element-id="public-chat-session-member-login-button"
           onClick={() => setIsMemberLogin(true)}
-          className="text-sm text-slate-600 underline hover:text-slate-900"
+          scale="sm"
+          tone="captionSlate"
+          underline
+          className="hover:text-slate-900"
         >
           <Trans id="oiVyaD" /* Member login */ />
-        </button>
+        </Button>
       ) : null}
       {verifyURL && !text ? (
         <iframe

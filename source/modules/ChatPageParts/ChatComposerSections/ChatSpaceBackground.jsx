@@ -29,6 +29,7 @@ import { ChatComposerChatRightPanel } from "./ChatComposerChatRightPanel.jsx";
 import { ChatConversationColumn } from "./ChatConversationColumn.jsx";
 import { PinnedMessages } from "./PinnedMessages.jsx";
 import { ChatModelInfoDialog } from "./ChatModelInfoDialog.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ChatSpaceBackground({
   ActivePromotionHookResult,
   _ViewlSRef,
@@ -753,9 +754,15 @@ export function ChatSpaceBackground({
         />
       )}
       {inputQueue?.length ? (
-        <div className="fixed z-50 bottom-40 sm:end-20 max-w-full sm:max-w-[300px] px-10">
+        <Box
+          position="fixed"
+          px="10"
+          layer="50"
+          maxWidth="full"
+          className="bottom-40 sm:end-20 sm:max-w-[300px]"
+        >
           <InputQueue inputQueue={inputQueue} />
-        </div>
+        </Box>
       ) : null}
       <OutputSettingsDialog
         open={isOpen}
@@ -863,9 +870,9 @@ export function ChatSpaceBackground({
         showCloseButton={false}
       >
         <Stack mt="4" space="4">
-          <div className="whitespace-pre-wrap break-words text-sm">
+          <Box wrapText="keepAndWrap" textSize="sm">
             {selectedPrompt?.prompt || ""}
-          </div>
+          </Box>
           <Row justify="end" gap="2">
             <Button
               data-element-id="chat-prompt-preview-use-button"
@@ -880,7 +887,9 @@ export function ChatSpaceBackground({
               align="center"
               antialiased
               outlineOffset
-              className="py-2.5 sm:text-base leading-normal"
+              py="2.5"
+              scaleSm="base"
+              leading="normal"
               onClick={() => {
                 setIsPromptLibraryOpen(false);
                 selectPrompt(selectedPrompt);
@@ -905,7 +914,13 @@ export function ChatSpaceBackground({
               align="center"
               antialiased
               outlineOffset
-              className="focus-visible:outline-white bg-white text-slate-800 hover:bg-slate-200 active:bg-slate-300 py-2.5 sm:text-base leading-normal disabled:bg-gray-200"
+              fill="white"
+              outlineColor="white"
+              py="2.5"
+              scaleSm="base"
+              leading="normal"
+              disabledFill="grayLight"
+              className="text-slate-800 hover:bg-slate-200 active:bg-slate-300"
             >
               <Trans id="yz7wBu" /* Close */ />
             </Button>

@@ -1,6 +1,7 @@
 import { ArrowUpRightIcon } from "../ChatPage.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
 export const PageFooterLink = ({
   name,
   data,
@@ -31,17 +32,26 @@ export const PageFooterLink = ({
   });
   return (
     <Stack textAlign="start" space="2">
-      <Paragraph weight="medium" scale="xs" className="uppercase text-gray-400">
+      <Paragraph weight="medium" scale="xs" tone="grayFaint" uppercase>
         {name}
       </Paragraph>
       <ul>
         {mapped.map((link, index) => (
           <li key={index}>
-            <a
+            <Anchor
               data-element-id="page-footer-link"
               data-element-key={link.link}
               target={link.newTab ? "_blank" : ""}
-              className="text-sm relative group py-1 block h-full w-full text-white hover:text-blue-500 transition-all"
+              tone="white"
+              scale="sm"
+              block
+              py="1"
+              position="relative"
+              fullWidth
+              transition="all"
+              fullHeight
+              hoverTone="accentPlain"
+              group
               href={
                 link.newTab
                   ? localizeHref(link.link) + "/?ref=typingmind"
@@ -63,7 +73,7 @@ export const PageFooterLink = ({
               {link.newTab ? (
                 <ArrowUpRightIcon className="absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4" />
               ) : null}
-            </a>
+            </Anchor>
           </li>
         ))}
       </ul>

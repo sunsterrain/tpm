@@ -141,7 +141,7 @@ function AccountProfileSection() {
             </div>
             <ThemedButton
               data-element-id="account-profile-retry-button"
-              className="mt-2"
+              mt="2"
               size="compact"
               theme="light-slate"
               disabled={isDisabled}

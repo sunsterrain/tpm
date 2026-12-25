@@ -22,14 +22,11 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import {
   Popover,
-  PopoverButton,
-  PopoverPanel,
-  Transition,
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -38,6 +35,11 @@ import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 export const ChatFilterSort = ({
   tags = [],
   setTags,
@@ -91,7 +93,7 @@ export const ChatFilterSort = ({
     <Popover className="relative">
       {({ open, close }) => (
         <>
-          <PopoverButton
+          <PopoverTrigger
             data-element-id="chat-filter-sort-button"
             onClick={() => {
               if (!open) {
@@ -111,6 +113,14 @@ export const ChatFilterSort = ({
             data-tooltip-content={CoreI18n._({
               id: "QrWSOW" /* Filter and sort chats */,
             })}
+            layout="inlineCenter"
+            rounded="lg"
+            transition="colors"
+            padding="iconMd"
+            box="square"
+            cursor="default"
+            position="relative"
+            outlineColor="blue"
             className={joinClassNames(
               resolvedSidebarTheme === "always-dark"
                 ? "text-white sm:hover:bg-white/20"
@@ -122,33 +132,37 @@ export const ChatFilterSort = ({
                 : open
                   ? "bg-slate-900/25 dark:bg-white/25"
                   : "",
-              "relative p-2 rounded-lg justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 aspect-square transition-colors",
             )}
           >
             <CenteredRow position="relative">
               <FunnelIcon className="w-5 h-5 flex-shrink-0" />
             </CenteredRow>
             {matches3 && (
-              <span className="absolute bottom-2 end-2 w-2 h-2 rounded-full bg-orange-500" />
+              <Text
+                box="2"
+                rounded="full"
+                position="absolute"
+                fill="orange"
+                className="bottom-2 end-2"
+              />
             )}
-          </PopoverButton>
-          <Transition
-            as={Fragment}
-            enter="transition ease-out duration-100"
-            enterFrom="transform opacity-0 scale-95"
-            enterTo="transform opacity-100 scale-100"
-            leave="transition ease-in duration-75"
-            leaveFrom="transform opacity-100 scale-100"
-            leaveTo="transform opacity-0 scale-95"
-          >
-            <PopoverPanel
+          </PopoverTrigger>
+          <PopTransition>
+            <PopoverCard
               data-element-id="chat-filter-sort-menu"
               anchor="bottom end"
-              className="antialiased [--anchor-padding:1rem] [--anchor-gap:4px] z-[60] w-[calc(100vw-2rem)] sm:w-[320px] p-2 ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none"
+              surface="popup"
+              rounded="xl"
+              padding="2"
+              anchorGap="4"
+              layer="60"
+              width="screen"
+              smooth
+              className="[--anchor-padding:1rem] sm:w-[320px]"
             >
               <Column
                 data-element-id="chat-filter-sort-panel"
-                className="text-slate-900 dark:text-white"
+                tone="strong"
                 gap="2"
               >
                 <div className="-mx-2 -mt-2">
@@ -271,16 +285,22 @@ export const ChatFilterSort = ({
                                       checked={isChecked}
                                       label={
                                         <InlineRow gap="1.5" minZero>
-                                          <span className="w-4 h-4 flex items-center justify-center flex-shrink-0">
-                                            <span
-                                              className="w-2.5 h-2.5 rounded-full"
+                                          <Text
+                                            layout="row"
+                                            box="4"
+                                            justify="center"
+                                            shrinkNone
+                                          >
+                                            <Text
+                                              box="2.5"
+                                              rounded="full"
                                               style={{
                                                 backgroundColor: nameToHexColor(
                                                   item.name,
                                                 ),
                                               }}
                                             />
-                                          </span>
+                                          </Text>
                                           <Text truncate>{item.name}</Text>
                                         </InlineRow>
                                       }
@@ -319,9 +339,16 @@ export const ChatFilterSort = ({
                 ) : null}
                 {id === "sort" ? (
                   <Column gap="2">
-                    <div className="px-2 pt-1 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
+                    <Box
+                      tone="body"
+                      caps
+                      textSize="xs"
+                      weight="semibold"
+                      pt="1"
+                      px="2"
+                    >
                       <Trans id="_HgF9q" /* Sort by */ />
-                    </div>
+                    </Box>
                     <Stack
                       data-element-id="chat-filter-sort-options-list"
                       className="max-h-[200px]"
@@ -335,11 +362,14 @@ export const ChatFilterSort = ({
                           className={chatFilterRowClasses}
                           key={chatSortOption.id}
                         >
-                          <input
+                          <Field
                             data-element-id="chat-filter-sort-option-input"
                             type="radio"
                             checked={chatSortOption.id === selectedOption2}
-                            className="h-5 w-5 bg-slate-100 border-slate-400 text-blue-600 focus:ring-blue-600 cursor-pointer"
+                            w="5"
+                            fill="slatePlain"
+                            focusRing="blueStrong"
+                            className="h-5 border-slate-400 text-blue-600 cursor-pointer"
                             onChange={() =>
                               setSelectedOption2(chatSortOption.id)
                             }
@@ -352,13 +382,7 @@ export const ChatFilterSort = ({
                     </Stack>
                   </Column>
                 ) : null}
-                <Row
-                  pt="2"
-                  borderTop
-                  className="border-slate-200 dark:border-slate-700"
-                  justify="end"
-                  gap="1"
-                >
+                <Row pt="2" borderTop line="slate" justify="end" gap="1">
                   <ThemedButton
                     data-element-id="chat-filter-sort-reset-button"
                     theme="transparent"
@@ -403,8 +427,8 @@ export const ChatFilterSort = ({
                   </ThemedButton>
                 </Row>
               </Column>
-            </PopoverPanel>
-          </Transition>
+            </PopoverCard>
+          </PopTransition>
         </>
       )}
     </Popover>

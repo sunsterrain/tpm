@@ -25,6 +25,9 @@ import { Button } from "../components/ui/Button.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { FeatureItem } from "../components/blocks/FeatureItem.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Label } from "../components/ui/Label.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
 export function CloudStorageTitleButton({ showExpandControl = true }) {
   const { i18n } = useLingui();
   const [text, setText] = useState("YEARLY");
@@ -109,7 +112,8 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
   const columnNode = (
     <Column
       gap="5"
-      className={joinClassNames(showExpandControl ? "mx-4 pb-4" : "")}
+      mx={showExpandControl ? "4" : undefined}
+      pb={showExpandControl ? "4" : undefined}
     >
       <Column
         align="center"
@@ -119,7 +123,8 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
         padding="4"
         rounded="2xl"
         fullHeight
-        className="text-white bg-gradient-to-br from-blue-700 to-blue-600"
+        tone="white"
+        className="bg-gradient-to-br from-blue-700 to-blue-600"
       >
         <Paragraph
           data-element-id="cloud-storage-title-button"
@@ -132,7 +137,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
           antialiased
           scale="xl"
           weight="semibold"
-          className="tracking-tight"
+          tracking="tight"
           layout="rowStart"
           gap="2"
         >
@@ -251,24 +256,25 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
         ]
           .filter((item) => !!isShowingAll || !item.more)
           .map((item) => (
-            <label
+            <Label
               data-element-id="cloud-storage-plan-item"
               data-element-key={item.label}
-              className={joinClassNames(
-                "relative flex flex-col gap-4 p-4 rounded-xl border",
-                item.label === text
-                  ? "border-blue-600 ring-1 ring-blue-600"
-                  : "border-slate-200 dark:border-white/10",
-                item?.isRecommended
-                  ? "bg-blue-50 dark:bg-blue-500/20"
-                  : "bg-white dark:bg-white/10",
-              )}
+              layout="column"
+              gap="4"
+              position="relative"
+              padding="4"
+              rounded="xl"
+              bordered
+              ringLine={item.label === text ? "blue" : undefined}
+              line={item.label === text ? "blueStrong" : "slateGlass"}
+              fill={item?.isRecommended ? "blueGlassStrong" : "glassStrong"}
               aria-selected={item.label === text}
               key={item.label}
             >
               {item?.isRecommended ? (
                 <Text
-                  className="bg-blue-600 text-white"
+                  tone="white"
+                  fill="accent"
                   px="2"
                   py="0.5"
                   rounded="md"
@@ -280,9 +286,14 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
                   <Trans id="WEYdDv" /* Recommended */ />
                 </Text>
               ) : null}
-              <span
+              <Text
+                layout="row"
+                box="5"
+                rounded="full"
+                position="absolute"
+                justify="center"
                 className={joinClassNames(
-                  "flex items-center justify-center absolute top-4 start-4 w-5 h-5 rounded-full ring-1 ring-inset",
+                  "top-4 start-4 ring-1 ring-inset",
                   item.label === text
                     ? "bg-blue-600 ring-blue-700 dark:bg-blue-400 dark:ring-blue-500"
                     : "bg-white ring-slate-400",
@@ -291,7 +302,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
                 {item.label === text ? (
                   <CheckIcon className="w-4 h-4 text-white inline align-middle" />
                 ) : null}
-              </span>
+              </Text>
               <input
                 data-element-id="cloud-storage-plan-checkbox"
                 type="radio"
@@ -303,33 +314,23 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
                 }}
                 className="absolute top-0 start-0 w-full h-full opacity-0"
               />
-              <InlineRow
-                className="ms-7"
-                extraClassName="justify-between"
-                gap="2"
-              >
+              <InlineRow ms="7" extraClassName="justify-between" gap="2">
                 <Text weight="semibold">{item.description}</Text>
-                <Text className="ms-auto" tone="body">
+                <Text ms="auto" tone="body">
                   {item.price}
                 </Text>
               </InlineRow>
-              <Text flex className="flex-col" gap="2">
+              <Text flex column gap="2">
                 {item.features.map((feature) => (
                   <InlineRow gap="2" key={feature.name}>
                     <CheckIcon className="dark:text-green-400 w-4 h-4 text-green-600 inline align-middle" />
-                    <span
-                      className={joinClassNames(
-                        feature.isHighlighted
-                          ? "text-green-600 dark:text-green-400"
-                          : "text-slate-900 dark:text-white",
-                      )}
-                    >
+                    <Text tone={feature.isHighlighted ? "positive" : "strong"}>
                       {feature.name}
-                    </span>
+                    </Text>
                   </InlineRow>
                 ))}
               </Text>
-            </label>
+            </Label>
           ))}
       </ResponsiveGrid>
       <SplitRow className="flex-row" gap="2">
@@ -360,7 +361,9 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
           position="relative"
           overflowHidden
           outlineOffset
-          className="ms-auto disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 bg-blue-600 text-white focus-visible:outline-blue-600"
+          variant="blue"
+          greyWhenDisabled="light"
+          ms="auto"
           onClick={handleClick}
           disabled={isDisabled}
         >
@@ -371,14 +374,22 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
         </Button>
       </SplitRow>
       {balanceText ? (
-        <div
+        <Box
           role="alert"
-          className="text-sm text-red-600 dark:text-red-400 text-center text-balance"
+          tone="danger"
+          textSize="sm"
+          textAlign="center"
+          className="text-balance"
         >
           {balanceText}
-        </div>
+        </Box>
       ) : null}
-      <div className="text-start text-xs text-slate-500 dark:text-slate-300">
+      <Box
+        textSize="xs"
+        textAlign="start"
+        tone="slateMuted"
+        className="dark:text-slate-300"
+      >
         <Trans
           id="vVFBZQ"
           /* Fair use bandwidth included. Upgrade or cancel anytime. By making a purchase, you agree wi... */ components={{
@@ -400,7 +411,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
             3: <u />,
           }}
         />
-      </div>
+      </Box>
     </Column>
   );
   return showExpandControl ? (
@@ -410,12 +421,20 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
       onToggle={(event) => setIsOpen(event.target.open)}
       className="no-marker group scroll-mt-20 gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl w-full"
     >
-      <summary className="cursor-pointer -mb-4 px-4 py-4 flex flex-row items-center justify-between gap-2">
-        <Text className="leading-none" scale="base" weight="medium">
+      <SummaryLine
+        layout="row"
+        gap="2"
+        px="4"
+        py="4"
+        justify="between"
+        cursor="pointer"
+        className="-mb-4 flex-row"
+      >
+        <Text leading="none" scale="base" weight="medium">
           <Trans id="ZuDIxL" /* Storage Upgrade */ />
         </Text>
         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
-      </summary>
+      </SummaryLine>
       {columnNode}
     </details>
   ) : (

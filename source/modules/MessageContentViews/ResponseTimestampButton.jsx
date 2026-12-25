@@ -2,13 +2,7 @@ import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { OverlappingSquaresIcon } from "../icons/OverlappingSquaresIcon.jsx";
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
 import { ChatEditIcon } from "../icons/EditChatAndExternalLinkIcons.jsx";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { Menu, MenuItem, Transition } from "@headlessui/react";
 import {
   formatLocalizedDate,
   isChatFeatureEnabled,
@@ -20,6 +14,9 @@ import { Fragment } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 export function ResponseTimestampButton({
   _,
   showTimestamp,
@@ -45,19 +42,41 @@ export function ResponseTimestampButton({
   return (
     <Menu as="div">
       {({ open, close }) => (
-        <div
+        <Stack
           role="group"
           aria-label={_({
             id: "-nYs0G" /* Message actions */,
           })}
+          layout="row"
+          align="center"
+          justify="center"
+          gap="1"
+          position="absolute"
+          px="1"
+          py="1"
+          fill="white"
+          layer="10"
+          clickThrough
+          opacity="none"
+          edge="end2"
           className={joinClassNames(
-            "dark:bg-slate-950 px-1 py-1 bg-white rounded-[9px] shadow z-10",
-            "absolute -bottom-6 end-2 items-center justify-center gap-1 flex opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto",
+            "dark:bg-slate-950 rounded-[9px] shadow -bottom-6 group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto",
             open && "!opacity-100 !pointer-events-auto",
           )}
         >
           {showTimestamp && (message.createdAt || message.updatedAt) && (
-            <div className="ps-2.5 h-full flex items-center me-1.5 text-center text-slate-600 dark:text-slate-400 text-xs font-normal leading-none">
+            <Stack
+              tone="body"
+              layout="row"
+              align="center"
+              textSize="xs"
+              textAlign="center"
+              weight="normal"
+              fullHeight
+              leading="none"
+              ps="2.5"
+              me="1.5"
+            >
               <Tooltip
                 anchorSelect={`#message-timestamp-${message.uuid}`}
                 place="top"
@@ -88,10 +107,11 @@ export function ResponseTimestampButton({
                   )}
                 </Stack>
               </Tooltip>
-              <button
+              <Button
                 data-element-id="response-timestamp-button"
                 id={`message-timestamp-${message.uuid}`}
-                className="h-full flex items-center"
+                layout="row"
+                fullHeight
                 onClick={pinMessageToUrl}
               >
                 {message.updatedAt ? (
@@ -102,8 +122,8 @@ export function ResponseTimestampButton({
                 ) : (
                   formatLocalizedDate(new Date(message.createdAt), "HH:mm")
                 )}
-              </button>
-            </div>
+              </Button>
+            </Stack>
           )}
           {isChatFeatureEnabled("actionButtons.regenerate", chatFeatures) &&
           showRegenerate &&
@@ -128,7 +148,9 @@ export function ResponseTimestampButton({
               box="9"
               position="relative"
               overflowHidden
-              className="group/canvas-btn text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
+              tone="strong"
+              disabledOpacity="30"
+              className="group/canvas-btn enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25"
             >
               <RefreshIcon className="w-5 h-5 shrink-0" />
             </Button>
@@ -159,7 +181,9 @@ export function ResponseTimestampButton({
               transition="all"
               box="9"
               overflowHidden
-              className="text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
+              tone="strong"
+              disabledOpacity="30"
+              className="enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25"
             >
               <EditPencilIcon className="w-5 h-5 shrink-0" />
             </Button>
@@ -196,7 +220,9 @@ export function ResponseTimestampButton({
               transition="all"
               scale="sm"
               overflowHidden
-              className={joinClassNames("h-9", isCopied ? "w-fit px-2" : "w-9")}
+              h="9"
+              padding={isCopied ? "chip" : undefined}
+              w={isCopied ? "fit" : "9"}
             >
               <OverlappingSquaresIcon className="w-5 h-5 shrink-0" />
               {isCopied ? (
@@ -207,15 +233,20 @@ export function ResponseTimestampButton({
             </Button>
           ) : null}
           {filtered.length > 0 && (
-            <MenuButton
+            <MenuTrigger
               aria-label={_({
                 id: "3x-XhI" /* More message actions */,
               })}
               data-element-id="more-actions-menu-button"
-              className="w-9 h-9 rounded-lg text-slate-900 dark:text-white hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 transition-all flex overflow-hidden items-center justify-center"
+              variant="menu"
+              layout="rowCenter"
+              box="9"
+              rounded="lg"
+              transition="all"
+              overflowHidden
             >
               <MoreVerticalIcon className="w-5 h-5 shrink-0" />
-            </MenuButton>
+            </MenuTrigger>
           )}
           <Transition
             as={Fragment}
@@ -230,14 +261,25 @@ export function ResponseTimestampButton({
               document.querySelector("html").style.overflow = "auto";
             }}
           >
-            <MenuItems
+            <MenuPanel
               data-element-id="response-more-menu"
               anchor={{
                 to: "bottom end",
               }}
-              className="absolute z-50 mt-2 pb-4 focus:outline-none !overflow-visible"
+              placement="floating"
+              offset="2"
+              layer="50"
+              quiet
+              className="pb-4 !overflow-visible"
             >
-              <div className="px-2 py-2 rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-md ring-1 ring-black/5 dark:ring-white/[15%] ">
+              <Box
+                fill="popup"
+                rounded="xl"
+                px="2"
+                py="2"
+                shadow="md"
+                className="ring-1 ring-black/5 dark:ring-white/[15%]"
+              >
                 {filtered.map((item) => (
                   <MenuItem key={item.id}>
                     {({ focus }) => (
@@ -261,12 +303,14 @@ export function ResponseTimestampButton({
                         wrap="nowrap"
                         noShrink
                         antialiased
+                        group
+                        spaceX="2"
                         className={joinClassNames(
-                          "group min-w-[90px] space-x-2",
-                          item.className,
+                          "min-w-[90px]",
                           focus
                             ? "bg-slate-900/20 dark:bg-white/20"
                             : "text-slate-900 dark:text-white active:bg-slate-900/25 dark:active:bg-white/25",
+                          item.className,
                         )}
                       >
                         <item.Icon className={joinClassNames("w-4 h-4")} />
@@ -275,10 +319,10 @@ export function ResponseTimestampButton({
                     )}
                   </MenuItem>
                 ))}
-              </div>
-            </MenuItems>
+              </Box>
+            </MenuPanel>
           </Transition>
-        </div>
+        </Stack>
       )}
     </Menu>
   );

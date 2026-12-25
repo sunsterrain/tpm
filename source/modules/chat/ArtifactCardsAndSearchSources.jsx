@@ -29,38 +29,56 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
     });
   const { versionNumber, versionCount } = version || {};
   return (
-    <button
+    <Button
       data-element-id="artifact-card-button"
       type="button"
       onClick={onClick}
-      className="flex w-72 max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 text-start text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white/25 dark:hover:bg-white/10"
+      layout="row"
+      tone="strong"
+      fill="glass"
+      rounded="xl"
+      gap="3"
+      transition="colors"
+      padding="iconMd"
+      align="start"
+      border
+      outlineOffset
+      ring
+      line="slateLight"
+      maxWidth="full"
+      outlineColor="blueBright"
+      outlineWidth="2"
+      className="w-72 hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:hover:border-white/25 dark:hover:bg-white/10"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
+      <Text
+        tone="soft"
+        layout="row"
+        fill="slate"
+        noShrink
+        rounded="lg"
+        overflowHidden
+        h="11"
+        w="11"
+        justify="center"
+      >
         {isMissing ? (
           <PluginIcon plugin={plugin} size="regular" />
         ) : (
           <ModularGridIcon className="h-6 w-6" />
         )}
-      </span>
+      </Text>
       <Text minZero grow>
         <Text
           block
           truncate
           scale="sm"
           weight="medium"
-          className="leading-5"
+          leading="5"
           title={title}
         >
           {title}
         </Text>
-        <Text
-          mt="0.5"
-          block
-          truncate
-          scale="xs"
-          className="leading-5"
-          tone="soft"
-        >
+        <Text mt="0.5" block truncate scale="xs" leading="5" tone="soft">
           {versionCount > 1 ? (
             <Trans
               id="_cGBKt"
@@ -74,7 +92,7 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
         </Text>
       </Text>
       <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
-    </button>
+    </Button>
   );
 }
 function ResponseTruncatedNotice({ message, reason = "answer" }) {
@@ -189,7 +207,11 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
   }
   return (
     <Stack className="text-yellow-600" textSize="xs" my="4" textAlign="start">
-      {message ? <div className="my-2 text-red-500">{message}</div> : null}
+      {message ? (
+        <Box my="2" tone="error">
+          {message}
+        </Box>
+      ) : null}
       <Stack weight="semibold" my="2">
         <WarningIcon className="inline-block me-1 w-4 h-4" />
         {message2}
@@ -221,11 +243,19 @@ class ArtifactErrorBoundary extends React.default.Component {
   }
   render() {
     return this.state.hasError ? (
-      <div className="text-red-500 font-semibold text-sm bg-red-50 border-red-200 rounded-md p-4">
+      <Box
+        padding="4"
+        rounded="md"
+        textSize="sm"
+        weight="semibold"
+        tone="error"
+        line="danger"
+        fill="danger"
+      >
         <Trans
           id="8fAjC9" /* Failed to display this area. Please contact support. */
         />
-      </div>
+      </Box>
     ) : (
       this.props.children
     );
@@ -248,6 +278,11 @@ import { Row } from "../components/ui/Row.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { IconTile } from "../components/common/IconTile.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { CodeText } from "../components/ui/CodeText.jsx";
+import { Preformatted } from "../components/ui/Preformatted.jsx";
 function SearchSourcesPopover({
   containerRef,
   webSearchSources,
@@ -395,9 +430,11 @@ function SearchSourcesPopover({
       (popoverState.popupType === "file" && popoverState.file))
   ) {
     return (
-      <div
+      <Stack
         id="annotation-popup"
-        className="fixed z-50 flex flex-col"
+        layout="column"
+        position="fixed"
+        layer="50"
         style={{
           left: popoverState.x,
           ...(popoverState.openAbove
@@ -412,7 +449,17 @@ function SearchSourcesPopover({
         onMouseLeave={handleMouseLeave}
       >
         {popoverState.openAbove ? null : <div className="h-2" />}
-        <div className="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg border border-gray-200 dark:border-zinc-700 p-2 max-w-sm w-80 max-h-64 overflow-y-auto">
+        <Box
+          line="zinc"
+          fill="raised"
+          padding="2"
+          rounded="2xl"
+          overflow="yAuto"
+          bordered
+          shadow="lg"
+          maxWidth="sm"
+          className="w-80 max-h-64"
+        >
           {popoverState.popupType === "webSearch" ? (
             <WebSearchSourcesListView
               sources={popoverState.sources}
@@ -434,9 +481,9 @@ function SearchSourcesPopover({
               showPasteAsText={false}
             />
           ) : null}
-        </div>
+        </Box>
         {popoverState.openAbove ? <div className="h-2" /> : null}
-      </div>
+      </Stack>
     );
   }
   return null;
@@ -469,7 +516,7 @@ function ArtifactCards({ cards, title }) {
   return (
     <div>
       {title && (
-        <Stack textSize="sm" className="text-gray-500" weight="semibold" mb="2">
+        <Stack textSize="sm" tone="captionGray" weight="semibold" mb="2">
           {title}
         </Stack>
       )}
@@ -480,7 +527,8 @@ function ArtifactCards({ cards, title }) {
         fullWidth
         py="2"
         overflow="auto"
-        className="max-w-full no-scrollbar fade-right-edge ps-[2px]"
+        maxWidth="full"
+        className="no-scrollbar fade-right-edge ps-[2px]"
       >
         {filtered.map((card, index) => {
           const imgElement =
@@ -519,7 +567,7 @@ function ArtifactCards({ cards, title }) {
                   <Stack weight="semibold" truncate>
                     {card.title}
                   </Stack>
-                  <Stack className="text-gray-500" textSize="xs" truncate>
+                  <Stack tone="captionGray" textSize="xs" truncate>
                     {card.description}
                   </Stack>
                 </Stack>
@@ -530,11 +578,18 @@ function ArtifactCards({ cards, title }) {
               ? "shrink-0 overflow-hidden"
               : "p-2";
           return IsHttpUrl(card.link) ? (
-            <a
+            <Anchor
               data-element-id="plugins-response-card-link"
               data-element-key={card.id || card.link}
+              layout="rowStart"
+              fill="whiteGray"
+              weight="normal"
+              gap="2"
+              rounded="md"
+              transition="all"
+              noUnderline
               className={joinClassNames(
-                "rounded-md shadow bg-white dark:bg-gray-700 max-w-[300px] flex items-center justify-start gap-2 no-underline font-normal hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-md transition-all",
+                "shadow max-w-[300px] hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-md",
                 text,
               )}
               href={card.link}
@@ -543,21 +598,24 @@ function ArtifactCards({ cards, title }) {
               key={card.id || index}
             >
               {imgElement}
-            </a>
+            </Anchor>
           ) : (
-            <div
+            <Stack
               data-element-id="plugins-response-card-item"
               data-element-key={
                 card.id || card.image?.url || card.metadata?.name
               }
-              className={joinClassNames(
-                "rounded-md shadow bg-white dark:bg-gray-700 max-w-[450px] flex items-center justify-start gap-2",
-                text,
-              )}
+              fill="whiteGray"
+              layout="row"
+              align="center"
+              justify="start"
+              gap="2"
+              rounded="md"
+              className={joinClassNames("shadow max-w-[450px]", text)}
               key={card.id || index}
             >
               {imgElement}
-            </div>
+            </Stack>
           );
         })}
       </Row>
@@ -637,7 +695,7 @@ function ToolCodeBlock({ block, content }) {
         </IconTile>
         <Row
           textSize="xs"
-          className="text-slate-600 dark:text-slate-400"
+          tone="body"
           truncate
           fullWidth
           justify="start"
@@ -648,21 +706,22 @@ function ToolCodeBlock({ block, content }) {
             <Component status={status} />
           </InlineRow>
           {isExpanded ? null : (
-            <code
+            <CodeText
               style={{
                 fontFeatureSettings: "tnum",
                 fontVariantNumeric: "tabular-nums",
               }}
-              className="italic truncate"
+              truncate
+              italic
             >
               {text}
-            </code>
+            </CodeText>
           )}
         </Row>
       </IconButton>
       {isExpanded ? (
-        <Stack mt="2" className="ms-5" position="relative">
-          <button
+        <Stack mt="2" ms="5" position="relative">
+          <Button
             data-element-id="provider-tool-call-copy-button"
             type="button"
             onClick={(event) => {
@@ -674,35 +733,65 @@ function ToolCodeBlock({ block, content }) {
                 }),
               );
             }}
-            className="absolute top-2 end-2 p-1.5 rounded-md bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+            fill="grayDeep"
+            rounded="md"
+            transition="colors"
+            padding="iconLg"
+            position="absolute"
+            edge="top2"
+            className="end-2 hover:bg-gray-300 dark:hover:bg-gray-500"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "NmPNJJ" /* Copy code */,
             })}
           >
             <ClipboardIcon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
-          </button>
-          <pre className="text-xs bg-gray-100 dark:bg-gray-800 p-3 pe-10 rounded-md overflow-x-auto whitespace-pre-wrap break-words">
+          </Button>
+          <Preformatted
+            fill="grayLight"
+            wrapText="keepAndWrap"
+            scale="xs"
+            rounded="md"
+            padding="3"
+            pe="10"
+            scroll="x"
+          >
             <code>{code}</code>
-          </pre>
+          </Preformatted>
           {toolCallResult?.output?.stdout ? (
             <Stack mt="2">
-              <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
+              <Box tone="grayMuted" textSize="xs" mb="1">
                 <Trans id="xmmt-l" /* Output: */ />
-              </div>
-              <pre className="text-xs bg-gray-50 dark:bg-gray-900 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-gray-700 dark:text-gray-300">
+              </Box>
+              <Preformatted
+                tone="grayLabel"
+                fill="codeGray"
+                wrapText="keepAndWrap"
+                scale="xs"
+                rounded="md"
+                scroll="x"
+                className="p-2"
+              >
                 {toolCallResult.output.stdout}
-              </pre>
+              </Preformatted>
             </Stack>
           ) : null}
           {toolCallResult?.output?.stderr ? (
             <Stack mt="2">
-              <Stack textSize="xs" className="text-red-500" mb="1">
+              <Stack textSize="xs" tone="error" mb="1">
                 <Trans id="4BITzH" /* Error: */ />
               </Stack>
-              <pre className="text-xs bg-red-50 dark:bg-red-900/20 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-red-700 dark:text-red-300">
+              <Preformatted
+                tone="dangerSoft"
+                fill="redSoft"
+                wrapText="keepAndWrap"
+                scale="xs"
+                rounded="md"
+                scroll="x"
+                className="p-2"
+              >
                 {toolCallResult.output.stderr}
-              </pre>
+              </Preformatted>
             </Stack>
           ) : null}
         </Stack>

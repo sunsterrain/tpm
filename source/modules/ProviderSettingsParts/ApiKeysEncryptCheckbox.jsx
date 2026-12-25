@@ -170,12 +170,7 @@ export function ApiKeysEncryptCheckbox({
   if (matches3) {
     return (
       <Stack space="1" textAlign="center">
-        <CenteredRow
-          gap="1"
-          textSize="sm"
-          weight="semibold"
-          className="text-green-600 dark:text-green-400"
-        >
+        <CenteredRow gap="1" textSize="sm" weight="semibold" tone="positive">
           <LockIcon className="h-4 w-4 shrink-0" />
           <Trans id="uxcgu1" /* Your API key is encrypted with a password */ />
         </CenteredRow>

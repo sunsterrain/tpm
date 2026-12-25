@@ -87,13 +87,13 @@ export function DataModeSelection({
               key={item.id}
             >
               <Text flex grow>
-                <Text flex className="flex-col">
+                <Text flex column>
                   <Text
                     layout="rowStart"
                     gap="2"
                     scale="sm"
                     weight="medium"
-                    className="text-gray-900 dark:text-white"
+                    tone="grayStrong"
                   >
                     {item.icon()}
                     <span>{item.title}</span>
@@ -106,7 +106,7 @@ export function DataModeSelection({
                       scale="xs"
                       weight="semibold"
                       mt="1"
-                      className="text-blue-500"
+                      tone="accentLight"
                     >
                       <Trans id="WEYdDv" /* Recommended */ />
                       {" ⋅ "}
@@ -114,12 +114,7 @@ export function DataModeSelection({
                     </Text>
                   ) : null}
                   {item.id === "local" && state !== null ? (
-                    <Text
-                      scale="xs"
-                      weight="semibold"
-                      mt="1"
-                      className="text-orange-500"
-                    >
+                    <Text scale="xs" weight="semibold" mt="1" tone="warning">
                       {(function (byteCount) {
                         if (byteCount === 0) return "0 B";
                         const unitIndex = Math.floor(
@@ -144,9 +139,13 @@ export function DataModeSelection({
                   "h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"
                 }
               />
-              <span
+              <Text
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent group-data-[focus]:border group-data-[checked]:border-blue-600"
+                rounded="lg"
+                position="absolute"
+                line="transparent"
+                clickThrough
+                className="-inset-px border-2 group-data-[focus]:border group-data-[checked]:border-blue-600"
               />
             </Radio>
           ))}
@@ -247,7 +246,7 @@ export function DataModeSelection({
               textAlign="center"
               textSize="lg"
               weight="bold"
-              className="bg-gray-100"
+              fill="grayMist"
               padding="2"
               rounded="md"
               extraClassName="dark:bg-gray-700"
@@ -301,7 +300,7 @@ export function DataModeSelection({
           </Stack>
         </Stack>
       ) : (
-        <Stack padding="4" textAlign="center" className="text-gray-500">
+        <Stack padding="4" textAlign="center" tone="captionGray">
           <Trans id="uvUq-_" /* Select a mode to continue */ />
         </Stack>
       )}

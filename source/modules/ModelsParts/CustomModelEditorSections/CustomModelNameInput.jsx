@@ -5,6 +5,8 @@ import "../../components/ui/Text.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function CustomModelNameInput({
   callback: formatExample,
   callback2: setModelTitle,
@@ -43,9 +45,21 @@ export function CustomModelNameInput({
               className="w-11 h-11 rounded-xl object-cover border border-slate-900/20 dark:border-white/20"
             />
           ) : (
-            <div className="w-11 h-11 flex items-center justify-center text-xs text-slate-600 dark:text-slate-400 border border-slate-900/20 dark:border-white/20 rounded-xl border-dashed">
+            <Stack
+              tone="body"
+              layout="row"
+              align="center"
+              justify="center"
+              rounded="xl"
+              textSize="xs"
+              bordered
+              h="11"
+              w="11"
+              dashed
+              className="border-slate-900/20 dark:border-white/20"
+            >
               <Trans id="wwu18a" /* Icon */ />
-            </div>
+            </Stack>
           )}
           <ImageUploader
             onLoadingStateChanged={setFlag}
@@ -54,15 +68,20 @@ export function CustomModelNameInput({
             isPublic={uploadIconAsPublic}
           />
           {src ? (
-            <button
+            <Button
               data-element-id="custom-model-icon-remove-button"
               type="button"
               onClick={() => setSrc("")}
-              className="text-sm text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 focus:outline-none disabled:text-neutral-400 disabled:hover:bg-transparent dark:disabled:text-neutral-500"
+              mutedWhenDisabled
+              tone="danger"
+              hoverTone="dangerSoft"
+              scale="sm"
+              focusOutline="none"
+              disabledFill="hoverClear"
               disabled={locked || isFlag}
             >
               <Trans id="t_YqKh" /* Remove */ />
-            </button>
+            </Button>
           ) : null}
         </Row>
       ) : null}

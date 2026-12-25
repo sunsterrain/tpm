@@ -4,7 +4,6 @@ import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { GenIcon } from "react-icons";
 import {
   DialogPanel,
-  DialogTitle,
   Dialog,
   DialogBackdrop,
   TransitionChild,
@@ -15,6 +14,8 @@ import { usePopupStack } from "./state/PopupStackContext.jsx";
 import { DialogView } from "./DialogParts/DialogView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { joinClassNames } from "./ui/joinClassNames.jsx";
+import { Box } from "./components/ui/Box.jsx";
+import { DialogTitleText } from "./components/ui/DialogTitleText.jsx";
 function DevicesIcon(props) {
   return GenIcon({
     tag: "svg",
@@ -237,23 +238,41 @@ function AppDialog({
         )}
       >
         {draggable ? (
-          <div className="modal-handle w-full h-6 bg-gray-100 absolute top-0 start-0 text-center flex items-center justify-center cursor-move dark:bg-zinc-700">
+          <Stack
+            edges="topStart"
+            layout="row"
+            align="center"
+            justify="center"
+            fullWidth
+            position="absolute"
+            textAlign="center"
+            fill="grayMist"
+            className="modal-handle h-6 cursor-move dark:bg-zinc-700"
+          >
             <DialogView className="w-5 h-5 text-gray-500" />
-          </div>
+          </Stack>
         ) : null}
         <div>
           {title ? (
-            <DialogTitle
+            <DialogTitleText
               data-element-id="pop-up-modal-title"
               as="h3"
-              className="text-lg text-center leading-6 font-medium text-gray-900 dark:text-white"
+              tone="grayStrong"
+              scale="lg"
+              weight="medium"
+              layout="center"
+              leading="6"
             >
               {title}
-            </DialogTitle>
+            </DialogTitleText>
           ) : null}
-          <div className="text-gray-800 dark:text-white text-start text-sm">
+          <Box
+            textSize="sm"
+            textAlign="start"
+            className="text-gray-800 dark:text-white"
+          >
             {children}
-          </div>
+          </Box>
         </div>
         {showCloseButton ? (
           <Stack mt="5" mtSm="6" textAlign="end">
@@ -289,9 +308,16 @@ function AppDialog({
             : () => {}
         }
       >
-        <div
+        <Stack
+          layout="row"
+          justify="center"
+          textAlign="center"
+          pb="20"
+          px="4"
+          paddingSm="0"
+          minScreen
           className={joinClassNames(
-            "flex justify-center min-h-screen px-4 pb-20 text-center sm:block sm:p-0",
+            "sm:block",
             position === "top" ? "items-start pt-12" : "items-center pt-4",
           )}
         >
@@ -339,7 +365,7 @@ function AppDialog({
               _
             )}
           </FreezeView>
-        </div>
+        </Stack>
       </Dialog>
     </Transition>
   );

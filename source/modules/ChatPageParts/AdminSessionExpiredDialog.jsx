@@ -22,8 +22,8 @@ export function AdminSessionExpiredDialog({ open, setOpen, email }) {
       <DialogHeading mb="4">
         <Trans id="pFx4po" /* Your session has expired */ />
       </DialogHeading>
-      <Stack className="max-w-xl" mx="auto" textAlign="center" textSize="sm">
-        <Stack my="4" className="text-gray-500" space="2">
+      <Stack maxWidth="xl" mx="auto" textAlign="center" textSize="sm">
+        <Stack my="4" tone="captionGray" space="2">
           <div>
             <Trans
               id="7d8atd"

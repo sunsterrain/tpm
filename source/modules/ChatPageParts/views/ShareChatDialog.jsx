@@ -3,6 +3,7 @@ import { AppDialog } from "../../Dialog.jsx";
 import { ShareChatLink } from "../ShareChatLink.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
+import { Button } from "../../components/ui/Button.jsx";
 export function ShareChatDialog({
   chatID,
   onOpenManageSharedLinks,
@@ -31,13 +32,14 @@ export function ShareChatDialog({
         showManageSharedLinks={!!onOpenManageSharedLinks}
       />
       <Stack my="2" textAlign="center">
-        <button
+        <Button
           data-element-id="share-chat-close-button"
           onClick={() => setOpen(false)}
-          className="text-blue-500 hover:underline disabled:text-gray-500"
+          variant="link"
+          disabledTone="gray"
         >
           <Trans id="yz7wBu" /* Close */ />
-        </button>
+        </Button>
       </Stack>
     </AppDialog>
   );

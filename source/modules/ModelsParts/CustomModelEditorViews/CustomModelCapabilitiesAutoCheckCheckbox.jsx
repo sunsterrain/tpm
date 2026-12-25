@@ -164,11 +164,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
               <Trans id="auvYlS" /* Provider Tools */ />
             </ModelSectionHeading>
           </SplitRow>
-          <Paragraph
-            mt="1"
-            scale="xs"
-            className="text-gray-600 dark:text-gray-400"
-          >
+          <Paragraph mt="1" scale="xs" tone="gray">
             <Trans
               id="Gb8AS4" /* Select provider-native tools that this model supports. */
             />

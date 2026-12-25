@@ -129,7 +129,16 @@ const MathRenderer = (props) => {
         responsiveRow
       >
         {navbarItem}
-        <div className="ms-auto isolate inline-flex rounded-md shadow-sm p-0.5 bg-gray-200 dark:bg-gray-800 gap-1">
+        <Stack
+          layout="inline"
+          gap="1"
+          padding="0.5"
+          rounded="md"
+          shadow="sm"
+          ms="auto"
+          isolate
+          className="bg-gray-200 dark:bg-gray-800"
+        >
           <Button
             data-element-id="code-block-preview-button"
             type="button"
@@ -139,12 +148,12 @@ const MathRenderer = (props) => {
             scale="xs"
             padding="slim"
             position="relative"
-            className={joinClassNames(
-              "ring-1 ring-inset focus:z-10",
+            insetRing
+            className={
               isRawShown
                 ? "bg-transparent ring-transparent"
-                : "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
-            )}
+                : "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600"
+            }
             onClick={() => setIsRawShown(false)}
           >
             <EyeIcon className="w-4 h-4" />
@@ -161,12 +170,12 @@ const MathRenderer = (props) => {
             scale="xs"
             padding="slim"
             position="relative"
-            className={joinClassNames(
-              "ring-1 ring-inset focus:z-10",
+            insetRing
+            className={
               isRawShown
                 ? "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600"
-                : "bg-transparent ring-transparent",
-            )}
+                : "bg-transparent ring-transparent"
+            }
             onClick={() => setIsRawShown(true)}
           >
             <CodeSlashIcon className="w-4 h-4" />
@@ -183,9 +192,8 @@ const MathRenderer = (props) => {
             scale="xs"
             padding="slim"
             position="relative"
-            className={joinClassNames(
-              "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
-            )}
+            variant="editor"
+            insetRing
             onClick={() => {
               setIsCopied(true);
               setTimeout(() => setIsCopied(false), 2e3);
@@ -215,9 +223,8 @@ const MathRenderer = (props) => {
               scale="xs"
               padding="slim"
               position="relative"
-              className={joinClassNames(
-                "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
-              )}
+              variant="editor"
+              insetRing
               onClick={onPinArtifact}
               data-tooltip-id="global"
               data-tooltip-content={_({
@@ -238,9 +245,8 @@ const MathRenderer = (props) => {
               scale="xs"
               padding="slim"
               position="relative"
-              className={joinClassNames(
-                "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
-              )}
+              variant="editor"
+              insetRing
               onClick={onUnpinArtifacts}
               data-tooltip-id="global"
               data-tooltip-content={_({
@@ -252,7 +258,7 @@ const MathRenderer = (props) => {
             </Button>
           ) : null}
           {navbarTrailingActions}
-        </div>
+        </Stack>
       </Column>
       <div>
         {isRawShown ? (

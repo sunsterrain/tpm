@@ -109,7 +109,7 @@ export function McpStore({
       transition="colors"
       box="square"
       noShrink
-      className="h-10"
+      h="10"
       data-tooltip-id="global"
       data-tooltip-content={translate({
         id: "xwI_lX" /* Select multiple */,
@@ -125,7 +125,9 @@ export function McpStore({
     <ThemedButton
       data-element-id="mcps-store-add-button"
       onClick={() => setIsCreatingConnection(true)}
-      className="sm:w-fit w-full max-w-sm whitespace-nowrap"
+      fullWidth
+      nowrap
+      className="sm:w-fit max-w-sm"
     >
       <PlusIcon className="w-4 h-4 shrink-0" />
       <span>
@@ -196,7 +198,7 @@ export function McpStore({
   }
   const length = items.length;
   return (
-    <Column className={joinClassNames(embedded ? "" : "h-full min-h-0")}>
+    <Column fullHeight={!embedded} minHeightZero={!embedded}>
       <LeadingHiddenView
         hidden={embedded}
         title={hideTitle ? null : <Trans id="-45XiS" /* MCPs */ />}
@@ -236,7 +238,7 @@ export function McpStore({
                 id: "wgNoIs" /* Select all */,
               })}
             />
-            <CenteredRow gap="2" className="whitespace-nowrap">
+            <CenteredRow gap="2" nowrap>
               <ThemedButton
                 data-element-id="mcps-store-install-selected-button"
                 onClick={() => {
@@ -304,7 +306,8 @@ export function McpStore({
                 gap="2"
                 rounded="xl"
                 bordered
-                className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
+                line="slate"
+                highlight="glass"
                 group
                 cursor="pointer"
                 onClick={() => {
@@ -332,15 +335,11 @@ export function McpStore({
                         level={3}
                         weight="semibold"
                         scale="sm"
-                        className="line-clamp-2"
+                        lineClamp="2"
                       >
                         {item.name}
                       </Heading>
-                      <Paragraph
-                        scale="xs"
-                        tone="soft"
-                        className="line-clamp-2"
-                      >
+                      <Paragraph scale="xs" tone="soft" lineClamp="2">
                         {item.oneLiner}
                       </Paragraph>
                     </Stack>
@@ -385,7 +384,10 @@ export function McpStore({
                       padding="narrow"
                       wrap="nowrap"
                       border
-                      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
+                      variant="toolbar"
+                      line="slateDeep"
+                      h="9"
+                      className="dark:text-white"
                     >
                       <Trans id="TKQ7K-" /* Install */ />
                     </Button>

@@ -125,10 +125,28 @@ export function ChatMinimap({
     };
   }, []);
   return (
-    <div className="fixed inset-x-0 top-[54px] sm:inset-x-0 sm:top-14 z-40 flex items-start justify-center sm:items-start pointer-events-none">
-      <div
+    <Stack
+      layout="row"
+      align="start"
+      justify="center"
+      position="fixed"
+      layer="40"
+      clickThrough
+      insetTo="sides"
+      className="top-[54px] sm:inset-x-0 sm:top-14 sm:items-start"
+    >
+      <Stack
         ref={divRef}
-        className="text-slate-900 dark:text-white p-2 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] z-50 sm:absolute sm:end-2 sm:top-full pointer-events-auto w-[calc(100vw-2rem)] sm:w-80 focus:outline-none max-h-[calc(100vh-100px)] overflow-hidden flex flex-col"
+        ringLine="glass"
+        layout="column"
+        tone="strong"
+        fill="popup"
+        padding="2"
+        rounded="xl"
+        overflow="hidden"
+        layer="50"
+        shadow="lg"
+        className="[--anchor-gap:1px] sm:absolute sm:end-2 sm:top-full pointer-events-auto w-[calc(100vw-2rem)] sm:w-80 focus:outline-none max-h-[calc(100vh-100px)]"
       >
         <Stack padding="2">
           <ChatTitleRegeneration
@@ -173,7 +191,7 @@ export function ChatMinimap({
           {items.length === 0 ? (
             <Stack
               textAlign="center"
-              className="text-slate-500 dark:text-slate-400"
+              tone="soft"
               px="4"
               pb="4"
               pt="1"
@@ -192,7 +210,10 @@ export function ChatMinimap({
                 <IconButton
                   data-element-id="chat-minimap-message-button"
                   data-element-key={item.uuid}
-                  className="text-slate-700 dark:text-slate-100 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25"
+                  variant="toolbar"
+                  hoverTone="strong"
+                  tone="slateBody"
+                  className="dark:text-slate-100"
                   rounded="tenPx"
                   extraClassName="gap-x-2"
                   fullWidth
@@ -213,7 +234,9 @@ export function ChatMinimap({
                     rounded="full"
                     overflow="hidden"
                     noShrink
-                    className="w-6 h-6 bg-slate-200 text-slate-500"
+                    box="6"
+                    tone="slateMuted"
+                    fill="slatePlain"
                   >
                     {item.role === "user" ? (
                       userProfilePicURL ? (
@@ -242,7 +265,7 @@ export function ChatMinimap({
                       />
                     )}
                   </CenteredRow>
-                  <Paragraph minZero truncate className="grow">
+                  <Paragraph minZero truncate growToFill>
                     {item.highlightedContent}
                   </Paragraph>
                   {item.updatedAt || item.createdAt ? (
@@ -268,7 +291,7 @@ export function ChatMinimap({
             ))
           )}
         </Stack>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

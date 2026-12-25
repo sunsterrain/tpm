@@ -19,6 +19,7 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function ModelsTabContent({
   isChatFeatureEnabledResult,
   setFlag: _,
@@ -68,7 +69,7 @@ export function ModelsTabContent({
       <Column gap="4" className="sm:h-full">
         <Stack space="2">
           <div>
-            <SplitRow align="start" gap="2" className="ps-2">
+            <SplitRow align="start" gap="2" ps="2">
               <div>
                 <Heading scale="xl3" weight="bold">
                   <Trans id="__nm2_" /* Models */ />
@@ -79,7 +80,7 @@ export function ModelsTabContent({
                   <ThemedButton
                     onClick={() => _(true)}
                     data-element-id="add-custom-model-button"
-                    className="whitespace-nowrap"
+                    nowrap
                   >
                     <span>
                       <Trans id="QafHeA" /* Add custom model */ />
@@ -88,11 +89,11 @@ export function ModelsTabContent({
                 ) : null}
               </div>
             </SplitRow>
-            <div className="text-slate-600 dark:text-slate-400 text-sm ps-2 sm:mt-0 mt-2">
+            <Box tone="body" textSize="sm" mt="2" mtSm="0" ps="2">
               <Trans
                 id="V7tkSw" /* Manage your models and add custom models */
               />
-            </div>
+            </Box>
           </div>
           <TabBar
             data-element-id="models-tab-list"
@@ -103,7 +104,8 @@ export function ModelsTabContent({
         </Stack>
         {selectedTab?.id === "model-list" ? (
           <Column
-            className="lg:flex-row flex-grow"
+            growWide
+            className="lg:flex-row"
             gap="6"
             minHeightZero
             fullWidth
@@ -113,7 +115,9 @@ export function ModelsTabContent({
                 data-element-id="models-back-button"
                 theme="transparent"
                 size="size10"
-                className="@[780px]:hidden flex w-fit shrink-0 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
+                fitWidth
+                noShrink
+                className="@[780px]:hidden flex dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                 onClick={() => {
                   setSelectedModelID(null);
                 }}
@@ -147,13 +151,7 @@ export function ModelsTabContent({
                 />
               </aside>
             )}
-            <Row
-              gap="6"
-              className="flex-grow"
-              minHeightZero
-              fullWidth
-              align="none"
-            >
+            <Row gap="6" growWide minHeightZero fullWidth align="none">
               <Column
                 fullWidth
                 fullHeight
@@ -358,9 +356,9 @@ export function ModelsTabContent({
                   fullWidth
                   mx="auto"
                 >
-                  <div className="w-20 aspect-square dark:opacity-80">
+                  <Box squareAspect w="20" className="dark:opacity-80">
                     <img src="/assets/modellist-icon.webp" />
-                  </div>
+                  </Box>
                   <Paragraph tone="soft" scale="xs" antialiased>
                     <Trans
                       id="yJwuqX" /* Select a model to view its settings */
@@ -379,9 +377,9 @@ export function ModelsTabContent({
           </div>
         )}
         {selectedTab?.id === "global-settings" ? (
-          <div className="sm:px-4 sm:h-full sm:overflow-y-auto custom-scrollbar">
+          <Box pxSm="4" scrollbar className="sm:h-full sm:overflow-y-auto">
             <GlobalModelSettings />
-          </div>
+          </Box>
         ) : null}
       </Column>
       <AppDialog

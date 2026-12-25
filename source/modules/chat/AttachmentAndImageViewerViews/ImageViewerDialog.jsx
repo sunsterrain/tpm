@@ -2,12 +2,7 @@ import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../icons/DownloadIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { MinusIcon } from "../../icons/MinusIcon.jsx";
-import {
-  Transition,
-  Dialog,
-  DialogPanel,
-  DialogTitle,
-} from "@headlessui/react";
+import { Transition, Dialog, DialogPanel } from "@headlessui/react";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
@@ -16,6 +11,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
+import { DialogTitleText } from "../../components/ui/DialogTitleText.jsx";
 export function ImageViewerDialogView({
   show,
   onClose,
@@ -71,12 +67,17 @@ export function ImageViewerDialogView({
             gapSm="3"
             pxSm="4"
           >
-            <DialogTitle
-              className="min-w-0 flex-1 truncate px-1 text-sm font-medium"
+            <DialogTitleText
+              scale="sm"
+              weight="medium"
+              truncate
+              px="1"
+              minZero
+              grow
               title={name2}
             >
               {name2}
-            </DialogTitle>
+            </DialogTitleText>
             <Row
               role="group"
               aria-label={translate({
@@ -84,7 +85,7 @@ export function ImageViewerDialogView({
               })}
               noShrink
               rounded="full"
-              className="bg-white/10"
+              fill="whiteGlass"
               padding="0.5"
             >
               <button
@@ -162,7 +163,7 @@ export function ImageViewerDialogView({
               </button>
             </Row>
           </Row>
-          <div
+          <Stack
             ref={divRef}
             onPointerDown={(event) => {
               if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -237,7 +238,18 @@ export function ImageViewerDialogView({
             }}
             onPointerUp={handlePointerCancel}
             onPointerCancel={handlePointerCancel}
-            className="relative flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
+            layout="row"
+            align="center"
+            justify="center"
+            grow
+            position="relative"
+            padding="2"
+            paddingSm="6"
+            overflow="hidden"
+            minHeightZero
+            duration="200"
+            unselectable
+            className="touch-none pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
           >
             {imageStatus === "error" || isMissing ? (
               <Stack
@@ -245,7 +257,7 @@ export function ImageViewerDialogView({
                 px="6"
                 textAlign="center"
                 textSize="sm"
-                className="text-white/80"
+                tone="whiteSoft"
               >
                 <Trans id="0QFf90" /* Unable to load this image. */ />
               </Stack>
@@ -274,18 +286,14 @@ export function ImageViewerDialogView({
               />
             )}
             {imageStatus !== "loading" || isMissing ? null : (
-              <CenteredRow
-                role="status"
-                position="absolute"
-                className="inset-0"
-              >
+              <CenteredRow role="status" position="absolute" edges="all">
                 <LoadingSpinner className="h-6 w-6" />
                 <ScreenReaderText>
                   <Trans id="YXowJ8" /* Loading image… */ />
                 </ScreenReaderText>
               </CenteredRow>
             )}
-          </div>
+          </Stack>
         </DialogPanel>
       </Dialog>
     </Transition>

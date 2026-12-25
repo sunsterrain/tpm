@@ -21,6 +21,7 @@ import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function ComposerActions({
   inert,
   edittingIndex,
@@ -88,7 +89,16 @@ export function ComposerActions({
         inert ? "opacity-50 grayscale" : "scroll-indicator-gradient",
       )}
     >
-      <div className="flex items-center justify-start gap-1 w-full md:w-fit overflow-x-auto flex-nowrap no-scrollbar sm:pe-0 pe-6">
+      <Stack
+        layout="row"
+        align="center"
+        justify="start"
+        gap="1"
+        fullWidth
+        overflow="xAuto"
+        pe="6"
+        className="md:w-fit flex-nowrap no-scrollbar sm:pe-0"
+      >
         {edittingIndex === -1 ? (
           <SearchShortcutButtonView
             className={composerActionButtonClasses.default}
@@ -196,7 +206,14 @@ export function ComposerActions({
                 <Trans id="WKm6XW" /* Style & Instructions */ />
               </ScreenReaderText>
               {hasOutputSettings ? (
-                <span className="bg-orange-500 w-2 h-2 rounded-full inline-block absolute bottom-[0.9px] -end-[0.8px]" />
+                <Text
+                  box="2"
+                  rounded="full"
+                  position="absolute"
+                  inlineBlock
+                  fill="orange"
+                  className="bottom-[0.9px] -end-[0.8px]"
+                />
               ) : null}
             </Text>
           </button>
@@ -358,7 +375,7 @@ export function ComposerActions({
             ) : null}
           </button>
         ) : null}
-      </div>
+      </Stack>
       {content.length && isWideViewport() ? (
         <ContentModelView
           content={content}

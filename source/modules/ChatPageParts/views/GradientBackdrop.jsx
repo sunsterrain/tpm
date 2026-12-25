@@ -19,8 +19,9 @@ export function GradientBackdrop({ className }) {
       mx="auto"
       overflow="hidden"
       cursor="default"
+      maxWidth="4xl"
       className={joinClassNames(
-        "max-w-4xl p-7 @[1000px]:px-20 @[1000px]:py-16",
+        "p-7 @[1000px]:px-20 @[1000px]:py-16",
         className,
       )}
     >
@@ -31,7 +32,8 @@ export function GradientBackdrop({ className }) {
       </blockquote>
       <CenteredRow gap="3">
         <Stack
-          className="w-9 sm:w-12"
+          w="9"
+          className="sm:w-12"
           rounded="full"
           overflow="hidden"
           shrinkNone

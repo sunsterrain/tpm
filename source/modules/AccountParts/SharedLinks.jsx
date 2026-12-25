@@ -33,6 +33,9 @@ import { TextLink } from "../components/ui/TextLink.jsx";
 import { SortIndicator } from "../components/common/SortIndicator.jsx";
 import { BackButton } from "../components/blocks/BackButton.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { List } from "../components/ui/List.jsx";
+import { TableCell } from "../components/ui/TableCell.jsx";
 export function SharedLinks({ onBackButtonClicked }) {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
@@ -212,14 +215,17 @@ export function SharedLinks({ onBackButtonClicked }) {
           <Trans id="4-XAJf" /* Shared Links */ />
         </Heading>
       </Column>
-      <ul
+      <List
         data-element-id="shared-links-type-list"
         role="tablist"
-        className={joinClassNames(
-          "w-full flex -mt-4",
-          isLoading ? "opacity-70" : "",
-          "w-full border-b border-slate-200 dark:border-white/20 flex gap-2 antialiased",
-        )}
+        line="slateGlassStrong"
+        layout="row"
+        gap="2"
+        fullWidth
+        borderBottom
+        antialiased
+        opacity={isLoading ? "muted" : undefined}
+        className="-mt-4"
       >
         {items.map((item) => (
           <Row as="li" justify="end" key={item.id} align="none">
@@ -231,11 +237,12 @@ export function SharedLinks({ onBackButtonClicked }) {
               padding="wide"
               cursor="pointer"
               disabledCursor
+              mutedText="light"
               className={joinClassNames(
-                "py-4 disabled:text-neutral-400",
+                "py-4 border-b-2",
                 chat === item.id
-                  ? "border-b-2 border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500"
-                  : "border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
+                  ? "border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500"
+                  : "border-transparent text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
               )}
               onClick={() => setChat(item.id)}
               disabled={isDisabled}
@@ -246,9 +253,9 @@ export function SharedLinks({ onBackButtonClicked }) {
             </Button>
           </Row>
         ))}
-      </ul>
+      </List>
       {state ? (
-        <Stack textSize="sm" textAlign="center" className="text-red-500" my="4">
+        <Stack textSize="sm" textAlign="center" tone="error" my="4">
           {state}
         </Stack>
       ) : null}
@@ -256,17 +263,17 @@ export function SharedLinks({ onBackButtonClicked }) {
         <Stack
           layout="column"
           gapY="4"
-          className={joinClassNames(isLoading ? "opacity-70" : "")}
+          opacity={isLoading ? "muted" : undefined}
         >
           <SplitRow
             gap="4"
             rounded="xl"
-            className={joinClassNames(
-              "bg-slate-50 dark:bg-white/5",
-              length > 0 ? "px-4 py-2" : "p-4",
-            )}
+            fill="mist"
+            px={length > 0 ? "4" : undefined}
+            py={length > 0 ? "2" : undefined}
+            padding={length > 0 ? undefined : "4"}
           >
-            <Row gap="1" className="text-slate-600 dark:text-slate-300">
+            <Row gap="1" tone="bodyLight">
               <Text weight="semibold">
                 <Trans id="Dil_yn" /* Total: */ />
               </Text>{" "}
@@ -285,21 +292,37 @@ export function SharedLinks({ onBackButtonClicked }) {
             </Row>
             {length > 0 ? (
               <Row gap="3">
-                <Row gap="2" className="text-slate-600 dark:text-slate-300">
-                  <button
+                <Row gap="2" tone="bodyLight">
+                  <Button
                     data-element-id="shared-links-clear-selection-button"
                     onClick={() => updateRecord(false)}
-                    className="bg-slate-900/10 hover:bg-slate-900/20 transition-all dark:bg-white/10 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25 rounded-full p-1"
+                    variant="chip"
+                    rounded="full"
+                    transition="all"
+                    padding="icon"
                   >
                     <CloseIcon className="w-4 h-4 shrink-0" />
-                  </button>
+                  </Button>
                   <span>
                     {length} <Trans id="-6YAwo" /* selected */ />
                   </span>
                 </Row>
                 <ConfirmationButton
                   data-element-id="shared-links-delete-selected-button"
-                  className="gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
+                  variant="red"
+                  greyWhenDisabled="light"
+                  layout="inlineCenter"
+                  padding="cozy"
+                  rounded="lg"
+                  weight="medium"
+                  gap="1.5"
+                  transition="colors"
+                  scale="sm"
+                  align="center"
+                  wrap="nowrap"
+                  position="relative"
+                  overflowHidden
+                  outlineOffset
                   onConfirmed={() => {
                     _({
                       isDeleteAll: true,
@@ -312,7 +335,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       data-tooltip-content={CoreI18n._({
                         id: "GdhD7H" /* Click again to confirm */,
                       })}
-                      className="text-white"
+                      tone="white"
                       weight="medium"
                       px="2.5"
                     >
@@ -337,10 +360,16 @@ export function SharedLinks({ onBackButtonClicked }) {
               <thead>
                 <tr>
                   <RelativePaddedHeaderCell scope="col">
-                    <input
+                    <Field
                       data-element-id="shared-links-select-all-checkbox"
                       type="checkbox"
-                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+                      centered
+                      focusLine="none"
+                      variant="soft"
+                      scale="box"
+                      rounded="lg"
+                      layout="none"
+                      plainLook
                       checked={length === sortedItems.length}
                       onChange={(event) => {
                         updateRecord(event.target.checked);
@@ -399,10 +428,16 @@ export function SharedLinks({ onBackButtonClicked }) {
                     key={item.id}
                   >
                     <RelativePaddedCell>
-                      <input
+                      <Field
                         data-element-id="shared-links-item-checkbox"
                         type="checkbox"
-                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+                        centered
+                        focusLine="none"
+                        variant="soft"
+                        scale="box"
+                        rounded="lg"
+                        layout="none"
+                        plainLook
                         checked={selectedIDs[item.id]}
                         onChange={(event) => {
                           event.stopPropagation();
@@ -410,15 +445,11 @@ export function SharedLinks({ onBackButtonClicked }) {
                         }}
                       />
                     </RelativePaddedCell>
-                    <td
-                      className={joinClassNames(
-                        "px-3 py-4 text-sm text-gray-500",
-                      )}
-                    >
+                    <TableCell tone="captionGray" scale="sm" px="3" py="4">
                       <Paragraph scale="sm" tone="strong">
                         {item.title}
                       </Paragraph>
-                    </td>
+                    </TableCell>
                     <MutedTableCell>
                       {new Date(item.createdAt).toLocaleString()}
                     </MutedTableCell>
@@ -451,17 +482,16 @@ export function SharedLinks({ onBackButtonClicked }) {
                               fullWidth
                               position="absolute"
                               fullHeight
-                              className={joinClassNames("start-0 top-0")}
+                              edges="topStart"
                             >
                               <LoadingSpinner />
                             </CenteredRow>
                           )}
                           <ConfirmationButton
                             data-element-id="shared-links-item-delete-button"
-                            className={joinClassNames(
-                              "text-red-600 dark:text-red-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
-                              id === item.id ? "opacity-0" : "",
-                            )}
+                            variant="linkStrong"
+                            tone="danger"
+                            opacity={id === item.id ? "none" : undefined}
                             onConfirmed={async () => {
                               setId(item.id);
                               await _({
@@ -488,12 +518,7 @@ export function SharedLinks({ onBackButtonClicked }) {
           </Stack>
         )
       ) : (
-        <Stack
-          className="text-slate-600 dark:text-slate-300"
-          pb="8"
-          pt="8"
-          textAlign="center"
-        >
+        <Stack tone="bodyLight" pb="8" pt="8" textAlign="center">
           <Trans id="Ev2r9A" /* No results */ />
         </Stack>
       )}

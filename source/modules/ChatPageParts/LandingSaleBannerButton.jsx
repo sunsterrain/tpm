@@ -8,6 +8,7 @@ import { Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export const LandingSaleBannerButton = ({ onClick }) => {
   const campaign = useActivePromotion();
   const { percentOff, endDate } = campaign || {};
@@ -29,9 +30,14 @@ export const LandingSaleBannerButton = ({ onClick }) => {
   }, []);
   return (
     <>
-      <div
+      <Box
         ref={divRef}
-        className="absolute top-0 h-[1px] w-full pointer-events-none opacity-0"
+        fullWidth
+        position="absolute"
+        clickThrough
+        opacity="none"
+        insetTo="top"
+        className="h-[1px]"
       />
       <CenteredActions
         data-element-id="landing-sale-banner-button"
@@ -59,7 +65,12 @@ export const LandingSaleBannerButton = ({ onClick }) => {
                 percentOff,
               }}
             />
-            <Text hidden weight="semibold" className="text-white/90 sm:inline">
+            <Text
+              hidden
+              weight="semibold"
+              from="smallInline"
+              className="text-white/90"
+            >
               {" "}
               <span aria-hidden="true">·</span>{" "}
               <Trans
@@ -77,7 +88,13 @@ export const LandingSaleBannerButton = ({ onClick }) => {
               /* <0>Limited lifetime deal </0><1> 50% OFF </1> <2>— This Week Only</2> */ components={{
                 0: <span />,
                 1: (
-                  <span className="mx-1 text-white px-1 py-0.5 bg-red-600/90 rounded-lg" />
+                  <Text
+                    tone="white"
+                    rounded="lg"
+                    px="1"
+                    py="0.5"
+                    className="mx-1 bg-red-600/90"
+                  />
                 ),
                 2: <Text inlineBlock />,
               }}

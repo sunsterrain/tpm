@@ -637,12 +637,13 @@ export function createChatSidebar() {
                 fullWidth
                 transition="colors"
                 scale="xs"
-                className={joinClassNames(
-                  "py-2 ms-2",
+                padding="y2"
+                ms="2"
+                className={
                   resolvedSidebarTheme === "always-dark"
                     ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90"
-                    : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90",
-                )}
+                    : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90"
+                }
               >
                 <Trans
                   id="d4CyQZ"
@@ -751,12 +752,13 @@ export function createChatSidebar() {
                   fullWidth
                   transition="colors"
                   scale="xs"
-                  className={joinClassNames(
-                    "py-2 ms-2",
+                  padding="y2"
+                  ms="2"
+                  className={
                     resolvedSidebarTheme === "always-dark"
                       ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90"
-                      : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90",
-                  )}
+                      : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90"
+                  }
                 >
                   <Trans
                     id="d4CyQZ"
@@ -877,7 +879,7 @@ export function createChatSidebar() {
       hostConfig.chatFeatures,
     );
     return (
-      <div
+      <Stack
         onTouchMove={(event) => {
           if (
             clientX &&
@@ -894,7 +896,11 @@ export function createChatSidebar() {
         onTouchEnd={() => {
           setClientX(null);
         }}
-        className="jsx-7078ffb922cb3c38 flex min-h-0 flex-1 flex-col bg-gray-800 max-w-[100vw] hide-when-print"
+        layout="column"
+        grow
+        minHeightZero
+        noPrint
+        className="jsx-7078ffb922cb3c38 bg-gray-800 max-w-[100vw]"
       >
         <Column id="navbar" grow className="jsx-7078ffb922cb3c38">
           <nav
@@ -1041,7 +1047,7 @@ export function createChatSidebar() {
           }}
           onUpdateTags={onUpdateChatTags}
         />
-      </div>
+      </Stack>
     );
   });
 }

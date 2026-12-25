@@ -6,13 +6,13 @@ export function ReasoningEffortBadge({ effort }) {
   if (!effort) return null;
   if (effort === "xhigh")
     return (
-      <InlineRow position="absolute" className="bottom-0.5 end-0.5 flex-col">
+      <InlineRow position="absolute" column className="bottom-0.5 end-0.5">
         <FillSecondaryfillView width="12px" height="12px" />
       </InlineRow>
     );
   if (effort === "max")
     return (
-      <InlineRow position="absolute" className="bottom-0.5 end-0.5 flex-col">
+      <InlineRow position="absolute" column className="bottom-0.5 end-0.5">
         <FillSecondaryfillView5 width="12px" height="12px" />
       </InlineRow>
     );
@@ -23,7 +23,7 @@ export function ReasoningEffortBadge({ effort }) {
   }[effort];
   if (length) {
     return (
-      <InlineRow position="absolute" className="bottom-0.5 end-0.5 flex-col">
+      <InlineRow position="absolute" column className="bottom-0.5 end-0.5">
         {Array.from({
           length,
         }).map((item, index) => (

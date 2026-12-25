@@ -6,6 +6,8 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function WebSearchDemo() {
   const { _ } = useLingui();
   const items = [
@@ -193,45 +195,65 @@ export function WebSearchDemo() {
     <Stack
       cursor="default"
       fullWidth
-      className="max-w-xs"
+      maxWidth="xs"
       padding="4"
       rounded="2xl"
       extraClassName="bg-slate-100"
     >
       <Row gap="3">
-        <div className="ring-1 ring-slate-200 w-12 h-12 flex items-center justify-center rounded-full overflow-hidden bg-white shrink-0">
+        <Stack
+          box="12"
+          layout="row"
+          align="center"
+          justify="center"
+          noShrink
+          rounded="full"
+          overflow="hidden"
+          fill="white"
+          className="ring-1 ring-slate-200"
+        >
           <SpriteImage
             src={plugin.imageSrc}
             className="block w-7 h-7"
             alt={plugin.name}
           />
-        </div>
+        </Stack>
         <Stack textAlign="start">
           <Heading level={3} weight="medium" scale="base">
             {plugin.name}
           </Heading>
-          <p className="text-sm text-slate-600 line-clamp-1">
+          <Paragraph tone="captionSlate" scale="sm" lineClamp="1">
             {plugin.description}
-          </p>
+          </Paragraph>
         </Stack>
       </Row>
     </Stack>
   );
   return (
     <Stack position="relative">
-      <div
+      <Box
         style={{
           background:
             "radial-gradient(circle at 0%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.25) 55%, rgba(255, 255, 255, 0.1) 75%)",
         }}
-        className="h-full w-20 start-0 inset-0 absolute z-10"
+        position="absolute"
+        fullHeight
+        layer="10"
+        edges="all"
+        insetTo="start"
+        w="20"
       />
-      <div
+      <Box
         style={{
           background:
             "radial-gradient(circle at 100%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.25) 55%, rgba(255, 255, 255, 0.1) 75%)",
         }}
-        className="h-full w-20 end-0 inset-y-0 absolute z-10"
+        position="absolute"
+        fullHeight
+        layer="10"
+        edges="row"
+        insetTo="end"
+        w="20"
       />
       <Marquee pauseOnHover={true} className="bg-white rounded-lg">
         <Row gapX="4">

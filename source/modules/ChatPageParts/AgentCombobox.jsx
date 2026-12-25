@@ -6,18 +6,15 @@ import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
 import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
-import {
-  Combobox,
-  ComboboxInput,
-  ComboboxOptions,
-  ComboboxOption,
-} from "@headlessui/react";
+import { Combobox, ComboboxOption } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { CenteredMutedText } from "../components/common/CenteredMutedText.jsx";
+import { ComboboxField } from "../components/ui/ComboboxField.jsx";
+import { OptionList } from "../components/ui/OptionList.jsx";
 export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
   const [text, setText] = useState("");
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
@@ -115,9 +112,21 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
             position="relative"
             className="h-[44px]"
           >
-            <ComboboxInput
+            <ComboboxField
               data-element-id="agents-combobox-search-input"
-              className="ps-9 border-none w-full h-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base font-normal leading-normal"
+              layout="filled"
+              tone="strong"
+              hint="slate"
+              rounded="xl"
+              fullWidth
+              text="base"
+              font="normal"
+              ps="9"
+              fill="slatePlain"
+              leading="normal"
+              fullHeight
+              p="2"
+              className="dark:bg-slate-950"
               type="search"
               onChange={(event) => {
                 setText(event.target.value);
@@ -143,11 +152,14 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
             />
           </Stack>
           <Stack scrollbar className="h-48" overflow="auto">
-            <ComboboxOptions
+            <OptionList
               data-element-id="agents-combobox-list"
               as="div"
               static={true}
-              className="w-full py-1 text-base focus:outline-none sm:text-sm"
+              textSize="fine"
+              padding="y1"
+              width="full"
+              quiet
             >
               <div>
                 {visibleCharacters.characters.map((character) => (
@@ -173,7 +185,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                         character={character}
                       />
                       <Stack
-                        className="text-slate-900 dark:text-white"
+                        tone="strong"
                         textSize="base"
                         weight="normal"
                         extraClassName="leading-normal"
@@ -185,7 +197,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                       </Stack>
                       <Stack
                         textSize="xs"
-                        className="text-slate-600 dark:text-slate-400"
+                        tone="body"
                         weight="normal"
                         truncate
                         fullWidth
@@ -211,7 +223,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                   </CenteredMutedText>
                 ) : null}
               </div>
-            </ComboboxOptions>
+            </OptionList>
           </Stack>
         </Column>
       )}

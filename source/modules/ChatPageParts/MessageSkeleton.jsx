@@ -5,19 +5,21 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function MessageSkeleton({ visible, className }) {
   const joinClassNamesResult = joinClassNames(
     "rounded-full bg-slate-900/[0.08] dark:bg-white/[0.08]",
     visible ? "animate-skeleton-shimmer" : "",
   );
   return (
-    <div
+    <Box
       aria-hidden="true"
-      className={joinClassNames(
-        className,
-        "pointer-events-none space-y-0.5 transition-opacity duration-300 motion-reduce:transition-none",
-        visible ? "opacity-100" : "opacity-0",
-      )}
+      space="0.5"
+      transition="opacity"
+      clickThrough
+      duration="300"
+      opacity={visible ? "full" : "none"}
+      className={joinClassNames("motion-reduce:transition-none", className)}
     >
       {changelogSkeletonRows.map((changelogSkeletonRow) => (
         <Stack px="2.5" py="2" key={changelogSkeletonRow.id}>
@@ -46,11 +48,10 @@ export function MessageSkeleton({ visible, className }) {
             </Row>
           </SplitRow>
           <Row mt="0.5" className="h-[18px]" gap="1.5">
-            <span
-              className={joinClassNames(
-                joinClassNamesResult,
-                "h-4 w-12 shrink-0",
-              )}
+            <Text
+              noShrink
+              w="12"
+              className={joinClassNames("h-4", joinClassNamesResult)}
             />
             <span
               className={joinClassNames(
@@ -62,6 +63,6 @@ export function MessageSkeleton({ visible, className }) {
           </Row>
         </Stack>
       ))}
-    </div>
+    </Box>
   );
 }

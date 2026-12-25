@@ -5,6 +5,8 @@
 //     (only when the installed icon draws the same path with the same attributes),
 //   - `(0, useMountEffect)(..)` becomes `useMountEffect(..)`,
 //   - `import "react"`, `import "react/jsx-runtime"` and `import "js-cookie"` go: loading those packages does nothing by itself,
+//   - `import * as Process from "process"` with `Process.default.env.X` becomes plain `process.env.X`, which is what the
+//     bundler turned into that import: the npm package of the same name never sees settings given to the running page,
 //   - default imports get the name the package's own documentation uses (`Cookies`, `TextareaAutosize`, ..).
 //   node scripts/shared-helpers.mjs <modules dir>
 import fs from "node:fs";
@@ -21,7 +23,7 @@ const gen = generate.default || generate;
 const HELPER = "joinClassNames";
 const HELPER_FILE = "ui/joinClassNames.jsx";
 const HELPER_TEXT = '// Class names in one string, without the ones that are switched off\nexport function joinClassNames(...classNames) {\n  return classNames.filter(Boolean).join(" ");\n}\n';
-const QUIET = new Set(["react", "react/jsx-runtime", "js-cookie"]);
+const QUIET = new Set(["react", "react/jsx-runtime", "js-cookie", "process"]);
 const DEFAULTS = { "js-cookie": "Cookies", "react-markdown": "ReactMarkdown", "react-textarea-autosize": "TextareaAutosize" };
 const ICON_SETS = ["20/solid", "24/outline", "24/solid", "16/solid"];
 
@@ -82,7 +84,7 @@ function drawingOf(ast) {
 }
 
 export function shareHelpers(files, icons = installedIcons()) {
-  const stats = { joiners: 0, icons: 0, calls: 0, imports: 0, defaults: 0 };
+  const stats = { process: 0, joiners: 0, icons: 0, calls: 0, imports: 0, defaults: 0 };
   const asts = new Map([...files].map(([rel, code]) => [rel, parseCode(code)]));
   const changed = new Set();
   const gone = new Set();
@@ -216,6 +218,10 @@ export function shareHelpers(files, icons = installedIcons()) {
       ast.program.body = left;
       changed.add(rel);
     }
+    if (bareProcess(ast)) {
+      stats.process++;
+      changed.add(rel);
+    }
     const quiet = ast.program.body.filter((s) => t.isImportDeclaration(s) && !s.specifiers.length && QUIET.has(s.source.value));
     if (quiet.length) {
       ast.program.body = ast.program.body.filter((s) => !quiet.includes(s));
@@ -250,6 +256,26 @@ export function shareHelpers(files, icons = installedIcons()) {
   for (const rel of changed) if (!gone.has(rel)) out.set(rel, print(asts.get(rel)));
   if (stats.joiners) out.set(HELPER_FILE, HELPER_TEXT);
   return { files: out, gone, stats };
+}
+// Only when every use of the import is `X.default.` something and nothing else in the file is called `process`.
+export function bareProcess(ast) {
+  const at = ast.program.body.findIndex((s) => t.isImportDeclaration(s) && s.source.value === "process");
+  const names = at < 0 ? [] : ast.program.body[at].specifiers;
+  if (names.length !== 1 || !t.isImportNamespaceSpecifier(names[0])) return false;
+  let uses;
+  let taken = false;
+  traverse(ast, {
+    Program(p) {
+      p.scope.crawl();
+      uses = p.scope.getBinding(names[0].local.name)?.referencePaths ?? [];
+    },
+    Scope: (p) => void (taken ||= p.scope.hasOwnBinding("process")),
+  });
+  const viaDefault = (r) => t.isMemberExpression(r.parent, { object: r.node, computed: false }) && r.parent.property.name === "default";
+  if (taken || !uses.length || !uses.every(viaDefault)) return false;
+  for (const r of uses) r.parentPath.replaceWith(t.identifier("process"));
+  ast.program.body.splice(at, 1);
+  return true;
 }
 function usesName(ast, name) {
   let used = false;

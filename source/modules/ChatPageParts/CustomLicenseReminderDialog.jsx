@@ -71,7 +71,11 @@ export function CustomLicenseReminderDialog({
           scale="sm"
           padding="md"
           border
-          className="border-transparent shadow-sm text-white bg-green-600 hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
+          tone="white"
+          line="transparent"
+          fill="greenStrong"
+          shadow="sm"
+          className="hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
         >
           <span>
             {"→ "}

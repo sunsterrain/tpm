@@ -26,11 +26,11 @@ import {
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "../account/MfaVerificationForm.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { DialogTitle } from "@headlessui/react";
 import { useEffect, useState } from "react";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
+import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
 export function MfaRequired({
   requirement,
   workspaceName,
@@ -181,12 +181,15 @@ export function MfaRequired({
               aria-hidden="true"
               className="mb-3 h-6 w-6 text-slate-500 dark:text-slate-400"
             />
-            <DialogTitle
+            <DialogTitleText
               as="h2"
-              className="break-words text-xl font-semibold text-slate-900 dark:text-white"
+              tone="strong"
+              scale="xl"
+              weight="semibold"
+              breakWords
             >
               {message}
-            </DialogTitle>
+            </DialogTitleText>
             <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
               {isMissing3 ? (
                 <Trans
@@ -206,7 +209,8 @@ export function MfaRequired({
             </Paragraph>
             <ThemedButton
               data-element-id="mfa-required-set-up-button"
-              className="mt-5 w-full"
+              fullWidth
+              mt="5"
               disabled={!isMissing4}
               onClick={() => setState(isMissing3 ? "choose" : "setup")}
             >
@@ -271,12 +275,15 @@ export function MfaRequired({
               aria-hidden="true"
               className="mb-3 h-6 w-6 text-slate-500 dark:text-slate-400"
             />
-            <DialogTitle
+            <DialogTitleText
               as="h2"
-              className="break-words text-xl font-semibold text-slate-900 dark:text-white"
+              tone="strong"
+              scale="xl"
+              weight="semibold"
+              breakWords
             >
               {message}
-            </DialogTitle>
+            </DialogTitleText>
             <Paragraph
               mb="4"
               mt="1"
@@ -365,10 +372,7 @@ export function MfaRequired({
         ) : null}
         {state === "codesLeft" ? (
           <div data-element-id="mfa-required-codes-left-panel">
-            <DialogTitle
-              as="h2"
-              className="text-xl font-semibold text-slate-900 dark:text-white"
-            >
+            <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
               {remainingCodes === 0 ? (
                 <Trans id="DKqNKj" /* You have no recovery codes left */ />
               ) : remainingCodes === 1 ? (
@@ -381,7 +385,7 @@ export function MfaRequired({
                   }}
                 />
               )}
-            </DialogTitle>
+            </DialogTitleText>
             {remainingCodes <= LOW_RECOVERY_CODES_THRESHOLD ? (
               <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <Trans
@@ -391,7 +395,8 @@ export function MfaRequired({
             ) : null}
             <ThemedButton
               data-element-id="mfa-required-continue-button"
-              className="mt-5 w-full"
+              fullWidth
+              mt="5"
               disabled={isDisabled}
               onClick={handleThemedButtonClick}
             >

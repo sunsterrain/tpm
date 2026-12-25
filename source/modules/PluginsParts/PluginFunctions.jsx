@@ -38,6 +38,7 @@ import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Preformatted } from "../components/ui/Preformatted.jsx";
 export function PluginFunctions({
   pluginFunction,
   onChange,
@@ -172,10 +173,13 @@ export function PluginFunctions({
       padding="wide"
       align="start"
       border
-      className="border-slate-200 dark:border-white/10 py-3 gap-3 hover:bg-slate-900/5 dark:hover:bg-white/10"
+      line="slateGlass"
+      hoverFill="glassFaint"
+      gap="3"
+      py="3"
     >
       <McpConnectorSettings type={pluginFunction.implementationType} />
-      <Text minZero grow flex className="flex-col">
+      <Text minZero grow flex column>
         <Text scale="sm" weight="semibold" tone="strong" truncate>
           {pluginFunction.name}
         </Text>
@@ -195,7 +199,7 @@ export function PluginFunctions({
       data-element-key={pluginFunction.id}
       rounded="xl"
       bordered
-      className="border-slate-200 dark:border-white/10"
+      line="slateGlass"
       padding="4"
       space="4"
     >
@@ -229,7 +233,7 @@ export function PluginFunctions({
                 confirmText={() => (
                   <ThemedButton
                     data-element-id="plugins-function-discard-confirm-button"
-                    className="!text-sm"
+                    text="sm"
                     as="span"
                     theme="light-slate"
                   >
@@ -242,7 +246,7 @@ export function PluginFunctions({
               >
                 <ThemedButton
                   data-element-id="plugins-function-discard-initial-button"
-                  className="!text-sm"
+                  text="sm"
                   as="span"
                   theme="light-slate"
                 >
@@ -254,7 +258,7 @@ export function PluginFunctions({
               </ConfirmationButton>
               <ThemedButton
                 data-element-id="plugins-function-save-button"
-                className="!text-sm"
+                text="sm"
                 onClick={() => {
                   (() => {
                     try {
@@ -562,7 +566,16 @@ export function PluginFunctions({
                     id="LXUKVZ" /* Return an object with a content array. Text blocks go to the AI, and embedded resources ar... */
                   />
                 </p>
-                <pre className="overflow-x-auto whitespace-pre rounded-xl bg-slate-100 dark:bg-white/10 p-3 font-mono text-xs text-slate-900 dark:text-white">
+                <Preformatted
+                  tone="strong"
+                  fill="slate"
+                  scale="xs"
+                  rounded="xl"
+                  padding="3"
+                  mono
+                  scroll="x"
+                  wrapText="keep"
+                >
                   {JSON.stringify(
                     {
                       content: [
@@ -583,7 +596,7 @@ export function PluginFunctions({
                     null,
                     2,
                   )}
-                </pre>
+                </Preformatted>
                 <p>
                   <Trans
                     id="j7Wtd3" /* For binary files, use resource.blob with base64 data instead of resource.text, and set the... */

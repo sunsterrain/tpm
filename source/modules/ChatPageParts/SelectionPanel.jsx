@@ -1,7 +1,7 @@
 import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { QuotationAndChatIcons } from "../icons/QuotationAndChatIcons.jsx";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   useFloatingToolbarPosition,
   useEnableFloatingToolbar,
@@ -11,15 +11,15 @@ import { ChatSparkleIcon } from "../icons/QuotationAndChatIcons.jsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
   const [isToolbarVisible, setIsToolbarVisible] = useState(false);
   const [position, setPosition] = useState({
@@ -140,10 +140,28 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           transform: "translateX(-50%)",
         }}
       >
-        <div className="flex items-center gap-0.5 rounded-xl bg-white p-1 text-slate-900 shadow-lg ring-1 ring-slate-200 dark:bg-[--main-dark-popup-color] dark:text-white dark:ring-white/[15%]">
-          <button
+        <Stack
+          ringLine="glass"
+          tone="strong"
+          fill="popup"
+          layout="row"
+          align="center"
+          gap="0.5"
+          padding="1"
+          rounded="xl"
+          shadow="lg"
+        >
+          <Button
             data-element-id="text-selection-quote-button"
-            className="flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"
+            variant="soft"
+            focusOutline="blue"
+            layout="row"
+            padding="listRow"
+            rounded="lg"
+            gap="1.5"
+            transition="colors"
+            touch
+            className="min-h-8"
             onClick={() => {
               onQuote(text);
               setIsToolbarVisible(false);
@@ -158,10 +176,18 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
             <Text scale="sm" nowrap>
               <Trans id="ZhhOwV" /* Quote */ />
             </Text>
-          </button>
-          <button
+          </Button>
+          <Button
             data-element-id="text-selection-ask-button"
-            className="flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"
+            variant="soft"
+            focusOutline="blue"
+            layout="row"
+            padding="listRow"
+            rounded="lg"
+            gap="1.5"
+            transition="colors"
+            touch
+            className="min-h-8"
             onClick={() => {
               onAsk({
                 selectedText: text,
@@ -175,32 +201,47 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
             <Text scale="sm" nowrap>
               <Trans id="EaH0Xm" /* Ask... */ />
             </Text>
-          </button>
-          <div className="h-4 w-px shrink-0 bg-slate-200 dark:bg-white/15" />
-          <Menu as="div" className="relative">
-            <MenuButton
+          </Button>
+          <Box
+            noShrink
+            fill="slatePlain"
+            className="h-4 w-px dark:bg-white/15"
+          />
+          <Dropdown position="relative">
+            <MenuTrigger
               data-element-id="text-selection-more-menu-button"
-              className="flex h-8 w-8 touch-manipulation items-center justify-center rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 data-[open]:bg-slate-900/10 dark:text-slate-400 dark:hover:bg-white/10 dark:active:bg-white/15 dark:data-[open]:bg-white/10"
+              variant="soft"
+              layout="rowCenter"
+              focusOutline="blue"
+              box="8"
+              tone="soft"
+              rounded="lg"
+              transition="colors"
+              padding="iconLg"
+              touch
+              className="data-[open]:bg-slate-900/10 dark:data-[open]:bg-white/10"
             >
               <MoreVerticalIcon />
-            </MenuButton>
-            <Transition
-              as={Fragment}
-              enter="transition ease-out duration-100"
-              enterFrom="transform opacity-0 scale-95"
-              enterTo="transform opacity-100 scale-100"
-              leave="transition ease-in duration-75"
-              leaveFrom="transform opacity-100 scale-100"
-              leaveTo="transform opacity-0 scale-95"
-            >
-              <MenuItems
+            </MenuTrigger>
+            <PopTransition>
+              <MenuPanel
                 data-element-id="text-selection-more-menu"
                 anchor={{
                   to: "bottom end",
                 }}
-                className="absolute z-[301] mt-2 focus:outline-none"
+                placement="floating"
+                offset="2"
+                quiet
+                className="z-[301]"
               >
-                <div className="p-1 rounded-xl bg-white text-slate-900 dark:bg-[--main-dark-popup-color] dark:text-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%]">
+                <Box
+                  ringLine="glass"
+                  tone="strong"
+                  fill="popup"
+                  padding="1"
+                  rounded="xl"
+                  shadow="lg"
+                >
                   <MenuItem>
                     {({ focus }) => (
                       <Button
@@ -225,11 +266,11 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                       </Button>
                     )}
                   </MenuItem>
-                </div>
-              </MenuItems>
-            </Transition>
-          </Menu>
-        </div>
+                </Box>
+              </MenuPanel>
+            </PopTransition>
+          </Dropdown>
+        </Stack>
       </div>
     );
   }

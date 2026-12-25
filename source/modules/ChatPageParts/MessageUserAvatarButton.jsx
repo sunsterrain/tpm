@@ -9,6 +9,7 @@ import { useLingui } from "@lingui/react";
 import classNames from "classnames";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function MessageUserAvatarButton({
   message,
   fallbackCharacter,
@@ -67,7 +68,8 @@ export function MessageUserAvatarButton({
         {avatarURL !== undefined ? (
           <CenteredRow
             position="absolute"
-            className="-bottom-1 -end-1 w-5 h-5"
+            box="5"
+            className="-bottom-1 -end-1"
             rounded="full"
             overflow="hidden"
           >
@@ -91,9 +93,22 @@ export function MessageUserAvatarButton({
     });
     if (message.role === "function")
       return (
-        <div className="w-8 h-8 bg-gray-200 rounded-full flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden">
+        <Stack
+          fill="grayDeep"
+          box="8"
+          layout="row"
+          align="center"
+          justify="center"
+          rounded="full"
+          overflow="hidden"
+          group
+          tone="captionGray"
+          transition="all"
+          fixedSize
+          className="active:bg-gray-200"
+        >
           <PluginIcon size="extra-small" plugin={plugin} />
-        </div>
+        </Stack>
       );
     if (!plugin?.hideUsageInUserConversation)
       return (
@@ -106,7 +121,11 @@ export function MessageUserAvatarButton({
           transition="all"
           box="8"
           overflowHidden
-          className="bg-gray-200 flex-none text-gray-500 group active:bg-gray-200 dark:bg-gray-600"
+          fill="grayDeep"
+          tone="captionGray"
+          group
+          fixedSize
+          className="active:bg-gray-200"
         >
           <PluginIcon size="extra-small" plugin={plugin} />
         </Button>
@@ -135,7 +154,7 @@ export function MessageUserAvatarButton({
       }
       box="8"
       position="relative"
-      className="flex"
+      layout="plainRow"
     >
       {message.inlineCharacterInfo ? (
         <ResolvedImageAndCharacterAvatar

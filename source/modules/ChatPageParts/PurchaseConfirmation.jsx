@@ -168,7 +168,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               fullWidth
               padding="2"
               rounded="md"
-              className="bg-gray-200 dark:bg-gray-700"
+              fill="gray"
             >
               <Stack weight="medium" textSize="lg">
                 {state?.email}

@@ -1,6 +1,7 @@
 import { joinClassNames } from "./joinClassNames.jsx";
 import { Field, Label, Switch } from "@headlessui/react";
 import { Text } from "../components/ui/Text.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function ConfigurableToggleSwitch({
   locked,
   label,
@@ -39,13 +40,13 @@ export function ConfigurableToggleSwitch({
           {typeof label == "string" ? <span>{label}</span> : label}
           {description ? (
             typeof description == "string" ? (
-              <Text tone="body" scale="sm" className="font-normal">
+              <Text tone="body" scale="sm" weight="normal">
                 {description}
               </Text>
             ) : (
-              <div className="text-slate-600 text-sm font-normal dark:text-slate-400">
+              <Box tone="body" textSize="sm" weight="normal">
                 {description}
-              </div>
+              </Box>
             )
           ) : null}
         </Label>
@@ -68,15 +69,19 @@ export function ConfigurableToggleSwitch({
           "rtl:-scale-x-100 group cursor-default relative inline-flex items-center flex-shrink-0 rounded-full border transition-all duration-200 ease-in-out",
         )}
       >
-        <span
+        <Text
           aria-hidden="true"
           style={{
             transform: enabled ? "translateX(19px)" : "translateX(3px)",
           }}
+          rounded="full"
+          inlineBlock
+          transition="all"
+          clickThrough
+          box={size === "small" ? "4" : "6"}
           className={joinClassNames(
+            "transform ring-0 duration-200 ease-in-out",
             enabled ? "bg-white" : "bg-slate-600 dark:bg-slate-400",
-            size === "small" ? "h-4 w-4" : "h-6 w-6",
-            "pointer-events-none inline-block transition-all transform rounded-full ring-0 duration-200 ease-in-out",
           )}
         />
       </Switch>

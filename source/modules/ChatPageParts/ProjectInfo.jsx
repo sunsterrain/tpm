@@ -13,7 +13,7 @@ import { useUserMemories } from "../Session.jsx";
 import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { Popover } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
@@ -25,6 +25,9 @@ import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 export function ProjectInfo({
   folder,
   onEditFolderName,
@@ -75,9 +78,18 @@ export function ProjectInfo({
       <Popover className="relative">
         {({ open, close }) => (
           <>
-            <PopoverButton
+            <PopoverTrigger
               data-element-id="project-info-button"
-              className="dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/10 active:bg-slate-900/15 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors"
+              variant="toolbarLight"
+              layout="inlineCenter"
+              mutedWhenDisabled
+              slateOutline
+              rounded="lg"
+              transition="colors"
+              padding="iconMd"
+              cursor="default"
+              outlineOffset
+              gapX="1.5"
             >
               {open ? (
                 <FolderOpenIcon
@@ -101,11 +113,17 @@ export function ProjectInfo({
                     id: "-8C1tw" /* Untitled Project */,
                   })}
               </Text>
-            </PopoverButton>
-            <PopoverPanel
+            </PopoverTrigger>
+            <PopoverCard
               data-element-id="project-info-panel"
               anchor="bottom start"
-              className="z-[60] w-[320px] text-sm p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none"
+              surface="popup"
+              rounded="xl"
+              padding="2"
+              anchorGap="4"
+              layer="60"
+              textSize="sm"
+              className="w-[320px]"
             >
               <Column justify="center">
                 {showSettingsAndDetails ? (
@@ -125,7 +143,7 @@ export function ProjectInfo({
                     antialiased
                     outlineOffset
                     grow
-                    className="gap-x-2"
+                    gapX="2"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
@@ -153,7 +171,7 @@ export function ProjectInfo({
                   antialiased
                   outlineOffset
                   grow
-                  className="gap-x-2"
+                  gapX="2"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
@@ -179,7 +197,8 @@ export function ProjectInfo({
                     scale="xs"
                     weight="medium"
                     px="2"
-                    className="pt-2 tracking-tight"
+                    tracking="tight"
+                    className="pt-2"
                   >
                     <Trans id="URmyfc" /* Details */ />
                   </Paragraph>
@@ -187,36 +206,31 @@ export function ProjectInfo({
                     <Column gap="3" padding="2">
                       {systemMessage ? (
                         <Column cursor="default" gap="1.5">
-                          <Text
-                            scale="xs"
-                            weight="semibold"
-                            className="text-slate-700 dark:text-slate-300"
-                          >
+                          <Text scale="xs" weight="semibold" tone="label">
                             <Trans
                               id="XC1WDF" /* Project context & instructions */
                             />
                           </Text>
-                          <div className="text-slate-700 dark:text-slate-300 text-xs bg-slate-100 dark:bg-white/15 rounded-lg p-2">
+                          <Box
+                            tone="label"
+                            padding="2"
+                            rounded="lg"
+                            textSize="xs"
+                            fill="slateMist"
+                            className="dark:bg-white/15"
+                          >
                             <span className="line-clamp-3">
                               {systemMessage}
                             </span>
-                          </div>
+                          </Box>
                         </Column>
                       ) : null}
                       {model ? (
                         <Column gap="1.5">
-                          <Text
-                            scale="xs"
-                            weight="semibold"
-                            className="text-slate-700 dark:text-slate-300"
-                          >
+                          <Text scale="xs" weight="semibold" tone="label">
                             <Trans id="473JrP" /* Starting model */ />
                           </Text>
-                          <Row
-                            gap="2"
-                            className="text-slate-700 dark:text-slate-300"
-                            textSize="xs"
-                          >
+                          <Row gap="2" tone="label" textSize="xs">
                             <ModelAndProviderIcons model={model} size="size4" />
                             <Text truncate>{modelInfo?.title || model}</Text>
                           </Row>
@@ -224,18 +238,10 @@ export function ProjectInfo({
                       ) : null}
                       {character ? (
                         <Column gap="1.5">
-                          <Text
-                            scale="xs"
-                            weight="semibold"
-                            className="text-slate-700 dark:text-slate-300"
-                          >
+                          <Text scale="xs" weight="semibold" tone="label">
                             <Trans id="c8gY9W" /* Assigned AI agent */ />
                           </Text>
-                          <Row
-                            gap="2"
-                            className="text-slate-700 dark:text-slate-300"
-                            textSize="xs"
-                          >
+                          <Row gap="2" tone="label" textSize="xs">
                             <ResolvedImageAndCharacterAvatar
                               character={character}
                               size="size4"
@@ -256,14 +262,10 @@ export function ProjectInfo({
                             gap="1"
                             textSize="xs"
                             weight="semibold"
-                            className="text-slate-700 dark:text-slate-300"
+                            tone="label"
                             mb="1.5"
                           >
-                            <Text
-                              scale="xs"
-                              weight="semibold"
-                              className="text-slate-700 dark:text-slate-300"
-                            >
+                            <Text scale="xs" weight="semibold" tone="label">
                               <Trans id="IK1rrU" /* Project documents */ />
                             </Text>
                             <Text tone="faint">({files.length})</Text>
@@ -275,7 +277,7 @@ export function ProjectInfo({
                                 px="2"
                                 py="0.5"
                                 rounded="md"
-                                className="bg-slate-100 dark:bg-white/10"
+                                fill="slate"
                                 scale="xs"
                                 tone="body"
                                 truncate
@@ -292,7 +294,7 @@ export function ProjectInfo({
                             {files.length > 3 ? (
                               <Text
                                 layout="inlineFlex"
-                                className="items-center"
+                                alignItems="center"
                                 px="1"
                                 py="0.5"
                                 rounded="md"
@@ -312,7 +314,7 @@ export function ProjectInfo({
                             gap="1"
                             textSize="xs"
                             weight="semibold"
-                            className="text-slate-700 dark:text-slate-300"
+                            tone="label"
                             mb="1.5"
                           >
                             <span>
@@ -338,7 +340,7 @@ export function ProjectInfo({
                                   type="button"
                                   title={metadata.title}
                                   onClick={() => setMemory(memory)}
-                                  className="block"
+                                  layout="block"
                                   fullWidth
                                   cursor="pointer"
                                   truncate
@@ -361,14 +363,10 @@ export function ProjectInfo({
                             gap="1"
                             textSize="xs"
                             weight="semibold"
-                            className="text-slate-700 dark:text-slate-300"
+                            tone="label"
                             mb="1.5"
                           >
-                            <Text
-                              scale="xs"
-                              weight="semibold"
-                              className="text-slate-700 dark:text-slate-300"
-                            >
+                            <Text scale="xs" weight="semibold" tone="label">
                               <Trans id="tonI3H" /* Dynamic context */ />
                             </Text>
                             <Text tone="faint">
@@ -384,7 +382,7 @@ export function ProjectInfo({
                                   px="2"
                                   py="0.5"
                                   rounded="md"
-                                  className="bg-slate-100 dark:bg-white/10"
+                                  fill="slate"
                                   scale="xs"
                                   tone="body"
                                   truncate
@@ -400,7 +398,7 @@ export function ProjectInfo({
                             {dynamicContextEndpoints.length > 3 ? (
                               <Text
                                 layout="inlineFlex"
-                                className="items-center"
+                                alignItems="center"
                                 px="2"
                                 py="0.5"
                                 rounded="md"
@@ -429,7 +427,7 @@ export function ProjectInfo({
                   )}
                 </>
               ) : null}
-            </PopoverPanel>
+            </PopoverCard>
           </>
         )}
       </Popover>

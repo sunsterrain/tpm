@@ -14,7 +14,8 @@ export function SearchInput({
       position="relative"
       rounded="xl"
       antialiased
-      className={joinClassNames("h-11", containerClassName)}
+      h="11"
+      className={joinClassNames(containerClassName)}
     >
       <SearchIcon
         aria-hidden="true"

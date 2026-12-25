@@ -1,3 +1,4 @@
+import { Button } from "../components/ui/Button.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
@@ -22,7 +23,7 @@ export function ConfirmationButton({
         data-tooltip-content={_({
           id: "GdhD7H" /* Click again to confirm */,
         })}
-        className="hover:underline"
+        underlineOnHover
         weight="semibold"
       >
         <Trans id="Aqw8Kb" /* Sure? */ />
@@ -40,7 +41,7 @@ export function ConfirmationButton({
     return () => clearTimeout(ref.current);
   }, [isConfirming]);
   return (
-    <button
+    <Button
       type={type}
       disabled={disabled}
       onClick={(event) => {
@@ -74,6 +75,6 @@ export function ConfirmationButton({
             loading,
           })}
       {loading && <LoadingSpinner />}
-    </button>
+    </Button>
   );
 }

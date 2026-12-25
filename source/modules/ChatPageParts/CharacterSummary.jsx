@@ -22,6 +22,7 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function CharacterSummary({
   chat,
   overrideUserAvatar,
@@ -134,7 +135,7 @@ export function CharacterSummary({
             data-element-id="current-character"
             px="4"
             mb="8"
-            className="max-w-md"
+            maxWidth="md"
             mx="auto"
           >
             <Column align="center" justify="center" gap="4">
@@ -147,12 +148,14 @@ export function CharacterSummary({
                   {character.title}
                 </Stack>{" "}
                 {character.description ? (
-                  <div
+                  <Box
                     data-element-id="current-character-description"
-                    className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line"
+                    tone="body"
+                    textSize="sm"
+                    preLine
                   >
                     {character.description}
-                  </div>
+                  </Box>
                 ) : null}
               </Stack>
             </Column>
@@ -163,7 +166,7 @@ export function CharacterSummary({
             px="2"
             mt="8"
             mb="2"
-            className="text-gray-500"
+            tone="captionGray"
             weight="semibold"
             textSize="sm"
             gap="2"
@@ -264,7 +267,7 @@ export function CharacterSummary({
                 <Stack
                   px="4"
                   rounded="lg"
-                  className="max-w-2xl"
+                  maxWidth="2xl"
                   mx="auto"
                   key={message.uuid || index}
                 >
@@ -278,12 +281,7 @@ export function CharacterSummary({
             }}
           />
         </Stack>
-        <Stack
-          py="10"
-          textAlign="center"
-          textSize="xs"
-          className="text-gray-500"
-        >
+        <Stack py="10" textAlign="center" textSize="xs" tone="captionGray">
           <Trans id="oGPAOk" /* End of Chat */ />
         </Stack>
         <AppDialog

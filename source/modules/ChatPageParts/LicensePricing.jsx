@@ -63,6 +63,8 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { StrongText } from "../components/common/StrongText.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function LicensePricing({
   onChangeLicenseKey,
   licensePayload,
@@ -178,7 +180,7 @@ export function LicensePricing({
     licensePayload?.payload?.plan,
   );
   return (
-    <div className="text-slate-900 dark:text-white antialiased">
+    <Box tone="strong" antialiased>
       {licenseKey && onChangeLicenseKey && !isBuyingAnother ? (
         <Stack
           as="section"
@@ -198,7 +200,7 @@ export function LicensePricing({
                 <Trans id="ivQI97" /* Thank you for your purchase */ />
               )}
             </Heading>
-            <div className="text-slate-600 dark:text-slate-300 space-x-1">
+            <Box tone="bodyLight" spaceX="1">
               <Trans
                 id="WQv9_K"
                 /* Your license key is: <0>***{0}</0> */ values={{
@@ -218,7 +220,7 @@ export function LicensePricing({
               >
                 (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
-            </div>
+            </Box>
           </Stack>
           {licensePayload ? (
             <Stack space="4">
@@ -247,7 +249,7 @@ export function LicensePricing({
                 initializeCheckout();
               }, 500);
             }}
-            className="!text-sm"
+            text="sm"
           >
             <Trans id="FfwaxB" /* Buy another license */ />
             <ArrowRightIcon className="w-4 h-4" />
@@ -311,14 +313,14 @@ export function LicensePricing({
               <Row
                 mt="4"
                 position="relative"
-                className="z-10"
+                layer="10"
                 justify="center"
                 align="none"
               >
                 <ThemedButton
                   data-element-id="pricing-testimonials-toggle-button"
                   theme="transparent"
-                  className="!text-sm"
+                  text="sm"
                   aria-expanded={x}
                   onClick={() => setX((wasExpanded) => !wasExpanded)}
                 >
@@ -376,7 +378,11 @@ export function LicensePricing({
                   <Trans id="HttmMg" /* Bulk license */ />
                 </Heading>
               </Column>
-              <div className="col-span-2 row-start-2 sm:col-auto sm:row-auto text-sm text-slate-600 dark:text-slate-300">
+              <Box
+                tone="bodyLight"
+                textSize="sm"
+                className="col-span-2 row-start-2 sm:col-auto sm:row-auto"
+              >
                 <Trans
                   id="9IfllE"
                   /* A shared License Key for up to <0>10 users</0> on 50 different devices. Comes with <1>Prem... */ components={{
@@ -385,7 +391,7 @@ export function LicensePricing({
                     2: <StrongText />,
                   }}
                 />
-              </div>
+              </Box>
             </div>
             <div className="contents sm:flex sm:w-full sm:flex-col sm:gap-2 sm:max-w-[200px] sm:items-end">
               <WrappingRow
@@ -395,11 +401,22 @@ export function LicensePricing({
                 gapX="1.5"
                 gapY="1"
               >
-                <span className="shrink-0 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 px-1.5 py-0.5 text-[11px] sm:text-xs font-semibold text-white border border-pink-400 whitespace-nowrap">
+                <Text
+                  tone="white"
+                  scale="fine"
+                  weight="semibold"
+                  noShrink
+                  nowrap
+                  rounded="full"
+                  px="1.5"
+                  py="0.5"
+                  border
+                  className="bg-gradient-to-r from-pink-500 to-pink-600 sm:text-xs border-pink-400"
+                >
                   -{discountPercentage(licensePrice)}
                   {"% "}
                   <Trans id="Bdtwnw" /* off */ />
-                </span>
+                </Text>
                 <Text scale="xl3" weight="bold">
                   ${licensePrice.price}
                 </Text>
@@ -407,7 +424,7 @@ export function LicensePricing({
                   position="relative"
                   scale="base"
                   weight="medium"
-                  className="text-slate-600 dark:text-slate-300"
+                  tone="bodyLight"
                 >
                   ${licensePrice.originalPrice}
                   <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
@@ -416,7 +433,8 @@ export function LicensePricing({
               <ThemedButton
                 data-element-id="pricing-bulk-license-buy-button"
                 theme="blue"
-                className="col-span-2 row-start-3 w-full sm:col-auto sm:row-auto sm:w-fit"
+                fullWidth
+                className="col-span-2 row-start-3 sm:col-auto sm:row-auto sm:w-fit"
                 onClick={() => {
                   handleRememberPageLocale({
                     name: "Bulk License",
@@ -435,7 +453,7 @@ export function LicensePricing({
           <Column
             padding="4"
             bordered
-            className="border-slate-900/10 dark:border-white/10"
+            line="glass"
             rounded="2xl"
             responsiveRow
             align="start"
@@ -454,7 +472,7 @@ export function LicensePricing({
                 {"TypingMind "}
                 <Trans id="Ank_43" /* for Teams */ />
               </Heading>
-              <div className="text-sm text-slate-600 dark:text-slate-300">
+              <Box tone="bodyLight" textSize="sm">
                 <Trans
                   id="Ix4ZTb"
                   /* A custom branded <0>private AI workspace</0> for your company, with all TypingMind feature... */ components={{
@@ -462,27 +480,34 @@ export function LicensePricing({
                     1: <StrongText />,
                   }}
                 />
-              </div>
+              </Box>
             </Stack>
-            <div className="flex w-full flex-col gap-2 items-start w-full sm:max-w-[155px] sm:items-end">
+            <Stack
+              layout="column"
+              align="start"
+              gap="2"
+              fullWidth
+              alignSm="end"
+              className="sm:max-w-[155px]"
+            >
               <ThemedButton
                 data-element-id="pricing-custom-link"
                 as="a"
                 theme="slate"
-                className="w-full"
+                fullWidth
                 href={localizeHref("https://custom.typingmind.com")}
                 target="_blank"
               >
                 <Trans id="DMAOgZ" /* Explore Teams */ />
               </ThemedButton>
-            </div>
+            </Stack>
           </Column>
         </Column>
       </Stack>
       <Column
         as="section"
         mt="24"
-        className="text-white"
+        tone="white"
         padding="4"
         paddingSm="10"
         gap="4"
@@ -510,7 +535,9 @@ export function LicensePricing({
         <ThemedButton
           data-element-id="pricing-changelog-link"
           theme="white"
-          className="!text-sm w-fit mx-auto"
+          text="sm"
+          fitWidth
+          mx="auto"
           target="_blank"
           as="a"
           href={localizeHref("https://www.typingmind.com/changelog")}
@@ -522,7 +549,7 @@ export function LicensePricing({
         <DialogHeading scale="xl3" className="sm:text-4xl">
           <Trans id="I8g_BK" /* Explore all features */ />
         </DialogHeading>
-        <div className="w-full columns-1 gap-x-10 sm:columns-2">
+        <Box fullWidth gapX="10" className="columns-1 sm:columns-2">
           {pricingSections.map((pricingSection) => (
             <Stack
               mb="6"
@@ -604,23 +631,32 @@ export function LicensePricing({
               </ul>
             </Stack>
           ))}
-        </div>
+        </Box>
         <Row justify="center" className="-mt-6" align="none">
-          <a
+          <Anchor
             data-element-id="pricing-feature-list-link"
             href="https://docs.typingmind.com/feature-list"
             target="_blank"
-            className="flex items-center justify-center gap-1 w-fit font-medium text-blue-600 dark:text-blue-400 mx-auto hover:underline text-center transition-all"
+            tone="link"
+            layout="row"
+            weight="medium"
+            gap="1"
+            transition="all"
+            align="center"
+            w="fit"
+            justify="center"
+            underlineOnHover
+            className="mx-auto"
           >
             <Trans id="EVqBJV" /* Explore all available features */ />
             <ArrowRightIcon className="h-4 w-4 shrink-0" />
-          </a>
+          </Anchor>
         </Row>
       </Column>
       <Stack mt="24">
         <FrequentlyAskedQuestions showTitle={true} />
       </Stack>
       <PricingTooltip />
-    </div>
+    </Box>
   );
 }

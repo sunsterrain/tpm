@@ -13,6 +13,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { HiddenInput } from "../../components/common/HiddenInput.jsx";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function SkillsZipFileInput({ file, setFile, disabled }) {
   const { _ } = useLingui();
   const inputRef = useRef(null);
@@ -43,11 +44,7 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
   };
   return (
     <Column gap="1.5">
-      <Text
-        scale="sm"
-        weight="medium"
-        className="text-slate-800 dark:text-slate-200"
-      >
+      <Text scale="sm" weight="medium" tone="ink">
         <Trans id="7_5LVU" /* Skill file (.skill, .zip, or SKILL.md) */ />
       </Text>
       <HiddenInput
@@ -63,7 +60,8 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
           gap="3"
           rounded="xl"
           bordered
-          className="border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5"
+          line="slateGlass"
+          fill="mist"
           px="3"
           py="2.5"
         >
@@ -88,7 +86,7 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
           >
             <Trans id="o-XJ9D" /* Change */ />
           </LinkButton>
-          <button
+          <Button
             data-element-id="skills-zip-remove-button"
             type="button"
             onClick={() => setFile(null)}
@@ -100,10 +98,14 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
             data-tooltip-content={_({
               id: "cILfnJ" /* Remove file */,
             })}
-            className="p-1 rounded-md text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-white/10 disabled:opacity-50"
+            tone="soft"
+            rounded="md"
+            padding="icon"
+            fadedWhenDisabled
+            className="hover:bg-slate-200 dark:hover:bg-white/10"
           >
             <CloseIcon className="w-4 h-4" />
-          </button>
+          </Button>
         </Row>
       ) : (
         <button
@@ -133,11 +135,7 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
           }
         >
           <ShareIcon className="w-6 h-6 text-slate-500 dark:text-slate-400" />
-          <Text
-            scale="sm"
-            weight="medium"
-            className="text-slate-700 dark:text-slate-200"
-          >
+          <Text scale="sm" weight="medium" tone="heading">
             <Trans
               id="rOLGwq" /* Click to choose a .skill, .zip, or SKILL.md file */
             />

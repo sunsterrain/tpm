@@ -16,8 +16,8 @@ import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
+import { Field } from "../components/ui/Field.jsx";
 export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
   const { i18n } = useLingui();
   const [isDisabled, setIsDisabled] = useState(false);
@@ -130,11 +130,19 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
             }}
           />
         </p>
-        <input
+        <Field
           data-element-id="delete-cloud-sync-account-confirm-input"
           disabled={isDisabled}
           type="text"
-          className="max-w-[400px] mx-auto relative block w-full rounded-md border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:py-1.5 sm:text-sm sm:leading-6 min-h-[36px] max-h-[500px] resize-none dark:bg-zinc-600 dark:text-white dark:ring-gray-500 dark:focus:ring-blue-500"
+          variant="ringed"
+          layout="borderless"
+          rounded="md"
+          fullWidth
+          fixedSize
+          leading="sm6"
+          lifted
+          scaleSm="sm"
+          className="max-w-[400px] mx-auto relative placeholder:text-gray-400 focus:ring-inset sm:py-1.5 min-h-[36px] max-h-[500px] dark:bg-zinc-600 dark:ring-gray-500 dark:focus:ring-blue-500"
           value={typedConfirmation}
           onChange={(event) => {
             setTypedConfirmation(event.target.value);
@@ -166,7 +174,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
           padding="md"
           wrap="nowrap"
           disabledCursor
-          className={joinClassNames("space-x-2")}
+          spaceX="2"
         >
           {isDisabled ? (
             <>
@@ -196,7 +204,11 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
           wrap="nowrap"
           border
           disabledCursor
-          className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200 disabled:text-white"
+          tone="grayInk"
+          line="transparent"
+          focusRingColor="blue"
+          disabledFill="gray"
+          className="disabled:text-white"
         >
           <Trans id="dEgA5A" /* Cancel */ />
         </Button>

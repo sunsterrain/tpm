@@ -3,13 +3,15 @@ import { useMemo, useState } from "react";
 import "../ChatPage.jsx";
 import { MemoryDetailDialog } from "../agents/MemoryDetailDialog.jsx";
 import { getMemoryTitleAndDescription } from "../agents/MemoryCommandRuntime.jsx";
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { Popover } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 export function AgentMemoriesPopover({ memories = [], showCount = false }) {
   const [memory, setMemory] = useState(null);
   const items = useMemo(
@@ -27,9 +29,20 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
         className="relative inline-flex"
       >
         {showCount ? (
-          <PopoverButton
+          <PopoverTrigger
             data-element-id="agent-memories-count-button"
-            className="text-xs flex items-center antialiased font-semibold gap-1 -mx-1.5 -my-0.5 px-1.5 py-0.5 rounded-md transition-colors text-slate-900 sm:hover:bg-slate-900/10 active:bg-slate-900/[15%] focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-white sm:dark:hover:bg-white/10 dark:active:bg-white/[15%]"
+            layout="row"
+            tone="strong"
+            rounded="md"
+            weight="semibold"
+            gap="1"
+            transition="colors"
+            scale="xs"
+            antialiased
+            outlineOffset
+            outlineColor="blue"
+            px="1.5"
+            className="-mx-1.5 -my-0.5 py-0.5 sm:hover:bg-slate-900/10 active:bg-slate-900/[15%] sm:dark:hover:bg-white/10 dark:active:bg-white/[15%]"
           >
             <BookIcon className="h-3.5 w-3.5" />
             <span>
@@ -40,9 +53,9 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
                 }}
               />
             </span>
-          </PopoverButton>
+          </PopoverTrigger>
         ) : (
-          <PopoverButton
+          <PopoverTrigger
             data-element-id="agent-memories-button"
             aria-label={i18n._({
               id: "QCEzof" /* Memories */,
@@ -51,15 +64,27 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
             data-tooltip-content={i18n._({
               id: "QCEzof" /* Memories */,
             })}
-            className="inline-flex items-center justify-center rounded-md p-1 text-slate-400 hover:bg-slate-900/10 hover:text-slate-600 focus-visible:outline-offset-2 focus-visible:outline-slate-500 dark:text-slate-500 dark:hover:bg-white/15 dark:hover:text-slate-300"
+            layout="inlineCenter"
+            tone="faint"
+            slateOutline
+            rounded="md"
+            padding="icon"
+            outlineOffset
+            className="hover:bg-slate-900/10 hover:text-slate-600 dark:hover:bg-white/15 dark:hover:text-slate-300"
           >
             <BookIcon className="h-4 w-4" />
-          </PopoverButton>
+          </PopoverTrigger>
         )}
-        <PopoverPanel
+        <PopoverCard
           data-element-id="agent-memories-panel"
           anchor="bottom"
-          className="z-[60] w-[280px] rounded-xl bg-white p-2 text-sm shadow-lg ring-1 ring-slate-200 [--anchor-gap:8px] focus:outline-none dark:bg-[--main-dark-popup-color] dark:ring-white/[15%]"
+          surface="popup"
+          rounded="xl"
+          padding="2"
+          anchorGap="8"
+          layer="60"
+          textSize="sm"
+          className="w-[280px]"
         >
           <Paragraph
             layout="row"
@@ -109,7 +134,7 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
                     type="button"
                     title={metadata.title}
                     onClick={() => setMemory(memory)}
-                    className="block"
+                    layout="block"
                     fullWidth
                     cursor="pointer"
                     truncate
@@ -125,7 +150,7 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
               ))}
             </Stack>
           )}
-        </PopoverPanel>
+        </PopoverCard>
       </Popover>
       <MemoryDetailDialog
         memory={memory}

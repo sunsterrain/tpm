@@ -10,12 +10,14 @@ import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImage
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import TextareaAutosize from "react-textarea-autosize";
 import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { GrowingTextArea } from "../../components/ui/GrowingTextArea.jsx";
 export function ComposerTextArea({
   inert,
   character,
@@ -87,13 +89,22 @@ export function ComposerTextArea({
   return (
     <Stack
       fullWidth
-      className={joinClassNames(inert ? "opacity-50 grayscale" : "")}
+      opacity={inert ? "half" : undefined}
+      grayscale={inert}
       inert={inert}
     >
       {character ? (
-        <div
+        <Stack
           data-element-id="inline-character-label"
-          className="text-sm text-slate-600 dark:text-slate-400 pb-0.5 rounded-t-xl flex space-x-1 w-full truncate -mb-1 bg-slate-100 dark:bg-slate-950"
+          tone="body"
+          layout="row"
+          fullWidth
+          textSize="sm"
+          pb="0.5"
+          spaceX="1"
+          truncate
+          fill="slateMist"
+          className="rounded-t-xl -mb-1 dark:bg-slate-950"
         >
           <Row justify="start" gap="2" fullWidth padding="2">
             <ResolvedImageAndCharacterAvatar
@@ -112,17 +123,19 @@ export function ComposerTextArea({
               />
             </span>
           </Row>
-          <button
+          <Button
             data-element-id="chat-input-remove-agent-button"
             aria-label={i18n._({
               id: "WEzOdk" /* Remove AI agent from chat */,
             })}
             onClick={() => setCharacter(null)}
-            className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            tone="body"
+            hoverTone="strong"
+            padding="iconMd"
           >
             <CloseIcon className="h-4 w-4" />
-          </button>
-        </div>
+          </Button>
+        </Stack>
       ) : null}
       <div>
         <Stack
@@ -132,9 +145,20 @@ export function ComposerTextArea({
           className={joinClassNames(edittingIndex > -1 ? "editing" : "")}
         >
           {edittingIndex === -1 && isOutputSettingsOpen ? (
-            <div
+            <Box
               ref={outputSettingsMenuRef}
-              className="h-fit mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] z-50 w-[calc(100vw-2rem)] sm:w-[330px] rounded-xl bg-white shadow-lg focus:outline-none dark:bg-zinc-900 overflow-hidden absolute bottom-full start-0 -translate-y-2"
+              ringLine="glass"
+              fill="page"
+              position="absolute"
+              padding="2"
+              rounded="xl"
+              mx="0"
+              overflow="hidden"
+              layer="50"
+              edges="start"
+              shadow="lg"
+              fitHeight
+              className="dark:bg-[--main-dark-popup-color] w-[calc(100vw-2rem)] sm:w-[330px] focus:outline-none bottom-full -translate-y-2"
             >
               <ChatSearch
                 onEscape={({ reset } = {}) => {
@@ -212,12 +236,25 @@ export function ComposerTextArea({
                 }}
                 renderShortcut={renderShortcut}
               />
-            </div>
+            </Box>
           ) : null}
           {edittingIndex === -1 && isCharacterListOpen && (
-            <div
+            <Stack
               ref={characterListRef}
-              className="flex flex-col gap-y-3 antialiased p-3 w-full h-fit bg-white dark:bg-[--main-dark-popup-color] overflow-hidden border border-slate-200 dark:border-white/[15%] rounded-[18px] shadow-lg absolute bottom-full start-0"
+              layout="column"
+              fill="popup"
+              fullWidth
+              position="absolute"
+              padding="3"
+              gapY="3"
+              overflow="hidden"
+              bordered
+              antialiased
+              line="slateLight"
+              edges="start"
+              shadow="lg"
+              fitHeight
+              className="dark:border-white/[15%] rounded-[18px] bottom-full"
             >
               <AgentCombobox
                 systemCharacters={systemCharacters}
@@ -246,12 +283,25 @@ export function ComposerTextArea({
                   }
                 }}
               />
-            </div>
+            </Stack>
           )}
           {edittingIndex === -1 && showPromptSuggestions ? (
-            <div
+            <Stack
               ref={promptLibraryRef}
-              className="flex flex-col gap-y-3 antialiased p-3 w-full h-fit bg-white dark:bg-[--main-dark-popup-color] overflow-hidden border border-slate-200 dark:border-white/[15%] rounded-[18px] shadow-lg absolute bottom-full start-0"
+              layout="column"
+              fill="popup"
+              fullWidth
+              position="absolute"
+              padding="3"
+              gapY="3"
+              overflow="hidden"
+              bordered
+              antialiased
+              line="slateLight"
+              edges="start"
+              shadow="lg"
+              fitHeight
+              className="dark:border-white/[15%] rounded-[18px] bottom-full"
             >
               <PromptCombobox
                 onApply={(event) => {
@@ -268,9 +318,9 @@ export function ComposerTextArea({
                   setIsOpen(true);
                 }}
               />
-            </div>
+            </Stack>
           ) : null}
-          <TextareaAutosize
+          <GrowingTextArea
             ref={textInputRef}
             disabled={inert}
             onHeightChange={(event, { rowHeight }) => {
@@ -478,8 +528,18 @@ export function ComposerTextArea({
                     })
             }
             data-element-id="chat-input-textbox"
+            tone="gray"
+            hint="slate"
+            rounded="md"
+            fullWidth
+            font="normal"
+            fixedSize
+            fill="clear"
+            block
+            noBorder
+            p="3"
             className={joinClassNames(
-              "relative p-3 font-normal block w-full rounded-md border-0 text-gray-900 placeholder:text-slate-600 dark:placeholder:text-slate-400 min-h-[36px] resize-none bg-transparent dark:text-white main-chat-input focus:ring-0 max-h-[500px] unicode-plaintext",
+              "relative min-h-[36px] main-chat-input focus:ring-0 max-h-[500px] unicode-plaintext",
               {
                 small: "sm:text-sm sm:leading-5",
                 medium: "text-base leading-6",

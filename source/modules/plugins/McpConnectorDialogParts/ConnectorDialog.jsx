@@ -30,6 +30,7 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
 import { GreenBanner } from "../../components/common/GreenBanner.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ConnectorDialog({
   open,
   setOpen,
@@ -165,16 +166,20 @@ export function ConnectorDialog({
       ) : isLoading ? (
         <Column align="center">
           <div className="w-full max-w-[350px]">
-            <button
+            <Button
               data-element-id="mcp-connector-login-back-button"
               onClick={() => setIsLoading(false)}
-              className="flex items-center gap-2 mb-4 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+              layout="row"
+              tone="gray"
+              gap="2"
+              transition="colors"
+              className="mb-4 hover:text-gray-900 dark:hover:text-gray-100"
             >
               <ChevronLeftIcon className="w-4 h-4" />
               <Text scale="sm">
                 <Trans id="iH8pgl" /* Back */ />
               </Text>
-            </button>
+            </Button>
             <CloudLoginForm
               onLoggedIn={async () => {
                 setIsLoading(false);
@@ -199,53 +204,96 @@ export function ConnectorDialog({
           <Stack mb="6">
             <Row align="start" justify="center" gap="3" gapSm="6">
               <Column align="center" gap="2" grow className="max-w-[120px]">
-                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center flex-shrink-0">
-                  <SidebarLayoutIcon className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 dark:text-blue-400" />
-                </div>
-                <Text
-                  scale="xs"
-                  className="text-gray-600 dark:text-gray-400"
-                  weight="medium"
-                  layout="center"
+                <Stack
+                  line="blueSoft"
+                  fill="blueSoft"
+                  box="14"
+                  layout="row"
+                  align="center"
+                  justify="center"
+                  padding="3"
+                  rounded="lg"
+                  bordered
+                  shrinkNone
+                  className="sm:w-16 sm:h-16"
                 >
+                  <SidebarLayoutIcon className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 dark:text-blue-400" />
+                </Stack>
+                <Text scale="xs" tone="gray" weight="medium" layout="center">
                   <Trans id="kv2GrU" /* Your Device */ />
                 </Text>
               </Column>
-              <div className="flex items-center text-gray-400 dark:text-gray-500 flex-1 min-w-0 px-2 self-start pt-[28px] sm:pt-[32px]">
-                <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600 relative">
+              <Stack
+                layout="row"
+                align="center"
+                grow
+                minZero
+                px="2"
+                tone="grayFaint"
+                className="dark:text-gray-500 self-start pt-[28px] sm:pt-[32px]"
+              >
+                <Box
+                  grow
+                  position="relative"
+                  className="h-px bg-gray-300 dark:bg-gray-600"
+                >
                   <div className="absolute start-0 top-1/2 -translate-y-1/2 w-0 h-0 border-e-[6px] border-e-gray-400 dark:border-e-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
                   <div className="absolute end-0 top-1/2 -translate-y-1/2 w-0 h-0 border-s-[6px] border-s-gray-400 dark:border-s-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
-                </div>
-              </div>
+                </Box>
+              </Stack>
               <Column align="center" gap="2" grow className="max-w-[120px]">
-                <div className="p-3 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center flex-shrink-0">
-                  <DisconnectedPlugIcon className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600 dark:text-purple-400" />
-                </div>
-                <Text
-                  scale="xs"
-                  className="text-gray-600 dark:text-gray-400"
-                  weight="medium"
-                  layout="center"
+                <Stack
+                  box="14"
+                  layout="row"
+                  align="center"
+                  justify="center"
+                  padding="3"
+                  rounded="lg"
+                  bordered
+                  shrinkNone
+                  className="bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800 sm:w-16 sm:h-16"
                 >
+                  <DisconnectedPlugIcon className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600 dark:text-purple-400" />
+                </Stack>
+                <Text scale="xs" tone="gray" weight="medium" layout="center">
                   <Trans id="wIGJyX" /* MCP Connector */ />
                 </Text>
               </Column>
-              <div className="flex items-center text-gray-400 dark:text-gray-500 flex-1 min-w-0 px-2 self-start pt-[28px] sm:pt-[32px]">
-                <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600 relative">
+              <Stack
+                layout="row"
+                align="center"
+                grow
+                minZero
+                px="2"
+                tone="grayFaint"
+                className="dark:text-gray-500 self-start pt-[28px] sm:pt-[32px]"
+              >
+                <Box
+                  grow
+                  position="relative"
+                  className="h-px bg-gray-300 dark:bg-gray-600"
+                >
                   <div className="absolute start-0 top-1/2 -translate-y-1/2 w-0 h-0 border-e-[6px] border-e-gray-400 dark:border-e-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
                   <div className="absolute end-0 top-1/2 -translate-y-1/2 w-0 h-0 border-s-[6px] border-s-gray-400 dark:border-s-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
-                </div>
-              </div>
+                </Box>
+              </Stack>
               <Column align="center" gap="2" grow className="max-w-[120px]">
-                <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center flex-shrink-0">
-                  <CloudOutlineIcon className="w-6 h-6 sm:w-8 sm:h-8 text-green-600 dark:text-green-400" />
-                </div>
-                <Text
-                  scale="xs"
-                  className="text-gray-600 dark:text-gray-400"
-                  weight="medium"
-                  layout="center"
+                <Stack
+                  line="greenSoft"
+                  fill="greenSoft"
+                  box="14"
+                  layout="row"
+                  align="center"
+                  justify="center"
+                  padding="3"
+                  rounded="lg"
+                  bordered
+                  shrinkNone
+                  className="sm:w-16 sm:h-16"
                 >
+                  <CloudOutlineIcon className="w-6 h-6 sm:w-8 sm:h-8 text-green-600 dark:text-green-400" />
+                </Stack>
+                <Text scale="xs" tone="gray" weight="medium" layout="center">
                   <Trans id="9NBDhx" /* Remote MCP Servers */ />
                 </Text>
               </Column>
@@ -261,8 +309,9 @@ export function ConnectorDialog({
                 fullWidth
                 transition="all"
                 align="start"
+                padding="card"
                 className={joinClassNames(
-                  "p-4 border-2",
+                  "border-2",
                   availableConnectorID === availableConnector.id
                     ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
                     : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600",
@@ -274,30 +323,28 @@ export function ConnectorDialog({
                     rounded="full"
                     mt="0.5"
                     shrinkNone
-                    className={joinClassNames(
-                      "w-5 h-5 border-2",
+                    box="5"
+                    sideLine="thick"
+                    className={
                       availableConnectorID === availableConnector.id
                         ? "border-blue-500 bg-blue-500"
-                        : "border-gray-400 dark:border-gray-500",
-                    )}
+                        : "border-gray-400 dark:border-gray-500"
+                    }
                   >
                     {availableConnectorID === availableConnector.id ? (
-                      <div className="w-2 h-2 rounded-full bg-white" />
+                      <Box box="2" rounded="full" fill="white" />
                     ) : null}
                   </CenteredRow>
                   <Column
                     grow
                     responsiveRow
-                    className="sm:items-start sm:justify-between"
+                    justifySm="between"
+                    className="sm:items-start"
                     gap="2"
                     gapSm="3"
                   >
                     <Stack grow>
-                      <Row
-                        gap="2"
-                        weight="semibold"
-                        className="text-gray-900 dark:text-white"
-                      >
+                      <Row gap="2" weight="semibold" tone="grayStrong">
                         {availableConnector.id === "MCP_CONNECTOR_TM_CLOUD" ? (
                           <CloudIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
                         ) : availableConnector.id ===
@@ -307,9 +354,9 @@ export function ConnectorDialog({
                         <span>{availableConnector.name}</span>
                       </Row>
                       {availableConnector.description ? (
-                        <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                        <Box tone="gray" textSize="xs" mt="1">
                           {availableConnector.description}
-                        </div>
+                        </Box>
                       ) : null}
                     </Stack>
                     {statusByConnectorID[availableConnector.id] ? (
@@ -318,9 +365,9 @@ export function ConnectorDialog({
                         "checking" ? (
                           <>
                             <LoadingSpinner className="w-3 h-3 text-gray-400" />
-                            <span className="text-xs text-gray-600 dark:text-gray-400">
+                            <Text tone="gray" scale="xs">
                               <Trans id="pWT04I" /* Checking... */ />
-                            </span>
+                            </Text>
                           </>
                         ) : statusByConnectorID[availableConnector.id] ===
                           "ready" ? (
@@ -337,8 +384,10 @@ export function ConnectorDialog({
                               focusRing
                               transition="colors"
                               padding="icon"
+                              tone="grayFaint"
+                              focusRingColor="gray"
                               className={joinClassNames(
-                                "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:ring-gray-500",
+                                "hover:text-gray-600 dark:hover:text-gray-300",
                                 checkingByConnectorID[availableConnector.id] &&
                                   "opacity-50 cursor-not-allowed",
                               )}
@@ -355,7 +404,7 @@ export function ConnectorDialog({
                                 )}
                               />
                             </IconButton>
-                            <div className="w-3 h-3 rounded-full bg-green-500" />
+                            <Box box="3" rounded="full" fill="green" />
                             <Text
                               scale="xs"
                               tone="success"
@@ -380,8 +429,10 @@ export function ConnectorDialog({
                               focusRing
                               transition="colors"
                               padding="icon"
+                              tone="grayFaint"
+                              focusRingColor="gray"
                               className={joinClassNames(
-                                "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:ring-gray-500",
+                                "hover:text-gray-600 dark:hover:text-gray-300",
                                 checkingByConnectorID[availableConnector.id] &&
                                   "opacity-50 cursor-not-allowed",
                               )}
@@ -398,7 +449,11 @@ export function ConnectorDialog({
                                 )}
                               />
                             </IconButton>
-                            <div className="w-3 h-3 rounded-full bg-gray-400" />
+                            <Box
+                              box="3"
+                              rounded="full"
+                              className="bg-gray-400"
+                            />
                             <Text
                               scale="xs"
                               className="text-yellow-600 dark:text-yellow-400"
@@ -488,7 +543,14 @@ export function ConnectorDialog({
             </GreenBanner>
           ) : availableConnectorID &&
             statusByConnectorID[availableConnectorID] === "not-ready" ? (
-            <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+            <Box
+              line="yellowSoft"
+              fill="yellowSoft"
+              padding="4"
+              rounded="lg"
+              mb="6"
+              bordered
+            >
               <SplitRow gap="4">
                 <Stack grow>
                   <Paragraph
@@ -549,7 +611,7 @@ export function ConnectorDialog({
                   </ThemedButton>
                 ) : null}
               </SplitRow>
-            </div>
+            </Box>
           ) : null}
           <Stack mb="6">
             <LabeledCheckbox

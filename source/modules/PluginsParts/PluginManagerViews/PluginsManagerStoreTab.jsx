@@ -14,14 +14,7 @@ import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Disclosure,
-  DisclosurePanel,
-} from "@headlessui/react";
+import { MenuItem, Disclosure, DisclosurePanel } from "@headlessui/react";
 import { PluginsListItem } from "../PluginsListItem.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
@@ -32,6 +25,10 @@ import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ListSectionToggle } from "../../components/blocks/ListSectionToggle.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Dropdown } from "../../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
 export function PluginsManagerStoreTab({
   selectedUUID,
   preSelectedPlugin,
@@ -66,22 +63,23 @@ export function PluginsManagerStoreTab({
   return (
     <Column
       fullWidth
+      from={selectedUUID ? "smallFlex" : undefined}
       className={joinClassNames(
         "sm:max-w-[250px] sm:h-full",
-        selectedUUID ? "hidden sm:flex" : "",
         preSelectedPlugin || isEditMode ? "hidden sm:hidden" : "",
       )}
     >
       {showPluginsStore ? (
         <Column
           borderBottom
-          className="border-slate-200 dark:border-slate-800"
+          line="slateLight"
+          className="dark:border-slate-800"
           pb="2"
           gap="1"
         >
-          <div className="dark:text-slate-400 text-sm text-slate-500 font-medium">
+          <Box tone="soft" textSize="sm" weight="medium">
             <Trans id="mZhteu" /* Store */ />
-          </div>
+          </Box>
           {tabs.map((item) => (
             <Button
               data-element-id="plugins-manager-store-tab"
@@ -96,12 +94,12 @@ export function PluginsManagerStoreTab({
               padding="narrow"
               truncate
               position="relative"
-              className={joinClassNames(
-                "focus-visible:outline-slate-900 dark:focus-visible:outline-white text-slate-900 dark:text-white py-2.5",
-                selectedUUID === item.id
-                  ? "bg-slate-900/20 dark:bg-white/20"
-                  : "hover:bg-slate-900/10 dark:hover:bg-white/20",
-              )}
+              tone="strong"
+              outlineColor="slate"
+              py="2.5"
+              variant={selectedUUID === item.id ? "highlighted" : undefined}
+              hoverFill={selectedUUID === item.id ? undefined : "glass"}
+              className="dark:focus-visible:outline-white"
               onClick={() => setSelectedUUID(item.id)}
               aria-current={selectedUUID === item.id}
               role="tab"
@@ -134,16 +132,28 @@ export function PluginsManagerStoreTab({
               type="search"
             />
           </Stack>
-          <Menu as="div" className="relative">
-            <MenuButton
+          <Dropdown position="relative">
+            <MenuTrigger
               data-element-id="plugins-manager-options-menu-button"
-              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 transition-colors h-11 flex items-center justify-center aspect-square rounded-xl hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+              greyWhenDisabled="dark"
+              variant="toolbar"
+              layout="rowCenter"
+              rounded="xl"
+              transition="colors"
+              box="square"
+              h="11"
             >
               <MoreVerticalIcon className="w-5 h-5 shrink-0" />
-            </MenuButton>
-            <MenuItems
+            </MenuTrigger>
+            <MenuPanel
               data-element-id="plugins-manager-options-menu"
-              className="w-[160px] rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
+              surface="popup"
+              placement="end"
+              rounded="xl"
+              padding="2"
+              offset="1"
+              layer="20"
+              className="w-[160px]"
             >
               <MenuItem>
                 <MenuItemButton
@@ -154,15 +164,15 @@ export function PluginsManagerStoreTab({
                   gap="2"
                   scale="base"
                   padding="slim"
-                  className="disabled:hover:bg-transparent"
+                  disabledFill="hoverClear"
                   onClick={() => setIsBulkActionMode(true)}
                 >
                   <ListLayoutIcon className="w-4 h-4" />
                   <Trans id="knMzjB" /* Bulk action */ />
                 </MenuItemButton>
               </MenuItem>
-            </MenuItems>
-          </Menu>
+            </MenuPanel>
+          </Dropdown>
         </Row>
         {isBulkActionMode ? (
           <Row justify="end" gap="2">
@@ -180,29 +190,63 @@ export function PluginsManagerStoreTab({
                 }
               }}
             />
-            <Menu
-              as="div"
-              className="relative w-full grow"
+            <Dropdown
+              position="relative"
+              grow="fill"
+              fullWidth
               key="bulk-action-menu"
             >
-              <MenuButton
+              <MenuTrigger
                 data-element-id="plugins-manager-bulk-actions-menu-button"
                 disabled={!selectedPluginIDs.size}
-                className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
+                greyWhenDisabled="dark"
+                layout="inlineRow"
+                tone="strong"
+                rounded="xl"
+                gap="2"
+                fullWidth
+                padding="iconMd"
+                wrap="nowrap"
+                truncate
+                disabledCursor
+                fill="slateMist"
+                group
+                outlineColor="blue"
+                py="2.5"
+                justify="between"
+                className="dark:bg-white/20"
               >
                 <InlineRow gap="2" px="2">
                   <Trans id="knMzjB" /* Bulk action */ />
-                  <span className="flex items-center justify-center px-1.5 min-w-5 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
+                  <Text
+                    layout="row"
+                    fill="slateGlassStrong"
+                    scale="sm"
+                    rounded="full"
+                    px="1.5"
+                    justify="center"
+                    className="min-w-5 group-disabled:text-neutral-200 h-5 dark:group-disabled:text-neutral-400"
+                  >
                     <span>{selectedPluginIDs.size}</span>
-                  </span>
+                  </Text>
                 </InlineRow>
                 <Text padding="0.5">
                   <ChevronDownIcon className="w-5 h-5" />
                 </Text>
-              </MenuButton>
-              <MenuItems
+              </MenuTrigger>
+              <MenuPanel
                 data-element-id="plugins-manager-bulk-actions-menu"
-                className="dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] overflow-hidden custom-scrollbar mt-1 rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 absolute z-20 w-[220px] max-h-72 flex flex-col gap-1 focus:outline-none"
+                surface="popup"
+                layout="column"
+                rounded="xl"
+                padding="2"
+                placement="floating"
+                offset="1"
+                layer="20"
+                gap="1"
+                scroll="hidden"
+                maxHeight="list"
+                className="custom-scrollbar w-[220px]"
               >
                 <MenuItem>
                   <MenuItemButton
@@ -213,7 +257,7 @@ export function PluginsManagerStoreTab({
                     gap="2"
                     scale="base"
                     padding="md"
-                    className="disabled:hover:bg-transparent"
+                    disabledFill="hoverClear"
                     onClick={() => {
                       const filtered = allPlugins.filter((allPlugin) =>
                         selectedPluginIDs.has(allPlugin.uuid),
@@ -246,7 +290,7 @@ export function PluginsManagerStoreTab({
                     gap="2"
                     scale="base"
                     padding="md"
-                    className="disabled:hover:bg-transparent"
+                    disabledFill="hoverClear"
                     onClick={() => {
                       const filtered = allPlugins.filter((allPlugin) =>
                         selectedPluginIDs.has(allPlugin.uuid),
@@ -282,14 +326,18 @@ export function PluginsManagerStoreTab({
                     data-element-id="plugins-manager-bulk-uninstall-menu-item"
                     as="div"
                     onConfirmed={handleConfirmed}
-                    className="w-full"
+                    fullWidth
                     confirmText={() => (
                       <InlineRow
                         gap="2"
                         px="4"
                         py="2"
                         fullWidth
-                        className="text-start rounded-lg bg-red-600 text-white cursor-pointer"
+                        tone="white"
+                        rounded="lg"
+                        fill="redStrong"
+                        align="start"
+                        cursor="pointer"
                       >
                         <TrashIcon className="w-4 h-4" />
                         <Trans id="Aqw8Kb" /* Sure? */ />
@@ -302,15 +350,19 @@ export function PluginsManagerStoreTab({
                       px="4"
                       py="2"
                       fullWidth
-                      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 text-start rounded-lg cursor-pointer transition-colors"
+                      hoverFill="glassPressed"
+                      rounded="lg"
+                      transition="colors"
+                      align="start"
+                      cursor="pointer"
                     >
                       <TrashIcon className="w-4 h-4" />
                       <Trans id="fo0VXg" /* Uninstall */ />
                     </InlineRow>
                   </ConfirmationButton>
                 )}
-              </MenuItems>
-            </Menu>
+              </MenuPanel>
+            </Dropdown>
             <SidebarThemedIconButton
               data-element-id="plugins-manager-exit-bulk-mode-button"
               onClick={stopBulkAction}
@@ -320,23 +372,18 @@ export function PluginsManagerStoreTab({
           </Row>
         ) : null}
       </Column>
-      <div className="sm:overflow-x-hidden custom-scrollbar sm:flex-1 sm:overflow-y-auto sm:min-h-0 flex flex-col gap-1">
+      <Stack
+        layout="column"
+        gap="1"
+        scrollbar
+        className="sm:overflow-x-hidden sm:flex-1 sm:overflow-y-auto sm:min-h-0"
+      >
         {allPlugins.length === 0 ? (
-          <Stack
-            textSize="sm"
-            className="text-slate-500 dark:text-slate-400"
-            padding="2"
-            textAlign="center"
-          >
+          <Stack textSize="sm" tone="soft" padding="2" textAlign="center">
             <Trans id="u2eIHw" /* No installed plugins */ />
           </Stack>
         ) : filteredPlugins.length === 0 && searchText ? (
-          <Stack
-            textSize="sm"
-            className="text-slate-500 dark:text-slate-400"
-            padding="2"
-            textAlign="center"
-          >
+          <Stack textSize="sm" tone="soft" padding="2" textAlign="center">
             <Trans id="1bv7rW" /* No items found for */ />
             {' "'}
             {searchText}"
@@ -466,7 +513,7 @@ export function PluginsManagerStoreTab({
             )}
           </Disclosure>
         ) : null}
-      </div>
+      </Stack>
     </Column>
   );
 }

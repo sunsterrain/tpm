@@ -68,11 +68,15 @@ function StorageBreakdownLimitUsageBytesView({
   );
   const number = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
   return (
-    <Stack
-      fullWidth
-      className={joinClassNames(syncLoading ? "opacity-50" : "")}
-    >
-      <div className="w-full h-2.5 bg-white ring-1 ring-inset ring-slate-200 dark:ring-white/10 dark:bg-white/20 rounded-lg overflow-hidden">
+    <Stack fullWidth opacity={syncLoading ? "half" : undefined}>
+      <Box
+        ringLine="slateInset"
+        fullWidth
+        rounded="lg"
+        overflow="hidden"
+        fill="white"
+        className="h-2.5 dark:ring-white/10 dark:bg-white/20"
+      >
         <Stack
           rounded="lg"
           fullHeight
@@ -87,7 +91,7 @@ function StorageBreakdownLimitUsageBytesView({
             width: `${Math.min(number, 100)}%`,
           }}
         />
-      </div>
+      </Box>
     </Stack>
   );
 }
@@ -962,24 +966,29 @@ const referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
 function AccountView4() {
   return (
     <Row align="start" gap="4" mb="6">
-      <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0">
+      <Stack
+        tone="link"
+        fill="blue"
+        box="12"
+        layout="row"
+        align="center"
+        justify="center"
+        rounded="2xl"
+        shrinkNone
+      >
         <GiftIcon width="24px" height="24px" />
-      </div>
+      </Stack>
       <Stack grow>
         <Heading
           level={3}
           scale="xl"
           weight="bold"
-          className="tracking-tight"
+          tracking="tight"
           tone="strong"
         >
           <Trans id="LZs-zg" /* Earn 0.5 GB for every friend. */ />
         </Heading>
-        <Paragraph
-          mt="1"
-          scale="sm"
-          className="text-slate-600 dark:text-slate-300"
-        >
+        <Paragraph mt="1" scale="sm" tone="bodyLight">
           <Trans
             id="MKp0K0"
             /* Share your invite link. When a friend buys a TypingMind license, both of you unlock <0>0.5... */ components={{
@@ -993,14 +1002,14 @@ function AccountView4() {
 }
 function LabelView({ label, friendsPurchased }) {
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-5 py-4">
-      <div className="text-xs uppercase tracking-wide font-semibold text-slate-500 dark:text-slate-400">
+    <Box line="slateGlass" fill="mist" rounded="2xl" px="5" py="4" bordered>
+      <Box tone="soft" caps textSize="xs" weight="semibold">
         {label}
-      </div>
-      <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
+      </Box>
+      <Box tone="strong" textSize="2xl" weight="bold" mt="1">
         {friendsPurchased}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }
 import "./AccountParts/SettingsReferralLinkInput.jsx";
@@ -1019,6 +1028,7 @@ import { Heading } from "./components/ui/Heading.jsx";
 import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
+import { Box } from "./components/ui/Box.jsx";
 function Account({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
   return (
     <CloudSyncTabList

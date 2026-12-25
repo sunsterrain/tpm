@@ -9,6 +9,8 @@ import { TurnstileWidget } from "./TurnstileWidget.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function ExitIntentDialog({ open, setOpen }) {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -82,7 +84,9 @@ export function ExitIntentDialog({ open, setOpen }) {
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <div className="text-6xl text-center my-4 animate-wave">🎁</div>
+      <Box textAlign="center" my="4" className="text-6xl animate-wave">
+        🎁
+      </Box>
       <DialogHeading weight="bold">
         <Trans
           id="iEXwEU"
@@ -106,9 +110,20 @@ export function ExitIntentDialog({ open, setOpen }) {
         onSubmit={handleSubmit}
       >
         <div>
-          <input
+          <Field
             data-element-id="exit-intent-email-input"
-            className="w-full px-4 py-2 mt-4 text-base font-semibold text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-gray-900"
+            rounded="md"
+            layout="none"
+            padding="x4"
+            fullWidth
+            text="base"
+            weight="semibold"
+            py="2"
+            mt="4"
+            lineColor="gray300"
+            bordered
+            focusRing="blue"
+            className="text-center focus:ring-2 focus:ring-offset-2 text-gray-900"
             placeholder={i18n._({
               id: "C3nD_1" /* Enter your email */,
             })}
@@ -131,7 +146,8 @@ export function ExitIntentDialog({ open, setOpen }) {
           scale="base"
           padding="md"
           align="center"
-          className="mt-4 focus:ring-blue-500"
+          focusRingColor="blue"
+          className="mt-4"
           type="submit"
           disabled={isSubmitting || (isSubmitted && !text)}
         >
@@ -147,7 +163,7 @@ export function ExitIntentDialog({ open, setOpen }) {
           </Stack>
         ) : null}
       </form>
-      <Stack textSize="xs" textAlign="center" my="2" className="text-gray-500">
+      <Stack textSize="xs" textAlign="center" my="2" tone="captionGray">
         <Trans
           id="qKRCLC"
           /* We only notify you when <0>new features</0> are added.<1/>No spam. Unsubscribe anytime. */ components={{

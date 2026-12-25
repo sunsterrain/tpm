@@ -3,7 +3,7 @@ import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { ModelPicker, ConversationActions } from "../../ChatPage.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { EnabledPlugins } from "../EnabledPlugins.jsx";
-import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ChatComposerStack({
   allowChangeModel,
   appendReplyAndSubmit,
@@ -36,7 +36,8 @@ export function ChatComposerStack({
       gapX="4"
       gapY="1"
       pb="1"
-      className={joinClassNames(inert ? "opacity-50 grayscale" : "")}
+      opacity={inert ? "half" : undefined}
+      grayscale={inert}
     >
       {isChatFeatureEnabled("modelSettings", chatFeatures) ||
       isChatFeatureEnabled("usePlugins", chatFeatures) ? (
@@ -77,14 +78,15 @@ export function ChatComposerStack({
           ) : null}
         </Row>
       ) : null}
-      <div
-        className={joinClassNames(
-          "transition-all ms-auto shrink-0",
-          hasDraftContent || loading || edittingIndex !== -1
-            ? "opacity-0 pointer-events-none"
-            : "opacity-100",
-          selectMode ? "hidden" : "",
-        )}
+      <Box
+        noShrink
+        transition="all"
+        ms="auto"
+        clickThrough={hasDraftContent || loading || edittingIndex !== -1}
+        opacity={
+          hasDraftContent || loading || edittingIndex !== -1 ? "none" : "full"
+        }
+        hidden={selectMode}
       >
         <ConversationActions
           messages={messages}
@@ -92,7 +94,7 @@ export function ChatComposerStack({
           onNewChatRequested={onNewChatRequested}
           appendReplyAndSubmit={appendReplyAndSubmit}
         />
-      </div>
+      </Box>
     </WrappingRow>
   );
 }

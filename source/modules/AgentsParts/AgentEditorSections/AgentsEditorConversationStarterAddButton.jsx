@@ -28,7 +28,8 @@ export function AgentsEditorConversationStarterAddButton({
             scale="roomy"
             rounded="md"
             layout="animated"
-            className="dark:border-gray-500 dark:focus:border-blue-500"
+            focusLineDark="blue"
+            className="dark:border-gray-500"
             value={item.text}
             onChange={(event) => {
               setState((previousState) => {
@@ -49,7 +50,9 @@ export function AgentsEditorConversationStarterAddButton({
                 return items;
               });
             }}
-            className="text-red-500 font-semibold hover:underline"
+            weight="semibold"
+            tone="error"
+            underlineOnHover
           >
             <Trans id="t_YqKh" /* Remove */ />
           </ConfirmationButton>

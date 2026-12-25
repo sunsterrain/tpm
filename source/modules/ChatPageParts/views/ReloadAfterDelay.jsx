@@ -16,12 +16,13 @@ export function ReloadAfterDelay() {
       justify="center"
       gap="6"
       padding="4"
-      className="min-h-screen bg-gray-50"
+      fill="grayFaint"
+      minScreen
     >
       <div className="text-5xl text-gray-900 text-center">
         <Trans id="eNdQmV" /* Sorry... */ />
       </div>
-      <Stack weight="medium" className="text-gray-500" textAlign="center">
+      <Stack weight="medium" tone="captionGray" textAlign="center">
         <Trans
           id="ZbgGUE" /* The server is experiencing a temporary problem. */
         />

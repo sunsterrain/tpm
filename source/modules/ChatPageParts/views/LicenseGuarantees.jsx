@@ -4,6 +4,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import { Trans } from "@lingui/react";
+import { Box } from "../../components/ui/Box.jsx";
 function FeatureLabelRow({ children }) {
   return (
     <Row gap="0.5" gapSm="1" pxSm="4">
@@ -12,7 +13,8 @@ function FeatureLabelRow({ children }) {
         noShrink
         rounded="full"
         padding="0.5"
-        className="justify-center bg-green-100 dark:bg-green-900/50 dark:text-green-400"
+        justify="center"
+        className="bg-green-100 dark:bg-green-900/50 dark:text-green-400"
       >
         <CheckIcon className="w-3 h-3" />
       </InlineRow>
@@ -25,7 +27,13 @@ function FeatureLabelRow({ children }) {
 export function LicenseGuarantees() {
   return (
     <>
-      <div className="hidden sm:flex flex-row items-center gap-2 justify-center divide-x divide-slate-900/10 dark:divide-white/10">
+      <Box
+        from="smallFlex"
+        align="center"
+        justify="center"
+        gap="2"
+        className="flex-row divide-x divide-slate-900/10 dark:divide-white/10"
+      >
         <FeatureLabelRow>
           <Trans id="dP-CXp" /* 14-day money-back guarantee */ />
         </FeatureLabelRow>
@@ -35,8 +43,14 @@ export function LicenseGuarantees() {
         <FeatureLabelRow>
           <Trans id="bJ8PyF" /* One-time, no renewal */ />
         </FeatureLabelRow>
-      </div>
-      <CenteredRow className="sm:hidden flex-row" wrapItems gapX="2" gapY="1">
+      </Box>
+      <CenteredRow
+        from="onlyPhone"
+        className="flex-row"
+        wrapItems
+        gapX="2"
+        gapY="1"
+      >
         <FeatureLabelRow>
           <Trans id="zm937H" /* Money-back */ />
         </FeatureLabelRow>

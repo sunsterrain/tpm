@@ -7,6 +7,8 @@ import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function OrgLoginSsoConnectionButton({ hostConfig }) {
   const { _ } = useLingui();
   const [isLoading, setIsLoading] = useState(false);
@@ -47,7 +49,7 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
   };
   return (
     <div>
-      <div className="max-w-3xl mx-auto">
+      <Box mx="auto" maxWidth="3xl">
         {isLoading ? (
           <Stack layout="row" align="center" justify="center" padding="4">
             <LoadingSpinner />
@@ -58,13 +60,15 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
               <Trans id="AYyOBa" /* Select an identity provider */ />
             </Stack>
             {items?.length > 0 ? (
-              <Stack className="max-w-md" mx="auto" space="4">
+              <Stack maxWidth="md" mx="auto" space="4">
                 {items.map((item) => (
                   <ThemedButton
                     data-element-id="org-login-sso-connection-button"
                     data-element-key={item.clientID}
                     as="a"
-                    className="!h-11 w-full !text-sm"
+                    fullWidth
+                    text="sm"
+                    height="11"
                     theme="outline"
                     href={
                       "/api/hosted/sso-login?clientID=" +
@@ -94,7 +98,7 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
                     labelClassName="text-sm"
                     containerClassName="cursor-pointer"
                   />
-                  <button
+                  <Button
                     data-element-id="org-login-force-relogin-help-button"
                     type="button"
                     aria-label={_({
@@ -105,23 +109,29 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
                       id: "Aq7VYs" /* SSO remembers your login. Turn this on to switch to a different account. */,
                     })}
                     data-tooltip-place="top"
-                    className="shrink-0 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300"
+                    tone="faint"
+                    noShrink
+                    className="hover:text-slate-600 dark:hover:text-slate-300"
                   >
                     <InfoCircleIcon className="h-4 w-4" />
-                  </button>
+                  </Button>
                 </CenteredRow>
               </Stack>
             ) : (
-              <div className="text-sm text-slate-600 dark:text-slate-400 mt-2">
+              <Box tone="body" textSize="sm" mt="2">
                 <Trans
                   id="ksNPZj" /* This instance does't have any SSO connections yet. If you are an admin, you can add a new... */
                 />
-              </div>
+              </Box>
             )}
           </Stack>
         )}
-        {state ? <div className="text-red-500 text-center">{state}</div> : null}
-      </div>
+        {state ? (
+          <Box textAlign="center" tone="error">
+            {state}
+          </Box>
+        ) : null}
+      </Box>
     </div>
   );
 }

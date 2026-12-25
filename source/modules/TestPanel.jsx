@@ -3,7 +3,7 @@ import { Stack } from "./components/ui/Stack.jsx";
 function TestPanel({}) {
   return (
     <Stack className="h-screen" overflow="yAuto" padding="6">
-      <Stack className="max-w-xl" mx="auto" fullHeight>
+      <Stack maxWidth="xl" mx="auto" fullHeight>
         <EmbeddedChat />
       </Stack>
     </Stack>

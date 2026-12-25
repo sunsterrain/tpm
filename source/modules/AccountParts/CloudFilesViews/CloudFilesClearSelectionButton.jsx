@@ -4,12 +4,11 @@ import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { FillSecondaryfillView } from "../../Account.jsx";
-import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { LocalizedFileSizeFormatter } from "../../attachments/LocalizedFileSizeFormatter.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -19,6 +18,9 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TrailingMutedText } from "../../components/common/TrailingMutedText.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { MenuItemButton } from "../../components/ui/MenuItemButton.jsx";
+import { Dropdown } from "../../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
 export function CloudFilesClearSelectionButton({
   matches,
   length,
@@ -46,7 +48,8 @@ export function CloudFilesClearSelectionButton({
       gap="4"
       padding="4"
       rounded="xl"
-      className="@[600px]:flex-row @[600px]:items-center bg-slate-50 dark:bg-white/5"
+      fill="mist"
+      className="@[600px]:flex-row @[600px]:items-center"
     >
       {matches && length > 0 ? null : matches ? (
         <SlateBodyParagraph>
@@ -56,10 +59,10 @@ export function CloudFilesClearSelectionButton({
         </SlateBodyParagraph>
       ) : (
         <Column gap="2">
-          <Paragraph className="leading-none" scale="base" weight="medium">
+          <Paragraph leading="none" scale="base" weight="medium">
             <Trans id="7FaY4u" /* Usage */ />
           </Paragraph>
-          <Row gap="1" className="text-slate-600 dark:text-slate-300">
+          <Row gap="1" tone="bodyLight">
             <span>{LocalizedFileSizeFormatter(count)}</span>•
             {syncStats?.totalUsageBytes ? (
               <span>
@@ -82,19 +85,28 @@ export function CloudFilesClearSelectionButton({
         </Column>
       )}
       {length > 0 ? (
-        <div className="flex @[600px]:flex-row flex-row-reverse @[600px]:me-0 me-auto items-center gap-3">
-          <div className="whitespace-nowrap flex items-center gap-2 text-slate-600 dark:text-slate-300">
-            <button
+        <Stack
+          layout="row"
+          align="center"
+          gap="3"
+          me="auto"
+          className="@[600px]:flex-row flex-row-reverse @[600px]:me-0"
+        >
+          <Stack tone="bodyLight" layout="row" align="center" gap="2" nowrap>
+            <Button
               data-element-id="cloud-files-clear-selection-button"
               onClick={() => updateSelectedFiles(false)}
-              className="bg-slate-900/10 hover:bg-slate-900/20 transition-all dark:bg-white/10 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25 rounded-full p-1"
+              variant="chip"
+              rounded="full"
+              transition="all"
+              padding="icon"
             >
               <CloseIcon className="w-4 h-4 shrink-0" />
-            </button>
+            </Button>
             <span>
               {length} <Trans id="-6YAwo" /* selected */ />
             </span>
-          </div>
+          </Stack>
           {matches ? (
             <>
               <ConfirmationButton
@@ -105,14 +117,27 @@ export function CloudFilesClearSelectionButton({
                   );
                 }}
                 disabled={length === 0 || isBusy || id}
-                className="gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
+                variant="red"
+                greyWhenDisabled="light"
+                layout="inlineCenter"
+                padding="cozy"
+                rounded="lg"
+                weight="medium"
+                gap="1.5"
+                transition="colors"
+                scale="sm"
+                align="center"
+                wrap="nowrap"
+                position="relative"
+                overflowHidden
+                outlineOffset
                 confirmText={() => (
                   <Text
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
                     })}
-                    className="text-white"
+                    tone="white"
                     weight="medium"
                     px="2.5"
                   >
@@ -152,7 +177,8 @@ export function CloudFilesClearSelectionButton({
                 position="relative"
                 overflowHidden
                 outlineOffset
-                className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-green-600/80 active:bg-green-600/75 bg-green-600 text-white focus-visible:outline-green-600"
+                variant="green"
+                greyWhenDisabled="light"
               >
                 {isBusy && !pendingFileID && length > 0 ? (
                   <TrailingMutedText>
@@ -176,17 +202,28 @@ export function CloudFilesClearSelectionButton({
                   );
                 }}
                 disabled={length === 0 || isBusy || busyFileID}
-                className={joinClassNames(
-                  "gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative",
-                  matches2 ? "rounded-e-none" : "",
-                )}
+                variant="red"
+                greyWhenDisabled="light"
+                layout="inlineCenter"
+                padding="cozy"
+                rounded="lg"
+                weight="medium"
+                gap="1.5"
+                transition="colors"
+                scale="sm"
+                align="center"
+                wrap="nowrap"
+                position="relative"
+                overflowHidden
+                outlineOffset
+                joined={matches2 ? "start" : undefined}
                 confirmText={() => (
                   <Text
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "GdhD7H" /* Click again to confirm */,
                     })}
-                    className="text-white"
+                    tone="white"
                     weight="medium"
                     px="2.5"
                   >
@@ -206,18 +243,38 @@ export function CloudFilesClearSelectionButton({
                 </span>
               </ConfirmationButton>
               {matches2 ? (
-                <Menu as="div" className="relative">
-                  <MenuButton
+                <Dropdown position="relative">
+                  <MenuTrigger
                     data-element-id="cloud-files-bulk-actions-menu-button"
                     disabled={isBusy || isDeleting || busyFileID}
-                    className="h-full px-2 rounded-lg justify-center items-center inline-flex text-center text-sm font-medium disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-white bg-red-600 focus-visible:outline-red-600 focus-visible:outline-offset-2 rounded-s-none border-s border-black/40 disabled:border-black/5"
+                    variant="red"
+                    greyWhenDisabled="light"
+                    layout="inlineCenter"
+                    rounded="lg"
+                    weight="medium"
+                    transition="colors"
+                    scale="sm"
+                    padding="chip"
+                    align="center"
+                    outlineOffset
+                    joined="end"
+                    fullHeight
+                    sideLine="start"
+                    className="border-black/40 disabled:border-black/5"
                   >
                     <ChevronDownIcon className="w-4 h-4" />
-                  </MenuButton>
-                  <MenuItems
+                  </MenuTrigger>
+                  <MenuPanel
                     data-element-id="cloud-files-bulk-actions-menu"
                     anchor="bottom end"
-                    className="mt-1 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[200px] rounded-[16px] bg-white shadow-lg focus:outline-none"
+                    surface="popup"
+                    placement="below"
+                    rounded="panel"
+                    padding="2"
+                    anchorGap="4"
+                    offset="1"
+                    layer="50"
+                    width="200"
                   >
                     <MenuItem>
                       <MenuItemButton
@@ -233,7 +290,7 @@ export function CloudFilesClearSelectionButton({
                         cursor="pointer"
                         truncate
                         antialiased
-                        className="flex-none"
+                        fixedSize
                       >
                         <TrashIcon className="w-4 h-4" />
                         <Trans
@@ -244,12 +301,12 @@ export function CloudFilesClearSelectionButton({
                         />
                       </MenuItemButton>
                     </MenuItem>
-                  </MenuItems>
-                </Menu>
+                  </MenuPanel>
+                </Dropdown>
               ) : null}
             </Stack>
           )}
-        </div>
+        </Stack>
       ) : null}
     </Column>
   );

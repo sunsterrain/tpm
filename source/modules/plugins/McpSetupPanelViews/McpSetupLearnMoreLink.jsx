@@ -5,7 +5,6 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { CopyContentButton } from "../../ui/CopyContentButton.jsx";
 import { Trans } from "@lingui/react";
-import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Heading } from "../../components/ui/Heading.jsx";
@@ -19,6 +18,8 @@ import { FieldLabel } from "../../components/ui/FieldLabel.jsx";
 import { MonoBlock } from "../../components/common/MonoBlock.jsx";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Label } from "../../components/ui/Label.jsx";
 export function McpSetupLearnMoreLink({
   savedMCPConnectorDetails,
   handleConnectorURLAuthToken,
@@ -73,7 +74,7 @@ export function McpSetupLearnMoreLink({
           space="4"
           mt="4"
           borderTop
-          className="border-gray-200"
+          line="light"
           pt="4"
           extraClassName="dark:border-slate-700"
         >
@@ -94,7 +95,7 @@ export function McpSetupLearnMoreLink({
               </FieldLabel>
               <SplitRow
                 weight="semibold"
-                className="font-mono"
+                mono
                 textSize="sm"
                 extraClassName="bg-gray-200 dark:bg-slate-700"
                 padding="2"
@@ -102,7 +103,7 @@ export function McpSetupLearnMoreLink({
                 my="2"
                 gap="2"
               >
-                <Text truncate className="ps-2">
+                <Text truncate ps="2">
                   {handleConnectorURLAuthToken({
                     connectorURL: savedMCPConnectorDetails.url,
                     authToken: savedMCPConnectorDetails.token,
@@ -150,23 +151,19 @@ export function McpSetupLearnMoreLink({
                 <LoadingSpinner />
               ) : lastConnectorChecked ? (
                 connectorCheckError ? (
-                  <div className="text-red-500 font-semibold">
+                  <Box weight="semibold" tone="error">
                     <Trans
                       id="HrLM4i"
                       /* Error: {connectorCheckError} */ values={{
                         connectorCheckError,
                       }}
                     />
-                  </div>
+                  </Box>
                 ) : (
-                  <div className="text-green-500 font-semibold">
+                  <Box weight="semibold" tone="successLight">
                     <Trans id="ckH3fT" /* Ready */ />{" "}
                     {lastConnectorChecked ? (
-                      <Text
-                        tone="captionGray"
-                        scale="xs"
-                        className="font-normal"
-                      >
+                      <Text tone="captionGray" scale="xs" weight="normal">
                         <Trans
                           id="Er13Wt"
                           /* (Last checked: {lastCheckedTimeAgo}) */ values={{
@@ -175,7 +172,7 @@ export function McpSetupLearnMoreLink({
                         />
                       </Text>
                     ) : null}
-                  </div>
+                  </Box>
                 )
               ) : null}
             </Row>
@@ -184,11 +181,7 @@ export function McpSetupLearnMoreLink({
             <ConfirmationButton
               data-element-id="mcp-setup-reset-button"
               confirmText={() => (
-                <Text
-                  tone="error"
-                  className="hover:underline"
-                  weight="semibold"
-                >
+                <Text tone="error" underlineOnHover weight="semibold">
                   <Trans id="2LzVdb" /* Delete and re-setup MCP Connector? */ />
                 </Text>
               )}
@@ -201,7 +194,7 @@ export function McpSetupLearnMoreLink({
                 stopPolling();
               }}
             >
-              <Text tone="error" weight="semibold" className="hover:underline">
+              <Text tone="error" weight="semibold" underlineOnHover>
                 <Trans id="U_put-" /* Change Connector */ />
               </Text>
             </ConfirmationButton>
@@ -292,18 +285,23 @@ export function McpSetupLearnMoreLink({
                   ],
                 },
               ].map((item) => (
-                <label
-                  className={joinClassNames(
-                    "block rounded-lg border  shadow-md cursor-pointer",
+                <Label
+                  layout="block"
+                  rounded="lg"
+                  bordered
+                  cursor="pointer"
+                  shadow="md"
+                  className={
                     item.id === selectedConnectorType
                       ? "border-blue-500 ring-1 ring-blue-500"
-                      : "dark:border-zinc-600 border-gray-200",
-                  )}
+                      : "dark:border-zinc-600 border-gray-200"
+                  }
                   key={item.label}
                 >
                   <SplitRow
                     borderBottom
-                    className="dark:border-zinc-400 border-gray-200"
+                    line="light"
+                    className="dark:border-zinc-400"
                     gap="2"
                     py="3"
                     px="4"
@@ -320,12 +318,7 @@ export function McpSetupLearnMoreLink({
                         {item.label}
                       </Paragraph>
                     </Row>
-                    <Row
-                      justify="end"
-                      className="sm:justify-center"
-                      gap="2"
-                      wrapItems
-                    >
+                    <Row justify="end" justifySm="center" gap="2" wrapItems>
                       {item.tags.map((tag) => (
                         <Text
                           scale="xs"
@@ -350,7 +343,7 @@ export function McpSetupLearnMoreLink({
                       </div>
                     ))}
                   </Stack>
-                </label>
+                </Label>
               ))}
               <div>
                 <ThemedButton
@@ -359,7 +352,7 @@ export function McpSetupLearnMoreLink({
                   onClick={() => {
                     selectConnectorType(selectedConnectorType);
                   }}
-                  className="w-full"
+                  fullWidth
                 >
                   <Trans id="hXzOVo" /* Next */ />
                 </ThemedButton>
@@ -393,14 +386,14 @@ export function McpSetupLearnMoreLink({
                     <Trans id="iOB_aF" /* (Need help?) */ />
                   </TextLink>
                 </FieldLabel>
-                <Stack my="1" className="text-gray-500" textSize="sm">
+                <Stack my="1" tone="captionGray" textSize="sm">
                   <Trans
                     id="fH9oBd" /* System requirements: NodeJS 18+. Change the "PORT" and "auth-token" to your own value. Mak... */
                   />
                 </Stack>
                 <SplitRow
                   weight="semibold"
-                  className="font-mono"
+                  mono
                   textSize="sm"
                   extraClassName="bg-gray-200 dark:bg-slate-700"
                   padding="2"
@@ -408,7 +401,7 @@ export function McpSetupLearnMoreLink({
                   my="2"
                   gap="2"
                 >
-                  <Text truncate className="ps-2">
+                  <Text truncate ps="2">
                     {content}
                   </Text>
                   <CopyContentButton content={content} />
@@ -484,7 +477,7 @@ export function McpSetupLearnMoreLink({
                     <ThemedButton
                       data-element-id="mcp-setup-get-started-button"
                       onClick={handleThemedButtonClick}
-                      className="w-full"
+                      fullWidth
                     >
                       <span>→</span>
                       <span>
@@ -495,13 +488,7 @@ export function McpSetupLearnMoreLink({
                 </div>
               )}
               {connectionStatus === "error" && (
-                <Row
-                  justify="start"
-                  gap="2"
-                  mt="4"
-                  textSize="sm"
-                  className="text-red-500"
-                >
+                <Row justify="start" gap="2" mt="4" textSize="sm" tone="error">
                   <span>
                     <Trans
                       id="Uhcg5w"
@@ -528,12 +515,12 @@ export function McpSetupLearnMoreLink({
                   <Trans id="iOB_aF" /* (Need help?) */ />
                 </TextLink>
               </FieldLabel>
-              <Stack my="1" className="text-gray-500" textSize="xs">
+              <Stack my="1" tone="captionGray" textSize="xs">
                 <Trans id="JrVd8v" /* System requirements: NodeJS 18+ */ />
               </Stack>
               <SplitRow
                 weight="semibold"
-                className="font-mono"
+                mono
                 textSize="sm"
                 extraClassName="bg-gray-200 dark:bg-slate-700"
                 padding="2"
@@ -541,7 +528,7 @@ export function McpSetupLearnMoreLink({
                 my="2"
                 gap="2"
               >
-                <Text truncate className="ps-2">
+                <Text truncate ps="2">
                   {content2}
                 </Text>
                 <CopyContentButton content={content2} />
@@ -566,26 +553,27 @@ export function McpSetupLearnMoreLink({
                     gap="2"
                     textSize="base"
                     weight="medium"
-                    className="text-green-500"
+                    tone="successLight"
                   >
                     <CheckIcon className="w-4 h-4 text-green-500" />{" "}
                     <span>
                       <Trans id="fdmJ32" /* Server ready! */ />
                     </span>
                   </Row>
-                  <div className="font-mono bg-gray-100 dark:bg-slate-700 p-2 rounded-md text-xs">
+                  <Box
+                    padding="2"
+                    rounded="md"
+                    textSize="xs"
+                    fill="grayMist"
+                    mono
+                    className="dark:bg-slate-700"
+                  >
                     {connectorURL2}
-                  </div>
+                  </Box>
                 </Stack>
               ) : null}
               {connectionStatus === "error" ? (
-                <Row
-                  justify="start"
-                  gap="2"
-                  mt="4"
-                  textSize="sm"
-                  className="text-red-500"
-                >
+                <Row justify="start" gap="2" mt="4" textSize="sm" tone="error">
                   <span>
                     <Trans
                       id="woJuuO"
@@ -617,7 +605,7 @@ export function McpSetupLearnMoreLink({
                   <ThemedButton
                     data-element-id="mcp-setup-get-started-button"
                     onClick={handleThemedButtonClick}
-                    className="w-full"
+                    fullWidth
                   >
                     <span>→</span>
                     <span>

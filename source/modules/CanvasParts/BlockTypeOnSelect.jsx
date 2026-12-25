@@ -1,12 +1,14 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { getBlockTypeOptions } from "../Canvas.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
   const blockTypeOptions = getBlockTypeOptions();
   const found =
@@ -14,10 +16,10 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
       (blockTypeOption) => blockTypeOption.type === blockType,
     ) || blockTypeOptions[0];
   return (
-    <Menu as="div" className="relative flex shrink-0">
+    <Dropdown position="relative" layout="row" noShrink>
       {({ open }) => (
         <>
-          <MenuButton
+          <MenuTrigger
             disabled={disabled}
             aria-label={i18n._({
               id: "_fn1Fe" /* Text style */,
@@ -26,18 +28,32 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
             data-tooltip-content={`${i18n._({
               id: "_fn1Fe" /* Text style */,
             })}: ${found.label}`}
-            className="h-7 flex items-center gap-1 rounded-lg px-1.5 text-gray-900 dark:text-white enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700 data-[open]:bg-gray-200 dark:data-[open]:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50"
+            focusOutline="blueStrong"
+            layout="row"
+            tone="grayStrong"
+            rounded="lg"
+            gap="1"
+            fadedWhenDisabled
+            h="7"
+            px="1.5"
+            className="enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700 data-[open]:bg-gray-200 dark:data-[open]:bg-zinc-700"
           >
-            <Text className="w-5" layout="center" scale="sm" weight="medium">
+            <Text w="5" layout="center" scale="sm" weight="medium">
               {found.symbol}
             </Text>
             <ChevronDownIcon className="h-3 w-3 text-gray-500" />
-          </MenuButton>
-          <MenuItems
+          </MenuTrigger>
+          <MenuPanel
             modal={false}
             portal={true}
             anchor="bottom start"
-            className="z-[80] mt-1 w-44 p-1 overflow-hidden rounded-md bg-white dark:bg-zinc-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+            surface="editor"
+            rounded="md"
+            padding="1"
+            offset="1"
+            layer="80"
+            width="44"
+            scroll="hidden"
           >
             {blockTypeOptions.map((blockTypeOption) => (
               <MenuItem key={blockTypeOption.type}>
@@ -49,12 +65,12 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
                   fullWidth
                   padding="chip"
                   align="start"
-                  className={joinClassNames(
-                    "gap-3 py-1.5 data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
-                    found.type === blockTypeOption.type
-                      ? "bg-gray-100 dark:bg-gray-700"
-                      : "",
-                  )}
+                  focusRow="gray"
+                  gap="3"
+                  py="1.5"
+                  fill={
+                    found.type === blockTypeOption.type ? "grayDim" : undefined
+                  }
                 >
                   <span className={blockTypeOption.preview}>
                     {blockTypeOption.label}
@@ -65,9 +81,9 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
                 </Button>
               </MenuItem>
             ))}
-          </MenuItems>
+          </MenuPanel>
         </>
       )}
-    </Menu>
+    </Dropdown>
   );
 }

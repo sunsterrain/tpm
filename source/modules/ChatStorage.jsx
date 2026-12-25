@@ -12,6 +12,7 @@ import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 import { searchChats } from "./ChatStorageMembers/searchChats.jsx";
 import { scanAllLocalBlobs } from "./ChatStorageMembers/scanAllLocalBlobs.jsx";
 import { MagicWandIconSection } from "./ChatStorageSections/MagicWandIconSection.jsx";
+import { Text } from "./components/ui/Text.jsx";
 function BookmarkBookIcon({
   className = "",
   width = "18px",
@@ -276,9 +277,9 @@ const handleFindIndex = (items, searchRegex) =>
 const ChatStorageView = (props, searchRegex) =>
   props.split(searchRegex).map((item, index) =>
     index % 2 == 1 ? (
-      <span className="text-black bg-yellow-500" key={index}>
+      <Text tone="blackPlain" fill="yellow" key={index}>
         {item}
-      </span>
+      </Text>
     ) : (
       item
     ),

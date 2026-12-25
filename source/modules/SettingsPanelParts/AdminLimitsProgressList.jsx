@@ -9,6 +9,7 @@ import { UsageLimitRuleRow } from "./UsageLimitRuleRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { DividedTable } from "../components/common/DividedTable.jsx";
+import { TableHeader } from "../components/ui/TableHeader.jsx";
 export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
   const { _ } = useLingui();
   return (
@@ -29,7 +30,7 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
               scope="col"
               className={joinClassNames(adminTableHeaderClasses, "text-start")}
             >
-              <Row mx="auto" fullWidth className="max-w-2xl" gap="1">
+              <Row mx="auto" fullWidth maxWidth="2xl" gap="1">
                 <Trans id="7FaY4u" /* Usage */ />
                 <SidebarThemedIconButton
                   data-element-id="admin-limits-progress-refresh-button"
@@ -49,15 +50,14 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
                 />
               </Row>
             </th>
-            <th
+            <TableHeader
               scope="col"
-              className={joinClassNames(
-                adminTableHeaderClasses,
-                "w-48 text-start",
-              )}
+              layout="start"
+              w="48"
+              className={joinClassNames(adminTableHeaderClasses)}
             >
               <Trans id="NzGdtw" /* Next reset */ />
-            </th>
+            </TableHeader>
           </tr>
         </thead>
         {entities.map((entity) => {

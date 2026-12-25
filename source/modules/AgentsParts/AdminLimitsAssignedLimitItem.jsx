@@ -25,6 +25,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function AdminLimitsAssignedLimitItem({
   limits,
   setLimits,
@@ -112,10 +113,15 @@ export function AdminLimitsAssignedLimitItem({
             {limits.length > 0 && (
               <Stack space="4">
                 {limits.map((limit, index) => (
-                  <div
+                  <Box
                     data-element-id="admin-limits-assigned-limit-item"
                     data-element-key={limit.id}
-                    className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-zinc-700 rounded-md p-4 shadow"
+                    line="grayStrong"
+                    padding="4"
+                    rounded="md"
+                    bordered
+                    fill="white"
+                    className="dark:bg-zinc-700 shadow"
                     key={limit.id}
                   >
                     <div>
@@ -140,7 +146,9 @@ export function AdminLimitsAssignedLimitItem({
                               ),
                             );
                           }}
-                          className="text-red-500 font-semibold hover:underline"
+                          weight="semibold"
+                          tone="error"
+                          underlineOnHover
                         >
                           <Trans id="t_YqKh" /* Remove */ />
                         </ConfirmationButton>
@@ -246,7 +254,7 @@ export function AdminLimitsAssignedLimitItem({
                         <Stack weight="semibold" mb="1" mt="4">
                           <Trans id="or5TTa" /* User Groups: */ />
                         </Stack>
-                        <div className="relative z-10">
+                        <Box position="relative" layer="10">
                           <PromptTagsInput
                             data-element-id="admin-limits-assigned-limit-user-groups-input"
                             disabled={isLoading || disabled}
@@ -275,7 +283,7 @@ export function AdminLimitsAssignedLimitItem({
                               id: "k8Mebo" /* Please select tags... */,
                             })}
                           />
-                        </div>
+                        </Box>
                         {!orgUserGroups?.length && (
                           <ErrorMessage mt="1">
                             <Trans
@@ -292,7 +300,7 @@ export function AdminLimitsAssignedLimitItem({
                         ) : null}
                       </>
                     )}
-                  </div>
+                  </Box>
                 ))}
               </Stack>
             )}

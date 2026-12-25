@@ -13,7 +13,7 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { DEFAULT_CONTENT_WIDTH } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { Popover } from "@headlessui/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ModelSearchInput } from "./ModelSearchInput.jsx";
 import { FinalizeResponseResetPromptButton } from "./FinalizeResponseResetPromptButton.jsx";
@@ -24,6 +24,9 @@ import { Button } from "../components/ui/Button.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 export function MultiResponseGroup({
   getModelInfo,
   lookupPluginByCallParam,
@@ -331,7 +334,7 @@ export function MultiResponseGroup({
           layout="inlineCenter"
           gap="2"
           scale="sm"
-          className="text-gray-500"
+          tone="captionGray"
           weight="medium"
           extraClassName="hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"
         >
@@ -340,7 +343,7 @@ export function MultiResponseGroup({
               <Trans id="4naYOx" /* Multi-model response */ />
             </span>
           ) : (
-            <Text layout="rowStart" className="ms-2">
+            <Text layout="rowStart" ms="2">
               {items.map((item) => (
                 <Text
                   position="relative"
@@ -353,9 +356,16 @@ export function MultiResponseGroup({
                   key={item.id}
                 >
                   {item.combined ? (
-                    <span className="w-4 h-4 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
+                    <Text
+                      layout="row"
+                      fill="gray"
+                      box="4"
+                      rounded="full"
+                      position="relative"
+                      justify="center"
+                    >
                       <ArrowRightFromFrameIcon className="w-3 h-3" />
-                    </span>
+                    </Text>
                   ) : (
                     <ModelAndProviderIcons
                       model={item.model}
@@ -376,13 +386,27 @@ export function MultiResponseGroup({
       </Stack>
       {hasSearchMatchedResponseID ? (
         <>
-          <div
-            className={joinClassNames("sticky top-0 z-[5] mx-auto")}
+          <Box
+            position="sticky"
+            mx="auto"
+            insetTo="top"
+            className="z-[5]"
             style={{
               maxWidth: contentWidth,
             }}
           >
-            <div className="px-2 -ms-2 sm:rounded-b-xl bg-white dark:bg-[--main-dark-color] flex items-center justify-start gap-1 sm:gap-2 sm:flex-wrap w-fit max-w-full flex-wrap">
+            <Stack
+              layout="wrap"
+              fill="main"
+              align="center"
+              justify="start"
+              gap="1"
+              px="2"
+              gapSm="2"
+              fitWidth
+              maxWidth="full"
+              className="-ms-2 sm:rounded-b-xl sm:flex-wrap"
+            >
               {items.map((item) => (
                 <IconButton
                   data-element-id="multi-response-tab"
@@ -422,7 +446,14 @@ export function MultiResponseGroup({
                     )}
                   >
                     {item.combined ? (
-                      <span className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
+                      <Text
+                        layout="row"
+                        fill="gray"
+                        box="7"
+                        rounded="full"
+                        position="relative"
+                        justify="center"
+                      >
                         <ArrowRightFromFrameIcon />
                         <span className="absolute -bottom-2 -end-2">
                           <ModelAndProviderIcons
@@ -431,7 +462,7 @@ export function MultiResponseGroup({
                             defaultURL={modelInfoByResponse[item.id]?.iconUrl}
                           />
                         </span>
-                      </span>
+                      </Text>
                     ) : (
                       <ModelAndProviderIcons
                         model={item.model}
@@ -441,36 +472,61 @@ export function MultiResponseGroup({
                     )}
                     {item.error ? <RedCornerDot /> : null}
                     {expandedResponses[item.id] ? (
-                      <span className="w-2 h-2 rounded-full absolute bg-green-500 bottom-0 end-0 animate-pulse" />
+                      <Text
+                        edges="bottomEnd"
+                        box="2"
+                        rounded="full"
+                        position="absolute"
+                        fill="green"
+                        pulse
+                      />
                     ) : null}
                   </Text>
                 </IconButton>
               ))}
               {!readOnly && showModelSelection ? (
-                <div className="ps-4 border-s border-gray-300 dark:border-gray-600 flex items-center justify-center gap-4">
+                <Stack
+                  line="grayStrong"
+                  layout="row"
+                  align="center"
+                  justify="center"
+                  gap="4"
+                  ps="4"
+                  sideLine="start"
+                >
                   {availableModels.length ? (
                     <Popover className="relative">
                       {({ open, close }) => (
                         <>
-                          <PopoverButton
+                          <PopoverTrigger
                             data-element-id="multi-response-add-model-button"
                             data-tooltip-id="global"
                             data-tooltip-content={translate({
                               id: "0eL7n8" /* Add a response from a new model */,
                             })}
-                            className={joinClassNames(
-                              open
-                                ? "bg-gray-200 dark:bg-gray-600"
-                                : "hover:bg-gray-100 dark:hover:bg-gray-700 ",
-                              "w-7 h-7 border border-gray-500 rounded-full flex items-center justify-center transition-colors text-gray-600 dark:text-gray-300 relative",
-                            )}
+                            layout="rowCenter"
+                            box="7"
+                            tone="grayLight"
+                            rounded="full"
+                            transition="colors"
+                            position="relative"
+                            border
+                            line="gray500"
+                            fill={open ? "grayDeep" : undefined}
+                            hoverFill={open ? undefined : "gray"}
                           >
                             <PlusIcon />
-                          </PopoverButton>
-                          <PopoverPanel
+                          </PopoverTrigger>
+                          <PopoverCard
                             data-element-id="multi-response-add-model-panel"
                             anchor="bottom"
-                            className="z-[100] mt-3 w-[300px] text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-lg p-2"
+                            surface="card"
+                            rounded="2xl"
+                            padding="2"
+                            offset="3"
+                            layer="100"
+                            textSize="sm"
+                            className="w-[300px]"
                           >
                             <ModelSearchInput
                               onSelected={(event) => {
@@ -495,7 +551,7 @@ export function MultiResponseGroup({
                               setModel={() => {}}
                               allModels={availableModels}
                             />
-                          </PopoverPanel>
+                          </PopoverCard>
                         </>
                       )}
                     </Popover>
@@ -504,25 +560,36 @@ export function MultiResponseGroup({
                     <Popover className="relative">
                       {({ close, open }) => (
                         <>
-                          <PopoverButton
+                          <PopoverTrigger
                             data-element-id="multi-response-add-finalize-button"
                             data-tooltip-id="global"
                             data-tooltip-content={translate({
                               id: "sXf8fi" /* Add a finalize response that combine all existing responses */,
                             })}
-                            className={joinClassNames(
-                              open
-                                ? "bg-gray-200 dark:bg-gray-600"
-                                : "hover:bg-gray-100 dark:hover:bg-gray-700 ",
-                              "w-7 h-7 border border-gray-500 rounded-full flex items-center justify-center transition-colors text-gray-600 dark:text-gray-300 relative",
-                            )}
+                            layout="rowCenter"
+                            box="7"
+                            tone="grayLight"
+                            rounded="full"
+                            transition="colors"
+                            position="relative"
+                            border
+                            line="gray500"
+                            fill={open ? "grayDeep" : undefined}
+                            hoverFill={open ? undefined : "gray"}
                           >
                             <ArrowRightFromFrameIcon />
-                          </PopoverButton>
-                          <PopoverPanel
+                          </PopoverTrigger>
+                          <PopoverCard
                             data-element-id="multi-response-add-finalize-panel"
                             anchor="bottom"
-                            className="z-[100] mt-3 w-[calc(100vw-2rem)] sm:w-[360px] text-sm bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-lg p-4"
+                            surface="card"
+                            rounded="2xl"
+                            padding="4"
+                            offset="3"
+                            layer="100"
+                            width="screen"
+                            textSize="sm"
+                            className="sm:w-[360px]"
                           >
                             <FinalizeResponseResetPromptButton
                               availableModels={availableModels}
@@ -541,15 +608,15 @@ export function MultiResponseGroup({
                                 setLoading(true);
                               }}
                             />
-                          </PopoverPanel>
+                          </PopoverCard>
                         </>
                       )}
                     </Popover>
                   )}
-                </div>
+                </Stack>
               ) : null}
-            </div>
-          </div>
+            </Stack>
+          </Box>
           {readOnly || message.primaryResponseID ? null : (
             <div
               className={joinClassNames("z-[5] mx-auto")}
@@ -557,7 +624,7 @@ export function MultiResponseGroup({
                 maxWidth: contentWidth,
               }}
             >
-              <Stack textSize="xs" pt="4" className="text-gray-500" px="2">
+              <Stack textSize="xs" pt="4" tone="captionGray" px="2">
                 <InfoCircleIcon className="inline w-4 h-4 me-1 text-green-500" />
                 <Trans
                   id="HHtxz6"
@@ -569,9 +636,18 @@ export function MultiResponseGroup({
             </div>
           )}
           {items.length > 1 ? (
-            <div className="hidden sm:flex items-center justify-between -mt-6 mx-auto max-w-full sticky top-1/2 z-[5] pointer-events-none">
+            <Box
+              from="smallFlex"
+              align="center"
+              justify="between"
+              position="sticky"
+              mx="auto"
+              clickThrough
+              maxWidth="full"
+              className="-mt-6 top-1/2 z-[5]"
+            >
               {matches ? (
-                <button
+                <Button
                   data-element-id="multi-response-previous-button"
                   onClick={() => {
                     if (matches) {
@@ -581,19 +657,25 @@ export function MultiResponseGroup({
                       scrollToResponse(item.id);
                     }
                   }}
-                  className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
+                  variant="floating"
+                  layout="rowCenter"
+                  box="10"
+                  rounded="full"
+                  transition="all"
+                  layer="10"
+                  clickable
                   data-tooltip-id="global"
                   data-tooltip-content={translate({
                     id: "mll8XW" /* Previous response */,
                   })}
                 >
                   <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </button>
+                </Button>
               ) : (
                 <div />
               )}
               {matches2 ? (
-                <button
+                <Button
                   data-element-id="multi-response-next-button"
                   onClick={() => {
                     if (matches2) {
@@ -603,22 +685,29 @@ export function MultiResponseGroup({
                       scrollToResponse(item.id);
                     }
                   }}
-                  className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
+                  variant="floating"
+                  layout="rowCenter"
+                  box="10"
+                  rounded="full"
+                  transition="all"
+                  layer="10"
+                  clickable
                   data-tooltip-id="global"
                   data-tooltip-content={translate({
                     id: "13MqoW" /* Next response */,
                   })}
                 >
                   <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </button>
+                </Button>
               ) : (
                 <div />
               )}
-            </div>
+            </Box>
           ) : null}
           <Stack
             ref={divRef}
-            className="block sm:flex"
+            layout="block"
+            className="sm:flex"
             align="stretch"
             justify="start"
             gap="4"
@@ -722,7 +811,7 @@ export function MultiResponseGroup({
               style={{
                 maxWidth: contentWidth,
               }}
-              className="text-red-500"
+              tone="error"
               textSize="sm"
               weight="medium"
               mt="4"

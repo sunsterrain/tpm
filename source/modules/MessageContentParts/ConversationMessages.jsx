@@ -59,6 +59,7 @@ import "./ResponseCitationsToggleButton.jsx";
 import "./WebsearchSourcesButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function createConversationMessages() {
   return memo(function ({
     index,
@@ -371,7 +372,15 @@ export function createConversationMessages() {
     if (matches)
       return (
         <div className="overflow-x-clip">
-          <div className="text-start text-xs italic px-2 ps-[56px] bg-white dark:bg-gray-950 text-gray-500 [box-shadow:--shadow] dark:[box-shadow:--shadow-dark]">
+          <Box
+            textSize="xs"
+            textAlign="start"
+            px="2"
+            tone="captionGray"
+            fill="white"
+            italic
+            className="ps-[56px] dark:bg-gray-950 [box-shadow:--shadow] dark:[box-shadow:--shadow-dark]"
+          >
             <Trans
               id="mo4Tok"
               /* Answered using your connected account data via {0} <0/> */ values={{
@@ -381,7 +390,7 @@ export function createConversationMessages() {
                 0: <PluginOauthDisconnectButton plugin={plugin} />,
               }}
             />
-          </div>
+          </Box>
         </div>
       );
     if (
@@ -488,14 +497,33 @@ export function createConversationMessages() {
           </Stack>
           {showRaw && !isMissing ? (
             <div>
-              <div className="text-gray-500 mt-2 p-2 mx-2 border border-gray-200 rounded-md bg-gray-50 dark:bg-gray-800 dark:border-zinc-600 text-xs italic">
+              <Box
+                padding="2"
+                rounded="md"
+                textSize="xs"
+                mt="2"
+                mx="2"
+                bordered
+                tone="captionGray"
+                line="light"
+                fill="grayFaint"
+                italic
+                className="dark:bg-gray-800 dark:border-zinc-600"
+              >
                 <Trans
                   id="cJPJA9" /* This is a summary of the early part of the conversation (note: some recent messages above... */
                 />
-              </div>
-              <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-line text-start p-4">
+              </Box>
+              <Box
+                tone="grayMuted"
+                padding="4"
+                textSize="xs"
+                textAlign="start"
+                mt="2"
+                preLine
+              >
                 {message.contextSummary?.content}
-              </div>
+              </Box>
             </div>
           ) : null}
           {isMissing ? null : (
@@ -711,12 +739,19 @@ export function createConversationMessages() {
           <BlockAllowPreviewView block={block} />
         </Stack>
       ) : (
-        <div
-          className="text-gray-500 text-xs my-2 italic p-2 bg-gray-100 dark:bg-gray-800 rounded-md w-fit"
+        <Box
+          fill="grayLight"
+          padding="2"
+          rounded="md"
+          textSize="xs"
+          my="2"
+          fitWidth
+          tone="captionGray"
+          italic
           key={fallbackKey}
         >
           <Trans id="Orqrxx" /* Unsupported Content Type */ />
-        </div>
+        </Box>
       );
     const isMissing7 =
       !(isMissing3 && (message.function_call || message.tool_calls)) &&

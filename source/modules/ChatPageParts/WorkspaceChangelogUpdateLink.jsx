@@ -5,6 +5,7 @@ import { useLingui } from "@lingui/react";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
 export function WorkspaceChangelogUpdateLink({ update }) {
   const { i18n } = useLingui();
   const [tag] = update.tags;
@@ -20,12 +21,19 @@ export function WorkspaceChangelogUpdateLink({ update }) {
     year: matches ? undefined : "numeric",
   });
   return (
-    <a
+    <Anchor
       data-element-id="workspace-changelog-update-link"
       href={update.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block rounded-xl px-2.5 py-2 transition-colors hover:bg-slate-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 dark:hover:bg-white/10"
+      outline="blue"
+      block
+      rounded="xl"
+      px="2.5"
+      py="2"
+      transition="colors"
+      group
+      className="hover:bg-slate-900/5 dark:hover:bg-white/10"
     >
       <SplitRow align="start" gap="3">
         <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
@@ -55,8 +63,9 @@ export function WorkspaceChangelogUpdateLink({ update }) {
               noShrink
               rounded="full"
               px="1.5"
+              scale="tiny"
               className={joinClassNames(
-                "text-[10px] leading-4",
+                "leading-4",
                 changelogLabelClasses[tag] ||
                   "bg-slate-900/5 text-slate-600 dark:bg-white/10 dark:text-slate-300",
               )}
@@ -67,6 +76,6 @@ export function WorkspaceChangelogUpdateLink({ update }) {
           <Text truncate>{update.summary}</Text>
         </Paragraph>
       ) : null}
-    </a>
+    </Anchor>
   );
 }

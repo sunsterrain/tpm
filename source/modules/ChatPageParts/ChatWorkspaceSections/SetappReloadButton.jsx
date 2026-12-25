@@ -47,7 +47,12 @@ export function SetappReloadButton() {
         scale="base"
         padding="md"
         border
-        className="border-transparent shadow-sm text-gray-800 bg-gray-50 hover:bg-gray-100 focus:ring-blue-500 disabled:bg-gray-300 disabled:text-gray-500"
+        line="transparent"
+        fill="grayFaint"
+        shadow="sm"
+        focusRingColor="blue"
+        disabledTone="gray"
+        className="text-gray-800 hover:bg-gray-100 disabled:bg-gray-300"
       >
         <span>
           <Trans

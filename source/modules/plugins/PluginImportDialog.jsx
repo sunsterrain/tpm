@@ -119,7 +119,7 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
         {isDisabled ? (
           <Heading
             scale="lg"
-            className="text-center"
+            align="center"
             my="10"
             layout="row"
             extraClassName="justify-center"
@@ -166,7 +166,7 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
               </TextLink>
             </Stack>
             {isAlreadyInstalled && (
-              <Text block mt="2" className="text-orange-500" scale="sm">
+              <Text block mt="2" tone="warning" scale="sm">
                 <Trans
                   id="q1Iujb"
                   /* <0>⚠️ Important: </0>You already have this plugin. <1/> (ID: {0}).<2/><3/>Do you want to r... */ values={{

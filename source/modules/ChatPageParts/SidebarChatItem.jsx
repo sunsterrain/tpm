@@ -1,7 +1,6 @@
 import { ChatItemSelectPanel } from "./SidebarChatItemViews/ChatItemSelectPanel.jsx";
 import { memo, useEffect, useRef, useState } from "react";
 import { FolderDepthLines } from "../ChatPage.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
@@ -99,10 +98,10 @@ export function createSidebarChatItem() {
           weight="medium"
           gapX="2"
           group
-          className={joinClassNames(
-            "transition-colors select-none min-h-full",
-            thin ? "rounded-lg" : "rounded-xl",
-          )}
+          transition="colors"
+          unselectable
+          rounded={thin ? "lg" : "xl"}
+          className="min-h-full"
           style={{
             paddingInlineStart: `calc(${16 * depth}px)`,
           }}

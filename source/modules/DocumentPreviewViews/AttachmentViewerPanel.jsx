@@ -24,6 +24,9 @@ import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AttachmentViewerPanel({
   title,
   fileTypeLabel,
@@ -78,7 +81,7 @@ export function AttachmentViewerPanel({
         noShrink
         gap="1"
         borderBottom
-        className="border-slate-200 dark:border-slate-700"
+        line="slate"
         px="3"
         py="1"
         extraClassName="pt-safe-offset-1"
@@ -201,7 +204,7 @@ export function AttachmentViewerPanel({
                     })
               }
               nowrap
-              className="tabular-nums"
+              tabular
               px="1"
             >
               {pageNumber}
@@ -272,7 +275,7 @@ export function AttachmentViewerPanel({
         ) : null}
         {href ? (
           <>
-            <a
+            <Anchor
               data-element-id="attachment-viewer-open-new-tab-link"
               href={href}
               target="_blank"
@@ -284,18 +287,19 @@ export function AttachmentViewerPanel({
               data-tooltip-content={i18n._({
                 id: "Alx2_L" /* Open in new tab */,
               })}
+              noShrink
+              w="9"
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 TAB_BUTTON_HOVER_CLASS,
-                "w-9 shrink-0",
               )}
             >
               <ArrowUpRightIcon className="h-4 w-4" />
-            </a>
+            </Anchor>
           </>
         ) : null}
         {isMissing2 ? (
-          <button
+          <Button
             data-element-id="attachment-viewer-download-button"
             type="button"
             onClick={handleGlobal}
@@ -307,10 +311,12 @@ export function AttachmentViewerPanel({
             data-tooltip-content={i18n._({
               id: "mzI_c-" /* Download */,
             })}
+            noShrink
+            fadedWhenDisabled
+            w="9"
             className={joinClassNames(
               BUTTON_BASE_CLASS,
               TAB_BUTTON_HOVER_CLASS,
-              "w-9 shrink-0 disabled:opacity-50",
             )}
           >
             {disabled ? (
@@ -318,7 +324,7 @@ export function AttachmentViewerPanel({
             ) : (
               <DownloadIcon className="h-4 w-4" />
             )}
-          </button>
+          </Button>
         ) : null}
         <button
           data-element-id="attachment-viewer-close-button"
@@ -337,13 +343,7 @@ export function AttachmentViewerPanel({
         </button>
       </Row>
       {downloadFailed ? (
-        <Stack
-          role="alert"
-          px="4"
-          py="3"
-          textSize="sm"
-          className="text-red-600 dark:text-red-400"
-        >
+        <Stack role="alert" px="4" py="3" textSize="sm" tone="danger">
           <Trans
             id="08z0rD" /* Unable to load this attachment. Please try again. */
           />
@@ -358,7 +358,7 @@ export function AttachmentViewerPanel({
           align="center"
           justify="center"
           gap="2"
-          className="bg-slate-100"
+          fill="slateMist"
           textSize="sm"
           extraClassName="dark:bg-zinc-800"
         >
@@ -378,7 +378,7 @@ export function AttachmentViewerPanel({
             align="center"
             justify="center"
             overflow="auto"
-            className="bg-slate-100"
+            fill="slateMist"
             padding="4"
             extraClassName="dark:bg-zinc-800"
           >
@@ -397,7 +397,7 @@ export function AttachmentViewerPanel({
             align="center"
             justify="center"
             overflow="auto"
-            className="bg-slate-100"
+            fill="slateMist"
             padding="4"
             extraClassName="dark:bg-zinc-800"
           >
@@ -426,7 +426,8 @@ export function AttachmentViewerPanel({
             grow
             position="relative"
             minHeightZero
-            className="bg-slate-100 dark:bg-zinc-800"
+            fill="slateMist"
+            className="dark:bg-zinc-800"
           >
             {isSourceView && blob ? (
               <TextBlobPreview
@@ -464,7 +465,9 @@ export function AttachmentViewerPanel({
                 gap="2"
                 position="absolute"
                 textSize="sm"
-                className="inset-0 bg-slate-100 dark:bg-zinc-800"
+                fill="slateMist"
+                edges="all"
+                className="dark:bg-zinc-800"
               >
                 <LoadingSpinner />
                 <Trans id="nSgEqx" /* Loading preview… */ />
@@ -480,20 +483,34 @@ export function AttachmentViewerPanel({
           align="center"
           justify="center"
           overflow="yAuto"
-          className="bg-slate-50"
+          fill="slateFaint"
           padding="6"
           extraClassName="dark:bg-white/[0.02]"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center dark:border-white/10 dark:bg-zinc-900">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
-              <AttachmentTypeIcon attachment={attachment} className="h-8 w-8" />
-            </div>
-            <Heading
-              level={3}
-              className="break-words"
-              scale="base"
-              weight="semibold"
+          <Box
+            line="slateGlass"
+            fill="page"
+            fullWidth
+            padding="6"
+            rounded="2xl"
+            textAlign="center"
+            bordered
+            maxWidth="sm"
+          >
+            <Stack
+              tone="soft"
+              fill="slate"
+              box="16"
+              layout="row"
+              align="center"
+              justify="center"
+              rounded="2xl"
+              mb="4"
+              mx="auto"
             >
+              <AttachmentTypeIcon attachment={attachment} className="h-8 w-8" />
+            </Stack>
+            <Heading level={3} breakWords scale="base" weight="semibold">
               {title}
             </Heading>
             <Paragraph mt="1" scale="sm" tone="soft">
@@ -508,7 +525,7 @@ export function AttachmentViewerPanel({
                 </>
               ) : null}
             </Paragraph>
-            <Paragraph mt="5" scale="sm" className="leading-6" tone="soft">
+            <Paragraph mt="5" scale="sm" leading="6" tone="soft">
               {isMissing2 ? (
                 loadStatus === "error" ? (
                   <Trans
@@ -528,7 +545,8 @@ export function AttachmentViewerPanel({
             {isMissing2 ? (
               <ThemedButton
                 data-element-id="attachment-viewer-fallback-download-button"
-                className="mt-5 w-full"
+                fullWidth
+                mt="5"
                 theme="light-slate"
                 onClick={handleGlobal}
                 disabled={disabled}
@@ -541,7 +559,7 @@ export function AttachmentViewerPanel({
                 <Trans id="WcWS__" /* Download file */ />
               </ThemedButton>
             ) : null}
-          </div>
+          </Box>
         </Stack>
       )}
     </section>

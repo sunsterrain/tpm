@@ -9,6 +9,7 @@ import { Transition } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function ChatRightPanel({ open, children, maxWidth }) {
   const [chatRightPanelWidth, setChatRightPanelWidth] =
     useChatRightPanelWidth(null);
@@ -64,7 +65,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
   };
   return (
     <Transition show={open} afterLeave={() => setState(null)}>
-      <div
+      <Box
         data-element-id="chat-right-panel"
         ref={setPanelElement}
         inert={!open}
@@ -75,12 +76,22 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             ? `${clampWidthResult}px`
             : "min(50cqw,var(--panel-max-width))",
         }}
+        fill="page"
+        edges="topEnd"
+        noShrink
+        minZero
+        position="fixed"
+        overflow="hidden"
+        fullHeight
+        layer="70"
+        shadow="lg"
+        duration="300"
         className={joinClassNames(
-          "transition-[width,flex-basis,opacity,transform] duration-300 ease-in-out motion-reduce:duration-0 shadow-lg fixed z-[70] w-[min(100%,var(--panel-max-width))] h-full top-0 end-0 lg:relative lg:z-20 lg:block lg:w-0 min-w-0 shrink-0 overflow-hidden lg:basis-[var(--panel-width)] bg-white dark:bg-zinc-900 data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0",
+          "transition-[width,flex-basis,opacity,transform] ease-in-out motion-reduce:duration-0 w-[min(100%,var(--panel-max-width))] lg:relative lg:z-20 lg:block lg:w-0 lg:basis-[var(--panel-width)] data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0",
           width !== null ? "!transition-none select-none" : "",
         )}
       >
-        <div
+        <Box
           data-element-id="chat-right-panel-resize-button"
           role="separator"
           aria-label={i18n._({
@@ -91,7 +102,13 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           aria-valuemax={Math.round(number)}
           aria-valuenow={clampWidthResult}
           tabIndex={open ? 0 : -1}
-          className="absolute inset-y-0 start-0 z-20 hidden w-1.5 touch-none cursor-col-resize lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
+          position="absolute"
+          hidden
+          cursor="resize"
+          layer="20"
+          edges="row"
+          insetTo="start"
+          className="w-1.5 touch-none lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
           onPointerDown={(event) => {
             if (event.button !== 0) return;
             event.preventDefault();
@@ -148,15 +165,18 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           }}
         />
         {width !== null ? (
-          <div
-            className="fixed inset-0 z-10 cursor-col-resize"
+          <Box
+            position="fixed"
+            cursor="resize"
+            layer="10"
+            edges="all"
             aria-hidden="true"
           />
         ) : null}
         <Stack fullHeight fullWidth className="lg:w-[var(--panel-width)]">
           {state?.children}
         </Stack>
-      </div>
+      </Box>
     </Transition>
   );
 }

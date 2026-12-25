@@ -215,12 +215,7 @@ export function EndpointList({
         </Stack>
       ) : (
         <Stack space="4">
-          <Column
-            responsiveRow
-            align="stretch"
-            className="sm:items-end"
-            gap="3"
-          >
+          <Column responsiveRow align="stretch" alignSm="end" gap="3">
             <Stack noShrink fullWidth className="sm:w-40" space="2">
               <FormLabel as="div">
                 <Trans id="bHXYoC" /* HTTP Method */ />
@@ -327,12 +322,7 @@ export function EndpointList({
             ) : null}
           </Stack>
           {endpoint.enableCache ? (
-            <Column
-              responsiveRow
-              align="stretch"
-              className="sm:items-end"
-              gap="3"
-            >
+            <Column responsiveRow align="stretch" alignSm="end" gap="3">
               <Stack fullWidth minZero space="2">
                 <FormLabel as="div">
                   <Trans id="uL2j1y" /* Cache Refresh Policy */ />
@@ -402,7 +392,7 @@ export function EndpointList({
                 testEndpoint();
               }}
               type="submit"
-              className="!text-sm"
+              text="sm"
               disabled={showLoadingSpinner || disabled}
             >
               {showLoadingSpinner ? (
@@ -471,10 +461,10 @@ export function EndpointList({
       transition="colors"
       padding="wide"
       align="start"
-      className={joinClassNames(
-        "py-3 gap-3 hover:bg-slate-900/5 dark:hover:bg-white/10",
-        CARD_BORDER_CLASS,
-      )}
+      hoverFill="glassFaint"
+      gap="3"
+      py="3"
+      className={joinClassNames(CARD_BORDER_CLASS)}
     >
       {endpoint.source === "static" ? (
         <>
@@ -484,7 +474,7 @@ export function EndpointList({
           >
             <Trans id="xeiujy" /* Text */ />
           </ThemedBadge>
-          <Text minZero grow flex className="flex-col">
+          <Text minZero grow flex column>
             <Text scale="sm" weight="semibold" tone="strong" truncate>
               {endpoint.name}
             </Text>
@@ -501,7 +491,7 @@ export function EndpointList({
           >
             {endpoint.method}
           </ThemedBadge>
-          <Text minZero grow flex className="flex-col">
+          <Text minZero grow flex column>
             <Text scale="sm" weight="semibold" tone="strong" truncate>
               {endpoint.name}
             </Text>

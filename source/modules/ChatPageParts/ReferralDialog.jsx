@@ -5,7 +5,6 @@ import "../ChatPage.jsx";
 import { AccountView3, AccountView2 } from "../Account.jsx";
 import { MailIcon } from "../Account.jsx";
 import { GiftIcon } from "../Account.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { trackVercelEvent } from "../Account.jsx";
 import { i18n } from "@lingui/core";
@@ -18,6 +17,10 @@ import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
   const [isLinkCopied, setIsLinkCopied] = useState(false);
   const inputRef = useRef(null);
@@ -57,26 +60,37 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
     "inline-flex items-center justify-center gap-1.5 h-9 rounded-lg text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:bg-slate-200 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600";
   return (
     <Transition show={show}>
-      <div
+      <Box
         data-element-id="referral-popup-dialog"
-        className={joinClassNames(
-          "transition duration-300",
-          "fixed bottom-4 end-4 sm:bottom-6 sm:end-6",
-          "bg-white dark:bg-zinc-900 text-slate-900 dark:text-white",
-          "rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10",
-          "z-[100] w-[calc(100vw-2rem)] max-w-md",
-          "data-[closed]:opacity-0",
-          "data-[enter]:data-[closed]:translate-y-[calc(100%+100px)]",
-          "data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
-        )}
+        toast="slideUp"
+        tone="strong"
+        line="slateGlass"
+        fill="page"
+        position="fixed"
+        rounded="2xl"
+        bordered
+        layer="100"
+        shadow="2xl"
+        maxWidth="md"
+        duration="300"
+        className="bottom-4 end-4 sm:bottom-6 sm:end-6 w-[calc(100vw-2rem)] data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]"
         role="dialog"
         aria-labelledby="referral-tip-title"
       >
         <Stack padding="4" paddingSm="5">
           <Row align="start" gap="3">
-            <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <Stack
+              tone="link"
+              fill="blue"
+              box="10"
+              layout="row"
+              align="center"
+              justify="center"
+              rounded="xl"
+              shrinkNone
+            >
               <GiftIcon width="20px" height="20px" />
-            </div>
+            </Stack>
             <Stack grow minZero>
               <SplitRow align="start" gap="2">
                 <Heading
@@ -84,13 +98,13 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   id="referral-tip-title"
                   scale="base"
                   weight="bold"
-                  className="tracking-tight"
+                  tracking="tight"
                   tone="strong"
                   extraClassName="leading-tight"
                 >
                   <Trans id="LZs-zg" /* Earn 0.5 GB for every friend. */ />
                 </Heading>
-                <button
+                <Button
                   data-element-id="referral-popup-snooze-button"
                   type="button"
                   onClick={onSnooze}
@@ -98,42 +112,70 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   data-tooltip-content={i18n._({
                     id: "Dd7YLj" /* Maybe later */,
                   })}
-                  className="-me-1 -mt-1 p-1 rounded-md text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors focus-visible:outline-blue-600"
+                  tone="faint"
+                  hoverTone="body"
+                  rounded="md"
+                  transition="colors"
+                  padding="icon"
+                  outlineColor="blue"
+                  className="-me-1 -mt-1 hover:bg-slate-100 dark:hover:bg-white/10"
                   aria-label={i18n._({
                     id: "yz7wBu" /* Close */,
                   })}
                 >
                   <CloseIcon className="w-4 h-4" />
-                </button>
+                </Button>
               </SplitRow>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <Paragraph
+                tone="bodyLight"
+                scale="xs"
+                mt="1"
+                className="sm:text-sm"
+              >
                 <Trans
                   id="coArP_"
                   /* Share your link. When a friend buys a TypingMind license, both of you unlock <0>0.5 GB fre... */ components={{
                     0: <Text weight="semibold" tone="strong" />,
                   }}
                 />
-              </p>
+              </Paragraph>
             </Stack>
           </Row>
           <Stack mt="4" position="relative">
-            <input
+            <Field
               data-element-id="referral-popup-link-input"
               ref={inputRef}
               type="text"
               readOnly={true}
               value={link}
               onClick={(event) => event.target.select()}
-              className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-xs sm:text-sm ps-3 pe-20 focus:ring-blue-600 focus:ring-2 border-none rounded-lg h-10 w-full font-mono truncate"
+              layout="filled"
+              fill="slate"
+              tone="strong"
+              rounded="lg"
+              fullWidth
+              ps="3"
+              h="10"
+              mono
+              scaleSm="sm"
+              className="text-xs pe-20 truncate"
             />
-            <button
+            <Button
               data-element-id="referral-popup-copy-link-button"
               type="button"
               onClick={handleClick}
-              className="absolute end-1 top-1 bottom-1 px-2.5 inline-flex items-center justify-center rounded-md text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600"
+              hoverFill="suffix"
+              layout="inlineCenter"
+              tone="heading"
+              rounded="md"
+              transition="colors"
+              position="absolute"
+              outlineColor="blue"
+              px="2.5"
+              className="end-1 top-1 bottom-1"
             >
               <CopyIcon className="w-3.5 h-3.5" />
-              <Text className="ms-1.5" scale="xs" weight="semibold">
+              <Text ms="1.5" scale="xs" weight="semibold">
                 {isLinkCopied
                   ? i18n._({
                       id: "PiH3UR" /* Copied! */,
@@ -142,7 +184,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                       id: "he3ygx" /* Copy */,
                     })}
               </Text>
-            </button>
+            </Button>
           </Stack>
           <ResponsiveGrid columns={3} gap={2} mt="3">
             <button
@@ -198,14 +240,8 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               </span>
             </button>
           </ResponsiveGrid>
-          <SplitRow
-            mt="3"
-            pt="3"
-            borderTop
-            className="border-slate-200 dark:border-white/10"
-            textSize="xs"
-          >
-            <div className="text-slate-500 dark:text-slate-400">
+          <SplitRow mt="3" pt="3" borderTop line="slateGlass" textSize="xs">
+            <Box tone="soft">
               <Trans
                 id="_bZKOT"
                 /* <0>{totalGBEarned} GB</0> earned · <1>{friendsPurchased}</1> friends */ values={{
@@ -217,18 +253,22 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   1: <SemiboldSlateSpan />,
                 }}
               />
-            </div>
-            <button
+            </Box>
+            <Button
               data-element-id="referral-popup-dismiss-button"
               type="button"
               onClick={onDismissForever}
-              className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-medium focus-visible:outline-blue-600 transition-colors"
+              tone="soft"
+              hoverTone="body"
+              weight="medium"
+              transition="colors"
+              outlineColor="blue"
             >
               <Trans id="VbN7mk" /* Don't show again */ />
-            </button>
+            </Button>
           </SplitRow>
         </Stack>
-      </div>
+      </Box>
     </Transition>
   );
 }

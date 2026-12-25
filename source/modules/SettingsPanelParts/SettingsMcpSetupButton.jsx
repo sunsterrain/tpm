@@ -29,7 +29,7 @@ export function SettingsMcpSetupButton({ onPluginShortcutClick }) {
         </Stack>
       ) : (
         <Stack
-          className="grow"
+          growToFill
           layout="row"
           align="center"
           justify="start"

@@ -163,7 +163,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
         {showHeading ? (
           <Heading
             scale="lg"
-            className="text-center"
+            align="center"
             my="10"
             layout="row"
             extraClassName="justify-center"

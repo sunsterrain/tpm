@@ -24,6 +24,8 @@ import { OneTrainingExampleBlock } from "../components/common/OneTrainingExample
 import { BorderedCard } from "../components/common/BorderedCard.jsx";
 import { LabeledText } from "../components/blocks/LabeledText.jsx";
 import { TitledParagraph } from "../components/blocks/TitledParagraph.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
 export const TrainingExamples = ({
   character,
   showKnowledgeBaseSection,
@@ -82,17 +84,28 @@ export const TrainingExamples = ({
     });
   const renderSection = ({ title, content }) => (
     <>
-      <div className="h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden" />
+      <Box fill="gray" my="4" className="h-px first:hidden" />
       <SpacedDisclosure open={true}>
-        <summary
-          className={
-            "cursor-default w-full hover:bg-gray-200 dark:hover:bg-gray-800 rounded-md px-2 py-2 flex items-center gap-1 text-lg font-bold [&[data-state=open]>svg]:rotate-90 transition-all"
-          }
+        <SummaryLine
+          layout="row"
+          hoverFill="grayStrongDim"
+          scale="lg"
+          weight="bold"
+          gap="1"
+          rounded="md"
+          px="2"
+          py="2"
+          fullWidth
+          transition="all"
+          cursor="default"
+          turnsIcon
         >
           <ChevronRightIcon className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
           <span>{title}</span>
-        </summary>
-        <div className="ps-7 pe-2">{content}</div>
+        </SummaryLine>
+        <Box ps="7" pe="2">
+          {content}
+        </Box>
       </SpacedDisclosure>
     </>
   );
@@ -197,18 +210,22 @@ export const TrainingExamples = ({
               </FieldLabel>
               {character.isEnforceDefaultModel &&
               character.isEnforceModelParameters ? (
-                <div className="p-4 border-s-2 dark:border-zinc-600">
+                <Box
+                  padding="4"
+                  sideLine="startThick"
+                  className="dark:border-zinc-600"
+                >
                   <ModelParametersEditor
                     modelParameters={character?.modelParameters}
                     supportedParameters={parameterGroups.global}
                     allowCustomParams={true}
                     readOnly={true}
                   />
-                </div>
+                </Box>
               ) : (
-                <div className="whitespace-pre-line text-gray-500 italic">
+                <Box tone="captionGray" preLine italic>
                   <Trans id="EdQY6l" /* None */ />
-                </div>
+                </Box>
               )}
             </div>
           </Column>
@@ -224,12 +241,7 @@ export const TrainingExamples = ({
               <ol className="list-decimal space-y-2">
                 {Object.values(character?.assignedPlugins || {})?.map(
                   (plugin, index) => (
-                    <Row
-                      as="li"
-                      className="whitespace-pre-line"
-                      gap="2"
-                      key={index}
-                    >
+                    <Row as="li" preLine gap="2" key={index}>
                       <span>{index + 1}.</span>
                       <PluginIcon plugin={plugin} />
                       <span>{plugin.title}</span>

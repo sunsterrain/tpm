@@ -13,6 +13,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Button } from "../components/ui/Button.jsx";
 const countFiles = (node) => {
   let length = node.files.length;
   for (const dir of node.dirs.values()) length += countFiles(dir);
@@ -22,11 +23,19 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
   const countFilesResult = countFiles(node);
   return (
     <li data-element-id="skill-resources-dir-item" data-element-key={node.path}>
-      <button
+      <Button
         data-element-id="skill-resources-dir-toggle-button"
         type="button"
         onClick={onToggle}
-        className="w-full flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 py-1.5 px-1 hover:bg-slate-100 dark:hover:bg-white/5 rounded"
+        layout="row"
+        tone="heading"
+        rounded="sm"
+        weight="medium"
+        fullWidth
+        scale="sm"
+        py="1.5"
+        px="1"
+        className="gap-2.5 hover:bg-slate-100 dark:hover:bg-white/5"
         style={{
           paddingInlineStart: `${20 * depth + 4}px`,
         }}
@@ -41,10 +50,10 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
         <Text truncate grow layout="start">
           {name}
         </Text>
-        <Text noShrink scale="xs" tone="faint" className="tabular-nums">
+        <Text noShrink scale="xs" tone="faint" tabular>
           {countFilesResult}
         </Text>
-      </button>
+      </Button>
     </li>
   );
 }
@@ -55,7 +64,7 @@ function FileDepthView({ file, depth }) {
         fullWidth
         gap="2.5"
         textSize="sm"
-        className="font-mono"
+        mono
         py="1.5"
         extraClassName="rounded text-slate-700 dark:text-slate-300"
         style={{
@@ -67,9 +76,15 @@ function FileDepthView({ file, depth }) {
           {file.name}
         </Text>
         {typeof file.size == "number" ? (
-          <span className="shrink-0 text-xs text-slate-500 dark:text-slate-500 tabular-nums">
+          <Text
+            tone="slateMuted"
+            scale="xs"
+            noShrink
+            tabular
+            className="dark:text-slate-500"
+          >
             {formatBytes(file.size)}
-          </span>
+          </Text>
         ) : null}
       </Row>
     </li>
@@ -158,7 +173,7 @@ function PluginView({ plugin }) {
   return Array.isArray(resourcesIndex) && resourcesIndex.length !== 0 ? (
     <Stack
       as="ul"
-      className="bg-slate-50 dark:bg-white/5"
+      fill="mist"
       padding="3"
       rounded="xl"
       overflow="yAuto"

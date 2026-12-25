@@ -9,6 +9,7 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function LicenseReminderDialog({
   open,
   setOpen,
@@ -41,7 +42,12 @@ export function LicenseReminderDialog({
       }}
       showCloseButton={false}
     >
-      <div className="mb-4 p-4 border-4 border-red-500 shadow rounded-xl">
+      <Box
+        padding="4"
+        rounded="xl"
+        mb="4"
+        className="border-4 border-red-500 shadow"
+      >
         <Heading scale="xl" weight="bold">
           <Trans id="SXr4Up" /* Thank you for using TypingMind */ />
         </Heading>
@@ -86,7 +92,7 @@ export function LicenseReminderDialog({
             </span>
           </ActionButton>
         </CenteredRow>
-      </div>
+      </Box>
       <LicensePricing
         onChangeLicenseKey={() => {
           setTimeout(() => {

@@ -24,7 +24,15 @@ function SkillInstallationDialog({
   const matches = totalCount > 1;
   const installCurrent = Math.min((completedCount || 0) + 1, installCount);
   return (
-    <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-4 border-t border-slate-200 dark:border-white/10">
+    <Stack
+      layout="columnReverse"
+      line="slateGlass"
+      gap="2"
+      pt="4"
+      borderTop
+      responsiveRow
+      justifySm="end"
+    >
       <ThemedButton
         data-element-id="add-skill-cancel-button"
         type="button"
@@ -96,14 +104,24 @@ function SkillInstallationDialog({
           </Text>
         </ThemedButton>
       )}
-    </div>
+    </Stack>
   );
 }
 function SkillInstallationDialogView({ children }) {
   return (
-    <span className="inline-flex items-center text-xs px-2 py-0.5 rounded-full bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10">
+    <Text
+      tone="heading"
+      layout="inlineRow"
+      fill="glassStrong"
+      line="slateGlass"
+      scale="xs"
+      rounded="full"
+      px="2"
+      py="0.5"
+      border
+    >
       {children}
-    </span>
+    </Text>
   );
 }
 function SkillUrlInput({ url, setUrl, disabled }) {
@@ -170,7 +188,8 @@ function SkillPreview({ preview }) {
         gap="1.5"
         textSize="xs"
         weight="semibold"
-        className="uppercase tracking-wide text-green-700 dark:text-green-400"
+        caps
+        className="text-green-700 dark:text-green-400"
         mb="3"
       >
         <SidebarIconButton className="w-4 h-4" />
@@ -184,15 +203,15 @@ function SkillPreview({ preview }) {
               {catalogueEntry.title}
             </Text>
             {skill.name ? (
-              <Text scale="xs" tone="soft" className="font-mono">
+              <Text scale="xs" tone="soft" mono>
                 {skill.name}
               </Text>
             ) : null}
           </Row>
           {skill.description ? (
-            <p className="text-sm text-slate-700 dark:text-slate-300 break-words">
+            <Paragraph tone="label" scale="sm" breakWords>
               {skill.description}
-            </p>
+            </Paragraph>
           ) : null}
           {size ? (
             <WrappingRow gap="1.5" pt="1">
@@ -231,7 +250,15 @@ function SkillPreviewList({
   return (
     <GreenCard>
       <SplitRow gap="3" mb="3">
-        <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">
+        <Stack
+          caps
+          layout="row"
+          align="center"
+          gap="1.5"
+          textSize="xs"
+          weight="semibold"
+          className="text-green-700 dark:text-green-400"
+        >
           <SidebarIconButton className="w-4 h-4" />
           <Trans
             id="cydPNE"
@@ -239,7 +266,7 @@ function SkillPreviewList({
               0: previews.length,
             }}
           />
-        </div>
+        </Stack>
         <LinkButton
           data-element-id="skills-selection-toggle-all-button"
           type="button"
@@ -282,13 +309,15 @@ function SkillPreviewList({
               data-element-key={skill.name}
               rounded="lg"
               bordered
-              className="border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04]"
+              line="slateGlass"
+              fill="white"
+              className="dark:bg-white/[0.04]"
               padding="3"
               align="start"
               gap="3"
               key={skill.name || catalogueEntry.id}
             >
-              <CenteredRow pt="0.5" className="w-6 h-6" noShrink>
+              <CenteredRow pt="0.5" box="6" noShrink>
                 {_ ? (
                   <SidebarIconButton
                     className="w-5 h-5 text-green-600 dark:text-green-400"
@@ -334,17 +363,13 @@ function SkillPreviewList({
                     {catalogueEntry.title}
                   </Text>
                   {skill.name ? (
-                    <Text scale="xs" tone="soft" className="font-mono">
+                    <Text scale="xs" tone="soft" mono>
                       {skill.name}
                     </Text>
                   ) : null}
                 </Row>
                 {skill.description ? (
-                  <Paragraph
-                    scale="xs"
-                    tone="body"
-                    className="line-clamp-2 break-words"
-                  >
+                  <Paragraph scale="xs" tone="body" breakWords lineClamp="2">
                     {skill.description}
                   </Paragraph>
                 ) : null}

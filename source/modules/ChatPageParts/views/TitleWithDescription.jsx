@@ -1,23 +1,27 @@
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export const TitleWithDescription = ({ title, description, active }) => (
   <div>
-    <div
-      className={joinClassNames(
-        "text-black dark:text-white font-medium truncate w-full",
-        active && "!text-white",
-      )}
+    <Box
+      tone="black"
+      fullWidth
+      weight="medium"
+      truncate
+      className={joinClassNames(active && "!text-white")}
     >
       {title}
-    </div>
+    </Box>
     {description && (
-      <div
-        className={joinClassNames(
-          "text-xs text-gray-500 dark:text-gray-400 font-normal truncate w-full",
-          active && "!text-gray-300",
-        )}
+      <Box
+        tone="grayMuted"
+        fullWidth
+        textSize="xs"
+        weight="normal"
+        truncate
+        className={joinClassNames(active && "!text-gray-300")}
       >
         {description}
-      </div>
+      </Box>
     )}
   </div>
 );

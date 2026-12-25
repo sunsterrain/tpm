@@ -24,6 +24,7 @@ import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { OrDivider } from "../../components/blocks/OrDivider.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function OrgLoginPanel({
   value: isSsoSelected,
   hostConfig,
@@ -66,12 +67,7 @@ export function OrgLoginPanel({
   isMissing3,
 }) {
   return (
-    <Stack
-      data-element-id="org-login-panel"
-      mx="auto"
-      fullWidth
-      className="max-w-md"
-    >
+    <Stack data-element-id="org-login-panel" mx="auto" fullWidth maxWidth="md">
       {isSsoSelected ? (
         <OrgLoginSsoConnectionButton hostConfig={hostConfig} />
       ) : (
@@ -100,14 +96,14 @@ export function OrgLoginPanel({
                       my="3"
                       gap="2"
                       rounded="xl"
-                      className="bg-slate-100"
+                      fill="slateMist"
                       px="4"
                       py="2.5"
                       weight="semibold"
                       extraClassName="text-slate-900 dark:bg-white/10 dark:text-white"
                     >
                       <Account_WidthHeightView8 className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
-                      <Text minZero className="break-all">
+                      <Text minZero breakAll>
                         {email}
                       </Text>
                     </CenteredRow>
@@ -164,7 +160,9 @@ export function OrgLoginPanel({
                   <Row mt="4" gap="2">
                     <ThemedButton
                       data-element-id="org-login-verify-code-button"
-                      className="!h-11 grow !text-sm"
+                      text="sm"
+                      height="11"
+                      grow="fill"
                       theme="slate"
                       onClick={handleThemedButtonClick}
                       disabled={isBusy || !loginCode}
@@ -174,7 +172,8 @@ export function OrgLoginPanel({
                     </ThemedButton>
                     <ThemedButton
                       data-element-id="org-login-cancel-code-button"
-                      className="!h-11 !text-sm"
+                      text="sm"
+                      height="11"
                       theme="transparent"
                       onClick={() => setIsCodeSent(false)}
                       disabled={isBusy}
@@ -270,7 +269,8 @@ export function OrgLoginPanel({
                             <Stack mt="2">
                               <ThemedButton
                                 data-element-id="org-login-resend-verification-button"
-                                className="!h-10 !text-sm"
+                                text="sm"
+                                height="10"
                                 onClick={handleThemedButtonClick3}
                                 disabled={isSubmitting}
                               >
@@ -299,7 +299,9 @@ export function OrgLoginPanel({
                   <Stack mt="4">
                     <ThemedButton
                       data-element-id="org-login-send-email-button"
-                      className="!h-11 w-full !text-sm"
+                      fullWidth
+                      text="sm"
+                      height="11"
                       theme="slate"
                       onClick={handleThemedButtonClick2}
                       disabled={
@@ -318,7 +320,9 @@ export function OrgLoginPanel({
                     <Stack mt="3">
                       <ThemedButton
                         data-element-id="org-login-passkey-button"
-                        className="!h-11 w-full !text-sm"
+                        fullWidth
+                        text="sm"
+                        height="11"
                         theme="outline"
                         onClick={() => {
                           cancelQueuedSend();
@@ -341,7 +345,9 @@ export function OrgLoginPanel({
                     <Stack mt="3">
                       <ThemedButton
                         data-element-id="org-login-owner-email-back-button"
-                        className="!h-11 w-full !text-sm"
+                        fullWidth
+                        text="sm"
+                        height="11"
                         theme="transparent"
                         onClick={() => {
                           setEmailLoginRequested(false);
@@ -388,7 +394,9 @@ export function OrgLoginPanel({
             ) : null}
             <ThemedButton
               data-element-id="org-login-use-email-button"
-              className="!h-11 w-full !text-sm"
+              fullWidth
+              text="sm"
+              height="11"
               theme="slate"
               onClick={() => setFlag2(false)}
             >
@@ -412,7 +420,9 @@ export function OrgLoginPanel({
           <Stack mt="4">
             <ThemedButton
               data-element-id="org-login-use-sso-button"
-              className="!h-11 w-full !text-sm"
+              fullWidth
+              text="sm"
+              height="11"
               theme="outline"
               onClick={() => setFlag2(true)}
             >
@@ -430,17 +440,19 @@ export function OrgLoginPanel({
           mt="6"
           className={joinClassNames(MUTED_TEXT_CLASS)}
         >
-          <button
+          <Button
             type="button"
             data-element-id="org-login-owner-email-link"
-            className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white"
+            hoverTone="strong"
+            underline
+            className="underline-offset-2"
             onClick={() => {
               setEmailLoginRequested(true);
               setState2("");
             }}
           >
             <Trans id="IqAWxf" /* Workspace owner? Sign in with email */ />
-          </button>
+          </Button>
         </Stack>
       ) : null}
       {hostConfig.allowSSOLogin ||

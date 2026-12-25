@@ -10,8 +10,9 @@ export function FeatureGrid({ children, className }) {
       columnsAt1000="3"
       columns="1"
       mx="auto"
+      maxWidth="6xl"
       className={joinClassNames(
-        "max-w-6xl auto-rows-[23rem] @[600px]:grid-cols-2",
+        "auto-rows-[23rem] @[600px]:grid-cols-2",
         className,
       )}
     >

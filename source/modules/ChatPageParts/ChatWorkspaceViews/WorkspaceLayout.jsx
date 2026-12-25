@@ -54,6 +54,7 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { GrayNote } from "../../components/common/GrayNote.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function WorkspaceLayout({
   hostConfig,
   showNotification,
@@ -340,11 +341,22 @@ export function WorkspaceLayout({
               />
             ) : null}
             {chatWorkspaceViewFlag2 ? (
-              <div className="sticky top-0 z-50 p-2 w-full bg-red-500 text-white font-semibold text-center text-sm">
+              <Box
+                fullWidth
+                position="sticky"
+                padding="2"
+                textSize="sm"
+                textAlign="center"
+                weight="semibold"
+                tone="white"
+                fill="dot"
+                layer="50"
+                insetTo="top"
+              >
                 <Trans
                   id="PXyZ44" /* Action Required: This server license has expired. Please contact your server administrator... */
                 />
-              </div>
+              </Box>
             ) : null}
             {chatWorkspaceViewFlag ? (
               currentTab === "chat" ? (
@@ -681,7 +693,16 @@ export function WorkspaceLayout({
           leaveFrom="opacity-100 translate-y-0"
           leaveTo="opacity-0 translate-y-4 h-0"
         >
-          <div className="antialiased fixed bottom-8 end-8 z-[200] ms-8 w-80 max-w-[calc(100vw-4rem)] overflow-hidden rounded-3xl bg-white shadow-2xl">
+          <Box
+            position="fixed"
+            rounded="3xl"
+            overflow="hidden"
+            antialiased
+            fill="white"
+            shadow="2xl"
+            ms="8"
+            className="bottom-8 end-8 z-[200] w-80 max-w-[calc(100vw-4rem)]"
+          >
             <div
               className="relative h-36 bg-cover bg-center"
               style={{
@@ -701,11 +722,11 @@ export function WorkspaceLayout({
                   level={4}
                   scale="lg"
                   weight="semibold"
-                  className="text-slate-900"
+                  tone="slateStrong"
                 >
                   <Trans id="-6l2KU" /* Well done! */ />
                 </Heading>
-                <Paragraph scale="sm" className="text-slate-600">
+                <Paragraph scale="sm" tone="captionSlate">
                   <Trans
                     id="KwEfQq" /* You have sent your first chat message */
                   />
@@ -721,7 +742,7 @@ export function WorkspaceLayout({
                 <ThemedButton
                   data-element-id="first-message-continue-setup-button"
                   as="a"
-                  className="!text-sm"
+                  text="sm"
                   href="/admin/get-started"
                 >
                   <Trans id="_FK_Xm" /* Continue workspace setup */ />
@@ -730,14 +751,15 @@ export function WorkspaceLayout({
                 <ThemedButton
                   data-element-id="first-message-stay-button"
                   onClick={() => setFlag2(false)}
-                  className="!text-sm border-slate-300 text-slate-900 dark:border-slate-300 dark:text-slate-900"
+                  text="sm"
+                  className="border-slate-300 text-slate-900 dark:border-slate-300 dark:text-slate-900"
                   theme="outline"
                 >
                   <Trans id="DxPu_A" /* Stay here to explore */ />
                 </ThemedButton>
               </ResponsiveGrid>
             </Stack>
-          </div>
+          </Box>
         </DelayedTransition>
       ) : null}
       <LandingPage
@@ -911,12 +933,7 @@ export function WorkspaceLayout({
         setOpen={setOpen9}
       >
         <Stack mb="4" textAlign="center">
-          <Stack
-            className="text-2xl"
-            weight="semibold"
-            mb="2"
-            textAlign="center"
-          >
+          <Stack textSize="2xl" weight="semibold" mb="2" textAlign="center">
             <Trans id="CWe7wB" /* Changelog */ />
           </Stack>
           <GrayNote>

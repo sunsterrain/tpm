@@ -141,7 +141,7 @@ export function AccountSecuritySectionView({
                   <div>{mfaErrorMessage}</div>
                   <ThemedButton
                     data-element-id="user-security-retry-button"
-                    className="mt-2"
+                    mt="2"
                     size="compact"
                     theme="light-slate"
                     onClick={e_2}
@@ -183,7 +183,8 @@ export function AccountSecuritySectionView({
                       gap="1"
                       pb="3"
                       responsiveRow
-                      className="sm:items-center sm:justify-between"
+                      alignSm="center"
+                      justifySm="between"
                       gapSm="4"
                     >
                       <Stack minZero grow>

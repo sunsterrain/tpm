@@ -1,8 +1,9 @@
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function AdminDomainCheck({ domain }) {
   return (
-    <button
+    <Button
       data-element-id="admin-domain-check-button"
       onClick={(event) => {
         const text = `https://instantdomainsearch.com/?q=${domain}`;
@@ -14,7 +15,16 @@ function AdminDomainCheck({ domain }) {
           `width=600,height=500,left=${screenX},top=${screenY}`,
         );
       }}
-      className="rounded-full border border-gray-500 px-2 py-0 text-xs my-0 ms-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all max-w-[24px] group-hover:max-w-[100px] overflow-hidden"
+      hoverFill="gray"
+      rounded="full"
+      transition="all"
+      scale="xs"
+      padding="chip"
+      border
+      overflowHidden
+      line="gray500"
+      ms="2"
+      className="py-0 my-0 max-w-[24px] group-hover:max-w-[100px]"
     >
       <Text hidden className="group-hover:inline-block" nowrap>
         <Trans id="1gDRRp" /* Check Domain */ />
@@ -22,7 +32,7 @@ function AdminDomainCheck({ domain }) {
       <Text tone="captionGray" className="group-hover:hidden" nowrap>
         ?
       </Text>
-    </button>
+    </Button>
   );
 }
 export { AdminDomainCheck };

@@ -34,6 +34,9 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function MarketingFooter({
   handleBuyLicenseKey,
   handleTryForFree,
@@ -112,7 +115,7 @@ export function MarketingFooter({
       {showBuyCTA ? (
         <>
           <LandingSpacer />
-          <Stack as="section" className="max-w-5xl" px="4" pxSm="6" mx="auto">
+          <Stack as="section" maxWidth="5xl" px="4" pxSm="6" mx="auto">
             <Stack
               overflow="hidden"
               position="relative"
@@ -145,7 +148,8 @@ export function MarketingFooter({
                         rememberPageLocale();
                         handleBuyLicenseKey?.();
                       }}
-                      className="group w-fit"
+                      group
+                      fitWidth
                     >
                       <Trans id="Wc4YZZ" /* Get a lifetime license */ />
                     </ThemedButton>
@@ -153,7 +157,8 @@ export function MarketingFooter({
                       <ThemedButton
                         data-element-id="page-footer-try-free-button"
                         onClick={handleTryForFree}
-                        className="group w-fit"
+                        group
+                        fitWidth
                         theme="white"
                       >
                         <Trans id="XjMylT" /* Try for free */ />
@@ -193,9 +198,23 @@ export function MarketingFooter({
                       onFocus={() => setShowOnVerifyRefreshKey(true)}
                       required={true}
                     />
-                    <button
+                    <Button
                       data-element-id="page-footer-newsletter-submit-button"
-                      className="whitespace-nowrap sm:w-fit w-full rounded-md bg-slate-50 text-slate-900 border border-transparent px-3.5 py-2.5 text-sm font-semibold hover:bg-slate-200 active:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      rounded="md"
+                      weight="semibold"
+                      fullWidth
+                      scale="sm"
+                      wrap="nowrap"
+                      border
+                      outlineOffset
+                      ring
+                      tone="slateStrong"
+                      line="transparent"
+                      fill="slateFaint"
+                      outlineColor="white"
+                      outlineWidth="2"
+                      py="2.5"
+                      className="sm:w-fit px-3.5 hover:bg-slate-200 active:bg-slate-300"
                       type="submit"
                       disabled={
                         isSubmitting || (showOnVerifyRefreshKey && !text)
@@ -208,7 +227,7 @@ export function MarketingFooter({
                         : _({
                             id: "qmm0gd" /* Notify Me */,
                           })}
-                    </button>
+                    </Button>
                     {showOnVerifyRefreshKey ? (
                       <TurnstileWidget
                         onVerify={setText}
@@ -218,21 +237,25 @@ export function MarketingFooter({
                   </WrappingRow>
                 </Column>
               </ResponsiveGrid>
-              <div className="absolute top-0 -end-10 md:-top-10">
+              <Box
+                position="absolute"
+                insetTo="top"
+                className="-end-10 md:-top-10"
+              >
                 <img
                   loading="lazy"
                   decoding="async"
                   src="/assets/landing-page/YCMCbxm.webp"
                   className="sm:w-32 sm:h-32 w-20 h-20"
                 />
-              </div>
+              </Box>
             </Stack>
           </Stack>
         </>
       ) : null}
       <LandingSpacer />
       <footer className="bg-neutral-900 text-white pt-10 pb-10 sm:pt-20">
-        <Stack className="max-w-7xl" mx="auto" px="4" pxSm="6" space="12">
+        <Stack maxWidth="7xl" mx="auto" px="4" pxSm="6" space="12">
           <ResponsiveGrid
             columns={{
               base: 1,
@@ -252,12 +275,7 @@ export function MarketingFooter({
                   weight="semibold"
                   rounded="xl"
                 >
-                  <Stack
-                    className="w-10 h-10"
-                    noShrink
-                    rounded="xl"
-                    overflow="hidden"
-                  >
+                  <Stack box="10" noShrink rounded="xl" overflow="hidden">
                     <img
                       loading="lazy"
                       decoding="async"
@@ -270,27 +288,31 @@ export function MarketingFooter({
                     Typing<span className="text-blue-500">Mind</span>
                   </span>
                 </Row>
-                <Paragraph layout="start" className="text-gray-300" scale="sm">
+                <Paragraph layout="start" tone="grayPale" scale="sm">
                   <Trans id="Y5Q-jJ" /* Your personal AI workspace */ />
                 </Paragraph>
               </Column>
               <Row
                 as="ul"
                 position="relative"
-                className="z-10"
+                layer="10"
                 extraClassName="flex-row"
               >
                 {socialLinks.map((socialLink) => (
                   <li className="-ms-2" key={socialLink.name}>
-                    <a
+                    <Anchor
                       data-element-id="page-footer-social-link"
                       data-element-key={socialLink.link}
                       href={socialLink.link}
                       target="_blank"
-                      className="text-gray-400 p-2 block hover:text-blue-500 transition-all"
+                      tone="grayFaint"
+                      block
+                      transition="all"
+                      hoverTone="accentPlain"
+                      className="p-2"
                     >
                       <socialLink.icon className="h-5 w-5" />
-                    </a>
+                    </Anchor>
                     <ScreenReaderText>{socialLink.name}</ScreenReaderText>
                   </li>
                 ))}
@@ -322,7 +344,7 @@ export function MarketingFooter({
                     cursor="default"
                     key={name}
                   >
-                    <Text block className="w-5" noShrink>
+                    <Text block w="5" noShrink>
                       <SpriteImage
                         src={smallLogo}
                         className="block w-full h-full"
@@ -341,7 +363,12 @@ export function MarketingFooter({
                 ))}
               </Column>
             </Column>
-            <div className="col-span-3 xl:col-span-4 columns-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Box
+              gap="4"
+              columnsLg="4"
+              columnsSm="2"
+              className="col-span-3 xl:col-span-4 columns-2 sm:grid"
+            >
               {PageFooterLink({
                 name: _({
                   id: "N0qXpE" /* Products */,
@@ -421,7 +448,7 @@ export function MarketingFooter({
                 rememberPageLocale,
                 data: guideLinks,
               })}
-            </div>
+            </Box>
           </ResponsiveGrid>
           <Column
             borderTop
@@ -433,7 +460,7 @@ export function MarketingFooter({
             align="center"
           >
             <MarketingLanguageSwitcher tone="dark" anchor="top start" />
-            <Paragraph className="text-gray-300" scale="sm">
+            <Paragraph tone="grayPale" scale="sm">
               <Trans
                 id="M3uJX7"
                 /* Copyright © {currentYear}, All Rights Reserved */ values={{
@@ -441,31 +468,36 @@ export function MarketingFooter({
                 }}
               />
             </Paragraph>
-            <a
+            <Anchor
               data-element-id="page-footer-status-link"
               target="_blank"
               href="https://status.typingmind.ai/"
-              className="flex items-center gap-2"
+              layout="row"
+              gap="2"
             >
-              <Text position="relative" flex className="h-2 w-2">
+              <Text position="relative" flex box="2">
                 <Text
                   layout="inlineFlex"
                   rounded="full"
                   position="absolute"
                   fullWidth
-                  className="animate-ping h-full bg-green-400 opacity-75"
+                  opacity="dim"
+                  ping
+                  fullHeight
+                  className="bg-green-400"
                 />
                 <Text
                   position="relative"
                   layout="inlineFlex"
                   rounded="full"
-                  className="h-2 w-2 bg-green-500"
+                  box="2"
+                  fill="green"
                 />
               </Text>
-              <Text className="text-gray-300" scale="sm">
+              <Text tone="grayPale" scale="sm">
                 <Trans id="UQbwrz" /* All systems operational */ />
               </Text>
-            </a>
+            </Anchor>
           </Column>
         </Stack>
       </footer>

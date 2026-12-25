@@ -6,13 +6,16 @@ import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useSession } from "../Session.jsx";
-import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
+import { Popover } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { UserProfileImage } from "./UserProfileImage.jsx";
 import { UserPanel } from "./UserPanel.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
 export function WorkspaceProfileButton({
   hostConfig,
   setOpenBackupSync,
@@ -40,17 +43,26 @@ export function WorkspaceProfileButton({
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
         <>
-          <PopoverButton
+          <PopoverTrigger
             aria-label={i18n._({
               id: "d8AZPW" /* Open User Profile */,
             })}
             data-element-id="workspace-profile-button"
+            layout="inlineCenter"
+            rounded="xl"
+            gap="1.5"
+            transition="colors"
+            padding="icon"
+            box="square"
+            cursor="default"
+            noShrink
+            noOutline
+            fill={open ? "whiteGlass" : undefined}
             className={joinClassNames(
-              open ? "bg-white/10" : "",
+              "flex-col focus:ring-0",
               resolvedSidebarTheme === "always-dark"
                 ? "hover:bg-white/20 focus:bg-white/20"
                 : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
-              "shrink-0 p-1 cursor-default aspect-square rounded-xl flex-col justify-center items-center gap-1.5 inline-flex focus:ring-0 focus:outline-0 transition-colors",
             )}
           >
             {isMissing ? (
@@ -64,7 +76,10 @@ export function WorkspaceProfileButton({
                 py="0.5"
                 truncate
                 cursor="default"
-                className="text-white bg-red-700 hover:bg-red-600 transition-colors top-1 md:top-0 end-0"
+                tone="white"
+                edges="end"
+                transition="colors"
+                className="bg-red-700 hover:bg-red-600 top-1 md:top-0"
               >
                 <WarningTriangleIcon className="w-3 h-3 inline" />
               </CenteredRow>
@@ -81,19 +96,29 @@ export function WorkspaceProfileButton({
             >
               <SyncStatusIndicator />
             </div>
-          </PopoverButton>
-          <PopoverPanel
+          </PopoverTrigger>
+          <PopoverCard
             data-element-id="workspace-user-panel"
             transition={true}
             anchor="top end"
-            className="[--anchor-gap:24px] md:[--anchor-gap:10px] absolute z-[70] flex px-2 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
+            fade
+            placement="floating"
+            layer="70"
+            layout="row"
+            className="[--anchor-gap:24px] md:[--anchor-gap:10px] px-2 data-[closed]:translate-y-1 data-[enter]:duration-200 data-[leave]:duration-150"
           >
-            <div
+            <Box
               style={{
                 background:
                   "url(/assets/corner-decor.png) -1px -1px / 100% no-repeat, var(--workspace-color)",
               }}
-              className="w-screen border-white/20 border md:w-[360px] shrink rounded-xl text-sm font-semibold leading-6 text-gray-900 shadow-lg ring-1 ring-gray-900/5"
+              rounded="xl"
+              textSize="sm"
+              weight="semibold"
+              bordered
+              shadow="lg"
+              leading="6"
+              className="w-screen border-white/20 md:w-[360px] shrink text-gray-900 ring-1 ring-gray-900/5"
             >
               <UserPanel
                 hostConfig={hostConfig}
@@ -105,8 +130,8 @@ export function WorkspaceProfileButton({
                 setOpenSupportPopup={setOpenSupportPopup}
                 setOpenAPIKeysPopup={setOpenAPIKeysPopup}
               />
-            </div>
-          </PopoverPanel>
+            </Box>
+          </PopoverCard>
         </>
       )}
     </Popover>

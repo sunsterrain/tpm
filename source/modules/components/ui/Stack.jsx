@@ -8,12 +8,16 @@ const LAYOUT = {
   inline: "inline-flex",
   row: "flex",
   wrap: "flex flex-wrap",
+  columnReverse: "flex flex-col-reverse",
+  inlineBlock: "inline-block",
+  block: "block",
 };
 const ALIGN = {
   center: "items-center",
   end: "items-end",
   start: "items-start",
   stretch: "items-stretch",
+  baseline: "items-baseline",
 };
 const JUSTIFY = {
   between: "justify-between",
@@ -52,6 +56,8 @@ const SPACE = {
 const POSITION = {
   absolute: "absolute",
   relative: "relative",
+  fixed: "fixed",
+  sticky: "sticky",
 };
 const PADDING = {
   0: "p-0",
@@ -73,6 +79,8 @@ const ROUNDED = {
   md: "rounded-md",
   sm: "rounded-sm",
   xl: "rounded-xl",
+  base: "rounded",
+  tenPx: "rounded-[10px]",
 };
 const TEXT_SIZE = {
   base: "text-base",
@@ -80,6 +88,9 @@ const TEXT_SIZE = {
   sm: "text-sm",
   xl: "text-xl",
   xs: "text-xs",
+  fine: "text-[11px]",
+  "2xl": "text-2xl",
+  field: "text-base sm:text-sm",
 };
 const TEXT_ALIGN = {
   center: "text-center",
@@ -403,6 +414,324 @@ const OVERFLOW = {
 const CURSOR = {
   default: "cursor-default",
   pointer: "cursor-pointer",
+  resize: "cursor-col-resize",
+};
+const TONE = {
+  strong: "text-slate-900 dark:text-white",
+  heading: "text-slate-700 dark:text-slate-200",
+  label: "text-slate-700 dark:text-slate-300",
+  body: "text-slate-600 dark:text-slate-400",
+  bodyLight: "text-slate-600 dark:text-slate-300",
+  soft: "text-slate-500 dark:text-slate-400",
+  faint: "text-slate-400 dark:text-slate-500",
+  gray: "text-gray-600 dark:text-gray-400",
+  grayLight: "text-gray-600 dark:text-gray-300",
+  grayMuted: "text-gray-500 dark:text-gray-400",
+  grayStrong: "text-gray-900 dark:text-white",
+  grayLabel: "text-gray-700 dark:text-gray-300",
+  captionGray: "text-gray-500",
+  captionSlate: "text-slate-600",
+  danger: "text-red-600 dark:text-red-400",
+  error: "text-red-500",
+  link: "text-blue-600 dark:text-blue-400",
+  accentLight: "text-blue-500",
+  positive: "text-green-600 dark:text-green-400",
+  successLight: "text-green-500",
+  warning: "text-orange-500",
+  white: "text-white",
+  black: "text-black dark:text-white",
+  grayBody: "text-gray-700 dark:text-gray-200",
+  slateStrong: "text-slate-900",
+  slateBody: "text-slate-700",
+  slateMuted: "text-slate-500",
+  grayFaint: "text-gray-400",
+  grayPlain: "text-gray-700",
+  grayPale: "text-gray-300",
+  red: "text-red-600",
+  blackPlain: "text-black",
+  dangerInk: "text-red-700 dark:text-red-400",
+  dangerStrong: "text-red-800 dark:text-red-300",
+  dangerSoft: "text-red-700 dark:text-red-300",
+  warningInk: "text-yellow-800 dark:text-yellow-200",
+  amberInk: "text-amber-800 dark:text-amber-200",
+  whiteSoft: "text-white/80",
+  whiteFaint: "text-white/50",
+};
+const LINE = {
+  slate: "border-slate-200 dark:border-slate-700",
+  slateGlass: "border-slate-200 dark:border-white/10",
+  slateGlassStrong: "border-slate-200 dark:border-white/20",
+  gray: "border-gray-200 dark:border-gray-700",
+  grayMid: "border-gray-200 dark:border-gray-600",
+  grayStrong: "border-gray-300 dark:border-gray-600",
+  zinc: "border-gray-200 dark:border-zinc-700",
+  light: "border-gray-200",
+  medium: "border-gray-300",
+  slateLight: "border-slate-200",
+  glass: "border-slate-900/10 dark:border-white/10",
+  danger: "border-red-200",
+  grayFaint: "border-gray-100",
+  blue: "border-blue-500",
+  blueStrong: "border-blue-600",
+  yellow: "border-yellow-400 dark:border-yellow-400/60",
+  yellowSoft: "border-yellow-200 dark:border-yellow-800",
+  blueSoft: "border-blue-200 dark:border-blue-800",
+  redSoft: "border-red-200 dark:border-red-800",
+  greenSoft: "border-green-200 dark:border-green-800",
+  grayZincStrong: "border-gray-300 dark:border-zinc-600",
+};
+const FILL = {
+  page: "bg-white dark:bg-zinc-900",
+  raised: "bg-white dark:bg-zinc-800",
+  glass: "bg-white dark:bg-white/5",
+  glassStrong: "bg-white dark:bg-white/10",
+  mist: "bg-slate-50 dark:bg-white/5",
+  slate: "bg-slate-100 dark:bg-white/10",
+  slateSoft: "bg-slate-100 dark:bg-white/5",
+  gray: "bg-gray-200 dark:bg-gray-700",
+  grayLight: "bg-gray-100 dark:bg-gray-800",
+  blue: "bg-blue-50 dark:bg-blue-500/10",
+  red: "bg-red-50 dark:bg-red-500/10",
+  dot: "bg-red-500",
+  accent: "bg-blue-600",
+  white: "bg-white",
+  popup: "bg-white dark:bg-[--main-dark-popup-color]",
+  main: "bg-white dark:bg-[--main-dark-color]",
+  slateMist: "bg-slate-100",
+  grayMist: "bg-gray-100",
+  grayFaint: "bg-gray-50",
+  warning: "bg-yellow-50",
+  danger: "bg-red-50",
+  slateGlass: "bg-slate-900/10 dark:bg-white/10",
+  slateFaint: "bg-slate-50",
+  slatePlain: "bg-slate-200",
+  grayDim: "bg-gray-100 dark:bg-gray-700",
+  grayZinc: "bg-gray-100 dark:bg-zinc-800",
+  grayDeep: "bg-gray-200 dark:bg-gray-600",
+  whiteGray: "bg-white dark:bg-gray-700",
+  codeGray: "bg-gray-50 dark:bg-gray-900",
+  black: "bg-black",
+  green: "bg-green-500",
+  greenStrong: "bg-green-600",
+  orange: "bg-orange-500",
+  inkFaint: "bg-slate-900/5",
+  whiteGlass: "bg-white/10",
+  whiteGlassStrong: "bg-white/20",
+  blueSoft: "bg-blue-50 dark:bg-blue-900/20",
+  blueGlassStrong: "bg-blue-50 dark:bg-blue-500/20",
+  redSoft: "bg-red-50 dark:bg-red-900/20",
+  yellowSoft: "bg-yellow-50 dark:bg-yellow-900/20",
+  greenSoft: "bg-green-50 dark:bg-green-900/20",
+};
+const LAYER = {
+  10: "z-10",
+  20: "z-20",
+  30: "z-30",
+  40: "z-40",
+  50: "z-50",
+  60: "z-[60]",
+  70: "z-[70]",
+  100: "z-[100]",
+};
+const EDGES = {
+  all: "inset-0",
+  center: "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2",
+  row: "inset-y-0",
+  topEnd: "top-0 end-0",
+  topStart: "top-0 start-0",
+  bottomEnd: "bottom-0 end-0",
+  bottomStart: "bottom-0 start-0",
+  end: "end-0",
+  start: "start-0",
+};
+const SHADOW = {
+  sm: "shadow-sm",
+  md: "shadow-md",
+  lg: "shadow-lg",
+  xl: "shadow-xl",
+  "2xl": "shadow-2xl",
+};
+const TRANSITION = {
+  all: "transition-all",
+  colors: "transition-colors",
+  opacity: "transition-opacity",
+  some: "transition",
+};
+const BOX = {
+  2: "h-2 w-2",
+  3: "h-3 w-3",
+  4: "h-4 w-4",
+  5: "h-5 w-5",
+  6: "h-6 w-6",
+  7: "h-7 w-7",
+  8: "h-8 w-8",
+  9: "h-9 w-9",
+  10: "h-10 w-10",
+  12: "h-12 w-12",
+  14: "h-14 w-14",
+  16: "h-16 w-16",
+  1.5: "h-1.5 w-1.5",
+};
+const LEADING = {
+  5: "leading-5",
+  6: "leading-6",
+  none: "leading-none",
+  tight: "leading-tight",
+};
+const PS = {
+  0: "ps-0",
+  1: "ps-1",
+  2: "ps-2",
+  3: "ps-3",
+  4: "ps-4",
+  5: "ps-5",
+  6: "ps-6",
+  7: "ps-7",
+  10: "ps-10",
+  12: "ps-12",
+  0.5: "ps-0.5",
+  1.5: "ps-1.5",
+  2.5: "ps-2.5",
+};
+const PE = {
+  2: "pe-2",
+  3: "pe-3",
+  4: "pe-4",
+  5: "pe-5",
+  6: "pe-6",
+};
+const MS = {
+  1: "ms-1",
+  2: "ms-2",
+  4: "ms-4",
+  5: "ms-5",
+  7: "ms-7",
+  8: "ms-8",
+  12: "ms-12",
+  0.5: "ms-0.5",
+  1.5: "ms-1.5",
+  auto: "ms-auto",
+};
+const ME = {
+  1: "me-1",
+  1.5: "me-1.5",
+  auto: "me-auto",
+};
+const MAX_WIDTH = {
+  none: "max-w-none",
+  full: "max-w-full",
+  xs: "max-w-xs",
+  sm: "max-w-sm",
+  md: "max-w-md",
+  lg: "max-w-lg",
+  xl: "max-w-xl",
+  "2xl": "max-w-2xl",
+  "3xl": "max-w-3xl",
+  "4xl": "max-w-4xl",
+  "5xl": "max-w-5xl",
+  "6xl": "max-w-6xl",
+  "7xl": "max-w-7xl",
+};
+const OPACITY = {
+  none: "opacity-0",
+  half: "opacity-50",
+  muted: "opacity-70",
+  full: "opacity-100",
+};
+const INSET_TO = {
+  top: "top-0",
+  bottom: "bottom-0",
+  start: "start-0",
+  end: "end-0",
+  sides: "inset-x-0",
+  middle: "top-1/2 -translate-y-1/2",
+};
+const LINE_CLAMP = {
+  1: "line-clamp-1",
+  2: "line-clamp-2",
+  3: "line-clamp-3",
+};
+const RING_LINE = {
+  slate: "ring-1 ring-slate-400 dark:ring-slate-600",
+  slateInset: "ring-1 ring-inset ring-slate-200",
+  white: "ring-1 ring-white dark:ring-white/10",
+  glass: "ring-1 ring-slate-200 dark:ring-white/[15%]",
+  blue: "ring-1 ring-blue-600",
+};
+const H = {
+  9: "h-9",
+  11: "h-11",
+};
+const W = {
+  9: "w-9",
+  10: "w-10",
+  11: "w-11",
+  20: "w-20",
+  24: "w-24",
+  40: "w-40",
+  "2/3": "w-2/3",
+};
+const HIGHLIGHT = {
+  menuRow:
+    "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10",
+  glass: "hover:bg-slate-900/10 dark:hover:bg-white/20",
+  glassSoft: "hover:bg-slate-900/10 dark:hover:bg-white/10",
+};
+const DURATION = {
+  200: "duration-200",
+  300: "duration-300",
+};
+const ALIGN_SM = {
+  center: "sm:items-center",
+  end: "sm:items-end",
+};
+const JUSTIFY_SM = {
+  between: "sm:justify-between",
+  end: "sm:justify-end",
+  center: "sm:justify-center",
+};
+const HOVER_FILL = {
+  mist: "hover:bg-slate-50 dark:hover:bg-white/5",
+  grayZinc: "hover:bg-gray-100 dark:hover:bg-zinc-700",
+  glassPressed:
+    "hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25",
+};
+const SCROLL = {
+  y: "overflow-y-auto",
+};
+const WRAP_TEXT = {
+  keepAndWrap: "whitespace-pre-wrap break-words",
+  keepLoose: "whitespace-pre-wrap",
+};
+const PROSE = {
+  full: "prose dark:prose-invert",
+  small: "prose prose-sm dark:prose-invert",
+};
+const DIVIDE = {
+  glass: "divide-y divide-slate-200 dark:divide-white/10",
+};
+const MARKER = {
+  disc: "list-disc",
+};
+const SIDE_LINE = {
+  start: "border-s",
+  startThick: "border-s-2",
+  thick: "border-2",
+};
+const FROM = {
+  small: "hidden sm:block",
+  smallFlex: "hidden sm:flex",
+  medium: "hidden md:flex",
+  onlyPhone: "sm:hidden",
+};
+const EDGE = {
+  top2: "top-2",
+  start2: "start-2",
+  end2: "end-2",
+};
+const TOAST = {
+  slideUp:
+    "transition data-[closed]:opacity-0 data-[enter]:data-[closed]:translate-y-[calc(100%+100px)]",
 };
 const AXES = {
   surface: SURFACE,
@@ -492,6 +821,59 @@ const AXES = {
   scrollbar: "custom-scrollbar",
   cursor: CURSOR,
   responsiveRow: "sm:flex-row",
+  tone: TONE,
+  line: LINE,
+  fill: FILL,
+  layer: LAYER,
+  edges: EDGES,
+  shadow: SHADOW,
+  transition: TRANSITION,
+  box: BOX,
+  clickThrough: "pointer-events-none",
+  tabular: "tabular-nums",
+  breakWords: "break-words",
+  leading: LEADING,
+  caps: "uppercase tracking-wide",
+  ps: PS,
+  pe: PE,
+  ms: MS,
+  me: ME,
+  maxWidth: MAX_WIDTH,
+  opacity: OPACITY,
+  insetTo: INSET_TO,
+  lineClamp: LINE_CLAMP,
+  ringLine: RING_LINE,
+  h: H,
+  w: W,
+  highlight: HIGHLIGHT,
+  duration: DURATION,
+  nowrap: "whitespace-nowrap",
+  preLine: "whitespace-pre-line",
+  italic: "italic",
+  dashed: "border-dashed",
+  minScreen: "min-h-screen",
+  isolate: "isolate",
+  unselectable: "select-none",
+  fitHeight: "h-fit",
+  fixedSize: "flex-none",
+  growWide: "flex-grow",
+  alignSm: ALIGN_SM,
+  justifySm: JUSTIFY_SM,
+  hoverFill: HOVER_FILL,
+  scroll: SCROLL,
+  wrapText: WRAP_TEXT,
+  prose: PROSE,
+  divide: DIVIDE,
+  marker: MARKER,
+  sideLine: SIDE_LINE,
+  mono: "font-mono",
+  breakAll: "break-all",
+  growToFill: "grow",
+  noPrint: "hide-when-print",
+  grayscale: "grayscale",
+  from: FROM,
+  edge: EDGE,
+  toast: TOAST,
 };
 export function Stack({ as: Tag = "div", ...props }) {
   const { className, rest } = ordered(props, AXES);

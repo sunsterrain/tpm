@@ -31,6 +31,7 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function PluginsStoreSelectMultipleButton({
   onSelected,
   installedUUIDs,
@@ -98,7 +99,7 @@ export function PluginsStoreSelectMultipleButton({
       transition="colors"
       box="square"
       noShrink
-      className="h-10"
+      h="10"
       data-tooltip-id="global"
       data-tooltip-content={translate({
         id: "xwI_lX" /* Select multiple */,
@@ -125,7 +126,8 @@ export function PluginsStoreSelectMultipleButton({
   ) : null;
   return (
     <Column
-      className={joinClassNames(embedded && !plugin ? "" : "h-full min-h-0")}
+      fullHeight={!(embedded && !plugin)}
+      minHeightZero={!(embedded && !plugin)}
     >
       <LeadingHiddenView
         hidden={embedded}
@@ -160,7 +162,7 @@ export function PluginsStoreSelectMultipleButton({
             gap="2"
             noShrink
             pb="4"
-            className={joinClassNames(headerLeading ? "pt-4" : "")}
+            pt={headerLeading ? "4" : undefined}
           >
             <Row gap="2" textSize="base">
               <LinkButton
@@ -244,7 +246,7 @@ export function PluginsStoreSelectMultipleButton({
                   id: "wgNoIs" /* Select all */,
                 })}
               />
-              <CenteredRow gap="2" className="whitespace-nowrap">
+              <CenteredRow gap="2" nowrap>
                 <ThemedButton
                   data-element-id="plugins-store-install-selected-button"
                   onClick={() => {
@@ -302,7 +304,8 @@ export function PluginsStoreSelectMultipleButton({
                   gap="2"
                   rounded="xl"
                   bordered
-                  className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
+                  line="slate"
+                  highlight="glass"
                   group
                   cursor="pointer"
                   onClick={() => {
@@ -328,11 +331,7 @@ export function PluginsStoreSelectMultipleButton({
                       </Stack>
                       <Stack fullWidth space="1">
                         <Row justify="start" gap="1" wrapItems>
-                          <Paragraph
-                            scale="sm"
-                            weight="semibold"
-                            className="line-clamp-2"
-                          >
+                          <Paragraph scale="sm" weight="semibold" lineClamp="2">
                             {plugin.title}
                           </Paragraph>
                           <Paragraph layout="rowStart" gap="1">
@@ -342,7 +341,7 @@ export function PluginsStoreSelectMultipleButton({
                                 scale="xs"
                                 px="1.5"
                                 py="0.5"
-                                className="bg-slate-900/20"
+                                fill="inkMid"
                                 rounded="md"
                                 tone="strong"
                                 extraClassName="dark:bg-white/20"
@@ -352,11 +351,16 @@ export function PluginsStoreSelectMultipleButton({
                             ) : null}
                           </Paragraph>
                         </Row>
-                        <div className="font-normal text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                        <Box
+                          tone="soft"
+                          textSize="xs"
+                          weight="normal"
+                          lineClamp="2"
+                        >
                           {(plugin.overviewMarkdown || "")
                             .replace(/^#(#?) .*\n/, "")
                             .substring(0, 100)}
-                        </div>
+                        </Box>
                       </Stack>
                     </Row>
                     {showRow ? (
@@ -416,7 +420,10 @@ export function PluginsStoreSelectMultipleButton({
                           scale="sm"
                           padding="narrow"
                           border
-                          className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
+                          variant="toolbar"
+                          line="slateDeep"
+                          h="9"
+                          className="dark:text-white"
                         >
                           <Trans id="TKQ7K-" /* Install */ />
                         </Button>

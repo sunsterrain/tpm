@@ -22,7 +22,6 @@ import "../ChatUtilities.jsx";
 import "../ModelResponse.jsx";
 import { Trans } from "@lingui/react";
 import "react-hot-toast";
-import TextareaAutosize from "react-textarea-autosize";
 import "./MagicWandIcon.jsx";
 import "@headlessui/react";
 import "@headlessui/react";
@@ -53,6 +52,10 @@ import "./AgentEditorSections/AgentsEditorVisibilitySelect.jsx";
 import { AgentEditorVisibilitySection } from "./AgentEditorSections/AgentEditorVisibilitySection.jsx";
 import { createAgentEditorRenderers } from "./AgentEditorHooks/createAgentEditorRenderers.jsx";
 import { useAgentEditorState } from "./AgentEditorHooks/useAgentEditorState.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { GrowingTextArea } from "../components/ui/GrowingTextArea.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function AgentEditor({
   editorClassName = "",
   editorHeaderClassName = "",
@@ -181,12 +184,27 @@ export function AgentEditor({
     userCategories,
   });
   const renderSpan = () => (
-    <span className="bg-gray-100 dark:bg-zinc-700 w-full h-px mb-2.5" />
+    <Text
+      mb="2.5"
+      fullWidth
+      fill="grayMist"
+      className="dark:bg-zinc-700 h-px"
+    />
   );
   const renderSpan2 = (label) => (
-    <span className="ms-1 sm:ms-2 inline-flex items-center rounded-md bg-gray-500/10 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
+    <Text
+      tone="grayLight"
+      layout="inlineRow"
+      scale="xs"
+      weight="medium"
+      rounded="md"
+      px="2"
+      py="0.5"
+      ms="1"
+      className="sm:ms-2 bg-gray-500/10 dark:bg-gray-700"
+    >
       {label}
-    </span>
+    </Text>
   );
   const { component, agentEditorRenderers } = createAgentEditorRenderers({
     setState12,
@@ -196,16 +214,26 @@ export function AgentEditor({
     <Stack fullHeight>
       {showPreview ? (
         <Row justify="center" mb="4" align="none">
-          <button
+          <Button
             data-element-id="agents-editor-preview-button"
-            className="w-full border border-gray-200 rounded-xl overflow-hidden shadow-sm p-4 text-start flex items-start justify-start flex-col dark:border-gray-600"
+            layout="column"
+            line="grayMid"
+            rounded="xl"
+            fullWidth
+            padding="card"
+            align="start"
+            border
+            overflowHidden
+            shadow="sm"
+            justify="start"
+            className="items-start"
           >
             <CenteredRow
               textSize="lg"
               weight="semibold"
               mb="2"
               spaceX="2"
-              className="leading-6"
+              leading="6"
             >
               <UserIcon className="w-4 h-4" />
               <span>
@@ -221,13 +249,15 @@ export function AgentEditor({
                   id: "BS31Ou" /* Your character description */,
                 })}
             </GrayCaptionBlock>
-          </button>
+          </Button>
         </Row>
       ) : null}
-      <div
+      <Box
+        fullHeight
+        fill="white"
         className={joinClassNames(
+          "dark:bg-transparent",
           editorClassName || "overflow-y-auto",
-          "h-full bg-white dark:bg-transparent",
         )}
       >
         <AgentHeader
@@ -366,7 +396,7 @@ export function AgentEditor({
                   <Paragraph
                     px="2"
                     scale="sm"
-                    className="cursor-default"
+                    cursor="default"
                     tone="captionGray"
                     weight="semibold"
                   >
@@ -430,11 +460,18 @@ export function AgentEditor({
                           </GrayCaptionBlock>
                           {renderFieldset("welcome-message")}
                         </SplitRow>
-                        <TextareaAutosize
+                        <GrowingTextArea
                           ref={agentEditorStateRef}
                           data-element-id="ai-characters-welcome-message-input"
                           disabled={agentEditorStateFlag || isUpdating}
-                          className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                          scale="roomy"
+                          layout="animated"
+                          line="gray"
+                          focusLine="blueRing"
+                          rounded="md"
+                          fill="zincDark"
+                          block
+                          focusLineDark="blue"
                           rows={3}
                           placeholder={_({
                             id: "C9r-t2" /* Hello, I'm a life coach. How can I help you today? */,
@@ -509,7 +546,7 @@ export function AgentEditor({
             </Stack>
           </ResponsiveGrid>
         </ContainerBox>
-      </div>
+      </Box>
     </Stack>
   );
 }

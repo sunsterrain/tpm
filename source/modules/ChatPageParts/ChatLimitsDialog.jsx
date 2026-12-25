@@ -80,7 +80,7 @@ export function ChatLimitsDialog({
           </Paragraph>
         ) : (
           <div>
-            <Stack as="ul" className="list-disc" space="2" px="4" mt="4">
+            <Stack as="ul" marker="disc" space="2" px="4" mt="4">
               {items.map((item, index) =>
                 item.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME ? (
                   <li key={index}>

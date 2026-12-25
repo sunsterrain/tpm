@@ -11,6 +11,8 @@ import { AdminDomainCheck } from "../account/AdminDomainCheck.jsx";
 import { TableViewerDialog } from "../chat/TableViewerDialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { languages, Highlight as SharedHighlight } from "../Highlight.jsx";
+import { CodeText } from "../components/ui/CodeText.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const createMarkdownComponents = ({
   showTableActions,
   showOpenInCodePen,
@@ -51,8 +53,14 @@ export const createMarkdownComponents = ({
           .trim()
           .match(/#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})/)[0];
         items.push(
-          <div
-            className="m-0 ms-1 w-4 h-4 rounded-md inline-block border border-gray-200 align-middle"
+          <Stack
+            box="4"
+            layout="inlineBlock"
+            rounded="md"
+            bordered
+            line="light"
+            ms="1"
+            className="m-0 align-middle"
             style={{
               backgroundColor,
             }}
@@ -81,8 +89,18 @@ export const createMarkdownComponents = ({
         ? setSourceIndices.split(",").filter(Boolean)
         : [];
       return (
-        <span
-          className="inline-flex items-center gap-0.5 px-1 py-0.5 mx-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-medium align-middle cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900/50 h-6"
+        <Text
+          tone="link"
+          layout="inlineRow"
+          scale="xs"
+          weight="medium"
+          gap="0.5"
+          rounded="base"
+          px="1"
+          py="0.5"
+          cursor="pointer"
+          vertical="middle"
+          className="mx-0.5 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 h-6"
           data-source-indices={sourceIndices}
         >
           {items.slice(0, 3).map((item, index) => (
@@ -96,7 +114,7 @@ export const createMarkdownComponents = ({
           {items.length > 3 ? (
             <span className="text-[10px]">+{items.length - 3}</span>
           ) : null}
-        </span>
+        </Text>
       );
     }
     if (rest.href && rest.href.startsWith("#tm-file:")) {
@@ -104,12 +122,24 @@ export const createMarkdownComponents = ({
         rest.href.replace("#tm-file:", ""),
       ).split("|");
       return (
-        <span
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs font-medium align-middle h-6 ms-2 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
+        <Text
+          tone="grayLight"
+          layout="inlineRow"
+          fill="grayDim"
+          scale="xs"
+          weight="medium"
+          gap="1"
+          rounded="base"
+          px="1.5"
+          py="0.5"
+          ms="2"
+          cursor="pointer"
+          vertical="middle"
+          className="mx-0.5 h-6 hover:bg-gray-200 dark:hover:bg-gray-600"
           data-file-index={fileIndex}
         >
           <DownloadDocumentIcon className="w-3 h-3" />
-        </span>
+        </Text>
       );
     }
     if (rest.href && rest.href.startsWith(TM_ATTACHMENT_HASH_PREFIX))
@@ -193,12 +223,17 @@ export const createMarkdownComponents = ({
     const language = match ? match[1].toLowerCase() : "";
     if (inline)
       return (
-        <code
+        <CodeText
           dir="ltr"
-          className="inline border border-gray-200 rounded bg-gray-100 dark:bg-gray-900 dark:border-gray-700 px-1"
+          line="gray"
+          rounded="base"
+          px="1"
+          fill="grayMist"
+          border
+          className="inline dark:bg-gray-900"
         >
           {children}
-        </code>
+        </CodeText>
       );
     const language2 = languages.includes(language) ? language : "text";
     return (

@@ -8,11 +8,7 @@ export function ThankYouLicenseNotFound({ onClose }) {
       <Paragraph my="2" layout="center">
         <Trans id="OcnBBc" /* We can't show your license key on this page. */ />
       </Paragraph>
-      <Paragraph
-        my="2"
-        layout="center"
-        className="text-slate-600 dark:text-slate-300"
-      >
+      <Paragraph my="2" layout="center" tone="bodyLight">
         <Trans
           id="bHzG7L" /* Find it in the email we sent when you bought your license, or in the License Manager. */
         />

@@ -20,6 +20,8 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function PromptStoreSelectAllCheckbox({ onSelected }) {
   const { i18n } = useLingui();
   const items = useMemo(() => getLocalePromptStore(i18n.locale), [i18n.locale]);
@@ -89,7 +91,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
               </LinkButton>
             ) : null}
           </CenteredRow>
-          <CenteredRow gap="2" className="whitespace-nowrap">
+          <CenteredRow gap="2" nowrap>
             <ActionButton
               data-element-id="prompt-store-add-selected-button"
               onClick={() => {
@@ -133,7 +135,8 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
           gap="3"
           gapSm="2"
           responsiveRow
-          className="sm:items-center sm:justify-between"
+          alignSm="center"
+          justifySm="between"
         >
           <LinkButton
             data-element-id="prompt-store-select-multiple-button"
@@ -148,17 +151,19 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
             <Trans id="MZXtNc" /* Select multiple prompts */ />
           </LinkButton>
           <CenteredRow fullWidth className="sm:w-fit" gap="2">
-            <Row
-              fullWidth
-              antialiased
-              rounded="xl"
-              position="relative"
-              className="h-11"
-            >
-              <input
+            <Row fullWidth antialiased rounded="xl" position="relative" h="11">
+              <Field
                 data-element-id="prompt-store-search-input"
                 type="search"
-                className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
+                variant="soft10"
+                layout="filled"
+                rounded="xl"
+                fullWidth
+                text="base"
+                ps="10"
+                pe="2"
+                fullHeight
+                className="grow"
                 placeholder={CoreI18n._({
                   id: "z-mgCt" /* Search prompts... */,
                 })}
@@ -178,9 +183,9 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
       )}
       <ContainerBox overflow="auto" my="2">
         {elevenAPIKey && visiblePrompts.length === 0 ? (
-          <div className="text-center text-slate-600 dark:text-slate-400 text-base">
+          <Box tone="body" textSize="base" textAlign="center">
             <Trans id="KaEIDi" /* No prompts found */ />
-          </div>
+          </Box>
         ) : null}
         <ResponsiveGrid
           columns={{
@@ -194,7 +199,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
               <Row
                 padding="4"
                 bordered
-                className="border-gray-200 dark:border-gray-600"
+                line="grayMid"
                 rounded="xl"
                 gap="4"
                 fullHeight
@@ -204,7 +209,8 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                 <Column gap="4">
                   <Heading
                     level={3}
-                    className="line-clamp-1 leading-5"
+                    leading="5"
+                    lineClamp="1"
                     scale="lg"
                     weight="semibold"
                   >
@@ -221,7 +227,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                   <WrappingRow
                     align="center"
                     gap="1"
-                    className="text-slate-600 dark:text-slate-400"
+                    tone="body"
                     textSize="xs"
                     extraClassName="leading-5"
                   >
@@ -270,7 +276,12 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                     scale="sm"
                     padding="compact"
                     border
-                    className="h-fit border-transparent shadow-sm text-white bg-green-600 hover:bg-green-600/80 active:bg-green-600/75 focus:ring-green-600 disabled:bg-gray-400"
+                    tone="white"
+                    line="transparent"
+                    fill="greenStrong"
+                    shadow="sm"
+                    disabledFill="gray"
+                    className="h-fit hover:bg-green-600/80 active:bg-green-600/75 focus:ring-green-600"
                   >
                     <PlusIcon />
                   </Button>

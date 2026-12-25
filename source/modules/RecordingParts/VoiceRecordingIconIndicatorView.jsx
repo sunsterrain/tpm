@@ -13,6 +13,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function VoiceRecordingIconIndicatorView({
   startRecordOnMount,
   onCancel,
@@ -120,30 +121,35 @@ export function VoiceRecordingIconIndicatorView({
   return (
     <div>
       <Stack textAlign="center" my="2">
-        <div
+        <Stack
           data-element-id="voice-recording-icon-indicator"
-          className="rounded-full bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 p-6 inline-flex items-center justify-center transition-all hover:bg-gray-200 space-x-2"
+          layout="inline"
+          align="center"
+          justify="center"
+          padding="6"
+          rounded="full"
+          spaceX="2"
+          transition="all"
+          className="bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 hover:bg-gray-200"
         >
           <MicrophoneIcon
             className={"w-8 h-8 " + (isListening ? "animate-listening" : "")}
           />
-        </div>
+        </Stack>
         {isListening ? (
-          <div
+          <Box
             data-element-id="voice-recording-text-indicator"
-            className="animate-listening whitespace-nowrap text-base my-2"
+            textSize="base"
+            my="2"
+            nowrap
+            className="animate-listening"
           >
             <Trans id="95r17U" /* Listening... */ />
-          </div>
+          </Box>
         ) : null}
       </Stack>
       {isRecognitionUnavailable ? (
-        <Stack
-          my="2"
-          className="text-red-500"
-          weight="semibold"
-          textAlign="center"
-        >
+        <Stack my="2" tone="error" weight="semibold" textAlign="center">
           <Trans
             id="04ofk2" /* Sorry, your browser/device does not support Speech-to-Text API. Please select another Spee... */
           />
@@ -154,7 +160,16 @@ export function VoiceRecordingIconIndicatorView({
             <VoiceLanguageSelectView />
           </Stack>
           {isListening ? (
-            <div className="p-2 rounded-md border border-gray-200 dark:border-gray-700 dark:bg-gray-800 bg-gray-100 text-sm my-4 whitespace-pre-line">
+            <Box
+              line="gray"
+              fill="grayLight"
+              padding="2"
+              rounded="md"
+              textSize="sm"
+              my="4"
+              bordered
+              preLine
+            >
               {text || index ? (
                 <div>{text || index}</div>
               ) : (
@@ -162,7 +177,7 @@ export function VoiceRecordingIconIndicatorView({
                   <Trans id="hYlkID" /* Start talking... */ />
                 </div>
               )}
-            </div>
+            </Box>
           ) : null}
           <CenteredRow gap="2">
             {isListening ? (
@@ -193,7 +208,13 @@ export function VoiceRecordingIconIndicatorView({
                   scale="base"
                   padding="md"
                   border
-                  className="border-transparent shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-400"
+                  tone="white"
+                  line="transparent"
+                  shadow="sm"
+                  hoverFill="grayDeep"
+                  focusRingColor="gray"
+                  disabledFill="gray"
+                  className="bg-gray-600"
                   onClick={() => updateFlag(true)}
                 >
                   <TrashIcon className="w-4 h-4" />

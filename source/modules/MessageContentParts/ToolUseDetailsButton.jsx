@@ -19,6 +19,7 @@ import { useLingui } from "@lingui/react";
 import { Row } from "../components/ui/Row.jsx";
 import { IconTile } from "../components/common/IconTile.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ToolUseDetailsButton({
   toolCall,
   onToolCallClick,
@@ -146,16 +147,9 @@ export function ToolUseDetailsButton({
       <IconTile>
         <PluginIcon size="extra-small" plugin={plugin} />
       </IconTile>
-      <Row
-        textSize="xs"
-        className="text-slate-600 dark:text-slate-400"
-        truncate
-        fullWidth
-        justify="start"
-        gap="2"
-      >
+      <Row textSize="xs" tone="body" truncate fullWidth justify="start" gap="2">
         {taskDetails ? (
-          <Text weight="semibold" className="flex-none">
+          <Text weight="semibold" fixedSize>
             {taskDetails.label}
           </Text>
         ) : matches ? (
@@ -179,7 +173,7 @@ export function ToolUseDetailsButton({
           </button>
         )}
         {hasError ? (
-          <button
+          <Button
             data-element-id="tool-use-error-button"
             type="button"
             onClick={onToolCallClick}
@@ -190,10 +184,13 @@ export function ToolUseDetailsButton({
             data-tooltip-content={_({
               id: "oegfSO" /* Tool call failed */,
             })}
-            className="shrink-0 text-red-500 hover:text-red-600 dark:text-red-400"
+            noShrink
+            tone="error"
+            hoverTone="danger"
+            className="dark:text-red-400"
           >
             <AlertCircleIcon className="w-4 h-4" />
-          </button>
+          </Button>
         ) : null}
         {detail ? (
           <Text

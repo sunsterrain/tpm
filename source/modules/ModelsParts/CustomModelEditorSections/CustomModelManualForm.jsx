@@ -3,6 +3,8 @@ import { TabBar } from "../../ui/TabBar.jsx";
 import { CustomModelEditorStack } from "./CustomModelEditorStack.jsx";
 import { CustomModelIdInput } from "./CustomModelIdInput.jsx";
 import { CustomModelOpenrouterApiKeyInput } from "./CustomModelOpenrouterApiKeyInput.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
 export function CustomModelManualForm({
   Component,
   _,
@@ -114,7 +116,7 @@ export function CustomModelManualForm({
             contextLength={contextLength}
             modelID={modelID}
           />
-          <div className="mt-4 border-b border-slate-200 dark:border-white/20">
+          <Box line="slateGlassStrong" mt="4" borderBottom>
             <TabBar
               data-element-id="custom-model-section-tab-list"
               tabList={filtered2}
@@ -123,7 +125,7 @@ export function CustomModelManualForm({
               disabled={locked}
               className="border-none -mb-0.5"
             />
-          </div>
+          </Box>
           <CustomModelEditorStack
             Component={Component}
             _={_}
@@ -187,14 +189,22 @@ export function CustomModelManualForm({
           }}
         >
           <Stack space="4">
-            <textarea
+            <TextAreaField
               dir="ltr"
               data-element-id="custom-model-json-textarea"
               value={jsonText}
               onChange={(event) => setValue5(event.target.value)}
               name="json-file"
               id="json-file"
-              className="block w-full p-4 text-sm font-mono bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl leading-6"
+              variant="soft10"
+              layout="filledInset"
+              rounded="xl"
+              fullWidth
+              text="sm"
+              leading="6"
+              block
+              mono
+              className="p-4 placeholder:opacity-50"
               placeholder={_({
                 id: "rcutoA" /* Enter your JSON content here */,
               })}

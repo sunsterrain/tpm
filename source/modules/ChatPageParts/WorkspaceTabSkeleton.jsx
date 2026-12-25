@@ -55,7 +55,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                 space="5"
                 rounded="xl"
                 bordered
-                className="border-slate-200"
+                line="slateLight"
                 padding="6"
                 extraClassName="dark:border-white/10"
                 key={item}
@@ -103,7 +103,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                     gap="4"
                     rounded="xl"
                     bordered
-                    className="border-slate-200"
+                    line="slateLight"
                     padding="4"
                     extraClassName="dark:border-white/10"
                     key={item}

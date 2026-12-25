@@ -11,6 +11,9 @@ import { OrangeNote } from "../components/common/OrangeNote.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsExtensionsLearnMoreLink() {
   const [extensionURLs, setExtensionURLs] = useExtensionURLs([]);
   const [extensionURL, setExtensionURL] = useState("");
@@ -23,15 +26,19 @@ export function SettingsExtensionsLearnMoreLink() {
         <Trans
           id="K8lalb" /* Extensions allow you to load custom JavaScript into the application. This can be useful fo... */
         />
-        <a
+        <Anchor
           data-element-id="settings-extensions-learn-more-link"
           href="https://docs.typingmind.com/typingmind-extensions"
-          className="text-blue-500 font-semibold text-blue-500 text-xs hover:underline ms-1"
+          tone="accentLight"
+          scale="xs"
+          weight="semibold"
+          ms="1"
+          underlineOnHover
           target="_blank"
           rel="noreferrer noopener"
         >
           <Trans id="8RknI_" /* (Learn More) */ />
-        </a>
+        </Anchor>
       </Stack>
       <OrangeNote>
         <Trans
@@ -39,7 +46,7 @@ export function SettingsExtensionsLearnMoreLink() {
         />
       </OrangeNote>
       <Row align="stretch" justify="center" gap="2" my="2">
-        <input
+        <Field
           data-element-id="settings-extensions-url-input"
           type="text"
           value={extensionURL}
@@ -47,7 +54,13 @@ export function SettingsExtensionsLearnMoreLink() {
           placeholder={i18n._({
             id: "rcyeIO" /* Enter extension URL */,
           })}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700  disabled:text-gray-500 w-full"
+          variant="raisedLight"
+          scale="field"
+          rounded="md"
+          layout="none"
+          focusLineDark="blue"
+          disabledTone="gray"
+          className="dark:border-gray-500"
         />
         <ActionButton
           data-element-id="settings-extensions-install-button"
@@ -136,12 +149,14 @@ export function SettingsExtensionsLearnMoreLink() {
             mt="1"
             fullWidth
             padding="2"
-            className="bg-gray-100 dark:bg-zinc-800"
+            fill="grayZinc"
             rounded="md"
             gap="2"
             key={extensionURL}
           >
-            <div className="w-full break-all">{extensionURL}</div>
+            <Box fullWidth breakAll>
+              {extensionURL}
+            </Box>
             <ConfirmationButton
               data-element-id="settings-extensions-uninstall-button"
               onConfirmed={() => {
@@ -152,7 +167,9 @@ export function SettingsExtensionsLearnMoreLink() {
                 );
                 setShowOrangeNote(true);
               }}
-              className="text-red-500 font-semibold hover:underline"
+              weight="semibold"
+              tone="error"
+              underlineOnHover
             >
               <Trans id="fo0VXg" /* Uninstall */ />
             </ConfirmationButton>

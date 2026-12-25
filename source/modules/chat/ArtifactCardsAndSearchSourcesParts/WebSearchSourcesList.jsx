@@ -3,6 +3,9 @@ import { getHostname } from "../ArtifactCardsAndSearchSources.jsx";
 import { IsHttpUrl } from "../../state/IsHttpUrl.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Anchor } from "../../components/ui/Anchor.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function WebSearchSourcesList({
   sources,
   compact = false,
@@ -70,23 +73,31 @@ export function WebSearchSourcesList({
             )}
             key={url || index}
           >
-            <a
+            <Anchor
               data-element-id="web-search-sources-item-link"
               href={IsHttpUrl(url) ? url : undefined}
               target="_blank"
               rel="noreferrer"
-              className={joinClassNames(
-                "flex items-start gap-2 group no-underline",
-                "hover:opacity-80 transition-opacity",
-              )}
+              gap="2"
+              flex
+              transition="opacity"
+              alignItems="start"
+              noUnderline
+              group
+              className="hover:opacity-80"
             >
-              <div
-                className={joinClassNames(
-                  "flex-none rounded-lg flex items-center justify-center overflow-hidden",
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                rounded="lg"
+                overflow="hidden"
+                fixedSize
+                className={
                   compact
                     ? "w-5 h-5"
-                    : "w-9 h-9 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800",
-                )}
+                    : "w-9 h-9 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800"
+                }
               >
                 {src ? (
                   <img
@@ -96,49 +107,59 @@ export function WebSearchSourcesList({
                     loading="lazy"
                   />
                 ) : (
-                  <span className={compact ? "w-4 h-4" : "w-5 h-5"} />
+                  <Text box={compact ? "4" : "5"} />
                 )}
-              </div>
+              </Stack>
               <Stack minZero grow>
-                <div
-                  className={joinClassNames(
-                    "font-medium text-gray-900 dark:text-white truncate",
-                    compact ? "text-sm" : "text-sm font-semibold",
-                  )}
+                <Box
+                  tone="grayStrong"
+                  textSize="sm"
+                  weight="medium"
+                  truncate
+                  className={compact ? "" : "font-semibold"}
                 >
                   {title}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                </Box>
+                <Box tone="grayMuted" textSize="xs" truncate>
                   {hostname || url}
-                </div>
+                </Box>
               </Stack>
               {compact ? null : (
-                <div className="flex-none ms-auto mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 dark:text-gray-500">
+                <Box
+                  mt="0.5"
+                  tone="grayFaint"
+                  transition="opacity"
+                  ms="auto"
+                  opacity="none"
+                  fixedSize
+                  className="group-hover:opacity-100 dark:text-gray-500"
+                >
                   <OpenInSquareIcon className="w-4 h-4" />
-                </div>
+                </Box>
               )}
-            </a>
+            </Anchor>
             {snippets.length > 0 ? (
-              <div
-                className={joinClassNames(
-                  "mt-2 space-y-1",
-                  compact ? "ps-7" : "ps-12 space-y-2",
-                )}
+              <Box
+                space="1"
+                mt="2"
+                className={compact ? "ps-7" : "ps-12 space-y-2"}
               >
                 {snippets.map((snippet, index) => (
-                  <div
-                    className={joinClassNames(
-                      "text-xs text-gray-600 dark:text-gray-300 rounded-lg",
+                  <Box
+                    tone="grayLight"
+                    rounded="lg"
+                    textSize="xs"
+                    className={
                       compact
                         ? "line-clamp-2"
-                        : "p-2 bg-gray-50 dark:bg-zinc-900/50",
-                    )}
+                        : "p-2 bg-gray-50 dark:bg-zinc-900/50"
+                    }
                     key={index}
                   >
                     {snippet}
-                  </div>
+                  </Box>
                 ))}
-              </div>
+              </Box>
             ) : null}
           </div>
         );

@@ -28,6 +28,7 @@ import {
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "./MfaVerificationForm.jsx";
 import { Column } from "../components/ui/Column.jsx";
+import { Text } from "../components/ui/Text.jsx";
 const text =
   "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";
 function EnabledView({ enabled }) {
@@ -38,7 +39,7 @@ function EnabledView({ enabled }) {
         "bg-green-50 text-green-700 ring-green-200 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-400/30",
       )}
     >
-      <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
+      <Text box="1.5" rounded="full" fill="greenStrong" />
       <Trans id="Z5HWHd" /* On */ />
     </span>
   ) : (
@@ -48,7 +49,7 @@ function EnabledView({ enabled }) {
         "bg-slate-900/5 text-slate-600 ring-slate-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10",
       )}
     >
-      <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+      <Text box="1.5" rounded="full" className="bg-slate-400" />
       <Trans id="az8lvo" /* Off */ />
     </span>
   );

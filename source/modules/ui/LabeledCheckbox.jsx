@@ -1,5 +1,6 @@
 import { joinClassNames } from "./joinClassNames.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Label } from "../components/ui/Label.jsx";
 export function LabeledCheckbox({
   checked,
   onChange,
@@ -13,13 +14,13 @@ export function LabeledCheckbox({
   ...rest
 }) {
   return (
-    <label
+    <Label
       data-element-id={elementID}
       data-element-key={elementKey}
-      className={joinClassNames(
-        "flex items-center gap-x-2",
-        containerClassName,
-      )}
+      layout="row"
+      align="center"
+      gapX="2"
+      className={joinClassNames(containerClassName)}
     >
       <input
         data-element-id={checked ? "checkbox-checked" : "checkbox-unchecked"}
@@ -34,19 +35,18 @@ export function LabeledCheckbox({
         <Text
           tone="strong"
           weight="semibold"
-          className={joinClassNames(
-            labelClassName,
-            description ? "flex flex-col gap-0.5" : "",
-          )}
+          layout={description ? "column" : undefined}
+          gap={description ? "0.5" : undefined}
+          className={joinClassNames(labelClassName)}
         >
           {label}
           {description ? (
-            <Text tone="body" scale="sm" className="font-normal">
+            <Text tone="body" scale="sm" weight="normal">
               {description}
             </Text>
           ) : null}
         </Text>
       ) : null}
-    </label>
+    </Label>
   );
 }

@@ -68,6 +68,7 @@ import { ContainerBox } from "./components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "./components/ui/ResponsiveGrid.jsx";
 import { ContainedCardImage } from "./components/common/ContainedCardImage.jsx";
 import { FeatureBlurb } from "./components/blocks/FeatureBlurb.jsx";
+import { Box } from "./components/ui/Box.jsx";
 const useMemorySettings2 = createPersistedState("useMemorySettings");
 function Memories() {
   const tabList = useMemo(
@@ -119,17 +120,17 @@ function Memories() {
             <Heading scale="xl3" weight="bold">
               <Trans id="v8o-Rn" /* Memory */ />
             </Heading>
-            <div className="text-gray-500 text-sm mt-2 max-w-2xl">
+            <Box textSize="sm" mt="2" tone="captionGray" maxWidth="2xl">
               <Trans
                 id="0x5sXY" /* Review the facts and notes AI remembers across your chats. */
               />
-            </div>
+            </Box>
           </div>
           <ThemedButton
             data-element-id="memory-guide-button"
             onClick={() => setIsOpen(true)}
             theme="blue"
-            className="whitespace-nowrap"
+            nowrap
           >
             <span>
               <Trans id="8AULTO" /* How it works */ />
@@ -145,39 +146,47 @@ function Memories() {
             setSelectedTab={setSelectedTab}
           />
         )}
-        <div
-          className={
-            matches
-              ? "w-full mt-6 flex-grow flex"
-              : "w-full max-w-[800px] mt-6 flex-grow"
-          }
+        <Box
+          fullWidth
+          mt="6"
+          growWide
+          className={matches ? "flex" : "max-w-[800px]"}
         >
           {selectedTab.id === "settings" ? (
             <SettingsMemoryGlobalToggle />
           ) : isMissing ? (
             <Column
               fullWidth
-              className="flex-grow"
+              growWide
               align="center"
               justify="center"
               textAlign="center"
               px="4"
               py="10"
             >
-              <div className="w-20 h-20 rounded-3xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <Stack
+                tone="link"
+                fill="blue"
+                layout="row"
+                align="center"
+                justify="center"
+                rounded="3xl"
+                w="20"
+                className="h-20"
+              >
                 <BookmarkRibbonIcon className="w-10 h-10" />
-              </div>
+              </Stack>
               <Heading level={3} mt="5" scale="xl" weight="semibold">
                 <Trans id="xxjzWm" /* Give your AI a memory */ />
               </Heading>
-              <Paragraph mt="2" className="max-w-lg" scale="sm" tone="body">
+              <Paragraph mt="2" maxWidth="lg" scale="sm" tone="body">
                 <Trans
                   id="PCtX1b" /* AI models identify relevant facts and notes throughout your conversations and save them to... */
                 />
               </Paragraph>
               <ThemedButton
                 data-element-id="memory-enable-button"
-                className="mt-5"
+                mt="5"
                 onClick={handleClick}
               >
                 <Trans id="Vhf_iw" /* Enable memory */ />
@@ -186,7 +195,7 @@ function Memories() {
           ) : (
             <MemorySearchInput />
           )}
-        </div>
+        </Box>
       </Column>
       <AppDialog
         data-element-id="memory-guide-dialog"
@@ -196,12 +205,12 @@ function Memories() {
         max2={true}
       >
         <ContainerBox space="6" antialiased spaceAt600="8">
-          <Stack textAlign="center" weight="semibold" className="text-2xl">
+          <Stack textAlign="center" weight="semibold" textSize="2xl">
             <Trans id="WB5-dc" /* How memory works */ />
           </Stack>
           <Stack
             rounded="2xl"
-            className="bg-slate-50"
+            fill="slateFaint"
             padding="4"
             textSize="base"
             extraClassName="dark:bg-white/5"
@@ -212,7 +221,7 @@ function Memories() {
                 mt="0.5"
                 noShrink
                 rounded="full"
-                className="bg-blue-600"
+                fill="accent"
                 padding="1.5"
                 extraClassName="text-white"
               >
@@ -222,7 +231,7 @@ function Memories() {
                 <Paragraph scale="lg" weight="semibold">
                   <Trans id="mtJyb2" /* AI remembers useful details */ />
                 </Paragraph>
-                <Paragraph className="max-w-4xl" tone="body">
+                <Paragraph maxWidth="4xl" tone="body">
                   <Trans
                     id="bBae9-" /* AI models identify relevant facts and notes throughout your conversations and save them fo... */
                   />
@@ -244,7 +253,15 @@ function Memories() {
                 "@600": 4,
               }}
             >
-              <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
+              <Box
+                line="slate"
+                padding="4"
+                rounded="xl"
+                gapAt380="4"
+                paddingAt600="5"
+                bordered
+                className="@[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[600px]:block"
+              >
                 <ContainedCardImage
                   src="/assets/memory/global-memory.svg"
                   alt={""}
@@ -255,8 +272,16 @@ function Memories() {
                     id="XrtzXD" /* Shared across all chats, agents, and projects. */
                   />
                 </FeatureBlurb>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
+              </Box>
+              <Box
+                line="slate"
+                padding="4"
+                rounded="xl"
+                gapAt380="4"
+                paddingAt600="5"
+                bordered
+                className="@[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[600px]:block"
+              >
                 <ContainedCardImage
                   src="/assets/memory/agent-memory.svg"
                   alt={""}
@@ -269,8 +294,16 @@ function Memories() {
                     id="5YWVdq" /* Private to each agent for separate work histories. */
                   />
                 </FeatureBlurb>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
+              </Box>
+              <Box
+                line="slate"
+                padding="4"
+                rounded="xl"
+                gapAt380="4"
+                paddingAt600="5"
+                bordered
+                className="@[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[600px]:block"
+              >
                 <ContainedCardImage
                   src="/assets/memory/project-memory.svg"
                   alt={""}
@@ -283,12 +316,12 @@ function Memories() {
                     id="K9eg3N" /* Shared by every chat within the same project folder. */
                   />
                 </FeatureBlurb>
-              </div>
+              </Box>
             </ResponsiveGrid>
           </Stack>
           <Stack
             rounded="2xl"
-            className="bg-slate-50"
+            fill="slateFaint"
             padding="4"
             textSize="base"
             extraClassName="dark:bg-white/5"
@@ -318,7 +351,13 @@ function Memories() {
             </Row>
           </Stack>
           {enableGlobal ? null : (
-            <div className="border-t border-slate-200 pt-5 text-center dark:border-slate-700 @[600px]:pt-6">
+            <Box
+              line="slate"
+              textAlign="center"
+              pt="5"
+              borderTop
+              className="@[600px]:pt-6"
+            >
               <ThemedButton
                 data-element-id="memory-guide-enable-button"
                 onClick={() => {
@@ -328,7 +367,7 @@ function Memories() {
               >
                 <Trans id="Vhf_iw" /* Enable memory */ />
               </ThemedButton>
-            </div>
+            </Box>
           )}
         </ContainerBox>
       </AppDialog>

@@ -60,14 +60,10 @@ export function PluginsDialog({ open, setOpen, plugin }) {
                 layout="rowStart"
                 gap="2"
               >
-                <InlineRow
-                  className="w-8 h-8"
-                  noShrink
-                  extraClassName="justify-center"
-                >
+                <InlineRow box="8" noShrink extraClassName="justify-center">
                   <PluginIcon size="medium" plugin={plugin} />
                 </InlineRow>
-                <Text minZero className="break-words">
+                <Text minZero breakWords>
                   {plugin?.title}
                 </Text>
                 {getPluginFunctions(plugin).find(
@@ -75,7 +71,8 @@ export function PluginsDialog({ open, setOpen, plugin }) {
                     pluginFunction.implementationType === "mcp",
                 ) ? (
                   <Text
-                    className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+                    tone="grayInk"
+                    fill="gray"
                     scale="xs"
                     weight="medium"
                     px="1.5"

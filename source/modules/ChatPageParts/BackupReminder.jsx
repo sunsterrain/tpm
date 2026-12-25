@@ -42,7 +42,9 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
         layout="row"
         gap="2"
         my="4"
-        className="tracking-tight text-center justify-center"
+        align="center"
+        justify="center"
+        tracking="tight"
       >
         <ShieldHalfIcon className="inline-block text-green-500" />
         <Trans id="y-HKwM" /* Keep your data safe! */ />
@@ -206,7 +208,11 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
             scale="sm"
             padding="md"
             border
-            className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
+            tone="white"
+            line="transparent"
+            shadow="sm"
+            disabledFill="gray"
+            className="bg-orange-600 hover:bg-orange-700 focus:ring-orange-500"
           >
             <span>{" →"}</span>
             <span>

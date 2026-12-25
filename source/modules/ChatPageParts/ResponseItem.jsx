@@ -92,8 +92,9 @@ export function ResponseItem({
         pxSm="6"
         fullHeight
         shrinkNone
+        transition="all"
         className={joinClassNames(
-          "sm:py-4 sm:shadow-lg sm:border transition-all",
+          "sm:py-4 sm:shadow-lg sm:border",
           isHighlighted ? "sm:outline sm:outline-2 outline-blue-500" : "",
           widenResponse ? "sm:w-[800px]" : "sm:w-[600px]",
           muted && !isHighlighted ? "opacity-50 hover:opacity-100" : "",
@@ -115,7 +116,14 @@ export function ResponseItem({
           >
             <Text position="relative">
               {response.combined ? (
-                <span className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
+                <Text
+                  layout="row"
+                  fill="gray"
+                  box="7"
+                  rounded="full"
+                  position="relative"
+                  justify="center"
+                >
                   <ArrowRightFromFrameIcon />
                   <span className="absolute -bottom-2 -end-2">
                     <ModelAndProviderIcons
@@ -124,7 +132,7 @@ export function ResponseItem({
                       defaultURL={modelInfo?.iconUrl}
                     />
                   </span>
-                </span>
+                </Text>
               ) : (
                 <ModelAndProviderIcons
                   model={response.model}
@@ -151,9 +159,9 @@ export function ResponseItem({
               transition="colors"
               padding="iconLg"
               box="9"
-              className={joinClassNames(
-                "dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 text-gray-400 hover:text-gray-500",
-              )}
+              hoverFill="blackGlass"
+              tone="grayFaint"
+              className="dark:hover:text-white/80 hover:text-gray-500"
               data-tooltip-id="global"
               data-tooltip-content={_({
                 id: "GIuupZ" /* Adjust width */,
@@ -174,8 +182,9 @@ export function ResponseItem({
                 transition="colors"
                 padding="iconLg"
                 box="9"
+                hoverFill="blackGlass"
                 className={joinClassNames(
-                  "dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20",
+                  "dark:hover:text-white/80",
                   isPrimary
                     ? "text-green-500"
                     : "text-gray-400 hover:text-gray-500 ",
@@ -205,14 +214,21 @@ export function ResponseItem({
                 confirmText={() => (
                   <Text
                     tone="error"
-                    className="hover:underline"
+                    underlineOnHover
                     weight="semibold"
                     scale="sm"
                   >
                     <Trans id="go7MC4" /* Delete? */ />
                   </Text>
                 )}
-                className="text-gray-400 hover:text-gray-500 dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md px-2 transition-colors h-9 flex items-center justify-center"
+                layout="rowCenter"
+                hoverFill="blackGlass"
+                rounded="md"
+                transition="colors"
+                padding="chip"
+                tone="grayFaint"
+                h="9"
+                className="hover:text-gray-500 dark:hover:text-white/80"
                 data-tooltip-id="global"
                 data-tooltip-content={_({
                   id: "BMEj6I" /* Delete this response */,
@@ -225,7 +241,8 @@ export function ResponseItem({
               <IconButton
                 data-element-id="multi-response-info-button"
                 onClick={onShowResponseInfo}
-                className="dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20"
+                hoverFill="blackGlass"
+                className="dark:hover:text-white/80"
                 rounded="md"
                 padding="iconLg"
                 transition="colors"
@@ -259,12 +276,7 @@ export function ResponseItem({
             lookupPluginByCallParam={lookupPluginByCallParam}
           />
           {response.error ? (
-            <Stack
-              className="text-red-500"
-              textSize="sm"
-              weight="medium"
-              mt="2"
-            >
+            <Stack tone="error" textSize="sm" weight="medium" mt="2">
               {response.error}
             </Stack>
           ) : null}

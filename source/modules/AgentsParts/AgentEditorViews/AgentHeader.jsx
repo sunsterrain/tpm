@@ -9,13 +9,7 @@ import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImage
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { formatDistanceToNow } from "date-fns";
 import { Fragment } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -30,6 +24,9 @@ import { IconButton } from "../../components/ui/IconButton.jsx";
 import { GreenStatusDot } from "../../components/common/GreenStatusDot.jsx";
 import { GrayStatusDot } from "../../components/common/GrayStatusDot.jsx";
 import { InlineMono } from "../../components/common/InlineMono.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../../components/ui/PopTransition.jsx";
 export function AgentHeader({
   editorHeaderClassName,
   agentEditorState,
@@ -50,23 +47,34 @@ export function AgentHeader({
   handleThemedButtonClick3,
 }) {
   return (
-    <div
+    <Stack
       data-element-id="ai-agent-editor-header"
+      layout="row"
+      align="center"
+      justify="between"
+      gap="5"
+      fullWidth
+      position="fixed"
+      px="5"
+      py="3"
+      borderBottom
+      fill="white"
+      layer="10"
       className={joinClassNames(
+        "dark:bg-black sm:sticky dark:border-zinc-700",
         editorHeaderClassName || "top-0",
-        "bg-white dark:bg-black fixed sm:sticky z-10 flex w-full items-center justify-between gap-5 border-b dark:border-zinc-700 px-5 py-3",
       )}
     >
       <Row gap="2">
         <CenteredRow
           rounded="md"
           bordered
-          className={joinClassNames(
-            "w-10 h-10",
+          box="10"
+          className={
             agentEditorState
               ? "border-gray-200 dark:border-zinc-700"
-              : "border-dashed border-gray-400 dark:border-zinc-600",
-          )}
+              : "border-dashed border-gray-400 dark:border-zinc-600"
+          }
         >
           {agentEditorState ? (
             <ResolvedImageAndCharacterAvatar
@@ -124,11 +132,7 @@ export function AgentHeader({
               )}
             </IconButton>
           </Row>
-          <InlineRow
-            gap="1"
-            scale="xs"
-            className="text-gray-600 dark:text-gray-400"
-          >
+          <InlineRow gap="1" scale="xs" tone="gray">
             {isMissing ? (
               <>
                 <GreenStatusDot />
@@ -147,32 +151,36 @@ export function AgentHeader({
         <Row gap="2" align="none">
           {showUpdateHistory && historyVersions?.length > 0 ? (
             <Menu as={Fragment}>
-              <MenuButton
+              <MenuTrigger
                 data-element-id="agents-editor-history-button"
-                className="flex justify-center items-center rounded-md bg-white p-2.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10"
+                layout="rowCenter"
+                insetRing
+                rounded="md"
+                tone="grayFaint"
+                fill="white"
+                className="p-2.5 ring-gray-300 hover:bg-gray-50"
               >
                 <ScreenReaderText>
                   <Trans id="9isz8N" /* Change history */ />
                 </ScreenReaderText>
                 <ReactIconsLargeSolidPack__ className="w-4 h-4 text-gray-400" />
-              </MenuButton>
-              <Transition
-                as={Fragment}
-                enter="transition ease-out duration-100"
-                enterFrom="transform opacity-0 scale-95"
-                enterTo="transform opacity-100 scale-100"
-                leave="transition ease-in duration-75"
-                leaveFrom="transform opacity-100 scale-100"
-                leaveTo="transform opacity-0 scale-95"
-              >
-                <MenuItems
+              </MenuTrigger>
+              <PopTransition>
+                <MenuPanel
                   data-element-id="agents-editor-history-menu"
                   modal={false}
                   anchor={{
                     to: "bottom",
                     gap: 8,
                   }}
-                  className="absolute z-50 w-[500px] text-slate-900 dark:text-white p-2 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] focus:outline-none"
+                  surface="popup"
+                  tone="strong"
+                  rounded="xl"
+                  padding="2"
+                  anchorGap="1"
+                  placement="floating"
+                  layer="50"
+                  className="w-[500px]"
                 >
                   <Stack py="1">
                     <Stack
@@ -215,20 +223,33 @@ export function AgentHeader({
                               data-element-id="agents-editor-history-menu-item"
                               data-element-key={historyVersion.id}
                               scale="sm"
-                              className="flex items-baseline justify-between gap-x-2 gap-y-1"
+                              layout="plainRow"
+                              gapX="2"
+                              justify="between"
+                              className="items-baseline gap-y-1"
                               fullWidth
                               align="start"
                               padding="slim"
                             >
-                              <span className="font-mono text-xs text-gray-400 dark:text-zinc-500 w-4 text-end">
+                              <Text
+                                tone="grayFaint"
+                                scale="xs"
+                                align="end"
+                                mono
+                                className="dark:text-zinc-500 w-4"
+                              >
                                 {amount}.
-                              </span>
-                              <Paragraph className="grow" minZero>
+                              </Text>
+                              <Paragraph growToFill minZero>
                                 {historyVersion.userName ? (
                                   <>
-                                    <span className="font-medium text-gray-800 dark:text-gray-200 break-words">
+                                    <Text
+                                      tone="grayInk"
+                                      weight="medium"
+                                      breakWords
+                                    >
                                       {historyVersion.userName}
-                                    </span>{" "}
+                                    </Text>{" "}
                                     {historyVersion.isDeleted ? (
                                       <Text tone="error">
                                         <Trans
@@ -268,7 +289,7 @@ export function AgentHeader({
                                 )}
                                 {index === 0 && (
                                   <Text
-                                    className="ms-2"
+                                    ms="2"
                                     inlineBlock
                                     scale="xs"
                                     extraClassName="text-green-500"
@@ -280,7 +301,7 @@ export function AgentHeader({
                                   </Text>
                                 )}
                               </Paragraph>
-                              <Row gap="2" className="ps-10 sm:ps-6" noShrink>
+                              <Row gap="2" ps="10" className="sm:ps-6" noShrink>
                                 <Text scale="xs" nowrap>
                                   {formatDistanceToNow(
                                     new Date(historyVersion.createdAt),
@@ -299,8 +320,8 @@ export function AgentHeader({
                       })}
                     </div>
                   </Stack>
-                </MenuItems>
-              </Transition>
+                </MenuPanel>
+              </PopTransition>
             </Menu>
           ) : null}
           {isMissing ? (
@@ -315,10 +336,10 @@ export function AgentHeader({
               }
             >
               {agentEditorStateFlag || isUpdating ? <LoadingSpinner /> : null}
-              <Text className="sm:block" hidden>
+              <Text from="small" hidden>
                 <Trans id="IUwGEM" /* Save Changes */ />
               </Text>
-              <Text block className="sm:hidden">
+              <Text block from="onlyPhone">
                 <Trans id="tfDRzk" /* Save */ />
               </Text>
             </ThemedButton>
@@ -347,13 +368,13 @@ export function AgentHeader({
             }
             onClick={handleThemedButtonClick3}
           >
-            <Text className="sm:block" hidden>
+            <Text from="small" hidden>
               <Trans id="dEgA5A" /* Cancel */ />
             </Text>
             <CloseIcon className="block sm:hidden h-5 w-5 shrink-0" />
           </ThemedButton>
         </Row>
       </div>
-    </div>
+    </Stack>
   );
 }

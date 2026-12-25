@@ -18,7 +18,8 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Label } from "../components/ui/Label.jsx";
 export function PluginPresetDialog({
   preset,
   onClose,
@@ -114,32 +115,34 @@ export function PluginPresetDialog({
             id: "2nEemi" /* Search plugins, skills, MCP... */,
           })}
         />
-        <div
+        <Box
           data-element-id="plugin-preset-plugin-list"
-          className="max-h-[45vh] overflow-y-auto custom-scrollbar rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"
+          line="slateGlass"
+          rounded="xl"
+          overflow="yAuto"
+          bordered
+          scrollbar
+          className="max-h-[45vh] divide-y divide-slate-100 dark:divide-white/5"
         >
           {sortedPlugins.length === 0 ? (
-            <Stack
-              textSize="sm"
-              textAlign="center"
-              className="text-slate-500 dark:text-slate-400"
-              py="6"
-            >
+            <Stack textSize="sm" textAlign="center" tone="soft" py="6">
               <Trans id="uLNH6C" /* No plugins found */ />
             </Stack>
           ) : null}
           {sortedPlugins.map((plugin) => {
             const isChecked = pluginUUIDs.includes(plugin.uuid);
             return (
-              <label
+              <Label
                 data-element-id="plugin-preset-plugin-item"
                 data-element-key={plugin.uuid}
-                className={joinClassNames(
-                  "flex items-center gap-3 px-3 py-2 cursor-pointer",
-                  isChecked
-                    ? "bg-blue-50 dark:bg-blue-500/10"
-                    : "hover:bg-slate-50 dark:hover:bg-white/5",
-                )}
+                layout="row"
+                align="center"
+                gap="3"
+                px="3"
+                py="2"
+                cursor="pointer"
+                fill={isChecked ? "blue" : undefined}
+                hoverFill={isChecked ? undefined : "mist"}
                 key={plugin.uuid}
               >
                 <LabeledCheckbox
@@ -161,24 +164,30 @@ export function PluginPresetDialog({
                 <Text truncate scale="sm" tone="strong">
                   {plugin.title}
                 </Text>
-              </label>
+              </Label>
             );
           })}
-        </div>
+        </Box>
         <SplitRow gap="2" pt="2">
-          <div className="text-sm text-slate-500 dark:text-slate-400">
+          <Box tone="soft" textSize="sm">
             <Trans
               id="R_3nkY"
               /* {0} plugins selected */ values={{
                 0: pluginUUIDs.length,
               }}
             />
-          </div>
+          </Box>
           <Row gap="2">
             {isMissing ? null : (
               <ConfirmationButton
                 data-element-id="plugin-preset-delete-button"
-                className="h-10 px-3 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                tone="danger"
+                rounded="xl"
+                weight="semibold"
+                scale="sm"
+                padding="narrow"
+                h="10"
+                className="hover:bg-red-50 dark:hover:bg-red-500/10"
                 defaultText={() => <Trans id="cnGeoo" /* Delete */ />}
                 onConfirmed={() => {
                   onDelete(preset.id);

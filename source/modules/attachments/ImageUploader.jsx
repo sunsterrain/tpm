@@ -157,7 +157,13 @@ function ImageUploader({
         scale="base"
         padding="chip"
         noShrink
-        className="disabled:hover:bg-transparent data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-fit py-2.5 sm:text-sm active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 disabled:events-none"
+        hoverFill="glass"
+        focusRow="glass"
+        w="fit"
+        py="2.5"
+        scaleSm="sm"
+        disabledFill="hoverClear"
+        className="active:bg-slate-900/[15%] dark:active:bg-white/25 disabled:events-none"
         onClick={() => {
           inputRef.current?.click();
         }}

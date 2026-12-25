@@ -42,6 +42,7 @@ import { Button } from "../../components/ui/Button.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
 import { GrayNote } from "../../components/common/GrayNote.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function ConversationBody({
   chatMessagesScrollerRef: divRef,
   isTemporaryChat,
@@ -151,7 +152,7 @@ export function ConversationBody({
     <Stack
       ref={divRef}
       data-element-id="chat-space-middle-part"
-      className="flex-grow"
+      growWide
       overflow="yAuto"
       extraClassName="overflow-x-hidden"
       fullWidth
@@ -166,7 +167,8 @@ export function ConversationBody({
         {isTemporaryChat ? (
           <Stack mx="auto" padding="4" textAlign="center">
             <Stack
-              className="bg-black text-white"
+              tone="white"
+              fill="black"
               px="4"
               py="1"
               rounded="full"
@@ -176,7 +178,7 @@ export function ConversationBody({
             >
               <Trans id="fcu9l_" /* Temporary Chat */ />
             </Stack>
-            <Stack mt="2" className="text-gray-500" textSize="sm">
+            <Stack mt="2" tone="captionGray" textSize="sm">
               <Trans id="NXJNUg" /* This chat won't appear in your history */ />
             </Stack>
           </Stack>
@@ -190,9 +192,9 @@ export function ConversationBody({
                   <TypingMindLogoHeading align={align} />
                 )}
                 {welcomeMessage && isNewChat && showWelcomeMessage && (
-                  <Row className="max-w-full" justify="center" align="none">
+                  <Row maxWidth="full" justify="center" align="none">
                     <Column
-                      className="prose prose-sm dark:prose-invert"
+                      prose="small"
                       px="10"
                       mb="10"
                       extraClassName="org-welcome-message"
@@ -284,9 +286,10 @@ export function ConversationBody({
               gap="2"
               scale="sm"
               cursor="pointer"
-              className={joinClassNames(
-                "justify-start bg-gray-100 hover:bg-gray-200 text-gray-500 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-400",
-              )}
+              tone="grayMuted"
+              fill="grayLight"
+              justify="start"
+              className="hover:bg-gray-200 dark:hover:bg-gray-700"
             >
               <CheckIcon className="text-green-500" />
               <span>
@@ -407,7 +410,9 @@ export function ConversationBody({
               textSize="sm"
               rounded="md"
               bordered
-              className="border-gray-300 dark:border-gray-700 text-gray-500"
+              tone="captionGray"
+              line="medium"
+              className="dark:border-gray-700"
             >
               <button
                 data-element-id="chat-plugin-auth-dismiss-button"
@@ -447,7 +452,14 @@ export function ConversationBody({
           />
         ) : null}
         {!loading && t_2.isUsingFallbackModel ? (
-          <div className="text-xs text-orange-500 text-end italic pt-4 pe-4">
+          <Box
+            textSize="xs"
+            textAlign="end"
+            pt="4"
+            tone="warning"
+            pe="4"
+            italic
+          >
             <div>
               <Trans
                 id="CH5FaG"
@@ -459,7 +471,7 @@ export function ConversationBody({
                 }}
               />
             </div>
-          </div>
+          </Box>
         ) : null}
         {!loading && messages[messages.length - 1]?.keywords?.length ? (
           <Stack textAlign="center" my="4">
@@ -497,7 +509,8 @@ export function ConversationBody({
                     padding="cozy"
                     scale="xs"
                     border
-                    className="border-gray-300 hover:bg-gray-50"
+                    line="medium"
+                    className="hover:bg-gray-50"
                     layout="rowCenter"
                     gap="2"
                     extraClassName="dark:border-gray-500 dark:hover:bg-zinc-700"
@@ -621,7 +634,7 @@ export function ConversationBody({
         {errorText ? (
           <Stack mt="4">
             <Stack
-              className="text-red-500"
+              tone="error"
               textAlign="center"
               textSize="sm"
               px="4"
@@ -723,7 +736,8 @@ export function ConversationBody({
                   gap="2"
                   focusRing
                   scale="base"
-                  className="px-5 py-2"
+                  padding="y2"
+                  className="px-5"
                 >
                   <GiftIcon className="w-4 h-4" />
                   <span>

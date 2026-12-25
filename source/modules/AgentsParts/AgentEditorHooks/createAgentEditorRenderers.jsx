@@ -5,6 +5,8 @@ import { Column } from "../../components/ui/Column.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { SpacedDisclosure } from "../../components/common/SpacedDisclosure.jsx";
 import { AgentsView2 } from "../../Agents.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { SummaryLine } from "../../components/ui/SummaryLine.jsx";
 export function createAgentEditorRenderers({
   setState12: setState,
   agentEditorState,
@@ -54,17 +56,17 @@ export function createAgentEditorRenderers({
   const getStackNode = ({ title, plugins }) =>
     plugins?.length ? (
       <Stack space="2">
-        <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+        <Box tone="grayMuted" caps textSize="xs" weight="semibold">
           {title}
           <Text
-            className="ms-1"
+            ms="1"
             weight="medium"
             extraClassName="normal-case tracking-normal"
             tone="faintGray"
           >
             ({plugins.length})
           </Text>
-        </div>
+        </Box>
         <Stack space="2">{plugins.map(Component)}</Stack>
       </Stack>
     ) : null;
@@ -82,12 +84,21 @@ export function createAgentEditorRenderers({
       data-element-key={sectionCode}
       open={isOpenByDefault}
     >
-      <summary
+      <SummaryLine
         data-element-id="agents-editor-section-button"
         onClick={() => setTimeout(() => autoFocusedRef?.current?.focus(), 10)}
-        className={
-          "cursor-default w-full hover:bg-gray-200 dark:hover:bg-gray-800 rounded-md px-2 py-2 flex items-center gap-1 text-base font-bold [&[data-state=open]>svg]:rotate-90 transition-all"
-        }
+        layout="row"
+        hoverFill="grayStrongDim"
+        scale="base"
+        weight="bold"
+        gap="1"
+        rounded="md"
+        px="2"
+        py="2"
+        fullWidth
+        transition="all"
+        cursor="default"
+        turnsIcon
       >
         <AgentsView2 className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
         {title}
@@ -97,12 +108,12 @@ export function createAgentEditorRenderers({
           </Text>
         ) : null}
         {indicator ? indicator() : null}
-      </summary>
-      <div className="ps-7 pe-2">
+      </SummaryLine>
+      <Box ps="7" pe="2">
         <Column pb="5" gap="5">
           {children}
         </Column>
-      </div>
+      </Box>
     </SpacedDisclosure>
   );
   return {

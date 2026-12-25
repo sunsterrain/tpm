@@ -68,7 +68,7 @@ export function UnlinkDeviceButton() {
             {showRedFieldError ? (
               <RedFieldError role="alert">{showRedFieldError}</RedFieldError>
             ) : null}
-            <Column mt="3" responsiveRow className="sm:justify-center" gap="2">
+            <Column mt="3" responsiveRow justifySm="center" gap="2">
               <NeutralButton
                 data-element-id="unlink-device-cancel-button"
                 type="button"

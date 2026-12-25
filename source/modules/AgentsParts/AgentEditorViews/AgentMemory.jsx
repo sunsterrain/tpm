@@ -61,7 +61,7 @@ export function AgentMemory({
       <Paragraph
         px="2"
         scale="sm"
-        className="cursor-default"
+        cursor="default"
         tone="captionGray"
         weight="semibold"
       >
@@ -131,7 +131,7 @@ export function AgentMemory({
                   </OrangeNote>
                 ) : null}
                 {agentEditorState2 && enabled2 ? null : (
-                  <Stack textSize="xs" className="text-red-500" my="2">
+                  <Stack textSize="xs" tone="error" my="2">
                     <Trans
                       id="9MA8Qv" /* To add training files, you must assign a model for this AI agent first. */
                     />
@@ -175,7 +175,9 @@ export function AgentMemory({
                   {agentEditorState.length > 1 && (
                     <ConfirmationButton
                       data-element-id="agents-editor-training-files-clear-button"
-                      className="text-red-500 font-semibold hover:underline"
+                      weight="semibold"
+                      tone="error"
+                      underlineOnHover
                       onConfirmed={() => {
                         setState([]);
                         addTrainingFiles(agentEditorState);
@@ -238,7 +240,10 @@ export function AgentMemory({
                   scale="selectLoose"
                   rounded="md"
                   layout="animated"
-                  className="border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
+                  focusLine="blueRing"
+                  fill="zincDark"
+                  lineColor="gray300"
+                  bordered
                   value={
                     agentEditorState3 === undefined ? "ALL" : agentEditorState3
                   }
@@ -393,7 +398,9 @@ export function AgentMemory({
                                 ),
                               );
                             }}
-                            className="text-red-500 font-semibold hover:underline"
+                            weight="semibold"
+                            tone="error"
+                            underlineOnHover
                           >
                             <Trans id="t_YqKh" /* Remove */ />
                           </ConfirmationButton>
@@ -406,7 +413,8 @@ export function AgentMemory({
                           scale="roomy"
                           rounded="md"
                           layout="animated"
-                          className="dark:border-gray-500 dark:focus:border-blue-500"
+                          focusLineDark="blue"
+                          className="dark:border-gray-500"
                           rows={3}
                           placeholder={_({
                             id: "QOqjv5" /* User message */,

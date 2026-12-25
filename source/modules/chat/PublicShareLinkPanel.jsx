@@ -72,12 +72,7 @@ function PublicShareLinkPanel({
         </Stack>
         <Stack my="4">
           <SplitRow>
-            <Stack
-              textSize="sm"
-              weight="semibold"
-              my="2"
-              className="text-red-500"
-            >
+            <Stack textSize="sm" weight="semibold" my="2" tone="error">
               <Trans id="J5C0cq" /* To delete the link above, go here: */ />
             </Stack>
             <div>

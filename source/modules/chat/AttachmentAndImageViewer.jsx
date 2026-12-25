@@ -31,6 +31,9 @@ import {
 import { AttachmentRemoveButton } from "../components/Attachments/AttachmentRemoveButton.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function ProgressNameView({ progress, name, borderRadius = 8 }) {
   const number = Math.min(100, Math.max(0, 100 * progress));
   return (
@@ -595,14 +598,25 @@ function AttachmentAndImageViewer({
     const src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
     if (isImageAttachmentResult && previewImage && !error)
       return (
-        <div
+        <Stack
           data-element-id="attachment-item"
           data-element-key={attachmentFile.id || metadata.localBlobID}
-          className="group/attachment relative isolate flex h-[60px] max-w-full items-center"
+          layout="row"
+          align="center"
+          position="relative"
+          maxWidth="full"
+          isolate
+          className="group/attachment h-[60px]"
         >
-          <div className="h-full overflow-hidden rounded-[8px] border border-slate-200 dark:border-slate-700">
+          <Box
+            line="slate"
+            overflow="hidden"
+            bordered
+            fullHeight
+            className="rounded-[8px]"
+          >
             {loading2 && !src ? (
-              <div className="h-full w-[60px] bg-slate-100 dark:bg-white/10" />
+              <Box fill="slate" fullHeight className="w-[60px]" />
             ) : (
               <img
                 src={src}
@@ -616,12 +630,21 @@ function AttachmentAndImageViewer({
                 })}
               />
             )}
-          </div>
+          </Box>
           {loading ? (
             <>
-              <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[8px] bg-slate-900/50 text-white">
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                position="absolute"
+                tone="white"
+                layer="10"
+                edges="all"
+                className="rounded-[8px] bg-slate-900/50"
+              >
                 <LoadingSpinner />
-              </div>
+              </Stack>
               {hasProgress ? (
                 <ProgressNameView progress={uploadProgress} name={name} />
               ) : null}
@@ -642,17 +665,23 @@ function AttachmentAndImageViewer({
             </AttachmentRemoveButton>
           ) : null}
           {showError ? (
-            <span
-              className="absolute bottom-0 end-0 z-20 rounded-full bg-white p-0.5 text-amber-500 dark:bg-zinc-900"
+            <Text
+              fill="page"
+              edges="bottomEnd"
+              rounded="full"
+              padding="0.5"
+              position="absolute"
+              layer="20"
+              className="text-amber-500"
               data-tooltip-id="global"
               data-tooltip-content={translate({
                 id: "YAbrGo" /* This attachment is not synced to the cloud */,
               })}
             >
               <WarningTriangleIcon className="h-4 w-4" />
-            </span>
+            </Text>
           ) : null}
-        </div>
+        </Stack>
       );
     const isMissing =
       !error &&

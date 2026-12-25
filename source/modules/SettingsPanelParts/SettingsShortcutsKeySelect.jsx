@@ -27,11 +27,18 @@ export const SettingsShortcutsKeySelect = () => {
   const isMacOSResult = isMacOS();
   return (
     <div>
-      <div className="block md:hidden p-4 text-center text-xs text-gray-500">
+      <Stack
+        layout="block"
+        padding="4"
+        textSize="xs"
+        textAlign="center"
+        tone="captionGray"
+        className="md:hidden"
+      >
         <Trans
           id="DVMnO1" /* Keyboard shortcuts are not avaiable on mobile */
         />
-      </div>
+      </Stack>
       <Stack space="4" my="4" hidden className="md:block">
         <ResponsiveGrid columns={2} gap={2} align="center" justify="start">
           {[
@@ -96,7 +103,13 @@ export const SettingsShortcutsKeySelect = () => {
                 variant="ringGray"
                 rounded="md"
                 layout="borderless"
-                className="w-fit min-w-[140px] py-1.5 ps-3 pe-10 sm:text-sm sm:leading-6"
+                ps="3"
+                pe="10"
+                w="fit"
+                py="1.5"
+                leading="sm6"
+                scaleSm="sm"
+                className="min-w-[140px]"
                 value={keyboardShortcuts2 ? keyboardShortcuts2[item.field] : ""}
                 onChange={(event) =>
                   (({ type, value: shortcutKey }) => {

@@ -329,7 +329,7 @@ export function SkillsAddDialog({
             align="start"
             gap="2"
             rounded="lg"
-            className="bg-blue-50 dark:bg-blue-500/10"
+            fill="blue"
             px="3"
             py="2"
             textSize="sm"

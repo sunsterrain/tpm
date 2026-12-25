@@ -11,6 +11,8 @@ import { Text } from "./components/ui/Text.jsx";
 import { Button } from "./components/ui/Button.jsx";
 import { PillButton } from "./components/ui/PillButton.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
+import { Box } from "./components/ui/Box.jsx";
+import { Preformatted } from "./components/ui/Preformatted.jsx";
 const options = {
   js: "js",
   javascript: "js",
@@ -52,7 +54,8 @@ function CodeBlock({ code, children, language, showOpenInCodePen = true }) {
           gap="1"
           scale="xs"
           padding="tight"
-          className="dark:bg-gray-900 dark:text-white font-light text-gray-900 font-sans select-none"
+          tone="grayStrong"
+          className="dark:bg-gray-900 font-light font-sans select-none"
         >
           {showCheckIcon ? (
             <CheckIcon className="w-3 h-3" />
@@ -245,8 +248,27 @@ function MermaidDiagram({ code }) {
     };
   }, [code, isDarkMode, retryCount]);
   return (
-    <div className="not-prose group/mermaid relative my-4 font-sans" dir="ltr">
-      <div className="pointer-events-none absolute end-0 top-0 z-10 flex items-center gap-1 rounded-lg bg-white/95 p-1 opacity-0 shadow-sm transition-opacity empty:hidden group-hover/mermaid:pointer-events-auto group-hover/mermaid:opacity-100 group-focus-within/mermaid:pointer-events-auto group-focus-within/mermaid:opacity-100 dark:bg-slate-800/95 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
+    <Box
+      position="relative"
+      my="4"
+      className="not-prose group/mermaid font-sans"
+      dir="ltr"
+    >
+      <Stack
+        edges="topEnd"
+        layout="row"
+        align="center"
+        gap="1"
+        position="absolute"
+        padding="1"
+        rounded="lg"
+        layer="10"
+        shadow="sm"
+        transition="opacity"
+        clickThrough
+        opacity="none"
+        className="bg-white/95 empty:hidden group-hover/mermaid:pointer-events-auto group-hover/mermaid:opacity-100 group-focus-within/mermaid:pointer-events-auto group-focus-within/mermaid:opacity-100 dark:bg-slate-800/95 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
+      >
         {isMissing ? (
           <button
             data-element-id="mermaid-block-retry-button"
@@ -278,7 +300,7 @@ function MermaidDiagram({ code }) {
             <ExpandDiagonalIcon className="h-3.5 w-3.5" />
           </button>
         ) : null}
-      </div>
+      </Stack>
       {isMissing ? (
         <Stack
           role="status"
@@ -293,9 +315,21 @@ function MermaidDiagram({ code }) {
         </Stack>
       ) : null}
       {isMissing ? (
-        <pre className="m-0 max-h-96 overflow-auto whitespace-pre rounded-lg bg-slate-50 p-4 pt-12 text-xs leading-relaxed text-slate-800 dark:bg-slate-900/50 dark:text-slate-200">
+        <Preformatted
+          tone="ink"
+          scale="xs"
+          rounded="lg"
+          padding="4"
+          fill="slateFaint"
+          leading="relaxed"
+          scroll="auto"
+          wrapText="keep"
+          maxHeight="96"
+          flushMargin
+          className="pt-12 dark:bg-slate-900/50"
+        >
           <code>{code}</code>
-        </pre>
+        </Preformatted>
       ) : currentDiagram?.url ? (
         <Stack overflow="auto" py="2" className="[@media(hover:none)]:pt-10">
           <img
@@ -340,7 +374,7 @@ function MermaidDiagram({ code }) {
           key={currentDiagram.url}
         />
       ) : null}
-    </div>
+    </Box>
   );
 }
 export { CodeBlock };

@@ -7,7 +7,6 @@ import {
   syncPhaseOrder,
   visibleSyncPhases,
 } from "../ChatPage.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import {
@@ -18,7 +17,6 @@ import {
 import { useSession } from "../Session.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { DialogTitle } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -28,6 +26,8 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
 export function InitialSync({ active, failedHint, footer }) {
   const { i18n } = useLingui();
   const serverHostConfig = useServerHostConfig();
@@ -97,20 +97,27 @@ export function InitialSync({ active, failedHint, footer }) {
     <>
       {syncStatus === "error" ? (
         <Column align="center" textAlign="center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
+          <Stack
+            tone="danger"
+            fill="red"
+            box="12"
+            layout="row"
+            align="center"
+            justify="center"
+            rounded="full"
+          >
             <AlertCircleIcon width="24px" height="24px" />
-          </div>
-          <DialogTitle
+          </Stack>
+          <DialogTitleText
             as="h2"
-            className="mt-5 text-xl font-semibold text-gray-900 dark:text-white"
+            tone="grayStrong"
+            scale="xl"
+            weight="semibold"
+            mt="5"
           >
             <Trans id="tRRJG0" /* We couldn't sync your data */ />
-          </DialogTitle>
-          <Paragraph
-            mt="2"
-            scale="sm"
-            className="text-gray-600 dark:text-gray-300"
-          >
+          </DialogTitleText>
+          <Paragraph mt="2" scale="sm" tone="grayLight">
             {syncError}
           </Paragraph>
           {failedHint ? (
@@ -120,7 +127,8 @@ export function InitialSync({ active, failedHint, footer }) {
           ) : null}
           <ThemedButton
             data-element-id="first-sync-retry-button"
-            className="mt-6 w-full"
+            fullWidth
+            mt="6"
             onClick={() => {
               scheduleSync({
                 debounceMs: 200,
@@ -141,12 +149,15 @@ export function InitialSync({ active, failedHint, footer }) {
               alt={serverHostConfig.name}
               className="h-12 w-12 rounded-xl object-cover"
             />
-            <DialogTitle
+            <DialogTitleText
               as="h2"
-              className="mt-5 text-xl font-semibold text-gray-900 dark:text-white"
+              tone="grayStrong"
+              scale="xl"
+              weight="semibold"
+              mt="5"
             >
               <Trans id="5g8jp2" /* Syncing your data */ />
-            </DialogTitle>
+            </DialogTitleText>
             <Paragraph mt="2" scale="sm" tone="grayMuted">
               <Trans
                 id="f3iIx7" /* We're downloading your chats and settings to this device. This only happens the first time... */
@@ -155,14 +166,20 @@ export function InitialSync({ active, failedHint, footer }) {
           </Column>
           <Stack mt="8">
             <SplitRow className="min-h-[30px]" align="end" gap="4">
-              <span className="text-3xl font-semibold leading-none tabular-nums text-gray-900 dark:text-white">
+              <Text
+                tone="grayStrong"
+                scale="xl3"
+                weight="semibold"
+                leading="none"
+                tabular
+              >
                 {matches2
                   ? i18n.number(progressPercent / 100, {
                       style: "percent",
                     })
                   : null}
-              </span>
-              <Text className="text-end" scale="sm" tone="grayMuted">
+              </Text>
+              <Text align="end" scale="sm" tone="grayMuted">
                 {(() => {
                   if (matches)
                     return <Trans id="e8n_SQ" /* Opening your workspace… */ />;
@@ -194,7 +211,7 @@ export function InitialSync({ active, failedHint, footer }) {
                 })()}
               </Text>
             </SplitRow>
-            <div
+            <Box
               role="progressbar"
               aria-label={CoreI18n._({
                 id: "MJfnS3" /* Sync progress */,
@@ -203,19 +220,34 @@ export function InitialSync({ active, failedHint, footer }) {
               aria-valuemax={100}
               aria-valuenow={matches2 ? progressPercent : undefined}
               data-element-id="first-sync-progress-bar"
-              className="relative mt-3 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800"
+              fill="grayLight"
+              position="relative"
+              rounded="full"
+              mt="3"
+              overflow="hidden"
+              className="h-2"
             >
               {matches2 ? (
-                <div
-                  className="h-full rounded-full bg-blue-600 transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                <Box
+                  rounded="full"
+                  fullHeight
+                  fill="accent"
+                  className="transition-[width] duration-500 ease-out motion-reduce:transition-none"
                   style={{
                     width: `${100 * progress.fraction}%`,
                   }}
                 />
               ) : (
-                <div className="indeterminate-progress absolute inset-y-0 start-0 w-1/3 rounded-full bg-blue-600" />
+                <Box
+                  position="absolute"
+                  rounded="full"
+                  fill="accent"
+                  edges="row"
+                  insetTo="start"
+                  className="indeterminate-progress w-1/3"
+                />
               )}
-            </div>
+            </Box>
           </Stack>
           <ol data-element-id="first-sync-steps" className="mt-6 space-y-3">
             {visibleSyncPhases.map((visibleSyncPhase, currentStepIndex) => {
@@ -230,7 +262,7 @@ export function InitialSync({ active, failedHint, footer }) {
               });
               return (
                 <Row as="li" gap="3" textSize="sm" key={visibleSyncPhase}>
-                  <InlineRow noShrink className="h-5 w-5 justify-center">
+                  <InlineRow noShrink box="5" justify="center">
                     {stepStatus === "done" ? (
                       <CheckCircleFilledIcon
                         width="20px"
@@ -240,17 +272,20 @@ export function InitialSync({ active, failedHint, footer }) {
                     ) : stepStatus === "active" ? (
                       <LoadingSpinner className="text-blue-600" />
                     ) : (
-                      <span className="block h-[17px] w-[17px] rounded-full border-2 border-gray-200 dark:border-gray-700" />
+                      <Text
+                        line="gray"
+                        block
+                        rounded="full"
+                        className="h-[17px] w-[17px] border-2"
+                      />
                     )}
                   </InlineRow>
                   <Text
                     grow
-                    className={joinClassNames(
-                      stepStatus === "pending"
-                        ? "text-gray-400 dark:text-gray-500"
-                        : "text-gray-900 dark:text-gray-100",
-                      stepStatus === "active" ? "font-medium" : "",
-                    )}
+                    tone={
+                      stepStatus === "pending" ? "faintGray" : "grayStrongSoft"
+                    }
+                    weight={stepStatus === "active" ? "medium" : undefined}
                   >
                     {visibleSyncPhase === SYNC_PHASE.downloading ? (
                       <Trans id="xY_EFz" /* Download chats */ />
@@ -261,7 +296,7 @@ export function InitialSync({ active, failedHint, footer }) {
                     )}
                   </Text>
                   {stepStatus === "active" ? (
-                    <Text className="tabular-nums" tone="grayMuted">
+                    <Text tabular tone="grayMuted">
                       {(() => {
                         const completedChats = i18n.number(
                           progress.completedChats,
@@ -290,7 +325,15 @@ export function InitialSync({ active, failedHint, footer }) {
             })}
           </ol>
           {isStalled && !matches ? (
-            <div className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+            <Box
+              tone="amberInk"
+              rounded="xl"
+              textSize="sm"
+              mt="6"
+              px="4"
+              py="3"
+              className="bg-amber-50 dark:bg-amber-500/10"
+            >
               <Trans id="6vhi7n" /* This is taking longer than usual. */ />{" "}
               <button
                 data-element-id="first-sync-reload-button"
@@ -300,7 +343,7 @@ export function InitialSync({ active, failedHint, footer }) {
               >
                 <Trans id="U_eBjN" /* Reload the page */ />
               </button>
-            </div>
+            </Box>
           ) : null}
         </>
       )}

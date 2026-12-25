@@ -5,6 +5,7 @@ import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
+import { Box } from "../../components/ui/Box.jsx";
 export function ExclamationIcon({
   className = "",
   width = "18px",
@@ -62,10 +63,10 @@ function ForAdminView({ forAdmin = false }) {
 }
 export function SuspendedOrganization() {
   return (
-    <CenteredRow padding="4" className="min-h-screen">
-      <div className="w-full max-w-md">
+    <CenteredRow padding="4" minScreen>
+      <Box fullWidth maxWidth="md">
         <ForAdminView />
-      </div>
+      </Box>
     </CenteredRow>
   );
 }

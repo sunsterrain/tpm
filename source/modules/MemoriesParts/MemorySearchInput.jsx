@@ -30,6 +30,8 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function MemorySearchInput() {
   const { userMemories, setUserMemories } = useUserMemories();
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
@@ -270,9 +272,20 @@ export function MemorySearchInput() {
         />
       </Row>
       {getSorted.length === 0 ? (
-        <div className="text-slate-500 dark:text-slate-400 text-sm w-full py-8 px-4 text-center border-2 border-slate-300 border-dashed rounded-xl dark:border-slate-600">
+        <Box
+          tone="soft"
+          fullWidth
+          rounded="xl"
+          textSize="sm"
+          textAlign="center"
+          px="4"
+          py="8"
+          dashed
+          sideLine="thick"
+          className="border-slate-300 dark:border-slate-600"
+        >
           {emptyMessage}
-        </div>
+        </Box>
       ) : (
         <Stack as="ul" space="1">
           {getSorted.map((item) => {
@@ -307,11 +320,17 @@ export function MemorySearchInput() {
                 className="hover:bg-slate-100 dark:hover:bg-white/10"
                 key={item.id}
               >
-                <button
+                <Button
                   data-element-id="memory-item-open-button"
                   type="button"
                   onClick={() => setMemory(item)}
-                  className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 text-start"
+                  layout="plainRow"
+                  gap="3"
+                  align="start"
+                  cursor="pointer"
+                  grow
+                  minWidthNone
+                  className="items-start"
                 >
                   <CenteredRow
                     noShrink
@@ -322,9 +341,14 @@ export function MemorySearchInput() {
                     <_Viewr className="h-4 w-4" aria-hidden="true" />
                   </CenteredRow>
                   <Stack minZero>
-                    <div className="truncate font-semibold text-slate-900 dark:text-slate-100">
+                    <Box
+                      weight="semibold"
+                      truncate
+                      tone="slateStrong"
+                      className="dark:text-slate-100"
+                    >
                       {memoryDetailsByID.get(item.id).title}
-                    </div>
+                    </Box>
                     <WrappingRow mt="1" align="center" gapX="2" gapY="1">
                       <Text
                         scale="xs"
@@ -333,7 +357,9 @@ export function MemorySearchInput() {
                         rounded="md"
                         px="1.5"
                         py="0.5"
-                        className="max-w-full bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                        tone="bodyLight"
+                        fill="slate"
+                        maxWidth="full"
                       >
                         {callback2Result}
                       </Text>
@@ -349,10 +375,14 @@ export function MemorySearchInput() {
                       ) : null}
                     </WrappingRow>
                   </Stack>
-                </button>
+                </Button>
                 <ConfirmationButton
                   data-element-id="memory-item-delete-button"
-                  className="shrink-0 text-sm text-red-500 font-medium hover:underline"
+                  weight="medium"
+                  scale="sm"
+                  noShrink
+                  tone="error"
+                  underlineOnHover
                   onConfirmed={() => handleScheduleSync(item)}
                 >
                   <Trans id="cnGeoo" /* Delete */ />

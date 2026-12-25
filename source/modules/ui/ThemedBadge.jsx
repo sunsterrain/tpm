@@ -10,8 +10,9 @@ export function ThemedBadge({ children, className, theme = "default-dark" }) {
       px="2"
       py="1"
       antialiased
+      transition="colors"
+      w="fit"
       className={joinClassNames(
-        "transition-colors w-fit",
         {
           "default-dark": "bg-slate-800 text-white",
           "default-light":

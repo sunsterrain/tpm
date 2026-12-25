@@ -42,6 +42,7 @@ import { HairlineSpan } from "../../components/common/HairlineSpan.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { SettingsSectionSummary } from "../../components/blocks/SettingsSectionSummary.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function PluginsEditorModeTab({
   isSystemPlugin,
   plugin,
@@ -108,12 +109,7 @@ export function PluginsEditorModeTab({
       {tabID === "manually" ? (
         <Stack space="4">
           <Column antialiased gap="1">
-            <Paragraph
-              px="2"
-              scale="sm"
-              weight="semibold"
-              className="text-slate-500"
-            >
+            <Paragraph px="2" scale="sm" weight="semibold" tone="slateMuted">
               <Trans id="a-arkZ" /* General information */ />
             </Paragraph>
             <PluginsEditorSectionItem
@@ -126,9 +122,9 @@ export function PluginsEditorModeTab({
                   <Trans id="vDh3Tu" /* Plugin name & description */ />
                 </span>
               </PluginsEditorSectionToggleButton>
-              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
                 <Stack space="2">
-                  <WrappingRow className="items-baseline" gapX="2">
+                  <WrappingRow align="baseline" gapX="2">
                     <FormLabel htmlFor="plugin-name">
                       <Trans id="OQiR6L" /* Plugin name */ />
                       {" *"}
@@ -150,7 +146,16 @@ export function PluginsEditorModeTab({
                   />
                 </Stack>
                 <Row align="start" gap="4">
-                  <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
+                  <Stack
+                    fill="slate"
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    noShrink
+                    rounded="xl"
+                    overflow="hidden"
+                    className="w-[72px] h-[72px] text-slate-400"
+                  >
                     {src ? (
                       <CoverImage
                         src={src}
@@ -161,9 +166,9 @@ export function PluginsEditorModeTab({
                     ) : (
                       <PluginIcon size="medium" />
                     )}
-                  </div>
+                  </Stack>
                   <Stack minZero grow space="2">
-                    <WrappingRow className="items-baseline" gapX="2">
+                    <WrappingRow align="baseline" gapX="2">
                       <FormLabel htmlFor="plugin-icon-url">
                         <Trans id="bd1Kuw" /* Icon URL */ />
                       </FormLabel>
@@ -171,7 +176,7 @@ export function PluginsEditorModeTab({
                         <Trans id="aBx50I" /* (128x128 recommended) */ />
                       </MutedText>
                     </WrappingRow>
-                    <Column responsiveRow className="sm:items-center" gap="2">
+                    <Column responsiveRow alignSm="center" gap="2">
                       <StyledTextInput
                         data-element-id="plugins-editor-icon-url-input"
                         id="plugin-icon-url"
@@ -192,7 +197,7 @@ export function PluginsEditorModeTab({
                 </Row>
                 <Stack space="2">
                   <div>
-                    <WrappingRow className="items-baseline" gapX="2">
+                    <WrappingRow align="baseline" gapX="2">
                       <FormLabel htmlFor="plugin-overview">
                         <Trans id="6_dCYd" /* Overview */ />
                       </FormLabel>
@@ -224,12 +229,7 @@ export function PluginsEditorModeTab({
           </Column>
           <HairlineSpan />
           <Column antialiased gap="1">
-            <Paragraph
-              px="2"
-              scale="sm"
-              weight="semibold"
-              className="text-slate-500"
-            >
+            <Paragraph px="2" scale="sm" weight="semibold" tone="slateMuted">
               <Trans id="tEYN0-" /* Settings & authentication */ />
             </Paragraph>
             <PluginsEditorSectionItem data-element-key="user-settings">
@@ -249,7 +249,7 @@ export function PluginsEditorModeTab({
                   })
                 )}
               </SettingsSectionSummary>
-              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
                 <MutedText>
                   <Trans
                     id="ikLQLQ"
@@ -317,7 +317,7 @@ export function PluginsEditorModeTab({
                     id: "EdQY6l" /* None */,
                   })}
               </SettingsSectionSummary>
-              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
                 <PrefixedSelect
                   data-element-id="plugins-editor-auth-type-select"
                   value={authenticationType}
@@ -326,7 +326,7 @@ export function PluginsEditorModeTab({
                   options={mapped}
                 />
                 {authenticationType === "AUTH_TYPE_NONE" ? null : (
-                  <div className="ms-1.5 border-s border-slate-200 ps-4 dark:border-white/10">
+                  <Box line="slateGlass" ps="4" ms="1.5" sideLine="start">
                     {authenticationType === "AUTH_TYPE_OAUTH" ? (
                       <Stack space="2">
                         <Stack
@@ -401,7 +401,7 @@ export function PluginsEditorModeTab({
                         </div>
                       </Stack>
                     ) : null}
-                  </div>
+                  </Box>
                 )}
               </Stack>
             </PluginsEditorSectionItem>
@@ -422,7 +422,7 @@ export function PluginsEditorModeTab({
                   })
                 )}
               </SettingsSectionSummary>
-              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
                 <MutedText>
                   <Trans
                     id="iYKV2o" /* Allow plugin code to access some user data during the conversation. You can use this to re... */
@@ -438,12 +438,7 @@ export function PluginsEditorModeTab({
           </Column>
           <HairlineSpan />
           <Column antialiased gap="1">
-            <Paragraph
-              px="2"
-              scale="sm"
-              weight="semibold"
-              className="text-slate-500"
-            >
+            <Paragraph px="2" scale="sm" weight="semibold" tone="slateMuted">
               <Trans id="TwnPwd" /* Context & functions */ />
             </Paragraph>
             <PluginsEditorSectionItem data-element-key="context">
@@ -463,7 +458,7 @@ export function PluginsEditorModeTab({
                   })
                 )}
               </SettingsSectionSummary>
-              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
                 <MutedText>
                   <Trans
                     id="ChOctX" /* Provide additional context and instructions to the AI's context. This works in combination... */
@@ -491,7 +486,7 @@ export function PluginsEditorModeTab({
                   }}
                 />
               </SettingsSectionSummary>
-              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
+              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
                 <MutedText>
                   <Trans
                     id="2xo_Qy" /* Define the functions of this plugin. This can be a JavaScript code, HTTP request, or an MC... */

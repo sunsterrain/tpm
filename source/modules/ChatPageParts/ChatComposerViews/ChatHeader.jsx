@@ -17,6 +17,9 @@ import { Row } from "../../components/ui/Row.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Box } from "../../components/ui/Box.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function ChatHeader({
   chatFeatures,
   onSidebarMenuClick,
@@ -72,19 +75,43 @@ export function ChatHeader({
   handleExit,
 }) {
   return (
-    <div className="hide-when-print z-50 bg-white/30 dark:bg-[--main-dark-color] relative">
-      <div className="absolute z-50 top-0 start-0 bottom-0 flex items-center justify-center ps-2">
+    <Box
+      position="relative"
+      layer="50"
+      noPrint
+      className="bg-white/30 dark:bg-[--main-dark-color]"
+    >
+      <Stack
+        edges="topStart"
+        layout="row"
+        align="center"
+        justify="center"
+        position="absolute"
+        layer="50"
+        ps="2"
+        insetTo="bottom"
+      >
         {isChatFeatureEnabled("navBar", chatFeatures) ? (
-          <button
+          <Button
             data-element-id="chat-open-sidebar-button"
             aria-label={i18n._({
               id: "OdnLE4" /* Open sidebar */,
             })}
+            variant="toolbarLight"
+            layout="inlineCenter"
+            tone="strong"
+            rounded="xl"
+            fullWidth
+            transition="colors"
+            box="square"
+            cursor="default"
+            layer="40"
+            outlineColor="blue"
             className={joinClassNames(
+              "p-2.5",
               isChatFeatureEnabled("showWorkspaceBar", chatFeatures)
-                ? "inline-flex md:hidden"
-                : "inline-flex",
-              " justify-center items-center focus-visible:outline-blue-600 aspect-square transition-colors p-2.5 rounded-xl cursor-default z-40 w-full dark:text-white text-slate-900 dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/10 active:bg-slate-900/15",
+                ? "md:hidden"
+                : "",
             )}
             onClick={onSidebarMenuClick}
             onTouchEnd={onSidebarMenuClick}
@@ -95,7 +122,7 @@ export function ChatHeader({
                 "w-6 h-6 shrink-0",
               )}
             />
-          </button>
+          </Button>
         ) : null}
         {folder && isWideViewport() ? (
           <>
@@ -186,7 +213,9 @@ export function ChatHeader({
                     padding="x3"
                     fullWidth
                     text="base"
-                    className="dark:disabled:bg-white/5 h-full py-3"
+                    py="3"
+                    fullHeight
+                    className="dark:disabled:bg-white/5"
                   />
                   <IconButton
                     data-element-id="chat-edit-title-regenerate-button"
@@ -218,7 +247,10 @@ export function ChatHeader({
                     data-tooltip-content={i18n._({
                       id: "X6WaFo" /* Regenerate title */,
                     })}
-                    className="disabled:bg-transparent disabled:animate-spin disabled:opacity-50 disabled:cursor-not-allowed"
+                    fadedWhenDisabled
+                    blockedWhenDisabled
+                    disabledFill="clear"
+                    className="disabled:animate-spin"
                     box="square"
                     rounded="lg"
                     extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
@@ -256,18 +288,44 @@ export function ChatHeader({
             </AppDialog>
           </>
         ) : null}
-      </div>
+      </Stack>
       {showBuyButton ? (
-        <div className="absolute end-2 top-2 bottom-0 flex items-center justify-center z-40">
-          <button
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          position="absolute"
+          layer="40"
+          insetTo="bottom"
+          edge="top2"
+          className="end-2"
+        >
+          <Button
             data-element-id="chat-buy-license-button"
             type="button"
             id="nav-buy-button"
+            layout="inlineCenter"
+            rounded="2xl"
+            gap="1.5"
+            transition="all"
+            position="relative"
+            border
+            overflowHidden
+            outlineOffset
+            ring
+            tone="white"
+            shadow="lg"
+            group
+            ps="1.5"
+            pe="2.5"
+            h="11"
+            outlineColor="red"
+            outlineWidth="2"
             className={joinClassNames(
+              "bg-gradient-to-r isolate sm:h-12 sm:ps-2 sm:pe-3 shadow-red-500/25 hover:-translate-y-0.5 hover:shadow-red-500/35 active:translate-y-0 active:shadow-red-500/20",
               campaign
-                ? "border border-pink-300/70 bg-gradient-to-r from-pink-500 to-red-600"
-                : "border border-red-300/70 bg-gradient-to-r from-red-600 via-rose-600 to-orange-500",
-              "group relative isolate h-11 sm:h-12 overflow-hidden rounded-2xl ps-1.5 pe-2.5 sm:ps-2 sm:pe-3 text-white shadow-lg shadow-red-500/25 transition-all hover:-translate-y-0.5 hover:shadow-red-500/35 active:translate-y-0 active:shadow-red-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 inline-flex items-center justify-center gap-1.5",
+                ? "border-pink-300/70 from-pink-500 to-red-600"
+                : "border-red-300/70 from-red-600 via-rose-600 to-orange-500",
             )}
             onClick={() => {
               setOpenBuy(true);
@@ -278,17 +336,36 @@ export function ChatHeader({
               className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
               aria-hidden="true"
             />
-            <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
+            <Text
+              layout="row"
+              box="8"
+              noShrink
+              rounded="xl"
+              position="relative"
+              justify="center"
+              className="bg-white/15 ring-1 ring-white/25"
+            >
               <GiftIcon className="h-5 w-5" aria-hidden="true" />
               {hasSeenPromotion ? null : (
-                <span
-                  className="absolute inset-0 animate-ping rounded-xl bg-white/35"
+                <Text
+                  rounded="xl"
+                  position="absolute"
+                  edges="all"
+                  ping
+                  className="bg-white/35"
                   aria-hidden="true"
                 />
               )}
-            </span>
+            </Text>
             {campaign ? (
-              <span className="relative flex flex-col items-start justify-center text-start leading-none">
+              <Text
+                layout="column"
+                position="relative"
+                leading="none"
+                align="start"
+                justify="center"
+                alignItems="start"
+              >
                 <Text
                   nowrap
                   scale="xs"
@@ -302,7 +379,7 @@ export function ChatHeader({
                   mt="0.5"
                   hidden
                   nowrap
-                  className="text-[11px]"
+                  scale="fine"
                   weight="semibold"
                   extraClassName="uppercase text-white/85 sm:block"
                 >
@@ -314,39 +391,74 @@ export function ChatHeader({
                     }}
                   />
                 </Text>
-                <span className="mt-0.5 whitespace-nowrap text-[10px] font-semibold uppercase text-white/85 sm:hidden">
+                <Text
+                  tone="whiteStrong"
+                  scale="tiny"
+                  weight="semibold"
+                  nowrap
+                  mt="0.5"
+                  from="onlyPhone"
+                  uppercase
+                >
                   <Trans
                     id="Z2PtAw"
                     /* Ends {endDateShort} */ values={{
                       endDateShort,
                     }}
                   />
-                </span>
-              </span>
+                </Text>
+              </Text>
             ) : (
-              <span className="relative flex flex-col items-start justify-center text-start leading-none">
+              <Text
+                layout="column"
+                position="relative"
+                leading="none"
+                align="start"
+                justify="center"
+                alignItems="start"
+              >
                 <Text
                   hidden
-                  className="sm:block"
+                  from="small"
                   scale="sm"
                   weight="bold"
                   extraClassName="leading-4"
                 >
                   <Trans id="kVsn23" /* Buy a license */ />
                 </Text>
-                <Text scale="xs" weight="bold" className="leading-3 sm:hidden">
+                <Text
+                  scale="xs"
+                  weight="bold"
+                  from="onlyPhone"
+                  className="leading-3"
+                >
                   <Trans id="bKEbYm" /* Buy now */ />
                 </Text>
-                <span className="mt-0.5 hidden text-[11px] font-semibold uppercase text-white/85 sm:block">
+                <Text
+                  tone="whiteStrong"
+                  scale="fine"
+                  weight="semibold"
+                  mt="0.5"
+                  hidden
+                  from="small"
+                  uppercase
+                >
                   <Trans id="PLtu8V" /* 50% OFF this week */ />
-                </span>
-                <span className="mt-0.5 text-[10px] font-semibold uppercase text-white/85 sm:hidden">
+                </Text>
+                <Text
+                  tone="whiteStrong"
+                  scale="tiny"
+                  weight="semibold"
+                  mt="0.5"
+                  from="onlyPhone"
+                  uppercase
+                >
                   <Trans id="m-_qiC" /* 50% OFF */ />
-                </span>
-              </span>
+                </Text>
+              </Text>
             )}
-          </button>
-        </div>
+          </Button>
+        </Stack>
       ) : null}
       {showNavBar ? (
         <ConversationStart
@@ -377,6 +489,6 @@ export function ChatHeader({
           onToggleSelectMode={canSelectMessages ? handleExit : undefined}
         />
       ) : null}
-    </div>
+    </Box>
   );
 }

@@ -5,6 +5,7 @@ import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
 export function FeedbackSupportItem({ showContact = true }) {
   const { i18n } = useLingui();
   return (
@@ -12,11 +13,17 @@ export function FeedbackSupportItem({ showContact = true }) {
       <ResponsiveGrid columns={1} gap={4}>
         {feedbackSupportItems.map((feedbackSupportItem, index) =>
           showContact || feedbackSupportItem.title !== "Contact us" ? (
-            <a
+            <Anchor
               data-element-id="feedback-support-item"
               data-element-key={feedbackSupportItem.link}
               href={feedbackSupportItem.link}
-              className="block p-4 bg-white dark:bg-gray-900 rounded-lg shadow-md hover:bg-gray-100 transition"
+              block
+              rounded="lg"
+              padding="4"
+              fill="white"
+              transition="some"
+              shadow="md"
+              className="dark:bg-gray-900 hover:bg-gray-100"
               target="_blank"
               key={index}
             >
@@ -31,7 +38,7 @@ export function FeedbackSupportItem({ showContact = true }) {
                   </Paragraph>
                 </div>
               </Row>
-            </a>
+            </Anchor>
           ) : null,
         )}
       </ResponsiveGrid>

@@ -125,7 +125,7 @@ export function ShareAgent({
               gap={4}
               align="center"
             >
-              <Row justify="start" className="sm:justify-end">
+              <Row justify="start" justifySm="end">
                 <ActionButton
                   data-element-id="agents-share-cloud-button"
                   disabled={isDisabled || isMissing}
@@ -143,7 +143,7 @@ export function ShareAgent({
                   id="HlMu3W" /* Anyone with the link can import this agent. Files and the avatar image are not included. */
                 />
               </div>
-              <Row justify="start" className="sm:justify-end">
+              <Row justify="start" justifySm="end">
                 <ActionButton
                   data-element-id="agents-share-download-json-button"
                   disabled={isDisabled}
@@ -196,12 +196,7 @@ export function ShareAgent({
         </div>
       )}
       {text ? (
-        <Stack
-          textSize="sm"
-          weight="semibold"
-          className="text-red-500"
-          textAlign="center"
-        >
+        <Stack textSize="sm" weight="semibold" tone="error" textAlign="center">
           {text}
         </Stack>
       ) : null}

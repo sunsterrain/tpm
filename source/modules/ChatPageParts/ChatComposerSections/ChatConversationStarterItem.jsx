@@ -19,7 +19,11 @@ export function ChatConversationStarterItem({
           appendReplyAndSubmit(conversationStarter.text || "");
         }
       }}
-      className="text-slate-900 dark:text-white bg-slate-900/5 hover:bg-slate-900/10 dark:hover:bg-white/10 dark:bg-white/5 transition-colors"
+      tone="strong"
+      highlight="glassSoft"
+      fill="inkFaint"
+      transition="colors"
+      className="dark:bg-white/5"
       fullWidth
       rounded="lg"
       extraClassName="line-clamp-2"
@@ -51,7 +55,10 @@ export function ChatConversationStarterItem({
         layout="inlineCenter"
         transition="colors"
         box="square"
-        className="group-hover:opacity-100 opacity-0 ring-1 ring-slate-400 dark:ring-white/20 focus-visible:outline-blue-600 md:p-1 md:rounded-md"
+        compactFrom="medium"
+        opacity="none"
+        outlineColor="blue"
+        className="group-hover:opacity-100 ring-1 ring-slate-400 dark:ring-white/20"
       >
         <EditPencilIcon className="w-4 h-4" />
       </IconButton>

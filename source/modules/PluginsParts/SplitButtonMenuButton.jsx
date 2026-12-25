@@ -1,11 +1,14 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 export function SplitButtonMenuButton({
   children,
   onClick,
@@ -19,25 +22,49 @@ export function SplitButtonMenuButton({
       <ThemedButton
         data-element-id={elementID}
         onClick={onClick}
-        className="grow rounded-e-none"
+        grow="fill"
+        joined="start"
         disabled={disabled}
       >
         {children}
       </ThemedButton>
-      <Menu as="div" className="relative -ms-px">
-        <MenuButton
+      <Dropdown position="relative" joined>
+        <MenuTrigger
           data-element-id="split-button-menu-button"
           disabled={disabled}
-          className="h-10 px-2 rounded-xl rounded-s-none border-s border-black/40 inline-flex justify-center items-center text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:cursor-default disabled:opacity-50 focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors"
+          variant="primaryFlat"
+          layout="inlineCenter"
+          rounded="xl"
+          transition="colors"
+          padding="chip"
+          outlineOffset
+          disabledCursor
+          fadedWhenDisabled
+          h="10"
+          outlineColor="blue"
+          joined="end"
+          sideLine="start"
+          className="border-black/40 active:bg-blue-800"
         >
           <ScreenReaderText>
             <Trans id="aR3Jrq" /* Open options */ />
           </ScreenReaderText>
           <ChevronDownIcon className="w-5 h-5" aria-hidden="true" />
-        </MenuButton>
-        <MenuItems
+        </MenuTrigger>
+        <MenuPanel
           data-element-id="split-button-menu"
-          className="antialiased flex flex-col gap-1 justify-center w-60 mt-2 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none absolute end-0 z-20"
+          surface="popup"
+          layout="columnCenter"
+          placement="end"
+          rounded="xl"
+          padding="2"
+          anchorGap="1"
+          offset="2"
+          layer="20"
+          gap="1"
+          width="60"
+          flushSides
+          smooth
         >
           {items.map(({ id, label, Icon: _Viewa, onClick }) => (
             <MenuItem disabled={disabled} key={id}>
@@ -59,8 +86,8 @@ export function SplitButtonMenuButton({
               </MenuItemButton>
             </MenuItem>
           ))}
-        </MenuItems>
-      </Menu>
+        </MenuPanel>
+      </Dropdown>
     </Stack>
   );
 }

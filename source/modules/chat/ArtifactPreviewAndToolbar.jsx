@@ -7,7 +7,7 @@ import { OverlappingSquaresIcon } from "../icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
 import { EyeIcon } from "../icons/EyeIcon.jsx";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { useLingui } from "@lingui/react";
 import { Highlight as DependencyHighlight } from "../Highlight.jsx";
 import { useAttachmentViewer } from "./AttachmentAndImageViewer.jsx";
@@ -31,6 +31,10 @@ import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 const presignSyncedAttachments = async (items) => {
   const filtered = items.filter(
     (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
@@ -404,7 +408,7 @@ function ArtifactPreviewAndToolbar({
         }
       >
         {navbarItem ? (
-          <Row minZero className={joinClassNames(fillViewport ? "flex-1" : "")}>
+          <Row minZero grow={fillViewport}>
             {navbarItem}
           </Row>
         ) : null}
@@ -422,7 +426,14 @@ function ArtifactPreviewAndToolbar({
             className="w-4 h-4 shrink-0 self-center cursor-help text-amber-700 dark:text-amber-400"
           />
         ) : null}
-        <div className="ms-auto hidden gap-0.5 rounded-[9.5px] bg-slate-100 p-0.5 dark:bg-white/15 sm:inline-flex">
+        <Box
+          gap="0.5"
+          padding="0.5"
+          hidden
+          fill="slateMist"
+          ms="auto"
+          className="rounded-[9.5px] dark:bg-white/15 sm:inline-flex"
+        >
           {viewOptions.map((item) => (
             <button
               data-element-id="artifact-toolbar-view-button"
@@ -466,18 +477,18 @@ function ArtifactPreviewAndToolbar({
             </button>
           ))}
           {navbarTrailingActions}
-        </div>
-        <Menu as="div" className="ms-auto shrink-0 sm:hidden">
-          <MenuButton
+        </Box>
+        <Dropdown pushEnd noShrink className="sm:hidden">
+          <MenuTrigger
             data-element-id="artifact-toolbar-menu-button"
             aria-label={_({
               id: "H6MWgV" /* Artifact actions */,
             })}
+            w="9"
             className={joinClassNames(
-              BUTTON_BASE_CLASS,
-              "w-9",
-              TAB_BUTTON_HOVER_CLASS,
               "data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
+              BUTTON_BASE_CLASS,
+              TAB_BUTTON_HOVER_CLASS,
             )}
           >
             <MoreVerticalIcon
@@ -485,13 +496,21 @@ function ArtifactPreviewAndToolbar({
               width="20px"
               height="20px"
             />
-          </MenuButton>
-          <MenuItems
+          </MenuTrigger>
+          <MenuPanel
             data-element-id="artifact-toolbar-menu"
             modal={false}
             anchor="bottom end"
             transition={true}
-            className="z-[80] w-60 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 transition focus:outline-none [--anchor-gap:4px] data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:duration-100 data-[enter]:ease-out data-[leave]:duration-75 data-[leave]:ease-in dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
+            surface="popupPlain"
+            fade
+            rounded="xl"
+            padding="2"
+            anchorGap="4"
+            layer="80"
+            width="60"
+            grow="topEnd"
+            className="data-[closed]:scale-95 data-[enter]:duration-100 data-[leave]:duration-75"
           >
             {viewOptions.map((item) => (
               <MenuItem key={item.key}>
@@ -513,7 +532,12 @@ function ArtifactPreviewAndToolbar({
                 </button>
               </MenuItem>
             ))}
-            <div className="my-1 border-t border-slate-200 dark:border-white/[15%]" />
+            <Box
+              my="1"
+              borderTop
+              line="slateLight"
+              className="dark:border-white/[15%]"
+            />
             {filtered.map((item) => (
               <MenuItem disabled={item.disabled} key={item.key}>
                 <button
@@ -531,10 +555,10 @@ function ArtifactPreviewAndToolbar({
                 </button>
               </MenuItem>
             ))}
-          </MenuItems>
-        </Menu>
+          </MenuPanel>
+        </Dropdown>
         {navbarTrailingActions ? (
-          <Row noShrink className="sm:hidden" align="none">
+          <Row noShrink from="onlyPhone" align="none">
             {navbarTrailingActions}
           </Row>
         ) : null}
@@ -546,9 +570,16 @@ function ArtifactPreviewAndToolbar({
         )}
       >
         {html === null ? (
-          <div className="absolute inset-0 flex items-center justify-center text-gray-500 dark:text-gray-400">
+          <Stack
+            tone="grayMuted"
+            layout="row"
+            align="center"
+            justify="center"
+            position="absolute"
+            edges="all"
+          >
             <LoadingSpinner />
-          </div>
+          </Stack>
         ) : null}
         {selected ? (
           <DependencyHighlight

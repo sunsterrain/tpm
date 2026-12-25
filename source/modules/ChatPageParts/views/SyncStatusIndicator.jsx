@@ -1,5 +1,6 @@
 import { useSession } from "../../Session.jsx";
 import { SyncIcon } from "../../icons/ReactIconsPair.jsx";
+import { Box } from "../../components/ui/Box.jsx";
 export function SyncStatusIndicator() {
   const { syncStatus } = useSession();
   if (syncStatus === "scheduled") {
@@ -18,7 +19,7 @@ export function SyncStatusIndicator() {
     return (
       <div className="w-2 h-2 rounded-full bg-red-500">
         {" "}
-        <div className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+        <Box box="2" rounded="full" fill="dot" className="animate-ping" />
       </div>
     );
   }

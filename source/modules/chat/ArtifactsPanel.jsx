@@ -3,18 +3,12 @@ import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useChatRuntimeContext } from "./ChatRuntimeContext.jsx";
 import { PluginIdentity } from "../plugins/PluginIdentity.jsx";
-import { Fragment, useCallback, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import {
   BUTTON_BASE_CLASS,
   TAB_BUTTON_HOVER_CLASS,
@@ -35,6 +29,10 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
 const items = ["image_generation_via_dalle_3"];
 const joinClassNamesResult = joinClassNames(
   BUTTON_BASE_CLASS,
@@ -152,33 +150,35 @@ function ArtifactsPanel({
   if (index === -1) return null;
   const menuNode =
     selectedPluginFunction?.hideUsageInUserConversation ? null : (
-      <Menu as="div" className="antialiased sm:relative z-30 min-w-0">
-        <MenuButton
+      <Dropdown position="fromSmall" layer="30" className="antialiased min-w-0">
+        <MenuTrigger
           data-element-id="artifacts-panel-group-menu-button"
+          fullWidth
+          px="2.5"
           className={joinClassNames(
+            "data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
             BUTTON_BASE_CLASS,
             TAB_BUTTON_HOVER_CLASS,
-            "w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
           )}
         >
           <Text block weight="semibold" scale="sm" truncate minZero>
             {getTitle(selectedPluginFunction, selectedArtifact)}
           </Text>
           <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
-        </MenuButton>
-        <Transition
-          as={Fragment}
-          enter="transition ease-out duration-100"
-          enterFrom="transform opacity-0 scale-95"
-          enterTo="transform opacity-100 scale-100"
-          leave="transition ease-in duration-75"
-          leaveFrom="transform opacity-100 scale-100"
-          leaveTo="transform opacity-0 scale-95"
-        >
-          <MenuItems
+        </MenuTrigger>
+        <PopTransition>
+          <MenuPanel
             data-element-id="artifacts-panel-group-menu"
             modal={false}
-            className="absolute max-h-[calc(100svh-100px)] overflow-auto start-4 end-4 sm:end-auto sm:start-0 z-10 mt-2 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
+            surface="popupPlain"
+            rounded="xl"
+            padding="2"
+            placement="floating"
+            offset="2"
+            layer="10"
+            grow="topEnd"
+            scroll="auto"
+            className="max-h-[calc(100svh-100px)] start-4 end-4 sm:end-auto sm:start-0"
           >
             {artifactOptions.map((item) => {
               const matches = item.groupKey === PluginIdentityResult;
@@ -209,9 +209,9 @@ function ArtifactsPanel({
                 </MenuItem>
               );
             })}
-          </MenuItems>
-        </Transition>
-      </Menu>
+          </MenuPanel>
+        </PopTransition>
+      </Dropdown>
     );
   const amount = index + 1;
   const length = getArtifactsGroup.length;
@@ -242,13 +242,7 @@ function ArtifactsPanel({
         >
           <ChevronLeftIcon className="w-4 h-4 shrink-0" />
         </button>
-        <Text
-          aria-hidden="true"
-          nowrap
-          scale="sm"
-          className="tabular-nums"
-          tone="soft"
-        >
+        <Text aria-hidden="true" nowrap scale="sm" tabular tone="soft">
           {amount}
           {" / "}
           {length}
@@ -365,7 +359,10 @@ function ArtifactsPanel({
           padding="4"
           textAlign="center"
           fullHeight
-          className="bg-white/20 dark:bg-black/20 backdrop-blur-sm top-0 start-0 z-10"
+          edges="topStart"
+          fill="whiteGlassStrong"
+          layer="10"
+          className="dark:bg-black/20 backdrop-blur-sm"
         >
           <div className="max-w-lg">
             <FeatureUpgradeNotice />
@@ -379,7 +376,12 @@ function ArtifactsPanel({
             scale="sm"
             padding="mini"
             border
-            className="inline-flex justify-center border-transparent shadow-sm focus:ring-blue-500 sm:text-sm"
+            layout="inline"
+            line="transparent"
+            shadow="sm"
+            justify="center"
+            scaleSm="sm"
+            focusRingColor="blue"
             onClick={onUnpinArtifacts}
           >
             <Trans id="xZykeZ" /* View plugin in chat */ />

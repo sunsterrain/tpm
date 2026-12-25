@@ -37,7 +37,7 @@ export function SecretInput({
       gap="3"
       className={joinClassNames(className)}
     >
-      <Text className="grow" truncate>
+      <Text growToFill truncate>
         ••••••••{getMaskedSecretSuffix(lastSentValue)}
       </Text>
       <button
@@ -111,7 +111,7 @@ export function SecretInput({
           })(event.target.value)
         }
       />
-      <Row position="absolute" className="inset-y-0 end-4" gap="2">
+      <Row position="absolute" edges="row" className="end-4" gap="2">
         {matches ? (
           <button
             data-element-id="secret-input-reveal-button"

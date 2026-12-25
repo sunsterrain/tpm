@@ -8,25 +8,22 @@ import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "../ChatPage.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useTextDirection } from "../i18n/TextDirectionHook.jsx";
-import {
-  Menu,
-  MenuButton,
-  MenuItems,
-  MenuItem,
-  Transition,
-} from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Fragment } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { PopTransition } from "../components/ui/PopTransition.jsx";
 export function BulkChatActions({
   selectedCount,
   contentWidth,
@@ -40,24 +37,25 @@ export function BulkChatActions({
 }) {
   const { inlineStartPlace } = useTextDirection();
   return (
-    <div className={joinClassNames("z-30 transition-all duration-300 px-4")}>
+    <Box px="4" layer="30" transition="all" duration="300">
       <Stack
         fullWidth
         mx="auto"
         pt="2.5"
-        className={joinClassNames("hide-when-print transition-all")}
+        transition="all"
+        noPrint
         style={{
           maxWidth: contentWidth,
         }}
       >
         <SplitRow gap="4" pb="4">
           <Row gap="2">
-            <Menu as="div" className="relative">
-              <MenuButton
+            <Dropdown position="relative">
+              <MenuTrigger
                 data-element-id="chat-select-mode-selection-menu-button"
                 as={ThemedButton}
                 theme="transparent"
-                className="truncate"
+                truncate
               >
                 <Trans
                   id="6XtCKk"
@@ -66,20 +64,20 @@ export function BulkChatActions({
                   }}
                 />
                 <ChevronDownIcon className="w-4 h-4" />
-              </MenuButton>
-              <Transition
-                as={Fragment}
-                enter="transition ease-out duration-100"
-                enterFrom="transform opacity-0 scale-95"
-                enterTo="transform opacity-100 scale-100"
-                leave="transition ease-in duration-75"
-                leaveFrom="transform opacity-100 scale-100"
-                leaveTo="transform opacity-0 scale-95"
-              >
-                <MenuItems
+              </MenuTrigger>
+              <PopTransition>
+                <MenuPanel
                   data-element-id="chat-select-mode-selection-menu"
                   anchor="top start"
-                  className="z-50 -mt-2 w-48 rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-lg ring-1 ring-black/5 dark:ring-white/[15%] focus:outline-none p-1"
+                  ring="glass"
+                  fill="popup"
+                  rounded="xl"
+                  padding="1"
+                  offset="up2"
+                  layer="50"
+                  width="48"
+                  quiet
+                  shadow="lg"
                 >
                   <MenuItem>
                     {({ focus }) => (
@@ -92,12 +90,9 @@ export function BulkChatActions({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "group",
-                          focus
-                            ? "bg-slate-900/20 dark:bg-white/20"
-                            : "text-slate-900 dark:text-white",
-                        )}
+                        group
+                        variant={focus ? "highlighted" : undefined}
+                        tone={focus ? undefined : "strong"}
                       >
                         <CheckIcon className="w-4 h-4" />
                         <Trans id="wgNoIs" /* Select all */ />
@@ -115,12 +110,9 @@ export function BulkChatActions({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "group",
-                          focus
-                            ? "bg-slate-900/20 dark:bg-white/20"
-                            : "text-slate-900 dark:text-white",
-                        )}
+                        group
+                        variant={focus ? "highlighted" : undefined}
+                        tone={focus ? undefined : "strong"}
                       >
                         <CloseIcon className="w-4 h-4" />
                         <Trans id="U-R4tW" /* Deselect all */ />
@@ -138,55 +130,51 @@ export function BulkChatActions({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "group",
-                          focus
-                            ? "bg-slate-900/20 dark:bg-white/20"
-                            : "text-slate-900 dark:text-white",
-                        )}
+                        group
+                        variant={focus ? "highlighted" : undefined}
+                        tone={focus ? undefined : "strong"}
                       >
                         <ShuffleIcon className="w-4 h-4" />
                         <Trans id="IikikE" /* Invert selections */ />
                       </Button>
                     )}
                   </MenuItem>
-                </MenuItems>
-              </Transition>
-            </Menu>
+                </MenuPanel>
+              </PopTransition>
+            </Dropdown>
           </Row>
           <Row gap="2">
-            <Menu as="div" className="relative">
-              <MenuButton
+            <Dropdown position="relative">
+              <MenuTrigger
                 data-element-id="chat-select-mode-bulk-menu-button"
                 as={ThemedButton}
                 theme="slate"
-                className={joinClassNames(
-                  selectedCount === 0 ? "opacity-50 cursor-not-allowed" : "",
-                  "truncate",
-                )}
+                truncate
+                cursor={selectedCount === 0 ? "notAllowed" : undefined}
+                opacity={selectedCount === 0 ? "half" : undefined}
                 disabled={selectedCount === 0}
               >
-                <Text hidden className="sm:inline">
+                <Text hidden from="smallInline">
                   <Trans id="PwAfFX" /* Bulk actions */ />
                 </Text>
                 <MobileOnlyText>
                   <Trans id="r1LXoG" /* Bulk */ />
                 </MobileOnlyText>
                 <ChevronDownIcon className="w-4 h-4" />
-              </MenuButton>
-              <Transition
-                as={Fragment}
-                enter="transition ease-out duration-100"
-                enterFrom="transform opacity-0 scale-95"
-                enterTo="transform opacity-100 scale-100"
-                leave="transition ease-in duration-75"
-                leaveFrom="transform opacity-100 scale-100"
-                leaveTo="transform opacity-0 scale-95"
-              >
-                <MenuItems
+              </MenuTrigger>
+              <PopTransition>
+                <MenuPanel
                   data-element-id="chat-select-mode-bulk-menu"
                   anchor="top end"
-                  className="z-50 -mt-2 w-48 rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-lg ring-1 ring-black/5 dark:ring-white/[15%] focus:outline-none p-1"
+                  ring="glass"
+                  fill="popup"
+                  rounded="xl"
+                  padding="1"
+                  offset="up2"
+                  layer="50"
+                  width="48"
+                  quiet
+                  shadow="lg"
                 >
                   <MenuItem>
                     {({ focus }) => (
@@ -204,12 +192,9 @@ export function BulkChatActions({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "group",
-                          focus
-                            ? "bg-slate-900/20 dark:bg-white/20"
-                            : "text-slate-900 dark:text-white",
-                        )}
+                        group
+                        variant={focus ? "highlighted" : undefined}
+                        tone={focus ? undefined : "strong"}
                       >
                         <EyeIcon className="w-4 h-4" />
                         <Trans id="8W_ZNi" /* Include in context */ />
@@ -232,12 +217,9 @@ export function BulkChatActions({
                         fullWidth
                         scale="sm"
                         padding="slim"
-                        className={joinClassNames(
-                          "group",
-                          focus
-                            ? "bg-slate-900/20 dark:bg-white/20"
-                            : "text-slate-900 dark:text-white",
-                        )}
+                        group
+                        variant={focus ? "highlighted" : undefined}
+                        tone={focus ? undefined : "strong"}
                       >
                         <EyeOffIcon className="w-4 h-4" />
                         <Trans id="9q4vMl" /* Exclude from context */ />
@@ -248,10 +230,15 @@ export function BulkChatActions({
                     <ConfirmationButton
                       data-element-id="chat-select-mode-delete-menu-item"
                       onConfirmed={onDelete}
-                      className={joinClassNames(
-                        "text-red-600 dark:text-red-400 hover:bg-red-500/20 dark:hover:bg-red-500/20",
-                        "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
-                      )}
+                      layout="row"
+                      padding="slim"
+                      tone="danger"
+                      rounded="md"
+                      gap="2"
+                      fullWidth
+                      scale="sm"
+                      group
+                      className="hover:bg-red-500/20 dark:hover:bg-red-500/20"
                       confirmText={() => (
                         <Text weight="semibold">
                           <Trans id="Aqw8Kb" /* Sure? */ />
@@ -262,14 +249,14 @@ export function BulkChatActions({
                       <Trans id="cnGeoo" /* Delete */ />
                     </ConfirmationButton>
                   </div>
-                </MenuItems>
-              </Transition>
-            </Menu>
+                </MenuPanel>
+              </PopTransition>
+            </Dropdown>
             <ThemedButton
               data-element-id="chat-select-mode-exit-button"
               onClick={onExit}
               theme="transparent"
-              className="truncate"
+              truncate
             >
               <CloseIcon className="w-4 h-4" />
               <Trans id="ydzS9x" /* Exit */ />
@@ -277,6 +264,6 @@ export function BulkChatActions({
           </Row>
         </SplitRow>
       </Stack>
-    </div>
+    </Box>
   );
 }

@@ -31,7 +31,8 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
               <ThemedButton
                 data-element-id="first-sync-close-button"
                 theme="light-slate"
-                className="mt-3 w-full"
+                fullWidth
+                mt="3"
                 onClick={onClose}
               >
                 <Trans id="yz7wBu" /* Close */ />
@@ -40,7 +41,7 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
               <Stack
                 mt="8"
                 borderTop
-                className="border-gray-100"
+                line="grayFaint"
                 pt="5"
                 textAlign="center"
                 extraClassName="dark:border-gray-800"
@@ -48,7 +49,7 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
                 <ThemedButton
                   data-element-id="first-sync-background-button"
                   theme="light-slate"
-                  className="w-full"
+                  fullWidth
                   onClick={onPutToBackground}
                 >
                   <ArrowDownIcon />

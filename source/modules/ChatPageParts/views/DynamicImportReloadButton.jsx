@@ -13,7 +13,7 @@ export function DynamicImportReloadButton({ error, pastDelay }) {
         padding="8"
         textAlign="center"
         textSize="sm"
-        className="text-gray-500 dark:text-gray-400"
+        tone="grayMuted"
       >
         <Trans id="fWsBTs" /* Something went wrong. Please try again. */ />
         <LinkButton
@@ -34,7 +34,7 @@ export function DynamicImportReloadButton({ error, pastDelay }) {
         align="center"
         justify="center"
         padding="8"
-        className="text-gray-400"
+        tone="grayFaint"
       >
         <LoadingSpinner />
       </Stack>

@@ -20,7 +20,7 @@ export function SidebarColorDialog({ open, setOpen }) {
     >
       <Stack weight="semibold" textAlign="center">
         <Trans id="nH-Dly" /* Pick a color theme for the sidebar */ />
-        <Paragraph scale="xs" tone="soft" className="font-normal">
+        <Paragraph scale="xs" tone="soft" weight="normal">
           <Trans id="Rve2BH" /* (only available in dark mode) */ />
         </Paragraph>
       </Stack>

@@ -36,6 +36,8 @@ import { Button } from "../components/ui/Button.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function WhisperRecorderDownloadLink({
   onTextAvailable,
   onCancel,
@@ -306,12 +308,17 @@ export function WhisperRecorderDownloadLink({
   return (
     <Column align="center" justify="center" gap="4" fullWidth padding="2">
       {showCenteredRow || text ? null : isRecording ? (
-        <div className="text-gray-500 text-lg font-light p-4">
+        <Box
+          padding="4"
+          textSize="lg"
+          tone="captionGray"
+          className="font-light"
+        >
           <Stack
             textAlign="center"
             my="2"
             position="relative"
-            className="isolate"
+            isolate
             padding="1"
           >
             <svg
@@ -336,22 +343,26 @@ export function WhisperRecorderDownloadLink({
                 />
               </circle>
             </svg>
-            <div className="rounded-full bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 p-6 inline-flex items-center justify-center transition-all hover:bg-gray-200 space-x-2">
+            <Stack
+              layout="inline"
+              align="center"
+              justify="center"
+              padding="6"
+              rounded="full"
+              spaceX="2"
+              transition="all"
+              className="bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 hover:bg-gray-200"
+            >
               <MicrophoneIcon className="w-8 h-8 animate-listening" />
-            </div>
+            </Stack>
           </Stack>
           <div className=" animate-listening">
             <Trans id="95r17U" /* Listening... */ />
           </div>
           <RecordingView />
-        </div>
+        </Box>
       ) : (
-        <Stack
-          className="text-gray-500"
-          textSize="sm"
-          padding="4"
-          textAlign="center"
-        >
+        <Stack tone="captionGray" textSize="sm" padding="4" textAlign="center">
           {transcribeService === speechRecognitionProviders.GROQ_WHISPER ? (
             <Trans
               id="NpzMnQ" /* Click Record to start recording audio. Text transcription will be provided by Groq's Whisp... */
@@ -369,7 +380,7 @@ export function WhisperRecorderDownloadLink({
       )}
       {showCenteredRow ? (
         <CenteredRow
-          className="text-gray-500"
+          tone="captionGray"
           textSize="lg"
           extraClassName="font-light"
           padding="4"
@@ -386,7 +397,7 @@ export function WhisperRecorderDownloadLink({
           textAlign="start"
           py="2"
           px="4"
-          className="bg-gray-100"
+          fill="grayMist"
           rounded="md"
           extraClassName="max-w-lg"
         >
@@ -395,17 +406,21 @@ export function WhisperRecorderDownloadLink({
       ) : null}
       {state ? <RedSmallNote>{state}</RedSmallNote> : null}
       {href && (
-        <a
+        <Anchor
           data-element-id="whisper-recorder-download-link"
           href={href}
           download={true}
-          className="text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default flex items-center space-x-1"
+          layout="row"
+          tone="accentLight"
+          cursor="pointer"
+          underlineOnHover
+          className="disabled:no-underline disabled:cursor-default space-x-1"
         >
           <DownloadIcon size={16} />
           <span>
             <Trans id="uOcnoU" /* Download your recording */ />
           </span>
-        </a>
+        </Anchor>
       )}
       <CenteredRow gap="2" wrapItems>
         {isRecording ? (
@@ -436,7 +451,13 @@ export function WhisperRecorderDownloadLink({
               scale="base"
               padding="md"
               border
-              className="border-transparent shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-400"
+              tone="white"
+              line="transparent"
+              shadow="sm"
+              hoverFill="grayDeep"
+              focusRingColor="gray"
+              disabledFill="gray"
+              className="bg-gray-600"
               onClick={onCancel}
             >
               <TrashIcon className="w-4 h-4" />

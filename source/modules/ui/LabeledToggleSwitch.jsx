@@ -2,6 +2,9 @@ import { Switch } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { joinClassNames } from "./joinClassNames.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Label } from "../components/ui/Label.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LabeledToggleSwitch({
   locked,
   label,
@@ -18,7 +21,13 @@ export function LabeledToggleSwitch({
       data-element-key={elementKey}
       justify="start"
     >
-      <label className="inline-flex items-center justify-start flex-shrink-0 w-full">
+      <Label
+        layout="inline"
+        align="center"
+        justify="start"
+        fullWidth
+        shrinkNone
+      >
         <Switch
           dir="ltr"
           disabled={locked}
@@ -36,28 +45,33 @@ export function LabeledToggleSwitch({
             "rtl:-scale-x-100 cursor-default relative inline-flex flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2",
           )}
         >
-          <span
+          <Text
             aria-hidden="true"
+            rounded="full"
+            inlineBlock
+            fill="white"
+            transition="some"
+            clickThrough
+            box={small ? "3" : "5"}
             className={joinClassNames(
+              "transform shadow ring-0 duration-200 ease-in-out",
               enabled
                 ? small
                   ? "translate-x-3"
                   : "translate-x-5"
                 : "translate-x-0",
-              small ? "h-3 w-3" : "h-5 w-5",
-              "pointer-events-none inline-block transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
             )}
           />
         </Switch>
         {label ? (
           <Stack fullWidth>
             <div className="ms-2">{label}</div>
-            <div className="ms-2 text-gray-500 text-xs w-full">
+            <Box fullWidth textSize="xs" tone="captionGray" ms="2">
               {description}
-            </div>
+            </Box>
           </Stack>
         ) : null}
-      </label>
+      </Label>
     </Row>
   );
 }

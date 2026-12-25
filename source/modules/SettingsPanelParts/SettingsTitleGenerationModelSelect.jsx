@@ -35,12 +35,7 @@ export function SettingsTitleGenerationModelSelect({
           <BodyText>
             <Trans id="IYfgnQ" /* Model for title generation */ />
           </BodyText>
-          <Stack
-            mt="1"
-            className="text-slate-500 dark:text-slate-400"
-            textSize="xs"
-            fullWidth
-          >
+          <Stack mt="1" tone="soft" textSize="xs" fullWidth>
             <Trans
               id="_WLkpC" /* By default, the app will select an optimized model for title generation. You can override... */
             />
@@ -51,7 +46,7 @@ export function SettingsTitleGenerationModelSelect({
             scale="selectTall"
             rounded="lg"
             layout="plain"
-            className="mt-1"
+            mt="1"
             value={modelTitlesByID[state] ? state : ""}
             onChange={(event) => {
               setState(event.target.value);
@@ -94,7 +89,8 @@ export function SettingsTitleGenerationModelSelect({
             layout="plain"
             fullWidth
             text="base"
-            className="p-3 h-full"
+            fullHeight
+            p="3"
             value={chatTitlePrompt2}
             onChange={(event) => {
               setChatTitlePrompt2(event.target.value);

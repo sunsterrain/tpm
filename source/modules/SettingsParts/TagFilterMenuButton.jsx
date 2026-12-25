@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import "../Settings.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
-import { Menu, MenuButton, MenuItems } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
@@ -13,6 +12,10 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { BlueCheckbox } from "../components/common/BlueCheckbox.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 export function TagFilterMenuButton({
   allTags,
   tagsForFilter,
@@ -35,13 +38,25 @@ export function TagFilterMenuButton({
     [allTags, tagSearchText],
   );
   return (
-    <Menu
-      as="div"
-      className="antialiased self-stretch relative inline-block text-start"
+    <Dropdown
+      position="relative"
+      layout="inline"
+      align="start"
+      className="antialiased self-stretch"
     >
-      <MenuButton
+      <MenuTrigger
         data-element-id="tag-filter-menu-button"
-        className="transition-all dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 rounded-xl h-full flex items-center gap-2 truncate text-base p-2"
+        variant="toolbar"
+        layout="row"
+        tone="body"
+        fill="slate"
+        rounded="xl"
+        gap="2"
+        transition="all"
+        scale="base"
+        padding="iconMd"
+        truncate
+        fullHeight
       >
         <InlineRow px="2" gap="1">
           <Trans id="oaz59c" /* Filter by tags */ />
@@ -49,7 +64,8 @@ export function TagFilterMenuButton({
             <Text
               weight="semibold"
               scale="sm"
-              className="text-blue-600 dark:text-blue-500"
+              tone="accent"
+              className="dark:text-blue-500"
               rounded="full"
             >
               ({tagsForFilter.length})
@@ -57,14 +73,21 @@ export function TagFilterMenuButton({
           )}
         </InlineRow>
         <ChevronDownIcon className="ms-2 shrink-0 h-5 w-5" aria-hidden="true" />
-      </MenuButton>
-      <MenuItems
+      </MenuTrigger>
+      <MenuPanel
         data-element-id="tag-filter-menu"
         anchor="bottom end"
-        className={joinClassNames(
-          panelClassName,
-          "flex flex-col absolute start-0 z-20 mt-2 w-56 rounded-xl bg-white dark:bg-[--main-dark-popup-color] dark:border-slate-700 shadow-lg border border-slate-200 focus:outline-none !overflow-hidden",
-        )}
+        line="slate"
+        placement="start"
+        layout="column"
+        fill="popup"
+        rounded="xl"
+        offset="2"
+        layer="20"
+        width="56"
+        quiet
+        shadow="lg"
+        className={joinClassNames("!overflow-hidden", panelClassName)}
       >
         <Stack
           space="1"
@@ -73,12 +96,19 @@ export function TagFilterMenuButton({
           padding="2"
           overflow="yAuto"
           scrollbar
-          className="max-h-[300px] overflow-x-hidden h-fit"
+          fitHeight
+          className="max-h-[300px] overflow-x-hidden"
         >
-          <input
+          <Field
             data-element-id="tag-filter-search-input"
             type="search"
-            className="placeholder:text-slate-600 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600 border-none bg-slate-100 dark:bg-white/10 w-full px-2 py-1.5 text-base sm:text-sm rounded-lg text-slate-900 dark:text-white"
+            variant="soft10"
+            layout="filled"
+            text="fine"
+            rounded="lg"
+            fullWidth
+            py="1.5"
+            px="2"
             placeholder={i18n._({
               id: "PTtf3y" /* Search tags... */,
             })}
@@ -94,7 +124,8 @@ export function TagFilterMenuButton({
                 cursor="default"
                 padding="2"
                 rounded="lg"
-                className="transition-all hover:bg-slate-100 dark:hover:bg-white/20"
+                transition="all"
+                className="hover:bg-slate-100 dark:hover:bg-white/20"
                 onClick={() => {
                   setTagsForFilter((previousTagsForFilter) =>
                     handleForEach.has(item.id)
@@ -125,20 +156,14 @@ export function TagFilterMenuButton({
         </Stack>
         {tagsForFilter.length > 0 &&
         (tagSearchText.trim() === "" || items.length > 0) ? (
-          <Stack
-            px="2"
-            py="1"
-            borderTop
-            className="border-gray-200 dark:border-gray-700"
-            fullWidth
-          >
+          <Stack px="2" py="1" borderTop line="gray" fullWidth>
             <Button
               data-element-id="tag-filter-clear-button"
               onClick={() => {
                 setTagsForFilter([]);
               }}
               fullWidth
-              className="py-1.5"
+              py="1.5"
               padding="chip"
               scale="sm"
               extraClassName="text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20"
@@ -149,7 +174,7 @@ export function TagFilterMenuButton({
             </Button>
           </Stack>
         ) : null}
-      </MenuItems>
-    </Menu>
+      </MenuPanel>
+    </Dropdown>
   );
 }

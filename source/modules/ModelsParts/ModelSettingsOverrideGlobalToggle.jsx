@@ -81,7 +81,8 @@ export function ModelSettingsOverrideGlobalToggle({
                 textSize="sm"
                 weight="semibold"
                 gap="2"
-                className="text-slate-900 leading-5 dark:text-white"
+                tone="strong"
+                leading="5"
               >
                 <Trans id="WUMeSt" /* System instruction */ />{" "}
                 <LinkButton

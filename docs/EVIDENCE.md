@@ -32,7 +32,8 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 | Regeneration `bb` (idioms, give-names, shared helpers, message comments) | `621d67ade1dd537035bdded8e4c15e1f3e961686973b3d567b823bd9997eaab0` |
 | Regeneration `bc` (more names chosen by reading) | `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402` |
 | Regeneration `be` (leftover names read by hand) | `48db6eda59ef88be45ffb88265b6836546a7dae70fb68c6f6e942656721b35d1` |
-| `bf` (second naming round, `more` table; active; full rebuild still to be run) | `41c4d47354c59e799f20e2bcb08f87b040121f71401fafc65aed63918e7fe6ba` |
+| `bf` (second naming round, `more` table; superseded) | `41c4d47354c59e799f20e2bcb08f87b040121f71401fafc65aed63918e7fe6ba` |
+| `bg` (looks pass, no leftover `process` imports; active; full rebuild still to be run) | `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4` |
 
 ## Matched
 
@@ -261,12 +262,17 @@ Results: the active tree is regeneration `ax`, digest `64c73cb5366743f91bcec7c15
 | `give-names.mjs` | Stand-in names (`value3`, `callback`, `flag2`) and minified props; hand choices in `scripts/hand-names.json` | 6595 variables renamed; the rest go to `hand-locals.mjs` |
 | `shared-helpers.mjs` | Private copies of the class joiner become `joinClassNames`; hand-inlined icons become the `@heroicons/react` icon with the same path | 18 joiners, 4 icons |
 | `message-comments.mjs` | Writes the English text beside every translation id, as a comment | 500 files, 5221 messages |
-| `hand-locals.mjs` | Runs last on the finished tree. Names chosen by reading each file, in `scripts/hand-locals.json`; setters, call results and list entries follow the name they belong to | 2424 names chosen (2053 in `locals`, 371 in `more`), 1056 followed, 10 generic names left on purpose |
+| `hand-locals.mjs` | Runs after the other naming passes. Names chosen by reading each file, in `scripts/hand-locals.json`; setters, call results and list entries follow the name they belong to | 2424 names chosen (2053 in `locals`, 371 in `more`), 1056 followed, 10 generic names left on purpose |
+| `looks.mjs` | Runs last. Long class lists and raw Headless UI menus, popovers, inputs and rows become components whose props say what the classes were for (names in `scripts/looks-table.mjs`) | 429 files; elements outside `components/ui` with 5 or more classes 1468 to 605 |
 
-Matched on this tree (`bf`, 2026-12-25, Linux sandbox, Node 24): unit tests 299 of 299 (six of them are skipped unless the original export is at `../src`), `check-tree` (1517 files, 0 issues), `orphans --strict` 0, `next build`, `npm test` (appearance on landing, trial and mobile dark, landing controls, trial text, multiline input, rich editor), and the mocked send-message check.
+Checked on this tree (`bg`, 2026-12-25, Linux sandbox, Node 24): unit tests 306 of 306 (six are skipped unless the original export is at `../src`), `check-tree` (1542 files, 0 issues), `orphans --strict` 0, `next build`, `npm test` (appearance entries 2701, 417, 2636), the mocked send-message check, `test-start` with the server running, and 2851 class combinations compared before and after the looks pass with 0 differences. Applying the looks pass again to the same input gives the same digest.
 
-`ba` was rebuilt from the original export on macOS (Node 22.23.5) by the owner: every check passed and the digest was the same as in the sandbox. For `bf` (and `be`) that full rebuild is still to be run.
+Not run on this tree: the full rebuild from the original export, and the signed-in comparison (`npm run test-account`). The signed-in comparison was clean on the first version of this round (39 screens, 22258 elements, 23 requests; and 12 screens, 6728 elements, 8 requests; 0 differences in both). The second looks round and the `process` import fix came after it.
+
+**Long commands go to the owner.** The full rebuild (13 minutes or more) and `npm run test-account` (about 14 minutes) are not run in the sandbox. Hand over the command and the expected output; the owner runs it and reports back.
+
+`ba` was rebuilt from the original export on macOS (Node 22.23.5) by the owner: every check passed and the digest was the same as in the sandbox. For `be`, `bf` and `bg` that full rebuild has not been run.
 
 Second naming round (2026-12-25, `bf`): the remaining generic names were read in context and named in the `more` table of `scripts/hand-locals.json` (182 files). It runs after `locals`, and its places (`value#2`) count what `locals` leaves. Only names changed: the pass compares the code before and after and stops on any other difference. Less certain names, inferred from little context: `isAppDialogOpen`, `recordPromptUse`, `isRequestPending`, `lastLicenseReminderAt`, the `pluginID` in `ChatComposer` and the `tag` in the training examples. A formatting check on the 89 multi-line objects that contain a renamed variable found none that a rebuild would be expected to lay out differently.
 
-Not verified: screens behind a login, live AI providers, cloud sync, licence activation and payments are not opened by any check. Names are inferred, and 10 local variables (in 9 files, named `value` or `handler`) keep that name because it is accurate there or is the real prop name. The previous record said 406 in 199 files; a recount before this round found 380 in 189, and the difference is not explained.
+Not verified: live AI providers, real cloud sync, licence activation and payments. Screens behind a login are only compared with a made-up account and fixed answers. Names are inferred, and 10 local variables (in 9 files, named `value` or `handler`) keep that name because it is accurate there or is the real prop name. The previous record said 406 in 199 files; a recount before this round found 380 in 189, and the difference is not explained.

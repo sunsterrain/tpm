@@ -4,19 +4,17 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatPage.jsx";
 import { WidthHeightView } from "../providers/ModelSelector.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import {
-  Combobox,
-  ComboboxButton,
-  ComboboxInput,
-  ComboboxOptions,
-  ComboboxOption,
-} from "@headlessui/react";
+import { Combobox, ComboboxButton } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { ComboboxField } from "../components/ui/ComboboxField.jsx";
+import { OptionList } from "../components/ui/OptionList.jsx";
+import { OptionRow } from "../components/ui/OptionRow.jsx";
 export function AgentSelector({
   allAgents,
   selectedAgentID,
@@ -55,13 +53,20 @@ export function AgentSelector({
         fullWidth
         align="none"
       >
-        <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
+        <Box
+          insetTo="middle"
+          position="absolute"
+          clickThrough
+          ps="0.5"
+          edge="start2"
+          className="transform"
+        >
           {found ? (
             <ResolvedImageAndCharacterAvatar character={found} size="size7" />
           ) : (
             <ResolvedImageAndCharacterAvatar size="size7" />
           )}
-        </div>
+        </Box>
         <ComboboxButton
           data-element-id="agent-select-button"
           disabled={disabled || allAgents.length === 0}
@@ -72,7 +77,7 @@ export function AgentSelector({
           </ScreenReaderText>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
-        <ComboboxInput
+        <ComboboxField
           data-element-id="agent-search-input"
           disabled={disabled || allAgents.length === 0}
           displayValue={(agent) => agent?.title || ""}
@@ -86,20 +91,38 @@ export function AgentSelector({
                   id: "-7s4fw" /* Search agents */,
                 })
           }
+          variant="soft15"
+          layout="filled"
+          dimmedWhenDisabled="dark"
+          greyWhenDisabled
+          rounded="xl"
+          text="base"
+          font="normal"
+          pe="2"
+          leading="normal"
+          growWide
+          py={size === "small" ? "3" : "2.5"}
+          scaleSm={size === "small" ? "sm" : undefined}
           className={joinClassNames(
+            "ps-[45px]",
             found?.id === "" ? "italic" : "",
-            "flex-grow disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl ps-[45px] pe-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 font-normal leading-normal",
-            size === "small" ? "text-base sm:text-sm py-3" : "text-base py-2.5",
           )}
         />
       </Row>
-      <ComboboxOptions
+      <OptionList
         data-element-id="agent-select-options"
         anchor={{
           to: "bottom start",
           gap: 10,
         }}
-        className="flex flex-col ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none overflow-hidden p-2 absolute z-20 [--anchor-max-height:300px]"
+        surface="popup"
+        layout="column"
+        rounded="xl"
+        padding="2"
+        placement="floating"
+        layer="20"
+        scroll="hidden"
+        className="[--anchor-max-height:300px]"
         modal={false}
         style={{
           width: "var(--input-width)",
@@ -107,20 +130,32 @@ export function AgentSelector({
       >
         <Stack overflow="auto" scrollbar>
           {items.map((character) => (
-            <ComboboxOption
+            <OptionRow
               data-element-id="agents-picker-option"
               data-element-key={character.id}
-              className="group text-slate-900 dark:text-white relative cursor-default select-none p-2 rounded-xl"
+              tone="strong"
+              padding="2"
+              cursor="default"
+              group
+              noSelect
+              position="relative"
+              className="rounded-xl"
               value={character}
               key={character.id}
             >
               {({ selected, focus }) => (
                 <>
-                  <span
-                    className={joinClassNames(
-                      focus ? "bg-slate-900/10 dark:bg-white/20" : "",
-                      "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
-                    )}
+                  <Text
+                    underneath="hover"
+                    layout="row"
+                    rounded="xl"
+                    position="absolute"
+                    fullWidth
+                    edges="row"
+                    pe="2"
+                    insetTo="end"
+                    behind
+                    className={focus ? "bg-slate-900/10 dark:bg-white/20" : ""}
                   />
                   <Row gap="2">
                     <ResolvedImageAndCharacterAvatar
@@ -132,23 +167,30 @@ export function AgentSelector({
                       truncate
                       block
                       antialiased
-                      className={joinClassNames(
-                        character.id === "" ? "italic" : "",
-                        selected ? "font-semibold" : "font-normal",
-                        size === "small" ? "text-base sm:text-sm" : "text-base",
-                      )}
+                      scale="base"
+                      italic={character.id === ""}
+                      weight={selected ? "semibold" : "normal"}
+                      className={size === "small" ? "sm:text-sm" : ""}
                     >
                       {character.title}
                     </Text>
                   </Row>
                   {selected ? (
-                    <span className="text-blue-600 dark:text-blue-500 absolute inset-y-0 end-0 flex items-center pe-2">
+                    <Text
+                      layout="row"
+                      tone="accent"
+                      position="absolute"
+                      edges="row"
+                      pe="2"
+                      insetTo="end"
+                      className="dark:text-blue-500"
+                    >
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    </Text>
                   ) : null}
                 </>
               )}
-            </ComboboxOption>
+            </OptionRow>
           ))}
           {items.length === 0 && text !== "" && (
             <Stack
@@ -156,10 +198,9 @@ export function AgentSelector({
               textAlign="center"
               antialiased
               cursor="default"
-              className={joinClassNames(
-                "text-slate-600 dark:text-slate-400",
-                size === "small" ? "text-base sm:text-sm" : "text-base",
-              )}
+              tone="body"
+              textSize="base"
+              className={size === "small" ? "sm:text-sm" : ""}
             >
               <Trans
                 id="28GBZq"
@@ -170,7 +211,7 @@ export function AgentSelector({
             </Stack>
           )}
         </Stack>
-      </ComboboxOptions>
+      </OptionList>
     </Combobox>
   );
 }

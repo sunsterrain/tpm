@@ -7,6 +7,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { CenteredTitle } from "../components/blocks/CenteredTitle.jsx";
+import { Anchor } from "../components/ui/Anchor.jsx";
 export function MacAppDialog() {
   const [isDismissed, setIsDismissed] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -41,16 +42,27 @@ export function MacAppDialog() {
         />
       </Stack>
       <CenteredActions mt="4" gap="2">
-        <a
+        <Anchor
           data-element-id="mac-app-download-link"
           target="_blank"
           href="https://www.typingmind.com/apps"
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
+          layout="inlineRow"
+          tone="white"
+          scale="sm"
+          weight="medium"
+          rounded="md"
+          px="4"
+          py="2"
+          fill="accent"
+          line="transparent"
+          border
+          shadow="sm"
+          className="hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
         >
           <span>
             <Trans id="mA9qRK" /* Upgrade to PWA desktop app */ />
           </span>
-        </a>
+        </Anchor>
         <Button
           data-element-id="mac-app-dismiss-button"
           onClick={() => {
@@ -65,7 +77,12 @@ export function MacAppDialog() {
           scale="sm"
           padding="md"
           border
-          className="border-transparent shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-500"
+          tone="white"
+          line="transparent"
+          shadow="sm"
+          hoverFill="grayDeep"
+          focusRingColor="gray"
+          className="bg-gray-600 disabled:bg-gray-500"
         >
           <span>
             <Trans id="Dd7YLj" /* Maybe later */ />

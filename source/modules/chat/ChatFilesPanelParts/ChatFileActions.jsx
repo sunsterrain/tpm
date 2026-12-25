@@ -25,7 +25,7 @@ import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.
 import { defaultExportSelections, formatBytes } from "../../ChatUtilities.jsx";
 import { useSession } from "../../Session.jsx";
 import { i18n } from "@lingui/core";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { Text } from "../../components/ui/Text.jsx";
@@ -38,6 +38,9 @@ import { Button } from "../../components/ui/Button.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { Dropdown } from "../../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
 export function ChatFileActions({
   attachments,
   internalDataSize,
@@ -175,15 +178,14 @@ export function ChatFileActions({
   const buttonClassName =
     "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-sm flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 disabled:opacity-50 disabled:cursor-not-allowed";
   const renderMenu = (attachment, className) => (
-    <Menu
-      as="div"
-      className="relative"
+    <Dropdown
+      position="relative"
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => event.stopPropagation()}
     >
       {({ close }) => (
         <>
-          <MenuButton
+          <MenuTrigger
             data-element-id="chat-files-actions-menu-button"
             aria-label={i18n._({
               id: "JcD7qf" /* More actions */,
@@ -192,17 +194,28 @@ export function ChatFileActions({
             data-tooltip-content={i18n._({
               id: "7L01XJ" /* Actions */,
             })}
+            layout="rowCenter"
+            rounded="lg"
+            transition="colors"
+            padding="iconMd"
+            box="square"
             className={joinClassNames(
-              "p-2 aspect-square rounded-lg transition-colors flex items-center justify-center data-[open]:bg-slate-900/15 dark:data-[open]:bg-white/15",
+              "data-[open]:bg-slate-900/15 dark:data-[open]:bg-white/15",
               className,
             )}
           >
             <MoreVerticalIcon className="w-4 h-4" />
-          </MenuButton>
-          <MenuItems
+          </MenuTrigger>
+          <MenuPanel
             data-element-id="chat-files-actions-menu"
             anchor="bottom end"
-            className="mt-1 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] z-[80] w-[200px] rounded-[16px] bg-white shadow-lg focus:outline-none"
+            surface="popup"
+            rounded="panel"
+            padding="2"
+            anchorGap="4"
+            offset="1"
+            layer="80"
+            width="200"
           >
             <MenuItem>
               <button
@@ -230,10 +243,8 @@ export function ChatFileActions({
             {onDelete ? (
               <ConfirmationButton
                 data-element-id="chat-files-delete-menu-item"
-                className={joinClassNames(
-                  buttonClassName,
-                  "text-red-600 dark:text-red-400",
-                )}
+                tone="danger"
+                className={joinClassNames(buttonClassName)}
                 onConfirmed={() => {
                   close();
                   onDelete(attachment);
@@ -243,10 +254,10 @@ export function ChatFileActions({
                 <Trans id="cnGeoo" /* Delete */ />
               </ConfirmationButton>
             ) : null}
-          </MenuItems>
+          </MenuPanel>
         </>
       )}
-    </Menu>
+    </Dropdown>
   );
   const getCenteredRowNode = (attachment, { iconClassName }) =>
     attachment.internal ? (
@@ -310,7 +321,7 @@ export function ChatFileActions({
   return (
     <Column data-element-id="chat-files-filter-list" gap="4">
       <Row gap="2">
-        <Row gap="1.5" overflow="xAuto" className="no-scrollbar grow">
+        <Row gap="1.5" overflow="xAuto" growToFill className="no-scrollbar">
           {items.map((item) => {
             const matches = id === item.id;
             return (
@@ -327,12 +338,12 @@ export function ChatFileActions({
                 padding="compact"
                 wrap="nowrap"
                 outlineOffset
-                className={joinClassNames(
-                  "focus-visible:outline-blue-500",
+                outlineColor="blueBright"
+                className={
                   matches
                     ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                    : "text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:hover:text-white dark:bg-gray-700 dark:hover:bg-gray-600",
-                )}
+                    : "text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:hover:text-white dark:bg-gray-700 dark:hover:bg-gray-600"
+                }
                 key={item.id}
               >
                 {item.label}
@@ -411,12 +422,7 @@ export function ChatFileActions({
         />
       ) : null}
       {visibleFiles.length === 0 ? (
-        <Stack
-          py="10"
-          textAlign="center"
-          textSize="sm"
-          className="text-slate-500 dark:text-slate-400"
-        >
+        <Stack py="10" textAlign="center" textSize="sm" tone="soft">
           {fileEntries.length === 0 ? (
             <Trans id="hxASOt" /* No files in this chat yet. */ />
           ) : (
@@ -442,10 +448,10 @@ export function ChatFileActions({
               bordered
               squareAspect
               group
-              className={joinClassNames(
-                "bg-slate-100 dark:bg-white/10 border-slate-200 dark:border-white/15",
-                attachment.internal ? "cursor-default" : "cursor-pointer",
-              )}
+              fill="slate"
+              line="slateLight"
+              cursor={attachment.internal ? "default" : "pointer"}
+              className="dark:border-white/15"
               role={attachment.internal ? undefined : "button"}
               tabIndex={attachment.internal ? undefined : 0}
               onClick={() => openFileMessage(attachment)}
@@ -468,7 +474,8 @@ export function ChatFileActions({
               {isMediaMimeType(attachment.metadata?.type) ? null : (
                 <Stack
                   position="absolute"
-                  className="inset-x-0 bottom-0"
+                  insetTo="bottom"
+                  className="inset-x-0"
                   px="2"
                   pb="2"
                   textAlign="center"
@@ -477,7 +484,7 @@ export function ChatFileActions({
                     block
                     scale="xs"
                     weight="medium"
-                    className="text-slate-700 dark:text-slate-200"
+                    tone="heading"
                     truncate
                   >
                     {attachment.metadata?.name ||
@@ -494,18 +501,37 @@ export function ChatFileActions({
               )}
               {attachment.internal ? null : (
                 <>
-                  <div className="absolute top-1.5 end-1.5 w-6 h-6 rounded-md bg-white/90 dark:bg-black/60 flex items-center justify-center">
+                  <Stack
+                    box="6"
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    position="absolute"
+                    rounded="md"
+                    className="top-1.5 end-1.5 bg-white/90 dark:bg-black/60"
+                  >
                     {renderText(attachment)}
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between gap-1">
-                    <Text className="text-white" scale="xs" truncate>
+                  </Stack>
+                  <Stack
+                    layout="row"
+                    align="end"
+                    justify="between"
+                    gap="1"
+                    position="absolute"
+                    padding="1.5"
+                    transition="opacity"
+                    opacity="none"
+                    insetTo="bottom"
+                    className="inset-x-0 bg-gradient-to-t from-black/60 to-transparent group-hover:opacity-100"
+                  >
+                    <Text tone="white" scale="xs" truncate>
                       {attachment.metadata?.name || ""}
                     </Text>
                     {renderMenu(
                       attachment,
                       "text-white hover:bg-white/20 active:bg-white/30 shrink-0",
                     )}
-                  </div>
+                  </Stack>
                 </>
               )}
             </Stack>
@@ -514,10 +540,15 @@ export function ChatFileActions({
       ) : (
         <DividedColumn>
           {visibleFiles.map((attachment) => (
-            <div
+            <Stack
               data-element-id="chat-files-item"
               data-element-key={attachment.key}
-              className="hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/15 dark:active:bg-white/20 flex items-center justify-between sm:gap-2 hover:rounded-xl transition-all"
+              layout="row"
+              align="center"
+              justify="between"
+              gapSm="2"
+              transition="all"
+              className="hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/15 dark:active:bg-white/20 hover:rounded-xl"
               key={attachment.key}
             >
               <button
@@ -534,19 +565,20 @@ export function ChatFileActions({
                     }
                   : {})}
               >
-                <span className="w-9 h-9 shrink-0 rounded-lg overflow-hidden bg-slate-900/5 dark:bg-white/10 flex items-center justify-center">
+                <Text
+                  layout="row"
+                  fill="slateGlassFaint"
+                  box="9"
+                  noShrink
+                  rounded="lg"
+                  overflowHidden
+                  justify="center"
+                >
                   {getCenteredRowNode(attachment, {
                     iconClassName: "w-4 h-4 text-slate-500 dark:text-slate-400",
                   })}
-                </span>
-                <Text
-                  layout="start"
-                  grow
-                  minZero
-                  flex
-                  className="flex-col"
-                  gap="0.5"
-                >
+                </Text>
+                <Text layout="start" grow minZero flex column gap="0.5">
                   <Text weight="medium" scale="sm" truncate>
                     {attachment.metadata?.name ||
                       i18n._({
@@ -567,7 +599,7 @@ export function ChatFileActions({
                   )}
                 </Row>
               )}
-            </div>
+            </Stack>
           ))}
         </DividedColumn>
       )}

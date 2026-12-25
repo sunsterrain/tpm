@@ -8,12 +8,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useStoredUserPrompts } from "../state/SyncResponseParser.jsx";
 import { useOrganizationUsageMetrics } from "../account/OrganizationUsageMetricsHook.jsx";
-import {
-  Combobox,
-  ComboboxInput,
-  ComboboxOptions,
-  ComboboxOption,
-} from "@headlessui/react";
+import { Combobox, ComboboxOption } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useMemo, useRef, useState } from "react";
@@ -23,6 +18,9 @@ import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { ComboboxField } from "../components/ui/ComboboxField.jsx";
+import { OptionList } from "../components/ui/OptionList.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
   const organizationUsageMetrics = useOrganizationUsageMetrics();
   const [storedUserPrompts, setStoredUserPrompts] = useStoredUserPrompts(null);
@@ -114,7 +112,8 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
         {matches ? (
           <Paragraph
             layout="center"
-            className="text-red-600 dark:text-red-500"
+            tone="red"
+            className="dark:text-red-500"
             py="4"
           >
             <Trans
@@ -136,9 +135,21 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
               position="relative"
               className="h-[44px]"
             >
-              <ComboboxInput
+              <ComboboxField
                 data-element-id="prompt-library-combobox-search-input"
-                className="ps-9 border-none w-full h-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base font-normal leading-normal"
+                layout="filled"
+                tone="strong"
+                hint="slate"
+                rounded="xl"
+                fullWidth
+                text="base"
+                font="normal"
+                ps="9"
+                fill="slatePlain"
+                leading="normal"
+                fullHeight
+                p="2"
+                className="dark:bg-slate-950"
                 type="search"
                 autoFocus={true}
                 onChange={(event) => {
@@ -165,18 +176,25 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
               />
             </Stack>
             <Stack scrollbar className="h-48" overflow="auto">
-              <ComboboxOptions
+              <OptionList
                 data-element-id="prompt-library-combobox-list"
                 as="div"
                 static={true}
-                className="w-full py-1 text-base focus:outline-none sm:text-sm"
+                textSize="fine"
+                padding="y1"
+                width="full"
+                quiet
               >
                 {matches ? (
-                  <p className="text-center text-red-600 dark:text-red-500">
+                  <Paragraph
+                    tone="red"
+                    layout="center"
+                    className="dark:text-red-500"
+                  >
                     <Trans
                       id="m1DS6L" /* Please login to see all available prompts */
                     />
-                  </p>
+                  </Paragraph>
                 ) : null}
                 {matches ? null : text.length > 0 &&
                   matchingPrompts.length === 0 ? (
@@ -209,7 +227,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                             gap="2"
                           >
                             <Stack
-                              className="text-slate-900 dark:text-white"
+                              tone="strong"
                               textSize="base"
                               weight="normal"
                               extraClassName="leading-normal"
@@ -221,7 +239,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                             </Stack>
                             <Stack
                               textSize="xs"
-                              className="text-slate-600 dark:text-slate-400"
+                              tone="body"
                               weight="normal"
                               truncate
                               fullWidth
@@ -229,7 +247,11 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               {item.description}
                             </Stack>
                           </Row>
-                          <div className="group-hover:opacity-100 opacity-100 sm:opacity-0 p-1">
+                          <Box
+                            padding="1"
+                            opacity="full"
+                            className="group-hover:opacity-100 sm:opacity-0"
+                          >
                             <IconButton
                               data-element-id="prompt-library-combobox-preview-button"
                               data-element-key={item.id}
@@ -255,13 +277,13 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               <EyeIcon className="w-4 h-4 shrink-0" />
                               <Trans id="rdUucN" /* Preview */ />
                             </IconButton>
-                          </div>
+                          </Box>
                         </SplitRow>
                       </ComboboxOption>
                     ))}
                   </div>
                 )}
-              </ComboboxOptions>
+              </OptionList>
             </Stack>
           </>
         )}

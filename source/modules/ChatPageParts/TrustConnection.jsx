@@ -138,7 +138,10 @@ export function TrustConnection({
           </WarningAlert>
           <ThemedButton
             data-element-id="login-connection-trust-start-over-button"
-            className="mt-4 !h-11 w-full !text-sm"
+            fullWidth
+            text="sm"
+            height="11"
+            mt="4"
             theme="slate"
             onClick={onStartOver}
           >
@@ -237,7 +240,9 @@ export function TrustConnection({
               data-element-id="login-connection-trust-submit-button"
               type="submit"
               theme="slate"
-              className="w-full !h-11 !text-sm"
+              fullWidth
+              text="sm"
+              height="11"
               disabled={!_}
             >
               {readOnly ? <LoadingSpinner /> : null}
@@ -246,7 +251,9 @@ export function TrustConnection({
             <ThemedButton
               data-element-id="login-connection-trust-cancel-button"
               theme="transparent"
-              className="w-full !h-11 !text-sm"
+              fullWidth
+              text="sm"
+              height="11"
               onClick={onStartOver}
               disabled={readOnly}
             >

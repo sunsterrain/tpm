@@ -12,6 +12,8 @@ import { SmallFaintSpan } from "../components/common/SmallFaintSpan.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { Label } from "../components/ui/Label.jsx";
+import { SummaryLine } from "../components/ui/SummaryLine.jsx";
 export function SettingsSyncOptionCheckbox() {
   const [syncSettingsEnabledMap, setSyncSettingsEnabledMap] =
     useSyncSettingsEnabledMap({});
@@ -21,9 +23,16 @@ export function SettingsSyncOptionCheckbox() {
   const { scheduleSync } = useSession();
   return (
     <details className="group gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl">
-      <summary className="cursor-pointer p-4 -mb-4 flex flex-row items-center justify-between gap-2">
-        <Text flex className="flex-col" gap="2">
-          <Text className="leading-none" scale="base" weight="medium">
+      <SummaryLine
+        layout="row"
+        gap="2"
+        padding="4"
+        justify="between"
+        cursor="pointer"
+        className="-mb-4 flex-row"
+      >
+        <Text flex column gap="2">
+          <Text leading="none" scale="base" weight="medium">
             <Trans id="sfnZ-f" /* Sync Settings */ />
           </Text>
           <SmallFaintSpan>
@@ -33,7 +42,7 @@ export function SettingsSyncOptionCheckbox() {
           </SmallFaintSpan>
         </Text>
         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
-      </summary>
+      </SummaryLine>
       <ResponsiveGrid
         columns={{
           base: 1,
@@ -52,9 +61,11 @@ export function SettingsSyncOptionCheckbox() {
             syncSettingsEnabledMap[syncOptionSection.id] ??
             defaultExportSelections[syncOptionSection.id];
           return (
-            <label
+            <Label
+              layout="row"
+              align="center"
+              gapX="2"
               className={joinClassNames(
-                "flex items-center gap-x-2",
                 syncOptionSection.fullWidth && "xs:col-span-2",
               )}
               key={syncOptionSection.id}
@@ -67,7 +78,8 @@ export function SettingsSyncOptionCheckbox() {
                 scale="box"
                 rounded="lg"
                 layout="none"
-                className="appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+                focusLine="none"
+                plainLook
                 checked={isChecked}
                 onChange={() => {
                   setSyncSettingsEnabledMap({
@@ -78,7 +90,7 @@ export function SettingsSyncOptionCheckbox() {
                 }}
               />
               <span>{i18n._(syncOptionSection.label)}</span>
-            </label>
+            </Label>
           );
         })}
       </ResponsiveGrid>

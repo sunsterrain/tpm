@@ -12,6 +12,7 @@ import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { ProseBlock } from "../components/common/ProseBlock.jsx";
+import { Box } from "../components/ui/Box.jsx";
 export function LoginPageLayout({ hostConfig }) {
   const loginMessage = hostConfig?.metadata?.loginMessage;
   const matches = loginMessage?.trim()?.length > 0;
@@ -23,9 +24,16 @@ export function LoginPageLayout({ hostConfig }) {
         "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto",
       )}
     >
-      <div
+      <Box
         data-element-id="login-container"
-        className="antialiased w-full max-w-md m-auto bg-white dark:bg-white/5 p-6 sm:p-8 rounded-2xl"
+        fill="glass"
+        fullWidth
+        padding="6"
+        rounded="2xl"
+        paddingSm="8"
+        antialiased
+        maxWidth="md"
+        className="m-auto"
       >
         <Stack textAlign="center" mb="6">
           <Stack mb="4" layout="inline" align="center" gapX="2" rounded="lg">
@@ -46,7 +54,7 @@ export function LoginPageLayout({ hostConfig }) {
             window.location.reload();
           }}
         />
-      </div>
+      </Box>
       <Tooltip
         id="global"
         style={{
@@ -55,9 +63,13 @@ export function LoginPageLayout({ hostConfig }) {
         }}
       />
       {matches ? (
-        <div
+        <Stack
           data-element-id="login-message"
-          className="grid place-items-center md:overflow-y-auto max-w-full px-2 md:px-10"
+          layout="grid"
+          pxMd="10"
+          px="2"
+          maxWidth="full"
+          className="place-items-center md:overflow-y-auto"
           style={{
             msOverflowStyle: "none",
             scrollbarWidth: "none",
@@ -73,7 +85,7 @@ export function LoginPageLayout({ hostConfig }) {
               {loginMessage}
             </MathRenderer>
           </ProseBlock>
-        </div>
+        </Stack>
       ) : null}
     </div>
   );

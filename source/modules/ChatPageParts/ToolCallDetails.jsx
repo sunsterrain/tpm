@@ -23,6 +23,7 @@ import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
+import { CodeText } from "../components/ui/CodeText.jsx";
 export function ToolCallDetails({
   toolCall,
   lookupPluginByCallParam,
@@ -110,9 +111,16 @@ export function ToolCallDetails({
                 })}
             </h3>
             {toolCall.function?.name ? (
-              <code className="mt-0.5 block break-all text-xs leading-4 text-slate-500 dark:text-slate-400">
+              <CodeText
+                tone="soft"
+                scale="xs"
+                block
+                mt="0.5"
+                breakAll
+                className="leading-4"
+              >
                 {toolCall.function.name}
-              </code>
+              </CodeText>
             ) : null}
           </Stack>
         </Row>
@@ -141,7 +149,7 @@ export function ToolCallDetails({
                 ·
               </Text>
               <Text
-                className="tabular-nums"
+                tabular
                 tone="soft"
                 data-tooltip-id="global"
                 data-tooltip-content={translate({
@@ -234,7 +242,8 @@ export function ToolCallDetails({
           overflow="hidden"
           rounded="xl"
           bordered
-          className="border-red-200 dark:border-red-900"
+          line="danger"
+          className="dark:border-red-900"
           aria-label={translate({
             id: "SlfejT" /* Error */,
           })}
@@ -244,7 +253,9 @@ export function ToolCallDetails({
             px="4"
             py="2"
             borderBottom
-            className="border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30"
+            line="danger"
+            fill="danger"
+            className="dark:border-red-900 dark:bg-red-950/30"
           >
             <Heading
               level={4}

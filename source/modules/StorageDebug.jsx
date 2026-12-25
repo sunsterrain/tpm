@@ -14,6 +14,9 @@ import { Heading } from "./components/ui/Heading.jsx";
 import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { CompactTableHeaderCell } from "./components/common/CompactTableHeaderCell.jsx";
 import { PaddedCellCompact } from "./components/common/PaddedCellCompact.jsx";
+import { Box } from "./components/ui/Box.jsx";
+import { Button } from "./components/ui/Button.jsx";
+import { TableCell } from "./components/ui/TableCell.jsx";
 const StorageDebug = () => {
   const [state, setState] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -174,25 +177,46 @@ const StorageDebug = () => {
   if (isLoading)
     return (
       <Stack layout="row" align="center" justify="center" className="h-48">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 dark:border-blue-400" />
+        <Box
+          box="8"
+          rounded="full"
+          line="blue"
+          className="animate-spin border-b-2 dark:border-blue-400"
+        />
       </Stack>
     );
   if (!state)
     return (
-      <div className="p-2 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-sm rounded">
+      <Box
+        tone="dangerInk"
+        padding="2"
+        rounded="base"
+        textSize="sm"
+        className="bg-red-100 dark:bg-red-900/30"
+      >
         {i18n._({
           id: "3Smluc" /* Error loading localStorage data */,
         })}
-      </div>
+      </Box>
     );
   const LocalizedFileSizeFormatterResult = LocalizedFileSizeFormatter(
     state.totalLocalBytes,
   );
   const length = state.localItems.length;
   return (
-    <Stack className="max-w-4xl" mx="auto" padding="2" space="4">
+    <Stack maxWidth="4xl" mx="auto" padding="2" space="4">
       {uRL ? (
-        <div className="bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 text-xs text-gray-600 dark:text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
+        <Stack
+          layout="wrap"
+          tone="grayLight"
+          fill="grayLight"
+          rounded="base"
+          textSize="xs"
+          gapX="4"
+          gapY="1"
+          px="3"
+          py="2"
+        >
           <span>
             <Text tone="faintGray">
               {i18n._({
@@ -224,15 +248,9 @@ const StorageDebug = () => {
                 id: "eOtMnD" /* LocalStorage: */,
               })}
             </Text>{" "}
-            <span
-              className={
-                uRL.localStorageAvailable
-                  ? "text-green-600 dark:text-green-400"
-                  : "text-red-600 dark:text-red-400"
-              }
-            >
+            <Text tone={uRL.localStorageAvailable ? "positive" : "danger"}>
               {uRL.localStorageAvailable ? "✓" : "✗"}
-            </span>
+            </Text>
           </span>
           <span>
             <Text tone="faintGray">
@@ -240,32 +258,23 @@ const StorageDebug = () => {
                 id: "bV4ePT" /* IndexedDB: */,
               })}
             </Text>{" "}
-            <span
-              className={
-                uRL.indexedDBAvailable
-                  ? "text-green-600 dark:text-green-400"
-                  : "text-red-600 dark:text-red-400"
-              }
-            >
+            <Text tone={uRL.indexedDBAvailable ? "positive" : "danger"}>
               {uRL.indexedDBAvailable ? "✓" : "✗"}
-            </span>
+            </Text>
           </span>
-        </div>
+        </Stack>
       ) : null}
-      <div className="bg-white dark:bg-gray-900 rounded shadow-sm">
+      <Box rounded="base" fill="white" shadow="sm" className="dark:bg-gray-900">
         <SplitRow
           px="3"
           py="2"
-          className="bg-gray-50 dark:bg-gray-800"
+          fill="grayFaint"
+          className="dark:bg-gray-800"
           borderBottom
           extraClassName="dark:border-gray-700"
         >
           <div>
-            <Heading
-              scale="sm"
-              weight="medium"
-              className="text-gray-700 dark:text-gray-200"
-            >
+            <Heading scale="sm" weight="medium" tone="grayBody">
               {i18n._({
                 id: "E1NZ-o" /* Top 15 localStorage Items */,
               })}
@@ -279,14 +288,14 @@ const StorageDebug = () => {
               })}
             </Paragraph>
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400">
+          <Box tone="grayMuted" textSize="xs">
             {i18n._({
               id: "GFMj49" /* {localItemCount} items */,
               values: {
                 localItemCount: length,
               },
             })}
-          </div>
+          </Box>
         </SplitRow>
         <Stack overflow="xAuto">
           <table className="w-full text-xs">
@@ -321,49 +330,61 @@ const StorageDebug = () => {
                   className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                   key={localItem.key}
                 >
-                  <td className="px-3 py-2 text-gray-500 dark:text-gray-400">
+                  <TableCell tone="grayMuted" px="3" py="2">
                     {index + 1}
-                  </td>
+                  </TableCell>
                   <PaddedCellCompact>
-                    <div
-                      className="font-medium text-gray-700 dark:text-gray-200 truncate max-w-[220px]"
+                    <Box
+                      tone="grayBody"
+                      weight="medium"
+                      truncate
+                      className="max-w-[220px]"
                       title={localItem.key}
                     >
                       {localItem.key}
-                    </div>
-                    <div className="text-[11px] text-gray-400 truncate max-w-[220px]">
+                    </Box>
+                    <Box
+                      textSize="fine"
+                      truncate
+                      tone="grayFaint"
+                      className="max-w-[220px]"
+                    >
                       {localItem.label}
-                    </div>
+                    </Box>
                   </PaddedCellCompact>
-                  <td className="px-3 py-2 text-gray-600 dark:text-gray-300">
+                  <TableCell tone="grayLight" px="3" py="2">
                     {LocalizedFileSizeFormatter(localItem.sizeInBytes)}
-                  </td>
+                  </TableCell>
                   <PaddedCellCompact>
                     {localItem.isChatKey || localItem.isBlobKey ? (
                       <WrappingRow gap="2">
                         {localItem.isChatKey ? (
-                          <button
+                          <Button
                             data-element-id="storage-report-export-chat-button"
                             type="button"
-                            className="text-blue-600 hover:underline text-xs"
+                            scale="xs"
+                            tone="accent"
+                            underlineOnHover
                             onClick={() => handleAppendChild(localItem.data)}
                           >
                             {i18n._({
                               id: "GS-Mus" /* Export */,
                             })}
-                          </button>
+                          </Button>
                         ) : null}
-                        <button
+                        <Button
                           data-element-id="storage-report-delete-item-button"
                           type="button"
-                          className="text-red-600 hover:underline text-xs"
+                          scale="xs"
+                          tone="red"
+                          underlineOnHover
                           disabled={isDisabled}
                           onClick={() => handleDownload(localItem)}
                         >
                           {i18n._({
                             id: "cnGeoo" /* Delete */,
                           })}
-                        </button>
+                        </Button>
                       </WrappingRow>
                     ) : (
                       <span className="text-gray-400">—</span>
@@ -374,7 +395,7 @@ const StorageDebug = () => {
             </tbody>
           </table>
         </Stack>
-      </div>
+      </Box>
     </Stack>
   );
 };

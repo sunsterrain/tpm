@@ -17,12 +17,9 @@ export function ToggleKbButton({ enableKB, setEnableKB, onTrack }) {
       layout="inlineCenter"
       gap="1.5"
       position="relative"
-      className={joinClassNames(
-        "focus-visible:outline-blue-600 h-9",
-        enableKB
-          ? "bg-blue-200 dark:bg-blue-800 text-blue-600 dark:text-blue-200 hover:bg-blue-300 active:bg-blue-400 hover:bg-blue-300/80 active:bg-blue-400/80 w-9"
-          : "text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 w-9 ",
-      )}
+      box="9"
+      outlineColor="blue"
+      variant={enableKB ? "tinted" : "menu"}
       data-tooltip-content={
         enableKB
           ? i18n._({

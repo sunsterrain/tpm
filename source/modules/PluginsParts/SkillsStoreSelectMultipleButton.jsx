@@ -108,7 +108,7 @@ export function SkillsStoreSelectMultipleButton({
       transition="colors"
       box="square"
       noShrink
-      className="h-10"
+      h="10"
       data-tooltip-id="global"
       data-tooltip-content={translate({
         id: "xwI_lX" /* Select multiple */,
@@ -124,7 +124,9 @@ export function SkillsStoreSelectMultipleButton({
     <ThemedButton
       data-element-id="skills-store-add-button"
       onClick={() => onAddSkill()}
-      className="sm:w-fit w-full max-w-sm whitespace-nowrap"
+      fullWidth
+      nowrap
+      className="sm:w-fit max-w-sm"
     >
       <PlusIcon className="w-4 h-4 shrink-0" />
       <span>
@@ -134,7 +136,8 @@ export function SkillsStoreSelectMultipleButton({
   ) : null;
   return (
     <Column
-      className={joinClassNames(embedded && !plugin ? "" : "h-full min-h-0")}
+      fullHeight={!(embedded && !plugin)}
+      minHeightZero={!(embedded && !plugin)}
     >
       <LeadingHiddenView
         hidden={embedded}
@@ -169,7 +172,7 @@ export function SkillsStoreSelectMultipleButton({
             gap="2"
             noShrink
             pb="4"
-            className={joinClassNames(headerLeading ? "pt-4" : "")}
+            pt={headerLeading ? "4" : undefined}
           >
             <Row gap="2" textSize="base">
               <LinkButton
@@ -230,7 +233,7 @@ export function SkillsStoreSelectMultipleButton({
                 })}
                 disabled={isDisabled}
               />
-              <CenteredRow gap="2" className="whitespace-nowrap">
+              <CenteredRow gap="2" nowrap>
                 <ThemedButton
                   data-element-id="skills-store-install-selected-button"
                   onClick={async () => {

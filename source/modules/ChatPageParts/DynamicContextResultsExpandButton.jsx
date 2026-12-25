@@ -7,7 +7,6 @@ import {
   SearchResultDetails,
 } from "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -36,10 +35,9 @@ export function DynamicContextResultsExpandButton({ results }) {
           layout="rowStart"
           gap="2"
           scale="sm"
-          className={joinClassNames(
-            "text-gray-500 hover:underline",
-            isExpanded ? "flex w-full" : "inline-flex",
-          )}
+          tone="captionGray"
+          underlineOnHover
+          className={isExpanded ? "flex w-full" : "inline-flex"}
         >
           {hasMatchingResult2 ? (
             <>
@@ -75,7 +73,7 @@ export function DynamicContextResultsExpandButton({ results }) {
           )}
         </Button>
         {isExpanded ? (
-          <Stack className="ms-1" padding="2" textSize="xs" space="1">
+          <Stack ms="1" padding="2" textSize="xs" space="1">
             {results.map((contextResult) => {
               const localeString = (
                 contextResult.details?.result?.length || 0
@@ -89,13 +87,23 @@ export function DynamicContextResultsExpandButton({ results }) {
                   ) : contextResult.status === "error" ? (
                     <CloseIcon className="text-red-600 dark:text-red-500 h-5 w-5 shrink-0" />
                   ) : null}
-                  <span className="cursor-default bg-slate-900/10 dark:bg-white/10 text-slate-600 dark:text-white/70 px-1.5 py-0.5 text-xs rounded-md font-semibold capitalize">
+                  <Text
+                    fill="slateGlass"
+                    tone="captionSlate"
+                    scale="xs"
+                    weight="semibold"
+                    rounded="md"
+                    px="1.5"
+                    py="0.5"
+                    cursor="default"
+                    className="dark:text-white/70 capitalize"
+                  >
                     {dynamicContextSourceLabels[contextResult.source.type]
                       ? i18n._(
                           dynamicContextSourceLabels[contextResult.source.type],
                         )
                       : contextResult.source.type}
-                  </span>
+                  </Text>
                   <IconButton
                     data-element-id="dynamic-context-result-details-button"
                     data-element-key={contextResult.source.id}
@@ -104,7 +112,9 @@ export function DynamicContextResultsExpandButton({ results }) {
                     layout="rowCenter"
                     gap="2"
                     padding="icon"
-                    className="focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 -ms-1 hover:underline"
+                    outlineColor="slateMid"
+                    underlineOnHover
+                    className="dark:focus-visible:outline-slate-400 -ms-1"
                   >
                     <Text weight="medium">
                       {contextResult.source.name ||
@@ -113,14 +123,18 @@ export function DynamicContextResultsExpandButton({ results }) {
                         })}
                     </Text>
                     {contextResult.details?.result?.length ? (
-                      <span className="text-slate-500 dark:text-white/70 text-xs">
+                      <Text
+                        tone="slateMuted"
+                        scale="xs"
+                        className="dark:text-white/70"
+                      >
                         <Trans
                           id="8P3dUL"
                           /* ({charCount} chars) */ values={{
                             charCount: localeString,
                           }}
                         />
-                      </span>
+                      </Text>
                     ) : null}
                   </IconButton>
                 </Row>

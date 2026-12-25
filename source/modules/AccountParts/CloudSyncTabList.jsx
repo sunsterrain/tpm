@@ -29,6 +29,9 @@ import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx"
 import { Button } from "../components/ui/Button.jsx";
 import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 import { BackButton } from "../components/blocks/BackButton.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function CloudSyncTabList({
   licensePayload,
   allowCloudSubscription,
@@ -180,11 +183,14 @@ export function CloudSyncTabList({
               {selectedTab.id === "cloud-data" ? (
                 <>
                   {isDeleteDialogOpen ? (
-                    <div
-                      className={joinClassNames(
-                        loading ? "opacity-70" : "",
-                        "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl",
-                      )}
+                    <Box
+                      line="yellow"
+                      padding="4"
+                      rounded="xl"
+                      bordered
+                      fill="warning"
+                      opacity={loading ? "muted" : undefined}
+                      className="dark:bg-yellow-900/30"
                     >
                       <Row align="start" gap="3">
                         <WarningTriangleIcon
@@ -209,10 +215,22 @@ export function CloudSyncTabList({
                                 }}
                               />
                             </p>
-                            <input
+                            <Field
                               data-element-id="cloud-sync-clear-all-confirm-input"
                               type="text"
-                              className="sm:text-sm text-base border border-slate-300 dark:border-white/30 py-2.5 disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 px-3 grow sm:min-w-[300px] h-full rounded-lg"
+                              text="fine"
+                              greyWhenDisabled
+                              tone="strong"
+                              hint="slate"
+                              rounded="lg"
+                              padding="x3"
+                              fill="slatePlain"
+                              py="2.5"
+                              fullHeight
+                              lineColor="slate"
+                              bordered
+                              disabledCursor="default"
+                              className="dark:border-white/30 dark:bg-white/20 grow sm:min-w-[300px]"
                               value={confirmText}
                               onChange={(event) =>
                                 setConfirmText(event.target.value)
@@ -235,7 +253,8 @@ export function CloudSyncTabList({
                               position="relative"
                               overflowHidden
                               outlineOffset
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 bg-red-600 text-white focus-visible:outline-red-600"
+                              variant="red"
+                              greyWhenDisabled="light"
                               onClick={() => handleResetUserSettings()}
                               disabled={
                                 loading ||
@@ -254,9 +273,9 @@ export function CloudSyncTabList({
                                 />
                               </span>
                               {isBusy && (
-                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                                <Box edges="center" position="absolute">
                                   <LoadingSpinner />
-                                </div>
+                                </Box>
                               )}
                             </Button>
                             <Button
@@ -273,7 +292,11 @@ export function CloudSyncTabList({
                               position="relative"
                               overflowHidden
                               outlineOffset
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
+                              greyWhenDisabled="light"
+                              fill="ink"
+                              tone="white"
+                              outlineColor="slate"
+                              className="dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75"
                               onClick={() => {
                                 setShowClearAllWarning(false);
                                 setConfirmText("");
@@ -285,7 +308,7 @@ export function CloudSyncTabList({
                           </Row>
                         </YellowNoticeColumn>
                       </Row>
-                    </div>
+                    </Box>
                   ) : null}
                   <CloudSyncSettings
                     showSyncStorageStats={!managed}
@@ -338,21 +361,17 @@ export function CloudSyncTabList({
                   <Trans id="yWH3P0" /* Knowledge Base */ />
                 </Heading>
               </Column>
-              <Column
-                gap="4"
-                padding="4"
-                className="bg-slate-50 dark:bg-white/5"
-                rounded="xl"
-              >
+              <Column gap="4" padding="4" fill="mist" rounded="xl">
                 <Row className="flex-row" gap="2">
-                  <Paragraph
-                    className="leading-none"
-                    scale="base"
-                    weight="medium"
-                  >
+                  <Paragraph leading="none" scale="base" weight="medium">
                     <Trans id="7FaY4u" /* Usage */ />
                   </Paragraph>
-                  <span className="flex-row gap-2 items-center text-slate-600 dark:text-slate-300">
+                  <Text
+                    tone="bodyLight"
+                    gap="2"
+                    alignItems="center"
+                    className="flex-row"
+                  >
                     <span>
                       {LocalizedFileSizeFormatter(
                         syncStats?.totalKBUsageBytes || 0,
@@ -370,14 +389,18 @@ export function CloudSyncTabList({
                         }}
                       />
                     ) : null}
-                  </span>
+                  </Text>
                 </Row>
                 <Stack space="3">
-                  <div className="text-sm text-slate-600 dark:text-slate-300o">
+                  <Box
+                    textSize="sm"
+                    tone="captionSlate"
+                    className="dark:text-slate-300o"
+                  >
                     <Trans
                       id="9PQi_F" /* This section shows storage used by your Knowledge Base (KB) documents. To add, or delete K... */
                     />
-                  </div>
+                  </Box>
                   <div>
                     <Button
                       data-element-id="cloud-sync-open-kb-button"
@@ -396,7 +419,8 @@ export function CloudSyncTabList({
                       position="relative"
                       overflowHidden
                       outlineOffset
-                      className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 bg-blue-600 text-white focus-visible:outline-blue-600"
+                      variant="blue"
+                      greyWhenDisabled="light"
                     >
                       <Trans id="1zanHO" /* Open Knowledge Base */ />
                     </Button>
@@ -423,7 +447,7 @@ export function CloudSyncTabList({
             serverHostConfig.externalAuthConfig?.type !== "setapp" &&
             !user) ||
           managed ? (
-            <Stack textAlign="center" className="text-red-500" py="4">
+            <Stack textAlign="center" tone="error" py="4">
               <Trans id="49_2RF" /* Please login to see this page. */ />
             </Stack>
           ) : (
@@ -431,7 +455,7 @@ export function CloudSyncTabList({
               <Heading level={3} scale="xl" weight="bold">
                 <Trans id="UbVRmW" /* Cloud Sync & Backup */ />
               </Heading>
-              <div className="max-w-sm mx-auto">
+              <Box mx="auto" maxWidth="sm">
                 <CloudLoginForm
                   allowChangeEmail={allowChangeEmail}
                   defaultEmail={licensePayload?.payload?.email}
@@ -465,7 +489,7 @@ export function CloudSyncTabList({
                     }}
                   />
                 </SmallSlateCaption>
-              </div>
+              </Box>
             </Stack>
           )}
         </div>

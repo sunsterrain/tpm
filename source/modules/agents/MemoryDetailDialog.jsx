@@ -17,6 +17,7 @@ import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 function FolderFilledIcon({
   className = "",
   width = "18px",
@@ -142,7 +143,9 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
                 rounded="md"
                 px="1.5"
                 py="0.5"
-                className="max-w-full bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                tone="bodyLight"
+                fill="slate"
+                maxWidth="full"
               >
                 {text}
               </Text>
@@ -167,12 +170,13 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
         py="3"
         overflow="yAuto"
         scrollbar
-        className="max-h-[50vh] bg-slate-50 dark:bg-white/5"
+        fill="mist"
+        className="max-h-[50vh]"
       >
         {memory ? (
-          <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+          <Paragraph tone="ink" scale="sm" leading="relaxed" preLine>
             {memory.detail}
-          </p>
+          </Paragraph>
         ) : null}
       </Stack>
     </AppDialog>

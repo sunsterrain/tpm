@@ -38,7 +38,9 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
         layout="flat"
         padding="y2"
         text="base"
-        className="leading-normal ps-4 pe-2"
+        ps="4"
+        pe="2"
+        leading="normal"
       >
         <option value={""}>
           <Trans id="ovBPCi" /* Default */ />

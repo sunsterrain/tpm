@@ -22,7 +22,7 @@ import { RefreshIcon } from "../ChatStorage.jsx";
 import { DateTimeFormatting } from "../i18n/DateTimeFormatting.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
+import { MenuItem } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -37,6 +37,9 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { DividedColumn } from "../components/common/DividedColumn.jsx";
 import { DarkIconBadge } from "../components/common/DarkIconBadge.jsx";
+import { Dropdown } from "../components/ui/Dropdown.jsx";
+import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 export function CloudSyncSettings({
   showKBTab,
   handleChangeType,
@@ -68,21 +71,23 @@ export function CloudSyncSettings({
   } = useSession();
   return (
     <Column gap="5">
-      <Column
-        gap="5"
-        padding="4"
-        className="bg-slate-50 dark:bg-white/5"
-        rounded="xl"
-      >
-        <div className="flex flex-row sm:items-center sm:justify-between gap-4">
+      <Column gap="5" padding="4" fill="mist" rounded="xl">
+        <Stack
+          layout="row"
+          gap="4"
+          alignSm="center"
+          justifySm="between"
+          className="flex-row"
+        >
           <Column gap="2">
-            <Paragraph className="leading-none" scale="base" weight="medium">
+            <Paragraph leading="none" scale="base" weight="medium">
               <Trans id="moZ0VP" /* Sync Status */ />
             </Paragraph>
             {syncStats ? (
               <Paragraph
                 flex
-                className="flex-wrap items-center"
+                alignItems="center"
+                className="flex-wrap"
                 gap="1"
                 scale="xs"
                 extraClassName="text-slate-600 dark:text-slate-300"
@@ -106,21 +111,12 @@ export function CloudSyncSettings({
                 </span>
               </Paragraph>
             ) : (
-              <Paragraph
-                scale="xs"
-                className="text-slate-600 dark:text-slate-300"
-                layout="start"
-              >
+              <Paragraph scale="xs" tone="bodyLight" layout="start">
                 <Trans id="JtXkID" /* Last sync: Never */ />
               </Paragraph>
             )}
           </Column>
-          <Stack
-            className="ms-auto"
-            layout="inline"
-            rounded="md"
-            align="stretch"
-          >
+          <Stack ms="auto" layout="inline" rounded="md" align="stretch">
             <Button
               data-element-id="settings-cloud-sync-button"
               onClick={sync}
@@ -137,7 +133,10 @@ export function CloudSyncSettings({
               truncate
               antialiased
               outlineOffset
-              className="h-9 sm:px-3.5 leading-5 rounded-e-none"
+              h="9"
+              leading="5"
+              joined="start"
+              className="sm:px-3.5"
             >
               <RefreshIcon
                 className={joinClassNames(
@@ -147,18 +146,40 @@ export function CloudSyncSettings({
               />
               <Trans id="lb_UU4" /* Sync now */ />
             </Button>
-            <Menu as="div" className="relative">
-              <MenuButton
+            <Dropdown position="relative">
+              <MenuTrigger
                 data-element-id="settings-cloud-sync-menu-button"
                 disabled={loading || syncLoading}
-                className="antialiased h-9 w-9 rounded-lg justify-center items-center gap-1.5 inline-flex text-center text-sm font-semibold leading-5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 data-[open]:bg-blue-600/75 rounded-s-none aspect-square border-s border-black/40 disabled:border-black/5"
+                variant="solid"
+                layout="inlineCenter"
+                box="9"
+                rounded="lg"
+                weight="semibold"
+                gap="1.5"
+                transition="colors"
+                scale="sm"
+                align="center"
+                antialiased
+                outlineOffset
+                leading="5"
+                joined="end"
+                squareAspect
+                sideLine="start"
+                className="data-[open]:bg-blue-600/75 border-black/40 disabled:border-black/5"
               >
                 <ChevronDownIcon className="w-4 h-4" />
-              </MenuButton>
-              <MenuItems
+              </MenuTrigger>
+              <MenuPanel
                 data-element-id="settings-cloud-sync-menu"
                 anchor="bottom end"
-                className="mt-1 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[200px] rounded-[16px] bg-white shadow-lg focus:outline-none"
+                surface="popup"
+                placement="below"
+                rounded="panel"
+                padding="2"
+                anchorGap="4"
+                offset="1"
+                layer="50"
+                width="200"
               >
                 <MenuItem>
                   <Button
@@ -168,7 +189,7 @@ export function CloudSyncSettings({
                     fullWidth
                     rounded="tenPx"
                     antialiased
-                    className="flex-none"
+                    fixedSize
                     scale="sm"
                     layout="row"
                     gap="2"
@@ -195,30 +216,25 @@ export function CloudSyncSettings({
                     cursor="pointer"
                     truncate
                     antialiased
-                    className="flex-none"
+                    fixedSize
                   >
                     <TrashIcon className="w-4 h-4" />
                     <Trans id="k_1j8x" /* Clear all storage */ />
                   </MenuItemButton>
                 </MenuItem>
-              </MenuItems>
-            </Menu>
+              </MenuPanel>
+            </Dropdown>
           </Stack>
-        </div>
+        </Stack>
         {syncStats && showSyncStorageStats ? (
           <Column gap="2">
-            <Row
-              gap="2"
-              className={joinClassNames(
-                cloudUser?.orgID ? "" : "justify-between",
-              )}
-            >
+            <Row gap="2" justify={cloudUser?.orgID ? undefined : "between"}>
               <Row gap="2">
                 <InlineRow
                   scale="xs"
                   weight="medium"
                   gap="1"
-                  className={joinClassNames(syncLoading ? "opacity-50" : "")}
+                  opacity={syncLoading ? "half" : undefined}
                 >
                   <span>
                     {LocalizedFileSizeFormatter(syncStats.totalUsageBytes)}
@@ -296,17 +312,14 @@ export function CloudSyncSettings({
                 gapY="2"
                 rounded="xl"
                 bordered
-                className="border-red-200 bg-red-50"
+                line="danger"
+                fill="danger"
                 padding="3"
                 extraClassName="dark:border-red-500/30 dark:bg-red-500/10"
               >
                 <WarningTriangleIcon className="w-5 h-5 shrink-0 text-red-500" />
                 <div className="flex-1 min-w-[12rem]">
-                  <Paragraph
-                    scale="sm"
-                    weight="semibold"
-                    className="text-red-700 dark:text-red-400"
-                  >
+                  <Paragraph scale="sm" weight="semibold" tone="dangerInk">
                     <Trans
                       id="DoTv0a"
                       /* {0} chats could not be synced */ values={{
@@ -336,36 +349,36 @@ export function CloudSyncSettings({
                   noShrink
                   outlineOffset
                   ring
-                  className="bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 focus-visible:outline-2 focus-visible:outline-red-600"
+                  variant="red"
+                  outlineWidth="2"
                 >
                   <Trans id="5k0NLb" /* Review */ />
                 </Button>
               </WrappingRow>
             ) : null}
             {!syncLoading && syncError && syncDetails.pendingChangesCount ? (
-              <button
+              <Button
                 data-element-id="settings-cloud-sync-pending-button"
                 onClick={() => {
                   sync();
                 }}
-                className="text-orange-600 dark:text-orange-500 text-xs hover:underline focus-visible:outline-orange-600 focus-visible:outline-offset-2 w-fit"
+                scale="xs"
+                outlineOffset
+                w="fit"
+                underlineOnHover
+                className="text-orange-600 dark:text-orange-500 focus-visible:outline-orange-600"
               >
                 {"⚠️ "}
                 {syncDetails.pendingChangesCount}{" "}
                 <Trans
                   id="MOzDZS" /* pending changes(s) are not synced yet. Click to sync. */
                 />
-              </button>
+              </Button>
             ) : null}
           </Column>
         ) : null}
         {syncDetails.blobUploadStatus?.pending ? (
-          <Column
-            className="text-orange-500"
-            textSize="xs"
-            textAlign="start"
-            gap="2"
-          >
+          <Column tone="warning" textSize="xs" textAlign="start" gap="2">
             <span>
               <Trans
                 id="tf7iKV"
@@ -389,14 +402,13 @@ export function CloudSyncSettings({
         ) : null}
       </Column>
       {syncStats ? (
-        <Column
-          gap="5"
-          px="4"
-          py="2"
-          className="bg-slate-50 dark:bg-white/5"
-          rounded="xl"
-        >
-          <Paragraph className="pt-2 leading-none" scale="base" weight="medium">
+        <Column gap="5" px="4" py="2" fill="mist" rounded="xl">
+          <Paragraph
+            leading="none"
+            className="pt-2"
+            scale="base"
+            weight="medium"
+          >
             <Trans id="e8D3h2" /* Stored Data */ />
           </Paragraph>
           <Column gap="4">
@@ -404,7 +416,8 @@ export function CloudSyncSettings({
               <Paragraph
                 tone="soft"
                 weight="medium"
-                className="text-[10px] tracking-tight"
+                scale="tiny"
+                tracking="tight"
               >
                 <Trans id="a8bOgs" /* CLOUD DATA */ />
               </Paragraph>
@@ -477,10 +490,8 @@ export function CloudSyncSettings({
                       </InlineRow>
                       <InlineRow
                         gap="2"
-                        className={joinClassNames(
-                          "text-slate-600 dark:text-slate-300",
-                          loading ? "opacity-50" : "",
-                        )}
+                        tone="bodyLight"
+                        opacity={loading ? "half" : undefined}
                       >
                         {storageBreakdown ? (
                           <>
@@ -490,7 +501,7 @@ export function CloudSyncSettings({
                             {cloudUser?.orgID ? null : (
                               <Text
                                 scale="xs"
-                                className="bg-slate-900/10 dark:bg-white/10"
+                                fill="slateGlass"
                                 rounded="md"
                                 px="1.5"
                                 py="0.5"
@@ -517,7 +528,8 @@ export function CloudSyncSettings({
               <Paragraph
                 tone="soft"
                 weight="medium"
-                className="text-[10px] tracking-tight"
+                scale="tiny"
+                tracking="tight"
               >
                 <Trans id="lM3ekR" /* OTHERS */ />
               </Paragraph>
@@ -540,10 +552,7 @@ export function CloudSyncSettings({
                       <Trans id="4-XAJf" /* Shared Links */ />
                     </span>
                   </InlineRow>
-                  <InlineRow
-                    className="text-slate-600 dark:text-slate-300"
-                    gap="2"
-                  >
+                  <InlineRow tone="bodyLight" gap="2">
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                   </InlineRow>
                 </Button>
@@ -565,10 +574,7 @@ export function CloudSyncSettings({
                       <Trans id="0TGy7N" /* Recently Deleted */ />
                     </span>
                   </InlineRow>
-                  <InlineRow
-                    className="text-slate-600 dark:text-slate-300"
-                    gap="2"
-                  >
+                  <InlineRow tone="bodyLight" gap="2">
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                   </InlineRow>
                 </Button>

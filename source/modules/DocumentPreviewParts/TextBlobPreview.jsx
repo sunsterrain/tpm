@@ -10,6 +10,9 @@ import { formatBytes } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Highlight as SharedHighlight } from "../Highlight.jsx";
+import { Box } from "../components/ui/Box.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { Preformatted } from "../components/ui/Preformatted.jsx";
 export function TextBlobPreview({
   blob,
   isMarkdown,
@@ -47,24 +50,26 @@ export function TextBlobPreview({
   const length = state.split("\n").length;
   const text = `${0.6 * String(length).length + 1.5}em`;
   return (
-    <Stack
-      minHeightZero
-      grow
-      overflow="auto"
-      className="bg-white dark:bg-zinc-900"
-    >
+    <Stack minHeightZero grow overflow="auto" fill="page">
       {matches ? (
-        <p className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+        <Paragraph
+          tone="amberInk"
+          scale="xs"
+          px="4"
+          py="2"
+          sideLine="bottom"
+          className="border-amber-200 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10"
+        >
           <Trans
             id="isGAU1"
             /* Showing the first {0}. Download the file to see all of it. */ values={{
               0: formatBytes(1e6),
             }}
           />
-        </p>
+        </Paragraph>
       ) : null}
       {isMarkdown ? (
-        <div className="prose prose-sm max-w-none break-words p-4 dark:prose-invert sm:p-6">
+        <Box prose="small" padding="4" paddingSm="6" breakWords maxWidth="none">
           <MathRenderer
             remarkPlugins={REMARK_PLUGINS}
             rehypePlugins={REHYPE_PLUGINS}
@@ -72,7 +77,7 @@ export function TextBlobPreview({
           >
             {state}
           </MathRenderer>
-        </div>
+        </Box>
       ) : isMissing ? (
         <SharedHighlight
           language={language}
@@ -101,9 +106,17 @@ export function TextBlobPreview({
           {state}
         </SharedHighlight>
       ) : (
-        <pre className="m-0 whitespace-pre-wrap break-words p-4 font-mono text-xs leading-5 text-slate-800 dark:text-slate-200">
+        <Preformatted
+          tone="ink"
+          wrapText="keepAndWrap"
+          scale="xs"
+          padding="4"
+          leading="5"
+          mono
+          flushMargin
+        >
           {state}
-        </pre>
+        </Preformatted>
       )}
     </Stack>
   );
