@@ -96,7 +96,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                     },
               ),
             );
-          }, 1e3);
+          }, 1000);
           setInputText("");
         }
       }}

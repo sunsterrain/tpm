@@ -122,16 +122,16 @@ export function ToolCallSummary({
   const plugin = lookupPluginByCallParam?.(toolCall);
   const isAttachmentCommand = plugin?.id === ATTACHMENT_CMD_TYPE;
   const { attachmentRegistry } = useAttachmentViewer();
-  const items = plugin ? getPluginFunctions(plugin) : [];
-  const pluginFunction = items.find((item) => item.id === toolCall.pluginFunctionID);
+  const pluginFunctions = plugin ? getPluginFunctions(plugin) : [];
+  const pluginFunction = pluginFunctions.find((item) => item.id === toolCall.pluginFunctionID);
   const commandDescription = describeCommand({
     toolCall,
     plugin,
-    pluginFunction: pluginFunction || items[0],
+    pluginFunction: pluginFunction || pluginFunctions[0],
     isAttachmentCommand,
     attachmentRegistry,
   });
-  const mcpFunction = items?.find(
+  const mcpFunction = pluginFunctions?.find(
     (item) => item.implementationType === "mcp" || item.implementationType === "mcp_http",
   );
   const memoryCommandDetails = getMemoryCommandDetails(toolCall, _);
@@ -162,7 +162,7 @@ export function ToolCallSummary({
             className="hover:underline cursor-pointer"
           >
             <Text weight="semibold">{plugin?.title || toolCall.function?.name}</Text>
-            {items?.length > 1 && pluginFunction ? (
+            {pluginFunctions?.length > 1 && pluginFunction ? (
               <span className="ms-1">{pluginFunction.name}</span>
             ) : mcpFunction ? (
               <span className="ms-1">{toolCall.annotations?.title || toolCall.function.name}</span>

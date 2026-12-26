@@ -118,13 +118,13 @@ export function buildGeminiBody({
     parameterDefinitions: mergeByName(geminiParameterDefinitions, parameterDefinitions),
     parameterTransformers: {
       geminiThinkingBugdet: ({ parameterDefinition }) => {
-        const number = getThinkingBudget({ reasoningEffort, maxTokens, modelInfo });
-        return typeof number == "number"
+        const thinkingBudget = getThinkingBudget({ reasoningEffort, maxTokens, modelInfo });
+        return typeof thinkingBudget == "number"
           ? {
               keyName:
                 parameterDefinition.keyName ||
                 "generationConfig.thinkingConfig.thinkingBudgetTokens",
-              value: number,
+              value: thinkingBudget,
             }
           : null;
       },

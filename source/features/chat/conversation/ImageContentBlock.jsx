@@ -18,7 +18,7 @@ import { AttachmentClipIcon } from "../ui/AttachmentClipIcon.jsx";
 import { AttachmentNameLabel } from "../ui/AttachmentNameLabel.jsx";
 import { MessageVideo } from "./MessageVideo.jsx";
 
-const handleWidthHeight = ({ width, height }) => ({
+const getImageSizeStyle = ({ width, height }) => ({
   ...(width
     ? {
         width: `min(${Math.min(width / 2, 500)}px,100%)`,
@@ -50,7 +50,7 @@ export function ImageBlock({ block, allowPreview = true }) {
       })}
       data-width={width || undefined}
       data-height={height || undefined}
-      style={handleWidthHeight({
+      style={getImageSizeStyle({
         width,
         height,
       })}
@@ -77,7 +77,7 @@ export function ImageBlock({ block, allowPreview = true }) {
           fullWidth
           style={
             block.metadata?.width && block.metadata?.height
-              ? handleWidthHeight({
+              ? getImageSizeStyle({
                   width: block.metadata.width,
                   height: block.metadata.height,
                 })

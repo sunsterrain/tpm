@@ -35,7 +35,7 @@ import { AttachmentClipIcon } from "../ui/AttachmentClipIcon.jsx";
 import { AttachmentNameLabel } from "../ui/AttachmentNameLabel.jsx";
 import { InlineAlertIcon } from "../../../shared/ui/icons/InlineAlertIcon.jsx";
 
-const items = [
+const MESSAGE_ACTIONS = [
   "edit",
   "delete",
   "copy",
@@ -69,7 +69,7 @@ export const MessageItem = memo(function ({
   onForkChat,
   showTimestamp,
   pinMessageToUrl,
-  onlyShowActions = items,
+  onlyShowActions = MESSAGE_ACTIONS,
   showRegenerate = false,
   changeExcludeContextStatus,
   onRegenerateMessage,
@@ -86,7 +86,7 @@ export const MessageItem = memo(function ({
     if (isConfirmingDelete) {
       timeoutID = setTimeout(() => {
         setIsConfirmingDelete(false);
-      }, 2e3);
+      }, 2000);
       return () => {
         clearTimeout(timeoutID);
       };
@@ -96,7 +96,7 @@ export const MessageItem = memo(function ({
     if (isCopied) {
       const timeoutID = setTimeout(() => {
         setIsCopied(false);
-      }, 2e3);
+      }, 2000);
       return () => clearTimeout(timeoutID);
     }
   }, [isCopied]);
@@ -193,15 +193,15 @@ export const MessageItem = memo(function ({
           Icon: ClipboardCheckIcon,
           id: "copy-with-formatting-button",
           onClick: () => {
-            let list = "";
+            let copiedHTML = "";
             document
               .querySelectorAll(
                 `[data-element-id='ai-response'][data-message-uuid='${message.uuid}'] > *:not(${["thinking-block", "citations-block", "additional-actions-of-response-container"].map((item) => `[data-element-id='${item}']`).join(",")})`,
               )
               .forEach((item) => {
-                list += item.outerHTML;
+                copiedHTML += item.outerHTML;
               });
-            const blob = new Blob([list], {
+            const blob = new Blob([copiedHTML], {
               type: "text/html",
             });
             const textBlob = new Blob([textContent], {
@@ -209,7 +209,7 @@ export const MessageItem = memo(function ({
             });
             navigator.clipboard.write([
               new ClipboardItem({
-                ...(list.length
+                ...(copiedHTML.length
                   ? {
                       "text/html": blob,
                     }
@@ -329,9 +329,9 @@ export const createPrefixedUrlKey = ({ prefix, url }) =>
   url && typeof url == "string" ? `${prefix}_${md5Hash(url)}` : null;
 
 export const getToolCalls = (message) => {
-  const list = Array.isArray(message?.tool_calls) ? message.tool_calls.filter(Boolean) : [];
-  if (list.length > 0) {
-    return list;
+  const toolCalls = Array.isArray(message?.tool_calls) ? message.tool_calls.filter(Boolean) : [];
+  if (toolCalls.length > 0) {
+    return toolCalls;
   }
   if (message?.function_call) {
     return [
@@ -401,14 +401,14 @@ export const hasVisibleContent = (message) =>
 
 const getActivityDuration = ({ activityGroup, startedAt, finishedAt }) => {
   if (Number.isFinite(startedAt) && Number.isFinite(finishedAt) && !(finishedAt <= startedAt)) {
-    activityGroup.startedAt = Math.min(activityGroup.startedAt ?? 1 / 0, startedAt);
+    activityGroup.startedAt = Math.min(activityGroup.startedAt ?? Infinity, startedAt);
     activityGroup.finishedAt = Math.max(activityGroup.finishedAt ?? -1 / 0, finishedAt);
   }
 };
 
 const ensureActivityGroup = (planState, part) => {
   if (!planState.currentActivityGroup) {
-    const options = {
+    const activityGroup = {
       kind: "activity-group",
       active: false,
       id: `activity-${planState.activityGroupAnchor}`,
@@ -417,8 +417,8 @@ const ensureActivityGroup = (planState, part) => {
       finishedAt: undefined,
       parts: [],
     };
-    planState.currentActivityGroup = options;
-    planState.displayPlan.push(options);
+    planState.currentActivityGroup = activityGroup;
+    planState.displayPlan.push(activityGroup);
   }
   const currentActivityGroup = planState.currentActivityGroup;
   const { message } = part;
@@ -469,13 +469,13 @@ const pushContentMessage = (planState, part) => {
 
 const getActivityKind = (planState, part) => {
   const { message } = part;
-  const text = part.streaming ? "assistant" : message.role;
+  const role = part.streaming ? "assistant" : message.role;
   const isStandaloneMessage = [
     "clear-context",
     "tm_context_summary",
     "tm_multi_responses",
   ].includes(message.type);
-  const isAssistantSide = ["assistant", "tool", "function"].includes(text);
+  const isAssistantSide = ["assistant", "tool", "function"].includes(role);
   if (isStandaloneMessage || !isAssistantSide) {
     planState.currentActivityGroup = null;
     planState.displayPlan.push({
@@ -484,7 +484,7 @@ const getActivityKind = (planState, part) => {
     });
     return;
   }
-  if (text === "tool" || text === "function") {
+  if (role === "tool" || role === "function") {
     ensureActivityGroup(planState, part);
     return;
   }
@@ -521,25 +521,25 @@ const getActivityKind = (planState, part) => {
 
 export const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
   if (!loading) return displayPlan;
-  const entry = displayPlan.at(-1);
-  const isActivityGroup = entry?.kind === "activity-group";
-  const error = isActivityGroup ? entry.parts.at(-1) : entry;
-  if (error?.message.type === "tm_multi_responses") return displayPlan;
-  const amount = (error?.index ?? -1) + 1;
-  const text = error ? `message-${error.index}` : "new";
-  const uuid = error?.message.uuid || text;
+  const lastBlock = displayPlan.at(-1);
+  const isActivityGroup = lastBlock?.kind === "activity-group";
+  const lastMessage = isActivityGroup ? lastBlock.parts.at(-1) : lastBlock;
+  if (lastMessage?.message.type === "tm_multi_responses") return displayPlan;
+  const nextIndex = (lastMessage?.index ?? -1) + 1;
+  const fallbackAnchor = lastMessage ? `message-${lastMessage.index}` : "new";
+  const uuid = lastMessage?.message.uuid || fallbackAnchor;
   const planState = {
     displayPlan: [...displayPlan],
     currentActivityGroup: null,
     activityGroupAnchor: uuid,
   };
   if (isActivityGroup) {
-    const options = {
-      ...entry,
-      parts: [...entry.parts],
+    const updatedGroup = {
+      ...lastBlock,
+      parts: [...lastBlock.parts],
     };
-    planState.displayPlan[planState.displayPlan.length - 1] = options;
-    planState.currentActivityGroup = options;
+    planState.displayPlan[planState.displayPlan.length - 1] = updatedGroup;
+    planState.currentActivityGroup = updatedGroup;
   }
   if (
     deltaMessage &&
@@ -551,13 +551,13 @@ export const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage })
   ) {
     getActivityKind(planState, {
       message: deltaMessage,
-      index: amount,
+      index: nextIndex,
       streaming: true,
     });
   }
   const currentActivityGroup = planState.currentActivityGroup;
   const hasNewEntry = planState.displayPlan.length > displayPlan.length;
-  const isContentOnly = entry?.kind === "message" && entry.renderOnly === "content";
+  const isContentOnly = lastBlock?.kind === "message" && lastBlock.renderOnly === "content";
   if (currentActivityGroup) {
     currentActivityGroup.active = true;
     currentActivityGroup.finishedAt = undefined;
@@ -565,7 +565,7 @@ export const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage })
     planState.displayPlan.push({
       kind: "activity-group",
       id: `activity-${uuid}`,
-      index: amount,
+      index: nextIndex,
       parts: [],
       active: true,
     });
@@ -579,10 +579,10 @@ export const buildDisplayPlan = ({ messages }) => {
     currentActivityGroup: null,
   };
   messages.forEach((message, index) => {
-    const amount = index - 1;
-    const previousMessage = messages[amount];
-    const text = index > 0 ? `message-${amount}` : "new";
-    planState.activityGroupAnchor = previousMessage?.uuid || text;
+    const previousIndex = index - 1;
+    const previousMessage = messages[previousIndex];
+    const fallbackAnchor = index > 0 ? `message-${previousIndex}` : "new";
+    planState.activityGroupAnchor = previousMessage?.uuid || fallbackAnchor;
     getActivityKind(planState, {
       message,
       index,
@@ -691,13 +691,13 @@ ${json}
       if (item.isCode) return item.text;
       const text = item.text;
       let converted = "";
-      let number = 0;
+      let lastMatchEnd = 0;
       for (const match of text.matchAll(INLINE_CODE_PATTERN)) {
-        converted += toDollarMath(text.slice(number, match.index));
+        converted += toDollarMath(text.slice(lastMatchEnd, match.index));
         converted += match[0];
-        number = match.index + match[0].length;
+        lastMatchEnd = match.index + match[0].length;
       }
-      return converted + toDollarMath(text.slice(number));
+      return converted + toDollarMath(text.slice(lastMatchEnd));
     })
     .join("");
 }

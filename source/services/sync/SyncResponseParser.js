@@ -8,7 +8,7 @@ export const parseSyncResponse = async (response, { onItem } = {}) => {
   let error;
   if ((response.headers.get("content-type") || "").includes("application/json"))
     return response.json();
-  const options = {
+  const syncResult = {
     updatedChats: [],
     updatedFolders: [],
     updatedPrompts: [],
@@ -21,19 +21,19 @@ export const parseSyncResponse = async (response, { onItem } = {}) => {
   });
   eventStreamParser.on("data", (dataEvent) => {
     if (dataEvent.type === "stats") {
-      for (const key in dataEvent.data) options[key] = dataEvent.data[key];
+      for (const key in dataEvent.data) syncResult[key] = dataEvent.data[key];
     } else if (dataEvent.type === "chat") {
-      options.updatedChats.push(dataEvent.data);
+      syncResult.updatedChats.push(dataEvent.data);
     } else if (dataEvent.type === "character") {
-      options.updatedCharacters.push(dataEvent.data);
+      syncResult.updatedCharacters.push(dataEvent.data);
     } else if (dataEvent.type === "folder") {
-      options.updatedFolders.push(dataEvent.data);
+      syncResult.updatedFolders.push(dataEvent.data);
     } else if (dataEvent.type === "prompt") {
-      options.updatedPrompts.push(dataEvent.data);
+      syncResult.updatedPrompts.push(dataEvent.data);
     } else if (dataEvent.type === "plugin") {
-      options.updatedPlugins.push(dataEvent.data);
+      syncResult.updatedPlugins.push(dataEvent.data);
     } else if (dataEvent.type === "memory") {
-      options.updatedMemories.push(dataEvent.data);
+      syncResult.updatedMemories.push(dataEvent.data);
     }
     onItem?.(dataEvent);
   });
@@ -50,7 +50,7 @@ export const parseSyncResponse = async (response, { onItem } = {}) => {
   });
   await eventStreamParser.process();
   if (error) throw error;
-  return fastResponseEvent || options;
+  return fastResponseEvent || syncResult;
 };
 
 export const SYNC_PHASE = {
@@ -62,7 +62,7 @@ export const SYNC_PHASE = {
 
 const clampProgress = (number) => Math.min(Math.max(number, 0), 1);
 export const appendProgressSample = (items, listEntry) =>
-  [...items, listEntry].filter((item) => listEntry.at - item.at <= 1e4);
+  [...items, listEntry].filter((item) => listEntry.at - item.at <= 10_000);
 
 function formatSyncProgress({
   preparing,
@@ -111,7 +111,7 @@ function formatSyncProgress({
 export const createSyncProgressReporter = ({ onProgress }) => {
   let preparing = SYNC_PHASE.preparing;
   let chatsToDownload = null;
-  let number = 0;
+  let receivedChats = 0;
   let totalBytes = 0;
   let totalChats = 0;
   let completedChats = 0;
@@ -125,7 +125,7 @@ export const createSyncProgressReporter = ({ onProgress }) => {
           preparing,
           chatsToDownload,
           totalBytes,
-          number,
+          number: receivedChats,
           totalChats,
           completedChats,
         }),
@@ -141,7 +141,7 @@ export const createSyncProgressReporter = ({ onProgress }) => {
           force: true,
         });
       } else if (receivedItem.type === "chat") {
-        number += 1;
+        receivedChats += 1;
         totalBytes += Number(receivedItem.data?.size) || 0;
         reportProgress();
       }
@@ -170,11 +170,11 @@ export const estimateSyncEta = (list) => {
   if (list.length < 2) return null;
   const firstSample = list[0];
   const lastSample = list[list.length - 1];
-  const amount = lastSample.at - firstSample.at;
+  const elapsedTime = lastSample.at - firstSample.at;
   const fractionGained = lastSample.fraction - firstSample.fraction;
-  return amount < 2e3 || fractionGained <= 0
+  return elapsedTime < 2000 || fractionGained <= 0
     ? null
-    : ((1 - lastSample.fraction) * amount) / fractionGained / 1e3;
+    : ((1 - lastSample.fraction) * elapsedTime) / fractionGained / 1000;
 };
 
 export const useStoredUserPrompts = (initialPrompts = []) => {

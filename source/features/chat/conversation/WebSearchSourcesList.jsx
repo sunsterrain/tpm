@@ -47,8 +47,8 @@ export function WebSearchSourcesList({
   compact = false,
   emptyState = null,
 }) {
-  const items = getItems(sources);
-  return items.length ? (
+  const sourceItems = getItems(sources);
+  return sourceItems.length ? (
     <div
       data-element-id="web-search-sources-list"
       className={joinClassNames(
@@ -56,7 +56,7 @@ export function WebSearchSourcesList({
         compact ? "" : "max-h-[60vh] overflow-auto",
       )}
     >
-      {items.map((item, index) => {
+      {sourceItems.map((item, index) => {
         const url = item.url;
         const title = item.title || getHostname(url) || url;
         const faviconDomain = item.faviconDomain || getHostname(url);

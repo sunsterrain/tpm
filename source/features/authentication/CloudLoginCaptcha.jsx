@@ -38,7 +38,7 @@ export function CloudLoginCaptcha({
       setCaptchaStatus((previousText) =>
         previousText === "loading" ? "blocked" : previousText,
       );
-    }, 8e3);
+    }, 8000);
     return () => clearTimeout(timeoutID);
   }, [onVerify, refreshKey]);
   useEffect(() => {

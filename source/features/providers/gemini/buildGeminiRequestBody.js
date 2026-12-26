@@ -54,13 +54,13 @@ export const buildGeminiRequestBody = async ({
     throw Error(
       "Gemini API does not support using the provider tools and plugins together at the same time. Please turn off one of them and try again.",
     );
-  const items =
+  const functionTools =
     mixedToolsSupported || !providerTools?.length
       ? [...matchingFunctions, ...builtInFunctions]
       : [];
   return {
     contents,
-    ...(items.length || providerTools?.length
+    ...(functionTools.length || providerTools?.length
       ? {
           tools: [
             ...resolveProviderTools({
@@ -68,10 +68,10 @@ export const buildGeminiRequestBody = async ({
               providerToolDefinitions,
               apiType: "gemini",
             }),
-            ...(items.length
+            ...(functionTools.length
               ? [
                   {
-                    function_declarations: items.map((item) => ({
+                    function_declarations: functionTools.map((item) => ({
                       name: item.name,
                       description: item.description,
                       parameters: normalizeToolParametersSchema(item.parameters) || {

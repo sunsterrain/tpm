@@ -25,11 +25,11 @@ export function SkillArchiveUploader({
     });
   };
   const handleInstallSkill = async (preview) => {
-    const metadataSourceUUID = await installSkill({
+    const installedSkill = await installSkill({
       metadata: preview.catalogueEntry,
       prebuiltZip: preview.repackagedBlob,
     });
-    if (!metadataSourceUUID)
+    if (!installedSkill)
       throw Error(
         i18n._({
           id: "ruPS0I" /* Failed to install. Please try again. */,
@@ -37,10 +37,10 @@ export function SkillArchiveUploader({
       );
     setInstalledPlugins((previousInstalledPlugins = []) => [
       ...previousInstalledPlugins,
-      metadataSourceUUID,
+      installedSkill,
     ]);
     scheduleSync();
-    onInstalled?.(metadataSourceUUID);
+    onInstalled?.(installedSkill);
   };
   return (
     <SkillsAddDialog

@@ -28,7 +28,7 @@ export function ProviderSettingsActionsMenu({
     if (isConfirming) {
       const timeoutID = setTimeout(() => {
         setIsConfirming(false);
-      }, 3e3);
+      }, 3000);
       return () => clearTimeout(timeoutID);
     }
   }, [isConfirming]);

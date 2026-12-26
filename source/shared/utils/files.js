@@ -34,8 +34,8 @@ export const getMimeTypeForPath = (filePath) =>
 export const loadJSZip = async () => (await import("jszip")).default;
 export const readZipEntryAsString = async (attachmentsFile, chunk) => {
   try {
-    const jSZip = new (await loadJSZip())();
-    const zipArchive = await jSZip.loadAsync(attachmentsFile);
+    const archive = new (await loadJSZip())();
+    const zipArchive = await archive.loadAsync(attachmentsFile);
     return await zipArchive.file(chunk).async("string");
   } catch (error) {
     console.error("Error reading file from zip:", error);
@@ -44,14 +44,14 @@ export const readZipEntryAsString = async (attachmentsFile, chunk) => {
 };
 
 export const loadExportArchive = async (attachmentsFile, onFileExtracted) => {
-  const jSZip = new (await loadJSZip())();
+  const archive = new (await loadJSZip())();
   try {
-    const files = (await jSZip.loadAsync(attachmentsFile)).files;
-    let options = {};
+    const files = (await archive.loadAsync(attachmentsFile)).files;
+    let metadata = {};
     if (files["metadata.json"]) {
       try {
         const json = await files["metadata.json"].async("string");
-        options = JSON.parse(json);
+        metadata = JSON.parse(json);
       } catch (error) {
         console.warn("Could not parse metadata file:", error);
       }
@@ -60,7 +60,7 @@ export const loadExportArchive = async (attachmentsFile, onFileExtracted) => {
       const file = files[key];
       if (!file.dir && key !== "metadata.json" && onFileExtracted) {
         const fileBlob = await file.async("blob");
-        const option = options[key] || {};
+        const option = metadata[key] || {};
         const type =
           option.type ||
           {

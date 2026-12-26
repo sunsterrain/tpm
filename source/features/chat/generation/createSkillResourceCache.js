@@ -1,45 +1,45 @@
 export const createSkillResourceCache = ({ maxBytes }) => {
-  const map = new Map();
-  let number = 0;
+  const entries = new Map();
+  let totalBytes = 0;
   const removeEntry = (cacheKey) => {
-    const cacheEntry = map.get(cacheKey);
+    const cacheEntry = entries.get(cacheKey);
     if (cacheEntry) {
-      map.delete(cacheKey);
-      number -= cacheEntry.size;
+      entries.delete(cacheKey);
+      totalBytes -= cacheEntry.size;
     }
   };
   return {
-    has: (cacheKey) => map.has(cacheKey),
+    has: (cacheKey) => entries.has(cacheKey),
     get: (cacheKey) => {
-      const cacheEntry = map.get(cacheKey);
+      const cacheEntry = entries.get(cacheKey);
       if (cacheEntry) {
-        map.delete(cacheKey);
-        map.set(cacheKey, cacheEntry);
+        entries.delete(cacheKey);
+        entries.set(cacheKey, cacheEntry);
         return cacheEntry.promise;
       }
     },
     set: (cacheKey, promise) => {
       removeEntry(cacheKey);
-      const options = {
+      const cacheEntry = {
         promise,
         size: 0,
       };
-      map.set(cacheKey, options);
+      entries.set(cacheKey, cacheEntry);
       promise.then(
         (result) => {
-          if (map.get(cacheKey) === options) {
-            options.size =
+          if (entries.get(cacheKey) === cacheEntry) {
+            cacheEntry.size =
               (result?.textContent?.length || 0) +
               (result?.base64Content?.length || 0);
-            number += options.size;
-            for (const item of map.keys()) {
-              if (number <= maxBytes) break;
+            totalBytes += cacheEntry.size;
+            for (const item of entries.keys()) {
+              if (totalBytes <= maxBytes) break;
               removeEntry(item);
             }
           }
         },
         () => {
-          if (map.get(cacheKey) === options) {
+          if (entries.get(cacheKey) === cacheEntry) {
             removeEntry(cacheKey);
           }
         },

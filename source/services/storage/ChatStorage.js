@@ -17,7 +17,7 @@ import {
 } from "./chatStorageHelpers.js";
 
 export const APP_VERSION = "";
-const map = new Map();
+const blobCache = new Map();
 export const saveBlob = async ({ blob, id }) => {
   await getAppStorage().set("BLOB_" + id, blob);
 };
@@ -30,11 +30,11 @@ export const getAllBlobIDs = async () =>
 export const getBlob = async (localBlobID) => await getAppStorage().get("BLOB_" + localBlobID);
 
 export const getBlobObjectURL = async (localBlobID) => {
-  if (map.has(localBlobID)) return map.get(localBlobID);
+  if (blobCache.has(localBlobID)) return blobCache.get(localBlobID);
   const blob = await getBlob(localBlobID);
   if (!blob) return null;
   const objectUrl = URL.createObjectURL(blob);
-  map.set(localBlobID, objectUrl);
+  blobCache.set(localBlobID, objectUrl);
   return objectUrl;
 };
 
@@ -60,7 +60,7 @@ export const getBlobAsFile = async (localBlobID, metadataName) => {
 };
 
 export const deleteBlob = async (localBlobID) => {
-  map.delete(localBlobID);
+  blobCache.delete(localBlobID);
   await getAppStorage().del("BLOB_" + localBlobID);
 };
 
@@ -207,7 +207,7 @@ export const recordBlobUploadOnChat = ({
 };
 
 export const collectSyncedBlobs = (chat) => {
-  const items = listMessageEntries(chat);
+  const messageEntries = listMessageEntries(chat);
   const syncedBlobs = [];
   listRegistryAttachments(chat).forEach(({ attachment, path }) => {
     if (attachment?.sync?.blobID) {
@@ -220,7 +220,7 @@ export const collectSyncedBlobs = (chat) => {
       });
     }
   });
-  items.forEach(({ message, path }) => {
+  messageEntries.forEach(({ message, path }) => {
     if (Array.isArray(message.content)) {
       message.content.forEach((item, index) => {
         if (item.sync?.blobID) {
@@ -289,20 +289,20 @@ const getSyncBaseKey = (chatID) => SYNC_BASE_PREFIX + chatID;
 export const isValidSyncEpoch = (text) => typeof text == "string" && SYNC_EPOCH_REGEX.test(text);
 
 const hashString = (text) => {
-  let number = 0xdeadbeef;
+  let firstHash = 0xdeadbeef;
   let secondHash = 0x41c6ce57;
   for (let index = 0; index < text.length; index++) {
     const charCode = text.charCodeAt(index);
-    number = Math.imul(number ^ charCode, 0x9e3779b1);
+    firstHash = Math.imul(firstHash ^ charCode, 0x9e3779b1);
     secondHash = Math.imul(secondHash ^ charCode, 0x5f356495);
   }
-  number =
-    Math.imul(number ^ (number >>> 16), 0x85ebca6b) ^
+  firstHash =
+    Math.imul(firstHash ^ (firstHash >>> 16), 0x85ebca6b) ^
     Math.imul(secondHash ^ (secondHash >>> 13), 0xc2b2ae35);
   secondHash =
     Math.imul(secondHash ^ (secondHash >>> 16), 0x85ebca6b) ^
-    Math.imul(number ^ (number >>> 13), 0xc2b2ae35);
-  return 0x100000000 * (2097151 & secondHash) + (number >>> 0);
+    Math.imul(firstHash ^ (firstHash >>> 13), 0xc2b2ae35);
+  return 0x100000000 * (2097151 & secondHash) + (firstHash >>> 0);
 };
 
 const getJson = (value) => JSON.stringify(value) ?? "null";
@@ -322,8 +322,8 @@ function getKeepMessages({ messageHashes, baseMessageHashes }) {
 }
 
 export const buildChatPatch = ({ chat, baseRevision, baseMessageHashes, revision }) => {
-  const mapped = chat.messages.map(getJson);
-  const messageHashes = mapped.map(hashString);
+  const messageSnapshots = chat.messages.map(getJson);
+  const messageHashes = messageSnapshots.map(hashString);
   const keepMessages = getKeepMessages({
     messageHashes,
     baseMessageHashes,
@@ -333,8 +333,8 @@ export const buildChatPatch = ({ chat, baseRevision, baseMessageHashes, revision
     messages: [],
   }).length;
   return {
-    chatSize: length + sumLengths(mapped),
-    patchSize: length + sumLengths(mapped.slice(keepMessages)) + 256,
+    chatSize: length + sumLengths(messageSnapshots),
+    patchSize: length + sumLengths(messageSnapshots.slice(keepMessages)) + 256,
     patch: {
       baseRevision,
       revision,
@@ -358,10 +358,10 @@ export const isRevisionDerivedFrom = (text, epoch) =>
   text.startsWith(epoch + ".");
 
 export const appendRandomHexSuffix = (epoch) => {
-  const joined = Array.from(crypto.getRandomValues(new Uint8Array(11)), (item) =>
+  const randomHex = Array.from(crypto.getRandomValues(new Uint8Array(11)), (item) =>
     item.toString(16).padStart(2, "0"),
   ).join("");
-  return `${epoch}.${joined}`;
+  return `${epoch}.${randomHex}`;
 };
 
 const withNavigatorLock = async (lockName, asyncFn) =>
@@ -385,10 +385,10 @@ export const chatStorage = new (class {
   };
   getAllChats = async ({ withArchived = false } = {}) => {
     const allChatData = await this.getAllChatData();
-    const filtered = normalizeChats(allChatData).filter(
+    const visibleChats = normalizeChats(allChatData).filter(
       (chat) => !!withArchived || !chat.archivedAt,
     );
-    return Lodash.default.sortBy(filtered, (chat) => -chat.createdAt);
+    return Lodash.default.sortBy(visibleChats, (chat) => -chat.createdAt);
   };
   addChats = async (items) =>
     await Promise.all(
@@ -409,12 +409,12 @@ export const chatStorage = new (class {
         const storedChat = await getAppStorage().get("CHAT_" + key);
         if (!storedChat) return;
         const chatChanges = typeof update == "function" ? await update(storedChat) : update;
-        const options = {
+        const updatedChat = {
           ...storedChat,
           ...chatChanges,
         };
-        await getAppStorage().set("CHAT_" + key, options);
-        result[key] = options;
+        await getAppStorage().set("CHAT_" + key, updatedChat);
+        result[key] = updatedChat;
       });
     return result;
   };
@@ -445,11 +445,11 @@ export const chatStorage = new (class {
     }
   };
   deleteAllSyncBases = async () => {
-    const filtered = (await getAppStorage().keys()).filter((item) =>
+    const syncBaseKeys = (await getAppStorage().keys()).filter((item) =>
       String(item).startsWith(SYNC_BASE_PREFIX),
     );
-    if (filtered.length) {
-      await getAppStorage().delMany(filtered);
+    if (syncBaseKeys.length) {
+      await getAppStorage().delMany(syncBaseKeys);
     }
   };
   getChatsByIDs = async (items) =>
@@ -464,7 +464,7 @@ export const chatStorage = new (class {
   };
   getAllAgents = async () => (await getAppStorage().get("TM_useUserCharacters")) || [];
   bulkUpdateAgents = async (updatesByID) => {
-    const mapped = (await this.getAllAgents()).map((agent) => {
+    const updatedAgents = (await this.getAllAgents()).map((agent) => {
       const update = updatesByID[agent.id];
       return update
         ? {
@@ -473,7 +473,7 @@ export const chatStorage = new (class {
           }
         : agent;
     });
-    await getAppStorage().set("TM_useUserCharacters", mapped);
+    await getAppStorage().set("TM_useUserCharacters", updatedAgents);
   };
   scanAllAgents = async (visit) => {
     for (const userCharacter of (await getAppStorage().get("TM_useUserCharacters")) || [])
@@ -508,7 +508,7 @@ export const chatStorage = new (class {
   };
   getAllInstalledPlugins = async () => (await getAppStorage().get("TM_useInstalledPlugins")) || [];
   bulkUpdateInstalledPlugins = async (updatesByUUID) => {
-    const mapped = (await this.getAllInstalledPlugins()).map((installedPlugin) => {
+    const updatedPlugins = (await this.getAllInstalledPlugins()).map((installedPlugin) => {
       const update = updatesByUUID[installedPlugin.uuid];
       return update
         ? {
@@ -517,7 +517,7 @@ export const chatStorage = new (class {
           }
         : installedPlugin;
     });
-    await getAppStorage().set("TM_useInstalledPlugins", mapped);
+    await getAppStorage().set("TM_useInstalledPlugins", updatedPlugins);
   };
   scanAllInstalledPlugins = async (visit) => {
     for (const installedPlugin of await this.getAllInstalledPlugins()) await visit(installedPlugin);
@@ -525,12 +525,12 @@ export const chatStorage = new (class {
   scanAllLocalBlobs = (visitBlob) => scanAllLocalBlobs.call(this, visitBlob);
   cleanupZombieBlobs = async () => {
     const allBlobIDs = await getAllBlobIDs();
-    const set = new Set();
+    const usedBlobIDs = new Set();
     await this.scanAllLocalBlobs(async ({ localBlobID }) => {
-      set.add(localBlobID);
+      usedBlobIDs.add(localBlobID);
     });
     for (const item of allBlobIDs) {
-      if (!set.has(item)) {
+      if (!usedBlobIDs.has(item)) {
         console.debug("Deleting zombie blob:", item);
         await deleteBlob(item);
       }
@@ -550,7 +550,7 @@ export function resolveElevenModelID(elevenModelID) {
     : DEFAULT_ELEVEN_MODEL_ID;
 }
 
-const handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
+const fetchWithAbortTimeout = async ({ fetchFn, url, options, timeout }) => {
   const abortController = new AbortController();
   const timeoutID = setTimeout(() => abortController.abort("Fetch timed out"), timeout);
   return await fetchFn(url, {
@@ -567,8 +567,8 @@ const handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
     });
 };
 
-export async function fetchWithTimeout(url, requestOptions, timeout = 7e3) {
-  return await handleFetchFnUrl({
+export async function fetchWithTimeout(url, requestOptions, timeout = 7000) {
+  return await fetchWithAbortTimeout({
     fetchFn: fetch,
     url,
     options: requestOptions,
@@ -577,7 +577,7 @@ export async function fetchWithTimeout(url, requestOptions, timeout = 7e3) {
 }
 
 export const fetchPublicUrl = ({ url, options, timeout }) =>
-  handleFetchFnUrl({
+  fetchWithAbortTimeout({
     fetchFn: fetchUrl,
     url,
     options,

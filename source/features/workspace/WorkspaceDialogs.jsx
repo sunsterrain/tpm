@@ -1,5 +1,4 @@
 import { FirstMessageSuccessCard } from "./FirstMessageSuccessCard.jsx";
-import { Text } from "../../shared/ui/Text.jsx";
 import { BuyLicenseDialogView } from "../account/BuyLicenseDialog.jsx";
 import { BackupSyncDialog } from "../backup/BackupSyncDialog.jsx";
 import { SpeechSettingsDialog } from "../settings/SpeechSettingsDialog.jsx";
@@ -7,7 +6,6 @@ import { setPendingInstallSkillUrl } from "../agents/setPendingInstallSkillUrl.j
 import { parseGithubSkillUrl } from "../agents/parseGithubSkillUrl.js";
 import { PluginImportDialog } from "../plugins/PluginImportDialog.jsx";
 import { SkillArchiveUploader } from "../agents/SkillArchiveUploader.jsx";
-import { LinkedDeviceManagement } from "../account/LinkedDeviceManagement.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
 import { LandingPage } from "../marketing/LandingPage.jsx";
@@ -26,11 +24,8 @@ import { AdminAuthDialog } from "../authentication/AdminAuthDialog.jsx";
 import { UnsupportedBrowserDialog } from "./UnsupportedBrowserDialog.jsx";
 import { ProfileSettings } from "../account/ProfileSettings.jsx";
 import { SidebarColorDialog } from "../settings/SidebarColorDialog.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { Heading } from "../../shared/ui/Heading.jsx";
-import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { ChangelogSection } from "./WorkspaceLayoutElements.jsx";
-import { Trans } from "@lingui/react";
+import { LicenseKeyDialog } from "./dialogs/LicenseKeyDialog.jsx";
+import { ChangelogDialog } from "./dialogs/ChangelogDialog.jsx";
 
 /** Every dialog and popup that can open on top of the workspace. */
 export function WorkspaceDialogs({ workspace }) {
@@ -103,7 +98,7 @@ export function WorkspaceDialogs({ workspace }) {
       />
       <PurchaseConfirmation
         licenseVerified={licenseVerified}
-        verifyLicenseKey={workspaceSession.interval}
+        verifyLicenseKey={workspaceSession.verifyLicense}
         onActivated={() => {
           if (cloudTokenPayload?.user) {
             const parsedURL = new URL(window.location.href);
@@ -131,34 +126,15 @@ export function WorkspaceDialogs({ workspace }) {
           showAlreadyHasLicense={true}
         />
       )}
-      <AppDialog
-        data-element-id="license-key-dialog"
-        open={isLicenseKeyDialogOpen}
-        setOpen={setIsLicenseKeyDialogOpen}
-        showCloseButton={false}
-        customZ="z-[110]"
-      >
-        <Heading scale="xl" weight="semibold" tone="strong">
-          <Trans id="x2eJEV" /* License key */ />
-        </Heading>
-        {isLicenseKeyDialogOpen ? (
-          <LinkedDeviceManagement
-            licenseError={licenseError}
-            verifyLicenseKey={workspaceSession.interval}
-            licensePayload={licensePayload}
-            onActivated={() => {
-              setIsLicenseKeyDialogOpen(false);
-              setIsLandingPageOpen(false);
-            }}
-            onBuyOrUpgrade={() => {
-              setIsLicenseKeyDialogOpen(false);
-              setTimeout(() => {
-                setOpenBuy(true);
-              }, 500);
-            }}
-          />
-        ) : null}
-      </AppDialog>
+      <LicenseKeyDialog
+        isLicenseKeyDialogOpen={isLicenseKeyDialogOpen}
+        setIsLicenseKeyDialogOpen={setIsLicenseKeyDialogOpen}
+        licenseError={licenseError}
+        workspaceSession={workspaceSession}
+        licensePayload={licensePayload}
+        setIsLandingPageOpen={setIsLandingPageOpen}
+        setOpenBuy={setOpenBuy}
+      />
       {serverHostConfig.requireLicenseKey ? (
         <CustomLicenseReminderDialog
           open={isLicenseReminderDialogOpen}
@@ -189,7 +165,7 @@ export function WorkspaceDialogs({ workspace }) {
           setImportedData(null);
         }}
         data={importedData}
-        onImportDone={workspaceSession.recordResult.refreshChats}
+        onImportDone={workspaceSession.workspaceData.refreshChats}
       />
       <BackupSyncDialog
         allowCloudSubscription={
@@ -216,7 +192,7 @@ export function WorkspaceDialogs({ workspace }) {
           setOpen={setIsSpeechSettingsDialogOpen}
         />
       ) : null}
-      <ExampleChatsLoader onLoaded={workspaceSession.recordResult.refreshChats} />
+      <ExampleChatsLoader onLoaded={workspaceSession.workspaceData.refreshChats} />
       <InitializeDefaultPlugins />
       <DecryptKeysDialog
         open={isDecryptKeysDialogOpen}
@@ -254,41 +230,7 @@ export function WorkspaceDialogs({ workspace }) {
         orgPlugins={serverHostConfig?.plugins}
       />
       <UnsupportedBrowserDialog />
-      <AppDialog
-        data-element-id="changelog-dialog"
-        size="xl"
-        open={isChangelogOpen}
-        setOpen={setIsChangelogOpen}
-      >
-        <Stack mb="4" textAlign="center">
-          <ChangelogSection>
-            <Trans id="CWe7wB" /* Changelog */ />
-          </ChangelogSection>
-          <Text as="div" scale="sm" tone="captionGray">
-            <Trans id="5sQUqJ" /* New features, improvements, and bug fixes. */ />
-          </Text>
-        </Stack>
-        <Stack textAlign="end" mb="2">
-          <TextLink
-            data-element-id="changelog-full-page-link"
-            target="_blank"
-            rel="noreferrer"
-            href="https://www.typingmind.com/changelog"
-            variant="link"
-          >
-            <Trans id="wc9o2P" /* Open Full Page → */ />
-          </TextLink>
-        </Stack>
-        {isChangelogOpen ? (
-          <iframe
-            src="https://www.typingmind.com/changelog"
-            style={{
-              height: 600,
-            }}
-            className="w-full"
-          />
-        ) : null}
-      </AppDialog>
+      <ChangelogDialog isChangelogOpen={isChangelogOpen} setIsChangelogOpen={setIsChangelogOpen} />
       <AppDialog
         data-element-id="profile-picture-dialog"
         size="xl"

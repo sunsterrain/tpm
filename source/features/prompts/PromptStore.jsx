@@ -25,17 +25,17 @@ export function PromptStore({ onSelected }) {
   const debouncedValue = useDebouncedValue(searchText, 300);
   const [tagsForFilter, setTagsForFilter] = useState([]);
   const allTags = useMemo(() => {
-    const map = new Map();
+    const tagsByID = new Map();
     localePromptStore.forEach((item) => {
       const tag = item.tag;
       if (tag) {
-        map.set(tag, {
+        tagsByID.set(tag, {
           id: tag,
           name: tag,
         });
       }
     });
-    return Array.from(map.values()).sort((left, right) => left.name.localeCompare(right.name));
+    return Array.from(tagsByID.values()).sort((left, right) => left.name.localeCompare(right.name));
   }, [localePromptStore]);
   const visiblePrompts = useMemo(() => {
     let matchingPrompts = filterAgentsBySearch(localePromptStore, debouncedValue);

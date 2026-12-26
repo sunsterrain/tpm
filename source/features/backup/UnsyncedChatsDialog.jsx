@@ -30,7 +30,10 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
   const [errorMessage, setErrorMessage] = useState("");
   const [isExporting, setIsExporting] = useState(false);
   const unsyncedChats = syncDetails?.unsyncedChats;
-  const list = useMemo(() => (unsyncedChats || []).map(({ chatID }) => chatID), [unsyncedChats]);
+  const unsyncedChatIDs = useMemo(
+    () => (unsyncedChats || []).map(({ chatID }) => chatID),
+    [unsyncedChats],
+  );
   const chatIDSet = useMemo(
     () =>
       new Set(
@@ -48,7 +51,7 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
     setLoadedChats([]);
     (async () => {
       try {
-        const chats = await chatStorage.getChatsByIDs(list || []);
+        const chats = await chatStorage.getChatsByIDs(unsyncedChatIDs || []);
         if (!isCancelled) {
           setLoadedChats(chats);
         }
@@ -70,12 +73,12 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
     return () => {
       isCancelled = true;
     };
-  }, [list, open]);
+  }, [unsyncedChatIDs, open]);
   const exportUnsyncedChats = async () => {
     setIsExporting(true);
     setErrorMessage("");
     try {
-      await onExportChats(list);
+      await onExportChats(unsyncedChatIDs);
       setLastRemindedUnsyncedChats(Date.now());
     } catch (error) {
       console.error("Unable to export unsynced chats", error);
@@ -103,7 +106,7 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
         <Trans
           id="vu7M43"
           /* {0} chats could not be synced. Your local copies are still available. */ values={{
-            0: list?.length || 0,
+            0: unsyncedChatIDs?.length || 0,
           }}
         />
       </Stack>
@@ -112,7 +115,7 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
           {errorMessage}
         </Paragraph>
       ) : null}
-      {list?.length ? (
+      {unsyncedChatIDs?.length ? (
         <Stack mt="2">
           {isLoading ? (
             <Row justify="center" align="none">

@@ -25,9 +25,9 @@ export function ImageUploader({
     onLoadingStateChanged?.(isUploading);
   };
   const handleChange = async (event) => {
-    const array = Array.from(event.target.files);
-    if (array.length === 0) return;
-    const arrayEntry = array[0];
+    const selectedFiles = Array.from(event.target.files);
+    if (selectedFiles.length === 0) return;
+    const arrayEntry = selectedFiles[0];
     if (
       ![
         "image/jpeg",

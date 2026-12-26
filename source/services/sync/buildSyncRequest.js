@@ -2,7 +2,7 @@ import Cookies from "js-cookie";
 import { captureException } from "@sentry/browser";
 import { uploadChatFile } from "../../features/attachments/attachmentUploads.js";
 import { SYNC_CONTENT_ENCODING_HEADER } from "../../shared/constants/ApplicationConstants.js";
-import { handleUploadsPatchesEnabled } from "./handleUploadsPatchesEnabled.js";
+import { buildChatUploadFields } from "./buildChatUploadFields.js";
 import { SyncUploadError, UnexpectedUploadError } from "./Session.js";
 
 const gzipText = (text) =>
@@ -48,7 +48,7 @@ function replacePatchesWithFullChats(chatUploads) {
   return {
     ...chatUploads,
     uploads,
-    requestFields: handleUploadsPatchesEnabled({
+    requestFields: buildChatUploadFields({
       uploads,
       patchesEnabled: chatUploads.patchesEnabled,
     }),
@@ -67,7 +67,7 @@ export async function buildSyncRequest({
   syncApis,
   userID,
 }) {
-  const maxSyncPayloadSize = serverHostConfig?.maxSyncPayloadSize || 4e6;
+  const maxSyncPayloadSize = serverHostConfig?.maxSyncPayloadSize || 4_000_000;
   const gzipUpload = syncApis?.gzipUpload && typeof CompressionStream !== "undefined";
   const gzipSyncBuffer = syncApis?.gzipSyncBuffer && typeof CompressionStream !== "undefined";
   const encodeBody = async (content) => {

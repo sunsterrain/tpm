@@ -45,7 +45,7 @@ export function AgentHistoryMenu({ historyVersions, onSelectHistoryVersion }) {
             </ChangeHistorySection>
             <div className="max-h-[200px] overflow-y-auto">
               {historyVersions.map((historyVersion, index) => {
-                const amount = historyVersions.length - index;
+                const versionNumber = historyVersions.length - index;
                 const revertedFromID =
                   historyVersion.revertedFromID &&
                   historyVersions.find(
@@ -65,7 +65,7 @@ export function AgentHistoryMenu({ historyVersions, onSelectHistoryVersion }) {
                       data-element-id="agents-editor-history-menu-item"
                       data-element-key={historyVersion.id}
                     >
-                      <AmountText>{amount}.</AmountText>
+                      <AmountText>{versionNumber}.</AmountText>
                       <Paragraph growToFill minZero>
                         {historyVersion.userName ? (
                           <>

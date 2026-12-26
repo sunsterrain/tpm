@@ -1,5 +1,5 @@
-import { handleUnitMessagesUnitTokens } from "./handleUnitMessagesUnitTokens.js";
-import { handleTextStart } from "./handleTextStart.js";
+import { cutUnitToTokenBudget } from "./cutUnitToTokenBudget.js";
+import { estimateTextRangeTokens } from "./estimateTextRangeTokens.js";
 import { isToolMessage, isLetterCode, isDigitCode } from "./contextWindowTruncationHelpers.js";
 
 const isSystem = (message) => message.role === "system" || message.type === "training-message";
@@ -10,13 +10,13 @@ const shouldCutMessage = (message) =>
 
 const truncateUnitMessages = (truncationOptions) => {
   const { tokenBudget, countUnitTokens } = truncationOptions;
-  const withShortTexts = handleUnitMessagesUnitTokens({
+  const withShortTexts = cutUnitToTokenBudget({
     ...truncationOptions,
     keepsShortTexts: true,
   });
   const unitTokenCount = countUnitTokens(withShortTexts);
   if (unitTokenCount <= tokenBudget) return withShortTexts;
-  const withoutShortTexts = handleUnitMessagesUnitTokens({
+  const withoutShortTexts = cutUnitToTokenBudget({
     ...truncationOptions,
     keepsShortTexts: false,
   });
@@ -33,25 +33,25 @@ const isBase64Code = (charCode) =>
   charCode === 95;
 
 export const reserveContextHeadroom = (contextLengthOverride) => {
-  const reservedTokens = Math.min(0.15 * contextLengthOverride, 2e3);
+  const reservedTokens = Math.min(0.15 * contextLengthOverride, 2000);
   return contextLengthOverride - reservedTokens;
 };
 
 function estimateTextTokens(match) {
-  let number = 0;
+  let tokenCount = 0;
   let start = 0;
   let end = -1;
   let hasDigit = false;
   let hasLetter = false;
   const closeRun = (index) => {
-    const amount = index - end;
-    if (amount >= 32 && hasDigit && hasLetter) {
-      number += handleTextStart({
+    const runLength = index - end;
+    if (runLength >= 32 && hasDigit && hasLetter) {
+      tokenCount += estimateTextRangeTokens({
         text: match,
         start,
         end,
       });
-      number += amount / 1.4;
+      tokenCount += runLength / 1.4;
       start = index;
     }
     end = -1;
@@ -73,12 +73,12 @@ function estimateTextTokens(match) {
   if (end !== -1) {
     closeRun(match.length);
   }
-  number += handleTextStart({
+  tokenCount += estimateTextRangeTokens({
     text: match,
     start,
     end: match.length,
   });
-  return Math.ceil(number);
+  return Math.ceil(tokenCount);
 }
 
 export const truncateMessagesToContext = ({
@@ -199,8 +199,8 @@ export const truncateMessagesToContext = ({
     unitStart -= listEntry.messages.length;
     contextTokens += countUnitTokens(listEntry.messages);
     if (contextTokens > allowedContextLength) {
-      const amount = unitStart + listEntry.messages.length - 1;
-      for (let systemIndex = amount; systemIndex >= 0; systemIndex--) {
+      const lastUnitIndex = unitStart + listEntry.messages.length - 1;
+      for (let systemIndex = lastUnitIndex; systemIndex >= 0; systemIndex--) {
         if (isSystem(messages[systemIndex])) {
           contextMessages.unshift(messages[systemIndex]);
         }
@@ -222,10 +222,10 @@ export const truncateMessagesToContext = ({
     const length = contextMessages.filter(
       (contextMessage) => contextMessage.role === "system",
     ).length;
-    const sliced = contextMessages.slice(length);
-    let startIndex = Math.max(0, sliced.length - contextLimit);
-    while (startIndex > 0 && isToolMessage(sliced[startIndex])) startIndex--;
-    contextMessages = [...contextMessages.slice(0, length), ...sliced.slice(startIndex)];
+    const recentMessages = contextMessages.slice(length);
+    let startIndex = Math.max(0, recentMessages.length - contextLimit);
+    while (startIndex > 0 && isToolMessage(recentMessages[startIndex])) startIndex--;
+    contextMessages = [...contextMessages.slice(0, length), ...recentMessages.slice(startIndex)];
   }
   const getContextMessageIndex = () =>
     contextMessages.findIndex((contextMessage) => !isSystem(contextMessage));
@@ -359,21 +359,21 @@ export const ContextWindowTruncation = (props, json, onDelta, onStreamError) => 
       }
       if (Array.isArray(delta.images)) {
         props.images = props.images || [];
-        const items = [];
+        const imageParts = [];
         for (const image of delta.images) {
           const url = image?.image_url?.url;
           if (
             !(image && !("index" in image) && typeof url == "string" && url.startsWith("data:"))
           ) {
-            items.push(image);
+            imageParts.push(image);
             continue;
           }
           if (!props.images.some((image) => image?.image_url?.url === url)) {
             props.images.push(image);
           }
         }
-        if (items.length) {
-          delta.images = items;
+        if (imageParts.length) {
+          delta.images = imageParts;
         } else {
           delete delta.images;
         }
@@ -471,16 +471,16 @@ export function mergeAdjacentTextParts(
 export function joinTextParts(filtered, separator = "\n\n") {
   if (!filtered || !Array.isArray(filtered)) return filtered;
   const index = filtered.findIndex((item) => item.type === "text");
-  const joined = filtered
+  const combinedText = filtered
     .filter((item) => item.type === "text")
     .filter((item) => typeof item.text == "string" && item.text.trim() !== "")
     .map((item) => item.text)
     .join(separator);
   const items = [...filtered.filter((item) => item.type !== "text")];
-  if (index >= 0 && joined) {
+  if (index >= 0 && combinedText) {
     items.splice(index, 0, {
       type: "text",
-      text: joined,
+      text: combinedText,
     });
   }
   return items;

@@ -83,9 +83,9 @@ export function useAgentImport({
         );
         const fileContent = event.target.result;
         try {
-          const parsed = JSON.parse(fileContent);
-          const computedChecksum = md5Hash(JSON.stringify(parsed.data));
-          if (parsed.checksum !== computedChecksum) {
+          const agentExport = JSON.parse(fileContent);
+          const computedChecksum = md5Hash(JSON.stringify(agentExport.data));
+          if (agentExport.checksum !== computedChecksum) {
             toast.error(
               CoreI18n._({
                 id: "tea9y8" /* Failed to import because the file is corrupted */,
@@ -93,10 +93,10 @@ export function useAgentImport({
             );
             return;
           }
-          const data = parsed.data;
-          const importedTrainingFiles = await importTrainingFiles(data.trainingFiles || []);
-          data.trainingFiles = importedTrainingFiles;
-          handleAdd(data);
+          const importedData = agentExport.data;
+          const importedTrainingFiles = await importTrainingFiles(importedData.trainingFiles || []);
+          importedData.trainingFiles = importedTrainingFiles;
+          handleAdd(importedData);
           toast.success(
             CoreI18n._({
               id: "PZkaBL" /* Imported successfully! */,

@@ -18,7 +18,7 @@ const getBlobCacheKey = (url) => {
   return "file-blob-" + parsedURL.toString();
 };
 
-export const handleUrlBlob = async ({ url, blob }) => {
+export const cacheUploadedBlob = async ({ url, blob }) => {
   if (url && blob instanceof Blob) {
     try {
       await getOrCreateCachedValue({
@@ -97,7 +97,7 @@ const getUrl = async (url, abortController = {}) => {
 const sleep = (delayMs) =>
   new Promise((resolve) => setTimeout(resolve, delayMs));
 
-const retry = async (operation, maxAttempts = 3, retryDelayMs = 2e3) => {
+const retry = async (operation, maxAttempts = 3, retryDelayMs = 2000) => {
   for (let index = 0; index < maxAttempts; index++) {
     try {
       return await operation();
@@ -119,12 +119,12 @@ const retry = async (operation, maxAttempts = 3, retryDelayMs = 2e3) => {
 };
 
 const dedupeInFlight = (downloadPresignedBlob) => {
-  const map = new Map();
+  const cachedDownloads = new Map();
   return async (...args) => {
     const json = JSON.stringify(args);
-    if (map.has(json)) return map.get(json);
+    if (cachedDownloads.has(json)) return cachedDownloads.get(json);
     const pendingDownload = await downloadPresignedBlob(...args);
-    map.set(json, pendingDownload);
+    cachedDownloads.set(json, pendingDownload);
     return pendingDownload;
   };
 };

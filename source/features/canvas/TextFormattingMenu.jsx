@@ -37,11 +37,11 @@ export function TextFormattingMenu({ disabled, symbol, sections }) {
             >
               <InsertMenuSectionLabel>{section.label}</InsertMenuSectionLabel>
               {section.actions.map(({ label, icon: Icon, symbol, active, onClick }) => {
-                let textNode = null;
+                let actionIcon = null;
                 if (Icon) {
-                  textNode = <Icon className="h-4 w-4 shrink-0" />;
+                  actionIcon = <Icon className="h-4 w-4 shrink-0" />;
                 } else if (symbol) {
-                  textNode = <InsertMenuSymbol>{symbol}</InsertMenuSymbol>;
+                  actionIcon = <InsertMenuSymbol>{symbol}</InsertMenuSymbol>;
                 }
                 return (
                   <MenuItem key={label}>
@@ -53,7 +53,7 @@ export function TextFormattingMenu({ disabled, symbol, sections }) {
                         active ? "bg-gray-100 dark:bg-zinc-700" : "",
                       )}
                     >
-                      {textNode}
+                      {actionIcon}
                       <Text grow>{label}</Text>
                       {active ? <CheckIcon className="h-4 w-4 shrink-0" /> : null}
                     </InsertMenuButton>

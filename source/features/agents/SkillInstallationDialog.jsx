@@ -270,10 +270,10 @@ export function SkillPreviewList({
 }) {
   const { _: translate } = useLingui();
   const finishedNames = completedNames || new Set();
-  const filtered = previews.map((preview) => preview.catalogueEntry?.skill?.name).filter(Boolean);
+  const skillNames = previews.map((preview) => preview.catalogueEntry?.skill?.name).filter(Boolean);
   const areAllFilteredSelected =
-    filtered.length > 0 && filtered.every((item) => selectedNames.has(item));
-  const allFilteredMatch = filtered.every((item) => !selectedNames.has(item));
+    skillNames.length > 0 && skillNames.every((item) => selectedNames.has(item));
+  const allFilteredMatch = skillNames.every((item) => !selectedNames.has(item));
   return (
     <GreenCard>
       <SplitRow gap="3" mb="3">
@@ -293,7 +293,7 @@ export function SkillPreviewList({
             if (areAllFilteredSelected) {
               setSelectedNames(new Set());
             } else {
-              setSelectedNames(new Set(filtered));
+              setSelectedNames(new Set(skillNames));
             }
           }}
           disabled={disabled}

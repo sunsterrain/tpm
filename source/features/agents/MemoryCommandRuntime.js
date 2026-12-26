@@ -1,5 +1,5 @@
-import { handleStoreDetail } from "./handleStoreDetail.js";
-import { handleStoreQuery } from "./handleStoreQuery.js";
+import { saveMemoryPage } from "./saveMemoryPage.js";
+import { searchMemories } from "./searchMemories.js";
 import {
   parseMemoryPage,
   cloneMemoryList,
@@ -7,7 +7,7 @@ import {
   filterMemoriesByScopes,
 } from "./memoryCommandRuntimeHelpers.js";
 
-const number = 4e3;
+const MAX_MEMORY_OUTPUT_LENGTH = 4000;
 export const MEMORY_COMMAND_FUNCTION_ID = "fn_memory_cmd";
 export const MEMORY_COMMAND = {
   HELP: "help",
@@ -28,10 +28,10 @@ export const DEFAULT_MEMORY_SETTINGS = {
 
 export const EMPTY_MEMORIES = [];
 const MEMORY_DESCRIPTION_MAX_CHARS = 300;
-const MEMORY_READ_MAX_LINES = 1e3;
-const MEMORY_PAGE_MAX_CHARS = 1e5;
+const MEMORY_READ_MAX_LINES = 1000;
+const MEMORY_PAGE_MAX_CHARS = 100_000;
 const MEMORY_TITLE_MAX_CHARS = 100;
-export const handleGetMemoriesByEntityScopes = async ({ getMemoriesByEntity, scopes }) => {
+export const loadMemoriesForScopes = async ({ getMemoriesByEntity, scopes }) => {
   const items = [];
   for (const { scope, entityID } of scopes) {
     const memoriesByEntity = await getMemoriesByEntity({
@@ -43,7 +43,7 @@ export const handleGetMemoriesByEntityScopes = async ({ getMemoriesByEntity, sco
   return items;
 };
 
-const handleStore = ({ store, id }) => {
+const findStoredMemory = ({ store, id }) => {
   const existingMemory = (store || []).find((item) => item.id === id);
   return existingMemory
     ? {
@@ -56,7 +56,7 @@ const handleStore = ({ store, id }) => {
 
 const updateMemory = ({ store, id, detail, scope, entityID }) => {
   const clonedMemoryList = cloneMemoryList(store);
-  const storedMemory = handleStore({
+  const storedMemory = findStoredMemory({
     store: clonedMemoryList,
     id,
   });
@@ -82,7 +82,7 @@ const updateMemory = ({ store, id, detail, scope, entityID }) => {
 
 export const removeMemory = ({ store, id }) => {
   const clonedStore = cloneMemoryList(store);
-  const storedMemory = handleStore({
+  const storedMemory = findStoredMemory({
     store: clonedStore,
     id,
   });
@@ -99,54 +99,54 @@ export const removeMemory = ({ store, id }) => {
 
 const MEMORY_SCOPES = ["agent", "project", "global"];
 export const getAllowedMemoryScopes = (memoryScopes) => {
-  const set = new Set((memoryScopes || []).map((memoryScope) => memoryScope.scope));
-  return MEMORY_SCOPES.filter((item) => set.has(item));
+  const availableScopes = new Set((memoryScopes || []).map((memoryScope) => memoryScope.scope));
+  return MEMORY_SCOPES.filter((item) => availableScopes.has(item));
 };
 
 export const getMemoryScopes = ({ memorySettings, character, project }) => {
-  const items = [];
+  const scopes = [];
   if (memorySettings?.enableGlobal) {
-    items.push({
+    scopes.push({
       scope: "global",
       entityID: null,
     });
   }
   if (memorySettings?.enableAgent && character?.id && character.memoryEnabled) {
-    items.push({
+    scopes.push({
       scope: "agent",
       entityID: character.id,
     });
   }
   if (memorySettings?.enableProject && project?.id && project.settings?.memoryEnabled) {
-    items.push({
+    scopes.push({
       scope: "project",
       entityID: project.id,
     });
   }
-  return items;
+  return scopes;
 };
 
 export const upsertMemory = ({ store, memory }) => {
   const clonedStore = cloneMemoryList(store);
   const index = clonedStore.findIndex((item) => item.id === memory.id);
-  const options = {
+  const updatedMemory = {
     ...memory,
     syncedAt: null,
   };
   if (index >= 0) {
     clonedStore[index] = {
       ...clonedStore[index],
-      ...options,
+      ...updatedMemory,
     };
     return {
       store: clonedStore,
       memory: clonedStore[index],
     };
   }
-  clonedStore.push(options);
+  clonedStore.push(updatedMemory);
   return {
     store: clonedStore,
-    memory: options,
+    memory: updatedMemory,
   };
 };
 
@@ -202,29 +202,29 @@ const formatMemoryIndexLine = (memory) => {
     .join(" ")} />`;
 };
 
-function buildMemoryIndex({ store, scopes, budget = number }) {
+function buildMemoryIndex({ store, scopes, budget = MAX_MEMORY_OUTPUT_LENGTH }) {
   const scopedMemories = filterMemoriesByScopes({
     store,
     scopes,
   })
     .sort((left, right) => new Date(right.updatedAt) - new Date(left.updatedAt))
     .map(formatMemoryIndexLine);
-  let text = "";
+  let output = "";
   let usedLength = 0;
   let includedCount = 0;
   for (const item of scopedMemories) {
     if (usedLength + item.length + 1 > budget) break;
-    text += (text ? "\n" : "") + item;
+    output += (output ? "\n" : "") + item;
     usedLength += item.length + 1;
     includedCount += 1;
   }
   const hiddenCount = scopedMemories.length - includedCount;
   if (hiddenCount > 0) {
-    text +=
-      (text ? "\n" : "") +
+    output +=
+      (output ? "\n" : "") +
       `<MORE count="${hiddenCount}" tool="${MEMORY_COMMAND_FUNCTION_ID}" command="${MEMORY_COMMAND.SEARCH}" />`;
   }
-  return text;
+  return output;
 }
 
 export const buildMemoryScopesPrompt = ({ store, scopes }) => {
@@ -364,19 +364,19 @@ function applyMemoryEdits({ detail, edits }) {
   let editedDetail = detail;
   for (let index = 0; index < edits.length; index++) {
     const { oldText, newText } = edits[index] || {};
-    const text = `Edit #${index + 1}`;
+    const editLabel = `Edit #${index + 1}`;
     if (typeof oldText != "string" || typeof newText != "string")
-      throw Error(`${text} must have string \`oldText\` and \`newText\` properties.`);
+      throw Error(`${editLabel} must have string \`oldText\` and \`newText\` properties.`);
     if (!oldText.length)
-      throw Error(`${text} has an empty \`oldText\`. Provide a non-empty substring to match.`);
+      throw Error(`${editLabel} has an empty \`oldText\`. Provide a non-empty substring to match.`);
     const detailIndex = editedDetail.indexOf(oldText);
     if (detailIndex === -1)
       throw Error(
-        `${text}: \`oldText\` was not found in the memory page. Call ${MEMORY_COMMAND_FUNCTION_ID} with command="${MEMORY_COMMAND.READ}" and copy exact text without line-number prefixes.`,
+        `${editLabel}: \`oldText\` was not found in the memory page. Call ${MEMORY_COMMAND_FUNCTION_ID} with command="${MEMORY_COMMAND.READ}" and copy exact text without line-number prefixes.`,
       );
     if (detailIndex !== editedDetail.lastIndexOf(oldText))
       throw Error(
-        `${text}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`,
+        `${editLabel}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`,
       );
     editedDetail =
       editedDetail.slice(0, detailIndex) +
@@ -387,19 +387,19 @@ function applyMemoryEdits({ detail, edits }) {
 }
 
 function readMemoryLines({ store, params }) {
-  const storedMemory = handleStore({
+  const storedMemory = findStoredMemory({
     store,
     id: params.id,
   });
   if (!storedMemory) throw Error(`Memory not found: ${params.id}`);
   const from = params.from ?? 1;
-  const to = params.to ?? from + 1e3 - 1;
+  const to = params.to ?? from + 1000 - 1;
   if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to < from)
     throw Error("`from` and `to` must be 1-based line numbers with from <= to.");
   const parts = storedMemory.memory.detail.split("\n");
   if (from > parts.length)
     throw Error(`\`from\` ${from} is past the end of the detail (${parts.length} lines).`);
-  const lastLine = Math.min(to, from + 1e3 - 1, parts.length);
+  const lastLine = Math.min(to, from + 1000 - 1, parts.length);
   return JSON.stringify({
     id: storedMemory.memory.id,
     title: getMemoryTitleAndDescription(storedMemory.memory).title,
@@ -458,7 +458,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
       throw Error("query is required.");
     if (parsedParams.scope !== undefined && !allowedScopes.includes(parsedParams.scope))
       throw Error("Search scope is unavailable.");
-    const matches = handleStoreQuery({
+    const matches = searchMemories({
       store: matchingMemories,
       query: parsedParams.query,
       scope: parsedParams.scope,
@@ -477,7 +477,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
     const entityID = scope === "agent" ? agentID : scope === "project" ? projectID : null;
     if (scope !== "global" && !entityID)
       throw Error(`No ${scope} in this chat for ${scope}-scoped memory`);
-    commandOutcome = handleStoreDetail({
+    commandOutcome = saveMemoryPage({
       store,
       detail: parsedParams.detail,
       scope,
@@ -486,7 +486,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
     });
   } else if ([MEMORY_COMMAND.READ, MEMORY_COMMAND.EDIT, MEMORY_COMMAND.DELETE].includes(command)) {
     if (typeof parsedParams.id != "string" || !parsedParams.id) throw Error("id is required.");
-    const storedMemory = handleStore({
+    const storedMemory = findStoredMemory({
       store: matchingMemories,
       id: parsedParams.id,
     });

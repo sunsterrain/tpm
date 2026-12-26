@@ -6,7 +6,7 @@ import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import {
-  handleEndpointVariables,
+  requestDynamicContext,
   MAX_DYNAMIC_CONTEXT_ENDPOINTS,
 } from "../plugins/dynamicContextEndpoints.js";
 import { v4 as uuidv4 } from "uuid";
@@ -37,9 +37,9 @@ export function DynamicContextEndpointEditor({
         "Content-Type": "application/json",
       },
     });
-    const text = await response.text();
-    if (!response.ok) throw Error(text);
-    return text;
+    const responseText = await response.text();
+    if (!response.ok) throw Error(responseText);
+    return responseText;
   };
   return (
     <div>
@@ -75,7 +75,7 @@ export function DynamicContextEndpointEditor({
             }}
             isOrgAdmin={isOrgAdmin}
             hasCharacterIDVariable={hasCharacterIDVariable}
-            testFunction={isOrgAdmin ? testDynamicContextEndpoint : handleEndpointVariables}
+            testFunction={isOrgAdmin ? testDynamicContextEndpoint : requestDynamicContext}
             onFieldChange={(event, fieldValue) => {
               setDynamicContextEndpoints((previousDynamicContextEndpoints) =>
                 previousDynamicContextEndpoints.map((previousDynamicContextEndpoint) =>

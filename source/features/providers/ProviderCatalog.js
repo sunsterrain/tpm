@@ -58,7 +58,7 @@ async function testProviderAPIKey(providerInfoWithSettings) {
     })
   )
     return true;
-  const total = providerInfoWithSettings?.headerRows?.reduce(
+  const customHeaders = providerInfoWithSettings?.headerRows?.reduce(
     (accumulator, headerRow) => {
       accumulator[headerRow.key] = headerRow.value;
       return accumulator;
@@ -68,7 +68,7 @@ async function testProviderAPIKey(providerInfoWithSettings) {
   try {
     response = await fetchUrl(providerInfoWithSettings.testAPIKeyEndpoint, {
       method: "GET",
-      headers: total,
+      headers: customHeaders,
     });
   } catch (error) {
     if (!isKnownProviderApiUrl(providerInfoWithSettings.testAPIKeyEndpoint))
@@ -77,7 +77,7 @@ async function testProviderAPIKey(providerInfoWithSettings) {
     response = await fetch(corsProxyPath, {
       method: "GET",
       headers: {
-        ...total,
+        ...customHeaders,
         "x-target-endpoint": providerInfoWithSettings.testAPIKeyEndpoint,
       },
     });
@@ -86,7 +86,7 @@ async function testProviderAPIKey(providerInfoWithSettings) {
   return response.status === 200;
 }
 
-export async function handleProviderInfoWithSettingsTestModel({
+export async function testProviderConnection({
   providerInfoWithSettings,
   testModel,
 }) {
@@ -142,7 +142,7 @@ export const SETAPP_HOSTED_MODELS = [
     useProxy: false,
     headerRows: [],
     details: "A new class of intelligence for coding and professional work.",
-    contextLength: 105e4,
+    contextLength: 1_050_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -177,7 +177,7 @@ export const SETAPP_HOSTED_MODELS = [
     useProxy: false,
     headerRows: [],
     details: "OpenAI's frontier model for complex professional work.",
-    contextLength: 105e4,
+    contextLength: 1_050_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -213,7 +213,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "The faster, more efficient version of GPT-5.4 designed for coding, computer use, and subagents.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -249,7 +249,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "OpenAI's flagship model for coding and agentic tasks across industries. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -285,7 +285,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "GPT-5.2 Chat points to the GPT-5.2 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -313,7 +313,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "A version of GPT-5.2 that produces smarter and more precise responses.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -349,7 +349,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -376,7 +376,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "A version of GPT-5.1 optimized for agentic coding tasks in Codex or similar environments.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -404,7 +404,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "GPT-5.1 Chat points to the GPT-5.1 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -432,7 +432,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -459,7 +459,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "GPT-5 Chat points to the GPT-5 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -487,7 +487,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "The faster, more cost-efficient version of GPT-5. It's great for well-defined tasks and precise prompts. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -514,7 +514,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "The fastest, cheapest version of GPT-5. It's great for summarization and classification tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 4e5,
+    contextLength: 400_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -583,7 +583,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "A faster, more affordable reasoning model with exceptionally efficient performance in coding and visual tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -611,7 +611,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "A powerful model for math, science, coding, and visual reasoning, excelling in technical writing and multi-step analytical problems. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 2e5,
+    contextLength: 200_000,
     pluginSupported: true,
     visionSupported: true,
     pdfSupported: true,
@@ -636,7 +636,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "The new cost-efficient reasoning model that's optimized for coding, math, and science. Note: This model always includes a thinking step, which uses additional thinking tokens.",
-    contextLength: 2e5,
+    contextLength: 200_000,
     pluginSupported: true,
     visionSupported: false,
     systemMessageSupported: true,
@@ -662,7 +662,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "OpenAI's most cost-efficient small model that’s smarter and cheaper than GPT-3.5 Turbo, and has vision capabilities.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     visionSupported: true,
   },
@@ -677,7 +677,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "OpenAI's new flagship model that can reason across audio, vision, and text in real time.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     visionSupported: true,
   },
@@ -692,7 +692,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "A free version of OpenAI's GPT-4 Turbo (latest update) provided by Setapp.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     visionSupported: true,
     deprecated: true,
@@ -722,7 +722,7 @@ export const SETAPP_HOSTED_MODELS = [
     headerRows: [],
     details:
       "A free version of OpenAI's GPT-4 Turbo Preview provided by Setapp.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     deprecated: true,
   },
@@ -735,12 +735,12 @@ export const SETAPP_HOSTED_MODELS = [
     modelID: "openai/gpt-4-vision-preview",
     useProxy: false,
     bodyParams: {
-      max_tokens: 1e3,
+      max_tokens: 1000,
     },
     headerRows: [],
     details:
       "A free version of OpenAI's GPT-4 Vision (latest update) provided by Setapp.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: false,
     visionSupported: true,
     deprecated: true,
@@ -757,7 +757,7 @@ export const SETAPP_HOSTED_MODELS = [
     useProxy: false,
     headerRows: [],
     details: "A free version of OpenAI's GPT-4 Turbo provided by Setapp.",
-    contextLength: 128e3,
+    contextLength: 128_000,
     pluginSupported: true,
     deprecated: true,
   },
@@ -866,9 +866,10 @@ export const getDefaultProviderSettings = ({
     settingDefinitions
       .filter((settingDefinition) => "defaultValue" in settingDefinition)
       .filter((settingDefinition) => {
-        const text = settingsValues[settingDefinition.name];
+        const settingValue = settingsValues[settingDefinition.name];
         return (
-          text == undefined || (typeof text == "string" && text.trim() === "")
+          settingValue == undefined ||
+          (typeof settingValue == "string" && settingValue.trim() === "")
         );
       })
       .map((settingDefinition) => [

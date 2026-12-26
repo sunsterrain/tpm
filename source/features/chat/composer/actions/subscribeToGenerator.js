@@ -31,15 +31,15 @@ export function subscribeToGenerator(
 ) {
   let knownMessageCount = currentMessageCount;
   let hasPlayedAudio = false;
-  const items = [];
+  const unsubscribers = [];
   const listen = (eventName, handler) => {
     args.on(eventName, handler);
-    items.push(() => {
+    unsubscribers.push(() => {
       args.off(eventName, handler);
     });
   };
   const handleForEach = () => {
-    items.forEach((item) => item());
+    unsubscribers.forEach((item) => item());
   };
   generatorCleanupsRef.current.add(handleForEach);
   listen("closed", () => {

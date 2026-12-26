@@ -17,12 +17,12 @@ const keepStrings = (tags) =>
 
 export const fetchChangelogFeed = async (url) => {
   const response = await fetch(url, {
-    signal: AbortSignal.timeout(15e3),
+    signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) throw Error("Could not load changelog");
   const json = await response.json();
   if (!Array.isArray(json.items)) throw Error("Invalid changelog feed");
-  const sorted = json.items
+  const feedItems = json.items
     .filter((item) => typeof item?.title == "string" && item.title.trim())
     .map((item) => {
       const tags = keepStrings(item.tags).slice(0, 2);
@@ -41,7 +41,7 @@ export const fetchChangelogFeed = async (url) => {
     .sort((left, right) => right.publishedAt - left.publishedAt);
   return {
     homeURL: safeChangelogUrl(json.home_page_url),
-    updates: sorted,
+    updates: feedItems,
   };
 };
 

@@ -5,7 +5,7 @@ import { useGenerator } from "../chat/generation/useGenerator.js";
 import {
   resolveProviderEndpoints,
   getDefaultProviderSettings,
-  handleProviderInfoWithSettingsTestModel,
+  testProviderConnection,
 } from "./ProviderCatalog.js";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { ApiKeyEncryption } from "./ApiKeyEncryption.jsx";
@@ -65,7 +65,7 @@ export function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
             ? providerEndpoints
             : getProviderWithSettingsByID(settingsProviderID),
       });
-      await handleProviderInfoWithSettingsTestModel({
+      await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
         testModel: ({ modelID }) =>
           generator.getFirstResponseMessage({

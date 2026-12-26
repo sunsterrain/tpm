@@ -50,7 +50,7 @@ export const buildChatCompletionsMessages = async ({
     messages.map(async (message) => {
       if (!Array.isArray(message.content)) return message;
       if (["user", "tool"].includes(message.role)) {
-        const filtered = (
+        const convertedParts = (
           await Promise.all(
             message.content.map(async (attachment) => {
               const convertedPart = omitAnimatedGifImage(attachment);
@@ -62,7 +62,7 @@ export const buildChatCompletionsMessages = async ({
                   canSendPdfDirectly &&
                   message.role === "user" &&
                   attachment.metadata?.fileFormat === "pdf" &&
-                  attachment.metadata?.size < 0x3200000
+                  attachment.metadata?.size < 50 * 1024 * 1024
                 ) {
                   let url;
                   if (externalPDFURLSupported && attachment.sync?.url)
@@ -108,7 +108,7 @@ export const buildChatCompletionsMessages = async ({
         );
         return {
           ...message,
-          content: joinTextParts(filtered),
+          content: joinTextParts(convertedParts),
         };
       }
       if (message.role === "assistant") {

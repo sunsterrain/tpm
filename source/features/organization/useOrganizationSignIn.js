@@ -2,19 +2,18 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.js";
 import { CONNECTION_TRUST_DESTINATION_KEY } from "../authentication/authenticationConstants.js";
 import { clearAllStorageEntries } from "../../services/storage/legacyStorage.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
-import { organizationLoginFailedMessage } from "./organizationLoginFailedMessage.js";
 import { useQueuedSend } from "../account/useQueuedSend.js";
 import { isPasskeySupported } from "../authentication/MfaVerificationForm.jsx";
 import { postPasskeyLogin } from "../authentication/postPasskeyLogin.js";
 import { getLoginErrorMessage } from "../authentication/getLoginErrorMessage.js";
 import {
-  startRegistration,
+  browserSupportsWebAuthnAutofill,
   startAuthentication,
   WebAuthnAbortService,
 } from "@simplewebauthn/browser";
 import { requestLoginOptions } from "../authentication/requestLoginOptions.js";
 import { isUserCancelledError } from "../../shared/utils/isUserCancelledError.js";
+import { createEmailCodeLogin } from "./createEmailCodeLogin.js";
 
 function usePasskeySignIn({ enabled, onSignedIn, onAttemptStart }) {
   const [passkeysSupported, setPasskeysSupported] = useState(true);
@@ -32,16 +31,16 @@ function usePasskeySignIn({ enabled, onSignedIn, onAttemptStart }) {
   useEffect(() => {
     setPasskeysSupported(isPasskeySupported());
   }, []);
-  const isCaptchaRequired = !!enabled && passkeysSupported;
+  const isPasskeyLoginReady = !!enabled && passkeysSupported;
   const finishPasskeySignIn = useCallback(
-    async (startAuthenticationResult) => {
+    async (passkeyResponse) => {
       setSigningIn(true);
       setLoginErrorMessage("");
       onAttemptStartRef.current?.();
       const { ok, json } = await postPasskeyLogin({
         path: "/verify",
         body: {
-          credential: startAuthenticationResult,
+          credential: passkeyResponse,
         },
       });
       if (ok) {
@@ -56,11 +55,11 @@ function usePasskeySignIn({ enabled, onSignedIn, onAttemptStart }) {
     [updateCount],
   );
   useEffect(() => {
-    if (!isCaptchaRequired) return;
+    if (!isPasskeyLoginReady) return;
     let isCancelled = false;
-    const current = attemptRef.current;
+    const attempt = attemptRef.current;
     const isSigningIn = () =>
-      isCancelled || isSigningInRef.current || attemptRef.current !== current;
+      isCancelled || isSigningInRef.current || attemptRef.current !== attempt;
     const handleVisibilitychange = () => {
       if (!isSigningIn()) {
         if (!document.hidden) {
@@ -74,12 +73,12 @@ function usePasskeySignIn({ enabled, onSignedIn, onAttemptStart }) {
     };
     (async () => {
       let passkeyResponse;
-      if (!(await startRegistration()) || isSigningIn()) return;
+      if (!(await browserSupportsWebAuthnAutofill()) || isSigningIn()) return;
       const { ok, json } = await requestLoginOptions();
       if (!ok || isSigningIn()) return;
       const refreshDelaySeconds = Math.max((json.expiresInSeconds || 0) - 30, 30);
       clearTimeout(refreshTimerRef.current);
-      const timeoutID = setTimeout(handleVisibilitychange, 1e3 * refreshDelaySeconds);
+      const timeoutID = setTimeout(handleVisibilitychange, 1000 * refreshDelaySeconds);
       refreshTimerRef.current = timeoutID;
       try {
         passkeyResponse = await startAuthentication({
@@ -103,9 +102,9 @@ function usePasskeySignIn({ enabled, onSignedIn, onAttemptStart }) {
       document.removeEventListener("visibilitychange", handleVisibilitychange);
       WebAuthnAbortService.cancelCeremony();
     };
-  }, [isCaptchaRequired, attempt, updateCount, finishPasskeySignIn]);
+  }, [isPasskeyLoginReady, attempt, updateCount, finishPasskeySignIn]);
   return {
-    available: isCaptchaRequired,
+    available: isPasskeyLoginReady,
     signingIn,
     error: loginErrorMessage,
     signInWithPasskey: async () => {
@@ -238,11 +237,11 @@ export function useOrganizationSignIn({
         } catch (error) {
           console.error(error);
         }
-        readConnectionTrust();
+        removeConnectionTrustFromURL();
       })();
     }
   }, []);
-  const readConnectionTrust = () => {
+  const removeConnectionTrustFromURL = () => {
     const parsedURL = new URL(window.location.href);
     if (parsedURL.searchParams.has("connectionTrust")) {
       parsedURL.searchParams.delete("connectionTrust");
@@ -250,13 +249,13 @@ export function useOrganizationSignIn({
     }
   };
   const handleVerified = async ({ redirectPath, mfaRequired }) => {
-    readConnectionTrust();
+    removeConnectionTrustFromURL();
     const destination = redirectPath || readSafeReturnURL();
     if (mfaRequired) {
       if (destination) {
         window.sessionStorage.setItem(CONNECTION_TRUST_DESTINATION_KEY, destination);
       }
-      handleReplaceState();
+      addMfaToURL();
       setPendingTrust(null);
       await handleRefreshMethods();
       return;
@@ -267,12 +266,12 @@ export function useOrganizationSignIn({
     }
     onSignedIn();
   };
-  const handleReplaceState = () => {
+  const addMfaToURL = () => {
     const parsedURL = new URL(window.location.href);
     parsedURL.searchParams.set("mfa", "1");
     window.history.replaceState(null, "", parsedURL.toString());
   };
-  const readMfaFromURL = () => {
+  const removeMfaFromURL = () => {
     const parsedURL = new URL(window.location.href);
     if (parsedURL.searchParams.has("mfa")) {
       parsedURL.searchParams.delete("mfa");
@@ -289,7 +288,7 @@ export function useOrganizationSignIn({
     }
     setTimeout(() => {
       onLoggedIn?.();
-    }, 2e3);
+    }, 2000);
   };
   const passkeySignIn = usePasskeySignIn({
     enabled:
@@ -302,151 +301,29 @@ export function useOrganizationSignIn({
     onSignedIn,
     onAttemptStart: () => setLoginFailure(""),
   });
-  const requestLoginCode = async () => {
-    if (isCaptchaSolved && email) {
-      if (isCaptchaRequired) {
-        setCfToken("");
-        setHasCaptchaError(false);
-        setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
-      }
-      try {
-        setIsVerifyingCode(true);
-        setLoginFailure("");
-        passkeySignIn.clearError();
-        setUnverifiedOrg(null);
-        const storedValue = window.localStorage.getItem("SKIP_EMAIL");
-        const response = await fetch("/api/hosted-users/login", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            orgID: hostConfig.orgID,
-            skipEmail: storedValue,
-            useAltLogin,
-            ...(isCaptchaRequired
-              ? {
-                  cfToken,
-                }
-              : {}),
-          }),
-        });
-        if (response.status >= 400) {
-          const responseData = await response.json();
-          if (responseData.error === "org_unverified") {
-            setUnverifiedOrg({
-              maskedAdminEmail: responseData.maskedAdminEmail,
-              verificationEmailSent: false,
-            });
-            setIsVerifyingCode(false);
-            return;
-          }
-          setLoginFailure(
-            handleI18nMessage({
-              i18n,
-              message: responseData.userMessage,
-            }) || i18n._(organizationLoginFailedMessage),
-          );
-          setIsVerifyingCode(false);
-          return;
-        }
-        if (!response.ok) {
-          setLoginFailure(i18n._(organizationLoginFailedMessage));
-          setIsVerifyingCode(false);
-          return;
-        }
-        setIsCodeSent(true);
-        setTimeout(() => {
-          loginCodeInputRef.current?.focus();
-        }, 100);
-      } catch (error) {
-        console.error(error);
-        setLoginFailure(organizationLoginFailedMessage);
-      }
-      setIsVerifyingCode(false);
-    }
-  };
-  const resendVerificationEmail = async () => {
-    try {
-      setIsSubmitting(true);
-      setLoginFailure("");
-      const response = await fetch("/api/hosted-users/resend-org-verification", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          orgID: hostConfig.orgID,
-        }),
-      });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setLoginFailure(responseData.userMessage || organizationLoginFailedMessage);
-        return;
-      }
-      if (!response.ok) {
-        setLoginFailure(organizationLoginFailedMessage);
-        return;
-      }
-      setUnverifiedOrg((previousState) =>
-        previousState
-          ? {
-              ...previousState,
-              verificationEmailSent: true,
-            }
-          : previousState,
-      );
-    } catch (error) {
-      console.error(error);
-      setLoginFailure(organizationLoginFailedMessage);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-  const verifyLoginCode = async () => {
-    try {
-      setIsVerifyingCode(true);
-      setLoginFailure("");
-      const response = await fetch("/api/hosted-users/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          code: loginCode,
-          orgID: hostConfig.orgID,
-        }),
-        credentials: "include",
-      });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setLoginFailure(responseData.userMessage || organizationLoginFailedMessage);
-        setIsVerifyingCode(false);
-        return;
-      }
-      if (!response.ok) {
-        setLoginFailure(organizationLoginFailedMessage);
-        setIsVerifyingCode(false);
-        return;
-      }
-      if ((await response.json().catch(() => ({}))).mfaRequired) {
-        if (!(await handleRefreshMethods())) {
-          setMfaLogin({
-            pending: true,
-          });
-        }
-        setIsVerifyingCode(false);
-        return;
-      }
-      await onSignedIn();
-    } catch (error) {
-      console.error(error);
-      setLoginFailure(organizationLoginFailedMessage);
-    }
-  };
+  const { requestLoginCode, resendVerificationEmail, verifyLoginCode } = createEmailCodeLogin({
+    isCaptchaSolved,
+    email,
+    isCaptchaRequired,
+    setCfToken,
+    setHasCaptchaError,
+    setRefreshKey,
+    setIsVerifyingCode,
+    setLoginFailure,
+    passkeySignIn,
+    setUnverifiedOrg,
+    hostConfig,
+    useAltLogin,
+    cfToken,
+    i18n,
+    setIsCodeSent,
+    loginCodeInputRef,
+    setIsSubmitting,
+    loginCode,
+    handleRefreshMethods,
+    setMfaLogin,
+    onSignedIn,
+  });
   const emailRef = useRef("");
   const { isQueued, requestSend, cancelQueuedSend } = useQueuedSend({
     isReady: isCaptchaSolved,
@@ -492,9 +369,9 @@ export function useOrganizationSignIn({
     loginCodeInputRef,
     emailInputRef,
     handleRefreshMethods,
-    readConnectionTrust,
+    removeConnectionTrustFromURL,
     handleVerified,
-    readMfaFromURL,
+    removeMfaFromURL,
     onSignedIn,
     passkeySignIn,
     resendVerificationEmail,

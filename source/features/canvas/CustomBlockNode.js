@@ -77,9 +77,9 @@ export class CustomBlockNode extends ElementNode {
     const writable = this.getWritable();
     const index = writable.__ids.indexOf(id);
     if (index === -1) return writable;
-    const array = Array.from(writable.__ids);
-    array.splice(index, 1);
-    return writable.setIDs(array);
+    const remainingIDs = Array.from(writable.__ids);
+    remainingIDs.splice(index, 1);
+    return writable.setIDs(remainingIDs);
   }
   insertNewAfter(selection, restoreSelection = true) {
     const customBlockNode = $createCustomBlockNode(this.__ids);
@@ -104,13 +104,13 @@ export class CustomBlockNode extends ElementNode {
     const focus = element.focus;
     const anchorNode = anchor.getNode();
     const focusNode = focus.getNode();
-    const amount = element.isBackward()
+    const selectedLength = element.isBackward()
       ? anchor.offset - focus.offset
       : focus.offset - anchor.offset;
     return (
       this.isParentOf(anchorNode) &&
       this.isParentOf(focusNode) &&
-      this.getTextContent().length === amount
+      this.getTextContent().length === selectedLength
     );
   }
   excludeFromCopy(destination) {

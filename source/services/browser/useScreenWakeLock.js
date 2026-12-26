@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-export function useScreenWakeLock(props) {
+export function useScreenWakeLock(isEnabled) {
   useEffect(() => {
-    if (!props || !navigator.wakeLock) return;
+    if (!isEnabled || !navigator.wakeLock) return;
     let isActive = true;
     let isRequesting = false;
     let wakeLock = null;
@@ -40,5 +40,5 @@ export function useScreenWakeLock(props) {
       wakeLock?.release().catch(() => {});
       wakeLock = null;
     };
-  }, [props]);
+  }, [isEnabled]);
 }

@@ -17,7 +17,9 @@ import {
 
 export function ToolboxInputDetails({ input, language }) {
   const packages = language === "python" ? input.packages : input.libraries;
-  const items = Array.isArray(packages) ? packages.filter((item) => typeof item == "string") : [];
+  const packageNames = Array.isArray(packages)
+    ? packages.filter((item) => typeof item == "string")
+    : [];
   const filteredAttachmentIDs = Array.isArray(input.attachmentIDs)
     ? input.attachmentIDs.filter((attachmentID) => typeof attachmentID == "string")
     : [];
@@ -42,7 +44,7 @@ export function ToolboxInputDetails({ input, language }) {
               </ToolboxChipList>
             </>
           ) : null}
-          {items.length ? (
+          {packageNames.length ? (
             <>
               <dt className={dtClassName}>
                 {language === "python" ? (
@@ -52,7 +54,7 @@ export function ToolboxInputDetails({ input, language }) {
                 )}
               </dt>
               <ToolboxChipList>
-                {items.map((item) => (
+                {packageNames.map((item) => (
                   <ToolboxCodeChip key={item}>{item}</ToolboxCodeChip>
                 ))}
               </ToolboxChipList>

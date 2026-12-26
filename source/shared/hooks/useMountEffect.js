@@ -1,5 +1,5 @@
 import { useEffect } from "react";
 
-export function useMountEffect(props) {
-  useEffect(props, []);
+export function useMountEffect(effect) {
+  useEffect(effect, []);
 }

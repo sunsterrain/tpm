@@ -14,13 +14,13 @@ export function PrefixedSelect({
   containerClassName = "",
   ...rest
 }) {
-  const text = prefix ? `${prefix}: ` : "";
+  const labelPrefix = prefix ? `${prefix}: ` : "";
   const optionElements = options.map((option, index) => (
     <option value={option.value} key={option.value + "-" + index}>
       {option.label}
     </option>
   ));
-  return text ? (
+  return labelPrefix ? (
     <Label
       fill="slate"
       layout="inline"
@@ -45,7 +45,7 @@ export function PrefixedSelect({
         nowrap
         extraClassName="pointer-events-none"
       >
-        {text}
+        {labelPrefix}
       </Text>
       <select
         className={joinClassNames(

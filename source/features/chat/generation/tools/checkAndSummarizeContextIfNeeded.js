@@ -94,7 +94,7 @@ export async function checkAndSummarizeContextIfNeeded({
       code: overridehostedcompletionendpoint.code,
       providerStatus: overridehostedcompletionendpoint.status,
     };
-  const joined = [
+  const summaryText = [
     "<CONVERSATION_SUMMARY>",
     getMessageText(overridehostedcompletionendpoint.response.content)?.replace(
       /<\/?CONVERSATION_SUMMARY>/g,
@@ -108,7 +108,7 @@ export async function checkAndSummarizeContextIfNeeded({
       uuid: uuidv4(),
       type: "tm_context_summary",
       contextSummary: {
-        content: joined,
+        content: summaryText,
         contextCutOffAtUUID: endingMessageUUID,
         summarizedMessagesCount,
       },

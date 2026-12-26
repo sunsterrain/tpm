@@ -6,7 +6,7 @@ import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { AssignmentSelect } from "./ui/AssignmentSelect.jsx";
 import {
   ADD_NEW_LIMIT_GROUP_OPTION,
-  handleTagsOrgUserGroups,
+  nameUserGroupTags,
   isRuleMissingUserTags,
 } from "./agentsPageHelpers.js";
 import { getNextRulesetName, buildLimitGroupOptions } from "../account/UsageLimitUtilities.js";
@@ -150,7 +150,7 @@ export function AssignedLimitItem({
                 <PromptTagsInput
                   data-element-id="admin-limits-assigned-limit-user-groups-input"
                   disabled={isLoading || disabled}
-                  tags={handleTagsOrgUserGroups({
+                  tags={nameUserGroupTags({
                     tags: limit.userTags,
                     orgUserGroups,
                   })}

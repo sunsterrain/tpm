@@ -40,7 +40,7 @@ export function ConfirmationButton({
       clearTimeout(resetTimerRef.current);
       resetTimerRef.current = setTimeout(() => {
         setIsConfirming(false);
-      }, 2e3);
+      }, 2000);
     }
     return () => clearTimeout(resetTimerRef.current);
   }, [isConfirming]);

@@ -11,14 +11,14 @@ export const retrieveOpenAIResponse = async ({
 }) => {
   let response;
   try {
-    const options = {
+    const requestHeaders = {
       "Content-Type": "application/json",
       ...headers,
     };
     response = await fetchUrl(`${endpoint}/${requestID}`, {
       method: "GET",
       signal,
-      headers: options,
+      headers: requestHeaders,
     });
   } catch (error) {
     if (error.name === "AbortError")

@@ -33,17 +33,17 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
         (item, index) => String(index),
       )
     : Object.keys(next);
-  const set = new Set();
+  const seenKeys = new Set();
   for (const item of items) {
-    let jSONValue = normalizeJSONValue(next[item], item);
-    if (jSONValue === undefined) {
+    let jsonValue = normalizeJSONValue(next[item], item);
+    if (jsonValue === undefined) {
       if (!isNextArray) continue;
-      jSONValue = null;
+      jsonValue = null;
     }
-    set.add(item);
+    seenKeys.add(item);
     diffValues({
       previous: Object.hasOwn(previous, item) ? previous[item] : undefined,
-      next: jSONValue,
+      next: jsonValue,
       path: [...path, item],
       operations,
     });
@@ -54,7 +54,7 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
     }
   } else {
     for (const previouKey of Object.keys(previous)) {
-      if (!set.has(previouKey)) {
+      if (!seenKeys.has(previouKey)) {
         operations.push(["r", [...path, previouKey]]);
       }
     }

@@ -65,17 +65,17 @@ export async function saveSharedChatCopy({ requiresManagedProvider }, sharedChat
   }
   const blobUploads = [...items];
   const syncedBlobs = collectSyncedBlobs(clonedValue);
-  const set = new Set(
+  const remoteBlobs = new Set(
     syncedBlobs.filter((syncedBlob) => new URL(syncedBlob.url).origin !== window.location.origin),
   );
-  const map = new Map(
-    (await getBlobPresignTokens([...set])).map((blobPresignToken) => [
+  const presignedURLs = new Map(
+    (await getBlobPresignTokens([...remoteBlobs])).map((blobPresignToken) => [
       blobPresignToken.blobID,
       blobPresignToken.url,
     ]),
   );
   for (const syncedBlob of syncedBlobs) {
-    const url = set.has(syncedBlob) ? map.get(syncedBlob.blobID) : syncedBlob.url;
+    const url = remoteBlobs.has(syncedBlob) ? presignedURLs.get(syncedBlob.blobID) : syncedBlob.url;
     if (!url) throw Error(`Failed to access blob URL: ${syncedBlob.url}`);
     const presignedBlob = await fetchPresignedBlob(url);
     if (!presignedBlob) throw Error(`Failed to clone blob from URL: ${syncedBlob.url}`);

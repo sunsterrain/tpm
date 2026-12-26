@@ -8,6 +8,29 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { ProviderFieldLabel } from "./ui/ProviderFieldLabel.jsx";
 import { ProviderSettingField } from "./ui/ProviderSettingField.jsx";
 
+// Label of a setting, with its description underneath
+function ProviderSettingHeading({ inputID, setting }) {
+  const { i18n } = useLingui();
+  return (
+    <>
+      <ProviderFieldLabel htmlFor={inputID}>
+        {translateApiSettingText({
+          i18n,
+          text: setting.label,
+        })}
+      </ProviderFieldLabel>
+      {setting.description ? (
+        <Paragraph scale="xs" leading="5" tone="body">
+          {translateApiSettingText({
+            i18n,
+            text: setting.description,
+          })}
+        </Paragraph>
+      ) : null}
+    </>
+  );
+}
+
 export function ProviderSettingsFieldToggle({
   provider,
   setting,
@@ -16,32 +39,14 @@ export function ProviderSettingsFieldToggle({
   onChange,
   disabled = false,
 }) {
-  const { i18n } = useLingui();
   const inputID = provider.id + setting.name;
   const hasDraftValue = draftValue !== undefined;
-  const fieldLabelNode = (
-    <ProviderFieldLabel htmlFor={inputID}>
-      {translateApiSettingText({
-        i18n,
-        text: setting.label,
-      })}
-    </ProviderFieldLabel>
-  );
-  const paragraphNode = setting.description ? (
-    <Paragraph scale="xs" leading="5" tone="body">
-      {translateApiSettingText({
-        i18n,
-        text: setting.description,
-      })}
-    </Paragraph>
-  ) : null;
   if (setting.type === "boolean") {
     const isTurnedOn = typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
     return (
       <Stack layout="row" align="center" gap="3">
         <Column grow>
-          {fieldLabelNode}
-          {paragraphNode}
+          <ProviderSettingHeading inputID={inputID} setting={setting} />
         </Column>
         <ConfigurableToggleSwitch
           data-element-id="provider-settings-field-toggle"
@@ -57,8 +62,7 @@ export function ProviderSettingsFieldToggle({
   return setting.type === "password" ? (
     <Stack layout="column" gap="2">
       <Column>
-        {fieldLabelNode}
-        {paragraphNode}
+        <ProviderSettingHeading inputID={inputID} setting={setting} />
       </Column>
       <ProviderSettingsSecretEditButton
         provider={provider}
@@ -71,8 +75,7 @@ export function ProviderSettingsFieldToggle({
     </Stack>
   ) : (
     <Stack layout="column">
-      {fieldLabelNode}
-      {paragraphNode}
+      <ProviderSettingHeading inputID={inputID} setting={setting} />
       <ProviderSettingField
         dir="ltr"
         data-element-id="provider-settings-field-input"

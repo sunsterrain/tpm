@@ -38,15 +38,15 @@ function useNewVersionAvailable(vercelGitSHA) {
     if (!vercelGitSHA) return;
     const checkForNewVersion = async () => {
       const storedValue = window.localStorage.getItem(LAST_VERSION_DATE_KEY);
-      const sliced = new Date().toISOString().slice(0, 10);
-      if (storedValue !== sliced) {
+      const todayDate = new Date().toISOString().slice(0, 10);
+      if (storedValue !== todayDate) {
         try {
           const response = await fetch("/api/version");
           if (!response.ok) throw Error("Failed to fetch version");
           if ((await response.json()).vercelGitSHA !== vercelGitSHA) {
             setIsStale(true);
           }
-          window.localStorage.setItem(LAST_VERSION_DATE_KEY, sliced);
+          window.localStorage.setItem(LAST_VERSION_DATE_KEY, todayDate);
         } catch (error) {
           console.error("Error checking new version:", error);
         }

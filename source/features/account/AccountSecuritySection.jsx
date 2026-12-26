@@ -1,5 +1,3 @@
-import { RemovePasskeyPanel } from "./security/RemovePasskeyPanel.jsx";
-import { RemoveAuthenticatorPanel } from "./security/RemoveAuthenticatorPanel.jsx";
 import { useRequestPending } from "./useRequestPending.js";
 import { useRecoveryCodesListener } from "./useRecoveryCodesListener.js";
 import { describeSecurityStatus } from "./securityStatus.js";
@@ -7,22 +5,12 @@ import {
   applyRecoveryCodesFromRequest,
   clearCachedRecoveryCodes,
   getCachedRecoveryCodes,
-  nextRequestID,
-  releasePending,
-  setPendingUserID,
   setSignedInUserID,
 } from "./recoveryCodesRequestState.js";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { AccountSecurityCard } from "./security/AccountSecurityCard.jsx";
-import { AuthenticatorRow } from "./security/AuthenticatorRow.jsx";
-import { RecoveryCodesStatusRow } from "./security/RecoveryCodesStatusRow.jsx";
-import { RenamePasskeyPanel } from "./security/RenamePasskeyPanel.jsx";
-import { SecurityOverview } from "./security/SecurityOverview.jsx";
 import { VerifyIdentityPanel } from "./security/VerifyIdentityPanel.jsx";
-import { PasskeyManagement } from "./PasskeyManagement.jsx";
-import { MfaMethodChooser } from "../authentication/MfaMethodChooser.jsx";
-import { MfaRecoveryCodesSetupPanel, MfaRecoveryCodesPanel } from "./MfaRecoveryCodesPanel.jsx";
-import { MfaProofForm } from "../authentication/MfaProofForm.jsx";
+import { MfaRecoveryCodesPanel } from "./MfaRecoveryCodesPanel.jsx";
 import { AccountProfileSection } from "./AccountProfileSection.jsx";
 import { useLingui } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
@@ -32,6 +20,10 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { useMfaStatus } from "./useMfaStatus.js";
 import { useSecurityViewScroll } from "./useSecurityViewScroll.js";
 import { useSecurityRequests } from "./useSecurityRequests.js";
+import { createSetupHandlers } from "./security/createSetupHandlers.js";
+import { SecurityOverviewView } from "./security/SecurityOverviewView.jsx";
+import { MfaSetupViews } from "./security/MfaSetupViews.jsx";
+import { MethodManagementViews } from "./security/MethodManagementViews.jsx";
 
 const MFA_BANNER_STATES = ["setup_required", "verify_required"];
 
@@ -138,17 +130,7 @@ function AccountSecurity({
     onBusyChange?.(isBusy);
   }, [isBusy, onBusyChange]);
   useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
-  const {
-    showOverview,
-    handleUpdateState,
-    requestNewCodes,
-    submitSecurityForm,
-    openPasskeyView,
-    showOverviewWithMessage,
-    renamePasskey,
-    removePasskey,
-    removeAuthenticator,
-  } = useSecurityRequests({
+  const requests = useSecurityRequests({
     setError,
     showSecurityView,
     isCurrentUserReady,
@@ -164,41 +146,27 @@ function AccountSecurity({
     json,
     passkey,
   });
-  const deliverSetupCodes = ({ codes, name }) => {
-    releasePending(sessionUserID);
-    setIsConfirmingSetup(false);
-    if (
-      deliverRecoveryCodes({
-        requestID: requestIDRef.current,
-        codes,
-        entryName: name,
-      })
-    ) {
-      setEntryName(name);
-      setCodes(codes);
-      showSecurityView("codes");
-    }
-  };
-  const finishSetup = ({ codes, name = null, message }) => {
-    if (codes) {
-      deliverSetupCodes({ codes, name });
-      return;
-    }
-    releasePending(sessionUserID);
-    setIsConfirmingSetup(false);
-    showOverviewWithMessage({ message });
-  };
-  const cancelSetup = () => {
-    showOverview();
-    refreshStatus();
-  };
-  const handleConfirmingChange = (isConfirming) => {
-    if (isConfirming) {
-      requestIDRef.current = nextRequestID();
-      setPendingUserID(sessionUserID);
-    } else releasePending(sessionUserID);
-    setIsConfirmingSetup(isConfirming);
-  };
+  const {
+    showOverview,
+    handleUpdateState,
+    requestNewCodes,
+    submitSecurityForm,
+    openPasskeyView,
+    showOverviewWithMessage,
+  } = requests;
+  const { deliverSetupCodes, finishSetup, cancelSetup, handleConfirmingChange } =
+    createSetupHandlers({
+      sessionUserID,
+      setIsConfirmingSetup,
+      deliverRecoveryCodes,
+      requestIDRef,
+      setEntryName,
+      setCodes,
+      showSecurityView,
+      showOverviewWithMessage,
+      showOverview,
+      refreshStatus,
+    });
   const onDone = async () => {
     setFinishing(true);
     await refreshStatus();
@@ -207,25 +175,8 @@ function AccountSecurity({
     setCodes(null);
     handleUpdateState("overview");
   };
-  const {
-    isMfaEnabled,
-    hasAuthenticator,
-    passkeysItems,
-    hasPasskeys,
-    hasOnlyPasskeys,
-    canUsePasskey,
-    canAddPasskeyHere,
-    domainHere,
-    passkeyDomains,
-    needsRecentProof,
-    isMfaSatisfied,
-    remaining,
-    recoveryCodeTotal,
-    hasRecoveryCodes,
-    isLowOnRecoveryCodes,
-    addedDate,
-    isMfaAvailable,
-  } = describeSecurityStatus({ json, canUsePasskeysHere, translate, i18n });
+  const status = describeSecurityStatus({ json, canUsePasskeysHere, translate, i18n });
+  const { hasAuthenticator, canUsePasskey, passkeyDomains, isMfaAvailable } = status;
   const canShowMfaView = !!json && !mfaErrorMessage && isMfaAvailable;
   const activeView = isShowingCodes || canShowMfaView ? proofKey : "overview";
   if (
@@ -236,163 +187,42 @@ function AccountSecurity({
     return (
       <AccountSecurityCard sectionRef={sectionRef} cardRef={divRef} sectionEndRef={sectionEndRef}>
         {activeView === "overview" ? (
-          <SecurityOverview
-            isLoaded={!!json}
-            isFinishingRequest={isRequestPending}
-            errorMessage={mfaErrorMessage}
-            isMfaAvailable={isMfaAvailable}
-            isMfaEnabled={isMfaEnabled}
-            isMfaSatisfied={isMfaSatisfied}
-            canAddPasskeyHere={canAddPasskeyHere}
-            setupDisabled={!isCurrentUserReady}
-            authenticator={
-              <AuthenticatorRow
-                hasAuthenticator={hasAuthenticator}
-                addedDate={addedDate}
-                hasOnlyPasskeys={hasOnlyPasskeys}
-                hasPasskeys={hasPasskeys}
-                onAdd={() => handleUpdateState("addAuthenticator")}
-                onRemove={() => {
-                  setNeedsProof(needsRecentProof);
-                  handleUpdateState("removeAuthenticator");
-                }}
-              />
-            }
-            passkeys={
-              json?.passkeys ? (
-                <PasskeyManagement
-                  passkeys={json.passkeys}
-                  canRemove={hasAuthenticator || passkeysItems.length > 1}
-                  canUsePasskeysHere={canUsePasskeysHere}
-                  onAdd={() =>
-                    openPasskeyView({
-                      nextView: "addPasskey",
-                    })
-                  }
-                  onRename={(event) =>
-                    openPasskeyView({
-                      nextView: "renamePasskey",
-                      passkey: event,
-                    })
-                  }
-                  onRemove={(event) =>
-                    openPasskeyView({
-                      nextView: "removePasskey",
-                      passkey: event,
-                    })
-                  }
-                />
-              ) : null
-            }
-            recoveryCodes={
-              <RecoveryCodesStatusRow
-                hasRecoveryCodes={hasRecoveryCodes}
-                remaining={remaining}
-                recoveryCodeTotal={recoveryCodeTotal}
-                isRunningLow={isLowOnRecoveryCodes}
-                disabled={!isCurrentUserReady}
-                onRequestNewCodes={() => handleUpdateState("newCodes")}
-              />
-            }
-            onRetry={refreshStatus}
-            onSetUp={() => handleUpdateState(canAddPasskeyHere ? "choose" : "setup")}
-            onTurnOff={() => handleUpdateState("disable")}
+          <SecurityOverviewView
+            json={json}
+            isRequestPending={isRequestPending}
+            mfaErrorMessage={mfaErrorMessage}
+            isCurrentUserReady={isCurrentUserReady}
+            handleUpdateState={handleUpdateState}
+            setNeedsProof={setNeedsProof}
+            canUsePasskeysHere={canUsePasskeysHere}
+            openPasskeyView={openPasskeyView}
+            refreshStatus={refreshStatus}
+            status={status}
           />
         ) : null}
-        {activeView === "choose" ? (
-          <MfaMethodChooser
-            passkeyDomain={domainHere}
-            onCancel={showOverview}
-            onChoose={(event) => handleUpdateState(event === "passkey" ? "firstPasskey" : "setup")}
-          />
-        ) : null}
-        {activeView === "setup" || activeView === "addAuthenticator" ? (
-          <MfaRecoveryCodesSetupPanel
-            isSecondFactor={activeView === "addAuthenticator"}
-            needsProof={activeView === "addAuthenticator" && needsRecentProof}
-            canUsePasskeyProof={canUsePasskey}
-            onCancel={cancelSetup}
-            onConfirmingChange={activeView === "setup" ? handleConfirmingChange : undefined}
-            onConfirmed={({ recoveryCodes, entryName }) =>
-              finishSetup({
-                codes: recoveryCodes,
-                name: entryName,
-                message: translate({ id: "EkBBhW" /* Authenticator app added. */ }),
-              })
-            }
-          />
-        ) : null}
-        {activeView === "firstPasskey" ? (
-          <MfaProofForm
-            isFirstFactor={true}
-            domain={domainHere}
-            needsCode={false}
-            onBusyChange={setIsPanelBusy}
-            onConfirmingChange={handleConfirmingChange}
-            onCancel={cancelSetup}
-            onAdded={({ recoveryCodes }) =>
-              finishSetup({
-                codes: recoveryCodes,
-                message: translate({ id: "vX10em" /* Passkey added. */ }),
-              })
-            }
-          />
-        ) : null}
-        {activeView === "addPasskey" ? (
-          <MfaProofForm
-            needsCode={!json?.canChangePasskeysWithoutCode}
-            hasAuthenticator={hasAuthenticator}
-            canUsePasskeyProof={canUsePasskey}
-            onBusyChange={setIsPanelBusy}
-            onCancel={showOverview}
-            onAdded={({ recoveryCodes }) => {
-              if (recoveryCodes) {
-                requestIDRef.current = nextRequestID();
-                deliverSetupCodes({
-                  codes: recoveryCodes,
-                  name: null,
-                });
-                return;
-              }
-              showOverviewWithMessage({
-                message: translate({
-                  id: "vX10em" /* Passkey added. */,
-                }),
-              });
-            }}
-          />
-        ) : null}
-        {activeView === "renamePasskey" && passkey ? (
-          <RenamePasskeyPanel
-            name={passkey.name}
-            loading={loading}
-            error={error}
-            onSubmit={renamePasskey}
-            onCancel={showOverview}
-          />
-        ) : null}
-        {activeView === "removePasskey" && passkey ? (
-          <RemovePasskeyPanel
-            passkey={passkey}
-            needsProof={needsProof}
-            hasAuthenticator={hasAuthenticator}
-            canUsePasskey={canUsePasskey}
-            loading={loading}
-            error={error}
-            onConfirm={removePasskey}
-            onCancel={showOverview}
-          />
-        ) : null}
-        {activeView === "removeAuthenticator" ? (
-          <RemoveAuthenticatorPanel
-            needsProof={needsProof}
-            canUsePasskey={canUsePasskey}
-            loading={loading}
-            error={error}
-            onConfirm={removeAuthenticator}
-            onCancel={showOverview}
-          />
-        ) : null}
+        <MfaSetupViews
+          activeView={activeView}
+          cancelSetup={cancelSetup}
+          handleConfirmingChange={handleConfirmingChange}
+          finishSetup={finishSetup}
+          translate={translate}
+          setIsPanelBusy={setIsPanelBusy}
+          json={json}
+          requestIDRef={requestIDRef}
+          deliverSetupCodes={deliverSetupCodes}
+          status={status}
+          requests={requests}
+        />
+        <MethodManagementViews
+          activeView={activeView}
+          passkey={passkey}
+          loading={loading}
+          error={error}
+          needsProof={needsProof}
+          hasAuthenticator={hasAuthenticator}
+          canUsePasskey={canUsePasskey}
+          requests={requests}
+        />
         {isShowingCodes && codes && isSameUser ? (
           <MfaRecoveryCodesPanel
             codes={codes}

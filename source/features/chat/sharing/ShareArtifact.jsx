@@ -52,7 +52,7 @@ export function ShareArtifact({
   const copyShareURL = () => {
     navigator.clipboard?.writeText(shareURL);
     setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2e3);
+    setTimeout(() => setIsCopied(false), 2000);
   };
   const shareArtifact = async () => {
     setIsSharing(true);

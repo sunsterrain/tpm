@@ -12,13 +12,13 @@ export const buildSkillCatalogueEntry = ({
   sourceURL,
 }) => {
   const name = frontmatter.name;
-  const text = nonEmptyString(frontmatter.metadata?.title);
+  const title = nonEmptyString(frontmatter.metadata?.title);
   const license = nonEmptyString(frontmatter.license);
   const compatibility = nonEmptyString(frontmatter.compatibility);
   return {
     id: name,
-    title: text
-      ? text.trim().slice(0, 200)
+    title: title
+      ? title.trim().slice(0, 200)
       : String(name || "")
           .replace(/-/g, " ")
           .replace(/\b\w/g, (match) => match.toUpperCase()),
@@ -86,7 +86,7 @@ const hasSkillResources = (plugin) =>
 export const buildSkillPluginFunctions = (filtered) => {
   if (!Array.isArray(filtered) || filtered.length === 0) return null;
   const names = getNames(filtered);
-  const list = getNames(filtered.filter(hasSkillResources));
+  const skillNamesWithResources = getNames(filtered.filter(hasSkillResources));
   const pluginFunctions = [
     {
       id: "fn_load_skill",
@@ -111,7 +111,7 @@ export const buildSkillPluginFunctions = (filtered) => {
       },
     },
   ];
-  if (list.length > 0) {
+  if (skillNamesWithResources.length > 0) {
     pluginFunctions.push({
       id: "fn_read_skill_resource",
       name: "Read skill resource",
@@ -127,7 +127,7 @@ export const buildSkillPluginFunctions = (filtered) => {
             skill: {
               type: "string",
               description: "Name of the skill that owns the resource.",
-              enum: list,
+              enum: skillNamesWithResources,
             },
             path: {
               type: "string",
@@ -157,27 +157,27 @@ export const buildSkillPluginFunctions = (filtered) => {
 
 export const buildSkillsPrompt = (skillPlugins) => {
   if (!Array.isArray(skillPlugins) || skillPlugins.length === 0) return "";
-  const filtered = skillPlugins
+  const skillTags = skillPlugins
     .map((skillPlugin) => {
       const name = skillPlugin?.skill?.name;
-      const trimmed = String(skillPlugin?.skill?.description || "")
+      const description = String(skillPlugin?.skill?.description || "")
         .replace(/\s+/g, " ")
         .trim();
-      return name && trimmed
+      return name && description
         ? `<skill name="${String(name || "")
             .replace(/&/g, "&amp;")
-            .replace(/"/g, "&quot;")}">${trimmed}</skill>`
+            .replace(/"/g, "&quot;")}">${description}</skill>`
         : null;
     })
     .filter(Boolean);
-  return filtered.length === 0
+  return skillTags.length === 0
     ? ""
     : [
         "<SKILLS>",
         'You have access to one or more "skills" — bundled procedural knowledge for\nspecific tasks. Skills are loaded on demand via the `load_skill` tool. When\na user request matches a skill\'s description below, call `load_skill` with\nits `name`. After loading, follow the returned instructions; if they\nreference resource files, use `read_skill_resource` to fetch them.\n\nDo not load skills that are not relevant to the current request. Each skill\nloads at most once per conversation.',
         "",
         "<available_skills>",
-        ...filtered,
+        ...skillTags,
         "</available_skills>",
         "</SKILLS>",
       ].join("\n");

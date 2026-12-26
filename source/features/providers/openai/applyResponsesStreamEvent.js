@@ -44,18 +44,18 @@ export const applyResponsesStreamEvent = ({ data, buffer = {} }) => {
         ...buffer,
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
-          const items = [...(item.content || [])];
-          const existingPart = items[content_index] || {
+          const contentParts = [...(item.content || [])];
+          const existingPart = contentParts[content_index] || {
             type: "output_text",
             text: "",
           };
-          items[content_index] = {
+          contentParts[content_index] = {
             ...existingPart,
             text: (existingPart.text || "") + (delta || ""),
           };
           return {
             ...item,
-            content: items,
+            content: contentParts,
           };
         }),
       };
@@ -66,12 +66,12 @@ export const applyResponsesStreamEvent = ({ data, buffer = {} }) => {
         ...buffer,
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
-          const items = [...(item.content || [])];
-          const existingPart = items[content_index] || {
+          const contentParts = [...(item.content || [])];
+          const existingPart = contentParts[content_index] || {
             type: "output_text",
             text: "",
           };
-          items[content_index] = {
+          contentParts[content_index] = {
             ...existingPart,
             annotations: (existingPart.annotations || []).concat(
               annotation || [],
@@ -79,7 +79,7 @@ export const applyResponsesStreamEvent = ({ data, buffer = {} }) => {
           };
           return {
             ...item,
-            content: items,
+            content: contentParts,
           };
         }),
       };

@@ -30,10 +30,10 @@ export function useLandingPageCheck({
         return;
       }
       setTimeout(() => {
-        const uRLSearchParams = new URLSearchParams(window.location.search);
+        const urlSearchParams = new URLSearchParams(window.location.search);
         if (
-          uRLSearchParams.get("thankyou") ||
-          uRLSearchParams.get("paddle_transaction_id") ||
+          urlSearchParams.get("thankyou") ||
+          urlSearchParams.get("paddle_transaction_id") ||
           window.location.hash === "#thankyou" ||
           window.__STOP_LANDING_PAGE
         ) {

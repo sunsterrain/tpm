@@ -62,11 +62,11 @@ export function useMessageScrolling({
               },
         );
         if (!messageElement?.children?.[0]) return;
-        const items = ["blink-focus", "bg-gray-50", "dark:bg-white/5"];
-        items.forEach((item) => messageElement.children[0].classList.add(item));
+        const highlightClasses = ["blink-focus", "bg-gray-50", "dark:bg-white/5"];
+        highlightClasses.forEach((item) => messageElement.children[0].classList.add(item));
         setTimeout(() => {
-          items.forEach((item) => messageElement.children[0].classList.remove(item));
-        }, 2e3);
+          highlightClasses.forEach((item) => messageElement.children[0].classList.remove(item));
+        }, 2000);
       }, 150);
     },
     [visibleRange, messages, messagesPerLoad],
@@ -74,13 +74,13 @@ export function useMessageScrolling({
   const handleResponseSelected = useCallback(
     ({ messageUUID, selected }) => {
       setSelectedMessageUUIDs((previousSelectedMessageUUIDs) => {
-        const set = new Set(previousSelectedMessageUUIDs);
+        const messageUUIDs = new Set(previousSelectedMessageUUIDs);
         if (selected) {
-          set.add(messageUUID);
+          messageUUIDs.add(messageUUID);
         } else {
-          set.delete(messageUUID);
+          messageUUIDs.delete(messageUUID);
         }
-        return set;
+        return messageUUIDs;
       });
     },
     [setSelectedMessageUUIDs],

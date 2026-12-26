@@ -38,7 +38,7 @@ export function OnboardingChecklist({
   const hasCloudAccount = !!cloudTokenPayload?.user;
   const [hasJustCompleted, setHasJustCompleted] = useState(false);
   const isFirstRender = useIsFirstRender();
-  const iat = Math.round(new Date("2024-09-03").getTime() / 1e3);
+  const iat = Math.round(new Date("2024-09-03").getTime() / 1000);
   const checklistItems = [
     {
       id: "API_KEY",
@@ -80,20 +80,19 @@ export function OnboardingChecklist({
       action: () => setOpenBuy(true),
     },
   ];
-  checklistItems.sort((left, right) =>
-    left.value && !right.value ? -1 : !left.value && right.value ? 1 : 0,
-  );
-  const amount = checklistItems.length + 1;
+  // Finished steps first
+  checklistItems.sort((left, right) => (right.value ? 1 : 0) - (left.value ? 1 : 0));
+  const stepCount = checklistItems.length + 1;
   const completedCount = 1 + checklistItems.filter((item) => item.value).length;
   useEffect(() => {
     if (!isFirstRender) {
       setHasJustCompleted(true);
       setTimeout(() => {
         setHasJustCompleted(false);
-      }, 4e3);
+      }, 4000);
     }
   }, [completedCount]);
-  const completedPercent = Math.round((100 * completedCount) / amount);
+  const completedPercent = Math.round((100 * completedCount) / stepCount);
   const followsAppTheme = resolvedSidebarTheme === FOLLOW_APP_THEME;
   if (dismissedOnboarding) return null;
   if (completedPercent >= 100) {

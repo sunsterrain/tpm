@@ -41,7 +41,7 @@ export const ConversationActions = memo(function ConversationActions({
   const { i18n } = useLingui();
   const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
   const { renderShortcut } = useShortcutRenderer();
-  const options = {
+  const shortcuts = {
     ...keyboardShortcuts,
     ...savedShortcuts,
   };
@@ -50,35 +50,35 @@ export const ConversationActions = memo(function ConversationActions({
     regenerate: "regenerate",
   };
   useKeyboardShortcut(
-    `mod+alt+${options.newChat}`,
+    `mod+alt+${shortcuts.newChat}`,
     (event) => {
       event.preventDefault();
       runAction("new-chat");
     },
     {
-      enabled: !!options.newChat,
+      enabled: !!shortcuts.newChat,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${options.regenerate}`,
+    `mod+alt+${shortcuts.regenerate}`,
     () => {
       runAction("regenerate");
     },
     {
-      enabled: !!options.regenerate,
+      enabled: !!shortcuts.regenerate,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${options.search}`,
+    `mod+alt+${shortcuts.search}`,
     () => {
       runAction("prompts");
     },
     {
-      enabled: !!options.search,
+      enabled: !!shortcuts.search,
       enableOnFormTags: true,
       preventDefault: true,
     },
@@ -110,7 +110,7 @@ export const ConversationActions = memo(function ConversationActions({
     }
     return undefined;
   };
-  const sorted = compactMessageActions
+  const visibleActions = compactMessageActions
     .filter(
       (compactMessageAction) =>
         !!isChatFeatureEnabled(
@@ -129,7 +129,7 @@ export const ConversationActions = memo(function ConversationActions({
     return null;
   return (
     <MessageActionsRow id="elements-in-action-buttons">
-      {sorted.map((item) => (
+      {visibleActions.map((item) => (
         <ItemDataElementIdItemIdButton
           aria-label={i18n._(messageActionLabels[item.label])}
           onClick={() => runAction(item.id)}
@@ -144,7 +144,7 @@ export const ConversationActions = memo(function ConversationActions({
           <MessageActionIconSlot
             {...tooltip(
               i18n._(messageActionLabels[item.label]) +
-                (options[shortcutNames[item.id]]
+                (shortcuts[shortcutNames[item.id]]
                   ? ` (${renderShortcut(shortcutNames[item.id])})`
                   : ""),
             )}

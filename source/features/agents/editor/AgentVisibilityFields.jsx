@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { PromptTagsInput } from "../PromptTagsInput.jsx";
-import { handleTagsOrgUserGroups } from "../agentsPageHelpers.js";
+import { nameUserGroupTags } from "../agentsPageHelpers.js";
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { AssignmentSelect } from "../ui/AssignmentSelect.jsx";
@@ -52,7 +52,7 @@ export function AgentVisibilityFields({
           <Box position="relative" layer="10">
             <PromptTagsInput
               data-element-id="agents-editor-user-groups-input"
-              tags={handleTagsOrgUserGroups({
+              tags={nameUserGroupTags({
                 tags,
                 orgUserGroups,
               })}

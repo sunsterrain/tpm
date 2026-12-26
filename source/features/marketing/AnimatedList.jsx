@@ -10,7 +10,7 @@ function FadeScaleContainer({ children }) {
   );
 }
 
-export function AnimatedList({ children, className, delay = 1e3, ...rest }) {
+export function AnimatedList({ children, className, delay = 1000, ...rest }) {
   const childList = useMemo(() => Children.toArray(children), [children]);
   const [visibleIndex, setVisibleIndex] = useState(0);
   const [loopCount, setLoopCount] = useState(0);
@@ -25,7 +25,7 @@ export function AnimatedList({ children, className, delay = 1e3, ...rest }) {
     }, delay);
     return () => clearTimeout(timeoutID);
   }, [visibleIndex, delay, childList.length]);
-  const items = useMemo(
+  const visibleItems = useMemo(
     () => childList.slice(0, visibleIndex + 1).reverse(),
     [visibleIndex, childList],
   );
@@ -34,7 +34,7 @@ export function AnimatedList({ children, className, delay = 1e3, ...rest }) {
       className={joinClassNames("flex flex-col items-center", className)}
       {...rest}
     >
-      {items.map((item, index) => (
+      {visibleItems.map((item, index) => (
         <FadeScaleContainer key={String(item.key || index) + "-" + loopCount}>
           {item}
         </FadeScaleContainer>

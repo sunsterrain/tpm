@@ -21,10 +21,10 @@ export function SyncErrorDialog({ onOpenSync }) {
     const pendingChangesCount = syncDetails?.pendingChangesCount;
     if (lastSyncAt && pendingChangesCount) {
       const date = new Date(lastSyncAt);
-      const amount = (new Date() - date) / 1e3 / 60;
+      const minutesSinceError = (new Date() - date) / 1000 / 60;
       const hoursSinceDismissed =
-        (new Date() - new Date(lastDismissedSyncErrorAt)) / 1e3 / 60 / 60;
-      if (amount > 60 && hoursSinceDismissed > 24) {
+        (new Date() - new Date(lastDismissedSyncErrorAt)) / 1000 / 60 / 60;
+      if (minutesSinceError > 60 && hoursSinceDismissed > 24) {
         setIsOpen(true);
       }
     }

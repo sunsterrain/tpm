@@ -29,7 +29,7 @@ export const mergeIntoMessageField = (
   const textOrContent = getTextOrContent(text);
   const attachmentFiles = getAttachmentFiles(text);
   const hasMergeableText =
-    textOrContent.length > 0 && textOrContent.length <= 16e3;
+    textOrContent.length > 0 && textOrContent.length <= 16_000;
   const hasAttachmentFiles = attachmentFiles.length > 0;
   if (!hasMergeableText && !hasAttachmentFiles) {
     const { [draftKey]: removedDraft, ...rest } = previousDraftContent || {};

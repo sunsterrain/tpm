@@ -95,14 +95,14 @@ export function VoiceRecorder({ startRecordOnMount, onCancel, onTextAvailable })
   };
   const stopListening = (isCancelled) => {
     isListeningRef.current = false;
-    const amount =
+    const transcript =
       interimText && !finalText.includes(interimText.trim())
         ? finalText + " " + interimText.trim()
         : finalText;
     setIsListening(false);
     recognitionRef.current?.stop();
     if (!isCancelled) {
-      onTextAvailable(amount);
+      onTextAvailable(transcript);
     }
   };
   return (

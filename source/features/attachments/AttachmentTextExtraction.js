@@ -4,7 +4,7 @@ import { dataUrlToFile, readFileContent } from "./AttachmentContentBuilders.js";
 import { DOCUMENT_FILE_FORMAT, getFileFormat } from "./FileFormatAndMimeUtilities.js";
 import { extractTextRange } from "./TextRangeExtractor.js";
 
-const set = new Set([
+const TEXT_DOCUMENT_FORMATS = new Set([
   DOCUMENT_FILE_FORMAT.PPTX,
   DOCUMENT_FILE_FORMAT.DOCX,
   DOCUMENT_FILE_FORMAT.XLSX,
@@ -14,7 +14,7 @@ export const AttachmentTextExtractionView = (
   props,
   { metadata, id, range, command, includeLineNumbers = false, includeFullText = false } = {},
 ) => {
-  const note = set.has(
+  const note = TEXT_DOCUMENT_FORMATS.has(
     getFileFormat({
       metadata,
     }),
@@ -25,8 +25,8 @@ export const AttachmentTextExtractionView = (
     text: String(props ?? ""),
     ...range,
     ...(includeFullText && {
-      maxLines: 1 / 0,
-      maxCharacters: 1 / 0,
+      maxLines: Infinity,
+      maxCharacters: Infinity,
     }),
     numbered: includeLineNumbers,
   });
@@ -245,7 +245,7 @@ export const parseAttachmentWithCache = async (
             cacheKey: `attachment-pdf-text-${attachment.id}`,
             cacheGroup,
             fn: getRawText,
-            expireInSeconds: 864e4,
+            expireInSeconds: 8_640_000,
           })
         : await getRawText();
     return {
@@ -261,7 +261,7 @@ export const parseAttachmentWithCache = async (
         extractDocumentText(attachment, {
           blobStorageController,
         }),
-      expireInSeconds: 864e4,
+      expireInSeconds: 8_640_000,
     });
   }
   if (!cacheController) {
@@ -298,7 +298,7 @@ const parseAttachmentTextWithCache = (
         cacheKey: "attachment-text-" + attachment.id + isParsableDocument(attachment),
         cacheGroup,
         fn: extractText,
-        expireInSeconds: 864e4,
+        expireInSeconds: 8_640_000,
       })
     : extractText();
 };

@@ -17,16 +17,16 @@ export function SkillsSourceLink({ sourceURL, className = "" }) {
     const match = String(sourceURL || "").match(
       /^https?:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/|$)/i,
     );
-    const options = match
+    const repository = match
       ? {
           user: match[1],
           repo: match[2],
         }
       : null;
-    if (options)
+    if (repository)
       return {
         kind: "github",
-        ...options,
+        ...repository,
       };
     try {
       return {

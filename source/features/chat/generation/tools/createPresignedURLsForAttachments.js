@@ -21,14 +21,14 @@ export async function createPresignedURLsForAttachments(
       syncedAttachments: matchingPresignedURLs,
       blobSource,
     });
-    const map = new Map(
+    const urlsByBlobID = new Map(
       presignedBlobURLs.map((presignedBlobURL) => [
         presignedBlobURL.blobID,
         presignedBlobURL.url,
       ]),
     );
     return presignedURLs.map((presignedURL) => {
-      const url = map.get(presignedURL.sync?.blobID);
+      const url = urlsByBlobID.get(presignedURL.sync?.blobID);
       return url
         ? {
             ...presignedURL,

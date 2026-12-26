@@ -42,12 +42,12 @@ export function ExportSelectionPanel({
         );
         setTimeout(async () => {
           try {
-            const eT2Result = await countStoredData();
+            const storedCounts = await countStoredData();
             const selectedData = {};
             exportSectionDataGroups.forEach((exportSectionDataGroup) => {
               if (exportSelections[exportSectionDataGroup.section]) {
                 exportSectionDataGroup.data.forEach((item) => {
-                  selectedData[item] = eT2Result[item];
+                  selectedData[item] = storedCounts[item];
                 });
               }
             });
@@ -103,9 +103,9 @@ export function ExportSelectionPanel({
                       },
                     }),
                   );
-                  const sliced = blobEntries.slice(index, index + 10);
+                  const blobBatch = blobEntries.slice(index, index + 10);
                   await Promise.all(
-                    sliced.map(async (item) => {
+                    blobBatch.map(async (item) => {
                       if (!item.sync?.url) {
                         console.warn(
                           "Skipping synced attachment export because access URL is missing:",
@@ -147,12 +147,12 @@ export function ExportSelectionPanel({
                 }
               }
               if (Array.isArray(exportPayload.data.chats)) {
-                const items = splitIntoExportParts(exportPayload.data.chats);
-                if (items.length > 1) {
+                const exportParts = splitIntoExportParts(exportPayload.data.chats);
+                if (exportParts.length > 1) {
                   exportPayload.data.chats = {
                     chunks: [],
                   };
-                  items.forEach((item, index) => {
+                  exportParts.forEach((item, index) => {
                     const chunk = `chunks/chats_part_${index + 1}.json`;
                     zipBatchWriter.queueFile(chunk, async () => JSON.stringify(item, null, 2));
                     exportPayload.data.chats.chunks.push(chunk);

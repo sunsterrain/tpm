@@ -5,9 +5,8 @@ import { defaultSystemPrompt } from "../../generation/prompts.js";
 import { defaultModelParameters } from "../../../models/modelDefaults.js";
 import { getEnforcedModelParameters } from "../../../providers/openai/OpenAIChatCompletionsAdapter.js";
 import { createResponseGenerator as buildResponseGenerator } from "../actions/createResponseGenerator.js";
-import { generateMultiResponse as runMultiResponse } from "../actions/generateMultiResponse.js";
 import { saveChatAttachments } from "../actions/saveChatAttachments.js";
-import { subscribeToGenerator as listenToGenerator } from "../actions/subscribeToGenerator.js";
+import { useResponseStreams } from "./useResponseStreams.js";
 
 /** Starts replies, listens to them while they stream, and stops them. */
 export function useChatGeneration({
@@ -182,89 +181,43 @@ export function useChatGeneration({
         : error.message,
     [usesManagedKeysOnly],
   );
-  const generateMultiResponse = useCallback(
-    (...args) =>
-      runMultiResponse(
-        {
-          createResponseGenerator,
-          getActiveModelParameters,
-          getErrorMessage,
-          chatController,
-          chatID,
-          currentFolder,
-          enableBackgroundMode,
-          enableKB,
-          enhancedRendering,
-          fallbackCharacter,
-          canUseOwnKeys,
-          pluginsInUse,
-          queueDelaySeconds,
-          activeThinkingOptions,
-          currentUserProfile,
-          activeMemorySettings,
-        },
-        ...args,
-      ),
-    [
-      canUseOwnKeys,
-      fallbackCharacter,
-      chatID,
-      createResponseGenerator,
-      currentFolder,
-      currentUserProfile,
-      enableKB,
-      pluginsInUse,
-      getActiveModelParameters,
-      getErrorMessage,
-      activeThinkingOptions,
-      enableBackgroundMode,
-      chatController,
-      queueDelaySeconds,
-      activeMemorySettings,
-      enhancedRendering,
-    ],
-  );
-  const subscribeToGenerator = useCallback(
-    (...args) =>
-      listenToGenerator(
-        {
-          autoSpeech,
-          scrollChatThrottled,
-          removeUnansweredMessages,
-          getErrorMessage,
-          playLatestSpeech,
-          chatID,
-          generatorCleanupsRef,
-          onMessagesCountChanged,
-          onNotification,
-          onUnauthorizedRef,
-          setDeltaMessage,
-          setInputQueue,
-          setPluginNeedingSignIn,
-          setPluginOAuthTokens,
-          setContextResults,
-          setSkippedMessagesCount,
-          setAgentError,
-          setAgentErrorText,
-          setAgentErrorType,
-          showNextLatestArtifact,
-          soundMode,
-        },
-        ...args,
-      ),
-    [
-      autoSpeech,
-      removeUnansweredMessages,
-      onMessagesCountChanged,
-      onNotification,
-      setPluginOAuthTokens,
-      showNextLatestArtifact,
-      soundMode,
-      scrollChatThrottled,
-      chatID,
-      getErrorMessage,
-    ],
-  );
+  const { generateMultiResponse, subscribeToGenerator } = useResponseStreams({
+    createResponseGenerator,
+    getActiveModelParameters,
+    getErrorMessage,
+    chatController,
+    chatID,
+    currentFolder,
+    enableBackgroundMode,
+    enableKB,
+    enhancedRendering,
+    fallbackCharacter,
+    canUseOwnKeys,
+    pluginsInUse,
+    queueDelaySeconds,
+    activeThinkingOptions,
+    currentUserProfile,
+    activeMemorySettings,
+    autoSpeech,
+    scrollChatThrottled,
+    removeUnansweredMessages,
+    playLatestSpeech,
+    generatorCleanupsRef,
+    onMessagesCountChanged,
+    onNotification,
+    onUnauthorizedRef,
+    setDeltaMessage,
+    setInputQueue,
+    setPluginNeedingSignIn,
+    setPluginOAuthTokens,
+    setContextResults,
+    setSkippedMessagesCount,
+    setAgentError,
+    setAgentErrorText,
+    setAgentErrorType,
+    showNextLatestArtifact,
+    soundMode,
+  });
   const getCanvasResponse = async ({ prompt, content }) => {
     let historyMessages;
     if (editingIndex === -1) {

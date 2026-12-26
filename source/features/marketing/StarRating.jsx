@@ -30,10 +30,10 @@ function HalfStarIcon({
 
 export const StarRating = ({ rating, size = "h-4 w-4", ...rest }) => {
   rating = Math.round(2 * rating) / 2;
-  const items = [];
+  const stars = [];
   for (let index = 0; index < 5; index++) {
     if (index < rating) {
-      items.push(
+      stars.push(
         <span {...rest} key={index}>
           {index < rating && rating < index + 1 ? (
             <HalfStarIcon
@@ -50,5 +50,5 @@ export const StarRating = ({ rating, size = "h-4 w-4", ...rest }) => {
       );
     }
   }
-  return <Row gapX="0.5">{items}</Row>;
+  return <Row gapX="0.5">{stars}</Row>;
 };

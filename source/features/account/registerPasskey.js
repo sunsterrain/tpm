@@ -1,10 +1,10 @@
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
-import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
+import { startRegistration } from "@simplewebauthn/browser";
 import { captureException } from "@sentry/browser";
 
 export const registerPasskey = async () => {
-  let browserSupportsWebAuthnAutofillResult;
+  let passkeyCredential;
   const response = await fetchAsCloudUser(
     resolveApiOrigin() + "/api/cloud/account/passkeys/register",
     { method: "POST" },
@@ -12,10 +12,9 @@ export const registerPasskey = async () => {
   if (!response.ok) throw Error("Failed to create passkey. Please try again.");
   const optionsJSON = await response.json();
   try {
-    browserSupportsWebAuthnAutofillResult =
-      await browserSupportsWebAuthnAutofill({
-        optionsJSON,
-      });
+    passkeyCredential = await startRegistration({
+      optionsJSON,
+    });
   } catch (error) {
     if (error.name === "InvalidStateError")
       throw Error("Passkey already registered with this device.");
@@ -30,7 +29,7 @@ export const registerPasskey = async () => {
         {
           method: "POST",
           body: {
-            credential: browserSupportsWebAuthnAutofillResult,
+            credential: passkeyCredential,
           },
         },
       )

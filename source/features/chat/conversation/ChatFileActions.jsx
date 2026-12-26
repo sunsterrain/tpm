@@ -1,4 +1,3 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
 import { ChatFileMenu } from "./ChatFileMenu.jsx";
 import { ChatFilesToolbar } from "./ChatFilesToolbar.jsx";
 import { ChatFilesGrid } from "./ChatFilesGrid.jsx";
@@ -6,9 +5,6 @@ import { ChatFilesList } from "./ChatFilesList.jsx";
 import { SearchInput } from "../../../shared/ui/SearchInput.jsx";
 import { DatabaseIcon } from "../../../shared/icons/DatabaseIcon.jsx";
 
-import { CloudOffIcon } from "../../../shared/icons/CloudOffIcon.jsx";
-import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
-import { CloudFilledIcon } from "../../../shared/icons/CloudFilledIcon.jsx";
 import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.js";
 
 import {
@@ -20,7 +16,6 @@ import {
 } from "./chatFilesPanelHelpers.js";
 
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
-import { AttachmentBlobUrlHook } from "../../attachments/AttachmentBlobUrlHook.jsx";
 import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.js";
 import { defaultExportSelections } from "../../backup/dataTypes.js";
 
@@ -29,11 +24,9 @@ import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
-import { Text } from "../../../shared/ui/Text.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { CoverImage } from "../../../shared/ui/common/CoverImage.jsx";
 
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 
@@ -42,6 +35,8 @@ import {
   FileFilterRow,
   NoChatFilesNote,
 } from "./ChatFileActionsElements.jsx";
+import { FileSyncStatusIcon } from "./FileSyncStatusIcon.jsx";
+import { ImageFileThumbnail } from "./ImageFileThumbnail.jsx";
 
 export function ChatFileActions({
   attachments,
@@ -51,7 +46,7 @@ export function ChatFileActions({
   onDelete,
   downloading,
 }) {
-  const items = [
+  const filters = [
     {
       label: i18n._({
         id: "N40H-G" /* All */,
@@ -139,32 +134,11 @@ export function ChatFileActions({
     const hasBlobID = !!attachment.blobID;
     const isWaitingForUpload = !hasBlobID && syncsAttachments;
     return (
-      <Text
-        {...tooltip(
-          hasBlobID
-            ? i18n._({
-                id: "_6R8Wm" /* Synced to cloud */,
-              })
-            : isWaitingForUpload
-              ? i18n._({
-                  id: "GX2EO3" /* Syncing to cloud… */,
-                })
-              : i18n._({
-                  id: "mMm4ha" /* Stored on this device only */,
-                }),
-        )}
-        layout="inlineFlex"
-        noShrink
-        className={joinClassNames(textClassName)}
-      >
-        {hasBlobID ? (
-          <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
-        ) : isWaitingForUpload ? (
-          <LoadingSpinner className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-        ) : (
-          <CloudOffIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-        )}
-      </Text>
+      <FileSyncStatusIcon
+        hasBlobID={hasBlobID}
+        isWaitingForUpload={isWaitingForUpload}
+        textClassName={textClassName}
+      />
     );
   };
   const buttonClassName =
@@ -180,44 +154,13 @@ export function ChatFileActions({
       onDelete={onDelete}
     />
   );
-  const getCenteredRowNode = (attachment, { iconClassName }) =>
+  const renderThumbnail = (attachment, { iconClassName }) =>
     attachment.internal ? (
       <CenteredRow fullWidth fullHeight>
         <DatabaseIcon className={iconClassName} />
       </CenteredRow>
     ) : isImageAttachment(attachment) ? (
-      <AttachmentBlobUrlHook
-        attachment={{
-          type: isImageAttachment(attachment) ? "tm_image_file" : "tm_blob_file",
-          metadata: {
-            ...attachment.metadata,
-            ...(attachment.localBlobID
-              ? {
-                  localBlobID: attachment.localBlobID,
-                }
-              : {}),
-          },
-          ...(attachment.syncURL
-            ? {
-                sync: {
-                  url: attachment.syncURL,
-                  blobID: attachment.blobID,
-                },
-              }
-            : {}),
-        }}
-        passErrorToChildren={true}
-      >
-        {({ blobURL, error }) =>
-          blobURL && !error ? (
-            <CoverImage src={blobURL} alt={attachment.metadata?.name || ""} />
-          ) : (
-            <CenteredRow fullWidth fullHeight>
-              <AttachmentTypeIcon attachment={attachment} className={iconClassName} />
-            </CenteredRow>
-          )
-        }
-      </AttachmentBlobUrlHook>
+      <ImageFileThumbnail attachment={attachment} iconClassName={iconClassName} />
     ) : (
       <CenteredRow fullWidth fullHeight>
         <AttachmentTypeIcon attachment={attachment} className={iconClassName} />
@@ -238,7 +181,7 @@ export function ChatFileActions({
     <Column data-element-id="chat-files-filter-list" gap="4">
       <Row gap="2">
         <FileFilterRow>
-          {items.map((item) => {
+          {filters.map((item) => {
             const isSelected = activeFilterID === item.id;
             return (
               <ChatFilesFilterButton
@@ -299,7 +242,7 @@ export function ChatFileActions({
           visibleFiles={visibleFiles}
           openFileMessage={openFileMessage}
           internalFileHint={internalFileHint}
-          getCenteredRowNode={getCenteredRowNode}
+          renderThumbnail={renderThumbnail}
           renderText={renderAttachmentName}
           renderMenu={renderMenu}
         />
@@ -308,7 +251,7 @@ export function ChatFileActions({
           visibleFiles={visibleFiles}
           openFileMessage={openFileMessage}
           internalFileHint={internalFileHint}
-          getCenteredRowNode={getCenteredRowNode}
+          renderThumbnail={renderThumbnail}
           renderText={renderAttachmentName}
           renderMenu={renderMenu}
         />

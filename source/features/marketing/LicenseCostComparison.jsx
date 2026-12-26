@@ -37,7 +37,7 @@ export function LicenseCostComparison() {
       <CircleLineIcon className="w-4 h-4 text-orange-400 dark:text-orange-300" />
     </FeatureMarkSlot>
   );
-  const text = "border-t border-slate-900/10 dark:border-white/10";
+  const cellBorderClass = "border-t border-slate-900/10 dark:border-white/10";
   return (
     <Stack as="section" mt="20" textAlign="start" space="8">
       <Stack textAlign="center" space="2">
@@ -76,12 +76,12 @@ export function LicenseCostComparison() {
             {licenseComparisonRows.map((licenseComparisonRow, index) => (
               <ResponsiveGrid columns={12} key={licenseComparisonRow.label.id}>
                 <ComparisonFeatureLabel
-                  className={joinClassNames("col-span-3", index > 0 ? text : "")}
+                  className={joinClassNames("col-span-3", index > 0 ? cellBorderClass : "")}
                 >
                   {i18n._(licenseComparisonRow.label)}
                 </ComparisonFeatureLabel>
                 <ComparisonFeatureRow
-                  className={joinClassNames("col-span-5", index > 0 ? text : "")}
+                  className={joinClassNames("col-span-5", index > 0 ? cellBorderClass : "")}
                 >
                   <span className="sm:mt-0.5">{includedMark}</span>
                   <span>
@@ -89,7 +89,7 @@ export function LicenseCostComparison() {
                   </span>
                 </ComparisonFeatureRow>
                 <ComparisonFeatureRow
-                  className={joinClassNames("col-span-4", index > 0 ? text : "")}
+                  className={joinClassNames("col-span-4", index > 0 ? cellBorderClass : "")}
                 >
                   <span className="sm:mt-0.5">{excludedMark}</span>
                   <span>

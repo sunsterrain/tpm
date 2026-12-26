@@ -98,9 +98,9 @@ export function useFolderActions({ moveChatsToFolder, listedChats, onDeleteChats
   };
   const getDeletionCounts = useCallback(
     (id) => {
-      const items = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
-      const visibleChats = listedChats.filter((getChat) => items.includes(getChat.folderID));
-      const subfoldersCount = items.length - 1;
+      const folderIDs = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
+      const visibleChats = listedChats.filter((getChat) => folderIDs.includes(getChat.folderID));
+      const subfoldersCount = folderIDs.length - 1;
       return {
         chatsCount: visibleChats.length,
         subfoldersCount,
@@ -110,11 +110,14 @@ export function useFolderActions({ moveChatsToFolder, listedChats, onDeleteChats
   );
   const deleteFolder = useCallback(
     (id) => {
-      const items = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
-      setDeletedFolderIDs((previousDeletedFolderIDs) => [...previousDeletedFolderIDs, ...items]);
-      updateFolderList(asArray(folderList).filter((folder) => !items.includes(folder.id)));
+      const folderIDs = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
+      setDeletedFolderIDs((previousDeletedFolderIDs) => [
+        ...previousDeletedFolderIDs,
+        ...folderIDs,
+      ]);
+      updateFolderList(asArray(folderList).filter((folder) => !folderIDs.includes(folder.id)));
       const selectedDeletableChatIDs = listedChats
-        .filter((getChat) => items.includes(getChat.folderID))
+        .filter((getChat) => folderIDs.includes(getChat.folderID))
         .map((getChat) => getChat.id);
       if (selectedDeletableChatIDs.length > 0) {
         onDeleteChats(selectedDeletableChatIDs);

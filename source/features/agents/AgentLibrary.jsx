@@ -1,10 +1,4 @@
-import {
-  AgentLibraryHeading,
-  AgentSearchInput,
-  CreateAgentOptionsMenu,
-} from "./AgentLibraryHeaderParts.jsx";
 import { HistoryVersionDialog } from "./HistoryVersionDialog.jsx";
-import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StaticCategoryNavigation } from "./StaticCategoryNavigation.jsx";
 import {
   useDeletedCharacterIDs,
@@ -15,43 +9,28 @@ import {
   useMemorySettings,
 } from "./agentPreferences.js";
 import { useSyncSettingsEnabledMap } from "../backup/syncPreferences.js";
-import { AgentsStoreDialogView } from "./AgentsPageElements.jsx";
 
 import { useAvailablePlugins } from "./SkillArchiveUtilities.js";
-import { defaultExportSelections } from "../backup/dataTypes.js";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
 import { DEFAULT_MEMORY_SETTINGS } from "./MemoryCommandRuntime.js";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { getBuiltInAgents } from "./BuiltInAgentRegistry.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { v4 as uuidv4 } from "uuid";
 import { useUserCharacters } from "./useUserCharacters.js";
 import { useInstalledModels } from "../models/useInstalledModels.js";
 import { useSession } from "../../services/sync/Session.js";
-import { useLingui, Trans } from "@lingui/react";
-import { i18n as CoreI18n } from "@lingui/core";
-import { toast } from "react-hot-toast";
+import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
-import { AgentEditor } from "./AgentEditor.jsx";
-import { MobileCategoryNavigation } from "./MobileCategoryNavigation.jsx";
 
-import { Text } from "../../shared/ui/Text.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-import { Row } from "../../shared/ui/Row.jsx";
-import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-
-import { WideSolidButton } from "./ui/WideSolidButton.jsx";
-import {
-  CharacterListHeader,
-  LibraryActionsRow,
-  LibraryToolbarRow,
-  StickyAgentHeaderMobileSection,
-} from "./AgentLibraryElements.jsx";
 import { useAgentFilter } from "./useAgentFilter.js";
 import { useCharacterVersions } from "./useCharacterVersions.js";
 import { useKnowledgeBaseTags } from "./useKnowledgeBaseTags.js";
 import { useAgentImport } from "./useAgentImport.js";
+import { LibraryAgentEditor } from "./library/LibraryAgentEditor.jsx";
+import { AgentLibraryHeader } from "./library/AgentLibraryHeader.jsx";
+import { AgentStoreImportDialog } from "./library/AgentStoreImportDialog.jsx";
 
 export function AgentLibrary({
   onCharacterSelected,
@@ -117,9 +96,9 @@ export function AgentLibrary({
   const canUsePremiumAgents = chatRuntimeContext.userCanUse("premiumCharacters");
   const { allPlugins } = useAvailablePlugins();
   const scrollToCategory = (selectedCategory) => {
-    const elementById = document.getElementById(selectedCategory);
-    if (elementById) {
-      elementById.scrollIntoView({
+    const categorySection = document.getElementById(selectedCategory);
+    if (categorySection) {
+      categorySection.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
@@ -135,138 +114,45 @@ export function AgentLibrary({
     <>
       {showAddCharacter || editingCharacter ? (
         <Stack fullHeight>
-          <AgentEditor
+          <LibraryAgentEditor
             userCategories={userCategories}
-            showHeaderButtons={true}
-            shouldSyncTrainingFiles={
-              !!(
-                cloudTokenPayload &&
-                syncStats?.apis?.blobv2 &&
-                (syncSettingsEnabledMap.characters ?? defaultExportSelections.characters) &&
-                (syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments)
-              )
-            }
-            showPreview={false}
-            character={editingCharacter}
-            showMemorySection={isChatFeatureEnabled("useMemory", chatFeatures)}
-            showMemoryDisabledWarning={!memorySettings?.enableAgent}
-            showTemporaryChatSection={isChatFeatureEnabled("allowTemporaryChats", chatFeatures)}
-            onCancel={() => {
-              setShowAddCharacter(false);
-              setEditingCharacter(null);
-            }}
-            onAdd={handleAdd}
-            onUpdate={saveCharacter}
-            availableModels={installedModels}
-            allowSelectModelAutoFill={isChatFeatureEnabled("modelSettings", chatFeatures)}
-            showModelSection={isChatFeatureEnabled("modelSettings", chatFeatures)}
+            cloudTokenPayload={cloudTokenPayload}
+            syncStats={syncStats}
+            syncSettingsEnabledMap={syncSettingsEnabledMap}
+            editingCharacter={editingCharacter}
+            chatFeatures={chatFeatures}
+            memorySettings={memorySettings}
+            setShowAddCharacter={setShowAddCharacter}
+            setEditingCharacter={setEditingCharacter}
+            handleAdd={handleAdd}
+            saveCharacter={saveCharacter}
+            installedModels={installedModels}
             allPlugins={allPlugins}
-            instanceBaseURL={window.location.origin}
             allowSettingModelParameters={allowSettingModelParameters}
             knowledgeBaseTags={knowledgeBaseTags}
-            showKnowledgeBaseSection={
-              !chatRuntimeContext.serverHostConfig.managed ||
-              chatRuntimeContext.serverHostConfig.allowUserAPIKey
-            }
-            showDynamicContextSection={isChatFeatureEnabled("allowDynamicContext", chatFeatures)}
+            chatRuntimeContext={chatRuntimeContext}
             historyVersions={historyVersions}
-            onSelectHistoryVersion={async (event) => {
-              setMatchingCharacterVersion(
-                characterVersions.find((characterVersion) => characterVersion.id === event.id),
-              );
-            }}
-            showUpdateHistory={true}
+            setMatchingCharacterVersion={setMatchingCharacterVersion}
+            characterVersions={characterVersions}
           />
         </Stack>
       ) : (
         <div>
-          <CharacterListHeader data-element-id="character-list-header">
-            <AgentLibraryHeading className="space-y-1" />
-            <Row gap="2" align="none">
-              <AgentSearchInput
-                className="relative w-full"
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-              />
-              {canCreateCharacters ? (
-                <Row antialiased rounded="xl" justify="start">
-                  <WideSolidButton
-                    data-element-id="create-chatacter"
-                    onClick={() => setShowAddCharacter(true)}
-                  >
-                    <Trans id="1DAtaq" /* Create AI agent */ />
-                  </WideSolidButton>
-                  <CreateAgentOptionsMenu
-                    importAgentFile={importAgentFile}
-                    isImportingFile={isImportingFile}
-                  />
-                </Row>
-              ) : null}
-              {canUseDefaultCharacters ? (
-                <ThemedButton
-                  data-element-id="agents-browse-button"
-                  onClick={() => setIsAgentsStoreDialogOpen(true)}
-                  type="button"
-                  theme="slate"
-                >
-                  <Text nowrap>
-                    <Trans id="kxIENU" /* Browse agents */ />
-                  </Text>
-                </ThemedButton>
-              ) : null}
-            </Row>
-          </CharacterListHeader>
-          <AgentLibraryHeading className="block lg:hidden px-6 pt-4 space-y-1" />
-          <StickyAgentHeaderMobileSection data-element-id="sticky-agent-header-mobile">
-            <SplitRow gap="2" wrapItems align="none">
-              <AgentSearchInput
-                className="relative grow w-full"
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-              />
-              {canCreateCharacters || canUseDefaultCharacters ? (
-                <LibraryActionsRow>
-                  {canCreateCharacters ? (
-                    <LibraryToolbarRow>
-                      <WideSolidButton
-                        data-element-id="create-chatacter"
-                        onClick={() => setShowAddCharacter(true)}
-                        fullWidth
-                        className="flex-grow self-stretch"
-                      >
-                        <span>
-                          <Trans id="1DAtaq" /* Create AI agent */ />
-                        </span>
-                      </WideSolidButton>
-                      <CreateAgentOptionsMenu
-                        importAgentFile={importAgentFile}
-                        isImportingFile={isImportingFile}
-                      />
-                    </LibraryToolbarRow>
-                  ) : null}
-                  {canUseDefaultCharacters ? (
-                    <ThemedButton
-                      data-element-id="agents-browse-button"
-                      onClick={() => setIsAgentsStoreDialogOpen(true)}
-                      type="button"
-                      theme="slate"
-                    >
-                      <Text nowrap>
-                        <Trans id="kxIENU" /* Browse agents */ />
-                      </Text>
-                    </ThemedButton>
-                  ) : null}
-                </LibraryActionsRow>
-              ) : null}
-            </SplitRow>
-            {mustSignIn || !showAgents ? null : (
-              <MobileCategoryNavigation
-                items={filteredAgents}
-                onClick={scrollToCategory}
-                selectedCategory={selectedCategory}
-              />
-            )}
-          </StickyAgentHeaderMobileSection>
+          <AgentLibraryHeader
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            canCreateCharacters={canCreateCharacters}
+            setShowAddCharacter={setShowAddCharacter}
+            importAgentFile={importAgentFile}
+            isImportingFile={isImportingFile}
+            canUseDefaultCharacters={canUseDefaultCharacters}
+            setIsAgentsStoreDialogOpen={setIsAgentsStoreDialogOpen}
+            mustSignIn={mustSignIn}
+            showAgents={showAgents}
+            filteredAgents={filteredAgents}
+            scrollToCategory={scrollToCategory}
+            selectedCategory={selectedCategory}
+          />
           <StaticCategoryNavigation
             mustSignIn={mustSignIn}
             showAgents={showAgents}
@@ -299,41 +185,15 @@ export function AgentLibrary({
         </div>
       )}
       {canUseDefaultCharacters ? (
-        <AgentsStoreDialogView
-          open={isAgentsStoreDialogOpen}
-          setOpen={setIsAgentsStoreDialogOpen}
-          onSelected={(event) => {
-            const importedAgents = event
-              .map((id) => {
-                const matchingBuiltInAgent = builtInAgents.find(
-                  (builtInAgent) => builtInAgent.id === id,
-                );
-                if (!(allAgents || []).find((agent) => agent.id === id || agent.sourceID === id))
-                  return matchingBuiltInAgent;
-              })
-              .filter(Boolean)
-              .map((item) => ({
-                ...item,
-                id: "a-" + uuidv4(),
-                sourceID: item.id,
-              }));
-            setUserCharacters([...(userCharacters || []), ...importedAgents]);
-            scheduleSync();
-            importedAgents.forEach((versionData) => {
-              recordNewCharacterVersion({
-                characterID: versionData.id,
-                versionData,
-              });
-            });
-            toast.success(
-              CoreI18n._({
-                id: "lXxAVN" /* Added to your agents */,
-              }),
-            );
-          }}
-          installedIDs={
-            allAgents?.flatMap((agent) => [agent.id, agent.sourceID]).filter(Boolean) || []
-          }
+        <AgentStoreImportDialog
+          isAgentsStoreDialogOpen={isAgentsStoreDialogOpen}
+          setIsAgentsStoreDialogOpen={setIsAgentsStoreDialogOpen}
+          builtInAgents={builtInAgents}
+          allAgents={allAgents}
+          setUserCharacters={setUserCharacters}
+          userCharacters={userCharacters}
+          scheduleSync={scheduleSync}
+          recordNewCharacterVersion={recordNewCharacterVersion}
         />
       ) : null}
       <HistoryVersionDialog

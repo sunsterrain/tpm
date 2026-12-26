@@ -1,11 +1,9 @@
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { parameterGroups } from "../modelDefaults.js";
-import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
-import { saveCustomModel } from "./saveCustomModel.js";
-import { testCustomModel } from "./testCustomModel.js";
 import { useCustomModelTesting } from "./useCustomModelTesting.js";
 import { useOpenRouterImport } from "./useOpenRouterImport.js";
+import { createCustomModelSaving } from "./createCustomModelSaving.js";
 
 const awsCredentialKeys = ["awsAccessKey", "awsSecretKey", "awsRegion"];
 
@@ -49,7 +47,7 @@ export function useCustomModelForm({
   );
   const [iconUrl, setIconUrl] = useState(customModel?.iconUrl || "");
   const [endpoint, setEndpoint] = useState(customModel?.endpoint || "");
-  const [contextLength, setContextLength] = useState(customModel?.contextLength || 128e3);
+  const [contextLength, setContextLength] = useState(customModel?.contextLength || 128_000);
   const [modelID, setModelID] = useState(customModel?.modelID || "");
   const [apiType, setApiType] = useState(customModel?.apiType || "openai");
   const [useProxy, setUseProxy] = useState(customModel?.useProxy ?? false);
@@ -90,7 +88,7 @@ export function useCustomModelForm({
   );
   const [proxyExpiryHours, setProxyExpiryHours] = useState(
     customModel?.expireTypingMindProxyAt
-      ? Math.max(0, Math.round((customModel.expireTypingMindProxyAt - Date.now()) / 36e5))
+      ? Math.max(0, Math.round((customModel.expireTypingMindProxyAt - Date.now()) / 3_600_000))
       : null,
   );
   const [entryMethodID, setEntryMethodID] = useState(items[0].id);
@@ -158,92 +156,57 @@ export function useCustomModelForm({
     modelID,
     jsonText,
   });
-  const handleSaveCustomModel = (customModelTestingOptions) =>
-    saveCustomModel(
-      {
-        _,
-        setModelTitle,
-        getParameterGroup,
-        hasAWSCredentials,
-        modelTitle,
-        isAutoCheckInitiallyOn,
-        isExistingModel,
-        onAdd,
-        onClose,
-        onUpdate,
-        setUsesTypingMindProxy,
-        setCapabilitiesAutoCheck,
-        setModelPricingEntry,
-        setIconUrl,
-        setCustomModelID,
-        setExternalImageURLSupported,
-        setProxyExpiryHours,
-        setEndpoint,
-        setSupportedParameters,
-        setApiType,
-        setUseProxy,
-        setFilteredHeaderRows,
-        setBodyRows,
-        setErrorMessage,
-        setCustomModelDescription,
-        setContextLength,
-        setModelID,
-        entryMethodID,
-        endpoint,
-        apiType,
-        modelID,
-      },
-      customModelTestingOptions,
-    );
-  // Locks the form while a save runs and shows the message of anything that goes wrong.
-  const runLockedSave = async (save) => {
-    setLocked(true);
-    setErrorMessage("");
-    try {
-      await save();
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
-    } finally {
-      setLocked(false);
-    }
-  };
-  const importAndSaveCustomModel = () =>
-    runLockedSave(async () => handleSaveCustomModel(await handleImportModelJson()));
-  const handleTestCustomModel = () =>
-    testCustomModel({
-      probeCapabilities: handleProbeModelCapabilities,
-      importModelInfo: handleImportModelJson,
-      divRef,
-      i18n,
-      setLocked,
-      setTestResponse,
-      setVisionSupported,
-      setPdfSupported,
-      setExternalImageURLSupported,
-      setSystemMessageSupported,
-      setStreamOutputSupported,
-      setThinkingSupported,
-      setPromptCachingSupported,
-      setProviderTools,
-      setSupportedParameters,
-      setPluginSupported,
-      setErrorMessage,
-      setSelectedTabID,
-    });
-  const saveTestedCustomModel = () =>
-    runLockedSave(() => handleSaveCustomModel(customModelTestingOptions));
-  const testOrSaveCustomModel = async () => {
-    if (entryMethodID === "input-manually" && capabilitiesAutoCheck) {
-      if (testResponse.status === "completed") {
-        await saveTestedCustomModel();
-      } else {
-        await handleTestCustomModel();
-      }
-    } else {
-      await importAndSaveCustomModel();
-    }
-  };
+  const { importAndSaveCustomModel, testOrSaveCustomModel } = createCustomModelSaving({
+    _,
+    setModelTitle,
+    getParameterGroup,
+    hasAWSCredentials,
+    modelTitle,
+    isAutoCheckInitiallyOn,
+    isExistingModel,
+    onAdd,
+    onClose,
+    onUpdate,
+    setUsesTypingMindProxy,
+    setCapabilitiesAutoCheck,
+    setModelPricingEntry,
+    setIconUrl,
+    setCustomModelID,
+    setExternalImageURLSupported,
+    setProxyExpiryHours,
+    setEndpoint,
+    setSupportedParameters,
+    setApiType,
+    setUseProxy,
+    setFilteredHeaderRows,
+    setBodyRows,
+    setErrorMessage,
+    setCustomModelDescription,
+    setContextLength,
+    setModelID,
+    entryMethodID,
+    endpoint,
+    apiType,
+    modelID,
+    setLocked,
+    i18n,
+    handleImportModelJson,
+    handleProbeModelCapabilities,
+    divRef,
+    setTestResponse,
+    setVisionSupported,
+    setPdfSupported,
+    setSystemMessageSupported,
+    setStreamOutputSupported,
+    setThinkingSupported,
+    setPromptCachingSupported,
+    setProviderTools,
+    setPluginSupported,
+    setSelectedTabID,
+    customModelTestingOptions,
+    capabilitiesAutoCheck,
+    testResponse,
+  });
   return {
     ...openRouterImport,
     handleSaveCustomModel: importAndSaveCustomModel,

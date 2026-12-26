@@ -9,11 +9,11 @@ export async function searchChats(text, { limit = 50, onFilter } = {}) {
       highlighted: {},
     };
   const searchRegex = createSearchRegex(text);
-  const filtered = (await this.getAllChatData()).filter(onFilter || (() => true));
-  filtered.sort((left, right) => right.updatedAt - left.updatedAt);
+  const matchingChats = (await this.getAllChatData()).filter(onFilter || (() => true));
+  matchingChats.sort((left, right) => right.updatedAt - left.updatedAt);
   const highlighted = {};
   const items = [];
-  for (const item of filtered) {
+  for (const item of matchingChats) {
     if (items.length >= limit) break;
     const chatSearchMatch = getChatSearchMatch(item, searchRegex);
     if (chatSearchMatch) {

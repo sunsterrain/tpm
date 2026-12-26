@@ -1,4 +1,4 @@
-const items = [
+const SUPPORTED_IMAGE_TYPES = [
   "image/png",
   "image/jpeg",
   "image/webp",
@@ -16,7 +16,7 @@ export const isImageMimeTypeSupported = ({ modelInfo, mimeType }) => {
     case "openai-response-api":
       return true;
     case "gemini":
-      return isGemini3OrNewer(modelInfo) && items.includes(mimeType);
+      return isGemini3OrNewer(modelInfo) && SUPPORTED_IMAGE_TYPES.includes(mimeType);
     default:
       return false;
   }

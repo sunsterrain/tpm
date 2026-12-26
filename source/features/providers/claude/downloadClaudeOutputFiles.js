@@ -13,8 +13,8 @@ export const downloadClaudeOutputFiles = async ({
   headers = {},
 }) => {
   if (!Array.isArray(content)) return [];
-  const items = [];
-  const set = new Set();
+  const outputFiles = [];
+  const seenFileIDs = new Set();
   for (const item of content.filter(
     (block) =>
       block?.type === "bash_code_execution_tool_result" ||
@@ -27,18 +27,18 @@ export const downloadClaudeOutputFiles = async ({
       if (
         resultPart?.type === "bash_code_execution_output" &&
         resultPart?.file_id &&
-        !set.has(resultPart.file_id)
+        !seenFileIDs.has(resultPart.file_id)
       ) {
-        set.add(resultPart.file_id);
-        items.push({
+        seenFileIDs.add(resultPart.file_id);
+        outputFiles.push({
           file_id: resultPart.file_id,
         });
       }
     }
   }
-  if (items.length === 0) return [];
+  if (outputFiles.length === 0) return [];
   const downloadedFiles = [];
-  for (const item of items) {
+  for (const item of outputFiles) {
     try {
       let response;
       const claudeFileContentUrl = buildClaudeFileContentUrl({
@@ -69,10 +69,10 @@ export const downloadClaudeOutputFiles = async ({
         );
         continue;
       }
-      const text = response.headers.get("Content-Disposition");
+      const contentDisposition = response.headers.get("Content-Disposition");
       let filename = "file";
-      if (text) {
-        const match = text.match(/filename="?([^";\n]+)"?/);
+      if (contentDisposition) {
+        const match = contentDisposition.match(/filename="?([^";\n]+)"?/);
         if (match) {
           filename = match[1];
         }
@@ -85,7 +85,7 @@ export const downloadClaudeOutputFiles = async ({
       const type = contentType?.startsWith("image/")
         ? "tm_image_file"
         : "tm_blob_file";
-      const options = {
+      const outputFile = {
         id: uuidv4(),
         type,
         text: `[File Attachment: ${filename} (${contentType})]`,
@@ -98,7 +98,7 @@ export const downloadClaudeOutputFiles = async ({
           fileID: item.file_id,
         },
       };
-      downloadedFiles.push(options);
+      downloadedFiles.push(outputFile);
     } catch (error) {
       console.error(`Error downloading file ${item.file_id}:`, error);
     }

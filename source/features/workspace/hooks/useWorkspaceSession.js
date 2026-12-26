@@ -5,16 +5,15 @@ import {
 import { useSidebarColorHue } from "../../settings/appearancePreferences.js";
 import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.js";
 import { useCallback, useEffect, useState } from "react";
-import { useChatWorkspaceRecord } from "./useChatWorkspaceRecord.js";
+import { useWorkspaceData } from "./useWorkspaceData.js";
 import Cookies from "js-cookie";
-import { useChatWorkspaceHandleNewChatRequested } from "./useChatWorkspaceHandleNewChatRequested.js";
+import { useWorkspaceChatActions } from "./useWorkspaceChatActions.js";
 import { useMountEffect } from "../../../shared/hooks/useMountEffect.js";
-import { chatWorkspaceMountEffect } from "../actions/chatWorkspaceMountEffect.js";
-import { chatWorkspaceEffect } from "../actions/chatWorkspaceEffect.js";
-import { isOwnAppUrl } from "../../../services/browser/RuntimeEnvironment.js";
+import { startWorkspace } from "../startup/startWorkspace.js";
 import { setUser } from "@sentry/browser";
 import { useLandingPageCheck } from "./useLandingPageCheck.js";
 import { useLicenseCheck } from "./useLicenseCheck.js";
+import { useWorkspacePageEffects } from "./useWorkspacePageEffects.js";
 
 export function useWorkspaceSession({
   autoArchiveOldChats,
@@ -112,7 +111,7 @@ export function useWorkspaceSession({
   const sidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
     ? hostConfig?.sidebarColorHue
     : storedSidebarColorHue;
-  const workspaceData = useChatWorkspaceRecord({
+  const workspaceData = useWorkspaceData({
     setDeletedMemoryIDs,
     chatStoreRef,
     isDarkMode,
@@ -130,8 +129,8 @@ export function useWorkspaceSession({
       openBackupReminder();
     }
   }, [licenseVerified, remindBackupDone, hasValidActiveProvider]);
-  const chatActions = useChatWorkspaceHandleNewChatRequested({
-    recordResultCallback: workspaceData.recordResultCallback,
+  const chatActions = useWorkspaceChatActions({
+    mergeUpdatedChats: workspaceData.mergeUpdatedChats,
     setChatsArchived: workspaceData.setChatsArchived,
     refreshChats: workspaceData.refreshChats,
     remindBackup,
@@ -156,18 +155,18 @@ export function useWorkspaceSession({
     setViewArchivedChats,
   });
   useMountEffect(() =>
-    chatWorkspaceMountEffect({
+    startWorkspace({
       autoArchiveOldChats,
       autoDeleteArchivedChats,
       archiveChats: chatActions.archiveChats,
-      hasSendFirstMessage,
+      isFirstMessageLink,
       applyLicenseToken,
       refreshLicenseStatus,
-      interval: verifyLicense,
+      verifyLicense,
       reloadIfSignedOut,
       openChat,
-      recordResultCallback: workspaceData.refreshChats,
-      handleDeleteChatsByIDs: chatActions.handleDeleteChatsByIDs,
+      refreshChats: workspaceData.refreshChats,
+      deleteChatsByIDs: chatActions.handleDeleteChatsByIDs,
       chatStoreRef,
       extensionURLs,
       hostConfig,
@@ -199,70 +198,29 @@ export function useWorkspaceSession({
       hasSyncedBefore,
     }),
   );
-  useEffect(
-    () =>
-      chatWorkspaceEffect({
-        hasSendFirstMessage,
-        recordResultCallback: workspaceData.refreshChats,
-        mountedChatsRef,
-        recordResultRef: workspaceData.verifyLicenseKeyRef,
-        setIsSyncScreenOpen,
-        setIsInitialSyncDone,
-        syncEventRef,
-        syncInitiatedOnDevice,
-      }),
-    [workspaceData.refreshChats, syncEventRef, syncInitiatedOnDevice],
-  );
-  useEffect(() => {
-    if (!hostConfig.loginRequired && query.agent && !characterFromLink) {
-      const { agent, ...rest } = query;
-      const characterByID = findCharacterByID(agent);
-      if (characterByID) {
-        setCharacterFromLink(characterByID);
-        router.replace({
-          pathname: router.pathname,
-          query: {
-            ...rest,
-          },
-        });
-      }
-    }
-  }, [query, characterFromLink, findCharacterByID, router, hostConfig.loginRequired]);
-  useEffect(() => {
-    Object.entries(workspaceData.record).forEach(([key, recordResultRecordEntry]) => {
-      document.body.style.setProperty(key, recordResultRecordEntry);
-    });
-  }, [workspaceData.record]);
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [currentTab]);
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [isDarkMode]);
-  useEffect(() => {
-    if (licenseVerified !== null) {
-      if (licenseVerified || hostConfig?.managed) {
-        unsubscribe();
-      } else {
-        registerHandler({
-          id: "openModal",
-          handler: () => {
-            if (!window.document.getElementById("headlessui-portal-root")) {
-              if (licenseVerified || hostConfig?.managed) {
-                unsubscribe();
-              } else if (isOwnAppUrl(window.location.origin)) {
-                setIsExitIntentDialogOpen(true);
-              }
-            }
-          },
-        });
-      }
-    }
-  }, [licenseVerified, hostConfig, registerHandler, unsubscribe]);
+  const isFirstMessageLink = () =>
+    !!new URLSearchParams(window.location.search).get("send-first-message");
+  useWorkspacePageEffects({
+    isFirstMessageLink,
+    workspaceData,
+    mountedChatsRef,
+    setIsSyncScreenOpen,
+    setIsInitialSyncDone,
+    syncEventRef,
+    syncInitiatedOnDevice,
+    hostConfig,
+    query,
+    characterFromLink,
+    findCharacterByID,
+    setCharacterFromLink,
+    router,
+    currentTab,
+    isDarkMode,
+    licenseVerified,
+    unsubscribe,
+    registerHandler,
+    setIsExitIntentDialogOpen,
+  });
   const openBackupReminder = () => {
     if (
       [
@@ -298,8 +256,6 @@ export function useWorkspaceSession({
     async (targetChatID) => await chatStoreRef.current.getChatData(targetChatID),
     [],
   );
-  const hasSendFirstMessage = () =>
-    !!new URLSearchParams(window.location.search).get("send-first-message");
   const clearFirstMessageQuery = useCallback(() => {
     const { "send-first-message": firstMessage, ...query } = router.query;
     router.push(
@@ -365,14 +321,14 @@ export function useWorkspaceSession({
     ],
   );
   return {
-    hasSendFirstMessage,
+    isFirstMessageLink,
     clearFirstMessageQuery,
-    interval: verifyLicense,
+    verifyLicense,
     openChat,
     chatActions,
     isLicenseRequired,
     isCloudLoginOpen,
-    recordResult: workspaceData,
+    workspaceData,
     getChatData,
   };
 }

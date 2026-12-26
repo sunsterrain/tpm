@@ -73,8 +73,8 @@ export function describeToolboxSession({ session, response, language }) {
       };
 }
 
-const number = 2e4;
-const OUTPUT_LIMIT_LABEL = `${number.toLocaleString("en-US")} characters`;
+const MAX_OUTPUT_CHARACTERS = 20_000;
+const OUTPUT_LIMIT_LABEL = `${MAX_OUTPUT_CHARACTERS.toLocaleString("en-US")} characters`;
 const OUTPUT_FILE_HINT = "Use output.file to hand over large data.";
 const OUTPUT_LIMIT_NOTE = `Text output (returned values, printed text and logs together) is capped at ${OUTPUT_LIMIT_LABEL}: the start and the end are kept and the middle is cut. ${OUTPUT_FILE_HINT}`;
 const isLowSurrogate = (match, charIndex) => {
@@ -82,48 +82,49 @@ const isLowSurrogate = (match, charIndex) => {
   return charCode >= 56320 && charCode <= 57343;
 };
 
-function truncateToolOutput(match, maxLength = number) {
+function truncateToolOutput(match, maxLength = MAX_OUTPUT_CHARACTERS) {
   if (typeof match != "string" || match.length <= maxLength) return match;
   let headLength = Math.floor(maxLength / 2);
   if (isLowSurrogate(match, headLength)) {
     headLength--;
   }
-  let amount = match.length - (maxLength - headLength);
-  if (isLowSurrogate(match, amount)) {
-    amount++;
+  let tailStart = match.length - (maxLength - headLength);
+  if (isLowSurrogate(match, tailStart)) {
+    tailStart++;
   }
-  const cutLength = amount - headLength;
+  const cutLength = tailStart - headLength;
   return [
     match.slice(0, headLength),
     `[Toolbox cut ${cutLength.toLocaleString("en-US")} of ${match.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${OUTPUT_LIMIT_LABEL}. ${OUTPUT_FILE_HINT}]`,
-    match.slice(amount),
+    match.slice(tailStart),
   ].join("\n\n");
 }
 
 export const truncateTextsToBudget = (items) => {
-  if (items.reduce((accumulator, item) => accumulator + item.length, 0) <= number) return items;
-  const map = new Map();
-  let remainingBudget = number;
-  const sorted = items
+  if (items.reduce((accumulator, item) => accumulator + item.length, 0) <= MAX_OUTPUT_CHARACTERS)
+    return items;
+  const budgetsByIndex = new Map();
+  let remainingBudget = MAX_OUTPUT_CHARACTERS;
+  const indexesByLength = items
     .map((item, index) => index)
     .sort((left, right) => items[left].length - items[right].length);
-  sorted.forEach((item, index) => {
-    const fairShare = Math.floor(remainingBudget / (sorted.length - index));
+  indexesByLength.forEach((item, index) => {
+    const fairShare = Math.floor(remainingBudget / (indexesByLength.length - index));
     const textBudget = Math.min(items[item].length, fairShare);
-    map.set(item, textBudget);
+    budgetsByIndex.set(item, textBudget);
     remainingBudget -= textBudget;
   });
-  return items.map((item, index) => truncateToolOutput(item, map.get(index)));
+  return items.map((item, index) => truncateToolOutput(item, budgetsByIndex.get(index)));
 };
 
-export const joinTextsWithinBudget = (props) => {
-  const filtered = props.filter((prop) => prop?.type === "text");
-  const resultTexts = filtered.map((item) => String(item.text ?? ""));
+export const joinTextsWithinBudget = (contentParts) => {
+  const textParts = contentParts.filter((prop) => prop?.type === "text");
+  const resultTexts = textParts.map((item) => String(item.text ?? ""));
   const truncatedTexts = truncateTextsToBudget(resultTexts);
-  if (truncatedTexts === resultTexts) return props;
-  const map = new Map(filtered.map((item, index) => [item, truncatedTexts[index]]));
-  return props.map((prop) => {
-    const truncatedText = map.get(prop);
+  if (truncatedTexts === resultTexts) return contentParts;
+  const textByPart = new Map(textParts.map((item, index) => [item, truncatedTexts[index]]));
+  return contentParts.map((prop) => {
+    const truncatedText = textByPart.get(prop);
     return truncatedText === undefined || truncatedText === prop.text
       ? prop
       : {
@@ -602,20 +603,20 @@ ${JS_LIBRARY_LOADER_SOURCE}
   }
 }`;
 
-export function handleCodeLine({ code, line, column }) {
+export function getCodeExcerpt({ code, line, column }) {
   const parts = code.split(/\r\n|[\r\n\u2028\u2029]/);
   const firstLine = Math.max(0, line - 2);
   return parts
     .slice(firstLine, line + 1)
     .flatMap((part, index) => {
-      const amount = firstLine + index + 1;
-      const sliceStart = amount === line ? Math.max(0, column - 101) : 0;
-      const list = `${amount} | ${sliceStart ? "…" : ""}`;
-      const lineText = `${list}${part.slice(sliceStart, sliceStart + 300)}${part.length > sliceStart + 300 ? "…" : ""}`;
-      return amount === line
+      const lineNumber = firstLine + index + 1;
+      const sliceStart = lineNumber === line ? Math.max(0, column - 101) : 0;
+      const linePrefix = `${lineNumber} | ${sliceStart ? "…" : ""}`;
+      const lineText = `${linePrefix}${part.slice(sliceStart, sliceStart + 300)}${part.length > sliceStart + 300 ? "…" : ""}`;
+      return lineNumber === line
         ? [
             lineText,
-            " ".repeat(list.length) +
+            " ".repeat(linePrefix.length) +
               part.slice(sliceStart, column - 1).replace(/[^\t]/g, " ") +
               "^",
           ]
@@ -716,7 +717,7 @@ export const getPasswordVariableNames = (userSettings = []) =>
     .map((item) => item.name);
 
 export const getOverrideSyncEndpoint = () => getSyncEndpoint().endpoint;
-const set = new Set([502, 503, 504]);
+const RETRYABLE_STATUSES = new Set([502, 503, 504]);
 let connectionAttempt = 0;
 class RequestFailureError extends Error {
   constructor(reason) {
@@ -727,7 +728,7 @@ class RequestFailureError extends Error {
 
 const pingMcpServer = async (endpoint) => {
   const abortController = new AbortController();
-  const timeoutID = setTimeout(() => abortController.abort(), 5e3);
+  const timeoutID = setTimeout(() => abortController.abort(), 5000);
   try {
     const response = await fetch(endpoint + "/api/ping", {
       cache: "no-store",
@@ -799,10 +800,10 @@ export const fetchSyncEndpoint = async ({ path, init = {} }) => {
             }
             handleAbortAbortController("timeout");
           }
-        }, 2e4);
+        }, 20_000);
       };
       schedulePing();
-      maxWaitTimer = setTimeout(() => handleAbortAbortController("max_wait"), 6e5);
+      maxWaitTimer = setTimeout(() => handleAbortAbortController("max_wait"), 600_000);
       fetch(endpoint + path, {
         ...init,
         signal: abortController.signal,
@@ -811,7 +812,7 @@ export const fetchSyncEndpoint = async ({ path, init = {} }) => {
         (error) => settle(reject, error),
       );
     });
-    if (!set.has(response.status)) return response;
+    if (!RETRYABLE_STATUSES.has(response.status)) return response;
     reason = `status_${response.status}`;
     response.body?.cancel().catch(() => {});
   } catch (error) {
@@ -819,7 +820,7 @@ export const fetchSyncEndpoint = async ({ path, init = {} }) => {
     else if (error instanceof TypeError) reason = "network";
     else throw error;
   }
-  connectionAttempt = Date.now() + 3e5;
+  connectionAttempt = Date.now() + 300_000;
   console.warn(`Sync host ${endpoint} failed (${reason}): using the current origin for 5 minutes`);
   return fetchSyncFallback({
     path,

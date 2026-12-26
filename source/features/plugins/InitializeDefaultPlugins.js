@@ -51,11 +51,11 @@ export function InitializeDefaultPlugins() {
         });
         if (pluginsFilled) return;
         const keys = Object.keys(userPluginSettings || {});
-        const filtered = BuiltInPluginCatalog.filter(
+        const defaultPlugins = BuiltInPluginCatalog.filter(
           (item) => item.preInstalled || keys.includes(item.id),
         );
         setInstalledPlugins((previousInstalledPlugins) =>
-          [...filtered, ...previousInstalledPlugins].filter(
+          [...defaultPlugins, ...previousInstalledPlugins].filter(
             (item, index, list) =>
               list.findIndex((plugin) => plugin.uuid === item.uuid) === index,
           ),

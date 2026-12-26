@@ -10,15 +10,15 @@ const getCrypto = () => {
 };
 
 function toBase64Url(source) {
-  let text;
+  let encoded;
   if (typeof btoa !== "undefined")
-    text = btoa(
+    encoded = btoa(
       Array.from(source, (item) => String.fromCharCode(item)).join(""),
     );
   else if (Buffer.Buffer !== undefined)
-    text = Buffer.Buffer.from(source).toString("base64");
+    encoded = Buffer.Buffer.from(source).toString("base64");
   else throw Error("No base64 encoding method available");
-  return text.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+  return encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 
 async function sha256Digest(codeVerifier) {
@@ -65,7 +65,7 @@ export class OAuthFlowClient {
     let oauthClient;
     const { authorization_endpoint, registration_endpoint, token_endpoint } =
       oauthInfo;
-    const items = scopesSupported ?? oauthInfo.scopes_supported;
+    const scopes = scopesSupported ?? oauthInfo.scopes_supported;
     if (!oauthClient) {
       if (userOauthClient?.clientID && userOauthClient?.clientSecret)
         oauthClient = {
@@ -89,9 +89,9 @@ export class OAuthFlowClient {
           body: JSON.stringify(registrationRequest),
         });
         if (!response.ok) {
-          const text = await response.clone().text();
+          const errorText = await response.clone().text();
           console.error(
-            `OAuth client registration failed: ${response.status} ${text}`,
+            `OAuth client registration failed: ${response.status} ${errorText}`,
           );
           const json = await response.clone().json();
           throw new OAuthClientRegistrationError(
@@ -161,8 +161,8 @@ export class OAuthFlowClient {
           }
         : {}),
     };
-    if (items && items.length > 0) {
-      authorizationParams.scope = items.join(" ");
+    if (scopes && scopes.length > 0) {
+      authorizationParams.scope = scopes.join(" ");
     }
     const parsedURL = new URL(authorization_endpoint);
     Object.entries(authorizationParams).forEach(([key, paramValue]) => {
@@ -178,8 +178,8 @@ export class OAuthFlowClient {
   };
   _discoverResourceMetadata = async (url) => {
     const { origin, pathname, search } = new URL(url);
-    const text = pathname === "/" ? "" : pathname + search;
-    for (const item of text ? [text, ""] : [""]) {
+    const resourcePath = pathname === "/" ? "" : pathname + search;
+    for (const item of resourcePath ? [resourcePath, ""] : [""]) {
       const response = await this.fetchFn(
         `${origin}/.well-known/oauth-protected-resource${item}`,
       ).catch(() => null);
@@ -226,17 +226,18 @@ export class OAuthFlowClient {
       )
         oauthInfo = responseData;
       else {
-        const replaced = responseData.authorization_servers?.[0]?.replace(
-          /\/$/,
-          "",
-        );
-        if (!replaced) throw Error("Missing auth server");
-        const { origin, pathname } = new URL(replaced);
-        const text = pathname === "/" ? "" : pathname;
+        const authorizationServerURL =
+          responseData.authorization_servers?.[0]?.replace(/\/$/, "");
+        if (!authorizationServerURL) throw Error("Missing auth server");
+        const { origin, pathname } = new URL(authorizationServerURL);
+        const issuerPath = pathname === "/" ? "" : pathname;
         for (const item of [
-          `${origin}/.well-known/oauth-authorization-server${text}`,
-          ...(text
-            ? [replaced + "/.well-known/oauth-authorization-server"]
+          `${origin}/.well-known/oauth-authorization-server${issuerPath}`,
+          ...(issuerPath
+            ? [
+                authorizationServerURL +
+                  "/.well-known/oauth-authorization-server",
+              ]
             : []),
         ]) {
           const response = await this.fetchFn(item);
@@ -253,8 +254,10 @@ export class OAuthFlowClient {
       }
     } else {
       const origin = new URL(mcpURL).origin;
-      const text = `${origin}/.well-known/oauth-authorization-server`;
-      oauthInfo = await this.fetchFn(text).then((result) => result.json());
+      const metadataURL = `${origin}/.well-known/oauth-authorization-server`;
+      oauthInfo = await this.fetchFn(metadataURL).then((result) =>
+        result.json(),
+      );
     }
     if (!oauthInfo)
       throw Error("Unable to retrieve OAuth authorization server information.");
@@ -282,7 +285,7 @@ export class OAuthFlowClient {
       resource,
       redirectURI,
     } = oauthConfig;
-    const options = {
+    const tokenParams = {
       grant_type: "authorization_code",
       code,
       redirect_uri: redirectURI,
@@ -295,19 +298,19 @@ export class OAuthFlowClient {
         : {}),
     };
     if (clientSecret) {
-      options.client_secret = clientSecret;
+      tokenParams.client_secret = clientSecret;
     }
-    const uRLSearchParams = new URLSearchParams(options);
+    const urlSearchParams = new URLSearchParams(tokenParams);
     const response = await this.fetchFn(tokenEndpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: uRLSearchParams.toString(),
+      body: urlSearchParams.toString(),
     });
     if (!response.ok) {
-      const text = await response.text();
-      throw Error(`Token exchange failed: ${response.status} ${text}`);
+      const errorText = await response.text();
+      throw Error(`Token exchange failed: ${response.status} ${errorText}`);
     }
     const tokenData = await response.json();
     let responseData = null;
@@ -323,14 +326,18 @@ export class OAuthFlowClient {
       try {
         let userinfo_endpoint = oauthInfo.userinfo_endpoint;
         if (!userinfo_endpoint && oauthInfo.issuer) {
-          const text = `${oauthInfo.issuer.replace(/\/$/, "")}/.well-known/openid-configuration`;
+          const openIDConfigURL = `${oauthInfo.issuer.replace(/\/$/, "")}/.well-known/openid-configuration`;
           try {
-            const response = await this.fetchFn(text);
+            const response = await this.fetchFn(openIDConfigURL);
             if (response.ok && response.status === 200) {
               userinfo_endpoint = (await response.json()).userinfo_endpoint;
             }
           } catch (error) {
-            console.warn("Failed to fetch OpenID Connect config:", text, error);
+            console.warn(
+              "Failed to fetch OpenID Connect config:",
+              openIDConfigURL,
+              error,
+            );
           }
         }
         if (userinfo_endpoint) {
@@ -363,7 +370,7 @@ export class OAuthFlowClient {
   getRefreshToken = async ({ refreshToken, oauthConfig }) => {
     if (!oauthConfig.tokenEndpoint)
       throw Error("No token endpoint available for refresh");
-    const options = {
+    const refreshParams = {
       grant_type: "refresh_token",
       refresh_token: refreshToken,
       client_id: oauthConfig.clientID,
@@ -374,20 +381,20 @@ export class OAuthFlowClient {
         : {}),
     };
     if (oauthConfig.clientSecret) {
-      options.client_secret = oauthConfig.clientSecret;
+      refreshParams.client_secret = oauthConfig.clientSecret;
     }
-    const uRLSearchParams = new URLSearchParams(options);
+    const urlSearchParams = new URLSearchParams(refreshParams);
     const response = await this.fetchFn(oauthConfig.tokenEndpoint, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: uRLSearchParams.toString(),
+      body: urlSearchParams.toString(),
     });
     if (!response.ok) {
-      const text = await response.text();
+      const errorText = await response.text();
       throw new OAuthRefreshTokenError(
-        `Token refresh failed: ${response.status} ${text}`,
+        `Token refresh failed: ${response.status} ${errorText}`,
       );
     }
     return {

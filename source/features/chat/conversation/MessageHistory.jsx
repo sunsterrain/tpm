@@ -3,11 +3,8 @@ import { StreamingTypingIndicator, isWritingText } from "./StreamingTypingIndica
 import { forwardRef, memo, useMemo, useState } from "react";
 import { useFontSize, useContentWidth } from "../../settings/appearancePreferences.js";
 import { useCustomNumberMessagesToLoad } from "../chatPreferences.js";
-import { ConversationMessages } from "./blocks/ConversationMessages.jsx";
 import { hasTextContent } from "./MessageContent.jsx";
-import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.jsx";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../history/chatList.js";
-import { isHtmlOrMarkdownToolMessage } from "./messages.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
 import classNames from "classnames";
@@ -16,64 +13,41 @@ import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { LazyRenderInView } from "../ui/LazyRenderInView.jsx";
 import { LoadMoreMessagesButton } from "./LoadMoreMessagesButton.jsx";
 import { useMessageScrolling } from "./useMessageScrolling.js";
+import { HistoryMessage } from "./HistoryMessage.jsx";
 
 export const MessageHistory = memo(
-  forwardRef(function MessageHistory(
-    {
+  forwardRef(function MessageHistory(history, ref) {
+    const {
       messages,
       loading,
       deltaMessage,
       model,
-      modelInfo,
       renderAvatar,
       character,
-      allPlugins,
       installedModels,
       chatScrollerRef,
       chatFeatures,
       editingIndex,
       highlightedMessageIndex,
       matchedResponseID,
-      showPlayButton,
-      audioEnabled,
-      artifactsPinned,
-      artifactVersions,
-      showKnowledgeBaseResults,
-      showOpenInCodePen,
       assistantTitle,
       selectMode,
-      selectedMessageUUIDs,
       setSelectedMessageUUIDs,
-      onToggleSelectMode,
       getGeneratorByResponseID,
       getModelInfo,
       findCharacterByID,
       lookupPluginByCallParam,
-      onDeleteMessage,
-      onEditMessage,
-      onPinMessage,
       onDeleteResponseItem,
       onAddFinalizeResponseClicked,
       onAddNewResponseClicked,
       onResponseReplied,
-      onWebSearchSourcesClick,
-      onForkChat,
-      onSpeechSettingClick,
-      onRegenerateMessage,
-      onRegenerateResponseMessage,
-      onSetMessageThreadIndex,
-      onExcludeFromContext,
-      onToolCallClick,
-      getToolResultMessage,
       onShowResponseInfo,
       showMultiResponseInfo,
       setPrimaryResponse,
       selectArtifact,
       setArtifactsPinned,
-      onShareArtifact,
-    },
-    ref,
-  ) {
+    } = history;
+
     const [fontSize] = useFontSize("small");
     const [contentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);
     const [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad(
@@ -85,11 +59,11 @@ export const MessageHistory = memo(
       messagesPerLoad
         ? {
             start: Math.max(messages.length - messagesPerLoad, 0),
-            end: 1 / 0,
+            end: Infinity,
           }
         : {
             start: -1 / 0,
-            end: 1 / 0,
+            end: Infinity,
           },
     );
     const [focusedMessageUUID, setFocusedMessageUUID] = useState(-1);
@@ -176,90 +150,27 @@ export const MessageHistory = memo(
                   : null) || character;
               const isActivityPart = ["thinking", "provider-tools"].includes(renderOnly);
               return (
-                <ArtifactErrorBoundary>
-                  <ConversationMessages
-                    onlyShowActions={isTmMultiResponses ? visibleActions : undefined}
-                    showAvatar={showAvatar}
-                    renderOnlyPart={renderOnly}
-                    showActions={!isStreaming && !isActivityPart && undefined}
-                    invisibleAvatar={suppressAvatar}
-                    index={index}
-                    isEditting={!isStreaming && index === editingIndex}
-                    renderAvatar={renderAvatar}
-                    modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
-                    lookupPluginByCallParam={lookupPluginByCallParam}
-                    functionInfo={
-                      message.function_call || message.role === "function"
-                        ? allPlugins.find(
-                            (plugin) =>
-                              plugin.id === message.function_call?.name ||
-                              plugin.id === message.name,
-                          )
-                        : null
-                    }
-                    message={message}
-                    onWebSearchSourcesClick={onWebSearchSourcesClick}
-                    onDeleteMessage={onDeleteMessage}
-                    onEditMessage={onEditMessage}
-                    onForkChat={
-                      isTmMultiResponses
-                        ? (messageIndex, scrollOptions) =>
-                            onForkChat(messageIndex, {
-                              ...scrollOptions,
-                              responseID,
-                              responseMessageIndex: indexInGroup,
-                            })
-                        : onForkChat
-                    }
-                    defaultShowAudio={
-                      !isStreaming &&
-                      !isActivityPart &&
-                      (showPlayButton ||
-                        (messageCharacter?.isEnforceSpeechSettings &&
-                          messageCharacter?.speechSettings?.autoSpeech))
-                    }
-                    onSpeechSettingClick={
-                      messageCharacter?.isEnforceSpeechSettings ? null : onSpeechSettingClick
-                    }
-                    speechSettings={messageCharacter?.speechSettings}
-                    audioEnabled={audioEnabled}
-                    fontSize={fontSize}
-                    onPinMessage={onPinMessage}
-                    isPinned={message.isPinned}
-                    artifactsPinned={artifactsPinned && isHtmlOrMarkdownToolMessage(message)}
-                    onPinArtifact={handlePinArtifact}
-                    onArtifactSelect={selectArtifact}
-                    artifactVersion={artifactVersions.get(message.uuid)}
-                    showPinArtifact={!isStreaming}
-                    onShareArtifact={onShareArtifact}
-                    onToolCallClick={onToolCallClick}
-                    getToolResultMessage={getToolResultMessage}
-                    contentWidth={contentWidth}
-                    onRegenerateMessage={
-                      isTmMultiResponses
-                        ? responseID
-                          ? (response) =>
-                              onRegenerateResponseMessage({
-                                messageUUID: groupUUID,
-                                responseID,
-                                responseMessageUUID: response.uuid,
-                              })
-                          : undefined
-                        : onRegenerateMessage
-                    }
-                    onSetMessageThreadIndex={onSetMessageThreadIndex}
-                    disabled={!isStreaming && loading}
-                    showKnowledgeBaseResults={showKnowledgeBaseResults}
-                    showOpenInCodePen={showOpenInCodePen}
-                    showThinkingBlock={showThinkingBlock}
-                    showContextSummary={isChatFeatureEnabled("showContextSummary", chatFeatures)}
-                    changeExcludeContextStatus={onExcludeFromContext}
-                    selectMode={!isStreaming && selectMode}
-                    responseSelected={selectedMessageUUIDs.has(message.uuid)}
-                    onResponseSelected={handleResponseSelected}
-                    onToggleSelectMode={onToggleSelectMode}
-                  />
-                </ArtifactErrorBoundary>
+                <HistoryMessage
+                  isTmMultiResponses={isTmMultiResponses}
+                  visibleActions={visibleActions}
+                  showAvatar={showAvatar}
+                  renderOnly={renderOnly}
+                  isStreaming={isStreaming}
+                  isActivityPart={isActivityPart}
+                  suppressAvatar={suppressAvatar}
+                  index={index}
+                  message={message}
+                  responseID={responseID}
+                  indexInGroup={indexInGroup}
+                  messageCharacter={messageCharacter}
+                  fontSize={fontSize}
+                  handlePinArtifact={handlePinArtifact}
+                  contentWidth={contentWidth}
+                  groupUUID={groupUUID}
+                  showThinkingBlock={showThinkingBlock}
+                  handleResponseSelected={handleResponseSelected}
+                  history={history}
+                />
               );
             };
             const renderMessageRow = () => {

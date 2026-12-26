@@ -1,6 +1,6 @@
 import { tryParseJson } from "../../../../shared/utils/data.js";
 import {
-  handleParamsGetAttachmentsByIDs,
+  runAttachmentCommand,
   AttachmentCommandError,
 } from "../../../attachments/AttachmentCommandRuntime.js";
 import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
@@ -8,7 +8,7 @@ import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
 export async function attachmentCmdHandler({ callID, params, modelInfo }) {
   const parsedJson = typeof params == "string" ? tryParseJson(params) : params;
   try {
-    const paramsGetAttachmentsByIDs = await handleParamsGetAttachmentsByIDs({
+    const commandResult = await runAttachmentCommand({
       params: parsedJson,
       getAttachmentsByIDs: async (attachmentIDs) =>
         await this._createPresignedURLsForAttachments(
@@ -21,7 +21,7 @@ export async function attachmentCmdHandler({ callID, params, modelInfo }) {
     return this._toolMessage({
       name: ATTACHMENTS_PLUGIN.id,
       callID,
-      content: paramsGetAttachmentsByIDs,
+      content: commandResult,
       pluginUUID: ATTACHMENTS_PLUGIN.uuid,
       pluginResponse: {
         type: "respond_to_ai",

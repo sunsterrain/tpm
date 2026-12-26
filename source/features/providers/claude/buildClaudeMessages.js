@@ -37,7 +37,7 @@ export const buildClaudeMessages = async ({
     await Promise.all(
       messages.map(async (message) => {
         if (Array.isArray(message.content)) {
-          let filtered = (
+          let claudeBlocks = (
             await Promise.all(
               message.content.map((block) =>
                 convertClaudeContentBlock({
@@ -50,14 +50,14 @@ export const buildClaudeMessages = async ({
               ),
             )
           ).filter(Boolean);
-          filtered = joinTextParts(filtered);
+          claudeBlocks = joinTextParts(claudeBlocks);
           if (
-            filtered.some((item) => item.type === "image") &&
-            !filtered.some(
+            claudeBlocks.some((item) => item.type === "image") &&
+            !claudeBlocks.some(
               (item) => item.type === "text" && (item.text || "").trim(),
             )
           ) {
-            filtered = filtered.map((item) =>
+            claudeBlocks = claudeBlocks.map((item) =>
               item.type === "text"
                 ? {
                     ...item,
@@ -68,7 +68,7 @@ export const buildClaudeMessages = async ({
           }
           return {
             ...message,
-            content: filtered,
+            content: claudeBlocks,
           };
         }
         return message;

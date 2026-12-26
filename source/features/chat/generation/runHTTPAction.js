@@ -11,7 +11,7 @@ export const runHTTPAction = async (
   variables,
   { throwOnError, preRunCheck, passwordVariableNames = [] } = {},
 ) => {
-  let options;
+  let resolvedHeaders;
   let resolvedRequestBody;
   const safeVariables = Object.fromEntries(
     Object.entries(variables || {}).filter(
@@ -29,17 +29,14 @@ export const runHTTPAction = async (
     hasResultTransform,
     resultTransform,
   } = httpAction;
-  const uRLAndReplaceVariables = parseURLAndReplaceVariables({
+  const resolvedURL = parseURLAndReplaceVariables({
     url,
     variables,
   });
-  if (
-    !uRLAndReplaceVariables.startsWith("http://") &&
-    !uRLAndReplaceVariables.startsWith("https://")
-  )
+  if (!resolvedURL.startsWith("http://") && !resolvedURL.startsWith("https://"))
     throw Error("URL must start with http:// or https://");
   try {
-    options = {
+    resolvedHeaders = {
       ...(requestBodyFormat === "form-data"
         ? {}
         : {
@@ -66,14 +63,14 @@ export const runHTTPAction = async (
   }
   const params = {
     method,
-    headers: options,
+    headers: resolvedHeaders,
     body: formData,
   };
   await preRunCheck?.({
-    url: uRLAndReplaceVariables,
+    url: resolvedURL,
     params,
   });
-  const response = await fetchUrl(uRLAndReplaceVariables, params);
+  const response = await fetchUrl(resolvedURL, params);
   if (!response.ok) {
     let responseText;
     try {
@@ -84,11 +81,7 @@ export const runHTTPAction = async (
     }
     console.error("HTTP Error:", response.status, response.statusText);
     console.error("HTTP Response:", responseText);
-    console.error(
-      "HTTP Request:",
-      method,
-      ToolboxPayloads(uRLAndReplaceVariables),
-    );
+    console.error("HTTP Request:", method, ToolboxPayloads(resolvedURL));
     throw Error(`Error: ${response.status} ${response.statusText}
 Error response: ${responseText}`);
   }

@@ -63,8 +63,8 @@ export async function readClaudeErrorResponse(response, headers) {
               (responseData.error?.message || ""),
           };
     if (responseData.error && responseData.error.type === "authentication_error") {
-      const text = headers?.["x-api-key"];
-      return typeof text == "string" && text.startsWith("encrypted-")
+      const headerKey = headers?.["x-api-key"];
+      return typeof headerKey == "string" && headerKey.startsWith("encrypted-")
         ? {
             status: response.status,
             error: "API Key is locked, please unlock it first.",

@@ -5,8 +5,8 @@ import { saveBlob } from "../../services/storage/ChatStorage.js";
 export const indexResourcesFromZipBlob = async (prebuiltZip) => {
   if (!prebuiltZip || typeof prebuiltZip.arrayBuffer != "function")
     throw Error("indexResourcesFromZipBlob: expected a Blob.");
-  const jSZip = await loadJSZip();
-  const async = await jSZip.loadAsync(await prebuiltZip.arrayBuffer());
+  const JSZip = await loadJSZip();
+  const async = await JSZip.loadAsync(await prebuiltZip.arrayBuffer());
   const zipEntries = [];
   async.forEach((relPath, index) => {
     if (!index.dir) {
@@ -33,9 +33,9 @@ export const indexResourcesFromZipBlob = async (prebuiltZip) => {
 export const readSkillZip = async (file) => {
   let inputZip;
   if (!file || typeof file.arrayBuffer != "function") throw Error("Please select a .zip file.");
-  const jSZip = await loadJSZip();
+  const JSZip = await loadJSZip();
   try {
-    inputZip = await jSZip.loadAsync(await file.arrayBuffer());
+    inputZip = await JSZip.loadAsync(await file.arrayBuffer());
   } catch (error) {
     throw Error("Could not open the zip file: " + (error?.message || error));
   }
@@ -56,10 +56,10 @@ export const readSkillManifest = async (inputZip) => {
   const manifestFile = inputZip.file("manifest.json");
   if (!manifestFile) return new Map();
   try {
-    const parsed = JSON.parse(await manifestFile.async("string"));
-    if (!Array.isArray(parsed?.skills)) return new Map();
+    const manifest = JSON.parse(await manifestFile.async("string"));
+    if (!Array.isArray(manifest?.skills)) return new Map();
     return new Map(
-      parsed.skills
+      manifest.skills
         .filter((skill) => skill?.name && typeof skill.sourceURL == "string")
         .map((skill) => [skill.name, skill.sourceURL]),
     );

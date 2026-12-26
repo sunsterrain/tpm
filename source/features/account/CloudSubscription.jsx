@@ -5,7 +5,7 @@ import { SubscriptionPlanSummary } from "./cloud-subscription/SubscriptionPlanSu
 import { BillingPortalDialog } from "./cloud-subscription/BillingPortalDialog.jsx";
 import { PaddleSubscriptionCard } from "./PaddleSubscriptionCard.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { resolveI18nLocale, handleI18nInterval } from "./accountHelpers.js";
+import { resolveI18nLocale, formatIntervalSuffix } from "./accountHelpers.js";
 import { CLOUD_STORAGE_ADDON_OPTIONS } from "./cloudStorageAddOns.js";
 import { useLingui } from "@lingui/react";
 import { useRef, useState } from "react";
@@ -39,7 +39,7 @@ export function CloudSubscription({ subscription }) {
   const isCurrentPlanSelected = selectedPriceID === currentPriceID && selectedQuantity === quantity;
   const billingCycle = subscription?.billingCycle;
   const billingIntervalLabel = billingCycle
-    ? handleI18nInterval({
+    ? formatIntervalSuffix({
         i18n,
         interval: billingCycle.interval,
         count: billingCycle.frequency,

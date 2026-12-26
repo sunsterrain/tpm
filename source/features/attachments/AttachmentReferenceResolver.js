@@ -4,7 +4,7 @@ import {
 } from "../../shared/constants/ApplicationConstants.js";
 import { getMessageText } from "../chat/conversation/messageText.js";
 
-const handleRegExp = () =>
+const createAttachmentURLPattern = () =>
   RegExp(
     `(?:${TM_ATTACHMENT_URL_PREFIX.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}|${TM_ATTACHMENT_HASH_PREFIX.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})([A-Za-z0-9_-]+)`,
     "g",
@@ -12,13 +12,13 @@ const handleRegExp = () =>
 
 export const extractAttachmentRefIds = (text) =>
   typeof text == "string"
-    ? [...new Set([...text.matchAll(handleRegExp())].map((item) => item[1]))]
+    ? [...new Set([...text.matchAll(createAttachmentURLPattern())].map((item) => item[1]))]
     : [];
 
 export const replaceAttachmentReferences = ({ html, urls }) =>
   typeof html == "string"
     ? html.replace(
-        handleRegExp(),
+        createAttachmentURLPattern(),
         (match, attachmentID) => urls?.[attachmentID] || match,
       )
     : html;
@@ -39,7 +39,7 @@ function resolveAttachmentPart({ part, attachments }) {
   return attachment;
 }
 
-export const handleContentAttachments = ({ content, attachments }) =>
+export const resolveContentAttachments = ({ content, attachments }) =>
   Array.isArray(content)
     ? content
         .map((part) =>
@@ -53,9 +53,7 @@ export const handleContentAttachments = ({ content, attachments }) =>
 
 const getIds = (idList) =>
   Array.isArray(idList)
-    ? idList
-        .filter((item) => item?.type === ATTACHMENT_REF_TYPE && item.id)
-        .map((item) => item.id)
+    ? idList.filter((item) => item?.type === ATTACHMENT_REF_TYPE && item.id).map((item) => item.id)
     : [];
 
 const getMessageAttachmentRefs = (message) => [
@@ -81,22 +79,19 @@ export const collectReferencedAttachmentIds = (messages) => [
   ),
 ];
 
-export const handleMessagesGetAttachmentsByIDs = async ({
-  messages,
-  getAttachmentsByIDs,
-}) => {
+export const resolveMessageAttachments = async ({ messages, getAttachmentsByIDs }) => {
   if (!Array.isArray(messages)) return messages;
-  const items = [...new Set(messages.flatMap(getMessageAttachmentRefs))];
-  if (!items.length) return messages;
-  const map = new Map(
-    ((await getAttachmentsByIDs?.(items)) || [])
+  const attachmentRefs = [...new Set(messages.flatMap(getMessageAttachmentRefs))];
+  if (!attachmentRefs.length) return messages;
+  const attachmentsByID = new Map(
+    ((await getAttachmentsByIDs?.(attachmentRefs)) || [])
       .filter(Boolean)
       .map((item) => [item.id, item]),
   );
   const attachments = Object.fromEntries(
-    items.map((item) => [
+    attachmentRefs.map((item) => [
       item,
-      map.get(item) || {
+      attachmentsByID.get(item) || {
         type: "text",
         text: "[Attachment deleted]",
       },
@@ -106,11 +101,11 @@ export const handleMessagesGetAttachmentsByIDs = async ({
     getMessageAttachmentRefs(message).length
       ? {
           ...message,
-          content: handleContentAttachments({
+          content: resolveContentAttachments({
             content: message.content,
             attachments,
           }),
-          metaBlobs: handleContentAttachments({
+          metaBlobs: resolveContentAttachments({
             content: message.metaBlobs,
             attachments,
           }),

@@ -2,10 +2,9 @@ export const CYBER_MONDAY_PHASE_ID = "cyber-monday";
 const applyPercentOff = ({ originalPrice, percentOff }) =>
   Math.round(originalPrice * (100 - percentOff)) / 100;
 
-const getTimestamp = (startsAt) =>
-  startsAt ? new Date(startsAt).getTime() : null;
+const getTimestamp = (date) => (date ? new Date(date).getTime() : null);
 
-const handleStartsAtEndsAt = ({
+const preparePromotion = ({
   id,
   startsAt,
   endsAt,
@@ -79,9 +78,9 @@ const promotions = [
       },
     ],
   },
-].map(handleStartsAtEndsAt);
+].map(preparePromotion);
 
-const startsAtEndsAt = handleStartsAtEndsAt({
+const weeklyPromotion = preparePromotion({
   id: "weekly",
   startsAt: null,
   endsAt: null,
@@ -95,82 +94,62 @@ function isPromotionRunning({ startsAt, endsAt }, timestamp) {
   return startsAt <= timestamp && timestamp <= endsAt;
 }
 
-export const getActivePromotion = (startsAt = Date.now()) => {
-  const matchingPromotion = promotions.find((item) =>
-    isPromotionRunning(item, startsAt),
-  );
-  if (!matchingPromotion)
+export const getActivePromotion = (now = Date.now()) => {
+  const runningPromotion = promotions.find((item) => isPromotionRunning(item, now));
+  if (!runningPromotion)
     return {
-      ...startsAtEndsAt,
+      ...weeklyPromotion,
       phase: null,
     };
-  const matchingPhases = matchingPromotion.phases.filter(
-    (phase) => phase.startsAt <= startsAt,
-  );
-  const filteredEntry = matchingPhases[matchingPhases.length - 1] || null;
+  const startedPhases = runningPromotion.phases.filter((phase) => phase.startsAt <= now);
+  const currentPhase = startedPhases[startedPhases.length - 1] || null;
   return {
-    ...matchingPromotion,
-    phase: filteredEntry,
+    ...runningPromotion,
+    phase: currentPhase,
   };
 };
 
-const getTimestamp2 = (date) =>
-  new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-    23,
-    59,
-    59,
-    999,
-  ).getTime();
+const getEndOfDay = (date) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate(), 23, 59, 59, 999).getTime();
 
-function getPromotionStart(text) {
-  const [year, month, dayOfMonth] = text.split("-").map(Number);
-  return getTimestamp2(new Date(year, month - 1, dayOfMonth));
+function getEndOfAdvertisedDay(advertisedEndDate) {
+  const [year, month, dayOfMonth] = advertisedEndDate.split("-").map(Number);
+  return getEndOfDay(new Date(year, month - 1, dayOfMonth));
 }
 
-export const getPromotionEnd = (activePromotion, startsAt = Date.now()) => {
+export const getPromotionEnd = (activePromotion, now = Date.now()) => {
   if (!activePromotion.endsAt) return null;
   if (!activePromotion.advertisedEndDate) return activePromotion.endsAt;
-  const promotionStart = getPromotionStart(activePromotion.advertisedEndDate);
+  const advertisedEnd = getEndOfAdvertisedDay(activePromotion.advertisedEndDate);
   return Math.min(
-    startsAt > promotionStart
-      ? getTimestamp2(new Date(startsAt))
-      : promotionStart,
+    now > advertisedEnd ? getEndOfDay(new Date(now)) : advertisedEnd,
     activePromotion.endsAt,
   );
 };
 
-export const formatPrice = (price) =>
-  Number.isInteger(price) ? String(price) : price.toFixed(2);
+export const formatPrice = (price) => (Number.isInteger(price) ? String(price) : price.toFixed(2));
 
-export const getNextPromotionChangeTime = (startsAt = Date.now()) => {
-  const activePromotion = getActivePromotion(startsAt);
-  const items = promotions.flatMap((item) => [
+export const getNextPromotionChangeTime = (now = Date.now()) => {
+  const activePromotion = getActivePromotion(now);
+  const changeTimes = promotions.flatMap((item) => [
     item.startsAt,
     item.endsAt + 1,
     ...item.phases.map((phase) => phase.startsAt),
   ]);
   if (activePromotion.endsAt) {
-    items.push(getPromotionEnd(activePromotion, startsAt) + 1);
+    changeTimes.push(getPromotionEnd(activePromotion, now) + 1);
   }
-  const filtered = items.filter((item) => item > startsAt);
-  return filtered.length ? Math.min(...filtered) : null;
+  const upcomingChangeTimes = changeTimes.filter((changeTime) => changeTime > now);
+  return upcomingChangeTimes.length ? Math.min(...upcomingChangeTimes) : null;
 };
 
-export const getPromotionUpgradePrice = ({ promotion, plan }) =>
-  promotion.upgrade[plan] || null;
+export const getPromotionUpgradePrice = ({ promotion, plan }) => promotion.upgrade[plan] || null;
 
 export const getNextWeeklyPromotionDate = (fromTimestamp = Date.now()) => {
   const date = new Date(fromTimestamp);
-  const startOfDay = new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-  );
-  const startsOnSunday = startOfDay.getDay() === 0;
-  const amount = (8 - startOfDay.getDay()) % 7 || 7;
-  startOfDay.setDate(startOfDay.getDate() + amount + +!!startsOnSunday);
+  const startOfDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const isSunday = startOfDay.getDay() === 0;
+  const daysUntilMonday = (8 - startOfDay.getDay()) % 7 || 7;
+  startOfDay.setDate(startOfDay.getDate() + daysUntilMonday + (isSunday ? 1 : 0));
   return startOfDay;
 };

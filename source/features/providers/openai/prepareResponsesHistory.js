@@ -36,8 +36,10 @@ export function prepareResponsesHistory(messages, modelInfo) {
     )
     .map((item) => {
       if (Array.isArray(item.content)) {
-        const filtered = item.content.filter((part) => supportedContentTypes.includes(part.type));
-        if (filtered.length !== item.content.length) {
+        const supportedParts = item.content.filter((part) =>
+          supportedContentTypes.includes(part.type),
+        );
+        if (supportedParts.length !== item.content.length) {
           console.warn(
             `Some content in the message is not supported: ${item.content
               .filter((part) => !supportedContentTypes.includes(part.type))
@@ -47,7 +49,7 @@ export function prepareResponsesHistory(messages, modelInfo) {
         }
         return {
           ...item,
-          content: filtered,
+          content: supportedParts,
         };
       }
       return item;

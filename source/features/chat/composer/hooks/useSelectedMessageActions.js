@@ -67,10 +67,10 @@ export function useSelectedMessageActions({
     setSelectedMessageUUIDs(new Set());
   }, []);
   const invertSelection = useCallback(() => {
-    const set = new Set(messages.map((message) => message.uuid).filter(Boolean));
+    const messageUUIDs = new Set(messages.map((message) => message.uuid).filter(Boolean));
     setSelectedMessageUUIDs((previousSelectedMessageUUIDs) => {
       const stillSelected = new Set();
-      set.forEach((item) => {
+      messageUUIDs.forEach((item) => {
         if (!previousSelectedMessageUUIDs.has(item)) {
           stillSelected.add(item);
         }
@@ -101,9 +101,9 @@ export function useSelectedMessageActions({
     }
   }, [selectedMessageUUIDs, chatController, toggleSelectMode]);
   const deleteSelectedMessages = useCallback(() => {
-    const array = Array.from(selectedMessageUUIDs);
-    if (array.length !== 0) {
-      chatController.deleteMessagesByUUIDs(array);
+    const selectedUUIDs = Array.from(selectedMessageUUIDs);
+    if (selectedUUIDs.length !== 0) {
+      chatController.deleteMessagesByUUIDs(selectedUUIDs);
       setSelectedMessageUUIDs(new Set());
       toggleSelectMode();
     }

@@ -104,7 +104,7 @@ export function ReferralSettings() {
       trackVercelEvent("referral-link-copied", {
         source: "settings",
       });
-      setTimeout(() => setIsCopied(false), 2e3);
+      setTimeout(() => setIsCopied(false), 2000);
     } catch (error) {
       console.error("clipboard write failed", error);
       if (inputRef.current) {

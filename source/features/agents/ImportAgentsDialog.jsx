@@ -70,15 +70,13 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
       }),
     );
     try {
-      const data = responseData.data;
-      const uploadedTrainingFiles = await uploadTrainingFiles(
-        data.trainingFiles || [],
-      );
-      data.trainingFiles = uploadedTrainingFiles;
-      data.lastUsedAt = new Date();
+      const importedData = responseData.data;
+      const uploadedTrainingFiles = await uploadTrainingFiles(importedData.trainingFiles || []);
+      importedData.trainingFiles = uploadedTrainingFiles;
+      importedData.lastUsedAt = new Date();
       if (saveForLater) {
         setUserCharacters((previousUserCharacters) => [
-          data,
+          importedData,
           ...(previousUserCharacters || []),
         ]);
         toast.success(
@@ -86,7 +84,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             id: "bzDRB4" /* Character saved to your AI Agents library */,
           }),
         );
-      } else selectCharacter(data);
+      } else selectCharacter(importedData);
       setOpen(false);
       clearImportQuery();
     } catch (error) {
@@ -101,7 +99,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     if (character) {
       setShowHeading(true);
       setErrorText("");
-      await new Promise((resolve) => setTimeout(resolve, 2e3));
+      await new Promise((resolve) => setTimeout(resolve, 2000));
       try {
         const response = await fetch(
           getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +

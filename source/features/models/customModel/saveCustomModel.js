@@ -71,7 +71,7 @@ export async function saveCustomModel(
     setModelID("");
     setApiType("openai");
     setSupportedParameters(getParameterGroup("openai"));
-    setContextLength(128e3);
+    setContextLength(128_000);
     setUseProxy(false);
     setFilteredHeaderRows([]);
     setBodyRows([]);

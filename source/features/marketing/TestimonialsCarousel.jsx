@@ -31,6 +31,12 @@ function getTestimonialSourceLogo(testimonial) {
   return null;
 }
 
+function getPageSize(windowWidth) {
+  if (windowWidth <= 650) return 1;
+  if (windowWidth <= 1024) return 4;
+  return 6;
+}
+
 export function TestimonialsCarousel() {
   const { _ } = useLingui();
   const [pageIndex, setPageIndex] = useState(0);
@@ -38,7 +44,7 @@ export function TestimonialsCarousel() {
   const pageCount = Math.ceil(testimonials.length / pageSize);
   useEffect(() => {
     const handleResize = () => {
-      setPageSize(window.innerWidth <= 650 ? 1 : window.innerWidth <= 1024 ? 4 : 6);
+      setPageSize(getPageSize(window.innerWidth));
     };
     handleResize();
     window.addEventListener("resize", handleResize);

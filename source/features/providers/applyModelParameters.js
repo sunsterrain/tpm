@@ -7,9 +7,9 @@ export const applyModelParameters = ({
   parameterDefinitions,
   parameterTransformers,
 }) => {
-  const items = mergeByName(parameterDefinitions);
+  const definitions = mergeByName(parameterDefinitions);
   Object.entries(modelParameters).forEach(([key, modelParameter]) => {
-    const matchingParameter = items.find((item) => item.name === key);
+    const matchingParameter = definitions.find((item) => item.name === key);
     if (!matchingParameter) return;
     const transformedParameter = (
       parameterTransformers?.[matchingParameter.transformer] ||

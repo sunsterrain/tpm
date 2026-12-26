@@ -17,12 +17,12 @@ export const resolveApiOrigin = (orgURL) => {
 export const getApiOrigin = (orgURL) => resolveApiOrigin(orgURL);
 export function getOrganizationURL(organization, { allowCustomDomain = true } = {}) {
   let hostname;
-  let text = "https";
+  let protocol = "https";
   if (organization) {
     if (organization.hostname && (allowCustomDomain || IS_SELF_HOSTED_BUILD)) {
       hostname = organization.hostname;
       if (hostname.split(":")[0] === "localhost") {
-        text = "http";
+        protocol = "http";
       }
     } else {
       const INSTANCE_BASE_HOSTNAME = isDevelopment()
@@ -32,8 +32,8 @@ export function getOrganizationURL(organization, { allowCustomDomain = true } = 
     }
   } else {
     const parsedURL = new URL(getIndividualAppUrl());
-    text = parsedURL.protocol.replace(":", "");
+    protocol = parsedURL.protocol.replace(":", "");
     hostname = parsedURL.host;
   }
-  return `${text}://${hostname}`;
+  return `${protocol}://${hostname}`;
 }

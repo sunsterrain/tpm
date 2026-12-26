@@ -46,7 +46,9 @@ export function AssistantMessageContent({
     >
       {rendersThinking && message.reasoning_content && showThinkingBlock ? (
         <ThinkingBlockView
-          durationSeconds={Math.round((message._reasoning_finish - message._reasoning_start) / 1e3)}
+          durationSeconds={Math.round(
+            (message._reasoning_finish - message._reasoning_start) / 1000,
+          )}
           renderTextContent={renderTextContent}
           content={message.reasoning_content}
         />

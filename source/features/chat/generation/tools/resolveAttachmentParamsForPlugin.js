@@ -10,7 +10,7 @@ export async function resolveAttachmentParamsForPlugin({
   inlineContent = false,
   validateInlineContentLength,
 }) {
-  const items = [
+  const attachmentIDs = [
     ...new Set(
       collectAttachmentParameterIDs({
         parameters,
@@ -18,14 +18,14 @@ export async function resolveAttachmentParamsForPlugin({
       }),
     ),
   ];
-  if (!items.length) return [];
-  const attachments = (await this.getAttachmentsByIDs?.(items)) || [];
-  const filtered = items.filter(
+  if (!attachmentIDs.length) return [];
+  const attachments = (await this.getAttachmentsByIDs?.(attachmentIDs)) || [];
+  const missingAttachmentIDs = attachmentIDs.filter(
     (item) => !attachments.some((attachment) => attachment.id === item),
   );
-  if (filtered.length)
+  if (missingAttachmentIDs.length)
     throw Error(
-      `Attachment not found: ${filtered.join(", ")}. Use an attachment id from the <CHAT_ATTACHMENTS> list.`,
+      `Attachment not found: ${missingAttachmentIDs.join(", ")}. Use an attachment id from the <CHAT_ATTACHMENTS> list.`,
     );
   if (inlineContent && validateInlineContentLength) {
     validateInlineContentLength(

@@ -18,17 +18,17 @@ const patchObjectAtPath = ({ object: rootObject, path, patch }) => {
   let targetObject;
   if (!rootObject || !path?.length || typeof patch != "function") return false;
   const pathEntry = path[path.length - 1];
-  const sliced = path.slice(0, path.length - 1);
+  const parentPath = path.slice(0, path.length - 1);
   try {
-    targetObject = resolveParentObject(rootObject, sliced);
+    targetObject = resolveParentObject(rootObject, parentPath);
   } catch (error) {
     if (error instanceof InvalidPathError) {
-      console.error(error.message, sliced);
+      console.error(error.message, parentPath);
       targetObject = null;
     } else throw error;
   }
   if (!targetObject) {
-    console.error("Invalid property path at path:", sliced);
+    console.error("Invalid property path at path:", parentPath);
     return false;
   }
   const targetObjectEntry = targetObject[pathEntry];

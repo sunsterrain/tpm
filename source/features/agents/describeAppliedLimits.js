@@ -1,4 +1,4 @@
-import { handleTagsOrgUserGroups } from "./agentsPageHelpers.js";
+import { nameUserGroupTags } from "./agentsPageHelpers.js";
 
 /** The usage limits of an agent in words: which limit, who it applies to and their groups. */
 export function describeAppliedLimits({ character, limitGroups, orgUserGroups, _ }) {
@@ -26,7 +26,7 @@ export function describeAppliedLimits({ character, limitGroups, orgUserGroups, _
               });
       const userGroupNames =
         (orgUserGroups && appliedLimit.userTags
-          ? handleTagsOrgUserGroups({
+          ? nameUserGroupTags({
               tags: appliedLimit.userTags,
               orgUserGroups,
             })

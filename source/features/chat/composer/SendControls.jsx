@@ -146,16 +146,16 @@ function SendControlButtons({
                       data-element-id="chat-input-insert-separator-button"
                       onClick={() => {
                         handleMessageContentUpdate((draft) => {
-                          const list = draft + "\n----\n";
+                          const quotedDraft = draft + "\n----\n";
                           setTimeout(() => {
                             focusTextInput();
                             textInputRef.current?.setSelectionRange?.(
-                              list.length,
-                              list.length,
+                              quotedDraft.length,
+                              quotedDraft.length,
                               "forward",
                             );
                           }, 200);
-                          return list;
+                          return quotedDraft;
                         });
                       }}
                     >

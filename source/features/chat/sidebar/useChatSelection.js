@@ -11,7 +11,7 @@ export function useChatSelection(visibleChatIDs) {
     if (isConfirmingBulkDelete) {
       timeoutID = setTimeout(() => {
         setIsConfirmingBulkDelete(false);
-      }, 2e3);
+      }, 2000);
       return () => {
         clearTimeout(timeoutID);
       };
@@ -29,7 +29,7 @@ export function useChatSelection(visibleChatIDs) {
       const visibleChatIDIndex = visibleChatIDs.findIndex((chatID) => chatID === targetChatID);
       if (event.shiftKey && chatIDIndex !== -1 && chatIDIndex !== visibleChatIDIndex) {
         setSelectedChatIDs((previousItems) => {
-          const items =
+          const rangeChatIDs =
             chatIDIndex < visibleChatIDIndex
               ? visibleChatIDs.slice(chatIDIndex, visibleChatIDIndex + 1)
               : visibleChatIDs.slice(visibleChatIDIndex, chatIDIndex + 1);
@@ -37,10 +37,10 @@ export function useChatSelection(visibleChatIDs) {
             (chatID) => chatID === lastSelectedChatID,
           );
           let remainingItems = previousItems.filter(
-            (previousItem) => !items.includes(previousItem),
+            (previousItem) => !rangeChatIDs.includes(previousItem),
           );
           if (isLastChatSelected) {
-            remainingItems = [...remainingItems, ...items];
+            remainingItems = [...remainingItems, ...rangeChatIDs];
           }
           return remainingItems;
         });

@@ -8,10 +8,12 @@ export async function attachFiles(
   source,
 ) {
   try {
-    const items = await filesToAttachments(source, {
+    const newAttachments = await filesToAttachments(source, {
       saveBlob,
     });
-    const errorMessages = items.filter((item) => item instanceof Error).map((item) => item.message);
+    const errorMessages = newAttachments
+      .filter((item) => item instanceof Error)
+      .map((item) => item.message);
     if (errorMessages.length) {
       const errorText = errorMessages.join(", ");
       toast.error(
@@ -23,13 +25,13 @@ export async function attachFiles(
         }),
       );
     }
-    const filtered = [...draftAttachments, ...items].filter(Boolean);
+    const allAttachments = [...draftAttachments, ...newAttachments].filter(Boolean);
     if (fileUploadMaxTokens) {
-      const total = filtered.reduce(
+      const totalTokenCount = allAttachments.reduce(
         (accumulator, item) => accumulator + item.metadata?.estimatedTokens || 0,
         0,
       );
-      if (filtered.length > 100)
+      if (allAttachments.length > 100)
         throw Error(
           i18n._({
             id: "5u-jhV" /* The number of files exceed the limit ({fileUploadMaxTokens}). */,
@@ -38,7 +40,7 @@ export async function attachFiles(
             },
           }),
         );
-      if (total > fileUploadMaxTokens)
+      if (totalTokenCount > fileUploadMaxTokens)
         throw Error(
           i18n._({
             id: "-mOvod" /* Total tokens of the files exceed the limit ({fileUploadMaxTokens}). */,
@@ -48,7 +50,7 @@ export async function attachFiles(
           }),
         );
     }
-    setDraftAttachments(filtered);
+    setDraftAttachments(allAttachments);
   } catch (error) {
     console.error("error while parsing dropped files:", error);
     const message = error.message;

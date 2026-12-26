@@ -1,40 +1,25 @@
-import { ChatFilterChecklist } from "./ChatFilterChecklist.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.js";
-import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
-import { SearchInput } from "../../../shared/ui/SearchInput.jsx";
 import { TabBar } from "../../../shared/ui/TabBar.jsx";
 import { SORT_RECENT_FIRST } from "./sortChatsBySelectedOption.js";
 import { FunnelIcon } from "../../../shared/icons/FunnelIcon.jsx";
-import { chatFilterRowClasses } from "./chatFilterRowClasses.js";
-import { chatFilterButtonClasses } from "./chatFilterButtonClasses.js";
-import { chatSortOptions } from "./chatSortOptions.js";
 import { useChatUniqueTags } from "../history/chatListPreferences.js";
-import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
-import { nameToHexColor } from "../../../shared/utils/colors.js";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.js";
 import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.js";
-import { useLingui, Trans } from "@lingui/react";
+import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Popover } from "@headlessui/react";
 import { useMemo, useState } from "react";
-import { Stack } from "../../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { Text } from "../../../shared/ui/Text.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import { IconPopoverTrigger } from "../../../shared/ui/buttons/IconPopoverTrigger.jsx";
-import { SmallIconSlot } from "../../../shared/ui/text/SmallIconSlot.jsx";
-import {
-  ActiveFilterDot,
-  ChatFilterSortMenu,
-  ChatFilterSortOption,
-  NoResultsFoundText,
-  ResetRow,
-  SortByCard,
-} from "./ChatFilterSortElements.jsx";
+import { ActiveFilterDot, ChatFilterSortMenu } from "./ChatFilterSortElements.jsx";
+import { ChatFilterOptions } from "./filterSort/ChatFilterOptions.jsx";
+import { ChatSortOptions } from "./filterSort/ChatSortOptions.jsx";
+import { ChatFilterSortButtons } from "./filterSort/ChatFilterSortButtons.jsx";
 
 export const ChatFilterSort = ({
   tags = [],
@@ -143,153 +128,41 @@ export const ChatFilterSort = ({
                   />
                 </div>
                 {activeTabID === "filter" ? (
-                  <Column gap="2">
-                    <SearchInput
-                      data-element-id="chat-filter-search-input"
-                      placeholder={CoreI18n._({
-                        id: "A1taO8" /* Search */,
-                      })}
-                      type="search"
-                      autoComplete="off"
-                      value={searchText}
-                      onChange={(event) => setSearchText(event.target.value)}
-                    />
-                    <Stack className="max-h-[260px]" overflow="yAuto" scrollbar>
-                      {filteredModels.length > 0 ? (
-                        <ChatFilterChecklist
-                          title={<Trans id="__nm2_" /* Models */ />}
-                          items={filteredModels}
-                          isItemChecked={(model) => draftModelIDs.includes(model.id)}
-                          onToggleItem={(model, isChecked) =>
-                            setDraftModelIDs((previousIDs) =>
-                              isChecked
-                                ? previousIDs.filter((modelID) => modelID !== model.id)
-                                : [...previousIDs, model.id],
-                            )
-                          }
-                          getItemLabel={(model) => model.title}
-                          renderItemIcon={(model) => (
-                            <ModelAndProviderIcons
-                              model={model.id}
-                              defaultURL={model.iconUrl}
-                              size="size4"
-                            />
-                          )}
-                          toggleElementID="chat-filter-models-toggle"
-                          listElementID="chat-filter-models-list"
-                          checkboxElementID="chat-filter-model-checkbox"
-                        />
-                      ) : null}
-                      {filteredTags.length > 0 ? (
-                        <ChatFilterChecklist
-                          title={<Trans id="OYHzN1" /* Tags */ />}
-                          items={filteredTags}
-                          isItemChecked={(chatTag) =>
-                            draftTags.some((tag) => tag.name === chatTag.name)
-                          }
-                          onToggleItem={(chatTag, isChecked) =>
-                            setDraftTags((previousTags) =>
-                              isChecked
-                                ? previousTags.filter((tag) => tag.id !== chatTag.id)
-                                : [...previousTags, chatTag],
-                            )
-                          }
-                          getItemLabel={(chatTag) => chatTag.name}
-                          renderItemIcon={(chatTag) => (
-                            <SmallIconSlot>
-                              <Text
-                                box="2.5"
-                                rounded="full"
-                                style={{ backgroundColor: nameToHexColor(chatTag.name) }}
-                              />
-                            </SmallIconSlot>
-                          )}
-                          toggleElementID="chat-filter-tags-toggle"
-                          listElementID="chat-filter-tags-list"
-                          checkboxElementID="chat-filter-tag-checkbox"
-                        />
-                      ) : null}
-                      {hasFilterOptions ? null : (
-                        <NoResultsFoundText>
-                          <Trans id="AxPAXW" /* No results found */ />
-                        </NoResultsFoundText>
-                      )}
-                    </Stack>
-                  </Column>
+                  <ChatFilterOptions
+                    searchText={searchText}
+                    setSearchText={setSearchText}
+                    filteredModels={filteredModels}
+                    draftModelIDs={draftModelIDs}
+                    setDraftModelIDs={setDraftModelIDs}
+                    filteredTags={filteredTags}
+                    draftTags={draftTags}
+                    setDraftTags={setDraftTags}
+                    hasFilterOptions={hasFilterOptions}
+                  />
                 ) : null}
                 {activeTabID === "sort" ? (
-                  <Column gap="2">
-                    <SortByCard>
-                      <Trans id="_HgF9q" /* Sort by */ />
-                    </SortByCard>
-                    <Stack
-                      data-element-id="chat-filter-sort-options-list"
-                      className="max-h-[200px]"
-                      overflow="yAuto"
-                      scrollbar
-                    >
-                      {chatSortOptions.map((chatSortOption) => (
-                        <label
-                          data-element-id="chat-filter-sort-option-item"
-                          data-element-key={chatSortOption.id}
-                          className={chatFilterRowClasses}
-                          key={chatSortOption.id}
-                        >
-                          <ChatFilterSortOption
-                            data-element-id="chat-filter-sort-option-input"
-                            type="radio"
-                            checked={chatSortOption.id === draftSortOption}
-                            onChange={() => setDraftSortOption(chatSortOption.id)}
-                          />
-                          <Text truncate weight="semibold">
-                            {i18n._(chatSortOption.name)}
-                          </Text>
-                        </label>
-                      ))}
-                    </Stack>
-                  </Column>
+                  <ChatSortOptions
+                    draftSortOption={draftSortOption}
+                    setDraftSortOption={setDraftSortOption}
+                    i18n={i18n}
+                  />
                 ) : null}
-                <ResetRow>
-                  <ThemedButton
-                    data-element-id="chat-filter-sort-reset-button"
-                    theme="transparent"
-                    className={joinClassNames(chatFilterButtonClasses, "me-auto")}
-                    onClick={() => {
-                      setDraftTags([]);
-                      setDraftModelIDs([]);
-                      setDraftSortOption(SORT_RECENT_FIRST);
-                    }}
-                  >
-                    <Trans id="OfhWJH" /* Reset */ />
-                  </ThemedButton>
-                  <ThemedButton
-                    data-element-id="chat-filter-sort-cancel-button"
-                    theme="transparent"
-                    className={chatFilterButtonClasses}
-                    onClick={() => {
-                      setDraftTags(tags);
-                      setDraftModelIDs(selectedModelIDs);
-                      setDraftSortOption(selectedOption);
-                      setSearchText("");
-                      close();
-                    }}
-                  >
-                    <Trans id="dEgA5A" /* Cancel */ />
-                  </ThemedButton>
-                  <ThemedButton
-                    data-element-id="chat-filter-sort-apply-button"
-                    className={chatFilterButtonClasses}
-                    onClick={() => {
-                      setTags(draftTags);
-                      setSelectedModelIDs(draftModelIDs);
-                      setSelectedOption(draftSortOption);
-                      setSearchText("");
-                      close();
-                    }}
-                  >
-                    <Trans id="DB8zMK" /* Apply */ />
-                  </ThemedButton>
-                </ResetRow>
+                <ChatFilterSortButtons
+                  setDraftTags={setDraftTags}
+                  setDraftModelIDs={setDraftModelIDs}
+                  setDraftSortOption={setDraftSortOption}
+                  tags={tags}
+                  selectedModelIDs={selectedModelIDs}
+                  selectedOption={selectedOption}
+                  setSearchText={setSearchText}
+                  close={close}
+                  setTags={setTags}
+                  draftTags={draftTags}
+                  setSelectedModelIDs={setSelectedModelIDs}
+                  draftModelIDs={draftModelIDs}
+                  setSelectedOption={setSelectedOption}
+                  draftSortOption={draftSortOption}
+                />
               </Column>
             </ChatFilterSortMenu>
           </PopTransition>

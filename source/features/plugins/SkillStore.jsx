@@ -79,17 +79,17 @@ export function SkillStore({
     }
   };
   const isDisabled = installingIDs.size > 0;
-  const filtered = skillCatalog.filter((item) => !installedUUIDs.includes(item.uuid));
+  const availableSkills = skillCatalog.filter((item) => !installedUUIDs.includes(item.uuid));
   const visibleSkills = useMemo(() => {
-    const items = multiSelectMode ? filtered : skillCatalog;
-    if (activeQuery === "") return items;
+    const listedSkills = multiSelectMode ? availableSkills : skillCatalog;
+    if (activeQuery === "") return listedSkills;
     const lowerCased = activeQuery.toLowerCase();
-    return items.filter(
+    return listedSkills.filter(
       (item) =>
         (item.title || "").toLowerCase().includes(lowerCased) ||
         (item.skill?.description || "").toLowerCase().includes(lowerCased),
     );
-  }, [activeQuery, multiSelectMode, filtered]);
+  }, [activeQuery, multiSelectMode, availableSkills]);
   const selectMultipleButton = (
     <SelectMultipleButton
       elementId="skills-store-select-multiple-button"

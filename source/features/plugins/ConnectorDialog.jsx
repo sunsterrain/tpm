@@ -203,23 +203,23 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
   const [isLoading, setIsLoading] = useState(false);
   const loadConnectors = useCallback(async () => {
     const availableConnectors = getAvailableConnectors();
-    const options = {};
+    const statuses = {};
     for (const connector of availableConnectors) {
       try {
-        options[connector.id] = "checking";
+        statuses[connector.id] = "checking";
         setStatusByConnectorID({
-          ...options,
+          ...statuses,
         });
         const readyStatus = await connector.getReadyStatus();
-        options[connector.id] = readyStatus ? "ready" : "not-ready";
+        statuses[connector.id] = readyStatus ? "ready" : "not-ready";
         setStatusByConnectorID({
-          ...options,
+          ...statuses,
         });
       } catch (error) {
         console.error(`Error checking status for ${connector.id}:`, error);
-        options[connector.id] = "not-ready";
+        statuses[connector.id] = "not-ready";
         setStatusByConnectorID({
-          ...options,
+          ...statuses,
         });
       }
     }
@@ -230,7 +230,7 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
         ...previousRecord,
         [openedConnector.id]: "checking",
       }));
-      await new Promise((resolve) => setTimeout(resolve, 1e3));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       const readyStatus = await openedConnector.getReadyStatus();
       setStatusByConnectorID((previousRecord) => ({
         ...previousRecord,
@@ -268,8 +268,8 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
       ...previousRecord,
       [availableConnector.id]: "checking",
     }));
-    const amount = +Math.random() + 0.5;
-    await new Promise((resolve) => setTimeout(resolve, 1e3 * amount));
+    const delaySeconds = +Math.random() + 0.5;
+    await new Promise((resolve) => setTimeout(resolve, 1000 * delaySeconds));
     await checkConnectorStatus(availableConnector);
     setCheckingByConnectorID((previousRecord) => ({
       ...previousRecord,

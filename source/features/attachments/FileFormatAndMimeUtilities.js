@@ -1,4 +1,4 @@
-const options = {
+const LANGUAGE_BY_EXTENSION = {
   js: "javascript",
   mjs: "javascript",
   cjs: "javascript",
@@ -67,7 +67,8 @@ const options = {
   tex: "latex",
 };
 
-const getCodeLanguage = (fileExtension) => options[fileExtension] || null;
+const getCodeLanguage = (fileExtension) =>
+  LANGUAGE_BY_EXTENSION[fileExtension] || null;
 export const DOCUMENT_FILE_FORMAT = Object.freeze({
   TEXT: "text",
   PDF: "pdf",
@@ -76,8 +77,8 @@ export const DOCUMENT_FILE_FORMAT = Object.freeze({
   PPTX: "pptx",
 });
 
-const items = ["text/"];
-const set = new Set([
+const TEXT_MIME_PREFIXES = ["text/"];
+const TEXT_MIME_TYPES = new Set([
   "application/json",
   "application/yaml",
   "application/x-yaml",
@@ -121,7 +122,8 @@ const DOCUMENT_FORMATS = [
   {
     fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
     matchMime: (text) =>
-      items.some((item) => text.startsWith(item)) || set.has(text),
+      TEXT_MIME_PREFIXES.some((item) => text.startsWith(item)) ||
+      TEXT_MIME_TYPES.has(text),
     extensions: new Set([
       "txt",
       "md",

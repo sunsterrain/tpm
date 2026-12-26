@@ -94,26 +94,8 @@ export function McpStore({
       openSettings: true,
     });
   const visibleServerURLs = filteredServers.map((server) => server.url);
-  const isChecked =
+  const areAllVisibleSelected =
     visibleServerURLs.length > 0 && visibleServerURLs.every((item) => selectedTools.includes(item));
-  const buttonNode = (
-    <SelectMultipleButton
-      elementId="mcps-store-select-multiple-button"
-      onClick={() => setIsSelectingMultiple(true)}
-    />
-  );
-  const themedButtonNode = hideAddButton ? null : (
-    <ThemedButton
-      icon={<SmallPlusIcon />}
-      data-element-id="mcps-store-add-button"
-      onClick={() => setIsCreatingConnection(true)}
-      fullWidth
-      nowrap
-      className="sm:w-fit max-w-sm"
-    >
-      <Trans id="wIoM8K" /* Add MCP */ />
-    </ThemedButton>
-  );
   if (isCreatingConnection)
     return (
       <Column fullHeight minHeightZero>
@@ -183,13 +165,28 @@ export function McpStore({
           onSearchTextChange={setInputText}
           hideTitle={hideTitle}
         />
-        {buttonNode}
-        {themedButtonNode}
+        <SelectMultipleButton
+          elementId="mcps-store-select-multiple-button"
+          onClick={() => setIsSelectingMultiple(true)}
+        />
+
+        {hideAddButton ? null : (
+          <ThemedButton
+            icon={<SmallPlusIcon />}
+            data-element-id="mcps-store-add-button"
+            onClick={() => setIsCreatingConnection(true)}
+            fullWidth
+            nowrap
+            className="sm:w-fit max-w-sm"
+          >
+            <Trans id="wIoM8K" /* Add MCP */ />
+          </ThemedButton>
+        )}
       </StoreSectionHeader>
       <ScrollingListColumn>
         {isSelectingMultiple ? (
           <McpStoreBulkActions
-            isChecked={isChecked}
+            isChecked={areAllVisibleSelected}
             setSelectedTools={setSelectedTools}
             visibleServerURLs={visibleServerURLs}
             handleAddConnections={handleAddConnections}

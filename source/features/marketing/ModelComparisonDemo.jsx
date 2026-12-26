@@ -53,7 +53,7 @@ export function ModelComparisonDemo() {
         setActiveIndex((previousCount) => (previousCount + 1) % items.length);
         setIsVisible(true);
       }, 150);
-    }, 1e3);
+    }, 1000);
     return () => clearInterval(intervalID);
   }, [items.length]);
   return (

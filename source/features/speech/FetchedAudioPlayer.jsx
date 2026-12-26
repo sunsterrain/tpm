@@ -107,8 +107,8 @@ export function FetchedAudioPlayer({
           resolve();
           return;
         }
-        const text = "audio/mpeg";
-        if (window.MediaSource && MediaSource.isTypeSupported(text)) {
+        const mimeType = "audio/mpeg";
+        if (window.MediaSource && MediaSource.isTypeSupported(mimeType)) {
           const reader = audio.body.getReader();
           const mediaSource = new MediaSource();
           audioRef.current.src = URL.createObjectURL(mediaSource);
@@ -119,7 +119,7 @@ export function FetchedAudioPlayer({
             resolve();
           });
           mediaSource.addEventListener("sourceopen", () => {
-            const sourceBuffer = mediaSource.addSourceBuffer(text);
+            const sourceBuffer = mediaSource.addSourceBuffer(mimeType);
             !(async function appendNextChunk() {
               try {
                 const { done, value: audioChunk } = await reader.read();

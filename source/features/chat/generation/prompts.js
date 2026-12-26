@@ -4,8 +4,8 @@ export const defaultSystemPrompt =
 export const chatTitlePrompt =
   "Generate a short and relevant title for this chat based on the user message. You must strictly answer with only the title, no other text is allowed. If the chat messages are not sufficient to understand the context, use the first few words of the user message as the title.";
 
-export const buildTrainingFilesPrompt = (props) =>
-  props
+export const buildTrainingFilesPrompt = (trainingFiles) =>
+  trainingFiles
     .map((prop) =>
       [
         "",
@@ -16,16 +16,16 @@ export const buildTrainingFilesPrompt = (props) =>
     )
     .join("\n");
 
-export const buildUserProfilePrompt = (props) => `
-<USER_PROFILE name="${props?.name}">
+export const buildUserProfilePrompt = (userProfile) => `
+<USER_PROFILE name="${userProfile?.name}">
 <DESCRIPTION>
 This is the profile of the current user you are talking with. Use the information in this profile to personalize the conversation where needed.
 </DESCRIPTION>
 <PROFILE_DETAILS>
-${props.information || "(Empty)"}
+${userProfile.information || "(Empty)"}
 </PROFILE_DETAILS>
 <RESPONSE_INSTRUCTION>
-${props.customInstruction || "(Empty)"}
+${userProfile.customInstruction || "(Empty)"}
 </RESPONSE_INSTRUCTION>
 </USER_PROFILE>
 `;

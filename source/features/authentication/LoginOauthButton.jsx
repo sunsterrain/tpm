@@ -23,8 +23,8 @@ export function LoginOauthButton({ connection }) {
         theme="outline"
         onClick={() => {
           window.localStorage.setItem("returnURL", window.location.href);
-          const text = `/api/hosted/oauth/redirect-login?connection=${connection.id}`;
-          window.location.href = text;
+          const redirectURL = `/api/hosted/oauth/redirect-login?connection=${connection.id}`;
+          window.location.href = redirectURL;
         }}
       >
         <Trans

@@ -36,8 +36,10 @@ export function prepareChatHistory(messages, modelInfo) {
     )
     .map((message) => {
       if (Array.isArray(message.content)) {
-        const filtered = message.content.filter((part) => SUPPORTED_PART_TYPES.includes(part.type));
-        if (filtered.length !== message.content.length) {
+        const supportedParts = message.content.filter((part) =>
+          SUPPORTED_PART_TYPES.includes(part.type),
+        );
+        if (supportedParts.length !== message.content.length) {
           console.warn(
             `Some content in the message is not supported: ${message.content
               .filter((part) => !SUPPORTED_PART_TYPES.includes(part.type))
@@ -47,7 +49,7 @@ export function prepareChatHistory(messages, modelInfo) {
         }
         return {
           ...message,
-          content: filtered,
+          content: supportedParts,
         };
       }
       return message;

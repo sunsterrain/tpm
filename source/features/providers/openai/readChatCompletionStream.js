@@ -13,30 +13,30 @@ export async function readChatCompletionStream({
   let finishReason = null;
   let isAborted = false;
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  const options = {
+  const streamedMessage = {
     content: "",
   };
   onStreamStarted();
   try {
-    let text = "";
+    let pendingText = "";
     let isDone = false;
     for (;;) {
       const { value: chunk, done } = await reader.read();
       if (done || isDone) break;
       for (const item of chunk) {
-        text += item;
-        if (item === ":" && text === "data:") {
-          text = "";
+        pendingText += item;
+        if (item === ":" && pendingText === "data:") {
+          pendingText = "";
         }
         if (item === "\n") {
-          if (text.trim() === "[DONE]") {
+          if (pendingText.trim() === "[DONE]") {
             isDone = true;
-            text = "";
+            pendingText = "";
             break;
           }
           const truncationFinishReason = ContextWindowTruncation(
-            options,
-            text,
+            streamedMessage,
+            pendingText,
             (completionResult) => {
               onStreamTextChunk(
                 mergeImagesIntoContent({
@@ -47,7 +47,7 @@ export async function readChatCompletionStream({
             onStreamError,
           );
           finishReason = finishReason || truncationFinishReason;
-          text = "";
+          pendingText = "";
         }
       }
     }
@@ -58,7 +58,7 @@ export async function readChatCompletionStream({
     } else onStreamError(error);
   }
   const message = mergeImagesIntoContent({
-    ...options,
+    ...streamedMessage,
     ...(isAborted
       ? {
           tmMetadata: {
@@ -70,7 +70,7 @@ export async function readChatCompletionStream({
   return {
     message,
     finishReason,
-    usage: options.usage || estimateUsage(options.content, contextMessages),
-    citations: options.citations || null,
+    usage: streamedMessage.usage || estimateUsage(streamedMessage.content, contextMessages),
+    citations: streamedMessage.citations || null,
   };
 }

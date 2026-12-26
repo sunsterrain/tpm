@@ -13,15 +13,15 @@ export function createClaudeThinkingTransformers({
   return {
     claudeThinkingBudget: () => {
       if (!thinkingSupported) return null;
-      const number = thinkingSupported
+      const thinkingBudget = thinkingSupported
         ? Math.max(
             parseInt((REASONING_EFFORT_RATIOS[reasoningEffort] ?? 0.5) * maxOutputTokens),
             CLAUDE_MIN_THINKING_BUDGET,
           )
         : 0;
-      if (number >= maxOutputTokens) {
+      if (thinkingBudget >= maxOutputTokens) {
         const streamError = Error(
-          "Enabling thinking requires increasing max tokens to at least " + (number + 1e3),
+          "Enabling thinking requires increasing max tokens to at least " + (thinkingBudget + 1000),
         );
         streamError.code = "invalid_parameter";
         throw streamError;
@@ -37,7 +37,7 @@ export function createClaudeThinkingTransformers({
         },
         {
           keyName: "thinking.budget_tokens",
-          value: number,
+          value: thinkingBudget,
         },
       ];
     },

@@ -34,8 +34,8 @@ export function McpToolsList({
       </h5>
       <Stack space="2">
         {tools.map((tool, index) => {
-          const text = `${tool.name || index}`;
-          const isExpanded = expandedTools.has(text);
+          const toolKey = `${tool.name || index}`;
+          const isExpanded = expandedTools.has(toolKey);
           const enabled = !disabledToolNames.includes(tool.name);
           return (
             <McpToolsItem
@@ -50,10 +50,10 @@ export function McpToolsList({
                     enabled={enabled}
                     setEnabled={(enabled) => {
                       const name = tool.name;
-                      const items = disabledToolNames || [];
+                      const disabledNames = disabledToolNames || [];
                       const updatedDisabledToolNames = enabled
-                        ? items.filter((item) => item !== name)
-                        : [...items, name];
+                        ? disabledNames.filter((item) => item !== name)
+                        : [...disabledNames, name];
                       onChange?.(updatedDisabledToolNames);
                     }}
                     locked={disabled}
@@ -88,7 +88,7 @@ export function McpToolsList({
                           onClick={() => {
                             setExpandedTools((previousState) => {
                               const previousStateSet = new Set(previousState);
-                              previousStateSet.add(text);
+                              previousStateSet.add(toolKey);
                               return previousStateSet;
                             });
                           }}
@@ -112,7 +112,7 @@ export function McpToolsList({
                             onClick={() => {
                               setExpandedTools((previousState) => {
                                 const previousStateSet = new Set(previousState);
-                                previousStateSet.delete(text);
+                                previousStateSet.delete(toolKey);
                                 return previousStateSet;
                               });
                             }}

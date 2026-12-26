@@ -26,8 +26,8 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
         return;
       }
       if (!$isRangeSelection(currentSelection)) return;
-      const replaced = currentSelection.getTextContent().replace(/\n/g, "");
-      if (!(currentSelection.isCollapsed() || replaced === "")) {
+      const selectedText = currentSelection.getTextContent().replace(/\n/g, "");
+      if (!(currentSelection.isCollapsed() || selectedText === "")) {
         setIsVisible(true);
       }
     });
@@ -46,21 +46,21 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
           ? clientRects[0]
           : clientRects[clientRects.length - 1];
         if (!listEntry) return;
-        let amount =
+        let toolbarLeft =
           (isBackward ? listEntry.left : listEntry.right) - rect.left;
-        let height = isBackward
+        let toolbarTop = isBackward
           ? listEntry.top - rect.top - 30
           : listEntry.bottom - rect.top + 10;
-        if (amount + toolbarRect.width > rect.width) {
-          amount = rect.width - toolbarRect.width;
+        if (toolbarLeft + toolbarRect.width > rect.width) {
+          toolbarLeft = rect.width - toolbarRect.width;
         }
-        if (height + toolbarRect.height > rect.height) {
-          height = listEntry.top - rect.top - toolbarRect.height;
+        if (toolbarTop + toolbarRect.height > rect.height) {
+          toolbarTop = listEntry.top - rect.top - toolbarRect.height;
         }
-        if (height < 0) {
-          height = 40;
+        if (toolbarTop < 0) {
+          toolbarTop = 40;
         }
-        divRef.current.style.transform = `translate(${amount}px, ${height}px)`;
+        divRef.current.style.transform = `translate(${toolbarLeft}px, ${toolbarTop}px)`;
       });
     }
   }, [lexicalComposerContext, editorRef]);

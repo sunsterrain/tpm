@@ -318,3 +318,15 @@ The owner then ran all tests on `tpm-rebuild-18.zip` and reported that they pass
 ## Repeated markup, screens and the plugin runner (2026-12-26)
 
 Digest `e04cf09ec7e7894a286d3653612d8dc46396d72fd5d344249ff61c5319152b58`. Run on this tree: `typecheck`, `audit-source` 2818 files and 0 issues, orphans 0, `check-architecture`, `check-calls` 46257 names and 0 lost, `check-props` 38385 props and 0 lost, `check-missing-props` 3381 components and 0 missing, the unit test files one by one (no failures; tests that read the build used an older one). Old against new code: Gemini 20,000 random conversations, Claude 37 scenarios, model capability tests 3,000 random setups, plugin runner 20,000 random runs, sync 22 scenarios early in the round; 0 differences. Not run: build, every browser comparison, `recover`. They go to the owner with `tpm-rebuild-19.zip`.
+
+## Large functions, names and a passkey bug (2026-12-26)
+
+Digest `2c8a7df1d2a4ef5084d29c3ea7d795bdcf03df758e7e06281b16981ef8470587`. Run on this tree: `typecheck`, `audit-source` 2876 files and 0 issues, orphans 0, `check-architecture`, `check-calls` 46530 names and 0 lost, `check-props` 38520 props and 0 lost, `check-missing-props` 3414 components and 0 missing. Builds, unit tests and browser tests were not run.
+
+Fixed: creating a passkey and passkey autofill called each other's library function. Found by reading the code while renaming; confirmed against the original export. No test covers it.
+
+### Test fixes after the owner's run of update 19
+
+- `npm test` failed on the landing page because of how one CSS variable is written. The original has `'Inter', 'Inter Fallback'`, the built stylesheet `"Inter","Inter Fallback"`. The browser reports a custom property as typed, so every element that inherits it hashed differently. Swapping only the quotes on the original page changed every element in the same way. `scripts/appearance.mjs` now compares custom properties without regard to quote style and spacing; every other property is still compared strictly.
+- `npm run test-start` failed because no app was running. It now starts the app itself when port 3000 is free, and stops it afterwards. Passed here on an older build.
+- Development server compared with the original (not a build): chat 415 of 415 elements equal, dark phone 2,637 elements with only the random sparkles different, landing 2,519 elements with only the sparkles and two moving demo cards different. Development mode uses random numbers of its own and starts later, which moves those. The full `npm test` on a build is still to be run by the owner.

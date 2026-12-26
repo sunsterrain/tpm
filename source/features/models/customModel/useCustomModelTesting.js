@@ -125,7 +125,7 @@ export function useCustomModelTesting({
           useTypingMindProxy,
           expireTypingMindProxyAt:
             useTypingMindProxy && proxyExpiryHours
-              ? Date.now() + 60 * proxyExpiryHours * 6e4
+              ? Date.now() + 60 * proxyExpiryHours * 60_000
               : null,
         }
       : {}),

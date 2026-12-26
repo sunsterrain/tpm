@@ -25,7 +25,7 @@ export function CustomLicenseReminderDialog({
   const startCountdown = async () => {
     for (let index = 10; index >= 0; index--) {
       setSecondsLeft(index);
-      await new Promise((resolve) => setTimeout(resolve, 1e3));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
     }
   };
   return (

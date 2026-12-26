@@ -138,7 +138,7 @@ export const DataSettings = ({
     setHasCountedData(true);
     setIsCalculatingSize(false);
   };
-  const total = storedData.chats.reduce(
+  const totalMessageCount = storedData.chats.reduce(
     (accumulator, chat) => accumulator + (chat?.messages?.length || 0),
     0,
   );
@@ -199,7 +199,7 @@ export const DataSettings = ({
       values: {
         0: storedData.chats.length,
         1: storedData.chats.filter((chat) => chat.archivedAt).length,
-        messagesCount: total,
+        messagesCount: totalMessageCount,
       },
     }),
   );

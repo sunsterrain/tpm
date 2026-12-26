@@ -1,18 +1,12 @@
 import { prepareTrainingFiles } from "./prepareTrainingFiles.js";
 import { saveAgent } from "./saveAgent.js";
-import { toast } from "react-hot-toast";
-import { networkTroubleMessage } from "../../../shared/constants/errorMessages.js";
-import { isRuleMissingUserTags, emptyAgentDefaults } from "../agentsPageHelpers.js";
+import { emptyAgentDefaults } from "../agentsPageHelpers.js";
 import { generateAgentFields } from "./generateAgentFields.js";
 import { useEffect } from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.js";
 import { isDeepEqual } from "../../../shared/utils/data.js";
-import { SpinnerIcon, MagicWandDuotoneIcon } from "../../../shared/icons/libraryIcons.js";
-import { Trans } from "@lingui/react";
-import { Listbox } from "@headlessui/react";
-import { AgentsEditorAutoFillModelButton } from "./AgentsEditorAutoFillModelButton.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { AgentsEditorAutoFillButton } from "./AgentsEditorAutoFillButton.jsx";
+import { createAgentSaver } from "./createAgentSaver.js";
+import { AgentAutoFillPanel } from "./AgentAutoFillPanel.jsx";
 
 export function useAgentEditorActions({
   _,
@@ -60,9 +54,9 @@ export function useAgentEditorActions({
     });
   const releaseBlobURLs = (items) => {
     items.forEach((item) => {
-      const text = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
-      if (text?.startsWith("blob:")) {
-        URL.revokeObjectURL(text);
+      const blobURL = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
+      if (blobURL?.startsWith("blob:")) {
+        URL.revokeObjectURL(blobURL);
       }
     });
   };
@@ -87,69 +81,20 @@ export function useAgentEditorActions({
       avatarURL,
       instruction,
     });
-  const saveEditedAgent = async () => {
-    if (!agentTitle || !instruction) {
-      toast.error(
-        _({
-          id: "Q9vh8b" /* Title and System instruction cannot be empty! */,
-        }),
-      );
-      return;
-    }
-    if (limits.some(isRuleMissingUserTags)) {
-      toast.error(
-        _({
-          id: "nNcJGb" /* Select at least one user group for each usage limit. */,
-        }),
-      );
-      return;
-    }
-    if (
-      avatarURL &&
-      !avatarURL.startsWith("http://") &&
-      !avatarURL.startsWith("https://") &&
-      !avatarURL.startsWith("/assets/ai-characters")
-    ) {
-      toast.error(
-        _({
-          id: "NI0r0N" /* Profile picture URL must starts with http:// or https:// */,
-        }),
-      );
-      return;
-    }
-    if (
-      (dynamicContextEndpoints || []).some(
-        (dynamicContextEndpoint) =>
-          !dynamicContextEndpoint.name ||
-          (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
-      )
-    ) {
-      toast.error(
-        _({
-          id: "NdMF3Q" /* All Dynamic Context Endpoints must have a name and a URL */,
-        }),
-      );
-      return;
-    }
-    try {
-      const { payload, memoryBlobURLs } = await getTrainingFiles();
-      await onUpdate(
-        {
-          ...character,
-          ...payload,
-        },
-        {
-          throwOnError: true,
-        },
-      );
-      releaseBlobURLs(memoryBlobURLs);
-      onCancel();
-    } catch (error) {
-      console.error("Error updating character:", error);
-      const userMessage = error.userMessage || i18n._(networkTroubleMessage);
-      toast.error(userMessage);
-    }
-  };
+  const saveEditedAgent = createAgentSaver({
+    agentTitle,
+    instruction,
+    _,
+    limits,
+    avatarURL,
+    dynamicContextEndpoints,
+    getTrainingFiles,
+    onUpdate,
+    character,
+    releaseBlobURLs,
+    onCancel,
+    i18n,
+  });
   const handleKeyDown = (event) => {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -195,7 +140,7 @@ export function useAgentEditorActions({
   const model = isEnforceDefaultModel
     ? availableModels.find((model) => model.id === defaultModel)
     : null;
-  const amount = (model?.contextLength || 0) / 2;
+  const halfContextLength = (model?.contextLength || 0) / 2;
   const hasUnsavedChanges = () => {
     const agentData = getAgentData();
     const savedCharacter = character || emptyAgentDefaults;
@@ -246,42 +191,20 @@ export function useAgentEditorActions({
     name: item,
   }));
   const renderFieldset = (fieldName) => (
-    <fieldset
-      data-element-id="agents-editor-auto-fill-panel"
-      data-element-key={fieldName}
-      className="inline-flex items-center rounded-lg disabled:opacity-50"
-      disabled={!agentTitle.trim() || isGeneratingFields}
-    >
-      <AgentsEditorAutoFillButton
-        icon={
-          isGeneratingFields ? (
-            <SpinnerIcon className="h-4 w-4 animate-spin" />
-          ) : (
-            <MagicWandDuotoneIcon className="h-4 w-4" />
-          )
-        }
-        data-element-id="agents-editor-auto-fill-button"
-        onClick={() => getAgentFields(fieldName)}
-        className={joinClassNames(
-          "h-fit rounded-s-md focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900",
-          allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md",
-        )}
-      >
-        <Trans id="xBo-m8" /* Auto fill */ />
-        {canFillWithAI ? null : <span className="ms-1">🔒</span>}
-      </AgentsEditorAutoFillButton>
-      {allowSelectModelAutoFill ? (
-        <Listbox value={getModelToAutoFillCharacter} onChange={setModelToAutoFillCharacter}>
-          <AgentsEditorAutoFillModelButton
-            availableModels={availableModels}
-            modelID={getModelToAutoFillCharacter}
-          />
-        </Listbox>
-      ) : null}
-    </fieldset>
+    <AgentAutoFillPanel
+      fieldName={fieldName}
+      agentTitle={agentTitle}
+      isGeneratingFields={isGeneratingFields}
+      getAgentFields={getAgentFields}
+      allowSelectModelAutoFill={allowSelectModelAutoFill}
+      canFillWithAI={canFillWithAI}
+      getModelToAutoFillCharacter={getModelToAutoFillCharacter}
+      setModelToAutoFillCharacter={setModelToAutoFillCharacter}
+      availableModels={availableModels}
+    />
   );
   return {
-    amount,
+    amount: halfContextLength,
     releaseBlobURLs,
     handleSaveAgent,
     handleUpdate: saveEditedAgent,

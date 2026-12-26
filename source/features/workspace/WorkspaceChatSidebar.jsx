@@ -15,7 +15,7 @@ export function WorkspaceChatSidebar({ workspace, setSidebarOpen }) {
     chats,
     unsyncedReasonByChat,
     chatsLoaded,
-    part,
+    chatItemActions,
     globalLoading,
     setIsDecryptKeysDialogOpen,
     licenseVerified,
@@ -34,13 +34,13 @@ export function WorkspaceChatSidebar({ workspace, setSidebarOpen }) {
       searchChats={workspaceActions.handleSearchChats}
       moveChatsToFolder={workspaceActions.moveChatsToFolder}
       chatsLoaded={chatsLoaded}
-      onArchiveChat={part.archiveChat}
+      onArchiveChat={chatItemActions.archiveChat}
       onArchiveMultipleChats={workspaceSession.chatActions.archiveChats}
-      onUnarchiveChat={part.unarchiveChat}
-      onUnarchiveMultipleChats={part.unarchiveChats}
+      onUnarchiveChat={chatItemActions.unarchiveChat}
+      onUnarchiveMultipleChats={chatItemActions.unarchiveChats}
       onDeleteChats={workspaceSession.chatActions.handleDeleteChatsByIDs}
-      onEditChatTitle={part.renameChat}
-      onUpdateChatTags={part.updateChatTags}
+      onEditChatTitle={chatItemActions.renameChat}
+      onUpdateChatTags={chatItemActions.updateChatTags}
       onDuplicateChat={workspaceSession.chatActions.duplicateChat}
       onNewChatRequested={workspaceSession.chatActions.handleNewChatRequested}
       onCreateNewChatInFolder={workspaceSession.chatActions.startChatInFolder}
@@ -48,9 +48,9 @@ export function WorkspaceChatSidebar({ workspace, setSidebarOpen }) {
       setSidebarOpen={setSidebarOpen}
       setOpenBuy={setOpenBuy}
       hostConfig={hostConfig}
-      onToggleFavorite={part.handleToggleFavorite}
+      onToggleFavorite={chatItemActions.handleToggleFavorite}
       globalLoading={globalLoading}
-      onProfileClick={part.handleProfileClick}
+      onProfileClick={chatItemActions.handleProfileClick}
       onExportChats={workspaceActions.handleExportChats}
       setOpenDecrypt={setIsDecryptKeysDialogOpen}
       setOpenAPIKeysPopup={setOpenAPIKeysPopup}
@@ -68,7 +68,7 @@ export function WorkspaceChatSidebar({ workspace, setSidebarOpen }) {
       viewArchivedChats={viewArchivedChats}
       setViewArchivedChats={setViewArchivedChats}
       cloudTokenPayload={cloudTokenPayload}
-      onReviewUnsyncedChats={part.updateIsOpen}
+      onReviewUnsyncedChats={chatItemActions.openUnsyncedChatsDialog}
       getAgentByID={findCharacterByID}
     />
   );

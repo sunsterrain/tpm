@@ -11,9 +11,7 @@ import {
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { speechRecognitionProviders } from "../settings/settingsDefaults.js";
 import { i18n as CoreI18n } from "@lingui/core";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
-import { uploadChatFile } from "../attachments/attachmentUploads.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { createRecordingTranscriber } from "./createRecordingTranscriber.js";
 
 /** Records the microphone and sends the recording to the chosen Whisper service. */
 export function useWhisperRecording({
@@ -100,7 +98,7 @@ export function useWhisperRecording({
             recorderRef.current.onComplete = function (recorder, blob) {
               console.log("Encoding complete");
               if (isMountedRef.current) {
-                handleDownload(blob, recorderRef.current.encoding);
+                transcribeRecording(blob, recorderRef.current.encoding);
               } else {
                 console.log("not mounted, canceling");
               }
@@ -148,136 +146,25 @@ export function useWhisperRecording({
     recorderRef.current.finishRecording();
     setIsRecording(false);
   }
-  async function handleDownload(blob, encoding, transcriptOptions) {
-    setIsTranscribing(true);
-    const activeGroqModel =
-      transcribeService === speechRecognitionProviders.GROQ_WHISPER
-        ? groqWhisperModel
-        : "whisper-1";
-    const activePrompt =
-      transcribeService === speechRecognitionProviders.OPENAI_WHISPER
-        ? whisperPrompt
-        : transcribeService === speechRecognitionProviders.GROQ_WHISPER
-          ? groqWhisperPrompt
-          : azureWhisperPrompt;
-    try {
-      let response;
-      if (
-        (transcribeService === speechRecognitionProviders.OPENAI_WHISPER &&
-          isChatFeatureEnabled(
-            "useOpenAIWhisper",
-            chatRuntimeContext.serverHostConfig?.chatFeatures,
-          ) &&
-          !chatRuntimeContext.serverHostConfig?.requireLicenseKey) ||
-        (transcribeService === speechRecognitionProviders.GROQ_WHISPER &&
-          chatRuntimeContext.serverHostConfig?.hasGroqAPIKey) ||
-        (transcribeService === speechRecognitionProviders.AZURE_WHISPER &&
-          chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey)
-      ) {
-        const audioFile =
-          blob instanceof File
-            ? blob
-            : new File([blob], `input.${encoding || "mp3"}`, {
-                type: blob?.type || "audio/mpeg",
-              });
-        const { errorMessage, blobKey } = await uploadChatFile({
-          file: audioFile,
-          temporary: true,
-        });
-        if (!blobKey || errorMessage) {
-          setErrorMessage(errorMessage || i18n._(somethingWentWrongMessage));
-          setIsTranscribing(false);
-          const objectUrl = URL.createObjectURL(blob);
-          setRecordingURL(objectUrl);
-          return;
-        }
-        response = await fetch("/api/hosted-users/audio", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            transcribeService,
-            blobKey,
-            model: activeGroqModel,
-            prompt: activePrompt,
-          }),
-        });
-      } else {
-        const formData = new FormData();
-        formData.append("file", blob, blob.name || "input.mp3");
-        if (transcribeService !== speechRecognitionProviders.AZURE_WHISPER) {
-          formData.append("model", activeGroqModel);
-        }
-        if (activePrompt) {
-          formData.append("prompt", activePrompt);
-        }
-        if (transcribeService === speechRecognitionProviders.AZURE_WHISPER) {
-          if (!azureWhisperEndpoint || !azureWhisperAPIKey)
-            throw Error(
-              CoreI18n._({
-                id: "9jE74n" /* Missing API endpoint or API key. */,
-              }),
-            );
-          if (!azureWhisperEndpoint.startsWith("https://"))
-            throw Error(
-              CoreI18n._({
-                id: "cTxEen" /* Invalid API endpoint. */,
-              }),
-            );
-          response = await fetch(azureWhisperEndpoint, {
-            method: "POST",
-            headers: {
-              "api-key": azureWhisperAPIKey,
-            },
-            body: formData,
-          });
-        } else
-          response = await fetch(
-            transcribeService === speechRecognitionProviders.GROQ_WHISPER
-              ? "https://api.groq.com/openai/v1/audio/transcriptions"
-              : whisperEndpoint,
-            {
-              method: "POST",
-              headers: {
-                Authorization: `Bearer ${transcribeService === speechRecognitionProviders.GROQ_WHISPER ? groqAPIKey : openAIAPIKey}`,
-              },
-              body: formData,
-            },
-          );
-      }
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(
-          responseData.userMessage ||
-            responseData.error?.message ||
-            i18n._(somethingWentWrongMessage),
-        );
-        setIsTranscribing(false);
-        const objectUrl = URL.createObjectURL(blob);
-        setRecordingURL(objectUrl);
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
-        setIsTranscribing(false);
-        const objectUrl = URL.createObjectURL(blob);
-        setRecordingURL(objectUrl);
-        return;
-      }
-      const responseData = await response.json();
-      if (onTextAvailable) onTextAvailable(responseData.text, transcriptOptions);
-      else {
-        setTranscript(responseData.text);
-        setIsTranscribing(false);
-      }
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(i18n._(somethingWentWrongMessage));
-      setIsTranscribing(false);
-      setRecordingURL(URL.createObjectURL(blob));
-    }
-  }
+  const transcribeRecording = createRecordingTranscriber({
+    setIsTranscribing,
+    transcribeService,
+    groqWhisperModel,
+    whisperPrompt,
+    groqWhisperPrompt,
+    azureWhisperPrompt,
+    chatRuntimeContext,
+    setErrorMessage,
+    i18n,
+    setRecordingURL,
+    azureWhisperEndpoint,
+    azureWhisperAPIKey,
+    whisperEndpoint,
+    groqAPIKey,
+    openAIAPIKey,
+    onTextAvailable,
+    setTranscript,
+  });
   return {
     isRecording,
     isTranscribing,
@@ -290,6 +177,6 @@ export function useWhisperRecording({
     inputRef,
     startRecording,
     stopRecording,
-    handleDownload,
+    transcribeRecording,
   };
 }

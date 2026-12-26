@@ -2,14 +2,14 @@ import { UploadProgressFrame } from "./AttachmentAndImageViewerElements.jsx";
 import { UploadProgressStroke } from "./AttachmentAndImageViewerElements.jsx";
 
 export function UploadProgressTile({ progress, attachmentName, borderRadius = 8 }) {
-  const number = Math.min(100, Math.max(0, 100 * progress));
+  const percentage = Math.min(100, Math.max(0, 100 * progress));
   return (
     <UploadProgressFrame
       role="progressbar"
       aria-label={attachmentName}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={Math.floor(number)}
+      aria-valuenow={Math.floor(percentage)}
       fill="none"
     >
       <rect
@@ -21,7 +21,7 @@ export function UploadProgressTile({ progress, attachmentName, borderRadius = 8 
         strokeWidth="1.5"
         className="stroke-slate-300 dark:stroke-slate-600"
       />
-      {number > 0 ? (
+      {percentage > 0 ? (
         <UploadProgressStroke
           x="0.75"
           y="0.75"
@@ -32,7 +32,7 @@ export function UploadProgressTile({ progress, attachmentName, borderRadius = 8 
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeDasharray="100"
-          strokeDashoffset={100 - number}
+          strokeDashoffset={100 - percentage}
         />
       ) : null}
     </UploadProgressFrame>

@@ -130,23 +130,23 @@ function buildResourceTree(items) {
   };
   for (const item of items) {
     if (!item?.path) continue;
-    const filtered = item.path.split("/").filter(Boolean);
-    if (filtered.length === 0) continue;
+    const pathParts = item.path.split("/").filter(Boolean);
+    if (pathParts.length === 0) continue;
     let dir = result;
-    for (let index = 0; index < filtered.length - 1; index++) {
-      const filteredEntry = filtered[index];
-      if (!dir.dirs.has(filteredEntry)) {
-        dir.dirs.set(filteredEntry, {
+    for (let index = 0; index < pathParts.length - 1; index++) {
+      const directoryName = pathParts[index];
+      if (!dir.dirs.has(directoryName)) {
+        dir.dirs.set(directoryName, {
           dirs: new Map(),
           files: [],
-          path: filtered.slice(0, index + 1).join("/"),
+          path: pathParts.slice(0, index + 1).join("/"),
         });
       }
-      dir = dir.dirs.get(filteredEntry);
+      dir = dir.dirs.get(directoryName);
     }
     dir.files.push({
       ...item,
-      name: filtered[filtered.length - 1],
+      name: pathParts[pathParts.length - 1],
     });
   }
   return result;

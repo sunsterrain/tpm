@@ -39,14 +39,15 @@ export const insertSubfolder = (folders, parentID, newFolderID) => {
     syncedAt: null,
     parentID,
   };
-  const sorted = [...folders].sort((left, right) => (left.order || 0) - (right.order || 0));
-  const parentIndex = sorted.findIndex((folder) => folder.id === parentID);
+  const orderedFolders = [...folders].sort((left, right) => (left.order || 0) - (right.order || 0));
+  const parentIndex = orderedFolders.findIndex((folder) => folder.id === parentID);
   let insertAt = 0;
   if (parentIndex !== -1) {
     insertAt = parentIndex + 1;
-    while (insertAt < sorted.length && sorted[insertAt].parentID === parentID) insertAt++;
+    while (insertAt < orderedFolders.length && orderedFolders[insertAt].parentID === parentID)
+      insertAt++;
   }
-  return [...sorted.slice(0, insertAt), newFolder, ...sorted.slice(insertAt)].map(
+  return [...orderedFolders.slice(0, insertAt), newFolder, ...orderedFolders.slice(insertAt)].map(
     (folder, order) => ({ ...folder, order }),
   );
 };

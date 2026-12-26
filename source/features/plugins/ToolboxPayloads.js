@@ -7,7 +7,7 @@ import {
   TOOLBOX_RUN_PYTHON_SOURCE,
 } from "./Toolbox.js";
 
-const options = {
+const PACKAGE_LOADERS = {
   papaparse: () =>
     fetch("/payloads/100703.json")
       .then((response) => response.json())
@@ -80,7 +80,7 @@ async function validateLibraries(libraries = []) {
   if (new Set(libraries).size !== libraries.length)
     throw Error("libraries must not contain duplicate names.");
   return (
-    await Promise.all(libraries.map((library) => options[library]()))
+    await Promise.all(libraries.map((library) => PACKAGE_LOADERS[library]()))
   ).flatMap(
     ({ default: bundle }) =>
       bundle.libraries || [
@@ -208,7 +208,7 @@ async function validatePythonPackages(packages = []) {
   ];
 }
 
-export async function handleFunctionNameParams({ functionName, params }) {
+export async function buildToolboxPayload({ functionName, params }) {
   if (functionName === TOOLBOX_RUN_JS_FUNCTION.id)
     return {
       language: "javascript",
@@ -232,7 +232,7 @@ export async function handleFunctionNameParams({ functionName, params }) {
 }
 
 const formatBase64Size = (attachmentsLength) =>
-  `${((3 * attachmentsLength) / 4 / 1e6).toFixed(1)} MB`;
+  `${((3 * attachmentsLength) / 4 / 1_000_000).toFixed(1)} MB`;
 
 export function assertInlineContentFits({
   attachmentsLength,
@@ -260,9 +260,9 @@ export const estimateExecutionPayloadLength = (payload) =>
   );
 
 export const getMaxInlinePayloadLength = ({ runsOnServer }) =>
-  (runsOnServer ? 0x6400000 : 0x10000000) - 4194304;
+  (runsOnServer ? 100 * 1024 * 1024 : 256 * 1024 * 1024) - 4 * 1024 * 1024;
 
-const set = new Set(["http:", "https:"]);
+const WEB_PROTOCOLS = new Set(["http:", "https:"]);
 export const ToolboxPayloads = (url) => {
   let parsedURL;
   try {
@@ -270,7 +270,7 @@ export const ToolboxPayloads = (url) => {
   } catch {
     return "[invalid URL]";
   }
-  return set.has(parsedURL.protocol)
+  return WEB_PROTOCOLS.has(parsedURL.protocol)
     ? `${parsedURL.origin}${parsedURL.pathname}`
     : `[${parsedURL.protocol} URL]`;
 };

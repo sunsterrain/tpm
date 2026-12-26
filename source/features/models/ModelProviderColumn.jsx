@@ -42,11 +42,13 @@ export function ModelProviderColumn({
           });
         }}
         onDeleteModels={(event) => {
-          const set = new Set(event);
+          const selectedIDs = new Set(event);
           setCustomModels((previousCustomModels) =>
-            previousCustomModels.filter((previousCustomModel) => !set.has(previousCustomModel.id)),
+            previousCustomModels.filter(
+              (previousCustomModel) => !selectedIDs.has(previousCustomModel.id),
+            ),
           );
-          if (set.has(selectedModelID)) {
+          if (selectedIDs.has(selectedModelID)) {
             setSelectedModelID(null);
           }
         }}

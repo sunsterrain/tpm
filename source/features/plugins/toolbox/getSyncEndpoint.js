@@ -26,13 +26,13 @@ function getRolloutPercentage(cloudUser) {
 }
 
 function getUserRolloutBucket(userID) {
-  const text = "dedicated-sync:" + String(userID);
-  let number = 0x811c9dc5;
-  for (let index = 0; index < text.length; index++) {
-    number ^= text.charCodeAt(index);
-    number = Math.imul(number, 0x1000193);
+  const hashInput = "dedicated-sync:" + String(userID);
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < hashInput.length; index++) {
+    hash ^= hashInput.charCodeAt(index);
+    hash = Math.imul(hash, 0x1000193);
   }
-  return (number >>> 0) % 100;
+  return (hash >>> 0) % 100;
 }
 
 function getRolledOutDedicatedEndpoint() {

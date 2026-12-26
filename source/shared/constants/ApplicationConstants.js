@@ -279,7 +279,7 @@ export const READ_KB_DOCUMENT_PLUGIN = {
   internalPlugin: true,
 };
 
-export const ApplicationConstants = 5e3;
+export const ApplicationConstants = 5000;
 export const SEARCH_KB_PLUGIN_ID = "search_training_data";
 export const SEARCH_KB_PLUGIN = {
   uuid: "b7092a68-6d4e-46ae-af34-f2c12a95a5ef",

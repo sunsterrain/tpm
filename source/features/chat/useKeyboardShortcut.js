@@ -17,19 +17,20 @@ export function useKeyboardShortcut(
       try {
         let eventCode;
         const parts = text.toLowerCase().replace(/\s+/g, "").split("+");
-        let list = keyCodeToKey[event.keyCode]
+        let pressedKey = keyCodeToKey[event.keyCode]
           ? keyCodeToKey[event.keyCode]
           : event.key?.toLowerCase();
         if (
           event.altKey &&
-          list &&
-          (list.length > 1 || !/^[a-z0-9]$/.test(list))
+          pressedKey &&
+          (pressedKey.length > 1 || !/^[a-z0-9]$/.test(pressedKey))
         ) {
           eventCode = event.code;
-          list = eventCode?.toLowerCase().replace("key", "") || list;
+          pressedKey =
+            eventCode?.toLowerCase().replace("key", "") || pressedKey;
         }
-        if (!list) return;
-        const part = parts[parts.length - 1];
+        if (!pressedKey) return;
+        const mainKey = parts[parts.length - 1];
         const hasCtrl = parts.includes("ctrl") || parts.includes("mod");
         const hasAlt = parts.includes("alt") || parts.includes("option");
         const hasShift = parts.includes("shift");
@@ -41,7 +42,7 @@ export function useKeyboardShortcut(
           (!(hasCtrl || hasCmd) || event.ctrlKey || event.metaKey) &&
           (!hasAlt || event.altKey) &&
           (!hasShift || event.shiftKey) &&
-          list === part &&
+          pressedKey === mainKey &&
           (enableOnFormTags ||
             !["INPUT", "TEXTAREA"].includes(event.target.tagName))
         ) {

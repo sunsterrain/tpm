@@ -76,7 +76,7 @@ export const parseGeminiCandidates = (parsed) => {
         type: getGeminiPartType(part),
       });
       if (part.functionCall) {
-        const options = {
+        const toolCall = {
           id,
           type: "function",
           function: {
@@ -89,7 +89,7 @@ export const parseGeminiCandidates = (parsed) => {
               }
             : {}),
         };
-        toolCalls.push(options);
+        toolCalls.push(toolCall);
         return;
       }
       if (typeof part.text == "string") {
@@ -106,7 +106,7 @@ export const parseGeminiCandidates = (parsed) => {
         return;
       }
       if (part.inlineData) {
-        const text =
+        const fallbackFileName =
           `file-${Date.now()}` +
           (part.inlineData?.mimeType
             ? `.${getExtensionFromMimeType(part.inlineData?.mimeType)}`
@@ -116,7 +116,7 @@ export const parseGeminiCandidates = (parsed) => {
             id,
             type: "tm_image_file",
             metadata: {
-              name: text,
+              name: fallbackFileName,
               type: part.inlineData.mimeType,
               base64: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`,
               ...(part.thoughtSignature
@@ -131,7 +131,7 @@ export const parseGeminiCandidates = (parsed) => {
             id,
             type: "tm_blob_file",
             metadata: {
-              name: text,
+              name: fallbackFileName,
               base64: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`,
               ...(part.thoughtSignature
                 ? {
@@ -200,7 +200,7 @@ export const parseGeminiCandidates = (parsed) => {
       };
     }
   });
-  const joined = parts
+  const thoughtText = parts
     .filter((part) => part.thought && part.text)
     .map((part) => part.text)
     .join("\n\n");
@@ -245,7 +245,7 @@ export const parseGeminiCandidates = (parsed) => {
         : ["SAFETY", "PROHIBITED_CONTENT"].includes(finishReason)
           ? "incomplete"
           : finishReason,
-    reasoning_content: joined,
+    reasoning_content: thoughtText,
     groundingMetadata,
     metaBlobs,
   };

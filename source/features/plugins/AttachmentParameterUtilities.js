@@ -47,7 +47,7 @@ export const annotateAttachmentParameters = (parameters) => {
   };
   for (const attachmentParameterName of attachmentParameterNames) {
     const option = properties[attachmentParameterName];
-    const joined = [
+    const description = [
       option.description,
       "Pass an attachment id from the <CHAT_ATTACHMENTS> list.",
     ]
@@ -57,7 +57,7 @@ export const annotateAttachmentParameters = (parameters) => {
       option.type === "array"
         ? {
             ...option,
-            description: joined,
+            description: description,
             items: {
               ...option.items,
               type: "string",
@@ -65,7 +65,7 @@ export const annotateAttachmentParameters = (parameters) => {
           }
         : {
             ...option,
-            description: joined,
+            description: description,
             type: "string",
           };
   }

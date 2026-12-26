@@ -35,7 +35,7 @@ function checkIsStale({ isFirstParty, loadedSHA, loadedBuildTime, serverSHA, ser
     parsedVersionNumber !== null &&
     versionNumber !== null &&
     serverSHA !== loadedSHA &&
-    versionNumber - parsedVersionNumber > 12096e5
+    versionNumber - parsedVersionNumber > 1_209_600_000
   );
 }
 
@@ -117,7 +117,7 @@ function useStaleVersionCheck({ isFirstParty, loadedSHA }) {
     };
     const startInterval = () => {
       if (intervalID === null) {
-        intervalID = window.setInterval(interval, 36e5);
+        intervalID = window.setInterval(interval, 3_600_000);
       }
     };
     const handleVisibilitychange = () => {
@@ -171,7 +171,7 @@ function StaleVersionReloadDialog() {
   useEffect(() => {
     const modalElement = dialogElement?.closest('[data-element-id="pop-up-modal"]');
     if (!mustReload || !modalElement) return;
-    const set = new Set();
+    const disabledElements = new Set();
     const items = [];
     for (
       let index = modalElement;
@@ -185,7 +185,7 @@ function StaleVersionReloadDialog() {
           .filter((siblingElement) => siblingElement !== item && !siblingElement.inert)
           .forEach((siblingElement) => {
             siblingElement.inert = true;
-            set.add(siblingElement);
+            disabledElements.add(siblingElement);
           });
       });
     };
@@ -231,7 +231,7 @@ function StaleVersionReloadDialog() {
     return () => {
       mutationObserver.disconnect();
       window.removeEventListener("keydown", handleKeydown, true);
-      set.forEach((item) => {
+      disabledElements.forEach((item) => {
         item.inert = false;
       });
     };

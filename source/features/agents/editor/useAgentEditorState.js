@@ -3,11 +3,11 @@ import { useGenerator } from "../../chat/generation/useGenerator.js";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useModelToAutoFillCharacter } from "../../models/modelPreferences.js";
 import { emptyAgentDefaults, pickRandomAvatarUrl } from "../agentsPageHelpers.js";
-import { isSkillPlugin } from "../skills.js";
 import { defaultModelParameters } from "../../models/modelDefaults.js";
 import { DEFAULT_SPEECH_SETTINGS } from "../../settings/settingsDefaults.js";
 import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
 import { useAgentEditorActions } from "./useAgentEditorActions.jsx";
+import { useAgentPluginChoices } from "./useAgentPluginChoices.js";
 
 export function useAgentEditorState({
   allPlugins,
@@ -80,35 +80,10 @@ export function useAgentEditorState({
   const [isEnforceAssignedPlugins, setIsEnforceAssignedPlugins] = useState(
     character?.isEnforceAssignedPlugins || emptyAgentDefaults.isEnforceAssignedPlugins,
   );
-  const assignedPluginList = useMemo(() => {
-    const set = new Set((allPlugins || []).map((plugin) => plugin.uuid).filter(Boolean));
-    const idSet = new Set((allPlugins || []).map((plugin) => plugin.id).filter(Boolean));
-    return Object.values(assignedPlugins || {}).filter(
-      (assignedPlugin) =>
-        !!assignedPlugin &&
-        (assignedPlugin.uuid ? !set.has(assignedPlugin.uuid) : !idSet.has(assignedPlugin.id)),
-    );
-  }, [assignedPlugins, allPlugins]);
-  const pluginChoices = useMemo(() => {
-    const items = allPlugins || [];
-    return {
-      modelTools: items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
-      mcp: items.filter(
-        (item) =>
-          item.pluginType === "PLUGIN_TYPE_MCP" || item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
-      ),
-      skills: items.filter((item) => isSkillPlugin(item)),
-      plugins: items
-        .filter(
-          (item) =>
-            item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
-            item.pluginType !== "PLUGIN_TYPE_MCP" &&
-            item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
-            !isSkillPlugin(item),
-        )
-        .sort((left, right) => Number(!!right.internalPlugin) - Number(!!left.internalPlugin)),
-    };
-  }, [allPlugins]);
+  const { assignedPluginList, pluginChoices } = useAgentPluginChoices({
+    allPlugins,
+    assignedPlugins,
+  });
   const [isEnforceSpeechSettings, setIsEnforceSpeechSettings] = useState(
     character?.isEnforceSpeechSettings || emptyAgentDefaults.isEnforceSpeechSettings,
   );

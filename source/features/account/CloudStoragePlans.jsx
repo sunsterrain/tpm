@@ -91,7 +91,7 @@ export function CloudStoragePlans({ showExpandControl = true }) {
     }
     setIsStartingCheckout(false);
   };
-  const columnNode = (
+  const planCard = (
     <CloudStoragePlanCard
       showExpandControl={showExpandControl}
       setUsePaddle={setUsePaddle}
@@ -116,9 +116,9 @@ export function CloudStoragePlans({ showExpandControl = true }) {
         </Text>
         <SummaryChevron />
       </SettingsSectionSummaryLine>
-      {columnNode}
+      {planCard}
     </StorageUpgradeDetails>
   ) : (
-    columnNode
+    planCard
   );
 }

@@ -6,7 +6,7 @@ import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import {
   resolveProviderEndpoints,
   getDefaultProviderSettings,
-  handleProviderInfoWithSettingsTestModel,
+  testProviderConnection,
 } from "./ProviderCatalog.js";
 import { useGenerator } from "../chat/generation/useGenerator.js";
 import { useProviders } from "./useProviders.js";
@@ -71,7 +71,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           });
         },
       });
-      await handleProviderInfoWithSettingsTestModel({
+      await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
         testModel: ({ modelID }) =>
           generator.getFirstResponseMessage({
@@ -112,7 +112,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
       setHasJustSaved(true);
       setTimeout(() => {
         setHasJustSaved(false);
-      }, 5e3);
+      }, 5000);
       if (onCompleted) {
         onCompleted();
       }

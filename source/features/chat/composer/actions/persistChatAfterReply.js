@@ -39,7 +39,7 @@ export async function persistChatAfterReply(
   args,
   { queuedMessages, attachments } = {},
 ) {
-  let list;
+  let messagesToSave;
   if (!persisted) {
     setPersisted(true);
     if (isTemporaryChat) await onTemporaryChatStarted(chatID);
@@ -89,13 +89,13 @@ export async function persistChatAfterReply(
     }
     return;
   }
-  const items = [...(persisted ? [] : getWelcomeMessages()), ...messages];
+  const savedMessages = [...(persisted ? [] : getWelcomeMessages()), ...messages];
   showRecentMessages();
   if (isMultiModel) {
     if (isMultiModelResponseShown) {
       const activeResponseGenerators = getActiveResponseGenerators();
-      list = structuredClone([...items]);
-      for (const response of list[list.length - 1].responses) {
+      messagesToSave = structuredClone([...savedMessages]);
+      for (const response of messagesToSave[messagesToSave.length - 1].responses) {
         if (activeResponseGenerators[response.id]) {
           [initialMessage, ...(queuedMessages || [])].forEach((queuedMessage) => {
             activeResponseGenerators[response.id].addToQueue(queuedMessage);
@@ -110,24 +110,24 @@ export async function persistChatAfterReply(
           },
         ];
       }
-    } else list = [...items, initialMessage];
-    persistMessages(list);
-    requestMultiResponses(list, {
+    } else messagesToSave = [...savedMessages, initialMessage];
+    persistMessages(messagesToSave);
+    requestMultiResponses(messagesToSave, {
       queuedMessages,
     });
   } else {
-    list = [...items, initialMessage];
-    persistMessages(list);
-    getMainResponse(list, {
+    messagesToSave = [...savedMessages, initialMessage];
+    persistMessages(messagesToSave);
+    getMainResponse(messagesToSave, {
       queuedMessages,
     });
   }
   if (!chatTitle && automaticTitle) {
-    getChatTitle(list);
+    getChatTitle(messagesToSave);
   }
   if (isMultiModelResponseShown) scrollChatThrottled();
   else {
-    const messagesSnapshot = list;
+    const messagesSnapshot = messagesToSave;
     setTimeout(() => {
       const role = messagesSnapshot[messagesSnapshot.length - 1]?.role;
       if (!(role !== "user" && streaming)) {

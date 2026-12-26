@@ -132,7 +132,7 @@ export const mergeTextContentsWithCitations = (textContents) => {
       )
         continue;
       block.textAnnotations = block.textAnnotations || [];
-      const options = {
+      const searchSource = {
         type: "tm_web_search_source",
         apiType: "anthropic",
         startIndex:
@@ -142,12 +142,12 @@ export const mergeTextContentsWithCitations = (textContents) => {
         originalAnnotation: textContent.citations,
       };
       for (const citation of textContent.citations)
-        options.sources.push({
+        searchSource.sources.push({
           title: citation.title,
           url: citation.url,
           snippet: citation.cited_text,
         });
-      block.textAnnotations.push(options);
+      block.textAnnotations.push(searchSource);
     }
     flushTextBlock();
     return items;

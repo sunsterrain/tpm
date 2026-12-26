@@ -48,10 +48,10 @@ export function useVisibleChats({
       folders
         .filter((folder) => areParentsOpen(folder))
         .filter((folder) => {
-          const list = chatsByFolder[folder.id] || [];
+          const folderChats = chatsByFolder[folder.id] || [];
           return (
             (!searchText && !tags.length && !selectedModelIDs.length && !viewArchivedChats) ||
-            !!list.length
+            !!folderChats.length
           );
         }),
     [folders, chatsByFolder, areParentsOpen, searchText, tags, selectedModelIDs, viewArchivedChats],

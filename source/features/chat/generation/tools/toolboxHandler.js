@@ -1,5 +1,5 @@
 import {
-  handleFunctionNameParams,
+  buildToolboxPayload,
   estimateExecutionPayloadLength,
   getMaxInlinePayloadLength,
   assertInlineContentFits,
@@ -44,7 +44,7 @@ export async function toolboxHandler({
     const pluginSettingValues = await this.getPluginSettingValuesByUUID?.(
       TOOLBOX_PLUGIN.uuid,
     );
-    handleFunctionNameParamsResult = await handleFunctionNameParams({
+    handleFunctionNameParamsResult = await buildToolboxPayload({
       functionName: targetPluginFunction.openaiSpec.name,
       params: inputParams,
     });

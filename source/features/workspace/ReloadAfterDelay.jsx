@@ -9,7 +9,7 @@ export function ReloadAfterDelay() {
   useEffect(() => {
     setTimeout(() => {
       window.location.reload();
-    }, 1e4);
+    }, 10_000);
   }, []);
   return (
     <FullScreenMessage gap="6" fill="grayFaint">

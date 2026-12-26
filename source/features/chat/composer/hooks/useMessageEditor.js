@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import * as Lodash from "lodash";
-import { handleContentAttachments } from "../../../attachments/AttachmentReferenceResolver.js";
+import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.js";
 
 export function useMessageEditor({
   attachmentRegistry,
@@ -74,7 +74,7 @@ export function useMessageEditor({
                   );
                   if (messageToEdit.role !== "assistant") {
                     setDraftAttachments(
-                      handleContentAttachments({
+                      resolveContentAttachments({
                         content: messageToEdit.content,
                         attachments: attachmentRegistry,
                       })?.filter?.((item) => item.type !== "text") || [],

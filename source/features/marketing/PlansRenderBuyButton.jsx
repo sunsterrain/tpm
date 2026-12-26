@@ -15,23 +15,29 @@ import {
   PlansTableSection,
 } from "./PlansRenderBuyButtonElements.jsx";
 
-export function PlansRenderBuyButton({ plans, renderBuyButton }) {
-  const { i18n, _ } = useLingui();
-  const checkCircleFilledIconNode = (
+const STICKY_HEADER_CLASS = "sticky top-0 z-10 bg-white dark:bg-[#09090b]";
+const COMPARED_PLAN_IDS = ["standard", "extended", "premium"];
+
+// Tick or cross that says whether a plan has the feature
+function PlanFeatureAvailability({ isIncluded }) {
+  const { _: translate } = useLingui();
+  return isIncluded ? (
     <PlanIncludedIcon
-      aria-label={_({
+      aria-label={translate({
         id: "C4qYgu" /* Included */,
       })}
     />
-  );
-  const widthHeightNode = (
+  ) : (
     <PlanExcludedIcon
-      aria-label={_({
+      aria-label={translate({
         id: "JQUXsv" /* Not included */,
       })}
     />
   );
-  const text = "sticky top-0 z-10 bg-white dark:bg-[#09090b]";
+}
+
+export function PlansRenderBuyButton({ plans, renderBuyButton }) {
+  const { i18n } = useLingui();
   return (
     <PlansTableSection>
       <PlansTable>
@@ -40,19 +46,15 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
             <TableHeader
               px="2"
               py="3"
-              className={joinClassNames("w-2/5 sm:px-3", text)}
+              className={joinClassNames("w-2/5 sm:px-3", STICKY_HEADER_CLASS)}
             />
             {plans.map((plan) => (
               <PlanHeaderCell
-                className={joinClassNames("sm:px-3", text)}
+                className={joinClassNames("sm:px-3", STICKY_HEADER_CLASS)}
                 key={plan.id}
               >
                 <Stack space="2">
-                  <Stack
-                    textSize="sm"
-                    className="sm:text-base"
-                    weight="semibold"
-                  >
+                  <Stack textSize="sm" className="sm:text-base" weight="semibold">
                     {plan.name}
                   </Stack>
                   {renderBuyButton ? renderBuyButton(plan) : null}
@@ -69,21 +71,13 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
               </PlanFeatureGroupCell>
             </tr>,
             ...planFeature.features.map((feature, index) => {
-              const className = index
-                ? "border-t border-slate-100 dark:border-zinc-800"
-                : "";
+              const rowBorderClass = index ? "border-t border-slate-100 dark:border-zinc-800" : "";
               return (
                 <tr key={feature.name.id}>
-                  <PlanFeatureCell
-                    className={joinClassNames("sm:px-4 sm:py-3", className)}
-                  >
+                  <PlanFeatureCell className={joinClassNames("sm:px-4 sm:py-3", rowBorderClass)}>
                     <span
-                      data-tooltip-id={
-                        feature.tooltip ? PRICING_TOOLTIP_ID : undefined
-                      }
-                      data-tooltip-content={
-                        feature.tooltip ? i18n._(feature.tooltip) : undefined
-                      }
+                      data-tooltip-id={feature.tooltip ? PRICING_TOOLTIP_ID : undefined}
+                      data-tooltip-content={feature.tooltip ? i18n._(feature.tooltip) : undefined}
                       className={
                         feature.tooltip
                           ? "underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
@@ -93,36 +87,17 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                       {i18n._(feature.name)}
                     </span>
                   </PlanFeatureCell>
-                  <TableCell
-                    layout="center"
-                    px="2"
-                    py="2.5"
-                    className={joinClassNames("sm:px-3 sm:py-3", className)}
-                  >
-                    {feature.standard
-                      ? checkCircleFilledIconNode
-                      : widthHeightNode}
-                  </TableCell>
-                  <TableCell
-                    layout="center"
-                    px="2"
-                    py="2.5"
-                    className={joinClassNames("sm:px-3 sm:py-3", className)}
-                  >
-                    {feature.extended
-                      ? checkCircleFilledIconNode
-                      : widthHeightNode}
-                  </TableCell>
-                  <TableCell
-                    layout="center"
-                    px="2"
-                    py="2.5"
-                    className={joinClassNames("sm:px-3 sm:py-3", className)}
-                  >
-                    {feature.premium
-                      ? checkCircleFilledIconNode
-                      : widthHeightNode}
-                  </TableCell>
+                  {COMPARED_PLAN_IDS.map((planID) => (
+                    <TableCell
+                      key={planID}
+                      layout="center"
+                      px="2"
+                      py="2.5"
+                      className={joinClassNames("sm:px-3 sm:py-3", rowBorderClass)}
+                    >
+                      <PlanFeatureAvailability isIncluded={feature[planID]} />
+                    </TableCell>
+                  ))}
                 </tr>
               );
             }),

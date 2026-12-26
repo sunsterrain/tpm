@@ -30,16 +30,16 @@ import {
 export const DEFAULT_SPEECH_VOLUME = 1;
 function stripMarkdown(text) {
   if (typeof text != "string") return text;
-  let replaced = text.replace(/^#+\s(.*)/gm, "$1");
-  replaced = replaced.replace(/\*\*(.*)\*\*/g, "$1");
-  replaced = replaced.replace(/__(.*)__/g, "$1");
-  replaced = replaced.replace(/\*(.*?)\*/g, "$1");
-  replaced = replaced.replace(/_(.*?)_/g, "$1");
-  replaced = replaced.replace(/~~(.*?)~~/g, "$1");
-  replaced = replaced.replace(/^[ \t]*>+(\s>+)*\s?/gm, "");
-  replaced = replaced.replace(/^[ \t]*[*\-+]\s+/gm, "");
-  replaced = replaced.replace(/^[ \t]*(\d+)\.\s+/gm, "$1 ");
-  return replaced.replace(/`(.+?)`/g, "$1");
+  let plainText = text.replace(/^#+\s(.*)/gm, "$1");
+  plainText = plainText.replace(/\*\*(.*)\*\*/g, "$1");
+  plainText = plainText.replace(/__(.*)__/g, "$1");
+  plainText = plainText.replace(/\*(.*?)\*/g, "$1");
+  plainText = plainText.replace(/_(.*?)_/g, "$1");
+  plainText = plainText.replace(/~~(.*?)~~/g, "$1");
+  plainText = plainText.replace(/^[ \t]*>+(\s>+)*\s?/gm, "");
+  plainText = plainText.replace(/^[ \t]*[*\-+]\s+/gm, "");
+  plainText = plainText.replace(/^[ \t]*(\d+)\.\s+/gm, "$1 ");
+  return plainText.replace(/`(.+?)`/g, "$1");
 }
 
 function SpeechSourcePlayer({

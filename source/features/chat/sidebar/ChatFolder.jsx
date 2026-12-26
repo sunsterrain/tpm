@@ -91,8 +91,8 @@ export const ChatFolder = ({
   const folderTitle = localizeExamplesFolderTitle(folder);
   useEffect(() => {
     if (spanRef.current) {
-      const current = spanRef.current;
-      setIsTitleTruncated(current.scrollWidth > current.clientWidth);
+      const titleElement = spanRef.current;
+      setIsTitleTruncated(titleElement.scrollWidth > titleElement.clientWidth);
     }
   }, [folderTitle]);
   return (

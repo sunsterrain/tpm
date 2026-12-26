@@ -14,10 +14,10 @@ function getHostFromText(text) {
 }
 
 export function WebSearchSources({ sources, onClick }) {
-  const items = Array.isArray(sources) ? sources.filter(Boolean) : [];
-  const length = items.length;
-  const sliced = items.slice(0, 3);
-  if (length) {
+  const sourceList = Array.isArray(sources) ? sources.filter(Boolean) : [];
+  const sourceCount = sourceList.length;
+  const previewSources = sourceList.slice(0, 3);
+  if (sourceCount) {
     return (
       <WebSearchSourcesFrame
         type="button"
@@ -28,7 +28,7 @@ export function WebSearchSources({ sources, onClick }) {
         }}
       >
         <InlineRow>
-          {sliced.map((item, index) => {
+          {previewSources.map((item, index) => {
             const url = item.url;
             const faviconDomain = item.faviconDomain || getHostFromText(url);
             const src = faviconDomain
@@ -51,9 +51,9 @@ export function WebSearchSources({ sources, onClick }) {
         <Text truncate>
           <Trans id="sBJ5MF" /* Sources */ />
         </Text>
-        {length > sliced.length ? (
+        {sourceCount > previewSources.length ? (
           <Text scale="xs" weight="bold" tone="grayMuted">
-            +{length - sliced.length}
+            +{sourceCount - previewSources.length}
           </Text>
         ) : null}
       </WebSearchSourcesFrame>

@@ -16,14 +16,14 @@ export const addGroundingCitations = ({
 }) => {
   try {
     if (!groundingMetadata || typeof groundingMetadata != "object") return null;
-    const items = Array.isArray(groundingMetadata.groundingSupports)
+    const groundingSupports = Array.isArray(groundingMetadata.groundingSupports)
       ? groundingMetadata.groundingSupports
       : [];
-    if (!items.length) return null;
+    if (!groundingSupports.length) return null;
     const groundingChunks = Array.isArray(groundingMetadata.groundingChunks)
       ? groundingMetadata.groundingChunks
       : [];
-    return items.map((originalAnnotation) => {
+    return groundingSupports.map((originalAnnotation) => {
       const indicesMatchText =
         textContent.substring(
           originalAnnotation.segment?.startIndex || 0,

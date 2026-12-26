@@ -43,16 +43,18 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
 </skill_content>`);
   this.activatedSkillNames.add(name);
   const skill = skillPlugin.skill || {};
-  const items = Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : [];
+  const resources = Array.isArray(skill.resourcesIndex)
+    ? skill.resourcesIndex
+    : [];
   const resourceLines = ["", `Skill scope: skill://${name}`];
-  if (items.length > 0) {
+  if (resources.length > 0) {
     resourceLines.push(
       "Resource paths are relative to this scope. Use read_skill_resource to load any of the following resources on demand:",
       "<skill_resources>",
-      ...items.map((item) => {
-        const text =
+      ...resources.map((item) => {
+        const sizeAttribute =
           typeof item?.size == "number" ? ` size="${item.size}"` : "";
-        return `  <file path="${item?.path || ""}"${text} />`;
+        return `  <file path="${item?.path || ""}"${sizeAttribute} />`;
       }),
       "</skill_resources>",
     );

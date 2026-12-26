@@ -10,13 +10,13 @@ export const redactRequestBody = (body) => {
     typeof URLSearchParams !== "undefined" &&
     body instanceof URLSearchParams
   ) {
-    const uRLSearchParams = new URLSearchParams(body);
+    const urlSearchParams = new URLSearchParams(body);
     for (const item of SENSITIVE_BODY_KEYS) {
-      if (uRLSearchParams.has(item)) {
-        uRLSearchParams.set(item, REDACTED_PLACEHOLDER);
+      if (urlSearchParams.has(item)) {
+        urlSearchParams.set(item, REDACTED_PLACEHOLDER);
       }
     }
-    return uRLSearchParams.toString();
+    return urlSearchParams.toString();
   }
   if (typeof body == "object") return redactBodyObject(body);
   if (typeof body == "string") {
@@ -26,15 +26,15 @@ export const redactRequestBody = (body) => {
         return JSON.stringify(redactBodyObject(parsed));
     } catch {
       try {
-        const uRLSearchParams = new URLSearchParams(body);
+        const urlSearchParams = new URLSearchParams(body);
         let hasRedacted = false;
         for (const item of SENSITIVE_BODY_KEYS) {
-          if (uRLSearchParams.has(item)) {
-            uRLSearchParams.set(item, REDACTED_PLACEHOLDER);
+          if (urlSearchParams.has(item)) {
+            urlSearchParams.set(item, REDACTED_PLACEHOLDER);
             hasRedacted = true;
           }
         }
-        if (hasRedacted) return uRLSearchParams.toString();
+        if (hasRedacted) return urlSearchParams.toString();
       } catch {}
     }
   }

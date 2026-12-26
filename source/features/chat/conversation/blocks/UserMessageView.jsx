@@ -2,7 +2,7 @@ import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
 import { ImageBlock } from "../ImageContentBlock.jsx";
 import { ATTACHMENT_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.js";
 import {
-  handleContentAttachments,
+  resolveContentAttachments,
   ATTACHMENT_REF_TYPE,
 } from "../../../attachments/AttachmentReferenceResolver.js";
 import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.jsx";
@@ -12,7 +12,7 @@ import { UserMessageBlocks } from "./UserMessageBlocks.jsx";
 export function UserMessageView({ content, isEditting, fontSize }) {
   const { attachmentRegistry } = useAttachmentViewer();
   const items = Array.isArray(content)
-    ? handleContentAttachments({
+    ? resolveContentAttachments({
         content,
         attachments: attachmentRegistry,
       }).filter(
@@ -21,7 +21,7 @@ export function UserMessageView({ content, isEditting, fontSize }) {
           item.type === ATTACHMENT_REF_TYPE,
       )
     : [];
-  const text = Array.isArray(content)
+  const messageText = Array.isArray(content)
     ? content.find((item) => item.type === "text")?.text
     : content.trim() || "";
   return (
@@ -37,7 +37,7 @@ export function UserMessageView({ content, isEditting, fontSize }) {
           ))}
         </UserMessageBlocks>
       ) : null}
-      {text ? (
+      {messageText ? (
         <div
           data-element-id="user-message"
           dir="auto"
@@ -54,7 +54,7 @@ export function UserMessageView({ content, isEditting, fontSize }) {
             "bg-[color:var(--brand-color,#2563eb)]",
           )}
         >
-          <div>{text}</div>
+          <div>{messageText}</div>
         </div>
       ) : null}
     </Column>

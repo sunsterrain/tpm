@@ -1,10 +1,10 @@
 import { v4 as uuidv4 } from "uuid";
 
-export const REFERRAL_BONUS_CAP_TOKENS = 1e10;
+export const REFERRAL_BONUS_CAP_TOKENS = 10_000_000_000;
 export const REFERRAL_FRIENDS_PURCHASED_THRESHOLD = 3;
-export const TWO_WEEKS_MS = 12096e5;
+export const TWO_WEEKS_MS = 1_209_600_000;
 export function roundToBillions(amount) {
-  return amount ? Math.round((amount / 1e9) * 100) / 100 : 0;
+  return amount ? Math.round((amount / 1_000_000_000) * 100) / 100 : 0;
 }
 
 function maskEmail(text) {

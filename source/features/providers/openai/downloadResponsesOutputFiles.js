@@ -11,10 +11,10 @@ export const downloadResponsesOutputFiles = async ({
   headers = {},
 }) => {
   if (!Array.isArray(content)) return [];
-  const replaced =
+  const baseURL =
     endpoint?.replace(/\/responses$/, "") || "https://api.openai.com/v1";
-  const items = [];
-  const set = new Set();
+  const outputFiles = [];
+  const seenFileIDs = new Set();
   for (const item of content) {
     for (const textAnnotation of item?.textAnnotations || []) {
       if (
@@ -23,9 +23,9 @@ export const downloadResponsesOutputFiles = async ({
       ) {
         const { container_id, file_id, filename } =
           textAnnotation.originalAnnotation;
-        if (container_id && file_id && !set.has(file_id)) {
-          set.add(file_id);
-          items.push({
+        if (container_id && file_id && !seenFileIDs.has(file_id)) {
+          seenFileIDs.add(file_id);
+          outputFiles.push({
             container_id,
             file_id,
             filename: filename || textAnnotation.fileName || "file",
@@ -34,11 +34,11 @@ export const downloadResponsesOutputFiles = async ({
       }
     }
   }
-  if (items.length === 0) return [];
+  if (outputFiles.length === 0) return [];
   const downloadedFiles = [];
-  for (const item of items) {
+  for (const item of outputFiles) {
     try {
-      const fileURL = `${replaced}/containers/${item.container_id}/files/${item.file_id}/content`;
+      const fileURL = `${baseURL}/containers/${item.container_id}/files/${item.file_id}/content`;
       const fileResponse = await fetchUrl(fileURL, {
         method: "GET",
         headers,
@@ -57,7 +57,7 @@ export const downloadResponsesOutputFiles = async ({
       const type = contentType?.startsWith("image/")
         ? "tm_image_file"
         : "tm_blob_file";
-      const options = {
+      const outputFile = {
         id: uuidv4(),
         type,
         text: `[File Attachment: ${item.filename} (${contentType})]`,
@@ -71,7 +71,7 @@ export const downloadResponsesOutputFiles = async ({
           containerID: item.container_id,
         },
       };
-      downloadedFiles.push(options);
+      downloadedFiles.push(outputFile);
     } catch (error) {
       console.error(`Error downloading file ${item.file_id}:`, error);
     }

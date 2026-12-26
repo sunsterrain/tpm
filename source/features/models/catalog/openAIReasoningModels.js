@@ -5,7 +5,7 @@ export const openAIReasoningModels = {
     modelID: "o1-pro",
     fastCheapFallback: "gpt-6-luna",
     title: "O1 Pro",
-    contextLength: 2e5,
+    contextLength: 200_000,
     source: "OpenAI",
     details:
       "Version of o1 with more compute for better responses. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -32,7 +32,7 @@ export const openAIReasoningModels = {
     modelID: "codex-mini-latest",
     fastCheapFallback: "gpt-6-luna",
     title: "Codex Mini",
-    contextLength: 2e5,
+    contextLength: 200_000,
     source: "OpenAI",
     details:
       "Fast reasoning model optimized for the Codex CLI. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -60,7 +60,7 @@ export const openAIReasoningModels = {
     modelID: "gpt-4o-search-preview",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-4o Search Preview",
-    contextLength: 128e3,
+    contextLength: 128_000,
     source: "OpenAI",
     details:
       "A preview version of GPT-4o optimized for real-time web search capabilities, providing up-to-date information retrieval.",
@@ -81,7 +81,7 @@ export const openAIReasoningModels = {
     modelID: "gpt-4o-mini-search-preview",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-4o Mini Search Preview",
-    contextLength: 128e3,
+    contextLength: 128_000,
     source: "OpenAI",
     details:
       "A cost-effective, smaller version of GPT-4o optimized for real-time web search, balancing performance and efficiency.",
@@ -102,7 +102,7 @@ export const openAIReasoningModels = {
     modelID: "o3-mini",
     fastCheapFallback: "gpt-6-luna",
     title: "O3 Mini",
-    contextLength: 2e5,
+    contextLength: 200_000,
     source: "OpenAI",
     details:
       "The new cost-efficient reasoning model that’s optimized for coding, math, and science. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -129,7 +129,7 @@ export const openAIReasoningModels = {
     modelID: "o1",
     fastCheapFallback: "gpt-6-luna",
     title: "O1",
-    contextLength: 2e5,
+    contextLength: 200_000,
     source: "OpenAI",
     details:
       "The new reasoning model for complex tasks that require broad general knowledge. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -157,7 +157,7 @@ export const openAIReasoningModels = {
     modelID: "o1-preview",
     fastCheapFallback: "gpt-6-luna",
     title: "O1 Preview",
-    contextLength: 128e3,
+    contextLength: 128_000,
     source: "OpenAI",
     details:
       "The new reasoning model for complex tasks that require broad general knowledge. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -185,7 +185,7 @@ export const openAIReasoningModels = {
     modelID: "o1-mini",
     fastCheapFallback: "gpt-6-luna",
     title: "O1 Mini",
-    contextLength: 128e3,
+    contextLength: 128_000,
     source: "OpenAI",
     details:
       "A fast, cost-efficient reasoning model tailored to coding, math, and science use cases. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -209,7 +209,7 @@ export const openAIReasoningModels = {
     modelID: "o4-mini",
     fastCheapFallback: "gpt-6-luna",
     title: "O4 Mini",
-    contextLength: 2e5,
+    contextLength: 200_000,
     source: "OpenAI",
     details:
       "A faster, more affordable reasoning model with exceptionally efficient performance in coding and visual tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -237,7 +237,7 @@ export const openAIReasoningModels = {
     modelID: "o3",
     fastCheapFallback: "gpt-6-luna",
     title: "O3",
-    contextLength: 2e5,
+    contextLength: 200_000,
     source: "OpenAI",
     details:
       "A powerful model for math, science, coding, and visual reasoning, excelling in technical writing and multi-step analytical problems. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -262,7 +262,7 @@ export const openAIReasoningModels = {
     modelID: "o3-pro",
     fastCheapFallback: "gpt-6-luna",
     title: "O3 Pro",
-    contextLength: 2e5,
+    contextLength: 200_000,
     source: "OpenAI",
     details:
       "Version of o3 with more compute for better responses. Note: This model always includes a thinking step, which uses additional thinking tokens.",

@@ -8,10 +8,10 @@ export const migrateUserCharacters = async () => {
   );
   if (!storedCharacters || !Array.isArray(storedCharacters)) return;
   let migratedCharacters = [...storedCharacters];
-  let number = 0;
+  let migratedCount = 0;
   migratedCharacters = migratedCharacters.map((migratedCharacter) => {
     if (migratedCharacter.type === "system") {
-      number += 1;
+      migratedCount += 1;
       return {
         ...migratedCharacter,
         id: "character-" + uuidv4(),
@@ -20,7 +20,7 @@ export const migrateUserCharacters = async () => {
     }
     return migratedCharacter;
   });
-  if (number > 0) {
+  if (migratedCount > 0) {
     console.log("Migrated characters", migratedCharacters.length);
     getLocalStorage().setItem(
       "TM_useUserCharacters",

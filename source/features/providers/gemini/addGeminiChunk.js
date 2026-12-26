@@ -18,7 +18,7 @@ export function addGeminiChunk({ parsed, message }) {
     geminiOutputOrder,
   } = parseGeminiCandidates(parsed);
   const activeGroundingMetadata = groundingMetadata || message?.groundingMetadata;
-  const list = addGroundingCitations({
+  const citedParts = addGroundingCitations({
     groundingMetadata,
     textContent: getMessageText(content),
   });
@@ -26,10 +26,10 @@ export function addGeminiChunk({ parsed, message }) {
     (message?.content || []).concat(content || []),
     "",
   ).map((adjacentTextPart) =>
-    adjacentTextPart.type === "text" && list?.length
+    adjacentTextPart.type === "text" && citedParts?.length
       ? {
           ...adjacentTextPart,
-          textAnnotations: list,
+          textAnnotations: citedParts,
         }
       : adjacentTextPart,
   );

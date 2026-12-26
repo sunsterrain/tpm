@@ -94,7 +94,7 @@ const ROUNDED = {
   xl: "rounded-xl",
 };
 
-const options = {
+const MARGIN_BOTTOM_CLASSES = {
   1: "mb-1",
   10: "mb-10",
   2: "mb-2",
@@ -445,7 +445,7 @@ export const TEXT_LOOKS = {
   nowrap: "whitespace-nowrap",
   rounded: ROUNDED,
   italic: "italic",
-  mb: options,
+  mb: MARGIN_BOTTOM_CLASSES,
   mt: MARGIN_TOP,
   my: MARGIN_Y,
   padding: PADDING,

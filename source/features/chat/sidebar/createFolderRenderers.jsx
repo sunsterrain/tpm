@@ -1,0 +1,128 @@
+import { FolderChatList } from "./FolderChatList.jsx";
+import { SidebarChatItem } from "./SidebarChatItem.jsx";
+import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { ChatFolder } from "./ChatFolder.jsx";
+import { FolderRenderHeader } from "./FolderRenderHeader.jsx";
+
+/** How the sidebar draws a folder, its heading and the chats inside it. */
+export function createFolderRenderers({
+  searchText,
+  resolvedSidebarTheme,
+  compactSidebarLine,
+  onToggleFavorite,
+  highlighted,
+  handleSelect,
+  chatID,
+  syncFailureReasonByChatID,
+  handleDelete,
+  onArchiveChat,
+  onUnarchiveChat,
+  onEditChatTitle,
+  globalLoading,
+  selectedChatIDs,
+  onCheck,
+  hostConfig,
+  handleSelectTag,
+  handleExport,
+  onDuplicateChat,
+  onOpenShareChatPopup,
+  handleOpenTagsPopup,
+  onProjectSettingsClick,
+  onCreateNewChatInFolder,
+  getAgentByID,
+  folderActions,
+  visibleChats,
+}) {
+  const {
+    handleMoveToFolder,
+    handleEdit,
+    handleDeleteFolder,
+    onMoveToFolder,
+    addSubfolder,
+    newFolderIDs,
+    forgetNewFolder,
+    savedFolderOpenState,
+    setSavedFolderOpenState,
+  } = folderActions;
+  const { chatsByFolder, visibleRangeByFolder, setVisibleRangeByFolder, visibleFolders } =
+    visibleChats;
+  const isSearchActive = searchText.trim().length >= 2;
+  const renderFolderChildren = (folderID, depth) => (
+    <FolderChatList
+      folderID={folderID}
+      depth={depth}
+      chats={chatsByFolder[folderID] || []}
+      visibleRange={visibleRangeByFolder[folderID]}
+      setVisibleRangeByFolder={setVisibleRangeByFolder}
+      isSearchActive={isSearchActive}
+      isAlwaysDark={resolvedSidebarTheme === "always-dark"}
+      compact={compactSidebarLine}
+      renderChat={(chat) => (
+        <SidebarChatItem
+          chat={chat}
+          onMoveToFolder={handleMoveToFolder}
+          thin={compactSidebarLine}
+          onToggleFavorite={onToggleFavorite}
+          highlightedTitle={highlighted[chat.id]?.title}
+          highlightedPreview={highlighted[chat.id]?.preview}
+          onSelect={handleSelect}
+          selected={chat.id === chatID}
+          syncFailureReason={syncFailureReasonByChatID?.get(chat.id)}
+          onDelete={handleDelete}
+          onArchive={onArchiveChat}
+          onUnarchive={onUnarchiveChat}
+          onEditName={onEditChatTitle}
+          loading={globalLoading[chat.id]}
+          checked={selectedChatIDs?.includes(chat.id)}
+          onCheck={onCheck}
+          overrideBotAvatarURL={
+            hostConfig && hostConfig.useLogoAsChatAvatar ? hostConfig.botAvatarURL : undefined
+          }
+          fallbackAvatarURL={hostConfig.botAvatarURL}
+          onSelectTag={handleSelectTag}
+          onExport={handleExport}
+          onDuplicate={onDuplicateChat}
+          onOpenShareChatPopup={onOpenShareChatPopup}
+          onOpenTagsPopup={handleOpenTagsPopup}
+          showShareMenu={isChatFeatureEnabled("actionButtons.share", hostConfig.chatFeatures)}
+          depth={depth}
+        />
+      )}
+    />
+  );
+  const renderHeader = (folder, dragHandle) => (
+    <ChatFolder
+      folder={folder}
+      depth={folder.depth}
+      onProjectSettingsClick={onProjectSettingsClick}
+      onEdit={handleEdit}
+      onDeleteFolder={handleDeleteFolder}
+      onMoveToFolder={onMoveToFolder}
+      dragHandle={dragHandle}
+      onAddNewChat={() => onCreateNewChatInFolder(folder)}
+      onAddNewFolder={() => addSubfolder(folder.id)}
+      getAgentByID={getAgentByID}
+      isNewlyCreated={newFolderIDs.has(folder.id)}
+      onEditStarted={() => forgetNewFolder(folder.id)}
+      open={savedFolderOpenState[folder.id] ?? false}
+      setOpen={(open) =>
+        setSavedFolderOpenState((previousSavedFolderOpenState) => ({
+          ...previousSavedFolderOpenState,
+          [folder.id]: open,
+        }))
+      }
+      compactStyle={compactSidebarLine}
+    />
+  );
+  const renderFolder = (folder) => (
+    <FolderRenderHeader folder={folder} renderHeader={renderHeader} key={folder.id}>
+      {savedFolderOpenState[folder.id] ? (
+        <>
+          {visibleFolders.filter((item) => item.parentID === folder.id).map(renderFolder)}
+          {renderFolderChildren(folder.id, folder.depth + 1)}
+        </>
+      ) : null}
+    </FolderRenderHeader>
+  );
+  return { renderFolderChildren, renderFolder };
+}

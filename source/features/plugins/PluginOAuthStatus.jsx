@@ -94,7 +94,7 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
             window.removeEventListener("message", handleMessage);
             setTimeout(() => {
               port.close();
-            }, 5e3);
+            }, 5000);
           }
         };
         window.addEventListener("message", handleMessage);

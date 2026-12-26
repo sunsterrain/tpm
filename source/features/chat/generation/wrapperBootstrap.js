@@ -1,5 +1,5 @@
 export function wrapperBootstrap() {
-  const map = new Map();
+  const sandboxes = new Map();
   window.addEventListener("message", (event) => {
     let parsedEventData;
     if (event.source === window.parent) {
@@ -17,14 +17,14 @@ export function wrapperBootstrap() {
         iframe.setAttribute("connectionallowlist", "()");
       }
       iframe.style.display = "none";
-      const options = {
+      const sandbox = {
         iframe,
         port,
         loaded: false,
         activeID: null,
       };
       const handleClosePort = (message) => {
-        map.delete(iframe.contentWindow);
+        sandboxes.delete(iframe.contentWindow);
         iframe.onload = null;
         iframe.onerror = null;
         if (message) {
@@ -40,12 +40,12 @@ export function wrapperBootstrap() {
         if (data?.type === "destroy") handleClosePort();
         else if (
           data?.type === "execute" &&
-          options.loaded &&
-          options.activeID === null &&
+          sandbox.loaded &&
+          sandbox.activeID === null &&
           typeof data.id == "string" &&
           typeof data.code == "string"
         ) {
-          options.activeID = data.id;
+          sandbox.activeID = data.id;
           iframe.contentWindow.postMessage(
             {
               type: "typingmind-plugin-execute",
@@ -58,12 +58,12 @@ export function wrapperBootstrap() {
         }
       };
       iframe.onload = () => {
-        if (options.loaded)
+        if (sandbox.loaded)
           handleClosePort(
             "Plugin execution frame navigated and was terminated.",
           );
         else {
-          options.loaded = true;
+          sandbox.loaded = true;
           port.postMessage({
             type: "ready",
           });
@@ -73,10 +73,10 @@ export function wrapperBootstrap() {
         handleClosePort("Failed to load plugin execution frame.");
       iframe.srcdoc = event.data.html;
       document.body.appendChild(iframe);
-      map.set(iframe.contentWindow, options);
+      sandboxes.set(iframe.contentWindow, sandbox);
       return;
     }
-    const frameState = map.get(event.source);
+    const frameState = sandboxes.get(event.source);
     if (frameState && frameState.activeID !== null) {
       try {
         parsedEventData = JSON.parse(event.data);

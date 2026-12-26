@@ -34,8 +34,8 @@ export async function finishClaudeMessage({ message, providerTools, endpoint, he
   const toolUseBlocks =
     Array.isArray(message.content) && message.content.filter((item) => item.type === "tool_use");
   if (toolUseBlocks?.length) {
-    const filtered = message.content.filter((item) => item.type !== "tool_use");
-    message.content = filtered.length ? filtered : "";
+    const remainingContent = message.content.filter((item) => item.type !== "tool_use");
+    message.content = remainingContent.length ? remainingContent : "";
     const filteredToolUseBlocks = toolUseBlocks.filter(
       (toolUseBlock) => typeof toolUseBlock.input_json_string != "string",
     );

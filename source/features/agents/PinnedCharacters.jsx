@@ -44,7 +44,7 @@ export function PinnedCharacters({
   const [isEditing, setIsEditing] = useState(false);
   const [draftOrder, setDraftOrder] = useState([]);
   const [removedIDs, setRemovedIDs] = useState({});
-  const amount =
+  const characterCount =
     (
       useMemo(
         () =>
@@ -193,7 +193,7 @@ export function PinnedCharacters({
                     <Trans
                       id="nDMP_Q"
                       /* View all ({count}) */ values={{
-                        count: amount,
+                        count: characterCount,
                       }}
                     />
                   </PinnedAgentsLink>

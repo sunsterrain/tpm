@@ -82,18 +82,18 @@ export async function describePluginOutput(
   toolRunner,
   { response, outputType, resolvedOutputType, implementationType, plugin, callID },
 ) {
-  let text;
+  let outputText;
   let responseText = response === undefined ? "[Empty]" : response;
   if (resolvedOutputType === "render_markdown")
-    text = "The output has been rendered to the user in markdown format.";
+    outputText = "The output has been rendered to the user in markdown format.";
   else if (resolvedOutputType === "render_html")
-    text = "The output has been rendered to the user in HTML format.";
+    outputText = "The output has been rendered to the user in HTML format.";
   else if (resolvedOutputType === "cards")
-    text =
+    outputText =
       "The tool output has already been displayed to the user directly below the tool call. Do NOT repeat, embed, or link the output again in your reply; only add a short comment if needed.";
   else if (resolvedOutputType === "respond_to_ai") {
     if (["mcp", "mcp_http"].includes(implementationType)) {
-      text = response.content || [];
+      outputText = response.content || [];
       responseText = undefined;
     } else if (outputType === "content_blocks") {
       if (
@@ -103,7 +103,7 @@ export async function describePluginOutput(
         throw Error(
           "Structured output must be an object with a content array of blocks, each with a type.",
         );
-      text = await toolRunner._processToolContentBlocks({
+      outputText = await toolRunner._processToolContentBlocks({
         content: response.content,
         callID,
         pluginItem: plugin,
@@ -111,11 +111,11 @@ export async function describePluginOutput(
       });
       responseText = undefined;
     } else {
-      text = typeof response == "string" ? response : JSON.stringify(response, null, 2) || "";
+      outputText = typeof response == "string" ? response : JSON.stringify(response, null, 2) || "";
       if (typeof response == "string") {
         responseText = undefined;
       }
     }
-  } else text = "Error: Invalid output type";
-  return { text, responseText };
+  } else outputText = "Error: Invalid output type";
+  return { text: outputText, responseText };
 }

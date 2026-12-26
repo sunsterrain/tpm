@@ -22,7 +22,8 @@
     "test-messages": "node scripts/message-actions.mjs ../src",
     "test-send": "node scripts/send-message.mjs",
     "test-start": "node scripts/startup.mjs --verify",
-    "test-account": "node scripts/account-screens.mjs"
+    "test-account": "node scripts/account-screens.mjs",
+    "test-all": "node scripts/test-all.mjs"
   },
   "dependencies": {
     "@babel/core": "^7.29.20",

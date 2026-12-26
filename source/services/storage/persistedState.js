@@ -199,7 +199,7 @@ function parseJSONWithFallback(json, fallbackValue) {
 
 function createStorageStateHook(storageKey, storage = getLocalStorage()) {
   if (storage) {
-    const options = {
+    const jsonStorage = {
       get(itemKey, getDefaultValue) {
         const storedValue = storage.getItem(itemKey);
         const defaultValue =
@@ -225,11 +225,11 @@ function createStorageStateHook(storageKey, storage = getLocalStorage()) {
       useSharedPersistedState(
         registerInitialState(storageKey, stateKey),
         storageKey,
-        options,
+        jsonStorage,
       );
   }
   return useState;
 }
 
-export const createPersistedState = (props) =>
-  createStorageStateHook("TM_" + props);
+export const createPersistedState = (settingName) =>
+  createStorageStateHook("TM_" + settingName);

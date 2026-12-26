@@ -76,7 +76,7 @@ export function StaticCategoryNavigation({
             : { ...previousUserCharacter, lastUsedAt: new Date() },
         ),
       );
-    }, 1e3);
+    }, 1000);
     onCharacterSelected(agent);
   };
   return (

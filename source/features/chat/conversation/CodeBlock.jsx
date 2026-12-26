@@ -19,7 +19,7 @@ import {
   RetrySection,
 } from "../ui/CodeBlockElements.jsx";
 
-const options = {
+const FILE_EXTENSIONS = {
   js: "js",
   javascript: "js",
   ts: "js",
@@ -50,7 +50,7 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
             setShowCheckIcon(true);
             setTimeout(() => {
               setShowCheckIcon(false);
-            }, 2e3);
+            }, 2000);
           }}
         >
           {showCheckIcon ? (
@@ -71,7 +71,7 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
       </div>
       <div>{children}</div>
       <Stack textAlign="center" spaceX="2">
-        {showOpenInCodePen && language && options.hasOwnProperty(language) ? (
+        {showOpenInCodePen && language && FILE_EXTENSIONS.hasOwnProperty(language) ? (
           <form
             data-element-id="response-code-block-codepen-form"
             className="inline-block"
@@ -84,7 +84,7 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
               name="data"
               value={JSON.stringify({
                 title: "Code",
-                [options[language]]: code,
+                [FILE_EXTENSIONS[language]]: code,
               })}
             />
             <ResponseCodeBlockCodepenButton
@@ -107,9 +107,9 @@ const buttonClassName =
   "inline-flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white";
 
 function queueMermaidRender({ source, isDarkMode, signal }) {
-  const list = promise.then(async () => {
+  const highlightTask = promise.then(async () => {
     signal?.throwIfAborted();
-    if (source.length > 5e4) throw Error("Diagram source is too large.");
+    if (source.length > 50_000) throw Error("Diagram source is too large.");
     const { default: mermaid } = await import("mermaid");
     signal?.throwIfAborted();
     mermaid.initialize({
@@ -119,7 +119,7 @@ function queueMermaidRender({ source, isDarkMode, signal }) {
       theme: isDarkMode ? "dark" : "default",
       fontFamily: "Arial, sans-serif",
       htmlLabels: false,
-      maxTextSize: 5e4,
+      maxTextSize: 50_000,
       maxEdges: 500,
       secure: [
         "secure",
@@ -160,8 +160,8 @@ function queueMermaidRender({ source, isDarkMode, signal }) {
       divElement.remove();
     }
   });
-  promise = list.catch(() => {});
-  return list;
+  promise = highlightTask.catch(() => {});
+  return highlightTask;
 }
 
 export function MermaidDiagram({ code }) {

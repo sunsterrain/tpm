@@ -20,7 +20,7 @@ export function SelectableModelItem({
   onModelSelected,
   modelInfo,
   isRecentlyReleased,
-  getDefaultModel,
+  defaultModelIDs,
   showModelSettingIndicators,
   showCustomParamsIndicator,
   showLimitsIndicator,
@@ -50,7 +50,7 @@ export function SelectableModelItem({
                 <Trans id="p6NueD" /* NEW */ />
               </NewModelTag>
             ) : null}
-            {getDefaultModel.includes(modelInfo.id) ? (
+            {defaultModelIDs.includes(modelInfo.id) ? (
               <ModelEnabledMark
                 {...tooltip(
                   translate({

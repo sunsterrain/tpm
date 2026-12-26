@@ -48,7 +48,7 @@ export function regenerateFromMessage(
     );
     return;
   }
-  const amount = precedingMessages.length - 1;
+  const lastIndex = precedingMessages.length - 1;
   const clonedData = structuredClone(precedingMessages.pop());
   if (clonedData.type === "tm_multi_responses") {
     for (const response of clonedData.responses) {
@@ -73,8 +73,8 @@ export function regenerateFromMessage(
     );
     return;
   }
-  const followingMessages = messages.slice(amount + 1);
-  const items = [
+  const followingMessages = messages.slice(lastIndex + 1);
+  const nextMessages = [
     ...precedingMessages,
     {
       ...clonedData,
@@ -105,10 +105,10 @@ export function regenerateFromMessage(
         : {}),
     },
   ];
-  persistMessages(items);
+  persistMessages(nextMessages);
   if (isMultiModel) {
-    requestMultiResponses(items);
+    requestMultiResponses(nextMessages);
   } else {
-    getMainResponse(items);
+    getMainResponse(nextMessages);
   }
 }

@@ -1,5 +1,5 @@
 import { getChatId } from "./getChatId.js";
-import { handleUploadsPatchesEnabled } from "./handleUploadsPatchesEnabled.js";
+import { buildChatUploadFields } from "./buildChatUploadFields.js";
 import {
   chatStorage,
   isValidSyncEpoch,
@@ -43,7 +43,7 @@ function tryBuildChatPatch({ chat, base, epoch, revision }) {
 export const prepareChatUploads = async ({ chats, epoch, resync }) => {
   const patchesEnabled = isValidSyncEpoch(epoch);
   if (!patchesEnabled) {
-    const mapped = chats.map((chat) => ({
+    const fullUploads = chats.map((chat) => ({
       chat,
       chatID: getChatId(chat),
       revision: null,
@@ -51,10 +51,10 @@ export const prepareChatUploads = async ({ chats, epoch, resync }) => {
       baseUploadsSinceFull: 0,
     }));
     return {
-      uploads: mapped,
+      uploads: fullUploads,
       patchesEnabled,
-      requestFields: handleUploadsPatchesEnabled({
-        uploads: mapped,
+      requestFields: buildChatUploadFields({
+        uploads: fullUploads,
         patchesEnabled,
       }),
     };
@@ -66,7 +66,7 @@ export const prepareChatUploads = async ({ chats, epoch, resync }) => {
         return {};
       });
   let count = 0;
-  const mapped = chats.map((chat) => {
+  const chatUploads = chats.map((chat) => {
     const chatId = getChatId(chat);
     const option = options[chatId];
     const uniqueSuffix = appendRandomHexSuffix(epoch);
@@ -92,10 +92,10 @@ export const prepareChatUploads = async ({ chats, epoch, resync }) => {
     };
   });
   return {
-    uploads: mapped,
+    uploads: chatUploads,
     patchesEnabled,
-    requestFields: handleUploadsPatchesEnabled({
-      uploads: mapped,
+    requestFields: buildChatUploadFields({
+      uploads: chatUploads,
       patchesEnabled,
     }),
   };

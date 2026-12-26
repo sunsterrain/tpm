@@ -54,10 +54,10 @@ export function polyfillFindLastIndex() {
         );
       if (typeof predicate != "function")
         throw TypeError("callback must be a function");
-      const list = Object(this);
-      const listLength = list.length >>> 0;
+      const source = Object(this);
+      const listLength = source.length >>> 0;
       for (let index = listLength - 1; index >= 0; index--) {
-        if (predicate(list[index], index, list)) return index;
+        if (predicate(source[index], index, source)) return index;
       }
       return -1;
     };

@@ -26,11 +26,11 @@ export const UploadDocumentButtonView = memo(
     const handleChange = async (event) => {
       setIsUploading(true);
       try {
-        const array = Array.from(event.target.files);
-        const items = await filesToAttachments(array, {
+        const selectedFiles = Array.from(event.target.files);
+        const newAttachments = await filesToAttachments(selectedFiles, {
           saveBlob,
         });
-        const errorMessages = items
+        const errorMessages = newAttachments
           .filter((item) => item instanceof Error)
           .map((item) => item.message);
         if (errorMessages.length) {
@@ -44,7 +44,7 @@ export const UploadDocumentButtonView = memo(
             }),
           );
         }
-        onAttachmentsParsed(items.filter((item) => !!item && !(item instanceof Error)));
+        onAttachmentsParsed(newAttachments.filter((item) => !!item && !(item instanceof Error)));
       } catch (error) {
         console.error("Error while reading file: ", error);
         const errorMessage = handleI18nMessage({

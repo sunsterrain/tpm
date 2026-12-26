@@ -8,7 +8,7 @@ import {
 } from "../../services/browser/RuntimeEnvironment.js";
 import SharedEnvironment from "../../services/api/SharedEnvironment.js";
 
-const options = {};
+const cachedTokens = {};
 const pendingTokens = {};
 const isTrustedOrigin = (url) => {
   if (
@@ -86,15 +86,15 @@ export const getBlobPresignTokens = async (items) => {
   const presignTokensByOrigin = {};
   await Promise.all(
     blobOrigins.map(async (blobOrigin) => {
-      if (options[blobOrigin] && options[blobOrigin].expiresAt > new Date())
-        presignTokensByOrigin[blobOrigin] = options[blobOrigin].token;
+      if (cachedTokens[blobOrigin] && cachedTokens[blobOrigin].expiresAt > new Date())
+        presignTokensByOrigin[blobOrigin] = cachedTokens[blobOrigin].token;
       else {
         const presignToken = await getPresignToken(blobOrigin);
         if (presignToken) {
           presignTokensByOrigin[blobOrigin] = presignToken;
-          options[blobOrigin] = {
+          cachedTokens[blobOrigin] = {
             token: presignToken,
-            expiresAt: new Date(Date.now() + 36e5),
+            expiresAt: new Date(Date.now() + 3_600_000),
           };
         }
       }

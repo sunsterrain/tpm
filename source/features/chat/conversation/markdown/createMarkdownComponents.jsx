@@ -74,10 +74,10 @@ export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen }
       const [sourceIndices, setSourceIndices] = decodeURIComponent(
         rest.href.replace("#tm-cite:", ""),
       ).split("|");
-      const items = setSourceIndices ? setSourceIndices.split(",").filter(Boolean) : [];
+      const indices = setSourceIndices ? setSourceIndices.split(",").filter(Boolean) : [];
       return (
         <CitationPill data-source-indices={sourceIndices}>
-          {items.slice(0, 3).map((item, index) => (
+          {indices.slice(0, 3).map((item, index) => (
             <img
               src={`https://www.google.com/s2/favicons?domain=${item}&sz=64`}
               alt={""}
@@ -85,7 +85,7 @@ export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen }
               key={index}
             />
           ))}
-          {items.length > 3 ? <span className="text-[10px]">+{items.length - 3}</span> : null}
+          {indices.length > 3 ? <span className="text-[10px]">+{indices.length - 3}</span> : null}
         </CitationPill>
       );
     }

@@ -14,34 +14,37 @@ export function ActivityGroup({
 }) {
   let duration;
   const { _ } = useLingui();
-  const timestamp = new Date(group.startedAt).getTime();
-  const amount = new Date(group.finishedAt).getTime() - timestamp;
+  const startTime = new Date(group.startedAt).getTime();
+  const elapsedMilliseconds = new Date(group.finishedAt).getTime() - startTime;
   const hasDuration =
-    group.startedAt != null && group.finishedAt != null && Number.isFinite(amount) && amount > 0;
-  const number = hasDuration ? Math.floor(amount / 1e3) : 0;
-  if (number === 0)
+    group.startedAt != null &&
+    group.finishedAt != null &&
+    Number.isFinite(elapsedMilliseconds) &&
+    elapsedMilliseconds > 0;
+  const elapsedSeconds = hasDuration ? Math.floor(elapsedMilliseconds / 1000) : 0;
+  if (elapsedSeconds === 0)
     duration = _({
       id: "PMi4a3" /* less than 1s */,
     });
-  else if (number < 60) duration = `${number}s`;
+  else if (elapsedSeconds < 60) duration = `${elapsedSeconds}s`;
   else {
-    const minutes = Math.floor(number / 60);
-    duration = `${minutes}m ${number % 60}s`;
+    const minutes = Math.floor(elapsedSeconds / 60);
+    duration = `${minutes}m ${elapsedSeconds % 60}s`;
   }
   const hasNoParts = group.parts.length === 0;
   const hasOnlyThinking =
     !hasNoParts && group.parts.every((part) => part.renderOnly === "thinking");
-  const part = group.parts.at(-1);
-  const isThinking = part?.renderOnly === "thinking";
+  const lastPart = group.parts.at(-1);
+  const isThinking = lastPart?.renderOnly === "thinking";
   const active =
-    group.active && !isThinking && !hasNoParts && part?.renderOnly !== "provider-tools";
+    group.active && !isThinking && !hasNoParts && lastPart?.renderOnly !== "provider-tools";
   let toolCall = null;
   if (active) {
-    const part = group.parts.findLast((part) => part.renderOnly === "tools");
+    const part = group.parts.findLast((lastToolPart) => lastToolPart.renderOnly === "tools");
     toolCall = getToolCalls(part?.message).at(-1);
   }
-  const lookupPluginByCallParamResult = toolCall && lookupPluginByCallParam?.(toolCall);
-  const title = lookupPluginByCallParamResult?.title;
+  const calledPlugin = toolCall && lookupPluginByCallParam?.(toolCall);
+  const title = calledPlugin?.title;
   const parsedJson = tryParseJson(toolCall?.function?.arguments);
   const task_description = parsedJson?.task_description || parsedJson?.[EXPLANATION_ARG_KEY];
   const hasTaskDescription =

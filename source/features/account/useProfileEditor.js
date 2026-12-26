@@ -4,7 +4,7 @@ import Cookies from "js-cookie";
 import {
   resolveProviderEndpoints,
   getDefaultProviderSettings,
-  handleProviderInfoWithSettingsTestModel,
+  testProviderConnection,
 } from "../providers/ProviderCatalog.js";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { couldNotConnectToApiFromMessage } from "../../shared/constants/errorMessages.js";
@@ -31,15 +31,15 @@ export function useProfileEditor({
   const hasLoginToken = !!(Cookies.get("typingmindcloud_token") || Cookies.get("org_token"));
   useEffect(() => {
     if (activeProfileIDRef.current === id) return;
-    const current = activeProfileIDRef.current;
+    const previousProfileID = activeProfileIDRef.current;
     activeProfileIDRef.current = id;
     if (id) {
       nameInputRef.current?.focus();
       return;
     }
-    if (!current) return;
+    if (!previousProfileID) return;
     const profileElement = divRef.current?.querySelector(
-      `[data-profile-edit-id="${CSS.escape(current)}"]`,
+      `[data-profile-edit-id="${CSS.escape(previousProfileID)}"]`,
     );
     if (profileElement) {
       profileElement.focus();
@@ -91,7 +91,7 @@ export function useProfileEditor({
             ? providerEndpoints
             : getProviderWithSettingsByID(targetProviderID),
       });
-      await handleProviderInfoWithSettingsTestModel({
+      await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
         testModel: ({ modelID }) =>
           generator.getFirstResponseMessage({

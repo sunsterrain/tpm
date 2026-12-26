@@ -6,7 +6,7 @@ import {
 import { characterAvatarPaths } from "./agents.js";
 import { TRAINING_DATA_ACCESSIBILITY } from "../knowledge/knowledgeSources.js";
 
-export const handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
+export const nameUserGroupTags = ({ tags, orgUserGroups }) =>
   (tags || []).map((tag) => {
     const options =
       typeof tag == "string"
@@ -55,7 +55,7 @@ export const limitRuleTypeOptions = [
     label: {
       id: "WOr-hW" /* tokens */,
     },
-    defaultQuantity: 1e4,
+    defaultQuantity: 10_000,
     defaultTimeValue: 1,
   },
   {
@@ -64,7 +64,7 @@ export const limitRuleTypeOptions = [
     label: {
       id: "87RRXI" /* characters */,
     },
-    defaultQuantity: 2e4,
+    defaultQuantity: 20_000,
     defaultTimeValue: 1,
   },
   {
@@ -73,20 +73,20 @@ export const limitRuleTypeOptions = [
     label: {
       id: "ef61Lo" /* characters per message */,
     },
-    defaultQuantity: 4e3,
+    defaultQuantity: 4000,
     defaultTimeValue: 1,
   },
 ];
 
 export const ADD_NEW_LIMIT_GROUP_OPTION = "ADD_NEW_LIMIT_GROUP_OPTION";
 export function pickRandomAvatarUrl() {
-  const text =
+  const avatarPath =
     characterAvatarPaths[
       Math.floor(Math.random() * characterAvatarPaths.length)
     ];
-  return text && text.startsWith("/assets/ai-characters")
-    ? window.location.origin + text
-    : text;
+  return avatarPath && avatarPath.startsWith("/assets/ai-characters")
+    ? window.location.origin + avatarPath
+    : avatarPath;
 }
 
 export const emptyAgentDefaults = {

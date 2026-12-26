@@ -7,7 +7,7 @@ import {
 import { getOAuthCallbackURL } from "./pluginConnections.js";
 import { v4 as uuidv4 } from "uuid";
 import { getPluginOAuthAccessToken } from "../chat/generation/getPluginOAuthAccessToken.js";
-import { handleRemoveItem } from "../chat/generation/handleRemoveItem.js";
+import { authorizeInPopup } from "../chat/generation/authorizeInPopup.js";
 import { getOAuthAuthorizeURL } from "../chat/generation/ModelResponse.js";
 import { PluginOAuthConnectionNotice } from "./PluginOAuthConnectionNotice.jsx";
 
@@ -99,8 +99,8 @@ export function PluginUserSettingEntriesView({ plugin, userSettingEntries, onAut
       });
       if (!response.ok) {
         try {
-          const text = await response.text();
-          console.error("request to tokenURL failed", text);
+          const errorText = await response.text();
+          console.error("request to tokenURL failed", errorText);
         } catch (error) {
           console.error("failed to get error response", error);
         }
@@ -117,7 +117,7 @@ export function PluginUserSettingEntriesView({ plugin, userSettingEntries, onAut
           accessToken: json.access_token,
           refreshToken: json.refresh_token,
           expiresIn: json.expires_in,
-          createdAtUnixTime: Math.round(Date.now() / 1e3),
+          createdAtUnixTime: Math.round(Date.now() / 1000),
           refreshTokenExpiresIn: json.refresh_token_expires_in,
         },
       }));
@@ -160,9 +160,9 @@ export function PluginUserSettingEntriesView({ plugin, userSettingEntries, onAut
       [oauthState]: stateRecord,
     }));
     try {
-      const initiateOAuthAndWaitForCallbackResult = await handleRemoveItem(oAuthAuthorizeURL);
-      if (initiateOAuthAndWaitForCallbackResult.error) {
-        console.error("OAuth error:", initiateOAuthAndWaitForCallbackResult.error);
+      const authorizationResult = await authorizeInPopup(oAuthAuthorizeURL);
+      if (authorizationResult.error) {
+        console.error("OAuth error:", authorizationResult.error);
         setOAuthStateStore((previousOAuthStateStore) => {
           const result = {
             ...previousOAuthStateStore,
@@ -173,8 +173,8 @@ export function PluginUserSettingEntriesView({ plugin, userSettingEntries, onAut
         return;
       }
       await exchangeAuthorizationCode({
-        code: initiateOAuthAndWaitForCallbackResult.code,
-        state: initiateOAuthAndWaitForCallbackResult.state,
+        code: authorizationResult.code,
+        state: authorizationResult.state,
         stateRecord,
       });
     } catch (error) {

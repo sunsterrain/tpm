@@ -84,7 +84,7 @@ export function FolderCategorySection({
             setFolderCategoryExpanded(true);
             const folderID = "fo-" + uuidv4();
             setFolderList((previousFolderList) => {
-              const sorted = [...previousFolderList].sort(
+              const orderedFolders = [...previousFolderList].sort(
                 (left, right) => (left.order || 0) - (right.order || 0),
               );
               return [
@@ -97,7 +97,7 @@ export function FolderCategorySection({
                   updatedAt: new Date(),
                   syncedAt: null,
                 },
-                ...sorted,
+                ...orderedFolders,
               ].map((item, index) => ({
                 ...item,
                 order: index,

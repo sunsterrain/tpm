@@ -295,9 +295,9 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
     if (left < 16) {
       left = 16;
     }
-    const amount = innerHeight - rect.bottom;
+    const spaceBelow = innerHeight - rect.bottom;
     const top = rect.top;
-    const isPlacedBelow = amount < 280 && top > amount;
+    const isPlacedBelow = spaceBelow < 280 && top > spaceBelow;
     return {
       x: left,
       y: isPlacedBelow ? rect.top : rect.bottom + 4,
@@ -305,27 +305,27 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
     };
   }, []);
   useEffect(() => {
-    const current = containerRef.current;
-    if (!current) return;
+    const container = containerRef.current;
+    if (!container) return;
     const handleMouseover = (event) => {
       const sourceBadgeElement = event.target.closest("[data-source-indices]");
       if (sourceBadgeElement) {
         handleMouseEnter();
-        const filtered = sourceBadgeElement
+        const sourceIndices = sourceBadgeElement
           .getAttribute("data-source-indices")
           .split(",")
           .map((attributePart) => parseInt(attributePart, 10))
           .filter((attributePart) => !isNaN(attributePart))
           .map((item) => webSearchSources[item])
           .filter(Boolean);
-        if (filtered.length) {
+        if (sourceIndices.length) {
           const { x: popoverX, y: popoverY, openAbove } = getPopoverPosition(sourceBadgeElement);
           setPopoverState({
             visible: true,
             x: popoverX,
             y: popoverY,
             openAbove,
-            sources: filtered,
+            sources: sourceIndices,
             file: null,
             popupType: "webSearch",
           });
@@ -336,8 +336,8 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
       if (fileElement) {
         handleMouseEnter();
         const fileIndex = parseInt(fileElement.getAttribute("data-file-index"), 10);
-        const items = Array.isArray(fileAttachments) ? fileAttachments : [];
-        const item = !isNaN(fileIndex) && fileIndex >= 0 ? items[fileIndex] : null;
+        const attachmentList = Array.isArray(fileAttachments) ? fileAttachments : [];
+        const item = !isNaN(fileIndex) && fileIndex >= 0 ? attachmentList[fileIndex] : null;
         if (item) {
           const { x: popoverX, y: popoverY, openAbove } = getPopoverPosition(fileElement);
           setPopoverState({
@@ -359,11 +359,11 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
         scheduleHide();
       }
     };
-    current.addEventListener("mouseover", handleMouseover);
-    current.addEventListener("mouseout", handleMouseout);
+    container.addEventListener("mouseover", handleMouseover);
+    container.addEventListener("mouseout", handleMouseout);
     return () => {
-      current.removeEventListener("mouseover", handleMouseover);
-      current.removeEventListener("mouseout", handleMouseout);
+      container.removeEventListener("mouseover", handleMouseover);
+      container.removeEventListener("mouseout", handleMouseout);
     };
   }, [
     webSearchSources,
@@ -439,7 +439,9 @@ function resolveStoredCard(card, storedCards) {
 export function ArtifactCards({ cards, title }) {
   const { attachmentRegistry } = useAttachmentViewer();
   const { getImageProps } = useViewableImageProps();
-  const filtered = cards.map((card) => resolveStoredCard(card, attachmentRegistry)).filter(Boolean);
+  const resolvedCards = cards
+    .map((card) => resolveStoredCard(card, attachmentRegistry))
+    .filter(Boolean);
   const getCardImageProps = ({ card, src }) =>
     getImageProps({
       src,
@@ -452,7 +454,7 @@ export function ArtifactCards({ cards, title }) {
     <div>
       {title && <ArtifactCardsHeading>{title}</ArtifactCardsHeading>}
       <ArtifactCardsRow>
-        {filtered.map((card, index) => {
+        {resolvedCards.map((card, index) => {
           const imgElement =
             card.type === "image" ? (
               <img
@@ -556,7 +558,7 @@ export function ToolCodeBlock({ block, content }) {
   const { _ } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
   const code = block?.input?.code || "";
-  const text = code.length > 100 ? `${code.slice(0, 100)}...` : code;
+  const codePreview = code.length > 100 ? `${code.slice(0, 100)}...` : code;
   const toolCallResult = Array.isArray(content)
     ? content.find(
         (item) => item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && item?.callID === block?.id,
@@ -597,7 +599,7 @@ export function ToolCodeBlock({ block, content }) {
               truncate
               italic
             >
-              {text}
+              {codePreview}
             </CodeText>
           )}
         </ToolCallSummaryRow>

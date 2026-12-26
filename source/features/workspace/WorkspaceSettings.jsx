@@ -38,14 +38,14 @@ export function WorkspaceSettings({ workspace }) {
         !hostConfig.managed || hostConfig?.externalAuthConfig?.type === "setapp"
       }
       licenseError={licenseError}
-      verifyLicenseKey={workspaceSession.interval}
+      verifyLicenseKey={workspaceSession.verifyLicense}
       onBuyOrUpgrade={() => {
         setOpenBuy(true);
       }}
       onViewArchivedChats={() => {
         setViewArchivedChats(true);
         workspaceSession.chatActions.updateCurrentTab("chat");
-        workspaceSession.recordResult.refreshChats({
+        workspaceSession.workspaceData.refreshChats({
           withArchived: true,
         });
         workspaceSession.chatActions.handleNewChatRequested();

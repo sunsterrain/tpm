@@ -42,7 +42,7 @@ function HtmlBlobPreviewFrame({ blob, name, onLoad }) {
   return null;
 }
 
-const options = {
+const PREVIEW_BUILDERS = {
   [FILE_FORMAT.PDF]: () =>
     fetch("/payloads/292831.json")
       .then((response) => response.json())
@@ -69,15 +69,15 @@ const options = {
       })),
 };
 
-async function buildPreviewDocument(props) {
-  const { default: renderPreview } = await options[props]();
-  const joined = Array.from(crypto.getRandomValues(new Uint8Array(16)), (item) =>
+async function buildPreviewDocument(previewSource) {
+  const { default: renderPreview } = await PREVIEW_BUILDERS[previewSource]();
+  const randomToken = Array.from(crypto.getRandomValues(new Uint8Array(16)), (item) =>
     item.toString(16).padStart(2, "0"),
   ).join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${joined}'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; base-uri 'none'; form-action 'none'"></head><body><script type="application/json" id="viewer-bundle">${JSON.stringify(renderPreview).replace(/</g, "\\u003c")}</script><script nonce="${joined}">{ const script = document.createElement('script'); script.nonce = '${joined}'; script.textContent = JSON.parse(document.getElementById('viewer-bundle').textContent); document.body.append(script); }</script></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${randomToken}'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; base-uri 'none'; form-action 'none'"></head><body><script type="application/json" id="viewer-bundle">${JSON.stringify(renderPreview).replace(/</g, "\\u003c")}</script><script nonce="${randomToken}">{ const script = document.createElement('script'); script.nonce = '${randomToken}'; script.textContent = JSON.parse(document.getElementById('viewer-bundle').textContent); document.body.append(script); }</script></body></html>`;
 }
 
-const map = new Map();
+const previewURLs = new Map();
 const HIGHLIGHT_LANGUAGES = {
   [FILE_FORMAT.HTML]: "markup",
   [FILE_FORMAT.MARKDOWN]: "markdown",
@@ -103,19 +103,19 @@ function getLanguage({ attachment, format, isSourceView }) {
   return null;
 }
 
-function getDocumentPreviewURL(props) {
-  if (!map.has(props)) {
-    const list = buildPreviewDocument(props).then((result) =>
+function getDocumentPreviewURL(previewSource) {
+  if (!previewURLs.has(previewSource)) {
+    const previewURLPromise = buildPreviewDocument(previewSource).then((result) =>
       URL.createObjectURL(
         new Blob([result], {
           type: "text/html",
         }),
       ),
     );
-    list.catch(() => map.delete(props));
-    map.set(props, list);
+    previewURLPromise.catch(() => previewURLs.delete(previewSource));
+    previewURLs.set(previewSource, previewURLPromise);
   }
-  return map.get(props);
+  return previewURLs.get(previewSource);
 }
 
 function DocumentPreview({ attachment, onClose }) {
@@ -149,7 +149,7 @@ function DocumentPreview({ attachment, onClose }) {
   const totalPages = pageCount || metadata.numPages;
   const isFileLoaded = !loading && !error && !!url;
   const loadedFormat = isFileLoaded ? previewFormat : null;
-  const rendererFormat = Object.hasOwn(options, loadedFormat) ? loadedFormat : null;
+  const rendererFormat = Object.hasOwn(PREVIEW_BUILDERS, loadedFormat) ? loadedFormat : null;
   const isAudioOrVideo = previewFormat === FILE_FORMAT.AUDIO || previewFormat === FILE_FORMAT.VIDEO;
   const isDocument = !!loadedFormat && !isImage && !isAudioOrVideo;
   const hasSourceView = !!HIGHLIGHT_LANGUAGES[loadedFormat];

@@ -14,7 +14,7 @@ export function UnsyncedChatsReminder({ cloudTokenPayload, onReview }) {
   const [lastRemindedUnsyncedChats, setLastRemindedUnsyncedChats] = useLastRemindedUnsyncedChats(0);
   const [isReminderDue, setIsReminderDue] = useState(false);
   useEffect(() => {
-    if (Date.now() - (lastRemindedUnsyncedChats || 0) > 6048e5) {
+    if (Date.now() - (lastRemindedUnsyncedChats || 0) > 604_800_000) {
       setIsReminderDue(true);
     } else {
       setIsReminderDue(false);

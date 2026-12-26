@@ -11,12 +11,12 @@ export function TurnstileWidget({ setCfToken, refreshKey = 0 }) {
   const [errorKind, setErrorKind] = useState("");
   const [widgetSize, setWidgetSize] = useState(null);
   useEffect(() => {
-    const current = divRef.current;
-    if (!current) return;
+    const container = divRef.current;
+    if (!container) return;
     const resizeObserver = new ResizeObserver(([entry]) => {
       setWidgetSize(entry.contentRect.width < 300 ? "compact" : "flexible");
     });
-    resizeObserver.observe(current);
+    resizeObserver.observe(container);
     return () => resizeObserver.disconnect();
   }, []);
   useEffect(() => {

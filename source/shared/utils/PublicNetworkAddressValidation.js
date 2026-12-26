@@ -1,5 +1,5 @@
-const options = {};
-const isPrivateIPv = ([firstOctet, secondOctet, thirdOctet]) =>
+const lookupCache = {};
+const isPrivateIPv4 = ([firstOctet, secondOctet, thirdOctet]) =>
   firstOctet === 0 ||
   firstOctet === 10 ||
   firstOctet === 127 ||
@@ -19,13 +19,13 @@ const startsWithBytes = (bytes, items) =>
 const IPV4_MAPPED_PREFIX = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255];
 const NAT64_PREFIX = [0, 100, 255, 155, 0, 0, 0, 0, 0, 0, 0, 0];
 function getIpv6Bytes(ipv6Address) {
-  if (!options.isIPv6(ipv6Address)) return null;
+  if (!lookupCache.isIPv6(ipv6Address)) return null;
   let expandedAddress = ipv6Address;
   const index = expandedAddress.lastIndexOf(":");
-  const sliced = expandedAddress.slice(index + 1);
-  if (sliced.includes(".")) {
-    if (!options.isIPv4(sliced)) return null;
-    const [octet, octet2, octet3, octet4] = sliced.split(".").map(Number);
+  const trailingPart = expandedAddress.slice(index + 1);
+  if (trailingPart.includes(".")) {
+    if (!lookupCache.isIPv4(trailingPart)) return null;
+    const [octet, octet2, octet3, octet4] = trailingPart.split(".").map(Number);
     expandedAddress =
       expandedAddress.slice(0, index + 1) +
       (((octet << 8) | octet2).toString(16) + ":") +
@@ -54,7 +54,8 @@ function getIpv6Bytes(ipv6Address) {
 }
 
 function isPrivateAddress(text) {
-  if (options.isIPv4(text)) return isPrivateIPv(text.split(".").map(Number));
+  if (lookupCache.isIPv4(text))
+    return isPrivateIPv4(text.split(".").map(Number));
   const ipv6Bytes = getIpv6Bytes(text);
   if (!ipv6Bytes) return true;
   const embeddedIPv4Bytes =
@@ -63,7 +64,7 @@ function isPrivateAddress(text) {
       ? ipv6Bytes.slice(12)
       : null;
   return embeddedIPv4Bytes
-    ? isPrivateIPv(embeddedIPv4Bytes)
+    ? isPrivateIPv4(embeddedIPv4Bytes)
     : !!(
         (ipv6Bytes.slice(0, 10).every((item) => item === 0) &&
           ipv6Bytes[10] === 0 &&
@@ -84,7 +85,7 @@ function isPrivateAddress(text) {
 const lookupPublicAddress = async (hostname, lookupOptions = {}) => {
   let items;
   try {
-    items = await options.lookup(hostname, {
+    items = await lookupCache.lookup(hostname, {
       ...lookupOptions,
       all: true,
     });

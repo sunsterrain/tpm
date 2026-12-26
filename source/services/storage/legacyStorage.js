@@ -6,10 +6,10 @@ import {
 import { tryParseJson } from "../../shared/utils/data.js";
 
 export async function clearAllStorageEntries() {
-  const mapped = (await getAppStorage().entries()).map(
+  const storedKeys = (await getAppStorage().entries()).map(
     ([key, entryValue]) => key,
   );
-  await getAppStorage().delMany(mapped);
+  await getAppStorage().delMany(storedKeys);
 }
 
 export const migrateUserProfileAPIKeys = (userProfiles) => {
@@ -43,12 +43,12 @@ export const migrateUserProfileAPIKeys = (userProfiles) => {
           .filter(Boolean),
       );
       changed = true;
-      const options = {
+      const migratedProfile = {
         ...userProfile,
       };
-      delete options.assignedAPIKey;
+      delete migratedProfile.assignedAPIKey;
       const providerSettings = {
-        ...(options.providerSettings || {}),
+        ...(migratedProfile.providerSettings || {}),
       };
       Object.entries(apiKeysByProvider).forEach(([key, providerKeys]) => {
         providerSettings[key] = {
@@ -57,7 +57,7 @@ export const migrateUserProfileAPIKeys = (userProfiles) => {
         };
       });
       return {
-        ...options,
+        ...migratedProfile,
         providerSettings,
       };
     }),

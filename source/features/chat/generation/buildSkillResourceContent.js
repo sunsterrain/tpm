@@ -27,7 +27,7 @@ export const buildSkillResourceContent = ({
   const contentHash = sha256Hex(
     [resourcePath, mimeType, base64Content].join("\n"),
   );
-  const options = {
+  const resourceFile = {
     id: `skill-${skillUUID}-${contentHash}`,
     name: last,
     type: mimeType,
@@ -40,9 +40,9 @@ export const buildSkillResourceContent = ({
       text: `<skill_resource skill="${skillName}" path="${resourcePath}" mime="${mimeType}" size="${size}">`,
     },
     attachmentFormatFromMime === ATTACHMENT_FORMAT.IMAGE
-      ? buildImageAttachment(options)
+      ? buildImageAttachment(resourceFile)
       : buildFileAttachment({
-          ...options,
+          ...resourceFile,
           fileFormat:
             attachmentFormatFromMime === ATTACHMENT_FORMAT.BINARY
               ? "unknown"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { getAttachmentFiles } from "../../generation/mergeIntoMessageField.js";
-import { handleContentAttachments } from "../../../attachments/AttachmentReferenceResolver.js";
+import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.js";
 
 /** Files attached to the message being written, and how far their uploads have got. */
 export function useDraftAttachments({
@@ -12,7 +12,7 @@ export function useDraftAttachments({
   const [draftAttachments, setDraftAttachments] = useState(
     (defaultEditingIndex > -1 &&
       Array.isArray(messages[defaultEditingIndex]?.content) &&
-      handleContentAttachments({
+      resolveContentAttachments({
         content: messages[defaultEditingIndex].content,
         attachments: attachmentRegistry,
       }).filter((item) => item.type !== "text")) ||

@@ -37,7 +37,7 @@ export function DataModeSelection({
   onCloudSyncDone,
   onLocalOnlyModeConfirmed,
 }) {
-  const items = [
+  const dataModes = [
     {
       id: "cloud",
       title: i18n._({
@@ -60,7 +60,7 @@ export function DataModeSelection({
       icon: () => <DevicesIcon className="h-6 w-6 text-red-500" />,
     },
   ];
-  const [dataMode, setDataMode] = useState(items[0]);
+  const [dataMode, setDataMode] = useState(dataModes[0]);
   const [isContinuing, setIsContinuing] = useState(false);
   const [hasConfirmed, setHasConfirmed] = useState(false);
   const [availableBytes, setAvailableBytes] = useState(null);
@@ -91,7 +91,7 @@ export function DataModeSelection({
           value={dataMode}
           onChange={setDataMode}
         >
-          {items.map((item) => (
+          {dataModes.map((item) => (
             <DataModeItemRadio
               data-element-id="data-mode-item"
               data-element-key={item.id}

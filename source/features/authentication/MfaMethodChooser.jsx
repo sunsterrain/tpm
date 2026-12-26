@@ -19,7 +19,7 @@ export function MfaMethodChooser({
   inDialog = false,
 }) {
   const [selectedMethod, setSelectedMethod] = useState("passkey");
-  const items = [
+  const methods = [
     {
       id: "passkey",
       title: <Trans id="FGSN4s" /* Passkey */ />,
@@ -60,7 +60,7 @@ export function MfaMethodChooser({
         onChange={setSelectedMethod}
         className="flex flex-col gap-2"
       >
-        {items.map((item) => (
+        {methods.map((item) => (
           <Radio
             value={item.id}
             data-element-id="mfa-method-option"

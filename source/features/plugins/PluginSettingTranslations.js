@@ -1,6 +1,6 @@
 import { pluginLabels } from "./pluginLabels.js";
 
-const options = {
+const SETTING_TRANSLATIONS = {
   "toolbox_run_js/networkAccess": {
     label: {
       source: "Network access",
@@ -25,15 +25,15 @@ const options = {
   },
 };
 
-const items = ["label", "description", "placeholder"];
+const TRANSLATED_FIELDS = ["label", "description", "placeholder"];
 export function PluginSettingTranslations({ i18n, pluginID, setting }) {
-  const text = `${pluginID}/${setting?.name}`;
-  const pluginLabel = pluginLabels[text] || options[text];
+  const settingKey = `${pluginID}/${setting?.name}`;
+  const pluginLabel = pluginLabels[settingKey] || SETTING_TRANSLATIONS[settingKey];
   if (!pluginLabel) return setting;
   const result = {
     ...setting,
   };
-  for (const item of items) {
+  for (const item of TRANSLATED_FIELDS) {
     const pluginLabelEntry = pluginLabel[item];
     if (pluginLabelEntry && setting[item] === pluginLabelEntry.source) {
       result[item] = i18n._(pluginLabelEntry.message);
@@ -41,10 +41,7 @@ export function PluginSettingTranslations({ i18n, pluginID, setting }) {
   }
   if (pluginLabel.valueLabels) {
     result.valueLabels = Object.fromEntries(
-      Object.entries(pluginLabel.valueLabels).map(([key, valueLabel]) => [
-        key,
-        i18n._(valueLabel),
-      ]),
+      Object.entries(pluginLabel.valueLabels).map(([key, valueLabel]) => [key, i18n._(valueLabel)]),
     );
   }
   return result;

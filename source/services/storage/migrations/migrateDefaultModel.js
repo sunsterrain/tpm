@@ -2,18 +2,18 @@ import { tryParseJson } from "../../../shared/utils/data.js";
 import { getLocalStorage } from "../Storage.js";
 
 export const migrateDefaultModel = async () => {
-  let text;
+  let defaultModelID;
   const storedDefaultModel = tryParseJson(
     getLocalStorage().getItem("TM_useDefaultModel"),
   );
   if (storedDefaultModel === "gpt-3.5-turbo-0613") {
-    text = "gpt-3.5-turbo";
+    defaultModelID = "gpt-3.5-turbo";
   }
   if (storedDefaultModel === "setapp-gpt-3.5-turbo-0613") {
-    text = "setapp-gpt-3.5-turbo";
+    defaultModelID = "setapp-gpt-3.5-turbo";
   }
   if (storedDefaultModel === "gpt-4-0613") {
-    text = "gpt-4";
+    defaultModelID = "gpt-4";
   }
   if (
     [
@@ -23,10 +23,10 @@ export const migrateDefaultModel = async () => {
       "claude-instant-v1-100k",
     ].includes(storedDefaultModel)
   ) {
-    text = storedDefaultModel.replace("v1", "1");
+    defaultModelID = storedDefaultModel.replace("v1", "1");
   }
-  if (text) {
-    console.log("Migrated new model", text);
-    getLocalStorage().setItem("TM_useDefaultModel", text);
+  if (defaultModelID) {
+    console.log("Migrated new model", defaultModelID);
+    getLocalStorage().setItem("TM_useDefaultModel", defaultModelID);
   }
 };

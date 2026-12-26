@@ -78,8 +78,8 @@ export async function uploadChatFile({
         errorMessage: responseData?.userMessage,
       };
     try {
-      const text = await response.clone().text();
-      console.error("Failed to get pre-signed URL. Response text: ", text);
+      const responseText = await response.clone().text();
+      console.error("Failed to get pre-signed URL. Response text: ", responseText);
     } catch (error) {
       console.error("Could not get error text", error);
     }
@@ -87,22 +87,22 @@ export async function uploadChatFile({
   }
   const { putUrl, url, fields, blobURL, blobID, blobKey } = await response.json();
   return await new Promise((resolve, reject) => {
-    const xMLHttpRequest = new XMLHttpRequest();
-    xMLHttpRequest.upload.addEventListener("progress", (event) => {
+    const uploadRequest = new XMLHttpRequest();
+    uploadRequest.upload.addEventListener("progress", (event) => {
       if (event.lengthComputable && onProgress) {
         onProgress(event.loaded / event.total);
       }
     });
-    xMLHttpRequest.addEventListener("load", async () => {
-      if (xMLHttpRequest.status >= 200 && xMLHttpRequest.status < 300)
+    uploadRequest.addEventListener("load", async () => {
+      if (uploadRequest.status >= 200 && uploadRequest.status < 300)
         resolve({
           blobURL,
           blobID,
           blobKey,
         });
       else {
-        const responseText = xMLHttpRequest.responseText;
-        let text = "Upload failed";
+        const responseText = uploadRequest.responseText;
+        let errorMessage = "Upload failed";
         try {
           const fromString = new DOMParser().parseFromString(responseText, "text/xml");
           const errorCode = fromString.querySelector("Code")?.textContent;
@@ -110,52 +110,52 @@ export async function uploadChatFile({
           if (errorCode && errorDetail) {
             switch (errorCode) {
               case "EntityTooLarge":
-                text = "File size exceeds the maximum limit";
+                errorMessage = "File size exceeds the maximum limit";
                 break;
               case "InvalidAccessKeyId":
-                text = "Server configuration error: Invalid AWS credentials";
+                errorMessage = "Server configuration error: Invalid AWS credentials";
                 break;
               case "SignatureDoesNotMatch":
-                text = "Server configuration error: Invalid AWS signature";
+                errorMessage = "Server configuration error: Invalid AWS signature";
                 break;
               case "AccessDenied":
-                text = "Access denied to upload location";
+                errorMessage = "Access denied to upload location";
                 break;
               case "InvalidArgument":
-                text = "Invalid file or upload parameters";
+                errorMessage = "Invalid file or upload parameters";
                 break;
               case "NoSuchBucket":
-                text = "Server configuration error: S3 bucket not found";
+                errorMessage = "Server configuration error: S3 bucket not found";
                 break;
               default:
-                text = `Upload failed: ${errorCode} - ${errorDetail}`;
+                errorMessage = `Upload failed: ${errorCode} - ${errorDetail}`;
             }
           }
         } catch (error) {
-          text = `Upload failed (${xMLHttpRequest.status}): ${responseText.substring(0, 200)}`;
+          errorMessage = `Upload failed (${uploadRequest.status}): ${responseText.substring(0, 200)}`;
         }
-        reject(Error(text));
+        reject(Error(errorMessage));
       }
     });
-    xMLHttpRequest.addEventListener("error", () => {
+    uploadRequest.addEventListener("error", () => {
       reject(Error("Network error during upload"));
     });
-    xMLHttpRequest.addEventListener("abort", () => {
+    uploadRequest.addEventListener("abort", () => {
       reject(Error("Upload aborted"));
     });
-    signal?.addEventListener("abort", () => xMLHttpRequest.abort());
+    signal?.addEventListener("abort", () => uploadRequest.abort());
     if (putUrl) {
-      xMLHttpRequest.open("PUT", putUrl);
-      xMLHttpRequest.setRequestHeader("Content-Type", file.type);
-      xMLHttpRequest.send(file);
+      uploadRequest.open("PUT", putUrl);
+      uploadRequest.setRequestHeader("Content-Type", file.type);
+      uploadRequest.send(file);
     } else {
       const formData = new FormData();
       Object.entries(fields).forEach(([key, field]) => {
         formData.append(key, field);
       });
       formData.append("file", file);
-      xMLHttpRequest.open("POST", url);
-      xMLHttpRequest.send(formData);
+      uploadRequest.open("POST", url);
+      uploadRequest.send(formData);
     }
   });
 }

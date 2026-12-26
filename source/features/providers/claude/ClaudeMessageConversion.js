@@ -10,7 +10,7 @@ const CODE_EXECUTION_TOOL_NAMES = [
   "bash_code_execution",
   "text_editor_code_execution",
 ];
-const items = [
+const CODE_EXECUTION_RESULT_TYPES = [
   "bash_code_execution_tool_result",
   "text_editor_code_execution_tool_result",
 ];
@@ -27,12 +27,12 @@ export const getAnthropicCodeExecutionOriginalCall = ({ block }) =>
     : block;
 
 export const buildClaudeFileContentUrl = ({ endpoint, fileID }) => {
-  const replaced =
+  const baseURL =
     endpoint?.replace(/\/messages$/, "") || "https://api.anthropic.com/v1";
-  const text = `${replaced}/files/${fileID}/content`;
-  return text.startsWith("https://api.anthropic.com/")
+  const fileURL = `${baseURL}/files/${fileID}/content`;
+  return fileURL.startsWith("https://api.anthropic.com/")
     ? resolveApiOrigin() + `/api/claude/v1/files/${fileID}/content`
-    : text;
+    : fileURL;
 };
 
 function getCodeFromToolCall(toolCallBlock) {
@@ -64,8 +64,8 @@ export const convertAnthropicCodeExecutionContent = ({ content }) =>
             },
             originalCall,
           };
-        if (items.includes(originalCall?.type)) {
-          const options = {
+        if (CODE_EXECUTION_RESULT_TYPES.includes(originalCall?.type)) {
+          const executionResult = {
             stdout: originalCall.content?.stdout || "",
             stderr: originalCall.content?.stderr || "",
           };
@@ -73,7 +73,7 @@ export const convertAnthropicCodeExecutionContent = ({ content }) =>
             type: PROVIDER_TOOL_CALL_RESULT_TYPE,
             callID: originalCall.tool_use_id,
             name: PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION,
-            output: options,
+            output: executionResult,
             originalResult: originalCall,
           };
         }
@@ -233,7 +233,7 @@ export const sanitizeClaudeContentBlocks = (content = [], { role } = {}) =>
 
 const IGNORED_STREAM_LINES = [": OPENROUTER PROCESSING"];
 export const applyClaudeStreamEvent = (
-  props,
+  eventType,
   streamedMessage,
   json,
   onUpdate,
@@ -255,17 +255,17 @@ export const applyClaudeStreamEvent = (
         onError(Error(text));
         return;
       }
-      if (props === "message_start") {
+      if (eventType === "message_start") {
         const message = error.message;
         for (const key in message) streamedMessage[key] = message[key];
-      } else if (props === "message_delta") {
+      } else if (eventType === "message_delta") {
         const delta = error?.delta;
         for (const key in delta) streamedMessage[key] = delta[key];
         for (const key in error.usage) {
           streamedMessage.usage = streamedMessage.usage || {};
           streamedMessage.usage[key] = error.usage[key];
         }
-      } else if (props === "content_block_delta") {
+      } else if (eventType === "content_block_delta") {
         const delta = error?.delta;
         if (delta?.type === "text_delta") {
           if (typeof streamedMessage.content == "string")
@@ -304,7 +304,7 @@ export const applyClaudeStreamEvent = (
             streamedMessage.content[streamedMessage.content.length - 1];
           lastBlock.signature += delta.signature || "";
         }
-      } else if (props === "content_block_start") {
+      } else if (eventType === "content_block_start") {
         const content_block = error.content_block;
         streamedMessage.content = streamedMessage.content || [];
         if (content_block?.type === "thinking") {
@@ -318,7 +318,7 @@ export const applyClaudeStreamEvent = (
           content_block.citations = [];
         }
         streamedMessage.content.push(content_block);
-      } else if (props === "content_block_stop") {
+      } else if (eventType === "content_block_stop") {
         const message =
           streamedMessage.content[streamedMessage.content.length - 1];
         if (typeof message.input_json_string == "string") {

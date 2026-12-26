@@ -15,7 +15,7 @@ export const getPluginOAuthAccessToken = async ({
     createdAtUnixTime,
   } = pluginCredentials;
   if (!accessToken) return;
-  const currentUnixTime = Math.floor(Date.now() / 1e3);
+  const currentUnixTime = Math.floor(Date.now() / 1000);
   if (currentUnixTime > createdAtUnixTime + expiresIn) {
     if (
       !refreshToken ||

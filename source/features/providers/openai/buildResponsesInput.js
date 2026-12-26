@@ -21,15 +21,17 @@ import * as Lodash from "lodash";
 
 function sortByOutputOrder({ items, outputOrder }) {
   if (!Array.isArray(outputOrder) || outputOrder.length === 0) return items;
-  const map = new Map();
+  const outputIndexes = new Map();
   outputOrder.forEach((message, index) => {
     const responsesOutputItemId = getResponsesOutputItemId(message);
-    if (responsesOutputItemId && !map.has(responsesOutputItemId)) {
-      map.set(responsesOutputItemId, index);
+    if (responsesOutputItemId && !outputIndexes.has(responsesOutputItemId)) {
+      outputIndexes.set(responsesOutputItemId, index);
     }
   });
   return [...items].sort(
-    (left, right) => (map.get(left.id) ?? 1 / 0) - (map.get(right.id) ?? 1 / 0),
+    (left, right) =>
+      (outputIndexes.get(left.id) ?? Infinity) -
+      (outputIndexes.get(right.id) ?? Infinity),
   );
 }
 
@@ -39,30 +41,30 @@ function splitProviderToolBlocks(message) {
     !message.content.some((part) => part.type === PROVIDER_TOOL_CALL_TYPE)
   )
     return [message];
-  const items = [];
+  const inputItems = [];
   let content = [];
   for (const block of message.content) {
     if (block.type === PROVIDER_TOOL_CALL_TYPE) {
       if (block.name !== PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION) continue;
       if (content.length > 0) {
-        items.push({
+        inputItems.push({
           ...message,
           content,
         });
         content = [];
       }
-      items.push(block.originalCall);
+      inputItems.push(block.originalCall);
     } else if (block.type !== PROVIDER_TOOL_CALL_RESULT_TYPE) {
       content.push(block);
     }
   }
   if (content.length > 0) {
-    items.push({
+    inputItems.push({
       ...message,
       content,
     });
   }
-  return items.length > 0 ? items : [message];
+  return inputItems.length > 0 ? inputItems : [message];
 }
 
 function convertMessageToResponsesItems({ message, reasoningSupported }) {
@@ -167,7 +169,7 @@ export const buildResponsesInput = async ({
             ["user", "tool"].includes(message.role) &&
             Array.isArray(message.content)
           ) {
-            const filtered = (
+            const convertedParts = (
               await Promise.all(
                 message.content.map(async (attachment) => {
                   const usableAttachment = omitAnimatedGifImage(attachment);
@@ -217,7 +219,7 @@ export const buildResponsesInput = async ({
                     const rawPDF =
                       canSendPDFs &&
                       attachment.metadata?.fileFormat === "pdf" &&
-                      attachment.metadata?.size < 0x3200000;
+                      attachment.metadata?.size < 50 * 1024 * 1024;
                     if (rawPDF && attachment.sync?.url)
                       return {
                         type: "file",
@@ -266,7 +268,7 @@ export const buildResponsesInput = async ({
               );
             return {
               ...message,
-              content: joinTextParts(filtered),
+              content: joinTextParts(convertedParts),
             };
           }
           return message;

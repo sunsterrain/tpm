@@ -9,7 +9,7 @@ export const toPositivePageCount = (pageCount) =>
 
 export const COUNT_VALUE_PLACEHOLDER = "{value}";
 export const countFormatCache = new Map();
-export function handleLocaleRenderCount({ locale, renderCount }) {
+export function createCountTemplates({ locale, renderCount }) {
   const pluralRules = new Intl.PluralRules(locale);
   const numberFormat = new Intl.NumberFormat([i18n.locale || "en", "en"]);
   const result = {};

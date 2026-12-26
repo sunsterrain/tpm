@@ -10,21 +10,21 @@ import {
 export const saveSyncBases = async ({ epoch, updatedChats }) => {
   if (!isValidSyncEpoch(epoch) || !updatedChats?.length) return;
   const isSmallUpload = updatedChats.length <= MAX_CHATS_PER_DELTA_UPLOAD;
-  const options = {};
+  const syncBases = {};
   const items = [];
   for (const updatedChat of updatedChats) {
-    const data = updatedChat.data;
-    const chatID = data && getChatId(data);
+    const chatData = updatedChat.data;
+    const chatID = chatData && getChatId(chatData);
     if (chatID) {
       if (
         isSmallUpload &&
         !updatedChat.deletedAt &&
         isRevisionDerivedFrom(updatedChat.revision, epoch) &&
-        Array.isArray(data.messages)
+        Array.isArray(chatData.messages)
       ) {
-        options[chatID] = {
+        syncBases[chatID] = {
           revision: updatedChat.revision,
-          messageHashes: hashMessages(data.messages),
+          messageHashes: hashMessages(chatData.messages),
           uploadsSinceFull: 0,
         };
       } else {
@@ -34,7 +34,7 @@ export const saveSyncBases = async ({ epoch, updatedChats }) => {
   }
   try {
     await chatStorage.deleteSyncBases(items);
-    await chatStorage.setSyncBases(options);
+    await chatStorage.setSyncBases(syncBases);
   } catch (error) {
     console.error("Failed to save the downloaded chats sync bases", error);
   }

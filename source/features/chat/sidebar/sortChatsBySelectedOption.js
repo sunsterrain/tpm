@@ -2,30 +2,34 @@ export const SORT_RECENT_FIRST = "opt-recent-chats-first";
 export const SORT_OLDEST_FIRST = "opt-oldest-chats-first";
 export const SORT_TITLE_A_Z = "opt-title-a-z";
 export const SORT_TITLE_Z_A = "opt-title-z-a";
-export const sortChatsBySelectedOption = (items, selectedChatSortOption) => {
-  const compareDates = (lastMessageCreatedAt, lastMessageCreatedAt2) =>
-    !lastMessageCreatedAt && lastMessageCreatedAt2
-      ? 1
-      : lastMessageCreatedAt && !lastMessageCreatedAt2
-        ? -1
-        : new Date(lastMessageCreatedAt2).getTime() - new Date(lastMessageCreatedAt).getTime();
-  const handleLocaleCompare = (title, otherTitle) => (title || "").localeCompare(otherTitle || "");
-  return [...items].sort((left, right) => {
+
+// Newest first, chats without a date last
+function compareDates(date, otherDate) {
+  if (!date && otherDate) return 1;
+  if (date && !otherDate) return -1;
+  return new Date(otherDate).getTime() - new Date(date).getTime();
+}
+
+function compareTitles(title, otherTitle) {
+  return (title || "").localeCompare(otherTitle || "");
+}
+
+// Favourites always come first, then the order the user picked
+export const sortChatsBySelectedOption = (chats, selectedChatSortOption) =>
+  [...chats].sort((left, right) => {
     if (!left.favoritedAt && right.favoritedAt) return 1;
     if (left.favoritedAt && !right.favoritedAt) return -1;
-    const lastMessageCreatedAt = left.lastMessageCreatedAt ?? left.updatedAt;
-    const lastMessageCreatedAt2 = right.lastMessageCreatedAt ?? right.updatedAt;
+    const leftDate = left.lastMessageCreatedAt ?? left.updatedAt;
+    const rightDate = right.lastMessageCreatedAt ?? right.updatedAt;
     switch (selectedChatSortOption) {
-      case SORT_RECENT_FIRST:
-        return compareDates(lastMessageCreatedAt, lastMessageCreatedAt2);
       case SORT_OLDEST_FIRST:
-        return compareDates(lastMessageCreatedAt2, lastMessageCreatedAt);
+        return compareDates(rightDate, leftDate);
       case SORT_TITLE_A_Z:
-        return handleLocaleCompare(left.title, right.title);
+        return compareTitles(left.title, right.title);
       case SORT_TITLE_Z_A:
-        return handleLocaleCompare(right.title, left.title);
+        return compareTitles(right.title, left.title);
+      case SORT_RECENT_FIRST:
       default:
-        return compareDates(lastMessageCreatedAt, lastMessageCreatedAt2);
+        return compareDates(leftDate, rightDate);
     }
   });
-};

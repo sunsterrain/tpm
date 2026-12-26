@@ -86,7 +86,7 @@ export function PluginPreview({ plugin }) {
               )}
               entries={variableDefaults}
               onSave={(event) => {
-                const options = {
+                const previewValues = {
                   ...variableDefaults,
                   ...event,
                 };
@@ -94,13 +94,13 @@ export function PluginPreview({ plugin }) {
                   ...previousCachedPluginPreviewSettings,
                   [plugin.uuid]: {
                     ...(previousCachedPluginPreviewSettings[plugin.uuid] || {}),
-                    ...options,
+                    ...previewValues,
                   },
                 }));
                 if (
                   hasRequiredPluginSettings(plugin, {
                     userPluginSettings: {
-                      [plugin.uuid]: options,
+                      [plugin.uuid]: previewValues,
                     },
                     idField: "uuid",
                   })

@@ -22,11 +22,11 @@ export const pollBackgroundMessage = async ({
   const pollEndpoint =
     apiType === "openai-response-api" ? retrieveOpenAIResponse : null;
   if (!pollEndpoint) throw Error(`Unsupported API type: ${apiType}`);
-  let number = 1e3;
+  let pollDelay = 1000;
   for (;;) {
     try {
       if (signal?.aborted) throw new PollAbortedError("Poll aborted");
-      await wait(number, signal);
+      await wait(pollDelay, signal);
       const pollResponse = await pollEndpoint({
         endpoint: modelInfo.endpoint || providerApiType?.endpoint,
         headers,
@@ -34,7 +34,7 @@ export const pollBackgroundMessage = async ({
         signal,
       });
       if (pollResponse.status === "pending") {
-        number = Math.min(2 * number, 15e3);
+        pollDelay = Math.min(2 * pollDelay, 15_000);
         pollProgressCallback?.();
         continue;
       }

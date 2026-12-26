@@ -18,7 +18,7 @@ export function useScheduledSync({
   const syncTimerRef = useRef(null);
   const changedDuringSyncRef = useRef(null);
   const scheduleSync = useCallback(
-    ({ debounceMs = 3e3 } = {}) => {
+    ({ debounceMs = 3000 } = {}) => {
       if (Cookies.get("typingmindcloud_token")) {
         if (syncTimerRef.current) {
           clearTimeout(syncTimerRef.current);
@@ -53,7 +53,7 @@ export function useScheduledSync({
           ) {
             console.debug("Sync already in progress, will run again after it");
           }
-        }, debounceMs || 3e3);
+        }, debounceMs || 3000);
         setSyncStatus("scheduled");
       }
     },

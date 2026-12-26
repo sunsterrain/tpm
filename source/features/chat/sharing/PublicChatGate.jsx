@@ -79,7 +79,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
             id: "X9iU0j" /* Verification couldn't load. Check your connection and try again. */,
           }),
         ),
-      6e4,
+      60_000,
     );
     return () => {
       window.removeEventListener("message", handleMessage);

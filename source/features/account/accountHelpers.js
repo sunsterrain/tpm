@@ -9,7 +9,7 @@ import { v4 as uuidv4 } from "uuid";
 import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.js";
 import { roundToBillions, REFERRAL_BONUS_CAP_TOKENS } from "./UsageLimitUtilities.js";
 
-const options = {
+const DATE_PERIODS = {
   day: {
     id: "jhzPKy" /* / {count} days */,
   },
@@ -89,23 +89,23 @@ export const planIntervalPerLabels = {
 
 function getOrCreateClientID() {
   try {
-    const storedValue = window.localStorage.getItem(text);
+    const storedValue = window.localStorage.getItem(CLIENT_ID_STORAGE_KEY);
     if (
       storedValue &&
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(storedValue)
     )
       return storedValue;
     const newID = uuidv4();
-    window.localStorage.setItem(text, newID);
+    window.localStorage.setItem(CLIENT_ID_STORAGE_KEY, newID);
     return newID;
   } catch {
     return null;
   }
 }
 
-export function handleI18nInterval({ i18n, interval, count = 1 }) {
+export function formatIntervalSuffix({ i18n, interval, count = 1 }) {
   if (!interval) return "";
-  const option = options[interval];
+  const option = DATE_PERIODS[interval];
   if (option) {
     return ` ${i18n._(option, {
       count,
@@ -325,9 +325,9 @@ const encodeTrackingEvent = (trackingEvent) => {
   };
 };
 
-const text = "tm_tracking_client_id";
+const CLIENT_ID_STORAGE_KEY = "tm_tracking_client_id";
 const getUrl = () => `${getTrackingApiOrigin()}/api/track/event`;
-let items = [];
+let pendingEvents = [];
 let timer = null;
 function sendAnalyticsBeacon(body) {
   try {
@@ -345,9 +345,9 @@ export const handlePagehide = () => {
     clearTimeout(timer);
     timer = null;
   }
-  if (items.length === 0) return;
-  const events = items;
-  items = [];
+  if (pendingEvents.length === 0) return;
+  const events = pendingEvents;
+  pendingEvents = [];
   const clientID = getOrCreateClientID();
   if (!clientID) return;
   const payload = {
@@ -417,7 +417,7 @@ function trackVercelAnalyticsEvent(name, trackedEvent) {
 export const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => {
   if (!IS_SELF_HOSTED_BUILD) {
     !trackVercelAnalyticsEvent(eventName, captureAttributionFromUrlResult);
-    items.push({
+    pendingEvents.push({
       eventName,
       props: {
         data: captureAttributionFromUrlResult || {},
@@ -428,7 +428,7 @@ export const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => 
         },
       },
     });
-    if (items.length >= 20) {
+    if (pendingEvents.length >= 20) {
       handlePagehide();
     } else if (!timer) {
       timer = setTimeout(handlePagehide, 500);

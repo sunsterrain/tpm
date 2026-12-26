@@ -31,7 +31,7 @@ import {
   ArtifactsPanelGroup,
 } from "./ArtifactsPanelElements.jsx";
 
-const items = ["image_generation_via_dalle_3"];
+const IMAGE_PLUGIN_IDS = ["image_generation_via_dalle_3"];
 
 const getTitle = (pluginFunction, selectedArtifact) =>
   pluginFunction?.title ||
@@ -142,7 +142,7 @@ function ArtifactsPanel({
     [selectedArtifact, selectedPluginFunction],
   );
   if (selectedVersionIndex === -1) return null;
-  const menuNode = selectedPluginFunction?.hideUsageInUserConversation ? null : (
+  const artifactMenu = selectedPluginFunction?.hideUsageInUserConversation ? null : (
     <ArtifactTitleDropdown>
       <MenuTrigger
         data-element-id="artifacts-panel-group-menu-button"
@@ -164,23 +164,23 @@ function ArtifactsPanel({
           className="max-h-[calc(100svh-100px)] start-4 end-4 sm:end-auto sm:start-0"
         >
           {artifactOptions.map((artifactOption) => {
-            const isFirstVersion = artifactOption.groupKey === selectedArtifactGroupID;
+            const isSelected = artifactOption.groupKey === selectedArtifactGroupID;
             return (
               <MenuItem key={artifactOption.groupKey}>
                 <button
                   data-element-id="artifacts-panel-group-menu-item"
                   data-element-key={artifactOption.groupKey}
                   type="button"
-                  aria-current={isFirstVersion ? "true" : undefined}
-                  className={joinClassNames(MENU_ITEM_CLASS, isFirstVersion ? "font-medium" : "")}
+                  aria-current={isSelected ? "true" : undefined}
+                  className={joinClassNames(MENU_ITEM_CLASS, isSelected ? "font-medium" : "")}
                   onClick={() => {
-                    if (!isFirstVersion) {
+                    if (!isSelected) {
                       selectArtifact(artifactOption.latestArtifactUUID);
                     }
                   }}
                 >
                   <ArtifactMenuLabel>{artifactOption.label}</ArtifactMenuLabel>
-                  {isFirstVersion ? <SmallCheckIcon /> : null}
+                  {isSelected ? <SmallCheckIcon /> : null}
                 </button>
               </MenuItem>
             );
@@ -193,7 +193,7 @@ function ArtifactsPanel({
   const versionCount = artifactsGroup.length;
   const isFirstVersion = versionNumber === 1;
   const isLatestVersion = versionNumber === versionCount;
-  const rowNode =
+  const versionNavigation =
     versionCount > 1 ? (
       <ArtifactVersionNavigation
         isFirstVersion={isFirstVersion}
@@ -206,13 +206,14 @@ function ArtifactsPanel({
       />
     ) : null;
   const navbarItem =
-    menuNode || rowNode ? (
+    artifactMenu || versionNavigation ? (
       <Row minZero gap="1">
-        {menuNode}
-        {rowNode}
+        {artifactMenu}
+        {versionNavigation}
       </Row>
     ) : null;
-  const isSelectedArtifactMissing = artifactsNeedUpgrade && !items.includes(selectedArtifact.name);
+  const isSelectedArtifactMissing =
+    artifactsNeedUpgrade && !IMAGE_PLUGIN_IDS.includes(selectedArtifact.name);
   const navbarTrailingActions = (
     <button
       data-element-id="artifacts-panel-close-button"

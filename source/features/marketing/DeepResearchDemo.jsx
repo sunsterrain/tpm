@@ -32,10 +32,10 @@ export const DeepResearchDemo = () => {
   useEffect(() => {
     const intervalID = setInterval(() => {
       setActiveSection((previousCount) => {
-        const amount = previousCount + 1;
-        if (amount <= 8) {
-          setVisibleSections((previousState) => new Set([...previousState, amount]));
-          return amount;
+        const nextCount = previousCount + 1;
+        if (nextCount <= 8) {
+          setVisibleSections((previousState) => new Set([...previousState, nextCount]));
+          return nextCount;
         }
         setVisibleSections(new Set());
         setTimeout(() => {

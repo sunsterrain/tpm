@@ -7,7 +7,7 @@ export function StorageUsageSummary({ storageBreakdown, limitUsageBytes, syncLoa
     (accumulator, storageBreakdown) => accumulator + storageBreakdown,
     0,
   );
-  const number = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
+  const usedPercentage = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
   return (
     <Stack fullWidth opacity={syncLoading ? "half" : undefined}>
       <StorageBreakdownBar>
@@ -15,10 +15,14 @@ export function StorageUsageSummary({ storageBreakdown, limitUsageBytes, syncLoa
           rounded="lg"
           fullHeight
           className={joinClassNames(
-            number > 90 ? "bg-red-500" : number > 60 ? "bg-yellow-500" : "bg-green-500",
+            usedPercentage > 90
+              ? "bg-red-500"
+              : usedPercentage > 60
+                ? "bg-yellow-500"
+                : "bg-green-500",
           )}
           style={{
-            width: `${Math.min(number, 100)}%`,
+            width: `${Math.min(usedPercentage, 100)}%`,
           }}
         />
       </StorageBreakdownBar>

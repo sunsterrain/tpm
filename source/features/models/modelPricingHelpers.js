@@ -11,11 +11,11 @@ export const getModelPrice = (usage) => {
   const completion = usage.modelInfo?.pricePerMillionTokens?.completion;
   const cache_creation = usage.modelInfo?.pricePerMillionTokens?.cache_creation;
   const cache_read = usage.modelInfo?.pricePerMillionTokens?.cache_read;
-  const options = {
-    prompt: typeof prompt != "number" ? 0 : prompt / 1e3,
-    completion: typeof completion != "number" ? 0 : completion / 1e3,
-    cache_creation: typeof cache_creation != "number" ? 0 : cache_creation / 1e3,
-    cache_read: typeof cache_read != "number" ? 0 : cache_read / 1e3,
+  const pricePerToken = {
+    prompt: typeof prompt != "number" ? 0 : prompt / 1000,
+    completion: typeof completion != "number" ? 0 : completion / 1000,
+    cache_creation: typeof cache_creation != "number" ? 0 : cache_creation / 1000,
+    cache_read: typeof cache_read != "number" ? 0 : cache_read / 1000,
   };
   let messageTokens = 0;
   let messageCostUSD = 0;
@@ -62,13 +62,13 @@ export const getModelPrice = (usage) => {
       cache_creation = 0,
       cache_read = 0,
       extended_cache_creation = 0,
-    } = modelPricing[usage.model] || options;
+    } = modelPricing[usage.model] || pricePerToken;
     return (
-      (prompt_tokens * prompt) / 1e3 +
-      (completion_tokens * completion) / 1e3 +
-      (cache_creation_input_tokens * cache_creation) / 1e3 +
-      (extended_cache_creation_input_tokens * extended_cache_creation) / 1e3 +
-      (cache_read_input_tokens * cache_read) / 1e3
+      (prompt_tokens * prompt) / 1000 +
+      (completion_tokens * completion) / 1000 +
+      (cache_creation_input_tokens * cache_creation) / 1000 +
+      (extended_cache_creation_input_tokens * extended_cache_creation) / 1000 +
+      (cache_read_input_tokens * cache_read) / 1000
     );
   };
   const totalCostUSD = calculateTokenCost({

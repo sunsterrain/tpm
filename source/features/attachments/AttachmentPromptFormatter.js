@@ -4,7 +4,7 @@ import { formatBytes } from "../../shared/utils/text.js";
 
 export const formatAttachmentDescription = (attachment) => {
   const { id, metadata = {} } = attachment;
-  const joined = Object.entries({
+  const attributeText = Object.entries({
     id,
     name: metadata.name,
     type: metadata.type,
@@ -20,7 +20,7 @@ export const formatAttachmentDescription = (attachment) => {
         `${attributeName}="${String(attributeValue).replace(/"/g, "&quot;")}"`,
     )
     .join(" ");
-  return `<FILE ${joined} />`;
+  return `<FILE ${attributeText} />`;
 };
 
 export const buildAttachmentsPrompt = ({ attachments, isAttachmentCmdAvailable }) =>

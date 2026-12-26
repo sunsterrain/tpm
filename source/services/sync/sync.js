@@ -40,10 +40,13 @@ function clearAcknowledgedDeletions(allData, setters) {
     ["deletedPluginIDs", "TM_useDeletedPluginIDs", setters.setDeletedPluginIDs],
     ["deletedMemoryIDs", "TM_useDeletedMemoryIDs", setters.setDeletedMemoryIDs],
   ]) {
-    const list = allData[dataKey];
-    if (list?.length) {
+    const changedItems = allData[dataKey];
+    if (changedItems?.length) {
       setDeletedIDs(() =>
-        Lodash.default.difference(tryParseJson(getLocalStorage().getItem(storageKey)) || [], list),
+        Lodash.default.difference(
+          tryParseJson(getLocalStorage().getItem(storageKey)) || [],
+          changedItems,
+        ),
       );
     }
   }

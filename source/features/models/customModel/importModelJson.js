@@ -32,7 +32,7 @@ export async function importModelJson({
           }),
         );
       }
-      const filtered = [
+      const requiredKeys = [
         "title",
         parsedJson?.apiType === "bedrock-claude" ? null : "endpoint",
         "modelID",
@@ -44,11 +44,11 @@ export async function importModelJson({
       const headerKeys = ["key", "value"];
       const bodyKeys = ["key", "value", "type"];
       if (
-        !filtered.every((item) =>
+        !requiredKeys.every((item) =>
           Object.prototype.hasOwnProperty.call(parsedJson, item),
         )
       ) {
-        const matchingModel = filtered.find(
+        const matchingModel = requiredKeys.find(
           (item) => !Object.prototype.hasOwnProperty.call(parsedJson, item),
         );
         throw Error(

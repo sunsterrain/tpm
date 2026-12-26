@@ -22,7 +22,7 @@ export function MemorySettings() {
   const [memorySettings, setMemorySettings] = useMemorySettings({
     ...DEFAULT_MEMORY_SETTINGS,
   });
-  const options = {
+  const settings = {
     ...DEFAULT_MEMORY_SETTINGS,
     ...(memorySettings || {}),
   };
@@ -61,7 +61,7 @@ export function MemorySettings() {
                   </div>
                 </Row>
               }
-              enabled={options.enableGlobal}
+              enabled={settings.enableGlobal}
               setEnabled={(enableGlobal) =>
                 updateMemorySettings({
                   enableGlobal,
@@ -105,7 +105,7 @@ export function MemorySettings() {
                   </div>
                 </Row>
               }
-              enabled={options.enableAgent}
+              enabled={settings.enableAgent}
               setEnabled={(enableAgent) =>
                 updateMemorySettings({
                   enableAgent,
@@ -149,7 +149,7 @@ export function MemorySettings() {
                   </div>
                 </Row>
               }
-              enabled={options.enableProject}
+              enabled={settings.enableProject}
               setEnabled={(enableProject) =>
                 updateMemorySettings({
                   enableProject,

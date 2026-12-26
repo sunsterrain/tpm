@@ -17,11 +17,11 @@ import {
 
 export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError }) {
   const [blobText, setBlobText] = useState(null);
-  const isTruncated = blob.size > 1e6;
+  const isTruncated = blob.size > 1_000_000;
   useEffect(() => {
     let isCancelled = false;
     blob
-      .slice(0, 1e6)
+      .slice(0, 1_000_000)
       .text()
       .then(
         (result) => {
@@ -42,7 +42,7 @@ export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError })
     };
   }, [blob, onLoad, onError]);
   if (blobText === null) return null;
-  const canHighlightSyntax = !!language && blobText.length <= 2e5;
+  const canHighlightSyntax = !!language && blobText.length <= 200_000;
   const length = blobText.split("\n").length;
   const minWidth = `${0.6 * String(length).length + 1.5}em`;
   return (
@@ -52,7 +52,7 @@ export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError })
           <Trans
             id="isGAU1"
             /* Showing the first {0}. Download the file to see all of it. */ values={{
-              0: formatBytes(1e6),
+              0: formatBytes(1_000_000),
             }}
           />
         </TruncatedPreviewNote>

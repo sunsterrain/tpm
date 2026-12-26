@@ -86,8 +86,8 @@ export const canvasMarkdownTransformers = [
       if (TABLE_DIVIDER_REGEX.test(match[0])) {
         const previousSiblingNode = text.getPreviousSibling();
         if (!previousSiblingNode || !$isTableNode(previousSiblingNode)) return;
-        const list = previousSiblingNode.getChildren();
-        const lastRow = list[list.length - 1];
+        const tableChildren = previousSiblingNode.getChildren();
+        const lastRow = tableChildren[tableChildren.length - 1];
         if (!lastRow || !$isTableRowNode(lastRow)) return;
         lastRow.getChildren().forEach((item) => {
           if ($isTableCellNode(item)) {
@@ -99,7 +99,7 @@ export const canvasMarkdownTransformers = [
       }
       const tableRow = parseTableRow(match[0]);
       if (tableRow == null) return;
-      const items = [tableRow];
+      const tableRows = [tableRow];
       let previousSibling = text.getPreviousSibling();
       let length = tableRow.length;
       for (
@@ -111,16 +111,16 @@ export const canvasMarkdownTransformers = [
       ) {
         const firstChildNode = previousSibling.getFirstChild();
         if (!$isTextNode(firstChildNode)) break;
-        const list = parseTableRow(firstChildNode.getTextContent());
-        if (list == null) break;
-        length = Math.max(length, list.length);
-        items.unshift(list);
+        const rowCells = parseTableRow(firstChildNode.getTextContent());
+        if (rowCells == null) break;
+        length = Math.max(length, rowCells.length);
+        tableRows.unshift(rowCells);
         const rowAbove = previousSibling.getPreviousSibling();
         previousSibling.remove();
         previousSibling = rowAbove;
       }
       const tableNode = $createTableNode();
-      for (const item of items) {
+      for (const item of tableRows) {
         const tableRowNode = $createTableRowNode();
         tableNode.append(tableRowNode);
         for (let index = 0; index < length; index++)

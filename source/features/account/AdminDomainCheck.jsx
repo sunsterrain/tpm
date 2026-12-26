@@ -7,14 +7,10 @@ export function AdminDomainCheck({ domain }) {
     <AdminDomainCheckButton
       data-element-id="admin-domain-check-button"
       onClick={(event) => {
-        const text = `https://instantdomainsearch.com/?q=${domain}`;
+        const searchURL = `https://instantdomainsearch.com/?q=${domain}`;
         const screenX = event.screenX;
         const screenY = event.screenY;
-        window.open(
-          text,
-          "_blank",
-          `width=600,height=500,left=${screenX},top=${screenY}`,
-        );
+        window.open(searchURL, "_blank", `width=600,height=500,left=${screenX},top=${screenY}`);
       }}
     >
       <Text hidden className="group-hover:inline-block" nowrap>

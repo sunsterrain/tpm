@@ -7,7 +7,7 @@ import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 
-import { handleRemoveItem } from "../chat/generation/handleRemoveItem.js";
+import { authorizeInPopup } from "../chat/generation/authorizeInPopup.js";
 
 import { Row } from "../../shared/ui/Row.jsx";
 
@@ -66,18 +66,18 @@ export function McpConnectionAuthentication({
     if (!connection.accessExpiredAt) return;
     const intervalID = setInterval(() => {
       setDate(new Date());
-    }, 3e4);
+    }, 30_000);
     return () => clearInterval(intervalID);
   }, [connection.accessExpiredAt]);
   const expirationInfo = useMemo(() => {
     if (!connection.accessExpiredAt) return null;
-    const amount = new Date(connection.accessExpiredAt).getTime() - date.getTime();
-    const isExpired = amount <= 0;
+    const millisecondsLeft = new Date(connection.accessExpiredAt).getTime() - date.getTime();
+    const isExpired = millisecondsLeft <= 0;
     let remainingTime = _({
       id: "M1RnFv" /* Expired */,
     });
     if (!isExpired) {
-      const diffSeconds = Math.floor(amount / 1e3);
+      const diffSeconds = Math.floor(millisecondsLeft / 1000);
       const diffMinutes = Math.floor(diffSeconds / 60);
       const diffHours = Math.floor(diffMinutes / 60);
       const diffDays = Math.floor(diffHours / 24);
@@ -99,11 +99,11 @@ export function McpConnectionAuthentication({
     if (authURL && !isAuthorizing) {
       setIsAuthorizing(true);
       try {
-        const initiateOAuthAndWaitForCallbackResult = await handleRemoveItem(authURL);
-        if (initiateOAuthAndWaitForCallbackResult.error) {
+        const authorizationResult = await authorizeInPopup(authURL);
+        if (authorizationResult.error) {
           const error_description =
-            initiateOAuthAndWaitForCallbackResult.error_description ||
-            initiateOAuthAndWaitForCallbackResult.error ||
+            authorizationResult.error_description ||
+            authorizationResult.error ||
             _({
               id: "8rlI7E" /* OAuth authentication failed */,
             });
@@ -111,11 +111,8 @@ export function McpConnectionAuthentication({
           toast.error(error_description);
           return;
         }
-        if (
-          initiateOAuthAndWaitForCallbackResult.code &&
-          initiateOAuthAndWaitForCallbackResult.state
-        )
-          onAuthenticated(initiateOAuthAndWaitForCallbackResult);
+        if (authorizationResult.code && authorizationResult.state)
+          onAuthenticated(authorizationResult);
         else {
           const missingParametersMessage = _({
             id: "xpeG98" /* Missing OAuth parameters */,

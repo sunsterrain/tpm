@@ -15,12 +15,12 @@ export const settleChatUploads = async ({ chatUploads, ackedChatIDs, retryChatID
   const matchingUploads = chatUploads.uploads.filter((upload) => ackedChatIDs.has(upload.chatID));
   const canUploadChangesOnly =
     !resync && matchingUploads.length > 0 && matchingUploads.length <= MAX_CHATS_PER_DELTA_UPLOAD;
-  const options = {};
-  const items = canUploadChangesOnly ? [] : matchingUploads.map((item) => item.chatID);
+  const settledUploads = {};
+  const settledChatIDs = canUploadChangesOnly ? [] : matchingUploads.map((item) => item.chatID);
   if (canUploadChangesOnly) {
     for (const item of matchingUploads) {
       if (Array.isArray(item.chat.messages)) {
-        options[item.chatID] = {
+        settledUploads[item.chatID] = {
           revision: item.revision,
           messageHashes: item.messageHashes || hashMessages(item.chat.messages),
           uploadsSinceFull: item.patch ? item.baseUploadsSinceFull + 1 : 0,
@@ -36,8 +36,8 @@ export const settleChatUploads = async ({ chatUploads, ackedChatIDs, retryChatID
     console.error("Failed to drop the sync bases of patched chats", error);
   }
   try {
-    await chatStorage.deleteSyncBases(items);
-    await chatStorage.setSyncBases(options);
+    await chatStorage.deleteSyncBases(settledChatIDs);
+    await chatStorage.setSyncBases(settledUploads);
   } catch (error) {
     console.error("Failed to update the chats sync bases", error);
   }

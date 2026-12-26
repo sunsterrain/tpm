@@ -17,7 +17,7 @@ import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import { handleMessagesIsHiddenToolCall } from "../generation/handleMessagesIsHiddenToolCall.js";
+import { removeHiddenToolCalls } from "../generation/removeHiddenToolCalls.js";
 import pick from "lodash/pick";
 import stableStringify from "fast-json-stable-stringify";
 
@@ -37,7 +37,7 @@ function findPluginOfToolCall({ plugins, toolCall }) {
 
 function hidePluginUsageInMessages({ messages, plugins }) {
   const filteredPlugins = (plugins || []).filter(Boolean);
-  return handleMessagesIsHiddenToolCall({
+  return removeHiddenToolCalls({
     messages,
     isHiddenToolCall: (toolCall) =>
       !!findPluginOfToolCall({

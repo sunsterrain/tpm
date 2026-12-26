@@ -78,11 +78,11 @@ export const MarkdownEditor = ({
     [onChange],
   );
   const undoOrRedo = (direction) => {
-    const current = historyRef.current;
-    if (current[direction].length) {
-      current[direction === "undo" ? "redo" : "undo"].push(rawContent);
-      handleChange(current[direction].pop());
-      current.lastEdit = null;
+    const history = historyRef.current;
+    if (history[direction].length) {
+      history[direction === "undo" ? "redo" : "undo"].push(rawContent);
+      handleChange(history[direction].pop());
+      history.lastEdit = null;
       textareaRef.current?.focus();
     }
   };
@@ -189,7 +189,7 @@ export const MarkdownEditor = ({
             value={rawContent}
             maxLength={maxLength}
             onChange={(event) => {
-              const current = historyRef.current;
+              const history = historyRef.current;
               const inputType = event.nativeEvent.inputType;
               const now = Date.now();
               if (
@@ -197,14 +197,14 @@ export const MarkdownEditor = ({
                   ["insertText", "deleteContentBackward", "deleteContentForward"].includes(
                     inputType,
                   ) &&
-                  current.lastEdit?.inputType === inputType &&
-                  now - current.lastEdit.time < 1e3
+                  history.lastEdit?.inputType === inputType &&
+                  now - history.lastEdit.time < 1000
                 )
               ) {
-                current.undo.push(rawContent);
+                history.undo.push(rawContent);
               }
-              current.redo = [];
-              current.lastEdit = {
+              history.redo = [];
+              history.lastEdit = {
                 inputType,
                 time: now,
               };

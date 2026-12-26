@@ -14,7 +14,7 @@ import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.jsx";
 export function FirstMessageSuccessCard({ setIsWellDoneCardVisible }) {
   return (
     <DelayedTransition
-      delay={2e3}
+      delay={2000}
       enter="ease-out duration-300"
       enterFrom="opacity-0 translate-y-4"
       enterTo="opacity-100 translate-y-0"

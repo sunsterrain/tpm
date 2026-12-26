@@ -74,7 +74,7 @@ export function ChatSearch({
   const { i18n } = useLingui();
   const libraryResults = useMemo(() => {
     let prompts = [];
-    let options = {};
+    let searchResults = {};
     if (showPromptsLibrary) {
       const { filteredList, highlighted } = filterAndHighlightResults(
         [
@@ -87,7 +87,7 @@ export function ChatSearch({
         searchText,
       );
       prompts = filteredList;
-      options = highlighted;
+      searchResults = highlighted;
     }
     let characters = [];
     let characterHighlights = {};
@@ -111,7 +111,7 @@ export function ChatSearch({
       prompts,
       characters,
       highlighted: {
-        ...options,
+        ...searchResults,
         ...characterHighlights,
       },
     };

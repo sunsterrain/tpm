@@ -83,7 +83,7 @@ export async function readClaudeStream({
     onStreamTextChunk(getDisplayedChunk(message));
   };
   try {
-    let text = "";
+    let eventType = "";
     let json = "";
     let isDone = false;
     for (;;) {
@@ -100,18 +100,18 @@ export async function readClaudeStream({
             break;
           }
           if (json.startsWith("event:")) {
-            text = json.replace("event:", "").trim();
+            eventType = json.replace("event:", "").trim();
             json = "";
             continue;
           }
           applyClaudeStreamEvent(
-            text,
+            eventType,
             streamedMessage,
             json,
             handleStreamTextChunk,
             handleStreamError,
           );
-          text = "";
+          eventType = "";
           json = "";
         }
       }

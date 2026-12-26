@@ -1,13 +1,13 @@
 import EventEmitter from "eventemitter3";
 
 const eventEmitter = new EventEmitter();
-const set = new Set();
+const listeners = new Set();
 let staleVersion = false;
-export const hasActiveGenerations = () => set.size > 0;
+export const hasActiveGenerations = () => listeners.size > 0;
 export const isStaleVersion = () => staleVersion;
-export const subscribeToGenerating = (props) => {
-  eventEmitter.on("generating", props);
-  return () => eventEmitter.off("generating", props);
+export const subscribeToGenerating = (listener) => {
+  eventEmitter.on("generating", listener);
+  return () => eventEmitter.off("generating", listener);
 };
 
 export const onStaleVersionBanner = (listener) => {
@@ -16,11 +16,11 @@ export const onStaleVersionBanner = (listener) => {
 };
 
 export const setChatGenerating = ({ chatID, isGenerating }) => {
-  if (isGenerating !== set.has(chatID)) {
+  if (isGenerating !== listeners.has(chatID)) {
     if (isGenerating) {
-      set.add(chatID);
+      listeners.add(chatID);
     } else {
-      set.delete(chatID);
+      listeners.delete(chatID);
     }
     eventEmitter.emit("generating");
   }

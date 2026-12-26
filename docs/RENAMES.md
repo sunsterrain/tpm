@@ -425,3 +425,69 @@ Where one old name has several new ones, each file got the name of what it does 
 | `clientSideMCPClient` | `tools` |
 | `uRL` | `parsedURL` |
 | `isMissing` | `selectsOnClick`, `canStartTemporaryChat`, `isSummaryPending`, `isPersonalAccount`, `hasLoginToken`, `hasIndividualAppURL` or `shouldReloadNow` |
+
+# Renames after `tpm-rebuild-19.zip`
+
+Files:
+
+| Old | New |
+|---|---|
+| `features/agents/handleMetadataSourceUUID.js` | `features/agents/createSkillPlugin.js` |
+| `features/agents/handleEnabledPluginsMapPluginIDs.js` | `features/agents/enableOnlyPlugins.js` |
+| `features/agents/handleTextQuery.js` | `features/agents/getMatchSnippet.js` |
+| `features/agents/handleInputZipAllPaths.js` | `features/agents/readSkillFolder.js` |
+| `features/agents/handleStoreDetail.js` | `features/agents/saveMemoryPage.js` |
+| `features/agents/handleStoreQuery.js` | `features/agents/searchMemories.js` |
+| `features/chat/generation/handleRemoveItem.js` | `features/chat/generation/authorizeInPopup.js` |
+| `features/chat/generation/handleMessageSlots.js` | `features/chat/generation/cutMessageText.js` |
+| `features/chat/generation/handleUnitMessagesUnitTokens.js` | `features/chat/generation/cutUnitToTokenBudget.js` |
+| `features/chat/generation/handleTextStart.js` | `features/chat/generation/estimateTextRangeTokens.js` |
+| `features/chat/generation/handleMessagesIsHiddenToolCall.js` | `features/chat/generation/removeHiddenToolCalls.js` |
+| `features/plugins/handleClientInfoMcpConnection.js` | `features/plugins/createOAuthConnection.js` |
+| `features/plugins/toolbox/handleCodeFunctionBody.js` | `features/plugins/toolbox/checkJavaScriptSyntax.js` |
+| `features/workspace/actions/chatWorkspaceEffect.js` | `features/workspace/actions/subscribeToSyncEvents.js` |
+| `features/workspace/actions/interval.js` | `features/workspace/actions/verifyLicense.js` |
+| `features/workspace/hooks/useChatWorkspaceHandleExportChats.js` | `features/workspace/hooks/useWorkspaceActions.js` |
+| `features/workspace/hooks/useChatWorkspaceHandleNewChatRequested.js` | `features/workspace/hooks/useWorkspaceChatActions.js` |
+| `features/workspace/hooks/useChatWorkspacePart.js` | `features/workspace/hooks/useWorkspaceChatItemActions.js` |
+| `features/workspace/hooks/useChatWorkspaceRecord.js` | `features/workspace/hooks/useWorkspaceData.js` |
+| `features/workspace/actions/chatWorkspaceMountEffect.js` | `features/workspace/startup/startWorkspace.js` |
+| `services/sync/handleUploadsPatchesEnabled.js` | `services/sync/buildChatUploadFields.js` |
+
+Functions:
+
+| Old | New |
+|---|---|
+| `handleI18nInterval` | `formatIntervalSuffix` |
+| `handleGetMemoriesByEntityScopes` | `loadMemoriesForScopes` |
+| `handleStore` | `findStoredMemory` |
+| `handleEnabledPluginsMapPluginIDs` | `enableOnlyPlugins` |
+| `handleInputZipAllPaths` | `readSkillFolder` |
+| `handleMetadataSourceUUID` | `createSkillPlugin` |
+| `handleStoreDetail` | `saveMemoryPage` |
+| `handleStoreQuery` | `searchMemories` |
+| `handleTextQuery` | `getMatchSnippet` |
+| `handleAttachment` | `getAttachmentURLResult` |
+| `handleAttachmentModelInfo` | `viewAttachment` |
+| `handleAttachmentParams` | `readAttachmentLines` |
+| `handleParamsGetAttachmentsByIDs` | `runAttachmentCommand` |
+| `handleRegExp` | `createAttachmentURLPattern` |
+| `handleContentAttachments` | `resolveContentAttachments` |
+| `handleMessagesGetAttachmentsByIDs` | `resolveMessageAttachments` |
+| `handleUrlBlob` | `cacheUploadedBlob` |
+| `handleWidthHeight` | `getImageSizeStyle` |
+| `handleMessageSlots` | `cutMessageText` |
+| `handleMessagesIsHiddenToolCall` | `removeHiddenToolCalls` |
+| `handleRemoveItem` | `authorizeInPopup` |
+| `handleTextStart` | `estimateTextRangeTokens` |
+| `handleUnitMessagesUnitTokens` | `cutUnitToTokenBudget` |
+| `handleConnectorURLAuthToken` | `buildConnectorCommand` |
+| `handleCodeLine` | `getCodeExcerpt` |
+| `handleFunctionNameParams` | `buildToolboxPayload` |
+| `handleEndpointVariables` | `requestDynamicContext` |
+| `handleClientInfoMcpConnection` | `createOAuthConnection` |
+| `handleCodeFunctionBody` | `checkJavaScriptSyntax` |
+| `handleProviderInfoWithSettingsTestModel` | `testProviderConnection` |
+| `handleFetchFnUrl` | `fetchWithAbortTimeout` |
+| `handleErrorKeys` | `reportStorageError` |
+| `handleUploadsPatchesEnabled` | `buildChatUploadFields` |

@@ -52,7 +52,7 @@ export function MarketingFooter({
                 id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
               }),
             {
-              duration: 5e3,
+              duration: 5000,
             },
           );
           return;
@@ -64,7 +64,7 @@ export function MarketingFooter({
             id: "hIaynT" /* Successfully subscribed to the newsletter! */,
           }),
           {
-            duration: 5e3,
+            duration: 5000,
           },
         );
       } catch (error) {
@@ -75,7 +75,7 @@ export function MarketingFooter({
             id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
           }),
           {
-            duration: 5e3,
+            duration: 5000,
           },
         );
       } finally {

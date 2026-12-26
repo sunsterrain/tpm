@@ -81,17 +81,17 @@ function PromptsPage({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
     }
   };
   const tagSuggestions = useMemo(() => {
-    const map = new Map();
+    const tagsByID = new Map();
     allPrompts.forEach(({ tags }) => {
       if (tags) {
         tags.forEach((tag) => {
-          if (!map.has(tag.id)) {
-            map.set(tag.id, tag);
+          if (!tagsByID.has(tag.id)) {
+            tagsByID.set(tag.id, tag);
           }
         });
       }
     });
-    return Array.from(map.values());
+    return Array.from(tagsByID.values());
   }, [allPrompts]);
   const taggedPrompts = useMemo(
     () =>

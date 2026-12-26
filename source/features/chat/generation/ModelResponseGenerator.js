@@ -5,14 +5,11 @@ import {
   INTERNAL_MESSAGES_ADDED,
 } from "./ModelResponse.js";
 import { resolveVariableDefaults } from "../../plugins/Toolbox.js";
-import { handleMessagesGetAttachmentsByIDs } from "../../attachments/AttachmentReferenceResolver.js";
+import { resolveMessageAttachments } from "../../attachments/AttachmentReferenceResolver.js";
 import { BLOCK_SOURCE } from "../../../services/storage/chatStorageHelpers.js";
 import { getPluginFunctions } from "../../../services/storage/ChatStorage.js";
 import { McpConnectorClient } from "../../plugins/McpConnectorClient.js";
-import {
-  handleGetMemoriesByEntityScopes,
-  MEMORY_PLUGIN_UUID,
-} from "../../agents/MemoryCommandRuntime.js";
+import { loadMemoriesForScopes, MEMORY_PLUGIN_UUID } from "../../agents/MemoryCommandRuntime.js";
 import { appendTextToMessage } from "../conversation/messageText.js";
 import { getOutputCustomInstructions } from "./prompts.js";
 import {
@@ -90,10 +87,10 @@ export class ModelResponseGenerator extends EventEmitter {
     onEventSent,
     onRequestPrepared,
     customLLMDependencies,
-    pluginExecutionTimeout = 18e4,
+    pluginExecutionTimeout = 180_000,
     createPresignedBlobURLs,
     saveChatAttachments,
-    backgroundRequestTimeout = 3e4,
+    backgroundRequestTimeout = 30_000,
     getChatAttachmentRegistry,
     streamTextDeltas = false,
   }) {
@@ -217,7 +214,7 @@ export class ModelResponseGenerator extends EventEmitter {
   _toolboxHandler = (...args) => toolboxHandler.call(this, ...args);
   _getMemoryStore = async () => {
     if (!this._memoryStore) {
-      this._memoryStore = await handleGetMemoriesByEntityScopes({
+      this._memoryStore = await loadMemoriesForScopes({
         getMemoriesByEntity: this.getMemoriesByEntity,
         scopes: this._memoryScopes,
       });
@@ -377,10 +374,10 @@ export class ModelResponseGenerator extends EventEmitter {
       const isUserMessage = message.role === "user" && !message.type;
       if (!isTargetMessage && !isUserMessage) return message;
       const outputSettings = message.outputSettings || (isTargetMessage ? generationParams : null);
-      const joined = [this._getOutputInstructions(outputSettings || {}), postMessageReminder]
+      const reminderText = [this._getOutputInstructions(outputSettings || {}), postMessageReminder]
         .filter(Boolean)
         .join("\n\n");
-      return appendTextToMessage(message, joined);
+      return appendTextToMessage(message, reminderText);
     });
   };
   _getOutputInstructions = (chatParams) => {
@@ -409,7 +406,7 @@ export class ModelResponseGenerator extends EventEmitter {
       })
       .flat();
   _resolveAttachmentRefs = async (messages) =>
-    await handleMessagesGetAttachmentsByIDs({
+    await resolveMessageAttachments({
       messages,
       getAttachmentsByIDs: this.getAttachmentsByIDs,
     });
@@ -585,7 +582,7 @@ export class ModelResponseGenerator extends EventEmitter {
         `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title} / ${plugin.id})`,
       );
     const pluginSettingValues = await this.getPluginSettingValuesByUUID(plugin.uuid);
-    const options = {
+    const variables = {
       ...contextVariables,
       ...resolveVariableDefaults(pluginSettingValues, plugin.userSettings || []),
       ...(oauthToken
@@ -594,7 +591,7 @@ export class ModelResponseGenerator extends EventEmitter {
           }
         : {}),
     };
-    return parseAndReplaceJSON(JSON.stringify(mcpServer), options);
+    return parseAndReplaceJSON(JSON.stringify(mcpServer), variables);
   };
   _pollBackgroundMessageResult = () => pollBackgroundMessageResult.call(this);
   _processMessageResult = (...args) => processMessageResult.call(this, ...args);

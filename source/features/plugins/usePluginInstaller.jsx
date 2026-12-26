@@ -38,7 +38,7 @@ function showPluginInstallError({ error, loadingToastID, onSignInRequired }) {
     </Column>,
     {
       id: toastID,
-      duration: 1e4,
+      duration: 10_000,
     },
   );
 }

@@ -3,7 +3,7 @@ import { load, JSON_SCHEMA } from "js-yaml";
 export const DEFAULT_MEMORY_QUERY_LIMIT = 20;
 export const parseMemoryPage = (text) => {
   let frontmatter;
-  if (typeof text != "string" || text.length > 1e5)
+  if (typeof text != "string" || text.length > 100_000)
     throw Error("Memory page must be a string of at most 100000 characters.");
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match)
@@ -40,15 +40,15 @@ export const parseMemoryPage = (text) => {
         `Memory ${fieldName} must be a single-line string of 1–${maxLength} characters.`,
       );
   }
-  const sliced = text.slice(match[0].length);
-  if (!sliced.trim())
+  const pageBody = text.slice(match[0].length);
+  if (!pageBody.trim())
     throw Error(
       "Memory page must contain a Markdown body after the frontmatter.",
     );
   return {
     title: frontmatter.title.trim(),
     description: frontmatter.description.trim(),
-    body: sliced,
+    body: pageBody,
   };
 };
 
@@ -75,10 +75,10 @@ export const matchesMemoryScope = (memoryScope, { scope, entityID }) =>
   (scope === "global" || memoryScope.entityID === entityID);
 
 export const filterMemoriesByScopes = ({ store, scopes }) => {
-  const items = store || [];
+  const memories = store || [];
   return scopes
-    ? items.filter((item) =>
+    ? memories.filter((item) =>
         scopes.some((scope) => matchesMemoryScope(item, scope)),
       )
-    : items;
+    : memories;
 };

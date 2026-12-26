@@ -1,4 +1,4 @@
-import { handleUrlBlob } from "../../attachments/PresignedResourceFetch.js";
+import { cacheUploadedBlob } from "../../attachments/PresignedResourceFetch.js";
 import { getBlobAsFile } from "../../../services/storage/ChatStorage.js";
 import { dataUrlToFile } from "../../attachments/AttachmentContentBuilders.js";
 import { createTextFile } from "../../../shared/utils/files.js";
@@ -179,7 +179,7 @@ export class ChatUploads {
       };
     }
     if (!signal?.aborted) {
-      await handleUrlBlob({
+      await cacheUploadedBlob({
         url: blobURL,
         blob,
       });

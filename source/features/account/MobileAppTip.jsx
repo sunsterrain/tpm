@@ -34,7 +34,7 @@ export function MobileAppTip({ requestShowTip }) {
           trackVercelEvent("tip_install_mobile_app_shown");
           setShow(true);
         }
-      }, 15e3);
+      }, 15_000);
     }
   };
   if (installMobileTipDismissed || managed) return null;
@@ -53,7 +53,7 @@ export function MobileAppTip({ requestShowTip }) {
                 trackVercelEvent("tip_install_mobile_app_dismissed");
                 setTimeout(() => {
                   setInstallMobileTipDismissed(true);
-                }, 1e3);
+                }, 1000);
               }}
             >
               <CloseIcon className="w-5 h-5 text-gray-500 hover:text-gray-700" />

@@ -27,12 +27,12 @@ export function ThinkingEffortButton({
 }) {
   const enabled = thinkingOptions?.enabled;
   const reasoningEffort = thinkingOptions?.reasoningEffort;
-  const items = Array.isArray(supportedReasoningEfforts)
+  const availableOptions = Array.isArray(supportedReasoningEfforts)
     ? thinkingEffortOptions.filter((thinkingEffortOption) =>
         supportedReasoningEfforts.includes(thinkingEffortOption.value),
       )
     : thinkingEffortOptions;
-  const isKnownEffort = items.some((item) => item.value === reasoningEffort);
+  const isKnownEffort = availableOptions.some((item) => item.value === reasoningEffort);
   return enabled ? (
     <ComposerToggleButton
       onClick={() => {
@@ -86,7 +86,7 @@ export function ThinkingEffortButton({
               <Trans id="UTt_Ta" /* Reasoning Effort */ />
             </ReasoningEffortText>
           </Stack>
-          {items.map((item) => (
+          {availableOptions.map((item) => (
             <MenuItem key={item.value}>
               <ModelSettingsThinkingEffortMenuItem
                 icon={<CountIcon count={item.arrowCount} icon={item.icon} />}

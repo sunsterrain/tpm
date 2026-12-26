@@ -20,7 +20,7 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
     const asyncPriorityQueue = new PQueue({
       concurrency: 2,
     });
-    let maxUploadSize = 1 / 0;
+    let maxUploadSize = Infinity;
     let isRateLimited = false;
     asyncPriorityQueue.on("error", (error) => {
       console.error("upload queue error:", error);

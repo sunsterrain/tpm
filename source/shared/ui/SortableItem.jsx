@@ -19,7 +19,7 @@ export function SortableItem({
     id,
     data,
   });
-  const options = {
+  const dragStyle = {
     transform: CSS.Translate.toString(transform),
     transition,
     zIndex: isDragging ? 10 : undefined,
@@ -31,7 +31,7 @@ export function SortableItem({
     <div
       className={className}
       ref={setNodeRef}
-      style={options}
+      style={dragStyle}
       {...(customHandlePosition ? undefined : listeners)}
       {...(customHandlePosition ? undefined : attributes)}
     >

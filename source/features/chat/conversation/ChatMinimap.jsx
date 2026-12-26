@@ -15,9 +15,9 @@ import { ChatMinimapSearchInput, MinimapOverlay, MinimapPanel } from "./ChatMini
 
 function highlightQuery(excerpt, query) {
   if (!query) return excerpt || "";
-  const replaced = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return excerpt
-    .split(RegExp(`(${replaced})`, "gi"))
+    .split(RegExp(`(${escapedQuery})`, "gi"))
     .map((segment, index) =>
       segment.toLowerCase() === query.toLowerCase() ? (
         <mark key={index}>{segment}</mark>
@@ -65,7 +65,7 @@ export function ChatMinimap({
             getMinimapText(message)?.toLowerCase().includes(debouncedState.toLowerCase())),
       )
       .map((message) => {
-        let amount;
+        let excerpt;
         const messageText = getMinimapText(message);
         if (debouncedState) {
           const excerptStart = Math.max(
@@ -73,15 +73,15 @@ export function ChatMinimap({
             messageText.toLowerCase().indexOf(debouncedState.toLowerCase()) - 20,
           );
           const excerptEnd = Math.max(excerptStart + 50, excerptStart + debouncedState.length + 20);
-          amount =
+          excerpt =
             (excerptStart > 0 ? "... " : "") +
             messageText.slice(excerptStart, excerptEnd) +
             (excerptEnd < messageText.length ? " ..." : "");
-        } else amount = messageText.length > 50 ? messageText.slice(0, 50) + "..." : messageText;
+        } else excerpt = messageText.length > 50 ? messageText.slice(0, 50) + "..." : messageText;
         return {
           ...message,
-          content: amount,
-          highlightedContent: highlightQuery(amount, debouncedState),
+          content: excerpt,
+          highlightedContent: highlightQuery(excerpt, debouncedState),
         };
       });
   }, [messages, debouncedState]);

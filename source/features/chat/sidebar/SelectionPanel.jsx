@@ -101,14 +101,14 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           }
           if (!isInsideTarget) return;
           const rect = selection.getRangeAt(0).getBoundingClientRect();
-          const amount =
+          const toolbarTop =
             floatingToolbarPosition === "bottom"
               ? rect.bottom + window.scrollY + 10
               : rect.top + window.scrollY - 40 - 10;
           setSelectedText(getSelectedText(selection).trim());
           setPosition({
             x: Math.min(rect.left + rect.width / 2, window.innerWidth - 200),
-            y: amount,
+            y: toolbarTop,
           });
           setIsToolbarVisible(true);
         } else setIsToolbarVisible(false);

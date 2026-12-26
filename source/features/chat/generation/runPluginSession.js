@@ -12,7 +12,7 @@ export async function runPluginSession({
   name,
   untrustedCode,
   networkAccess,
-  timeout = 12e4,
+  timeout = 120_000,
   session,
 }) {
   const { runtime, id: sessionID } = session;

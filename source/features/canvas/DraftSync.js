@@ -46,17 +46,17 @@ export function DraftSync({
                 (!dirtyElements.size && !dirtyLeaves.size)
               )
                 return;
-              const list = editorState.read(() =>
+              const markdown = editorState.read(() =>
                 $convertToMarkdownString(canvasMarkdownTransformers),
               );
               const previousMarkdown = prevEditorState.read(() =>
                 $convertToMarkdownString(canvasMarkdownTransformers),
               );
-              if (list === previousMarkdown) return;
+              if (markdown === previousMarkdown) return;
               if (
                 typeof maxLength == "number" &&
-                list.length > maxLength &&
-                list.length > previousMarkdown.length
+                markdown.length > maxLength &&
+                markdown.length > previousMarkdown.length
               ) {
                 lexicalComposerContext.update(
                   () => $restoreEditorState(lexicalComposerContext, prevEditorState),
@@ -67,8 +67,8 @@ export function DraftSync({
                 );
                 return;
               }
-              const current = rawContentRef.current;
-              if (onNormalizationWarning && previousMarkdown !== current) {
+              const rawContent = rawContentRef.current;
+              if (onNormalizationWarning && previousMarkdown !== rawContent) {
                 lexicalComposerContext.update(
                   () => $restoreEditorState(lexicalComposerContext, prevEditorState),
                   {
@@ -77,7 +77,7 @@ export function DraftSync({
                   },
                 );
                 onNormalizationWarning(() => {
-                  if (rawContentRef.current === current) {
+                  if (rawContentRef.current === rawContent) {
                     lexicalComposerContext.update(
                       () => $restoreEditorState(lexicalComposerContext, editorState),
                       {
@@ -85,14 +85,14 @@ export function DraftSync({
                         discrete: true,
                       },
                     );
-                    rawContentRef.current = list;
-                    onChange(list);
+                    rawContentRef.current = markdown;
+                    onChange(markdown);
                   }
                 });
                 return;
               }
-              rawContentRef.current = list;
-              onChange(list);
+              rawContentRef.current = markdown;
+              onChange(markdown);
             },
           )
         : undefined,

@@ -21,9 +21,9 @@ import {
 
 export function TagFilterMenuButton({ allTags, tagsForFilter, setTagsForFilter, panelClassName }) {
   const selectedTagIDs = useMemo(() => {
-    const map = new Map();
-    tagsForFilter.forEach((item) => map.set(item.id, true));
-    return map;
+    const knownTagIDs = new Map();
+    tagsForFilter.forEach((item) => knownTagIDs.set(item.id, true));
+    return knownTagIDs;
   }, [tagsForFilter]);
   const [tagSearchText, setTagSearchText] = useState("");
   const items = useMemo(

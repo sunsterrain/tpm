@@ -19,11 +19,15 @@ export function regenerateResponseReply(
           ...message,
           responses: message.responses?.map((response) => {
             if (response.id === responseID) {
-              const sliced = (response.messages || []).slice(0, messageIndex + 1);
-              while (sliced.length > 0 && sliced[sliced.length - 1].role !== "user") sliced.pop();
+              const keptMessages = (response.messages || []).slice(0, messageIndex + 1);
+              while (
+                keptMessages.length > 0 &&
+                keptMessages[keptMessages.length - 1].role !== "user"
+              )
+                keptMessages.pop();
               return {
                 ...response,
-                messages: sliced,
+                messages: keptMessages,
                 error: null,
               };
             }

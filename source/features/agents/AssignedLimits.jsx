@@ -51,12 +51,12 @@ export function AssignedLimits({
       onLimitsFetching?.();
       setIsSaved(true);
       setErrorMessage("");
-      const uRLSearchParams = new URLSearchParams({
+      const urlSearchParams = new URLSearchParams({
         entity: entity || "",
         entityID: entityID || "",
       });
       const fetchedLimits = (
-        await fetch(`/api/hosted/entity-limits?${uRLSearchParams.toString()}`).then((response) =>
+        await fetch(`/api/hosted/entity-limits?${urlSearchParams.toString()}`).then((response) =>
           response.json(),
         )
       ).map(resetEmptyExcludeRule);

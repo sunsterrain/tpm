@@ -54,7 +54,7 @@ export function ElevenLabsSpeechSettings({
   const [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey("");
   const [elevenCustomVoices, setElevenCustomVoices] = useElevenCustomVoices([]);
   const [voices, setVoices] = useState(ElevenLabsVoiceCatalog.voices);
-  const debouncedValue = useDebouncedValue(elevenAPIKey, 1e3);
+  const debouncedValue = useDebouncedValue(elevenAPIKey, 1000);
   const chatRuntimeContext = useChatRuntimeContext();
   const loadVoices = async () => {
     try {

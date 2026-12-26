@@ -43,7 +43,7 @@ export function CorsErrorNotice({ modelID, modelInfo }) {
   };
   const enableTypingMindProxy = async (event) => {
     event.target.setAttribute("disabled", true);
-    const expireTypingMindProxyAt = Date.now() + 864e5;
+    const expireTypingMindProxyAt = Date.now() + 86_400_000;
     setModelsSettings((previousModelsSettings) => ({
       ...previousModelsSettings,
       [modelID]: {

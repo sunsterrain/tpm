@@ -48,9 +48,9 @@ export function OrganizationLogin({
     loginCodeInputRef,
     emailInputRef,
     handleRefreshMethods,
-    readConnectionTrust,
+    removeConnectionTrustFromURL,
     handleVerified,
-    readMfaFromURL,
+    removeMfaFromURL,
     onSignedIn,
     passkeySignIn,
     resendVerificationEmail,
@@ -98,7 +98,7 @@ export function OrganizationLogin({
           onVerified={handleVerified}
           onStartOver={() => {
             setPendingTrust(null);
-            readConnectionTrust();
+            removeConnectionTrustFromURL();
           }}
         />
       </Stack>
@@ -119,11 +119,11 @@ export function OrganizationLogin({
             setIsCodeSent(false);
             setIsVerifyingCode(false);
             setLoginFailure("");
-            readMfaFromURL();
+            removeMfaFromURL();
             window.sessionStorage.removeItem(CONNECTION_TRUST_DESTINATION_KEY);
           }}
           onVerified={(event) => {
-            readMfaFromURL();
+            removeMfaFromURL();
             const redirectPath =
               event?.redirectPath ||
               window.sessionStorage.getItem(CONNECTION_TRUST_DESTINATION_KEY);

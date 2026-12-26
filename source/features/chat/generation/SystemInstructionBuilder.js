@@ -47,8 +47,8 @@ export const SystemInstructionBuilderView = async (
         }
       : attachment;
   };
-  let text = "";
-  text = character?.overrideSystemInstruction ? "" : systemPrompt;
+  let instruction = "";
+  instruction = character?.overrideSystemInstruction ? "" : systemPrompt;
   const settings = currentProject?.settings;
   if (currentProject) {
     let projectContext;
@@ -65,20 +65,20 @@ export const SystemInstructionBuilderView = async (
         },
       });
     }
-    const items = settings?.files?.length
+    const trainingFiles = settings?.files?.length
       ? await Promise.all(settings?.files?.map(getAttachment))
       : [];
-    text += [
+    instruction += [
       "",
       "",
       `<PROJECT_SPECIFIC_CONTEXT projectName="${currentProject?.title || ""}">`,
       "<INSTRUCTIONS>",
       settings?.systemMessage || "(No instruction provided for this project)",
       "</INSTRUCTIONS>",
-      ...(items?.length
+      ...(trainingFiles?.length
         ? [
             "<FILES>",
-            ...items.map(
+            ...trainingFiles.map(
               (item) => `<FILE_CONTENT name="${item.metadata?.name}">${item.text}</FILE_CONTENT>`,
             ),
             "</FILES>",
@@ -90,7 +90,7 @@ export const SystemInstructionBuilderView = async (
     ].join("\n");
   }
   if (character?.instruction) {
-    text += [
+    instruction += [
       "\n",
       `<ASSISTANT_PROFILE name="${character?.title}">`,
       "<INSTRUCTION>",
@@ -99,7 +99,7 @@ export const SystemInstructionBuilderView = async (
     ].join("\n");
   }
   if (character?.dynamicContextEndpoints?.length) {
-    text += await dynamicContextManager.run({
+    instruction += await dynamicContextManager.run({
       source: {
         type: "agent",
         name: character.title,
@@ -114,21 +114,24 @@ export const SystemInstructionBuilderView = async (
   }
   if (character?.trainingFiles?.length) {
     const trainingAttachments = await Promise.all(character.trainingFiles.map(getAttachment));
-    text += buildTrainingFilesPrompt(trainingAttachments || []);
+    instruction += buildTrainingFilesPrompt(trainingAttachments || []);
   }
   if (currentProfile?.information || currentProfile?.customInstruction) {
-    text += ["\n", buildUserProfilePrompt(currentProfile), ""].join("\n");
+    instruction += ["\n", buildUserProfilePrompt(currentProfile), ""].join("\n");
   }
   if (plugins?.length) {
     const matchingPlugins = plugins.filter((plugin) => plugin.dynamicContextEndpoints?.length);
-    text += (
+    instruction += (
       await Promise.all(
         matchingPlugins.map(async (item) => {
-          let options = {};
+          let pluginSettings = {};
           if (getPluginSettingValuesByUUID) {
             try {
               const pluginSettingValuesByUUID = await getPluginSettingValuesByUUID(item.uuid);
-              options = resolveVariableDefaults(pluginSettingValuesByUUID, item.userSettings || []);
+              pluginSettings = resolveVariableDefaults(
+                pluginSettingValuesByUUID,
+                item.userSettings || [],
+              );
             } catch (error) {
               console.error("Failed to get plugin setting values", error);
             }
@@ -144,7 +147,7 @@ export const SystemInstructionBuilderView = async (
               endpoints: item.dynamicContextEndpoints,
               variables: {
                 ...(contextVariables || {}),
-                ...(options || {}),
+                ...(pluginSettings || {}),
               },
             }),
           };
@@ -158,16 +161,16 @@ export const SystemInstructionBuilderView = async (
       )
       .join("\n");
   }
-  const list = filterSkillPlugins(plugins);
-  if (list.length > 0) {
-    const skillsPrompt = buildSkillsPrompt(list);
+  const skillPlugins = filterSkillPlugins(plugins);
+  if (skillPlugins.length > 0) {
+    const skillsPrompt = buildSkillsPrompt(skillPlugins);
     if (skillsPrompt) {
-      text += ["\n", skillsPrompt, ""].join("\n");
+      instruction += ["\n", skillsPrompt, ""].join("\n");
     }
   }
   const { tags } = getTrainingDataQuery(character);
   if (enableKnowledgeBase) {
-    text += [
+    instruction += [
       "\n<KNOWLEDGE_BASE_CONTEXT>",
       await getKnowledgeBaseIndex({
         tags,
@@ -175,8 +178,8 @@ export const SystemInstructionBuilderView = async (
       "</KNOWLEDGE_BASE_CONTEXT>\n",
     ].join("\n");
     if (!modelInfo.pluginSupported) {
-      const lastUserMessage = contextVariables.lastUserMessage?.substring(0, 1e3) || "";
-      text += [
+      const lastUserMessage = contextVariables.lastUserMessage?.substring(0, 1000) || "";
+      instruction += [
         "",
         `<KNOWLEDGE_BASE_QUERY_RESULT query="${lastUserMessage}">`,
         await getKnowledgeBaseQueryResult({
@@ -193,7 +196,7 @@ export const SystemInstructionBuilderView = async (
       scopes: memoryScopes,
     });
     if (memoryScopesPrompt) {
-      text += ["", memoryScopesPrompt, ""].join("\n");
+      instruction += ["", memoryScopesPrompt, ""].join("\n");
     }
   }
   if (modelInfo?.pluginSupported) {
@@ -204,7 +207,7 @@ export const SystemInstructionBuilderView = async (
       ),
     });
     if (attachmentsPrompt) {
-      text += ["", attachmentsPrompt, ""].join("\n");
+      instruction += ["", attachmentsPrompt, ""].join("\n");
     }
   }
   if (
@@ -212,22 +215,22 @@ export const SystemInstructionBuilderView = async (
     (modelInfo.apiType === "openai" || modelInfo.apiType === "openai-response-api") &&
     modelInfo.modelID?.startsWith("o")
   ) {
-    text += "\n\n`Formating re-enabled`\n\n";
+    instruction += "\n\n`Formating re-enabled`\n\n";
   }
   if (enableEnhancedRendering) {
-    text +=
+    instruction +=
       "\n<RENDERING_CAPABILITIES>\nThe app renders Mermaid diagrams. When a diagram would help explain your answer, use a fenced code block labeled mermaid (```mermaid) containing the diagram source.\n</RENDERING_CAPABILITIES>\n";
   }
   const date = new Date();
   if (timezoneOffset !== undefined) {
     const currentTimezoneOffset = date.getTimezoneOffset();
-    date.setTime(date.getTime() + (currentTimezoneOffset - timezoneOffset) * 6e4);
+    date.setTime(date.getTime() + (currentTimezoneOffset - timezoneOffset) * 60_000);
   }
-  text = (text || "")
+  instruction = (instruction || "")
     .replaceAll("{local_date}", format(date, "eee MMM dd yyyy"))
     .replaceAll("{local_time}", format(date, "HH a"));
   return {
     role: "system",
-    content: text,
+    content: instruction,
   };
 };

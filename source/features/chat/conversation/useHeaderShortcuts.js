@@ -14,7 +14,7 @@ export function useHeaderShortcuts({
   onToggleSelectMode,
 }) {
   const [savedShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
-  const options = {
+  const shortcuts = {
     ...keyboardShortcuts,
     ...savedShortcuts,
   };
@@ -67,37 +67,37 @@ export function useHeaderShortcuts({
     }
   };
   useKeyboardShortcut(
-    `mod+alt+${options.resetChat}`,
+    `mod+alt+${shortcuts.resetChat}`,
     () => {
       runAction("reset-chat");
     },
     {
-      enabled: !!options.resetChat,
+      enabled: !!shortcuts.resetChat,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${options.share}`,
+    `mod+alt+${shortcuts.share}`,
     () => {
       runAction("share");
     },
     {
-      enabled: !!options.share,
+      enabled: !!shortcuts.share,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
   useKeyboardShortcut(
-    `mod+alt+${options.clearContext}`,
+    `mod+alt+${shortcuts.clearContext}`,
     () => {
       runAction("clear-context");
     },
     {
-      enabled: !!options.clearContext,
+      enabled: !!shortcuts.clearContext,
       enableOnFormTags: true,
       preventDefault: true,
     },
   );
-  return { options, buttonRef, handleClose, runAction };
+  return { options: shortcuts, buttonRef, handleClose, runAction };
 }

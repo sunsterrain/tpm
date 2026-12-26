@@ -36,10 +36,14 @@ export const useProviders = () => {
         settingDefinitions: isFullyManaged ? [] : provider.settingDefinitions || [],
         system: true,
       })),
-      ...(isFullyManaged ? [] : allowsOwnKeys ? [SETAPP_PROVIDER] : []).map((item) => ({
-        ...item,
-        system: true,
-      })),
+      ...(allowsOwnKeys
+        ? [
+            {
+              ...SETAPP_PROVIDER,
+              system: true,
+            },
+          ]
+        : []),
       CUSTOM_PROVIDER,
     ];
   }, [serverHostConfig]);
@@ -145,7 +149,7 @@ export const useProviders = () => {
         ...previousProviderSettings,
       };
       allProviders.forEach((provider) => {
-        const options = {
+        const updatedSettings = {
           ...(previousProviderSettings[provider.id] || {}),
         };
         const settingNames = (provider.settingDefinitions || [])
@@ -153,9 +157,9 @@ export const useProviders = () => {
           .map((settingDefinition) => settingDefinition.name);
         if (settingNames.length) {
           settingNames.forEach((settingName) => {
-            options[settingName] = "";
+            updatedSettings[settingName] = "";
           });
-          result[provider.id] = options;
+          result[provider.id] = updatedSettings;
         }
       });
       return result;

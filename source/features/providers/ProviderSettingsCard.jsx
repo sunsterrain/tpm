@@ -49,7 +49,7 @@ export function ProviderSettingsCard({
   onTestConnection,
 }) {
   const { i18n, _: translate } = useLingui();
-  const [showChevronDownIcon, setShowChevronDownIcon] = useState(false);
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const matchingRequiredSetting = requiredSettings.find(
     (requiredSetting) => settings?.[requiredSetting.name],
   );
@@ -61,7 +61,7 @@ export function ProviderSettingsCard({
     canClearSettings &&
     !!onTestConnection &&
     !!(provider.testModelID || provider.testAPIKeyEndpoint);
-  const providerSettingsActionsMenuNode =
+  const actionsMenu =
     showActionsMenu && (canTestConnection || canClearSettings) ? (
       <ProviderSettingsActionsMenu
         disabled={loading}
@@ -71,15 +71,15 @@ export function ProviderSettingsCard({
         onClearSettings={onClearSettings}
       />
     ) : null;
-  const centeredRowNode =
+  const statusOrMenu =
     loading && !editing ? (
       <CenteredRow box="9">
         <LoadingSpinner width={20} height={20} />
       </CenteredRow>
     ) : (
-      providerSettingsActionsMenuNode
+      actionsMenu
     );
-  const stackNode = (
+  const requiredFields = (
     <Stack minZero grow space="2">
       {requiredSettings.map((requiredSetting, index) => (
         <ProviderSettingsSecretEditButton
@@ -96,8 +96,8 @@ export function ProviderSettingsCard({
       ))}
     </Stack>
   );
-  const rowNode =
-    canClearSavedSetting || providerSettingsActionsMenuNode ? (
+  const editActions =
+    canClearSavedSetting || actionsMenu ? (
       <Row noShrink gap="1">
         {canClearSavedSetting ? (
           <button
@@ -118,7 +118,7 @@ export function ProviderSettingsCard({
             <EditPencilIcon className="w-5 h-5" />
           </button>
         ) : null}
-        {centeredRowNode ? <Box from="medium">{centeredRowNode}</Box> : null}
+        {statusOrMenu ? <Box from="medium">{statusOrMenu}</Box> : null}
       </Row>
     ) : null;
   return (
@@ -139,9 +139,9 @@ export function ProviderSettingsCard({
         requiredInputID={requiredInputID}
         requiredSettings={requiredSettings}
         provider={provider}
-        centeredRowNode={centeredRowNode}
-        stackNode={stackNode}
-        rowNode={rowNode}
+        statusOrMenu={statusOrMenu}
+        requiredFields={requiredFields}
+        editActions={editActions}
       />
       {optionalSettings.length > 0 ? (
         <div className={variant === "popup" ? "" : "md:ps-[198px]"}>
@@ -149,21 +149,21 @@ export function ProviderSettingsCard({
             data-element-id="provider-settings-card-advanced-button"
             type="button"
             disabled={loading}
-            onClick={() => setShowChevronDownIcon((previousFlag) => !previousFlag)}
+            onClick={() => setIsAdvancedOpen((previousFlag) => !previousFlag)}
             underlineOnHover={!loading}
           >
-            {showChevronDownIcon ? (
+            {isAdvancedOpen ? (
               <ChevronDownIcon width={12} height={12} />
             ) : (
               <ChevronRightIcon width={12} height={12} />
             )}
-            {showChevronDownIcon ? (
+            {isAdvancedOpen ? (
               <Trans id="NNnsM0" /* Hide advanced options */ />
             ) : (
               <Trans id="WwlM8F" /* Show advanced options */ />
             )}
           </ProviderSettingsCardAdvancedButton>
-          {showChevronDownIcon ? (
+          {isAdvancedOpen ? (
             <ProviderOptionalSettings>
               {optionalSettings.map((optionalSetting) => (
                 <ProviderSettingsFieldToggle

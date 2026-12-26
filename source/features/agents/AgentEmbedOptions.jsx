@@ -15,7 +15,7 @@ import {
 
 export function AgentEmbedOptions({ character, instanceBaseURL, isOrgAdmin }) {
   const { _ } = useLingui();
-  const text = `curl --location '${instanceBaseURL}/api/v2/agents/${character.id}/chat' 
+  const curlExample = `curl --location '${instanceBaseURL}/api/v2/agents/${character.id}/chat' 
   --header 'Content-Type: application/json'
   --header 'X-API-KEY: your-typingmind-api-key'
   --data '{
@@ -38,7 +38,7 @@ export function AgentEmbedOptions({ character, instanceBaseURL, isOrgAdmin }) {
       setCopyStatus("failed");
     }
   };
-  const options = {
+  const statusLabels = {
     idle: _({
       id: "NmPNJJ" /* Copy code */,
     }),
@@ -85,17 +85,17 @@ export function AgentEmbedOptions({ character, instanceBaseURL, isOrgAdmin }) {
           <WidgetCodeBox>
             <pre>
               <CodeText scale="sm" w="fit">
-                {text}
+                {curlExample}
               </CodeText>
             </pre>
           </WidgetCodeBox>
           <WidgetUrlRow>
             <AgentsWidgetApiCopyButton
               data-element-id="agents-widget-api-copy-button"
-              onClick={() => handleWriteText(text)}
+              onClick={() => handleWriteText(curlExample)}
             >
               <CodeBracketsIcon className="size-4" />
-              {options[copyStatus]}
+              {statusLabels[copyStatus]}
             </AgentsWidgetApiCopyButton>
           </WidgetUrlRow>
         </Column>

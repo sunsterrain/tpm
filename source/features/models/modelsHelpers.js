@@ -41,7 +41,7 @@ export const mapOpenRouterModel = (openRouterModel) => {
       const completionPrice = Number(completion || 0);
       return completionPrice === -1
         ? -1
-        : Number((1e6 * completionPrice).toFixed(4));
+        : Number((1_000_000 * completionPrice).toFixed(4));
     };
     pricePerMillionTokens = {
       prompt: getFixed(openRouterModel.pricing?.prompt),
@@ -59,7 +59,7 @@ export const mapOpenRouterModel = (openRouterModel) => {
   const result = {
     modelID: openRouterModel.id,
     title: openRouterModel.name,
-    contextLength: openRouterModel.context_length || 128e3,
+    contextLength: openRouterModel.context_length || 128_000,
     iconUrl: "/assets/providers/openrouter-logo.png",
     endpoint: startsWithPrefix
       ? "https://openrouter.ai/api/v1/messages"
@@ -125,7 +125,7 @@ export const mapOpenRouterModel = (openRouterModel) => {
     result.maxOutputTokens = openRouterModel.top_provider.max_completion_tokens;
   }
   if (openRouterModel.created) {
-    result.releaseDate = new Date(1e3 * openRouterModel.created)
+    result.releaseDate = new Date(1000 * openRouterModel.created)
       .toISOString()
       .split("T")[0];
   }

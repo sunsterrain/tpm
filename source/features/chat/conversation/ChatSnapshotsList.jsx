@@ -39,9 +39,9 @@ export function ChatSnapshotsList({ chatID, onRequestCloudLogin, onViewSnapshot 
           setIsLoading(true);
           setErrorMessage("");
           const cloudToken = Cookies.get("typingmindcloud_token");
-          const text = isAnonymousCloudUser() ? "" : resolveApiOrigin();
+          const apiOrigin = isAnonymousCloudUser() ? "" : resolveApiOrigin();
           try {
-            response = await fetch(text + `/api/sync-v2/chats/${chatID}/snapshots`, {
+            response = await fetch(apiOrigin + `/api/sync-v2/chats/${chatID}/snapshots`, {
               headers: {
                 "Content-Type": "application/json",
                 Authorization: "Bearer " + cloudToken,

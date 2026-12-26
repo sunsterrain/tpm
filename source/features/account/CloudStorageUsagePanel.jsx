@@ -44,10 +44,10 @@ export function CloudStorageUsagePanel({
               if (onSwitchToAccountSettings) {
                 onSwitchToAccountSettings();
                 setTimeout(() => {
-                  const elementById = document.getElementById("buy-more-cloud-storage");
-                  if (elementById) {
-                    elementById.open = true;
-                    elementById.scrollIntoView({
+                  const buyMoreSection = document.getElementById("buy-more-cloud-storage");
+                  if (buyMoreSection) {
+                    buyMoreSection.open = true;
+                    buyMoreSection.scrollIntoView({
                       behavior: "smooth",
                       block: "start",
                     });

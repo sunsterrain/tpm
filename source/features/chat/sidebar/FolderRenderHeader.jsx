@@ -14,35 +14,35 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
       type: "FOLDER",
     },
   });
-  const options = {
+  const folderActionProps = {
     folderID: folder.id,
     depth: folder.depth,
   };
   const droppable = useDroppable({
     id: folder.id,
     data: {
-      ...options,
+      ...folderActionProps,
       position: "inside",
     },
   });
   const beforeDroppable = useDroppable({
     id: `${folder.id}:before`,
     data: {
-      ...options,
+      ...folderActionProps,
       position: "before",
     },
   });
   const afterDroppable = useDroppable({
     id: `${folder.id}:after`,
     data: {
-      ...options,
+      ...folderActionProps,
       position: "after",
     },
   });
   const afterContentDroppable = useDroppable({
     id: `${folder.id}:after-content`,
     data: {
-      ...options,
+      ...folderActionProps,
       position: "after",
     },
   });

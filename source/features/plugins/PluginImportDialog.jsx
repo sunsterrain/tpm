@@ -33,7 +33,7 @@ export function PluginImportDialog({
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
-  const items = useMemo(
+  const knownPlugins = useMemo(
     () => [...chatPlugins, ...(installedPlugins || [])],
     [chatPlugins, installedPlugins],
   );
@@ -57,8 +57,8 @@ export function PluginImportDialog({
   const isAlreadyInstalled = useMemo(
     () =>
       !!importedPlugin &&
-      !!items.find((item) => item.id === importedPlugin.data.id),
-    [importedPlugin, items],
+      !!knownPlugins.find((item) => item.id === importedPlugin.data.id),
+    [importedPlugin, knownPlugins],
   );
   const importPluginByID = async (sharedPluginID) => {
     if (sharedPluginID) {
@@ -80,7 +80,7 @@ export function PluginImportDialog({
           setUserMessage(i18n._(unableToImportPluginMessage));
         }
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 2e3));
+        await new Promise((resolve) => setTimeout(resolve, 2000));
         try {
           const response = await fetch(
             getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +

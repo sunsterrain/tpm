@@ -44,7 +44,7 @@ export function ImageViewerDialogView({
   applyView,
   getMidpoint,
   zoomAtPoint,
-  handlePointerCancel,
+  handlePointerEnd,
   isImageUnavailable,
   alt,
   setImageStatus,
@@ -162,48 +162,49 @@ export function ImageViewerDialogView({
               if (!pointersRef.current.has(event.pointerId)) return;
               const stagePoint = getStagePoint(event);
               pointersRef.current.set(event.pointerId, stagePoint);
-              const current = gestureRef.current;
-              if (!current) return;
-              const list = [...pointersRef.current.values()];
-              if (current.tap && getDistance(stagePoint, current.tap.point) > 8) {
-                current.tap.moved = true;
+              const gesture = gestureRef.current;
+              if (!gesture) return;
+              const activePointers = [...pointersRef.current.values()];
+              if (gesture.tap && getDistance(stagePoint, gesture.tap.point) > 8) {
+                gesture.tap.moved = true;
               }
               if (imageStatus === "loaded") {
-                if (current.type === "pan") {
-                  const amount = stagePoint.x - current.start.x;
-                  const deltaY = stagePoint.y - current.start.y;
-                  if (current.startView.scale <= 1) return;
+                if (gesture.type === "pan") {
+                  const deltaX = stagePoint.x - gesture.start.x;
+                  const deltaY = stagePoint.y - gesture.start.y;
+                  if (gesture.startView.scale <= 1) return;
                   setIsDragging(true);
                   applyView({
                     nextView: {
-                      ...current.startView,
-                      x: current.startView.x + amount,
-                      y: current.startView.y + deltaY,
+                      ...gesture.startView,
+                      x: gesture.startView.x + deltaX,
+                      y: gesture.startView.y + deltaY,
                     },
                     animated: false,
                   });
-                } else if (current.type === "pinch" && list.length === 2) {
-                  const U10Result = getMidpoint(list[0], list[1]);
+                } else if (gesture.type === "pinch" && activePointers.length === 2) {
+                  const U10Result = getMidpoint(activePointers[0], activePointers[1]);
                   const nextView = zoomAtPoint({
-                    view: current.startView,
+                    view: gesture.startView,
                     scale:
-                      (current.startView.scale * getDistance(list[0], list[1])) /
-                      current.startDistance,
-                    point: current.startMidpoint,
+                      (gesture.startView.scale *
+                        getDistance(activePointers[0], activePointers[1])) /
+                      gesture.startDistance,
+                    point: gesture.startMidpoint,
                   });
                   applyView({
                     nextView: {
                       ...nextView,
-                      x: nextView.x + U10Result.x - current.startMidpoint.x,
-                      y: nextView.y + U10Result.y - current.startMidpoint.y,
+                      x: nextView.x + U10Result.x - gesture.startMidpoint.x,
+                      y: nextView.y + U10Result.y - gesture.startMidpoint.y,
                     },
                     animated: false,
                   });
                 }
               }
             }}
-            onPointerUp={handlePointerCancel}
-            onPointerCancel={handlePointerCancel}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
           >
             {imageStatus === "error" || isImageUnavailable ? (
               <ImageLoadError role="alert">

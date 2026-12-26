@@ -146,7 +146,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       const promptCount = allData.userPrompts?.length || 0;
       const agentCount = allData.userCharacters?.length || 0;
       const folderCount = allData.folders?.length || 0;
-      const filtered = [
+      const importOptions = [
         {
           key: "chats",
           icon: ChatSearchIcon,
@@ -203,8 +203,8 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           }),
         },
       ].filter((item) => item.count > 0);
-      if (filtered.length > 0) {
-        setFiltered(filtered);
+      if (importOptions.length > 0) {
+        setFiltered(importOptions);
         setImportStep(IMPORT_STEP_CONFIRM);
         return;
       }

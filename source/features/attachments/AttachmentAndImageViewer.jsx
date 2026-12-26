@@ -1,3 +1,4 @@
+import { zoomAtPoint, getDistance, getMidpoint } from "./imageViewerMath.js";
 import { downloadBlob } from "../../shared/utils/downloadFile.js";
 import { AttachmentPreviewItem } from "./AttachmentPreviewItem.jsx";
 import { UploadProgressTile } from "./UploadProgressTile.jsx";
@@ -8,21 +9,14 @@ import { ImageViewerDialogView } from "./ImageViewerDialog.jsx";
 import { AttachmentItem } from "./AttachmentItem.jsx";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AttachmentBlobUrlHook, useAttachmentBlobUrl } from "./AttachmentBlobUrlHook.jsx";
 import { estimatePromptCostUSD } from "../models/modelPricing.js";
 import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.js";
 import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilities.js";
 
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { useImageViewerGestures } from "./useImageViewerGestures.js";
 
 const AttachmentRegistryContext = createContext({
   attachmentRegistry: {},
@@ -50,46 +44,10 @@ export function AttachmentViewerProvider({
   );
 }
 
-const options = {
-  scale: 1,
-  x: 0,
-  y: 0,
-};
-
-const clamp = (scale, number, limit) => Math.min(limit, Math.max(number, scale));
-
-function zoomAtPoint({ view, scale, point }) {
-  const nextScale = clamp(scale, 1, 8);
-  const amount = nextScale / view.scale;
-  return {
-    scale: nextScale,
-    x: point.x - (point.x - view.x) * amount,
-    y: point.y - (point.y - view.y) * amount,
-  };
-}
-
-function clampPan({ view, imageSize, stageSize }) {
-  const maxOffsetX = Math.max(0, (imageSize.width * view.scale - stageSize.width) / 2);
-  const maxOffsetY = Math.max(0, (imageSize.height * view.scale - stageSize.height) / 2);
-  return {
-    ...view,
-    x: clamp(view.x, -maxOffsetX, maxOffsetX),
-    y: clamp(view.y, -maxOffsetY, maxOffsetY),
-  };
-}
-
-const text = "!cursor-zoom-in";
+const VIEWABLE_IMAGE_CLASS = "!cursor-zoom-in";
 export const VIEWER_ICON_SIZE_CLASS = "h-[18px] w-[18px]";
 export const VIEWER_BUTTON_CLASS =
   "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 active:bg-white/25 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
-
-const getDistance = (point, otherPoint) =>
-  Math.hypot(point.x - otherPoint.x, point.y - otherPoint.y);
-
-const getMidpoint = (firstPoint, secondPoint) => ({
-  x: (firstPoint.x + secondPoint.x) / 2,
-  y: (firstPoint.y + secondPoint.y) / 2,
-});
 
 async function downloadImage({ src, name }) {
   try {
@@ -127,7 +85,7 @@ export function useViewableImageProps() {
               id: "H-aVcy" /* View image */,
             }),
         "aria-haspopup": "dialog",
-        className: joinClassNames(className, text),
+        className: joinClassNames(className, VIEWABLE_IMAGE_CLASS),
         onClick: (event) => {
           event.stopPropagation();
           onViewImage({
@@ -163,210 +121,30 @@ export function ImageViewerDialog({
   const { blobURL, loading } = useAttachmentBlobUrl(attachment);
   const imageURL = attachment ? blobURL || attachment.metadata?.base64 : src;
   const isImageUnavailable = !loading && !imageURL;
-  const divRef = useRef(null);
-  const imgRef = useRef(null);
-  const pointersRef = useRef(new Map());
-  const gestureRef = useRef(null);
-  const lastTapRef = useRef(null);
-  const [view, setView] = useState(options);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [imageStatus, setImageStatus] = useState("loading");
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [show, setShow] = useState(true);
-  const updateShow = useCallback(() => setShow(false), []);
-  const imageName =
-    name ||
-    alt ||
-    translate({
-      id: "hG89Ed" /* Image */,
-    });
-  const isZoomed = view.scale > 1;
-  const getStagePoint = useCallback(({ clientX, clientY }) => {
-    const rect = divRef.current.getBoundingClientRect();
-    return {
-      x: clientX - rect.left - rect.width / 2,
-      y: clientY - rect.top - rect.height / 2,
-    };
-  }, []);
-  const applyView = useCallback(({ nextView, animated }) => {
-    const current = divRef.current;
-    const img = imgRef.current;
-    if (current && img) {
-      setIsAnimating(animated);
-      setView(
-        clampPan({
-          view: nextView,
-          imageSize: {
-            width: img.offsetWidth,
-            height: img.offsetHeight,
-          },
-          stageSize: {
-            width: current.clientWidth,
-            height: current.clientHeight,
-          },
-        }),
-      );
-    }
-  }, []);
-  const zoomBy = useCallback((scale) => {
-    setIsAnimating(true);
-    setView((view) => {
-      const current = divRef.current;
-      const img = imgRef.current;
-      return current && img
-        ? clampPan({
-            view: zoomAtPoint({
-              view,
-              scale: view.scale * scale,
-              point: {
-                x: 0,
-                y: 0,
-              },
-            }),
-            imageSize: {
-              width: img.offsetWidth,
-              height: img.offsetHeight,
-            },
-            stageSize: {
-              width: current.clientWidth,
-              height: current.clientHeight,
-            },
-          })
-        : view;
-    });
-  }, []);
-  const resetView = useCallback(() => {
-    setIsAnimating(true);
-    setView(options);
-  }, []);
-  useEffect(() => {
-    const handleKeydown = (event) => {
-      if (!(event.metaKey || event.ctrlKey || event.altKey) && imageStatus === "loaded") {
-        if (event.key === "+" || event.key === "=") {
-          zoomBy(1.5);
-        } else if (event.key === "-") {
-          zoomBy(1 / 1.5);
-        } else if (event.key === "0") {
-          resetView();
-        }
-      }
-    };
-    const handleResize = () => {
-      setIsAnimating(false);
-      setView(options);
-    };
-    window.addEventListener("keydown", handleKeydown);
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("keydown", handleKeydown);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [imageStatus, zoomBy, resetView]);
-  useEffect(() => {
-    const current = divRef.current;
-    if (!current) return;
-    const handleWheel = (event) => {
-      event.preventDefault();
-      if (imageStatus !== "loaded") return;
-      const number = event.ctrlKey ? 0.01 : 0.0015;
-      setIsAnimating(false);
-      setView((view) => {
-        const img = imgRef.current;
-        return img
-          ? clampPan({
-              view: zoomAtPoint({
-                view,
-                scale: view.scale * Math.exp(-event.deltaY * number),
-                point: getStagePoint(event),
-              }),
-              imageSize: {
-                width: img.offsetWidth,
-                height: img.offsetHeight,
-              },
-              stageSize: {
-                width: current.clientWidth,
-                height: current.clientHeight,
-              },
-            })
-          : view;
-      });
-    };
-    current.addEventListener("wheel", handleWheel, {
-      passive: false,
-    });
-    return () => current.removeEventListener("wheel", handleWheel);
-  }, [imageStatus, getStagePoint]);
-  const startGesture = () => {
-    const list = [...pointersRef.current.values()];
-    if (list.length === 1) {
-      gestureRef.current = {
-        type: "pan",
-        start: list[0],
-        startView: view,
-      };
-    } else if (list.length === 2) {
-      gestureRef.current = {
-        type: "pinch",
-        startDistance: getDistance(list[0], list[1]),
-        startMidpoint: getMidpoint(list[0], list[1]),
-        startView: view,
-      };
-    } else {
-      gestureRef.current = null;
-    }
-  };
-  const handlePointerCancel = (event) => {
-    if (!pointersRef.current.has(event.pointerId)) return;
-    const tap = gestureRef.current?.tap;
-    pointersRef.current.delete(event.pointerId);
-    setIsDragging(false);
-    startGesture();
-    if (event.type === "pointerup" && tap && !tap.moved) {
-      const handleViewerTap = ({ event, tap }) => {
-        const { point } = tap;
-        if (!tap.onImage) return updateShow();
-        const handleApplyView = () =>
-          applyView({
-            nextView: zoomAtPoint({
-              view,
-              scale: 2.5,
-              point,
-            }),
-            animated: true,
-          });
-        if (event.pointerType === "mouse" && !isZoomed) {
-          lastTapRef.current = null;
-          handleApplyView();
-          return;
-        }
-        const current = lastTapRef.current;
-        if (
-          !(
-            current &&
-            event.timeStamp - current.time < 300 &&
-            getDistance(current.point, point) < 24
-          )
-        ) {
-          lastTapRef.current = {
-            time: event.timeStamp,
-            point,
-          };
-          return;
-        }
-        lastTapRef.current = null;
-        if (isZoomed) {
-          resetView();
-        } else {
-          handleApplyView();
-        }
-      };
-      handleViewerTap({
-        event,
-        tap,
-      });
-    }
-  };
+  const {
+    divRef,
+    imgRef,
+    pointersRef,
+    gestureRef,
+    view,
+    isAnimating,
+    isDragging,
+    setIsDragging,
+    imageStatus,
+    setImageStatus,
+    isDownloading,
+    setIsDownloading,
+    show,
+    updateShow,
+    imageName,
+    isZoomed,
+    getStagePoint,
+    applyView,
+    zoomBy,
+    resetView,
+    startGesture,
+    handlePointerEnd,
+  } = useImageViewerGestures({ name, alt, translate });
   return (
     <ImageViewerDialogView
       show={show}
@@ -398,7 +176,7 @@ export function ImageViewerDialog({
       applyView={applyView}
       getMidpoint={getMidpoint}
       zoomAtPoint={zoomAtPoint}
-      handlePointerCancel={handlePointerCancel}
+      handlePointerEnd={handlePointerEnd}
       isImageUnavailable={isImageUnavailable}
       alt={alt}
       setImageStatus={setImageStatus}

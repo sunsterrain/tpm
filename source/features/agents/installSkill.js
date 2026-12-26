@@ -1,4 +1,4 @@
-import { handleMetadataSourceUUID } from "./handleMetadataSourceUUID.js";
+import { createSkillPlugin } from "./createSkillPlugin.js";
 import { indexResourcesFromZipBlob, saveBlobAndGetID } from "./skillArchiveUtilitiesHelpers.js";
 
 export const installSkill = async ({ metadata, sourceUUID, prebuiltZip }) => {
@@ -7,7 +7,7 @@ export const installSkill = async ({ metadata, sourceUUID, prebuiltZip }) => {
     !Array.isArray(metadata?.skill?.resourcesIndex) ||
     !(metadata.skill.resourcesIndex.length > 0)
   )
-    return handleMetadataSourceUUID({
+    return createSkillPlugin({
       metadata,
       sourceUUID,
       localBlobID: undefined,
@@ -22,7 +22,7 @@ export const installSkill = async ({ metadata, sourceUUID, prebuiltZip }) => {
           type: "application/zip",
         });
   const resourceIndex = await indexResourcesFromZipBlob(zipBlob);
-  return handleMetadataSourceUUID({
+  return createSkillPlugin({
     metadata,
     sourceUUID,
     localBlobID: await saveBlobAndGetID(zipBlob),

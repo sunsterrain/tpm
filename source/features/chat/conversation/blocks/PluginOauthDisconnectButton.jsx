@@ -80,7 +80,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
         const { accessToken, expiresIn, createdAtUnixTime } = pluginOAuthToken;
         if (
           !accessToken ||
-          Math.floor(Date.now() / 1e3) > createdAtUnixTime + expiresIn
+          Math.floor(Date.now() / 1000) > createdAtUnixTime + expiresIn
         )
           return;
         setIsConnected(true);

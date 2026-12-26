@@ -57,7 +57,7 @@ export function useComposerInput({
     },
     [fallbackCharacter, applyModelDefaults],
   );
-  const options = {
+  const shortcuts = {
     ...keyboardShortcuts,
     ...customShortcuts,
   };
@@ -131,7 +131,7 @@ export function useComposerInput({
     isMultiModel,
     isMultiModelResponseShown,
     lastMessage,
-    options,
+    options: shortcuts,
     query,
     textInputRef,
     textFieldRef,

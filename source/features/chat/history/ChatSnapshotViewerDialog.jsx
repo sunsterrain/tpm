@@ -52,9 +52,9 @@ export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, on
           setErrorMessage("");
           setSnapshot(null);
           const cloudToken = Cookies.get("typingmindcloud_token");
-          const text = isAnonymousCloudUser() ? "" : resolveApiOrigin();
+          const apiOrigin = isAnonymousCloudUser() ? "" : resolveApiOrigin();
           const response = await fetch(
-            text + `/api/sync-v2/chats/${chatID}/snapshots/${snapshotID}`,
+            apiOrigin + `/api/sync-v2/chats/${chatID}/snapshots/${snapshotID}`,
             {
               headers: {
                 "Content-Type": "application/json",

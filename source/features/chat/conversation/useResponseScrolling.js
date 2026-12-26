@@ -109,8 +109,8 @@ export function useResponseScrolling({
   ) => {
     if (!highlightedResponseID) return;
     const tryScroll = (attemptsLeft) => {
-      const elementById = document.getElementById("response-" + highlightedResponseID);
-      if (!(elementById && elementById.getClientRects().length > 0)) {
+      const responseElement = document.getElementById("response-" + highlightedResponseID);
+      if (!(responseElement && responseElement.getClientRects().length > 0)) {
         if (attemptsLeft > 0) {
           requestAnimationFrame(() => tryScroll(attemptsLeft - 1));
         }
@@ -118,7 +118,7 @@ export function useResponseScrolling({
       }
       if (divRef.current) {
         isAutoScrollingRef.current = true;
-        const amount = elementById.offsetLeft - divRef.current.offsetLeft;
+        const offsetLeft = responseElement.offsetLeft - divRef.current.offsetLeft;
         const paddingLeft = Number(
           window
             .getComputedStyle(divRef.current, null)
@@ -126,34 +126,35 @@ export function useResponseScrolling({
             ?.replace("px", ""),
         );
         divRef.current.scrollTo({
-          left: amount - paddingLeft - 10,
+          left: offsetLeft - paddingLeft - 10,
           behavior,
         });
         clearTimeout(scrollTimerRef.current);
         scrollTimerRef.current = setTimeout(() => {
           isAutoScrollingRef.current = false;
-        }, 2e3);
+        }, 2000);
       }
       if (horizontalOnly) return;
       const scrollContainer = document.querySelector('[data-element-id="chat-space-middle-part"]');
       if (scrollContainer) {
-        const elements = elementById.querySelectorAll(
+        const elements = responseElement.querySelectorAll(
           '[data-element-id="response-block"][data-message-role="user"]',
         );
         const lastContentElement = elements[elements.length - 1];
         const contentElement =
-          elementById.querySelector('[data-element-id="multi-response-content"]') || elementById;
+          responseElement.querySelector('[data-element-id="multi-response-content"]') ||
+          responseElement;
         const scrollTop = scrollContainer.scrollTop;
         const rect = scrollContainer.getBoundingClientRect();
-        const amount =
+        const targetTop =
           scrollTop +
           ((lastContentElement || contentElement).getBoundingClientRect().top - rect.top) -
           128;
-        const hasPrevious = Math.abs(scrollTop - amount) < 5;
+        const isAlreadyThere = Math.abs(scrollTop - targetTop) < 5;
         requestAnimationFrame(() => {
           scrollContainer.scrollTo({
-            top: amount,
-            behavior: hasPrevious ? "auto" : "smooth",
+            top: targetTop,
+            behavior: isAlreadyThere ? "auto" : "smooth",
           });
         });
       }
@@ -161,19 +162,19 @@ export function useResponseScrolling({
     tryScroll(5);
   };
   useEffect(() => {
-    const current = divRef.current;
-    if (!current) return;
+    const scroller = divRef.current;
+    if (!scroller) return;
     const handleScroll = () => {
       if (isAutoScrollingRef.current) return;
-      const rect = current.getBoundingClientRect();
-      const amount = rect.left + rect.width / 2;
+      const rect = scroller.getBoundingClientRect();
+      const viewCenter = rect.left + rect.width / 2;
       let highlightedResponseID = null;
-      let closestDistance = 1 / 0;
+      let closestDistance = Infinity;
       responses.forEach((item) => {
-        const elementById = document.getElementById("response-" + item.id);
-        if (elementById) {
-          const rect = elementById.getBoundingClientRect();
-          const distance = Math.abs(rect.left + rect.width / 2 - amount);
+        const responseElement = document.getElementById("response-" + item.id);
+        if (responseElement) {
+          const responseRect = responseElement.getBoundingClientRect();
+          const distance = Math.abs(responseRect.left + responseRect.width / 2 - viewCenter);
           if (distance < closestDistance) {
             closestDistance = distance;
             highlightedResponseID = item.id;
@@ -185,20 +186,20 @@ export function useResponseScrolling({
         setHighlightedResponseID(null);
       }
     };
-    current.addEventListener("scroll", handleScroll);
+    scroller.addEventListener("scroll", handleScroll);
     return () => {
-      current.removeEventListener("scroll", handleScroll);
+      scroller.removeEventListener("scroll", handleScroll);
     };
   }, [responses, activeResponseID]);
   useEffect(() => {
     if (readOnly) return;
-    const current = divRef.current;
-    if (!current || searchMatchedResponseID) return;
+    const scroller = divRef.current;
+    if (!scroller || searchMatchedResponseID) return;
     const paddingLeft = Number(
-      window.getComputedStyle(current, null)?.getPropertyValue("padding-left")?.replace("px", ""),
+      window.getComputedStyle(scroller, null)?.getPropertyValue("padding-left")?.replace("px", ""),
     );
-    const left = Math.min((current.scrollWidth - current.clientWidth) / 2, paddingLeft);
-    current.scrollTo({
+    const left = Math.min((scroller.scrollWidth - scroller.clientWidth) / 2, paddingLeft);
+    scroller.scrollTo({
       left,
       behavior: "auto",
     });

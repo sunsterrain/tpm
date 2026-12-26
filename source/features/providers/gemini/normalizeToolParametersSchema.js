@@ -87,11 +87,11 @@ export const normalizeToolParametersSchema = (parameters) => {
   }
   ["anyOf", "oneOf", "allOf"].forEach((item) => {
     if (Array.isArray(parameters[item])) {
-      const filtered = parameters[item]
+      const variants = parameters[item]
         .map((parameters) => normalizeToolParametersSchema(parameters))
         .filter(Boolean);
-      if (filtered.length > 0) {
-        schema[item] = filtered;
+      if (variants.length > 0) {
+        schema[item] = variants;
       }
     }
   });

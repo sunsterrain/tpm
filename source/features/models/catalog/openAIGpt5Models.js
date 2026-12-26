@@ -5,7 +5,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -32,7 +32,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5-mini",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5 Mini",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "The faster, more cost-efficient version of GPT-5. It's great for well-defined tasks and precise prompts. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -59,7 +59,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5-nano",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5 Nano",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "The fastest, cheapest version of GPT-5. It's great for summarization and classification tasks. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -86,7 +86,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5-chat-latest",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5 Chat",
-    contextLength: 128e3,
+    contextLength: 128_000,
     source: "OpenAI",
     details:
       "GPT-5 Chat points to the GPT-5 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -114,7 +114,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5-codex",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5 Codex",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "A version of GPT-5 optimized for agentic coding tasks in Codex or similar environments.",
@@ -142,7 +142,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5-pro",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5 Pro",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details: "A version of GPT-5 that produces smarter and more precise responses.",
     apiType: "openai-response-api",
@@ -169,7 +169,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.1-codex",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.1 Codex",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "A version of GPT-5.1 optimized for agentic coding tasks in Codex or similar environments.",
@@ -197,7 +197,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.2-codex",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.2 Codex",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "An upgraded version of GPT-5.2 optimized for agentic coding tasks in Codex or similar environments.",
@@ -234,7 +234,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.3-codex",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.3 Codex",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "OpenAI's Most capable agentic coding model to date, combining frontier coding performance with stronger reasoning and professional knowledge capabilities.",
@@ -271,7 +271,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.3-chat-latest",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.3 Chat",
-    contextLength: 128e3,
+    contextLength: 128_000,
     maxOutputTokens: 16384,
     source: "OpenAI",
     details: "GPT-5.3 Chat points to the GPT-5.3 Instant snapshot currently used in ChatGPT.",
@@ -299,7 +299,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.1",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.1",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "OpenAI's flagship model for coding, reasoning, and agentic tasks across domains. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -326,7 +326,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.1-chat-latest",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.1 Chat",
-    contextLength: 128e3,
+    contextLength: 128_000,
     source: "OpenAI",
     details:
       "GPT-5.1 Chat points to the GPT-5.1 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -354,7 +354,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.1-codex-max",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.1 Codex Max",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "A version of GPT-5.1 optimized for agentic coding tasks in Codex or similar environments.",
@@ -382,7 +382,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.2",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.2",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details:
       "OpenAI's flagship model for coding and agentic tasks across industries. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -418,7 +418,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.2-chat-latest",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.2 Chat",
-    contextLength: 128e3,
+    contextLength: 128_000,
     source: "OpenAI",
     details:
       "GPT-5.2 Chat points to the GPT-5.2 snapshot currently used in ChatGPT. Note: This model always includes a thinking step, which uses additional thinking tokens.",
@@ -446,7 +446,7 @@ export const openAIGpt5Models = {
     modelID: "gpt-5.2-pro",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-5.2 Pro",
-    contextLength: 4e5,
+    contextLength: 400_000,
     source: "OpenAI",
     details: "A version of GPT-5.2 that produces smarter and more precise responses.",
     apiType: "openai-response-api",

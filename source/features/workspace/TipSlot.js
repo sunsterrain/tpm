@@ -9,7 +9,7 @@ export function TipSlot({ children }) {
       if (durationSeconds > 0) {
         setTimeout(() => {
           shownTipIDRef.current = null;
-        }, 1e3 * durationSeconds);
+        }, 1000 * durationSeconds);
       }
       return true;
     },

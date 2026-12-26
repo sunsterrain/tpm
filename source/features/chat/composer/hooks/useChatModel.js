@@ -115,10 +115,10 @@ export function useChatModel({
   );
   const [selectedMultimodelIDs, setSelectedMultimodelIDs] = useState(() => {
     const { multiModels } = getEnforcedModel();
-    const filtered = (Array.isArray(multiModels) ? multiModels : []).filter((multiModel) =>
+    const knownModels = (Array.isArray(multiModels) ? multiModels : []).filter((multiModel) =>
       getModelInfo(multiModel),
     );
-    return filtered.length ? filtered : [modelInfo.id];
+    return knownModels.length ? knownModels : [modelInfo.id];
   });
   const { defaultModelParameters, setDefaultModelParameters } = useDefaultModelParameterSettings();
   const [streaming] = useStreaming(true);

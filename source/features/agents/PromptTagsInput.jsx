@@ -5,7 +5,8 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { RoomyTextField } from "./ui/RoomyTextField.jsx";
-import { TagInputSuggestionList, TagInputTagItem } from "./PromptTagsInputElements.jsx";
+import { EditableTag } from "./tags/EditableTag.jsx";
+import { TagSuggestions } from "./tags/TagSuggestions.jsx";
 
 export const PromptTagsInput = ({
   suggestions = [],
@@ -110,38 +111,15 @@ export const PromptTagsInput = ({
         {tags.length ? (
           <WrappingRow gap="2" fullWidth mb="2">
             {tags.map((tag, index) => (
-              <TagInputTagItem
-                data-element-id="tag-input-tag-item"
-                data-element-key={tag.id}
-                onClick={() => {
-                  setTagName(tag.name);
-                  updateTags(index);
-                  inputRef.current?.focus();
-                }}
-                title={_({
-                  id: "cwMTjO" /* Click to edit */,
-                })}
+              <EditableTag
                 key={tag.id}
-              >
-                <span>{tag.name}</span>
-                <button
-                  data-element-id="tag-input-tag-delete-button"
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    updateTags(index);
-                  }}
-                  className="text-gray-500 hover:text-red-500 focus:text-red-500 focus:outline-none"
-                  aria-label={_({
-                    id: "w61W3L" /* Remove {0} */,
-                    values: {
-                      0: tag.name,
-                    },
-                  })}
-                >
-                  ✕
-                </button>
-              </TagInputTagItem>
+                tag={tag}
+                setTagName={setTagName}
+                updateTags={updateTags}
+                index={index}
+                inputRef={inputRef}
+                _={_}
+              />
             ))}
           </WrappingRow>
         ) : null}
@@ -183,16 +161,16 @@ export const PromptTagsInput = ({
               }
               if (event.key === "ArrowDown") {
                 event.preventDefault();
-                const amount = items.length + (canCreateTag ? 0 : -1);
+                const lastIndex = items.length + (canCreateTag ? 0 : -1);
                 setHighlightedIndex((previousState) =>
-                  previousState < amount ? previousState + 1 : 0,
+                  previousState < lastIndex ? previousState + 1 : 0,
                 );
               }
               if (event.key === "ArrowUp") {
                 event.preventDefault();
-                const amount = items.length + (canCreateTag ? 0 : -1);
+                const lastIndex = items.length + (canCreateTag ? 0 : -1);
                 setHighlightedIndex((previousState) =>
-                  previousState > 0 ? previousState - 1 : amount,
+                  previousState > 0 ? previousState - 1 : lastIndex,
                 );
               }
             }}
@@ -206,55 +184,17 @@ export const PromptTagsInput = ({
             aria-controls="tag-suggestions"
           />
           {showSuggestions && (items.length > 0 || canCreateTag) && (
-            <TagInputSuggestionList
-              data-element-id="tag-input-suggestion-list"
-              ref={ulRef}
-              id="tag-suggestions"
-              role="listbox"
-            >
-              {items.map((item, index) => (
-                <li
-                  data-element-id="tag-input-suggestion-item"
-                  data-element-key={item.id}
-                  className={joinClassNames(
-                    "truncate p-2 cursor-pointer",
-                    highlightedIndex === index
-                      ? "bg-blue-500 text-white"
-                      : "hover:bg-blue-100 dark:hover:bg-blue-900",
-                  )}
-                  onClick={() => {
-                    addTag(item);
-                    setShowSuggestions(false);
-                  }}
-                  onMouseEnter={() => setHighlightedIndex(index)}
-                  role="option"
-                  aria-selected={highlightedIndex === index}
-                  key={item.id}
-                >
-                  {item.name}
-                </li>
-              ))}
-              {canCreateTag && (
-                <li
-                  data-element-id="tag-input-new-tag-item"
-                  className={joinClassNames(
-                    "truncate p-2 cursor-pointer",
-                    highlightedIndex === items.length
-                      ? "bg-blue-500 text-white"
-                      : "hover:bg-blue-100 dark:hover:bg-blue-900",
-                  )}
-                  onClick={() => {
-                    addTag(tagName);
-                    setShowSuggestions(false);
-                  }}
-                  onMouseEnter={() => setHighlightedIndex(items.length)}
-                  role="option"
-                  aria-selected={highlightedIndex === items.length}
-                >
-                  <span className="opacity-70">{resolvedNewTagText}</span> {tagName}
-                </li>
-              )}
-            </TagInputSuggestionList>
+            <TagSuggestions
+              ulRef={ulRef}
+              items={items}
+              highlightedIndex={highlightedIndex}
+              addTag={addTag}
+              setShowSuggestions={setShowSuggestions}
+              setHighlightedIndex={setHighlightedIndex}
+              canCreateTag={canCreateTag}
+              tagName={tagName}
+              resolvedNewTagText={resolvedNewTagText}
+            />
           )}
         </Stack>
       </Stack>

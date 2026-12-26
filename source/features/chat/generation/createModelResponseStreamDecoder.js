@@ -19,15 +19,15 @@ export function createModelResponseStreamDecoder() {
     if (streamEvent.event === "f") {
       if (lastValue === null)
         throw Error("Missing model response stream delta base");
-      const total = streamEvent.data.reduce(applyOperation, lastValue);
-      if (total?.role !== "assistant")
+      const updatedValue = streamEvent.data.reduce(applyOperation, lastValue);
+      if (updatedValue?.role !== "assistant")
         throw Error("Invalid model response stream delta");
       lastValue = null;
       return {
         event: "messagesAdded",
         data: [
           {
-            ...total,
+            ...updatedValue,
           },
         ],
       };

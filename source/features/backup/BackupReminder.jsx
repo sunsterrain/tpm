@@ -44,7 +44,7 @@ export function BackupReminder({ open, setOpen, setIsBackupSyncDialogOpen }) {
   const [dontRemindAgain, setDontRemindAgain] = useState(false);
   const [shouldRemind, setShouldRemind] = useState(false);
   useMountEffect(() => {
-    if (remindBackupDone && Date.now() - (lastReminded || 0) > 2592e6) {
+    if (remindBackupDone && Date.now() - (lastReminded || 0) > 2_592_000_000) {
       setRemindBackupDone(false);
     }
   });

@@ -16,7 +16,7 @@ export function SetappRecoveryActions() {
               window.webkit?.messageHandlers?.TypingMindMacApp?.postMessage(
                 "SETAPP_REFRESH_TOKEN_FAILED",
               );
-            }, 3e3);
+            }, 3000);
           }, 100);
         }}
         type="submit"

@@ -28,7 +28,7 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }) {
   const [providerSettings, setProviderSettings] = useProviderSettings({});
   const [userProfiles, setUserProfiles] = useUserProfiles([]);
   const { providers } = useProviders();
-  const items = providers.flatMap((provider) => {
+  const keySettings = providers.flatMap((provider) => {
     const settingDefinitions = provider.settingDefinitions || [];
     return settingDefinitions.length
       ? settingDefinitions
@@ -39,18 +39,18 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }) {
           }))
       : [];
   });
-  const filtered = items
+  const savedKeys = keySettings
     .map(({ providerID, name }) => providerSettings?.[providerID]?.[name] || "")
     .filter(Boolean);
   const collectSecrets = (providerSettings) =>
-    items
+    keySettings
       .map(({ providerID, name }) => providerSettings?.[providerID]?.[name] || "")
       .filter(Boolean);
   const profileSecrets = selectedProfile ? collectSecrets(selectedProfile.providerSettings) : [];
   const [errorMessage, setErrorMessage] = useState("");
   const passwordInputID = useId();
   const [isEncryptionEnabled, setIsEncryptionEnabled] = useState(() => {
-    const hasEncryptedSecret = filtered.some(
+    const hasEncryptedSecret = savedKeys.some(
       (item) => typeof item == "string" && item.startsWith("encrypted-"),
     );
     const hasEncryptedProfileSecret = profileSecrets.some(
@@ -61,11 +61,11 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }) {
   const [encryptionPassword, setEncryptionPassword] = useState("");
   const hasAnyKey = selectedProfile
     ? profileSecrets.filter(Boolean).length > 0
-    : filtered.length > 0;
+    : savedKeys.length > 0;
   const handleEncryptSecret = (secret) => encryptSecret(secret, encryptionPassword);
   const applyEncryption = async () => {
     setErrorMessage("");
-    const allSecrets = [...filtered];
+    const allSecrets = [...savedKeys];
     userProfiles.forEach((userProfile) => {
       if (userProfile?.providerSettings) {
         allSecrets.push(...collectSecrets(userProfile.providerSettings));
@@ -87,21 +87,21 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }) {
       const id = selectedProfile.id;
       const encryptProfile = (profile) => {
         if (!profile || profile.id !== id) return profile;
-        const options = {
+        const encryptedSettings = {
           ...(profile.providerSettings || {}),
         };
-        items.forEach(({ providerID, name }) => {
+        keySettings.forEach(({ providerID, name }) => {
           const secret = profile.providerSettings?.[providerID]?.[name];
           if (secret && !secret.startsWith("encrypted-")) {
-            options[providerID] = {
-              ...(options[providerID] || {}),
+            encryptedSettings[providerID] = {
+              ...(encryptedSettings[providerID] || {}),
               [name]: handleEncryptSecret(secret),
             };
           }
         });
         return {
           ...profile,
-          providerSettings: options,
+          providerSettings: encryptedSettings,
         };
       };
       setUserProfiles((previousUserProfiles) =>
@@ -115,7 +115,7 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }) {
         const result = {
           ...previousProviderSettings,
         };
-        items.forEach(({ providerID, name }) => {
+        keySettings.forEach(({ providerID, name }) => {
           const resultEntry = result[providerID] || {};
           const secret = resultEntry[name];
           if (secret && !secret.startsWith("encrypted-")) {
@@ -129,7 +129,7 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }) {
       });
     setEncryptionPassword("");
   };
-  const sharedKeyStates = filtered.map((item) => ({
+  const sharedKeyStates = savedKeys.map((item) => ({
     hasKey: !!item,
     isEncrypted: item && item.startsWith("encrypted-"),
   }));

@@ -38,22 +38,22 @@ export function MemoryBrowser() {
     [chatRuntimeContext?.serverHostConfig?.systemCharacters],
   );
   const agentTitlesByID = useMemo(() => {
-    const map = new Map();
+    const characterNames = new Map();
     for (const item of [...(userCharacters || []), ...systemCharacters]) {
       if (item?.id) {
-        map.set(item.id, item.title || item.id);
+        characterNames.set(item.id, item.title || item.id);
       }
     }
-    return map;
+    return characterNames;
   }, [userCharacters, systemCharacters]);
   const projectTitlesByID = useMemo(() => {
-    const map = new Map();
+    const folderNames = new Map();
     for (const folder of folderList || []) {
       if (folder?.id) {
-        map.set(folder.id, localizeExamplesFolderTitle(folder) || folder.id);
+        folderNames.set(folder.id, localizeExamplesFolderTitle(folder) || folder.id);
       }
     }
-    return map;
+    return folderNames;
   }, [folderList]);
   const store = useMemo(
     () => (Array.isArray(userMemories) ? userMemories : EMPTY_MEMORIES),
@@ -164,13 +164,13 @@ export function MemoryBrowser() {
     [agentTitlesByID, projectTitlesByID],
   );
   const sortedMemories = useMemo(() => {
-    const sorted = filterMemoriesByScopes({
+    const newestMemories = filterMemoriesByScopes({
       store,
       scopes,
     }).sort((left, right) => new Date(right.updatedAt) - new Date(left.updatedAt));
     const lowerCased = searchText.trim().toLowerCase();
     return lowerCased
-      ? sorted.filter((item) =>
+      ? newestMemories.filter((item) =>
           [
             memoryDetailsByID.get(item.id).title,
             item.detail,
@@ -185,7 +185,7 @@ export function MemoryBrowser() {
             .toLowerCase()
             .includes(lowerCased),
         )
-      : sorted;
+      : newestMemories;
   }, [store, memoryDetailsByID, scopes, searchText, getScope]);
   const scopeFilterOptions = useMemo(
     () => [

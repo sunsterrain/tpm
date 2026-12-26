@@ -9,8 +9,8 @@ export function getContainer({ messages, providerTools }) {
     const id = item?.container?.id;
     const expires_at = item?.container?.expires_at;
     if (!id || !expires_at) continue;
-    const parsed = Date.parse(expires_at);
-    if (Number.isNaN(parsed) || parsed <= Date.now()) break;
+    const expiresAtTime = Date.parse(expires_at);
+    if (Number.isNaN(expiresAtTime) || expiresAtTime <= Date.now()) break;
     return id;
   }
   return null;
@@ -109,13 +109,13 @@ export function removeToolBlocks(claudeMessages) {
           (contentPart) => contentPart.type === "tool_use" || contentPart.type === "tool_result",
         )
       ) {
-        const filtered = message.content.filter(
+        const remainingContent = message.content.filter(
           (contentPart) => contentPart.type !== "tool_use" && contentPart.type !== "tool_result",
         );
-        return filtered.length
+        return remainingContent.length
           ? {
               ...message,
-              content: filtered,
+              content: remainingContent,
             }
           : null;
       }

@@ -109,19 +109,19 @@ export function toPlainChatMessages(items) {
     }))
     .map((item) => {
       if (Array.isArray(item.content)) {
-        const joined = item.content
+        const attachmentsText = item.content
           .filter((part) => part.type !== "text")
           .map((attachmentPart) => {
-            let text = "";
+            let attachmentText = "";
             if (attachmentPart.metadata?.name) {
-              text += "File " + attachmentPart.metadata.name;
+              attachmentText += "File " + attachmentPart.metadata.name;
             } else {
-              text += "Type: " + attachmentPart.type;
+              attachmentText += "Type: " + attachmentPart.type;
             }
             if (attachmentPart.metadata?.type) {
-              text += ` (${attachmentPart.metadata.type})`;
+              attachmentText += ` (${attachmentPart.metadata.type})`;
             }
-            return text;
+            return attachmentText;
           })
           .map((attachmentLabel) => ` - [${attachmentLabel}]`)
           .join("\n");
@@ -132,11 +132,11 @@ export function toPlainChatMessages(items) {
               .filter((part) => part.type === "text" && part.text)
               .map((textPart) => textPart.text)
               .join("\n") +
-            (joined
+            (attachmentsText
               ? `
 
 Attached:
-${joined}`
+${attachmentsText}`
               : ""),
         };
       }

@@ -6,18 +6,18 @@ import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.js";
 import { useMcpConnector } from "./McpConnectorProvider.jsx";
 import { useLastConnectorChecked } from "./pluginPreferences.js";
 
-const items = [50880, 50881];
+const DEFAULT_PORTS = [50880, 50881];
 const ALLOWED_URL_SCHEMES = ["http", "https"];
-const handleConnectorURLAuthToken = ({ connectorURL, authToken }) => {
+const buildConnectorCommand = ({ connectorURL, authToken }) => {
   const parsedURL = new URL(connectorURL);
-  let text = "";
+  let environmentText = "";
   if (parsedURL.protocol === "https:") {
-    text += "CERTFILE=cert_file_path KEYFILE=key_file_path ";
+    environmentText += "CERTFILE=cert_file_path KEYFILE=key_file_path ";
   }
   if (parsedURL.port) {
-    text += `PORT=${parsedURL.port} `;
+    environmentText += `PORT=${parsedURL.port} `;
   }
-  return `${text}npx @typingmind/mcp ${authToken}`;
+  return `${environmentText}npx @typingmind/mcp ${authToken}`;
 };
 
 export function McpSetupPanel({ onDoneClick }) {
@@ -60,7 +60,7 @@ export function McpSetupPanel({ onDoneClick }) {
         headers: {
           Authorization: `Bearer ${authToken}`,
         },
-        signal: AbortSignal.timeout(1e3),
+        signal: AbortSignal.timeout(1000),
       });
       if (!response.ok) {
         const status = response.status;
@@ -115,14 +115,14 @@ export function McpSetupPanel({ onDoneClick }) {
       return;
     }
     setConnectionStatus("waiting");
-    await new Promise((resolve) => setTimeout(resolve, 3e3 * Math.random() + 2e3));
+    await new Promise((resolve) => setTimeout(resolve, 3000 * Math.random() + 2000));
     try {
       const url = connectorURL.endsWith("/") ? `${connectorURL}ping` : `${connectorURL}/ping`;
       const response = await fetch(url, {
         headers: {
           Authorization: `Bearer ${connectorAuthToken}`,
         },
-        signal: AbortSignal.timeout(5e3),
+        signal: AbortSignal.timeout(5000),
       });
       if (response.ok) {
         setConnectionStatus("connected");
@@ -162,7 +162,7 @@ export function McpSetupPanel({ onDoneClick }) {
       setConnectionStatus("waiting");
       setErrorMessage("");
       pollIntervalRef.current = setInterval(async () => {
-        for (const item of items) {
+        for (const item of DEFAULT_PORTS) {
           for (const scheme of ALLOWED_URL_SCHEMES) {
             const connectorURL = `${scheme}://localhost:${item}`;
             if (
@@ -178,7 +178,7 @@ export function McpSetupPanel({ onDoneClick }) {
             }
           }
         }
-      }, 3e3);
+      }, 3000);
     } else if (selectedType === "remote") {
       setConnectorAuthToken(newAuthToken);
       setConnectionStatus("input");
@@ -195,7 +195,7 @@ export function McpSetupPanel({ onDoneClick }) {
   return (
     <McpConnectorSetup
       savedMCPConnectorDetails={savedMCPConnectorDetails}
-      handleConnectorURLAuthToken={handleConnectorURLAuthToken}
+      buildConnectorCommand={buildConnectorCommand}
       isConnecting={isConnecting}
       connectToServer={connectToServer}
       lastConnectorChecked={lastConnectorChecked}

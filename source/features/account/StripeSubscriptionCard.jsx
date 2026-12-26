@@ -5,7 +5,7 @@ import {
   resolveI18nLocale,
   getCloudStoragePlanName,
   getSubscriptionItemProduct,
-  handleI18nInterval,
+  formatIntervalSuffix,
   getSubscriptionItemAmount,
   getSubscriptionItemCurrency,
   translateSubscriptionStatus,
@@ -44,7 +44,7 @@ export function StripeSubscriptionCard({ subscription }) {
     getSubscriptionItemProduct(dataEntry) || subscription?.data?.plan?.product,
   );
   const quantity = dataEntry?.quantity || subscription?.data?.quantity || 1;
-  const intervalLabel = handleI18nInterval({
+  const intervalLabel = formatIntervalSuffix({
     i18n,
     interval:
       dataEntry?.price?.recurring?.interval ||
@@ -176,13 +176,13 @@ export function StripeSubscriptionCard({ subscription }) {
       {isCancelled && currentPeriodEnd ? (
         <Text as="div" scale="xs" tone="bodyLight">
           <Trans id="FP9FYD" /* Subscription ends at */ />
-          {":"} {new Date(1e3 * currentPeriodEnd).toLocaleString(i18nLocale)}
+          {":"} {new Date(1000 * currentPeriodEnd).toLocaleString(i18nLocale)}
         </Text>
       ) : null}
       {!isCancelled && currentPeriodEnd ? (
         <Text as="div" scale="xs" tone="bodyLight">
           <Trans id="nusEoP" /* Next billing date */ />
-          {":"} {new Date(1e3 * currentPeriodEnd).toLocaleString(i18nLocale)}
+          {":"} {new Date(1000 * currentPeriodEnd).toLocaleString(i18nLocale)}
         </Text>
       ) : null}
       {errorMessage ? (

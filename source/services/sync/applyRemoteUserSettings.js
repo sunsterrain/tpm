@@ -58,7 +58,8 @@ function createLegacySettingUpdaters({
       setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
         [...previousUserInstalledModelIDs].sort(
           (left, right) =>
-            (modelIDsOrder.indexOf(left) + 1 || 1e4) - (modelIDsOrder.indexOf(right) + 1 || 1e4),
+            (modelIDsOrder.indexOf(left) + 1 || 10_000) -
+            (modelIDsOrder.indexOf(right) + 1 || 10_000),
         ),
       );
     }

@@ -1,5 +1,5 @@
 import { createPluginSandbox } from "./createPluginSandbox.js";
-import { handleCodeFunctionBody } from "../../plugins/toolbox/handleCodeFunctionBody.js";
+import { checkJavaScriptSyntax } from "../../plugins/toolbox/checkJavaScriptSyntax.js";
 
 export async function runUntrustedCode({
   id,
@@ -20,12 +20,12 @@ export async function runUntrustedCode({
     });
     if (executionResult.errorDetails?.name === "SyntaxError") {
       try {
-        const codeFunctionBody = await handleCodeFunctionBody({
+        const syntaxCheck = await checkJavaScriptSyntax({
           code: untrustedCode,
         });
-        if (codeFunctionBody) {
+        if (syntaxCheck) {
           executionResult.errorDetails = {
-            ...codeFunctionBody,
+            ...syntaxCheck,
             source: "plugin wrapper",
           };
         }

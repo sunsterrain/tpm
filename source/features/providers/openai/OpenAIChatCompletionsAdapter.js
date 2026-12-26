@@ -91,7 +91,7 @@ export function getEnforcedModelParameters(character) {
     : null;
 }
 
-const options = {
+const ENDPOINT_TYPES = {
   "openai-response-api": {
     PROVIDER_WEB_SEARCH: [
       {
@@ -119,7 +119,7 @@ const options = {
         type: "web_fetch_20250910",
         name: "web_fetch",
         max_uses: 10,
-        max_content_tokens: 1e4,
+        max_content_tokens: 10_000,
       },
     ],
     PROVIDER_CODE_EXECUTION: [
@@ -159,11 +159,11 @@ export const resolveProviderTools = ({
         );
         return matchingProviderToolDefinition?.definition
           ? matchingProviderToolDefinition.definition
-          : options[apiType]?.[providerTool] || [];
+          : ENDPOINT_TYPES[apiType]?.[providerTool] || [];
       })
     : [];
 
-export const hasProviderTools = (apiType) => !!options[apiType];
+export const hasProviderTools = (apiType) => !!ENDPOINT_TYPES[apiType];
 export const openAIChatNetworkErrorMessage =
   "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
 
@@ -225,18 +225,18 @@ export function mergeImagesIntoContent(imagesIntoContent) {
   for (const image of images) {
     if (image.type === "image_url" && image.image_url?.url) {
       const url = image.image_url.url;
-      let text = "image/png";
+      let imageMimeType = "image/png";
       if (url.startsWith("data:")) {
         try {
           const { mimeType } = Base64DataUrlParser(url);
-          text = mimeType;
+          imageMimeType = mimeType;
         } catch (error) {}
       }
       items.push({
         id: uuidv4(),
         type: "tm_image_file",
         metadata: {
-          type: text,
+          type: imageMimeType,
           base64: url,
         },
       });
@@ -253,7 +253,10 @@ export function formatProviderError(error) {
   const raw = error?.metadata?.raw;
   if (!raw) return message;
   const rawText = typeof raw == "string" ? raw : JSON.stringify(raw);
-  const text = rawText.length > 1e3 ? rawText.slice(0, 1e3) + "…" : rawText;
-  const providerMessage = provider_name ? `${provider_name}: ${text}` : text;
+  const shortenedText =
+    rawText.length > 1000 ? rawText.slice(0, 1000) + "…" : rawText;
+  const providerMessage = provider_name
+    ? `${provider_name}: ${shortenedText}`
+    : shortenedText;
   return message ? `${message} (${providerMessage})` : providerMessage;
 }

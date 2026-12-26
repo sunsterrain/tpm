@@ -11,7 +11,7 @@ export function ChatFilesList({
   visibleFiles,
   openFileMessage,
   internalFileHint,
-  getCenteredRowNode,
+  renderThumbnail,
   renderText,
   renderMenu,
 }) {
@@ -38,7 +38,7 @@ export function ChatFilesList({
               : {})}
           >
             <ChatFileIconTile>
-              {getCenteredRowNode(attachment, {
+              {renderThumbnail(attachment, {
                 iconClassName: "w-4 h-4 text-slate-500 dark:text-slate-400",
               })}
             </ChatFileIconTile>

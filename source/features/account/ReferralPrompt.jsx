@@ -92,7 +92,7 @@ export function ReferralPrompt({
           }));
           setShow(true);
         }
-      }, 15e3);
+      }, 15_000);
       return () => {
         if (timerRef.current) {
           clearTimeout(timerRef.current);
@@ -123,7 +123,7 @@ export function ReferralPrompt({
           });
           setReferralModalState((previousReferralModalState) => ({
             ...(previousReferralModalState || {}),
-            snoozeUntil: Date.now() + 12096e5,
+            snoozeUntil: Date.now() + 1_209_600_000,
           }));
           setIsReferralDismissed(true);
           setShow(false);

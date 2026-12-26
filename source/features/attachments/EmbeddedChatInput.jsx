@@ -39,7 +39,7 @@ export const EmbeddedChatInput = forwardRef(function (
     }
   }, [defaultInputText]);
   const submitDocuments = () => {
-    const list = [
+    const contentParts = [
       ...(inputText.trim()
         ? [
             {
@@ -50,10 +50,10 @@ export const EmbeddedChatInput = forwardRef(function (
         : []),
       ...textFiles,
     ];
-    if (list.length) {
+    if (contentParts.length) {
       setInputText("");
       setTextFiles([]);
-      onSend(list);
+      onSend(contentParts);
     }
   };
   const handlePaste = async (event) => {
@@ -62,8 +62,8 @@ export const EmbeddedChatInput = forwardRef(function (
         (clipboardDataItem) => clipboardDataItem.type === "text/plain",
       )
     ) {
-      const list = event.clipboardData.getData("text/plain");
-      if (list.length <= 16e3) return;
+      const pastedText = event.clipboardData.getData("text/plain");
+      if (pastedText.length <= 16_000) return;
       event.preventDefault();
       event.stopPropagation();
       setTextFiles([
@@ -71,12 +71,12 @@ export const EmbeddedChatInput = forwardRef(function (
         {
           type: "tm_text_file",
           includeFullText: true,
-          text: list,
+          text: pastedText,
           metadata: {
             name: "clipboard.txt",
             source: "clipboard",
-            characters: list.length,
-            estimatedTokens: estimateTokenCountMemoized(list),
+            characters: pastedText.length,
+            estimatedTokens: estimateTokenCountMemoized(pastedText),
           },
           id: uuidv4(),
         },
@@ -124,25 +124,27 @@ export const EmbeddedChatInput = forwardRef(function (
               }
               onPasteAsText={() => {
                 const insertPastedText = (pastedContent) => {
-                  const text = pastedContent.text || "";
-                  const current = editorRef.current;
-                  const selectionStart = current?.selectionStart;
-                  const selectionEnd = current?.selectionEnd;
+                  const insertedText = pastedContent.text || "";
+                  const editor = editorRef.current;
+                  const selectionStart = editor?.selectionStart;
+                  const selectionEnd = editor?.selectionEnd;
                   setTextFiles(textFiles.filter((file) => file.id !== pastedContent.id));
                   if (selectionStart !== undefined && selectionEnd !== undefined) {
                     setInputText(
-                      inputText.slice(0, selectionStart) + text + inputText.slice(selectionEnd),
+                      inputText.slice(0, selectionStart) +
+                        insertedText +
+                        inputText.slice(selectionEnd),
                     );
                     setTimeout(() => {
                       editorRef.current?.focus();
                       editorRef.current?.setSelectionRange(
                         selectionStart,
-                        selectionStart + text.length,
+                        selectionStart + insertedText.length,
                       );
                     }, 300);
                     return;
                   }
-                  setInputText(text);
+                  setInputText(insertedText);
                   setTimeout(() => {
                     editorRef.current?.focus();
                     const length = editorRef.current?.value.length || 0;

@@ -54,7 +54,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
       trackVercelEvent("referral-link-copied", {
         source: "modal",
       });
-      setTimeout(() => setIsLinkCopied(false), 2e3);
+      setTimeout(() => setIsLinkCopied(false), 2000);
     } catch (error) {
       console.error("clipboard write failed", error);
       if (inputRef.current) {

@@ -76,9 +76,9 @@ export const hydrateSkillPluginBlob = async (skillPlugin) => {
 };
 
 export const persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
-  const items = (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [];
+  const installedPlugins = (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [];
   let hasChanged = false;
-  const updatedPlugins = items.map((item) => {
+  const updatedPlugins = installedPlugins.map((item) => {
     if (item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID) {
       return item;
     }

@@ -53,13 +53,13 @@ export function MfaRequiredBanner({
     window.addEventListener(MFA_STATUS_CHANGED_EVENT, handleMfaStatusChange);
     return () => window.removeEventListener(MFA_STATUS_CHANGED_EVENT, handleMfaStatusChange);
   }, []);
-  const accountDialogNode = onOpenSecurity ? null : (
+  const accountDialog = onOpenSecurity ? null : (
     <AccountDialog
       target={isAccountDialogOpen ? "security" : null}
       setTarget={(target) => setIsAccountDialogOpen(!!target)}
     />
   );
-  if (!(isMfaUpcoming && !isDismissed && !isMfaEnabled)) return accountDialogNode;
+  if (!(isMfaUpcoming && !isDismissed && !isMfaEnabled)) return accountDialog;
   const formattedMfaRequirementDate = formatMfaRequirementDate({
     i18n,
     requiredFrom: requirement.requiredFrom,
@@ -136,7 +136,7 @@ export function MfaRequiredBanner({
           </MfaRequiredBannerDismissButton>
         </BlueNoticeRow>
       </div>
-      {accountDialogNode}
+      {accountDialog}
     </>
   );
 }

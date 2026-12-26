@@ -20,7 +20,7 @@ const couldntSaveProfileMessage = {
   id: "E4hqYD" /* Couldn't save your profile. Try again. */,
 };
 
-const items = ["firstName", "lastName", "aboutMe"];
+const PROFILE_FIELDS = ["firstName", "lastName", "aboutMe"];
 const toProfileFormValues = (profile) => ({
   firstName: profile?.firstName || "",
   lastName: profile?.lastName || "",
@@ -37,7 +37,7 @@ export function AccountProfileSection() {
   const [userMessage, setUserMessage] = useState(null);
   const [showValidation, setShowValidation] = useState(false);
   const profileFormValues = toProfileFormValues(user?.profile);
-  const hasUnsavedChanges = items.some(
+  const hasUnsavedChanges = PROFILE_FIELDS.some(
     (item) => profileDraft[item] !== profileFormValues[item],
   );
   const hasFullName =
@@ -64,12 +64,14 @@ export function AccountProfileSection() {
   const isFormDisabled = isSaving || !isSignedIn;
   const savedFormValuesRef = useRef(profileFormValues);
   useEffect(() => {
-    const current = savedFormValuesRef.current;
+    const savedFormValues = savedFormValuesRef.current;
     const savedProfileValues = toProfileFormValues(user?.profile);
     savedFormValuesRef.current = savedProfileValues;
     if (user) {
       setProfileDraft((previousState) =>
-        items.some((item) => previousState[item] !== current[item])
+        PROFILE_FIELDS.some(
+          (item) => previousState[item] !== savedFormValues[item],
+        )
           ? previousState
           : savedProfileValues,
       );

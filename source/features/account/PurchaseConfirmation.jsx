@@ -184,7 +184,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
         const isNotReady = response.status === 404;
         const isLastAttempt = index === 20;
         if (!isNotReady || isLastAttempt) break;
-        await sleep(3e3);
+        await sleep(3000);
         if (isCancelledRef.current) return;
       }
       if (response.status === 404) {

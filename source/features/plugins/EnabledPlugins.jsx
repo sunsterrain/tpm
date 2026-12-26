@@ -1,7 +1,7 @@
 import { PluginsMenu } from "./PluginsMenu.jsx";
 import { getEnabledPlugins } from "./getEnabledPlugins.js";
 import { getPresetPlugins } from "./getPresetPlugins.js";
-import { handleEnabledPluginsMapPluginIDs } from "../agents/handleEnabledPluginsMapPluginIDs.js";
+import { enableOnlyPlugins } from "../agents/enableOnlyPlugins.js";
 import { useKeyboardShortcuts } from "../settings/appPreferences.js";
 import { usePluginPresets, useEnabledPluginsMap } from "./pluginPreferences.js";
 import { PluginIcon } from "./PluginIcon.jsx";
@@ -34,10 +34,10 @@ function isPresetActive({ preset, allPlugins, enabledPluginsMap }) {
 }
 
 function getNextPresetTitle(presets) {
-  const set = new Set(presets.map((preset) => preset.title));
-  let amount = presets.length + 1;
-  while (set.has(`Preset ${amount}`)) amount += 1;
-  return `Preset ${amount}`;
+  const presetTitles = new Set(presets.map((preset) => preset.title));
+  let presetNumber = presets.length + 1;
+  while (presetTitles.has(`Preset ${presetNumber}`)) presetNumber += 1;
+  return `Preset ${presetNumber}`;
 }
 
 function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = [] } = {}) {
@@ -77,7 +77,7 @@ function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = []
         allPlugins: matchingPlugins,
       }).map((presetPlugin) => presetPlugin.id);
       setEnabledPluginsMap((enabledPluginsMap) =>
-        handleEnabledPluginsMapPluginIDs({
+        enableOnlyPlugins({
           enabledPluginsMap,
           pluginIDs: presetPluginIDs,
         }),
@@ -85,7 +85,7 @@ function usePluginPresetSelection({ allPlugins = [], unavailablePluginUUIDs = []
     },
     disableAllPlugins: () => {
       setEnabledPluginsMap((enabledPluginsMap) =>
-        handleEnabledPluginsMapPluginIDs({
+        enableOnlyPlugins({
           enabledPluginsMap,
           pluginIDs: [],
         }),
@@ -244,12 +244,12 @@ export function EnabledPlugins({
     ...keyboardShortcuts,
     ...savedShortcuts,
   };
-  const renderPluginGroup = (props) => {
-    const reversed = props.slice(0, 3).reverse();
+  const renderPluginGroup = (groupPlugins) => {
+    const previewPlugins = groupPlugins.slice(0, 3).reverse();
     return (
       <Row data-element="enabled-plugins-indicator" gapX="1.5" grayscale={inactive}>
         <OverlapRow>
-          {reversed.map((plugin) => {
+          {previewPlugins.map((plugin) => {
             const isUnsupportedProviderTool =
               plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
               plugin.providerToolID &&
@@ -266,9 +266,9 @@ export function EnabledPlugins({
             );
           })}
         </OverlapRow>
-        {props.length > 3 && (
+        {groupPlugins.length > 3 && (
           <Text data-element-id="enabled-plugins-count" tone="strong" scale="sm" leading="none">
-            +{props.length - 3}
+            +{groupPlugins.length - 3}
           </Text>
         )}
       </Row>

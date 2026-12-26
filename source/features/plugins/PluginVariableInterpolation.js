@@ -3,10 +3,10 @@ const splitUrlTemplate = (text) => {
   const [variableExpression, ...items] = text.split("?");
   const query = items.join("?");
   const parts = variableExpression.split(/(?<![/])[/](?![/])/);
-  const part = parts[0];
+  const variableDomain = parts[0];
   const path = parts.slice(1).join("/");
   return {
-    domain: part,
+    domain: variableDomain,
     path: (path ? "/" + path : "") + (query ? "?" + query : ""),
   };
 };

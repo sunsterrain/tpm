@@ -148,7 +148,7 @@ export const MathRenderer = (props) => {
             variant="editor"
             onClick={() => {
               setIsCopied(true);
-              setTimeout(() => setIsCopied(false), 2e3);
+              setTimeout(() => setIsCopied(false), 2000);
               navigator.clipboard.writeText(children);
             }}
             {...tooltip(

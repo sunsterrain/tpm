@@ -40,7 +40,7 @@ export async function pluginHandler({
     if (oauthToken) {
       pluginVariables.OAUTH_PLUGIN_ACCESS_TOKEN = oauthToken;
     }
-    const options = await runPluginFunction(this, {
+    const pluginResult = await runPluginFunction(this, {
       callID,
       plugin,
       targetPluginFunction,
@@ -53,10 +53,10 @@ export async function pluginHandler({
       pluginVariables,
       resources,
     });
-    if (options.error) throw Error(options.error);
+    if (pluginResult.error) throw Error(pluginResult.error);
     const { outputType, response } = resolvePluginOutput({
       pluginFunction: targetPluginFunction,
-      pluginResponse: options.response,
+      pluginResponse: pluginResult.response,
     });
     const resolvedOutputType =
       outputType === "content_blocks" ? "respond_to_ai" : outputType;

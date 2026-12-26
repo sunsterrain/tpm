@@ -22,7 +22,7 @@ function sortByGeminiOutputOrder(items, geminiOutputOrder) {
     if (output?.id && !positions.has(output.id)) positions.set(output.id, index);
   });
   const getPosition = (item) =>
-    positions.get(`${item.type}:${item.id}`) ?? positions.get(item.id) ?? 1 / 0;
+    positions.get(`${item.type}:${item.id}`) ?? positions.get(item.id) ?? Infinity;
   return [...items].sort((left, right) => getPosition(left) - getPosition(right));
 }
 

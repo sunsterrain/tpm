@@ -51,7 +51,7 @@ export const pipeAsync = (items) => (initialValue) =>
 export function assertNoInfiniteLoop(
   functionName,
   maxCalls = 100,
-  timeWindowMs = 1e4,
+  timeWindowMs = 10_000,
 ) {
   if (!window._functionCallMonitor) {
     window._functionCallMonitor = {};
@@ -73,6 +73,6 @@ export function assertNoInfiniteLoop(
     callMonitor.callHistory.shift();
   if (callMonitor.callHistory.length > maxCalls)
     throw Error(
-      `Potential infinite loop detected: '${functionName}' was called more than ${maxCalls} times in ${timeWindowMs / 1e3} seconds (total calls: ${callMonitor.totalCalls})`,
+      `Potential infinite loop detected: '${functionName}' was called more than ${maxCalls} times in ${timeWindowMs / 1000} seconds (total calls: ${callMonitor.totalCalls})`,
     );
 }

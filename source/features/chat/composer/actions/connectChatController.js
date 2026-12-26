@@ -53,12 +53,12 @@ export function connectChatController({
     }
   });
   exec(() => {
-    const current = chatUploadsRef.current;
-    current.onProgress(setUploadProgressByFile);
-    current.onPendingAttachmentsChanged((pendingAttachments) => {
+    const chatUploads = chatUploadsRef.current;
+    chatUploads.onProgress(setUploadProgressByFile);
+    chatUploads.onPendingAttachmentsChanged((pendingAttachments) => {
       setPendingUploads(new Set(pendingAttachments));
     });
-    current.onUploaded(({ attachment, url, blobID }) => {
+    chatUploads.onUploaded(({ attachment, url, blobID }) => {
       setDraftAttachments((previousState) =>
         previousState.map((item) =>
           item.id === attachment.id
@@ -80,7 +80,7 @@ export function connectChatController({
         ),
       );
     });
-    current.onError((errorMessage, showToast) => {
+    chatUploads.onError((errorMessage, showToast) => {
       if (showToast) {
         toast.error(errorMessage);
       } else {
@@ -94,7 +94,7 @@ export function connectChatController({
         );
       }
     });
-    current.onUploadFailed(({ attachment, error }) => {
+    chatUploads.onUploadFailed(({ attachment, error }) => {
       cancelWaitingSend();
       if (error === "storage_limit_exceeded") {
         setCloudStorageExceedPopupData?.({
@@ -114,7 +114,7 @@ export function connectChatController({
     });
     return () => {
       isSendWaitingRef.current = false;
-      current.clearCallbacks();
+      chatUploads.clearCallbacks();
     };
   });
   exec(() => {
@@ -124,10 +124,10 @@ export function connectChatController({
     };
   });
   exec(() => {
-    const items = [];
+    const unsubscribers = [];
     const subscribe = (eventName, listener) => {
       chatController.on(eventName, listener);
-      items.push(() => chatController.off(eventName, listener));
+      unsubscribers.push(() => chatController.off(eventName, listener));
     };
     subscribe("messagesUpdated", (messages) => {
       setMessages(messages);
@@ -176,7 +176,7 @@ export function connectChatController({
       }
     });
     return () => {
-      items.forEach((item) => item());
+      unsubscribers.forEach((item) => item());
       if (chatController.getActiveGenerators().length === 0) {
         chatController.destroy();
       }
@@ -198,16 +198,16 @@ export function connectChatController({
       let timeoutID;
       return function () {
         clearTimeout(timeoutID);
-        const items = Array.prototype.slice.call(arguments);
-        items.unshift(this);
-        timeoutID = setTimeout(task.bind.apply(task, items), delay);
+        const boundArguments = Array.prototype.slice.call(arguments);
+        boundArguments.unshift(this);
+        timeoutID = setTimeout(task.bind.apply(task, boundArguments), delay);
       };
     };
     const timeoutID = setTimeout(() => {
       resizeObserver = new ResizeObserver(debounce(500, handleResize));
       resizeObserver.observe(composerAreaRef.current);
       resizeObserver.observe(composerContainerRef.current);
-    }, 1e3);
+    }, 1000);
     return () => {
       resizeObserver?.disconnect();
       clearTimeout(timeoutID);

@@ -9,6 +9,11 @@ export function read(page, raw) {
     const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
     const out = [];
     const skip = /^(transition|animation)/;
+    // The browser reports a custom property exactly as it was typed, while the build rewrites quotes
+    // and spaces: 'Inter', 'Inter Fallback' becomes "Inter","Inter Fallback" and 0 / 1 becomes 0/1. Both mean the same, so
+    // custom properties are compared with one way of writing them. The properties that use them are
+    // still compared strictly.
+    const written = (name, value) => name.startsWith("--") ? value.replace(/'([^'"\\]*)'/g, '"$1"').replace(/\s*([,/])\s*/g, "$1").trim() : value;
     // The auto-growing input measures text in one hidden textarea that it appends to <body> on
     // first use (react-textarea-autosize: visibility hidden, z-index -1000). When that happens
     // relative to other body-level nodes is timing, so it is read last on both sides. Its box
@@ -22,7 +27,7 @@ export function read(page, raw) {
       for (const pseudo of [null, "::before", "::after"]) {
         const cs = getComputedStyle(el, pseudo);
         if (pseudo && (cs.content === "none" || cs.content === "normal")) continue;
-        for (let i = 0; i < cs.length; i++) { const k = cs[i]; if (!skip.test(k)) parts.push((pseudo || "") + k + ":" + cs.getPropertyValue(k).replace(/localhost:\d+/g, "H")); }
+        for (let i = 0; i < cs.length; i++) { const k = cs[i]; if (!skip.test(k)) parts.push((pseudo || "") + k + ":" + written(k, cs.getPropertyValue(k)).replace(/localhost:\d+/g, "H")); }
       }
       // Custom properties are listed in declaration order, which is not a visual difference: sort.
       parts = parts.sort();

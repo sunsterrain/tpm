@@ -9,19 +9,16 @@ import {
   useChatPanels,
 } from "./context/composerContexts.js";
 import { ChatbotIcon } from "../../../shared/icons/ChatbotIcon.jsx";
-import { SearchShortcutButton } from "../search/SearchShortcutButton.jsx";
 import { composerActionButtonClasses } from "./composerActionButtonClasses.js";
 import { MessageCostEstimate } from "../conversation/MessageCostEstimate.jsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
 import { BookmarkBookIcon } from "../../../shared/icons/BookmarkBookIcon.jsx";
-import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { UploadDocumentButtonView } from "../../attachments/UploadDocumentButtonView.jsx";
-import { trackVercelEvent } from "../../account/accountHelpers.js";
+import { trackPinnedAction } from "./actions/trackPinnedAction.js";
 import { isWideViewport } from "../../../shared/utils/browser.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { VoiceInputButton } from "./VoiceInputButton.jsx";
 import { ToggleKbButton } from "./ToggleKbButton.jsx";
 import { ThinkingEffortButton } from "../../models/ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../../models/BackgroundModeButton.jsx";
@@ -30,45 +27,18 @@ import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.jsx";
 import { ComposerAlertDot, OpenAiAgentsSection } from "./ComposerActionsElements.jsx";
-
-const trackPinnedAction = (type) => trackVercelEvent("pinned-input-actions", { type });
+import { ComposerSearchMenuButton } from "./actions/ComposerSearchMenuButton.jsx";
+import { ComposerVoiceInput } from "./actions/ComposerVoiceInput.jsx";
 
 export function ComposerActions() {
-  const {
-    allowChangeModel,
-    allowToShowCostEstimation,
-    chatFeatures,
-    orgForcedCharacter,
-    orgModelSettings,
-    orgPrompts,
-    systemCharacters,
-    systemModels,
-    canUseCommunityPrompts,
-  } = useWorkspaceOptions();
+  const chatSettings = useWorkspaceOptions();
+  const { allowToShowCostEstimation, chatFeatures } = chatSettings;
   const { messages, loading } = useChatSession();
-  const {
-    fallbackCharacter,
-    modelInfo,
-    fallbackModel,
-    modelParameters,
-    selectModel,
-    handleComposerSelection,
-  } = useComposerModel();
-  const {
-    draftContent,
-    handleMessageContentUpdate,
-    editingIndex,
-    addDraftAttachments,
-    appendReplyAndSubmit,
-    isSendWaitingRef,
-    ensureReadyToSend,
-    textInputRef,
-    focusTextInput,
-    renderShortcut,
-    voiceAutoSend,
-    inert,
-    showEstimatedCost,
-  } = useComposerDraft();
+  const modelSelection = useComposerModel();
+  const { modelInfo, fallbackModel, modelParameters } = modelSelection;
+  const draft = useComposerDraft();
+  const { draftContent, editingIndex, addDraftAttachments, inert, showEstimatedCost } = draft;
+  const actionSettings = useComposerTools();
   const {
     hiddenInputActions,
     enableBackgroundMode,
@@ -89,7 +59,7 @@ export function ComposerActions() {
     characterListButtonRef,
     setIsOutputSettingsOpen,
     hasOutputSettings,
-  } = useComposerTools();
+  } = actionSettings;
   const { dialogs } = useChatPanels();
 
   return (
@@ -99,25 +69,11 @@ export function ComposerActions() {
     >
       <OpenAiAgentsSection>
         {editingIndex === -1 ? (
-          <SearchShortcutButton
-            className={composerActionButtonClasses.default}
-            canUseCommunityPrompts={canUseCommunityPrompts}
-            onSelected={handleComposerSelection}
-            controlled={true}
-            setOpen={setIsOutputSettingsOpen}
-            systemCharacters={systemCharacters}
-            orgPrompts={orgPrompts}
-            modelEnabledMap={orgModelSettings}
-            systemModels={systemModels}
-            setModel={selectModel}
-            showPromptsLibrary={isChatFeatureEnabled("promptLibrary", chatFeatures)}
-            showCharacters={
-              isChatFeatureEnabled("pickCharacters", chatFeatures) && !orgForcedCharacter
-            }
-            allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}
-          >
-            <PlusIcon className="w-5 h-5 shrink-0" />
-          </SearchShortcutButton>
+          <ComposerSearchMenuButton
+            setIsOutputSettingsOpen={setIsOutputSettingsOpen}
+            chatSettings={chatSettings}
+            modelSelection={modelSelection}
+          />
         ) : null}
         {editingIndex === -1 &&
         isChatFeatureEnabled("pickCharacters", chatFeatures) &&
@@ -197,36 +153,11 @@ export function ComposerActions() {
           />
         ) : null}
         {isChatFeatureEnabled("voiceInput", chatFeatures) ? (
-          <VoiceInputButton
-            onCompleted={(transcript, options) => {
-              const text = (draftContent || "") + transcript;
-              if (!isSendWaitingRef.current && text) {
-                if (!voiceAutoSend || loading || options?.preventAutoSend) {
-                  handleMessageContentUpdate(text);
-                  setTimeout(() => {
-                    if (textInputRef.current) {
-                      focusTextInput(true);
-                      textInputRef.current.setSelectionRange(text.length, text.length, "forward");
-                    }
-                  }, 300);
-                } else {
-                  if (!ensureReadyToSend()) return;
-                  appendReplyAndSubmit(text);
-                }
-              }
-            }}
-            className={joinClassNames(
-              editingIndex !== -1
-                ? "hidden sm:flex"
-                : hiddenInputActions.includes("voice-input")
-                  ? "hidden"
-                  : null,
-              composerActionButtonClasses.default,
-            )}
-            setOpen={dialogs.voiceInput.setOpen}
-            open={dialogs.voiceInput.isOpen}
-            shortcut={renderShortcut("openVoiceInput")}
-            onTrack={() => trackPinnedAction("voice-input")}
+          <ComposerVoiceInput
+            loading={loading}
+            hiddenInputActions={hiddenInputActions}
+            dialogs={dialogs}
+            draft={draft}
           />
         ) : null}
         {editingIndex === -1 && canUseOwnKeys && !hiddenInputActions.includes("toggle-kb") ? (

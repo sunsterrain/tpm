@@ -15,13 +15,13 @@ export const parseSkillFrontmatter = (text) => {
       rawFrontmatter: "",
       warnings,
     };
-  const replaced = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
-  const match = replaced.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const normalizedText = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const match = normalizedText.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) {
     warnings.push("No YAML frontmatter found.");
     return {
       frontmatter: {},
-      body: replaced.trim(),
+      body: normalizedText.trim(),
       rawFrontmatter: "",
       warnings,
     };
@@ -126,12 +126,12 @@ export const isValidSkillResourcePath = (text) =>
     text.startsWith("\\")
   ) && text.split("/").every(isSafePathSegment);
 
-export const MAX_SKILL_RESOURCE_BYTES = 0x1900000;
+export const MAX_SKILL_RESOURCE_BYTES = 25 * 1024 * 1024;
 export const MAX_SKILL_RESOURCE_FILES = 500;
-export const MAX_SKILL_BUNDLE_BYTES = 0x3200000;
+export const MAX_SKILL_BUNDLE_BYTES = 50 * 1024 * 1024;
 export const readSkillBundleFile = async ({ zipSource, path }) => {
-  const jSZip = await loadJSZip();
-  const zipEntry = (await jSZip.loadAsync(zipSource)).file(path);
+  const JSZip = await loadJSZip();
+  const zipEntry = (await JSZip.loadAsync(zipSource)).file(path);
   if (!zipEntry) throw Error(`Resource "${path}" not present in skill bundle.`);
   const mimeTypeForPath = getMimeTypeForPath(path);
   return getAttachmentFormatFromMime(mimeTypeForPath) === ATTACHMENT_FORMAT.TEXT

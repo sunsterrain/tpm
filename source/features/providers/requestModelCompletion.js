@@ -157,7 +157,7 @@ export const requestModelCompletion = async ({
   if (validRoleMessages.length !== messages.length) {
     console.warn("Some messages have been filtered out due to invalid role.");
   }
-  const items = validRoleMessages.filter(
+  const keptMessages = validRoleMessages.filter(
     (item) =>
       (item.role !== "tool" || !!item.tool_call_id) &&
       (!item.tool_call_id ||
@@ -169,14 +169,16 @@ export const requestModelCompletion = async ({
             ),
         )),
   );
-  const validMessages = items
+  const validMessages = keptMessages
     .map((item) => {
       const { tool_calls, ...rest } = item;
       if (tool_calls && tool_calls.length > 0) {
         const matchingToolCalls = tool_calls.filter(
           (tool_call) =>
             tool_call &&
-            items.some((message) => message.tool_call_id === tool_call.id),
+            keptMessages.some(
+              (message) => message.tool_call_id === tool_call.id,
+            ),
         );
         if (matchingToolCalls.length > 0) {
           return {

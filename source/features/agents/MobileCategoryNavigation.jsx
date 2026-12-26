@@ -19,32 +19,32 @@ export function MobileCategoryNavigation({ items, onClick, selectedCategory }) {
   const [canScrollEnd, setCanScrollEnd] = useState(true);
   const divRef = useRef(null);
   const updateScrollState = () => {
-    const current = divRef.current;
-    if (current) {
-      const absoluteScrollLeft = getAbsoluteScrollLeft(current);
-      const amount = current.scrollWidth - current.clientWidth;
+    const scroller = divRef.current;
+    if (scroller) {
+      const absoluteScrollLeft = getAbsoluteScrollLeft(scroller);
+      const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
       setCanScrollStart(absoluteScrollLeft > 0);
-      setCanScrollEnd(absoluteScrollLeft < amount - 1);
+      setCanScrollEnd(absoluteScrollLeft < maxScrollLeft - 1);
     }
   };
   useEffect(() => {
-    const current = divRef.current;
-    if (current) {
-      current.addEventListener("scroll", updateScrollState);
+    const scroller = divRef.current;
+    if (scroller) {
+      scroller.addEventListener("scroll", updateScrollState);
       window.addEventListener("resize", updateScrollState);
       updateScrollState();
     }
     return () => {
-      if (current) {
-        current.removeEventListener("scroll", updateScrollState);
+      if (scroller) {
+        scroller.removeEventListener("scroll", updateScrollState);
         window.removeEventListener("resize", updateScrollState);
       }
     };
   }, []);
   const scrollByDirection = (direction) => {
-    const current = divRef.current;
-    if (current) {
-      current.scrollBy({
+    const scroller = divRef.current;
+    if (scroller) {
+      scroller.scrollBy({
         left: RightToLeftLayoutUtilities(direction === "left" ? -200 : 200),
         behavior: "smooth",
       });

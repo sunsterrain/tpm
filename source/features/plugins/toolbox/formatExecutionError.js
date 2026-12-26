@@ -1,5 +1,5 @@
-import { handleCodeLine, truncateTextsToBudget } from "../Toolbox.js";
-import { handleCodeFunctionBody } from "./handleCodeFunctionBody.js";
+import { getCodeExcerpt, truncateTextsToBudget } from "../Toolbox.js";
+import { checkJavaScriptSyntax } from "./checkJavaScriptSyntax.js";
 
 export async function formatExecutionError({
   error,
@@ -21,18 +21,18 @@ export async function formatExecutionError({
     line > 0 &&
     Number.isInteger(column) &&
     column > 0;
-  const items = [name === "Error" ? message : `${name}: ${message}`];
+  const messageLines = [name === "Error" ? message : `${name}: ${message}`];
   if (cause?.code) {
-    items.unshift(`Code: ${cause.code}`);
+    messageLines.unshift(`Code: ${cause.code}`);
   }
   if (stage) {
-    items.push(`Stage: ${stage}`);
+    messageLines.push(`Stage: ${stage}`);
   }
   if (source && line && column) {
-    items.push(`Source: ${source}, line ${line}, column ${column}`);
+    messageLines.push(`Source: ${source}, line ${line}, column ${column}`);
     if (hasSourceLocation && typeof code == "string") {
-      items.push(
-        handleCodeLine({
+      messageLines.push(
+        getCodeExcerpt({
           code,
           line,
           column,
@@ -48,17 +48,17 @@ export async function formatExecutionError({
     typeof code == "string"
   ) {
     try {
-      const codeFunctionBody = await handleCodeFunctionBody({
+      const syntaxCheck = await checkJavaScriptSyntax({
         code,
         functionBody: true,
       });
-      if (codeFunctionBody) {
-        items.push(
-          `Additional parser diagnostic: ${codeFunctionBody.message}`,
-          `Submitted code, line ${codeFunctionBody.line}, column ${codeFunctionBody.column}`,
-          handleCodeLine({
+      if (syntaxCheck) {
+        messageLines.push(
+          `Additional parser diagnostic: ${syntaxCheck.message}`,
+          `Submitted code, line ${syntaxCheck.line}, column ${syntaxCheck.column}`,
+          getCodeExcerpt({
             code,
-            ...codeFunctionBody,
+            ...syntaxCheck,
           }),
         );
       }
@@ -68,7 +68,7 @@ export async function formatExecutionError({
   }
   const [outputText, errorText] = truncateTextsToBudget([
     cause?.output ? String(cause.output) : "",
-    items.join("\n"),
+    messageLines.join("\n"),
   ]);
   const sections = [];
   if (outputText) {

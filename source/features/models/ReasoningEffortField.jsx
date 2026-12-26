@@ -56,12 +56,12 @@ export function ReasoningEffortField({
   onPatchModelParameters,
 }) {
   const { i18n } = useLingui();
-  const options = supportedValues
+  const effortOptions = supportedValues
     ? REASONING_EFFORT_OPTIONS.filter((option) => supportedValues.includes(option.value))
     : REASONING_EFFORT_OPTIONS;
-  if (!options.length) return null;
+  if (!effortOptions.length) return null;
   const isSupported =
-    !reasoningEffort || options.some((option) => option.value === reasoningEffort);
+    !reasoningEffort || effortOptions.some((option) => option.value === reasoningEffort);
   return (
     <ResettableParameterField
       parameterName="reasoningEffort"
@@ -92,7 +92,7 @@ export function ReasoningEffortField({
             {reasoningEffort} <Trans id="leFaL_" /* (Unsupported) */ />
           </option>
         )}
-        {options.map((option) => (
+        {effortOptions.map((option) => (
           <option value={option.value} key={option.value}>
             {i18n._(option.label)}
           </option>

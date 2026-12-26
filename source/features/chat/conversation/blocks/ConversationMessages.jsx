@@ -17,7 +17,7 @@ import { MathRenderer } from "../../../../shared/ui/MathRenderer.jsx";
 import { createMarkdownComponents } from "../markdown/createMarkdownComponents.jsx";
 import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../MessageRendering.js";
 import { useInView } from "react-intersection-observer";
-import { handleContentAttachments } from "../../../attachments/AttachmentReferenceResolver.js";
+import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.js";
 import { getMessageText } from "../messageText.js";
 import { formatToolArguments } from "../../../plugins/pluginExecution.js";
 import { parseChatHash } from "../../history/chatList.js";
@@ -118,7 +118,7 @@ export const ConversationMessages = memo(function ConversationMessages({
   const fileAttachments = useMemo(
     () =>
       collectFileAttachments({
-        contentBlocks: handleContentAttachments({
+        contentBlocks: resolveContentAttachments({
           content: message?.content,
           attachments: attachmentRegistry,
         }),

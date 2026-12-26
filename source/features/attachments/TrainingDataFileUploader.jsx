@@ -25,14 +25,14 @@ export const TrainingDataFileUploader = memo(function ({
     try {
       const map = new Map();
       const keepsBlobInMemory = storeAsMemoryBlob && !forceUploadFile;
-      const items = await filesToAttachments(event.target.files, {
+      const newAttachments = await filesToAttachments(event.target.files, {
         saveBlob: keepsBlobInMemory
           ? async ({ id, blob }) => {
               map.set(id, URL.createObjectURL(blob));
             }
           : saveBlob,
       });
-      const errorMessages = items
+      const errorMessages = newAttachments
         .filter((item) => item instanceof Error)
         .map((item) => item.message);
       if (errorMessages.length) {
@@ -53,9 +53,9 @@ export const TrainingDataFileUploader = memo(function ({
           }),
         );
       }
-      let filesToUpload = items;
+      let filesToUpload = newAttachments;
       if (keepsBlobInMemory) {
-        filesToUpload = items.map((item) => {
+        filesToUpload = newAttachments.map((item) => {
           if (item instanceof Error) return item;
           const memoryBlobURL = map.get(item.metadata?.localBlobID);
           return memoryBlobURL
@@ -72,7 +72,7 @@ export const TrainingDataFileUploader = memo(function ({
       }
       if (forceUploadFile) {
         filesToUpload = await Promise.all(
-          items.map(async (item, index) => {
+          newAttachments.map(async (item, index) => {
             if (item instanceof Error) return item;
             const file = event.target.files[index];
             const { blobURL, errorMessage, blobID } = await uploadFileToCurrentUserStorage({

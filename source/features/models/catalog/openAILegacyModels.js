@@ -5,7 +5,7 @@ export const openAILegacyModels = {
     modelID: "gpt-3.5-turbo-1106",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-3.5 (1106)",
-    contextLength: 16e3,
+    contextLength: 16_000,
     source: "OpenAI",
     details:
       "The new 3.5 Turbo model with improved instruction following, JSON mode, and parallel function calling.",
@@ -24,7 +24,7 @@ export const openAILegacyModels = {
     modelID: "gpt-3.5-turbo-0125",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-3.5 (0125)",
-    contextLength: 16e3,
+    contextLength: 16_000,
     source: "OpenAI",
     details:
       "The new 3.5 Turbo model, cheaper, with improved instruction following, JSON mode, and parallel function calling.",
@@ -43,7 +43,7 @@ export const openAILegacyModels = {
     modelID: "gpt-3.5-turbo",
     fastCheapFallback: "gpt-6-luna",
     title: "GPT-3.5",
-    contextLength: 16e3,
+    contextLength: 16_000,
     source: "OpenAI",
     details: "OpenAI's fastest model, great for most everyday tasks.",
     apiType: "openai",

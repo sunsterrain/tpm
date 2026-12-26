@@ -33,7 +33,7 @@ export const buildGeminiMessageParts = async ({
   cacheController,
   blobStorageController,
 }) => {
-  const items = message.reasoning_content?.trim()
+  const geminiParts = message.reasoning_content?.trim()
     ? [
         {
           text: message.reasoning_content,
@@ -47,7 +47,7 @@ export const buildGeminiMessageParts = async ({
       )
     : [];
   return [
-    ...items,
+    ...geminiParts,
     ...(
       await Promise.all(
         filteredMessageContent.map(async (item) => ({

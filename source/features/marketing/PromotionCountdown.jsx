@@ -28,11 +28,11 @@ export function PromotionCountdown({ className, promotion = null }) {
         ).getTime() - Date.now(),
       );
     interval();
-    const intervalID = setInterval(interval, 1e3);
+    const intervalID = setInterval(interval, 1000);
     return () => clearInterval(intervalID);
   }, [endsAt, advertisedEndDate]);
   if (remainingMs === null) return null;
-  const totalSeconds = Math.max(0, Math.floor(remainingMs / 1e3));
+  const totalSeconds = Math.max(0, Math.floor(remainingMs / 1000));
   const days = Math.floor(totalSeconds / 86400);
   const hours = padTwoDigits(Math.floor((totalSeconds % 86400) / 3600));
   const minutes = padTwoDigits(Math.floor((totalSeconds % 3600) / 60));

@@ -18,7 +18,7 @@ import {
   OffPremiumRow,
 } from "./SaleBannerElements.jsx";
 
-const text = "--sale-banner-height";
+const BANNER_HEIGHT_VARIABLE = "--sale-banner-height";
 function isSaleBannerDismissed(storageKey) {
   try {
     return window.localStorage.getItem(storageKey) === "1";
@@ -50,8 +50,8 @@ function SaleBanner() {
   useLayoutEffect(() => {
     if (!isBannerDismissed) return;
     const style = document.documentElement.style;
-    style.setProperty(text, "2.25rem");
-    return () => style.removeProperty(text);
+    style.setProperty(BANNER_HEIGHT_VARIABLE, "2.25rem");
+    return () => style.removeProperty(BANNER_HEIGHT_VARIABLE);
   }, [isBannerDismissed]);
   if (!isBannerDismissed) return null;
   const { percentOff, code, endDate, endDateShort } = campaign;

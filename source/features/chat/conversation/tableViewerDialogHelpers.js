@@ -2,14 +2,14 @@ import { useLingui } from "@lingui/react";
 import { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
 
-const options = {
+const CELL_STYLES = {
   border: "1px solid #d1d5db",
   padding: "6px 12px",
   verticalAlign: "top",
 };
 
 const headerCellStyle = {
-  ...options,
+  ...CELL_STYLES,
   backgroundColor: "#f3f4f6",
   fontWeight: "600",
 };
@@ -23,7 +23,7 @@ function getCellText(cellElement) {
 function copyTableToClipboard(sourceTable) {
   const clonedTable = sourceTable.cloneNode(true);
   const direction = getComputedStyle(sourceTable).direction;
-  const text = direction === "rtl" ? "right" : "left";
+  const textAlign = direction === "rtl" ? "right" : "left";
   clonedTable
     .querySelectorAll("[data-source-indices], [data-file-index]")
     .forEach((item) => item.remove());
@@ -35,9 +35,9 @@ function copyTableToClipboard(sourceTable) {
   Array.from(clonedTable.rows).forEach((row) => {
     Array.from(row.cells).forEach((cell) => {
       const isHeaderCell = cell.tagName === "TH";
-      Object.assign(cell.style, isHeaderCell ? headerCellStyle : options);
+      Object.assign(cell.style, isHeaderCell ? headerCellStyle : CELL_STYLES);
       if (!cell.style.textAlign) {
-        cell.style.textAlign = text;
+        cell.style.textAlign = textAlign;
       }
     });
   });
@@ -64,7 +64,7 @@ export function useCopyTable() {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
-    const timeoutID = setTimeout(() => setCopied(false), 2e3);
+    const timeoutID = setTimeout(() => setCopied(false), 2000);
     return () => clearTimeout(timeoutID);
   }, [copied]);
   return {

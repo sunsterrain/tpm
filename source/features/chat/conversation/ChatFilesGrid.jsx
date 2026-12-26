@@ -16,7 +16,7 @@ export function ChatFilesGrid({
   visibleFiles,
   openFileMessage,
   internalFileHint,
-  getCenteredRowNode,
+  renderThumbnail,
   renderText,
   renderMenu,
 }) {
@@ -45,7 +45,7 @@ export function ChatFilesGrid({
           {...tooltip(attachment.internal ? internalFileHint : attachment.metadata?.name || "")}
           key={attachment.key}
         >
-          {getCenteredRowNode(attachment, {
+          {renderThumbnail(attachment, {
             iconClassName: "w-8 h-8 text-slate-400 dark:text-slate-500",
           })}
           {isMediaMimeType(attachment.metadata?.type) ? null : (

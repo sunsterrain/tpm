@@ -2,10 +2,10 @@ import { v4 as uuidv4 } from "uuid";
 import { TOOLBOX_PLUGIN } from "./Toolbox.js";
 
 export const createNewPlugin = () => {
-  const text = "new_plugin_id_" + Math.floor(1e8 * Math.random());
+  const pluginID = "new_plugin_id_" + Math.floor(100_000_000 * Math.random());
   return {
     uuid: uuidv4(),
-    id: text,
+    id: pluginID,
     title: "New Plugin",
     overviewMarkdown: `## New Plugin
 

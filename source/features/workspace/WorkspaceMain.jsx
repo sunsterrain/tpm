@@ -34,7 +34,7 @@ export function WorkspaceMain({
     setOpenCloudLoginPopup,
     setTarget,
     licensePayload,
-    part,
+    chatItemActions,
     cloudTokenPayload,
     isServerLicenseExpired,
     serverHostConfig,
@@ -78,7 +78,7 @@ export function WorkspaceMain({
         ) : currentTab === "agents" ? (
           <LazyAgents
             onCharacterSelected={(event) => {
-              part.startCharacterChat(event);
+              chatItemActions.startCharacterChat(event);
               if (sidebarOpen && !isWideViewport()) {
                 setSidebarOpen(false);
               }

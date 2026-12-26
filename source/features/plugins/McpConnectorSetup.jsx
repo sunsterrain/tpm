@@ -28,7 +28,7 @@ import {
 
 export function McpConnectorSetup({
   savedMCPConnectorDetails,
-  handleConnectorURLAuthToken,
+  buildConnectorCommand,
   isConnecting,
   connectToServer,
   lastConnectorChecked,
@@ -94,13 +94,13 @@ export function McpConnectorSetup({
               </FieldLabel>
               <CommandSnippetRow>
                 <Text truncate ps="2">
-                  {handleConnectorURLAuthToken({
+                  {buildConnectorCommand({
                     connectorURL: savedMCPConnectorDetails.url,
                     authToken: savedMCPConnectorDetails.token,
                   })}
                 </Text>
                 <CopyContentButton
-                  content={handleConnectorURLAuthToken({
+                  content={buildConnectorCommand({
                     connectorURL: savedMCPConnectorDetails.url,
                     authToken: savedMCPConnectorDetails.token,
                   })}

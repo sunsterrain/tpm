@@ -10,7 +10,7 @@ const parseJsonOrNull = (json) => {
   }
 };
 
-const options = {
+const localStorageAdapter = {
   get: (key) => parseJsonOrNull(window.localStorage.getItem(key)),
   set: (key, storedValue) =>
     window.localStorage.setItem(key, JSON.stringify(storedValue)),
@@ -41,7 +41,7 @@ const openDatabase = async () => {
   if (!database) {
     if (!("indexedDB" in window)) {
       console.warn("indexDB not supported, falling back to localStorage");
-      database = options;
+      database = localStorageAdapter;
       return database;
     }
     try {
@@ -56,7 +56,7 @@ const openDatabase = async () => {
           source: "indexdb-error",
         },
       });
-      database = options;
+      database = localStorageAdapter;
       return database;
     }
     try {
@@ -70,7 +70,7 @@ const openDatabase = async () => {
       });
       if (error instanceof DOMException) {
         console.warn("IndexedDB not available, using localStorage", error);
-        database = options;
+        database = localStorageAdapter;
       } else {
         console.error("IndexedDB error:", error);
         throw error;
@@ -81,7 +81,7 @@ const openDatabase = async () => {
 };
 
 export const isUsingLocalStorageFallback = async () =>
-  (await openDatabase()) === options;
+  (await openDatabase()) === localStorageAdapter;
 
 export const isIndexedDbAvailable = async () => {
   if (!("indexedDB" in window)) return false;
@@ -107,14 +107,14 @@ const retryOnUnknownError = (operation) =>
     throw error;
   });
 
-const set = new Set();
-const handleErrorKeys = ({ error, keys }) => {
-  const sliced = keys.join(",").slice(0, 200);
-  if (!set.has(sliced)) {
-    set.add(sliced);
+const reportedErrorKeys = new Set();
+const reportStorageError = ({ error, keys }) => {
+  const keyList = keys.join(",").slice(0, 200);
+  if (!reportedErrorKeys.has(keyList)) {
+    reportedErrorKeys.add(keyList);
     captureException(error, {
       tags: {
-        storageKey: sliced,
+        storageKey: keyList,
       },
     });
   }
@@ -130,7 +130,7 @@ export const getAppStorage = () => ({
     return retryOnUnknownError(() =>
       openDatabase().then((result) => result.get(key)),
     ).catch((error) => {
-      handleErrorKeys({
+      reportStorageError({
         error,
         keys: [key],
       });
@@ -146,7 +146,7 @@ export const getAppStorage = () => ({
     return retryOnUnknownError(() =>
       openDatabase().then((result) => result.getMany(keys)),
     ).catch((error) => {
-      handleErrorKeys({
+      reportStorageError({
         error,
         keys,
       });

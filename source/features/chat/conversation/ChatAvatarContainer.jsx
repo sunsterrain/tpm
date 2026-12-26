@@ -18,7 +18,7 @@ export function ChatAvatarContainer({
   expandAllActivityGroups = false,
   visibleRange = {
     start: -1 / 0,
-    end: 1 / 0,
+    end: Infinity,
   },
 }) {
   const displayPlan = useMemo(

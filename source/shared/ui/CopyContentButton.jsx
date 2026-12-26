@@ -27,7 +27,7 @@ export function CopyContentButton({
         setIsCopied(true);
         setTimeout(() => {
           setIsCopied(false);
-        }, 2e3);
+        }, 2000);
       }}
       type="button"
       className={

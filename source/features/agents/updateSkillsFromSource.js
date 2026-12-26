@@ -11,16 +11,16 @@ export const updateSkillsFromSource = async ({ items }) => {
   const skillArchive = await readSkillArchive({
     file: skillsFromGithub,
   });
-  const map = new Map();
+  const archiveSkills = new Map();
   for (const item of skillArchive) {
     const sourceURL = item.catalogueEntry?.skill?.sourceURL;
     if (sourceURL) {
-      map.set(sourceURL, item);
+      archiveSkills.set(sourceURL, item);
     }
   }
   return Promise.all(
     items.map((item) => {
-      const preview = map.get(item.sourceURL);
+      const preview = archiveSkills.get(item.sourceURL);
       if (!preview)
         throw Error(`Server did not return a skill for ${item.sourceURL}.`);
       return installSkill({

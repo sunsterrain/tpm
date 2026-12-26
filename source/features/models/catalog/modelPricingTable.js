@@ -140,12 +140,12 @@ export const modelPricing = {
   "gpt-5.2": {
     prompt: 0.00175,
     completion: 0.014,
-    cache_read: 0.18 / 1e3,
+    cache_read: 0.18 / 1000,
   },
   "gpt-5.2-chat-latest": {
     prompt: 0.00175,
     completion: 0.014,
-    cache_read: 0.18 / 1e3,
+    cache_read: 0.18 / 1000,
   },
   "gpt-5.2-pro": {
     prompt: 0.021,
@@ -530,7 +530,7 @@ export const modelPricing = {
       };
       if (
         promptTokens + cacheCreationTokens + extendedCacheCreationTokens + cacheReadTokens >
-        1e5
+        100_000
       ) {
         options = {
           prompt: 0.5,
@@ -546,7 +546,7 @@ export const modelPricing = {
           options.cacheCreation * cacheCreationTokens +
           options.extendedCacheCreation * extendedCacheCreationTokens +
           options.cacheRead * cacheReadTokens) /
-        1e6
+        1_000_000
       );
     },
   },
@@ -877,7 +877,7 @@ export const modelPricing = {
     prompt: 3e-4,
     completion: 0.0025,
     cache_creation: 0.001,
-    cache_read: 0.03 / 1e3,
+    cache_read: 0.03 / 1000,
   },
   "gemini-3-pro-image": {
     prompt: 0.002,

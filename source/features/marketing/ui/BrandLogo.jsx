@@ -1,4 +1,4 @@
-const options = {
+const LOGO_SPRITE_POSITIONS = {
   "openai-gpt": [0, 0],
   claude: [1, 0],
   gemini: [2, 0],
@@ -41,7 +41,7 @@ const options = {
 };
 
 export function BrandLogo({ name, alt, className }) {
-  const option = options[name];
+  const option = LOGO_SPRITE_POSITIONS[name];
   if (!option) return null;
   const [column, row] = option;
   return (

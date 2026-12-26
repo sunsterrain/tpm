@@ -19,7 +19,7 @@ export function StreamingResponse({
     () => (activeResponse.messages || []).filter(Boolean),
     [activeResponse.messages],
   );
-  const options = {
+  const streamingMessage = {
     role: "assistant",
     model: activeResponse.model,
     ...deltaMessage,
@@ -35,7 +35,7 @@ export function StreamingResponse({
         loading={loading}
         deltaMessage={deltaMessage}
         renderAvatar={(avatarCharacter) =>
-          renderAvatar(avatarCharacter || options)
+          renderAvatar(avatarCharacter || streamingMessage)
         }
         showAvatar={showAvatar}
         showThinkingBlock={showThinkingBlock}
@@ -49,7 +49,7 @@ export function StreamingResponse({
           suppressAvatar,
         }) =>
           renderMessage({
-            message: streaming ? options : message,
+            message: streaming ? streamingMessage : message,
             renderOnly,
             indexInGroup: index,
             responseID: activeResponse.id,

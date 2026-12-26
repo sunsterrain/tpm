@@ -52,7 +52,7 @@ export function PluginDetailsAndSettings({ plugin }) {
     [userPluginSettings, plugin.id],
   );
   const connectionTestFunction = async ({ url, authToken }) => {
-    await new Promise((resolve) => setTimeout(resolve, 1e3 * Math.random() + 1e3));
+    await new Promise((resolve) => setTimeout(resolve, 1000 * Math.random() + 1000));
     const mcpConnectorClient = new McpConnectorClient({
       url,
       authToken,

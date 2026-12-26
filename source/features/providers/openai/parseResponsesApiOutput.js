@@ -148,7 +148,7 @@ export const parseResponsesApiOutput = (buffer) => {
   const matchingLatestOutputItems = latestOutputItems.filter(
     (latestOutputItem) => latestOutputItem.type === "reasoning",
   );
-  const joined = matchingLatestOutputItems
+  const reasoningText = matchingLatestOutputItems
     .flatMap((item) => (item.summary || []).map((summaryPart) => summaryPart.text || ""))
     .join("\n\n");
   const toolCalls = latestOutputItems
@@ -203,7 +203,7 @@ export const parseResponsesApiOutput = (buffer) => {
     usage,
     finish,
     reasoning_summary: matchingLatestOutputItems,
-    reasoning_content: joined,
+    reasoning_content: reasoningText,
     _reasoning_start: buffer._reasoning_start,
     _reasoning_finish: buffer._reasoning_finish,
   };

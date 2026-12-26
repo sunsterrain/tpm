@@ -4,7 +4,7 @@ import { captureException } from "@sentry/browser";
 export async function createPresignedURLsForMessageAttachments(presignedURLs) {
   let presignedURLsByBlobID;
   if (!this.createPresignedBlobURLs) return presignedURLs;
-  const filtered = presignedURLs
+  const signedParts = presignedURLs
     .flatMap((presignedURL) => [
       ...(Array.isArray(presignedURL.content) ? presignedURL.content : []),
       ...(Array.isArray(presignedURL.metaBlobs) ? presignedURL.metaBlobs : []),
@@ -15,12 +15,12 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
         item.sync?.url &&
         item.sync?.blobID,
     );
-  const blobIDs = filtered.map((item) => item.sync.blobID);
+  const blobIDs = signedParts.map((item) => item.sync.blobID);
   if (!blobIDs.length) return presignedURLs;
   try {
     const presignedBlobURLs = await this.createPresignedBlobURLs({
       blobIDs,
-      syncedAttachments: filtered,
+      syncedAttachments: signedParts,
     });
     presignedURLsByBlobID = new Map(
       presignedBlobURLs.map((presignedBlobURL) => [

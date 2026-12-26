@@ -35,8 +35,8 @@ export class ZipBatchWriter {
     return this;
   }
   async _processBatch() {
-    const items = this.pendingFiles.splice(0, this.batchSize);
-    for (const item of items) {
+    const batch = this.pendingFiles.splice(0, this.batchSize);
+    for (const item of batch) {
       try {
         let text =
           typeof item.contentProvider == "function"
@@ -64,46 +64,46 @@ export class ZipBatchWriter {
             zip = zip.folder(part);
           }
         }
-        const options = {
+        const zipOptions = {
           compression: item.options.compression || "DEFLATE",
           compressionOptions: {
             level: item.options.compressionLevel || 1,
           },
         };
         if (typeof text == "string") {
-          options.binary = false;
+          zipOptions.binary = false;
           if (!item.options.compressionLevel) {
-            options.compressionOptions.level = 6;
+            zipOptions.compressionOptions.level = 6;
           }
           this.metadata[item.path].type = item.options.mimeType || "text/plain";
         } else if (typeof text != "object" || text instanceof Blob || text instanceof ArrayBuffer) {
           if (text instanceof Blob) {
-            options.binary = true;
+            zipOptions.binary = true;
             if (this._isCompressedType(mimeType)) {
-              options.compression = "STORE";
+              zipOptions.compression = "STORE";
             }
           } else if (text instanceof ArrayBuffer || text instanceof Uint8Array)
-            options.binary = true;
+            zipOptions.binary = true;
           else {
             text = String(text);
-            options.binary = false;
+            zipOptions.binary = false;
             this.metadata[item.path].type = "text/plain";
           }
         } else {
           text = JSON.stringify(text, null, 2);
-          options.binary = false;
+          zipOptions.binary = false;
           if (!item.options.compressionLevel) {
-            options.compressionOptions.level = 6;
+            zipOptions.compressionOptions.level = 6;
           }
           this.metadata[item.path].type = "application/json";
         }
-        zip.file(last, text, options);
+        zip.file(last, text, zipOptions);
         this.fileCount++;
       } catch (error) {
         console.error(`Error processing file ${item.path}:`, error);
       }
     }
-    return items.length;
+    return batch.length;
   }
   async generateZipStreaming(onProgress) {
     const length = this.pendingFiles.length;
@@ -244,22 +244,22 @@ export const exportSectionDataGroups = [
 ];
 
 export const collectBlobEntries = async (allData) => {
-  const map = new Map();
+  const blobEntries = new Map();
   const addBlobEntry = ({ blobID, metadata, sync, path }) => {
-    const existingEntry = map.get(blobID);
+    const existingEntry = blobEntries.get(blobID);
     if (existingEntry) {
       existingEntry.metadata = existingEntry.metadata || metadata;
       existingEntry.sync = existingEntry.sync?.url ? existingEntry.sync : sync;
       existingEntry.blobPaths.push(path);
       return;
     }
-    const options = {
+    const blobEntry = {
       localBlobID: uuidv4(),
       metadata,
       sync,
       blobPaths: [path],
     };
-    map.set(blobID, options);
+    blobEntries.set(blobID, blobEntry);
   };
   if (Array.isArray(allData.chats)) {
     allData.chats.forEach((chat, index) => {
@@ -306,14 +306,14 @@ export const collectBlobEntries = async (allData) => {
       });
     });
   }
-  const filtered = Array.from(map.values())
+  const remoteSyncs = Array.from(blobEntries.values())
     .map((item) => item.sync)
     .filter((sync) => sync?.url && new URL(sync.url).origin !== window.location.origin);
   const presignTokensByBlobID = new Map();
-  (await getBlobPresignTokens(filtered)).forEach((blobPresignToken) => {
+  (await getBlobPresignTokens(remoteSyncs)).forEach((blobPresignToken) => {
     presignTokensByBlobID.set(blobPresignToken.blobID, blobPresignToken.url);
   });
-  return Array.from(map.values()).map((item) => ({
+  return Array.from(blobEntries.values()).map((item) => ({
     ...item,
     sync: {
       ...item.sync,

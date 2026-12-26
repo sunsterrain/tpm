@@ -18,6 +18,129 @@ import ConfettiExplosion from "react-confetti-explosion";
 import { ExpandDiagonalIcon } from "../../shared/icons/ExpandDiagonalIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 
+function getStepCircleClass({ isDone, followsAppTheme }) {
+  if (isDone) return "bg-green-600";
+  return followsAppTheme ? "bg-slate-300 dark:bg-slate-950" : "bg-slate-950";
+}
+
+function getStepTickClass({ isDone, followsAppTheme }) {
+  if (isDone) return "text-white";
+  return followsAppTheme ? "text-slate-900 dark:text-white" : "text-slate-950";
+}
+
+// Welcome text with the minimise and close buttons
+function OnboardingChecklistHeader({ followsAppTheme, onMinimize, onDismiss }) {
+  return (
+    <OnboardingWelcome>
+      <OnboardingWelcomeRow>
+        <div className="text-3xl flex-shrink-0">👋</div>
+        <Stack fullWidth space="1" minZero>
+          <div
+            className={joinClassNames(
+              "text-sm font-semibold leading-5 truncate",
+              followsAppTheme ? "text-slate-900 dark:text-white" : "text-white",
+            )}
+          >
+            <Trans id="goIoni" /* Welcome to TypingMind! */ />
+          </div>
+          <div
+            className={joinClassNames(
+              "text-xs font-normal leading-4 truncate",
+              followsAppTheme ? "text-slate-600 dark:text-slate-400" : "text-slate-400",
+            )}
+          >
+            <Trans id="EYsqrj" /* Start your journey here */ />
+          </div>
+        </Stack>
+      </OnboardingWelcomeRow>
+      <CenteredRow gapX="0.5" shrinkNone className="overflow-visible">
+        <SidebarThemedIconButton
+          data-element-id="onboarding-checklist-minimize-button"
+          onClick={onMinimize}
+          icon={CollapseDiagonalIcon}
+          size="small"
+          aria-label={i18n._({
+            id: "3TSz9S" /* Minimize */,
+          })}
+        />
+        <ConfirmationButton
+          data-element-id="onboarding-checklist-close-button"
+          aria-label={i18n._({
+            id: "gmid3w" /* Close the onboarding checklist */,
+          })}
+          onConfirmed={onDismiss}
+          className={joinClassNames(
+            "p-2 md:p-1 rounded-lg md:rounded-md justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 transition-colors text-sm",
+            followsAppTheme
+              ? "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500"
+              : "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400",
+          )}
+        >
+          <CloseIcon className="w-5 h-5 md:w-4 md:h-4" />
+        </ConfirmationButton>
+      </CenteredRow>
+    </OnboardingWelcome>
+  );
+}
+
+function OnboardingChecklistStep({ item, isLast, followsAppTheme }) {
+  return (
+    <OnboardingChecklistStepButton
+      data-element-id="onboarding-checklist-step-button"
+      data-element-key={item.id}
+      disabled={item.value}
+      onClick={item.action}
+    >
+      <CompletedText>
+        <span
+          className={joinClassNames(
+            "h-[22px] p-1 rounded-full justify-start items-center inline-flex transition-colors",
+            getStepCircleClass({ isDone: item.value, followsAppTheme }),
+          )}
+        >
+          <CheckIcon
+            className={joinClassNames(
+              "w-3.5 h-3.5",
+              getStepTickClass({ isDone: item.value, followsAppTheme }),
+            )}
+            aria-label={
+              item.value
+                ? i18n._({
+                    id: "qqWcBV" /* Completed */,
+                  })
+                : i18n._({
+                    id: "tHgS4B" /* Not completed yet */,
+                  })
+            }
+          />
+        </span>
+        {isLast ? null : (
+          <span
+            className={joinClassNames(
+              "w-px min-h-[14px] flex-grow origin-top-left",
+              followsAppTheme ? "bg-slate-400 dark:bg-slate-600" : "bg-slate-600",
+            )}
+          />
+        )}
+      </CompletedText>
+      <span
+        className={joinClassNames(
+          isLast ? "" : "pb-5",
+          "transition-colors group-hover:opacity-65 text-sm font-normal leading-5",
+          followsAppTheme ? "text-slate-900 dark:text-white" : "text-white",
+        )}
+      >
+        <Trans
+          id="J_hVSQ"
+          /* {0} */ values={{
+            0: item.name,
+          }}
+        />
+      </span>
+    </OnboardingChecklistStepButton>
+  );
+}
+
 export function OnboardingChecklistPanel({
   isCollapsed,
   followsAppTheme,
@@ -39,55 +162,11 @@ export function OnboardingChecklistPanel({
         )}
       >
         {isCollapsed ? null : (
-          <OnboardingWelcome>
-            <OnboardingWelcomeRow>
-              <div className="text-3xl flex-shrink-0">👋</div>
-              <Stack fullWidth space="1" minZero>
-                <div
-                  className={joinClassNames(
-                    "text-sm font-semibold leading-5 truncate",
-                    followsAppTheme ? "text-slate-900 dark:text-white" : "text-white",
-                  )}
-                >
-                  <Trans id="goIoni" /* Welcome to TypingMind! */ />
-                </div>
-                <div
-                  className={joinClassNames(
-                    "text-xs font-normal leading-4 truncate",
-                    followsAppTheme ? "text-slate-600 dark:text-slate-400" : "text-slate-400",
-                  )}
-                >
-                  <Trans id="EYsqrj" /* Start your journey here */ />
-                </div>
-              </Stack>
-            </OnboardingWelcomeRow>
-            <CenteredRow gapX="0.5" shrinkNone className="overflow-visible">
-              <SidebarThemedIconButton
-                data-element-id="onboarding-checklist-minimize-button"
-                onClick={() => setIsCollapsed(!isCollapsed)}
-                icon={CollapseDiagonalIcon}
-                size="small"
-                aria-label={i18n._({
-                  id: "3TSz9S" /* Minimize */,
-                })}
-              />
-              <ConfirmationButton
-                data-element-id="onboarding-checklist-close-button"
-                aria-label={i18n._({
-                  id: "gmid3w" /* Close the onboarding checklist */,
-                })}
-                onConfirmed={() => setDismissedOnboarding(true)}
-                className={joinClassNames(
-                  "p-2 md:p-1 rounded-lg md:rounded-md justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 transition-colors text-sm",
-                  followsAppTheme
-                    ? "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500"
-                    : "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400",
-                )}
-              >
-                <CloseIcon className="w-5 h-5 md:w-4 md:h-4" />
-              </ConfirmationButton>
-            </CenteredRow>
-          </OnboardingWelcome>
+          <OnboardingChecklistHeader
+            followsAppTheme={followsAppTheme}
+            onMinimize={() => setIsCollapsed(!isCollapsed)}
+            onDismiss={() => setDismissedOnboarding(true)}
+          />
         )}
         <CenteredRow gap="2">
           <div
@@ -124,68 +203,12 @@ export function OnboardingChecklistPanel({
         {isCollapsed ? null : (
           <div>
             {checklistItems.map((item, index) => (
-              <OnboardingChecklistStepButton
-                data-element-id="onboarding-checklist-step-button"
-                data-element-key={item.id}
-                disabled={item.value}
-                onClick={item.action}
+              <OnboardingChecklistStep
                 key={item.id}
-              >
-                <CompletedText>
-                  <span
-                    className={joinClassNames(
-                      "h-[22px] p-1 rounded-full justify-start items-center inline-flex transition-colors",
-                      item.value
-                        ? "bg-green-600"
-                        : followsAppTheme
-                          ? "bg-slate-300 dark:bg-slate-950"
-                          : "bg-slate-950",
-                    )}
-                  >
-                    <CheckIcon
-                      className={joinClassNames(
-                        "w-3.5 h-3.5",
-                        item.value
-                          ? "text-white"
-                          : followsAppTheme
-                            ? "text-slate-900 dark:text-white"
-                            : "text-slate-950",
-                      )}
-                      aria-label={
-                        item.value
-                          ? i18n._({
-                              id: "qqWcBV" /* Completed */,
-                            })
-                          : i18n._({
-                              id: "tHgS4B" /* Not completed yet */,
-                            })
-                      }
-                    />
-                  </span>
-                  {index === checklistItems.length - 1 ? null : (
-                    <span
-                      className={joinClassNames(
-                        "w-px min-h-[14px] flex-grow origin-top-left",
-                        followsAppTheme ? "bg-slate-400 dark:bg-slate-600" : "bg-slate-600",
-                      )}
-                    />
-                  )}
-                </CompletedText>
-                <span
-                  className={joinClassNames(
-                    index === checklistItems.length - 1 ? "" : "pb-5",
-                    "transition-colors group-hover:opacity-65 text-sm font-normal leading-5",
-                    followsAppTheme ? "text-slate-900 dark:text-white" : "text-white",
-                  )}
-                >
-                  <Trans
-                    id="J_hVSQ"
-                    /* {0} */ values={{
-                      0: item.name,
-                    }}
-                  />
-                </span>
-              </OnboardingChecklistStepButton>
+                item={item}
+                isLast={index === checklistItems.length - 1}
+                followsAppTheme={followsAppTheme}
+              />
             ))}
           </div>
         )}

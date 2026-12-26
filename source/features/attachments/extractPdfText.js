@@ -25,7 +25,7 @@ export async function extractPdfText(blob) {
       useSystemFonts: true,
     });
     const promise = await loadingTask.promise;
-    let text = "";
+    let extractedText = "";
     let thumbnailBase64 = null;
     try {
       if (typeof document !== "undefined") {
@@ -67,17 +67,17 @@ export async function extractPdfText(blob) {
             const fontHeight = textContentItem.transform[3];
             const width = textContentItem.width || 0;
             const verticalGap = Math.abs(currentY - nextY);
-            const amount = nextX - (currentX + width);
+            const horizontalGap = nextX - (currentX + width);
             if (verticalGap > 0.5 * fontHeight) {
               if (verticalGap > 1.5 * fontHeight) {
                 strs += "\n\n";
               } else {
                 strs += "\n";
               }
-            } else if (amount > 0.3 * fontHeight) {
+            } else if (horizontalGap > 0.3 * fontHeight) {
               const spaceWidth = 0.5 * fontHeight;
-              const number = Math.round(amount / spaceWidth);
-              const spaceCount = Math.min(number, 20);
+              const gapInSpaces = Math.round(horizontalGap / spaceWidth);
+              const spaceCount = Math.min(gapInSpaces, 20);
               strs += " ".repeat(spaceCount);
             }
           }
@@ -87,18 +87,18 @@ export async function extractPdfText(blob) {
         console.error("fall back to simple parsing");
         strs = textContent.items.map((textContentItem) => textContentItem.str).join(" ");
       }
-      text += strs + "\n";
+      extractedText += strs + "\n";
     }
-    if (text.trim().length > 0)
+    if (extractedText.trim().length > 0)
       return {
         state: "success",
-        content: text.trim(),
+        content: extractedText.trim(),
         thumbnailBase64,
         numPages: promise.numPages,
       };
     return {
       state: "error",
-      content: text.trim(),
+      content: extractedText.trim(),
       thumbnailBase64,
       numPages: promise.numPages,
     };

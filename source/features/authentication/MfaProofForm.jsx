@@ -1,7 +1,7 @@
 import { AddPasskeyPanel } from "./AddPasskeyPanel.jsx";
 
 import { useLingui } from "@lingui/react";
-import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
+import { startRegistration } from "@simplewebauthn/browser";
 import { useEffect, useState } from "react";
 
 import { requestMfaEndpoint } from "./requestMfaEndpoint.js";
@@ -70,7 +70,7 @@ export function MfaProofForm({
       };
     const setup = {
       options: json.options,
-      expiresAt: Date.now() + 1e3 * json.expiresInSeconds,
+      expiresAt: Date.now() + 1000 * json.expiresInSeconds,
     };
     setSetup(setup);
     return {
@@ -81,7 +81,7 @@ export function MfaProofForm({
     setLoading(true);
     setError(null);
     const options =
-      !mfaProof && setup && setup.expiresAt - 15e3 > Date.now()
+      !mfaProof && setup && setup.expiresAt - 15_000 > Date.now()
         ? {
             setup,
           }
@@ -102,7 +102,7 @@ export function MfaProofForm({
     }
     setProofStep("prompt");
     try {
-      const proofCredential = await browserSupportsWebAuthnAutofill({
+      const proofCredential = await startRegistration({
         optionsJSON: options.setup.options,
       });
       setCredential(proofCredential);

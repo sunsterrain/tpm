@@ -1,7 +1,7 @@
 const GITHUB_REPO_PATH_REGEX = /^\/[^/]+\/[^/]+(?:\/(?:tree|blob)\/[^/]+(?:\/[^/]+)*)?\/?$/;
 
 export const parseGithubSkillUrl = (url) => {
-  if (!url || url.length > 2e3) return null;
+  if (!url || url.length > 2000) return null;
   try {
     const parsedURL = new URL(url);
     const isPlainGithubURL =

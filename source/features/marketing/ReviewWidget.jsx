@@ -37,8 +37,9 @@ function canAskForReview(reviewState) {
   const lastReviewLinkCreatedAt =
     reviewState.lastReviewLinkCreatedAt && new Date(reviewState.lastReviewLinkCreatedAt).getTime();
   if (snoozedAt && snoozedAt > lastReviewLinkCreatedAt) {
-    if (Date.now() < snoozedAt + 6048e5) return false;
-  } else if (lastReviewLinkCreatedAt && Date.now() - lastReviewLinkCreatedAt < 2592e6) return false;
+    if (Date.now() < snoozedAt + 604_800_000) return false;
+  } else if (lastReviewLinkCreatedAt && Date.now() - lastReviewLinkCreatedAt < 2_592_000_000)
+    return false;
   return true;
 }
 

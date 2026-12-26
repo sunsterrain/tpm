@@ -114,12 +114,12 @@ export const McpConnectorClient = class {
             Authorization: `Bearer ${this.authToken}`,
           },
         },
-        timeout: 1e4,
+        timeout: 10_000,
       });
       if (!publicUrl.ok) {
         console.error("Failed to ping server", publicUrl.statusText);
-        const text = await publicUrl.text();
-        throw Error("Failed to ping server: " + text);
+        const errorText = await publicUrl.text();
+        throw Error("Failed to ping server: " + errorText);
       }
       return await publicUrl.json();
     } catch (error) {
@@ -141,7 +141,7 @@ export const McpConnectorClient = class {
             options: fetchOptions,
           }),
         },
-        timeout: 3e4,
+        timeout: 30_000,
       });
       if (publicUrl.status === 404)
         throw new McpConnectorUpgradeRequiredError(

@@ -104,10 +104,10 @@ export class RemoteModelResponseGenerator extends EventEmitter {
             });
           }
         } catch (error) {
-          const text = await response.clone().text();
+          const errorText = await response.clone().text();
           this.emit("error", {
             code: "internal",
-            message: "Request error: " + text,
+            message: "Request error: " + errorText,
           });
         }
         return;
@@ -176,7 +176,7 @@ export class RemoteModelResponseGenerator extends EventEmitter {
               this.run({
                 restore: true,
               });
-            }, 6e3);
+            }, 6000);
           }
           if (decodedEvent.event === "closed" && this.pendingRestart) return;
           const hasReceivedAssistantReply =
@@ -233,7 +233,7 @@ export class RemoteModelResponseGenerator extends EventEmitter {
         });
         return;
       }
-      const options = {
+      const incompleteMessage = {
         ...this.lastIncompleteMessage,
         ...(isConnectionAborted
           ? {
@@ -246,23 +246,27 @@ export class RemoteModelResponseGenerator extends EventEmitter {
         uuid: uuidv4(),
       };
       this.emit("streamTextChunk", null);
-      if (Array.isArray(options.content)) {
-        options.content = options.content.filter(
+      if (Array.isArray(incompleteMessage.content)) {
+        incompleteMessage.content = incompleteMessage.content.filter(
           (item) =>
             item.type !== "tool_use" ||
             typeof item.input_json_string != "string",
         );
       }
-      if (options.tool_calls) {
-        options.tool_calls = options.tool_calls.filter(
+      if (incompleteMessage.tool_calls) {
+        incompleteMessage.tool_calls = incompleteMessage.tool_calls.filter(
           (tool_call) => !tool_call.incomplete,
         );
-        if (!options.tool_calls.length) {
-          delete options.tool_calls;
+        if (!incompleteMessage.tool_calls.length) {
+          delete incompleteMessage.tool_calls;
         }
       }
-      if (options.tmMetadata?.incomplete && options.tool_calls) return;
-      this.emit("messagesAdded", [options]);
+      if (
+        incompleteMessage.tmMetadata?.incomplete &&
+        incompleteMessage.tool_calls
+      )
+        return;
+      this.emit("messagesAdded", [incompleteMessage]);
       this.emit("finished", {
         reason: "success",
       });

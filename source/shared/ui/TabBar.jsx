@@ -14,7 +14,7 @@ export function TabBar({
   inline = false,
   "data-element-id": elementID,
 }) {
-  const options = {
+  const colorClasses = {
     blue: {
       active:
         "border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500",
@@ -28,7 +28,7 @@ export function TabBar({
         "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
     },
   };
-  const option = options[theme] || options.blue;
+  const option = colorClasses[theme] || colorClasses.blue;
   return (
     <Row
       as="ul"

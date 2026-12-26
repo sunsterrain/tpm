@@ -27,7 +27,7 @@ export function ModelPricingDetails({ modelInfo, modelPricingEntry, translate })
                   label={translate({
                     id: "jEYe4x" /* Input price */,
                   })}
-                  price={(1e3 * modelPricingEntry.prompt).toLocaleString()}
+                  price={(1000 * modelPricingEntry.prompt).toLocaleString()}
                   note={modelPricingEntry?.prompt_tooltip}
                 />
               ) : null}
@@ -37,7 +37,7 @@ export function ModelPricingDetails({ modelInfo, modelPricingEntry, translate })
                   label={translate({
                     id: "EgVu-4" /* Output price */,
                   })}
-                  price={(1e3 * modelPricingEntry.completion).toLocaleString()}
+                  price={(1000 * modelPricingEntry.completion).toLocaleString()}
                   note={modelPricingEntry?.completion_tooltip}
                 />
               ) : null}
@@ -47,7 +47,7 @@ export function ModelPricingDetails({ modelInfo, modelPricingEntry, translate })
                   label={translate({
                     id: "apmNUd" /* Cache creation price */,
                   })}
-                  price={(1e3 * modelPricingEntry.cache_creation).toLocaleString()}
+                  price={(1000 * modelPricingEntry.cache_creation).toLocaleString()}
                   note={modelPricingEntry?.cache_creation_tooltip}
                 />
               ) : null}
@@ -57,7 +57,7 @@ export function ModelPricingDetails({ modelInfo, modelPricingEntry, translate })
                   label={translate({
                     id: "YCXpaX" /* Cache read price */,
                   })}
-                  price={(1e3 * modelPricingEntry.cache_read).toLocaleString()}
+                  price={(1000 * modelPricingEntry.cache_read).toLocaleString()}
                   note={modelPricingEntry?.cache_read_tooltip}
                 />
               ) : null}

@@ -16,20 +16,20 @@ export async function handleComposerPaste(
       (clipboardDataItem) => clipboardDataItem.type === "text/plain",
     )
   ) {
-    const list = event.clipboardData.getData("text/plain");
-    if (list.length > 16e3) {
+    const pastedText = event.clipboardData.getData("text/plain");
+    if (pastedText.length > 16_000) {
       event.preventDefault();
       event.stopPropagation();
       addDraftAttachments([
         {
           type: "tm_text_file",
           includeFullText: true,
-          text: list,
+          text: pastedText,
           metadata: {
             name: "clipboard.txt",
             source: "clipboard",
-            characters: list.length,
-            estimatedTokens: estimateTokenCountMemoized(list),
+            characters: pastedText.length,
+            estimatedTokens: estimateTokenCountMemoized(pastedText),
           },
           id: uuidv4(),
         },

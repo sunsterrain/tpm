@@ -26,22 +26,22 @@ export function useSecurityViewScroll({ setProofKey, proofKey, hasJson }) {
     setProofKey(nextView);
   };
   useLayoutEffect(() => {
-    const current = topRef.current;
+    const previousTop = topRef.current;
     topRef.current = null;
-    if (current === null || !sectionRef.current) return;
+    if (previousTop === null || !sectionRef.current) return;
     const sectionEnd = sectionEndRef.current;
     const scrollParent = findScrollParent(sectionRef.current);
     if (sectionEnd) {
       sectionEnd.style.height = "0px";
     }
-    const scrollTop = sectionRef.current.getBoundingClientRect().top - current;
+    const scrollTop = sectionRef.current.getBoundingClientRect().top - previousTop;
     if (Math.abs(scrollTop) < 1) return;
-    const amount = scrollParent.scrollTop + scrollTop;
+    const targetTop = scrollParent.scrollTop + scrollTop;
     const maxScroll = scrollParent.scrollHeight - scrollParent.clientHeight;
-    if (sectionEnd && amount > maxScroll) {
-      sectionEnd.style.height = `${Math.ceil(amount - maxScroll)}px`;
+    if (sectionEnd && targetTop > maxScroll) {
+      sectionEnd.style.height = `${Math.ceil(targetTop - maxScroll)}px`;
     }
-    scrollParent.scrollTop = amount;
+    scrollParent.scrollTop = targetTop;
   }, [proofKey]);
   useEffect(() => {
     if (!hasJson) return;

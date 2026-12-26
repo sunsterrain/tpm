@@ -31,16 +31,16 @@ export class AuthenticationRequiredError extends Error {
 
 export class MCPClientError extends Error {}
 
-const MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 0xa00000;
+const MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 10 * 1024 * 1024;
 const readServerResponseTextWithinLimit = async (response) => {
   if (!response.body) return "";
   const reader = response.body.getReader();
   const textDecoder = new TextDecoder();
-  let text = "";
+  let receivedText = "";
   let receivedBytes = 0;
   for (;;) {
     const { done, value: chunk } = await reader.read();
-    if (done) return text + textDecoder.decode();
+    if (done) return receivedText + textDecoder.decode();
     receivedBytes += chunk.byteLength;
     if (receivedBytes > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
       reader.cancel().catch(() => {});
@@ -48,7 +48,7 @@ const readServerResponseTextWithinLimit = async (response) => {
         `The HTTP response is larger than ${MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES} bytes, the limit for a plugin's HTTP action.`,
       );
     }
-    text += textDecoder.decode(chunk, {
+    receivedText += textDecoder.decode(chunk, {
       stream: true,
     });
   }
@@ -254,15 +254,15 @@ function createModelResponseStreamEncoder() {
       previous = null;
       return streamEvent;
     }
-    const jSONValue = normalizeJSONValue(streamEvent.data, "");
-    const items = diffValues({
+    const jsonValue = normalizeJSONValue(streamEvent.data, "");
+    const changes = diffValues({
       previous,
-      next: jSONValue,
+      next: jsonValue,
     });
-    previous = items.reduce(applyOperation, previous);
+    previous = changes.reduce(applyOperation, previous);
     return {
       event: "d",
-      data: items,
+      data: changes,
     };
   };
 }
@@ -409,7 +409,7 @@ export function getSandboxParamsExpression(text) {
   return `JSON.parse(${JSON.stringify(json.trim() || "{}")})`;
 }
 
-export const SESSION_IDLE_TIMEOUT = 36e5;
+export const SESSION_IDLE_TIMEOUT = 3_600_000;
 export const MAX_SESSIONS = 10;
 export const sessions = new Map();
 export function unavailableSessionError() {
@@ -459,7 +459,7 @@ export const deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
 };
 
 const skillResourceCache = createSkillResourceCache({
-  maxBytes: 0x3200000,
+  maxBytes: 50 * 1024 * 1024,
 });
 
 export const loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
@@ -473,10 +473,10 @@ export const loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
     throw Error(
       `Skill "${name}" is not fully installed on this device (missing local resource bundle). Reinstall the skill from the Plugins panel and try again.`,
     );
-  const text = `${localBlobID}:${path}`;
-  if (!skillResourceCache.has(text)) {
+  const resourceKey = `${localBlobID}:${path}`;
+  if (!skillResourceCache.has(resourceKey)) {
     skillResourceCache.set(
-      text,
+      resourceKey,
       (async () => {
         const zipSource = await getBlob(localBlobID);
         if (!zipSource) throw Error("Skill resource bundle is empty.");
@@ -487,5 +487,5 @@ export const loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
       })(),
     );
   }
-  return await skillResourceCache.get(text);
+  return await skillResourceCache.get(resourceKey);
 };

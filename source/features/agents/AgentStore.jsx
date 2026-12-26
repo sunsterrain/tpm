@@ -29,7 +29,7 @@ export function AgentStore({ onSelected, installedIDs }) {
     [debouncedValue, builtInAgents],
   );
   const agentsByCategory = useMemo(() => {
-    const total = matchingAgents.reduce((accumulator, item) => {
+    const countsByCategory = matchingAgents.reduce((accumulator, item) => {
       (item.categories || []).forEach((category) => {
         let categoryGroup = accumulator.find((group) => group.id === category);
         if (!categoryGroup) {
@@ -44,7 +44,7 @@ export function AgentStore({ onSelected, installedIDs }) {
       });
       return accumulator;
     }, []);
-    return sortAgentCategories(total.filter((item) => item.data.length > 0));
+    return sortAgentCategories(countsByCategory.filter((item) => item.data.length > 0));
   }, [matchingAgents]);
   const [selectedAgentIDs, setSelectedAgentIDs] = useState([]);
   const [isSelectingMultiple, setIsSelectingMultiple] = useState(false);

@@ -22,24 +22,24 @@ export const buildSyncChangeSet = async ({
     deviceInstanceID: await getAppStorage().get("INSTANCE_ID"),
   };
   const toolbox = new Toolbox();
-  let number = 0;
+  let changeCount = 0;
   if (settingsEnabledMap.chats) {
-    let filtered = (await chatStorage.getAllChatData())
+    let changedChats = (await chatStorage.getAllChatData())
       .filter((item) => !checkIsExampleChat(item.chatID) && item.messages)
       .map((item) => {
         toolbox.addItemID(item.id || item.chatID);
         return item;
       })
       .filter((item) => resync || !item.syncedAt);
-    const length = skipChatUploads ? filtered.length : 0;
+    const length = skipChatUploads ? changedChats.length : 0;
     if (skipChatUploads) {
-      filtered = [];
+      changedChats = [];
     }
     if (skipBigChats) {
       const items = [];
       result.ignoredChatIDs = [];
       result.failedChatIDs = [];
-      for (const item of filtered) {
+      for (const item of changedChats) {
         const chatID = item.chatID || item.id;
         try {
           if (jsonByteLength(item) > 8388608) {
@@ -53,11 +53,11 @@ export const buildSyncChangeSet = async ({
         }
       }
       result.ignoredCount = result.ignoredChatIDs.length;
-      filtered = items;
+      changedChats = items;
     }
-    const list = tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
-    result.chats = filtered;
-    result.deletedChatIDs = list;
+    const deletedChatIDs = tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
+    result.chats = changedChats;
+    result.deletedChatIDs = deletedChatIDs;
     const foldersToSync = (tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [])
       .map((item) => {
         toolbox.addItemID(item.id);
@@ -69,57 +69,65 @@ export const buildSyncChangeSet = async ({
       tryParseJson(getLocalStorage().getItem("TM_useDeletedFolderIDs")) || [];
     result.folders = foldersToSync;
     result.deletedFolderIDs = deletedFolderIDs;
-    number +=
-      filtered.length + length + foldersToSync.length + list.length + deletedFolderIDs.length;
+    changeCount +=
+      changedChats.length +
+      length +
+      foldersToSync.length +
+      deletedChatIDs.length +
+      deletedFolderIDs.length;
   }
   if (settingsEnabledMap.prompts) {
-    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [];
-    const filtered = ((await getAppStorage().get("TM_useUserPrompts")) || [])
+    const deletedPromptIDs =
+      tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [];
+    const changedPrompts = ((await getAppStorage().get("TM_useUserPrompts")) || [])
       .map((userPrompt) => {
         toolbox.addItemID(userPrompt.id);
         return userPrompt;
       })
       .filter((userPrompt) => resync || !userPrompt.syncedAt);
-    result.userPrompts = filtered;
-    result.deletedPromptIDs = list;
-    number += filtered.length + list.length;
+    result.userPrompts = changedPrompts;
+    result.deletedPromptIDs = deletedPromptIDs;
+    changeCount += changedPrompts.length + deletedPromptIDs.length;
   }
   if (settingsEnabledMap.characters) {
-    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedCharacterIDs")) || [];
-    const filtered = ((await getAppStorage().get("TM_useUserCharacters")) || [])
+    const deletedCharacterIDs =
+      tryParseJson(getLocalStorage().getItem("TM_useDeletedCharacterIDs")) || [];
+    const changedCharacters = ((await getAppStorage().get("TM_useUserCharacters")) || [])
       .map((userCharacter) => {
         toolbox.addItemID(userCharacter.id);
         return userCharacter;
       })
       .filter((userCharacter) => resync || !userCharacter.syncedAt);
-    result.userCharacters = filtered;
-    result.deletedCharacterIDs = list;
-    number += filtered.length + list.length;
+    result.userCharacters = changedCharacters;
+    result.deletedCharacterIDs = deletedCharacterIDs;
+    changeCount += changedCharacters.length + deletedCharacterIDs.length;
   }
   if (settingsEnabledMap.plugins) {
-    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedPluginIDs")) || [];
-    const filtered = ((await getAppStorage().get("TM_useInstalledPlugins")) || [])
+    const deletedPluginIDs =
+      tryParseJson(getLocalStorage().getItem("TM_useDeletedPluginIDs")) || [];
+    const changedPlugins = ((await getAppStorage().get("TM_useInstalledPlugins")) || [])
       .map((installedPlugin) => {
         toolbox.addItemID(installedPlugin.uuid);
         return installedPlugin;
       })
       .filter((installedPlugin) => resync || !installedPlugin.syncedAt);
-    result.plugins = filtered;
-    result.deletedPluginIDs = list;
-    number += filtered.length + list.length;
+    result.plugins = changedPlugins;
+    result.deletedPluginIDs = deletedPluginIDs;
+    changeCount += changedPlugins.length + deletedPluginIDs.length;
   }
   if (settingsEnabledMap.preferences) {
-    const list = tryParseJson(getLocalStorage().getItem("TM_useDeletedMemoryIDs")) || [];
+    const deletedMemoryIDs =
+      tryParseJson(getLocalStorage().getItem("TM_useDeletedMemoryIDs")) || [];
     const storedUserMemories = (await getAppStorage().get("TM_useUserMemories")) || [];
-    const filtered = (Array.isArray(storedUserMemories) ? storedUserMemories : [])
+    const changedMemories = (Array.isArray(storedUserMemories) ? storedUserMemories : [])
       .map((userMemory) => {
         toolbox.addItemID(userMemory.id);
         return userMemory;
       })
       .filter((userMemory) => resync || !userMemory.syncedAt);
-    result.userMemories = filtered;
-    result.deletedMemoryIDs = list;
-    number += filtered.length + list.length;
+    result.userMemories = changedMemories;
+    result.deletedMemoryIDs = deletedMemoryIDs;
+    changeCount += changedMemories.length + deletedMemoryIDs.length;
   }
   result.userSettings = {};
   for (const item of SYNC_SECTIONS.filter((section) => section !== "apiKeys" || !skipAPIKeys)) {
@@ -146,8 +154,8 @@ export const buildSyncChangeSet = async ({
       }
     }
   }
-  result.changesCount = number;
-  if (!(number !== 0 || window.__INTEGRITY_CHECKED_FOR_THIS_SESSION)) {
+  result.changesCount = changeCount;
+  if (!(changeCount !== 0 || window.__INTEGRITY_CHECKED_FOR_THIS_SESSION)) {
     window.__INTEGRITY_CHECKED_FOR_THIS_SESSION = true;
     result.integrityChecksum = toolbox.getChecksum();
   }

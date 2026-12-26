@@ -26,11 +26,11 @@ import { SmallEyeIcon } from "../../shared/ui/icons/SmallEyeIcon.jsx";
 import { ArtifactCopiedIcon } from "./ArtifactPreviewAndToolbarElements.jsx";
 
 const presignSyncedAttachments = async (items) => {
-  const filtered = items.filter(
+  const unsignedItems = items.filter(
     (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
   );
-  const blobPresignTokens = filtered.length
-    ? await getBlobPresignTokens(filtered.map((item) => item.sync)).catch((error) => {
+  const blobPresignTokens = unsignedItems.length
+    ? await getBlobPresignTokens(unsignedItems.map((item) => item.sync)).catch((error) => {
         console.error("Failed to presign HTML attachment URLs", error);
         return [];
       })
@@ -173,7 +173,7 @@ export function ArtifactPreviewAndToolbar({
   fillViewport,
 }) {
   const { _ } = useLingui();
-  const frameHeight = contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3);
+  const frameHeight = contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1000);
   const [isCopied, setIsCopied] = useState(false);
   const [isShowingCode, setIsShowingCode] = useState(false);
   const isHostedBuild = !IS_SELF_HOSTED_BUILD;
@@ -222,7 +222,7 @@ export function ArtifactPreviewAndToolbar({
       onClick: () => {
         if (html !== null) {
           setIsCopied(true);
-          setTimeout(() => setIsCopied(false), 2e3);
+          setTimeout(() => setIsCopied(false), 2000);
           navigator.clipboard.writeText(html);
           toast.success(
             _({

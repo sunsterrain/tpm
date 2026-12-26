@@ -7,19 +7,19 @@ export function addExecutedToolCitations({ message, citations }) {
       message,
       citations,
     };
-  const options = {
+  const finishedMessage = {
     ...message,
   };
-  const searchCitations = options.executed_tools
+  const searchCitations = finishedMessage.executed_tools
     .flatMap((executed_tool) => executed_tool?.search_results?.results || [])
     .filter((item) => item?.url)
     .map((item) => ({
       title: item.title || item.url,
       url: item.url,
     }));
-  delete options.executed_tools;
+  delete finishedMessage.executed_tools;
   return {
-    message: options,
+    message: finishedMessage,
     citations: Array.isArray(citations) && citations.length ? citations : searchCitations,
   };
 }

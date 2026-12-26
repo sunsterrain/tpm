@@ -67,7 +67,7 @@ export function useAgentFilter({ searchQuery, userCharacters, systemCharacters }
           ],
         )
         .map((item) => {
-          const filtered = item.data.filter(
+          const uniqueAgents = item.data.filter(
             (candidate, index, list) =>
               index ===
               list.findIndex(
@@ -76,7 +76,7 @@ export function useAgentFilter({ searchQuery, userCharacters, systemCharacters }
           );
           return {
             ...item,
-            data: filtered,
+            data: uniqueAgents,
           };
         })
         .filter((item) => item.data.length > 0)

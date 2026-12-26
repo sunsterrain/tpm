@@ -9,12 +9,12 @@ export function useDraftInsertions(composer) {
 
   const selectNextPlaceholder = ({ promptRange } = {}) => {
     const textInput = textInputRef.current;
-    const text = textInput?.value || "";
+    const draftText = textInput?.value || "";
     const { start, end } = promptRange || {
       start: (textInput?.selectionStart || 0) + 1,
-      end: text.length,
+      end: draftText.length,
     };
-    const placeholder = findNextPlaceholder(text, start, end);
+    const placeholder = findNextPlaceholder(draftText, start, end);
     if (!placeholder) return false;
     textInput.setSelectionRange(placeholder.start, placeholder.end, "forward");
     return true;

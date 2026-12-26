@@ -70,7 +70,7 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
     entity: entity.entity,
     i18n,
   });
-  const number = Math.min(Math.max(rule.percentage, 0), 100);
+  const percentage = Math.min(Math.max(rule.percentage, 0), 100);
   return (
     <tr
       className={
@@ -101,16 +101,18 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
             <Text
               weight="medium"
               noShrink
-              tone={number >= 100 ? "red" : "strong"}
+              tone={percentage >= 100 ? "red" : "strong"}
             >
-              {number > 0 ? `${Math.max(1, Math.floor(number))}%` : "0%"}
+              {percentage > 0
+                ? `${Math.max(1, Math.floor(percentage))}%`
+                : "0%"}
             </Text>
           </SplitRow>
           <UsageLimitTrack
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={number}
+            aria-valuenow={percentage}
             aria-label={_({
               id: "jjWoCL" /* {metricLabel} usage */,
               values: {
@@ -123,14 +125,14 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
               fullHeight
               transition="all"
               className={joinClassNames(
-                number >= 100
+                percentage >= 100
                   ? "bg-red-500"
-                  : number >= 80
+                  : percentage >= 80
                     ? "bg-yellow-500"
                     : "bg-green-500",
               )}
               style={{
-                width: `${number}%`,
+                width: `${percentage}%`,
               }}
             />
           </UsageLimitTrack>

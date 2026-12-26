@@ -17,10 +17,10 @@ export const startOrQueueSync = ({
   const syncQueue = runSync().then(
     () => {
       clearSyncQueue();
-      const current = rerunRequestedRef.current;
+      const wasRerunRequested = rerunRequestedRef.current;
       rerunRequestedRef.current = false;
       onSettled({
-        rerunRequested: current,
+        rerunRequested: wasRerunRequested,
       });
     },
     (error) => {

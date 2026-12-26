@@ -55,7 +55,7 @@ function installDebugLogger() {
     window.__DEBUG_WARN_SHOWN = false;
     window.console.debug = (...args) => {
       window.__DEBUG_LOGS.push(args);
-      window.__DEBUG_LOGS = window.__DEBUG_LOGS.slice(-1e3);
+      window.__DEBUG_LOGS = window.__DEBUG_LOGS.slice(-1000);
     };
   } catch (error) {
     console.error("error setting up debug logger", error);

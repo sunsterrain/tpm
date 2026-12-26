@@ -20,7 +20,7 @@ export function WorkspaceConversation({
     setOpenCloudLoginPopup,
     setOpenBuy,
     licensePayload,
-    part,
+    chatItemActions,
     licenseVerified,
     setCurrentOpenProjectSettingsPopup,
     cloudTokenPayload,
@@ -66,7 +66,7 @@ export function WorkspaceConversation({
                 getChatStore(requestedChatID).getChatDataWithLock(requestedChatID, readChat),
               createGenerator,
               getModelInfo,
-              updateMemory: workspaceSession.recordResult.handleMemoryAction,
+              updateMemory: workspaceSession.workspaceData.handleMemoryAction,
               attachmentRegistry: preloadChatData?.attachmentRegistry,
             });
             chatController.on("destroyed", () => {
@@ -174,7 +174,7 @@ export function WorkspaceConversation({
             searchTarget={searchTarget}
             onUserProfileClick={
               isChatFeatureEnabled("yourProfile", hostConfig.chatFeatures)
-                ? part.openProfileSettings
+                ? chatItemActions.openProfileSettings
                 : undefined
             }
             defaultSelectedCharacter={characterFromLink || workspaceActions.orgForcedCharacter}
@@ -206,7 +206,7 @@ export function WorkspaceConversation({
             onRequestCloudLogin={() => setOpenCloudLoginPopup(true)}
             onRestoreToNewChat={workspaceSession.chatActions.handleRestoreChatSnapshot}
             onOpenProjectSettings={setCurrentOpenProjectSettingsPopup}
-            onEditChatTitle={part.renameChat}
+            onEditChatTitle={chatItemActions.renameChat}
             onDeleteChat={workspaceSession.chatActions.handleDeleteChatsByIDs}
             setCloudStorageExceedPopupData={setCloudStorageExceededData}
             key={chatID}

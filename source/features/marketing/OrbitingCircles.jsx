@@ -14,8 +14,8 @@ export function OrbitingCircles({
   orbitClassName = "border-slate-300",
   ...rest
 }) {
-  const amount = duration / speed;
-  const text = `w-[${2 * radius}px]`;
+  const orbitSeconds = duration / speed;
+  const orbitWidthClass = `w-[${2 * radius}px]`;
   return (
     <>
       <Box
@@ -27,14 +27,14 @@ export function OrbitingCircles({
         layer="10"
         insetTo="sides"
         dashed
-        className={joinClassNames("self-center", text, orbitClassName)}
+        className={joinClassNames("self-center", orbitWidthClass, orbitClassName)}
       />
       {Children.map(children, (child, index) => {
         const angle = (360 / Children.count(children)) * index;
         return (
           <div
             style={{
-              "--duration": `${amount}s`,
+              "--duration": `${orbitSeconds}s`,
               "--radius": `${radius}px`,
               "--angle": `${angle}deg`,
               "--icon-size": `${iconSize}px`,

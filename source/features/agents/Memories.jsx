@@ -35,11 +35,11 @@ function Memories() {
     ...DEFAULT_MEMORY_SETTINGS,
   });
   const { userMemories } = useUserMemories();
-  const options = {
+  const settings = {
     ...DEFAULT_MEMORY_SETTINGS,
     ...(memorySettings || {}),
   };
-  const enableGlobal = options.enableGlobal || options.enableAgent || options.enableProject;
+  const enableGlobal = settings.enableGlobal || settings.enableAgent || settings.enableProject;
   const isMemoryOff = !enableGlobal && !userMemories?.length;
   const isSavedTabHidden = isMemoryOff && selectedTab.id === "saved";
   const enableMemories = () => {

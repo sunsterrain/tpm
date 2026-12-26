@@ -21,7 +21,7 @@ export function ModelSearchInput({
 }) {
   const { _ } = useLingui();
   const [inputText, setInputText] = useState("");
-  const items = useMemo(
+  const matchingModels = useMemo(
     () => filterByTitleSearch(allModels, inputText),
     [inputText, allModels],
   );
@@ -40,7 +40,7 @@ export function ModelSearchInput({
         />
       </Row>
       <Stack overflow="auto" scrollbar className="max-h-[300px]">
-        {items.map((item) => (
+        {matchingModels.map((item) => (
           <ModelPickerModelItem
             data-element-id="model-picker-model-item"
             data-element-key={item.id}
@@ -63,7 +63,7 @@ export function ModelSearchInput({
             </InlineRow>
           </ModelPickerModelItem>
         ))}
-        {items.length === 0 && inputText !== "" && (
+        {matchingModels.length === 0 && inputText !== "" && (
           <SearchEmptyNote>
             <Trans id="ensdru" /* Nothing found for */ />
             {' "'}

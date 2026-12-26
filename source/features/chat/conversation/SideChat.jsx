@@ -68,11 +68,11 @@ export function SideChat({
   useEffect(() => {
     if (!isResizing) return;
     const handleMousemove = (event) => {
-      const amount = event.clientX - resizeStartRef.current.x;
-      const height = event.clientY - resizeStartRef.current.y;
+      const deltaX = event.clientX - resizeStartRef.current.x;
+      const deltaY = event.clientY - resizeStartRef.current.y;
       setRect({
-        width: Math.max(300, Math.min(800, resizeStartRef.current.width + amount)),
-        height: Math.max(300, Math.min(800, resizeStartRef.current.height + height)),
+        width: Math.max(300, Math.min(800, resizeStartRef.current.width + deltaX)),
+        height: Math.max(300, Math.min(800, resizeStartRef.current.height + deltaY)),
       });
     };
     const handleMouseup = () => {

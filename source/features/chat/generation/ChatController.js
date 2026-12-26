@@ -15,7 +15,7 @@ import EventEmitter from "eventemitter3";
 function getCaptureAttributionFromUrl({ model, usage, type }) {
   if (!usage) return null;
   const positiveNumber = toPositiveNumber(usage.prompt_tokens);
-  const amount =
+  const totalTokens =
     toPositiveNumber(usage.completion_tokens) +
     toPositiveNumber(usage.thinking_tokens) +
     toPositiveNumber(usage.image_completion_tokens);
@@ -23,7 +23,7 @@ function getCaptureAttributionFromUrl({ model, usage, type }) {
   const cacheWriteTokens =
     toPositiveNumber(usage.cache_creation_input_tokens) +
     toPositiveNumber(usage.extended_cache_creation_input_tokens);
-  const total = positiveNumber + amount + cacheRead + cacheWriteTokens;
+  const total = positiveNumber + totalTokens + cacheRead + cacheWriteTokens;
   if (!total) return null;
   const providerID = builtInModels[model]?.providerID;
   return {
@@ -36,7 +36,7 @@ function getCaptureAttributionFromUrl({ model, usage, type }) {
       : {}),
     total,
     input: positiveNumber,
-    output: amount,
+    output: totalTokens,
     cache_read: cacheRead,
     cache_write: cacheWriteTokens,
   };
@@ -146,10 +146,10 @@ export class ChatController extends EventEmitter {
         const messageIndex = response.messages.findLastIndex(
           (message) => message.role === "user" || message.role === "tool",
         );
-        const sliced = response.messages.slice(0, messageIndex + 1);
+        const keptMessages = response.messages.slice(0, messageIndex + 1);
         return {
           ...response,
-          messages: sliced,
+          messages: keptMessages,
         };
       });
     };
@@ -240,10 +240,12 @@ export class ChatController extends EventEmitter {
   deleteAttachment = async ({ attachmentID, localBlobID, blobID }) =>
     await this.saveChat((chat) => {
       const attachment = attachmentID ? chat.attachmentRegistry?.[attachmentID] : null;
-      const set = new Set([localBlobID, attachment?.metadata?.localBlobID].filter(Boolean));
+      const localBlobIDs = new Set(
+        [localBlobID, attachment?.metadata?.localBlobID].filter(Boolean),
+      );
       const syncedBlobIDs = new Set([blobID, attachment?.sync?.blobID].filter(Boolean));
       const isRemovedCard = (card) =>
-        (card?.metadata?.localBlobID && set.has(card.metadata.localBlobID)) ||
+        (card?.metadata?.localBlobID && localBlobIDs.has(card.metadata.localBlobID)) ||
         (card?.sync?.blobID && syncedBlobIDs.has(card.sync.blobID));
       const clonedData = structuredClone(chat.messages || []);
       listMessageEntries({
@@ -265,13 +267,13 @@ export class ChatController extends EventEmitter {
           }
         });
       });
-      set.forEach((item) => deleteBlob(item));
+      localBlobIDs.forEach((item) => deleteBlob(item));
       const attachmentRegistry = {
         ...(chat.attachmentRegistry || {}),
       };
       delete attachmentRegistry[attachmentID];
       this._attachmentRegistry = attachmentRegistry;
-      const sliced = Array.from(
+      const deletedAttachmentIDs = Array.from(
         new Set([
           ...(chat.syncMetadata?.deletedAttachmentIDs || []),
           ...(attachmentID ? [attachmentID] : []),
@@ -285,7 +287,7 @@ export class ChatController extends EventEmitter {
         attachmentRegistry,
         syncMetadata: {
           ...chat.syncMetadata,
-          deletedAttachmentIDs: sliced,
+          deletedAttachmentIDs: deletedAttachmentIDs,
           deletedSyncedBlobIDs: Array.from(
             new Set([...(chat.syncMetadata?.deletedSyncedBlobIDs || []), ...syncedBlobIDs]),
           ).slice(-100),
@@ -314,11 +316,11 @@ export class ChatController extends EventEmitter {
     if (Array.isArray(messageUUIDs) && messageUUIDs.length !== 0)
       return await this.saveMessages((messages) => {
         const clonedData = structuredClone(messages);
-        const items = listMessageEntries({
+        const messageEntries = listMessageEntries({
           messages: clonedData,
         });
         const messageUUIDsSet = new Set(messageUUIDs);
-        items.forEach(({ message }) => {
+        messageEntries.forEach(({ message }) => {
           if (message.uuid && messageUUIDsSet.has(message.uuid)) {
             if (exclude) {
               message.contextClearedAt = new Date();
@@ -349,15 +351,15 @@ export class ChatController extends EventEmitter {
     if (messageUUIDs && Array.isArray(messageUUIDs) && messageUUIDs.length !== 0) {
       return await this._saveChatData(this._chatID, (chat) => {
         const clonedData = structuredClone(chat);
-        const items = listMessageEntries(clonedData);
+        const messageEntries = listMessageEntries(clonedData);
         const messageUUIDsSet = new Set(messageUUIDs);
-        const filtered = items.filter(
+        const matchingEntries = messageEntries.filter(
           (item) => item.message.uuid && messageUUIDsSet.has(item.message.uuid),
         );
-        if (filtered.length === 0) return chat;
+        if (matchingEntries.length === 0) return chat;
         const deletedMessageUUIDs = new Set();
         const deletedToolCallIDs = new Set();
-        filtered.forEach((item) => {
+        matchingEntries.forEach((item) => {
           const message = item.message;
           deletedMessageUUIDs.add(message.uuid);
           message._markedForDeletion = true;
@@ -382,7 +384,7 @@ export class ChatController extends EventEmitter {
           }
         });
         if (deletedToolCallIDs.size > 0) {
-          items.forEach((item) => {
+          messageEntries.forEach((item) => {
             const message = item.message;
             if (
               message.role === "tool" &&
@@ -396,7 +398,7 @@ export class ChatController extends EventEmitter {
         }
         const messages = [];
         const visitedArrays = new Set();
-        items.forEach((item) => {
+        messageEntries.forEach((item) => {
           const parentArray = item.parentArray;
           if (!visitedArrays.has(parentArray)) {
             visitedArrays.add(parentArray);
@@ -562,7 +564,7 @@ export class ChatController extends EventEmitter {
         ],
       });
       if (!firstResponseMessage) return null;
-      const joined = getMessageText(firstResponseMessage.content)
+      const generatedTitle = getMessageText(firstResponseMessage.content)
         .trim()
         .replace(/^Title: /, "")
         .replace(/^"(.*)"$/, "$1")
@@ -571,10 +573,10 @@ export class ChatController extends EventEmitter {
         .split(/\s+/)
         .slice(0, 15)
         .join(" ");
-      if (joined) {
-        await this.updateChatTitle(joined);
+      if (generatedTitle) {
+        await this.updateChatTitle(generatedTitle);
       }
-      return joined;
+      return generatedTitle;
     } catch (error) {
       if (!error?.code) {
         console.error("Error generating chat title:", error);

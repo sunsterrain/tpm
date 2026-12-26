@@ -160,14 +160,15 @@ export function ComposerTextArea() {
             ref={textInputRef}
             disabled={inert}
             onHeightChange={(event, { rowHeight }) => {
-              const current = textInputRef.current;
-              if (!current) return;
-              const style = window.getComputedStyle(current);
-              const amount = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+              const textArea = textInputRef.current;
+              if (!textArea) return;
+              const style = window.getComputedStyle(textArea);
+              const verticalPadding =
+                parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
               const borderHeight =
                 parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
               const contentHeight =
-                style.boxSizing === "border-box" ? event - amount - borderHeight : event;
+                style.boxSizing === "border-box" ? event - verticalPadding - borderHeight : event;
               setIsInputMultiline((rowHeight > 0 ? contentHeight / rowHeight : 0) >= 2.5);
             }}
             onFocus={() => {

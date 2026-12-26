@@ -52,7 +52,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
         onClose?.();
       }
     },
-    execute: ({ id, untrustedCode, timeout = 12e4 }) =>
+    execute: ({ id, untrustedCode, timeout = 120_000 }) =>
       sandboxClient.isConnected()
         ? options
           ? Promise.reject(Error("Plugin execution frame is already busy."))

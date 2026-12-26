@@ -31,7 +31,7 @@ export const RecordingCountdown = () => {
     if (secondsLeft === 0) return;
     const intervalID = setInterval(() => {
       setSecondsLeft((previousCount) => previousCount - 1);
-    }, 1e3);
+    }, 1000);
     return () => {
       clearInterval(intervalID);
     };

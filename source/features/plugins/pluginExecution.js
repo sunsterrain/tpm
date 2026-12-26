@@ -4,15 +4,15 @@ import {
 } from "../../shared/constants/ApplicationConstants.js";
 
 export const extractPluginInput = (message) => {
-  let text = "";
+  let outputText = "";
   const attachments = [];
   if (message) {
     if (typeof message.content == "string") {
-      text = message.content;
+      outputText = message.content;
     } else if (Array.isArray(message.content)) {
       message.content.forEach((item) => {
         if (item.type === "text") {
-          text += item.text + "\n";
+          outputText += item.text + "\n";
         } else if (item.id && SYNCABLE_BLOCK_TYPES.includes(item.type)) {
           attachments.push({
             id: item.id || "",
@@ -29,7 +29,7 @@ export const extractPluginInput = (message) => {
     }
   }
   return {
-    text,
+    text: outputText,
     attachments,
   };
 };

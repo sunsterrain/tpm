@@ -9,7 +9,7 @@ import {
   CUSTOM_PROVIDER,
   resolveProviderEndpoints,
   getDefaultProviderSettings,
-  handleProviderInfoWithSettingsTestModel,
+  testProviderConnection,
 } from "../providers/ProviderCatalog.js";
 import { useProviders } from "../providers/useProviders.js";
 import { useGenerator } from "../chat/generation/useGenerator.js";
@@ -110,7 +110,7 @@ function Models({}) {
     .map(([modelID]) => modelID);
   const modelsByProvider = useMemo(() => {
     const matchingModels = allModels.filter((model) => !model.deprecated || model.installed);
-    const total = matchingModels.reduce((accumulator, item) => {
+    const countsByProvider = matchingModels.reduce((accumulator, item) => {
       const providerID =
         item.providerID && getProviderInfoByID(item.providerID)
           ? item.providerID
@@ -121,8 +121,8 @@ function Models({}) {
       accumulator[providerID].push(item);
       return accumulator;
     }, {});
-    total.all = matchingModels;
-    return total;
+    countsByProvider.all = matchingModels;
+    return countsByProvider;
   }, [allModels, getProviderInfoByID]);
   const modelsCountByProviderID = useMemo(
     () =>
@@ -130,7 +130,7 @@ function Models({}) {
     [modelsByProvider],
   );
   const installedModelsCountByProviderID = useMemo(() => {
-    const total = installedModels.reduce((accumulator, installedModel) => {
+    const countsByProvider = installedModels.reduce((accumulator, installedModel) => {
       const providerID =
         installedModel.providerID && getProviderInfoByID(installedModel.providerID)
           ? installedModel.providerID
@@ -138,8 +138,8 @@ function Models({}) {
       accumulator[providerID] = (accumulator[providerID] || 0) + 1;
       return accumulator;
     }, {});
-    total.all = installedModels.length;
-    return total;
+    countsByProvider.all = installedModels.length;
+    return countsByProvider;
   }, [installedModels, getProviderInfoByID]);
   const getProviders = useMemo(
     () =>
@@ -165,7 +165,7 @@ function Models({}) {
           : getProviderWithSettingsByID(connectionProviderID),
     });
     try {
-      await handleProviderInfoWithSettingsTestModel({
+      await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
         testModel: ({ modelID }) =>
           generator.getFirstResponseMessage({

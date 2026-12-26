@@ -49,7 +49,7 @@ export function WhisperRecorder({
     inputRef,
     startRecording,
     stopRecording,
-    handleDownload,
+    transcribeRecording,
   } = useWhisperRecording({
     getProviderSettingsByID,
     startRecordOnMount,
@@ -172,7 +172,7 @@ export function WhisperRecorder({
               setErrorMessage("");
               try {
                 const blob = event.target.files[0];
-                handleDownload(blob, null, {
+                transcribeRecording(blob, null, {
                   preventAutoSend: true,
                 });
               } catch (error) {

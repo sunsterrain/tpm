@@ -20,7 +20,7 @@ export async function sendNextQueuedMessage(generator, queueDelaySeconds) {
   generator._sendEvent("queuedMessagesChanged", generator.remainingQueuedMessages);
   generator._sendEvent("messagesAdded", [message]);
   if (queueDelaySeconds > 0) {
-    await new Promise((resolve) => setTimeout(resolve, 1e3 * Math.min(queueDelaySeconds, 120)));
+    await new Promise((resolve) => setTimeout(resolve, 1000 * Math.min(queueDelaySeconds, 120)));
   }
   return message;
 }

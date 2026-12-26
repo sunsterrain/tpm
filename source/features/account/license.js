@@ -105,7 +105,7 @@ export async function requestLicenseActivation({ key, asNewDevice = false }) {
               }),
         }),
       },
-      15e3,
+      15_000,
     );
     if (response.ok || [400, 429].includes(response.status)) return response;
   } catch (error) {
@@ -129,7 +129,7 @@ export async function requestLicenseActivation({ key, asNewDevice = false }) {
             }),
       }),
     },
-    15e3,
+    15_000,
   );
 }
 

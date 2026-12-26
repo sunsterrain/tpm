@@ -180,11 +180,11 @@ export async function requestOpenAICompletion({
         onStreamError,
       }));
   } else {
-    const data = await response.json();
-    message = mergeImagesIntoContent(data.choices?.[0]?.message);
-    usage = data.usage;
-    finishReason = data.choices?.[0]?.finish_reason;
-    citations = data.citations || message?.annotations;
+    const completion = await response.json();
+    message = mergeImagesIntoContent(completion.choices?.[0]?.message);
+    usage = completion.usage;
+    finishReason = completion.choices?.[0]?.finish_reason;
+    citations = completion.citations || message?.annotations;
   }
   normalizeAnswerFields(message);
   separateCachedTokens(usage);

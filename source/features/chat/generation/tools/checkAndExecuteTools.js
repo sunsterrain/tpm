@@ -42,7 +42,7 @@ export async function checkAndExecuteTools({
       () =>
         reject(
           new PluginTimeoutError(
-            `The plugins you are using are taking too long to respond (maximum ${Math.round(this.pluginExecutionTimeout / 1e3)} seconds). Please try again or contact support if the issue persists.`,
+            `The plugins you are using are taking too long to respond (maximum ${Math.round(this.pluginExecutionTimeout / 1000)} seconds). Please try again or contact support if the issue persists.`,
           ),
         ),
       this.pluginExecutionTimeout,
@@ -99,7 +99,7 @@ export async function checkAndExecuteTools({
                 pluginUUID: plugin.uuid,
               });
             const pluginFunctions = getPluginFunctions(plugin);
-            const filtered = pluginFunctions
+            const functionNames = pluginFunctions
               .map((pluginFunction) => pluginFunction.openaiSpec?.name)
               .filter(Boolean);
             const activeMessage = activeMessages.findLast(
@@ -111,7 +111,7 @@ export async function checkAndExecuteTools({
                 ) &&
                 ((plugin.uuid && plugin.uuid === activeMessage.pluginUUID) ||
                   (!activeMessage.pluginUUID &&
-                    [plugin.id, ...filtered].includes(activeMessage.name))),
+                    [plugin.id, ...functionNames].includes(activeMessage.name))),
             );
             const matchingPluginFunction = pluginFunctions.find(
               (pluginFunction) =>

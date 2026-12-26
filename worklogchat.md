@@ -2844,3 +2844,15 @@ Searched all files. Buttons take their icon and loading state as parameters, one
 User: Keep going: pick the task up from the checkpoint above.
 
 Split the Gemini message builder, the Claude request, the model capability tests and the plugin runner, and compared each with the old code on random input: no differences. Updated HANDOFF, the evidence record and the list of renames, and packaged `tpm-rebuild-19.zip`. Not built and not tested in a browser. Next: the owner's results, then HANDOFF section 9.
+
+User: Keep going: pick the task up from the checkpoint above.
+
+Split the remaining large screens, hooks and services. Named about 580 vague variables and 33 functions after what they hold or do, wrote shortened numbers out, and merged the last repeated markup. While renaming, found that creating a passkey and passkey autofill called each other's library function; fixed and confirmed against the original export. Updated HANDOFF, the evidence record and the list of renames, and packaged `tpm-rebuild-20.zip`. Not built or browser tested here; the owner runs those.
+
+User: npm run test fails on the landing page (360 zero-size elements differ) and npm run test-start is refused the connection, although the app starts fine. Fix these then post the code here.
+
+The first was the quotes in one font variable, written differently by the build but meaning the same: the comparison now ignores that. The second expected a running app: it now starts one itself. Compared landing, chat and dark phone screens with the original on the development server: only randomly placed and moving decorations differed. Packaged `tpm-rebuild-20.zip`; the full tests run on the owner's machine.
+
+User: can you make a one line command (or a test file) that runs all the tests concurrently, with simple logging of what is running and finished, and at the end a list of the failures for me to paste to you. Don't make it overly complicated.
+
+Added `scripts/test-all.mjs`, run with `npm run test-all`. Tried with stand-in tests that pass, fail and print a lot; the real tests were not run together here. Packaged `tpm-rebuild-21.zip`. The app's source is the same as in update 20.

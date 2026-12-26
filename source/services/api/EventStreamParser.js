@@ -90,17 +90,17 @@ export class EventStreamParser extends EventEmitter {
   _processBuffer() {
     let match = this.buffer.match(SSE_DATA_REGEX);
     while (match) {
-      const [pendingLinePart, ...items] = match[1].split("\n");
+      const [pendingLinePart, ...remainingLines] = match[1].split("\n");
       const pendingLineParts = this.pendingLineParts;
       pendingLineParts.push(pendingLinePart);
       this.pendingLineParts = [];
-      const filtered = [
+      const lines = [
         pendingLineParts,
-        ...items.map((item) => [item]),
+        ...remainingLines.map((item) => [item]),
       ].filter((item) => item.some((linePart) => linePart.trim() !== ""));
-      for (let index = 0; index < filtered.length; index++) {
-        const pendingLineParts = filtered[index];
-        const isLastLine = index === filtered.length - 1;
+      for (let index = 0; index < lines.length; index++) {
+        const pendingLineParts = lines[index];
+        const isLastLine = index === lines.length - 1;
         const parsedLine =
           !isLastLine || isCompleteJson(pendingLineParts)
             ? this._parseOrNull(pendingLineParts.join(""))

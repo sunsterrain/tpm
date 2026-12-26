@@ -93,7 +93,7 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
   const hasDuration =
     Number.isFinite(startedAt) && Number.isFinite(finishedAt) && finishedAt >= startedAt;
   const durationSeconds = hasDuration
-    ? i18n.number((finishedAt - startedAt) / 1e3, {
+    ? i18n.number((finishedAt - startedAt) / 1000, {
         maximumFractionDigits: 3,
       })
     : null;

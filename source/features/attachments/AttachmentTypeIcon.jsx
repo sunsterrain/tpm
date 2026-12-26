@@ -12,8 +12,8 @@ import {
   getFileTypeLabel,
 } from "./FileFormatAndMimeUtilities.js";
 
-const items = ["ZIP", "GZ", "TAR", "RAR", "7Z"];
-const options = {
+const ARCHIVE_TYPES = ["ZIP", "GZ", "TAR", "RAR", "7Z"];
+const ICON_BY_FORMAT = {
   [FILE_FORMAT.VIDEO]: VideoCameraIcon,
   [FILE_FORMAT.AUDIO]: MicrophoneIcon,
   [FILE_FORMAT.SPREADSHEET]: TableIcon,
@@ -23,8 +23,10 @@ const options = {
 
 function getAttachmentTypeIcon(attachment) {
   if (isImageAttachment(attachment)) return ImageIcon;
-  const option = options[classifyPreviewFormat(attachment)];
-  return option || (items.includes(getFileTypeLabel(attachment)) ? ArchiveBoxIcon : DocumentIcon);
+  const option = ICON_BY_FORMAT[classifyPreviewFormat(attachment)];
+  return (
+    option || (ARCHIVE_TYPES.includes(getFileTypeLabel(attachment)) ? ArchiveBoxIcon : DocumentIcon)
+  );
 }
 
 export function AttachmentTypeIcon({ attachment, className }) {

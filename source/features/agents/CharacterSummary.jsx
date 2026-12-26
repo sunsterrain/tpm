@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { ConversationMessages } from "../chat/conversation/blocks/ConversationMessages.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { AttachmentViewerProvider } from "../attachments/AttachmentAndImageViewer.jsx";
 import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
@@ -13,8 +12,6 @@ import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
 import { useInstalledModels } from "../models/useInstalledModels.js";
 import { Trans } from "@lingui/react";
 import { MessageAvatar } from "../chat/conversation/MessageAvatar.jsx";
-import { ChatAvatarContainer } from "../chat/conversation/ChatAvatarContainer.jsx";
-import { MultiResponseGroup } from "../chat/conversation/MultiResponseGroup.jsx";
 import { ToolCallDetails } from "../chat/conversation/ToolCallDetails.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -22,12 +19,11 @@ import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { TOOLBOX_PLUGIN } from "../plugins/Toolbox.js";
 import { Box } from "../../shared/ui/Box.jsx";
 import {
-  CharacterSummaryFrame,
   CurrentCharacterRow,
   EndOfChatSection,
   TrainingMRow,
-  WelcomeMessageBox,
 } from "./CharacterSummaryElements.jsx";
+import { CharacterSummaryMessages } from "./CharacterSummaryMessages.jsx";
 
 export function CharacterSummary({
   chat,
@@ -45,7 +41,7 @@ export function CharacterSummary({
   const character = chat?.character;
   const { getModelInfo } = useInstalledModels();
   const matchingMessage = (chat?.messages || []).find((message) => message.role === "system");
-  const items = useMemo(
+  const linkedPlugins = useMemo(
     () => chat?.linkedPlugins || matchingMessage?.plugins || [],
     [chat, matchingMessage],
   );
@@ -83,7 +79,7 @@ export function CharacterSummary({
     (call) => {
       const plugins = [
         ...BuiltInPluginCatalog,
-        ...items,
+        ...linkedPlugins,
         SEARCH_KB_PLUGIN,
         READ_KB_DOCUMENT_PLUGIN,
         ATTACHMENTS_PLUGIN,
@@ -103,7 +99,7 @@ export function CharacterSummary({
               ),
         );
     },
-    [items],
+    [linkedPlugins],
   );
   const findCharacterByID = useCallback(
     (id) => ({
@@ -174,95 +170,24 @@ export function CharacterSummary({
             </LinkButton>
           </TrainingMRow>
         ) : null}
-        <CharacterSummaryFrame>
-          <ChatAvatarContainer
-            messages={chat.messages}
-            showThinkingBlock={showThinkingBlock}
-            renderAvatar={renderAvatar}
-            activityGroupClassName="px-4 max-w-2xl mx-auto"
-            lookupPluginByCallParam={lookupPluginByCallParam}
-            renderMessage={({ message, index, renderOnly, suppressAvatar }) => {
-              const renderMessage = ({
-                message: repliedMessage,
-                responseID,
-                renderOnly,
-                suppressAvatar,
-                showAvatar = true,
-              }) => {
-                const matchingResponse = message.responses?.find(
-                  (response) => response?.id === responseID,
-                );
-                const model = repliedMessage.model || matchingResponse?.model || chat.model;
-                const modelInfo = matchingResponse?.modelInfo || getModelInfo(model);
-                const artifactsPinned =
-                  collapseArtifacts && !expandedMessageIDs.has(repliedMessage.uuid);
-                return (
-                  <Stack mb="2">
-                    <ConversationMessages
-                      fontSize="small"
-                      showSystemMessage={!character}
-                      hideTrainingMessages={hideTrainingMessages}
-                      modelLabel={modelInfo?.title || model}
-                      message={repliedMessage}
-                      renderOnlyPart={renderOnly}
-                      showAvatar={showAvatar}
-                      invisibleAvatar={suppressAvatar}
-                      showActions={false}
-                      renderAvatar={(props) =>
-                        renderAvatar(
-                          {
-                            ...props,
-                            model: props.model || model,
-                          },
-                          modelInfo?.iconUrl,
-                        )
-                      }
-                      functionInfo={
-                        repliedMessage.function_call || repliedMessage.role === "function"
-                          ? items.find(
-                              (item) =>
-                                item.id === repliedMessage.function_call?.name ||
-                                item.id === repliedMessage.name,
-                            )
-                          : null
-                      }
-                      lookupPluginByCallParam={lookupPluginByCallParam}
-                      getToolResultMessage={getToolResultMessage}
-                      onToolCallClick={handleToolCallClick}
-                      shouldShowInteractiveHTML={shouldShowInteractiveHTML}
-                      artifactsPinned={artifactsPinned}
-                      showPinArtifact={artifactsPinned}
-                      onArtifactSelect={handleArtifactSelect}
-                      showKnowledgeBaseResults={showKnowledgeBaseResults}
-                      showOpenInCodePen={showOpenInCodePen}
-                      showThinkingBlock={showThinkingBlock}
-                    />
-                  </Stack>
-                );
-              };
-              return message.type === "tm_multi_responses" ? (
-                <MultiResponseGroup
-                  readOnly={true}
-                  showThinkingBlock={showThinkingBlock}
-                  message={message}
-                  getModelInfo={getModelInfo}
-                  renderMessage={renderMessage}
-                  renderAvatar={renderAvatar}
-                  lookupPluginByCallParam={lookupPluginByCallParam}
-                  key={message.uuid || index}
-                />
-              ) : (
-                <WelcomeMessageBox key={message.uuid || index}>
-                  {renderMessage({
-                    message,
-                    renderOnly,
-                    suppressAvatar,
-                  })}
-                </WelcomeMessageBox>
-              );
-            }}
-          />
-        </CharacterSummaryFrame>
+        <CharacterSummaryMessages
+          chat={chat}
+          showThinkingBlock={showThinkingBlock}
+          renderAvatar={renderAvatar}
+          lookupPluginByCallParam={lookupPluginByCallParam}
+          getModelInfo={getModelInfo}
+          collapseArtifacts={collapseArtifacts}
+          expandedMessageIDs={expandedMessageIDs}
+          character={character}
+          hideTrainingMessages={hideTrainingMessages}
+          items={linkedPlugins}
+          getToolResultMessage={getToolResultMessage}
+          handleToolCallClick={handleToolCallClick}
+          shouldShowInteractiveHTML={shouldShowInteractiveHTML}
+          handleArtifactSelect={handleArtifactSelect}
+          showKnowledgeBaseResults={showKnowledgeBaseResults}
+          showOpenInCodePen={showOpenInCodePen}
+        />
         <EndOfChatSection>
           <Trans id="oGPAOk" /* End of Chat */ />
         </EndOfChatSection>

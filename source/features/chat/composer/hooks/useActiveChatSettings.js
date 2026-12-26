@@ -131,7 +131,7 @@ export function useActiveChatSettings({
     const userLimits = charactersByMessageLimits
       .filter((charactersByMessageLimit) => charactersByMessageLimit.entity === LIMIT_BY.USER)
       .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity);
-    const list = [
+    const limits = [
       ...modelLimits,
       ...agentLimits,
       ...charactersByMessageLimits
@@ -139,7 +139,7 @@ export function useActiveChatSettings({
         .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity),
       ...userLimits,
     ];
-    return list.length ? Math.min(...list) : 0;
+    return limits.length ? Math.min(...limits) : 0;
   }, [fallbackCharacter, charactersByMessageLimits, modelInfo]);
   const hasCharacterLimit = messageCharacterLimit > 0;
   const maxLength = hasCharacterLimit

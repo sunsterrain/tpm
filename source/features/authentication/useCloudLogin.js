@@ -1,4 +1,3 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
 import { getResponseError } from "../../services/api/responseError.js";
 import { useCloudToken } from "../account/useCloudToken.js";
 import { useState, useRef, useCallback, useEffectEvent, useEffect } from "react";
@@ -7,14 +6,11 @@ import { resolveApiOrigin } from "../../services/api/appUrls.js";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import { useQueuedSend } from "../account/useQueuedSend.js";
-import { getAttributionParams } from "../../i18n/Localization.js";
-import Cookies from "js-cookie";
-import { changeLocale } from "../../i18n/accountLocale.js";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
-import { startAuthentication } from "@simplewebauthn/browser";
-import { captureException } from "@sentry/browser";
 import { registerPasskey } from "../account/registerPasskey.js";
+import { createCloudCodeVerifier } from "./createCloudCodeVerifier.js";
+import { createCloudPasskeySignIn } from "./createCloudPasskeySignIn.js";
 
 /** Signing in to the cloud account: by email code or passkey, with the captcha check. */
 export function useCloudLogin({ defaultEmail, onLoggedIn, i18n }) {
@@ -129,136 +125,22 @@ export function useCloudLogin({ defaultEmail, onLoggedIn, i18n }) {
     setIsWaitingForCaptcha(true);
     cancelQueuedSend();
   }, [cancelQueuedSend]);
-  const verifyLogin = async () => {
-    try {
-      setIsSubmitting(true);
-      setErrorMessage("");
-      const attributionParams = getAttributionParams();
-      const hasAttributionParams = Object.keys(attributionParams).length > 0;
-      const response = await fetch(resolveApiOrigin() + "/api/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          code,
-          ...(hasAttributionParams
-            ? {
-                attribution: attributionParams,
-              }
-            : {}),
-        }),
-      });
-      const responseError = await getResponseError({ i18n, response });
-      if (responseError) {
-        setErrorMessage(responseError);
-        setIsSubmitting(false);
-        return;
-      }
-      const responseData = await response.json();
-      Cookies.set("typingmindcloud_token", responseData.token, {
-        expires: 180,
-        sameSite: "lax",
-        secure: true,
-      });
-      await changeLocale(responseData.locale);
-      isSubmitPendingRef.current = true;
-      if (responseData.suggestPasskey) {
-        setIsPasskeySuggested(true);
-        setIsSubmitting(false);
-        return;
-      }
-      finishPendingSubmit();
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(i18n._(somethingWentWrongMessage));
-    }
-    setIsSubmitting(false);
-  };
-  const handleChangeLocale = async () => {
-    try {
-      let passkeyResponse;
-      setLoginMethod("passkey");
-      setIsSubmitting(true);
-      const response = await fetchAsCloudUser(
-        resolveApiOrigin() + "/api/cloud/account/passkeys/login",
-        { method: "POST" },
-      );
-      if (!response.ok) {
-        toast.error(
-          CoreI18n._({
-            id: "ayDRyv" /* Failed to initiate passkey login. */,
-          }),
-        );
-        setIsSubmitting(false);
-        return;
-      }
-      const optionsJSON = await response.json();
-      try {
-        passkeyResponse = await startAuthentication({
-          optionsJSON,
-        });
-      } catch (error) {
-        console.error("passkey login failed", error.name);
-        setIsSubmitting(false);
-        if (error.name === "InvalidStateError")
-          toast.error(
-            CoreI18n._({
-              id: "EhM3Oo" /* No passkey found for this account. Please use email login. */,
-            }),
-          );
-        else if (!(error.name === "NotAllowedError")) {
-          toast.error(
-            CoreI18n._({
-              id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
-            }),
-          );
-          captureException(error);
-        }
-        return;
-      }
-      const verifyResponse = await fetchAsCloudUser(
-        resolveApiOrigin() + "/api/cloud/account/passkeys/verify-login",
-        {
-          method: "POST",
-          body: {
-            credential: passkeyResponse,
-            challenge: optionsJSON.challenge,
-          },
-        },
-      );
-      const responseData = await verifyResponse.json();
-      if (!verifyResponse.ok) {
-        toast.error(
-          handleI18nMessage({
-            i18n,
-            message: responseData.userMessage,
-          }) ||
-            CoreI18n._({
-              id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
-            }),
-        );
-        setIsSubmitting(false);
-        return;
-      }
-      Cookies.set("typingmindcloud_token", responseData.token, {
-        expires: 180,
-        sameSite: "lax",
-        secure: true,
-      });
-      await changeLocale(responseData.locale);
-      onLoggedIn?.();
-    } catch (error) {
-      toast.error(
-        CoreI18n._({
-          id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
-        }),
-      );
-      setIsSubmitting(false);
-      captureException(error);
-    }
-  };
+  const verifyLogin = createCloudCodeVerifier({
+    setIsSubmitting,
+    setErrorMessage,
+    email,
+    code,
+    i18n,
+    isSubmitPendingRef,
+    setIsPasskeySuggested,
+    finishPendingSubmit,
+  });
+  const signInWithPasskey = createCloudPasskeySignIn({
+    setLoginMethod,
+    setIsSubmitting,
+    i18n,
+    onLoggedIn,
+  });
   const createPasskey = async () => {
     try {
       setIsSubmitting(true);
@@ -309,7 +191,7 @@ export function useCloudLogin({ defaultEmail, onLoggedIn, i18n }) {
     requestLoginSend,
     handleError,
     verifyLogin,
-    handleChangeLocale,
+    signInWithPasskey,
     createPasskey,
   };
 }

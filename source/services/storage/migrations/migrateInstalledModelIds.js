@@ -7,8 +7,9 @@ import { getLocalStorage } from "../Storage.js";
 
 export const migrateInstalledModelIds = async () => {
   const existingModelIDs = await countUserChats();
-  const list = tryParseJson(getLocalStorage().getItem("TM_useUserInstalledModelIDs")) || [];
-  if (!existingModelIDs || list.length) return;
+  const installedModelIDs =
+    tryParseJson(getLocalStorage().getItem("TM_useUserInstalledModelIDs")) || [];
+  if (!existingModelIDs || installedModelIDs.length) return;
   const storedDefaultModel = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel"));
   const hiddenModelIDs = tryParseJson(getLocalStorage().getItem("TM_useHiddenModelIDs")) || [];
   const modelIDsOrder =
@@ -27,23 +28,24 @@ export const migrateInstalledModelIds = async () => {
     usedModelIDs.push(...selectedMultimodelIDs);
   }
   if (usedModelIDs.length > 0) {
-    const sorted = Array.from(new Set(usedModelIDs))
+    const orderedModelIDs = Array.from(new Set(usedModelIDs))
       .filter((item) => item && (defaultModelIDs.includes(item) || !hiddenModelIDs.includes(item)))
       .sort((left, right) => {
         const leftModel = builtInModels[left];
         const rightModel = builtInModels[right];
         if (leftModel?.new === rightModel?.new) {
           return (
-            (modelIDsOrder.indexOf(left) + 1 || 1e4) - (modelIDsOrder.indexOf(right) + 1 || 1e4)
+            (modelIDsOrder.indexOf(left) + 1 || 10_000) -
+            (modelIDsOrder.indexOf(right) + 1 || 10_000)
           );
         }
         if (leftModel?.new) return -1;
         return 1;
       });
-    getLocalStorage().setItem("TM_useUserInstalledModelIDs", JSON.stringify(sorted));
+    getLocalStorage().setItem("TM_useUserInstalledModelIDs", JSON.stringify(orderedModelIDs));
     const event = new Event("storage");
     event.key = "TM_useUserInstalledModelIDs";
-    event.newValue = JSON.stringify(sorted);
+    event.newValue = JSON.stringify(orderedModelIDs);
     window.dispatchEvent(event);
   }
 };

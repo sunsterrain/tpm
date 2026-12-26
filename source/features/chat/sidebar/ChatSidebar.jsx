@@ -1,18 +1,13 @@
-import { FolderChatList } from "./FolderChatList.jsx";
 import { SidebarBeginningPart } from "./SidebarBeginningPart.jsx";
 import { SidebarMiddlePart } from "./SidebarMiddlePart.jsx";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
-import { SidebarChatItem } from "./SidebarChatItem.jsx";
+import { memo, useEffect, useMemo, useState } from "react";
 import { useCompactSidebarLine, useSidebarColorHue } from "../../settings/appearancePreferences.js";
 import { useFolderCategoryExpanded } from "../history/chatListPreferences.js";
 import { RightToLeftLayoutUtilities } from "../../../i18n/RightToLeftLayoutUtilities.js";
 import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.js";
-import { isWideViewport } from "../../../shared/utils/browser.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.js";
-import { ChatFolder } from "./ChatFolder.jsx";
-import { FolderRenderHeader } from "./FolderRenderHeader.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { SidebarContentColumn } from "./ChatSidebarElements.jsx";
@@ -22,6 +17,8 @@ import { useVisibleChats } from "./useVisibleChats.js";
 import { useChatSelection } from "./useChatSelection.js";
 import { SidebarFooter } from "./SidebarFooter.jsx";
 import { SidebarDialogs } from "./SidebarDialogs.jsx";
+import { useSidebarChatActions } from "./useSidebarChatActions.js";
+import { createFolderRenderers } from "./createFolderRenderers.jsx";
 
 export const ChatSidebar = memo(function ChatSidebar({
   chats,
@@ -64,7 +61,7 @@ export const ChatSidebar = memo(function ChatSidebar({
 }) {
   const [folderCategoryExpanded, setFolderCategoryExpanded] = useFolderCategoryExpanded(true);
   const [isMounted, setIsMounted] = useState(false);
-  const [clientX, setClientX] = useState(null);
+  const [touchStartX, setTouchStartX] = useState(null);
   const [compactSidebarLine] = useCompactSidebarLine(false);
   const [chat, setChat] = useState(null);
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
@@ -80,6 +77,7 @@ export const ChatSidebar = memo(function ChatSidebar({
     [chats, viewArchivedChats],
   );
   const archivedChats = useMemo(() => chats.filter((chat) => chat.archivedAt), [chats]);
+  const folderActions = useFolderActions({ moveChatsToFolder, listedChats, onDeleteChats });
   const {
     folderList,
     updateFolderList,
@@ -89,18 +87,12 @@ export const ChatSidebar = memo(function ChatSidebar({
     setFolderPicker,
     folderDeletion,
     setFolderDeletion,
-    newFolderIDs,
     setNewFolderIDs,
     moveToFolder,
-    handleMoveToFolder,
-    onMoveToFolder,
     handleFolderSelected,
-    handleEdit,
     getDeletionCounts,
-    handleDeleteFolder,
-    addSubfolder,
-    forgetNewFolder,
-  } = useFolderActions({ moveChatsToFolder, listedChats, onDeleteChats });
+  } = folderActions;
+  const search = useChatSearch({ listedChats, searchChats, viewArchivedChats });
   const {
     searchText,
     setSearchText,
@@ -113,15 +105,8 @@ export const ChatSidebar = memo(function ChatSidebar({
     models,
     filteredChats,
     highlighted,
-  } = useChatSearch({ listedChats, searchChats, viewArchivedChats });
-  const {
-    visibleRangeByFolder,
-    setVisibleRangeByFolder,
-    visibleChatIDs,
-    chatsByFolder,
-    folders,
-    visibleFolders,
-  } = useVisibleChats({
+  } = search;
+  const visibleChats = useVisibleChats({
     filteredChats,
     folderList,
     savedFolderOpenState,
@@ -132,6 +117,8 @@ export const ChatSidebar = memo(function ChatSidebar({
     chats,
     chatID,
   });
+  const { visibleChatIDs, folders, visibleFolders } = visibleChats;
+  const selection = useChatSelection(visibleChatIDs);
   const {
     isSelecting,
     setIsSelecting,
@@ -141,145 +128,71 @@ export const ChatSidebar = memo(function ChatSidebar({
     setIsConfirmingBulkDelete,
     stopSelecting,
     onCheck,
-  } = useChatSelection(visibleChatIDs);
-  const startNewChat = async () => {
-    if (!((await onNewChatRequested()) !== chatID && isWideViewport())) {
-      setSidebarOpen(false);
-    }
-    setTimeout(() => {
-      const elementById = document.getElementById("chat-input-textbox");
-      if (elementById) {
-        elementById.focus();
-      }
-    }, 100);
-  };
-  const handleDelete = useCallback(
-    (targetChatID) => onDeleteChats([targetChatID]),
-    [onDeleteChats],
-  );
-  const handleSelectTag = useCallback((tag) => setTags([tag]), []);
-  const handleOpenTagsPopup = useCallback((chat) => {
-    setChat(chat);
-  }, []);
-  const handleExport = useCallback(
-    (targetChatID) => onExportChats([targetChatID]),
-    [onExportChats],
-  );
-  const handleSelect = useCallback(
-    (listedChat) => {
-      onChatSelected(listedChat, {
-        search: searchText,
-      });
-      if (isWideViewport()) {
-        if (listedChat.id === chatID) {
-          setSidebarOpen(false);
-          setTimeout(() => {
-            const elementById = document.getElementById("chat-input-textbox");
-            if (elementById) {
-              elementById.focus();
-            }
-          }, 200);
-        }
-      } else setSidebarOpen(false);
-    },
-    [onChatSelected, searchText, setSidebarOpen, chatID],
-  );
+  } = selection;
+  const {
+    startNewChat,
+    handleDelete,
+    handleSelectTag,
+    handleOpenTagsPopup,
+    handleExport,
+    handleSelect,
+  } = useSidebarChatActions({
+    onNewChatRequested,
+    chatID,
+    setSidebarOpen,
+    onDeleteChats,
+    setTags,
+    setChat,
+    onExportChats,
+    onChatSelected,
+    searchText,
+  });
   if (!isMounted) return null;
-  const isSearchActive = searchText.trim().length >= 2;
-  const renderFolderChildren = (folderID, depth) => (
-    <FolderChatList
-      folderID={folderID}
-      depth={depth}
-      chats={chatsByFolder[folderID] || []}
-      visibleRange={visibleRangeByFolder[folderID]}
-      setVisibleRangeByFolder={setVisibleRangeByFolder}
-      isSearchActive={isSearchActive}
-      isAlwaysDark={resolvedSidebarTheme === "always-dark"}
-      compact={compactSidebarLine}
-      renderChat={(chat) => (
-        <SidebarChatItem
-          chat={chat}
-          onMoveToFolder={handleMoveToFolder}
-          thin={compactSidebarLine}
-          onToggleFavorite={onToggleFavorite}
-          highlightedTitle={highlighted[chat.id]?.title}
-          highlightedPreview={highlighted[chat.id]?.preview}
-          onSelect={handleSelect}
-          selected={chat.id === chatID}
-          syncFailureReason={syncFailureReasonByChatID?.get(chat.id)}
-          onDelete={handleDelete}
-          onArchive={onArchiveChat}
-          onUnarchive={onUnarchiveChat}
-          onEditName={onEditChatTitle}
-          loading={globalLoading[chat.id]}
-          checked={selectedChatIDs?.includes(chat.id)}
-          onCheck={onCheck}
-          overrideBotAvatarURL={
-            hostConfig && hostConfig.useLogoAsChatAvatar ? hostConfig.botAvatarURL : undefined
-          }
-          fallbackAvatarURL={hostConfig.botAvatarURL}
-          onSelectTag={handleSelectTag}
-          onExport={handleExport}
-          onDuplicate={onDuplicateChat}
-          onOpenShareChatPopup={onOpenShareChatPopup}
-          onOpenTagsPopup={handleOpenTagsPopup}
-          showShareMenu={isChatFeatureEnabled("actionButtons.share", hostConfig.chatFeatures)}
-          depth={depth}
-        />
-      )}
-    />
-  );
-  const renderHeader = (folder, dragHandle) => (
-    <ChatFolder
-      folder={folder}
-      depth={folder.depth}
-      onProjectSettingsClick={onProjectSettingsClick}
-      onEdit={handleEdit}
-      onDeleteFolder={handleDeleteFolder}
-      onMoveToFolder={onMoveToFolder}
-      dragHandle={dragHandle}
-      onAddNewChat={() => onCreateNewChatInFolder(folder)}
-      onAddNewFolder={() => addSubfolder(folder.id)}
-      getAgentByID={getAgentByID}
-      isNewlyCreated={newFolderIDs.has(folder.id)}
-      onEditStarted={() => forgetNewFolder(folder.id)}
-      open={savedFolderOpenState[folder.id] ?? false}
-      setOpen={(open) =>
-        setSavedFolderOpenState((previousSavedFolderOpenState) => ({
-          ...previousSavedFolderOpenState,
-          [folder.id]: open,
-        }))
-      }
-      compactStyle={compactSidebarLine}
-    />
-  );
-  const renderFolder = (folder) => (
-    <FolderRenderHeader folder={folder} renderHeader={renderHeader} key={folder.id}>
-      {savedFolderOpenState[folder.id] ? (
-        <>
-          {visibleFolders.filter((item) => item.parentID === folder.id).map(renderFolder)}
-          {renderFolderChildren(folder.id, folder.depth + 1)}
-        </>
-      ) : null}
-    </FolderRenderHeader>
-  );
+  const { renderFolderChildren, renderFolder } = createFolderRenderers({
+    searchText,
+    resolvedSidebarTheme,
+    compactSidebarLine,
+    onToggleFavorite,
+    highlighted,
+    handleSelect,
+    chatID,
+    syncFailureReasonByChatID,
+    handleDelete,
+    onArchiveChat,
+    onUnarchiveChat,
+    onEditChatTitle,
+    globalLoading,
+    selectedChatIDs,
+    onCheck,
+    hostConfig,
+    handleSelectTag,
+    handleExport,
+    onDuplicateChat,
+    onOpenShareChatPopup,
+    handleOpenTagsPopup,
+    onProjectSettingsClick,
+    onCreateNewChatInFolder,
+    getAgentByID,
+    folderActions,
+    visibleChats,
+  });
   const isWorkspaceBarHidden = !isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures);
   return (
     <SidebarContentColumn
       onTouchMove={(event) => {
         if (
-          clientX &&
-          RightToLeftLayoutUtilities(event.touches[0].clientX - clientX) < -100 &&
+          touchStartX &&
+          RightToLeftLayoutUtilities(event.touches[0].clientX - touchStartX) < -100 &&
           window.getSelection()?.toString?.() === ""
         ) {
           setSidebarOpen(false);
         }
       }}
       onTouchStart={(event) => {
-        setClientX(event.touches[0].clientX);
+        setTouchStartX(event.touches[0].clientX);
       }}
       onTouchEnd={() => {
-        setClientX(null);
+        setTouchStartX(null);
       }}
     >
       <Column id="navbar" grow>

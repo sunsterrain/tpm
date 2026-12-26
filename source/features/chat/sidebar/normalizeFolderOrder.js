@@ -1,28 +1,26 @@
 export const normalizeFolderOrder = (items) => {
   if (!items || items.length === 0) return items;
-  const sorted = [...items].sort(
-    (left, right) => (left.order || 0) - (right.order || 0),
-  );
+  const orderedItems = [...items].sort((left, right) => (left.order || 0) - (right.order || 0));
   const orderedFolders = [];
-  const set = new Set();
+  const visitedFolders = new Set();
   const visitFolder = (folder) => {
-    if (!set.has(folder.id)) {
+    if (!visitedFolders.has(folder.id)) {
       orderedFolders.push(folder);
-      set.add(folder.id);
-      sorted
-        .filter((item) => item.parentID === folder.id && !set.has(item.id))
+      visitedFolders.add(folder.id);
+      orderedItems
+        .filter((item) => item.parentID === folder.id && !visitedFolders.has(item.id))
         .forEach((item) => visitFolder(item));
     }
   };
-  sorted.forEach((item) => {
-    if (!(item.parentID || set.has(item.id))) {
+  orderedItems.forEach((item) => {
+    if (!(item.parentID || visitedFolders.has(item.id))) {
       visitFolder(item);
     }
   });
-  sorted.forEach((item) => {
-    if (!set.has(item.id)) {
+  orderedItems.forEach((item) => {
+    if (!visitedFolders.has(item.id)) {
       orderedFolders.push(item);
-      set.add(item.id);
+      visitedFolders.add(item.id);
     }
   });
   return orderedFolders.map((orderedFolder, index) => ({

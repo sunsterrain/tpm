@@ -57,17 +57,17 @@ const getExcerptAroundMatch = (messageText, searchRegex) => {
 /** @param {Chat} matchedChat @returns {string[]} */
 function getAttachmentNames(matchedChat) {
   /** @type {Array<Attachment | ContentPart>} */
-  const filtered = Object.values(matchedChat.attachmentRegistry || {}).filter(
+  const visibleAttachments = Object.values(matchedChat.attachmentRegistry || {}).filter(
     (attachmentRegistry) => attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
   );
   for (const message of matchedChat.messages || []) {
     for (const branchMessage of withResponseMessages(message)) {
       if (Array.isArray(branchMessage?.content)) {
-        filtered.push(...branchMessage.content);
+        visibleAttachments.push(...branchMessage.content);
       }
     }
   }
-  return filtered.map((item) => item?.metadata?.name).flatMap((name) => name || []);
+  return visibleAttachments.map((item) => item?.metadata?.name).flatMap((name) => name || []);
 }
 
 /**
@@ -100,7 +100,7 @@ export const getChatSearchMatch = (chat, searchRegex) => {
  */
 export const listMessageEntries = (chat, { includeHistory = false } = {}) => {
   if (!chat?.messages?.length) return [];
-  const items = [];
+  const entries = [];
   const visit = (messages, parentPath, parentArray, history) => {
     for (let index = 0; index < messages.length; index++) {
       const message = messages[index];
@@ -109,7 +109,7 @@ export const listMessageEntries = (chat, { includeHistory = false } = {}) => {
       const historyUpToHere = includeHistory
         ? [...history, ...messages.slice(0, index + 1)]
         : undefined;
-      items.push({
+      entries.push({
         message,
         parentArray,
         path,
@@ -147,7 +147,7 @@ export const listMessageEntries = (chat, { includeHistory = false } = {}) => {
     }
   };
   visit(chat.messages, ["messages"], chat.messages, []);
-  return items;
+  return entries;
 };
 
 /** @param {Chat | null} [chat] */
@@ -159,7 +159,7 @@ export const listRegistryAttachments = (chat) =>
 
 /** Every file of the chat that is kept in browser storage. @param {Chat} chat */
 export const collectLocalBlobAttachments = (chat) => {
-  const items = listMessageEntries(chat);
+  const messageEntries = listMessageEntries(chat);
   const localBlobAttachments = [];
   listRegistryAttachments(chat).forEach(({ attachment, path }) => {
     if (attachment?.metadata?.localBlobID) {
@@ -170,11 +170,11 @@ export const collectLocalBlobAttachments = (chat) => {
       });
     }
   });
-  items.forEach(({ message, path }) => {
+  messageEntries.forEach(({ message, path }) => {
     if (Array.isArray(message.content)) {
       message.content.forEach((item, index) => {
         if (item.metadata?.localBlobID) {
-          const options = {
+          const blobReference = {
             localBlobID: item.metadata.localBlobID,
             metadata: item.metadata,
             path: [...path, "content", index],
@@ -185,7 +185,7 @@ export const collectLocalBlobAttachments = (chat) => {
               (contentPart) => contentPart.metadata?.localBlobID === item.metadata.localBlobID,
             );
             if (pluginResponseDataContentIndex !== -1) {
-              options.duplicateBlobPath = [
+              blobReference.duplicateBlobPath = [
                 ...path,
                 "pluginResponse",
                 "data",
@@ -194,7 +194,7 @@ export const collectLocalBlobAttachments = (chat) => {
               ];
             }
           }
-          localBlobAttachments.push(options);
+          localBlobAttachments.push(blobReference);
         }
       });
     }

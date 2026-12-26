@@ -90,15 +90,15 @@ function useInitialSyncProgress({ syncEventRef, enabled }) {
   const [isStalled, setIsStalled] = useState(false);
   useEffect(() => {
     if (!enabled) return;
-    const current = syncEventRef.current;
-    let items = [];
+    const syncEvents = syncEventRef.current;
+    let pendingEvents = [];
     let timer = null;
     const startStallTimer = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => setIsStalled(true), 3e4);
+      timer = setTimeout(() => setIsStalled(true), 30_000);
     };
     const handleSyncStarted = () => {
-      items = [];
+      pendingEvents = [];
       setProgress(initialSyncProgress);
       setSecondsRemaining(null);
       setIsStalled(false);
@@ -106,13 +106,13 @@ function useInitialSyncProgress({ syncEventRef, enabled }) {
     };
     const handleSyncProgress = (nextProgress) => {
       if (nextProgress.fraction !== null) {
-        items = appendProgressSample(items, {
+        pendingEvents = appendProgressSample(pendingEvents, {
           at: Date.now(),
           fraction: nextProgress.fraction,
         });
       }
       setProgress(nextProgress);
-      setSecondsRemaining(estimateSyncEta(items));
+      setSecondsRemaining(estimateSyncEta(pendingEvents));
       setIsStalled(false);
       if (nextProgress.phase === SYNC_PHASE.finishing) {
         clearTimeout(timer);
@@ -121,12 +121,12 @@ function useInitialSyncProgress({ syncEventRef, enabled }) {
       }
     };
     startStallTimer();
-    current.on("syncStarted", handleSyncStarted);
-    current.on("syncProgress", handleSyncProgress);
+    syncEvents.on("syncStarted", handleSyncStarted);
+    syncEvents.on("syncProgress", handleSyncProgress);
     return () => {
       clearTimeout(timer);
-      current.off("syncStarted", handleSyncStarted);
-      current.off("syncProgress", handleSyncProgress);
+      syncEvents.off("syncStarted", handleSyncStarted);
+      syncEvents.off("syncProgress", handleSyncProgress);
     };
   }, [enabled, syncEventRef]);
   return {

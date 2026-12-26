@@ -23,7 +23,7 @@ export function UserProfileImage({ className }) {
     setIsMounted(true);
   }, []);
   if (!isMounted) return null;
-  const text = (matchingUserProfile?.name ||
+  const displayName = (matchingUserProfile?.name ||
     currentUser?.profile?.firstName ||
     currentUser?.email ||
     cloudTokenPayload?.user?.email ||
@@ -49,7 +49,7 @@ export function UserProfileImage({ className }) {
       />
     );
   }
-  if (text) {
+  if (displayName) {
     return (
       <AvatarFrame
         style={{
@@ -60,7 +60,9 @@ export function UserProfileImage({ className }) {
           className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
         )}
       >
-        <div className="text-xl font-extrabold">{text.toUpperCase()}</div>
+        <div className="text-xl font-extrabold">
+          {displayName.toUpperCase()}
+        </div>
       </AvatarFrame>
     );
   }

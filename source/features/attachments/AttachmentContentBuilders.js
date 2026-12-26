@@ -51,7 +51,7 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
       );
       fileAsDataURL = await readFileAsDataURL(blob);
     }
-    const options = {
+    const attachment = {
       id: attachmentID,
       includeFullText: true,
       name: blob.name,
@@ -88,7 +88,7 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
         console.error("Error getting image dimensions", error);
       }
       return buildImageAttachment({
-        ...options,
+        ...attachment,
         id: uuidv4(),
         width: rect?.width,
         height: rect?.height,
@@ -103,7 +103,7 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
       if (pdfText.state === "success") {
         const content = pdfText.content;
         return buildFileAttachment({
-          ...options,
+          ...attachment,
           fileFormat: DOCUMENT_FILE_FORMAT.PDF,
           characters: content?.length,
           totalLines: splitLines(content).length,
@@ -113,7 +113,7 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
         });
       }
       return buildFileAttachment({
-        ...options,
+        ...attachment,
         fileFormat: DOCUMENT_FILE_FORMAT.PDF,
         thumbnailBase64: pdfText.thumbnailBase64,
         numPages: pdfText.numPages,
@@ -121,13 +121,13 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
     }
     if (detectedFormat === DOCUMENT_FILE_FORMAT.PPTX) {
       const { pptxToText } = await import("./pptxToText.js");
-      const list = await pptxToText(await blob.arrayBuffer());
+      const slidesText = await pptxToText(await blob.arrayBuffer());
       return buildFileAttachment({
-        ...options,
+        ...attachment,
         fileFormat: detectedFormat,
-        characters: list.length,
-        totalLines: splitLines(list).length,
-        estimatedTokens: estimateTokenCountMemoized(list),
+        characters: slidesText.length,
+        totalLines: splitLines(slidesText).length,
+        estimatedTokens: estimateTokenCountMemoized(slidesText),
       });
     }
     if (detectedFormat === DOCUMENT_FILE_FORMAT.DOCX) {
@@ -140,7 +140,7 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
         if (rawText?.value) {
           const rawTextValue = rawText.value;
           return buildFileAttachment({
-            ...options,
+            ...attachment,
             fileFormat: DOCUMENT_FILE_FORMAT.DOCX,
             characters: rawTextValue.length,
             totalLines: splitLines(rawTextValue).length,
@@ -158,18 +158,18 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
         const { read, utils } = await import("xlsx");
         const buffer = await blob.arrayBuffer();
         const workbook = read(buffer);
-        let list = "";
+        let workbookText = "";
         workbook.SheetNames.forEach((sheetName) => {
           const sheet = workbook.Sheets[sheetName];
           const sheetText = utils.sheet_to_txt(sheet);
-          list += sheetText;
+          workbookText += sheetText;
         });
         return buildFileAttachment({
-          ...options,
+          ...attachment,
           fileFormat: DOCUMENT_FILE_FORMAT.XLSX,
-          characters: list.length,
-          totalLines: splitLines(list).length,
-          estimatedTokens: estimateTokenCountMemoized(list),
+          characters: workbookText.length,
+          totalLines: splitLines(workbookText).length,
+          estimatedTokens: estimateTokenCountMemoized(workbookText),
         });
       } catch (error) {
         console.error("Error on parsing .xlsx file", error);
@@ -179,14 +179,14 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
     const fileContent = await readFileContent(blob);
     if (typeof fileContent == "string")
       return buildFileAttachment({
-        ...options,
+        ...attachment,
         fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
         characters: fileContent?.length,
         totalLines: splitLines(fileContent).length,
         estimatedTokens: estimateTokenCountMemoized(fileContent),
       });
     return buildFileAttachment({
-      ...options,
+      ...attachment,
       fileFormat: "unknown",
     });
   } catch (error) {
@@ -200,7 +200,7 @@ export const fileToAttachment = async (blob, { saveBlob }) => {
 export async function readFileContent(dataUrlToFileResult) {
   return new Promise(
     dataUrlToFileResult.type?.startsWith("text/") ||
-    items.includes(
+    OFFICE_EXTENSIONS.includes(
       dataUrlToFileResult.name.slice(dataUrlToFileResult.name.lastIndexOf(".")),
     )
       ? (resolveFile) => {
@@ -258,7 +258,7 @@ export function readFileAsDataURL(blob) {
   });
 }
 
-const items = [
+const OFFICE_EXTENSIONS = [
   ".docx",
   ".csv",
   ".md",
@@ -286,10 +286,10 @@ export const getExtensionFromMimeType = (mimeType) => {
 
 export const arrayBufferToBase64 = (buffer) => {
   const uint8Array = new Uint8Array(buffer);
-  let text = "";
+  let binaryText = "";
   for (let index = 0; index < uint8Array.byteLength; index++)
-    text += String.fromCharCode(uint8Array[index]);
-  return btoa(text);
+    binaryText += String.fromCharCode(uint8Array[index]);
+  return btoa(binaryText);
 };
 
 export function dataUrlToFile(text, metadataName = "") {
@@ -311,9 +311,9 @@ export function dataUrlToFile(text, metadataName = "") {
 
 function getBase64Text(plainText) {
   const encoded = new TextEncoder().encode(plainText);
-  let text = "";
-  for (const item of encoded) text += String.fromCharCode(item);
-  return btoa(text);
+  let binaryText = "";
+  for (const item of encoded) binaryText += String.fromCharCode(item);
+  return btoa(binaryText);
 }
 
 export const textToBase64 = (thoughtSignature, mimeType = "text/plain") => {

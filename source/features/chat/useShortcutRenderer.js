@@ -10,12 +10,12 @@ export function useShortcutRenderer() {
   };
   return {
     renderShortcut: (shortcutName) => {
-      let text = "mod";
+      let modifierKey = "mod";
       if (!["search", "sidebar"].includes(shortcutName)) {
-        text += "+alt";
+        modifierKey += "+alt";
       }
-      text += `+${shortcuts[shortcutName]}`;
-      return text
+      modifierKey += `+${shortcuts[shortcutName]}`;
+      return modifierKey
         .replace("mod", isMacOS() ? "⌘" : "Ctrl")
         .replace("alt", isMacOS() ? "⌥" : "Alt")
         .replace("shift", isMacOS() ? "⇧" : "Shift")

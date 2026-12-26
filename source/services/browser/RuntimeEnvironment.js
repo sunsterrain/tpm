@@ -1,15 +1,15 @@
 import SharedEnvironment from "../api/SharedEnvironment.js";
 
-const items = ["development", "staging", "production"];
+const APP_ENVIRONMENTS = ["development", "staging", "production"];
 const getAppEnv = () => {
   const APP_ENV =
     SharedEnvironment.sharedEnv.APP_ENV ||
     SharedEnvironment.sharedEnv.NEXT_PUBLIC_APP_ENV ||
     "";
   if (!APP_ENV) return "production";
-  if (!items.includes(APP_ENV))
+  if (!APP_ENVIRONMENTS.includes(APP_ENV))
     throw Error(
-      `APP_ENV must be one of ${items.join(", ")}, got "${APP_ENV}".`,
+      `APP_ENV must be one of ${APP_ENVIRONMENTS.join(", ")}, got "${APP_ENV}".`,
     );
   return APP_ENV;
 };
@@ -18,8 +18,8 @@ export const isProduction = () => getAppEnv() === "production";
 export const isDevelopment = () => getAppEnv() === "development";
 export const getBillingEnvironment = () =>
   isProduction() ? "production" : "sandbox";
-const text = "https://www.typingmind.com";
-const url = "http://localhost:8151";
+const PRODUCTION_ORIGIN = "https://www.typingmind.com";
+const LOCAL_API_ORIGIN = "http://localhost:8151";
 const getConfiguredURL = (configuredURL) =>
   String(configuredURL || "").replace(/\/+$/, "");
 
@@ -28,7 +28,9 @@ export const getIndividualAppUrl = () => {
     SharedEnvironment.sharedEnv.INDIVIDUAL_APP_URL ||
       SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
   );
-  return configuredURL || (isDevelopment() ? url : text);
+  return (
+    configuredURL || (isDevelopment() ? LOCAL_API_ORIGIN : PRODUCTION_ORIGIN)
+  );
 };
 
 const getURLOrigin = (url) => {
@@ -105,4 +107,6 @@ export const getTrackingApiOrigin = () => {
 };
 
 export const isOwnAppUrl = (origin) =>
-  [text, url, getIndividualAppUrl()].map(getURLOrigin).includes(origin);
+  [PRODUCTION_ORIGIN, LOCAL_API_ORIGIN, getIndividualAppUrl()]
+    .map(getURLOrigin)
+    .includes(origin);

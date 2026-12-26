@@ -50,26 +50,29 @@ export function ChatRightPanel({ open, children, maxWidth }) {
     resizeObserver.observe(parentElement);
     return () => resizeObserver.disconnect();
   }, [panelElement]);
-  const number = Math.max(
+  const maxPanelWidth = Math.max(
     0,
-    Math.min(panelContent?.maxWidth ?? 1 / 0, availableWidth - 360),
+    Math.min(panelContent?.maxWidth ?? Infinity, availableWidth - 360),
   );
-  const minWidth = Math.min(320, number);
+  const minWidth = Math.min(320, maxPanelWidth);
   const clampWidth = (width) =>
-    Math.round(Math.max(minWidth, Math.min(number, width)));
+    Math.round(Math.max(minWidth, Math.min(maxPanelWidth, width)));
   const requestedWidth = panelContent?.width;
-  const amount =
+  const defaultWidth =
     Number.isFinite(requestedWidth) && requestedWidth > 0
       ? requestedWidth
       : availableWidth / 2;
-  const clampedWidth = clampWidth(width ?? amount);
+  const clampedWidth = clampWidth(width ?? defaultWidth);
   const handleLostPointerCapture = (event) => {
-    const current = resizeStartRef.current;
-    if (current && current.pointerId === event.pointerId) {
+    const resizeStart = resizeStartRef.current;
+    if (resizeStart && resizeStart.pointerId === event.pointerId) {
       resizeStartRef.current = null;
       setWidth(null);
-      if (event.type === "pointerup" && current.width !== current.startWidth) {
-        setChatRightPanelWidth(clampWidth(current.width));
+      if (
+        event.type === "pointerup" &&
+        resizeStart.width !== resizeStart.startWidth
+      ) {
+        setChatRightPanelWidth(clampWidth(resizeStart.width));
       }
     }
   };
@@ -101,7 +104,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           })}
           aria-orientation="vertical"
           aria-valuemin={minWidth}
-          aria-valuemax={Math.round(number)}
+          aria-valuemax={Math.round(maxPanelWidth)}
           aria-valuenow={clampedWidth}
           tabIndex={open ? 0 : -1}
           onPointerDown={(event) => {
@@ -121,13 +124,16 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             setWidth(width);
           }}
           onPointerMove={(event) => {
-            const current = resizeStartRef.current;
-            if (!current || current.pointerId !== event.pointerId) return;
+            const resizeStart = resizeStartRef.current;
+            if (!resizeStart || resizeStart.pointerId !== event.pointerId)
+              return;
             const dragDistance = RightToLeftLayoutUtilities(
-              event.clientX - current.startX,
+              event.clientX - resizeStart.startX,
             );
-            current.width = clampWidth(current.startWidth - dragDistance);
-            setWidth(current.width);
+            resizeStart.width = clampWidth(
+              resizeStart.startWidth - dragDistance,
+            );
+            setWidth(resizeStart.width);
           }}
           onPointerUp={handleLostPointerCapture}
           onPointerCancel={handleLostPointerCapture}
@@ -143,14 +149,14 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             }
             if (resizeStartRef.current) return;
             const resizeStep = event.shiftKey ? 50 : 10;
-            const text = isRtlDocument() ? "ArrowRight" : "ArrowLeft";
+            const growKey = isRtlDocument() ? "ArrowRight" : "ArrowLeft";
             const shrinkKey = isRtlDocument() ? "ArrowLeft" : "ArrowRight";
-            if (event.key === text) width = clampedWidth + resizeStep;
+            if (event.key === growKey) width = clampedWidth + resizeStep;
             else if (event.key === shrinkKey) width = clampedWidth - resizeStep;
             else if (event.key === "Home") width = minWidth;
             else {
               if (event.key !== "End") return;
-              width = number;
+              width = maxPanelWidth;
             }
             event.preventDefault();
             setChatRightPanelWidth(clampWidth(width));

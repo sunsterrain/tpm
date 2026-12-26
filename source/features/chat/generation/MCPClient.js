@@ -35,14 +35,14 @@ export class MCPClient {
     this.sseReconnecting = false;
     this.sseReconnectAttempts = 0;
     this.maxReconnectAttempts = 10;
-    this.sseReconnectDelay = 1e3;
+    this.sseReconnectDelay = 1000;
     this.sseReconnectTimeout = null;
     this.sseShouldReconnect = true;
     this.lastEventID = null;
   }
   _getCommandID = () =>
     this.useNumericCommandID
-      ? Date.now() + Math.floor(1e3 * Math.random())
+      ? Date.now() + Math.floor(1000 * Math.random())
       : uuidv4();
   _buildHeaders = async () => {
     this.cachedAccessToken =
@@ -275,7 +275,7 @@ export class MCPClient {
   };
   _parseSSEStream = async (reader, { onEvent, onDone, onError }) => {
     const textDecoder = new TextDecoder();
-    let text = "";
+    let pendingText = "";
     let eventName = "message";
     let items = [];
     let lastEventID = null;
@@ -284,12 +284,12 @@ export class MCPClient {
       let fieldValue;
       if (line === "") {
         if (items.length > 0) {
-          const joined = items.join("\n");
+          const eventData = items.join("\n");
           try {
-            const parsed = JSON.parse(joined);
+            const parsed = JSON.parse(eventData);
             onEvent(eventName, parsed, lastEventID);
           } catch (error) {
-            onEvent(eventName, joined, lastEventID);
+            onEvent(eventName, eventData, lastEventID);
           }
         }
         eventName = "message";
@@ -328,11 +328,11 @@ export class MCPClient {
           onDone?.();
           break;
         }
-        text += textDecoder.decode(chunk, {
+        pendingText += textDecoder.decode(chunk, {
           stream: true,
         });
-        const parts = text.split(/\r\n|\r|\n/);
-        text = parts.pop() || "";
+        const parts = pendingText.split(/\r\n|\r|\n/);
+        pendingText = parts.pop() || "";
         for (const item of parts) processLine(item);
       }
     } catch (error) {
@@ -405,7 +405,7 @@ export class MCPClient {
             Error(`SSE response timeout for command ${pendingSSEResponse}`),
           );
         }
-      }, 6e4);
+      }, 60_000);
       this.pendingSSEResponses.set(pendingSSEResponse, {
         resolve: (result) => {
           clearTimeout(timeoutID);
@@ -444,14 +444,14 @@ export class MCPClient {
     this.sseReconnectAttempts++;
     const reconnectDelay = Math.min(
       this.sseReconnectDelay * Math.pow(2, this.sseReconnectAttempts - 1),
-      3e4,
+      30_000,
     );
     this.sseReconnectTimeout = setTimeout(async () => {
       try {
         this.sseSessionEndpoint = "";
         await this._initiateSSEStream();
         this.sseReconnectAttempts = 0;
-        this.sseReconnectDelay = 1e3;
+        this.sseReconnectDelay = 1000;
         this.sseReconnecting = false;
       } catch (error) {
         console.error("SSE reconnection attempt failed:", error);
@@ -471,7 +471,7 @@ export class MCPClient {
     if (this.sseReader) return;
     this.cachedAccessToken =
       this.cachedAccessToken || (await this.getAccessToken());
-    const options = {
+    const requestHeaders = {
       Accept: "text/event-stream",
       ...(this.userHeaders || {}),
       ...(this.cachedAccessToken
@@ -487,7 +487,7 @@ export class MCPClient {
     };
     const response = await this.fetchFn(this.url, {
       method: "GET",
-      headers: options,
+      headers: requestHeaders,
     });
     if (!response.ok) {
       console.error("SSE stream failed:", response.status);
@@ -499,7 +499,7 @@ export class MCPClient {
     const reader = response.body.getReader();
     this.sseReader = reader;
     this.sseReconnectAttempts = 0;
-    this.sseReconnectDelay = 1e3;
+    this.sseReconnectDelay = 1000;
     this.sseReconnecting = false;
     this.sseShouldReconnect = true;
     try {

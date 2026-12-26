@@ -50,7 +50,7 @@ export function CloudLoginForm({
     requestLoginSend,
     handleError,
     verifyLogin,
-    handleChangeLocale,
+    signInWithPasskey,
     createPasskey,
   } = useCloudLogin({ defaultEmail, onLoggedIn, i18n });
   return (
@@ -186,7 +186,7 @@ export function CloudLoginForm({
                   data-element-id="login-passkey-button"
                   onClick={() => {
                     cancelQueuedSend();
-                    handleChangeLocale();
+                    signInWithPasskey();
                   }}
                   disabled={isSubmitting}
                   fullWidth

@@ -23,7 +23,7 @@ import {
 } from "./MemoryDetailDialogElements.jsx";
 import { useFolderList } from "../chat/history/chatListPreferences.js";
 
-const options = {
+const SCOPE_DETAILS = {
   global: {
     Icon: GlobeIcon,
     className: "bg-green-50 text-green-500 dark:bg-green-500/10",
@@ -55,18 +55,18 @@ export function MemoryDetailDialog({ memory, open, setOpen }) {
   const chatRuntimeContext = useChatRuntimeContext();
   const systemCharacters = chatRuntimeContext?.serverHostConfig?.systemCharacters || [];
   const updatedLabel = getUpdatedLabel(memory?.updatedAt);
-  const option = options[memory?.scope] || options.global;
+  const option = SCOPE_DETAILS[memory?.scope] || SCOPE_DETAILS.global;
   const Icon = option.Icon;
-  let text = "";
+  let scopeName = "";
   if (memory?.scope === "global")
-    text = i18n._({
+    scopeName = i18n._({
       id: "2GT3Hf" /* Global */,
     });
   else if (memory?.scope === "agent") {
     const memoryAgent = [...(userCharacters || []), ...systemCharacters].find(
       (item) => item?.id === memory.entityID,
     );
-    text =
+    scopeName =
       memoryAgent?.title ||
       memoryAgent?.id ||
       i18n._({
@@ -74,7 +74,7 @@ export function MemoryDetailDialog({ memory, open, setOpen }) {
       });
   } else if (memory?.scope === "project") {
     const memoryFolder = (folderList || []).find((folder) => folder?.id === memory.entityID);
-    text =
+    scopeName =
       localizeExamplesFolderTitle(memoryFolder) ||
       memoryFolder?.id ||
       i18n._({
@@ -90,7 +90,7 @@ export function MemoryDetailDialog({ memory, open, setOpen }) {
         <Stack minZero grow>
           <MemoryDialogTitle>{memoryTitleAndDescription.title}</MemoryDialogTitle>
           <MemoryUpdatedRow>
-            {text ? <MemoryTagChip>{text}</MemoryTagChip> : null}
+            {scopeName ? <MemoryTagChip>{scopeName}</MemoryTagChip> : null}
             {updatedLabel ? (
               <Text scale="xs" tone="soft">
                 <Trans

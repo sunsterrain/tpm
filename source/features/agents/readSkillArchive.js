@@ -3,15 +3,17 @@ import {
   readSkillManifest,
   applyManifestOverrides,
 } from "./skillArchiveUtilitiesHelpers.js";
-import { handleInputZipAllPaths } from "./handleInputZipAllPaths.js";
+import { readSkillFolder } from "./readSkillFolder.js";
 
 function getSkillPrefix(items) {
   if (items.length === 0) return "";
   const parts = items[0].split("/");
   if (parts.length < 2) return "";
-  const part = parts[0];
-  return items.every((item) => item === part || item.startsWith(part + "/"))
-    ? part + "/"
+  const rootFolder = parts[0];
+  return items.every(
+    (item) => item === rootFolder || item.startsWith(rootFolder + "/"),
+  )
+    ? rootFolder + "/"
     : "";
 }
 
@@ -25,7 +27,7 @@ export const readSkillArchive = async ({ file }) => {
       : (file.name || "").replace(/\.zip$/i, "");
     return [
       applyManifestOverrides(
-        await handleInputZipAllPaths({
+        await readSkillFolder({
           inputZip,
           allPaths,
           skillPrefix,
@@ -43,14 +45,14 @@ export const readSkillArchive = async ({ file }) => {
         .map((item) => item.slice(0, -9)),
     ),
   ];
-  const list = "skills/";
+  const SKILLS_FOLDER = "skills/";
   const skillPaths = allPaths.some((path) =>
-    path.slice(skillPrefix.length).startsWith(list),
+    path.slice(skillPrefix.length).startsWith(SKILLS_FOLDER),
   )
     ? skillFolderPaths.filter((skillFolderPath) => {
-        if (!skillFolderPath.startsWith(list)) return false;
-        const sliced = skillFolderPath.slice(list.length);
-        return sliced.length > 0 && !sliced.includes("/");
+        if (!skillFolderPath.startsWith(SKILLS_FOLDER)) return false;
+        const skillFolderName = skillFolderPath.slice(SKILLS_FOLDER.length);
+        return skillFolderName.length > 0 && !skillFolderName.includes("/");
       })
     : skillFolderPaths.filter(
         (skillFolderPath) =>
@@ -65,7 +67,7 @@ export const readSkillArchive = async ({ file }) => {
     try {
       skillArchive.push(
         applyManifestOverrides(
-          await handleInputZipAllPaths({
+          await readSkillFolder({
             inputZip,
             allPaths,
             skillPrefix: `${skillPrefix}${item}/`,

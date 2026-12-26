@@ -19,7 +19,7 @@ export const fetchDynamicContextEndpoints = async ({
               name: endpoint.name,
               text: interpolateVariables(endpoint.staticContent, variables),
             };
-          const endpointVariables = await handleEndpointVariables({
+          const endpointVariables = await requestDynamicContext({
             endpoint,
             variables,
             withCache,
@@ -48,7 +48,7 @@ export const fetchDynamicContextEndpoints = async ({
     )
     .join("\n");
 
-export const handleEndpointVariables = async ({
+export const requestDynamicContext = async ({
   endpoint,
   variables = {},
   withCache,
@@ -127,12 +127,14 @@ export const handleEndpointVariables = async ({
       if (!(await isPublicUrl(endpointURL)))
         throw Error(`URL not allowed for endpoint ${endpoint.name} (${endpointURL})`);
       const url = await fetchUrl(endpointURL, options);
-      const text = await url.text();
+      const responseText = await url.text();
       if (!url.ok)
         throw Error(
-          "Request failed: " + (text || "(No response)") + "\nOpen the web console for more info.",
+          "Request failed: " +
+            (responseText || "(No response)") +
+            "\nOpen the web console for more info.",
         );
-      return text;
+      return responseText;
     },
   });
 };

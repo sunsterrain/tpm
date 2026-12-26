@@ -20,8 +20,8 @@ import {
 
 export const readSkillMarkdownFile = async ({ file }) => {
   if (!file || typeof file.text != "function") throw Error("Please select a SKILL.md file.");
-  const text = await file.text();
-  const { frontmatter, body } = parseSkillFrontmatter(text);
+  const skillMarkdown = await file.text();
+  const { frontmatter, body } = parseSkillFrontmatter(skillMarkdown);
   const frontmatterCheck = validateSkillFrontmatter(frontmatter);
   if (!frontmatterCheck.ok)
     throw Error(`SKILL.md is invalid: ${frontmatterCheck.errors.join(" ")}`);
@@ -159,12 +159,12 @@ export const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) =
               items: skillSources,
             })
           : [];
-      const map = new Map(
+      const resultsByUUID = new Map(
         selectedSkills.map((item, index) => [item.uuid, handleItemsResult[index]]),
       );
       const installedEntries = selectedPlugins.map((item) =>
         isSkillPlugin(item)
-          ? map.get(item.uuid)
+          ? resultsByUUID.get(item.uuid)
           : {
               ...item,
               uuid: uuidv4(),

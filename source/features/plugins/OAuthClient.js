@@ -3,12 +3,9 @@ import { useMcpConnector } from "./McpConnectorProvider.jsx";
 import { useCloudToken } from "../account/useCloudToken.js";
 import { useCallback, useMemo } from "react";
 import { NoMCPConnectorError } from "../chat/generation/ModelResponse.js";
-import {
-  mcpConnectFetch,
-  getOAuthClientMetadata,
-} from "./pluginConnections.js";
+import { getOAuthClientMetadata } from "./pluginConnections.js";
 import { useUserMcpConnections } from "./useUserMcpConnections.js";
-import { handleClientInfoMcpConnection } from "./handleClientInfoMcpConnection.js";
+import { createOAuthConnection } from "./createOAuthConnection.js";
 import { useUserPreferredConnectorID } from "./pluginPreferences.js";
 import { OAuthFlowClient } from "./oAuthClientHelpers.js";
 
@@ -95,10 +92,10 @@ export function useMcpClients() {
   return {
     getClientSideMCPClient: useCallback(
       async ({ mcpConnection, key, autoDisconnect = true, fn }) => {
-        const text = `k=${key}:c=${mcpConnection.id}`;
+        const connectionKey = `k=${key}:c=${mcpConnection.id}`;
         const oAuthClientMetadata = getOAuthClientMetadata();
         const fetchFn = getFetchFn(mcpConnection);
-        const clientInfoMcpConnection = await handleClientInfoMcpConnection({
+        const oauthConnection = await createOAuthConnection({
           mcpConnection,
           getLatestMCPConnection: async () =>
             (await getLatestConnections()).find(
@@ -121,13 +118,13 @@ export function useMcpClients() {
             );
           },
           saveSessionData: async (sessionData) => {
-            oauthSessions[text] = sessionData;
+            oauthSessions[connectionKey] = sessionData;
           },
-          getSessionData: async () => oauthSessions[text],
+          getSessionData: async () => oauthSessions[connectionKey],
         });
-        const result = await fn(clientInfoMcpConnection);
+        const result = await fn(oauthConnection);
         if (autoDisconnect) {
-          clientInfoMcpConnection.disconnect();
+          oauthConnection.disconnect();
         }
         return result;
       },

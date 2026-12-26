@@ -33,7 +33,7 @@ export function ShareAgent({
   const { allPlugins } = useAvailablePlugins();
   const isSharingNotAllowed = !chatRuntimeContext.userCanUse("share");
   const buildSharedCharacter = () => {
-    const filtered = Object.values(character.assignedPlugins || {})
+    const sharedPlugins = Object.values(character.assignedPlugins || {})
       .filter(
         (assignedPlugin) =>
           !BuiltInPluginCatalog.find((builtInPlugin) => builtInPlugin.id === assignedPlugin.id),
@@ -42,7 +42,7 @@ export function ShareAgent({
       .filter(Boolean);
     const result = {
       ...character,
-      attachedPlugins: filtered,
+      attachedPlugins: sharedPlugins,
     };
     delete result.avatarURL;
     delete result.trainingFiles;

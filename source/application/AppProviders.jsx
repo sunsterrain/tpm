@@ -55,7 +55,7 @@ const LazySaleBanner = dynamic(
 );
 
 let isServiceWorkerSetUp = false;
-const set = new Set();
+const loadedLocales = new Set();
 const loadingLocales = new Set();
 function activateLocale(locale) {
   if (i18n.locale === locale) return;
@@ -98,8 +98,8 @@ function App({ Component, pageProps = {} } = {}) {
     }
   }
   if (hasSiteLocale) {
-    if (!(i18n.locale === siteLocale && set.has(siteLocale))) {
-      set.add(siteLocale);
+    if (!(i18n.locale === siteLocale && loadedLocales.has(siteLocale))) {
+      loadedLocales.add(siteLocale);
       i18n.load(siteLocale, siteMessages);
       i18n.activate(siteLocale, resolveLocaleAlias(siteLocale));
     }

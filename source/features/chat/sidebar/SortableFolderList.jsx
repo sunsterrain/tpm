@@ -19,36 +19,36 @@ function reorderFolders(items, { fromID, toID, position }) {
     (toID === "ROOT" && position !== "inside")
   )
     return items;
-  const set = new Set([fromID]);
+  const ancestorIDs = new Set([fromID]);
   let ancestor = targetFolder;
   while (ancestor) {
-    if (set.has(ancestor.id)) return items;
-    set.add(ancestor.id);
+    if (ancestorIDs.has(ancestor.id)) return items;
+    ancestorIDs.add(ancestor.id);
     ancestor = items.find((item) => item.id === ancestor.parentID);
   }
-  const filtered = normalizeFolderOrder(items).filter((item) => item.id !== fromID);
-  const index = filtered.findIndex((item) => item.id === toID);
-  const length = toID === "ROOT" ? filtered.length : index + Number(position !== "before");
-  filtered.splice(length, 0, {
+  const otherFolders = normalizeFolderOrder(items).filter((item) => item.id !== fromID);
+  const index = otherFolders.findIndex((item) => item.id === toID);
+  const length = toID === "ROOT" ? otherFolders.length : index + Number(position !== "before");
+  otherFolders.splice(length, 0, {
     ...movedFolder,
     parentID: toID === "ROOT" ? null : position === "inside" ? toID : targetFolder.parentID,
   });
   const folderOrder = normalizeFolderOrder(
-    filtered.map((item, index) => ({
+    otherFolders.map((item, index) => ({
       ...item,
       order: index,
     })),
   );
-  const map = new Map(items.map((item) => [item.id, item]));
-  const date = new Date();
+  const foldersByID = new Map(items.map((item) => [item.id, item]));
+  const now = new Date();
   return folderOrder.map((item) => {
-    const updatedFolder = map.get(item.id);
+    const updatedFolder = foldersByID.get(item.id);
     return item.order === updatedFolder.order &&
       (item.parentID || null) === (updatedFolder.parentID || null)
       ? updatedFolder
       : {
           ...item,
-          updatedAt: date,
+          updatedAt: now,
           syncedAt: null,
         };
   });
@@ -64,30 +64,30 @@ export const SortableFolderList = ({
   const handleDragEnd = useCallback(
     async ({ active, over }) => {
       setActiveDrag(null);
-      const current = over?.data.current;
-      if (!current?.folderID) return;
+      const dropTarget = over?.data.current;
+      if (!dropTarget?.folderID) return;
       if (active.data.current?.type === "FOLDER") {
         setFolderList((previousFolderList) =>
           reorderFolders(previousFolderList, {
             fromID: active.id,
-            toID: current.folderID,
-            position: current.position,
+            toID: dropTarget.folderID,
+            position: dropTarget.position,
           }),
         );
-        if (current.position === "inside" && current.folderID !== "ROOT") {
+        if (dropTarget.position === "inside" && dropTarget.folderID !== "ROOT") {
           setFolderOpenState((previousFolderOpenState) => ({
             ...previousFolderOpenState,
-            [current.folderID]: true,
+            [dropTarget.folderID]: true,
           }));
         }
         return;
       }
       const container = active.data.current?.container;
-      if (container && container !== current.folderID) {
+      if (container && container !== dropTarget.folderID) {
         try {
           await moveChatsToFolder(
             [active.id],
-            current.folderID === "ROOT" ? null : current.folderID,
+            dropTarget.folderID === "ROOT" ? null : dropTarget.folderID,
           );
         } catch (error) {
           console.error(error);

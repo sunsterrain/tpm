@@ -99,15 +99,15 @@ export const escapeJsonString = (text) =>
 
 export const formatBytes = (byteCount, decimals = 2) => {
   if (byteCount === 0) return "0 Bytes";
-  const unitIndex = Math.floor(Math.log(byteCount) / Math.log(1e3));
-  return `${parseFloat((byteCount / Math.pow(1e3, unitIndex)).toFixed(decimals < 0 ? 0 : decimals))} ${["Bytes", "KB", "MB", "GB", "TB"][unitIndex]}`;
+  const unitIndex = Math.floor(Math.log(byteCount) / Math.log(1000));
+  return `${parseFloat((byteCount / Math.pow(1000, unitIndex)).toFixed(decimals < 0 ? 0 : decimals))} ${["Bytes", "KB", "MB", "GB", "TB"][unitIndex]}`;
 };
 
 export const formatTokenCount = (contextLength) =>
-  contextLength >= 1e6
-    ? `${(contextLength / 1e6).toFixed(0)}M`
-    : contextLength >= 1e3
-      ? `${(contextLength / 1e3).toFixed(0)}K`
+  contextLength >= 1_000_000
+    ? `${(contextLength / 1_000_000).toFixed(0)}M`
+    : contextLength >= 1000
+      ? `${(contextLength / 1000).toFixed(0)}K`
       : contextLength;
 
 export const createShortId = () => generateNanoId(10);

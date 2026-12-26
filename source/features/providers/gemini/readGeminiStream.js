@@ -11,9 +11,9 @@ function dropUnknownOutputOrder(message) {
         .map((item) => item?.id)
         .filter(Boolean),
     );
-    const filtered = message.geminiOutputOrder.filter((item) => item?.id && set.has(item.id));
-    if (filtered.length) {
-      message.geminiOutputOrder = filtered;
+    const orderedItems = message.geminiOutputOrder.filter((item) => item?.id && set.has(item.id));
+    if (orderedItems.length) {
+      message.geminiOutputOrder = orderedItems;
     } else {
       delete message.geminiOutputOrder;
     }

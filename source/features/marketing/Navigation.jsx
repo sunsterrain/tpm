@@ -59,16 +59,16 @@ export function Navigation({
     (event) => {
       event.preventDefault();
       setIsResizing(true);
-      const elementById = document.getElementById("nav-handler");
+      const navigation = document.getElementById("nav-handler");
       const handleMousemove = (pointerEvent) => {
         const sidebarWidth = Math.min(
           700,
           Math.max(280, getDirectionalClientX(pointerEvent)),
         );
         sidebarWidthRef.current = sidebarWidth;
-        if (elementById) {
-          elementById.style.setProperty("--sidebar-width", `${sidebarWidth}px`);
-          elementById.style.setProperty(
+        if (navigation) {
+          navigation.style.setProperty("--sidebar-width", `${sidebarWidth}px`);
+          navigation.style.setProperty(
             "--current-sidebar-width",
             `${sidebarWidth}px`,
           );

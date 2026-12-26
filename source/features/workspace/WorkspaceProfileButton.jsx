@@ -33,11 +33,11 @@ export function WorkspaceProfileButton({
   const { syncError, syncLoading, syncStats } = useSession();
   const { cloudTokenPayload } = useHostedUser();
   const hasAccess = hasAPIKey || hostConfig.externalAuthConfig?.type === "setapp";
-  const amount = syncStats?.lastSyncAt
-    ? (Date.now() - new Date(syncStats.lastSyncAt).getTime()) / 6e4
+  const minutesSinceSync = syncStats?.lastSyncAt
+    ? (Date.now() - new Date(syncStats.lastSyncAt).getTime()) / 60_000
     : null;
   const needsSyncAttention =
-    hasAccess && (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5));
+    hasAccess && (!cloudTokenPayload?.user || (!syncLoading && syncError && minutesSinceSync > 5));
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <CenteredPopover>

@@ -47,7 +47,7 @@ export function renderMessageBlock(
   if (block.type === "thinking")
     return showThinkingBlock && block.thinking ? (
       <ThinkingBlockView
-        durationSeconds={Math.round((block._reasoning_finish - block._reasoning_start) / 1e3)}
+        durationSeconds={Math.round((block._reasoning_finish - block._reasoning_start) / 1000)}
         renderTextContent={renderTextContent}
         content={block.thinking}
         key={fallbackKey}

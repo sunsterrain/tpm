@@ -1,6 +1,6 @@
 import { verifyLicenseToken } from "../../account/license.js";
 import { useCallback, useRef, useEffect } from "react";
-import { interval } from "../actions/interval.js";
+import { verifyLicense as requestLicenseVerification } from "../actions/verifyLicense.js";
 
 /** Checks the license key with the server, once an hour and when the user comes back. */
 export function useLicenseCheck({
@@ -49,7 +49,7 @@ export function useLicenseCheck({
       ) {
         const exp = licensePayload?.payload?.exp;
         if (exp) {
-          const daysLeft = Math.floor((exp - Date.now() / 1e3) / 86400);
+          const daysLeft = Math.floor((exp - Date.now() / 1000) / 86400);
           console.warn(`License verification failed. Current expiration date: ${daysLeft} days. `);
           if (daysLeft < 3) {
             setIsServerLicenseExpired(true);
@@ -81,7 +81,7 @@ export function useLicenseCheck({
   ]);
   const verifyLicense = useCallback(
     (licenseKey) =>
-      interval(
+      requestLicenseVerification(
         {
           refreshLicenseStatus,
           setIsLicenseKeyDialogOpen,
@@ -102,19 +102,19 @@ export function useLicenseCheck({
       refreshLicenseStatus,
     ],
   );
-  const nowRef = useRef(Date.now());
+  const lastCheckedAtRef = useRef(Date.now());
   useEffect(() => {
     if ((serverHostConfig?.managed === true && !serverHostConfig?.requireLicenseKey) || !licenseKey)
       return;
-    const interval = () => {
-      nowRef.current = Date.now();
+    const verifyAgain = () => {
+      lastCheckedAtRef.current = Date.now();
       verifyLicense(licenseKey);
     };
-    const intervalID = setInterval(interval, 36e5);
+    const intervalID = setInterval(verifyAgain, 3_600_000);
     const handleVisibilitychange = () => {
-      const amount = Date.now() - nowRef.current;
-      if (document.visibilityState === "visible" && amount >= 6e5) {
-        interval();
+      const elapsed = Date.now() - lastCheckedAtRef.current;
+      if (document.visibilityState === "visible" && elapsed >= 600_000) {
+        verifyAgain();
       }
     };
     document.addEventListener("visibilitychange", handleVisibilitychange);

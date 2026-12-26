@@ -5,7 +5,7 @@ import { isSkillPlugin } from "../agents/skills.js";
 import { createSerialQueue } from "../../shared/utils/asyncTasks.js";
 import { isDeepEqual } from "../../shared/utils/data.js";
 
-const text = "TM_useInstalledPlugins";
+const INSTALLED_PLUGINS_KEY = "TM_useInstalledPlugins";
 const UPDATE_INSTALLED_PLUGINS_EVENT = "update-user-installed-plugins";
 const serialQueue = createSerialQueue();
 export const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
@@ -19,9 +19,9 @@ export const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
     );
     const handleSerialQueue = () =>
       serialQueue(async () => {
-        const items = await getAppStorage().get(text);
+        const savedPlugins = await getAppStorage().get(INSTALLED_PLUGINS_KEY);
         const nextPlugins =
-          items?.map((item) => {
+          savedPlugins?.map((item) => {
             if (isSkillPlugin(item)) return item;
             const builtInPlugin =
               builtInPluginsByUUID[item.sourceUUID || item.uuid];
@@ -53,13 +53,14 @@ export const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
     useCallback(
       (pluginsOrUpdater) =>
         serialQueue(async () => {
-          const storedPlugins = (await getAppStorage().get(text)) || [];
+          const storedPlugins =
+            (await getAppStorage().get(INSTALLED_PLUGINS_KEY)) || [];
           const nextPlugins =
             typeof pluginsOrUpdater == "function"
               ? pluginsOrUpdater(storedPlugins)
               : pluginsOrUpdater;
           setInstalledPlugins(nextPlugins);
-          await getAppStorage().set(text, nextPlugins);
+          await getAppStorage().set(INSTALLED_PLUGINS_KEY, nextPlugins);
           window.dispatchEvent(new Event(UPDATE_INSTALLED_PLUGINS_EVENT));
         }),
       [],

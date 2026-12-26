@@ -16,9 +16,9 @@ export function ProviderCardLayout({
   requiredInputID,
   requiredSettings,
   provider,
-  centeredRowNode,
-  stackNode,
-  rowNode,
+  statusOrMenu,
+  requiredFields,
+  editActions,
 }) {
   const { i18n, _: translate } = useLingui();
   return (
@@ -64,15 +64,15 @@ export function ProviderCardLayout({
             <ExternalLinkIcon className="w-4 h-4" />
           </GuideIconLink>
         ) : null}
-        {centeredRowNode ? (
+        {statusOrMenu ? (
           <Box noShrink ms="auto" className="md:hidden">
-            {centeredRowNode}
+            {statusOrMenu}
           </Box>
         ) : null}
       </Row>
       <Row minZero grow gap="2">
-        {stackNode}
-        {rowNode}
+        {requiredFields}
+        {editActions}
       </Row>
     </Column>
   );

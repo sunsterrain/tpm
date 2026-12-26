@@ -5,10 +5,10 @@ import * as CryptoJsEncHex from "crypto-js/enc-hex";
 import md5 from "md5";
 
 export const decryptPayload = (text, passphrase) => {
-  let replaced = text.replace("encrypted-", "");
-  replaced = replaced.substring(0, replaced.length - 5);
+  let encryptedText = text.replace("encrypted-", "");
+  encryptedText = encryptedText.substring(0, encryptedText.length - 5);
   return CryptoJsAes.default
-    .decrypt(replaced, passphrase)
+    .decrypt(encryptedText, passphrase)
     .toString(CryptoJsEncUtf8.default);
 };
 

@@ -21,7 +21,7 @@ export function useActivePromotion() {
     if (!nextPromotionChangeTime) return;
     const timeoutID = setTimeout(
       () => setStartsAt(Date.now()),
-      Math.min(nextPromotionChangeTime - startsAt, 864e5),
+      Math.min(nextPromotionChangeTime - startsAt, 86_400_000),
     );
     return () => clearTimeout(timeoutID);
   }, [startsAt]);

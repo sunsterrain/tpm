@@ -13,7 +13,7 @@ export function ResponseTimestampDetails({ message, createdAtLabel, editedAt, pi
         anchorSelect={`#message-timestamp-${message.uuid}`}
         place="top"
         style={{
-          zIndex: 1e3,
+          zIndex: 1000,
         }}
       >
         <Stack textSize="xs" textAlign="start">

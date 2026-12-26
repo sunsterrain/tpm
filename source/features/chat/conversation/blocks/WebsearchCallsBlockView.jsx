@@ -100,15 +100,15 @@ function translateSearchDescription({ description, i18n }) {
 
 export function WebsearchCallsBlockView({ calls }) {
   const { i18n, _ } = useLingui();
-  const items = Array.isArray(calls) ? calls.filter(Boolean) : [];
-  if (!items.length) return null;
+  const callList = Array.isArray(calls) ? calls.filter(Boolean) : [];
+  if (!callList.length) return null;
   const webSearchTool =
     (getProviderTools() || []).find(
       (providerTool) => providerTool.providerToolID === "PROVIDER_WEB_SEARCH",
     ) || null;
   return (
     <Stack data-element-id="websearch-calls-block" mb="2">
-      {items.map((item, index) => {
+      {callList.map((item, index) => {
         const description = typeof item?.description == "string" ? item.description : "";
         const query = typeof item?.query == "string" ? item.query : "";
         const status = typeof item?.status == "string" ? item.status : "";

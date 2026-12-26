@@ -7,11 +7,13 @@ class PluginFunctionValidationError extends Error {
   }
 }
 
-const text =
+const GITHUB_REPOSITORY_PATTERN =
   "^https://github.com/([^\\s\\/\\?]+)/([^\\s\\/\\?]+)((/[^\\s\\/\\?]+)*)/?(\\?[^\\s]*)?$";
 
-const regExp = new RegExp(text);
-const pattern = RegExp(`https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${text})`);
+const regExp = new RegExp(GITHUB_REPOSITORY_PATTERN);
+const pattern = RegExp(
+  `https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${GITHUB_REPOSITORY_PATTERN})`,
+);
 
 const fetchPluginFromGithub = async (githubURL, pluginOverrides) => {
   const repositoryPath = regExp.test(githubURL)

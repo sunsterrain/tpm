@@ -152,7 +152,7 @@ export function ChatLimitsDialog({ open, setOpen, modelID, characterID, pluginUU
     try {
       setIsLoading(true);
       setErrorText("");
-      const uRLSearchParams = new URLSearchParams(
+      const urlSearchParams = new URLSearchParams(
         Object.entries({
           characterID,
           modelID,
@@ -162,7 +162,7 @@ export function ChatLimitsDialog({ open, setOpen, modelID, characterID, pluginUU
           .map(([paramName, paramValue]) => [paramName, String(paramValue)]),
       );
       const response = await fetch(
-        `/api/hosted-users/applicable-limits?${uRLSearchParams.toString()}`,
+        `/api/hosted-users/applicable-limits?${urlSearchParams.toString()}`,
       ).then((response) => response.json());
       setApplicableLimits(response?.applicableLimits || []);
     } catch (error) {

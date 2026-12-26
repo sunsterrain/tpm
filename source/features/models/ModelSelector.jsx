@@ -31,7 +31,7 @@ export function ModelSelector({
   const chosenModel =
     allModels.find((allModel) => allModel.id === model) || allModels[0];
   const [inputText, setInputText] = useState("");
-  const items = useMemo(
+  const matchingModels = useMemo(
     () => filterByTitleSearch(allModels, inputText),
     [inputText, allModels],
   );
@@ -107,7 +107,7 @@ export function ModelSelector({
         }}
       >
         <Stack overflow="auto" scrollbar>
-          {items.map((item) => (
+          {matchingModels.map((item) => (
             <SelectorOption
               data-element-id="model-picker-model-item"
               data-element-key={item.id}
@@ -141,7 +141,7 @@ export function ModelSelector({
               )}
             </SelectorOption>
           ))}
-          {items.length === 0 && inputText !== "" && (
+          {matchingModels.length === 0 && inputText !== "" && (
             <SearchEmptyNote>
               <Trans id="ensdru" /* Nothing found for */ />
               {' "'}

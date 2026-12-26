@@ -17,7 +17,7 @@ import { Box } from "../../shared/ui/Box.jsx";
 import { List } from "../../shared/ui/List.jsx";
 import { SecuritySettingRow } from "./ui/SecuritySettingRow.jsx";
 
-const options = {
+const DATE_FORMAT = {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -35,7 +35,7 @@ export function PasskeyManagement({
   const registeredPasskeys = passkeys.items || [];
   const hasReachedLimit = registeredPasskeys.length >= passkeys.max;
   const showEmptyState = registeredPasskeys.length === 0 && canUsePasskeysHere;
-  const formatDate = (createdAt) => i18n.date(new Date(createdAt), options);
+  const formatDate = (createdAt) => i18n.date(new Date(createdAt), DATE_FORMAT);
   let addPasskeyHint = null;
   if (canUsePasskeysHere) {
     if (passkeys.canAddHere) {

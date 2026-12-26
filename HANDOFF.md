@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2818 files, 0 audit issues, 0 orphans, digest `e04cf09ec7e7894a286d3653612d8dc46396d72fd5d344249ff61c5319152b58`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2876 files, 0 audit issues, 0 orphans, digest `2c8a7df1d2a4ef5084d29c3ea7d795bdcf03df758e7e06281b16981ef8470587`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -30,10 +30,11 @@ npm run build
 npm start
 ```
 
-Open **http://localhost:3000**. In another terminal run `npm run test-start` with the server on port 3000. For development use `npm run dev`.
+Open **http://localhost:3000**. `npm run test-start` checks that the app starts: it uses the app on port 3000 if one is running, otherwise it starts one and stops it again. For development use `npm run dev`.
 
 | Check | What it does | Needs |
 |---|---|---|
+| `npm run test-all` | Runs all the tests below that open the app, plus the unit tests and the sweep, at the same time. Prints what has finished, and at the end the output of those that failed, ready to paste. With this much running at once a slow computer can cause a timeout: run a failed test alone before looking for a fault in the code | a build, `../src`; port 3000 is used for the start check |
 | `npm run test-unit` | Unit tests | a build (three tests read `source/out`); some are skipped without `../src` |
 | `npm run audit-source` | Every import resolves, no missing names | |
 | `npm run orphans -- --strict` | No file is unreachable from a page | |
@@ -156,9 +157,9 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Build and run every test on `tpm-rebuild-19.zip`.** Every test passed for the owner on `tpm-rebuild-18.zip`. Since then about 600 files changed and nothing has been built. See "Checked" and "Not run" in section 24.
-2. **Try by hand what no test covers.** From this round: plugins (web request, JavaScript, MCP, image cards), the custom model editor with "test capabilities", skills import, billing, shared links, several answers side by side, the attachment viewer and downloads, two-factor and organization login, cloud files. From earlier rounds: the canvas editor, highlighted matches in chat search, importing and resetting settings, sync between two devices, voice recording.
-3. **The largest functions.** About 40 have 250 to 401 lines, the largest is `useChatWorkspaceView` (401). Next: `AccountSecurity` (363), `useChatComposerState` (363), `useWorkspaceSession` (360), `ChatSidebar` (356), `chatWorkspaceMountEffect` (354), `PageMetadata` (352), `AgentEditor` (347), `useOrganizationSignIn` (344), `migrateBlobStorage` (335), `MessageHistory` (334), `useAgentEditorState` (325). `ConversationMessages` (372) is mostly the props it hands on and can stay. Small leftovers: raw class strings in `NavigationSidebarLayout`, `PinnedCharacterGrid`, `OnboardingChecklistPanel` and `SidebarSearchBar`, the "Sure?" confirm wrappers, and some locals called `filtered`, `sliced`, `replaced` or `...Node`.
+1. **Build and run every test on `tpm-rebuild-20.zip`.** It contains update 19 as well. The last tree the owner tested is `tpm-rebuild-18.zip`; nothing has been built since. See "Checked" and "Not run" below.
+2. **Try by hand what no test covers.** First: add a passkey (account security and the two-factor setup form) and passkey autofill on organisation sign-in, see "Bug fixed" below. Then: folders and swipe in the chat sidebar, agent editor, plugin editor, custom model test and save, canvas toolbar, voice recording, provider settings, licence check at startup, pricing table.
+3. **Functions over 250 lines.** Ten are left on purpose because they only wire pieces together or read well from top to bottom: `ConversationMessages`, `useChatComposerState`, `useWorkspaceSession`, `useChatWorkspaceView`, `ChatComposer`, `useAgentEditorState`, `sync`, `ChatSidebar`, `tools/run`, `useCustomModelForm`.
 4. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
 5. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
@@ -458,7 +459,22 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
 
-### Last round: repeated markup, screens and the plugin runner (`tpm-rebuild-19.zip`)
+### Last round: large functions, names and a passkey bug (`tpm-rebuild-20.zip`)
+
+**Bug fixed.** Two functions of `@simplewebauthn/browser` were swapped in the rebuild from the start. `features/account/registerPasskey.js` and `features/authentication/MfaProofForm.jsx` called the "does this browser support autofill" check instead of `startRegistration`, so a passkey could not be added. `features/organization/useOrganizationSignIn.js` had it the other way round, so passkey autofill never started. Confirmed against the original export (`1gq3qq9b0opqh.js`: module 381705 is `startRegistration`, 877834 is `browserSupportsWebAuthnAutofill`). All other named imports from packages were looked through and fit their use.
+
+| Area | What changed |
+|---|---|
+| Large screens and hooks | Split into named parts next to the screen they belong to; ten functions over 250 lines are left on purpose |
+| Workspace | `useWorkspaceData`, `useWorkspaceActions`, `useWorkspaceChatActions`, `useWorkspaceChatItemActions`, `actions/subscribeToSyncEvents.js` |
+| Repeated markup | Pricing table, provider cards, pinned agents and onboarding checklist use one component with parameters. Four small pairs of similar markup are left in the whole app |
+| Variables | About 580 local variables called `filtered`, `items`, `map`, `text`, `sliced` and so on are named after what they hold |
+| Functions | 33 functions named after their inputs are named after what they do (`handleStoreQuery` is `searchMemories`), see `docs/RENAMES.md` |
+| Numbers | 448 shortened numbers are written out (`1e3` is `1000`, `0x3200000` is `50 * 1024 * 1024`) |
+
+**Compared old against new:** the storage migration for attachments (4,000 random cases, equal apart from repeated ids in one console line). The name and number changes were compared as syntax trees: only names, number spelling and import paths differ.
+
+### Earlier round: repeated markup, screens and the plugin runner (`tpm-rebuild-19.zip`)
 
 | Area | Where the pieces are |
 |---|---|
@@ -555,13 +571,11 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `e04cf09ec7e7894a286d3653612d8dc46396d72fd5d344249ff61c5319152b58` (`tpm-rebuild-19.zip`). Run: `typecheck`, `audit-source` (2818 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (46257 names, 0 lost), `check-props` (38385 props, 0 lost), `check-missing-props` (3381 components, 0 missing, 152 known optional), the unit test files one by one (all pass, but against an older build where a test reads the build), and the comparisons above.
+Digest `2c8a7df1d2a4ef5084d29c3ea7d795bdcf03df758e7e06281b16981ef8470587` (`tpm-rebuild-20.zip`). Run: `typecheck`, `audit-source` (2876 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (46530 names, 0 lost), `check-props` (38520 props, 0 lost), `check-missing-props` (3414 components, 0 missing, 152 known optional).
 
 ### Not run on this tree
 
-`build`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean install.
-
-The owner reported that every test passed on `tpm-rebuild-18.zip` (digest `04c0e53e3b09867769373d42f7d434fa32b1e9d055d2ba9151cfa52c0bf13fd2`). In the sweep 60 of 61 buttons matched directly and 1 matched when it was checked again; that button had a tooltip that was still fading out, and the comparison now ignores fading tooltips. That result does not cover this tree. The owner runs builds and tests: finish the code changes, hand over the package with the commands, and wait for the results.
+`build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean install. No test creates a passkey.
 
 ### Faster sweep and account test
 
