@@ -1,6 +1,6 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { useRemindBackupDone, useLastReminded } from "./syncPreferences.js";
-import { ShieldHalfIcon, DatabaseSolidIcon } from "../../shared/icons/libraryIcons.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { useRemindBackupDone, useLastReminded } from "./syncPreferences.ts";
+import { ShieldHalfIcon, DatabaseSolidIcon } from "../../shared/icons/libraryIcons.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";

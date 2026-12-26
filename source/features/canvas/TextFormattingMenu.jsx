@@ -1,5 +1,5 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../../shared/ui/Text.jsx";

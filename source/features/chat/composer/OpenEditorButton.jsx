@@ -1,9 +1,9 @@
-import { composerActionButtonClasses } from "./composerActionButtonClasses.js";
+import { composerActionButtonClasses } from "./composerActionButtonClasses.ts";
 import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 /** Opens the draft in the full editor. Shows its name when the draft calls for it. */
 export function OpenEditorButton({ showsLabel, isHighlighted, onClick }) {

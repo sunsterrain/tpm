@@ -1,14 +1,11 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ArrowDownIcon } from "../../shared/icons/ArrowDownIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { useSession } from "../../services/sync/Session.js";
+import { useSession } from "../../services/sync/Session.ts";
 import { Trans } from "@lingui/react";
 import { InitialSync } from "./InitialSync.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import {
-  FirstSyncPopupSection,
-  PutToBackgroundSection,
-} from "./FirstSyncDialogElements.jsx";
+import { FirstSyncPopupSection, PutToBackgroundSection } from "./FirstSyncDialogElements.jsx";
 
 export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
   const { syncStatus } = useSession();

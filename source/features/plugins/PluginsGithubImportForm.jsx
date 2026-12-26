@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice.jsx";
-import PluginImportAndValidation from "./PluginImportAndValidation.js";
+import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -18,8 +18,7 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
     try {
       setErrorMessage("");
       setIsImporting(true);
-      const plugin =
-        await PluginImportAndValidation.fetchPluginFromGithub(githubURL);
+      const plugin = await PluginImportAndValidation.fetchPluginFromGithub(githubURL);
       onSuccess(plugin);
     } catch (error) {
       console.error(error);

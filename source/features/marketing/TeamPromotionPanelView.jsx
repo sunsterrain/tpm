@@ -1,4 +1,4 @@
-import { trustedBrandLogos } from "./teamPromotionPanelConstants.js";
+import { trustedBrandLogos } from "./teamPromotionPanelConstants.ts";
 import { Trans } from "@lingui/react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { PartnerLogoSprite } from "./ui/PartnerLogoSprite.jsx";

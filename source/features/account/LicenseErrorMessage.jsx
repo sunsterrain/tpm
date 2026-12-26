@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 

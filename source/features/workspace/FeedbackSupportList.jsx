@@ -1,4 +1,4 @@
-import { feedbackSupportItems } from "./feedbackSupportItems.js";
+import { feedbackSupportItems } from "./feedbackSupportItems.ts";
 import { useLingui } from "@lingui/react";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { Row } from "../../shared/ui/Row.jsx";

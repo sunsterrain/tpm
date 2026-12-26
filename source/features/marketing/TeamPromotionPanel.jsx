@@ -4,7 +4,7 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useSiteLocale } from "../../i18n/SiteLocaleHook.jsx";
 import { TeamPromotionPanelView } from "./TeamPromotionPanelView.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -52,12 +52,7 @@ export function TeamPromotionPanel({ inApp = false }) {
             }}
           />
         </UnifiedWorkspaceTitle>
-        <TeamDescription
-          className={joinClassNames(
-            "mx-auto",
-            inApp ? "dark:text-slate-200" : "",
-          )}
-        >
+        <TeamDescription className={joinClassNames("mx-auto", inApp ? "dark:text-slate-200" : "")}>
           <Trans
             id="dgEL9C"
             /* Centralized AI workspaces for any LLM. <0> Secure and private. Save your team hours per we... */ components={{

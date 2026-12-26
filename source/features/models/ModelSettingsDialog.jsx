@@ -2,14 +2,14 @@ import { InitialSystemInstructionField } from "./InitialSystemInstructionField.j
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.jsx";
 import { useEffect, useState } from "react";
-import { CheckFlatIcon } from "../../shared/icons/libraryIcons.js";
+import { CheckFlatIcon } from "../../shared/icons/libraryIcons.ts";
 import { ModelParametersEditor } from "./ModelParametersEditor.jsx";
 import { ModelSelector } from "./ModelSelector.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 
-import { parameterGroups } from "./modelDefaults.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
-import { useInstalledModels } from "./useInstalledModels.js";
+import { parameterGroups } from "./modelDefaults.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
+import { useInstalledModels } from "./useInstalledModels.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -26,10 +26,7 @@ import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { BlockFieldLabel } from "../../shared/ui/fields/BlockFieldLabel.jsx";
 import { DialogFooterButton } from "../../shared/ui/buttons/DialogFooterButton.jsx";
 import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.jsx";
-import {
-  ChatOnlyChangesNote,
-  SaveModelSettingsButton,
-} from "./ModelSettingsDialogElements.jsx";
+import { ChatOnlyChangesNote, SaveModelSettingsButton } from "./ModelSettingsDialogElements.jsx";
 
 export function ModelSettingsDialog({
   open,
@@ -48,8 +45,7 @@ export function ModelSettingsDialog({
   isMultiModelMode,
 }) {
   const currentModelID = modelInfo?.id;
-  const [draftModelParameters, setDraftModelParameters] =
-    useState(modelParameters);
+  const [draftModelParameters, setDraftModelParameters] = useState(modelParameters);
   const [draftModelID, setDraftModelID] = useState(currentModelID);
   const [inputText, setInputText] = useState(systemMessage);
   const [isStreaming, setIsStreaming] = useState(streaming);
@@ -101,9 +97,7 @@ export function ModelSettingsDialog({
                 </span>
               </DialogHeading>
               <ChatOnlyChangesNote>
-                <Trans
-                  id="P-2e0U" /* Changes are saved only for the current chat */
-                />
+                <Trans id="P-2e0U" /* Changes are saved only for the current chat */ />
               </ChatOnlyChangesNote>
             </div>
           ) : null}
@@ -111,10 +105,7 @@ export function ModelSettingsDialog({
             {isMultiModelMode ? (
               <WarningConfirmCard>
                 <Row gap="2">
-                  <InfoCircleIcon
-                    className="h-5 w-5 text-yellow-500 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <InfoCircleIcon className="h-5 w-5 text-yellow-500 shrink-0" aria-hidden="true" />
                   <YellowNoticeColumn>
                     <p>
                       <Trans
@@ -164,14 +155,11 @@ export function ModelSettingsDialog({
               <div>
                 <LinkButton
                   data-element-id="model-settings-advanced-toggle-button"
-                  onClick={() =>
-                    setIsAdvancedOpen((previousFlag) => !previousFlag)
-                  }
+                  onClick={() => setIsAdvancedOpen((previousFlag) => !previousFlag)}
                   weight="semibold"
                   cursor="pointer"
                 >
-                  {isAdvancedOpen ? "⏷" : "⏵"}{" "}
-                  <Trans id="mGLgVd" /* Advanced Model Parameters */ />
+                  {isAdvancedOpen ? "⏷" : "⏵"} <Trans id="mGLgVd" /* Advanced Model Parameters */ />
                 </LinkButton>
                 {isAdvancedOpen ? (
                   <Stack mt="2">
@@ -183,9 +171,7 @@ export function ModelSettingsDialog({
                           ...event,
                         }))
                       }
-                      supportedParameters={
-                        modelInfo?.supportedParameters || parameterGroups.global
-                      }
+                      supportedParameters={modelInfo?.supportedParameters || parameterGroups.global}
                     />
                   </Stack>
                 ) : null}

@@ -1,6 +1,6 @@
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
-import { useLastRemindedUnsyncedChats } from "./syncPreferences.js";
-import { useSession } from "../../services/sync/Session.js";
+import { useLastRemindedUnsyncedChats } from "./syncPreferences.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";

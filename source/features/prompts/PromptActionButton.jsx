@@ -1,5 +1,5 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 
 /** Icon button on a prompt card. */
 export function PromptActionButton({

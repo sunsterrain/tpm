@@ -1,11 +1,11 @@
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
-import PluginImportAndValidation from "./PluginImportAndValidation.js";
+import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { createNewPlugin } from "./pluginDefinitions.js";
-import { useInstalledPlugins } from "./useInstalledPlugins.js";
-import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.js";
+import { createNewPlugin } from "./pluginDefinitions.ts";
+import { useInstalledPlugins } from "./useInstalledPlugins.ts";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { PluginImportDialog } from "./PluginImportDialog.jsx";
 import { PluginEditor } from "./PluginEditor.jsx";

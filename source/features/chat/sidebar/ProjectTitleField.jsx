@@ -6,7 +6,7 @@ import {
   ProjectSettingsTitleEditButton,
   ProjectIconEditMark,
 } from "./ProjectSettingsElements.jsx";
-import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
+import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 
 /** Folder title of the project; click it to rename. */
 export function ProjectTitleField({

@@ -1,10 +1,10 @@
 import { AgentHeader } from "./editor/AgentHeader.jsx";
 import { AgentIdentity } from "./editor/AgentIdentity.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { createAgentEditorRenderers } from "./editor/createAgentEditorRenderers.jsx";
-import { useAgentEditorState } from "./editor/useAgentEditorState.js";
+import { useAgentEditorState } from "./editor/useAgentEditorState.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import {
   ChatExperienceGrid,

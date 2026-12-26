@@ -1,15 +1,15 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { CloudStoragePlanCard } from "./CloudStoragePlanCard.jsx";
 
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
 import {
   cloudPlanIsBilledThroughStripeMessage,
   stripeCloudPlanEndsAtEndMessage,
   resolveI18nLocale,
-} from "./accountHelpers.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
-import { resolveApiOrigin } from "../../services/api/appUrls.js";
+} from "./accountHelpers.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
+import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
 
 import { useState } from "react";

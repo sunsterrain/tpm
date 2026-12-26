@@ -5,7 +5,7 @@ import { TextButton } from "./ui/TextButton.jsx";
 import { DoubleChevronLeftIcon } from "../../shared/icons/DoubleChevronLeftIcon.jsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 import range from "lodash/range";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { DoubleChevronRightIcon } from "../../shared/icons/DoubleChevronRightIcon.jsx";
 

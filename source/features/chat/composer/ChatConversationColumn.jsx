@@ -4,7 +4,7 @@ import {
   useComposerModel,
   useMessageSelection,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { ChatHeader } from "./ChatHeader.jsx";
 import { ConversationBody } from "./ConversationBody.jsx";

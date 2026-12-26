@@ -10,7 +10,7 @@ import { PaperclipIcon } from "../../../shared/icons/PaperclipIcon.jsx";
 import {
   classifyPreviewFormat,
   FILE_FORMAT,
-} from "../../attachments/FileFormatAndMimeUtilities.js";
+} from "../../attachments/FileFormatAndMimeUtilities.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";

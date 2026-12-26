@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { InlineErrorMessage } from "../../shared/ui/InlineErrorMessage.jsx";
 import { useCallback, useEffect, useState } from "react";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AdminLimitsProgressList } from "./AdminLimitsProgressList.jsx";
@@ -23,14 +23,11 @@ function useUsageLimitProgress({ userID } = {}) {
       const response = await fetch(url);
       if (!response.ok) {
         const responseData = await response.json().catch(() => ({}));
-        setErrorMessage(
-          responseData.userMessage || i18n._(somethingWentWrongMessage),
-        );
+        setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
         return;
       }
       const responseData = await response.json();
-      if (!Array.isArray(responseData?.entities))
-        throw Error(i18n._(somethingWentWrongMessage));
+      if (!Array.isArray(responseData?.entities)) throw Error(i18n._(somethingWentWrongMessage));
       setResponseData(responseData);
     } catch (error) {
       setErrorMessage(i18n._(somethingWentWrongMessage));
@@ -64,11 +61,7 @@ export function UsageLimitProgress({ userID }) {
         </CenteredRow>
       ) : null}
       {data && hasEntities ? (
-        <AdminLimitsProgressList
-          entities={data.entities}
-          loading={loading}
-          onRefresh={refresh}
-        />
+        <AdminLimitsProgressList entities={data.entities} loading={loading} onRefresh={refresh} />
       ) : null}
       {data && !hasEntities ? (
         <NoUsageLimitsNote>

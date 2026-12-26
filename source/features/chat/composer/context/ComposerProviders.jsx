@@ -9,7 +9,7 @@ import {
   ChatHeaderActionsContext,
   MessageSelectionContext,
   ChatPanelsContext,
-} from "./composerContexts.js";
+} from "./composerContexts.ts";
 import {
   getWorkspaceOptions,
   getChatPageActions,
@@ -21,7 +21,7 @@ import {
   getChatHeaderActions,
   getMessageSelection,
   getChatPanels,
-} from "./composerValues.js";
+} from "./composerValues.ts";
 
 // Shares the composer's state with the chat page, one context per area.
 export function ComposerProviders({ children, ...sources }) {

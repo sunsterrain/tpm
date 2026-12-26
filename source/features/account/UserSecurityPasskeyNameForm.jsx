@@ -1,8 +1,8 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { useEffect, useId, useRef, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { PASSKEY_NAME_MAX_LENGTH } from "../authentication/MfaVerificationForm.jsx";

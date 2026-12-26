@@ -11,7 +11,7 @@ import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImage
 import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.jsx";
 import { Menu, MenuItem } from "@headlessui/react";
 import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
-import { pickRandomAvatarUrl } from "../agentsPageHelpers.js";
+import { pickRandomAvatarUrl } from "../agentsPageHelpers.ts";
 import { ShuffleIcon } from "../../../shared/icons/ShuffleIcon.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";

@@ -1,7 +1,7 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useLingui } from "@lingui/react";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { SquareToolbarButton } from "./ui/SquareToolbarButton.jsx";
 import { ExpandingSearchInput } from "./PluginStoreElements.jsx";
 

@@ -1,24 +1,18 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ClockDottedIcon } from "../../shared/icons/ClockDottedIcon.jsx";
 import { ClockHistoryIcon } from "../../shared/icons/ClockHistoryIcon.jsx";
-import { useNewBackgroundBadgeClosed } from "../settings/appearancePreferences.js";
+import { useNewBackgroundBadgeClosed } from "../settings/appearancePreferences.ts";
 import { i18n } from "@lingui/core";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { ComposerToggleButton } from "../../shared/ui/buttons/ComposerToggleButton.jsx";
 
-export function BackgroundModeButton({
-  enableBackgroundMode,
-  setEnableBackgroundMode,
-  onTrack,
-}) {
+export function BackgroundModeButton({ enableBackgroundMode, setEnableBackgroundMode, onTrack }) {
   const [newBackgroundBadgeClosed, setNewBackgroundBadgeClosed] =
     useNewBackgroundBadgeClosed(false);
   return (
     <ComposerToggleButton
       onClick={() => {
-        setEnableBackgroundMode(
-          (previousEnableBackgroundMode) => !previousEnableBackgroundMode,
-        );
+        setEnableBackgroundMode((previousEnableBackgroundMode) => !previousEnableBackgroundMode);
         setNewBackgroundBadgeClosed(true);
         onTrack?.();
       }}

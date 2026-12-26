@@ -1,10 +1,7 @@
-import { useTheme } from "../../application/useTheme.js";
+import { useTheme } from "../../application/useTheme.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import {
-  BrandNameSection,
-  BrandTaglineCard,
-} from "./CustomBrandSectionContainerElements.jsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { BrandNameSection, BrandTaglineCard } from "./CustomBrandSectionContainerElements.jsx";
 
 export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
   const { isDarkMode } = useTheme();
@@ -13,9 +10,7 @@ export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
       data-element-id="custom-brand-section-container"
       pb="6"
       px="6"
-      className={joinClassNames(
-        align === "top" ? "pt-6" : "pt-[calc(50svh-200px)]",
-      )}
+      className={joinClassNames(align === "top" ? "pt-6" : "pt-[calc(50svh-200px)]")}
     >
       {hostConfig.bannerURL ? (
         <img
@@ -41,9 +36,7 @@ export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
               <span>{hostConfig.brand}</span>
             </BrandNameSection>
           </CenteredRow>
-          <BrandTaglineCard data-element-id="brand-tagline">
-            {hostConfig.tagline}
-          </BrandTaglineCard>
+          <BrandTaglineCard data-element-id="brand-tagline">{hostConfig.tagline}</BrandTaglineCard>
         </div>
       )}
     </CenteredRow>

@@ -1,5 +1,5 @@
 import { ModelCapability } from "./ModelCapability.jsx";
-import { listModelFacts } from "./modelFacts.js";
+import { listModelFacts } from "./modelFacts.ts";
 import { ModelPricingDetails } from "./ModelPricingDetails.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import {

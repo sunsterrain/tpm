@@ -1,6 +1,6 @@
 import { PrismAsyncLight } from "react-syntax-highlighter";
 import { oneDark, oneLight } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { useTheme } from "../../../application/useTheme.js";
+import { useTheme } from "../../../application/useTheme.ts";
 
 export const languages = [...(PrismAsyncLight.supportedLanguages || []), "html", "js", "ts"];
 

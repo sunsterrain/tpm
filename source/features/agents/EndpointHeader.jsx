@@ -6,7 +6,7 @@ import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 
 export function EndpointHeader({ endpoint, setIsEditing, disabled, onDelete }) {

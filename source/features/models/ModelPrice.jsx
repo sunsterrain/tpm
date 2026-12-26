@@ -2,7 +2,7 @@ import { AddCircleDashedIcon } from "../../shared/icons/AddCircleDashedIcon.jsx"
 import { ArrowUpIcon } from "../../shared/icons/ArrowUpIcon.jsx";
 import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ModelDetailsBackIcon } from "./ModelDetailsBackIcon.jsx";
 
 const priceIconClasses = "w-3.5 h-3.5 text-slate-600 dark:text-slate-400";

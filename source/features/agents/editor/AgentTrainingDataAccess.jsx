@@ -1,6 +1,6 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { AgentsEditorTrainingDataAccessSelect } from "./AgentMemoryElements.jsx";
-import { TRAINING_DATA_ACCESSIBILITY } from "../../knowledge/knowledgeSources.js";
+import { TRAINING_DATA_ACCESSIBILITY } from "../../knowledge/knowledgeSources.ts";
 import { Trans } from "@lingui/react";
 import { PromptTagsInput } from "../PromptTagsInput.jsx";
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";

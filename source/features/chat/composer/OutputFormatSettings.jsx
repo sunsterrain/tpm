@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { OutputSettingSelect } from "./OutputSettingSelect.jsx";
-import { OUTPUT_FORMATS } from "./outputSettingChoices.js";
+import { OUTPUT_FORMATS } from "./outputSettingChoices.ts";
 
 export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
   return (

@@ -1,6 +1,6 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -8,7 +8,7 @@ import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import {
   requestDynamicContext,
   MAX_DYNAMIC_CONTEXT_ENDPOINTS,
-} from "../plugins/dynamicContextEndpoints.js";
+} from "../plugins/dynamicContextEndpoints.ts";
 import { v4 as uuidv4 } from "uuid";
 import { EndpointList } from "./EndpointList.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";

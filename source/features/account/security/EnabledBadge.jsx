@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 const BADGE_CLASS =
   "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";

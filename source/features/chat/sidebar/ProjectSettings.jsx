@@ -1,14 +1,14 @@
-import { useMemorySettings } from "../../agents/agentPreferences.js";
-import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.js";
+import { useMemorySettings } from "../../agents/agentPreferences.ts";
+import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.ts";
 import { DynamicContextEndpointEditor } from "../../agents/DynamicContextEndpointEditor.jsx";
 import { ModelSelector } from "../../models/ModelSelector.jsx";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
-import { useUserCharacters } from "../../agents/useUserCharacters.js";
-import { useInstalledModels } from "../../models/useInstalledModels.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
-import { DEFAULT_MEMORY_SETTINGS } from "../../agents/MemoryCommandRuntime.js";
+import { useUserCharacters } from "../../agents/useUserCharacters.ts";
+import { useInstalledModels } from "../../models/useInstalledModels.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import { DEFAULT_MEMORY_SETTINGS } from "../../agents/MemoryCommandRuntime.ts";
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
-import { useSession } from "../../../services/sync/Session.js";
+import { useSession } from "../../../services/sync/Session.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -24,7 +24,7 @@ import {
   ProjectSettingsFolderIcon,
 } from "./ProjectSettingsElements.jsx";
 import { ProjectFieldHeading } from "./ProjectFieldHeading.jsx";
-import { useProjectSettingsForm } from "./useProjectSettingsForm.js";
+import { useProjectSettingsForm } from "./useProjectSettingsForm.ts";
 import { ProjectTitleField } from "./ProjectTitleField.jsx";
 import { ProjectFilesField } from "./ProjectFilesField.jsx";
 import { ProjectMemoryField } from "./ProjectMemoryField.jsx";

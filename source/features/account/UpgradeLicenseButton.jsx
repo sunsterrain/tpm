@@ -1,20 +1,20 @@
-import { getResponseError } from "../../services/api/responseError.js";
+import { getResponseError } from "../../services/api/responseError.ts";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { useLicenseKey } from "./accountPreferences.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { useLicenseKey } from "./accountPreferences.ts";
 import { initializePaddle } from "@paddle/paddle-js";
 import {
   getPromotionUpgradePrice,
   getActivePromotion,
-} from "../marketing/PromotionPricingRules.js";
+} from "../marketing/PromotionPricingRules.ts";
 import {
   isOwnAppUrl,
   getNormalizedIndividualAppUrl,
   getBillingEnvironment,
-} from "../../services/browser/RuntimeEnvironment.js";
-import SharedEnvironment from "../../services/api/SharedEnvironment.js";
+} from "../../services/browser/RuntimeEnvironment.ts";
+import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Box } from "../../shared/ui/Box.jsx";

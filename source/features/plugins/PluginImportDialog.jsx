@@ -5,11 +5,11 @@ import { useEffect, useMemo, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { useRouter } from "next/router";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { getApiOrigin } from "../../services/api/appUrls.js";
+import { getApiOrigin } from "../../services/api/appUrls.ts";
 import Cookies from "js-cookie";
-import { useInstalledPlugins } from "./useInstalledPlugins.js";
+import { useInstalledPlugins } from "./useInstalledPlugins.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import PluginImportAndValidation from "./PluginImportAndValidation.js";
+import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
 import { ImportErrorHeading } from "../../shared/ui/text/ImportErrorHeading.jsx";
@@ -19,13 +19,7 @@ const unableToImportPluginMessage = {
   id: "2sahWU" /* Unable to import plugin. Please try again. */,
 };
 
-export function PluginImportDialog({
-  open,
-  setOpen,
-  sharedPluginID,
-  chatPlugins = [],
-  onImport,
-}) {
+export function PluginImportDialog({ open, setOpen, sharedPluginID, chatPlugins = [], onImport }) {
   const [isImporting, setIsImporting] = useState(false);
   const [importedPlugin, setImportedPlugin] = useState(null);
   const [userMessage, setUserMessage] = useState(null);
@@ -55,9 +49,7 @@ export function PluginImportDialog({
     } else setImportedPlugin(null);
   }, [open, sharedPluginID]);
   const isAlreadyInstalled = useMemo(
-    () =>
-      !!importedPlugin &&
-      !!knownPlugins.find((item) => item.id === importedPlugin.data.id),
+    () => !!importedPlugin && !!knownPlugins.find((item) => item.id === importedPlugin.data.id),
     [importedPlugin, knownPlugins],
   );
   const importPluginByID = async (sharedPluginID) => {
@@ -66,12 +58,9 @@ export function PluginImportDialog({
       setUserMessage("");
       if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(sharedPluginID)) {
         try {
-          const plugin = await PluginImportAndValidation.fetchPluginFromGithub(
-            sharedPluginID,
-            {
-              uuid: uuidv4(),
-            },
-          );
+          const plugin = await PluginImportAndValidation.fetchPluginFromGithub(sharedPluginID, {
+            uuid: uuidv4(),
+          });
           setImportedPlugin({
             data: plugin,
           });
@@ -95,9 +84,7 @@ export function PluginImportDialog({
           );
           if (response.status >= 400) {
             const responseData = await response.json();
-            setUserMessage(
-              responseData.userMessage || i18n._(unableToImportPluginMessage),
-            );
+            setUserMessage(responseData.userMessage || i18n._(unableToImportPluginMessage));
             setIsImporting(false);
             return;
           }
@@ -133,9 +120,7 @@ export function PluginImportDialog({
             </span>
           </ImportLoadingHeading>
         ) : null}
-        {userMessage ? (
-          <ImportErrorHeading>{userMessage}</ImportErrorHeading>
-        ) : null}
+        {userMessage ? <ImportErrorHeading>{userMessage}</ImportErrorHeading> : null}
         {importedPlugin ? (
           <PluginImportConfirmation
             importedPlugin={importedPlugin}

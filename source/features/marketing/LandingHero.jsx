@@ -1,6 +1,6 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { landingHeroGradient } from "./landingHeroGradient.js";
-import { landingBenefitMessages } from "./landingBenefitMessages.js";
+import { landingHeroGradient } from "./landingHeroGradient.ts";
+import { landingBenefitMessages } from "./landingBenefitMessages.ts";
 import { GradientBackdrop } from "./GradientBackdrop.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { ReviewSiteBadgeRow } from "./ReviewSiteBadgeRow.jsx";

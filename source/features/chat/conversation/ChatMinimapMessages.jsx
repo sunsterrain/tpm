@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import {
   ChatMinimapContent,
   ChatMinimapMessage,
@@ -12,9 +12,9 @@ import { LazyRenderContainer } from "../../../shared/ui/LazyRenderContainer.jsx"
 import { i18n } from "@lingui/core";
 import { UserFilledIcon } from "../../../shared/icons/UserFilledIcon.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
-import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.js";
+import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.js";
+import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.ts";
 
 export function ChatMinimapMessages({
   minimapItems,

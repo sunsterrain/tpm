@@ -1,11 +1,11 @@
 import { ArrowUpIcon } from "../../shared/icons/ArrowUpIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { useLastRemindedUnsyncedChats } from "./syncPreferences.js";
+import { useLastRemindedUnsyncedChats } from "./syncPreferences.ts";
 import { ModelAndProviderIcons } from "../models/ModelAndProviderIcons.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { chatStorage } from "../../services/storage/ChatStorage.js";
-import { useSession } from "../../services/sync/Session.js";
+import { chatStorage } from "../../services/storage/ChatStorage.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";

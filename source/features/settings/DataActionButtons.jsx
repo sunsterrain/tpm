@@ -1,6 +1,6 @@
 import { Row } from "../../shared/ui/Row.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { OpenInNewIcon } from "../../shared/icons/libraryIcons.js";
+import { OpenInNewIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 import { ImportDataSection } from "./ImportDataSection.jsx";
 import {
@@ -8,8 +8,8 @@ import {
   SettingsDataImportOpenaiButton,
 } from "./DataManagementPanelElements.jsx";
 import { ButtonServerIcon } from "./ui/ButtonServerIcon.jsx";
-import { parseImportedChats } from "./parseImportedChats.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { parseImportedChats } from "./parseImportedChats.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { ButtonImportIcon } from "./ui/ButtonImportIcon.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 

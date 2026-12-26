@@ -1,7 +1,7 @@
 import { BulkActionMenuItem } from "./BulkActionMenuItem.jsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { SidebarBulkActionMenu } from "./SidebarBeginningPartElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { Trans } from "@lingui/react";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";

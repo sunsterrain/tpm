@@ -2,7 +2,7 @@ import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { LicensePricing } from "../marketing/LicensePricing.jsx";
 import { useState } from "react";
 import { LandingHero } from "../marketing/LandingHero.jsx";
-import { trackVercelEvent } from "./accountHelpers.js";
+import { trackVercelEvent } from "./accountHelpers.ts";
 import { LandingPage } from "../marketing/LandingPage.jsx";
 import { BuyLicenseIntro } from "./BuyLicenseIntro.jsx";
 
@@ -37,13 +37,7 @@ export function BuyLicenseDialogView({
   );
 }
 
-export function BuyLicensePage({
-  title,
-  description,
-  intro,
-  ctaText,
-  benefits,
-}) {
+export function BuyLicensePage({ title, description, intro, ctaText, benefits }) {
   const [isBuyLicenseDialogOpen, setIsBuyLicenseDialogOpen] = useState(false);
   return (
     <BuyLicenseIntro>

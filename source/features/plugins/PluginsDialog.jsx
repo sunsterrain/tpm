@@ -1,12 +1,12 @@
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { useEnabledPluginsMap } from "./pluginPreferences.js";
+import { useEnabledPluginsMap } from "./pluginPreferences.ts";
 import { PluginDetailsAndSettings } from "./PluginDetailsAndSettings.jsx";
 import { SkillResourcesTree } from "../agents/SkillResourcesTree.jsx";
-import { isSkillPlugin } from "../agents/skills.js";
-import { isPluginAllowed } from "./pluginDefinitions.js";
+import { isSkillPlugin } from "../agents/skills.ts";
+import { isPluginAllowed } from "./pluginDefinitions.ts";
 import { PluginOverview } from "./PluginOAuthCredentialsForm.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";

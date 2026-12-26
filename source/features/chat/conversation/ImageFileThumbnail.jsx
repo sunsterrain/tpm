@@ -1,5 +1,5 @@
 import { AttachmentBlobUrlHook } from "../../attachments/AttachmentBlobUrlHook.jsx";
-import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.js";
+import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.ts";
 import { CoverImage } from "../../../shared/ui/common/CoverImage.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";

@@ -1,11 +1,10 @@
 import { SpeechApiKeyField } from "./SpeechApiKeyField.jsx";
 import { WhisperPromptField } from "./WhisperPromptField.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { useGroqWhisperModel, useGroqWhisperPrompt, useGroqAPIKey } from "./speechPreferences.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { useGroqWhisperModel, useGroqWhisperPrompt, useGroqAPIKey } from "./speechPreferences.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { i18n as CoreI18n } from "@lingui/core";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";

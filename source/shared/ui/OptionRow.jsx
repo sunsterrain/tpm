@@ -1,5 +1,5 @@
 import { ComboboxOption } from "@headlessui/react";
-import { ordered } from "./ordered.js";
+import { ordered } from "./ordered.ts";
 
 const HIGHLIGHT = {
   popup:

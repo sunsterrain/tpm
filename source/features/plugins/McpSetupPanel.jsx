@@ -1,10 +1,10 @@
-import { generateNanoId } from "../../shared/utils/generateNanoId.js";
+import { generateNanoId } from "../../shared/utils/generateNanoId.ts";
 import { McpConnectorSetup } from "./McpConnectorSetup.jsx";
 import { useLingui } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
-import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.js";
+import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.ts";
 import { useMcpConnector } from "./McpConnectorProvider.jsx";
-import { useLastConnectorChecked } from "./pluginPreferences.js";
+import { useLastConnectorChecked } from "./pluginPreferences.ts";
 
 const DEFAULT_PORTS = [50880, 50881];
 const ALLOWED_URL_SCHEMES = ["http", "https"];

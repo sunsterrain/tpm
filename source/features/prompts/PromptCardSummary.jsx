@@ -13,7 +13,7 @@ import { HexagonCircleIcon } from "../../shared/icons/HexagonCircleIcon.jsx";
 import { PromptLibraryIcon } from "../../shared/icons/PromptLibraryIcon.jsx";
 import { FavoritePromptButton, OwnPromptActions } from "./PromptCardActions.jsx";
 import { UsePromptButton } from "./UsePromptButton.jsx";
-import { countPromptParts } from "./promptList.js";
+import { countPromptParts } from "./promptList.ts";
 
 /** Title of a prompt card with its counts; in the list layout also the actions. */
 export function PromptCardSummary({

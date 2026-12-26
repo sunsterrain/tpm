@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadSource } from "./support/load-source.mjs";
 
-const messageText = await loadSource("features/chat/conversation/messageText.js");
-const tokenUsage = await loadSource("features/chat/generation/tokenUsageHelpers.js");
-const chatList = await loadSource("features/chat/history/chatList.js");
-const text = await loadSource("shared/utils/text.js");
-const skillBundles = await loadSource("features/agents/skillBundles.js");
-const requests = await loadSource("features/chat/generation/requestPreparation.js");
+const messageText = await loadSource("features/chat/conversation/messageText.ts");
+const tokenUsage = await loadSource("features/chat/generation/tokenUsageHelpers.ts");
+const chatList = await loadSource("features/chat/history/chatList.ts");
+const text = await loadSource("shared/utils/text.ts");
+const skillBundles = await loadSource("features/agents/skillBundles.ts");
+const requests = await loadSource("features/chat/generation/requestPreparation.ts");
 
 const user = (content, uuid) => ({ role: "user", content, uuid });
 const assistant = (content, uuid) => ({ role: "assistant", content, uuid });

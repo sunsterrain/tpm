@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { useDroppable } from "@dnd-kit/core";
 
 export function DroppableArea({ id, data, children, className }) {
@@ -7,10 +7,7 @@ export function DroppableArea({ id, data, children, className }) {
     data,
   });
   return (
-    <div
-      ref={setNodeRef}
-      className={joinClassNames(isOver && "bg-blue-500/30", className)}
-    >
+    <div ref={setNodeRef} className={joinClassNames(isOver && "bg-blue-500/30", className)}>
       {children}
     </div>
   );

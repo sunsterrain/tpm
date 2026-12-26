@@ -1,7 +1,7 @@
 import { Column } from "../../shared/ui/Column.jsx";
 import { Trans } from "@lingui/react";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { getIndividualAppUrl } from "../../services/browser/RuntimeEnvironment.js";
+import { getIndividualAppUrl } from "../../services/browser/RuntimeEnvironment.ts";
 
 export function MaximumDevicesError({ responseData }) {
   return (

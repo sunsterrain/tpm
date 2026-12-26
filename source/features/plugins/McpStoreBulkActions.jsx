@@ -2,7 +2,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import McpIntegrationCatalog from "./catalog/McpIntegrationCatalog.js";
+import McpIntegrationCatalog from "./catalog/McpIntegrationCatalog.ts";
 import { Trans, useLingui } from "@lingui/react";
 
 export function McpStoreBulkActions({

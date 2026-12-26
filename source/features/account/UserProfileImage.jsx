@@ -1,20 +1,18 @@
 import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.jsx";
 import { useEffect, useState } from "react";
-import { useUserProfiles } from "./accountPreferences.js";
-import { nameToHexColor } from "../../shared/utils/colors.js";
+import { useUserProfiles } from "./accountPreferences.ts";
+import { nameToHexColor } from "../../shared/utils/colors.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useHostedUser } from "./HostedUserProvider.jsx";
-import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { AvatarFrame } from "../../shared/ui/layout/AvatarFrame.jsx";
 
 export function UserProfileImage({ className }) {
   const [isMounted, setIsMounted] = useState(false);
   const [userProfiles] = useUserProfiles([]);
-  const matchingUserProfile = userProfiles?.find?.(
-    (userProfile) => userProfile.isCurrent,
-  );
+  const matchingUserProfile = userProfiles?.find?.((userProfile) => userProfile.isCurrent);
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const { cloudTokenPayload } = useHostedUser();
   const chatRuntimeContext = useChatRuntimeContext();
@@ -30,13 +28,9 @@ export function UserProfileImage({ className }) {
     currentUser?.externalUserID ||
     "")[0];
   const avatarColor = nameToHexColor(
-    currentUser?.email ||
-      currentUser?.externalUserID ||
-      cloudTokenPayload?.user?.email ||
-      "",
+    currentUser?.email || currentUser?.externalUserID || cloudTokenPayload?.user?.email || "",
   );
-  const picURL =
-    matchingUserProfile?.picURL || currentUser?.profile?.profilePictureURL;
+  const picURL = matchingUserProfile?.picURL || currentUser?.profile?.profilePictureURL;
   if (picURL) {
     return (
       <img
@@ -56,13 +50,9 @@ export function UserProfileImage({ className }) {
           backgroundColor: avatarColor,
         }}
         tone="white"
-        className={joinClassNames(
-          className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
-        )}
+        className={joinClassNames(className || "shrink-0 h-9 w-9 md:w-10 md:h-10")}
       >
-        <div className="text-xl font-extrabold">
-          {displayName.toUpperCase()}
-        </div>
+        <div className="text-xl font-extrabold">{displayName.toUpperCase()}</div>
       </AvatarFrame>
     );
   }
@@ -77,10 +67,7 @@ export function UserProfileImage({ className }) {
         className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
       )}
     >
-      <UserOutlineIcon
-        data-element-id="user-profile-symbol"
-        className="h-5 w-5 flex-shrink-0"
-      />
+      <UserOutlineIcon data-element-id="user-profile-symbol" className="h-5 w-5 flex-shrink-0" />
     </AvatarFrame>
   );
 }

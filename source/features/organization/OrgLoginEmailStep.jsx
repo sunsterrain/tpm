@@ -3,13 +3,13 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { KeyIcon } from "../../shared/icons/KeyIcon.jsx";
 import { CloudLoginCaptcha } from "../authentication/CloudLoginCaptcha.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import {
   FIELD_LABEL_CLASS,
   ERROR_NOTICE_CLASS,
   WARNING_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+} from "../../shared/ui/AccountFormStyles.ts";
 
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";

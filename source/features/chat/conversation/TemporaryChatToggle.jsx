@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChatHeaderTemporaryChatButton } from "./ConversationStartElements.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { ChatVerifiedIcon } from "../../../shared/icons/ChatVerifiedIcon.jsx";

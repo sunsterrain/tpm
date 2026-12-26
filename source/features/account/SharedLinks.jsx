@@ -15,7 +15,7 @@ import { Heading } from "../../shared/ui/Heading.jsx";
 import { DividedTable } from "../../shared/ui/common/DividedTable.jsx";
 
 import { BackButton } from "./ui/BackButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CenteredErrorNote } from "../../shared/ui/layout/CenteredErrorNote.jsx";
 
 import { UnderlinedTabButton } from "../../shared/ui/buttons/UnderlinedTabButton.jsx";

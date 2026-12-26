@@ -1,6 +1,6 @@
-import { useWorkspaceOptions } from "./context/composerContexts.js";
+import { useWorkspaceOptions } from "./context/composerContexts.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { ComposerTextArea } from "./ComposerTextArea.jsx";

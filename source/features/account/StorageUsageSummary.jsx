@@ -1,6 +1,6 @@
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { StorageBreakdownBar } from "./AccountElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 export function StorageUsageSummary({ storageBreakdown, limitUsageBytes, syncLoading }) {
   const total = Object.values(storageBreakdown).reduce(

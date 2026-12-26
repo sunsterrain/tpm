@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 export function SortIndicator({ className, active, inactiveClassName, ascending }) {
   return (

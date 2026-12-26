@@ -6,7 +6,7 @@ import { KeyIcon } from "../../shared/icons/KeyIcon.jsx";
 import { ArrowDownIcon } from "../../shared/icons/ArrowDownIcon.jsx";
 
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { PricingSaleHeadlinePanel } from "./PricingSaleHeadlinePanel.jsx";
 import { PlansRenderBuyButton } from "./PlansRenderBuyButton.jsx";

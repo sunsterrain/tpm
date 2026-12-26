@@ -1,10 +1,10 @@
-import { labelClassName } from "./parameterLabelClass.js";
+import { labelClassName } from "./parameterLabelClass.ts";
 import { Trans, useLingui } from "@lingui/react";
 import {
   ModelSettingsContextLimitResetButton,
   ContextLimitHint,
 } from "./ModelParametersEditorElements.jsx";
-import { defaultModelParameters } from "./modelDefaults.js";
+import { defaultModelParameters } from "./modelDefaults.ts";
 import { ModelParameterSelect } from "./ui/ModelParameterSelect.jsx";
 
 export function ContextLimitField({ contextLimit, readOnly, onPatchModelParameters }) {

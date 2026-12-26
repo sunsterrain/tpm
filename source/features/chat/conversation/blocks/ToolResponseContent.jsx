@@ -4,9 +4,9 @@ import {
   ArtifactCardsAndSearchSources,
 } from "../../../artifacts/ArtifactCardsAndSearchSources.jsx";
 import { ArtifactPreviewAndToolbar } from "../../../artifacts/ArtifactPreviewAndToolbar.jsx";
-import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../MessageRendering.js";
+import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../MessageRendering.ts";
 import { MathRenderer } from "../../../../shared/ui/MathRenderer.jsx";
-import { isHtmlOrMarkdownToolMessage } from "../messages.js";
+import { isHtmlOrMarkdownToolMessage } from "../messages.ts";
 import { RawContentPreview } from "../../../../shared/ui/RawContentPreview.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";

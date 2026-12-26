@@ -1,8 +1,8 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { ChatFileActionsTrigger, ChatFileActionsPanel } from "./ChatFileActionsElements.jsx";
 import { i18n } from "@lingui/core";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
 import { MenuItem } from "@headlessui/react";
 import { ChatBubbleEmptyIcon } from "../../../shared/icons/ChatBubbleEmptyIcon.jsx";

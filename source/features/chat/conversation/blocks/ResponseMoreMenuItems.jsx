@@ -5,7 +5,7 @@ import {
   ResponseMenuCard,
   ResponseMoreMenuItem,
 } from "./ResponseTimestampMenuElements.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 
 export function ResponseMoreMenuItems({ moreMenuItems, close, inlineStartPlace }) {
   return (

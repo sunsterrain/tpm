@@ -1,8 +1,5 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import {
-  getPromotionEnd,
-  getNextWeeklyPromotionDate,
-} from "./PromotionPricingRules.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { getPromotionEnd, getNextWeeklyPromotionDate } from "./PromotionPricingRules.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -39,10 +36,7 @@ export function PromotionCountdown({ className, promotion = null }) {
   const seconds = padTwoDigits(totalSeconds % 60);
   return (
     <div
-      className={joinClassNames(
-        className,
-        "whitespace-nowrap text-pink-600 dark:text-pink-400",
-      )}
+      className={joinClassNames(className, "whitespace-nowrap text-pink-600 dark:text-pink-400")}
     >
       <Trans id="NuXUDA" /* Ends in */ />{" "}
       <Text weight="semibold" tabular>

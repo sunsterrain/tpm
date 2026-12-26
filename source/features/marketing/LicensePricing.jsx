@@ -6,28 +6,28 @@ import { MoreWaysToBuy } from "./MoreWaysToBuy.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { PricingPlanItem } from "./PricingPlanItem.jsx";
 import { licensePlans } from "./licensePlans.jsx";
-import { failedToLoadPaddleCheckoutMessage } from "../account/failedToLoadPaddleCheckoutMessage.js";
-import { AB_LANDING_CTA_KEY, AB_PRICING_TIERS_KEY } from "./experimentKeys.js";
-import { readStoredAbVariant } from "./readStoredAbVariant.js";
-import { getOrAssignAbVariant } from "./getOrAssignAbVariant.js";
-import { pricingLocaleMap } from "./pricingLocaleMap.js";
-import { paidLicensePlans } from "./paidLicensePlans.js";
+import { failedToLoadPaddleCheckoutMessage } from "../account/failedToLoadPaddleCheckoutMessage.ts";
+import { AB_LANDING_CTA_KEY, AB_PRICING_TIERS_KEY } from "./experimentKeys.ts";
+import { readStoredAbVariant } from "./readStoredAbVariant.ts";
+import { getOrAssignAbVariant } from "./getOrAssignAbVariant.ts";
+import { pricingLocaleMap } from "./pricingLocaleMap.ts";
+import { paidLicensePlans } from "./paidLicensePlans.ts";
 
 import { PricingTooltip } from "./PricingTooltip.jsx";
 
-import { useLicenseKey } from "../account/accountPreferences.js";
+import { useLicenseKey } from "../account/accountPreferences.ts";
 import { initializePaddle } from "@paddle/paddle-js";
 
 import {
   isOwnAppUrl,
   getNormalizedIndividualAppUrl,
   getBillingEnvironment,
-} from "../../services/browser/RuntimeEnvironment.js";
-import { trackVercelEvent } from "../account/accountHelpers.js";
-import { captureAttributionFromUrl, getAttributionParams } from "../../i18n/Localization.js";
-import SharedEnvironment from "../../services/api/SharedEnvironment.js";
-import { useActivePromotion } from "./useActivePromotion.js";
-import { getActivePromotion } from "./PromotionPricingRules.js";
+} from "../../services/browser/RuntimeEnvironment.ts";
+import { trackVercelEvent } from "../account/accountHelpers.ts";
+import { captureAttributionFromUrl, getAttributionParams } from "../../i18n/Localization.ts";
+import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
+import { useActivePromotion } from "./useActivePromotion.ts";
+import { getActivePromotion } from "./PromotionPricingRules.ts";
 import { useSiteLocale } from "../../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";

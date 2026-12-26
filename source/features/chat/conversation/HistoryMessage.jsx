@@ -1,7 +1,7 @@
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.jsx";
 import { ConversationMessages } from "./blocks/ConversationMessages.jsx";
-import { isHtmlOrMarkdownToolMessage } from "./messages.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isHtmlOrMarkdownToolMessage } from "./messages.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 
 /** One message, or one part of it, as shown in the conversation. */
 export function HistoryMessage({

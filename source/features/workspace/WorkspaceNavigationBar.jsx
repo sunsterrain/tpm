@@ -1,5 +1,5 @@
-import { isWideViewport } from "../../shared/utils/browser.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isWideViewport } from "../../shared/utils/browser.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { WorkspaceBar } from "./WorkspaceBar.jsx";
 
 /** The narrow bar with the main tabs, wired to the workspace state. */

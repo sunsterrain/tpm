@@ -1,12 +1,7 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { SvgIcon } from "../ui/SvgIcon.jsx";
 
-export function RadialSpinnerIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+export function RadialSpinnerIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
     <SvgIcon
       {...rest}

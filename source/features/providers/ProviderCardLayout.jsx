@@ -1,9 +1,9 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ProviderCardLabel } from "./ui/ProviderCardLabel.jsx";
-import { translateApiSettingText } from "./translateApiSettingText.js";
+import { translateApiSettingText } from "./translateApiSettingText.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ModelAndProviderIcons } from "../models/ModelAndProviderIcons.jsx";
 import { GuideIconLink } from "../../shared/ui/text/GuideIconLink.jsx";

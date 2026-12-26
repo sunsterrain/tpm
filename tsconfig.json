@@ -9,10 +9,12 @@
     "checkJs": false,
     "noEmit": true,
     "strict": true,
-    "noImplicitAny": false,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
     "skipLibCheck": true,
     "types": ["react"]
   },
-  "include": ["source/**/*.d.ts", "source/**/*.js", "source/**/*.jsx"],
+  "include": ["source/**/*.ts", "source/**/*.tsx", "source/**/*.js", "source/**/*.jsx"],
   "exclude": ["node_modules", "source/out", "source/.next", "source/public"]
 }

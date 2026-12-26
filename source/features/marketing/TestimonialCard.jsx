@@ -1,10 +1,10 @@
-import { testimonialBadgeSources } from "./testimonialBadgeSources.js";
+import { testimonialBadgeSources } from "./testimonialBadgeSources.ts";
 import { StarRating } from "./StarRating.jsx";
-import { testimonialSourceColorClasses } from "./testimonialSourceColorClasses.js";
-import { testimonialSourceLogos } from "./testimonialSourceLogos.js";
+import { testimonialSourceColorClasses } from "./testimonialSourceColorClasses.ts";
+import { testimonialSourceLogos } from "./testimonialSourceLogos.ts";
 import { TestimonialAvatar } from "./TestimonialAvatar.jsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -17,9 +17,7 @@ import {
 } from "./TestimonialCardElements.jsx";
 
 export function TestimonialCard({ testimonial, showSource = true }) {
-  const isTestimonialBadgeSource = testimonialBadgeSources.includes(
-    testimonial.source,
-  );
+  const isTestimonialBadgeSource = testimonialBadgeSources.includes(testimonial.source);
   return (
     <TestimonialBox>
       <Row gap="2">
@@ -43,19 +41,14 @@ export function TestimonialCard({ testimonial, showSource = true }) {
             <StarRating
               size="h-3 w-3"
               rating={5}
-              className={
-                testimonialSourceColorClasses[testimonial.source] ||
-                "text-amber-400"
-              }
+              className={testimonialSourceColorClasses[testimonial.source] || "text-amber-400"}
             />
             <InlineRow
               noShrink
               justify="center"
               className={joinClassNames(
                 "h-3.5 w-3.5",
-                isTestimonialBadgeSource
-                  ? "bg-blue-950 rounded-full overflow-hidden"
-                  : "",
+                isTestimonialBadgeSource ? "bg-blue-950 rounded-full overflow-hidden" : "",
               )}
             >
               <SpriteImage

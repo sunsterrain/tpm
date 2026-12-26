@@ -1,7 +1,7 @@
-import { tooltip } from "../../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../../shared/ui/tooltip.ts";
 import { ConfirmationButton } from "../../../../shared/ui/ConfirmationButton.jsx";
-import { usePluginOAuthTokens } from "../../../plugins/pluginPreferences.js";
-import { tryAgainLaterMessage } from "../../../../shared/constants/errorMessages.js";
+import { usePluginOAuthTokens } from "../../../plugins/pluginPreferences.ts";
+import { tryAgainLaterMessage } from "../../../../shared/constants/errorMessages.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useState } from "react";
@@ -16,15 +16,12 @@ export function PluginOauthDisconnectButton({ plugin }) {
     if (plugin.isServerPlugin) {
       try {
         setIsDisconnecting(true);
-        const response = await fetch(
-          `/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`,
-          {
-            headers: {
-              "Content-Type": "application/json",
-            },
-            method: "DELETE",
+        const response = await fetch(`/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`, {
+          headers: {
+            "Content-Type": "application/json",
           },
-        );
+          method: "DELETE",
+        });
         if (!response.ok) {
           toast.error(i18n._(tryAgainLaterMessage));
           return;
@@ -78,11 +75,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
         const pluginOAuthToken = pluginOAuthTokens?.[plugin.uuid];
         if (!pluginOAuthToken) return;
         const { accessToken, expiresIn, createdAtUnixTime } = pluginOAuthToken;
-        if (
-          !accessToken ||
-          Math.floor(Date.now() / 1000) > createdAtUnixTime + expiresIn
-        )
-          return;
+        if (!accessToken || Math.floor(Date.now() / 1000) > createdAtUnixTime + expiresIn) return;
         setIsConnected(true);
       }
     })();

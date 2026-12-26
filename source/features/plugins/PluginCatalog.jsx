@@ -6,7 +6,7 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ImportIcon } from "../../shared/icons/ImportIcon.jsx";
 import { StoreSectionHeader } from "./PluginStoreElements.jsx";
-import { pluginCatalog } from "./pluginsHelpers.js";
+import { pluginCatalog } from "./pluginsHelpers.ts";
 
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";

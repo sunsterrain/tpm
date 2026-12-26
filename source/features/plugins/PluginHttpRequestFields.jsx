@@ -5,10 +5,10 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
-import { requestBodyFormatOptions, responseTransformOptions } from "./pluginsHelpers.js";
+import { requestBodyFormatOptions, responseTransformOptions } from "./pluginsHelpers.ts";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import {
   ProcessingEngineColumn,

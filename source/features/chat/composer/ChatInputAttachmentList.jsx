@@ -2,10 +2,10 @@ import {
   useWorkspaceOptions,
   useComposerModel,
   useComposerDraft,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { renderAttachmentFile } from "./actions/renderAttachmentFile.jsx";
 import { InfoCircleIcon } from "../../../shared/icons/InfoCircleIcon.jsx";
 import { Trans } from "@lingui/react";

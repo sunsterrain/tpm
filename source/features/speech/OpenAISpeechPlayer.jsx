@@ -2,11 +2,11 @@ import {
   useOpenAISpeechVoice,
   useOpenAISpeechModel,
   useOpenAISpeechSpeed,
-} from "./speechPreferences.js";
-import { useProviders } from "../providers/useProviders.js";
+} from "./speechPreferences.ts";
+import { useProviders } from "../providers/useProviders.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { OPENAI_SPEECH_VOICES } from "../settings/settingsDefaults.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { OPENAI_SPEECH_VOICES } from "../settings/settingsDefaults.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { useLingui } from "@lingui/react";
 import { FetchedAudioPlayer } from "./FetchedAudioPlayer.jsx";
 
@@ -18,11 +18,8 @@ export function OpenAISpeechPlayer({
   isOrgAdmin,
 }) {
   const { _ } = useLingui();
-  const [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(
-    OPENAI_SPEECH_VOICES[0],
-  );
-  const [openAISpeechModel, setOpenAISpeechModel] =
-    useOpenAISpeechModel("tts-1");
+  const [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(OPENAI_SPEECH_VOICES[0]);
+  const [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel("tts-1");
   const [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
   const chatRuntimeContext = useChatRuntimeContext();
   const { chatFeatures } = chatRuntimeContext.serverHostConfig;

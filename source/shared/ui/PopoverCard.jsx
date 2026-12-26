@@ -1,6 +1,6 @@
 import { PopoverPanel } from "@headlessui/react";
-import { ordered } from "./ordered.js";
-import { PANEL_LOOKS } from "./panelLooks.js";
+import { ordered } from "./ordered.ts";
+import { PANEL_LOOKS } from "./panelLooks.ts";
 
 // The panel of a popover, with the looks of MenuPanel.
 // Every other prop goes to PopoverPanel.

@@ -1,7 +1,7 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
-import { useSession } from "../../services/sync/Session.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
-import { SyncIcon } from "../../shared/icons/libraryIcons.js";
+import { SyncIcon } from "../../shared/icons/libraryIcons.ts";
 import { WorkspaceQuickSyncButtonFrame } from "./WorkspaceQuickSyncButtonFrame.jsx";
 
 export function WorkspaceQuickSyncButton() {

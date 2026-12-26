@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightBoldIcon } from "../../shared/icons/libraryIcons.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { ArrowRightBoldIcon } from "../../shared/icons/libraryIcons.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   getAbsoluteScrollLeft,
   RightToLeftLayoutUtilities,
-} from "../../i18n/RightToLeftLayoutUtilities.js";
+} from "../../i18n/RightToLeftLayoutUtilities.ts";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";

@@ -1,10 +1,10 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
-import { workspaceTabTextOverrides } from "./workspaceTabTextOverrides.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
+import { workspaceTabTextOverrides } from "./workspaceTabTextOverrides.ts";
 
-import { useTextDirection } from "../../i18n/useTextDirection.js";
+import { useTextDirection } from "../../i18n/useTextDirection.ts";
 import { useLingui } from "@lingui/react";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { WorkspaceExpandButton, WorkspaceTabLabel } from "./WorkspaceBarElements.jsx";
 
 /** One tab of the workspace bar: icon with its name below, or only the icon when the bar is narrow. */

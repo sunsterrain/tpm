@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import {
   ArtifactWarningIcon,
@@ -7,14 +7,14 @@ import {
   ArtifactMenuDivider,
   ArtifactLoading,
 } from "./ArtifactPreviewAndToolbarElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   BUTTON_BASE_CLASS,
   TAB_BUTTON_ACTIVE_CLASS,
   TAB_BUTTON_HOVER_CLASS,
   MENU_ITEM_CLASS,
-} from "../../shared/ui/TabButtonStyles.js";
-import { DISABLED_CLASSES } from "./disabledClasses.js";
+} from "../../shared/ui/TabButtonStyles.ts";
+import { DISABLED_CLASSES } from "./disabledClasses.ts";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { MenuTrigger } from "../../shared/ui/MenuTrigger.jsx";
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.jsx";

@@ -2,7 +2,7 @@ import {
   useWorkspaceOptions,
   useComposerModel,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { ResponseStatsDialog } from "../conversation/ResponseStatsDialog.jsx";
 
 /** Tokens, cost and speed of one answer. */

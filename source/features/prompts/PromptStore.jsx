@@ -2,10 +2,10 @@ import { PromptStoreBulkActions } from "./PromptStoreBulkActions.jsx";
 import { PromptStoreResults } from "./PromptStoreResults.jsx";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
 
-import { getLocalePromptStore } from "./promptsPageHelpers.js";
+import { getLocalePromptStore } from "./promptsPageHelpers.ts";
 
-import { filterAgentsBySearch } from "../agents/BuiltInAgentRegistry.js";
-import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
+import { filterAgentsBySearch } from "../agents/BuiltInAgentRegistry.ts";
+import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useMemo, useState } from "react";

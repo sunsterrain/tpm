@@ -8,7 +8,7 @@ import { MutedTableCell } from "./ui/MutedTableCell.jsx";
 import { NarrowTableCell } from "../../shared/ui/common/NarrowTableCell.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SharedLinkOpenButton } from "./SharedLinksElements.jsx";
-import { getSharedResourceURL } from "../backup/dataTypes.js";
+import { getSharedResourceURL } from "../backup/dataTypes.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LoadingOverlay } from "../../shared/ui/layout/LoadingOverlay.jsx";

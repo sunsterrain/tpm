@@ -1,4 +1,4 @@
-import { TipSlot } from "./TipSlot.js";
+import { TipSlot } from "./TipSlot.ts";
 import { ReviewWidget } from "../marketing/ReviewWidget.jsx";
 import { MobileAppTip } from "../account/MobileAppTip.jsx";
 import { ReferralPrompt } from "../account/ReferralPrompt.jsx";

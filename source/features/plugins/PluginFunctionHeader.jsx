@@ -4,7 +4,7 @@ import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 

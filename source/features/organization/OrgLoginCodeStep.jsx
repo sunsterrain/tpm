@@ -3,12 +3,12 @@ import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import { OrgLoginAccountRow, OrgLoginAccountIcon } from "./OrgLoginPanelElements.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   FIELD_LABEL_CLASS,
   INLINE_LINK_CLASS,
   ERROR_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+} from "../../shared/ui/AccountFormStyles.ts";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.jsx";

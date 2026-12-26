@@ -1,6 +1,6 @@
 import { Row } from "../../../shared/ui/Row.jsx";
 import { AgentsEditorPreviewButton, AgentEditorTitleRow } from "../AgentEditorElements.jsx";
-import { UserIcon } from "../../../shared/icons/libraryIcons.js";
+import { UserIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 
 export function AgentPreviewHeading({ editor }) {

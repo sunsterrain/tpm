@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LandingSectionTitle } from "./LandingPageElements.jsx";
 import { LandingFeatureGrid } from "./LandingPageElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { LandingFeatureTabSummary } from "./LandingPageElements.jsx";
 import { FeatureTabDescription } from "./LandingPageElements.jsx";

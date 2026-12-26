@@ -4,18 +4,18 @@ import { i18n as sharedI18n } from "@lingui/core";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useSession } from "../../services/sync/Session.js";
+import { useSession } from "../../services/sync/Session.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { useOrganizationUsageMetrics } from "../account/useOrganizationUsageMetrics.js";
-import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.js";
+import { useOrganizationUsageMetrics } from "../account/useOrganizationUsageMetrics.ts";
+import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts";
 import { v4 as uuidv4 } from "uuid";
 import {
   usePromptSettings,
   useDeletedPromptIDs,
   usePromptLibrarySortBy,
   usePromptListLayout,
-} from "./promptPreferences.js";
-import { getLocalePromptStore } from "./promptsPageHelpers.js";
+} from "./promptPreferences.ts";
+import { getLocalePromptStore } from "./promptsPageHelpers.ts";
 
 function PromptsPage({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
   const { scheduleSync } = useSession();

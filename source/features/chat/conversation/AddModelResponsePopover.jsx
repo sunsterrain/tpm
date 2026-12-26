@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { AddModelTile } from "./MultiResponseGroupElements.jsx";
 import { Popover } from "@headlessui/react";
 import { AddResponseTrigger } from "../ui/AddResponseTrigger.jsx";

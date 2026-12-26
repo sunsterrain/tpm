@@ -1,6 +1,6 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { RadialIndicatorIcon } from "../../shared/icons/RadialIndicatorIcon.jsx";
-import { thinkingEffortOptions } from "./thinkingEffortOptions.js";
+import { thinkingEffortOptions } from "./thinkingEffortOptions.ts";
 import { CountIcon } from "./ReasoningEffortIcons.jsx";
 import { LightbulbIcon } from "../../shared/icons/LightbulbIcon.jsx";
 import { i18n } from "@lingui/core";

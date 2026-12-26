@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Heading } from "./Heading.jsx";
 import { DialogTitleText } from "./DialogTitleText.jsx";
 

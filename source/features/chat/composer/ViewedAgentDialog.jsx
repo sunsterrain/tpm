@@ -3,8 +3,8 @@ import {
   useChatSession,
   useComposerModel,
   useChatPanels,
-} from "./context/composerContexts.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+} from "./context/composerContexts.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { CurrentCharacter } from "../../agents/CurrentCharacter.jsx";
 

@@ -1,18 +1,18 @@
-import { useMountEffect } from "../../../shared/hooks/useMountEffect.js";
-import { useUserProfiles } from "../../account/accountPreferences.js";
+import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
+import { useUserProfiles } from "../../account/accountPreferences.ts";
 import dynamic from "next/dynamic";
 import { DynamicImportReloadButton } from "../../workspace/DynamicImportReloadButton.jsx";
-import { IS_TYPINGMIND_MAC_APP } from "../../../shared/utils/browser.js";
+import { IS_TYPINGMIND_MAC_APP } from "../../../shared/utils/browser.ts";
 import {
   JsonFileIcon,
   CloudIcon,
   DocumentTextIcon,
   PdfFileIcon,
-} from "../../../shared/icons/libraryIcons.js";
+} from "../../../shared/icons/libraryIcons.ts";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
-import { getAppStorage } from "../../../services/storage/Storage.js";
+import { getAppStorage } from "../../../services/storage/Storage.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
-import { useInstalledModels } from "../../models/useInstalledModels.js";
+import { useInstalledModels } from "../../models/useInstalledModels.ts";
 import { Trans } from "@lingui/react";
 import { useState } from "react";
 import { CloudShare } from "./CloudShare.jsx";

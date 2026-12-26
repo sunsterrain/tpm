@@ -1,11 +1,11 @@
-import { tooltip } from "./tooltip.js";
+import { tooltip } from "./tooltip.ts";
 import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { isMaskedSecret, getMaskedSecretSuffix } from "../utils/maskedSecrets.js";
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { isMaskedSecret, getMaskedSecretSuffix } from "../utils/maskedSecrets.ts";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Stack } from "./Stack.jsx";
 import { Row } from "./Row.jsx";
 import { Text } from "./Text.jsx";

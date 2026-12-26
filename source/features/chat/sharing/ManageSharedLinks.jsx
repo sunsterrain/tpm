@@ -12,7 +12,7 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import { CenteredErrorNote } from "../../../shared/ui/layout/CenteredErrorNote.jsx";
 import { CenteredLoadingArea } from "../../../shared/ui/layout/CenteredLoadingArea.jsx";

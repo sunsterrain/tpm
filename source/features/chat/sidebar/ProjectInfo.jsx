@@ -3,12 +3,12 @@ import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
 import { MemoryDetailDialog } from "../../agents/MemoryDetailDialog.jsx";
 
 import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
-import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
-import { getMemoryTitleAndDescription } from "../../agents/memoryCommandRuntimeHelpers.js";
-import { useUserMemories } from "../../../services/sync/useUserMemories.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
+import { getMemoryTitleAndDescription } from "../../agents/memoryCommandRuntimeHelpers.ts";
+import { useUserMemories } from "../../../services/sync/useUserMemories.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
-import { useInstalledModels } from "../../models/useInstalledModels.js";
+import { useInstalledModels } from "../../models/useInstalledModels.ts";
 import { Popover } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import SharedEnvironment from "../../services/api/SharedEnvironment.js";
+import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
 import { Trans } from "@lingui/react";
 import * as NextScript from "next/script";
 import { Stack } from "../../shared/ui/Stack.jsx";

@@ -1,6 +1,6 @@
-import { ordered } from "./ordered.js";
-import { THEMED_BUTTON_LOOKS } from "./themedButtonLooks.js";
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { ordered } from "./ordered.ts";
+import { THEMED_BUTTON_LOOKS } from "./themedButtonLooks.ts";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { withIconContent } from "./withIconContent.jsx";
 import { forwardRef } from "react";
 

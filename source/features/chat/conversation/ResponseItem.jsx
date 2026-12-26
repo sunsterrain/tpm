@@ -5,7 +5,7 @@ import { FinalizeInstructionDetails } from "../generation/FinalizeInstructionDet
 import { MultiResponseReplyButton } from "./MultiResponseReplyButton.jsx";
 import { InputQueue } from "../composer/InputQueue.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { StreamingResponse } from "./StreamingResponse.jsx";

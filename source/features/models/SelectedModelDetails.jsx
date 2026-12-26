@@ -1,6 +1,6 @@
 import { ModelDetails } from "./ModelDetails.jsx";
-import { defaultModelId } from "./modelDefaults.js";
-import { cloneValue } from "../../shared/utils/data.js";
+import { defaultModelId } from "./modelDefaults.ts";
+import { cloneValue } from "../../shared/utils/data.ts";
 import { v4 as uuidv4 } from "uuid";
 import { i18n } from "@lingui/core";
 

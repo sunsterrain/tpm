@@ -1,8 +1,8 @@
 import { ChatItemSelectPanel } from "./ChatItemSelectPanel.jsx";
 import { memo, useEffect, useRef, useState } from "react";
 import { FolderDepthLines } from "./FolderDepthLines.jsx";
-import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.js";
+import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
 import { i18n } from "@lingui/core";
 import { SidebarChatItemFrame } from "./SidebarChatItemFrame.jsx";
 
@@ -58,10 +58,7 @@ export const SidebarChatItem = memo(function SidebarChatItem({
     setIsRenaming(true);
     setTimeout(() => {
       titleInputRef.current.focus();
-      titleInputRef.current.setSelectionRange(
-        chatTitle?.length || 0,
-        chatTitle?.length || 0,
-      );
+      titleInputRef.current.setSelectionRange(chatTitle?.length || 0, chatTitle?.length || 0);
     }, 100);
   };
   const cancelRename = () => {

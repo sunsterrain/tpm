@@ -1,9 +1,9 @@
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
-import { useClampedSpeechVolume } from "./speechPlayerHelpers.js";
+import { useClampedSpeechVolume } from "./speechPlayerHelpers.ts";
 import { SpeechPlayer, DEFAULT_SPEECH_VOLUME } from "./SpeechPlayer.jsx";
 import { BrowserSpeechSettings } from "./BrowserSpeechSettings.jsx";
 import { OpenAISpeechSettings } from "./OpenAISpeechSettings.jsx";
@@ -20,7 +20,7 @@ import { Box } from "../../shared/ui/Box.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
 import { SliderFieldLabel } from "./ui/SliderFieldLabel.jsx";
-import { useShowPlayButton, useAutoSpeech, useSpeechSource } from "./speechPreferences.js";
+import { useShowPlayButton, useAutoSpeech, useSpeechSource } from "./speechPreferences.ts";
 
 function SpeechVolumeSettingView() {
   const [clampedSpeechVolume, setClampedSpeechVolume] = useClampedSpeechVolume();

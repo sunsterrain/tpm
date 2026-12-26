@@ -3,7 +3,7 @@ import { Trans } from "@lingui/react";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
 import { StartBorderedBlock } from "../../../shared/ui/common/StartBorderedBlock.jsx";
 import { ModelParametersEditor } from "../../models/ModelParametersEditor.jsx";
-import { parameterGroups } from "../../models/modelDefaults.js";
+import { parameterGroups } from "../../models/modelDefaults.ts";
 import { AgentModelAssignment } from "./AgentModelAssignment.jsx";
 import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";
 

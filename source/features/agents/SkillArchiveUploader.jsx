@@ -1,9 +1,9 @@
 import { i18n } from "@lingui/core";
-import { readSkillArchive } from "./readSkillArchive.js";
-import { fetchSkillsFromGithub } from "./fetchSkillsFromGithub.js";
-import { installSkill } from "./installSkill.js";
-import { useInstalledPlugins } from "../plugins/useInstalledPlugins.js";
-import { useSession } from "../../services/sync/Session.js";
+import { readSkillArchive } from "./readSkillArchive.ts";
+import { fetchSkillsFromGithub } from "./fetchSkillsFromGithub.ts";
+import { installSkill } from "./installSkill.ts";
+import { useInstalledPlugins } from "../plugins/useInstalledPlugins.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { SkillsAddDialog } from "./SkillsAddDialog.jsx";
 
 export function SkillArchiveUploader({

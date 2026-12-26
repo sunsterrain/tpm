@@ -1,6 +1,6 @@
 import { UserFilledIcon } from "../../../shared/icons/UserFilledIcon.jsx";
 import { ImageFilledIcon } from "../../../shared/icons/ImageFilledIcon.jsx";
-import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.js";
+import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.ts";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";

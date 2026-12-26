@@ -2,8 +2,8 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
 import { Trans } from "@lingui/react";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FunctionJsonView } from "./PluginFunctionsElements.jsx";
 
 export function PluginFunctionOutputField({ outputType, setOutputType, disabled, options }) {

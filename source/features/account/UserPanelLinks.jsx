@@ -3,7 +3,7 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { Trans } from "@lingui/react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { LanguageButton } from "../settings/LanguageButton.jsx";
 import { DarkModeButton } from "../settings/DarkModeButton.jsx";
 

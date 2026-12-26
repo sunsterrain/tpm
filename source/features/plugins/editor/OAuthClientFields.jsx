@@ -3,14 +3,14 @@ import { Trans } from "@lingui/react";
 import { FieldLabel } from "../../../shared/ui/FieldLabel.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { FormLabel } from "../../../shared/ui/FormLabel.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS } from "../../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
 import { OauthDebugLogsNote } from "../OauthDebugLogsNote.jsx";
 import { InlineLink } from "../../../shared/ui/InlineLink.jsx";
 import { StyledTextInput } from "../../../shared/ui/StyledTextInput.jsx";
 import { FieldCaption } from "../ui/FieldCaption.jsx";
 import { PrefixedSelect } from "../../../shared/ui/PrefixedSelect.jsx";
-import { oauthBodyFormatOptions } from "../pluginsHelpers.js";
+import { oauthBodyFormatOptions } from "../pluginsHelpers.ts";
 
 /** Text input of one OAuth setting, with its caption and hint. */
 function OAuthTextField({ label, hint, ...inputProps }) {

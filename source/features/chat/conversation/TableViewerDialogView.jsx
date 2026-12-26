@@ -1,7 +1,7 @@
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
-import { useCopyTable } from "./tableViewerDialogHelpers.js";
+import { useCopyTable } from "./tableViewerDialogHelpers.ts";
 import {
   VIEWER_BUTTON_CLASS,
   VIEWER_ICON_SIZE_CLASS,

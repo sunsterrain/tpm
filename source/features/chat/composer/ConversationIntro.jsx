@@ -5,17 +5,17 @@ import {
   useComposerModel,
   useComposerDraft,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { TypingMindLogoHeading } from "../ui/TypingMindLogoHeading.jsx";
 
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
   MARKDOWN_COMPONENTS,
-} from "../conversation/MessageRendering.js";
+} from "../conversation/MessageRendering.ts";
 import { MathRenderer } from "../../../shared/ui/MathRenderer.jsx";
 import { Trans } from "@lingui/react";
 import { PinnedCharacters } from "../../agents/PinnedCharacters.jsx";

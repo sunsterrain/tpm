@@ -1,11 +1,11 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
-import { useChatSession, useComposerModel, useComposerDraft } from "./context/composerContexts.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
+import { useChatSession, useComposerModel, useComposerDraft } from "./context/composerContexts.ts";
 import { ChevronUpIcon } from "../../../shared/icons/ChevronUpIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { ArrowDownFromBarIcon } from "../../../shared/icons/ArrowDownFromBarIcon.jsx";
-import { PlatformShortcut } from "../PlatformShortcut.js";
+import { PlatformShortcut } from "../PlatformShortcut.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { MenuButton, MenuItem } from "@headlessui/react";

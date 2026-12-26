@@ -1,8 +1,8 @@
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
-import { smallLabelClasses } from "./ui/smallLabelClasses.js";
+import { smallLabelClasses } from "./ui/smallLabelClasses.ts";
 
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";

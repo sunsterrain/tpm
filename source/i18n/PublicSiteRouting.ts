@@ -1,0 +1,118 @@
+import SharedEnvironment, { SharedEnvironmentApi } from "../services/api/SharedEnvironment.ts";
+
+const { sharedEnv } = SharedEnvironment ?? SharedEnvironmentApi;
+const firstBaseUrl = (...args: any[]) => String(args.find(Boolean) || "").replace(/\/+$/, "");
+
+const appBaseUrl = firstBaseUrl(
+  sharedEnv.INDIVIDUAL_APP_URL,
+  sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
+);
+
+const individualAppURL = appBaseUrl || "https://www.typingmind.com";
+const getHostname = (url: string) => {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+};
+
+const filtered = [
+  getHostname(appBaseUrl),
+  getHostname(firstBaseUrl(sharedEnv.CHECKOUT_URL)),
+].filter(Boolean);
+
+const text = `(?:${[...filtered.map((item) => item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "(?:[a-z0-9-]+\\.)*typingmind\\.com", "(?:[a-z0-9-]+\\.)+vercel\\.app", "localhost", "\\d{1,3}(?:\\.\\d{1,3}){3}"].join("|")})`;
+const items = [
+  "/apikey",
+  "/apps",
+  "/blog/:path*",
+  "/bug-report",
+  "/buy",
+  "/chatgptbot",
+  "/contact",
+  "/docs",
+  "/faqs",
+  "/feature-request-form",
+  "/guide/:path*",
+  "/home",
+  "/internal/:path*",
+  "/license-manager",
+  "/license-manager/:path*",
+  "/manage-checkout",
+  "/mcp/:path*",
+  "/mobile",
+  "/r/:code",
+  "/refund",
+  "/self-host-billing",
+  "/self-host-guide",
+  "/self-hosted-ai/:path*",
+  "/skills/:path*",
+  "/static",
+  "/subscribe_newsletter",
+  "/thankyou",
+  "/tools/:path*",
+];
+
+const mapped = items.map((source) => ({
+  source,
+  missing: [
+    {
+      type: "host",
+      value: text,
+    },
+  ],
+  destination: individualAppURL + source,
+  permanent: false,
+}));
+
+const LICENSE_PATHS = ["/change-license-email", "/claim-referral-bonus", "/invoice", "/license"];
+
+const licenseRedirects = LICENSE_PATHS.flatMap((source) => [
+  {
+    source,
+    has: [
+      {
+        type: "host",
+        value: text,
+      },
+    ],
+    destination: "/license-manager",
+    permanent: false,
+  },
+  {
+    source,
+    missing: [
+      {
+        type: "host",
+        value: text,
+      },
+    ],
+    destination: individualAppURL + "/license-manager",
+    permanent: false,
+  },
+]);
+
+const PublicSiteRouting = {
+  FIRST_PARTY_HOSTNAME_PATTERN: text,
+  FIRST_PARTY_URL: individualAppURL,
+  FIRST_PARTY_ONLY_PAGES: items,
+  artifactSandboxDomainRedirects: [
+    {
+      source: "/:path((?!sandbox$).*)",
+      has: [
+        {
+          type: "host",
+          value: "(?:[a-z0-9-]+\\.)*typing\\.link",
+        },
+      ],
+      destination: individualAppURL + "/:path",
+      permanent: false,
+    },
+  ],
+  firstPartyOnlyPageRedirects: mapped,
+  LICENSE_MANAGER_LEGACY_PAGES: LICENSE_PATHS,
+  licenseManagerLegacyPageRedirects: licenseRedirects,
+};
+
+export default PublicSiteRouting;

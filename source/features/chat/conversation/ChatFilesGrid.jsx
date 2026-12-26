@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import {
   ChatFileCard,
@@ -6,10 +6,10 @@ import {
   ChatFileTypeMark,
   ChatFileOverlay,
 } from "./ChatFileActionsElements.jsx";
-import { isMediaMimeType } from "./chatFilesPanelHelpers.js";
+import { isMediaMimeType } from "./chatFilesPanelHelpers.ts";
 import { TruncatedCaption } from "../../../shared/ui/text/TruncatedCaption.jsx";
 import { i18n } from "@lingui/core";
-import { formatBytes } from "../../../shared/utils/text.js";
+import { formatBytes } from "../../../shared/utils/text.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 
 export function ChatFilesGrid({

@@ -1,7 +1,7 @@
 import { AuthenticationTypeField } from "./AuthenticationTypeField.jsx";
 import { AuthHeaderFields } from "./AuthHeaderFields.jsx";
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
-import { formLabelClasses, modelInputClasses, defaultApiEndpoints } from "../modelsHelpers.js";
+import { formLabelClasses, modelInputClasses, defaultApiEndpoints } from "../modelsHelpers.ts";
 import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";

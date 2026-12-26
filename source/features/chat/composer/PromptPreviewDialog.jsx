@@ -1,4 +1,4 @@
-import { useComposerDraft, useChatPanels } from "./context/composerContexts.js";
+import { useComposerDraft, useChatPanels } from "./context/composerContexts.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";

@@ -1,10 +1,10 @@
 import { SyncStatusIndicator } from "../backup/SyncStatusIndicator.jsx";
 import { SmallWarningTriangleIcon } from "../../shared/icons/SmallWarningTriangleIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { useSession } from "../../services/sync/Session.js";
+import { useSession } from "../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { UserProfileImage } from "../account/UserProfileImage.jsx";

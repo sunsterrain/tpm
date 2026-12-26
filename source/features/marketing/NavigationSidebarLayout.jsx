@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   NavigationResizeHandle,
   NavContainer,
@@ -6,7 +6,7 @@ import {
   NavigationToggleDock,
 } from "./NavigationElements.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { isRtlDocument, getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.js";
+import { isRtlDocument, getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.ts";
 
 const SLIDE_TRANSITION = {
   transition: "width 0.3s, opacity 0.3s, transform 0.3s",

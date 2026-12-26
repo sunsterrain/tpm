@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "../../../../shared/icons/ChevronDownIcon.jsx";
 import { useRef, useState } from "react";
-import { getMessageText } from "../messageText.js";
+import { getMessageText } from "../messageText.ts";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../../shared/ui/Text.jsx";
 import { ThinkingSummary } from "../../ui/ThinkingSummary.jsx";

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useMountEffect } from "../../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { SearchInput } from "../../../shared/ui/SearchInput.jsx";
 import { i18n } from "@lingui/core";
 

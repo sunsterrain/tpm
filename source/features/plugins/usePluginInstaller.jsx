@@ -1,10 +1,10 @@
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { SIGN_IN_REQUIRED_CODE } from "../agents/skillArchiveUtilitiesHelpers.js";
-import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.js";
-import { PLUGIN_TYPE_SKILL } from "../agents/skills.js";
-import BuiltInPluginCatalog from "./catalog/BuiltInPluginCatalog.js";
+import { SIGN_IN_REQUIRED_CODE } from "../agents/skillArchiveUtilitiesHelpers.ts";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
+import { PLUGIN_TYPE_SKILL } from "../agents/skills.ts";
+import BuiltInPluginCatalog from "./catalog/BuiltInPluginCatalog.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { PluginsManagerSkillSignInButton } from "./PluginManagerElements.jsx";
 

@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { SearchIcon } from "../../../shared/icons/SearchIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";

@@ -1,6 +1,6 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
-import { useTheme } from "../../application/useTheme.js";
-import { MoonIcon, SunFlatIcon, SystemThemeIcon } from "../../shared/icons/libraryIcons.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
+import { useTheme } from "../../application/useTheme.ts";
+import { MoonIcon, SunFlatIcon, SystemThemeIcon } from "../../shared/icons/libraryIcons.ts";
 import { i18n } from "@lingui/core";
 import { DarkModeButtonFrame } from "./DarkModeButtonFrame.jsx";
 

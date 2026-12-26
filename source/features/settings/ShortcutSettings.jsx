@@ -1,8 +1,8 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { useKeyboardShortcuts } from "./appPreferences.js";
-import { KEYBOARD_SHORTCUT_LETTERS } from "./settingsPanelHelpers.js";
-import { keyboardShortcuts } from "./settingsDefaults.js";
-import { isMacOS } from "../../shared/utils/browser.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { useKeyboardShortcuts } from "./appPreferences.ts";
+import { KEYBOARD_SHORTCUT_LETTERS } from "./settingsPanelHelpers.ts";
+import { keyboardShortcuts } from "./settingsDefaults.ts";
+import { isMacOS } from "../../shared/utils/browser.ts";
 import { Trans } from "@lingui/react";
 import { Fragment } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";

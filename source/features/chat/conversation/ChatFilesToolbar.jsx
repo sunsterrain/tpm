@@ -1,8 +1,8 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { i18n } from "@lingui/core";
 import { SearchIcon } from "../../../shared/icons/SearchIcon.jsx";
-import { VIEW_GRID, VIEW_LIST } from "./chatFilesPanelHelpers.js";
+import { VIEW_GRID, VIEW_LIST } from "./chatFilesPanelHelpers.ts";
 import { WidgetsIcon } from "../../../shared/icons/WidgetsIcon.jsx";
 import { EqualsIcon } from "../../../shared/icons/EqualsIcon.jsx";
 

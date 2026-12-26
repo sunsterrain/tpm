@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { OutputSettingSelect } from "./OutputSettingSelect.jsx";
-import { WRITING_STYLES } from "./outputSettingChoices.js";
+import { WRITING_STYLES } from "./outputSettingChoices.ts";
 
 export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
   return (

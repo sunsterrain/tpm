@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";

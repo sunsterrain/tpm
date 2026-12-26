@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { StackedCopyIcon } from "../../../shared/icons/StackedCopyIcon.jsx";
 import { i18n } from "@lingui/core";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";

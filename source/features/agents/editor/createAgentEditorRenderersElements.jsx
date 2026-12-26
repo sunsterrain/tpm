@@ -1,4 +1,4 @@
-import { ChevronRightThinIcon } from "../../../shared/icons/libraryIcons.js";
+import { ChevronRightThinIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 

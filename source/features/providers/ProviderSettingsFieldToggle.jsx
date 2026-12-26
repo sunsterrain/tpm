@@ -1,6 +1,6 @@
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { useLingui } from "@lingui/react";
-import { translateApiSettingText } from "./translateApiSettingText.js";
+import { translateApiSettingText } from "./translateApiSettingText.ts";
 import { ProviderSettingsSecretEditButton } from "./ProviderSettingsSecretEditButton.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";

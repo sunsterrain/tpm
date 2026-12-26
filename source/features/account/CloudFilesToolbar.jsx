@@ -1,10 +1,10 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { CloudFilesBulkActions } from "./CloudFilesBulkActions.jsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { UndoArrowIcon } from "../../shared/icons/UndoArrowIcon.jsx";
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 

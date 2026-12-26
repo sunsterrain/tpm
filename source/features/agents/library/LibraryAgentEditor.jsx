@@ -1,6 +1,6 @@
 import { AgentEditor } from "../AgentEditor.jsx";
-import { defaultExportSelections } from "../../backup/dataTypes.js";
-import { isChatFeatureEnabled } from "../../chat/chatFeatures.js";
+import { defaultExportSelections } from "../../backup/dataTypes.ts";
+import { isChatFeatureEnabled } from "../../chat/chatFeatures.ts";
 
 /** The agent editor with the options that apply inside the agent library. */
 export function LibraryAgentEditor({

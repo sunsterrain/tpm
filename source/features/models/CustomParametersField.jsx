@@ -3,7 +3,7 @@ import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwit
 import { JsonEditorTextarea } from "../providers/JsonEditorTextarea.jsx";
 import { ParameterField } from "./ui/ParameterField.jsx";
 import { HintBlock } from "./ui/HintBlock.jsx";
-import { labelClassName } from "./parameterLabelClass.js";
+import { labelClassName } from "./parameterLabelClass.ts";
 
 /** Extra JSON parameters added to every request, with a switch to turn them on. */
 export function CustomParametersField({

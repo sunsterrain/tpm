@@ -1,6 +1,6 @@
 import { ComboboxOptions } from "@headlessui/react";
-import { ordered } from "./ordered.js";
-import { PANEL_LOOKS } from "./panelLooks.js";
+import { ordered } from "./ordered.ts";
+import { PANEL_LOOKS } from "./panelLooks.ts";
 
 // The suggestions under a search field, with the looks of MenuPanel.
 // Every other prop goes to ComboboxOptions.

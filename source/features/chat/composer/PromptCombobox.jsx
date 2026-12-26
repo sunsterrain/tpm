@@ -1,11 +1,11 @@
 import { PromptComboboxPanel } from "./PromptComboboxPanel.jsx";
-import { usePromptSettings } from "../../prompts/promptPreferences.js";
+import { usePromptSettings } from "../../prompts/promptPreferences.ts";
 
-import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.js";
+import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
-import { useStoredUserPrompts } from "../../../services/sync/SyncResponseParser.js";
-import { useOrganizationUsageMetrics } from "../../account/useOrganizationUsageMetrics.js";
+import { useStoredUserPrompts } from "../../../services/sync/SyncResponseParser.ts";
+import { useOrganizationUsageMetrics } from "../../account/useOrganizationUsageMetrics.ts";
 import { Combobox } from "@headlessui/react";
 
 import { useMemo, useRef, useState } from "react";
@@ -42,9 +42,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
       debouncedValue
         ? availablePrompts.filter(
             (availablePrompt) =>
-              availablePrompt.title
-                .toLowerCase()
-                .includes(debouncedValue.toLowerCase()) ||
+              availablePrompt.title.toLowerCase().includes(debouncedValue.toLowerCase()) ||
               (availablePrompt.description || "")
                 .toLowerCase()
                 .includes(debouncedValue.toLowerCase()),

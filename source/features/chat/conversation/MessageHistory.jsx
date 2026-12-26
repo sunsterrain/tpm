@@ -1,18 +1,18 @@
 import { ChatStartDate } from "./ChatStartDate.jsx";
 import { StreamingTypingIndicator, isWritingText } from "./StreamingTypingIndicator.jsx";
 import { forwardRef, memo, useMemo, useState } from "react";
-import { useFontSize, useContentWidth } from "../../settings/appearancePreferences.js";
-import { useCustomNumberMessagesToLoad } from "../chatPreferences.js";
+import { useFontSize, useContentWidth } from "../../settings/appearancePreferences.ts";
+import { useCustomNumberMessagesToLoad } from "../chatPreferences.ts";
 import { hasTextContent } from "./MessageContent.jsx";
-import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../history/chatList.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
-import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
+import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../history/chatList.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.ts";
 import classNames from "classnames";
 import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { LazyRenderInView } from "../ui/LazyRenderInView.jsx";
 import { LoadMoreMessagesButton } from "./LoadMoreMessagesButton.jsx";
-import { useMessageScrolling } from "./useMessageScrolling.js";
+import { useMessageScrolling } from "./useMessageScrolling.ts";
 import { HistoryMessage } from "./HistoryMessage.jsx";
 
 export const MessageHistory = memo(

@@ -1,7 +1,7 @@
 import { ResetSpeechSettingButton } from "./ResetSpeechSettingButton.jsx";
 import { Trans } from "@lingui/react";
 import capitalize from "lodash/capitalize";
-import { OPENAI_SPEECH_VOICES } from "../settings/settingsDefaults.js";
+import { OPENAI_SPEECH_VOICES } from "../settings/settingsDefaults.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
@@ -14,7 +14,7 @@ import {
   useOpenAISpeechVoice,
   useOpenAISpeechModel,
   useOpenAISpeechSpeed,
-} from "./speechPreferences.js";
+} from "./speechPreferences.ts";
 
 export function OpenAISpeechSettings({
   showAdvanced,

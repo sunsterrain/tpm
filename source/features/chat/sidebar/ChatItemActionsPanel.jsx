@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChatItemMenuActions } from "./ChatItemMenuActions.jsx";
 import { Menu } from "@headlessui/react";
 import { Fragment } from "react";

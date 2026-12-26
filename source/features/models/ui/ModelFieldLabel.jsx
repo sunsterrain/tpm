@@ -1,4 +1,4 @@
-import { formLabelClasses } from "../modelsHelpers.js";
+import { formLabelClasses } from "../modelsHelpers.ts";
 
 export function ModelFieldLabel({ children }) {
   return <label className={formLabelClasses}>{children}</label>;

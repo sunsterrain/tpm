@@ -1,6 +1,6 @@
 import { ComboboxInput } from "@headlessui/react";
-import { ordered } from "./ordered.js";
-import { FIELD_LOOKS } from "./fieldLooks.js";
+import { ordered } from "./ordered.ts";
+import { FIELD_LOOKS } from "./fieldLooks.ts";
 
 // The text field of a suggestion list, with the looks of Field.
 // Every other prop goes to ComboboxInput.

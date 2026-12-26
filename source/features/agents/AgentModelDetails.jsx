@@ -5,7 +5,7 @@ import { Trans } from "@lingui/react";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { ModelParametersEditor } from "../models/ModelParametersEditor.jsx";
-import { parameterGroups } from "../models/modelDefaults.js";
+import { parameterGroups } from "../models/modelDefaults.ts";
 
 /** The model of the agent and its parameters. */
 export function AgentModelDetails({ character, allModels, _ }) {

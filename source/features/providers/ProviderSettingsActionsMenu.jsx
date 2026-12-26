@@ -1,8 +1,8 @@
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.jsx";
 import { Fragment, useEffect, useState } from "react";
-import { secretEditButtonClasses } from "./providerSettingsConstants.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { secretEditButtonClasses } from "./providerSettingsConstants.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuButton, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
@@ -34,11 +34,7 @@ export function ProviderSettingsActionsMenu({
   }, [isConfirming]);
   if (!canTestConnection && !canClearSettings) return null;
   return (
-    <Dropdown
-      data-element-id="provider-settings-actions-menu"
-      position="relative"
-      layout="row"
-    >
+    <Dropdown data-element-id="provider-settings-actions-menu" position="relative" layout="row">
       <MenuButton
         data-element-id="provider-settings-actions-menu-button"
         className={secretEditButtonClasses}
@@ -97,9 +93,7 @@ export function ProviderSettingsActionsMenu({
                 className={joinClassNames(
                   menuItemClassName,
                   "text-red-600 dark:text-red-400",
-                  disabled
-                    ? ""
-                    : "data-[focus]:bg-red-500/10 dark:data-[focus]:bg-red-500/20",
+                  disabled ? "" : "data-[focus]:bg-red-500/10 dark:data-[focus]:bg-red-500/20",
                 )}
               >
                 <TrashIcon className="w-5 h-5 shrink-0" />

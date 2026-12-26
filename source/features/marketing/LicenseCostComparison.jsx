@@ -1,8 +1,8 @@
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { CircleLineIcon } from "../../shared/icons/CircleLineIcon.jsx";
-import { licenseComparisonRows } from "./licenseComparisonRows.js";
+import { licenseComparisonRows } from "./licenseComparisonRows.ts";
 import { FeatureDescription } from "./PricingTooltip.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";

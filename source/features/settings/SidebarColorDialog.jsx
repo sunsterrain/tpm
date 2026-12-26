@@ -1,9 +1,6 @@
-import { useSidebarColorHue } from "./appearancePreferences.js";
+import { useSidebarColorHue } from "./appearancePreferences.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import {
-  DEFAULT_SIDEBAR_COLOR_HUE,
-  hueToColor,
-} from "../../shared/utils/colors.js";
+import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../../shared/utils/colors.ts";
 import { Trans } from "@lingui/react";
 import { HuePicker } from "react-color";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -12,9 +9,7 @@ import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 
 export function SidebarColorDialog({ open, setOpen }) {
-  const [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(
-    DEFAULT_SIDEBAR_COLOR_HUE,
-  );
+  const [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
   return (
     <AppDialog
       data-element-id="sidebar-color-dialog"

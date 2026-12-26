@@ -1,6 +1,6 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
-import { getResponseError } from "../../services/api/responseError.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
+import { getResponseError } from "../../services/api/responseError.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import {
   resolveI18nLocale,
   getCloudStoragePlanName,
@@ -10,8 +10,8 @@ import {
   getSubscriptionItemCurrency,
   translateSubscriptionStatus,
   formatStripeAmount,
-} from "./accountHelpers.js";
-import { resolveApiOrigin } from "../../services/api/appUrls.js";
+} from "./accountHelpers.ts";
+import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";

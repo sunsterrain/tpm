@@ -5,7 +5,7 @@ import { PluginsMenuNotices } from "./PluginsMenuNotices.jsx";
 
 import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.jsx";
 
-import { isTouchDevice } from "../../shared/utils/browser.js";
+import { isTouchDevice } from "../../shared/utils/browser.ts";
 
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -15,7 +15,7 @@ import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 
 import { Column } from "../../shared/ui/Column.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { HeaderMenuTrigger } from "../../shared/ui/buttons/HeaderMenuTrigger.jsx";

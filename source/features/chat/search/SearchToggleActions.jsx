@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import {
   SearchToggleActionItem,
   DisableField,
@@ -7,7 +7,7 @@ import {
 import { HoverInfoIcon } from "../ui/HoverInfoIcon.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Switch } from "@headlessui/react";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { ToggleKnob } from "../../../shared/ui/text/ToggleKnob.jsx";

@@ -1,5 +1,5 @@
-import { UnlockSolidIcon } from "../../shared/icons/libraryIcons.js";
-import { useProviders } from "./useProviders.js";
+import { UnlockSolidIcon } from "../../shared/icons/libraryIcons.ts";
+import { useProviders } from "./useProviders.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";

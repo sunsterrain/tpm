@@ -5,11 +5,11 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 
-import { MUTED_TEXT_CLASS, LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { MUTED_TEXT_CLASS, LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { useGenerator } from "../chat/generation/useGenerator.js";
-import { useProviders } from "../providers/useProviders.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { useGenerator } from "../chat/generation/useGenerator.ts";
+import { useProviders } from "../providers/useProviders.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 
@@ -24,7 +24,7 @@ import { Button } from "../../shared/ui/Button.jsx";
 
 import { ProfilePictureRow } from "./ProfilePictureRow.jsx";
 import { ProfileApiKeySettings } from "./ProfileApiKeySettings.jsx";
-import { useProfileEditor } from "./useProfileEditor.js";
+import { useProfileEditor } from "./useProfileEditor.ts";
 
 export function ProfileSettings({ hostConfig, onDone }) {
   const { i18n } = useLingui();

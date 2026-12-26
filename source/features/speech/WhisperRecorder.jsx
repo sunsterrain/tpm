@@ -1,13 +1,13 @@
 import { WhisperRecorderActions } from "./WhisperRecorderActions.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { RecordingCountdown } from "./RecordingControls.jsx";
 import { DownloadFilledIcon } from "../../shared/icons/DownloadFilledIcon.jsx";
-import { MicrophoneSolidIcon } from "../../shared/icons/libraryIcons.js";
+import { MicrophoneSolidIcon } from "../../shared/icons/libraryIcons.ts";
 
-import { speechRecognitionProviders } from "../settings/settingsDefaults.js";
-import { useProviders } from "../providers/useProviders.js";
+import { speechRecognitionProviders } from "../settings/settingsDefaults.ts";
+import { useProviders } from "../providers/useProviders.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 
@@ -25,7 +25,7 @@ import {
   TranscriptBox,
   WhisperRecorderFrame,
 } from "./WhisperRecorderElements.jsx";
-import { useWhisperRecording } from "./useWhisperRecording.js";
+import { useWhisperRecording } from "./useWhisperRecording.ts";
 
 export function WhisperRecorder({
   onTextAvailable,

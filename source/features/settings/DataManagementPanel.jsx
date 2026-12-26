@@ -2,7 +2,7 @@ import { DataActionButtons } from "./DataActionButtons.jsx";
 import { ExportSelectionFields } from "./ExportSelectionFields.jsx";
 
 import { ArchivedChatsButton } from "./ArchivedChatsButton.jsx";
-import { DELETE_ALL_CONFIRM_TEXT } from "./settingsPanelHelpers.js";
+import { DELETE_ALL_CONFIRM_TEXT } from "./settingsPanelHelpers.ts";
 
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

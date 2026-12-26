@@ -1,7 +1,7 @@
 import { VoiceInputButton } from "../VoiceInputButton.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
-import { composerActionButtonClasses } from "../composerActionButtonClasses.js";
-import { trackPinnedAction } from "./trackPinnedAction.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
+import { composerActionButtonClasses } from "../composerActionButtonClasses.ts";
+import { trackPinnedAction } from "./trackPinnedAction.ts";
 
 /** Dictate into the message box. */
 export function ComposerVoiceInput({ loading, hiddenInputActions, dialogs, draft }) {

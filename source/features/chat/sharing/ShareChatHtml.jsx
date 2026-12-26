@@ -1,6 +1,6 @@
 import { CopyAndDownloadButtons } from "../../../shared/ui/CopyAndDownloadButtons.jsx";
 import { Trans } from "@lingui/react";
-import { getMessageText } from "../conversation/messageText.js";
+import { getMessageText } from "../conversation/messageText.ts";
 import ReactMarkdown from "react-markdown";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { renderToStaticMarkup } from "react-dom/server";

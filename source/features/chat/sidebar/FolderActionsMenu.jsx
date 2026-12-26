@@ -4,7 +4,7 @@ import { SettingsGearIcon } from "../../../shared/icons/SettingsGearIcon.jsx";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
 import { FolderPlusIcon } from "./FolderPlusIcon.jsx";
 import { FolderMoveIcon } from "./FolderMoveIcon.jsx";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { Trans } from "@lingui/react";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";

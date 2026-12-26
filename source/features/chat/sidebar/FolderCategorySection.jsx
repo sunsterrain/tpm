@@ -1,5 +1,5 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
 import { Trans } from "@lingui/react";
@@ -14,7 +14,7 @@ import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import { FolderMenuPanel } from "../../../shared/ui/menus/FolderMenuPanel.jsx";
 import { FolderMenuItem } from "../ui/FolderMenuItem.jsx";
-import { asArray } from "../../../shared/utils/data.js";
+import { asArray } from "../../../shared/utils/data.ts";
 import { ExpandVerticalIcon } from "../../../shared/icons/ExpandVerticalIcon.jsx";
 import { CollapseVerticalIcon } from "../../../shared/icons/CollapseVerticalIcon.jsx";
 

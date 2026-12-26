@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { AttachmentDescription } from "./AttachmentDescription.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../shared/icons/DownloadIcon.jsx";
@@ -11,7 +11,7 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { AttachmentRemoveButton } from "./AttachmentRemoveButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { AttachmentChevron } from "../../shared/ui/icons/AttachmentChevron.jsx";
 import { CardTitle } from "../../shared/ui/text/CardTitle.jsx";
 import {

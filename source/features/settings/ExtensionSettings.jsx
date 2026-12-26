@@ -1,6 +1,6 @@
 import { Text } from "../../shared/ui/Text.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { useExtensionURLs } from "./appPreferences.js";
+import { useExtensionURLs } from "./appPreferences.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";

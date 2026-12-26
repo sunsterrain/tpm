@@ -1,14 +1,9 @@
-import { MUTED_TEXT_CLASS } from "../AccountFormStyles.js";
+import { MUTED_TEXT_CLASS } from "../AccountFormStyles.ts";
 import { FormLabel } from "../FormLabel.jsx";
-import { joinClassNames } from "../../utils/joinClassNames.js";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 import { Stack } from "../Stack.jsx";
 
-export function FieldHeading({
-  "data-element-id": elementId,
-  htmlFor,
-  label,
-  hint,
-}) {
+export function FieldHeading({ "data-element-id": elementId, htmlFor, label, hint }) {
   return (
     <div>
       <FormLabel data-element-id={elementId} htmlFor={htmlFor}>

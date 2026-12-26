@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { SortAZSection } from "./ModelListElements.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SortDescendingIcon } from "../../shared/icons/SortDescendingIcon.jsx";

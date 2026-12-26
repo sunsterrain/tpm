@@ -6,8 +6,8 @@ import { TabBar } from "../../../shared/ui/TabBar.jsx";
 import { ChatSnapshotsList } from "./ChatSnapshotsList.jsx";
 import { ChatFileActions } from "./ChatFileActions.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
-import { listMessageEntries } from "../../../services/storage/chatStorageHelpers.js";
-import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.js";
+import { listMessageEntries } from "../../../services/storage/chatStorageHelpers.ts";
+import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.ts";
 import { toast } from "react-hot-toast";
 
 import { Trans } from "@lingui/react";

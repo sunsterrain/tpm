@@ -1,7 +1,7 @@
 import { CustomBrandSectionContainer } from "../organization/CustomBrandSectionContainer.jsx";
-import { ChatController } from "../chat/generation/ChatController.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
-import { SharedChatMessages } from "../chat/sharing/SharedChatMessages.js";
+import { ChatController } from "../chat/generation/ChatController.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
+import { SharedChatMessages } from "../chat/sharing/SharedChatMessages.ts";
 import { ChatComposer } from "../chat/composer/ChatComposer.jsx";
 
 /** The open chat: its shared messages (if any) and the composer that owns the conversation. */

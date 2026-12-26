@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 
 const ICON_SIZE_CLASS_NAMES = {

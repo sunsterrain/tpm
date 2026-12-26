@@ -1,9 +1,9 @@
 import { LowRecoveryCodesPanel } from "./LowRecoveryCodesPanel.jsx";
 import { PasskeyLoginPanel } from "./PasskeyLoginPanel.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { MFA_EXPIRED_ERRORS } from "./authenticationConstants.js";
-import { requestMfaEndpoint } from "./requestMfaEndpoint.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { MFA_EXPIRED_ERRORS } from "./authenticationConstants.ts";
+import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
 import {
   MfaCodeForm,
   isPasskeySupported,
@@ -12,8 +12,8 @@ import {
   MFA_OPEN_SECURITY_SESSION_KEY,
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "./MfaVerificationForm.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { LostAccessHelpMessage } from "./LostAccessHelpMessage.jsx";
 import { PasskeyUnavailableNote } from "./PasskeyUnavailableNote.jsx";

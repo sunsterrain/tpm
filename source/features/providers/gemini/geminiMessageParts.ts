@@ -1,0 +1,68 @@
+import type { Message } from "../../../shared/types";
+import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.ts";
+
+export const mediaMimePrefixes = ["image/", "audio/", "video/"];
+export const documentMimeTypes = new Set([
+  "application/rtf",
+  "application/msword",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.template",
+  "application/vnd.oasis.opendocument.text",
+  "application/vnd.oasis.opendocument.presentation",
+  "application/vnd.oasis.opendocument.spreadsheet",
+]);
+
+export const resolveMetaBlobText = async (
+  text: any,
+  items: any,
+  { cacheController, blobStorageController }: { cacheController: any; blobStorageController: any },
+) => {
+  if (!text) return null;
+  if (typeof text == "string") return text;
+  if (typeof text != "object" || !text.metaBlobID) return null;
+  const attachment = items?.find((item: any) => item.id === text.metaBlobID);
+  if (!attachment) return null;
+  const { rawText } = await parseAttachmentWithCache(attachment, {
+    cacheController,
+    blobStorageController,
+  });
+  return rawText;
+};
+
+export const buildGeminiMessageParts = async ({
+  message,
+  cacheController,
+  blobStorageController,
+}: {
+  message: Message;
+  cacheController: any;
+  blobStorageController: any;
+}) => {
+  const geminiParts = message.reasoning_content?.trim()
+    ? [
+        {
+          text: message.reasoning_content,
+          thought: true,
+        },
+      ]
+    : [];
+  const filteredMessageContent = Array.isArray(message.content)
+    ? message.content.filter(
+        (item: any) => item.type === "text" && !item.text && item.thoughtSignature,
+      )
+    : [];
+  return [
+    ...geminiParts,
+    ...(
+      await Promise.all(
+        filteredMessageContent.map(async (item: any) => ({
+          text: "",
+          thoughtSignature: await resolveMetaBlobText(item.thoughtSignature, message.metaBlobs, {
+            cacheController,
+            blobStorageController,
+          }),
+        })),
+      )
+    ).filter((item) => item.thoughtSignature),
+  ];
+};

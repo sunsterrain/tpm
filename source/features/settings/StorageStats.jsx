@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { useEffect, useState } from "react";
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { StorageDebug } from "./StorageDebug.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";

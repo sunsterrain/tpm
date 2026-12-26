@@ -4,11 +4,11 @@ import { OpenPackageIcon } from "../../shared/icons/OpenPackageIcon.jsx";
 import { BookIcon } from "../../shared/icons/BookIcon.jsx";
 import { SparkleHexagonIcon } from "../../shared/icons/SparkleHexagonIcon.jsx";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
-import { ATTACHMENT_CMD_TYPE } from "../attachments/attachmentsPlugin.js";
-import { MEMORY_RUNTIME_ID } from "../agents/MemoryCommandRuntime.js";
-import { isSkillPlugin, SKILL_RUNTIME_ID } from "../agents/skills.js";
-import { TOOLBOX_PLUGIN } from "./Toolbox.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { ATTACHMENT_CMD_TYPE } from "../attachments/attachmentsPlugin.ts";
+import { MEMORY_RUNTIME_ID } from "../agents/MemoryCommandRuntime.ts";
+import { isSkillPlugin, SKILL_RUNTIME_ID } from "../agents/skills.ts";
+import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 function PluginIconImage({ plugin }) {
   if (plugin?.iconURL)

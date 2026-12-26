@@ -2,16 +2,16 @@ import { ChatInfoPanel } from "./ChatInfoPanel.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as sharedI18n } from "@lingui/core";
 import { useEffect, useMemo, useState } from "react";
-import { useInstalledModels } from "../../models/useInstalledModels.js";
-import { getAppStorage } from "../../../services/storage/Storage.js";
-import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.js";
+import { useInstalledModels } from "../../models/useInstalledModels.ts";
+import { getAppStorage } from "../../../services/storage/Storage.ts";
+import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.ts";
 import {
   useShowEstimatedCost,
   useShowContextLengthIndicator,
   useShowNextMessageContentTokens,
-} from "../chatPreferences.js";
-import { useChatFileList } from "./useChatFileList.js";
-import { createFileDownloader } from "./createFileDownloader.js";
+} from "../chatPreferences.ts";
+import { useChatFileList } from "./useChatFileList.ts";
+import { createFileDownloader } from "./createFileDownloader.ts";
 
 const getLocaleString = (count) => (count == null ? "0" : count.toLocaleString("en-US"));
 

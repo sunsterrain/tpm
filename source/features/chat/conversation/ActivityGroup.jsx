@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
-import { EXPLANATION_ARG_KEY } from "../../../shared/constants/ApplicationConstants.js";
-import { tryParseJson } from "../../../shared/utils/data.js";
+import { EXPLANATION_ARG_KEY } from "../../../shared/constants/ApplicationConstants.ts";
+import { tryParseJson } from "../../../shared/utils/data.ts";
 import { getToolCalls } from "./MessageContent.jsx";
 import { useLingui } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.jsx";

@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import {

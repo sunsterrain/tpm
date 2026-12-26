@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
 import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.jsx";
@@ -7,7 +7,7 @@ import { ProhibitedIcon } from "../../../shared/icons/ProhibitedIcon.jsx";
 import { WarningTriangleIcon } from "../../../shared/icons/WarningTriangleIcon.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { ToggleDescription } from "../../../shared/ui/layout/ToggleDescription.jsx";
 import { ModelEditorTitleGroup } from "./ModelEditorTitleGroup.jsx";

@@ -1,27 +1,27 @@
-import { useMountEffect } from "../../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.jsx";
-import { useActivePromotion } from "../../marketing/useActivePromotion.js";
+import { useActivePromotion } from "../../marketing/useActivePromotion.ts";
 import "react-tooltip";
 import { useCallback, useEffect, useState } from "react";
-import { connectChatController } from "./actions/connectChatController.js";
-import { useMessageTextGetters } from "./hooks/useMessageTextGetters.js";
-import { useSelectedMessageActions } from "./hooks/useSelectedMessageActions.js";
-import { useComposerGuards } from "./hooks/useComposerGuards.js";
-import { useActiveChatSettings } from "./hooks/useActiveChatSettings.js";
-import { useComposerShortcuts } from "./hooks/useComposerShortcuts.js";
-import { useChatComposerState } from "./hooks/useChatComposerState.js";
+import { connectChatController } from "./actions/connectChatController.ts";
+import { useMessageTextGetters } from "./hooks/useMessageTextGetters.ts";
+import { useSelectedMessageActions } from "./hooks/useSelectedMessageActions.ts";
+import { useComposerGuards } from "./hooks/useComposerGuards.ts";
+import { useActiveChatSettings } from "./hooks/useActiveChatSettings.ts";
+import { useComposerShortcuts } from "./hooks/useComposerShortcuts.ts";
+import { useChatComposerState } from "./hooks/useChatComposerState.ts";
 import { useResponseActions } from "./hooks/useResponseActions.jsx";
-import { useChatActions } from "./hooks/useChatActions.js";
+import { useChatActions } from "./hooks/useChatActions.ts";
 import { ComposerProviders } from "./context/ComposerProviders.jsx";
 import { ChatSpaceBackground } from "./ChatSpaceBackground.jsx";
-import { useChatView } from "./hooks/useChatView.js";
-import { useModelSelection } from "./hooks/useModelSelection.js";
-import { useChatGeneration } from "./hooks/useChatGeneration.js";
-import { useMessageEditing } from "./hooks/useMessageEditing.js";
-import { useComposerSubmission } from "./hooks/useComposerSubmission.js";
-import { useLastMessageMinHeight } from "./hooks/useLastMessageMinHeight.js";
-import { useDraftInsertions } from "./hooks/useDraftInsertions.js";
-import { useSelectionHandler } from "./hooks/useSelectionHandler.js";
+import { useChatView } from "./hooks/useChatView.ts";
+import { useModelSelection } from "./hooks/useModelSelection.ts";
+import { useChatGeneration } from "./hooks/useChatGeneration.ts";
+import { useMessageEditing } from "./hooks/useMessageEditing.ts";
+import { useComposerSubmission } from "./hooks/useComposerSubmission.ts";
+import { useLastMessageMinHeight } from "./hooks/useLastMessageMinHeight.ts";
+import { useDraftInsertions } from "./hooks/useDraftInsertions.ts";
+import { useSelectionHandler } from "./hooks/useSelectionHandler.ts";
 
 const defaultPageProps = {
   onTemporaryChatStarted: async () => {},

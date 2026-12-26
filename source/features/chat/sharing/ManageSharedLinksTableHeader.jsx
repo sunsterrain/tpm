@@ -2,7 +2,7 @@ import { RelativePaddedHeaderCell } from "../../../shared/ui/common/RelativePadd
 import { TableRowCheckbox } from "../ui/TableRowCheckbox.jsx";
 import { SharedLinksHeaderCell } from "../ui/SharedLinksHeaderCell.jsx";
 import { Trans } from "@lingui/react";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { RelativeHeaderCell } from "../../../shared/ui/common/RelativeHeaderCell.jsx";
 

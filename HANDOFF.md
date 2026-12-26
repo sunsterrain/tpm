@@ -1,6 +1,6 @@
 # TypingMind reconstruction — engineering handoff
 
-**Checkpoint: 2026-12-25, Linux sandbox (Node 24). `source/` is maintained by hand from here on. Start with sections 1, 3, 9 and 24.**
+**Checkpoint: 2026-12-26, Linux sandbox (Node 24). `source/` is maintained by hand from here on. Start with sections 1, 3, 9 and 24.**
 
 Sections 4 to 8 and 10 to 23 are the record of the recovery that led up to tree `bh`. Paths in them such as `source/modules/ChatPageParts/...` were right at the time and no longer exist: `source/modules` was replaced by the feature folders in section 3. The [December 17 record](HANDOFF-2026-12-17.md) is older still.
 
@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2876 files, 0 audit issues, 0 orphans, digest `2c8a7df1d2a4ef5084d29c3ea7d795bdcf03df758e7e06281b16981ef8470587`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2876 files, 0 audit issues, 0 orphans, digest `64799c4f45b085032fc5f37673ef4bf290853e391a667d815cf4b81d6057817a`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -81,14 +81,14 @@ Every test prints its progress with [progress.mjs](scripts/progress.mjs): a time
 | [Home route](source/pages/index.jsx), [app](source/pages/_app.jsx), [providers](source/application/AppProviders.jsx) | Startup, suspended organization, public-chat gate, global providers. |
 | [ChatWorkspace](source/features/workspace/ChatWorkspace.jsx), [WorkspaceLayout](source/features/workspace/WorkspaceLayout.jsx) | The app shell: sidebar, active chat, dialogs. |
 | [ChatComposer](source/features/chat/composer/ChatComposer.jsx), [its hooks](source/features/chat/composer/hooks/), [its actions](source/features/chat/composer/actions/) | Writing and sending a message. State is shared through scoped contexts; each job has its own hook. `useComposerDialogs` holds which dialog is open. |
-| [ModelResponseGenerator](source/features/chat/generation/ModelResponseGenerator.js), [MCPClient](source/features/chat/generation/MCPClient.js), [providers](source/features/providers/) | Streaming, tools, requests per provider (`openai`, `claude`, `gemini`). |
-| [ModelPicker](source/features/models/picker/ModelPicker.jsx), [useModelSelection](source/features/models/useModelSelection.js), [useModelSettings](source/features/models/useModelSettings.js), [modelSelection](source/features/models/modelSelection.js) | Choosing a model. The pattern to copy: logic in a tested module, state in a hook, small components. |
+| [ModelResponseGenerator](source/features/chat/generation/ModelResponseGenerator.ts), [MCPClient](source/features/chat/generation/MCPClient.ts), [providers](source/features/providers/) | Streaming, tools, requests per provider (`openai`, `claude`, `gemini`). |
+| [ModelPicker](source/features/models/picker/ModelPicker.jsx), [useModelSelection](source/features/models/useModelSelection.ts), [useModelSettings](source/features/models/useModelSettings.ts), [modelSelection](source/features/models/modelSelection.ts) | Choosing a model. The pattern to copy: logic in a tested module, state in a hook, small components. |
 | [CustomModelEditor](source/features/models/CustomModelEditor.jsx), [AgentEditor](source/features/agents/AgentEditor.jsx), [PluginEditor](source/features/plugins/PluginEditor.jsx) | The large editors. |
-| [Canvas](source/features/canvas/Canvas.jsx), [MarkdownEditor](source/features/canvas/MarkdownEditor.jsx), [EditorToolbar](source/features/canvas/EditorToolbar.jsx), [DraftSync](source/features/canvas/DraftSync.js), [ImageNode](source/features/canvas/ImageNode.jsx), [CustomBlockNode](source/features/canvas/CustomBlockNode.js) | Rich editor and Markdown switching. Preserve focus, refs, undo history and update tags. |
-| [Storage](source/services/storage/Storage.js), [ChatStorage](source/services/storage/ChatStorage.js), [persistedState](source/services/storage/persistedState.js), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.js) | Saved data. Never change stored keys, shapes or migration markers. |
+| [Canvas](source/features/canvas/Canvas.jsx), [MarkdownEditor](source/features/canvas/MarkdownEditor.jsx), [EditorToolbar](source/features/canvas/EditorToolbar.jsx), [DraftSync](source/features/canvas/DraftSync.ts), [ImageNode](source/features/canvas/ImageNode.jsx), [CustomBlockNode](source/features/canvas/CustomBlockNode.ts) | Rich editor and Markdown switching. Preserve focus, refs, undo history and update tags. |
+| [Storage](source/services/storage/Storage.ts), [ChatStorage](source/services/storage/ChatStorage.ts), [persistedState](source/services/storage/persistedState.ts), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.ts) | Saved data. Never change stored keys, shapes or migration markers. |
 | [recovery.json](source/recovery.json) | Maps compiled modules to the files of the **baseline**. Its paths do not follow later moves. |
 
-File names: a file with one export is named after it. Icons from `react-icons` are listed in [libraryIcons.js](source/shared/icons/libraryIcons.js) under the names the app uses. Every other icon has its own file, `shared/icons/<Name>.jsx`; when two drawings would share a name, the name says what differs (`KeyIcon`, `KeyFilledIcon`). Old and new names since `tpm-rebuild-15.zip` are in [docs/RENAMES.md](docs/RENAMES.md). `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
+File names: a file with one export is named after it. Icons from `react-icons` are listed in [libraryIcons.ts](source/shared/icons/libraryIcons.ts) under the names the app uses. Every other icon has its own file, `shared/icons/<Name>.jsx`; when two drawings would share a name, the name says what differs (`KeyIcon`, `KeyFilledIcon`). Old and new names since `tpm-rebuild-15.zip` are in [docs/RENAMES.md](docs/RENAMES.md). `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
 
 Rules for new code: features do not import pages; `shared` does not import features, services or the application; services do not import components (these three are enforced by `npm run check-architecture`, without exceptions); a styled piece used by one feature goes in that feature's `ui/`, not `shared/ui`; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
 
@@ -157,10 +157,10 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Build and run every test on `tpm-rebuild-20.zip`.** It contains update 19 as well. The last tree the owner tested is `tpm-rebuild-18.zip`; nothing has been built since. See "Checked" and "Not run" below.
+1. **Build and run every test on `tpm-rebuild-22.zip` with `npm run test-all`.** It turns all plain logic into TypeScript. The last tree the owner tested is `tpm-rebuild-21.zip`: every test passed.
 2. **Try by hand what no test covers.** First: add a passkey (account security and the two-factor setup form) and passkey autofill on organisation sign-in, see "Bug fixed" below. Then: folders and swipe in the chat sidebar, agent editor, plugin editor, custom model test and save, canvas toolbar, voice recording, provider settings, licence check at startup, pricing table.
 3. **Functions over 250 lines.** Ten are left on purpose because they only wire pieces together or read well from top to bottom: `ConversationMessages`, `useChatComposerState`, `useWorkspaceSession`, `useChatWorkspaceView`, `ChatComposer`, `useAgentEditorState`, `sync`, `ChatSidebar`, `tools/run`, `useCustomModelForm`.
-4. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
+4. **TypeScript, second half.** All plain logic files are `.ts`. The components and pages are still `.jsx` and are not type-checked. The `.ts` files still have about 4,100 lines that use `any`: replace it with the types in `shared/types` when you work in a file. See "Plain logic in TypeScript" in section 24.
 5. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
 ## 10. Promotion record, 2026-12-21
@@ -442,7 +442,7 @@ The owner supplied a conversion plan (`convert.md`: "Architecture & Simplificati
 | 5. Feature folders | Done | `source/modules` is gone. Everything lives in the folders of section 3. |
 | Import loops (from phases 5 and 7) | Done | None left. The last one, in the canvas editor, went when its nodes and Markdown rules got their own files. |
 | 6. UI system | Done | About 310 files used by one feature moved from `shared/ui` to `features/<feature>/ui`; 31 one-line text styles became `Text`; icons live in `shared/icons`. Repeated fields, sliders, dialogs, headers and copy buttons are shared components with parameters. |
-| 7. TypeScript and enforcement | Done as planned | Import rules (no exceptions), loops and prop count are enforced. The core data is described in `shared/types` and checked by `npm run typecheck`. Converting files to TypeScript is a later option. |
+| 7. TypeScript and enforcement | Done as planned | Import rules (no exceptions), loops and prop count are enforced. The core data is described in `shared/types` and checked by `npm run typecheck`. All plain logic files are TypeScript; components are still `.jsx`. |
 
 | Measure | Baseline | Now |
 |---|---|---|
@@ -459,9 +459,32 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
 
+### Plain logic in TypeScript (2026-12-26, `tpm-rebuild-22.zip`)
+
+No `.js` file is left in `source/` outside `public`. `npm run typecheck` reports 0 errors and must stay at 0.
+
+Rules for `.ts` files:
+
+- Write the extension in imports: `./sync.ts`, `./ModelPicker.jsx`.
+- Import types with `import type`.
+- Use only syntax that can be erased: no `enum`, no `namespace`, no parameter properties. The unit tests load these files in Node directly.
+- Use `declare name: Type;` for a class field that the constructor or a parent class sets. Without `declare` the field is reset to `undefined`.
+- Browser globals of the app are described in `browser-globals.d.ts`.
+
+The conversion changes types, not behaviour. The running code was compared with update 21 after removing the types: 708 files are the same and 37 differ, each on purpose:
+
+| Difference | Why |
+|---|---|
+| `retrieveOpenAIResponse.ts` uses the model name from the error message | **Bug in the original, fixed.** When OpenAI refused the model of a background answer, building the message failed on an undeclared name, so the reader never saw it |
+| `Math.trunc` for `parseInt` on numbers, `Number(date)` in sorting, text passed to `setItem` | Same result, correct types |
+| Duplicate object keys and negated calls whose result nobody read are gone | No effect |
+| `useRef(undefined)`, `createContext(undefined)`, clearer parameter names, declared class fields | No effect |
+
+`check-tree` no longer allows undeclared names anywhere.
+
 ### Last round: large functions, names and a passkey bug (`tpm-rebuild-20.zip`)
 
-**Bug fixed.** Two functions of `@simplewebauthn/browser` were swapped in the rebuild from the start. `features/account/registerPasskey.js` and `features/authentication/MfaProofForm.jsx` called the "does this browser support autofill" check instead of `startRegistration`, so a passkey could not be added. `features/organization/useOrganizationSignIn.js` had it the other way round, so passkey autofill never started. Confirmed against the original export (`1gq3qq9b0opqh.js`: module 381705 is `startRegistration`, 877834 is `browserSupportsWebAuthnAutofill`). All other named imports from packages were looked through and fit their use.
+**Bug fixed.** Two functions of `@simplewebauthn/browser` were swapped in the rebuild from the start. `features/account/registerPasskey.ts` and `features/authentication/MfaProofForm.jsx` called the "does this browser support autofill" check instead of `startRegistration`, so a passkey could not be added. `features/organization/useOrganizationSignIn.ts` had it the other way round, so passkey autofill never started. Confirmed against the original export (`1gq3qq9b0opqh.js`: module 381705 is `startRegistration`, 877834 is `browserSupportsWebAuthnAutofill`). All other named imports from packages were looked through and fit their use.
 
 | Area | What changed |
 |---|---|
@@ -479,9 +502,9 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 | Area | Where the pieces are |
 |---|---|
 | Buttons and icons | Buttons take `icon` and `loading` instead of an icon wrapped in a `<span>` (`shared/ui/withIconContent.jsx`). `MutedSpinner`, `ListMenuItem` and `ConfirmDeleteIconButton` replace copies |
-| Tooltips | `shared/ui/tooltip.js` builds the tooltip attributes (it replaced 164 copies in 118 files) |
+| Tooltips | `shared/ui/tooltip.ts` builds the tooltip attributes (it replaced 164 copies in 118 files) |
 | Styles | The `styled-jsx` leftovers are gone. The font and global rules are in `styles/app.css` |
-| Requests and downloads | `services/api/fetchAsCloudUser.js`, `services/api/responseError.js`, `shared/utils/downloadFile.js` (replaced 11 copies) |
+| Requests and downloads | `services/api/fetchAsCloudUser.ts`, `services/api/responseError.ts`, `shared/utils/downloadFile.ts` (replaced 11 copies) |
 | Settings lists | `OutputSettingSelect.jsx` with `outputSettingChoices.js` (format, tone, style), `ChatFilterChecklist.jsx` |
 | Account | User panel, security, two-factor, linked devices, subscription, shared links, storage report: `features/account/` |
 | Models | Model details, prices, custom model editor, `useOpenRouterImport.js`; the capability tests are a table in `customModel/capabilityProbes.js` |
@@ -504,9 +527,9 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 | Theme colours | `shared/themes/`: `getThemeStyles`, `accentThemeColors`, `accentThemeRules`, `citrusSunsetTheme` replace `buildPageMetadataCss` |
 | Workspace | `features/workspace/Workspace*.jsx`; `useWorkspaceSession` was `useChatWorkspaceHandleNewChatRequestedResult` |
 | Chat screens | `features/chat/sidebar/use*.js`, `features/chat/composer/*Popup.jsx`, `*Notice.jsx`, `handleComposerKeyDown.js`, `handleComposerPaste.js`, `features/chat/conversation/` |
-| Agents, plugins, account | `features/agents/Agent*Details.jsx`, `AppliedLimitList` (was `TrainingExampleList`), `features/plugins/usePluginDraft.js`, `features/account/use*.js` |
-| Sign-in, voice | `useCloudLogin`, `useOrganizationSignIn`, `features/speech/useWhisperRecording.js` |
-| Icons | 77 copied drawings are imports from `react-icons` in `shared/icons/libraryIcons.js`. 11 files keep a `GenIcon` drawing: the installed version has no icon with exactly the same output, so replacing them could change what is drawn |
+| Agents, plugins, account | `features/agents/Agent*Details.jsx`, `AppliedLimitList` (was `TrainingExampleList`), `features/plugins/usePluginDraft.ts`, `features/account/use*.js` |
+| Sign-in, voice | `useCloudLogin`, `useOrganizationSignIn`, `features/speech/useWhisperRecording.ts` |
+| Icons | 77 copied drawings are imports from `react-icons` in `shared/icons/libraryIcons.ts`. 11 files keep a `GenIcon` drawing: the installed version has no icon with exactly the same output, so replacing them could change what is drawn |
 
 Rules kept while splitting: effects and hooks run in their old order, `key` stays at the call, elements keep their order and structure.
 
@@ -548,7 +571,7 @@ Rules kept while splitting: effects and hooks run in their old order, `key` stay
 
 **Fixed: creating an agent crashed the app.** In `tpm-rebuild-11.zip` the auto-fill model button in the agent editor used a whole module as a component. By reading the code, earlier packages have the same fault. Do not use them for agents. No check opened that editor; `test-editors` now does.
 
-**Kept on purpose:** `features/providers/openai/retrieveOpenAIResponse.js` uses a name, `model`, that is declared nowhere. The original has the same bug. It is listed in `scripts/check-tree.mjs`, so the audit does not report it.
+**Fixed later, on purpose:** `features/providers/openai/retrieveOpenAIResponse.ts` used a name, `model`, that was declared nowhere. The original has the same bug. See "Plain logic in TypeScript".
 
 ### The scripted steps
 
@@ -563,7 +586,7 @@ They are kept in `scripts/refactors/` as a record of what moved and why, on top 
 | `05-model-picker-folder` | Gives the model picker its own folder |
 | `06-file-names-and-constants` | Takes Gemini code out of the Claude adapter, one constants file per feature, files named after their export |
 | `07-frequently-asked-questions` | Swaps two names that were the wrong way round |
-| `08-break-import-loops` | Moves 266 small helpers out of the files that caused the loops, imports 56 package names from their package, keeps one copy of each repeated error message (`shared/constants/errorMessages.js`) |
+| `08-break-import-loops` | Moves 266 small helpers out of the files that caused the loops, imports 56 package names from their package, keeps one copy of each repeated error message (`shared/constants/errorMessages.ts`) |
 | `09-name-shared-files` | Names the files step 08 made |
 | `10-icon-props` | Real names for icons, elements and refs still called `_View...` or `WidthHeightView...` |
 
@@ -571,7 +594,7 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `2c8a7df1d2a4ef5084d29c3ea7d795bdcf03df758e7e06281b16981ef8470587` (`tpm-rebuild-20.zip`). Run: `typecheck`, `audit-source` (2876 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (46530 names, 0 lost), `check-props` (38520 props, 0 lost), `check-missing-props` (3414 components, 0 missing, 152 known optional).
+Digest `64799c4f45b085032fc5f37673ef4bf290853e391a667d815cf4b81d6057817a` (`tpm-rebuild-22.zip`). Run: `typecheck` (0 errors), `audit-source` (2876 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (46530 names, 0 lost), `check-props` (38520 props, 0 lost), `check-missing-props` (3414 components, 0 missing), the comparison above, and the unit test files that name changed files. The development server compiled and served the start page; no page was compared in a browser.
 
 ### Not run on this tree
 

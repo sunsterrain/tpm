@@ -5,12 +5,12 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { Trans } from "@lingui/react";
 import { ImportErrorHeading } from "../../shared/ui/text/ImportErrorHeading.jsx";
 import { CurrentCharacter } from "./CurrentCharacter.jsx";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import { getApiOrigin } from "../../services/api/appUrls.js";
+import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { SaveIcon } from "../../shared/icons/libraryIcons.js";
+import { SaveIcon } from "../../shared/icons/libraryIcons.ts";
 
 export function ImportAgentsDialogView({
   open,

@@ -1,12 +1,12 @@
 import { DownloadDocumentIcon } from "../../../../shared/icons/DownloadDocumentIcon.jsx";
-import { topLevelDomains } from "./topLevelDomains.js";
+import { topLevelDomains } from "./topLevelDomains.ts";
 import { CodeBlock, MermaidDiagram } from "../CodeBlock.jsx";
 import { ImageAltTextToggle } from "../ImageAltTextToggle.jsx";
 import { ImageContentBlock } from "../ImageContentBlock.jsx";
 import {
   TM_ATTACHMENT_HASH_PREFIX,
   TM_ATTACHMENT_URL_PREFIX,
-} from "../../../../shared/constants/ApplicationConstants.js";
+} from "../../../../shared/constants/ApplicationConstants.ts";
 import { AdminDomainCheck } from "../../../account/AdminDomainCheck.jsx";
 import { TableViewerDialog } from "../TableViewerDialog.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";

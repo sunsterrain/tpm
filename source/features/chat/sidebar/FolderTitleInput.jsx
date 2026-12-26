@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.jsx";
 
 /** The text field for renaming a folder. */

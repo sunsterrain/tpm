@@ -6,7 +6,7 @@ import { ManagePluginsRow, PluginSettingsIconSlot } from "./PluginsMenuElements.
 import { Row } from "../../shared/ui/Row.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { PlatformShortcut } from "../chat/PlatformShortcut.js";
+import { PlatformShortcut } from "../chat/PlatformShortcut.ts";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 
 export function PluginsMenuNotices({

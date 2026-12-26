@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ExpandDiagonalIcon } from "../../../shared/icons/ExpandDiagonalIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { OpenInSquareIcon } from "../../../shared/icons/OpenInSquareIcon.jsx";
@@ -7,7 +7,7 @@ import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { ImageViewerDialog } from "../../attachments/AttachmentAndImageViewer.jsx";
-import { useTheme } from "../../../application/useTheme.js";
+import { useTheme } from "../../../application/useTheme.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import {

@@ -1,5 +1,5 @@
 import { useLingui, Trans } from "@lingui/react";
-import { billingIntervalLabels, formatPaddleAmount, resolveI18nLocale } from "../accountHelpers.js";
+import { billingIntervalLabels, formatPaddleAmount, resolveI18nLocale } from "../accountHelpers.ts";
 
 function formatBillingInterval({ i18n, interval, count = 1 }) {
   const billingIntervalLabel = billingIntervalLabels[interval];

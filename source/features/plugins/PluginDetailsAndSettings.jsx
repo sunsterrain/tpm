@@ -2,10 +2,10 @@ import { PluginSettingsTabs } from "./PluginSettingsTabs.jsx";
 
 import { useLingui, Trans } from "@lingui/react";
 
-import { useUserMcpConnections } from "./useUserMcpConnections.js";
+import { useUserMcpConnections } from "./useUserMcpConnections.ts";
 import { useMemo, useState } from "react";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
-import { McpConnectorClient } from "./McpConnectorClient.js";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
+import { McpConnectorClient } from "./McpConnectorClient.ts";
 
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
@@ -18,7 +18,7 @@ import { Box } from "../../shared/ui/Box.jsx";
 import { DetailsEmptyNote } from "../../shared/ui/text/DetailsEmptyNote.jsx";
 
 import { SkillFacts, SkillInstructions, SourceRow } from "./PluginDetailsAndSettingsElements.jsx";
-import { useEnabledPluginsMap, useUserPluginSettings } from "./pluginPreferences.js";
+import { useEnabledPluginsMap, useUserPluginSettings } from "./pluginPreferences.ts";
 
 const TAB_LABELS = {
   Overview: {

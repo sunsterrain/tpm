@@ -1,5 +1,5 @@
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
-import { filterByTitleSearch } from "../../shared/utils/text.js";
+import { filterByTitleSearch } from "../../shared/utils/text.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -8,17 +8,9 @@ import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { OptionHoverBar } from "../../shared/ui/text/OptionHoverBar.jsx";
 import { OptionTitle } from "../../shared/ui/text/OptionTitle.jsx";
 import { SearchEmptyNote } from "../../shared/ui/layout/SearchEmptyNote.jsx";
-import {
-  ModelPickerModelItem,
-  ModelSearchInputFrame,
-} from "./ModelSearchInputElements.jsx";
+import { ModelPickerModelItem, ModelSearchInputFrame } from "./ModelSearchInputElements.jsx";
 
-export function ModelSearchInput({
-  onSelected,
-  allModels,
-  disabled,
-  size = "medium",
-}) {
+export function ModelSearchInput({ onSelected, allModels, disabled, size = "medium" }) {
   const { _ } = useLingui();
   const [inputText, setInputText] = useState("");
   const matchingModels = useMemo(

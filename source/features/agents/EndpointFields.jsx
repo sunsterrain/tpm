@@ -7,7 +7,7 @@ import { MethodFieldColumn } from "../../shared/ui/layout/MethodFieldColumn.jsx"
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
-import { endpointMethodOptions } from "./dynamicContextEndpointEditorConstants.js";
+import { endpointMethodOptions } from "./dynamicContextEndpointEditorConstants.ts";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";

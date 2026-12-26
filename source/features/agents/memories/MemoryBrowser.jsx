@@ -1,24 +1,24 @@
 import { MemoryResults } from "./MemoryResults.jsx";
 
-import { useDeletedMemoryIDs } from "../agentPreferences.js";
-import { useFolderList } from "../../chat/history/chatListPreferences.js";
+import { useDeletedMemoryIDs } from "../agentPreferences.ts";
+import { useFolderList } from "../../chat/history/chatListPreferences.ts";
 import {
   MEMORY_SCOPE_GLOBAL,
   MEMORY_SCOPE_AGENT,
   MEMORY_SCOPE_PROJECT,
   getMemoryScopeLabel,
-} from "../memoriesHelpers.js";
+} from "../memoriesHelpers.ts";
 
 import {
   filterMemoriesByScopes,
   getMemoryTitleAndDescription,
-} from "../memoryCommandRuntimeHelpers.js";
-import { removeMemory, EMPTY_MEMORIES } from "../MemoryCommandRuntime.js";
-import { localizeExamplesFolderTitle } from "../../chat/history/ExamplesFolderLocalization.js";
+} from "../memoryCommandRuntimeHelpers.ts";
+import { removeMemory, EMPTY_MEMORIES } from "../MemoryCommandRuntime.ts";
+import { localizeExamplesFolderTitle } from "../../chat/history/ExamplesFolderLocalization.ts";
 import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
-import { useUserCharacters } from "../useUserCharacters.js";
-import { useUserMemories } from "../../../services/sync/useUserMemories.js";
-import { useSession } from "../../../services/sync/Session.js";
+import { useUserCharacters } from "../useUserCharacters.ts";
+import { useUserMemories } from "../../../services/sync/useUserMemories.ts";
+import { useSession } from "../../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 
 import { useCallback, useMemo, useState } from "react";

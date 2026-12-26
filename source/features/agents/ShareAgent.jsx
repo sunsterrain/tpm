@@ -1,15 +1,15 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
-import { getResponseError } from "../../services/api/responseError.js";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
+import { getResponseError } from "../../services/api/responseError.ts";
 import { ShareAgentOptions } from "./ShareAgentOptions.jsx";
 import { useState } from "react";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
 import { PublicShareLinkPanel } from "../chat/sharing/PublicShareLinkPanel.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 
-import { getApiOrigin } from "../../services/api/appUrls.js";
-import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
-import { useAvailablePlugins } from "./SkillArchiveUtilities.js";
+import { getApiOrigin } from "../../services/api/appUrls.ts";
+import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.ts";
+import { useAvailablePlugins } from "./SkillArchiveUtilities.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 

@@ -1,5 +1,5 @@
 import { AgentActionButton } from "./AgentActionButton.jsx";
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { CopyIcon } from "../../shared/icons/CopyIcon.jsx";

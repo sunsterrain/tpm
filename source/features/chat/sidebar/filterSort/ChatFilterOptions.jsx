@@ -7,7 +7,7 @@ import { Trans } from "@lingui/react";
 import { ModelAndProviderIcons } from "../../../models/ModelAndProviderIcons.jsx";
 import { SmallIconSlot } from "../../../../shared/ui/text/SmallIconSlot.jsx";
 import { Text } from "../../../../shared/ui/Text.jsx";
-import { nameToHexColor } from "../../../../shared/utils/colors.js";
+import { nameToHexColor } from "../../../../shared/utils/colors.ts";
 import { NoResultsFoundText } from "../ChatFilterSortElements.jsx";
 
 /** Search for and tick the models and tags to filter chats by. */

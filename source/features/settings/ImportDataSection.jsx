@@ -1,6 +1,6 @@
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { readZipEntryAsString } from "../../shared/utils/files.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { readZipEntryAsString } from "../../shared/utils/files.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { ButtonImportIcon } from "./ui/ButtonImportIcon.jsx";
 import { Trans } from "@lingui/react";
 

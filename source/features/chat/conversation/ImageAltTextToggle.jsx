@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react";
 import { useRef, useState } from "react";
-import { ErrorCircleIcon } from "../../../shared/icons/libraryIcons.js";
-import { IsHttpUrl } from "../../../shared/utils/IsHttpUrl.js";
+import { ErrorCircleIcon } from "../../../shared/icons/libraryIcons.ts";
+import { IsHttpUrl } from "../../../shared/utils/IsHttpUrl.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 import {
   ImageAltText,

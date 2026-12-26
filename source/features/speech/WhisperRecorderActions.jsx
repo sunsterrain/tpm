@@ -4,7 +4,7 @@ import {
   StopSquareIcon,
   TrashSolidIcon,
   CircleSolidIcon,
-} from "../../shared/icons/libraryIcons.js";
+} from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 import { RecordingActionButton } from "./ui/RecordingActionButton.jsx";
 import { i18n as CoreI18n } from "@lingui/core";

@@ -1,14 +1,11 @@
-import { REVIEW_SITE_BADGES } from "./reviewSiteBadges.js";
+import { REVIEW_SITE_BADGES } from "./reviewSiteBadges.ts";
 import { useLingui } from "@lingui/react";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ReviewSiteGrid } from "./ReviewSiteGrid.jsx";
 
-export function ReviewSiteBadgeRow({
-  size = "medium",
-  includeDarkMode = false,
-}) {
+export function ReviewSiteBadgeRow({ size = "medium", includeDarkMode = false }) {
   const { _ } = useLingui();
   return (
     <ContainerBox>

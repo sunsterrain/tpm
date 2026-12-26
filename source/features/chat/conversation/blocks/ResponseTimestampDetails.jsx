@@ -4,7 +4,7 @@ import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { Button } from "../../../../shared/ui/Button.jsx";
 import { ChatEditIcon } from "../../../../shared/icons/ChatEditIcon.jsx";
-import { formatLocalizedDate } from "../../../../shared/utils/formatLocalizedDate.js";
+import { formatLocalizedDate } from "../../../../shared/utils/formatLocalizedDate.ts";
 
 export function ResponseTimestampDetails({ message, createdAtLabel, editedAt, pinMessageToUrl }) {
   return (

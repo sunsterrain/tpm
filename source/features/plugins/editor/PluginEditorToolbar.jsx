@@ -6,8 +6,8 @@ import { InlineLink } from "../../../shared/ui/InlineLink.jsx";
 import { PluginEditorActions } from "../PluginEditorActions.jsx";
 import { BuiltInPluginActions } from "../BuiltInPluginActions.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { ERROR_NOTICE_CLASS } from "../../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { ERROR_NOTICE_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
 
 export function PluginEditorToolbar({
   isAdmin,

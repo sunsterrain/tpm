@@ -1,6 +1,6 @@
 import { Dragging, Handle } from "../../shared/ui/Dragging.jsx";
 import { arrayMove, SortableContext, rectSortingStrategy } from "@dnd-kit/sortable";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { SortableItem } from "../../shared/ui/SortableItem.jsx";
 import {
   SingleCharacterContainer,

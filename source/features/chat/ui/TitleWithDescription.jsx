@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { OptionDescriptionText, OptionTitleText } from "./TitleWithDescriptionElements.jsx";
 
 export const TitleWithDescription = ({ title, description, active }) => (

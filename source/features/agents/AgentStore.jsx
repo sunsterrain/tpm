@@ -3,12 +3,12 @@ import { AgentStoreResults } from "./AgentStoreResults.jsx";
 
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
 
-import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
+import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.ts";
 import {
   getBuiltInAgents,
   filterAgentsBySearch,
   sortAgentCategories,
-} from "./BuiltInAgentRegistry.js";
+} from "./BuiltInAgentRegistry.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 

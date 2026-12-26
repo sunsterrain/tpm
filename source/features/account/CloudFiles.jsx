@@ -3,9 +3,9 @@ import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { CloudFilesToolbar } from "./CloudFilesToolbar.jsx";
 import { CloudFilesTable } from "./CloudFilesTable.jsx";
-import { resourceTypes, DATA_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.js";
-import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
-import { useSession } from "../../services/sync/Session.js";
+import { resourceTypes, DATA_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.ts";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -25,7 +25,7 @@ import {
   InfoCircleIconRow,
   NoResultsSection,
 } from "./CloudFilesElements.jsx";
-import { useCloudFiles } from "./useCloudFiles.js";
+import { useCloudFiles } from "./useCloudFiles.ts";
 
 export function CloudFiles({ dataType, onBackButtonClicked }) {
   const { i18n } = useLingui();

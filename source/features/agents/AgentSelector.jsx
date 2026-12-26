@@ -1,6 +1,6 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { useMemo, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ChevronUpDownIcon } from "../../shared/icons/ChevronUpDownIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { Combobox } from "@headlessui/react";
@@ -19,23 +19,14 @@ import { SelectorOption } from "../../shared/ui/menus/SelectorOption.jsx";
 import { SelectorOptionList } from "../../shared/ui/menus/SelectorOptionList.jsx";
 import { SelectorSearchField } from "../../shared/ui/fields/SelectorSearchField.jsx";
 
-export function AgentSelector({
-  allAgents,
-  selectedAgentID,
-  setSelectedAgentID,
-  disabled,
-  size,
-}) {
+export function AgentSelector({ allAgents, selectedAgentID, setSelectedAgentID, disabled, size }) {
   const [query, setQuery] = useState("");
-  const selectedAgent =
-    allAgents.find((agent) => agent.id === selectedAgentID) || allAgents[0];
+  const selectedAgent = allAgents.find((agent) => agent.id === selectedAgentID) || allAgents[0];
   const items = useMemo(
     () =>
       query === ""
         ? allAgents
-        : allAgents.filter((agent) =>
-            agent?.title?.toLowerCase().includes(query.toLowerCase()),
-          ),
+        : allAgents.filter((agent) => agent?.title?.toLowerCase().includes(query.toLowerCase())),
     [allAgents, query],
   );
   return (
@@ -50,18 +41,10 @@ export function AgentSelector({
       onClose={() => setQuery("")}
       disabled={disabled || allAgents.length === 0}
     >
-      <Row
-        data-element-id="agent-select"
-        position="relative"
-        fullWidth
-        align="none"
-      >
+      <Row data-element-id="agent-select" position="relative" fullWidth align="none">
         <FieldLeadingOverlay>
           {selectedAgent ? (
-            <ResolvedImageAndCharacterAvatar
-              character={selectedAgent}
-              size="size7"
-            />
+            <ResolvedImageAndCharacterAvatar character={selectedAgent} size="size7" />
           ) : (
             <ResolvedImageAndCharacterAvatar size="size7" />
           )}
@@ -92,10 +75,7 @@ export function AgentSelector({
           pe="2"
           py={size === "small" ? "3" : "2.5"}
           scaleSm={size === "small" ? "sm" : undefined}
-          className={joinClassNames(
-            "ps-[45px]",
-            selectedAgent?.id === "" ? "italic" : "",
-          )}
+          className={joinClassNames("ps-[45px]", selectedAgent?.id === "" ? "italic" : "")}
         />
       </Row>
       <SelectorOptionList
@@ -122,14 +102,9 @@ export function AgentSelector({
             >
               {({ selected, focus }) => (
                 <>
-                  <OptionHoverBar
-                    className={focus ? "bg-slate-900/10 dark:bg-white/20" : ""}
-                  />
+                  <OptionHoverBar className={focus ? "bg-slate-900/10 dark:bg-white/20" : ""} />
                   <Row gap="2">
-                    <ResolvedImageAndCharacterAvatar
-                      character={character}
-                      size="size7"
-                    />
+                    <ResolvedImageAndCharacterAvatar character={character} size="size7" />
                     <OptionTitle
                       italic={character.id === ""}
                       weight={selected ? "semibold" : "normal"}
@@ -148,10 +123,7 @@ export function AgentSelector({
             </SelectorOption>
           ))}
           {items.length === 0 && query !== "" && (
-            <SearchEmptyNote
-              textSize="base"
-              className={size === "small" ? "sm:text-sm" : ""}
-            >
+            <SearchEmptyNote textSize="base" className={size === "small" ? "sm:text-sm" : ""}>
               <Trans
                 id="28GBZq"
                 /* Nothing found for "{query}" */ values={{

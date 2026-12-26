@@ -15,7 +15,7 @@ function listFiles(folder) {
     if (skippedFolders.includes(entry.name)) return [];
     const file = path.join(folder, entry.name);
     if (entry.isDirectory()) return listFiles(file);
-    return /\.jsx?$/.test(entry.name) ? [file] : [];
+    return /\.[jt]sx?$/.test(entry.name) ? [file] : [];
   });
 }
 
@@ -89,7 +89,7 @@ const trees = new Map(
       filename: file,
       babelrc: false,
       configFile: false,
-      parserOpts: { plugins: ["jsx"] },
+      parserOpts: { plugins: ["jsx", "typescript"] },
       sourceType: "module",
     }),
   ]),

@@ -1,6 +1,6 @@
-import { planFeatures } from "./planFeatures.js";
+import { planFeatures } from "./planFeatures.ts";
 import { PRICING_TOOLTIP_ID } from "./PricingTooltip.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { TableCell } from "../../shared/ui/TableCell.jsx";

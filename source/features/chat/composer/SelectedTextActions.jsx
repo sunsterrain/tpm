@@ -4,7 +4,7 @@ import {
   useComposerModel,
   useComposerDraft,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { SelectionPanel } from "../sidebar/SelectionPanel.jsx";
 import { v4 as uuidv4 } from "uuid";
 

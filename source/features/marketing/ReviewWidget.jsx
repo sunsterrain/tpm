@@ -1,11 +1,11 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { ClockIcon } from "../../shared/icons/ClockIcon.jsx";
-import { useReviewMetrics } from "../account/accountPreferences.js";
-import { CloseThinIcon, SmileIcon, FrownIcon } from "../../shared/icons/libraryIcons.js";
-import { trackVercelEvent } from "../account/accountHelpers.js";
-import { countUserChats } from "../chat/history/chatList.js";
-import { resolveApiOrigin } from "../../services/api/appUrls.js";
-import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
+import { useReviewMetrics } from "../account/accountPreferences.ts";
+import { CloseThinIcon, SmileIcon, FrownIcon } from "../../shared/icons/libraryIcons.ts";
+import { trackVercelEvent } from "../account/accountHelpers.ts";
+import { countUserChats } from "../chat/history/chatList.ts";
+import { resolveApiOrigin } from "../../services/api/appUrls.ts";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
@@ -17,7 +17,7 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ExperienceRatingButton } from "./ui/ExperienceRatingButton.jsx";
 import {
   GoodRow,

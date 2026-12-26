@@ -1,5 +1,5 @@
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { McpAuthenticationRequired } from "./McpAuthenticationRequired.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SpinningRefreshIcon } from "./ui/SpinningRefreshIcon.jsx";

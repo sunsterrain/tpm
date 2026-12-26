@@ -1,7 +1,7 @@
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { CloudIcon } from "../../shared/icons/libraryIcons.js";
+import { CloudIcon } from "../../shared/icons/libraryIcons.ts";
 import { CloudOutlineIcon } from "../../shared/icons/CloudOutlineIcon.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { DisconnectedPlugIcon } from "../../shared/icons/DisconnectedPlugIcon.jsx";
@@ -38,14 +38,7 @@ export function DeviceIcon(props) {
 }
 
 export function ServerConnectorLine(props) {
-  return (
-    <Box
-      grow
-      position="relative"
-      className="h-px bg-gray-300 dark:bg-gray-600"
-      {...props}
-    />
-  );
+  return <Box grow position="relative" className="h-px bg-gray-300 dark:bg-gray-600" {...props} />;
 }
 
 export function ConnectorTile(props) {
@@ -84,29 +77,11 @@ export function ServerIconLarge(props) {
 }
 
 export function McpConnectorItem(props) {
-  return (
-    <Button
-      rounded="lg"
-      fullWidth
-      transition="all"
-      align="start"
-      padding="card"
-      {...props}
-    />
-  );
+  return <Button rounded="lg" fullWidth transition="all" align="start" padding="card" {...props} />;
 }
 
 export function ConnectorOptionRadio(props) {
-  return (
-    <CenteredRow
-      rounded="full"
-      mt="0.5"
-      shrinkNone
-      box="5"
-      sideLine="thick"
-      {...props}
-    />
-  );
+  return <CenteredRow rounded="full" mt="0.5" shrinkNone box="5" sideLine="thick" {...props} />;
 }
 
 export function CheckingColumn(props) {
@@ -125,10 +100,7 @@ export function CheckingColumn(props) {
 
 export function CloudConnectorIcon(props) {
   return (
-    <CloudIcon
-      className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0"
-      {...props}
-    />
+    <CloudIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" {...props} />
   );
 }
 
@@ -143,24 +115,13 @@ export function PrivateConnectorIcon(props) {
 
 export function OnlineText(props) {
   return (
-    <Text
-      scale="xs"
-      tone="success"
-      className="dark:text-green-400"
-      weight="medium"
-      {...props}
-    />
+    <Text scale="xs" tone="success" className="dark:text-green-400" weight="medium" {...props} />
   );
 }
 
 export function SetupRequiredText(props) {
   return (
-    <Text
-      scale="xs"
-      className="text-yellow-600 dark:text-yellow-400"
-      weight="medium"
-      {...props}
-    />
+    <Text scale="xs" className="text-yellow-600 dark:text-yellow-400" weight="medium" {...props} />
   );
 }
 
@@ -176,14 +137,7 @@ export function ConnectorConnectedText(props) {
 }
 
 export function PrivateConnectorNote(props) {
-  return (
-    <Paragraph
-      scale="xs"
-      className="text-green-700 dark:text-green-300"
-      mt="1"
-      {...props}
-    />
-  );
+  return <Paragraph scale="xs" className="text-green-700 dark:text-green-300" mt="1" {...props} />;
 }
 
 export function McpConnectorPrivateSetupLink(props) {
@@ -197,15 +151,7 @@ export function McpConnectorPrivateSetupLink(props) {
 
 export function LoginRequiredCard(props) {
   return (
-    <Box
-      line="yellowSoft"
-      fill="yellowSoft"
-      padding="4"
-      rounded="lg"
-      mb="6"
-      bordered
-      {...props}
-    />
+    <Box line="yellowSoft" fill="yellowSoft" padding="4" rounded="lg" mb="6" bordered {...props} />
   );
 }
 
@@ -222,11 +168,6 @@ export function LoginRequiredText(props) {
 
 export function ConnectorLoginNote(props) {
   return (
-    <Paragraph
-      scale="xs"
-      className="text-yellow-700 dark:text-yellow-300"
-      mt="1"
-      {...props}
-    />
+    <Paragraph scale="xs" className="text-yellow-700 dark:text-yellow-300" mt="1" {...props} />
   );
 }

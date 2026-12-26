@@ -3,8 +3,8 @@ import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIco
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { tooltip } from "../../shared/ui/tooltip.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 const editButtonClasses =
   "focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2";

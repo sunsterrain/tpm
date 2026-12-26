@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Column } from "../../../shared/ui/Column.jsx";

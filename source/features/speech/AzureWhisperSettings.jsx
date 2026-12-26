@@ -4,9 +4,9 @@ import {
   useAzureWhisperAPIKey,
   useAzureWhisperEndpoint,
   useAzureWhisperPrompt,
-} from "./speechPreferences.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { dataUrlToFile } from "../attachments/AttachmentContentBuilders.js";
+} from "./speechPreferences.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { dataUrlToFile } from "../attachments/AttachmentContentBuilders.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -84,7 +84,7 @@ export function AzureWhisperSettings() {
       return;
     }
     try {
-      const { SHORT_AUDIO_BASE64_SAMPLE } = await import("./NotificationSound.js").then(
+      const { SHORT_AUDIO_BASE64_SAMPLE } = await import("./NotificationSound.ts").then(
         (module) => module.NotificationSoundApi,
       );
       const formData = new FormData();

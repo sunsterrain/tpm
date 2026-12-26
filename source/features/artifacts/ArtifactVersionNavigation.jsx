@@ -1,6 +1,6 @@
 import { Row } from "../../shared/ui/Row.jsx";
 import { i18n } from "@lingui/core";
-import { versionButtonClassName } from "./versionButtonClassName.js";
+import { versionButtonClassName } from "./versionButtonClassName.ts";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 import { ArtifactAmountText } from "./ArtifactsPanelElements.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";

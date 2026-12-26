@@ -1,6 +1,6 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { formLabelClasses, modelInputClasses } from "../modelsHelpers.js";
+import { formLabelClasses, modelInputClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
 import { CustomModelNameAndIconFields } from "./CustomModelNameAndIconFields.jsx";
 import { RequiredLabel } from "../ui/RequiredLabel.jsx";

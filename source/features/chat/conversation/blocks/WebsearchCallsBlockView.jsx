@@ -4,8 +4,8 @@ import {
   FIND_IN_PAGE_PATTERN,
   OPEN_ACTION_PATTERN,
   READ_PAGE_PATTERN,
-} from "../WebSearchActionLabels.js";
-import { getProviderTools } from "../../../providers/providerTools.js";
+} from "../WebSearchActionLabels.ts";
+import { getProviderTools } from "../../../providers/providerTools.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { IconTile } from "../../../../shared/ui/common/IconTile.jsx";

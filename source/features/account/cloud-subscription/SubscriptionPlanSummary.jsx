@@ -3,7 +3,7 @@ import { PlansText, PaddleTotalRow } from "../PaddleSubscriptionCardElements.jsx
 import { Trans } from "@lingui/react";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { formatPaddleAmount } from "../accountHelpers.js";
+import { formatPaddleAmount } from "../accountHelpers.ts";
 
 /** The plans in the subscription and their total. */
 export function SubscriptionPlanSummary({

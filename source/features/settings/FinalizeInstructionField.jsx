@@ -1,5 +1,5 @@
 import { ResettableInstructionField } from "./ResettableInstructionField.jsx";
-import { FINALIZE_RESPONSES_PROMPT } from "../../shared/constants/ApplicationConstants.js";
+import { FINALIZE_RESPONSES_PROMPT } from "../../shared/constants/ApplicationConstants.ts";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 

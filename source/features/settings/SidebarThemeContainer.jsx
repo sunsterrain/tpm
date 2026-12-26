@@ -1,12 +1,7 @@
-import { useResolvedSidebarTheme } from "./useResolvedSidebarTheme.js";
-import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
-import {
-  Root,
-  Viewport,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-} from "@radix-ui/react-scroll-area";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { useResolvedSidebarTheme } from "./useResolvedSidebarTheme.ts";
+import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
+import { Root, Viewport, ScrollAreaScrollbar, ScrollAreaThumb } from "@radix-ui/react-scroll-area";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 export function SidebarThemeContainer({ children }) {
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);

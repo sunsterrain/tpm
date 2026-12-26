@@ -7,7 +7,7 @@ import {
   useMessageActions,
   useMessageSelection,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 
 import { MessageHistory } from "../conversation/MessageHistory.jsx";
 

@@ -11,7 +11,7 @@ export interface RequestUsage {
   thinking_tokens?: number;
   image_completion_tokens?: number;
   completion_tokens_details?: { reasoning_tokens?: number };
-  [key: string]: unknown;
+  [key: string]: any;
 }
 
 /** One finished request, as passed to `getModelPrice`. */

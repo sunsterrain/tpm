@@ -3,7 +3,7 @@ import { ChatTitleRegeneration } from "../history/ChatTitleRegeneration.jsx";
 import { ChatInfoRow } from "../ui/ChatInfoRow.jsx";
 import { Trans } from "@lingui/react";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
+import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";

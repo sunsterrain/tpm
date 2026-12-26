@@ -5,14 +5,14 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 
-import { CloudIcon } from "../../shared/icons/libraryIcons.js";
+import { CloudIcon } from "../../shared/icons/libraryIcons.ts";
 
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
 import { McpSetupPanel } from "./McpSetupPanel.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { useCloudToken } from "../account/useCloudToken.js";
+import { useCloudToken } from "../account/useCloudToken.ts";
 import { useMcpConnector } from "./McpConnectorProvider.jsx";
-import { useMcpClients } from "./OAuthClient.js";
+import { useMcpClients } from "./OAuthClient.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useCallback, useEffect, useState } from "react";

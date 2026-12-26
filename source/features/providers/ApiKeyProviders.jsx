@@ -1,5 +1,5 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { useProviderSettings } from "./providerPreferences.js";
+import { useProviderSettings } from "./providerPreferences.ts";
 import ConfettiExplosion from "react-confetti-explosion";
 import { ModelAndProviderIcons } from "../models/ModelAndProviderIcons.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
@@ -7,9 +7,9 @@ import {
   resolveProviderEndpoints,
   getDefaultProviderSettings,
   testProviderConnection,
-} from "./ProviderCatalog.js";
-import { useGenerator } from "../chat/generation/useGenerator.js";
-import { useProviders } from "./useProviders.js";
+} from "./ProviderCatalog.ts";
+import { useGenerator } from "../chat/generation/useGenerator.ts";
+import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useState } from "react";
@@ -63,8 +63,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               : getProviderInfoByID(requestedProviderID);
           if (!providerInfo) return null;
           if (requestedProviderID === providerID) return providerEndpoints;
-          const providerSettingsByID =
-            getProviderSettingsByID(requestedProviderID) || {};
+          const providerSettingsByID = getProviderSettingsByID(requestedProviderID) || {};
           return resolveProviderEndpoints({
             providerInfo,
             settingValues: providerSettingsByID,
@@ -146,10 +145,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           setOpen={setOpen}
           showCloseButton={false}
         >
-          <form
-            data-element-id="api-keys-provider-form"
-            onSubmit={handleSubmit}
-          >
+          <form data-element-id="api-keys-provider-form" onSubmit={handleSubmit}>
             <EnterYourApiKeyHeading>
               <ModelAndProviderIcons defaultURL={providerInfoByID.iconURL} />{" "}
               <span>
@@ -216,9 +212,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                 autoFocus={autoFocus}
               />
             </Stack>
-            {errorMessage ? (
-              <ApiKeyErrorText>{errorMessage}</ApiKeyErrorText>
-            ) : null}
+            {errorMessage ? <ApiKeyErrorText>{errorMessage}</ApiKeyErrorText> : null}
             <CenteredActions mt="4" spaceX="2">
               <ActionButton
                 loading={isSaving}

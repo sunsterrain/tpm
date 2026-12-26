@@ -1,7 +1,7 @@
 import { GlobeIcon } from "../../../shared/icons/GlobeIcon.jsx";
 import { ConfigurableToggleSwitch } from "../../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { useMemorySettings } from "../agentPreferences.js";
-import { DEFAULT_MEMORY_SETTINGS } from "../MemoryCommandRuntime.js";
+import { useMemorySettings } from "../agentPreferences.ts";
+import { DEFAULT_MEMORY_SETTINGS } from "../MemoryCommandRuntime.ts";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";

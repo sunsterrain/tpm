@@ -1,7 +1,7 @@
 import { DisclosureButton } from "@headlessui/react";
 import { ChevronDownIcon as ChevronDownOutlineIcon } from "@heroicons/react/24/outline";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 const variants = {
   list: { padding: "pe-1", Icon: ChevronDownIcon, iconSize: "w-3 h-3" },

@@ -1,11 +1,11 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ProviderSettingFields } from "./ProviderSettingFields.jsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ExternalLinkIcon } from "../../shared/icons/ExternalLinkIcon.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { translateApiSettingText } from "./translateApiSettingText.js";
-import { splitProviderSettings, maskSecret } from "./ProviderCatalog.js";
+import { translateApiSettingText } from "./translateApiSettingText.ts";
+import { splitProviderSettings, maskSecret } from "./ProviderCatalog.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useEffect, useMemo, useRef, useState } from "react";

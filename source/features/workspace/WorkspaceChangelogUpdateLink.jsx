@@ -1,6 +1,6 @@
-import { changelogLabelMessages } from "./changelogLabelMessages.js";
-import { changelogLabelClasses } from "./changelogLabelClasses.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { changelogLabelMessages } from "./changelogLabelMessages.ts";
+import { changelogLabelClasses } from "./changelogLabelClasses.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -36,9 +36,7 @@ export function WorkspaceChangelogUpdateLink({ update }) {
       <SplitRow align="start" gap="3">
         <ChangelogUpdateTitle>{update.title}</ChangelogUpdateTitle>
         {update.publishedAt ? (
-          <ChangelogUpdateDate dateTime={date.toISOString()}>
-            {dateLabel}
-          </ChangelogUpdateDate>
+          <ChangelogUpdateDate dateTime={date.toISOString()}>{dateLabel}</ChangelogUpdateDate>
         ) : null}
       </SplitRow>
       {tag || update.summary ? (

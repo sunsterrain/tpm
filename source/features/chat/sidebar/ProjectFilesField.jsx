@@ -6,7 +6,7 @@ import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUplo
 import { v4 as uuidv4 } from "uuid";
 import { AttachmentChipRow } from "../../../shared/ui/layout/AttachmentChipRow.jsx";
 import { AttachmentAndImageViewer } from "../../attachments/AttachmentAndImageViewer.jsx";
-import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls.js";
+import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls.ts";
 
 /** Documents every chat of the project can read. */
 export function ProjectFilesField({ forceUploadFile, locked, setFiles, files }) {

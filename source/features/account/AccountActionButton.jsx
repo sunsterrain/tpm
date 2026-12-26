@@ -1,5 +1,5 @@
 import { RadialSpinnerIcon } from "../../shared/icons/RadialSpinnerIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 function getAccountActionButtonClassName({ isActive, options, loading, isDisabled }) {
   if (isActive) return options.active;

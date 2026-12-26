@@ -5,7 +5,7 @@ import {
   PromptUnstarredIcon,
   InUseRow,
 } from "./PromptFormElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { IconButton } from "../../shared/ui/IconButton.jsx";

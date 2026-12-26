@@ -1,5 +1,5 @@
-import { useFolderList } from "../history/chatListPreferences.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { useFolderList } from "../history/chatListPreferences.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { ProjectSettings } from "./ProjectSettings.jsx";
@@ -40,10 +40,7 @@ export function ProjectSettingsDialog({
             );
             setCurrentOpenProjectSettingsPopup(null);
           }}
-          showDynamicContextSection={isChatFeatureEnabled(
-            "allowDynamicContext",
-            chatFeatures,
-          )}
+          showDynamicContextSection={isChatFeatureEnabled("allowDynamicContext", chatFeatures)}
           showMemorySection={isChatFeatureEnabled("useMemory", chatFeatures)}
         />
       ) : null}

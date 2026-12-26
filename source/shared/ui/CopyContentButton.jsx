@@ -1,4 +1,4 @@
-import { tooltip } from "./tooltip.js";
+import { tooltip } from "./tooltip.ts";
 import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";

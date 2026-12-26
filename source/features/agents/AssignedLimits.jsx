@@ -1,12 +1,12 @@
 import { AssignedLimitItem } from "./AssignedLimitItem.jsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { resetEmptyExcludeRule } from "./agentsPageHelpers.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { resetEmptyExcludeRule } from "./agentsPageHelpers.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { PlusSolidIcon } from "../../shared/icons/libraryIcons.js";
+import { PlusSolidIcon } from "../../shared/icons/libraryIcons.ts";
 
-import { isNamedLimitGroup, getNextRulesetName } from "../account/UsageLimitUtilities.js";
+import { isNamedLimitGroup, getNextRulesetName } from "../account/UsageLimitUtilities.ts";
 import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { useCallback, useEffect, useState } from "react";

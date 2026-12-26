@@ -1,14 +1,14 @@
 import { ChatAgeSelectField } from "./ChatAgeSelectField.jsx";
 import { CompactSettingToggle } from "../../shared/ui/CompactSettingToggle.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { useSoundMode, useEnterToSend, useQueueDelaySeconds } from "../chat/chatPreferences.js";
+import { useSoundMode, useEnterToSend, useQueueDelaySeconds } from "../chat/chatPreferences.ts";
 import {
   useReopenPreviousChat,
   useAutoArchiveOldChats,
   useAutoDeleteArchivedChats,
-} from "../chat/history/chatListPreferences.js";
-import { useSearchEngine } from "../plugins/pluginPreferences.js";
-import { DEFAULT_QUEUE_DELAY_SECONDS } from "../chat/generation/requestPreparation.js";
+} from "../chat/history/chatListPreferences.ts";
+import { useSearchEngine } from "../plugins/pluginPreferences.ts";
+import { DEFAULT_QUEUE_DELAY_SECONDS } from "../chat/generation/requestPreparation.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo } from "react";

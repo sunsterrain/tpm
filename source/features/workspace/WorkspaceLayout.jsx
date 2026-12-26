@@ -5,7 +5,7 @@ import { WorkspaceDialogs } from "./WorkspaceDialogs.jsx";
 
 import { PageMetadata } from "../marketing/PageMetadata.jsx";
 import { Navigation } from "../marketing/Navigation.jsx";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 
 export function WorkspaceLayout({ workspace }) {
   const {

@@ -2,9 +2,9 @@ import { OrgLoginCodeStep } from "./OrgLoginCodeStep.jsx";
 import { SsoConnectionList } from "./SsoConnectionList.jsx";
 import { OrgLoginGoogleButton } from "./OrgLoginGoogleButton.jsx";
 import { LoginOauthButton } from "../authentication/LoginOauthButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
-import { MUTED_TEXT_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { MUTED_TEXT_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";

@@ -1,4 +1,4 @@
-import { createEmptyHeaderRow } from "./useMcpConnectionForm.js";
+import { createEmptyHeaderRow } from "./useMcpConnectionForm.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { Column } from "../../shared/ui/Column.jsx";

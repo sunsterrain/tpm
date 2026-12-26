@@ -1,4 +1,4 @@
-import { useMountEffect } from "../hooks/useMountEffect.js";
+import { useMountEffect } from "../hooks/useMountEffect.ts";
 import { useState } from "react";
 import { Transition } from "@headlessui/react";
 

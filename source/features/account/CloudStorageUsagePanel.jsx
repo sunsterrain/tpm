@@ -1,7 +1,7 @@
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { Trans, useLingui } from "@lingui/react";

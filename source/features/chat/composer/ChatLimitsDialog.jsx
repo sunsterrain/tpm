@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { useCallback, useEffect, useState } from "react";
-import { LIMIT_RULE_TYPE, LIMIT_BY } from "../../account/UsageLimitUtilities.js";
+import { LIMIT_RULE_TYPE, LIMIT_BY } from "../../account/UsageLimitUtilities.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

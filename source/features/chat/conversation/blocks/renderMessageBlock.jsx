@@ -4,9 +4,9 @@ import { AttachmentBlobUrlHook } from "../../../attachments/AttachmentBlobUrlHoo
 import {
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
-} from "../../../providers/ProviderToolConstants.js";
-import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.js";
-import { ATTACHMENT_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.js";
+} from "../../../providers/ProviderToolConstants.ts";
+import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.ts";
+import { ATTACHMENT_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
 import { Trans } from "@lingui/react";
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
@@ -15,7 +15,7 @@ import {
   UnsupportedContentTypeCard,
 } from "./ConversationMessagesElements.jsx";
 
-import { annotateTextWithCitations } from "./messageSources.js";
+import { annotateTextWithCitations } from "./messageSources.ts";
 
 /**
  * Shows one part of a message, chosen by its type. This is a function and not a component, because

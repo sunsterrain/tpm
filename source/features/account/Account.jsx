@@ -1,18 +1,10 @@
 import "react-tooltip";
 import { CloudSyncTabList } from "./CloudSyncTabList.jsx";
-import {
-  handlePagehide,
-  TRACKING_FIELD_CODES,
-  TRACKING_EVENT_CODES,
-} from "./accountHelpers.js";
+import { handlePagehide, TRACKING_FIELD_CODES, TRACKING_EVENT_CODES } from "./accountHelpers.ts";
 
-Object.fromEntries(
-  Object.entries(TRACKING_EVENT_CODES).map(([key, code]) => [code, key]),
-);
+Object.fromEntries(Object.entries(TRACKING_EVENT_CODES).map(([key, code]) => [code, key]));
 
-Object.fromEntries(
-  Object.entries(TRACKING_FIELD_CODES).map(([key, code]) => [code, key]),
-);
+Object.fromEntries(Object.entries(TRACKING_FIELD_CODES).map(([key, code]) => [code, key]));
 
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", handlePagehide);
@@ -23,11 +15,7 @@ if (typeof window !== "undefined") {
   });
 }
 
-export function Account({
-  licensePayload,
-  allowCloudSubscription,
-  onNavigateToKB,
-}) {
+export function Account({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
   return (
     <CloudSyncTabList
       licensePayload={licensePayload}

@@ -5,18 +5,18 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
-import { canContinueResponse } from "../source/features/chat/composer/canContinueResponse.js";
-import { findNextPlaceholder } from "../source/features/chat/composer/nextPlaceholder.js";
+import { canContinueResponse } from "../source/features/chat/composer/canContinueResponse.ts";
+import { findNextPlaceholder } from "../source/features/chat/composer/nextPlaceholder.ts";
 import {
   chooseSideChatModel,
   chooseTitleModel,
-} from "../source/features/chat/composer/hooks/modelChoice.js";
+} from "../source/features/chat/composer/hooks/modelChoice.ts";
 
 const traverse = traverseModule.default ?? traverseModule;
 const source = fileURLToPath(new URL("../source/", import.meta.url));
 const contextFolder = path.join(source, "features/chat/composer/context");
 const parseFile = (file) =>
-  parse(fs.readFileSync(file, "utf8"), { sourceType: "module", plugins: ["jsx"] });
+  parse(fs.readFileSync(file, "utf8"), { sourceType: "module", plugins: file.endsWith(".ts") ? ["typescript"] : ["jsx"] });
 
 test("a cut-off reply can be continued only while the model has room", () => {
   const cutOff = { role: "assistant", content: "a", finish: "length", usage: { total_tokens: 50 } };
@@ -78,7 +78,7 @@ test("title and side chat models fall back when the preferred one is unavailable
 
 test("every value read from a composer context is provided by it", () => {
   const provided = new Map();
-  traverse(parseFile(path.join(contextFolder, "composerValues.js")), {
+  traverse(parseFile(path.join(contextFolder, "composerValues.ts")), {
     ReturnStatement({ node, parentPath }) {
       const name = parentPath.parent.id?.name;
       if (!name?.startsWith("get") || node.argument?.type !== "ObjectExpression") return;
@@ -93,10 +93,10 @@ test("every value read from a composer context is provided by it", () => {
   const missing = [];
   const files = fs
     .readdirSync(path.join(source, "features"), { recursive: true })
-    .filter((file) => /\.jsx?$/.test(file));
+    .filter((file) => /\.(jsx?|ts)$/.test(file));
   for (const file of files) {
     const fullPath = path.join(source, "features", file);
-    if (!fs.readFileSync(fullPath, "utf8").includes("composerContexts.js")) continue;
+    if (!fs.readFileSync(fullPath, "utf8").includes("composerContexts.ts")) continue;
     traverse(parseFile(fullPath), {
       VariableDeclarator({ node }) {
         const names = provided.get(node.init?.callee?.name);

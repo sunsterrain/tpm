@@ -1,16 +1,16 @@
-import { downloadBlob } from "../../shared/utils/downloadFile.js";
+import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AuthenticatorSetupStep } from "./AuthenticatorSetupStep.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { DownloadIcon } from "../../shared/icons/DownloadIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { MutedText } from "../../shared/ui/MutedText.jsx";
-import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.js";
+import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
 import {
   formatRecoveryCodesText,
   getMfaErrorMessage,
@@ -18,7 +18,7 @@ import {
 } from "../authentication/MfaVerificationForm.jsx";
 import { MfaProofFields } from "./MfaProofFields.jsx";
 import { useEffect, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";

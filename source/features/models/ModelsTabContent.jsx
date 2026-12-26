@@ -6,7 +6,7 @@ import { Trans } from "@lingui/react";
 import { ProviderSettings } from "../providers/ProviderSettings.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { WideScreenPlaceholder } from "../../shared/ui/layout/WideScreenPlaceholder.jsx";
 import {
@@ -99,9 +99,7 @@ export function ModelsTabContent({
                   selectedProviderID={selectedProviderID}
                   onSelectProvider={setSelectedProviderID}
                   modelsCountByProviderID={modelsCountByProviderID}
-                  installedModelsCountByProviderID={
-                    installedModelsCountByProviderID
-                  }
+                  installedModelsCountByProviderID={installedModelsCountByProviderID}
                   settingsByProviderID={providerSettings}
                   checkProviderConfigured={checkProviderConfigured}
                   showConfig={true}
@@ -149,9 +147,7 @@ export function ModelsTabContent({
                     <img src="/assets/modellist-icon.webp" />
                   </Box>
                   <Paragraph tone="soft" scale="xs" antialiased>
-                    <Trans
-                      id="yJwuqX" /* Select a model to view its settings */
-                    />
+                    <Trans id="yJwuqX" /* Select a model to view its settings */ />
                   </Paragraph>
                 </WideScreenPlaceholder>
               )}
@@ -160,9 +156,7 @@ export function ModelsTabContent({
         ) : null}
         {selectedTab?.id !== "api-keys" || managed ? null : (
           <div className="max-w-3xl">
-            <ProviderSettings
-              isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional}
-            />
+            <ProviderSettings isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional} />
           </div>
         )}
         {selectedTab?.id === "global-settings" ? (

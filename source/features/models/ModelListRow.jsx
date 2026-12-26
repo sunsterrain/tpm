@@ -1,12 +1,12 @@
 import { LazyRenderContainer } from "../../shared/ui/LazyRenderContainer.jsx";
 import { ModelsListModelItem } from "./ModelListElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { SelectableModelItem } from "./SelectableModelItem.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Handle } from "../../shared/ui/Dragging.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 
 function getModelListItemClassName({
   isSelectingMultiple,

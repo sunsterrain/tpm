@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLicenseKey } from "./accountPreferences.js";
-import { capitalize } from "../chat/conversation/messageText.js";
+import { useLicenseKey } from "./accountPreferences.ts";
+import { capitalize } from "../chat/conversation/messageText.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";

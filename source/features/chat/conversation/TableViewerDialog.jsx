@@ -1,13 +1,13 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { useLingui } from "@lingui/react";
 import { useRef, useState } from "react";
 import { ExpandDiagonalIcon } from "../../../shared/icons/ExpandDiagonalIcon.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { TableViewerDialogView } from "./TableViewerDialogView.jsx";
 import { TableActionButtons, TableActionsRow } from "./TableViewerDialogElements.jsx";
-import { useCopyTable } from "./tableViewerDialogHelpers.js";
+import { useCopyTable } from "./tableViewerDialogHelpers.ts";
 
 const buttonClassName =
   "inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white";

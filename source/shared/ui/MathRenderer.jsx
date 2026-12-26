@@ -1,12 +1,12 @@
-import { tooltip } from "./tooltip.js";
+import { tooltip } from "./tooltip.ts";
 import { RawContentPreview } from "./RawContentPreview.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import ReactMarkdown from "react-markdown";
 import { useEffect, useMemo, useState } from "react";
-import { joinClassNames } from "../utils/joinClassNames.js";
-import { EyeFlatIcon, CopySolidIcon } from "../icons/libraryIcons.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
+import { EyeFlatIcon, CopySolidIcon } from "../icons/libraryIcons.ts";
 import { CodeSlashIcon } from "../icons/CodeSlashIcon.jsx";
-import { MarkdownMathDetector } from "../utils/MarkdownMathDetector.js";
+import { MarkdownMathDetector } from "../utils/MarkdownMathDetector.ts";
 import { Stack } from "./Stack.jsx";
 import { CodeBlockButton } from "./buttons/CodeBlockButton.jsx";
 import { PreviewGlyph } from "./icons/PreviewGlyph.jsx";
@@ -39,7 +39,7 @@ function useMarkdownProps({ children, remarkPlugins, rehypePlugins }) {
     if (!mathContent.containsMath || mathPlugins) return;
     let isActive = true;
     if (!mathPluginsPromise) {
-      mathPluginsPromise = Promise.all([import("rehype-katex"), import("./MathStyles.js")])
+      mathPluginsPromise = Promise.all([import("rehype-katex"), import("./MathStyles.ts")])
         .then(([parameters]) => parameters.default)
         .catch((error) => {
           mathPluginsPromise = undefined;

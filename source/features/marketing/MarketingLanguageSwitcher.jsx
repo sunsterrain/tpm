@@ -1,11 +1,11 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
-import { languageSwitcherToneClasses } from "./languageSwitcherToneClasses.js";
-import { dropdownAnchorClasses } from "./ui/dropdownAnchorClasses.js";
+import { languageSwitcherToneClasses } from "./languageSwitcherToneClasses.ts";
+import { dropdownAnchorClasses } from "./ui/dropdownAnchorClasses.ts";
 import { LocaleFlag } from "../../i18n/LocaleFlag.jsx";
 import { getLocaleFlag } from "../../i18n/localeFlags.jsx";
-import { setLocaleCookies } from "../../i18n/LocaleCookie.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import SiteLocaleAndPathUtilities from "../../i18n/SiteLocaleAndPathUtilities.js";
+import { setLocaleCookies } from "../../i18n/LocaleCookie.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import SiteLocaleAndPathUtilities from "../../i18n/SiteLocaleAndPathUtilities.ts";
 import { useSiteLocale } from "../../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { Popover } from "@headlessui/react";

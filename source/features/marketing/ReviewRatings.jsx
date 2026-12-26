@@ -1,4 +1,4 @@
-import { reviewRatings } from "./reviewRatingValues.js";
+import { reviewRatings } from "./reviewRatingValues.ts";
 import { AwardLeaf } from "./AwardLeaf.jsx";
 import { StarRating } from "./StarRating.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -43,10 +43,7 @@ export function ReviewRatings() {
               <AwardLeaf mirrored={true} />
             </CenteredRow>
             <Row gap="1.5">
-              <ReviewStarSprite
-                src={reviewRating.logo}
-                alt={reviewRating.name}
-              />
+              <ReviewStarSprite src={reviewRating.logo} alt={reviewRating.name} />
               {reviewRating.starsImage ? (
                 <img
                   src={reviewRating.starsImage}
@@ -59,10 +56,7 @@ export function ReviewRatings() {
                   className="h-4 w-auto shrink-0"
                 />
               ) : (
-                <StarRating
-                  rating={reviewRating.stars}
-                  className={reviewRating.starColor}
-                />
+                <StarRating rating={reviewRating.stars} className={reviewRating.starColor} />
               )}
             </Row>
           </Column>

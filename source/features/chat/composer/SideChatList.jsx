@@ -1,4 +1,4 @@
-import { useComposerModel, useChatPanels } from "./context/composerContexts.js";
+import { useComposerModel, useChatPanels } from "./context/composerContexts.ts";
 import { SideChat } from "../conversation/SideChat.jsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";

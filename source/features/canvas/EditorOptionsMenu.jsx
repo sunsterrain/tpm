@@ -1,4 +1,4 @@
-import { downloadBlob } from "../../shared/utils/downloadFile.js";
+import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import {
   RichEditorSection,
   RichEditorButton,
@@ -17,7 +17,7 @@ import { toast } from "react-hot-toast";
 import { $getRoot } from "lexical";
 import { $generateHtmlFromNodes } from "@lexical/html";
 import { MenuItem } from "@headlessui/react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 

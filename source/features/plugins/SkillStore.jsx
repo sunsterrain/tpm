@@ -4,7 +4,7 @@ import { StoreSearchInput, SelectMultipleButton } from "./StoreToolbar.jsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StoreSectionHeader } from "./PluginStoreElements.jsx";
-import { skillCatalog } from "./pluginsHelpers.js";
+import { skillCatalog } from "./pluginsHelpers.ts";
 import { SkillResourcesTree } from "../agents/SkillResourcesTree.jsx";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";

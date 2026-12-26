@@ -23,8 +23,8 @@ export interface MemorySettings {
 
 /**
  * Everything the user can set, as it is synced between devices. The names are the keys in
- * services/sync/describeSyncedSettings.js and part of the saved data; the default values are in
- * services/sync/resetUserSettings.js. In the browser each one is stored on its own, under
+ * services/sync/describeSyncedSettings.ts and part of the saved data; the default values are in
+ * services/sync/resetUserSettings.ts. In the browser each one is stored on its own, under
  * `TM_use` + the name with a capital.
  */
 export interface UserSettings {
@@ -66,29 +66,29 @@ export interface UserSettings {
   defaultModelParameters: Partial<ModelParameters>;
   userInstalledModelIDs: string[];
   /** By model id. */
-  modelsSettings: Record<string, Record<string, unknown>>;
+  modelsSettings: Record<string, Record<string, any>>;
   dismissedNewModelIDs: string[];
-  modelPresets: Array<Record<string, unknown>>;
+  modelPresets: Array<Record<string, any>>;
   customModels: CustomModel[];
   /** By provider id. */
-  providerSettings: Record<string, Record<string, unknown>>;
+  providerSettings: Record<string, Record<string, any>>;
 
   // Agents, prompts and plugins
-  characterSettings: Record<string, unknown>;
+  characterSettings: Record<string, any>;
   pinnedCharacterOrder: string[] | null;
   pinnedCharacterLayout: "list" | (string & {});
-  promptSettings: Record<string, unknown>;
+  promptSettings: Record<string, any>;
   searchEngine: "google" | (string & {});
   customSearchEngineID: string;
   customSearchAPIKey: string;
   /** By plugin id. */
-  userPluginSettings: Record<string, Record<string, unknown>>;
-  pluginPresets: Array<Record<string, unknown>>;
+  userPluginSettings: Record<string, Record<string, any>>;
+  pluginPresets: Array<Record<string, any>>;
   extensionURLs: string[];
-  userMCPConnections: Array<Record<string, unknown>>;
+  userMCPConnections: Array<Record<string, any>>;
 
   // Account
-  userProfiles: Array<Record<string, unknown>>;
+  userProfiles: Array<Record<string, any>>;
   licenseKey: string;
   latestSeenUpdate: DateValue | null;
   sentFirstMessage: boolean;

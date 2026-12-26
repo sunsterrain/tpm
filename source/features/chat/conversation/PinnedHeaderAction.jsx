@@ -1,6 +1,6 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Button } from "../../../shared/ui/Button.jsx";
-import { messageActionLabels } from "./messageActionLabels.js";
+import { messageActionLabels } from "./messageActionLabels.ts";
 
 /** A header action the user keeps visible. */
 export function PinnedHeaderAction({

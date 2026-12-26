@@ -1,7 +1,7 @@
 import { PlanChangeResult } from "./PlanChangeResult.jsx";
 import { CreCard } from "../PaddleSubscriptionCardElements.jsx";
 import { Trans } from "@lingui/react";
-import { formatPaddleAmount } from "../accountHelpers.js";
+import { formatPaddleAmount } from "../accountHelpers.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 
 export function PlanChangeCostSummary({ planChange }) {

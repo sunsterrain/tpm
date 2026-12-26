@@ -12,15 +12,15 @@ import { useLingui } from "@lingui/react";
 
 import { useAttachmentViewer } from "../attachments/AttachmentAndImageViewer.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getBlobPresignTokens } from "../attachments/getBlobPresignTokens.js";
+import { getBlobPresignTokens } from "../attachments/getBlobPresignTokens.ts";
 import {
   extractAttachmentRefIds,
   replaceAttachmentReferences,
-} from "../attachments/AttachmentReferenceResolver.js";
-import { getBlobAsDataURL, IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.js";
+} from "../attachments/AttachmentReferenceResolver.ts";
+import { getBlobAsDataURL, IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.ts";
 import { toast } from "react-hot-toast";
 
-import { IS_TYPINGMIND_MAC_APP } from "../../shared/utils/browser.js";
+import { IS_TYPINGMIND_MAC_APP } from "../../shared/utils/browser.ts";
 
 import { SmallEyeIcon } from "../../shared/ui/icons/SmallEyeIcon.jsx";
 import { ArtifactCopiedIcon } from "./ArtifactPreviewAndToolbarElements.jsx";

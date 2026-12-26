@@ -1,13 +1,13 @@
-import { authTypeOptions } from "./pluginsHelpers.js";
+import { authTypeOptions } from "./pluginsHelpers.ts";
 
-import { runHTTPAction } from "../chat/generation/runHTTPAction.js";
-import PluginImportAndValidation from "./PluginImportAndValidation.js";
-import { resolveVariableDefaults } from "./Toolbox.js";
+import { runHTTPAction } from "../chat/generation/runHTTPAction.ts";
+import PluginImportAndValidation from "./PluginImportAndValidation.ts";
+import { resolveVariableDefaults } from "./Toolbox.ts";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { usePluginDraft } from "./usePluginDraft.js";
+import { usePluginDraft } from "./usePluginDraft.ts";
 import { PluginEditorToolbar } from "./editor/PluginEditorToolbar.jsx";
 import { PluginEditorSections } from "./editor/PluginEditorSections.jsx";
 import { PluginPreviewColumn } from "./editor/PluginPreviewColumn.jsx";

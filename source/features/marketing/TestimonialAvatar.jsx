@@ -1,8 +1,7 @@
-import { reviewAvatarPositions } from "./reviewAvatarPositions.js";
+import { reviewAvatarPositions } from "./reviewAvatarPositions.ts";
 
 export function TestimonialAvatar({ handle, alt, className }) {
-  const [column, row] =
-    reviewAvatarPositions[handle] || reviewAvatarPositions.default;
+  const [column, row] = reviewAvatarPositions[handle] || reviewAvatarPositions.default;
   return (
     <span
       role="img"

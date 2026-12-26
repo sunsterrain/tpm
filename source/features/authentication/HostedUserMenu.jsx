@@ -1,4 +1,4 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { LoginButton } from "./LoginButton.jsx";
 import { AdminAccountSummary } from "../organization/AdminAccountSummary.jsx";

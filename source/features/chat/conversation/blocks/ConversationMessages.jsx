@@ -15,30 +15,30 @@ import {
 } from "../MessageContent.jsx";
 import { MathRenderer } from "../../../../shared/ui/MathRenderer.jsx";
 import { createMarkdownComponents } from "../markdown/createMarkdownComponents.jsx";
-import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../MessageRendering.js";
+import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../MessageRendering.ts";
 import { useInView } from "react-intersection-observer";
-import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.js";
-import { getMessageText } from "../messageText.js";
-import { formatToolArguments } from "../../../plugins/pluginExecution.js";
-import { parseChatHash } from "../../history/chatList.js";
+import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.ts";
+import { getMessageText } from "../messageText.ts";
+import { formatToolArguments } from "../../../plugins/pluginExecution.ts";
+import { parseChatHash } from "../../history/chatList.ts";
 import {
   useViewableImageProps,
   useAttachmentViewer,
 } from "../../../attachments/AttachmentAndImageViewer.jsx";
-import { DEFAULT_CONTENT_WIDTH } from "../../../../shared/constants/ApplicationConstants.js";
+import { DEFAULT_CONTENT_WIDTH } from "../../../../shared/constants/ApplicationConstants.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginOauthDisconnectButton } from "./PluginOauthDisconnectButton.jsx";
 import { ConnectedAccountNote } from "./ConversationMessagesElements.jsx";
 import { ClearContextDivider } from "./ClearContextDivider.jsx";
 import { ContextSummaryCard } from "./ContextSummaryCard.jsx";
-import { collectFileAttachments, collectWebSearchSources } from "./messageSources.js";
+import { collectFileAttachments, collectWebSearchSources } from "./messageSources.ts";
 import {
   createToolVisibilityCheck,
   isMessageHidden,
   selectVisibleContent,
-} from "./messageVisibility.js";
+} from "./messageVisibility.ts";
 import { renderMessageBlock } from "./renderMessageBlock.jsx";
-import { useTypingAnimation } from "./useTypingAnimation.js";
+import { useTypingAnimation } from "./useTypingAnimation.ts";
 
 export const ConversationMessages = memo(function ConversationMessages({
   index,

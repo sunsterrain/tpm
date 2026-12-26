@@ -1,5 +1,5 @@
 import { ParameterField } from "./ui/ParameterField.jsx";
-import { labelClassName } from "./parameterLabelClass.js";
+import { labelClassName } from "./parameterLabelClass.ts";
 import { Trans } from "@lingui/react";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { Column } from "../../shared/ui/Column.jsx";

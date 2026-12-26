@@ -6,10 +6,10 @@ import { i18n } from "@lingui/core";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { formatDistanceToNow } from "date-fns";
-import { useUserCharacters } from "./useUserCharacters.js";
+import { useUserCharacters } from "./useUserCharacters.ts";
 import { useMemo } from "react";
-import { getMemoryTitleAndDescription } from "./memoryCommandRuntimeHelpers.js";
-import { localizeExamplesFolderTitle } from "../chat/history/ExamplesFolderLocalization.js";
+import { getMemoryTitleAndDescription } from "./memoryCommandRuntimeHelpers.ts";
+import { localizeExamplesFolderTitle } from "../chat/history/ExamplesFolderLocalization.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -21,7 +21,7 @@ import {
   MemoryDialogTitle,
   MemoryUpdatedRow,
 } from "./MemoryDetailDialogElements.jsx";
-import { useFolderList } from "../chat/history/chatListPreferences.js";
+import { useFolderList } from "../chat/history/chatListPreferences.ts";
 
 const SCOPE_DETAILS = {
   global: {

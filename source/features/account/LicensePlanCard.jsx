@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { GemIcon } from "../../shared/icons/GemIcon.jsx";
 import { AlertTriangleIcon } from "../../shared/icons/AlertTriangleIcon.jsx";
 import { Trans } from "@lingui/react";

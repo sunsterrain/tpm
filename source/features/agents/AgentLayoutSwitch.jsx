@@ -1,7 +1,7 @@
 import { GridIcon } from "../../shared/icons/GridIcon.jsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import { ViewModeSwitch } from "./StaticCategoryNavigationElements.jsx";
 

@@ -1,11 +1,11 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ReferralShareButtons } from "./ReferralShareButtons.jsx";
 import { CopyIcon } from "../../shared/icons/CopyIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { useRef, useState } from "react";
 import { GiftIcon } from "../../shared/icons/GiftIcon.jsx";
 
-import { trackVercelEvent } from "./accountHelpers.js";
+import { trackVercelEvent } from "./accountHelpers.ts";
 import { i18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";

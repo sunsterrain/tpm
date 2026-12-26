@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { useReferralModalState } from "./accountPreferences.js";
-import { trackVercelEvent } from "./accountHelpers.js";
-import { REFERRAL_FRIENDS_PURCHASED_THRESHOLD, TWO_WEEKS_MS } from "./UsageLimitUtilities.js";
-import { isAnonymousCloudUser } from "../plugins/toolboxHelpers.js";
+import { useReferralModalState } from "./accountPreferences.ts";
+import { trackVercelEvent } from "./accountHelpers.ts";
+import { REFERRAL_FRIENDS_PURCHASED_THRESHOLD, TWO_WEEKS_MS } from "./UsageLimitUtilities.ts";
+import { isAnonymousCloudUser } from "../plugins/toolboxHelpers.ts";
 import { ReferralDialog } from "./ReferralDialog.jsx";
 
 function shouldShowReferralModal({

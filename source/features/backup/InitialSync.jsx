@@ -2,15 +2,15 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
-import { initialSyncProgress, syncPhaseOrder, visibleSyncPhases } from "./syncPhases.js";
+import { initialSyncProgress, syncPhaseOrder, visibleSyncPhases } from "./syncPhases.ts";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import {
   appendProgressSample,
   estimateSyncEta,
   SYNC_PHASE,
-} from "../../services/sync/SyncResponseParser.js";
-import { useSession } from "../../services/sync/Session.js";
-import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
+} from "../../services/sync/SyncResponseParser.ts";
+import { useSession } from "../../services/sync/Session.ts";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useEffect, useState } from "react";

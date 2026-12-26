@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { MathRenderer } from "../../shared/ui/MathRenderer.jsx";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
-import { TOOLBOX_PLUGIN } from "./Toolbox.js";
+import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
 import { PluginOAuthCredentialsFormView } from "./PluginOAuthCredentialsFormView.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";

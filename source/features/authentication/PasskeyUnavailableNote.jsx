@@ -1,5 +1,5 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { Trans } from "@lingui/react";
 

@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Field, Label, Switch } from "@headlessui/react";
 import { Text } from "./Text.jsx";
 import { Box } from "./Box.jsx";
@@ -59,9 +59,7 @@ export function ConfigurableToggleSwitch({
         checked={enabled}
         onChange={setEnabled}
         aria-label={ariaLabel}
-        data-element-id={
-          enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"
-        }
+        data-element-id={enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"}
         className={joinClassNames(
           locked ? "opacity-50" : "",
           enabled

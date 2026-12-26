@@ -1,24 +1,24 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { memo, useState } from "react";
-import { EMPTY_PINNED_MESSAGES } from "./EMPTY_PINNED_MESSAGES.js";
-import { emptyEstimatedCost } from "../generation/emptyEstimatedCost.js";
+import { EMPTY_PINNED_MESSAGES } from "./EMPTY_PINNED_MESSAGES.ts";
+import { emptyEstimatedCost } from "../generation/emptyEstimatedCost.ts";
 import { PinIcon } from "../../../shared/icons/PinIcon.jsx";
 import { CommentAlertIcon } from "../../../shared/icons/CommentAlertIcon.jsx";
-import { useShortcutRenderer } from "../useShortcutRenderer.js";
-import { useHiddenButtons } from "../../settings/appearancePreferences.js";
-import { useShowEstimatedCost, useShowContextLengthIndicator } from "../chatPreferences.js";
+import { useShortcutRenderer } from "../useShortcutRenderer.ts";
+import { useHiddenButtons } from "../../settings/appearancePreferences.ts";
+import { useShowEstimatedCost, useShowContextLengthIndicator } from "../chatPreferences.ts";
 import { messageActions } from "../chatActions.jsx";
-import { CHAT_TOOLBAR_ACTIONS } from "../composer/CHAT_TOOLBAR_ACTIONS.js";
-import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.js";
+import { CHAT_TOOLBAR_ACTIONS } from "../composer/CHAT_TOOLBAR_ACTIONS.ts";
+import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
-import { defaultUnpinnedActions } from "../../../shared/constants/defaultUnpinnedActions.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import { defaultUnpinnedActions } from "../../../shared/constants/defaultUnpinnedActions.ts";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { HostedUserMenu } from "../../authentication/HostedUserMenu.jsx";
 import { ChatMinimap } from "./ChatMinimap.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { PinnedMessageButton } from "../ui/PinnedMessageButton.jsx";
 import {
   ChatSpaceBeginningPartColumn,
@@ -29,7 +29,7 @@ import { TemporaryChatToggle } from "./TemporaryChatToggle.jsx";
 import { ChatInfoButton } from "./ChatInfoButton.jsx";
 import { PinnedHeaderAction } from "./PinnedHeaderAction.jsx";
 import { MoreActionsMenu } from "./MoreActionsMenu.jsx";
-import { useHeaderShortcuts } from "./useHeaderShortcuts.js";
+import { useHeaderShortcuts } from "./useHeaderShortcuts.ts";
 
 const conversationStartActions = messageActions
   .filter((messageAction) => CHAT_TOOLBAR_ACTIONS.includes(messageAction.id))

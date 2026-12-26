@@ -1,13 +1,7 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ToolbarToggleButton } from "./ToolbarToggleButton.jsx";
 
-export function ToolbarFormatButton({
-  label,
-  active,
-  disabled,
-  onClick,
-  children,
-}) {
+export function ToolbarFormatButton({ label, active, disabled, onClick, children }) {
   return (
     <ToolbarToggleButton
       type="button"

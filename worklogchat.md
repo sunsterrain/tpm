@@ -2856,3 +2856,11 @@ The first was the quotes in one font variable, written differently by the build 
 User: can you make a one line command (or a test file) that runs all the tests concurrently, with simple logging of what is running and finished, and at the end a list of the failures for me to paste to you. Don't make it overly complicated.
 
 Added `scripts/test-all.mjs`, run with `npm run test-all`. Tried with stand-in tests that pass, fail and print a lot; the real tests were not run together here. Packaged `tpm-rebuild-21.zip`. The app's source is the same as in update 20.
+
+User: it said all test passed, so continue
+
+Turned every plain logic file into TypeScript and brought the type check from 1,453 errors to 0. Compared the running code with update 21: only small intended differences, among them a fix for a bug the original also has (the message for a refused model in a background answer). Moved tests, scripts and documents to the new file names.
+
+User: keep going
+
+Checked that the development server compiles the new files and serves the start page. Packaged `tpm-rebuild-22.zip`. Not built and not compared in a browser. Next: the owner's `npm run test-all`, then components to `.tsx` feature by feature, with real types in place of `any`.

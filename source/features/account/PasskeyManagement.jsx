@@ -4,9 +4,9 @@ import {
   LINK_BUTTON_CLASS,
   DANGER_LINK_CLASS,
   MUTED_TEXT_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+} from "../../shared/ui/AccountFormStyles.ts";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { TermLabel } from "./ui/TermLabel.jsx";

@@ -8,8 +8,8 @@ import {
   ADD_NEW_LIMIT_GROUP_OPTION,
   nameUserGroupTags,
   isRuleMissingUserTags,
-} from "./agentsPageHelpers.js";
-import { getNextRulesetName, buildLimitGroupOptions } from "../account/UsageLimitUtilities.js";
+} from "./agentsPageHelpers.ts";
+import { getNextRulesetName, buildLimitGroupOptions } from "../account/UsageLimitUtilities.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { PromptTagsInput } from "./PromptTagsInput.jsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.jsx";

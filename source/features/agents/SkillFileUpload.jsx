@@ -1,7 +1,7 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ShareIcon } from "../../shared/icons/ShareIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
-import { formatBytes } from "../../shared/utils/text.js";
+import { formatBytes } from "../../shared/utils/text.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useRef, useState } from "react";

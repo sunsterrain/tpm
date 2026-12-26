@@ -1,5 +1,5 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 
 /** One of the welcome messages the agent opens the chat with. */

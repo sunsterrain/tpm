@@ -1,5 +1,5 @@
 import { DynamicImportReloadButton } from "./DynamicImportReloadButton.jsx";
-import { skeletonBlockClasses } from "./ui/skeletonBlockClasses.js";
+import { skeletonBlockClasses } from "./ui/skeletonBlockClasses.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";

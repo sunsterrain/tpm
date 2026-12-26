@@ -1,5 +1,5 @@
 import { SvgIcon } from "../ui/SvgIcon.jsx";
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 
 export function GradientMagicWandIcon({ className }) {
   return (

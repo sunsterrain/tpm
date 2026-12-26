@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ClipboardIcon } from "../../shared/icons/ClipboardIcon.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
@@ -9,23 +9,23 @@ import { useLingui, Trans } from "@lingui/react";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { IsHttpUrl } from "../../shared/utils/IsHttpUrl.js";
+import { IsHttpUrl } from "../../shared/utils/IsHttpUrl.ts";
 import {
   AttachmentAndImageViewer,
   useAttachmentViewer,
   useViewableImageProps,
 } from "../attachments/AttachmentAndImageViewer.jsx";
-import { ATTACHMENT_REF_TYPE } from "../attachments/AttachmentReferenceResolver.js";
-import { getProviderTools } from "../providers/providerTools.js";
+import { ATTACHMENT_REF_TYPE } from "../attachments/AttachmentReferenceResolver.ts";
+import { getProviderTools } from "../providers/providerTools.ts";
 import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx";
 import { toast } from "react-hot-toast";
-import { PROVIDER_TOOL_CALL_RESULT_TYPE } from "../providers/ProviderToolConstants.js";
+import { PROVIDER_TOOL_CALL_RESULT_TYPE } from "../providers/ProviderToolConstants.ts";
 import { WebSearchSourcesList } from "../chat/conversation/WebSearchSourcesList.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { IconTile } from "../../shared/ui/common/IconTile.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { CodeText } from "../../shared/ui/CodeText.jsx";
 import { AttachmentChevron } from "../../shared/ui/icons/AttachmentChevron.jsx";

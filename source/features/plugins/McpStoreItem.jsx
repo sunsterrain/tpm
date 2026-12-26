@@ -2,7 +2,7 @@ import { McpsStoreItem, McpStoreItemTitle } from "./McpStoreElements.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { getPluginIconUrl } from "./pluginsHelpers.js";
+import { getPluginIconUrl } from "./pluginsHelpers.ts";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { StoreInstallButton } from "./ui/StoreInstallButton.jsx";

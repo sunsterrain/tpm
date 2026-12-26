@@ -2,10 +2,10 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { MaximumDevicesError } from "./MaximumDevicesError.jsx";
-import { requestLicenseActivation } from "./license.js";
-import { getAppStorage } from "../../services/storage/Storage.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { requestLicenseActivation } from "./license.ts";
+import { getAppStorage } from "../../services/storage/Storage.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
 const normalizeKey = (licenseKey) => (licenseKey || "").trim().toUpperCase();
 

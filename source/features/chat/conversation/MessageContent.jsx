@@ -14,20 +14,20 @@ import { memo, useEffect, useState } from "react";
 import "react-tooltip";
 import { ChecklistFilledIcon } from "../../../shared/icons/ChecklistFilledIcon.jsx";
 import { BranchSplitIcon } from "../../../shared/icons/BranchSplitIcon.jsx";
-import { md5Hash } from "../../../shared/utils/encryption.js";
-import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
-import { useTextDirection } from "../../../i18n/useTextDirection.js";
+import { md5Hash } from "../../../shared/utils/encryption.ts";
+import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import { useTextDirection } from "../../../i18n/useTextDirection.ts";
 import {
   SKILL_RESOURCE_TYPE,
   ATTACHMENT_BLOCK_TYPES,
-} from "../../../shared/constants/ApplicationConstants.js";
-import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.js";
+} from "../../../shared/constants/ApplicationConstants.ts";
+import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.ts";
 import {
   hasProviderToolCalls,
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
-} from "../../providers/ProviderToolConstants.js";
+} from "../../providers/ProviderToolConstants.ts";
 import { GrayItalicNote } from "../ui/GrayItalicNote.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";

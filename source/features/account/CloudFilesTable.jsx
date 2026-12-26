@@ -8,7 +8,7 @@ import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 
 import { Trans } from "@lingui/react";
 

@@ -1,7 +1,7 @@
-import { adminTableHeaderClasses } from "./settingsPanelHelpers.js";
+import { adminTableHeaderClasses } from "./settingsPanelHelpers.ts";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { SidebarThemedIconButton } from "./ui/SidebarIconButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { UsageLimitEntityRow } from "./UsageLimitEntityRow.jsx";
 import { UsageLimitRuleRow } from "./UsageLimitRuleRow.jsx";

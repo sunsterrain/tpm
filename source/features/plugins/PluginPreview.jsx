@@ -1,13 +1,13 @@
 import { PluginCallDebugInfo } from "./PluginCallDebugInfo.jsx";
 
-import { useCachedPluginPreviewSettings } from "./pluginPreferences.js";
+import { useCachedPluginPreviewSettings } from "./pluginPreferences.ts";
 import { EmbeddedChat } from "../chat/sharing/EmbeddedChat.jsx";
 import { McpConnectorCredentialsForm } from "./McpConnectorSettings.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
-import { PluginSettingTranslations } from "./PluginSettingTranslations.js";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
+import { PluginSettingTranslations } from "./PluginSettingTranslations.ts";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.jsx";
-import { resolveVariableDefaults } from "./Toolbox.js";
-import { hasRequiredPluginSettings } from "./pluginDefinitions.js";
+import { resolveVariableDefaults } from "./Toolbox.ts";
+import { hasRequiredPluginSettings } from "./pluginDefinitions.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 

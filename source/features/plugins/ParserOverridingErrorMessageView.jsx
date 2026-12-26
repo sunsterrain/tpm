@@ -1,14 +1,10 @@
-import { useDebouncedState } from "../../shared/hooks/useDebouncedState.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { useDebouncedState } from "../../shared/hooks/useDebouncedState.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { useLingui } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-export const ParserOverridingErrorMessageView = ({
-  json,
-  parser,
-  overridingErrorMessage,
-}) => {
+export const ParserOverridingErrorMessageView = ({ json, parser, overridingErrorMessage }) => {
   const { i18n } = useLingui();
   const debouncedJson = useDebouncedState(json, 300);
   const [errorMessage, setErrorMessage] = useState("");

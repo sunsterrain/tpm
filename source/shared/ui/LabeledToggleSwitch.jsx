@@ -1,7 +1,7 @@
 import { Switch } from "@headlessui/react";
 import { Stack } from "./Stack.jsx";
 import { Row } from "./Row.jsx";
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { ToggleDescription } from "./layout/ToggleDescription.jsx";
 import { ToggleKnob } from "./text/ToggleKnob.jsx";
 import { SwitchLabel } from "./SwitchLabel.jsx";
@@ -17,20 +17,14 @@ export function LabeledToggleSwitch({
   "data-element-key": elementKey,
 }) {
   return (
-    <Row
-      data-element-id={elementID}
-      data-element-key={elementKey}
-      justify="start"
-    >
+    <Row data-element-id={elementID} data-element-key={elementKey} justify="start">
       <SwitchLabel>
         <Switch
           dir="ltr"
           disabled={locked}
           checked={enabled}
           onChange={setEnabled}
-          data-element-id={
-            enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"
-          }
+          data-element-id={enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"}
           className={joinClassNames(
             locked ? "opacity-50" : "",
             enabled
@@ -47,11 +41,7 @@ export function LabeledToggleSwitch({
             box={small ? "3" : "5"}
             className={joinClassNames(
               "transform shadow ring-0 duration-200 ease-in-out",
-              enabled
-                ? small
-                  ? "translate-x-3"
-                  : "translate-x-5"
-                : "translate-x-0",
+              enabled ? (small ? "translate-x-3" : "translate-x-5") : "translate-x-0",
             )}
           />
         </Switch>

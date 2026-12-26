@@ -7,9 +7,9 @@ import { PinAgentButton } from "./PinAgentButton.jsx";
 
 import { FolderSearchIcon } from "../../shared/icons/FolderSearchIcon.jsx";
 import { v4 as uuidv4 } from "uuid";
-import { cloneValue } from "../../shared/utils/data.js";
+import { cloneValue } from "../../shared/utils/data.ts";
 
-import { sortAgents } from "./BuiltInAgentRegistry.js";
+import { sortAgents } from "./BuiltInAgentRegistry.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";

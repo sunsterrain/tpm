@@ -1,8 +1,8 @@
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS, DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS, DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { i18n } from "@lingui/core";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice.jsx";

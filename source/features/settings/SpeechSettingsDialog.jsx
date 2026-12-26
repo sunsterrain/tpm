@@ -4,7 +4,7 @@ import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Trans } from "@lingui/react";
 import { SpacedRule } from "../../shared/ui/common/SpacedRule.jsx";
 import { SpeechVolumeSettings } from "../speech/SpeechVolumeSettings.jsx";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 

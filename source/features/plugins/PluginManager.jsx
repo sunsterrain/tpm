@@ -1,18 +1,18 @@
-import { usePluginGroups } from "./usePluginGroups.js";
+import { usePluginGroups } from "./usePluginGroups.ts";
 import { usePluginInstaller } from "./usePluginInstaller.jsx";
-import { usePluginRemoval } from "./usePluginRemoval.js";
+import { usePluginRemoval } from "./usePluginRemoval.ts";
 import { getPluginStoreTabs } from "./pluginStoreTabs.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { PluginsManagerStoreTab } from "./PluginsManagerStoreTab.jsx";
 import { InstalledPluginPanel } from "./InstalledPluginPanel.jsx";
-import { useEnabledPluginsMap, useUserPluginSettings } from "./pluginPreferences.js";
+import { useEnabledPluginsMap, useUserPluginSettings } from "./pluginPreferences.ts";
 import { SkillArchiveUploader } from "../agents/SkillArchiveUploader.jsx";
-import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.js";
-import { isWideViewport } from "../../shared/utils/browser.js";
-import { useSession } from "../../services/sync/Session.js";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
+import { isWideViewport } from "../../shared/utils/browser.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useInstalledPlugins } from "./useInstalledPlugins.js";
-import { useUserMcpConnections } from "./useUserMcpConnections.js";
+import { useInstalledPlugins } from "./useInstalledPlugins.ts";
+import { useUserMcpConnections } from "./useUserMcpConnections.ts";
 import { useEffect, useState } from "react";
 import { PluginManagerColumns } from "./PluginManagerElements.jsx";
 

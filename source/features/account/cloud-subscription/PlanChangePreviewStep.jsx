@@ -12,7 +12,7 @@ import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { MediumSlateParagraph } from "../ui/MediumSlateParagraph.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
-import { formatPaddleAmount } from "../accountHelpers.js";
+import { formatPaddleAmount } from "../accountHelpers.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 

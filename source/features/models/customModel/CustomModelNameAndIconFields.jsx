@@ -1,5 +1,5 @@
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { formLabelClasses, modelInputClasses } from "../modelsHelpers.js";
+import { formLabelClasses, modelInputClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";

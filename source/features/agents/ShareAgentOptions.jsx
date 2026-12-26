@@ -1,11 +1,11 @@
-import { clickDownloadLink } from "../../shared/utils/downloadFile.js";
+import { clickDownloadLink } from "../../shared/utils/downloadFile.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { CloudIcon, JsonFileIcon } from "../../shared/icons/libraryIcons.js";
+import { CloudIcon, JsonFileIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
-import { md5Hash } from "../../shared/utils/encryption.js";
+import { md5Hash } from "../../shared/utils/encryption.ts";
 import snakeCase from "lodash/snakeCase";
 
 export function ShareAgentOptions({

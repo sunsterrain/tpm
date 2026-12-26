@@ -1,7 +1,7 @@
 import { PromptModelSelect } from "./PromptModelSelect.jsx";
 import { ResettableInstructionField } from "./ResettableInstructionField.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { chatTitlePrompt } from "../chat/generation/prompts.js";
+import { chatTitlePrompt } from "../chat/generation/prompts.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { BlueSummary } from "./ui/BlueSummary.jsx";

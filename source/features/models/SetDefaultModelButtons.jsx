@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";

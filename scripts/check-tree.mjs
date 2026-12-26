@@ -1,32 +1,70 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import ts from "typescript";
 import { parse } from "@babel/parser";
 import traverse from "@babel/traverse";
 import { auditContracts, auditSelfCalls } from "./api-contract.mjs";
 const dir = process.argv[2] || "source";
 const requireFrom = createRequire(path.resolve("package.json"));
+/** Drops the types from TypeScript files, so type names aren't reported as missing variables. */
+function withoutTypes(file, code) {
+  if (!/\.tsx?$/.test(file)) return code;
+  return ts.transpileModule(code, {
+    fileName: file,
+    compilerOptions: {
+      target: "ESNext",
+      module: "ESNext",
+      jsx: "preserve",
+      verbatimModuleSyntax: true,
+    },
+  }).outputText;
+}
+
 const pkgJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
-const declared = new Set([...Object.keys(pkgJson.dependencies || {}), ...Object.keys(pkgJson.devDependencies || {})]);
+const declared = new Set([
+  ...Object.keys(pkgJson.dependencies || {}),
+  ...Object.keys(pkgJson.devDependencies || {}),
+]);
 const files = fs
   .readdirSync(dir, { recursive: true })
-  .filter((x) => /\.jsx?$/.test(x) && !/^(out|\.next|node_modules|public)\//.test(x))
+  .filter(
+    (x) =>
+      /\.[jt]sx?$/.test(x) &&
+      !x.endsWith(".d.ts") &&
+      !/^(out|\.next|node_modules|public)\//.test(x),
+  )
   .sort();
 const fileSet = new Set(files);
 // Every name a file uses must be declared, imported, or listed here.
 const KNOWN_GLOBALS = new Set([
   ...Object.getOwnPropertyNames(globalThis),
-  ..."window document navigator localStorage sessionStorage location history self indexedDB".split(" "),
-  ..."alert confirm prompt getSelection matchMedia getComputedStyle requestAnimationFrame".split(" "),
-  ..."cancelAnimationFrame speechSynthesis screen CSS Image Audio AudioContext MediaRecorder".split(" "),
-  ..."MediaSource FileReader DOMParser HTMLElement Node Element Notification ClipboardItem".split(" "),
-  ..."XMLHttpRequest MutationObserver ResizeObserver IntersectionObserver FileSystemObserver".split(" "),
+  ..."window document navigator localStorage sessionStorage location history self indexedDB".split(
+    " ",
+  ),
+  ..."alert confirm prompt getSelection matchMedia getComputedStyle requestAnimationFrame".split(
+    " ",
+  ),
+  ..."cancelAnimationFrame speechSynthesis screen CSS Image Audio AudioContext MediaRecorder".split(
+    " ",
+  ),
+  ..."MediaSource FileReader DOMParser HTMLElement Node Element Notification ClipboardItem".split(
+    " ",
+  ),
+  ..."XMLHttpRequest MutationObserver ResizeObserver IntersectionObserver FileSystemObserver".split(
+    " ",
+  ),
   ..."gtag require process arguments undefined".split(" "),
 ]);
-// Names the original app also uses without declaring them. Kept as they are.
-const ORIGINAL_UNDEFINED_NAMES = { "features/providers/openai/retrieveOpenAIResponse.js": ["model"] };
 const errors = [];
-const info = { defaultImports: 0, namespaceImports: 0, reExports: 0, dynamicImports: 0, packageImports: 0, cycles: 0 };
+const info = {
+  defaultImports: 0,
+  namespaceImports: 0,
+  reExports: 0,
+  dynamicImports: 0,
+  packageImports: 0,
+  cycles: 0,
+};
 
 // Case-sensitive, extension-aware resolution. Returns the real file or null.
 const lower = new Map();
@@ -37,7 +75,15 @@ for (const f of files) {
 }
 function resolveLocal(from, spec) {
   const base = path.normalize(path.join(path.dirname(from), spec));
-  for (const cand of [base, base + ".jsx", base + ".js", base + "/index.jsx", base + "/index.js"])
+  for (const cand of [
+    base,
+    base + ".tsx",
+    base + ".ts",
+    base + ".jsx",
+    base + ".js",
+    base + "/index.jsx",
+    base + "/index.js",
+  ])
     if (fileSet.has(cand)) return cand;
   if (/\.(json|css)$/.test(spec) && fs.existsSync(path.join(dir, base))) return { json: base };
   return null;
@@ -85,7 +131,10 @@ const pending = [];
 for (const f of files) {
   let ast;
   try {
-    ast = parse(fs.readFileSync(path.join(dir, f), "utf8"), { sourceType: "module", plugins: ["jsx"] });
+    ast = parse(withoutTypes(f, fs.readFileSync(path.join(dir, f), "utf8")), {
+      sourceType: "module",
+      plugins: ["jsx"],
+    });
   } catch (e) {
     errors.push([f, e.message]);
     continue;
@@ -99,7 +148,8 @@ for (const f of files) {
   const patternNames = (p, out = []) => {
     if (!p) return out;
     if (p.type === "Identifier") out.push(p.name);
-    else if (p.type === "ObjectPattern") p.properties.forEach((q) => patternNames(q.value || q.argument, out));
+    else if (p.type === "ObjectPattern")
+      p.properties.forEach((q) => patternNames(q.value || q.argument, out));
     else if (p.type === "ArrayPattern") p.elements.forEach((q) => patternNames(q, out));
     else if (p.type === "AssignmentPattern") patternNames(p.left, out);
     else if (p.type === "RestElement") patternNames(p.argument, out);
@@ -125,7 +175,12 @@ for (const f of files) {
         info.reExports++;
         const spec = node.source.value;
         if (spec.startsWith("."))
-          pending.push({ from: f, spec, wants: node.specifiers.map((s) => s.local.name), kind: "re-export" });
+          pending.push({
+            from: f,
+            spec,
+            wants: node.specifiers.map((s) => s.local.name),
+            kind: "re-export",
+          });
         else checkPackage(f, spec);
       }
       node.specifiers.forEach((s) => add(s.exported.name ?? s.exported.value));
@@ -147,22 +202,29 @@ for (const f of files) {
   traverse.default(ast, {
     Program(p) {
       const missing = Object.keys(p.scope.globals).filter(
-        (name) => !KNOWN_GLOBALS.has(name) && !ORIGINAL_UNDEFINED_NAMES[f]?.includes(name),
+        (name) => !KNOWN_GLOBALS.has(name),
       );
       if (missing.length) errors.push([f, missing]);
     },
     JSXOpeningElement(p) {
       const { name } = p.node;
-      if (name.type === "JSXIdentifier" && p.scope.getBinding(name.name)?.path.isImportNamespaceSpecifier())
+      if (
+        name.type === "JSXIdentifier" &&
+        p.scope.getBinding(name.name)?.path.isImportNamespaceSpecifier()
+      )
         errors.push([f, `<${name.name}> is a whole module, not a component`]);
     },
     CallExpression(p) {
       if (p.node.callee.type !== "Import") return;
       const a = p.node.arguments[0];
       info.dynamicImports++;
-      if (a?.type === "StringLiteral" || (a?.type === "TemplateLiteral" && a.expressions.length === 0)) {
+      if (
+        a?.type === "StringLiteral" ||
+        (a?.type === "TemplateLiteral" && a.expressions.length === 0)
+      ) {
         const spec = a.value ?? a.quasis[0].value.cooked;
-        if (spec.startsWith(".")) pending.push({ from: f, spec, wants: [], kind: "dynamic-import" });
+        if (spec.startsWith("."))
+          pending.push({ from: f, spec, wants: [], kind: "dynamic-import" });
         else checkPackage(f, spec);
       }
     },
@@ -192,7 +254,8 @@ for (const { from, spec, wants, kind } of pending) {
   const names = exportsOf(target);
   const bad = wants.filter((w) => w !== "*" && !names.has(w));
   if (bad.length) errors.push([from, spec, bad]);
-  if (kind !== "dynamic-import") (edges.get(from) || edges.set(from, new Set()).get(from)).add(target);
+  if (kind !== "dynamic-import")
+    (edges.get(from) || edges.set(from, new Set()).get(from)).add(target);
 }
 // Object-level API contract: static accesses on export tables must name real keys.
 const contract = auditContracts(dir, files, resolveLocal);

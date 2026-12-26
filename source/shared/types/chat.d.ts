@@ -16,7 +16,7 @@ export interface ChatSyncMetadata {
 export interface SavedControllerState {
   chatID: string;
   isLoading: boolean;
-  activeResponseGenerators: unknown[];
+  activeResponseGenerators: any[];
   mainChatGeneratorID: string | null;
 }
 
@@ -57,7 +57,7 @@ export interface Chat extends ChatBase {
   syncMetadata?: ChatSyncMetadata;
 }
 
-/** The light version used for lists, built by features/chat/history/chatListHelpers.js. */
+/** The light version used for lists, built by features/chat/history/chatListHelpers.ts. */
 export interface ChatListItem extends ChatBase {
   id: string;
   chatID: string;

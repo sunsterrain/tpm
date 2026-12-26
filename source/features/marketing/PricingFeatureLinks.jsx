@@ -12,7 +12,7 @@ import { pricingSections } from "./pricingSections.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.jsx";
 

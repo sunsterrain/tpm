@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react";
 import classNames from "classnames";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { DoubleChevronUpIcon, DoubleChevronDownIcon } from "../../../shared/icons/libraryIcons.js";
+import { DoubleChevronUpIcon, DoubleChevronDownIcon } from "../../../shared/icons/libraryIcons.ts";
 
 /** Loads the messages above ("previous") or below ("next") the ones on screen. */
 export function LoadMoreMessagesButton({ direction, count, contentWidth, onClick }) {

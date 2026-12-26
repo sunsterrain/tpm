@@ -3,12 +3,9 @@ import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { useLocalizedPath } from "../../application/SiteLocationContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { SaleCouponButton, CouponCodeCopyButton } from "./SaleCouponButton.jsx";
-import { useActivePromotion } from "./useActivePromotion.js";
+import { useActivePromotion } from "./useActivePromotion.ts";
 import { useLayoutEffect, useState } from "react";
-import {
-  getSaleBannerDismissedKey,
-  BUY_PATH,
-} from "../../i18n/MarketingRouteCatalog.js";
+import { getSaleBannerDismissedKey, BUY_PATH } from "../../i18n/MarketingRouteCatalog.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import {
   MarketingSaleBannerCtaLink,
@@ -31,9 +28,7 @@ function SaleBanner() {
   const { _ } = useLingui();
   const campaign = useActivePromotion();
   const localizedPath = useLocalizedPath();
-  const saleBannerDismissedKey = campaign
-    ? getSaleBannerDismissedKey(campaign.promotionId)
-    : null;
+  const saleBannerDismissedKey = campaign ? getSaleBannerDismissedKey(campaign.promotionId) : null;
   const [dismissal, setDismissal] = useState(null);
   useLayoutEffect(() => {
     if (saleBannerDismissedKey) {
@@ -44,9 +39,7 @@ function SaleBanner() {
     }
   }, [saleBannerDismissedKey]);
   const isBannerDismissed =
-    !!saleBannerDismissedKey &&
-    dismissal?.key === saleBannerDismissedKey &&
-    !dismissal.dismissed;
+    !!saleBannerDismissedKey && dismissal?.key === saleBannerDismissedKey && !dismissal.dismissed;
   useLayoutEffect(() => {
     if (!isBannerDismissed) return;
     const style = document.documentElement.style;

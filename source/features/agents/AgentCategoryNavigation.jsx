@@ -1,7 +1,7 @@
 import { Root, Viewport } from "@radix-ui/react-scroll-area";
 import { Trans } from "@lingui/react";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import {
   AgentsCategoryNavItem,

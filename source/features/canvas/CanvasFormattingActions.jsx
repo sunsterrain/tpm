@@ -4,7 +4,7 @@ import { TextFormattingMenu } from "./TextFormattingMenu.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { BlockTypeOnSelect } from "./BlockTypeOnSelect.jsx";
-import { toolbarCollapseClasses } from "./canvasHelpers.js";
+import { toolbarCollapseClasses } from "./canvasHelpers.ts";
 import { ToolbarFormatButton } from "./ToolbarFormatButton.jsx";
 
 export function CanvasFormattingActions({

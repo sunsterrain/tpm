@@ -13,14 +13,14 @@ export function findOrphans(sourceDir) {
   const root = path.resolve(sourceDir);
   const walk = (d) =>
     fs.existsSync(d)
-      ? fs.readdirSync(d, { recursive: true }).filter((x) => /\.jsx?$/.test(x)).map((x) => path.join(d, x))
+      ? fs.readdirSync(d, { recursive: true }).filter((x) => /\.[jt]sx?$/.test(x)).map((x) => path.join(d, x))
       : [];
   const modules = ["modules", "application", "features", "services", "shared", "i18n"].flatMap((folder) => walk(path.join(root, folder)));
   const pages = walk(path.join(root, "pages"));
   const all = new Set([...modules, ...pages]);
   const resolve = (from, spec) => {
     const base = path.normalize(path.join(path.dirname(from), spec));
-    for (const c of [base, base + ".jsx", base + ".js", path.join(base, "index.jsx"), path.join(base, "index.js")])
+    for (const c of [base, base + ".tsx", base + ".ts", base + ".jsx", base + ".js", path.join(base, "index.jsx"), path.join(base, "index.js")])
       if (all.has(c)) return c;
     if (/\.(json|css)$/.test(spec) && fs.existsSync(base)) return null;
     return undefined;
@@ -35,7 +35,7 @@ export function findOrphans(sourceDir) {
     seen.add(f);
     let ast;
     try {
-      ast = parse(fs.readFileSync(f, "utf8"), { sourceType: "module", plugins: ["jsx", "dynamicImport"] });
+      ast = parse(fs.readFileSync(f, "utf8"), { sourceType: "module", plugins: ["jsx", "typescript", "dynamicImport"] });
     } catch (e) {
       unresolved.push([path.relative(root, f), "parse error: " + e.message]);
       continue;

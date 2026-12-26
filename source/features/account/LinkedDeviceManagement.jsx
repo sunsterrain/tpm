@@ -1,22 +1,22 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import {
   MUTED_TEXT_CLASS,
   DISABLED_FIELDS_CLASS,
   LINK_BUTTON_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
-import { getAppStorage } from "../../services/storage/Storage.js";
-import { getIndividualAppUrl } from "../../services/browser/RuntimeEnvironment.js";
+} from "../../shared/ui/AccountFormStyles.ts";
+import { getAppStorage } from "../../services/storage/Storage.ts";
+import { getIndividualAppUrl } from "../../services/browser/RuntimeEnvironment.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { capitalize } from "../chat/conversation/messageText.js";
+import { capitalize } from "../chat/conversation/messageText.ts";
 import { UnlinkDeviceButton } from "./UnlinkDeviceButton.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { RedFieldError } from "./ui/RedFieldError.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { useLicenseKey } from "./accountPreferences.js";
+import { useLicenseKey } from "./accountPreferences.ts";
 
 import { useLicenseActivation } from "./useLicenseActivation.jsx";
 import { SavedLicenseKeyRow } from "./SavedLicenseKeyRow.jsx";

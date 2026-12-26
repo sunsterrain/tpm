@@ -1,6 +1,6 @@
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Children, useEffect, useMemo, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 function FadeScaleContainer({ children }) {
   return (
@@ -30,10 +30,7 @@ export function AnimatedList({ children, className, delay = 1000, ...rest }) {
     [visibleIndex, childList],
   );
   return (
-    <div
-      className={joinClassNames("flex flex-col items-center", className)}
-      {...rest}
-    >
+    <div className={joinClassNames("flex flex-col items-center", className)} {...rest}>
       {visibleItems.map((item, index) => (
         <FadeScaleContainer key={String(item.key || index) + "-" + loopCount}>
           {item}

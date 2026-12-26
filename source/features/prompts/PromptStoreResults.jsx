@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Trans } from "@lingui/react";

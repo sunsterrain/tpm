@@ -7,7 +7,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LandingBuyLicenseButton } from "./LandingBuyLicenseButton.jsx";
-import { trackVercelEvent } from "../account/accountHelpers.js";
+import { trackVercelEvent } from "../account/accountHelpers.ts";
 import { ResponsiveCenteredRow } from "../../shared/ui/layout/ResponsiveCenteredRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ReviewSiteBadgeRow } from "./ReviewSiteBadgeRow.jsx";

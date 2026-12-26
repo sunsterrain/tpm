@@ -1,4 +1,4 @@
-import { ordered } from "./ordered.js";
+import { ordered } from "./ordered.ts";
 
 const SURFACE = {
   panel: "bg-slate-50 dark:bg-white/10 p-4 rounded-xl",

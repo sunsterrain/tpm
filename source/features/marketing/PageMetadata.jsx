@@ -1,19 +1,16 @@
 import { renderAppleStartupImages } from "./renderAppleStartupImages.jsx";
-import { guidePagePatterns } from "./guidePagePatterns.js";
-import { splitRouteSegments } from "./splitRouteSegments.js";
-import { DYNAMIC_ROUTE_SEGMENT_PATTERN } from "./DYNAMIC_ROUTE_SEGMENT_PATTERN.js";
-import { getInstanceBaseHostname } from "../../services/browser/RuntimeEnvironment.js";
-import SiteLocaleAndPathUtilities from "../../i18n/SiteLocaleAndPathUtilities.js";
-import PublicSiteRouting from "../../i18n/PublicSiteRouting.js";
-import {
-  useSiteLocale,
-  buildLocalizedUrl,
-} from "../../application/SiteLocationContext.jsx";
-import { useTheme } from "../../application/useTheme.js";
+import { guidePagePatterns } from "./guidePagePatterns.ts";
+import { splitRouteSegments } from "./splitRouteSegments.ts";
+import { DYNAMIC_ROUTE_SEGMENT_PATTERN } from "./DYNAMIC_ROUTE_SEGMENT_PATTERN.ts";
+import { getInstanceBaseHostname } from "../../services/browser/RuntimeEnvironment.ts";
+import SiteLocaleAndPathUtilities from "../../i18n/SiteLocaleAndPathUtilities.ts";
+import PublicSiteRouting from "../../i18n/PublicSiteRouting.ts";
+import { useSiteLocale, buildLocalizedUrl } from "../../application/SiteLocationContext.jsx";
+import { useTheme } from "../../application/useTheme.ts";
 import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
 import * as NextHead from "next/head";
-import { getThemeStyles } from "../../shared/themes/getThemeStyles.js";
+import { getThemeStyles } from "../../shared/themes/getThemeStyles.ts";
 
 function matchesRoutePattern({ route, path }) {
   const routeSegments = splitRouteSegments(route);
@@ -22,17 +19,13 @@ function matchesRoutePattern({ route, path }) {
     routeSegments.length === segments.length &&
     routeSegments.every(
       (routeSegment, index) =>
-        routeSegment === segments[index] ||
-        DYNAMIC_ROUTE_SEGMENT_PATTERN.test(routeSegment),
+        routeSegment === segments[index] || DYNAMIC_ROUTE_SEGMENT_PATTERN.test(routeSegment),
     )
   );
 }
 
 function getPathWithPageNumber(url) {
-  const { pathname, searchParams } = new URL(
-    url,
-    PublicSiteRouting.FIRST_PARTY_URL,
-  );
+  const { pathname, searchParams } = new URL(url, PublicSiteRouting.FIRST_PARTY_URL);
   const pageNumber = Number(searchParams.get("page"));
   return pageNumber > 1 ? `${pathname}?page=${pageNumber}` : pathname;
 }
@@ -43,11 +36,9 @@ function getLocalizedPageLinks({
   siteLocale,
 }) {
   const canonicalURL =
-    canonicalOverride ||
-    PublicSiteRouting.FIRST_PARTY_URL + getPathWithPageNumber(localizedPath);
+    canonicalOverride || PublicSiteRouting.FIRST_PARTY_URL + getPathWithPageNumber(localizedPath);
   const localizedUrl = buildLocalizedUrl(canonicalURL, siteLocale);
-  const path =
-    SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(localizedPath);
+  const path = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(localizedPath);
   const items =
     path &&
     guidePagePatterns.some((guidePagePattern) =>
@@ -76,18 +67,11 @@ function getLocalizedPageLinks({
       <link
         rel="alternate"
         hrefLang="x-default"
-        href={buildLocalizedUrl(
-          localizedUrl,
-          SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
-        )}
+        href={buildLocalizedUrl(localizedUrl, SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE)}
         key="alternate-x-default"
       />,
       items.includes(siteLocale) ? null : (
-        <meta
-          name="robots"
-          content="noindex, follow"
-          key="site-locale-robots"
-        />
+        <meta name="robots" content="noindex, follow" key="site-locale-robots" />
       ),
     ],
   };
@@ -142,8 +126,7 @@ export function PageMetadata({
     id: "_hh0en" /* Chat with AI using your API keys. Pay only for what you use. ChatGPT, Gemini, Claude, and... */,
   });
   const pageDescription =
-    hostConfig?.description ||
-    (description === undefined ? defaultDescription : description);
+    hostConfig?.description || (description === undefined ? defaultDescription : description);
   const href = hostConfig ? "/api/manifest" : "/manifest.json";
   const logoURL = hostConfig?.logoURL;
   return (
@@ -166,45 +149,19 @@ export function PageMetadata({
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-      <link
-        rel="apple-touch-icon"
-        sizes="152x152"
-        href={logoURL || "/apple-icon-152x152.png"}
-      />
-      <link
-        rel="apple-touch-icon"
-        sizes="180x180"
-        href={logoURL || "/apple-icon-180x180.png"}
-      />
+      <link rel="apple-touch-icon" sizes="152x152" href={logoURL || "/apple-icon-152x152.png"} />
+      <link rel="apple-touch-icon" sizes="180x180" href={logoURL || "/apple-icon-180x180.png"} />
       <link
         rel="icon"
         type="image/png"
         sizes="192x192"
         href={logoURL || "/android-icon-192x192.png"}
       />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href={logoURL || "/favicon-32x32.png"}
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="96x96"
-        href={logoURL || "/favicon-96x96.png"}
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href={logoURL || "/favicon-16x16.png"}
-      />
+      <link rel="icon" type="image/png" sizes="32x32" href={logoURL || "/favicon-32x32.png"} />
+      <link rel="icon" type="image/png" sizes="96x96" href={logoURL || "/favicon-96x96.png"} />
+      <link rel="icon" type="image/png" sizes="16x16" href={logoURL || "/favicon-16x16.png"} />
       <link rel="manifest" href={href} />
-      <meta
-        name="msapplication-TileImage"
-        content={logoURL || "/ms-icon-144x144.png"}
-      />
+      <meta name="msapplication-TileImage" content={logoURL || "/ms-icon-144x144.png"} />
       {hostConfig?.hosted ? null : renderAppleStartupImages()}
       {(darkMode === null ? isDarkMode : darkMode) ? (
         <>

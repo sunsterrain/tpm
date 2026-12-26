@@ -1,7 +1,7 @@
 import { useLingui, Trans } from "@lingui/react";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
-import { defaultModelParameters } from "./modelDefaults.js";
+import { defaultModelParameters } from "./modelDefaults.ts";
 import { TotalRow } from "./ui/TotalRow.jsx";
 import { ParameterField } from "./ui/ParameterField.jsx";
 

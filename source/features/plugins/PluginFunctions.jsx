@@ -1,5 +1,5 @@
-import { usePluginFunctionDraft } from "./usePluginFunctionDraft.js";
-import { PLUGIN_FUNCTION_OUTPUT_TYPES } from "./pluginFunctionOutputTypes.js";
+import { usePluginFunctionDraft } from "./usePluginFunctionDraft.ts";
+import { PLUGIN_FUNCTION_OUTPUT_TYPES } from "./pluginFunctionOutputTypes.ts";
 import { PluginFunctionHeader } from "./PluginFunctionHeader.jsx";
 import { PluginFunctionSpecField } from "./PluginFunctionSpecField.jsx";
 import { PluginFunctionCodeField } from "./PluginFunctionCodeField.jsx";
@@ -7,11 +7,11 @@ import { PluginFunctionOutputField } from "./PluginFunctionOutputField.jsx";
 
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
-import { pluginFunctionTypeOptions } from "./pluginsHelpers.js";
+import { pluginFunctionTypeOptions } from "./pluginsHelpers.ts";
 
 import { WarningNotice } from "../../shared/ui/WarningNotice.jsx";
 import { McpConnectorSettings } from "./McpConnectorSettings.jsx";
-import PluginImportAndValidation from "./PluginImportAndValidation.js";
+import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";

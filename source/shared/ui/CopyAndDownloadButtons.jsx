@@ -1,4 +1,4 @@
-import { clickDownloadLink } from "../utils/downloadFile.js";
+import { clickDownloadLink } from "../utils/downloadFile.ts";
 import { useState } from "react";
 import { Trans } from "@lingui/react";
 import { Stack } from "./Stack.jsx";

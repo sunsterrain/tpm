@@ -2,21 +2,21 @@ import { useCallback, useMemo, useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { AttachmentViewerProvider } from "../attachments/AttachmentAndImageViewer.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import {
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
-} from "../../shared/constants/ApplicationConstants.js";
-import { ATTACHMENTS_PLUGIN } from "../attachments/attachmentsPlugin.js";
-import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
-import { useInstalledModels } from "../models/useInstalledModels.js";
+} from "../../shared/constants/ApplicationConstants.ts";
+import { ATTACHMENTS_PLUGIN } from "../attachments/attachmentsPlugin.ts";
+import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.ts";
+import { useInstalledModels } from "../models/useInstalledModels.ts";
 import { Trans } from "@lingui/react";
 import { MessageAvatar } from "../chat/conversation/MessageAvatar.jsx";
 import { ToolCallDetails } from "../chat/conversation/ToolCallDetails.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { TOOLBOX_PLUGIN } from "../plugins/Toolbox.js";
+import { TOOLBOX_PLUGIN } from "../plugins/Toolbox.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import {
   CurrentCharacterRow,

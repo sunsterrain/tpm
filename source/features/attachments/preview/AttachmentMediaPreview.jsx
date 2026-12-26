@@ -1,4 +1,4 @@
-import { FILE_FORMAT } from "../FileFormatAndMimeUtilities.js";
+import { FILE_FORMAT } from "../FileFormatAndMimeUtilities.ts";
 
 import { Stack } from "../../../shared/ui/Stack.jsx";
 

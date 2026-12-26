@@ -1,7 +1,7 @@
 import { VoiceRecorderStatus } from "./VoiceRecorderStatus.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useEffect, useRef, useState } from "react";
-import { useVoiceLanguage } from "./speechPreferences.js";
+import { useVoiceLanguage } from "./speechPreferences.ts";
 
 import { i18n } from "@lingui/core";
 

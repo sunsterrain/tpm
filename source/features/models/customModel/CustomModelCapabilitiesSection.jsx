@@ -1,7 +1,7 @@
 import { SupportedParametersSection } from "./SupportedParametersSection.jsx";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
 
-import { providerToolDefinitions } from "../../providers/providerTools.js";
+import { providerToolDefinitions } from "../../providers/providerTools.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 

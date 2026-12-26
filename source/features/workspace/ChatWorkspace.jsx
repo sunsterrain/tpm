@@ -18,7 +18,7 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { InitialContextErrorDialog } from "../agents/InitialContextErrorDialog.jsx";
 
-import { useChatWorkspaceView } from "./hooks/useChatWorkspaceView.js";
+import { useChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
 
 export function ChatWorkspace({ fatalError = false }) {
   const workspace = useChatWorkspaceView();

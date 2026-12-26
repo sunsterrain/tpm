@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { BroomIcon } from "../../../shared/icons/BroomIcon.jsx";

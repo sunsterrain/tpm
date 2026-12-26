@@ -4,13 +4,13 @@ import {
   useElevenVoice,
   useElevenModelID,
   useElevenAPIKey,
-} from "./speechPreferences.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+} from "./speechPreferences.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import {
   resolveElevenModelID,
   DEFAULT_ELEVEN_MODEL_ID,
-} from "../../services/storage/ChatStorage.js";
+} from "../../services/storage/ChatStorage.ts";
 import { FetchedAudioPlayer } from "./FetchedAudioPlayer.jsx";
 
 export function ElevenLabsSpeechPlayer({

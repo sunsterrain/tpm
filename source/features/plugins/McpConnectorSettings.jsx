@@ -4,7 +4,7 @@ import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
 import { HammerIcon } from "../../shared/icons/HammerIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";

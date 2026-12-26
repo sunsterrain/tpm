@@ -12,7 +12,7 @@ import * as ReactDraggable from "react-draggable";
 import { usePopupStack } from "./PopupStackContext.jsx";
 import { DragHandleIcon } from "../icons/DragHandleIcon.jsx";
 import { Stack } from "./Stack.jsx";
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import {
   DialogBodyText,
   DialogCenteringFrame,

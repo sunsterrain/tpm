@@ -1,13 +1,13 @@
 import { ApiKeyEncryptionFields } from "./ApiKeyEncryptionFields.jsx";
 
-import { useProviderSettings } from "./providerPreferences.js";
-import { useUserProfiles } from "../account/accountPreferences.js";
+import { useProviderSettings } from "./providerPreferences.ts";
+import { useUserProfiles } from "../account/accountPreferences.ts";
 import { LockIcon } from "../../shared/icons/LockIcon.jsx";
 
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 
-import { encryptSecret, decryptPayload } from "../../shared/utils/encryption.js";
-import { useProviders } from "./useProviders.js";
+import { encryptSecret, decryptPayload } from "../../shared/utils/encryption.ts";
+import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useId, useState } from "react";

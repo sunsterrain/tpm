@@ -1,4 +1,4 @@
-/** Where a content block came from. See BLOCK_SOURCE in services/storage/chatStorageHelpers.js. */
+/** Where a content block came from. See BLOCK_SOURCE in services/storage/chatStorageHelpers.ts. */
 export type AttachmentSourceKind =
   | "user_upload"
   | "plugin_output"
@@ -15,7 +15,15 @@ export interface AttachmentMetadata {
   fileFormat?: string;
   width?: number;
   height?: number;
-  [key: string]: unknown;
+  [key: string]: any;
+}
+
+/** The uploaded copy of a file kept in browser storage. */
+export interface BlobSyncState {
+  blobID?: string;
+  url?: string;
+  at?: DateValue;
+  [key: string]: any;
 }
 
 /**
@@ -27,19 +35,21 @@ export interface ContentPart {
   id?: string;
   text?: string;
   metadata?: AttachmentMetadata;
-  image_url?: { url: string; [key: string]: unknown } | string;
-  source?: { kind?: AttachmentSourceKind; [key: string]: unknown };
+  image_url?: { url: string; [key: string]: any } | string;
+  source?: { kind?: AttachmentSourceKind; [key: string]: any };
   createdAt?: DateValue;
   /** Include the extracted text of the file in the request. */
   includeFullText?: boolean;
   /** Set while the file is kept in cloud storage. */
   syncURL?: string;
+  /** Where the uploaded copy is. */
+  sync?: BlobSyncState;
   cache_control?: { type: "ephemeral"; ttl?: string };
   /** Fields of `tool_use` blocks. */
   name?: string;
-  input?: unknown;
+  input?: any;
   input_json_string?: string;
-  [key: string]: unknown;
+  [key: string]: any;
 }
 
 /** A file or image kept in a chat's attachment registry. Messages hold references to these. */

@@ -1,19 +1,19 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { CloudSyncTabPanel } from "./CloudSyncTabPanel.jsx";
 import { KnowledgeBaseSyncView } from "./KnowledgeBaseSyncView.jsx";
 import { ConfirmPhraseField } from "./ConfirmPhraseField.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { TabBar } from "../../shared/ui/TabBar.jsx";
 import { useEffect, useState } from "react";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
-import { resourceTypes } from "../backup/dataTypes.js";
-import { getApiOrigin } from "../../services/api/appUrls.js";
+import { resourceTypes } from "../backup/dataTypes.ts";
+import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useSession } from "../../services/sync/Session.js";
+import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";

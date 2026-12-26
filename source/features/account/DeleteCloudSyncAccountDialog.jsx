@@ -1,9 +1,9 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
-import { getResponseError } from "../../services/api/responseError.js";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
+import { getResponseError } from "../../services/api/responseError.ts";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { resolveApiOrigin } from "../../services/api/appUrls.js";
+import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";
 import { toast } from "react-hot-toast";

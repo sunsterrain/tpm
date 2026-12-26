@@ -1,35 +1,35 @@
-import { useServerHostConfig } from "../api/serverHostConfig.js";
+import { useServerHostConfig } from "../api/serverHostConfig.ts";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useStoredUserPrompts } from "./SyncResponseParser.js";
-import { useUserCharacters } from "../../features/agents/useUserCharacters.js";
-import { useInstalledPlugins } from "../../features/plugins/useInstalledPlugins.js";
+import { useStoredUserPrompts } from "./SyncResponseParser.ts";
+import { useUserCharacters } from "../../features/agents/useUserCharacters.ts";
+import { useInstalledPlugins } from "../../features/plugins/useInstalledPlugins.ts";
 import { useLingui } from "@lingui/react";
 import EventEmitter from "eventemitter3";
-import { describeSyncedSettings } from "./describeSyncedSettings.js";
-import { useSyncedSettingSetters } from "./useSyncedSettingSetters.js";
-import { useScheduledSync } from "./useScheduledSync.js";
-import { startOrQueueSync } from "./startOrQueueSync.js";
-import { uploadLocalBlobs } from "./uploadLocalBlobs.js";
-import { sync } from "./sync.js";
-import { resetUserSettings } from "./resetUserSettings.js";
+import { describeSyncedSettings } from "./describeSyncedSettings.ts";
+import { useSyncedSettingSetters } from "./useSyncedSettingSetters.ts";
+import { useScheduledSync } from "./useScheduledSync.ts";
+import { startOrQueueSync } from "./startOrQueueSync.ts";
+import { uploadLocalBlobs } from "./uploadLocalBlobs.ts";
+import { sync } from "./sync.ts";
+import { resetUserSettings } from "./resetUserSettings.ts";
 import {
   useDeletedCharacterIDs,
   useDeletedMemoryIDs,
-} from "../../features/agents/agentPreferences.js";
-import { useLastVerifiedToken } from "../../features/account/accountPreferences.js";
+} from "../../features/agents/agentPreferences.ts";
+import { useLastVerifiedToken } from "../../features/account/accountPreferences.ts";
 import {
   useSyncInitiatedOnDevice,
   useSyncStats,
   useSyncSettingsEnabledMap,
-} from "../../features/backup/syncPreferences.js";
+} from "../../features/backup/syncPreferences.ts";
 import {
   useFolderList,
   useDeletedFolderIDs,
   useDeletedChatIDs,
-} from "../../features/chat/history/chatListPreferences.js";
-import { useDeletedPromptIDs } from "../../features/prompts/promptPreferences.js";
-import { useDeletedPluginIDs } from "../../features/plugins/pluginPreferences.js";
-import { SessionContext } from "./Session.js";
+} from "../../features/chat/history/chatListPreferences.ts";
+import { useDeletedPromptIDs } from "../../features/prompts/promptPreferences.ts";
+import { useDeletedPluginIDs } from "../../features/plugins/pluginPreferences.ts";
+import { SessionContext } from "./Session.ts";
 
 export function SessionProvider({ children }) {
   const serverHostConfig = useServerHostConfig();

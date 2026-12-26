@@ -1,4 +1,4 @@
-import { ordered } from "./ordered.js";
+import { ordered } from "./ordered.ts";
 
 const VARIANT = {
   danger: "dark:text-red-400 hover:underline text-red-600",

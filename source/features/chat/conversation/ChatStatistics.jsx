@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { EstimatedCostPanel } from "./EstimatedCostPanel.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Heading } from "../../../shared/ui/Heading.jsx";
@@ -14,7 +14,7 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { HintIcon } from "../ui/HintIcon.jsx";
 import { InfoHintIcon } from "./ChatInfoPanelElements.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { formatBytes } from "../../../shared/utils/text.js";
+import { formatBytes } from "../../../shared/utils/text.ts";
 
 export function ChatStatistics({
   allMessages,

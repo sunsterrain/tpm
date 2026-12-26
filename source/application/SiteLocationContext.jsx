@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext } from "react";
-import PublicSiteRouting from "../i18n/PublicSiteRouting.js";
-import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.js";
+import PublicSiteRouting from "../i18n/PublicSiteRouting.ts";
+import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.ts";
 
 const SiteLocationContext = createContext(null);
 export const useSiteLocale = () => useContext(SiteLocationContext);
@@ -13,25 +13,14 @@ export function SiteLocationProvider({ children, siteLocale }) {
 }
 
 export const buildLocalizedUrl = (url, siteLocale) => {
-  const { origin, pathname, search, hash } = new URL(
-    url,
-    PublicSiteRouting.FIRST_PARTY_URL,
-  );
-  return (
-    origin +
-    SiteLocaleAndPathUtilities.getLocalizedPath(pathname, siteLocale) +
-    search +
-    hash
-  );
+  const { origin, pathname, search, hash } = new URL(url, PublicSiteRouting.FIRST_PARTY_URL);
+  return origin + SiteLocaleAndPathUtilities.getLocalizedPath(pathname, siteLocale) + search + hash;
 };
 
 export const useLocalizedPath = () => {
   const siteLocale = useSiteLocale();
   return useCallback(
-    (path) =>
-      siteLocale
-        ? SiteLocaleAndPathUtilities.getLocalizedPath(path, siteLocale)
-        : path,
+    (path) => (siteLocale ? SiteLocaleAndPathUtilities.getLocalizedPath(path, siteLocale) : path),
     [siteLocale],
   );
 };

@@ -6,7 +6,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Trans } from "@lingui/react";
 import { Box } from "../../shared/ui/Box.jsx";
-import { capitalize } from "../chat/conversation/messageText.js";
+import { capitalize } from "../chat/conversation/messageText.ts";
 import { UpgradeLicenseButton } from "../account/UpgradeLicenseButton.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";

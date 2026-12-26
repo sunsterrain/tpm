@@ -1,7 +1,7 @@
 import { Text } from "../../shared/ui/Text.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { PlayIcon } from "../../shared/icons/PlayIcon.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -25,7 +25,7 @@ import {
   useOpenAISpeechModel,
   useOpenAISpeechSpeed,
   useSpeechSource,
-} from "./speechPreferences.js";
+} from "./speechPreferences.ts";
 
 export const DEFAULT_SPEECH_VOLUME = 1;
 function stripMarkdown(text) {

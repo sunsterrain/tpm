@@ -2,14 +2,14 @@ import { MemoriesHeader } from "./MemoriesHeader.jsx";
 import { MemoryGuideDialog } from "./MemoryGuideDialog.jsx";
 
 import { i18n } from "@lingui/core";
-import { DEFAULT_MEMORY_SETTINGS } from "./MemoryCommandRuntime.js";
+import { DEFAULT_MEMORY_SETTINGS } from "./MemoryCommandRuntime.ts";
 
-import { useUserMemories } from "../../services/sync/useUserMemories.js";
+import { useUserMemories } from "../../services/sync/useUserMemories.ts";
 import { useMemo, useState } from "react";
 
 import { ScreenScroller } from "../../shared/ui/common/ScreenScroller.jsx";
 
-import { useMemorySettings } from "./agentPreferences.js";
+import { useMemorySettings } from "./agentPreferences.ts";
 
 function Memories() {
   const tabList = useMemo(

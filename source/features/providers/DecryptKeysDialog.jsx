@@ -1,18 +1,17 @@
 import { DecryptKeysForm } from "./DecryptKeysForm.jsx";
 
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { useUserProfiles } from "../account/accountPreferences.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { useUserProfiles } from "../account/accountPreferences.ts";
 
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { decryptPayload } from "../../shared/utils/encryption.js";
-import { useProviders } from "./useProviders.js";
+import { decryptPayload } from "../../shared/utils/encryption.ts";
+import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
-  const { providers, getProviderSettingsByID, resetPasswordSettings } =
-    useProviders();
+  const { providers, getProviderSettingsByID, resetPasswordSettings } = useProviders();
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [userProfiles] = useUserProfiles([]);
@@ -26,13 +25,8 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         const providerSettingsByID = getProviderSettingsByID(provider.id);
         return providerSettingsByID
           ? settingDefinitions
-              .filter(
-                (settingDefinition) => settingDefinition.type === "password",
-              )
-              .map(
-                (settingDefinition) =>
-                  providerSettingsByID[settingDefinition.name] || "",
-              )
+              .filter((settingDefinition) => settingDefinition.type === "password")
+              .map((settingDefinition) => providerSettingsByID[settingDefinition.name] || "")
           : [];
       }),
     [providers, getProviderSettingsByID],
@@ -43,14 +37,10 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         userProfile?.providerSettings
           ? providers.flatMap((provider) =>
               (provider.settingDefinitions || [])
-                .filter(
-                  (settingDefinition) => settingDefinition.type === "password",
-                )
+                .filter((settingDefinition) => settingDefinition.type === "password")
                 .map(
                   (settingDefinition) =>
-                    userProfile.providerSettings?.[provider.id]?.[
-                      settingDefinition.name
-                    ] || "",
+                    userProfile.providerSettings?.[provider.id]?.[settingDefinition.name] || "",
                 ),
             )
           : [],
@@ -90,9 +80,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
       setErrorMessage("");
       let isPasswordValid = false;
       [...items, ...providerKeys]
-        .filter(
-          (item) => typeof item == "string" && item.startsWith("encrypted-"),
-        )
+        .filter((item) => typeof item == "string" && item.startsWith("encrypted-"))
         .forEach((item) => {
           if (decryptPayload(item, password)) {
             isPasswordValid = true;

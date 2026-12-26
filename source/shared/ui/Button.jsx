@@ -1,6 +1,6 @@
-import { ordered } from "./ordered.js";
+import { ordered } from "./ordered.ts";
 import { withIconContent } from "./withIconContent.jsx";
-import { BUTTON_LOOKS } from "./buttonLooks.js";
+import { BUTTON_LOOKS } from "./buttonLooks.ts";
 
 export function Button({ ...props }) {
   const { className, rest } = ordered(props, BUTTON_LOOKS);

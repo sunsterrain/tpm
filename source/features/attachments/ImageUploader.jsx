@@ -1,11 +1,11 @@
 import { UploadIcon } from "../../shared/icons/UploadIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useFileUploader } from "../chat/generation/useFileUploader.js";
+import { useFileUploader } from "../chat/generation/useFileUploader.ts";
 import { useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { createImageThumbnail } from "../../shared/utils/files.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { createImageThumbnail } from "../../shared/utils/files.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";
 import { ImageUploadButton } from "./ImageUploadButton.jsx";
 
@@ -29,13 +29,7 @@ export function ImageUploader({
     if (selectedFiles.length === 0) return;
     const arrayEntry = selectedFiles[0];
     if (
-      ![
-        "image/jpeg",
-        "image/jpg",
-        "image/png",
-        "image/gif",
-        "image/webp",
-      ].includes(arrayEntry.type)
+      !["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"].includes(arrayEntry.type)
     ) {
       toast.error(
         _({

@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { InlineRow } from "./InlineRow.jsx";
 
 export function ThemedBadge({ children, className, theme = "default-dark" }) {
@@ -15,8 +15,7 @@ export function ThemedBadge({ children, className, theme = "default-dark" }) {
       className={joinClassNames(
         {
           "default-dark": "bg-slate-800 text-white",
-          "default-light":
-            "text-slate-900 bg-slate-900/10 dark:text-white dark:bg-white/10",
+          "default-light": "text-slate-900 bg-slate-900/10 dark:text-white dark:bg-white/10",
           blue: "bg-blue-100 text-blue-600",
         }[theme],
         className,

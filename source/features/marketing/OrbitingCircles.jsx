@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Children } from "react";
 import { Box } from "../../shared/ui/Box.jsx";
 

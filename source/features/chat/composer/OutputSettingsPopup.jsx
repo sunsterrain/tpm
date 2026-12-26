@@ -1,6 +1,6 @@
 import { ChatSearchPopup } from "./ComposerTextAreaElements.jsx";
 import { ChatSearch } from "../search/ChatSearch.jsx";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 
 /** The search popup that opens above the message box. */
 export function OutputSettingsPopup({

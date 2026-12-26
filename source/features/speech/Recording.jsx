@@ -1,13 +1,13 @@
 import { WhisperPromptField } from "./WhisperPromptField.jsx";
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useProviders } from "../providers/useProviders.js";
-import { speechRecognitionProviders } from "../settings/settingsDefaults.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { useProviders } from "../providers/useProviders.ts";
+import { speechRecognitionProviders } from "../settings/settingsDefaults.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { VoiceRecorder } from "./VoiceRecorder.jsx";
 import { WhisperRecorder } from "./WhisperRecorder.jsx";
 import { AzureWhisperSettings } from "./AzureWhisperSettings.jsx";
@@ -16,8 +16,8 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { TrailingLinkButton } from "./ui/TrailingLinkButton.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
 import { AudioInputSection, RecordingOptionsColumn } from "./RecordingElements.jsx";
-import { useVoiceAutoSend } from "../chat/chatPreferences.js";
-import { useWhisperPrompt, useTranscribeService, useAutoStartRecord } from "./speechPreferences.js";
+import { useVoiceAutoSend } from "../chat/chatPreferences.ts";
+import { useWhisperPrompt, useTranscribeService, useAutoStartRecord } from "./speechPreferences.ts";
 
 export function Recording({ onTextAvailable, onCancel, showRecord = true, showTitle = true }) {
   const { getProviderSettingsByID } = useProviders();

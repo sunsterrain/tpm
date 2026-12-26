@@ -1,12 +1,12 @@
 import { OrgLoginPanel } from "./OrgLoginPanel.jsx";
-import { CONNECTION_TRUST_DESTINATION_KEY } from "../authentication/authenticationConstants.js";
+import { CONNECTION_TRUST_DESTINATION_KEY } from "../authentication/authenticationConstants.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { TrustConnection } from "../authentication/TrustConnection.jsx";
 import { MfaLogin } from "../authentication/MfaLogin.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { useOrganizationSignIn } from "./useOrganizationSignIn.js";
+import { useOrganizationSignIn } from "./useOrganizationSignIn.ts";
 
 export function OrganizationLogin({
   hostConfig,

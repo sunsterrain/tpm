@@ -1,11 +1,7 @@
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Text } from "../../shared/ui/Text.jsx";
-import {
-  BackdropLogo,
-  TestimonialAuthor,
-  TestimonialColumn,
-} from "./GradientBackdropElements.jsx";
+import { BackdropLogo, TestimonialAuthor, TestimonialColumn } from "./GradientBackdropElements.jsx";
 
 const alt = "Mirel Vasile";
 export function GradientBackdrop({ className }) {
@@ -15,10 +11,7 @@ export function GradientBackdrop({ className }) {
         backgroundImage:
           "linear-gradient(239deg,rgba(50,197,255,.08),rgba(224,32,32,.07) 50%,rgba(247,181,0,.07))",
       }}
-      className={joinClassNames(
-        "p-7 @[1000px]:px-20 @[1000px]:py-16",
-        className,
-      )}
+      className={joinClassNames("p-7 @[1000px]:px-20 @[1000px]:py-16", className)}
     >
       <blockquote className="text-lg sm:text-2xl text-slate-900">
         {"❝This is the best ChatGPT client and "}
@@ -27,11 +20,7 @@ export function GradientBackdrop({ className }) {
       </blockquote>
       <CenteredRow gap="3">
         <BackdropLogo>
-          <img
-            decoding="async"
-            src="/assets/landing-page/mirel-vasile.webp"
-            alt={alt}
-          />
+          <img decoding="async" src="/assets/landing-page/mirel-vasile.webp" alt={alt} />
         </BackdropLogo>
         <TestimonialAuthor>
           <b>{alt}</b>

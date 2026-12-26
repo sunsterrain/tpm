@@ -1,9 +1,9 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { genericErrorMessage } from "../../shared/constants/genericErrorMessage.js";
+import { genericErrorMessage } from "../../shared/constants/genericErrorMessage.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";

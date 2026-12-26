@@ -2,7 +2,7 @@ import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { Trans } from "@lingui/react";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 
 import { Row } from "../../shared/ui/Row.jsx";

@@ -1,7 +1,7 @@
 import { MfaMethodChooser } from "../../authentication/MfaMethodChooser.jsx";
 import { MfaRecoveryCodesSetupPanel } from "../MfaRecoveryCodesPanel.jsx";
 import { MfaProofForm } from "../../authentication/MfaProofForm.jsx";
-import { nextRequestID } from "../recoveryCodesRequestState.js";
+import { nextRequestID } from "../recoveryCodesRequestState.ts";
 
 /** The steps for adding a sign-in method: choosing one, an authenticator app, a first passkey or another passkey. */
 export function MfaSetupViews({

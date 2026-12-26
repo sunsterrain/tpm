@@ -1,4 +1,4 @@
-import { useMcpConnectionForm } from "./useMcpConnectionForm.js";
+import { useMcpConnectionForm } from "./useMcpConnectionForm.ts";
 import { McpIconField } from "./McpIconField.jsx";
 import { McpTextField } from "./McpTextField.jsx";
 import { McpDescriptionField } from "./McpDescriptionField.jsx";

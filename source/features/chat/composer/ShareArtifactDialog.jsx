@@ -1,4 +1,4 @@
-import { useChatPageActions, useChatSession, useChatPanels } from "./context/composerContexts.js";
+import { useChatPageActions, useChatSession, useChatPanels } from "./context/composerContexts.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { ShareArtifact } from "../sharing/ShareArtifact.jsx";
 

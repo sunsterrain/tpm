@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { OutputSettingSelect } from "./OutputSettingSelect.jsx";
-import { OUTPUT_TONES } from "./outputSettingChoices.js";
+import { OUTPUT_TONES } from "./outputSettingChoices.ts";
 
 export function OutputToneSettingContainer({ outputTone, setOutputTone }) {
   return (

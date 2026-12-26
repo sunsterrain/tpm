@@ -10,7 +10,7 @@ import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { ScrollingMenuPanel } from "../../shared/ui/menus/ScrollingMenuPanel.jsx";
 import { MenuItem } from "@headlessui/react";
 import { ModelsListBulkDeleteMenuItem } from "./ModelListElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";

@@ -4,36 +4,36 @@ import {
   useCustomModels,
   useUserInstalledModelIDs,
   useStreaming,
-} from "../models/modelPreferences.js";
-import { useCharacterSettings } from "../agents/agentPreferences.js";
-import { useUserProfiles } from "../account/accountPreferences.js";
-import { useHiddenButtons, useActionButtonsLabel } from "./appearancePreferences.js";
-import { useKeyboardShortcuts, useLatestSeenUpdate } from "./appPreferences.js";
-import { useExportSelections } from "../backup/syncPreferences.js";
+} from "../models/modelPreferences.ts";
+import { useCharacterSettings } from "../agents/agentPreferences.ts";
+import { useUserProfiles } from "../account/accountPreferences.ts";
+import { useHiddenButtons, useActionButtonsLabel } from "./appearancePreferences.ts";
+import { useKeyboardShortcuts, useLatestSeenUpdate } from "./appPreferences.ts";
+import { useExportSelections } from "../backup/syncPreferences.ts";
 import {
   useDefaultSystemMessage,
   useSuggestKeywords,
   useAutomaticTitle,
-} from "../chat/chatPreferences.js";
-import { useFolderList } from "../chat/history/chatListPreferences.js";
-import { usePromptSettings } from "../prompts/promptPreferences.js";
+} from "../chat/chatPreferences.ts";
+import { useFolderList } from "../chat/history/chatListPreferences.ts";
+import { usePromptSettings } from "../prompts/promptPreferences.ts";
 import {
   useCustomSearchEngineID,
   useCustomSearchAPIKey,
   useUserPluginSettings,
   usePluginPresets,
   useSearchEngine,
-} from "../plugins/pluginPreferences.js";
-import { chatStorage } from "../../services/storage/ChatStorage.js";
+} from "../plugins/pluginPreferences.ts";
+import { chatStorage } from "../../services/storage/ChatStorage.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { useDefaultModelParameterSettings } from "../models/useDefaultModelParameterSettings.js";
-import { keyboardShortcuts as defaultKeyboardShortcuts } from "./settingsDefaults.js";
-import { defaultModelId, suggestedModelIds } from "../models/modelDefaults.js";
-import { defaultSystemPrompt } from "../chat/generation/prompts.js";
-import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.js";
-import { useInstalledPlugins } from "../plugins/useInstalledPlugins.js";
-import { useUserCharacters } from "../agents/useUserCharacters.js";
-import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.js";
+import { useDefaultModelParameterSettings } from "../models/useDefaultModelParameterSettings.ts";
+import { keyboardShortcuts as defaultKeyboardShortcuts } from "./settingsDefaults.ts";
+import { defaultModelId, suggestedModelIds } from "../models/modelDefaults.ts";
+import { defaultSystemPrompt } from "../chat/generation/prompts.ts";
+import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.ts";
+import { useInstalledPlugins } from "../plugins/useInstalledPlugins.ts";
+import { useUserCharacters } from "../agents/useUserCharacters.ts";
+import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useLingui } from "@lingui/react";

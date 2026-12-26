@@ -1,21 +1,13 @@
-import { useSession } from "../../services/sync/Session.js";
+import { useSession } from "../../services/sync/Session.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import {
-  Transition,
-  TransitionChild,
-  Dialog,
-  DialogPanel,
-} from "@headlessui/react";
+import { Transition, TransitionChild, Dialog, DialogPanel } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Fragment, useEffect, useRef } from "react";
 import { InitialSync } from "./InitialSync.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import {
-  FirstSyncBackdrop,
-  SignedInAsCard,
-} from "./FirstSyncScreenElements.jsx";
+import { FirstSyncBackdrop, SignedInAsCard } from "./FirstSyncScreenElements.jsx";
 
 export function FirstSyncScreen({ open }) {
   const { user, logout } = useHostedUser();
@@ -25,9 +17,7 @@ export function FirstSyncScreen({ open }) {
   const spanRef = useRef(null);
   useEffect(() => {
     if (!open) return;
-    const screenRoot = [...document.body.children].find((item) =>
-      item.contains(spanRef.current),
-    );
+    const screenRoot = [...document.body.children].find((item) => item.contains(spanRef.current));
     if (screenRoot && !screenRoot.inert) {
       screenRoot.inert = true;
       return () => {

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
-import { normalizeFolderOrder } from "./normalizeFolderOrder.js";
-import { folderCollisionDetection } from "./folderCollisionDetection.js";
+import { normalizeFolderOrder } from "./normalizeFolderOrder.ts";
+import { folderCollisionDetection } from "./folderCollisionDetection.ts";
 import { SidebarChatItem } from "./SidebarChatItem.jsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";

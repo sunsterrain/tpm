@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { filterByTitleOrDescription } from "../../shared/utils/text.js";
+import { filterByTitleOrDescription } from "../../shared/utils/text.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
@@ -23,13 +23,7 @@ import {
   PresetDialogDescription,
 } from "./PluginPresetDialogElements.jsx";
 
-export function PluginPresetDialog({
-  preset,
-  onClose,
-  allPlugins,
-  onSave,
-  onDelete,
-}) {
+export function PluginPresetDialog({ preset, onClose, allPlugins, onSave, onDelete }) {
   const isOpen = preset !== null;
   const isNewPreset = !preset?.id;
   const [presetTitle, setPresetTitle] = useState("");
@@ -47,12 +41,8 @@ export function PluginPresetDialog({
   const sortedPlugins = useMemo(() => {
     const matchingPlugins = filterByTitleOrDescription(allPlugins, searchValue);
     return [
-      ...matchingPlugins.filter((plugin) =>
-        initialPluginUUIDs.includes(plugin.uuid),
-      ),
-      ...matchingPlugins.filter(
-        (plugin) => !initialPluginUUIDs.includes(plugin.uuid),
-      ),
+      ...matchingPlugins.filter((plugin) => initialPluginUUIDs.includes(plugin.uuid)),
+      ...matchingPlugins.filter((plugin) => !initialPluginUUIDs.includes(plugin.uuid)),
     ];
   }, [allPlugins, searchValue, initialPluginUUIDs]);
   const canSavePreset = presetTitle.trim().length > 0 && pluginUUIDs.length > 0;
@@ -74,9 +64,7 @@ export function PluginPresetDialog({
       }
     >
       <PresetDialogDescription>
-        <Trans
-          id="S6mBhI" /* Select plugins, skills, or MCPs for this preset. */
-        />
+        <Trans id="S6mBhI" /* Select plugins, skills, or MCPs for this preset. */ />
       </PresetDialogDescription>
       <Column
         as="form"
@@ -145,9 +133,7 @@ export function PluginPresetDialog({
                     const uuid = plugin.uuid;
                     setPluginUUIDs((previousItems) =>
                       previousItems.includes(uuid)
-                        ? previousItems.filter(
-                            (previousItem) => previousItem !== uuid,
-                          )
+                        ? previousItems.filter((previousItem) => previousItem !== uuid)
                         : [...previousItems, uuid],
                     );
                   }}

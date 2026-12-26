@@ -7,7 +7,7 @@ import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 
-import { authorizeInPopup } from "../chat/generation/authorizeInPopup.js";
+import { authorizeInPopup } from "../chat/generation/authorizeInPopup.ts";
 
 import { Row } from "../../shared/ui/Row.jsx";
 

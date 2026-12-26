@@ -1,13 +1,13 @@
-import { useEmbeddedChatSession } from "./useEmbeddedChatSession.js";
+import { useEmbeddedChatSession } from "./useEmbeddedChatSession.ts";
 import { EmbeddedChatToolbar } from "./EmbeddedChatToolbar.jsx";
-import { findPluginForToolCall } from "./findPluginForToolCall.js";
+import { findPluginForToolCall } from "./findPluginForToolCall.ts";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { useLingui } from "@lingui/react";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.jsx";
 import { useCallback } from "react";
-import { getPluginResponseData } from "../../plugins/pluginExecution.js";
-import { tryParseJson } from "../../../shared/utils/data.js";
+import { getPluginResponseData } from "../../plugins/pluginExecution.ts";
+import { tryParseJson } from "../../../shared/utils/data.ts";
 import { EmbeddedChatInput } from "../../attachments/EmbeddedChatInput.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";

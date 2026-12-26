@@ -1,5 +1,5 @@
 import { WorkspaceLogoButtonCompactButton, WorkspaceLogoFrame } from "./WorkspaceBarElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CoverImage } from "../../shared/ui/common/CoverImage.jsx";
 import { OutdentListIcon } from "../../shared/icons/OutdentListIcon.jsx";
 import { UndoArrowIcon } from "../../shared/icons/UndoArrowIcon.jsx";

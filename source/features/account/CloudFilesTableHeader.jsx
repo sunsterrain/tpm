@@ -1,7 +1,7 @@
 import { RelativePaddedHeaderCell } from "../../shared/ui/common/RelativePaddedHeaderCell.jsx";
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.jsx";
 import { SemiboldHeaderCell } from "./ui/SemiboldHeaderCell.jsx";
-import { resourceTypes } from "../backup/dataTypes.js";
+import { resourceTypes } from "../backup/dataTypes.ts";
 import { Trans } from "@lingui/react";
 import { NoWrapHeaderCell } from "./ui/NoWrapHeaderCell.jsx";
 import { Anchor } from "../../shared/ui/Anchor.jsx";

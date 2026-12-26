@@ -14,8 +14,8 @@ import { CoverImage } from "../../../../shared/ui/common/CoverImage.jsx";
 import { PluginIcon } from "../../PluginIcon.jsx";
 import { Column } from "../../../../shared/ui/Column.jsx";
 import { ImageUploader } from "../../../attachments/ImageUploader.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS } from "../../../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS } from "../../../../shared/ui/AccountFormStyles.ts";
 import { StyledTextarea } from "../../../../shared/ui/StyledTextarea.jsx";
 
 /** Name, icon and overview of the plugin. */

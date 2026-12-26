@@ -2,7 +2,7 @@ import { LocalOnlyModeStep } from "./LocalOnlyModeStep.jsx";
 
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
 import { DevicesIcon } from "../../shared/icons/DevicesIcon.jsx";
-import { CloudIcon } from "../../shared/icons/libraryIcons.js";
+import { CloudIcon } from "../../shared/icons/libraryIcons.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";

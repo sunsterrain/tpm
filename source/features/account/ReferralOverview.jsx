@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ReferralOfferCard } from "./ReferralOfferCard.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { ReferralStat } from "./ReferralStat.jsx";
@@ -21,9 +21,9 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { CopyIcon } from "../../shared/icons/CopyIcon.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { AccountActionButton } from "./AccountActionButton.jsx";
-import { trackVercelEvent, referralBonusHardCapGB } from "./accountHelpers.js";
+import { trackVercelEvent, referralBonusHardCapGB } from "./accountHelpers.ts";
 import { MailIcon } from "../../shared/icons/MailIcon.jsx";
-import { XLogoIcon, LinkedInShareIcon } from "../../shared/icons/libraryIcons.js";
+import { XLogoIcon, LinkedInShareIcon } from "../../shared/icons/libraryIcons.ts";
 import { CapsSectionHeading } from "./ui/CapsSectionHeading.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";

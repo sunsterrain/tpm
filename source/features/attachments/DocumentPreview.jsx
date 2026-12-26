@@ -1,4 +1,4 @@
-import { downloadBlob } from "../../shared/utils/downloadFile.js";
+import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AttachmentViewerPanel } from "./preview/AttachmentViewerPanel.jsx";
 import { i18n } from "@lingui/core";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -9,7 +9,7 @@ import {
   isImageAttachment,
   getFileTypeLabel,
   hasCodeExtension,
-} from "./FileFormatAndMimeUtilities.js";
+} from "./FileFormatAndMimeUtilities.ts";
 import { DocumentPreviewView } from "./preview/DocumentPreviewView.jsx";
 
 function HtmlBlobPreviewFrame({ blob, name, onLoad }) {

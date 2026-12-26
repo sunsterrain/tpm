@@ -6,10 +6,10 @@ import { PluginDetailsAndSettings } from "./PluginDetailsAndSettings.jsx";
 import { SkillResourcesTree } from "../agents/SkillResourcesTree.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 
-import { isSkillPlugin } from "../agents/skills.js";
-import { cloneValue } from "../../shared/utils/data.js";
+import { isSkillPlugin } from "../agents/skills.ts";
+import { cloneValue } from "../../shared/utils/data.ts";
 
-import { getOAuthClientMetadata } from "./pluginConnections.js";
+import { getOAuthClientMetadata } from "./pluginConnections.ts";
 
 import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";

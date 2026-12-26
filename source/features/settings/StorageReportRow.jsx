@@ -1,6 +1,6 @@
-import { exportStoredChat } from "./storageReport.js";
+import { exportStoredChat } from "./storageReport.ts";
 import { i18n } from "@lingui/core";
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { PaddedCellCompact } from "./ui/PaddedCellCompact.jsx";
 import { Button } from "../../shared/ui/Button.jsx";

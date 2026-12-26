@@ -1,8 +1,8 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { GOOGLE_LOGIN_ERROR_PARAM } from "../authentication/authenticationConstants.js";
-import { loginFailedMessage } from "../authentication/loginFailedMessage.js";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { GOOGLE_LOGIN_ERROR_PARAM } from "../authentication/authenticationConstants.ts";
+import { loginFailedMessage } from "../authentication/loginFailedMessage.ts";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Row } from "../../shared/ui/Row.jsx";

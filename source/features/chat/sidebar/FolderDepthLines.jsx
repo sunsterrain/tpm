@@ -1,6 +1,6 @@
-import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.js";
-import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
+import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 export function FolderDepthLines({ depth = 0 }) {
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);

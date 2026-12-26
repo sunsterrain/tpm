@@ -1,16 +1,16 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { memo } from "react";
-import { useShortcutRenderer } from "../useShortcutRenderer.js";
-import { messageActionLabels } from "./messageActionLabels.js";
-import { useKeyboardShortcuts } from "../../settings/appPreferences.js";
+import { useShortcutRenderer } from "../useShortcutRenderer.ts";
+import { messageActionLabels } from "./messageActionLabels.ts";
+import { useKeyboardShortcuts } from "../../settings/appPreferences.ts";
 import { messageActions } from "../chatActions.jsx";
-import { trackVercelEvent } from "../../account/accountHelpers.js";
+import { trackVercelEvent } from "../../account/accountHelpers.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
-import { keyboardShortcuts } from "../../settings/settingsDefaults.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { keyboardShortcuts } from "../../settings/settingsDefaults.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { useLingui } from "@lingui/react";
-import { useKeyboardShortcut } from "../useKeyboardShortcut.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { useKeyboardShortcut } from "../useKeyboardShortcut.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import {
   ItemDataElementIdItemIdButton,
   MessageActionIcon,
@@ -26,9 +26,7 @@ const compactMessageActions = messageActions.filter((messageAction) =>
 function checkHasListItems(text) {
   if (!text) return false;
   const listItemPattern = /^((\d+\. )|([\*-] )).+/gm;
-  return (
-    text.split("\n").filter((line) => listItemPattern.test(line)).length >= 3
-  );
+  return text.split("\n").filter((line) => listItemPattern.test(line)).length >= 3;
 }
 
 export const ConversationActions = memo(function ConversationActions({
@@ -85,9 +83,7 @@ export const ConversationActions = memo(function ConversationActions({
   );
   const content = messages[messages.length - 1]?.content;
   const hasListItems = checkHasListItems(
-    Array.isArray(content)
-      ? content.find((item) => item.type === "text")?.text
-      : content,
+    Array.isArray(content) ? content.find((item) => item.type === "text")?.text : content,
   );
   const runAction = (id) => {
     if (id === "regenerate") {
@@ -113,20 +109,11 @@ export const ConversationActions = memo(function ConversationActions({
   const visibleActions = compactMessageActions
     .filter(
       (compactMessageAction) =>
-        !!isChatFeatureEnabled(
-          `actionButtons.${compactMessageAction.id}`,
-          chatFeatures,
-        ) &&
+        !!isChatFeatureEnabled(`actionButtons.${compactMessageAction.id}`, chatFeatures) &&
         (compactMessageAction.id !== "list-more" || !!hasListItems),
     )
-    .sort((left, right) =>
-      left.id === "regenerate" ? 1 : right.id === "regenerate" ? -1 : 0,
-    );
-  if (
-    !isChatFeatureEnabled("actionButtons", chatFeatures) ||
-    messages.length <= 1
-  )
-    return null;
+    .sort((left, right) => (left.id === "regenerate" ? 1 : right.id === "regenerate" ? -1 : 0));
+  if (!isChatFeatureEnabled("actionButtons", chatFeatures) || messages.length <= 1) return null;
   return (
     <MessageActionsRow id="elements-in-action-buttons">
       {visibleActions.map((item) => (
@@ -153,9 +140,7 @@ export const ConversationActions = memo(function ConversationActions({
           </MessageActionIconSlot>
           <MessageActionIcon>
             <item.icon className="w-[18px] h-[18px] transition-all" />
-            <MessageActionLabel>
-              {i18n._(messageActionLabels[item.label])}
-            </MessageActionLabel>
+            <MessageActionLabel>{i18n._(messageActionLabels[item.label])}</MessageActionLabel>
           </MessageActionIcon>
         </ItemDataElementIdItemIdButton>
       ))}

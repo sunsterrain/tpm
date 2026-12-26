@@ -1,12 +1,12 @@
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { useEffect, useState } from "react";
-import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 import { RefreshIcon } from "../../../shared/icons/RefreshIcon.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
-import { SnapshotErrorTranslations } from "../../../i18n/SnapshotErrorTranslations.js";
-import { resolveApiOrigin } from "../../../services/api/appUrls.js";
-import { isAnonymousCloudUser } from "../../plugins/toolboxHelpers.js";
+import { SnapshotErrorTranslations } from "../../../i18n/SnapshotErrorTranslations.ts";
+import { resolveApiOrigin } from "../../../services/api/appUrls.ts";
+import { isAnonymousCloudUser } from "../../plugins/toolboxHelpers.ts";
 import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

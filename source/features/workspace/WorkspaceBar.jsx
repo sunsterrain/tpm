@@ -1,15 +1,15 @@
-import { getWorkspaceTabs } from "./getWorkspaceTabs.js";
+import { getWorkspaceTabs } from "./getWorkspaceTabs.ts";
 import { WorkspaceTabButton } from "./WorkspaceTabButton.jsx";
 import { WorkspaceLogoButton } from "./WorkspaceLogoButton.jsx";
 
-import { useTheme } from "../../application/useTheme.js";
-import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
+import { useTheme } from "../../application/useTheme.ts";
+import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButton } from "./WorkspaceProfileButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { NewChatRow, NewChatSection } from "./WorkspaceBarElements.jsx";
 
 export function WorkspaceBar({

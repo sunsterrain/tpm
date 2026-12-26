@@ -1,6 +1,6 @@
 import { EstimatedCostPanel } from "./EstimatedCostPanel.jsx";
-import { formatTokenCount } from "../generation/formatTokenCount.js";
-import { formatBytes } from "../../../shared/utils/text.js";
+import { formatTokenCount } from "../generation/formatTokenCount.ts";
+import { formatBytes } from "../../../shared/utils/text.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

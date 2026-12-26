@@ -1,5 +1,5 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { CARD_BORDER_CLASS } from "../../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { CARD_BORDER_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
 import { FormTitle } from "../../../shared/ui/FormTitle.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";

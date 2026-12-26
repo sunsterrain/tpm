@@ -9,7 +9,7 @@ import {
   useMessageActions,
   useChatHeaderActions,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { ChatRightPanel } from "../conversation/ChatRightPanel.jsx";
 
 const LazyCanvas = dynamic(

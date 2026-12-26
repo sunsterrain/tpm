@@ -1,5 +1,5 @@
-import { changelogSkeletonRows } from "../../workspace/changelogSkeletonRows.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { changelogSkeletonRows } from "../../workspace/changelogSkeletonRows.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";

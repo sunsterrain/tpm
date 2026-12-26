@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -11,7 +11,7 @@ import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.jsx";
 import { MenuChoiceRow } from "../ui/MenuChoiceRow.jsx";
 import { ModelAndProviderIcons } from "../ModelAndProviderIcons.jsx";
 import { ModelPickerPresetRemoveButton } from "./ModelPickerElements.jsx";
-import { getPresetModels } from "./modelPresets.js";
+import { getPresetModels } from "./modelPresets.ts";
 
 const MAX_PRESET_ICONS = 8;
 export function ModelPresetList({ presets, allModels, onSelect, onDelete }) {

@@ -1,6 +1,6 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { FolderDepthLines } from "./FolderDepthLines.jsx";
-import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
+import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";

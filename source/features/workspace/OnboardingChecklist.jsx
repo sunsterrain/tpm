@@ -1,15 +1,15 @@
 import { OnboardingChecklistPanel } from "./OnboardingChecklistPanel.jsx";
 
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { useSentFirstMessage, useDismissedOnboarding } from "../account/accountPreferences.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { useSentFirstMessage, useDismissedOnboarding } from "../account/accountPreferences.ts";
 
-import { isWideViewport } from "../../shared/utils/browser.js";
-import { useIsFirstRender } from "../../shared/hooks/InteractionHooks.js";
-import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
+import { isWideViewport } from "../../shared/utils/browser.ts";
+import { useIsFirstRender } from "../../shared/hooks/InteractionHooks.ts";
+import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { useProviders } from "../providers/useProviders.js";
+import { useProviders } from "../providers/useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";

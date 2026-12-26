@@ -1,14 +1,14 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
-import { getResponseError } from "../../services/api/responseError.js";
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
+import { getResponseError } from "../../services/api/responseError.ts";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { CloudAccountMenu } from "./CloudAccountMenu.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
-import { registerPasskey } from "./registerPasskey.js";
-import { resolveApiOrigin } from "../../services/api/appUrls.js";
-import { useSession } from "../../services/sync/Session.js";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
+import { registerPasskey } from "./registerPasskey.ts";
+import { resolveApiOrigin } from "../../services/api/appUrls.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";

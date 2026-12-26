@@ -10,7 +10,7 @@ import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ReviewRatings } from "./ReviewRatings.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { customerReviews } from "./customerReviews.jsx";
 import { TestimonialCard } from "./TestimonialCard.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";

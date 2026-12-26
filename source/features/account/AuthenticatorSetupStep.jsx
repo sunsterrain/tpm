@@ -10,8 +10,8 @@ import { Trans, useLingui } from "@lingui/react";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.jsx";
 

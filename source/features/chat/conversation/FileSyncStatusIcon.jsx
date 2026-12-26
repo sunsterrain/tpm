@@ -1,7 +1,7 @@
 import { Text } from "../../../shared/ui/Text.jsx";
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { i18n } from "@lingui/core";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { CloudFilledIcon } from "../../../shared/icons/CloudFilledIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { CloudOffIcon } from "../../../shared/icons/CloudOffIcon.jsx";

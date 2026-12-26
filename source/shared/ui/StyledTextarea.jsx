@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 
 export function StyledTextarea({ className, ...rest }) {
   return (

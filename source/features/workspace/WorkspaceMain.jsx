@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   LazyAgents,
   LazyModels,
@@ -9,8 +9,8 @@ import {
   LazyTestPanel,
   LazyPromptsPage,
 } from "./lazyWorkspaceTabs.jsx";
-import { isWideViewport } from "../../shared/utils/browser.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isWideViewport } from "../../shared/utils/browser.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { MfaRequiredBanner } from "../authentication/MfaRequiredBanner.jsx";
 import { ServerLicenseWarningBar } from "./WorkspaceLayoutElements.jsx";
 import { WorkspaceConversation } from "./WorkspaceConversation.jsx";

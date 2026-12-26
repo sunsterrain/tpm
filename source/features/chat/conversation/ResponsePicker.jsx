@@ -1,7 +1,7 @@
 import { MultiResponseSelectModeButton } from "./MultiResponseGroupElements.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ResponseIconBadge } from "../ui/ResponseIconBadge.jsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";

@@ -8,7 +8,7 @@ import { ComboboxSearchIcon } from "../../../shared/ui/icons/ComboboxSearchIcon.
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { OptionList } from "../../../shared/ui/OptionList.jsx";
 import { ComboboxOption } from "@headlessui/react";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import {
   PromptOptionRow,

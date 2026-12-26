@@ -11,7 +11,7 @@ export interface ProviderApi {
   /** Can contain setting names in braces, filled in from the user's provider settings. */
   endpoint: string;
   supportedParameters?: Array<ModelParameterName | SupportedParameter>;
-  providerToolDefinitions?: unknown;
+  providerToolDefinitions?: any;
 }
 
 /** One field on a provider's settings form. */

@@ -3,7 +3,7 @@ import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
 import { DocumentExportIcon } from "../../../shared/icons/DocumentExportIcon.jsx";
 import { ShareNodesIcon } from "../../../shared/icons/ShareNodesIcon.jsx";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";

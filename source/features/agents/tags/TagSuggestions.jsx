@@ -1,5 +1,5 @@
 import { TagInputSuggestionList } from "../PromptTagsInputElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 /** Matching tags, and the choice to create a new one. */
 export function TagSuggestions({

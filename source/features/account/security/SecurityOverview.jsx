@@ -1,12 +1,12 @@
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import {
   MUTED_TEXT_CLASS,
   ERROR_NOTICE_CLASS,
   FIELD_LABEL_CLASS,
   DANGER_LINK_CLASS,
-} from "../../../shared/ui/AccountFormStyles.js";
+} from "../../../shared/ui/AccountFormStyles.ts";
 import { MutedText } from "../../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";

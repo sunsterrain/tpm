@@ -1,6 +1,6 @@
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 import { Trans } from "@lingui/react";
-import { modelInputClasses } from "../modelsHelpers.js";
+import { modelInputClasses } from "../modelsHelpers.ts";
 import { v4 as uuidv4 } from "uuid";
 
 export function AuthenticationTypeField({ authType, setAuthType, setAuthHeaderRows, locked, _ }) {

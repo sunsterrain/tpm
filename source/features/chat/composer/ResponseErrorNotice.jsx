@@ -2,7 +2,7 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { BoldCenteredError } from "../../../shared/ui/layout/BoldCenteredError.jsx";
 import { ConversationErrorActions } from "./ConversationErrorActions.jsx";
 import { ChatErrorBuyLicenseButton } from "./ConversationBodyElements.jsx";
-import { GiftFlatIcon } from "../../../shared/icons/libraryIcons.js";
+import { GiftFlatIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 
 /** The error of the last reply, with what the user can do about it. */

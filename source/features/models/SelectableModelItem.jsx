@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import {
   ModelsListModelSelect,
   ModelListTitle,
@@ -8,7 +8,7 @@ import {
 import { Row } from "../../shared/ui/Row.jsx";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans, useLingui } from "@lingui/react";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ModelCapabilityIndicators } from "./ModelCapabilityIndicators.jsx";

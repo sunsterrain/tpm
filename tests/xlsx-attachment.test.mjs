@@ -1,5 +1,5 @@
 // The attachment reader calls read() and utils.sheet_to_txt() from "xlsx"
-// (source/features/attachments/AttachmentTextExtraction.js). The bundle shipped
+// (source/features/attachments/AttachmentTextExtraction.ts). The bundle shipped
 // xlsx 0.20.3; this guards that exact call pattern and the pinned version.
 import test from "node:test";
 import assert from "node:assert/strict";

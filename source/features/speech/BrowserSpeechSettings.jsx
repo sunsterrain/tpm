@@ -8,7 +8,7 @@ import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
 import { SliderFieldLabel } from "./ui/SliderFieldLabel.jsx";
 import { SpeechUnsupportedNotice } from "./SpeechUnsupportedNotice.jsx";
-import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.js";
+import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.ts";
 
 export function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
   const [isSpeechSupported, setIsSpeechSupported] = useState(false);

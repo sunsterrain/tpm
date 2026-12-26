@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { RelativePaddedCell } from "../../../shared/ui/common/RelativePaddedCell.jsx";
 import { TableRowCheckbox } from "../ui/TableRowCheckbox.jsx";
 import { GrayTableCell } from "../../../shared/ui/common/GrayTableCell.jsx";
@@ -6,7 +6,7 @@ import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { NarrowTableCell } from "../../../shared/ui/common/NarrowTableCell.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ManageSharedLinksItemOpenLink } from "./ManageSharedLinksElements.jsx";
-import { getSharedResourceURL } from "../../backup/dataTypes.js";
+import { getSharedResourceURL } from "../../backup/dataTypes.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { LoadingOverlay } from "../../../shared/ui/layout/LoadingOverlay.jsx";

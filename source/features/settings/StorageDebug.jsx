@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
@@ -16,7 +16,7 @@ import {
   LargestStorageItemsHeader,
 } from "./StorageDebugElements.jsx";
 
-import { describeEnvironment, measureLocalStorage } from "./storageReport.js";
+import { describeEnvironment, measureLocalStorage } from "./storageReport.ts";
 import { StorageEnvironmentRow } from "./StorageEnvironmentRow.jsx";
 import { StorageReportRow } from "./StorageReportRow.jsx";
 

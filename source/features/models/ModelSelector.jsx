@@ -4,11 +4,11 @@ import { Combobox } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import { useMemo, useState } from "react";
-import { filterByTitleSearch } from "../../shared/utils/text.js";
+import { filterByTitleSearch } from "../../shared/utils/text.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { FieldLeadingOverlay } from "../../shared/ui/layout/FieldLeadingOverlay.jsx";
 import { OptionHoverBar } from "../../shared/ui/text/OptionHoverBar.jsx";
 import { OptionTitle } from "../../shared/ui/text/OptionTitle.jsx";
@@ -28,8 +28,7 @@ export function ModelSelector({
   inputClassName,
 }) {
   const { _ } = useLingui();
-  const chosenModel =
-    allModels.find((allModel) => allModel.id === model) || allModels[0];
+  const chosenModel = allModels.find((allModel) => allModel.id === model) || allModels[0];
   const [inputText, setInputText] = useState("");
   const matchingModels = useMemo(
     () => filterByTitleSearch(allModels, inputText),
@@ -47,12 +46,7 @@ export function ModelSelector({
       onClose={() => setInputText("")}
       disabled={disabled || allModels.length === 0}
     >
-      <Row
-        data-element-id="model-select"
-        position="relative"
-        fullWidth
-        align="none"
-      >
+      <Row data-element-id="model-select" position="relative" fullWidth align="none">
         <FieldLeadingOverlay>
           {chosenModel ? (
             <ModelAndProviderIcons
@@ -116,9 +110,7 @@ export function ModelSelector({
             >
               {({ selected, focus }) => (
                 <>
-                  <OptionHoverBar
-                    className={focus ? "bg-slate-900/10 dark:bg-white/20" : ""}
-                  />
+                  <OptionHoverBar className={focus ? "bg-slate-900/10 dark:bg-white/20" : ""} />
                   <Row gap="2">
                     <ModelAndProviderIcons
                       model={item.id}

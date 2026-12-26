@@ -1,7 +1,7 @@
 import { StatusDot } from "../../shared/ui/StatusDot.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
-import { hasRequiredPluginSettings } from "./pluginDefinitions.js";
+import { hasRequiredPluginSettings } from "./pluginDefinitions.ts";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { SmallIconSlot } from "../../shared/ui/text/SmallIconSlot.jsx";
 import { PluginDisabledDot, PluginListLabel, PluginListTitle } from "./PluginsListItemElements.jsx";

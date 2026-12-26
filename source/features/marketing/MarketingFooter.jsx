@@ -8,7 +8,7 @@ import { LandingSpacer } from "./LandingSpacer.jsx";
 import { useSiteLocale } from "../../i18n/SiteLocaleHook.jsx";
 
 import { TeamPromotionPanel } from "./TeamPromotionPanel.jsx";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 

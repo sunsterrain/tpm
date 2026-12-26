@@ -1,7 +1,7 @@
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { SaleCouponButton } from "./SaleCouponButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { useActivePromotion } from "./useActivePromotion.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { useActivePromotion } from "./useActivePromotion.ts";
 import { Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { Text } from "../../shared/ui/Text.jsx";

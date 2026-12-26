@@ -7,10 +7,10 @@ import {
   useComposerTools,
   useMessageActions,
   useChatPanels,
-} from "./context/composerContexts.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { isWideViewport } from "../../../shared/utils/browser.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+} from "./context/composerContexts.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { isWideViewport } from "../../../shared/utils/browser.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { i18n } from "@lingui/core";
 import { PromptCombobox } from "./PromptCombobox.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -19,8 +19,8 @@ import { ChatInputTextboxText } from "./ComposerTextAreaElements.jsx";
 import { InlineAgentLabel } from "./InlineAgentLabel.jsx";
 import { OutputSettingsPopup } from "./OutputSettingsPopup.jsx";
 import { AgentListPopup } from "./AgentListPopup.jsx";
-import { handleComposerPaste } from "./handleComposerPaste.js";
-import { handleComposerKeyDown } from "./handleComposerKeyDown.js";
+import { handleComposerPaste } from "./handleComposerPaste.ts";
+import { handleComposerKeyDown } from "./handleComposerKeyDown.ts";
 
 export function ComposerTextArea() {
   const {

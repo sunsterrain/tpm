@@ -9,7 +9,7 @@ import {
   BuyNowText,
   OffThisWeekText,
 } from "./ChatHeaderElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { OfferIconBadge } from "../../../shared/ui/text/OfferIconBadge.jsx";
 import { GiftIcon } from "../../../shared/icons/GiftIcon.jsx";
 import { HeaderOfferText } from "../ui/HeaderOfferText.jsx";

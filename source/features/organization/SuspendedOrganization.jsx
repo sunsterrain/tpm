@@ -1,9 +1,8 @@
 import { ExclamationIcon } from "../../shared/icons/ExclamationIcon.jsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { Trans } from "@lingui/react";
 import { Box } from "../../shared/ui/Box.jsx";
 

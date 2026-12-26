@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ActiveMcpServers } from "./ActiveMcpServers.jsx";
 
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
@@ -7,13 +7,13 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { WifiIcon } from "../../shared/icons/WifiIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { useDraftMCPServersJSON } from "../plugins/pluginPreferences.js";
-import { mcpServersConfigExample } from "./settingsPanelHelpers.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { useDraftMCPServersJSON } from "../plugins/pluginPreferences.ts";
+import { mcpServersConfigExample } from "./settingsPanelHelpers.ts";
 import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
-import { tryParseJson } from "../../shared/utils/data.js";
-import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.js";
+import { tryParseJson } from "../../shared/utils/data.ts";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
 import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -23,7 +23,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   McpServersFormatJsonButton,
   McpServersJsonText,

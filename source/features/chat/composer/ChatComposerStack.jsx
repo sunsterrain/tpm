@@ -7,11 +7,11 @@ import {
   useMessageActions,
   useMessageSelection,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ModelPicker } from "../../models/picker/ModelPicker.jsx";
 import { ConversationActions } from "../conversation/ConversationActions.jsx";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { EnabledPlugins } from "../../plugins/EnabledPlugins.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { ComposerToolbar } from "./ComposerToolbar.jsx";

@@ -1,6 +1,6 @@
 import { DocumentIcon } from "../../shared/icons/DocumentIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { dynamicContextSourceLabels } from "./dynamicContextSourceLabels.js";
+import { dynamicContextSourceLabels } from "./dynamicContextSourceLabels.ts";
 import { SearchResultDetails } from "../chat/search/SearchResultDetails.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useLingui, Trans } from "@lingui/react";

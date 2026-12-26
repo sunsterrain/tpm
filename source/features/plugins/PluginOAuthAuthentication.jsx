@@ -1,6 +1,6 @@
 import { PluginUserSettingEntriesView } from "./PluginUserSettingEntriesView.jsx";
 import { PluginOAuthStatus } from "./PluginOAuthStatus.jsx";
-import { useUserPluginSettings } from "./pluginPreferences.js";
+import { useUserPluginSettings } from "./pluginPreferences.ts";
 
 export function PluginOAuthAuthentication({ plugin, onAuthenticated }) {
   const [userPluginSettings] = useUserPluginSettings({});
@@ -9,12 +9,7 @@ export function PluginOAuthAuthentication({ plugin, onAuthenticated }) {
     return null;
   }
   if (plugin.isServerPlugin) {
-    return (
-      <PluginOAuthStatus
-        pluginUUID={plugin.uuid}
-        onAuthenticated={onAuthenticated}
-      />
-    );
+    return <PluginOAuthStatus pluginUUID={plugin.uuid} onAuthenticated={onAuthenticated} />;
   }
   return (
     <PluginUserSettingEntriesView

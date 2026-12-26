@@ -2,7 +2,7 @@ import { CurrentAgentCard } from "./CurrentAgentCard.jsx";
 
 import { useId } from "react";
 
-import { describeAssignedPlugins } from "./describeAssignedPlugins.js";
+import { describeAssignedPlugins } from "./describeAssignedPlugins.ts";
 import { AssignedPluginBadge } from "./AssignedPluginBadge.jsx";
 import { CompactCurrentCharacter } from "./CompactCurrentCharacter.jsx";
 import { CurrentCharacterDetails } from "./CurrentCharacterDetails.jsx";

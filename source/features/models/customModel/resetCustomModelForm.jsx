@@ -1,6 +1,6 @@
 import { Button } from "../../../shared/ui/Button.jsx";
 import { v4 as uuidv4 } from "uuid";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 export function resetCustomModelForm(
   {

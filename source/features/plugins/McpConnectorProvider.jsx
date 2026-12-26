@@ -1,19 +1,10 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { i18n } from "@lingui/core";
-import { McpConnectorClient } from "./McpConnectorClient.js";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
+import { McpConnectorClient } from "./McpConnectorClient.ts";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { v5 } from "uuid";
-import { tryParseJson } from "../../shared/utils/data.js";
-import {
-  useSavedMCPConnectorDetails,
-  useSavedMCPServersJSON,
-} from "./pluginPreferences.js";
+import { tryParseJson } from "../../shared/utils/data.ts";
+import { useSavedMCPConnectorDetails, useSavedMCPServersJSON } from "./pluginPreferences.ts";
 
 const McpConnectorContext = createContext();
 export class McpConnectorClientNotInitializedError extends Error {
@@ -24,10 +15,8 @@ export class McpConnectorClientNotInitializedError extends Error {
 }
 
 export function McpConnectorProvider({ children }) {
-  const [savedMCPConnectorDetails, setSavedMCPConnectorDetails] =
-    useSavedMCPConnectorDetails();
-  const [savedMCPServersJSON, setSavedMCPServersJSON] =
-    useSavedMCPServersJSON("");
+  const [savedMCPConnectorDetails, setSavedMCPConnectorDetails] = useSavedMCPConnectorDetails();
+  const [savedMCPServersJSON, setSavedMCPServersJSON] = useSavedMCPServersJSON("");
   const [mcpServers, setMcpServers] = useState([]);
   useMountEffect(() => {
     loadServers();
@@ -96,10 +85,7 @@ export function McpConnectorProvider({ children }) {
       Object.keys(getMcpServers)
         .sort()
         .map((staticServerID) => {
-          const uuid = v5(
-            staticServerID,
-            "c06bebc2-234b-4987-9abc-914d9a042cbb",
-          );
+          const uuid = v5(staticServerID, "c06bebc2-234b-4987-9abc-914d9a042cbb");
           const options = {
             implementationType: "mcp",
             outputType: "respond_to_ai",

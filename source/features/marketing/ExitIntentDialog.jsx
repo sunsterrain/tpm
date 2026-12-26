@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -105,10 +105,7 @@ export function ExitIntentDialog({ open, setOpen }) {
           }}
         />
       </Stack>
-      <form
-        data-element-id="exit-intent-newsletter-form"
-        onSubmit={handleSubmit}
-      >
+      <form data-element-id="exit-intent-newsletter-form" onSubmit={handleSubmit}>
         <div>
           <ExitIntentEmailInput
             data-element-id="exit-intent-email-input"

@@ -1,12 +1,12 @@
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { PluginIcon } from "./PluginIcon.jsx";
-import { hasRequiredPluginSettings } from "./pluginDefinitions.js";
+import { hasRequiredPluginSettings } from "./pluginDefinitions.ts";
 import { MenuItem } from "@headlessui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { GrayCountBadge } from "./ui/GrayCountBadge.jsx";
 import { PluginMenuRow } from "./ui/PluginMenuRow.jsx";
 import { PluginErrorDot } from "./PluginErrorDot.jsx";

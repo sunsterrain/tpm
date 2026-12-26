@@ -6,15 +6,15 @@ import { ElevenLabsStabilityField } from "./ElevenLabsStabilityField.jsx";
 
 import { useLingui, Trans } from "@lingui/react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import ElevenLabsVoiceCatalog from "./ElevenLabsVoiceCatalog.js";
+import ElevenLabsVoiceCatalog from "./ElevenLabsVoiceCatalog.ts";
 
 import { useEffect, useState } from "react";
 
 import {
   DEFAULT_ELEVEN_MODEL_ID,
   resolveElevenModelID,
-} from "../../services/storage/ChatStorage.js";
-import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
+} from "../../services/storage/ChatStorage.ts";
+import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.ts";
 import { v4 as uuidv4 } from "uuid";
 import { Stack } from "../../shared/ui/Stack.jsx";
 
@@ -32,8 +32,8 @@ import {
   useElevenAPIKey,
   useElevenModelID,
   useElevenCustomVoices,
-} from "./speechPreferences.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+} from "./speechPreferences.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
 export function ElevenLabsSpeechSettings({
   showAdvanced,

@@ -1,5 +1,5 @@
 import { CopyAndDownloadButtons } from "../../../shared/ui/CopyAndDownloadButtons.jsx";
-import { formatMessagesAsTranscript } from "../conversation/messageText.js";
+import { formatMessagesAsTranscript } from "../conversation/messageText.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { BorderedPre } from "../ui/BorderedPre.jsx";

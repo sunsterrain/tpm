@@ -3,12 +3,12 @@ import {
   useOAuthStateStore,
   usePluginOAuthTokens,
   useUserPluginSettings,
-} from "./pluginPreferences.js";
-import { getOAuthCallbackURL } from "./pluginConnections.js";
+} from "./pluginPreferences.ts";
+import { getOAuthCallbackURL } from "./pluginConnections.ts";
 import { v4 as uuidv4 } from "uuid";
-import { getPluginOAuthAccessToken } from "../chat/generation/getPluginOAuthAccessToken.js";
-import { authorizeInPopup } from "../chat/generation/authorizeInPopup.js";
-import { getOAuthAuthorizeURL } from "../chat/generation/ModelResponse.js";
+import { getPluginOAuthAccessToken } from "../chat/generation/getPluginOAuthAccessToken.ts";
+import { authorizeInPopup } from "../chat/generation/authorizeInPopup.ts";
+import { getOAuthAuthorizeURL } from "../chat/generation/ModelResponse.ts";
 import { PluginOAuthConnectionNotice } from "./PluginOAuthConnectionNotice.jsx";
 
 export function PluginUserSettingEntriesView({ plugin, userSettingEntries, onAuthenticated }) {

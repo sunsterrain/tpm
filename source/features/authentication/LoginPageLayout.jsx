@@ -2,9 +2,9 @@ import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
   MARKDOWN_COMPONENTS,
-} from "../chat/conversation/MessageRendering.js";
+} from "../chat/conversation/MessageRendering.ts";
 import { MathRenderer } from "../../shared/ui/MathRenderer.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "../organization/OrganizationLogin.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";

@@ -1,7 +1,7 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { AgentsCardPinButton } from "./StaticCategoryNavigationElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { isAgentPinned } from "./agents.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { isAgentPinned } from "./agents.ts";
 import { i18n } from "@lingui/core";
 import { PinFilledIcon } from "../../shared/icons/PinFilledIcon.jsx";
 import { PinOutlineIcon } from "../../shared/icons/PinOutlineIcon.jsx";

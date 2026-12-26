@@ -1,7 +1,7 @@
 import { FolderDepthLines } from "./FolderDepthLines.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { EmptyFolderCenteredActions } from "./ChatFolderElements.jsx";
 
 /** Shown inside an open folder that has no chats. */

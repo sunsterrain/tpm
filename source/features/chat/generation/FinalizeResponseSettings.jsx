@@ -1,8 +1,8 @@
 import { Text } from "../../../shared/ui/Text.jsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
-import { useFinalizeResponseSettings } from "../chatPreferences.js";
-import { useServerHostConfig } from "../../../services/api/serverHostConfig.js";
-import { FINALIZE_RESPONSES_PROMPT } from "../../../shared/constants/ApplicationConstants.js";
+import { useFinalizeResponseSettings } from "../chatPreferences.ts";
+import { useServerHostConfig } from "../../../services/api/serverHostConfig.ts";
+import { FINALIZE_RESPONSES_PROMPT } from "../../../shared/constants/ApplicationConstants.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { ModelSearchInput } from "../../models/ModelSearchInput.jsx";

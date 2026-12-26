@@ -1,14 +1,14 @@
 import { InlineErrorMessage } from "../../shared/ui/InlineErrorMessage.jsx";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.jsx";
 import { TabBar } from "../../shared/ui/TabBar.jsx";
-import { SOURCE_GITHUB } from "./skillArchiveUploaderConstants.js";
+import { SOURCE_GITHUB } from "./skillArchiveUploaderConstants.ts";
 import {
   SkillInstallationDialog,
   SkillPreviewList,
   SkillPreview,
   SkillUrlInput,
 } from "./SkillInstallationDialog.jsx";
-import { useSkillImport } from "./useSkillImport.js";
+import { useSkillImport } from "./useSkillImport.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { SkillFileUpload } from "./SkillFileUpload.jsx";

@@ -1,8 +1,8 @@
 import { ResetRow } from "../ChatFilterSortElements.jsx";
 import { ThemedButton } from "../../../../shared/ui/ThemedButton.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
-import { chatFilterButtonClasses } from "../chatFilterButtonClasses.js";
-import { SORT_RECENT_FIRST } from "../sortChatsBySelectedOption.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
+import { chatFilterButtonClasses } from "../chatFilterButtonClasses.ts";
+import { SORT_RECENT_FIRST } from "../sortChatsBySelectedOption.ts";
 import { Trans } from "@lingui/react";
 
 /** Reset, cancel and apply. */

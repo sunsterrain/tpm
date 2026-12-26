@@ -1,10 +1,10 @@
 import { AdminLimitRuleItem } from "./AdminLimitRuleItem.jsx";
 
-import { limitRuleTypeOptions, limitTimeUnits } from "./agentsPageHelpers.js";
+import { limitRuleTypeOptions, limitTimeUnits } from "./agentsPageHelpers.ts";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { createLimitRule } from "../account/UsageLimitUtilities.js";
+import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { createLimitRule } from "../account/UsageLimitUtilities.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 

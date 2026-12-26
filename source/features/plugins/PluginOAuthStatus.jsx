@@ -1,5 +1,5 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { tryAgainLaterMessage } from "../../shared/constants/errorMessages.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { tryAgainLaterMessage } from "../../shared/constants/errorMessages.ts";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { PluginOAuthConnectionNotice } from "./PluginOAuthConnectionNotice.jsx";

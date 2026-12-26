@@ -4,7 +4,7 @@ import {
   useComposerModel,
   useMessageActions,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";

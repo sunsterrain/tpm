@@ -7,27 +7,27 @@ import {
   usePinnedCharacterOrder,
   useCharacterListLayout,
   useMemorySettings,
-} from "./agentPreferences.js";
-import { useSyncSettingsEnabledMap } from "../backup/syncPreferences.js";
+} from "./agentPreferences.ts";
+import { useSyncSettingsEnabledMap } from "../backup/syncPreferences.ts";
 
-import { useAvailablePlugins } from "./SkillArchiveUtilities.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
-import { DEFAULT_MEMORY_SETTINGS } from "./MemoryCommandRuntime.js";
+import { useAvailablePlugins } from "./SkillArchiveUtilities.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
+import { DEFAULT_MEMORY_SETTINGS } from "./MemoryCommandRuntime.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { getBuiltInAgents } from "./BuiltInAgentRegistry.js";
+import { getBuiltInAgents } from "./BuiltInAgentRegistry.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useUserCharacters } from "./useUserCharacters.js";
-import { useInstalledModels } from "../models/useInstalledModels.js";
-import { useSession } from "../../services/sync/Session.js";
+import { useUserCharacters } from "./useUserCharacters.ts";
+import { useInstalledModels } from "../models/useInstalledModels.ts";
+import { useSession } from "../../services/sync/Session.ts";
 import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 
 import { Stack } from "../../shared/ui/Stack.jsx";
 
-import { useAgentFilter } from "./useAgentFilter.js";
-import { useCharacterVersions } from "./useCharacterVersions.js";
-import { useKnowledgeBaseTags } from "./useKnowledgeBaseTags.js";
-import { useAgentImport } from "./useAgentImport.js";
+import { useAgentFilter } from "./useAgentFilter.ts";
+import { useCharacterVersions } from "./useCharacterVersions.ts";
+import { useKnowledgeBaseTags } from "./useKnowledgeBaseTags.ts";
+import { useAgentImport } from "./useAgentImport.ts";
 import { LibraryAgentEditor } from "./library/LibraryAgentEditor.jsx";
 import { AgentLibraryHeader } from "./library/AgentLibraryHeader.jsx";
 import { AgentStoreImportDialog } from "./library/AgentStoreImportDialog.jsx";

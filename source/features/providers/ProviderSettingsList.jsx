@@ -1,9 +1,9 @@
-import { normalizeDraftSettings, splitProviderSettings } from "./ProviderCatalog.js";
+import { normalizeDraftSettings, splitProviderSettings } from "./ProviderCatalog.ts";
 import { useLingui } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { ProviderSettingsCard } from "./ProviderSettingsCard.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { createProviderSettingsHandlers } from "./createProviderSettingsHandlers.js";
+import { createProviderSettingsHandlers } from "./createProviderSettingsHandlers.ts";
 
 export function ProviderSettingsList({
   providers,

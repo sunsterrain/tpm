@@ -5,11 +5,11 @@ import {
   useCharacterSettings,
   usePinnedCharacterLayout,
   usePinnedCharacterOrder,
-} from "./agentPreferences.js";
+} from "./agentPreferences.ts";
 
-import { DEFAULT_CONTENT_WIDTH } from "../../shared/constants/ApplicationConstants.js";
-import { isAgentPinned } from "./agents.js";
-import { useUserCharacters } from "./useUserCharacters.js";
+import { DEFAULT_CONTENT_WIDTH } from "../../shared/constants/ApplicationConstants.ts";
+import { isAgentPinned } from "./agents.ts";
+import { useUserCharacters } from "./useUserCharacters.ts";
 import { Trans } from "@lingui/react";
 
 import { useEffect, useMemo, useState } from "react";
@@ -19,7 +19,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 
 import { Row } from "../../shared/ui/Row.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { PinnedAgentsLink } from "./ui/PinnedAgentsLink.jsx";
 

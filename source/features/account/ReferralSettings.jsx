@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { ReferralOfferCard } from "./ReferralOfferCard.jsx";
 
-import { trackVercelEvent } from "./accountHelpers.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { trackVercelEvent } from "./accountHelpers.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 

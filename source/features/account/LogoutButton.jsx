@@ -1,8 +1,8 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { i18n } from "@lingui/core";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { MutedSpinner } from "../../shared/ui/MutedSpinner.jsx";
-import { SignInIcon } from "../../shared/icons/libraryIcons.js";
+import { SignInIcon } from "../../shared/icons/libraryIcons.ts";
 import { LogoutText } from "./UserPanelElements.jsx";
 
 // Asks for a second click before logging out, and shows a spinner while that is under way.

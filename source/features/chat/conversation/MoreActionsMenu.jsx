@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Menu, MenuItem } from "@headlessui/react";
 import {
   ChatHeaderMoreButton,
@@ -10,9 +10,9 @@ import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import { ChatHeaderMenuPanel } from "../ui/ChatHeaderMenuPanel.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { messageActionLabels } from "./messageActionLabels.js";
+import { messageActionLabels } from "./messageActionLabels.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { PlatformShortcut } from "../PlatformShortcut.js";
+import { PlatformShortcut } from "../PlatformShortcut.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { HoverInfoIcon } from "../ui/HoverInfoIcon.jsx";
 import { PinActionButton } from "../ui/PinActionButton.jsx";

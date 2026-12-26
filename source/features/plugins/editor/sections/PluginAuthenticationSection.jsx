@@ -5,8 +5,8 @@ import { IndentedFormSection } from "../../ui/IndentedFormSection.jsx";
 import { PrefixedSelect } from "../../../../shared/ui/PrefixedSelect.jsx";
 import { AuthenticationSettingsGroup } from "../PluginsEditorModeTabElements.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
-import { MUTED_TEXT_CLASS, WARNING_NOTICE_CLASS } from "../../../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
+import { MUTED_TEXT_CLASS, WARNING_NOTICE_CLASS } from "../../../../shared/ui/AccountFormStyles.ts";
 import { PluginOAuthConfiguration } from "../../PluginOAuthConfiguration.jsx";
 import { InlineLink } from "../../../../shared/ui/InlineLink.jsx";
 

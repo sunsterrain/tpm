@@ -1,23 +1,23 @@
 import { SidebarBeginningPart } from "./SidebarBeginningPart.jsx";
 import { SidebarMiddlePart } from "./SidebarMiddlePart.jsx";
 import { memo, useEffect, useMemo, useState } from "react";
-import { useCompactSidebarLine, useSidebarColorHue } from "../../settings/appearancePreferences.js";
-import { useFolderCategoryExpanded } from "../history/chatListPreferences.js";
-import { RightToLeftLayoutUtilities } from "../../../i18n/RightToLeftLayoutUtilities.js";
-import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
-import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.js";
+import { useCompactSidebarLine, useSidebarColorHue } from "../../settings/appearancePreferences.ts";
+import { useFolderCategoryExpanded } from "../history/chatListPreferences.ts";
+import { RightToLeftLayoutUtilities } from "../../../i18n/RightToLeftLayoutUtilities.ts";
+import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { SidebarContentColumn } from "./ChatSidebarElements.jsx";
-import { useFolderActions } from "./useFolderActions.js";
-import { useChatSearch } from "./useChatSearch.js";
-import { useVisibleChats } from "./useVisibleChats.js";
-import { useChatSelection } from "./useChatSelection.js";
+import { useFolderActions } from "./useFolderActions.ts";
+import { useChatSearch } from "./useChatSearch.ts";
+import { useVisibleChats } from "./useVisibleChats.ts";
+import { useChatSelection } from "./useChatSelection.ts";
 import { SidebarFooter } from "./SidebarFooter.jsx";
 import { SidebarDialogs } from "./SidebarDialogs.jsx";
-import { useSidebarChatActions } from "./useSidebarChatActions.js";
+import { useSidebarChatActions } from "./useSidebarChatActions.ts";
 import { createFolderRenderers } from "./createFolderRenderers.jsx";
 
 export const ChatSidebar = memo(function ChatSidebar({

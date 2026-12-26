@@ -12,7 +12,7 @@ import { PluginSettingsGrid } from "./PluginCatalogElements.jsx";
 import { PluginOverview } from "./PluginOAuthCredentialsForm.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.jsx";
-import { PluginSettingTranslations } from "./PluginSettingTranslations.js";
+import { PluginSettingTranslations } from "./PluginSettingTranslations.ts";
 
 export function PluginCatalogDetailHeader({
   headerLeading,

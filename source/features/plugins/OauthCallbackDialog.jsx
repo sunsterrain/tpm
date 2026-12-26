@@ -2,7 +2,7 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { getOAuthStorageKey } from "../chat/generation/ModelResponse.js";
+import { getOAuthStorageKey } from "../chat/generation/ModelResponse.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";

@@ -1,7 +1,7 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { StatusDot } from "../../shared/ui/StatusDot.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
-import { CUSTOM_PROVIDER } from "../providers/ProviderCatalog.js";
+import { CUSTOM_PROVIDER } from "../providers/ProviderCatalog.ts";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import { AppsIcon } from "../../shared/icons/AppsIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";

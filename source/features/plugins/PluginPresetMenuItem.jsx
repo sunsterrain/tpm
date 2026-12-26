@@ -1,8 +1,8 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { PluginIcon } from "./PluginIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";

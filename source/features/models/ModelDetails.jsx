@@ -1,8 +1,8 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ModelDetailsCard } from "./ModelDetailsCard.jsx";
-import { providerToolDefinitions } from "../providers/providerTools.js";
-import { modelPricing } from "./catalog/modelPricingTable.js";
-import { describeModelCapabilities } from "./modelCapabilities.js";
+import { providerToolDefinitions } from "../providers/providerTools.ts";
+import { modelPricing } from "./catalog/modelPricingTable.ts";
+import { describeModelCapabilities } from "./modelCapabilities.ts";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";

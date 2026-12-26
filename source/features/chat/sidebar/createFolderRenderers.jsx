@@ -1,6 +1,6 @@
 import { FolderChatList } from "./FolderChatList.jsx";
 import { SidebarChatItem } from "./SidebarChatItem.jsx";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { ChatFolder } from "./ChatFolder.jsx";
 import { FolderRenderHeader } from "./FolderRenderHeader.jsx";
 

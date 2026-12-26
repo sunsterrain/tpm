@@ -1,10 +1,10 @@
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { ImageBlock } from "../ImageContentBlock.jsx";
-import { ATTACHMENT_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENT_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
 import {
   resolveContentAttachments,
   ATTACHMENT_REF_TYPE,
-} from "../../../attachments/AttachmentReferenceResolver.js";
+} from "../../../attachments/AttachmentReferenceResolver.ts";
 import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.jsx";
 import { Column } from "../../../../shared/ui/Column.jsx";
 import { UserMessageBlocks } from "./UserMessageBlocks.jsx";
@@ -16,9 +16,7 @@ export function UserMessageView({ content, isEditting, fontSize }) {
         content,
         attachments: attachmentRegistry,
       }).filter(
-        (item) =>
-          ATTACHMENT_BLOCK_TYPES.includes(item.type) ||
-          item.type === ATTACHMENT_REF_TYPE,
+        (item) => ATTACHMENT_BLOCK_TYPES.includes(item.type) || item.type === ATTACHMENT_REF_TYPE,
       )
     : [];
   const messageText = Array.isArray(content)
@@ -29,11 +27,7 @@ export function UserMessageView({ content, isEditting, fontSize }) {
       {items.length ? (
         <UserMessageBlocks>
           {items.map((block, index) => (
-            <ImageBlock
-              block={block}
-              allowPreview={!isEditting}
-              key={block.id || index}
-            />
+            <ImageBlock block={block} allowPreview={!isEditting} key={block.id || index} />
           ))}
         </UserMessageBlocks>
       ) : null}

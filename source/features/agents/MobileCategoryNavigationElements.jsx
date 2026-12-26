@@ -1,4 +1,4 @@
-import { ArrowRightBoldIcon } from "../../shared/icons/libraryIcons.js";
+import { ArrowRightBoldIcon } from "../../shared/icons/libraryIcons.ts";
 import { Button } from "../../shared/ui/Button.jsx";
 
 export function MobileCategoryNavigationFrame(props) {

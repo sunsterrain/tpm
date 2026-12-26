@@ -9,7 +9,7 @@ import {
   IMPORT_STEP_COMPLETED,
   IMPORT_STEP_ERROR,
   IMPORT_STEP_CONFIRM,
-} from "./importSteps.js";
+} from "./importSteps.ts";
 import { UploadIcon } from "../../shared/icons/UploadIcon.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";

@@ -1,10 +1,10 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { useModelsSettings } from "../models/modelPreferences.js";
-import { translateApiSettingText } from "./translateApiSettingText.js";
-import { checkEndpointReachability } from "./checkEndpointReachability.js";
-import { getProviderApiType } from "./ProviderCatalog.js";
-import { useProviders } from "./useProviders.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { useModelsSettings } from "../models/modelPreferences.ts";
+import { translateApiSettingText } from "./translateApiSettingText.ts";
+import { checkEndpointReachability } from "./checkEndpointReachability.ts";
+import { getProviderApiType } from "./ProviderCatalog.ts";
+import { useProviders } from "./useProviders.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";

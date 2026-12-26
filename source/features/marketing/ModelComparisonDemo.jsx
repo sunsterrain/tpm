@@ -1,7 +1,7 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { useEffect, useState } from "react";
 import { ArrowRightFromFrameIcon } from "../../shared/icons/ArrowRightFromFrameIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";

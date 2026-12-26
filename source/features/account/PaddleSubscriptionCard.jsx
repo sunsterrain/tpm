@@ -1,5 +1,5 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { translateSubscriptionStatus } from "./accountHelpers.js";
+import { translateSubscriptionStatus } from "./accountHelpers.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";

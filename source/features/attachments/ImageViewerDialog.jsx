@@ -5,7 +5,7 @@ import { MinusIcon } from "../../shared/icons/MinusIcon.jsx";
 import { Transition, Dialog } from "@headlessui/react";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { Trans } from "@lingui/react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";

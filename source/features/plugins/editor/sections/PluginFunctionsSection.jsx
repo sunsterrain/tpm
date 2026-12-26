@@ -6,9 +6,9 @@ import { MutedText } from "../../../../shared/ui/MutedText.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { PluginFunctions } from "../../PluginFunctions.jsx";
 import { Button } from "../../../../shared/ui/Button.jsx";
-import { createNewFunction } from "../../pluginDefinitions.js";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
-import { LINK_BUTTON_CLASS } from "../../../../shared/ui/AccountFormStyles.js";
+import { createNewFunction } from "../../pluginDefinitions.ts";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
+import { LINK_BUTTON_CLASS } from "../../../../shared/ui/AccountFormStyles.ts";
 import { PlusIcon } from "../../../../shared/icons/PlusIcon.jsx";
 
 /** The functions the AI can call. */

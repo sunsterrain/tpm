@@ -1,7 +1,7 @@
 import { Row } from "../../../shared/ui/Row.jsx";
 import { i18n } from "@lingui/core";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.ts";
 import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";

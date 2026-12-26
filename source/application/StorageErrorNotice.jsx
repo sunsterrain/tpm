@@ -1,5 +1,5 @@
 import { Component } from "react";
-import { isStorageQuotaError } from "./appProvidersHelpers.js";
+import { isStorageQuotaError } from "./appProvidersHelpers.ts";
 import { StorageDebug } from "../features/settings/StorageDebug.jsx";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";

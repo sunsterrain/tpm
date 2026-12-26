@@ -4,7 +4,7 @@ import { TrashIcon } from "../../icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../ConfirmationButton.jsx";
 import { DeleteConfirmText } from "../text/DeleteConfirmText.jsx";
 import { DeleteIconSlot } from "../text/DeleteIconSlot.jsx";
-import { tooltip } from "../tooltip.js";
+import { tooltip } from "../tooltip.ts";
 
 /** A trash can on a card that asks "Sure?" before it deletes. */
 export function ConfirmDeleteIconButton({ tooltipText, iconLabel, ...props }) {

@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { MenuTrigger } from "../../../shared/ui/MenuTrigger.jsx";

@@ -33,7 +33,7 @@ export function readTables(dir, component) {
   for (const line of [file]) {
     const code = fs.readFileSync(line, "utf8");
     for (const m of code.matchAll(/^import \{[^}]*\} from "\.\/([\w.]+)";/gm)) {
-      if (m[1] !== "ordered.js") body += fs.readFileSync(path.join(dir, UI, m[1]), "utf8").replace(/^export /gm, "");
+      if (!/^ordered\.[jt]s$/.test(m[1])) body += fs.readFileSync(path.join(dir, UI, m[1]), "utf8").replace(/^export /gm, "");
     }
     body += code.slice(0, code.indexOf("export function")).replace(/^import [^;]*;/gm, "");
   }

@@ -1,5 +1,5 @@
 import { ConnectorToolButton } from "./ui/ConnectorToolButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 

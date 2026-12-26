@@ -2,14 +2,14 @@ import { LoadingSpinner } from "../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../shared/ui/ThemedButton.jsx";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "../shared/ui/Dialog.jsx";
-import { useServerHostConfig } from "../services/api/serverHostConfig.js";
+import { useServerHostConfig } from "../services/api/serverHostConfig.ts";
 import { useCallback, useEffect, useRef, useState } from "react";
-import SharedEnvironment from "../services/api/SharedEnvironment.js";
+import SharedEnvironment from "../services/api/SharedEnvironment.ts";
 import {
   emitStaleVersionBanner,
   hasActiveGenerations,
   subscribeToGenerating,
-} from "../features/chat/generation/ChatGenerationEvents.js";
+} from "../features/chat/generation/ChatGenerationEvents.ts";
 import { Column } from "../shared/ui/Column.jsx";
 import { Text } from "../shared/ui/Text.jsx";
 import { DialogTitleText } from "../shared/ui/DialogTitleText.jsx";

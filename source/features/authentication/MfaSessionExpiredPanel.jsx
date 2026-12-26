@@ -1,6 +1,6 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { Trans } from "@lingui/react";
 

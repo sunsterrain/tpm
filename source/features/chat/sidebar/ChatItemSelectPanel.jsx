@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChatItemActionsPanel } from "./ChatItemActionsPanel.jsx";
 import { ChatItemPreview } from "./ChatItemPreview.jsx";
 
@@ -18,7 +18,7 @@ import { Row } from "../../../shared/ui/Row.jsx";
 
 import { Text } from "../../../shared/ui/Text.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.jsx";
 

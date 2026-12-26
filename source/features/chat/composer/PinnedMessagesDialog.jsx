@@ -1,4 +1,4 @@
-import { useChatSession, useChatPanels } from "./context/composerContexts.js";
+import { useChatSession, useChatPanels } from "./context/composerContexts.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { PinnedMessages } from "./PinnedMessages.jsx";

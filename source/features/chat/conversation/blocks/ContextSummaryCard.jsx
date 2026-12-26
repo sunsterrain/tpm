@@ -1,5 +1,5 @@
-import { tooltip } from "../../../../shared/ui/tooltip.js";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
+import { tooltip } from "../../../../shared/ui/tooltip.ts";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import {
   SummarizingSpinner,

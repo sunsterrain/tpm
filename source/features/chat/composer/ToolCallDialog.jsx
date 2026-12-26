@@ -1,4 +1,4 @@
-import { useComposerModel, useMessageActions, useChatPanels } from "./context/composerContexts.js";
+import { useComposerModel, useMessageActions, useChatPanels } from "./context/composerContexts.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { ToolCallDetails } from "../conversation/ToolCallDetails.jsx";
 

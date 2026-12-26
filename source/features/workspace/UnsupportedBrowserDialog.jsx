@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { isIndexedDbAvailable } from "../../services/storage/Storage.js";
-import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
+import { isIndexedDbAvailable } from "../../services/storage/Storage.ts";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";

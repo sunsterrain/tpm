@@ -4,7 +4,7 @@ import { AgentHistoryMenu } from "./AgentHistoryMenu.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 
 import { Row } from "../../../shared/ui/Row.jsx";

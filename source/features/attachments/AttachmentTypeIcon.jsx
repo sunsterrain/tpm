@@ -10,7 +10,7 @@ import {
   isImageAttachment,
   classifyPreviewFormat,
   getFileTypeLabel,
-} from "./FileFormatAndMimeUtilities.js";
+} from "./FileFormatAndMimeUtilities.ts";
 
 const ARCHIVE_TYPES = ["ZIP", "GZ", "TAR", "RAR", "7Z"];
 const ICON_BY_FORMAT = {

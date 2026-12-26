@@ -5,7 +5,7 @@ import {
 } from "./ArtifactsPanelElements.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
 import { MathRenderer } from "../../shared/ui/MathRenderer.jsx";
-import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../chat/conversation/MessageRendering.js";
+import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../chat/conversation/MessageRendering.ts";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { Trans } from "@lingui/react";
 

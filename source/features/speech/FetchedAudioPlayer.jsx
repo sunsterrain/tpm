@@ -1,23 +1,15 @@
-import { downloadBlob } from "../../shared/utils/downloadFile.js";
+import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import {
-  useClampedSpeechVolume,
-  speechRequestQueue,
-} from "./speechPlayerHelpers.js";
-import { DownloadTrayIcon } from "../../shared/icons/libraryIcons.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { useClampedSpeechVolume, speechRequestQueue } from "./speechPlayerHelpers.ts";
+import { DownloadTrayIcon } from "../../shared/icons/libraryIcons.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LoadingSpinnerRow } from "./LoadingSpinnerRow.jsx";
 
-export function FetchedAudioPlayer({
-  onCancelled,
-  onRefused,
-  fetchAudio,
-  allowDownload = true,
-}) {
+export function FetchedAudioPlayer({ onCancelled, onRefused, fetchAudio, allowDownload = true }) {
   const { i18n, _: translate } = useLingui();
   const [isPlaying, setIsPlaying] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -60,9 +52,7 @@ export function FetchedAudioPlayer({
           id: "9OIlwU" /* Unable to play audio: */,
         }) +
         " " +
-        (responseData?.userMessage ||
-          responseData?.detail?.message ||
-          JSON.stringify(responseData))
+        (responseData?.userMessage || responseData?.detail?.message || JSON.stringify(responseData))
       );
     } catch (error) {
       return i18n._(somethingWentWrongMessage);
@@ -132,9 +122,7 @@ export function FetchedAudioPlayer({
                   once: true,
                 });
               } catch (error) {
-                setErrorMessage(
-                  i18n._(somethingWentWrongMessage) + " " + error.message,
-                );
+                setErrorMessage(i18n._(somethingWentWrongMessage) + " " + error.message);
                 console.error("Error reading from stream:", error);
               }
             })();
@@ -155,10 +143,7 @@ export function FetchedAudioPlayer({
             audioRef.current.volume = volumeRef.current;
             await audioRef.current.play();
           } catch (error) {
-            if (
-              error instanceof DOMException &&
-              error.name === "NotAllowedError"
-            ) {
+            if (error instanceof DOMException && error.name === "NotAllowedError") {
               setErrorMessage(
                 translate({
                   id: "UrPLkb" /* Automatic audio playback was prevented by the browser. Tap the play button to start playin... */,
@@ -167,9 +152,7 @@ export function FetchedAudioPlayer({
               resolve();
               return;
             }
-            setErrorMessage(
-              i18n._(somethingWentWrongMessage) + " " + error.message,
-            );
+            setErrorMessage(i18n._(somethingWentWrongMessage) + " " + error.message);
             resolve();
           }
         }
@@ -194,20 +177,12 @@ export function FetchedAudioPlayer({
     </LoadingSpinnerRow>
   ) : (
     <>
-      <audio
-        data-element-id="audio-player-audio"
-        ref={audioRef}
-        preload="none"
-        controls={true}
-      />
+      <audio data-element-id="audio-player-audio" ref={audioRef} preload="none" controls={true} />
       {allowDownload ? (
         isDownloading ? (
           <LoadingSpinner />
         ) : (
-          <button
-            data-element-id="audio-player-download-button"
-            onClick={downloadAudio}
-          >
+          <button data-element-id="audio-player-download-button" onClick={downloadAudio}>
             <DownloadTrayIcon className="w-4 h-4" />
           </button>
         )

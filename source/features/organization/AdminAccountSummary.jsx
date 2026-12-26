@@ -1,6 +1,6 @@
 import { AdminMenuItem } from "./ui/AdminMenuItem.jsx";
 import { MoreVerticalFilledIcon } from "../../shared/icons/MoreVerticalFilledIcon.jsx";
-import { AccountIcon, UserEditIcon, PowerIcon } from "../../shared/icons/libraryIcons.js";
+import { AccountIcon, UserEditIcon, PowerIcon } from "../../shared/icons/libraryIcons.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";

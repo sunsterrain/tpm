@@ -1,6 +1,6 @@
 import { SearchShortcutButton } from "../../search/SearchShortcutButton.jsx";
-import { composerActionButtonClasses } from "../composerActionButtonClasses.js";
-import { isChatFeatureEnabled } from "../../chatFeatures.js";
+import { composerActionButtonClasses } from "../composerActionButtonClasses.ts";
+import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import { PlusIcon } from "../../../../shared/icons/PlusIcon.jsx";
 
 export function ComposerSearchMenuButton({

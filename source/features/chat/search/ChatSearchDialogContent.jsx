@@ -2,7 +2,7 @@ import { ChatSearchResults } from "./ChatSearchResults.jsx";
 import { SearchNavigationActions } from "./SearchNavigationActions.jsx";
 import { SearchToggleActions } from "./SearchToggleActions.jsx";
 
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { Combobox } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

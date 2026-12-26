@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
@@ -6,7 +6,7 @@ import { GradientMagicWandIcon } from "../../../shared/icons/GradientMagicWandIc
 import { AgentHeaderTitle } from "./AgentHeaderElements.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { IconButton } from "../../../shared/ui/IconButton.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { PinFilledIcon } from "../../../shared/icons/PinFilledIcon.jsx";
 import { PinOutlineIcon } from "../../../shared/icons/PinOutlineIcon.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";

@@ -4,7 +4,7 @@ import { ResponseCitations } from "./ResponseCitations.jsx";
 import { WebSearchSources } from "./WebSearchSources.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { GrayItalicNote } from "../../ui/GrayItalicNote.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { ResponseActionsColumn } from "./ResponseBlockElements.jsx";
 
 /** The formatted reply: thinking, provider tools, text, tools used, citations and sources. */

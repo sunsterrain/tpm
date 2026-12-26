@@ -7,16 +7,16 @@ import { PluginOverview, PluginOAuthCredentialsForm } from "./PluginOAuthCredent
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.jsx";
-import { PluginSettingTranslations } from "./PluginSettingTranslations.js";
+import { PluginSettingTranslations } from "./PluginSettingTranslations.ts";
 import { McpToolsList } from "./McpToolsList.jsx";
 import { PluginFunctionsSummary } from "./PluginDetailsAndSettingsElements.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { TOOLBOX_PLUGIN } from "./Toolbox.js";
-import { documentFormatByFunctionID } from "./documentFormatByFunctionID.js";
+import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
+import { documentFormatByFunctionID } from "./documentFormatByFunctionID.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { DocumentFormatIcon } from "./documentFormatFeatures.jsx";
 import { McpConnectorSettings, McpConnectorCredentialsForm } from "./McpConnectorSettings.jsx";
-import { getOAuthCallbackURL } from "./pluginConnections.js";
+import { getOAuthCallbackURL } from "./pluginConnections.ts";
 import { PluginOAuthAuthentication } from "./PluginOAuthAuthentication.jsx";
 
 export function PluginSettingsTabs({

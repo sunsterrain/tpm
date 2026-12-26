@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ProviderCardLayout } from "./ProviderCardLayout.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -7,9 +7,9 @@ import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { secretEditButtonClasses } from "./providerSettingsConstants.js";
+import { secretEditButtonClasses } from "./providerSettingsConstants.ts";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { ProviderSettingsActionsMenu } from "./ProviderSettingsActionsMenu.jsx";

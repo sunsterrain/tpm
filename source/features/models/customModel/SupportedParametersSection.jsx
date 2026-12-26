@@ -1,10 +1,10 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
 import { Trans } from "@lingui/react";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { HelpCircleIcon } from "../../../shared/icons/libraryIcons.js";
+import { HelpCircleIcon } from "../../../shared/icons/libraryIcons.ts";
 
 export function SupportedParametersSection({
   parameterDefinitions,

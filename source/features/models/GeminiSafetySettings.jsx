@@ -1,17 +1,17 @@
-import { labelClassName } from "./parameterLabelClass.js";
+import { labelClassName } from "./parameterLabelClass.ts";
 import { Trans, useLingui } from "@lingui/react";
 import { SafetySettingLink } from "./ui/SafetySettingLink.jsx";
-import { SAFETY_CATEGORIES } from "./geminiSafetyCategories.js";
-import { defaultModelParameters } from "./modelDefaults.js";
+import { SAFETY_CATEGORIES } from "./geminiSafetyCategories.ts";
+import { defaultModelParameters } from "./modelDefaults.ts";
 import { HintBlock } from "./ui/HintBlock.jsx";
 import { SafetyCategoryList, ParameterPresetGrid } from "./ModelParametersEditorElements.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
-import { GEMINI_SAFETY_THRESHOLDS } from "./geminiSafetyThresholds.js";
+import { GEMINI_SAFETY_THRESHOLDS } from "./geminiSafetyThresholds.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 export function GeminiSafetySettings({ safetySettings, readOnly, onPatchModelParameters }) {
   const { _, i18n } = useLingui();

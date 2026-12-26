@@ -1,5 +1,5 @@
 import { NoneText } from "./ui/NoneText.jsx";
-import { TRAINING_DATA_ACCESSIBILITY } from "../knowledge/knowledgeSources.js";
+import { TRAINING_DATA_ACCESSIBILITY } from "../knowledge/knowledgeSources.ts";
 import { Trans } from "@lingui/react";
 import { Column } from "../../shared/ui/Column.jsx";
 import { LabeledText } from "./ui/LabeledText.jsx";

@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { MfaProofFields } from "../account/MfaProofFields.jsx";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";

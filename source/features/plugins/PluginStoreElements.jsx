@@ -1,5 +1,5 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
-import { PLUGIN_PERMISSION_OPTIONS } from "../../shared/constants/ApplicationConstants.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
+import { PLUGIN_PERMISSION_OPTIONS } from "../../shared/constants/ApplicationConstants.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
@@ -7,7 +7,7 @@ import { ThemedBadge } from "../../shared/ui/ThemedBadge.jsx";
 import { AddPluginButton, SearchExpandButton } from "./PluginsElements.jsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { useLingui } from "@lingui/react";

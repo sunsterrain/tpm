@@ -6,8 +6,8 @@ import { useLingui, Trans } from "@lingui/react";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -30,9 +30,7 @@ const toProfileFormValues = (profile) => ({
 export function AccountProfileSection() {
   const { i18n, _: translate } = useLingui();
   const { user, loadUser } = useHostedUser();
-  const [profileDraft, setProfileDraft] = useState(() =>
-    toProfileFormValues(user?.profile),
-  );
+  const [profileDraft, setProfileDraft] = useState(() => toProfileFormValues(user?.profile));
   const [isSaving, setIsSaving] = useState(false);
   const [userMessage, setUserMessage] = useState(null);
   const [showValidation, setShowValidation] = useState(false);
@@ -40,8 +38,7 @@ export function AccountProfileSection() {
   const hasUnsavedChanges = PROFILE_FIELDS.some(
     (item) => profileDraft[item] !== profileFormValues[item],
   );
-  const hasFullName =
-    !!profileDraft.firstName.trim() && !!profileDraft.lastName.trim();
+  const hasFullName = !!profileDraft.firstName.trim() && !!profileDraft.lastName.trim();
   const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [isRetrying, setIsRetrying] = useState(false);
   const loadUserOrFail = async () => {
@@ -69,9 +66,7 @@ export function AccountProfileSection() {
     savedFormValuesRef.current = savedProfileValues;
     if (user) {
       setProfileDraft((previousState) =>
-        PROFILE_FIELDS.some(
-          (item) => previousState[item] !== savedFormValues[item],
-        )
+        PROFILE_FIELDS.some((item) => previousState[item] !== savedFormValues[item])
           ? previousState
           : savedProfileValues,
       );
@@ -106,9 +101,7 @@ export function AccountProfileSection() {
         });
         if (response.status >= 400) {
           const responseData = await response.json().catch(() => null);
-          setUserMessage(
-            responseData?.userMessage || i18n._(couldntSaveProfileMessage),
-          );
+          setUserMessage(responseData?.userMessage || i18n._(couldntSaveProfileMessage));
           return;
         }
         await loadUser();
@@ -126,10 +119,7 @@ export function AccountProfileSection() {
     }
   };
   return (
-    <section
-      data-element-id="account-profile-section"
-      aria-labelledby="account-profile-title"
-    >
+    <section data-element-id="account-profile-section" aria-labelledby="account-profile-title">
       <FormTitle id="account-profile-title">
         <Trans id="vERlcd" /* Profile */ />
       </FormTitle>

@@ -1,4 +1,4 @@
-import { ordered } from "./ordered.js";
+import { ordered } from "./ordered.ts";
 
 const TONE = {
   strong: "dark:text-white text-slate-900",

@@ -1,7 +1,7 @@
 import { ChatSelectionMenu } from "./ChatSelectionMenu.jsx";
 import { BulkChatActionsMenu } from "./BulkChatActionsMenu.jsx";
 
-import { useTextDirection } from "../../../i18n/useTextDirection.js";
+import { useTextDirection } from "../../../i18n/useTextDirection.ts";
 
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 

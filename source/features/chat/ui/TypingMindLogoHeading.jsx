@@ -1,5 +1,5 @@
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Box } from "../../../shared/ui/Box.jsx";
 import {

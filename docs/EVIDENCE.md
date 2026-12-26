@@ -330,3 +330,9 @@ Fixed: creating a passkey and passkey autofill called each other's library funct
 - `npm test` failed on the landing page because of how one CSS variable is written. The original has `'Inter', 'Inter Fallback'`, the built stylesheet `"Inter","Inter Fallback"`. The browser reports a custom property as typed, so every element that inherits it hashed differently. Swapping only the quotes on the original page changed every element in the same way. `scripts/appearance.mjs` now compares custom properties without regard to quote style and spacing; every other property is still compared strictly.
 - `npm run test-start` failed because no app was running. It now starts the app itself when port 3000 is free, and stops it afterwards. Passed here on an older build.
 - Development server compared with the original (not a build): chat 415 of 415 elements equal, dark phone 2,637 elements with only the random sparkles different, landing 2,519 elements with only the sparkles and two moving demo cards different. Development mode uses random numbers of its own and starts later, which moves those. The full `npm test` on a build is still to be run by the owner.
+
+The owner then ran `npm run test-all` on `tpm-rebuild-21.zip` and reported that every test passed.
+
+## Plain logic in TypeScript (2026-12-26)
+
+Digest `64799c4f45b085032fc5f37673ef4bf290853e391a667d815cf4b81d6057817a`. Run on this tree: `typecheck` 0 errors, `audit-source` 2876 files and 0 issues, orphans 0, `check-architecture`, `check-calls` 46530 names and 0 lost, `check-props` 38520 props and 0 lost, `check-missing-props` 0 missing. Running code compared with update 21: 708 files the same, 37 different, listed in HANDOFF section 24. The development server returned the start page (200) without compile errors. Not run: `build` and the whole `test-unit`. `test-all` was started by mistake against an older build and stopped; it says nothing about this tree.

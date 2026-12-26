@@ -13,13 +13,13 @@ import { $isListNode } from "@lexical/list";
 import { $isHeadingNode, $createHeadingNode } from "@lexical/rich-text";
 import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link";
 import { $setBlocksType } from "@lexical/selection";
-import { getBlockTypeOptions } from "./canvasHelpers.js";
+import { getBlockTypeOptions } from "./canvasHelpers.ts";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { TextStyleCard } from "./CanvasFormattingToolbarElements.jsx";
-import { useHiddenToolbarGroups } from "./useHiddenToolbarGroups.js";
-import { createToolbarActionGroups } from "./createToolbarActionGroups.js";
+import { useHiddenToolbarGroups } from "./useHiddenToolbarGroups.ts";
+import { createToolbarActionGroups } from "./createToolbarActionGroups.ts";
 
 export function CanvasFormattingToolbar({
   disabled,

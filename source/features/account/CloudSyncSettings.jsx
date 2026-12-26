@@ -6,10 +6,10 @@ import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 
 import { SmallWarningTriangleIcon } from "../../shared/icons/SmallWarningTriangleIcon.jsx";
 
-import { resolveI18nLocale } from "./accountHelpers.js";
+import { resolveI18nLocale } from "./accountHelpers.ts";
 import { ShareNodesIcon } from "../../shared/icons/ShareNodesIcon.jsx";
 
-import { useSession } from "../../services/sync/Session.js";
+import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
 
 import { Column } from "../../shared/ui/Column.jsx";

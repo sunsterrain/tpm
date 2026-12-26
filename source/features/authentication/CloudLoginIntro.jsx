@@ -1,4 +1,4 @@
-import { CloudIcon } from "../../shared/icons/libraryIcons.js";
+import { CloudIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { CheckedItem } from "./ui/CheckedItem.jsx";

@@ -1,4 +1,4 @@
-import { DEFAULT_HOST_CONFIG, ServerHostConfigContext } from "../services/api/serverHostConfig.js";
+import { DEFAULT_HOST_CONFIG, ServerHostConfigContext } from "../services/api/serverHostConfig.ts";
 
 export function ServerHostConfigProvider({ children, serverHostConfig }) {
   return (

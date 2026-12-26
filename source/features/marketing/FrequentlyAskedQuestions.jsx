@@ -1,4 +1,4 @@
-import { frequentlyAskedQuestions } from "./questionsAndAnswers.js";
+import { frequentlyAskedQuestions } from "./questionsAndAnswers.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";

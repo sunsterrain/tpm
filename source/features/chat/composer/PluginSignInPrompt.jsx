@@ -1,7 +1,7 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { DismissPluginAuthenticationSection } from "./ConversationBodyElements.jsx";
 import { i18n } from "@lingui/core";
-import { CloseSolidIcon } from "../../../shared/icons/libraryIcons.js";
+import { CloseSolidIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";

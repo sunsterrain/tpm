@@ -6,9 +6,9 @@ import {
   useComposerDraft,
   useMessageActions,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 
-import { getToolCallsFromMessage } from "../conversation/messages.js";
+import { getToolCallsFromMessage } from "../conversation/messages.ts";
 import { Trans } from "@lingui/react";
 import { ContextLengthLimitButton } from "../../models/ContextLengthLimitButton.jsx";
 import { ApiKeyProviders } from "../../providers/ApiKeyProviders.jsx";

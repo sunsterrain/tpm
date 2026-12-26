@@ -3,9 +3,9 @@ import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { LabeledCheckbox } from "../../../shared/ui/LabeledCheckbox.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { chatFilterRowClasses } from "./chatFilterRowClasses.js";
-import { chatFilterSectionHeaderClasses } from "./chatFilterSectionHeaderClasses.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { chatFilterRowClasses } from "./chatFilterRowClasses.ts";
+import { chatFilterSectionHeaderClasses } from "./chatFilterSectionHeaderClasses.ts";
 
 /** A collapsible, counted list of checkboxes in the chat filter (used for models and for tags). */
 export const ChatFilterChecklist = ({

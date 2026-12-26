@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 import { Trans } from "@lingui/react";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import { KeyFilledIcon, UnlockSolidIcon } from "../../shared/icons/libraryIcons.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { KeyFilledIcon, UnlockSolidIcon } from "../../shared/icons/libraryIcons.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { getApiKeyButtonVisibility } from "../providers/providerTools.js";
+import { getApiKeyButtonVisibility } from "../providers/providerTools.ts";
 import { ClearDataDialog } from "./ClearDataDialog.jsx";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { LicensePlanCard } from "./LicensePlanCard.jsx";

@@ -3,10 +3,10 @@ import { test } from "node:test";
 import { loadSource } from "./support/load-source.mjs";
 
 const plainReact = "export const useMemo = (make) => make(); export const useCallback = (callback) => callback;";
-const selection = await loadSource("features/models/modelSelection.js");
-const { useModelSelection } = await loadSource("features/models/useModelSelection.js", { react: plainReact });
-const { useModelPresetList } = await loadSource("features/models/picker/useModelPresetList.js", {
-  "modelPreferences.js": "export const useModelPresets = () => globalThis.presetState;",
+const selection = await loadSource("features/models/modelSelection.ts");
+const { useModelSelection } = await loadSource("features/models/useModelSelection.ts", { react: plainReact });
+const { useModelPresetList } = await loadSource("features/models/picker/useModelPresetList.ts", {
+  "modelPreferences.ts": "export const useModelPresets = () => globalThis.presetState;",
   "@lingui/core": "export const i18n = { _: ({ values }) => `Preset ${values.nextPresetNumber}` };",
   react: plainReact,
 });

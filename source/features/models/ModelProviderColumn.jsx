@@ -1,5 +1,5 @@
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ModelList } from "./ModelList.jsx";
 
 export function ModelProviderColumn({

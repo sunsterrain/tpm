@@ -1,12 +1,12 @@
 import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useState } from "react";
-import { useLicenseKey } from "./accountPreferences.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { DANGER_LINK_CLASS, DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { useLicenseKey } from "./accountPreferences.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { DANGER_LINK_CLASS, DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
-import { getAppStorage } from "../../services/storage/Storage.js";
-import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironment.js";
+import { getAppStorage } from "../../services/storage/Storage.ts";
+import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironment.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { RedFieldError } from "./ui/RedFieldError.jsx";

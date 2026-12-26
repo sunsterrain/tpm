@@ -1,12 +1,12 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ProviderSettingsCard } from "../providers/ProviderSettingsCard.jsx";
-import { translateApiSettingText } from "../providers/translateApiSettingText.js";
+import { translateApiSettingText } from "../providers/translateApiSettingText.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import {
   normalizeDraftSettings,
   getProvidedRequiredSettings,
   splitProviderSettings,
-} from "../providers/ProviderCatalog.js";
+} from "../providers/ProviderCatalog.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useCallback, useEffect, useState } from "react";

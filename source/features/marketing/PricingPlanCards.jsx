@@ -16,11 +16,11 @@ import {
   PlanLogoFrame,
   PlanFootnotes,
 } from "./PricingPlanItemElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { discountPercentage } from "./discountPercentage.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { discountPercentage } from "./discountPercentage.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Trans } from "@lingui/react";
-import { formatPrice } from "./PromotionPricingRules.js";
+import { formatPrice } from "./PromotionPricingRules.ts";
 import { PriceStrikeLine } from "./ui/PriceStrikeLine.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";

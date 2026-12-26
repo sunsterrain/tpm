@@ -1,11 +1,11 @@
-import { prepareTrainingFiles } from "./prepareTrainingFiles.js";
-import { saveAgent } from "./saveAgent.js";
-import { emptyAgentDefaults } from "../agentsPageHelpers.js";
-import { generateAgentFields } from "./generateAgentFields.js";
+import { prepareTrainingFiles } from "./prepareTrainingFiles.ts";
+import { saveAgent } from "./saveAgent.ts";
+import { emptyAgentDefaults } from "../agentsPageHelpers.ts";
+import { generateAgentFields } from "./generateAgentFields.ts";
 import { useEffect } from "react";
-import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.js";
-import { isDeepEqual } from "../../../shared/utils/data.js";
-import { createAgentSaver } from "./createAgentSaver.js";
+import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.ts";
+import { isDeepEqual } from "../../../shared/utils/data.ts";
+import { createAgentSaver } from "./createAgentSaver.ts";
 import { AgentAutoFillPanel } from "./AgentAutoFillPanel.jsx";
 
 export function useAgentEditorActions({

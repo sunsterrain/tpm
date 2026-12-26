@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { SelectedChatsActionBar } from "./SelectedChatsActionBar.jsx";
 import { SidebarNewChatRow } from "./SidebarNewChatRow.jsx";
 import { SidebarSearchBar } from "./SidebarSearchBar.jsx";
@@ -6,11 +6,11 @@ import { SidebarSearchBar } from "./SidebarSearchBar.jsx";
 import { ListLayoutIcon } from "../../../shared/icons/ListLayoutIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 
-import { CloseThinIcon } from "../../../shared/icons/libraryIcons.js";
-import { trackVercelEvent } from "../../account/accountHelpers.js";
+import { CloseThinIcon } from "../../../shared/icons/libraryIcons.ts";
+import { trackVercelEvent } from "../../account/accountHelpers.ts";
 
 import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
-import { nameToHexColor } from "../../../shared/utils/colors.js";
+import { nameToHexColor } from "../../../shared/utils/colors.ts";
 
 import { i18n } from "@lingui/core";
 
@@ -19,7 +19,7 @@ import { Text } from "../../../shared/ui/Text.jsx";
 
 import { Row } from "../../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.jsx";
 import {

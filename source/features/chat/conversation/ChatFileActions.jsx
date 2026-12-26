@@ -5,7 +5,7 @@ import { ChatFilesList } from "./ChatFilesList.jsx";
 import { SearchInput } from "../../../shared/ui/SearchInput.jsx";
 import { DatabaseIcon } from "../../../shared/icons/DatabaseIcon.jsx";
 
-import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.js";
+import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.ts";
 
 import {
   FILE_FILTER,
@@ -13,13 +13,13 @@ import {
   isMediaMimeType,
   toTimestamp,
   VIEW_GRID,
-} from "./chatFilesPanelHelpers.js";
+} from "./chatFilesPanelHelpers.ts";
 
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
-import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.js";
-import { defaultExportSelections } from "../../backup/dataTypes.js";
+import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.ts";
+import { defaultExportSelections } from "../../backup/dataTypes.ts";
 
-import { useSession } from "../../../services/sync/Session.js";
+import { useSession } from "../../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
@@ -28,7 +28,7 @@ import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import {
   ChatFilesFilterButton,

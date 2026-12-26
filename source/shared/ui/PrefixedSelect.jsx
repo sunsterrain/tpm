@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Text } from "./Text.jsx";
 import { Label } from "./Label.jsx";
 import { SelectSection } from "./SelectSection.jsx";
@@ -37,14 +37,7 @@ export function PrefixedSelect({
         containerClassName,
       )}
     >
-      <Text
-        noShrink
-        ps="4"
-        scale="base"
-        tone="soft"
-        nowrap
-        extraClassName="pointer-events-none"
-      >
+      <Text noShrink ps="4" scale="base" tone="soft" nowrap extraClassName="pointer-events-none">
         {labelPrefix}
       </Text>
       <select

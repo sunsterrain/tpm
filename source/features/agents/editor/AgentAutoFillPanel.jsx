@@ -1,6 +1,6 @@
 import { AgentsEditorAutoFillButton } from "./AgentsEditorAutoFillButton.jsx";
-import { SpinnerIcon, MagicWandDuotoneIcon } from "../../../shared/icons/libraryIcons.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { SpinnerIcon, MagicWandDuotoneIcon } from "../../../shared/icons/libraryIcons.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Listbox } from "@headlessui/react";
 import { AgentsEditorAutoFillModelButton } from "./AgentsEditorAutoFillModelButton.jsx";

@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 import { MessageAvatar } from "../../conversation/MessageAvatar.jsx";
-import { combineResponses } from "../actions/combineResponses.js";
-import { addModelResponse } from "../actions/addModelResponse.js";
-import { replyToResponse } from "../actions/replyToResponse.js";
-import { regenerateResponseReply } from "../actions/regenerateResponseReply.js";
-import { usePluginLookup } from "./usePluginLookup.js";
+import { combineResponses } from "../actions/combineResponses.ts";
+import { addModelResponse } from "../actions/addModelResponse.ts";
+import { replyToResponse } from "../actions/replyToResponse.ts";
+import { regenerateResponseReply } from "../actions/regenerateResponseReply.ts";
+import { usePluginLookup } from "./usePluginLookup.ts";
 
 export function useResponseActions({
   allPlugins,

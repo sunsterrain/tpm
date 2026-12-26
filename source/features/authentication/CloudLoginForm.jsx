@@ -15,7 +15,7 @@ import { BoldErrorMessage } from "../../shared/ui/layout/BoldErrorMessage.jsx";
 import { CompactPrimaryButton } from "./ui/CompactPrimaryButton.jsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.jsx";
 import { FasterLoginWithPasskeysSection } from "./CloudLoginFormElements.jsx";
-import { useCloudLogin } from "./useCloudLogin.js";
+import { useCloudLogin } from "./useCloudLogin.ts";
 
 export function CloudLoginForm({
   onLoggedIn,

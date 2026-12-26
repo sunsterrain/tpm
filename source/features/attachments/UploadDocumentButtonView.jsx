@@ -1,11 +1,11 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { forwardRef, memo, useImperativeHandle, useRef, useState } from "react";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
-import { saveBlob } from "../../services/storage/ChatStorage.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
-import { filesToAttachments } from "./AttachmentContentBuilders.js";
+import { saveBlob } from "../../services/storage/ChatStorage.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
+import { filesToAttachments } from "./AttachmentContentBuilders.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";

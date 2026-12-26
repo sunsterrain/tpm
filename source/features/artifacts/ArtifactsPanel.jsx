@@ -7,19 +7,19 @@ import { MenuItem } from "@headlessui/react";
 
 import { i18n } from "@lingui/core";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { PluginIdentity } from "../plugins/PluginIdentity.js";
+import { PluginIdentity } from "../plugins/PluginIdentity.ts";
 import { useCallback, useMemo } from "react";
 import {
   BUTTON_BASE_CLASS,
   TAB_BUTTON_HOVER_CLASS,
   MENU_ITEM_CLASS,
-} from "../../shared/ui/TabButtonStyles.js";
+} from "../../shared/ui/TabButtonStyles.ts";
 import { createMarkdownComponents } from "../chat/conversation/markdown/createMarkdownComponents.jsx";
 
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuTrigger } from "../../shared/ui/MenuTrigger.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { MutedChevronDown } from "../../shared/ui/icons/MutedChevronDown.jsx";

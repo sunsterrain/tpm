@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 import { useEffect, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { DemoMessageBubble } from "./ui/DemoMessageBubble.jsx";

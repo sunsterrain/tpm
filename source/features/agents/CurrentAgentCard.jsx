@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import {
   CurrentCharacterCard,
   ChangeAiAgentColumn,
@@ -9,12 +9,12 @@ import {
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { i18n } from "@lingui/core";
-import { iconButtonClasses } from "./ui/iconButtonClasses.js";
+import { iconButtonClasses } from "./ui/iconButtonClasses.ts";
 import { SwapArrowsIcon } from "../../shared/icons/SwapArrowsIcon.jsx";
 import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { smallLabelClasses } from "./ui/smallLabelClasses.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { smallLabelClasses } from "./ui/smallLabelClasses.ts";
 import { SpeakerWavesIcon } from "../../shared/icons/SpeakerWavesIcon.jsx";
 import { Trans } from "@lingui/react";
 import { AgentMemoriesPopover } from "./AgentMemoriesPopover.jsx";

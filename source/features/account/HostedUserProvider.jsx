@@ -1,10 +1,10 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import Cookies from "js-cookie";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { decodeJwtOrNull } from "../plugins/toolboxHelpers.js";
-import { clearAllStorageEntries } from "../../services/storage/legacyStorage.js";
-import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
-import { tryAgainLaterMessage } from "../../shared/constants/errorMessages.js";
+import { decodeJwtOrNull } from "../plugins/toolboxHelpers.ts";
+import { clearAllStorageEntries } from "../../services/storage/legacyStorage.ts";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
+import { tryAgainLaterMessage } from "../../shared/constants/errorMessages.ts";
 
 const HostedUserContext = createContext();
 export function HostedUserProvider({ children }) {

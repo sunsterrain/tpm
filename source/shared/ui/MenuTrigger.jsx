@@ -1,6 +1,6 @@
 import { MenuButton } from "@headlessui/react";
-import { ordered } from "./ordered.js";
-import { BUTTON_LOOKS } from "./buttonLooks.js";
+import { ordered } from "./ordered.ts";
+import { BUTTON_LOOKS } from "./buttonLooks.ts";
 
 // The button that opens a menu, with the looks of Button.
 // Every other prop goes to MenuButton.

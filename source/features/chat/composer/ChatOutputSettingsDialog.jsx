@@ -1,5 +1,5 @@
-import { useComposerDraft, useComposerTools, useChatPanels } from "./context/composerContexts.js";
-import { composerActionButtonClasses } from "./composerActionButtonClasses.js";
+import { useComposerDraft, useComposerTools, useChatPanels } from "./context/composerContexts.ts";
+import { composerActionButtonClasses } from "./composerActionButtonClasses.ts";
 import { OutputSettingsDialog } from "./OutputSettingsDialog.jsx";
 
 /** Format, tone, style and language of the answers in this chat. */

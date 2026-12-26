@@ -5,15 +5,15 @@ import {
   useContextSummarySettings,
   useFinalizeResponseSettings,
   useSideChatSettings,
-} from "../chat/chatPreferences.js";
+} from "../chat/chatPreferences.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useInstalledModels } from "../models/useInstalledModels.js";
+import { useInstalledModels } from "../models/useInstalledModels.ts";
 import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,
   FINALIZE_RESPONSES_PROMPT,
-} from "../../shared/constants/ApplicationConstants.js";
-import { chatTitlePrompt } from "../chat/generation/prompts.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+} from "../../shared/constants/ApplicationConstants.ts";
+import { chatTitlePrompt } from "../chat/generation/prompts.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { i18n } from "@lingui/core";
 import { TitleGenerationSettings } from "./TitleGenerationSettings.jsx";
 import { ContextSummarySettings } from "./ContextSummarySettings.jsx";

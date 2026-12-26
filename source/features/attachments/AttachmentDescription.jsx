@@ -1,5 +1,5 @@
 import { CharactersCard } from "./AttachmentItemElements.jsx";
-import { formatBytes } from "../../shared/utils/text.js";
+import { formatBytes } from "../../shared/utils/text.ts";
 import { Trans } from "@lingui/react";
 
 export function AttachmentDescription({

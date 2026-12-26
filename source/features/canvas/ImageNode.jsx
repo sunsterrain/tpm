@@ -1,6 +1,7 @@
 import { $applyNodeReplacement, DecoratorNode } from "lexical";
 import { ImageAltTextToggle } from "../chat/conversation/ImageAltTextToggle.jsx";
 
+/** @param {{ altText: any, src: any, key?: any }} image */
 export function $createImageNode({ altText, src, key }) {
   return $applyNodeReplacement(new ImageNode(src, altText, key));
 }

@@ -1,11 +1,11 @@
 import { ChatMinimapMessages } from "./ChatMinimapMessages.jsx";
 
-import { useDebouncedState } from "../../../shared/hooks/useDebouncedState.js";
+import { useDebouncedState } from "../../../shared/hooks/useDebouncedState.ts";
 
 import { ChatTitleRegeneration } from "../history/ChatTitleRegeneration.jsx";
-import { getMessageText } from "./messageText.js";
+import { getMessageText } from "./messageText.ts";
 
-import { useInstalledModels } from "../../models/useInstalledModels.js";
+import { useInstalledModels } from "../../models/useInstalledModels.ts";
 import { i18n } from "@lingui/core";
 
 import { useEffect, useMemo, useRef, useState } from "react";

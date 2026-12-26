@@ -4,15 +4,15 @@ import {
   exportSectionDataGroups,
   ZipBatchWriter,
   collectBlobEntries,
-} from "./settingsPanelHelpers.js";
-import { IS_TYPINGMIND_MAC_APP } from "../../shared/utils/browser.js";
+} from "./settingsPanelHelpers.ts";
+import { IS_TYPINGMIND_MAC_APP } from "../../shared/utils/browser.ts";
 import { format } from "date-fns";
-import { getAllBlobIDs, getBlob } from "../../services/storage/ChatStorage.js";
-import { fetchPresignedBlob } from "../attachments/PresignedResourceFetch.js";
-import { ObjectPathPatcher } from "../../shared/utils/ObjectPathPatcher.js";
-import { splitIntoExportParts } from "./splitIntoExportParts.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { SaveDownloadIcon } from "../../shared/icons/libraryIcons.js";
+import { getAllBlobIDs, getBlob } from "../../services/storage/ChatStorage.ts";
+import { fetchPresignedBlob } from "../attachments/PresignedResourceFetch.ts";
+import { ObjectPathPatcher } from "../../shared/utils/ObjectPathPatcher.ts";
+import { splitIntoExportParts } from "./splitIntoExportParts.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { SaveDownloadIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 
 export function ExportSelectionPanel({

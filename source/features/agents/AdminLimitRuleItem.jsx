@@ -1,16 +1,16 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { Label } from "../../shared/ui/Label.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
-import { limitRuleTypeOptions, limitTimeUnits } from "./agentsPageHelpers.js";
+import { limitRuleTypeOptions, limitTimeUnits } from "./agentsPageHelpers.ts";
 import {
   LIMIT_CHECK_IN,
   MAX_TIME_VALUE_BY_UNIT,
   LIMIT_TIME_UNIT,
-} from "../account/UsageLimitUtilities.js";
+} from "../account/UsageLimitUtilities.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";

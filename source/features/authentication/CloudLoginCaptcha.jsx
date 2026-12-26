@@ -1,4 +1,4 @@
-import { resolveApiOrigin } from "../../services/api/appUrls.js";
+import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { preconnect } from "react-dom";
@@ -7,12 +7,7 @@ import { ErrorMessage } from "../../shared/ui/ErrorMessage.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { CloudLoginCaptchaPopupButton } from "./CloudLoginCaptchaPopupButton.jsx";
 
-export function CloudLoginCaptcha({
-  onVerify,
-  onOff,
-  onError,
-  refreshKey = 0,
-}) {
+export function CloudLoginCaptcha({ onVerify, onOff, onError, refreshKey = 0 }) {
   const { _ } = useLingui();
   const [captchaURL, setCaptchaURL] = useState(null);
   const iframeRef = useRef(null);
@@ -20,9 +15,7 @@ export function CloudLoginCaptcha({
   const [captchaStatus, setCaptchaStatus] = useState("loading");
   const [height, setHeight] = useState(0);
   useEffect(() => {
-    setCaptchaURL(
-      new URL(`${resolveApiOrigin()}/captcha-frame`, window.location.href),
-    );
+    setCaptchaURL(new URL(`${resolveApiOrigin()}/captcha-frame`, window.location.href));
   }, []);
   if (captchaURL) {
     preconnect(captchaURL.origin);
@@ -31,13 +24,9 @@ export function CloudLoginCaptcha({
   useEffect(() => {
     onVerify("");
     setHeight(0);
-    setCaptchaStatus((previousText) =>
-      previousText === "blocked" ? previousText : "loading",
-    );
+    setCaptchaStatus((previousText) => (previousText === "blocked" ? previousText : "loading"));
     const timeoutID = setTimeout(() => {
-      setCaptchaStatus((previousText) =>
-        previousText === "loading" ? "blocked" : previousText,
-      );
+      setCaptchaStatus((previousText) => (previousText === "loading" ? "blocked" : previousText));
     }, 8000);
     return () => clearTimeout(timeoutID);
   }, [onVerify, refreshKey]);
@@ -58,26 +47,19 @@ export function CloudLoginCaptcha({
         return;
       }
       if (status === "ready") {
-        setCaptchaStatus((previousText) =>
-          previousText === "blocked" ? previousText : "ready",
-        );
+        setCaptchaStatus((previousText) => (previousText === "blocked" ? previousText : "ready"));
       }
       if (status === "error") {
         setCaptchaStatus("error");
         onVerify("");
         onError?.();
       }
-      if (
-        typeof height == "number" &&
-        messageEvent.source === iframeRef.current?.contentWindow
-      ) {
+      if (typeof height == "number" && messageEvent.source === iframeRef.current?.contentWindow) {
         setHeight(height);
       }
       if (typeof token == "string") {
         if (token) {
-          setCaptchaStatus((previousText) =>
-            previousText === "error" ? "ready" : previousText,
-          );
+          setCaptchaStatus((previousText) => (previousText === "error" ? "ready" : previousText));
         }
         onVerify(token);
       }
@@ -123,9 +105,7 @@ export function CloudLoginCaptcha({
       ) : null}
       {captchaStatus === "error" ? (
         <ErrorMessage role="alert" mt="2">
-          <Trans
-            id="cPEOrV" /* Verification could not load. Please refresh this page. */
-          />
+          <Trans id="cPEOrV" /* Verification could not load. Please refresh this page. */ />
         </ErrorMessage>
       ) : null}
     </Stack>

@@ -8,11 +8,11 @@ import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
-import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.js";
+import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.ts";
 
 import { Stack } from "../../../shared/ui/Stack.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import {
   AttachmentErrorMessage,
   AttachmentToolbar,

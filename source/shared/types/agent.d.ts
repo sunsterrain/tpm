@@ -1,9 +1,9 @@
-import type { DateValue } from "./attachment";
+import type { ContentPart, DateValue } from "./attachment";
 import type { Message } from "./message";
 import type { ModelParameters } from "./model";
 import type { DynamicContextEndpoint } from "./plugin";
 
-/** An AI agent. Older code and saved data call it a "character". Defaults are in features/agents/agentsPageHelpers.js. */
+/** An AI agent. Older code and saved data call it a "character". Defaults are in features/agents/agentsPageHelpers.ts. */
 export interface Agent {
   id: string;
   title: string;
@@ -14,7 +14,7 @@ export interface Agent {
   /** Replace the general system instruction instead of adding to it. */
   overrideSystemInstruction?: boolean;
   categories?: string[];
-  conversationStarters?: unknown[];
+  conversationStarters?: any[];
   pinned?: boolean;
   temporaryChatByDefault?: boolean;
   memoryEnabled?: boolean;
@@ -24,13 +24,13 @@ export interface Agent {
   isEnforceDefaultModel?: boolean;
   modelParameters?: Partial<ModelParameters>;
   isEnforceModelParameters?: boolean;
-  assignedPlugins?: Record<string, unknown>;
+  assignedPlugins?: Record<string, any>;
   isEnforceAssignedPlugins?: boolean;
-  speechSettings?: Record<string, unknown>;
+  speechSettings?: Record<string, any>;
   isEnforceSpeechSettings?: boolean;
 
   trainingExamples?: Array<Partial<Message>>;
-  trainingFiles?: unknown[];
+  trainingFiles?: ContentPart[];
   trainingDataTags?: string[];
   /** The spelling is part of the saved data, so it can't be corrected here. */
   trainingDataAcessibility?: string;
@@ -38,7 +38,7 @@ export interface Agent {
 
   userTags?: string[];
   isExcludedForUserTags?: boolean;
-  appliedLimits?: unknown[];
+  appliedLimits?: any[];
   sourceID?: string;
   createdAt?: DateValue;
   syncedAt?: DateValue | null;

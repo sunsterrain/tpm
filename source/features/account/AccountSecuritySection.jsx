@@ -1,13 +1,13 @@
-import { useRequestPending } from "./useRequestPending.js";
-import { useRecoveryCodesListener } from "./useRecoveryCodesListener.js";
-import { describeSecurityStatus } from "./securityStatus.js";
+import { useRequestPending } from "./useRequestPending.ts";
+import { useRecoveryCodesListener } from "./useRecoveryCodesListener.ts";
+import { describeSecurityStatus } from "./securityStatus.ts";
 import {
   applyRecoveryCodesFromRequest,
   clearCachedRecoveryCodes,
   getCachedRecoveryCodes,
   setSignedInUserID,
-} from "./recoveryCodesRequestState.js";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+} from "./recoveryCodesRequestState.ts";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { AccountSecurityCard } from "./security/AccountSecurityCard.jsx";
 import { VerifyIdentityPanel } from "./security/VerifyIdentityPanel.jsx";
 import { MfaRecoveryCodesPanel } from "./MfaRecoveryCodesPanel.jsx";
@@ -17,10 +17,10 @@ import { useEffect, useRef, useState } from "react";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { isPasskeySupported } from "../authentication/MfaVerificationForm.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { useMfaStatus } from "./useMfaStatus.js";
-import { useSecurityViewScroll } from "./useSecurityViewScroll.js";
-import { useSecurityRequests } from "./useSecurityRequests.js";
-import { createSetupHandlers } from "./security/createSetupHandlers.js";
+import { useMfaStatus } from "./useMfaStatus.ts";
+import { useSecurityViewScroll } from "./useSecurityViewScroll.ts";
+import { useSecurityRequests } from "./useSecurityRequests.ts";
+import { createSetupHandlers } from "./security/createSetupHandlers.ts";
 import { SecurityOverviewView } from "./security/SecurityOverviewView.jsx";
 import { MfaSetupViews } from "./security/MfaSetupViews.jsx";
 import { MethodManagementViews } from "./security/MethodManagementViews.jsx";

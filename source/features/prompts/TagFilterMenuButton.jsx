@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { useMemo, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../../shared/ui/Text.jsx";

@@ -1,21 +1,18 @@
 import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
 import { useCallback } from "react";
-import LocalizedRouteUtilities from "./LocalizedRouteUtilities.js";
-import { resolveStoredLocale, syncSiteLocaleCookie } from "./LocaleCookie.js";
-import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.js";
-import SpriteSheetManifest from "../shared/icons/SpriteSheetManifest.js";
+import LocalizedRouteUtilities from "./LocalizedRouteUtilities.ts";
+import { resolveStoredLocale, syncSiteLocaleCookie } from "./LocaleCookie.ts";
+import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.ts";
+import SpriteSheetManifest from "../shared/icons/SpriteSheetManifest.ts";
 
 export function useSiteLocale() {
   const router = useRouter();
-  const pageLocale = SiteLocaleAndPathUtilities.getSiteLocaleFromPath(
-    router.asPath,
+  const pageLocale = SiteLocaleAndPathUtilities.getSiteLocaleFromPath(router.asPath);
+  const [pathname] = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(router.asPath).split(
+    /[?#]/,
   );
-  const [pathname] = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(
-    router.asPath,
-  ).split(/[?#]/);
-  const isMarketingPage =
-    SiteLocaleAndPathUtilities.isLocalizedMarketingPath(pathname);
+  const isMarketingPage = SiteLocaleAndPathUtilities.isLocalizedMarketingPath(pathname);
   const { i18n } = useLingui();
   const locale = i18n.locale;
   const localizeHref = useCallback(
@@ -26,8 +23,7 @@ export function useSiteLocale() {
     [pageLocale, locale],
   );
   const rememberPageLocale = useCallback(() => {
-    const matches =
-      pageLocale !== SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
+    const matches = pageLocale !== SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
     if (isMarketingPage && (matches || !resolveStoredLocale())) {
       syncSiteLocaleCookie(pageLocale);
     }
@@ -43,18 +39,9 @@ export function useSiteLocale() {
 export function SpriteImage({ src, alt = "", className }) {
   const image = SpriteSheetManifest.images[src];
   if (!image)
-    return (
-      <img
-        src={src}
-        alt={alt}
-        className={className}
-        loading="lazy"
-        decoding="async"
-      />
-    );
+    return <img src={src} alt={alt} className={className} loading="lazy" decoding="async" />;
   const [sheetIndex, spriteX, spriteY] = image;
-  const { url, width, height, imageWidth, imageHeight } =
-    SpriteSheetManifest.sheets[sheetIndex];
+  const { url, width, height, imageWidth, imageHeight } = SpriteSheetManifest.sheets[sheetIndex];
   return (
     <span
       role={alt ? "img" : undefined}

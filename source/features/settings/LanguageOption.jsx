@@ -1,5 +1,5 @@
 import { LocaleFlag } from "../../i18n/LocaleFlag.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { TruncatedCaption } from "../../shared/ui/text/TruncatedCaption.jsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.jsx";

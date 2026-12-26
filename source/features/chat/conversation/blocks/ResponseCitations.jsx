@@ -1,6 +1,6 @@
 import { Text } from "../../../../shared/ui/Text.jsx";
 import { useState } from "react";
-import { IsHttpUrl } from "../../../../shared/utils/IsHttpUrl.js";
+import { IsHttpUrl } from "../../../../shared/utils/IsHttpUrl.ts";
 import { Trans } from "@lingui/react";
 import { Row } from "../../../../shared/ui/Row.jsx";
 import {

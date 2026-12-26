@@ -1,0 +1,21 @@
+const items = ["/self-hosted-ai", "/guide", "/tools", "/plugins", "/skills", "/mcp", "/characters"];
+
+const OTHER_MARKETING_PATHS = [
+  "/faqs",
+  "/self-host-guide",
+  "/apps",
+  "/home",
+  "/chatgptbot",
+  "/contact",
+];
+
+export const BUY_PATH = "/buy";
+export const getSaleBannerDismissedKey = (promotionId: any) =>
+  `tm-sale-banner-dismissed:${promotionId}`;
+
+export const isMarketingRoute = (text: string) => {
+  if (!text) return false;
+  const isKnownPath = OTHER_MARKETING_PATHS.includes(text);
+  const isInKnownSection = items.some((item) => text === item || text.startsWith(`${item}/`));
+  return isKnownPath || isInKnownSection;
+};

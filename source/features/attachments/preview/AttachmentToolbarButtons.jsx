@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 
 import { DownloadIcon } from "../../../shared/icons/DownloadIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
@@ -8,9 +8,9 @@ import { EyeIcon } from "../../../shared/icons/EyeIcon.jsx";
 
 import { i18n } from "@lingui/core";
 
-import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.js";
+import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.ts";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Anchor } from "../../../shared/ui/Anchor.jsx";
 import { Button } from "../../../shared/ui/Button.jsx";
 

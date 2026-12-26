@@ -1,10 +1,10 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.js";
-import { useUserCharacters } from "./useUserCharacters.js";
+import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.ts";
+import { useUserCharacters } from "./useUserCharacters.ts";
 import { Combobox, ComboboxOption } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

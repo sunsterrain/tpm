@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { MultiResponseTitle, DeleteText } from "./ResponseItemElements.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -11,7 +11,7 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { ResponseToolButton } from "../ui/ResponseToolButton.jsx";
 import { NarrowResponseIcon } from "./NarrowResponseIcon.jsx";
 import { WidenResponseIcon } from "./WidenResponseIcon.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { SidebarIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";

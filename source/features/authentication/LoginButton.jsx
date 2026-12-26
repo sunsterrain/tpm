@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "../organization/OrganizationLogin.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";

@@ -1,5 +1,5 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { DANGER_LINK_CLASS } from "../../../shared/ui/AccountFormStyles.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { DANGER_LINK_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { TermLabel } from "../ui/TermLabel.jsx";

@@ -1,7 +1,7 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useLingui } from "@lingui/react";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { SlidersIcon } from "../../shared/icons/SlidersIcon.jsx";
 import { SunIcon } from "../../shared/icons/SunIcon.jsx";

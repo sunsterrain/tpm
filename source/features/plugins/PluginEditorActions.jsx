@@ -1,6 +1,6 @@
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice.jsx";
-import { WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { Trans, useLingui } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";

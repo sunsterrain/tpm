@@ -1,9 +1,9 @@
 // Moves code between modules of the hand-maintained source and repairs every import.
 // Used from small plan files (see scripts/refactors/); it never runs as part of a build.
 //   const project = openProject("source");
-//   project.merge("shared/utils/browser.js", ["modules/.../isMacOS.jsx", ...]);   whole files into one
+//   project.merge("shared/utils/browser.ts", ["modules/.../isMacOS.jsx", ...]);   whole files into one
 //   project.move("modules/ChatPage.jsx", ["useModelPresets"], "features/models/useModelPresets.js");
-//   project.rename("shared/utils/browser.js", { oldName: "newName" });
+//   project.rename("shared/utils/browser.ts", { oldName: "newName" });
 //   project.bypass("modules/ChatUtilities.jsx");   importers go straight to the file behind a re-export
 //   project.save();
 import fs from "node:fs";

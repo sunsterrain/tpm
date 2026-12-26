@@ -1,10 +1,4 @@
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import {
   postMessageToIframe,
   VIEWER_READY_EVENT,
@@ -12,8 +6,8 @@ import {
   VIEWER_LOADED_EVENT,
   toPositivePageCount,
   VIEWER_PAGE_EVENT,
-} from "../documentPreviewHelpers.js";
-import { getDocumentPreviewLabels } from "./getDocumentPreviewLabels.js";
+} from "../documentPreviewHelpers.ts";
+import { getDocumentPreviewLabels } from "./getDocumentPreviewLabels.ts";
 
 function getViewerMessage(messageData) {
   switch (messageData?.type) {
@@ -64,11 +58,7 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
   );
   useEffect(() => {
     const handleMessage = (messageEvent) => {
-      if (
-        !iframeRef.current ||
-        messageEvent.source !== iframeRef.current.contentWindow
-      )
-        return;
+      if (!iframeRef.current || messageEvent.source !== iframeRef.current.contentWindow) return;
       const viewerMessage = getViewerMessage(messageEvent.data);
       if (viewerMessage?.type === VIEWER_READY_EVENT) {
         setIsViewerReady(true);
@@ -107,9 +97,7 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
             type: "tm-document-viewer-file",
             data: result,
             labels,
-            theme: document.documentElement.classList.contains("dark")
-              ? "dark"
-              : "light",
+            theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
           },
           transfer: [result],
         });

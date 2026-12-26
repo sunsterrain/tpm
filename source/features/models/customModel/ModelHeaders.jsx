@@ -2,10 +2,10 @@ import { GatewayOptionsField } from "./GatewayOptionsField.jsx";
 
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
-import { modelInputClasses, customParamTypeOptions } from "../modelsHelpers.js";
+import { modelInputClasses, customParamTypeOptions } from "../modelsHelpers.ts";
 import { v4 as uuidv4 } from "uuid";
-import { CloseBoldIcon, PlusSolidIcon } from "../../../shared/icons/libraryIcons.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { CloseBoldIcon, PlusSolidIcon } from "../../../shared/icons/libraryIcons.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";

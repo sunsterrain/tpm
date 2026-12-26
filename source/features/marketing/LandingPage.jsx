@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LandingPromotionDialog } from "./LandingPromotionDialog.jsx";
 import { LandingHighlightsPanel } from "./LandingHighlightsPanel.jsx";
 
@@ -10,15 +10,15 @@ import { LandingWhyTypingMindSection } from "./LandingWhyTypingMindSection.jsx";
 
 import { LandingBuyLicenseButton } from "./LandingBuyLicenseButton.jsx";
 import { LandingReviewsSection } from "./LandingReviewsSection.jsx";
-import { featureGroups } from "./featureGroups.js";
+import { featureGroups } from "./featureGroups.ts";
 
 import { LandingSectionSpacer } from "./LandingSectionSpacer.jsx";
 
-import { landingCustomerLogos } from "./landingCustomerLogos.js";
+import { landingCustomerLogos } from "./landingCustomerLogos.ts";
 
 import { SpriteImage, useSiteLocale } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { trackVercelEvent } from "../account/accountHelpers.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { trackVercelEvent } from "../account/accountHelpers.ts";
 import { useLingui, Trans } from "@lingui/react";
 
 import { LandingSaleBannerButton } from "./LandingSaleBannerButton.jsx";

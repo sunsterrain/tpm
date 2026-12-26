@@ -1,21 +1,21 @@
 import { ModelsTabContent } from "./ModelsTabContent.jsx";
 import { i18n } from "@lingui/core";
 import { useMemo, useState } from "react";
-import { defaultModelId } from "./modelDefaults.js";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { defaultModelId } from "./modelDefaults.ts";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useInstalledModels } from "./useInstalledModels.js";
+import { useInstalledModels } from "./useInstalledModels.ts";
 import {
   CUSTOM_PROVIDER,
   resolveProviderEndpoints,
   getDefaultProviderSettings,
   testProviderConnection,
-} from "../providers/ProviderCatalog.js";
-import { useProviders } from "../providers/useProviders.js";
-import { useGenerator } from "../chat/generation/useGenerator.js";
+} from "../providers/ProviderCatalog.ts";
+import { useProviders } from "../providers/useProviders.ts";
+import { useGenerator } from "../chat/generation/useGenerator.ts";
 import { ModelParameterOverrides } from "./ModelParameterOverrides.jsx";
-import { useCustomModels, useModelsSettings, useDefaultModel } from "./modelPreferences.js";
-import { useProviderSettings } from "../providers/providerPreferences.js";
+import { useCustomModels, useModelsSettings, useDefaultModel } from "./modelPreferences.ts";
+import { useProviderSettings } from "../providers/providerPreferences.ts";
 
 function ModelInfoView({ modelInfo }) {
   const id = modelInfo.id;

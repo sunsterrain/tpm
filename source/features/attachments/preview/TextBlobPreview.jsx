@@ -3,9 +3,9 @@ import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
   MARKDOWN_COMPONENTS,
-} from "../../chat/conversation/MessageRendering.js";
+} from "../../chat/conversation/MessageRendering.ts";
 import { MathRenderer } from "../../../shared/ui/MathRenderer.jsx";
-import { formatBytes } from "../../../shared/utils/text.js";
+import { formatBytes } from "../../../shared/utils/text.ts";
 import { Trans } from "@lingui/react";
 import { Highlight } from "../../chat/conversation/Highlight.jsx";
 import {

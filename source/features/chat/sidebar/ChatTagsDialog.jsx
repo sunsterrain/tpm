@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useChatUniqueTags } from "../history/chatListPreferences.js";
+import { useChatUniqueTags } from "../history/chatListPreferences.ts";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";

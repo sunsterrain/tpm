@@ -1,6 +1,6 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { DataAnalysisIcon } from "../../shared/icons/DataAnalysisIcon.jsx";
-import { options } from "./pluginOAuthCredentialsFormConstants.js";
+import { options } from "./pluginOAuthCredentialsFormConstants.ts";
 import { FormatIconFrame } from "./PluginOAuthCredentialsFormElements.jsx";
 import { StackedCopyIcon } from "../../shared/icons/StackedCopyIcon.jsx";
 import { TableIcon } from "../../shared/icons/TableIcon.jsx";

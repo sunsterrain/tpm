@@ -1,8 +1,8 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { BookIcon } from "../../shared/icons/BookIcon.jsx";
 import { useMemo, useState } from "react";
 import { MemoryDetailDialog } from "./MemoryDetailDialog.jsx";
-import { getMemoryTitleAndDescription } from "./memoryCommandRuntimeHelpers.js";
+import { getMemoryTitleAndDescription } from "./memoryCommandRuntimeHelpers.ts";
 import { Popover } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -11,10 +11,7 @@ import { PopoverTrigger } from "../../shared/ui/PopoverTrigger.jsx";
 import { ItemsPopoverCard } from "../../shared/ui/menus/ItemsPopoverCard.jsx";
 import { PopoverEmptyNote } from "../../shared/ui/text/PopoverEmptyNote.jsx";
 import { PopoverItemButton } from "../../shared/ui/buttons/PopoverItemButton.jsx";
-import {
-  AgentMemoriesList,
-  MemoriesText,
-} from "./AgentMemoriesPopoverElements.jsx";
+import { AgentMemoriesList, MemoriesText } from "./AgentMemoriesPopoverElements.jsx";
 
 export function AgentMemoriesPopover({ memories = [], showCount = false }) {
   const [memory, setMemory] = useState(null);
@@ -28,10 +25,7 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
   );
   return (
     <>
-      <Popover
-        data-element-id="agent-memories-popover"
-        className="relative inline-flex"
-      >
+      <Popover data-element-id="agent-memories-popover" className="relative inline-flex">
         {showCount ? (
           <PopoverTrigger
             data-element-id="agent-memories-count-button"
@@ -90,9 +84,7 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
             <span>
               <Trans id="QCEzof" /* Memories */ />
             </span>
-            {items.length > 0 ? (
-              <Text tone="faint">({items.length})</Text>
-            ) : null}
+            {items.length > 0 ? <Text tone="faint">({items.length})</Text> : null}
           </MemoriesText>
           {items.length === 0 ? (
             <PopoverEmptyNote>

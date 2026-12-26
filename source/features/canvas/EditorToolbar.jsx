@@ -4,7 +4,7 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { $getSelection, $isRangeSelection, $createRangeSelection, $setSelection } from "lexical";
 import { $convertToMarkdownString, $convertFromMarkdownString } from "@lexical/markdown";
 
-import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.js";
+import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.ts";
 
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";

@@ -1,13 +1,13 @@
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { AccountSecuritySection } from "./AccountSecuritySection.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { MFA_OPEN_SECURITY_SESSION_KEY } from "../authentication/MfaVerificationForm.jsx";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useCallback, useState } from "react";
-import { useMfaVerificationStatus } from "../authentication/useMfaVerificationStatus.js";
+import { useMfaVerificationStatus } from "../authentication/useMfaVerificationStatus.ts";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { DialogTitleText } from "../../shared/ui/DialogTitleText.jsx";
 

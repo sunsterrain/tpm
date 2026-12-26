@@ -2,9 +2,9 @@ import { PromptEditorTitleBar } from "./PromptEditorTitleBar.jsx";
 import { PromptDetailsFields } from "./PromptDetailsFields.jsx";
 import { PromptOrganizationFields } from "./PromptOrganizationFields.jsx";
 
-import { EMPTY_TAGS, EMPTY_USER_TAGS } from "./promptsPageHelpers.js";
+import { EMPTY_TAGS, EMPTY_USER_TAGS } from "./promptsPageHelpers.ts";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useMemo, useRef, useState } from "react";

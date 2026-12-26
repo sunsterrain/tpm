@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { MessageItem } from "../MessageContent.jsx";

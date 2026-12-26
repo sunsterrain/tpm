@@ -1,7 +1,7 @@
-import { useLastDismissedSyncErrorAt } from "./syncPreferences.js";
-import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.js";
+import { useLastDismissedSyncErrorAt } from "./syncPreferences.ts";
+import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { useSession } from "../../services/sync/Session.js";
+import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
@@ -13,8 +13,7 @@ import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 export function SyncErrorDialog({ onOpenSync }) {
   const { i18n, _ } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
-  const [lastDismissedSyncErrorAt, setLastDismissedSyncErrorAt] =
-    useLastDismissedSyncErrorAt("");
+  const [lastDismissedSyncErrorAt, setLastDismissedSyncErrorAt] = useLastDismissedSyncErrorAt("");
   const { syncDetails, syncStats } = useSession();
   useEffect(() => {
     const lastSyncAt = syncStats?.lastSyncAt;

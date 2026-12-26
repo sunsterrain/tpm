@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
 import { SidebarIconButton } from "../settings/ui/SidebarIconButton.jsx";
@@ -6,7 +6,7 @@ import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { Trans, useLingui } from "@lingui/react";
-import { formatBytes } from "../../shared/utils/text.js";
+import { formatBytes } from "../../shared/utils/text.ts";
 import { SkillsSourceLink } from "./SkillsSourceLink.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";

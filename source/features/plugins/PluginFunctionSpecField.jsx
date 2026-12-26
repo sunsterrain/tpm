@@ -3,7 +3,7 @@ import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { DEFAULT_FUNCTION_SPEC } from "./pluginDefinitions.js";
+import { DEFAULT_FUNCTION_SPEC } from "./pluginDefinitions.ts";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 

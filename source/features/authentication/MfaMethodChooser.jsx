@@ -4,7 +4,7 @@ import { Description, RadioGroup, Radio } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { useState } from "react";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -49,9 +49,7 @@ export function MfaMethodChooser({
           <Trans id="T65b7l" /* Set up two-factor authentication */ />
         </DialogSectionHeading>
         <MutedText as="p">
-          <Trans
-            id="z-X1I-" /* Choose one to start with. You can add the other later. */
-          />
+          <Trans id="z-X1I-" /* Choose one to start with. You can add the other later. */ />
         </MutedText>
       </Stack>
       <RadioGroup
@@ -71,9 +69,7 @@ export function MfaMethodChooser({
                 checked
                   ? "border-blue-600 ring-2 ring-blue-600 dark:border-blue-500 dark:ring-blue-500"
                   : "border-slate-200 dark:border-white/10",
-                focus
-                  ? "ring-2 ring-blue-600 ring-offset-2 dark:ring-offset-slate-900"
-                  : "",
+                focus ? "ring-2 ring-blue-600 ring-offset-2 dark:ring-offset-slate-900" : "",
               )
             }
             key={item.id}
@@ -85,9 +81,7 @@ export function MfaMethodChooser({
                   fill={checked ? "accent" : "slate"}
                   line={checked ? "blueStrong" : "slateDeep"}
                 >
-                  {checked ? (
-                    <Text box="2" rounded="full" fill="white" />
-                  ) : null}
+                  {checked ? <Text box="2" rounded="full" fill="white" /> : null}
                 </MfaMethodRadio>
                 <Text minZero grow>
                   <MfaMethodLabel as="span">{item.title}</MfaMethodLabel>

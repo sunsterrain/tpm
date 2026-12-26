@@ -1,11 +1,11 @@
-import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.js";
+import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.ts";
 import { useMemo } from "react";
-import { estimateTokenCountMemoized } from "../../attachments/TextRangeExtractor.js";
-import { estimatePromptCostUSD } from "../../models/modelPricing.js";
+import { estimateTokenCountMemoized } from "../../attachments/TextRangeExtractor.ts";
+import { estimatePromptCostUSD } from "../../models/modelPricing.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
-import { useShowNextMessageContentTokens } from "../chatPreferences.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { useShowNextMessageContentTokens } from "../chatPreferences.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 export const MessageCostEstimate = ({
   content,
@@ -18,10 +18,7 @@ export const MessageCostEstimate = ({
     useShowNextMessageContentTokens(false);
   const debouncedValue = useDebouncedValue(content, 300);
   const estimatedTokens = useMemo(
-    () =>
-      showNextMessageContentTokens
-        ? estimateTokenCountMemoized(debouncedValue)
-        : 0,
+    () => (showNextMessageContentTokens ? estimateTokenCountMemoized(debouncedValue) : 0),
     [debouncedValue, showNextMessageContentTokens],
   );
   const estimatedCost = useMemo(
@@ -33,11 +30,7 @@ export const MessageCostEstimate = ({
   );
   if (showNextMessageContentTokens) {
     return (
-      <Paragraph
-        tone="captionGray"
-        scale="xs"
-        className={joinClassNames(className)}
-      >
+      <Paragraph tone="captionGray" scale="xs" className={joinClassNames(className)}>
         <Trans
           id="lo2Y4Y"
           /* ~{estimatedTokens} tokens */ values={{

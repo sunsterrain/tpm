@@ -2,7 +2,7 @@ import { Column } from "../../../shared/ui/Column.jsx";
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { AssignedLimits } from "../AssignedLimits.jsx";
-import { LIMIT_BY } from "../../account/UsageLimitUtilities.js";
+import { LIMIT_BY } from "../../account/UsageLimitUtilities.ts";
 import { AgentEmbedOptions } from "../AgentEmbedOptions.jsx";
 import { AgentVisibilityFields } from "./AgentVisibilityFields.jsx";
 import { FormGroupCaption } from "../ui/FormGroupCaption.jsx";

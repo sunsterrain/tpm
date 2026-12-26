@@ -1,4 +1,4 @@
-import { LIMIT_BY } from "../account/UsageLimitUtilities.js";
+import { LIMIT_BY } from "../account/UsageLimitUtilities.ts";
 import { useLingui } from "@lingui/react";
 import { GlobalHeaderCell } from "./GlobalHeaderCell.jsx";
 

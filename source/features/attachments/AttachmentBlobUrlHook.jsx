@@ -1,10 +1,10 @@
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
-import { SYNCABLE_BLOCK_TYPES } from "../../shared/constants/ApplicationConstants.js";
-import { readCachedFileBlob } from "./PresignedResourceFetch.js";
-import { getBlobPresignTokens } from "./getBlobPresignTokens.js";
-import { getBlobObjectURL } from "../../services/storage/ChatStorage.js";
+import { SYNCABLE_BLOCK_TYPES } from "../../shared/constants/ApplicationConstants.ts";
+import { readCachedFileBlob } from "./PresignedResourceFetch.ts";
+import { getBlobPresignTokens } from "./getBlobPresignTokens.ts";
+import { getBlobObjectURL } from "../../services/storage/ChatStorage.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import {

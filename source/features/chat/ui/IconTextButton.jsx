@@ -1,5 +1,5 @@
 import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ButtonHoverLayer, IconTextButtonLabel } from "./IconTextButtonElements.jsx";
 
 function getIconTextButtonStateClassName(isActive, loading, isInactive) {

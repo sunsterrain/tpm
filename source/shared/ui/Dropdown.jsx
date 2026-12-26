@@ -1,5 +1,5 @@
 import { Menu } from "@headlessui/react";
-import { ordered } from "./ordered.js";
+import { ordered } from "./ordered.ts";
 
 const POSITION = {
   relative: "relative",

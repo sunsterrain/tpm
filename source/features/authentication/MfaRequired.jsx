@@ -1,4 +1,4 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { MfaProofForm } from "./MfaProofForm.jsx";
 import {
   MfaRecoveryCodesPanel,
@@ -6,7 +6,7 @@ import {
 } from "../account/MfaRecoveryCodesPanel.jsx";
 import { MfaMethodChooser } from "./MfaMethodChooser.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { requestMfaEndpoint } from "./requestMfaEndpoint.js";
+import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
 import {
   isPasskeySupported,
   getMfaErrorMessage,

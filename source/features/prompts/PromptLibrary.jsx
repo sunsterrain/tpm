@@ -1,7 +1,7 @@
 import { PromptCard } from "./PromptCard.jsx";
 import { PromptSearchInput } from "./PromptSearchInput.jsx";
 import { PromptStoreDialog } from "./PromptStoreDialog.jsx";
-import { filterPrompts, sortPrompts } from "./promptList.js";
+import { filterPrompts, sortPrompts } from "./promptList.ts";
 import { PromptLibraryHeader } from "./PromptLibraryHeader.jsx";
 
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
@@ -9,7 +9,7 @@ import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx"
 import { EmptyPromptLibrary } from "./EmptyPromptLibrary.jsx";
 import { PromptEditor } from "./PromptEditor.jsx";
 import { Trans } from "@lingui/react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n as CoreI18n } from "@lingui/core";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-hot-toast";

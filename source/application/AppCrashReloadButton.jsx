@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getAppStorage } from "../services/storage/Storage.js";
+import { getAppStorage } from "../services/storage/Storage.ts";
 import { i18n } from "@lingui/core";
 import { Stack } from "../shared/ui/Stack.jsx";
 import { ActionButton } from "../shared/ui/ActionButton.jsx";
@@ -87,10 +87,7 @@ export function AppCrashReloadButton() {
                 })}
               </Text>
             </Stack>
-            <AppCrashDataDumpText
-              data-element-id="app-crash-data-dump-textarea"
-              value={json}
-            />
+            <AppCrashDataDumpText data-element-id="app-crash-data-dump-textarea" value={json} />
           </Stack>
         ) : null}
         <div>
@@ -124,9 +121,7 @@ export function AppCrashReloadButton() {
                   data-element-id="app-crash-confirm-clear-data-button"
                   onClick={() => {
                     window.localStorage.clear();
-                    window.webkit?.messageHandlers?.TypingMindMacApp?.postMessage(
-                      "CLEAR_ALL_DATA",
-                    );
+                    window.webkit?.messageHandlers?.TypingMindMacApp?.postMessage("CLEAR_ALL_DATA");
                     window.location.reload();
                   }}
                   variant="danger"

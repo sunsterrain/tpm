@@ -1,12 +1,12 @@
 import { CompactSettingToggle } from "../../shared/ui/CompactSettingToggle.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { useStreaming } from "../models/modelPreferences.js";
+import { useStreaming } from "../models/modelPreferences.ts";
 import {
   useEnableFloatingToolbar,
   useFloatingToolbarPosition,
-} from "../canvas/canvasPreferences.js";
-import { useEnhancedRendering, useCustomNumberMessagesToLoad } from "../chat/chatPreferences.js";
-import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../chat/history/chatList.js";
+} from "../canvas/canvasPreferences.ts";
+import { useEnhancedRendering, useCustomNumberMessagesToLoad } from "../chat/chatPreferences.ts";
+import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../chat/history/chatList.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";

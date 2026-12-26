@@ -8,19 +8,19 @@ import {
   useChatHeaderActions,
   useMessageSelection,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 
 import { IndentListIcon } from "../../../shared/icons/IndentListIcon.jsx";
 import { ConversationStart } from "../conversation/ConversationStart.jsx";
 
-import { isWideViewport } from "../../../shared/utils/browser.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isWideViewport } from "../../../shared/utils/browser.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { i18n } from "@lingui/core";
 
 import { ProjectInfo } from "../sidebar/ProjectInfo.jsx";
 import { ChatTitleMenuContainer } from "../conversation/ChatTitleMenuContainer.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import {
   BreadcrumbSlash,

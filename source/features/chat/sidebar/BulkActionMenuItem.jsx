@@ -1,5 +1,5 @@
 import { MenuItem } from "@headlessui/react";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 const toneClasses = {
   default: "data-[focus]:bg-blue-600 data-[focus]:text-white text-gray-900",

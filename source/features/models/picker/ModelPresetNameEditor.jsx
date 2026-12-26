@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { useState } from "react";
 import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";

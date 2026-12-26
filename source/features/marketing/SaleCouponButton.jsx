@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Trans, useLingui } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { PricingSaleCopyCodeButton } from "./PricingSaleCopyCodeButton.jsx";
@@ -50,13 +50,7 @@ export function CouponCodeCopyButton({ code }) {
         ),
       )}
     >
-      <span
-        className={
-          isCopied
-            ? "invisible col-start-1 row-start-1"
-            : "col-start-1 row-start-1"
-        }
-      >
+      <span className={isCopied ? "invisible col-start-1 row-start-1" : "col-start-1 row-start-1"}>
         {code}
       </span>
       {isCopied ? (

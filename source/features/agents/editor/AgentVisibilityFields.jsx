@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { PromptTagsInput } from "../PromptTagsInput.jsx";
-import { nameUserGroupTags } from "../agentsPageHelpers.js";
+import { nameUserGroupTags } from "../agentsPageHelpers.ts";
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { AssignmentSelect } from "../ui/AssignmentSelect.jsx";

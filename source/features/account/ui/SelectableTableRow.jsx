@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 /** A table row that is picked by clicking it and stays tinted while picked. */
 export function SelectableTableRow({ selected, ...props }) {

@@ -18,7 +18,7 @@ export interface TokenPrice {
 
 /**
  * The settings that can be changed per chat, agent or workspace. `null` means "leave it to the provider",
- * so the value isn't sent. Defaults are in features/models/modelDefaults.js.
+ * so the value isn't sent. Defaults are in features/models/modelDefaults.ts.
  */
 export interface ModelParameters {
   temperature: number | null;
@@ -27,7 +27,7 @@ export interface ModelParameters {
   topP: number | null;
   topK: number | null;
   maxTokens: number | null;
-  safetySettings: unknown;
+  safetySettings: any;
   reasoningEffort: string | null;
   imageSize: string | null;
   promptCachingEnabled: boolean;
@@ -58,7 +58,7 @@ export interface HeaderRow {
 
 export interface BodyRow {
   key: string;
-  value?: unknown;
+  value?: any;
   type?: string;
 }
 
@@ -102,7 +102,7 @@ export interface Model extends ModelCapabilities {
   supportedParameters?: Array<ModelParameterName | SupportedParameter>;
   /** Cheaper model used for background work such as chat titles. */
   fastCheapFallback?: string;
-  bodyParams?: Record<string, unknown>;
+  bodyParams?: Record<string, any>;
   bodyRows?: BodyRow[];
   anthropicBetaHeaders?: string[];
   new?: boolean;
@@ -113,7 +113,7 @@ export interface Model extends ModelCapabilities {
   expireTypingMindProxyAt?: DateValue;
 }
 
-/** A model the user added, saved by features/models/customModel/saveCustomModel.js. */
+/** A model the user added, saved by features/models/customModel/saveCustomModel.ts. */
 export interface CustomModel extends ModelCapabilities {
   id: string;
   modelID: string;

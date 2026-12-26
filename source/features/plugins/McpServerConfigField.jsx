@@ -1,12 +1,12 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
-import { MCP_CONFIG_EXAMPLE } from "./pluginsHelpers.js";
-import { INLINE_CODE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { MCP_CONFIG_EXAMPLE } from "./pluginsHelpers.ts";
+import { INLINE_CODE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { tryParseJson } from "../../shared/utils/data.js";
+import { tryParseJson } from "../../shared/utils/data.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useCallback, useMemo, useState } from "react";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
@@ -14,7 +14,7 @@ import stableStringify from "fast-json-stable-stringify";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.jsx";
 
 export function McpServerConfigField({ details = {}, setDetails, variables, disabled }) {

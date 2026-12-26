@@ -1,4 +1,4 @@
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { Trans } from "@lingui/react";
 import { DataSettings } from "./DataSettings.jsx";
 import { StorageStats } from "./StorageStats.jsx";

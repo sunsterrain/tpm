@@ -1,12 +1,12 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { UsedByLimitsNote } from "./AgentsPageElements.jsx";
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
@@ -16,7 +16,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { LIMIT_RULE_TYPE, normalizeRuleNumbers } from "../account/UsageLimitUtilities.js";
+import { LIMIT_RULE_TYPE, normalizeRuleNumbers } from "../account/UsageLimitUtilities.ts";
 import {
   AdminLimitsRulesetFormSection,
   RulesetFormTitle,

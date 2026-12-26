@@ -2,7 +2,7 @@ import { PromptLibraryIcon } from "../../shared/icons/PromptLibraryIcon.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ExampleQuote } from "./ui/ExampleQuote.jsx";
-import { LOCAL_DATE_VARIABLE } from "./promptsPageHelpers.js";
+import { LOCAL_DATE_VARIABLE } from "./promptsPageHelpers.ts";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
 import { TagIcon } from "../../shared/icons/TagIcon.jsx";
 import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.jsx";

@@ -6,8 +6,8 @@ import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx"
 import { Box } from "../../../shared/ui/Box.jsx";
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { modelInputClasses } from "../modelsHelpers.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { modelInputClasses } from "../modelsHelpers.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 
 export function GatewayOptionsField({

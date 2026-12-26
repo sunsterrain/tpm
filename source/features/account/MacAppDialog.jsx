@@ -1,14 +1,11 @@
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { CenteredTitle } from "../../shared/ui/blocks/CenteredTitle.jsx";
-import {
-  MacAppDismissButton,
-  MacAppDownloadLink,
-} from "./MacAppDialogElements.jsx";
+import { MacAppDismissButton, MacAppDownloadLink } from "./MacAppDialogElements.jsx";
 
 export function MacAppDialog() {
   const [isDismissed, setIsDismissed] = useState(false);

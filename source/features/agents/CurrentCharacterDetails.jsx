@@ -1,4 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 
 import { BookIcon } from "../../shared/icons/BookIcon.jsx";
 import { DisconnectedPlugIcon } from "../../shared/icons/DisconnectedPlugIcon.jsx";

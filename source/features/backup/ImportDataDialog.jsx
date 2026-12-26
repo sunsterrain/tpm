@@ -7,28 +7,28 @@ import {
   IMPORT_STEP_COMPLETED,
   IMPORT_STEP_ERROR,
   IMPORT_STEP_CONFIRM,
-} from "./importSteps.js";
-import { isEmptyImportData } from "./isEmptyImportData.js";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+} from "./importSteps.ts";
+import { isEmptyImportData } from "./isEmptyImportData.ts";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { ChatSearchIcon } from "../chat/search/ChatSearchIcon.jsx";
-import { useCustomModels } from "../models/modelPreferences.js";
-import { useUserProfiles } from "../account/accountPreferences.js";
-import { useFolderList } from "../chat/history/chatListPreferences.js";
+import { useCustomModels } from "../models/modelPreferences.ts";
+import { useUserProfiles } from "../account/accountPreferences.ts";
+import { useFolderList } from "../chat/history/chatListPreferences.ts";
 import { BookmarkBookIcon } from "../../shared/icons/BookmarkBookIcon.jsx";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
-import { getAppStorage } from "../../services/storage/Storage.js";
-import { loadExportArchive } from "../../shared/utils/files.js";
-import { cloneValue } from "../../shared/utils/data.js";
-import { useInstalledPlugins } from "../plugins/useInstalledPlugins.js";
-import { useUserCharacters } from "../agents/useUserCharacters.js";
-import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.js";
+import { getAppStorage } from "../../services/storage/Storage.ts";
+import { loadExportArchive } from "../../shared/utils/files.ts";
+import { cloneValue } from "../../shared/utils/data.ts";
+import { useInstalledPlugins } from "../plugins/useInstalledPlugins.ts";
+import { useUserCharacters } from "../agents/useUserCharacters.ts";
+import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { giveImportedItemsNewIDs } from "./giveImportedItemsNewIDs.js";
-import { restoreAttachmentFiles } from "./restoreAttachmentFiles.js";
-import { mergeByID, mergeImportedProfiles } from "./mergeImportedItems.js";
-import { useImportedSettings } from "./useImportedSettings.js";
-import { describeImportedData } from "./describeImportedData.js";
+import { giveImportedItemsNewIDs } from "./giveImportedItemsNewIDs.ts";
+import { restoreAttachmentFiles } from "./restoreAttachmentFiles.ts";
+import { mergeByID, mergeImportedProfiles } from "./mergeImportedItems.ts";
+import { useImportedSettings } from "./useImportedSettings.ts";
+import { describeImportedData } from "./describeImportedData.ts";
 
 export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const [importedAttachments, setImportedAttachments] = useState([]);

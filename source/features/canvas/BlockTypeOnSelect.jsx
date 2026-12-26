@@ -1,5 +1,5 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { getBlockTypeOptions } from "./canvasHelpers.js";
+import { getBlockTypeOptions } from "./canvasHelpers.ts";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";

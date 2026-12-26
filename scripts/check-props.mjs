@@ -10,10 +10,10 @@ import { possibleStandardNames } from "./html-attributes.mjs";
 
 const traverse = traverseModule.default || traverseModule;
 const dir = process.argv[2] || "source";
-const files = fs.readdirSync(dir, { recursive: true }).filter((file) => /\.jsx?$/.test(file) && !/^(out|\.next|node_modules|public)\//.test(file));
+const files = fs.readdirSync(dir, { recursive: true }).filter((file) => /\.[jt]sx?$/.test(file) && !/^(out|\.next|node_modules|public)\//.test(file));
 const modules = new Map();
 for (const file of files) {
-  const ast = parse(fs.readFileSync(path.join(dir, file), "utf8"), { sourceType: "module", plugins: ["jsx"] });
+  const ast = parse(fs.readFileSync(path.join(dir, file), "utf8"), { sourceType: "module", plugins: ["jsx", "typescript"] });
   const module = { ast, imports: new Map(), values: new Map() };
   modules.set(file, module);
   for (const node of ast.program.body) {

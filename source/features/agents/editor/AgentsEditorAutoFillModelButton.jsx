@@ -1,4 +1,4 @@
-import { ChevronDownSmallIcon } from "../../../shared/icons/libraryIcons.js";
+import { ChevronDownSmallIcon } from "../../../shared/icons/libraryIcons.ts";
 import { ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { CheckIcon } from "@heroicons/react/20/solid";
 import { Box } from "../../../shared/ui/Box.jsx";

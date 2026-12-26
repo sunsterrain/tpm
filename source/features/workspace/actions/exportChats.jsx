@@ -1,5 +1,5 @@
-import { downloadBlob } from "../../../shared/utils/downloadFile.js";
-import { IS_TYPINGMIND_MAC_APP } from "../../../shared/utils/browser.js";
+import { downloadBlob } from "../../../shared/utils/downloadFile.ts";
+import { IS_TYPINGMIND_MAC_APP } from "../../../shared/utils/browser.ts";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
@@ -22,9 +22,7 @@ export async function exportChats({ chatStoreRef, serverHostConfig }, chatIDs) {
       toast((toastItem) => (
         <SplitRow gap="2" tone="error" weight="semibold">
           <Text scale="sm">
-            <Trans
-              id="p6dT0Z" /* Please click the "Copy JSON" button to copy the export data */
-            />
+            <Trans id="p6dT0Z" /* Please click the "Copy JSON" button to copy the export data */ />
           </Text>
           <ActionButton
             data-element-id="export-copy-json-button"

@@ -1,6 +1,6 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Row } from "../../shared/ui/Row.jsx";
-import { isSkillPlugin } from "../agents/skills.js";
+import { isSkillPlugin } from "../agents/skills.ts";
 import { PluginToolbarButton } from "./ui/PluginToolbarButton.jsx";
 import { i18n } from "@lingui/core";
 import { ShareNodesIcon } from "../../shared/icons/ShareNodesIcon.jsx";

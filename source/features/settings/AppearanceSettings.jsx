@@ -4,14 +4,14 @@ import {
   useCompactSidebarLine,
   useFontSize,
   useContentWidth,
-} from "./appearancePreferences.js";
+} from "./appearancePreferences.ts";
 import {
   FOLLOW_APP_THEME,
   DEFAULT_CONTENT_WIDTH,
-} from "../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "./useResolvedSidebarTheme.js";
-import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../../shared/utils/colors.js";
-import { useTheme } from "../../application/useTheme.js";
+} from "../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "./useResolvedSidebarTheme.ts";
+import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../../shared/utils/colors.ts";
+import { useTheme } from "../../application/useTheme.ts";
 import { Trans } from "@lingui/react";
 import { Row } from "../../shared/ui/Row.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";

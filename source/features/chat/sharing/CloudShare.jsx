@@ -1,23 +1,23 @@
-import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.js";
-import { getResponseError } from "../../../services/api/responseError.js";
+import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.ts";
+import { getResponseError } from "../../../services/api/responseError.ts";
 import { CloudShareResult } from "./CloudShareResult.jsx";
 import { CloudShareForm } from "./CloudShareForm.jsx";
-import { ObjectPathPatcher } from "../../../shared/utils/ObjectPathPatcher.js";
+import { ObjectPathPatcher } from "../../../shared/utils/ObjectPathPatcher.ts";
 import { useState } from "react";
-import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 
-import { collectLocalBlobAttachments } from "../../../services/storage/chatStorageHelpers.js";
-import { getBlobAsDataURL, getPluginFunctions } from "../../../services/storage/ChatStorage.js";
-import { collectReferencedAttachmentIds } from "../../attachments/AttachmentReferenceResolver.js";
-import { cloneValue } from "../../../shared/utils/data.js";
-import { md5Hash } from "../../../shared/utils/encryption.js";
-import { getApiOrigin } from "../../../services/api/appUrls.js";
-import { useAvailablePlugins } from "../../agents/SkillArchiveUtilities.js";
+import { collectLocalBlobAttachments } from "../../../services/storage/chatStorageHelpers.ts";
+import { getBlobAsDataURL, getPluginFunctions } from "../../../services/storage/ChatStorage.ts";
+import { collectReferencedAttachmentIds } from "../../attachments/AttachmentReferenceResolver.ts";
+import { cloneValue } from "../../../shared/utils/data.ts";
+import { md5Hash } from "../../../shared/utils/encryption.ts";
+import { getApiOrigin } from "../../../services/api/appUrls.ts";
+import { useAvailablePlugins } from "../../agents/SkillArchiveUtilities.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import { removeHiddenToolCalls } from "../generation/removeHiddenToolCalls.js";
+import { removeHiddenToolCalls } from "../generation/removeHiddenToolCalls.ts";
 import pick from "lodash/pick";
 import stableStringify from "fast-json-stable-stringify";
 

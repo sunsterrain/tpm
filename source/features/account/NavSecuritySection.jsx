@@ -1,7 +1,7 @@
 import { useHostedUser } from "./HostedUserProvider.jsx";
-import { useMfaVerificationStatus } from "../authentication/useMfaVerificationStatus.js";
+import { useMfaVerificationStatus } from "../authentication/useMfaVerificationStatus.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ShieldIcon } from "../../shared/icons/ShieldIcon.jsx";
 import { Trans } from "@lingui/react";
 import { NavSecurityButton } from "./NavSecurityButton.jsx";

@@ -1,5 +1,5 @@
 import { Box } from "../../shared/ui/Box.jsx";
-import { ChevronRightFlatIcon } from "../../shared/icons/libraryIcons.js";
+import { ChevronRightFlatIcon } from "../../shared/icons/libraryIcons.ts";
 
 export function ExampleDivider(props) {
   return <Box fill="gray" my="4" className="h-px first:hidden" {...props} />;

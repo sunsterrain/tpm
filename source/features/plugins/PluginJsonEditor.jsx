@@ -3,7 +3,7 @@ import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
-import PluginImportAndValidation from "./PluginImportAndValidation.js";
+import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";

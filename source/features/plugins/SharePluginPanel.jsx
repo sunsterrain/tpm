@@ -1,11 +1,11 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
-import { getResponseError } from "../../services/api/responseError.js";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
+import { getResponseError } from "../../services/api/responseError.ts";
 import { useState } from "react";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { JsonFileIcon, CloudIcon } from "../../shared/icons/libraryIcons.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { JsonFileIcon, CloudIcon } from "../../shared/icons/libraryIcons.ts";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { PublicShareLinkPanel } from "../chat/sharing/PublicShareLinkPanel.jsx";
-import { getApiOrigin } from "../../services/api/appUrls.js";
+import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginJsonExport } from "./PluginJsonExport.jsx";

@@ -1,7 +1,7 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { LOW_RECOVERY_CODES_THRESHOLD } from "./MfaVerificationForm.jsx";
 import { Trans } from "@lingui/react";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";

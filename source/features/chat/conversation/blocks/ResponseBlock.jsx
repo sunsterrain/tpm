@@ -6,7 +6,7 @@ import {
   ArtifactErrorBoundary,
 } from "../../../artifacts/ArtifactCardsAndSearchSources.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { Box } from "../../../../shared/ui/Box.jsx";
 import {
   PushPinSymbolPinFilledIcon,

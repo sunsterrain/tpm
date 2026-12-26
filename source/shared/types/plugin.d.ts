@@ -1,6 +1,11 @@
 import type { DateValue } from "./attachment";
 
-export type PluginOutputType = "respond_to_ai" | "render_markdown" | "render_html" | "cards";
+export type PluginOutputType =
+  | "respond_to_ai"
+  | "render_markdown"
+  | "render_html"
+  | "cards"
+  | "content_blocks";
 export type PluginImplementation = "javascript" | "http" | "tm_internal";
 
 /** Function description in the format OpenAI uses for tools. Other providers get a converted copy. */
@@ -9,7 +14,7 @@ export interface FunctionSpec {
   name: string;
   description?: string;
   /** JSON schema. */
-  parameters?: Record<string, unknown>;
+  parameters?: Record<string, any>;
   strict?: boolean;
 }
 
@@ -24,7 +29,7 @@ export interface HttpAction {
   requestBody?: string;
   requestBodyFormat?: string;
   hasResultTransform?: boolean;
-  resultTransform?: unknown;
+  resultTransform?: any;
 }
 
 export interface PluginFunction {
@@ -44,19 +49,21 @@ export interface PluginSettingDefinition {
   description?: string;
   placeholder?: string;
   required?: boolean;
-  defaultValue?: unknown;
-  values?: unknown[];
+  defaultValue?: any;
+  values?: any[];
 }
 
 export interface Skill {
+  /** Key of the skill\'s files in browser storage. */
+  localBlobID?: string;
   name: string;
   description: string;
   body: string;
   license?: string;
   compatibility?: string;
   sourceURL?: string;
-  metadata?: Record<string, unknown>;
-  resourcesIndex?: unknown;
+  metadata?: Record<string, any>;
+  resourcesIndex?: any;
 }
 
 export interface DynamicContextEndpoint {
@@ -93,7 +100,7 @@ export interface Plugin {
   } | null;
   pluginType?: "PLUGIN_TYPE_SKILL" | (string & {});
   skill?: Skill;
-  mcpDetails?: Record<string, unknown> | null;
+  mcpDetails?: Record<string, any> | null;
   dynamicContextEndpoints?: DynamicContextEndpoint[];
   permissions?: string[];
   system?: boolean;

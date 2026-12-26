@@ -1,16 +1,12 @@
 import { ChipIcon } from "../providers/ChipIcon.jsx";
 import { OpenAIModelIcon } from "../providers/OpenAIModelIcon.jsx";
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ProviderLogoTile } from "./ProviderLogoTile.jsx";
 
 function AnthropicModelIcon({ className }) {
   return (
-    <div
-      className={
-        className || "bg-[#c49d7f] w-8 h-8 flex items-center justify-center"
-      }
-    >
+    <div className={className || "bg-[#c49d7f] w-8 h-8 flex items-center justify-center"}>
       <SvgIcon className="w-6" viewBox="0 0 46 32" fill="none">
         <path
           d="M32.73 0h-6.945L38.45 32h6.945L32.73 0ZM12.665 0 0 32h7.082l2.59-6.72h13.25l2.59 6.72h7.082L19.929 0h-7.264Zm-.702 19.337 4.334-11.246 4.334 11.246h-8.668Z"
@@ -34,9 +30,7 @@ function SetappIcon({ size }) {
   return (
     <img
       src="/assets/setapp-144x144.png"
-      className={joinClassNames(
-        COMPACT_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6  rounded-sm",
-      )}
+      className={joinClassNames(COMPACT_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6  rounded-sm")}
     />
   );
 }
@@ -93,10 +87,7 @@ export function ModelAndProviderIcons({ model, size, defaultURL }) {
           PROVIDER_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6 rounded-sm",
         )}
       >
-        <img
-          src="/assets/gemini.webp"
-          className="w-full h-full object-contain"
-        />
+        <img src="/assets/gemini.webp" className="w-full h-full object-contain" />
       </ProviderLogoTile>
     );
   }

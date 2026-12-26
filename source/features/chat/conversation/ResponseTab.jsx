@@ -1,6 +1,6 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MultiResponseTab, UnreadResponseDot } from "./MultiResponseGroupElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { ResponseIconBadge } from "../ui/ResponseIconBadge.jsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.jsx";

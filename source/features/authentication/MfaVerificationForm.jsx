@@ -2,18 +2,18 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useId, useRef, useState } from "react";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 import { i18n } from "@lingui/core";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
-import { isInIframe } from "../../shared/utils/browser.js";
-import { requestMfaEndpoint } from "./requestMfaEndpoint.js";
+import { isInIframe } from "../../shared/utils/browser.ts";
+import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
 import { MfaCodeInput } from "./MfaVerificationFormElements.jsx";
 
@@ -114,6 +114,7 @@ export function detectBrowserName() {
 }
 
 export const MfaVerificationForm = () => json;
+/** @param {{ json: any, method?: any }} response */
 export function getMfaErrorMessage({ json, method }) {
   switch (json?.error) {
     case "invalid_code":

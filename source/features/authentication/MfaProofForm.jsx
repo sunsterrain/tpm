@@ -4,11 +4,8 @@ import { useLingui } from "@lingui/react";
 import { startRegistration } from "@simplewebauthn/browser";
 import { useEffect, useState } from "react";
 
-import { requestMfaEndpoint } from "./requestMfaEndpoint.js";
-import {
-  getMfaErrorMessage,
-  getPasskeyErrorCode,
-} from "./MfaVerificationForm.jsx";
+import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
+import { getMfaErrorMessage, getPasskeyErrorCode } from "./MfaVerificationForm.jsx";
 
 const items = [
   "setup_expired",

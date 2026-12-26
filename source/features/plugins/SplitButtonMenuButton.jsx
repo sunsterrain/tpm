@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";

@@ -7,7 +7,7 @@ import { MistPanel } from "./ui/MistPanel.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { OfTotalUsageText } from "./CloudSyncTabListElements.jsx";
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.jsx";
 

@@ -2,7 +2,7 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { OrangeSmallNote } from "../../../shared/ui/common/OrangeSmallNote.jsx";
 import { Trans } from "@lingui/react";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { i18n } from "@lingui/core";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 

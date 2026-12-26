@@ -1,19 +1,19 @@
-import { tooltip } from "../../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../../shared/ui/tooltip.ts";
 import { AlertCircleIcon } from "../../../../shared/icons/AlertCircleIcon.jsx";
 import { PluginIcon } from "../../../plugins/PluginIcon.jsx";
-import { getMemoryTitleAndDescription } from "../../../agents/memoryCommandRuntimeHelpers.js";
+import { getMemoryTitleAndDescription } from "../../../agents/memoryCommandRuntimeHelpers.ts";
 import {
   MEMORY_COMMAND,
   MEMORY_COMMAND_FUNCTION_ID,
-} from "../../../agents/MemoryCommandRuntime.js";
-import { resolveAttachmentParameters } from "../../../plugins/AttachmentParameterUtilities.js";
-import { formatToolArguments } from "../../../plugins/pluginExecution.js";
-import { tryParseJson } from "../../../../shared/utils/data.js";
-import { describeAttachmentCommand } from "../../../attachments/AttachmentCommandRuntime.js";
-import { getPluginFunctions } from "../../../../services/storage/ChatStorage.js";
+} from "../../../agents/MemoryCommandRuntime.ts";
+import { resolveAttachmentParameters } from "../../../plugins/AttachmentParameterUtilities.ts";
+import { formatToolArguments } from "../../../plugins/pluginExecution.ts";
+import { tryParseJson } from "../../../../shared/utils/data.ts";
+import { describeAttachmentCommand } from "../../../attachments/AttachmentCommandRuntime.ts";
+import { getPluginFunctions } from "../../../../services/storage/ChatStorage.ts";
 import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.jsx";
-import { EXPLANATION_ARG_KEY } from "../../../../shared/constants/ApplicationConstants.js";
-import { ATTACHMENT_CMD_TYPE } from "../../../attachments/attachmentsPlugin.js";
+import { EXPLANATION_ARG_KEY } from "../../../../shared/constants/ApplicationConstants.ts";
+import { ATTACHMENT_CMD_TYPE } from "../../../attachments/attachmentsPlugin.ts";
 import { useLingui } from "@lingui/react";
 import { Row } from "../../../../shared/ui/Row.jsx";
 import { IconTile } from "../../../../shared/ui/common/IconTile.jsx";

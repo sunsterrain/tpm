@@ -4,10 +4,10 @@ import {
   useChatSession,
   useComposerModel,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { CurrentCharacter } from "../../agents/CurrentCharacter.jsx";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";

@@ -1,9 +1,9 @@
 import { UserFilledIcon } from "../../shared/icons/UserFilledIcon.jsx";
 import { useEffect, useState } from "react";
-import { getBlobPresignTokens } from "./getBlobPresignTokens.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.js";
-import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.js";
+import { getBlobPresignTokens } from "./getBlobPresignTokens.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 
 function removePresignParameters(url) {
@@ -65,11 +65,7 @@ export function ResolvedImage({ src, className, ...rest }) {
     return;
   }, [src]);
   return (
-    <img
-      {...rest}
-      src={resolvedSrc}
-      className={joinClassNames("error-fallback-gray", className)}
-    />
+    <img {...rest} src={resolvedSrc} className={joinClassNames("error-fallback-gray", className)} />
   );
 }
 
@@ -94,10 +90,7 @@ export function ResolvedImageAndCharacterAvatar({ character, size }) {
     <ResolvedImage
       data-element-id="current-character-avatar"
       src={avatarURL}
-      className={joinClassNames(
-        "error-fallback-gray flex-shrink-0 object-cover",
-        avatarSizeClass,
-      )}
+      className={joinClassNames("error-fallback-gray flex-shrink-0 object-cover", avatarSizeClass)}
     />
   ) : (
     <CenteredRow

@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { Trans } from "@lingui/react";
 import { McpConnectionAuthentication } from "./McpConnectionAuthentication.jsx";
-import { useMcpConnection } from "./useMcpConnection.js";
+import { useMcpConnection } from "./useMcpConnection.ts";
 import { useState } from "react";
 import { ConnectorDialog } from "./ConnectorDialog.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";

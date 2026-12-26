@@ -5,13 +5,13 @@ import { SidebarThemeContainer } from "../../settings/SidebarThemeContainer.jsx"
 
 import { DroppableArea } from "./DroppableArea.jsx";
 
-import { asArray } from "../../../shared/utils/data.js";
+import { asArray } from "../../../shared/utils/data.ts";
 import { Trans } from "@lingui/react";
 
 import { SortableFolderList } from "./SortableFolderList.jsx";
 
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import { NoResultsSection } from "./NoResultsSection.jsx";
 

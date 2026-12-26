@@ -1,19 +1,19 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { GemIcon } from "../../shared/icons/GemIcon.jsx";
-import { useDismissedUpgradeOfferPromotionIDs } from "./accountPreferences.js";
+import { useDismissedUpgradeOfferPromotionIDs } from "./accountPreferences.ts";
 import {
   getPromotionUpgradePrice,
   getActivePromotion,
   formatPrice,
-} from "../marketing/PromotionPricingRules.js";
-import { isOwnAppUrl } from "../../services/browser/RuntimeEnvironment.js";
-import { useActivePromotion } from "../marketing/useActivePromotion.js";
+} from "../marketing/PromotionPricingRules.ts";
+import { isOwnAppUrl } from "../../services/browser/RuntimeEnvironment.ts";
+import { useActivePromotion } from "../marketing/useActivePromotion.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.js";
+import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.ts";
 import { OfferIconBadge } from "../../shared/ui/text/OfferIconBadge.jsx";
 import {
   UpgradeOfferBadgeCloseButton,

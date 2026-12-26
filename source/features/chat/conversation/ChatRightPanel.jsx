@@ -1,9 +1,9 @@
-import { useChatRightPanelWidth } from "../../settings/appearancePreferences.js";
+import { useChatRightPanelWidth } from "../../settings/appearancePreferences.ts";
 import {
   RightToLeftLayoutUtilities,
   isRtlDocument,
-} from "../../../i18n/RightToLeftLayoutUtilities.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+} from "../../../i18n/RightToLeftLayoutUtilities.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Transition } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { useEffect, useRef, useState } from "react";
@@ -15,8 +15,7 @@ import {
 } from "./ChatRightPanelElements.jsx";
 
 export function ChatRightPanel({ open, children, maxWidth }) {
-  const [chatRightPanelWidth, setChatRightPanelWidth] =
-    useChatRightPanelWidth(null);
+  const [chatRightPanelWidth, setChatRightPanelWidth] = useChatRightPanelWidth(null);
   const [panelContent, setPanelContent] = useState(null);
   const [availableWidth, setAvailableWidth] = useState(0);
   const [width, setWidth] = useState(null);
@@ -55,23 +54,17 @@ export function ChatRightPanel({ open, children, maxWidth }) {
     Math.min(panelContent?.maxWidth ?? Infinity, availableWidth - 360),
   );
   const minWidth = Math.min(320, maxPanelWidth);
-  const clampWidth = (width) =>
-    Math.round(Math.max(minWidth, Math.min(maxPanelWidth, width)));
+  const clampWidth = (width) => Math.round(Math.max(minWidth, Math.min(maxPanelWidth, width)));
   const requestedWidth = panelContent?.width;
   const defaultWidth =
-    Number.isFinite(requestedWidth) && requestedWidth > 0
-      ? requestedWidth
-      : availableWidth / 2;
+    Number.isFinite(requestedWidth) && requestedWidth > 0 ? requestedWidth : availableWidth / 2;
   const clampedWidth = clampWidth(width ?? defaultWidth);
   const handleLostPointerCapture = (event) => {
     const resizeStart = resizeStartRef.current;
     if (resizeStart && resizeStart.pointerId === event.pointerId) {
       resizeStartRef.current = null;
       setWidth(null);
-      if (
-        event.type === "pointerup" &&
-        resizeStart.width !== resizeStart.startWidth
-      ) {
+      if (event.type === "pointerup" && resizeStart.width !== resizeStart.startWidth) {
         setChatRightPanelWidth(clampWidth(resizeStart.width));
       }
     }
@@ -84,9 +77,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
         inert={!open}
         style={{
           "--panel-max-width":
-            panelContent?.maxWidth == null
-              ? "100cqw"
-              : `${panelContent.maxWidth}px`,
+            panelContent?.maxWidth == null ? "100cqw" : `${panelContent.maxWidth}px`,
           "--panel-width": availableWidth
             ? `${clampedWidth}px`
             : "min(50cqw,var(--panel-max-width))",
@@ -125,14 +116,9 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           }}
           onPointerMove={(event) => {
             const resizeStart = resizeStartRef.current;
-            if (!resizeStart || resizeStart.pointerId !== event.pointerId)
-              return;
-            const dragDistance = RightToLeftLayoutUtilities(
-              event.clientX - resizeStart.startX,
-            );
-            resizeStart.width = clampWidth(
-              resizeStart.startWidth - dragDistance,
-            );
+            if (!resizeStart || resizeStart.pointerId !== event.pointerId) return;
+            const dragDistance = RightToLeftLayoutUtilities(event.clientX - resizeStart.startX);
+            resizeStart.width = clampWidth(resizeStart.startWidth - dragDistance);
             setWidth(resizeStart.width);
           }}
           onPointerUp={handleLostPointerCapture}

@@ -1,18 +1,12 @@
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
-import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
+import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { FolderDeleteMessage } from "./FolderDeleteMessage.jsx";
 
-export function FolderDeleteDialog({
-  open,
-  setOpen,
-  folder,
-  onConfirmed,
-  getDeletionCounts,
-}) {
+export function FolderDeleteDialog({ open, setOpen, folder, onConfirmed, getDeletionCounts }) {
   if (!folder) return null;
   const { chatsCount, subfoldersCount } = getDeletionCounts
     ? getDeletionCounts(folder.id)

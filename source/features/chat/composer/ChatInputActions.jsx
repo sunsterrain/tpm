@@ -1,5 +1,5 @@
-import {} from "./context/composerContexts.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import {} from "./context/composerContexts.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ComposerActions } from "./ComposerActions.jsx";
 import { SendControls } from "./SendControls.jsx";
 import { ChatInputActionsRow } from "./ChatInputActionsRow.jsx";

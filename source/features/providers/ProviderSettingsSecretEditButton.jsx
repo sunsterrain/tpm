@@ -1,11 +1,11 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
-import { secretEditButtonClasses } from "./providerSettingsConstants.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { maskSecret } from "./ProviderCatalog.js";
+import { secretEditButtonClasses } from "./providerSettingsConstants.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { maskSecret } from "./ProviderCatalog.ts";
 import { useLingui } from "@lingui/react";
 import { useEffect, useRef } from "react";
-import { translateApiSettingText } from "./translateApiSettingText.js";
+import { translateApiSettingText } from "./translateApiSettingText.ts";
 import { ProviderSettingField } from "./ui/ProviderSettingField.jsx";
 import { MaskedSecretText, SavedSecretRow } from "./ProviderSettingsSecretEditButtonElements.jsx";
 

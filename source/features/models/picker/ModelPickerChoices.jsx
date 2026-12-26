@@ -6,7 +6,7 @@ import { DividerBlock } from "../../../shared/ui/common/DividerBlock.jsx";
 import { MenuSectionLabel } from "../ui/MenuSectionLabel.jsx";
 import { MenuEmptyNote } from "../../../shared/ui/layout/MenuEmptyNote.jsx";
 import { MenuScrollSection } from "../../../shared/ui/layout/MenuScrollSection.jsx";
-import { filterByTitleSearch } from "../../../shared/utils/text.js";
+import { filterByTitleSearch } from "../../../shared/utils/text.ts";
 import { ModelMenuItem } from "./ModelMenuItem.jsx";
 import { ModelPickerSearchInput } from "./ModelPickerSearchInput.jsx";
 import { ModelPresetList } from "./ModelPresetList.jsx";

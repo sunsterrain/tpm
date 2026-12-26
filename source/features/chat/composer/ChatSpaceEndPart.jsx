@@ -2,15 +2,15 @@ import {
   useWorkspaceOptions,
   useComposerDraft,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { PencilFilledIcon } from "../../../shared/icons/PencilFilledIcon.jsx";
-import { CaretDownIcon } from "../../../shared/icons/libraryIcons.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { CaretDownIcon } from "../../../shared/icons/libraryIcons.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { InputRow } from "./InputRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import {
   ComposerHintRow,
   DropFilesHereCenteredActions,

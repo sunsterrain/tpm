@@ -6,7 +6,7 @@ import {
   CloudConnectorIcon,
   PrivateConnectorIcon,
 } from "./ConnectorDialogElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Row } from "../../shared/ui/Row.jsx";

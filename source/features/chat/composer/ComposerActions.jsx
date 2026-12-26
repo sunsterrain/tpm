@@ -7,16 +7,16 @@ import {
   useComposerDraft,
   useComposerTools,
   useChatPanels,
-} from "./context/composerContexts.js";
+} from "./context/composerContexts.ts";
 import { ChatbotIcon } from "../../../shared/icons/ChatbotIcon.jsx";
-import { composerActionButtonClasses } from "./composerActionButtonClasses.js";
+import { composerActionButtonClasses } from "./composerActionButtonClasses.ts";
 import { MessageCostEstimate } from "../conversation/MessageCostEstimate.jsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
 import { BookmarkBookIcon } from "../../../shared/icons/BookmarkBookIcon.jsx";
 import { UploadDocumentButtonView } from "../../attachments/UploadDocumentButtonView.jsx";
-import { trackPinnedAction } from "./actions/trackPinnedAction.js";
-import { isWideViewport } from "../../../shared/utils/browser.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+import { trackPinnedAction } from "./actions/trackPinnedAction.ts";
+import { isWideViewport } from "../../../shared/utils/browser.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { ToggleKbButton } from "./ToggleKbButton.jsx";
@@ -24,7 +24,7 @@ import { ThinkingEffortButton } from "../../models/ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../../models/BackgroundModeButton.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.jsx";
 import { ComposerAlertDot, OpenAiAgentsSection } from "./ComposerActionsElements.jsx";
 import { ComposerSearchMenuButton } from "./actions/ComposerSearchMenuButton.jsx";

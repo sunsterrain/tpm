@@ -9,7 +9,7 @@ import {
 } from "./CloudStoragePlansElements.jsx";
 import { Trans } from "@lingui/react";
 import { RoundIconSlot } from "../../shared/ui/text/RoundIconSlot.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 

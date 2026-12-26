@@ -5,7 +5,7 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Disclosure } from "@headlessui/react";

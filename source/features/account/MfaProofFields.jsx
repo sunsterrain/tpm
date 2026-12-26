@@ -6,10 +6,10 @@ import {
   authenticateWithPasskey,
   getMfaErrorMessage,
 } from "../authentication/MfaVerificationForm.jsx";
-import { WARNING_NOTICE_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { WARNING_NOTICE_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";

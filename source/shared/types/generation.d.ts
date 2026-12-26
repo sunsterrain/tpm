@@ -1,7 +1,7 @@
 import type { ContentPart } from "./attachment";
 import type { Message } from "./message";
 
-/** What `run` in features/chat/generation/tools/run.js needs to get a reply. */
+/** What `run` in features/chat/generation/tools/run.ts needs to get a reply. */
 export interface GenerationRequest {
   /** Model id. */
   model: string;
@@ -11,14 +11,14 @@ export interface GenerationRequest {
   /** Messages the user sent while the reply was being written. */
   queuedMessages?: Message[];
   queueDelaySeconds?: number;
-  generationParams?: Record<string, unknown>;
-  contextVariables?: Record<string, unknown>;
-  thinkingOptions?: Record<string, unknown>;
-  project?: Record<string, unknown>;
-  userProfile?: Record<string, unknown>;
+  generationParams?: Record<string, any>;
+  contextVariables?: Record<string, any>;
+  thinkingOptions?: Record<string, any>;
+  project?: Record<string, any>;
+  userProfile?: Record<string, any>;
   enableKnowledgeBase?: boolean;
   knowledgeBaseOnlyForAgents?: boolean;
-  memorySettings?: Record<string, unknown> | null;
+  memorySettings?: Record<string, any> | null;
   runInBackground?: boolean;
   timezoneOffset?: number;
   pluginDeadlineAt?: number;

@@ -1,13 +1,13 @@
 import { ImportAgentsDialogView } from "./ImportAgentsDialogView.jsx";
 
-import { unableToImportAiAgentMessage } from "./unableToImportAiAgentMessage.js";
+import { unableToImportAiAgentMessage } from "./unableToImportAiAgentMessage.ts";
 
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
-import { uploadAttachment } from "../attachments/attachmentUploads.js";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
+import { uploadAttachment } from "../attachments/attachmentUploads.ts";
 
-import { getApiOrigin } from "../../services/api/appUrls.js";
+import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useUserCharacters } from "./useUserCharacters.js";
+import { useUserCharacters } from "./useUserCharacters.ts";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";

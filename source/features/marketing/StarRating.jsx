@@ -1,22 +1,11 @@
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 
-function HalfStarIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}) {
+function HalfStarIcon({ className = "", width = "18px", height = "18px", ...rest }) {
   return (
-    <SvgIcon
-      className={className}
-      width={width}
-      height={height}
-      viewBox="0 0 18 18"
-      {...rest}
-    >
+    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
       <g fill="currentColor">
         <path
           opacity="0.4"
@@ -36,15 +25,9 @@ export const StarRating = ({ rating, size = "h-4 w-4", ...rest }) => {
       stars.push(
         <span {...rest} key={index}>
           {index < rating && rating < index + 1 ? (
-            <HalfStarIcon
-              className={joinClassNames(size, "shrink-0")}
-              aria-hidden="true"
-            />
+            <HalfStarIcon className={joinClassNames(size, "shrink-0")} aria-hidden="true" />
           ) : (
-            <StarFilledIcon
-              className={joinClassNames(size, "shrink-0")}
-              aria-hidden="true"
-            />
+            <StarFilledIcon className={joinClassNames(size, "shrink-0")} aria-hidden="true" />
           )}
         </span>,
       );

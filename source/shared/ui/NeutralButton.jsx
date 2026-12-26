@@ -1,6 +1,6 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { withIconContent } from "./withIconContent.jsx";
-import { NEUTRAL_BUTTON_CLASS } from "./AccountFormStyles.js";
+import { NEUTRAL_BUTTON_CLASS } from "./AccountFormStyles.ts";
 
 // A plain grey button with a hover background.
 // `className` adds classes; every other prop goes to the element.

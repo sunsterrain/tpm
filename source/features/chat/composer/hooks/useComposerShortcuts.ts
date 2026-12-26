@@ -1,0 +1,149 @@
+import type { Agent, Message, Model, ModelParameters } from "../../../../shared/types";
+import { useKeyboardShortcut } from "../../useKeyboardShortcut.ts";
+import { getMessageText } from "../../conversation/messageText.ts";
+import { assertNoInfiniteLoop } from "../../../../shared/utils/asyncTasks.ts";
+import { useEffect } from "react";
+import * as Lodash from "lodash";
+
+export function useComposerShortcuts({
+  focusTextInput,
+  clearDraft,
+  canUseTemporaryChats,
+  chatController,
+  chatID,
+  currentFolder,
+  fallbackCharacter,
+  fallbackModel,
+  inert,
+  isFirstRender,
+  isTemporaryChat,
+  lastMessage: message,
+  modelInfo,
+  options,
+  persisted,
+  selectedMultimodelIDs,
+  setActivatePlugins,
+  dialogs,
+  setIsTemporaryChat,
+  activeThinkingOptions,
+  usedToolNames,
+  activeModelParameters,
+}: {
+  focusTextInput: (...args: any[]) => any;
+  clearDraft: (...args: any[]) => any;
+  canUseTemporaryChats: boolean;
+  chatController: any;
+  chatID: string;
+  currentFolder: any;
+  fallbackCharacter: Agent;
+  fallbackModel: string;
+  inert: any;
+  isFirstRender: boolean;
+  isTemporaryChat: boolean;
+  lastMessage: Message;
+  modelInfo: Model;
+  options: Record<string, any>;
+  persisted: boolean;
+  selectedMultimodelIDs: string[];
+  setActivatePlugins: (value: any) => void;
+  dialogs: any;
+  setIsTemporaryChat: (value: any) => void;
+  activeThinkingOptions: Record<string, any>;
+  usedToolNames: any;
+  activeModelParameters: ModelParameters;
+}) {
+  useKeyboardShortcut(
+    "/",
+    () => {
+      focusTextInput();
+    },
+    {
+      enableOnFormTags: false,
+      preventDefault: true,
+    },
+  );
+  useKeyboardShortcut(
+    `mod+alt+${options.togglePlugins}`,
+    () => {
+      setActivatePlugins((previousActivatePlugins: any) => !previousActivatePlugins);
+    },
+    {
+      enabled: !inert && !!options.togglePlugins,
+      enableOnFormTags: true,
+      preventDefault: true,
+    },
+  );
+  useKeyboardShortcut(
+    `mod+alt+${options.toggleTempChat}`,
+    () => {
+      setIsTemporaryChat((previousIsTemporaryChat: any) => !previousIsTemporaryChat);
+      clearDraft();
+    },
+    {
+      enabled: !!(
+        canUseTemporaryChats &&
+        !inert &&
+        options.toggleTempChat &&
+        !isTemporaryChat &&
+        !persisted &&
+        !currentFolder
+      ),
+      enableOnFormTags: true,
+      preventDefault: true,
+    },
+  );
+  useKeyboardShortcut(
+    `mod+alt+${options.copyLastMessage}`,
+    () => {
+      const messageText = getMessageText(message?.content);
+      if (messageText) {
+        navigator.clipboard.writeText(messageText);
+      }
+    },
+    {
+      enabled: !!options.copyLastMessage,
+      enableOnFormTags: true,
+      preventDefault: true,
+    },
+  );
+  useKeyboardShortcut(
+    `mod+alt+${options.openVoiceInput}`,
+    () => {
+      dialogs.voiceInput.setOpen(true);
+    },
+    {
+      enabled: !inert && !!options.openVoiceInput,
+      enableOnFormTags: true,
+      preventDefault: true,
+    },
+  );
+  useEffect(() => {
+    if (!(isFirstRender || !chatID || !persisted || isTemporaryChat)) {
+      assertNoInfiniteLoop("saveChat");
+      chatController.saveChat((previousChat: any) => ({
+        createdAt: previousChat.createdAt || new Date(),
+        model: fallbackModel,
+        modelInfo: Lodash.default.pick(modelInfo, ["title", "id", "iconUrl"]),
+        character: fallbackCharacter
+          ? {
+              id: fallbackCharacter.id,
+              title: fallbackCharacter.title,
+              avatarURL: fallbackCharacter.avatarURL,
+            }
+          : null,
+        linkedPlugins: usedToolNames,
+        chatParams: activeModelParameters,
+        selectedMultimodelIDs,
+        updatedAt: new Date(),
+        syncedAt: null,
+      }));
+    }
+  }, [
+    activeModelParameters,
+    fallbackCharacter,
+    modelInfo,
+    fallbackModel,
+    selectedMultimodelIDs,
+    activeThinkingOptions,
+  ]);
+}

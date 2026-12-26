@@ -1,17 +1,17 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { CopyContentButton } from "../../../shared/ui/CopyContentButton.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { AlertCircleIcon } from "../../../shared/icons/AlertCircleIcon.jsx";
 import { ContentBlock } from "./MessageContent.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
-import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.js";
+import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.ts";
 import {
   TM_PLUGIN_OUTPUT_TYPE,
   PLUGIN_OUTPUT_TYPE,
-} from "../../../shared/constants/ApplicationConstants.js";
-import { getMessageText } from "./messageText.js";
-import { tryParseJson } from "../../../shared/utils/data.js";
-import { getPluginFunctions } from "../../../services/storage/ChatStorage.js";
+} from "../../../shared/constants/ApplicationConstants.ts";
+import { getMessageText } from "./messageText.ts";
+import { tryParseJson } from "../../../shared/utils/data.ts";
+import { getPluginFunctions } from "../../../services/storage/ChatStorage.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { ToolboxInputDetails } from "../../plugins/ToolboxInputDetails.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -22,7 +22,7 @@ import { Heading } from "../../../shared/ui/Heading.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
-import { TOOLBOX_PLUGIN } from "../../plugins/Toolbox.js";
+import { TOOLBOX_PLUGIN } from "../../plugins/Toolbox.ts";
 import { ToolResultScrollArea } from "../ui/ToolResultScrollArea.jsx";
 import {
   ErrorHeading,

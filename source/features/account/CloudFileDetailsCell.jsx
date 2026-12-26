@@ -1,5 +1,5 @@
 import { TableCell } from "../../shared/ui/TableCell.jsx";
-import { resourceTypes } from "../backup/dataTypes.js";
+import { resourceTypes } from "../backup/dataTypes.ts";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx";
 import { Row } from "../../shared/ui/Row.jsx";

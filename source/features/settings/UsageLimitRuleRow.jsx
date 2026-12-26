@@ -1,14 +1,10 @@
-import { formatLocalizedDate } from "../../shared/utils/formatLocalizedDate.js";
-import {
-  LIMIT_RULE_TYPE,
-  LIMIT_BY,
-  LIMIT_TIME_UNIT,
-} from "../account/UsageLimitUtilities.js";
+import { formatLocalizedDate } from "../../shared/utils/formatLocalizedDate.ts";
+import { LIMIT_RULE_TYPE, LIMIT_BY, LIMIT_TIME_UNIT } from "../account/UsageLimitUtilities.ts";
 import { useLingui } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { TableCell } from "../../shared/ui/TableCell.jsx";
 import { FileTableCell } from "../../shared/ui/common/FileTableCell.jsx";
 import {
@@ -72,14 +68,8 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
   });
   const percentage = Math.min(Math.max(rule.percentage, 0), 100);
   return (
-    <tr
-      className={
-        isFirstOfMetric ? "border-t border-slate-100 dark:border-white/5" : ""
-      }
-    >
-      <UsageLimitMetricCell>
-        {isFirstOfMetric ? metricLabel : null}
-      </UsageLimitMetricCell>
+    <tr className={isFirstOfMetric ? "border-t border-slate-100 dark:border-white/5" : ""}>
+      <UsageLimitMetricCell>{isFirstOfMetric ? metricLabel : null}</UsageLimitMetricCell>
       <TableCell tone="bodyLight" scale="sm" padding="3">
         <Stack mx="auto" fullWidth maxWidth="2xl">
           <SplitRow className="items-baseline" gap="3" align="none">
@@ -98,14 +88,8 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
                 })}
               </Text>
             </EveryHoursRow>
-            <Text
-              weight="medium"
-              noShrink
-              tone={percentage >= 100 ? "red" : "strong"}
-            >
-              {percentage > 0
-                ? `${Math.max(1, Math.floor(percentage))}%`
-                : "0%"}
+            <Text weight="medium" noShrink tone={percentage >= 100 ? "red" : "strong"}>
+              {percentage > 0 ? `${Math.max(1, Math.floor(percentage))}%` : "0%"}
             </Text>
           </SplitRow>
           <UsageLimitTrack
@@ -139,9 +123,7 @@ export function UsageLimitRuleRow({ entity, rule, isFirstOfMetric }) {
         </Stack>
       </TableCell>
       <FileTableCell tone="bodyLight" layout="start">
-        {rule.resetAt
-          ? formatLocalizedDate(new Date(rule.resetAt), "PPp")
-          : "—"}
+        {rule.resetAt ? formatLocalizedDate(new Date(rule.resetAt), "PPp") : "—"}
       </FileTableCell>
     </tr>
   );

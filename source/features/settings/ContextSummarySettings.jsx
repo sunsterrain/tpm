@@ -1,5 +1,5 @@
 import { ResettableInstructionField } from "./ResettableInstructionField.jsx";
-import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../../shared/constants/ApplicationConstants.js";
+import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../../shared/constants/ApplicationConstants.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { BlueSummary } from "./ui/BlueSummary.jsx";

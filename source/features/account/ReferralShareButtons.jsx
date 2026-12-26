@@ -1,8 +1,8 @@
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { trackVercelEvent } from "./accountHelpers.js";
+import { trackVercelEvent } from "./accountHelpers.ts";
 import { MailIcon } from "../../shared/icons/MailIcon.jsx";
 import { Trans } from "@lingui/react";
-import { XLogoIcon, LinkedInShareIcon } from "../../shared/icons/libraryIcons.js";
+import { XLogoIcon, LinkedInShareIcon } from "../../shared/icons/libraryIcons.ts";
 
 export function ReferralShareButtons({ buttonClassName, shareLinks }) {
   return (

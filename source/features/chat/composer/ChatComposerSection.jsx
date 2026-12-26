@@ -3,8 +3,8 @@ import {
   useChatSession,
   useComposerModel,
   useComposerDraft,
-} from "./context/composerContexts.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+} from "./context/composerContexts.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { DelayedTransition } from "../../../shared/ui/DelayedTransition.jsx";
 import { Tooltip } from "react-tooltip";

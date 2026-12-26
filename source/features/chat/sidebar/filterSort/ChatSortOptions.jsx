@@ -2,8 +2,8 @@ import { Column } from "../../../../shared/ui/Column.jsx";
 import { SortByCard, ChatFilterSortOption } from "../ChatFilterSortElements.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { chatSortOptions } from "../chatSortOptions.js";
-import { chatFilterRowClasses } from "../chatFilterRowClasses.js";
+import { chatSortOptions } from "../chatSortOptions.ts";
+import { chatFilterRowClasses } from "../chatFilterRowClasses.ts";
 import { Text } from "../../../../shared/ui/Text.jsx";
 
 export function ChatSortOptions({ draftSortOption, setDraftSortOption, i18n }) {

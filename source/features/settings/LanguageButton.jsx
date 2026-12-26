@@ -1,11 +1,11 @@
 import { LocaleFlag } from "../../i18n/LocaleFlag.jsx";
-import { localeNativeNames } from "../../i18n/SupportedLocaleCatalog.js";
+import { localeNativeNames } from "../../i18n/SupportedLocaleCatalog.ts";
 import { getLocaleFlag } from "../../i18n/localeFlags.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { isOwnAppUrl } from "../../services/browser/RuntimeEnvironment.js";
-import { setLocaleCookie, saveAccountLocale } from "../../i18n/accountLocale.js";
-import SupportedLocaleCatalog from "../../i18n/SupportedLocaleCatalog.js";
-import { resolveStoredLocale } from "../../i18n/LocaleCookie.js";
+import { isOwnAppUrl } from "../../services/browser/RuntimeEnvironment.ts";
+import { setLocaleCookie, saveAccountLocale } from "../../i18n/accountLocale.ts";
+import SupportedLocaleCatalog from "../../i18n/SupportedLocaleCatalog.ts";
+import { resolveStoredLocale } from "../../i18n/LocaleCookie.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";

@@ -1,10 +1,10 @@
 import { CloudFilledIcon } from "../../../shared/icons/CloudFilledIcon.jsx";
 import { useEffect, useState } from "react";
-import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
-import { SnapshotErrorTranslations } from "../../../i18n/SnapshotErrorTranslations.js";
-import { formatBytes } from "../../../shared/utils/text.js";
-import { resolveApiOrigin } from "../../../services/api/appUrls.js";
-import { isAnonymousCloudUser } from "../../plugins/toolboxHelpers.js";
+import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
+import { SnapshotErrorTranslations } from "../../../i18n/SnapshotErrorTranslations.ts";
+import { formatBytes } from "../../../shared/utils/text.ts";
+import { resolveApiOrigin } from "../../../services/api/appUrls.ts";
+import { isAnonymousCloudUser } from "../../plugins/toolboxHelpers.ts";
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
 import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";

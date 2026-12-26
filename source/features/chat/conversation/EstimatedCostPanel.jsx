@@ -1,4 +1,4 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.jsx";

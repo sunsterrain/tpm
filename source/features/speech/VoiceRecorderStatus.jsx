@@ -5,7 +5,7 @@ import {
   StopSquareIcon,
   TrashSolidIcon,
   CircleSolidIcon,
-} from "../../shared/icons/libraryIcons.js";
+} from "../../shared/icons/libraryIcons.ts";
 import {
   VoiceRecordingTextIndicatorCard,
   VoiceInputUnsupportedNote,

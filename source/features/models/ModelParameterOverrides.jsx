@@ -1,8 +1,8 @@
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { ModelParametersEditor } from "./ModelParametersEditor.jsx";
-import { useIsFirstRender } from "../../shared/hooks/InteractionHooks.js";
-import { defaultModelParameters, parameterGroups } from "./modelDefaults.js";
-import { defaultSystemPrompt } from "../chat/generation/prompts.js";
+import { useIsFirstRender } from "../../shared/hooks/InteractionHooks.ts";
+import { defaultModelParameters, parameterGroups } from "./modelDefaults.ts";
+import { defaultSystemPrompt } from "../chat/generation/prompts.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useReducer, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -10,7 +10,7 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { NewSystemInstruction } from "./ui/NewSystemInstruction.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { StrongSettingHeading } from "./ui/StrongSettingHeading.jsx";
 
 export function ModelParameterOverrides({

@@ -1,8 +1,8 @@
-import { tooltip } from "../../shared/ui/tooltip.js";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { PuzzleOffIcon } from "../../shared/icons/PuzzleOffIcon.jsx";
 import { EyeOffSmallIcon } from "../../shared/icons/EyeOffSmallIcon.jsx";
 import { useLingui } from "@lingui/react";
-import { formatTokenCount } from "../../shared/utils/text.js";
+import { formatTokenCount } from "../../shared/utils/text.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 

@@ -1,7 +1,7 @@
 import { TinyGroupCaption } from "./ui/TinyGroupCaption.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { DividedColumn } from "../../shared/ui/common/DividedColumn.jsx";
-import { resourceTypes, DATA_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.js";
+import { resourceTypes, DATA_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.ts";
 import { SmallStackedDocumentsIcon } from "../../shared/icons/SmallStackedDocumentsIcon.jsx";
 import { ChatBubbleDotsIcon } from "../../shared/icons/ChatBubbleDotsIcon.jsx";
 import { BookmarkBookFilledIcon } from "../../shared/icons/BookmarkBookFilledIcon.jsx";
@@ -11,7 +11,7 @@ import { StackedDocumentsIcon } from "../../shared/icons/StackedDocumentsIcon.js
 import { ExpandingRowButton } from "./ui/ExpandingRowButton.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { DarkIconBadge } from "./ui/DarkIconBadge.jsx";
-import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.js";
+import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { StorageLimitTag } from "./CloudSyncSettingsElements.jsx";
 import { SmallChevronRight } from "./ui/SmallChevronRight.jsx";
 

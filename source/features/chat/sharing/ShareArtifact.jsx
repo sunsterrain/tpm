@@ -1,14 +1,14 @@
-import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.js";
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.ts";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ArtifactPublicLink } from "./ArtifactPublicLink.jsx";
 import { LinkIcon } from "../../../shared/icons/LinkIcon.jsx";
 
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { useState } from "react";
-import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
-import { shareTypes } from "../../backup/dataTypes.js";
-import { getApiOrigin } from "../../../services/api/appUrls.js";
+import { shareTypes } from "../../backup/dataTypes.ts";
+import { getApiOrigin } from "../../../services/api/appUrls.ts";
 import { useAttachmentViewer } from "../../attachments/AttachmentAndImageViewer.jsx";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -19,8 +19,8 @@ import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 
 import { ShareArtifactHeading, ShareArtifactWarning } from "./ShareArtifactElements.jsx";
 
-import { collectArtifactAttachments } from "./collectArtifactAttachments.js";
-import { getArtifactShareError } from "./getArtifactShareError.js";
+import { collectArtifactAttachments } from "./collectArtifactAttachments.ts";
+import { getArtifactShareError } from "./getArtifactShareError.ts";
 import { ArtifactDetailsFields } from "./ArtifactDetailsFields.jsx";
 import { ArtifactShareError } from "./ArtifactShareError.jsx";
 

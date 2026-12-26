@@ -1,12 +1,12 @@
 import { PluginsEditorSectionItem } from "../PluginsEditorSectionItem.jsx";
 import { SettingsSectionSummary } from "../../ui/SettingsSectionSummary.jsx";
 import { Trans } from "@lingui/react";
-import { tryParseJson } from "../../../../shared/utils/data.js";
+import { tryParseJson } from "../../../../shared/utils/data.ts";
 import { IndentedFormSection } from "../../ui/IndentedFormSection.jsx";
 import { MutedText } from "../../../../shared/ui/MutedText.jsx";
 import { InlineLink } from "../../../../shared/ui/InlineLink.jsx";
 import { PluginsEditorFillExampleSettingsTextLink } from "../PluginsEditorModeTabElements.jsx";
-import { EXAMPLE_USER_SETTINGS, validateUserSettings } from "../../pluginDefinitions.js";
+import { EXAMPLE_USER_SETTINGS, validateUserSettings } from "../../pluginDefinitions.ts";
 import { StyledTextarea } from "../../../../shared/ui/StyledTextarea.jsx";
 import { ParserOverridingErrorMessageView } from "../../ParserOverridingErrorMessageView.jsx";
 

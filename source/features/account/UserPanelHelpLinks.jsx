@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { InstallDesktopIcon } from "../../shared/icons/InstallDesktopIcon.jsx";
-import { InfoCircleSolidIcon } from "../../shared/icons/libraryIcons.js";
+import { InfoCircleSolidIcon } from "../../shared/icons/libraryIcons.ts";
 import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { AdminSupportMenu } from "../organization/AdminSupportMenu.jsx";

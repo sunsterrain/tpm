@@ -1,13 +1,13 @@
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { isPluginAllowed } from "./pluginDefinitions.js";
+import { isPluginAllowed } from "./pluginDefinitions.ts";
 import { PluginTitleHeading } from "./ui/PluginTitleHeading.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { PluginIcon } from "./PluginIcon.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
+import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { GrayCountBadge } from "./ui/GrayCountBadge.jsx";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { InstalledPluginActions } from "./InstalledPluginActions.jsx";
 
 export function InstalledPluginHeader({

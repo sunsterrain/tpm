@@ -1,6 +1,6 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { formLabelClasses, modelInputClasses } from "../modelsHelpers.js";
+import { formLabelClasses, modelInputClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { OpenRouterModelList } from "../OpenRouterModelList.jsx";

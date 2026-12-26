@@ -7,7 +7,7 @@ import { ForkChatDialog } from "./ForkChatDialog.jsx";
 import { ShareChatDialog } from "../chat/sharing/ShareChatDialog.jsx";
 import { KbWelcomeDialog } from "../chat/composer/KbWelcomeDialog.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { Tooltip } from "react-tooltip";
 import { PluginsDialog } from "../plugins/PluginsDialog.jsx";
 import { AccountDialog } from "../account/AccountDialog.jsx";

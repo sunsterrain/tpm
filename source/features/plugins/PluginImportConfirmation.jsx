@@ -1,8 +1,8 @@
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
-import PluginImportAndValidation from "./PluginImportAndValidation.js";
-import { getApiOrigin } from "../../services/api/appUrls.js";
+import PluginImportAndValidation from "./PluginImportAndValidation.ts";
+import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { PluginAlreadyInstalledWarning } from "./PluginImportDialogElements.jsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";

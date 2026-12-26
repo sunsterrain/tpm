@@ -1,12 +1,12 @@
-import { runSubscriptionRequest } from "./cloud-subscription/runSubscriptionRequest.js";
+import { runSubscriptionRequest } from "./cloud-subscription/runSubscriptionRequest.ts";
 import { PlanSelectionStep } from "./cloud-subscription/PlanSelectionStep.jsx";
 import { PlanChangePreviewStep } from "./cloud-subscription/PlanChangePreviewStep.jsx";
 import { SubscriptionPlanSummary } from "./cloud-subscription/SubscriptionPlanSummary.jsx";
 import { BillingPortalDialog } from "./cloud-subscription/BillingPortalDialog.jsx";
 import { PaddleSubscriptionCard } from "./PaddleSubscriptionCard.jsx";
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { resolveI18nLocale, formatIntervalSuffix } from "./accountHelpers.js";
-import { CLOUD_STORAGE_ADDON_OPTIONS } from "./cloudStorageAddOns.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
+import { resolveI18nLocale, formatIntervalSuffix } from "./accountHelpers.ts";
+import { CLOUD_STORAGE_ADDON_OPTIONS } from "./cloudStorageAddOns.ts";
 import { useLingui } from "@lingui/react";
 import { useRef, useState } from "react";
 

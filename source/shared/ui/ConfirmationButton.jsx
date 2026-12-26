@@ -1,4 +1,4 @@
-import { tooltip } from "./tooltip.js";
+import { tooltip } from "./tooltip.ts";
 import { Button } from "./Button.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";

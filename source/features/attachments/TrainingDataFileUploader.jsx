@@ -1,12 +1,12 @@
 import { useLingui, Trans } from "@lingui/react";
 import { v4 as uuidv4 } from "uuid";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
-import { saveBlob } from "../../services/storage/ChatStorage.js";
+import { saveBlob } from "../../services/storage/ChatStorage.ts";
 import { memo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { filesToAttachments } from "./AttachmentContentBuilders.js";
-import { useFileUploader } from "../chat/generation/useFileUploader.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { filesToAttachments } from "./AttachmentContentBuilders.ts";
+import { useFileUploader } from "../chat/generation/useFileUploader.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";
 import { AdminTrainingDataAddFilesButton } from "./AdminTrainingDataAddFilesButton.jsx";
 

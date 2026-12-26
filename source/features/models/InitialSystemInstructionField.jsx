@@ -5,7 +5,7 @@ import {
 } from "./ModelSettingsDialogElements.jsx";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
-import { defaultSystemPrompt } from "../chat/generation/prompts.js";
+import { defaultSystemPrompt } from "../chat/generation/prompts.ts";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { i18n } from "@lingui/core";
 

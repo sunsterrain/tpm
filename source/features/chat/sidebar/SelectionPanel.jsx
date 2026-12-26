@@ -3,11 +3,11 @@ import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
 import { ChatSparkleIcon } from "../../../shared/icons/ChatSparkleIcon.jsx";
 import { QuoteBubbleIcon } from "../../../shared/icons/QuoteBubbleIcon.jsx";
 import { useEffect, useRef, useState } from "react";
-import { closestKatexElement } from "../conversation/closestKatexElement.js";
+import { closestKatexElement } from "../conversation/closestKatexElement.ts";
 import {
   useFloatingToolbarPosition,
   useEnableFloatingToolbar,
-} from "../../canvas/canvasPreferences.js";
+} from "../../canvas/canvasPreferences.ts";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";

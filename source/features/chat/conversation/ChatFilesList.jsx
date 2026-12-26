@@ -1,10 +1,10 @@
 import { DividedColumn } from "../../../shared/ui/common/DividedColumn.jsx";
 import { ChatFileListRow, ChatFileIconTile, ChatFileSize } from "./ChatFileActionsElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { GrowingTextColumn } from "../../../shared/ui/text/GrowingTextColumn.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { i18n } from "@lingui/core";
-import { formatBytes } from "../../../shared/utils/text.js";
+import { formatBytes } from "../../../shared/utils/text.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 
 export function ChatFilesList({

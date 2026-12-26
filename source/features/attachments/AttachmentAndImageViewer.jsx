@@ -1,5 +1,5 @@
-import { zoomAtPoint, getDistance, getMidpoint } from "./imageViewerMath.js";
-import { downloadBlob } from "../../shared/utils/downloadFile.js";
+import { zoomAtPoint, getDistance, getMidpoint } from "./imageViewerMath.ts";
+import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AttachmentPreviewItem } from "./AttachmentPreviewItem.jsx";
 import { UploadProgressTile } from "./UploadProgressTile.jsx";
 
@@ -11,12 +11,12 @@ import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AttachmentBlobUrlHook, useAttachmentBlobUrl } from "./AttachmentBlobUrlHook.jsx";
-import { estimatePromptCostUSD } from "../models/modelPricing.js";
-import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.js";
-import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilities.js";
+import { estimatePromptCostUSD } from "../models/modelPricing.ts";
+import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.ts";
+import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilities.ts";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { useImageViewerGestures } from "./useImageViewerGestures.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { useImageViewerGestures } from "./useImageViewerGestures.ts";
 
 const AttachmentRegistryContext = createContext({
   attachmentRegistry: {},

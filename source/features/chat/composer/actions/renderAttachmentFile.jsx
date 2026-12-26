@@ -1,8 +1,8 @@
 import { AttachmentAndImageViewer } from "../../../attachments/AttachmentAndImageViewer.jsx";
-import { fetchPresignedText } from "../../../attachments/PresignedResourceFetch.js";
+import { fetchPresignedText } from "../../../attachments/PresignedResourceFetch.ts";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
-import { isChatFeatureEnabled } from "../../chatFeatures.js";
+import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 
 export function renderAttachmentFile(
   {

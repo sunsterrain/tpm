@@ -1,13 +1,13 @@
 import { useLingui, Trans } from "@lingui/react";
-import { useProviders } from "./useProviders.js";
+import { useProviders } from "./useProviders.ts";
 import { useMemo } from "react";
-import { useGenerator } from "../chat/generation/useGenerator.js";
+import { useGenerator } from "../chat/generation/useGenerator.ts";
 import {
   resolveProviderEndpoints,
   getDefaultProviderSettings,
   testProviderConnection,
-} from "./ProviderCatalog.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+} from "./ProviderCatalog.ts";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { ApiKeyEncryption } from "./ApiKeyEncryption.jsx";
 import { ProviderSettingsList } from "./ProviderSettingsList.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -15,8 +15,8 @@ import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { SummaryLine } from "../../shared/ui/SummaryLine.jsx";
 import { ProviderApiKeyNote, ProviderBillingChecklist } from "./ProviderSettingsElements.jsx";
-import { useProviderSettings } from "./providerPreferences.js";
-import { couldNotConnectToApiFromMessage } from "../../shared/constants/errorMessages.js";
+import { useProviderSettings } from "./providerPreferences.ts";
+import { couldNotConnectToApiFromMessage } from "../../shared/constants/errorMessages.ts";
 
 export function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
   const { i18n } = useLingui();

@@ -10,7 +10,7 @@ import {
 import { Row } from "../../../shared/ui/Row.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
-import { formatStoragePlanLabel, formatStoragePlanPrice } from "./storagePlanText.js";
+import { formatStoragePlanLabel, formatStoragePlanPrice } from "./storagePlanText.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { QuantityStepButton } from "../ui/QuantityStepButton.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";

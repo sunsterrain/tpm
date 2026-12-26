@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Text } from "./Text.jsx";
 import { Label } from "./Label.jsx";
 import { CheckboxToggleInput } from "./CheckboxToggleInput.jsx";

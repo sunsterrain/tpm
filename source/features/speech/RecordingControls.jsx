@@ -1,6 +1,6 @@
-import { useVoiceLanguage } from "./speechPreferences.js";
+import { useVoiceLanguage } from "./speechPreferences.ts";
 import { VoiceLanguageSelect } from "./RecordingElements.jsx";
-import { speechLocales } from "./speechLocales.js";
+import { speechLocales } from "./speechLocales.ts";
 import { useState, useEffect } from "react";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 
@@ -13,11 +13,7 @@ export const VoiceLanguageSelectView = () => {
       onChange={(event) => setVoiceLanguage(event.target.value)}
     >
       {speechLocales.map((speechLocale) => (
-        <option
-          value={speechLocale.value}
-          className="text-ellipsis"
-          key={speechLocale.value}
-        >
+        <option value={speechLocale.value} className="text-ellipsis" key={speechLocale.value}>
           {speechLocale.label}
         </option>
       ))}

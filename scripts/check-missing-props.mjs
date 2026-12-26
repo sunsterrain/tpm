@@ -16,7 +16,7 @@ function listFiles(folder) {
     if (skippedFolders.includes(entry.name)) return [];
     const file = path.join(folder, entry.name);
     if (entry.isDirectory()) return listFiles(file);
-    return /\.jsx?$/.test(entry.name) ? [file] : [];
+    return /\.[jt]sx?$/.test(entry.name) ? [file] : [];
   });
 }
 
@@ -60,7 +60,7 @@ for (const file of listFiles(root)) {
     configFile: false,
     babelrc: false,
     sourceType: "module",
-    parserOpts: { plugins: ["jsx"] },
+    parserOpts: { plugins: ["jsx", "typescript"] },
   });
   traverse(tree, {
     ImportDeclaration({ node }) {

@@ -1,6 +1,6 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { useResolvedSidebarTheme } from "../useResolvedSidebarTheme.js";
-import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { useResolvedSidebarTheme } from "../useResolvedSidebarTheme.ts";
+import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
 import { SvgIcon } from "../../../shared/ui/SvgIcon.jsx";
 
 export function SidebarIconButton(props) {

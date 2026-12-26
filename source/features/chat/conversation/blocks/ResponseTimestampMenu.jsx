@@ -1,4 +1,4 @@
-import { tooltip } from "../../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../../shared/ui/tooltip.ts";
 import { ResponseTimestampDetails } from "./ResponseTimestampDetails.jsx";
 import { ResponseMoreMenuItems } from "./ResponseMoreMenuItems.jsx";
 import { OverlappingSquaresIcon } from "../../../../shared/icons/OverlappingSquaresIcon.jsx";
@@ -6,12 +6,12 @@ import { EditPencilIcon } from "../../../../shared/icons/EditPencilIcon.jsx";
 
 import { Menu } from "@headlessui/react";
 
-import { isChatFeatureEnabled } from "../../chatFeatures.js";
+import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 
 import { Trans } from "@lingui/react";
 import { RefreshIcon } from "../../../../shared/icons/RefreshIcon.jsx";
 
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { MenuDotsIcon } from "../../../../shared/ui/icons/MenuDotsIcon.jsx";
 import {
   CopyMessage,

@@ -1,7 +1,7 @@
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { getMessageText } from "../chat/conversation/messageText.js";
+import { getMessageText } from "../chat/conversation/messageText.ts";
 import { CanvasMarkdownEditor } from "./CanvasElements.jsx";
-import { useCanvasPrompts } from "./canvasPreferences.js";
+import { useCanvasPrompts } from "./canvasPreferences.ts";
 
 const Canvas = ({ onMessageContentUpdate, onGetAIResponse, onClose, value, maxLength }) => {
   const [

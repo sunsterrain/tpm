@@ -4,7 +4,7 @@ import {
   AttachmentDetailsText,
 } from "./AttachmentViewerPanelElements.jsx";
 import { i18n } from "@lingui/core";
-import { formatBytes } from "../../../shared/utils/text.js";
+import { formatBytes } from "../../../shared/utils/text.ts";
 import { Trans } from "@lingui/react";
 
 export function AttachmentViewerTitle({

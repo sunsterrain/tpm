@@ -1,18 +1,11 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MicrophoneIcon } from "../../../shared/icons/MicrophoneIcon.jsx";
 import { Recording } from "../../speech/Recording.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 
-export function VoiceInputButton({
-  onCompleted,
-  className,
-  open,
-  setOpen,
-  shortcut,
-  onTrack,
-}) {
+export function VoiceInputButton({ onCompleted, className, open, setOpen, shortcut, onTrack }) {
   return (
     <>
       <button

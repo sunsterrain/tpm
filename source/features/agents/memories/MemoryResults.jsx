@@ -10,8 +10,8 @@ import {
   MemoryItemTitle,
   MemorySearchRow,
 } from "./MemoryBrowserElements.jsx";
-import { getMemoryScopeLabel, memoryScopeStyles } from "../memoriesHelpers.js";
-import { getUpdatedLabel } from "./getUpdatedLabel.js";
+import { getMemoryScopeLabel, memoryScopeStyles } from "../memoriesHelpers.ts";
+import { getUpdatedLabel } from "./getUpdatedLabel.ts";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { MemoryTagChip } from "../ui/MemoryTagChip.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";

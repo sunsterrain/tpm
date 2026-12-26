@@ -1,8 +1,8 @@
-import { tooltip } from "../../../shared/ui/tooltip.js";
-import { keyboardShortcuts as defaultKeyboardShortcuts } from "../../settings/settingsDefaults.js";
-import { useKeyboardShortcut } from "../useKeyboardShortcut.js";
+import { tooltip } from "../../../shared/ui/tooltip.ts";
+import { keyboardShortcuts as defaultKeyboardShortcuts } from "../../settings/settingsDefaults.ts";
+import { useKeyboardShortcut } from "../useKeyboardShortcut.ts";
 import { i18n } from "@lingui/core";
-import { useKeyboardShortcuts } from "../../settings/appPreferences.js";
+import { useKeyboardShortcuts } from "../../settings/appPreferences.ts";
 
 export function SearchShortcutButton({ children, className, setOpen }) {
   const [keyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);

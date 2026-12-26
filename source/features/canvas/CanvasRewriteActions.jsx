@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";

@@ -6,7 +6,7 @@ import {
   TeamScreenshots,
 } from "./TeamPromotionPanelElements.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { teamHighlights } from "./teamHighlights.jsx";

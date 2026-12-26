@@ -1,4 +1,4 @@
-import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.js";
+import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.ts";
 import classNames from "classnames";
 import { RuleLine } from "../ui/RuleLine.jsx";
 import { HistoryDateText } from "./HistoryDateText.jsx";

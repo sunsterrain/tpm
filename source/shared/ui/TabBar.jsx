@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Row } from "./Row.jsx";
 import { Text } from "./Text.jsx";
 import { TabCornerDot } from "./text/TabCornerDot.jsx";
@@ -18,14 +18,12 @@ export function TabBar({
     blue: {
       active:
         "border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500",
-      inactive:
-        "text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
+      inactive: "text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
     },
     slate: {
       active:
         "border-slate-900 text-slate-900 disabled:border-neutral-400 dark:border-white dark:text-white",
-      inactive:
-        "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
+      inactive: "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
     },
   };
   const option = colorClasses[theme] || colorClasses.blue;
@@ -39,9 +37,7 @@ export function TabBar({
       antialiased
       scrollbar
       className={joinClassNames(
-        inline
-          ? "shrink-0"
-          : "w-full border-b border-slate-200 dark:border-white/20",
+        inline ? "shrink-0" : "w-full border-b border-slate-200 dark:border-white/20",
         className,
       )}
       align="none"
@@ -57,10 +53,7 @@ export function TabBar({
               "py-4",
               selectedTab?.id === tab.id
                 ? joinClassNames("border-b-2", option.active)
-                : joinClassNames(
-                    "border-b-2 border-transparent",
-                    option.inactive,
-                  ),
+                : joinClassNames("border-b-2 border-transparent", option.inactive),
             )}
             onClick={() => setSelectedTab(tab)}
             disabled={disabled}
@@ -71,13 +64,7 @@ export function TabBar({
             {tab.hasIndicator ? (
               tab.indicatorStatus === "error" ? (
                 <TabCornerDot fill="dot">
-                  <Text
-                    rounded="full"
-                    position="absolute"
-                    fill="dot"
-                    edges="all"
-                    ping
-                  />
+                  <Text rounded="full" position="absolute" fill="dot" edges="all" ping />
                 </TabCornerDot>
               ) : (
                 <TabCornerDot fill="green" />

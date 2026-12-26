@@ -10,7 +10,7 @@ import { ReasoningEffortField } from "./ReasoningEffortField.jsx";
 import { ImageSizeField } from "./ImageSizeField.jsx";
 import { CustomParametersField } from "./CustomParametersField.jsx";
 
-import { getToolNames } from "../providers/openai/OpenAIChatCompletionsAdapter.js";
+import { getToolNames } from "../providers/openai/OpenAIChatCompletionsAdapter.ts";
 
 import { SliderParameterField } from "./ResettableParameterField.jsx";
 

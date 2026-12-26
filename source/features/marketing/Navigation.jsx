@@ -1,15 +1,12 @@
 import { NavigationSidebarLayout } from "./NavigationSidebarLayout.jsx";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
-import {
-  useSavedSidebarOpen,
-  useSavedSidebarWidth,
-} from "../settings/appearancePreferences.js";
-import { useKeyboardShortcuts } from "../settings/appPreferences.js";
-import { getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.js";
-import { keyboardShortcuts } from "../settings/settingsDefaults.js";
-import { isWideViewport } from "../../shared/utils/browser.js";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
+import { useSavedSidebarOpen, useSavedSidebarWidth } from "../settings/appearancePreferences.ts";
+import { useKeyboardShortcuts } from "../settings/appPreferences.ts";
+import { getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.ts";
+import { keyboardShortcuts } from "../settings/settingsDefaults.ts";
+import { isWideViewport } from "../../shared/utils/browser.ts";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useKeyboardShortcut } from "../chat/useKeyboardShortcut.js";
+import { useKeyboardShortcut } from "../chat/useKeyboardShortcut.ts";
 
 export function Navigation({
   showNav = true,
@@ -34,9 +31,7 @@ export function Navigation({
       setIsSidebarOpen(false);
     }
     sidebarWidthRef.current =
-      typeof savedSidebarWidth == "number" && savedSidebarWidth > 0
-        ? savedSidebarWidth
-        : 384;
+      typeof savedSidebarWidth == "number" && savedSidebarWidth > 0 ? savedSidebarWidth : 384;
     setTimeout(() => {
       setIsSidebarReady(true);
     }, 500);
@@ -61,17 +56,11 @@ export function Navigation({
       setIsResizing(true);
       const navigation = document.getElementById("nav-handler");
       const handleMousemove = (pointerEvent) => {
-        const sidebarWidth = Math.min(
-          700,
-          Math.max(280, getDirectionalClientX(pointerEvent)),
-        );
+        const sidebarWidth = Math.min(700, Math.max(280, getDirectionalClientX(pointerEvent)));
         sidebarWidthRef.current = sidebarWidth;
         if (navigation) {
           navigation.style.setProperty("--sidebar-width", `${sidebarWidth}px`);
-          navigation.style.setProperty(
-            "--current-sidebar-width",
-            `${sidebarWidth}px`,
-          );
+          navigation.style.setProperty("--current-sidebar-width", `${sidebarWidth}px`);
         }
       };
       const handleMouseup = () => {

@@ -14,8 +14,8 @@ import {
   useComposerModel,
   useComposerDraft,
   useChatPanels,
-} from "./context/composerContexts.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
+} from "./context/composerContexts.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { ModelSettingsDialog } from "../../models/ModelSettingsDialog.jsx";
 import { WebSearchSourcesDialog } from "../conversation/WebSearchSourcesDialog.jsx";
 import { InputQueue } from "./InputQueue.jsx";

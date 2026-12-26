@@ -7,8 +7,8 @@ import {
   SelectedLinksRow,
   ManageSharedLinksClearSelectionButton,
 } from "./ManageSharedLinksElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { SmallCloseIcon } from "../../../shared/icons/libraryIcons.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { SmallCloseIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";

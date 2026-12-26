@@ -1,14 +1,14 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { TRUST_CONNECTION_EXPIRED_ERRORS } from "./authenticationConstants.js";
-import { requestConnectionTrust } from "./requestConnectionTrust.js";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { TRUST_CONNECTION_EXPIRED_ERRORS } from "./authenticationConstants.ts";
+import { requestConnectionTrust } from "./requestConnectionTrust.ts";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   WARNING_NOTICE_CLASS,
   MUTED_TEXT_CLASS,
   ERROR_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.js";
+} from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";

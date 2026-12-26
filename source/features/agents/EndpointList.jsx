@@ -5,10 +5,10 @@ import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 
-import { INLINE_CODE_CLASS, CARD_BORDER_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { INLINE_CODE_CLASS, CARD_BORDER_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 

@@ -1,7 +1,7 @@
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 import { Trans } from "@lingui/react";
-import { modelInputClasses } from "../modelsHelpers.js";
+import { modelInputClasses } from "../modelsHelpers.ts";
 import { v4 as uuidv4 } from "uuid";
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
 

@@ -4,7 +4,7 @@ import { ModelBulkActions } from "./ModelBulkActions.jsx";
 
 import { SortableItem } from "../../shared/ui/SortableItem.jsx";
 
-import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
@@ -16,13 +16,13 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 
 import { Dragging } from "../../shared/ui/Dragging.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import { CenteredErrorNote } from "../../shared/ui/layout/CenteredErrorNote.jsx";
 
 import { ModelListItemDetails, ShowingText, SortAZColumn } from "./ModelListElements.jsx";
 import { ModelListRow } from "./ModelListRow.jsx";
-import { useListedModels } from "./useListedModels.js";
+import { useListedModels } from "./useListedModels.ts";
 
 export function ModelList({
   allModels,

@@ -1,4 +1,4 @@
-import { joinClassNames } from "../utils/joinClassNames.js";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { SearchBarFrame } from "./layout/SearchBarFrame.jsx";
 import { SearchFieldIcon } from "./icons/SearchFieldIcon.jsx";
 

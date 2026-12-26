@@ -4,10 +4,10 @@ import { AddModelResponsePopover } from "./AddModelResponsePopover.jsx";
 import { ResponsePicker } from "./ResponsePicker.jsx";
 import { ResponseTab } from "./ResponseTab.jsx";
 
-import { useWidenMultiResponse, useContentWidth } from "../../settings/appearancePreferences.js";
+import { useWidenMultiResponse, useContentWidth } from "../../settings/appearancePreferences.ts";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.ts";
 import { useLingui } from "@lingui/react";
 
 import { useMemo, useState } from "react";
@@ -22,7 +22,7 @@ import {
   ResponseTabList,
   StickyResponseTabs,
 } from "./MultiResponseGroupElements.jsx";
-import { useResponseScrolling } from "./useResponseScrolling.js";
+import { useResponseScrolling } from "./useResponseScrolling.ts";
 
 export function MultiResponseGroup({
   getModelInfo,

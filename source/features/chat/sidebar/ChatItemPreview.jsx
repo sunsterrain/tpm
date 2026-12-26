@@ -6,12 +6,12 @@ import {
   NoMessagesRow,
 } from "./ChatItemSelectPanelElements.jsx";
 import { Fragment } from "react";
-import { nameToHexColor } from "../../../shared/utils/colors.js";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
+import { nameToHexColor } from "../../../shared/utils/colors.ts";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { DateTimeFormatting } from "../../../i18n/DateTimeFormatting.js";
+import { DateTimeFormatting } from "../../../i18n/DateTimeFormatting.ts";
 
 export function ChatItemPreview({ chat, onSelectTag, resolvedSidebarTheme, highlightedPreview }) {
   return (

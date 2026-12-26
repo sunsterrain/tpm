@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
-import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.js";
-import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
-import { shareTypes } from "../../backup/dataTypes.js";
-import { getApiOrigin } from "../../../services/api/appUrls.js";
+import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.ts";
+import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
+import { shareTypes } from "../../backup/dataTypes.ts";
+import { getApiOrigin } from "../../../services/api/appUrls.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";

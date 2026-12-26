@@ -6,11 +6,11 @@ import {
   PluginSkillOverview,
 } from "../plugins/PluginDetailsAndSettings.jsx";
 import { useMemo, useState } from "react";
-import { formatBytes } from "../../shared/utils/text.js";
+import { formatBytes } from "../../shared/utils/text.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { DetailsEmptyNote } from "../../shared/ui/text/DetailsEmptyNote.jsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.jsx";
 import {
