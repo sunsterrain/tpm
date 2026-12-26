@@ -1,3 +1,4 @@
+import { clickDownloadLink } from "../utils/downloadFile.js";
 import { useState } from "react";
 import { Trans } from "@lingui/react";
 import { Stack } from "./Stack.jsx";
@@ -20,10 +21,11 @@ export function CopyAndDownloadButtons({
   };
 
   const handleDownload = () => {
-    const link = window.document.createElement("a");
-    link.setAttribute("href", `data:${mimeType};charset=utf-8,${encodeURIComponent(getText())}`);
-    link.setAttribute("download", fileName);
-    link.click();
+    clickDownloadLink({
+      href: `data:${mimeType};charset=utf-8,${encodeURIComponent(getText())}`,
+      fileName,
+      attach: false,
+    });
   };
 
   return (

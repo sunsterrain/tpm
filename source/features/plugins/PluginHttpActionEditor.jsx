@@ -169,6 +169,13 @@ export function PluginHttpActionEditor({
       ) : null}
       <WrappingRow align="center" gapX="4" gapY="2">
         <ThemedButton
+          icon={
+            isTesting ? (
+              <LoadingSpinner className="w-4 h-4" />
+            ) : (
+              <ArrowRightIcon className="w-4 h-4" />
+            )
+          }
           data-element-id="plugins-action-test-button"
           onClick={() => {
             runTest();
@@ -177,14 +184,7 @@ export function PluginHttpActionEditor({
           text="sm"
           disabled={isTesting}
         >
-          {isTesting ? (
-            <LoadingSpinner className="w-4 h-4" />
-          ) : (
-            <ArrowRightIcon className="w-4 h-4" />
-          )}
-          <span>
-            <Trans id="md0FZu" /* Send test request */ />
-          </span>
+          <Trans id="md0FZu" /* Send test request */ />
         </ThemedButton>
         <LabeledCheckbox
           data-element-id="plugins-action-add-test-variables-checkbox"

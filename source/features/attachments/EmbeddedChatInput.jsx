@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { RepeatIcon } from "../../shared/icons/RepeatIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { AttachmentAndImageViewer } from "./AttachmentAndImageViewer.jsx";
@@ -202,10 +203,11 @@ export const EmbeddedChatInput = forwardRef(function (
             disabled={disabled}
             type="submit"
             onClick={onRegenerate}
-            data-tooltip-id="global"
-            data-tooltip-content={translate({
-              id: "6exX-8" /* Regenerate */,
-            })}
+            {...tooltip(
+              translate({
+                id: "6exX-8" /* Regenerate */,
+              }),
+            )}
           >
             <RepeatIcon className="w-5 h-5" />
           </ThemedButton>

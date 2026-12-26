@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -105,11 +106,12 @@ export function SsoConnectionList({ hostConfig }) {
                     aria-label={_({
                       id: "SIJ3KY" /* About forcing the login page */,
                     })}
-                    data-tooltip-id="global"
-                    data-tooltip-content={_({
-                      id: "Aq7VYs" /* SSO remembers your login. Turn this on to switch to a different account. */,
-                    })}
-                    data-tooltip-place="top"
+                    {...tooltip(
+                      _({
+                        id: "Aq7VYs" /* SSO remembers your login. Turn this on to switch to a different account. */,
+                      }),
+                      { place: "top" },
+                    )}
                   >
                     <InfoCircleIcon className="h-4 w-4" />
                   </OrgLoginForceReloginHelpButton>

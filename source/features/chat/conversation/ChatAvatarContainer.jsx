@@ -79,7 +79,7 @@ export function ChatAvatarContainer({
           return null;
         const expanded = expandAllActivityGroups || !!expandedGroups[itemGroup.id];
         const error = itemGroup.parts[0];
-        const isMissing = !error || !!error.streaming;
+        const hasNoFinalError = !error || !!error.streaming;
         return (
           <Fragment key={itemGroup.id}>
             <div
@@ -104,7 +104,7 @@ export function ChatAvatarContainer({
                     edge="top2"
                     className="start-2"
                   >
-                    {renderAvatar(isMissing ? undefined : error.message)}
+                    {renderAvatar(hasNoFinalError ? undefined : error.message)}
                   </Box>
                 ) : null}
                 <ActivityGroup

@@ -10,13 +10,13 @@ import { PromptLibraryToolbar } from "./PromptLibraryToolbar.jsx";
 export function PromptLibraryHeader({
   showPrompts,
   allPrompts,
-  renderSearchInput,
+  searchInput,
   setIsPromptEditorOpen,
   canUseCommunityPrompts,
   openPromptStore,
   searchText,
   tagSuggestions,
-  setItems,
+  setSelectedTags,
   selectedTags,
   promptLibrarySortBy,
   setPromptLibrarySortBy,
@@ -37,7 +37,7 @@ export function PromptLibraryHeader({
           </Paragraph>
         </Stack>
         {showPrompts && allPrompts.length !== 0 ? (
-          <PhoneFilterPanel>{renderSearchInput()}</PhoneFilterPanel>
+          <PhoneFilterPanel>{searchInput}</PhoneFilterPanel>
         ) : null}
         <AddPromptRow>
           <ThemedButton
@@ -67,10 +67,10 @@ export function PromptLibraryHeader({
       </PromptLibraryColumn>
       {showPrompts && allPrompts.length !== 0 ? (
         <PromptLibraryToolbar
-          renderSearchInput={renderSearchInput}
+          searchInput={searchInput}
           searchText={searchText}
           tagSuggestions={tagSuggestions}
-          setItems={setItems}
+          setSelectedTags={setSelectedTags}
           selectedTags={selectedTags}
           promptLibrarySortBy={promptLibrarySortBy}
           setPromptLibrarySortBy={setPromptLibrarySortBy}

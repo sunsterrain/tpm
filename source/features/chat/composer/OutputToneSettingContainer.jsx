@@ -1,90 +1,15 @@
-import { OutputSettingLabel } from "./OutputSettingLabel.jsx";
 import { Trans } from "@lingui/react";
-import { Column } from "../../../shared/ui/Column.jsx";
-import { DarkSelectField } from "../ui/DarkSelectField.jsx";
+import { OutputSettingSelect } from "./OutputSettingSelect.jsx";
+import { OUTPUT_TONES } from "./outputSettingChoices.js";
 
 export function OutputToneSettingContainer({ outputTone, setOutputTone }) {
   return (
-    <Column data-element-id="output-tone-setting-container" gapY="1">
-      <OutputSettingLabel
-        elementIdPrefix="output-tone-setting"
-        label={<Trans id="uAQyzk" /* Tone */ />}
-        isChanged={outputTone !== ""}
-        onReset={() => {
-          setOutputTone("");
-        }}
-      />
-      <DarkSelectField
-        data-element-id="output-tone-setting-options"
-        value={outputTone}
-        onChange={(event) => {
-          setOutputTone(event.target.value);
-        }}
-      >
-        <option value={""}>
-          <Trans id="ovBPCi" /* Default */ />
-        </option>
-        <option value="Authoritative">
-          <Trans id="M9-N8T" /* Authoritative */ />
-        </option>
-        <option value="Clinical">
-          <Trans id="7Zfhs6" /* Clinical */ />
-        </option>
-        <option value="Cold">
-          <Trans id="56QffO" /* Cold */ />
-        </option>
-        <option value="Confident">
-          <Trans id="zNPkaU" /* Confident */ />
-        </option>
-        <option value="Cynical">
-          <Trans id="6eagIY" /* Cynical */ />
-        </option>
-        <option value="Emotional">
-          <Trans id="xCCCRp" /* Emotional */ />
-        </option>
-        <option value="Empathetic">
-          <Trans id="rzMql_" /* Empathetic */ />
-        </option>
-        <option value="Formal">
-          <Trans id="BbNHZY" /* Formal */ />
-        </option>
-        <option value="Friendly">
-          <Trans id="Gq7H1m" /* Friendly */ />
-        </option>
-        <option value="Humorous">
-          <Trans id="4Nl9R0" /* Humorous */ />
-        </option>
-        <option value="Informal">
-          <Trans id="n668ni" /* Informal */ />
-        </option>
-        <option value="Ironic">
-          <Trans id="127v3Z" /* Ironic */ />
-        </option>
-        <option value="Optimistic">
-          <Trans id="rnF-lT" /* Optimistic */ />
-        </option>
-        <option value="Pessimistic">
-          <Trans id="Dc1wVa" /* Pessimistic */ />
-        </option>
-        <option value="Playful">
-          <Trans id="jzYyPY" /* Playful */ />
-        </option>
-        <option value="Sarcastic">
-          <Trans id="K6tmBZ" /* Sarcastic */ />
-        </option>
-        <option value="Serious">
-          <Trans id="OI539Y" /* Serious */ />
-        </option>
-        <option value="Sympathetic">
-          <Trans id="XerTC6" /* Sympathetic */ />
-        </option>
-        <option value="Tentative">
-          <Trans id="3WYP3r" /* Tentative */ />
-        </option>
-        <option value="Warm">
-          <Trans id="Wtu1aS" /* Warm */ />
-        </option>
-      </DarkSelectField>
-    </Column>
+    <OutputSettingSelect
+      elementIdPrefix="output-tone-setting"
+      label={<Trans id="uAQyzk" /* Tone */ />}
+      value={outputTone}
+      onChange={setOutputTone}
+      options={OUTPUT_TONES}
+    />
   );
 }

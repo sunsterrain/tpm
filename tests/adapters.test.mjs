@@ -35,10 +35,9 @@ test("PdfWorker: the exported URL is served from public/", async () => {
   assert.ok(fs.existsSync(path.join("source/public", url)), "worker file must ship with the app");
 });
 
-test("Font: the exported class is defined in the shipped stylesheet", async () => {
-  const { className } = (await mod("shared/ui/Font.js")).default;
-  const css = fs.readFileSync("source/styles/site.css", "utf8");
-  assert.ok(css.includes("." + className), "class missing from site.css");
+test("Font: the text styles find the Inter family the app sets", async () => {
+  assert.match(fs.readFileSync("source/styles/site.css", "utf8"), /var\(--font-inter\)/);
+  assert.match(fs.readFileSync("source/styles/app.css", "utf8"), /--font-inter:/);
 });
 
 test("MathStyles: loads and reports ready", async () => {

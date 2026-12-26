@@ -35,7 +35,7 @@ export function OnboardingChecklist({
   const { cloudTokenPayload } = useHostedUser();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
-  const isMissing = !!cloudTokenPayload?.user;
+  const hasCloudAccount = !!cloudTokenPayload?.user;
   const [hasJustCompleted, setHasJustCompleted] = useState(false);
   const isFirstRender = useIsFirstRender();
   const iat = Math.round(new Date("2024-09-03").getTime() / 1e3);
@@ -65,7 +65,7 @@ export function OnboardingChecklist({
     },
     {
       id: "LOGIN",
-      value: isMissing,
+      value: hasCloudAccount,
       name: i18n._({
         id: "UjFbj1" /* Login to sync your data */,
       }),

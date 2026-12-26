@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -15,7 +16,7 @@ import { DangerMenuItem } from "./ui/DangerMenuItem.jsx";
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 
 export function CloudFilesBulkActions({
-  handleDownloadFiles,
+  deleteFiles,
   files,
   selectedFiles,
   selectedFileCount,
@@ -29,9 +30,18 @@ export function CloudFilesBulkActions({
   return (
     <Stack layout="inline" rounded="md" align="stretch">
       <ConfirmationButton
+        icon={
+          isBusy && !deletingFileID && selectedFileCount > 0 ? (
+            <TrailingMutedText>
+              <LoadingSpinner />
+            </TrailingMutedText>
+          ) : (
+            <SmallTrashIcon />
+          )
+        }
         data-element-id="cloud-files-bulk-delete-button"
         onConfirmed={() => {
-          handleDownloadFiles(files.filter((item) => selectedFiles[item.id]));
+          deleteFiles(files.filter((item) => selectedFiles[item.id]));
         }}
         disabled={selectedFileCount === 0 || isBusy || deletingFileID}
         variant="red"
@@ -51,10 +61,11 @@ export function CloudFilesBulkActions({
         joined={isDeletingEveryFile ? "start" : undefined}
         confirmText={() => (
           <Text
-            data-tooltip-id="global"
-            data-tooltip-content={i18n._({
-              id: "GdhD7H" /* Click again to confirm */,
-            })}
+            {...tooltip(
+              i18n._({
+                id: "GdhD7H" /* Click again to confirm */,
+              }),
+            )}
             tone="white"
             weight="medium"
             px="2.5"
@@ -63,16 +74,7 @@ export function CloudFilesBulkActions({
           </Text>
         )}
       >
-        {isBusy && !deletingFileID && selectedFileCount > 0 ? (
-          <TrailingMutedText>
-            <LoadingSpinner />
-          </TrailingMutedText>
-        ) : (
-          <SmallTrashIcon />
-        )}
-        <span>
-          <Trans id="cnGeoo" /* Delete */ />
-        </span>
+        <Trans id="cnGeoo" /* Delete */ />
       </ConfirmationButton>
       {isDeletingEveryFile ? (
         <Dropdown position="relative">

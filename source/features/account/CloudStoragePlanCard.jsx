@@ -13,7 +13,6 @@ import { FeatureItem } from "./ui/FeatureItem.jsx";
 import { Trans } from "@lingui/react";
 
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { RocketIcon } from "../../shared/icons/RocketIcon.jsx";
 
 export function CloudStoragePlanCard({
@@ -73,15 +72,14 @@ export function CloudStoragePlanCard({
           </CloudStorageShowMoreButton>
         )}
         <CloudStorageBuyButton
+          loading={isStartingCheckout}
+          icon={<RocketIcon className="w-4 h-4" />}
           data-element-id="cloud-storage-buy-button"
           type="button"
           onClick={startCheckout}
           disabled={isStartingCheckout}
         >
-          {isStartingCheckout ? <LoadingSpinner /> : <RocketIcon className="w-4 h-4" />}
-          <span>
-            <Trans id="IURrEe" /* Upgrade now */ />
-          </span>
+          <Trans id="IURrEe" /* Upgrade now */ />
         </CloudStorageBuyButton>
       </SplitRow>
       {balanceText ? <StorageBalanceText role="alert">{balanceText}</StorageBalanceText> : null}

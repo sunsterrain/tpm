@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { useSession } from "../../services/sync/Session.js";
 import { i18n } from "@lingui/core";
 import { SyncIcon } from "../../shared/icons/libraryIcons.js";
@@ -19,10 +20,11 @@ export function WorkspaceQuickSyncButton() {
         event.stopPropagation();
         sync();
       }}
-      data-tooltip-id="global"
-      data-tooltip-content={i18n._({
-        id: "lb_UU4" /* Sync now */,
-      })}
+      {...tooltip(
+        i18n._({
+          id: "lb_UU4" /* Sync now */,
+        }),
+      )}
     >
       <span className="-scale-x-100">
         <SyncIcon className="w-5 h-5" />

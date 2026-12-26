@@ -73,7 +73,7 @@ export function DynamicContextEndpointEditor({
                 ),
               );
             }}
-            hasUserIDVariable={isOrgAdmin}
+            isOrgAdmin={isOrgAdmin}
             hasCharacterIDVariable={hasCharacterIDVariable}
             testFunction={isOrgAdmin ? testDynamicContextEndpoint : handleEndpointVariables}
             onFieldChange={(event, fieldValue) => {
@@ -96,6 +96,7 @@ export function DynamicContextEndpointEditor({
         <div>
           {readOnly ? null : MAX_DYNAMIC_CONTEXT_ENDPOINTS > dynamicContextEndpoints.length ? (
             <Button
+              icon={<PlusIcon className="w-4 h-4" />}
               data-element-id="dynamic-context-add-endpoint-button"
               type="button"
               onClick={() => {
@@ -117,10 +118,7 @@ export function DynamicContextEndpointEditor({
               className={joinClassNames(LINK_BUTTON_CLASS)}
               disabled={disabled}
             >
-              <PlusIcon className="w-4 h-4" />
-              <span>
-                <Trans id="LksjCS" /* Add context */ />
-              </span>
+              <Trans id="LksjCS" /* Add context */ />
             </Button>
           ) : (
             <MutedText>

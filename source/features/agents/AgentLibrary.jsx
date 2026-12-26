@@ -1,4 +1,3 @@
-import { renderAgentAction } from "./renderAgentAction.jsx";
 import {
   AgentLibraryHeading,
   AgentSearchInput,
@@ -280,7 +279,6 @@ export function AgentLibrary({
             setCharacterListSortBy={setCharacterListSortBy}
             setEditingCharacter={setEditingCharacter}
             canUsePremiumAgents={canUsePremiumAgents}
-            renderAgentAction={renderAgentAction}
             setUserCharacters={setUserCharacters}
             userCharacters={userCharacters}
             scheduleSync={scheduleSync}
@@ -289,7 +287,7 @@ export function AgentLibrary({
             deleteAllCharacterVersions={deleteAllCharacterVersions}
             characterSettings={characterSettings}
             setCharacterSettings={setCharacterSettings}
-            handleUpdate={saveCharacter}
+            saveCharacter={saveCharacter}
             pinnedCharacterOrder={pinnedCharacterOrder}
             setPinnedCharacterOrder={setPinnedCharacterOrder}
             onCharacterSelected={onCharacterSelected}

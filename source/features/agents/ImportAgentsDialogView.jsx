@@ -87,6 +87,7 @@ export function ImportAgentsDialogView({
                 <Trans id="a_CfFR" /* → Use AI agent */ />
               </ActionButton>
               <ActionButton
+                icon={<SaveIcon className="w-4 h-4" />}
                 data-element-id="agents-import-save-button"
                 onClick={() =>
                   importAgents({
@@ -97,10 +98,7 @@ export function ImportAgentsDialogView({
                 scale="base"
                 disabled={showHeading || isImporting}
               >
-                <SaveIcon className="w-4 h-4" />
-                <span>
-                  <Trans id="n89h5a" /* Save for later */ />
-                </span>
+                <Trans id="n89h5a" /* Save for later */ />
               </ActionButton>
             </CenteredActions>
           </Stack>

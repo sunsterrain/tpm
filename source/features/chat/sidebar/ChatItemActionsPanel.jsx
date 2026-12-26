@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { ChatItemMenuActions } from "./ChatItemMenuActions.jsx";
 import { Menu } from "@headlessui/react";
 import { Fragment } from "react";
@@ -46,10 +47,11 @@ export function ChatItemActionsPanel({
               aria-label={i18n._({
                 id: "pKnsVf" /* Delete Chat */,
               })}
-              data-tooltip-id="global"
-              data-tooltip-content={i18n._({
-                id: "pKnsVf" /* Delete Chat */,
-              })}
+              {...tooltip(
+                i18n._({
+                  id: "pKnsVf" /* Delete Chat */,
+                }),
+              )}
             >
               <TrashIcon className="w-5 h-5 md:w-4 md:h-4" />
             </ConfirmationButton>
@@ -65,16 +67,15 @@ export function ChatItemActionsPanel({
                         id: "Uh3UT-" /* Favorite Chat */,
                       })
                 }
-                data-tooltip-id="global"
-                data-tooltip-content={
+                {...tooltip(
                   chat.favoritedAt
                     ? i18n._({
                         id: "MlM6IH" /* Unfavorite Chat */,
                       })
                     : i18n._({
                         id: "Uh3UT-" /* Favorite Chat */,
-                      })
-                }
+                      }),
+                )}
                 onClick={toggleFavorite}
                 variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
                 mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}

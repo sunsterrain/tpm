@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { MultiResponseTitle, DeleteText } from "./ResponseItemElements.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -71,10 +72,11 @@ export function ResponseHeader({
           onClick={() => setWidenResponse(!widenResponse)}
           tone="grayFaint"
           className="dark:hover:text-white/80 hover:text-gray-500"
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "GIuupZ" /* Adjust width */,
-          })}
+          {...tooltip(
+            _({
+              id: "GIuupZ" /* Adjust width */,
+            }),
+          )}
         >
           {widenResponse ? (
             <NarrowResponseIcon className="w-5 h-5" />
@@ -90,15 +92,16 @@ export function ResponseHeader({
               "dark:hover:text-white/80",
               isPrimary ? "text-green-500" : "text-gray-400 hover:text-gray-500 ",
             )}
-            data-tooltip-id="global"
-            data-tooltip-content={_(
-              isPrimary
-                ? {
-                    id: "Td1yRL" /* Current primary response */,
-                  }
-                : {
-                    id: "IihslU" /* Set as primary response */,
-                  },
+            {...tooltip(
+              _(
+                isPrimary
+                  ? {
+                      id: "Td1yRL" /* Current primary response */,
+                    }
+                  : {
+                      id: "IihslU" /* Set as primary response */,
+                    },
+              ),
             )}
           >
             {isPrimary ? (
@@ -125,10 +128,11 @@ export function ResponseHeader({
             tone="grayFaint"
             h="9"
             className="hover:text-gray-500 dark:hover:text-white/80"
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "BMEj6I" /* Delete this response */,
-            })}
+            {...tooltip(
+              _({
+                id: "BMEj6I" /* Delete this response */,
+              }),
+            )}
           >
             <TrashIcon className="w-5 h-5" />
           </ConfirmationButton>
@@ -139,10 +143,11 @@ export function ResponseHeader({
             onClick={onShowResponseInfo}
             className="dark:hover:text-white/80"
             extraClassName="text-gray-400 hover:text-gray-500"
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "ZCKc3z" /* About this response */,
-            })}
+            {...tooltip(
+              _({
+                id: "ZCKc3z" /* About this response */,
+              }),
+            )}
             aria-label={_({
               id: "ZCKc3z" /* About this response */,
             })}

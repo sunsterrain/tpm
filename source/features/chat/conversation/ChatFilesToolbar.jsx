@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { i18n } from "@lingui/core";
 import { SearchIcon } from "../../../shared/icons/SearchIcon.jsx";
@@ -21,10 +22,11 @@ export function ChatFilesToolbar({
         aria-label={i18n._({
           id: "ENYSmi" /* Search files */,
         })}
-        data-tooltip-id="global"
-        data-tooltip-content={i18n._({
-          id: "A1taO8" /* Search */,
-        })}
+        {...tooltip(
+          i18n._({
+            id: "A1taO8" /* Search */,
+          }),
+        )}
         onClick={() => (showSearchInput ? closeSearch() : setShowSearchInput(true))}
         className={getToggleClassName(showSearchInput)}
       >
@@ -37,10 +39,11 @@ export function ChatFilesToolbar({
           id: "5gqNQl" /* Grid view */,
         })}
         aria-pressed={viewMode === VIEW_GRID}
-        data-tooltip-id="global"
-        data-tooltip-content={i18n._({
-          id: "5gqNQl" /* Grid view */,
-        })}
+        {...tooltip(
+          i18n._({
+            id: "5gqNQl" /* Grid view */,
+          }),
+        )}
         onClick={() => setViewMode(VIEW_GRID)}
         className={getToggleClassName(viewMode === VIEW_GRID)}
       >
@@ -53,10 +56,11 @@ export function ChatFilesToolbar({
           id: "5NZpX8" /* List view */,
         })}
         aria-pressed={viewMode === VIEW_LIST}
-        data-tooltip-id="global"
-        data-tooltip-content={i18n._({
-          id: "5NZpX8" /* List view */,
-        })}
+        {...tooltip(
+          i18n._({
+            id: "5NZpX8" /* List view */,
+          }),
+        )}
         onClick={() => setViewMode(VIEW_LIST)}
         className={getToggleClassName(viewMode === VIEW_LIST)}
       >

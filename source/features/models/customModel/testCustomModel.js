@@ -6,7 +6,7 @@ export async function testCustomModel({
   divRef,
   i18n,
   setLocked,
-  setResponse,
+  setTestResponse,
   setVisionSupported,
   setPdfSupported,
   setExternalImageURLSupported,
@@ -17,11 +17,11 @@ export async function testCustomModel({
   setProviderTools,
   setSupportedParameters,
   setPluginSupported,
-  setText,
+  setErrorMessage,
   setSelectedTabID,
 }) {
   setLocked(true);
-  setText("");
+  setErrorMessage("");
   setSelectedTabID("capabilities");
   requestAnimationFrame(() => {
     divRef.current?.scrollIntoView({
@@ -29,7 +29,7 @@ export async function testCustomModel({
       behavior: "smooth",
     });
   });
-  setResponse({
+  setTestResponse({
     status: "testing",
     result: null,
   });
@@ -48,11 +48,11 @@ export async function testCustomModel({
     setSupportedParameters(probedCapabilities.supportedParameters || []);
   } catch (error) {
     console.error(error);
-    setResponse({
+    setTestResponse({
       status: "failed",
       result: null,
     });
-    setText(error.message || i18n._(somethingWentWrongMessage));
+    setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
   } finally {
     setLocked(false);
   }

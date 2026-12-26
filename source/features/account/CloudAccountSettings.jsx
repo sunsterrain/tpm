@@ -1,3 +1,6 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../services/api/responseError.js";
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { CloudAccountMenu } from "./CloudAccountMenu.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 
@@ -42,31 +45,10 @@ function useCloudSubscriptions({ enabled = true } = {}) {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions", {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-        },
-      });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setError(
-          handleI18nMessage({
-            i18n: CoreI18n,
-            message: responseData.userMessage,
-          }) ||
-            CoreI18n._({
-              id: "fWsBTs" /* Something went wrong. Please try again. */,
-            }),
-        );
-        return;
-      }
-      if (!response.ok) {
-        setError(
-          CoreI18n._({
-            id: "fWsBTs" /* Something went wrong. Please try again. */,
-          }),
-        );
+      const response = await fetchAsCloudUser(resolveApiOrigin() + "/api/cloud/subscriptions");
+      const responseError = await getResponseError({ i18n: CoreI18n, response });
+      if (responseError) {
+        setError(responseError);
         return;
       }
       setSubscriptions(await response.json());
@@ -177,7 +159,7 @@ export function CloudAccountSettings({ cloudUser, showSyncSettings, allowCloudSu
       paddleSubscription.status !== "active" ||
       paddleSubscription.scheduledChange?.action === "cancel",
   );
-  const isMissing = cloudUser && !cloudUser.orgID;
+  const isPersonalAccount = cloudUser && !cloudUser.orgID;
   const hasPaddleSubscriptions = filteredPaddleSubscriptions.length > 0;
   const visibleSubscriptions = hasPaddleSubscriptions
     ? stripeSubscriptions
@@ -217,15 +199,9 @@ export function CloudAccountSettings({ cloudUser, showSyncSettings, allowCloudSu
       console.log("Logging out from all other devices");
       try {
         setIsBusy(true);
-        const response = await fetch(
+        const response = await fetchAsCloudUser(
           resolveApiOrigin() + "/api/cloud/account/revoke-other-sessions",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-            },
-          },
+          { method: "POST" },
         );
         if (!response.ok) {
           toast.error(
@@ -277,11 +253,12 @@ export function CloudAccountSettings({ cloudUser, showSyncSettings, allowCloudSu
               refresh();
             }}
             disabled={syncLoading || loading}
-            data-tooltip-id="global"
-            data-tooltip-content={CoreI18n._({
-              id: "lCF0wC" /* Refresh */,
-            })}
-            data-tooltip-place="top"
+            {...tooltip(
+              CoreI18n._({
+                id: "lCF0wC" /* Refresh */,
+              }),
+              { place: "top" },
+            )}
           >
             <RefreshIcon className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`} />
           </CloudAccountSettingsFrame>
@@ -291,7 +268,7 @@ export function CloudAccountSettings({ cloudUser, showSyncSettings, allowCloudSu
           isBusy={isBusy}
           addPasskey={addPasskey}
           logOutOtherSessions={logOutOtherSessions}
-          isMissing={isMissing}
+          isPersonalAccount={isPersonalAccount}
           setIsDeleteCloudSyncAccountDialogOpen={setIsDeleteCloudSyncAccountDialogOpen}
         />
         <SubscriptionsPanelContent
@@ -309,7 +286,7 @@ export function CloudAccountSettings({ cloudUser, showSyncSettings, allowCloudSu
       </MistPanel>
       {showSyncSettings ? <SyncOptions /> : null}
       {allowCloudSubscription ? <CloudStoragePlans /> : null}
-      {isMissing ? (
+      {isPersonalAccount ? (
         <DeleteCloudSyncAccountDialog
           open={isDeleteCloudSyncAccountDialogOpen}
           setOpen={setIsDeleteCloudSyncAccountDialogOpen}

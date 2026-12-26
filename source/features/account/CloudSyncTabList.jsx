@@ -1,3 +1,4 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
 import { CloudSyncTabPanel } from "./CloudSyncTabPanel.jsx";
 import { KnowledgeBaseSyncView } from "./KnowledgeBaseSyncView.jsx";
 import { ConfirmPhraseField } from "./ConfirmPhraseField.jsx";
@@ -15,7 +16,6 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useSession } from "../../services/sync/Session.js";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import Cookies from "js-cookie";
 import { toast } from "react-hot-toast";
 import { CloudSyncSettings } from "./CloudSyncSettings.jsx";
 import { CloudAccountSettings } from "./CloudAccountSettings.jsx";
@@ -131,9 +131,9 @@ function CloudSyncTabContent({
             setActiveView("RECENTLY_DELETED");
           }}
           onSwitchToAccountSettings={() => {
-            const found = tabList.find((tab) => tab.id === "account-settings");
-            if (found) {
-              setSelectedTab(found);
+            const accountTab = tabList.find((tab) => tab.id === "account-settings");
+            if (accountTab) {
+              setSelectedTab(accountTab);
             }
           }}
         />
@@ -228,17 +228,13 @@ export function CloudSyncTabList({ licensePayload, allowCloudSubscription, onNav
     try {
       if (
         !(
-          await fetch(
+          await fetchAsCloudUser(
             getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/api/cloud/storage/delete",
             {
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-              },
               method: "POST",
-              body: JSON.stringify({
+              body: {
                 isDeleteAll: true,
-              }),
+              },
             },
           )
         ).ok

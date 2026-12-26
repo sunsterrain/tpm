@@ -1,3 +1,5 @@
+import { ChatStartDate } from "./ChatStartDate.jsx";
+import { StreamingTypingIndicator, isWritingText } from "./StreamingTypingIndicator.jsx";
 import { forwardRef, memo, useMemo, useState } from "react";
 import { useFontSize, useContentWidth } from "../../settings/appearancePreferences.js";
 import { useCustomNumberMessagesToLoad } from "../chatPreferences.js";
@@ -6,18 +8,13 @@ import { hasTextContent } from "./MessageContent.jsx";
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.jsx";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../history/chatList.js";
 import { isHtmlOrMarkdownToolMessage } from "./messages.js";
-import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
 import classNames from "classnames";
 import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
-import { AssistantTypingIndicator } from "./AssistantTypingIndicator.jsx";
 import { LazyRenderInView } from "../ui/LazyRenderInView.jsx";
-import { RuleLine } from "../ui/RuleLine.jsx";
-import { Stack } from "../../../shared/ui/Stack.jsx";
 import { LoadMoreMessagesButton } from "./LoadMoreMessagesButton.jsx";
-import { HistoryDateText } from "./HistoryDateText.jsx";
 import { useMessageScrolling } from "./useMessageScrolling.js";
 
 export const MessageHistory = memo(
@@ -127,23 +124,7 @@ export const MessageHistory = memo(
     return (
       <>
         {messages.length ? (
-          <div
-            data-element-id="chat-date-info"
-            className={classNames(
-              "flex justify-center gap-x-2 px-4 my-4 first:mt-0 items-center mx-auto",
-            )}
-            style={{
-              maxWidth: contentWidth,
-            }}
-          >
-            <RuleLine />
-            <HistoryDateText>
-              {messages[0].createdAt
-                ? formatLocalizedDate(new Date(messages[0].createdAt), "dd MMM yyyy")
-                : null}
-            </HistoryDateText>
-            <RuleLine />
-          </div>
+          <ChatStartDate startedAt={messages[0].createdAt} contentWidth={contentWidth} />
         ) : null}
         {visibleRange.start > 0 ? (
           <LoadMoreMessagesButton
@@ -325,32 +306,25 @@ export const MessageHistory = memo(
                       isStreaming: streaming,
                     })
                   )}
-                  {streaming && renderOnly === "content" ? (
-                    loading &&
-                    hasTextContent(streamingDelta) &&
-                    !(streamingDelta?.tool_calls?.length || streamingDelta?.function_call) ? (
-                      <Stack
-                        mx="auto"
-                        mt="4"
-                        style={{
-                          maxWidth: contentWidth,
-                        }}
-                      >
-                        <AssistantTypingIndicator
-                          loading={loading}
-                          isAssistantTyping={true}
-                          assistantTitle={assistantTitle}
-                        />
-                      </Stack>
-                    ) : null
+                  {streaming &&
+                  renderOnly === "content" &&
+                  loading &&
+                  isWritingText(streamingDelta) ? (
+                    <StreamingTypingIndicator
+                      loading={loading}
+                      assistantTitle={assistantTitle}
+                      contentWidth={contentWidth}
+                    />
                   ) : null}
                 </div>
               );
             };
-            return index >= messages.length - 1 ||
+            const isShortEnoughToRenderAll =
               messages.length < 100 ||
               Math.min(visibleRange.end, messages.length) - visibleRange.start < 100 ||
-              messagesPerLoad === 0 ? (
+              messagesPerLoad === 0;
+            const isLastMessage = index >= messages.length - 1;
+            return isLastMessage || isShortEnoughToRenderAll ? (
               renderMessageRow()
             ) : (
               <LazyRenderInView

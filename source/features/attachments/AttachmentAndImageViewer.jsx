@@ -1,3 +1,4 @@
+import { downloadBlob } from "../../shared/utils/downloadFile.js";
 import { AttachmentPreviewItem } from "./AttachmentPreviewItem.jsx";
 import { UploadProgressTile } from "./UploadProgressTile.jsx";
 
@@ -90,18 +91,11 @@ const getMidpoint = (firstPoint, secondPoint) => ({
   y: (firstPoint.y + secondPoint.y) / 2,
 });
 
-async function handleSrcName({ src, name }) {
+async function downloadImage({ src, name }) {
   try {
     const response = await fetch(src);
     if (!response.ok) throw Error(`HTTP ${response.status}`);
-    const objectUrl = URL.createObjectURL(await response.blob());
-    const downloadLink = document.createElement("a");
-    downloadLink.href = objectUrl;
-    downloadLink.download = name || "image";
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    downloadLink.remove();
-    URL.revokeObjectURL(objectUrl);
+    downloadBlob({ blob: await response.blob(), fileName: name || "image" });
   } catch (error) {
     console.warn("Failed to download image, opening it instead:", error);
     window.open(src, "_blank", "noopener,noreferrer");
@@ -377,7 +371,7 @@ export function ImageViewerDialog({
     <ImageViewerDialogView
       show={show}
       onClose={onClose}
-      handleDialogClose={updateShow}
+      updateShow={updateShow}
       imageName={imageName}
       translate={translate}
       zoomBy={zoomBy}
@@ -389,7 +383,7 @@ export function ImageViewerDialog({
       resetView={resetView}
       CollapseIcon={CollapseDiagonalIcon}
       setIsDownloading={setIsDownloading}
-      handleSrcName={handleSrcName}
+      downloadImage={downloadImage}
       src={imageURL}
       name={name}
       isDownloading={isDownloading}
@@ -489,14 +483,7 @@ export function AttachmentAndImageViewer({
         blob = new Blob([attachmentFile.text], {
           type: "text/plain",
         });
-      const objectUrl = URL.createObjectURL(blob);
-      const downloadLink = document.createElement("a");
-      downloadLink.href = objectUrl;
-      downloadLink.download = name;
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      document.body.removeChild(downloadLink);
-      URL.revokeObjectURL(objectUrl);
+      downloadBlob({ blob, fileName: name });
     } catch (error) {
       console.error("Download failed:", error);
       toast.error(

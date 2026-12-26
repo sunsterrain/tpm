@@ -33,7 +33,7 @@ export function LandingFeatureTabs({
         <Column gapY="2" className={joinClassNames(showImageFirst ? "sm:order-2" : "sm:order-1")}>
           {items.map((item, index) => (
             <Stack position="relative" group key={index}>
-              <details open={openIndex === index} className={joinClassNames("group no-marker")}>
+              <details open={openIndex === index} className="group no-marker">
                 <LandingFeatureTabSummary
                   data-element-id="landing-feature-tab"
                   data-element-key={item.id}

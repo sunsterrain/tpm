@@ -46,14 +46,12 @@ export function ResponseErrorNotice({
       {isLicenseRequired ? (
         <Stack textAlign="center" my="4">
           <ChatErrorBuyLicenseButton
+            icon={<GiftFlatIcon className="w-4 h-4" />}
             data-element-id="chat-error-buy-license-button"
             onClick={() => setOpenBuy(true)}
             type="submit"
           >
-            <GiftFlatIcon className="w-4 h-4" />
-            <span>
-              <Trans id="ldcOo7" /* Buy / Upgrade License */ />
-            </span>
+            <Trans id="ldcOo7" /* Buy / Upgrade License */ />
           </ChatErrorBuyLicenseButton>
         </Stack>
       ) : null}

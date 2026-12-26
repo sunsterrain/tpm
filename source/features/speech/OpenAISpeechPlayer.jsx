@@ -15,7 +15,7 @@ export function OpenAISpeechPlayer({
   onCancelled,
   onRefused,
   speechSettings,
-  useOrgEndpoint,
+  isOrgAdmin,
 }) {
   const { _ } = useLingui();
   const [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(
@@ -40,7 +40,7 @@ export function OpenAISpeechPlayer({
           speed: Number(speechSettings?.openAISpeechSpeed ?? openAISpeechSpeed),
         };
         if (
-          useOrgEndpoint ||
+          isOrgAdmin ||
           (chatRuntimeContext.serverHostConfig?.managed &&
             chatRuntimeContext.serverHostConfig?.hasOpenAIAPIKey &&
             isChatFeatureEnabled(

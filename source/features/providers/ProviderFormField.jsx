@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ProviderSettingFields } from "./ProviderSettingFields.jsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -135,10 +136,11 @@ export function ProviderFormField({
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              data-tooltip-id="global"
-              data-tooltip-content={CoreI18n._({
-                id: "R70oN4" /* Learn how to get your API key */,
-              })}
+              {...tooltip(
+                CoreI18n._({
+                  id: "R70oN4" /* Learn how to get your API key */,
+                }),
+              )}
               aria-label={CoreI18n._({
                 id: "R70oN4" /* Learn how to get your API key */,
               })}

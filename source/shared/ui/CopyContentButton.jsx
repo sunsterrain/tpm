@@ -1,3 +1,4 @@
+import { tooltip } from "./tooltip.js";
 import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
@@ -34,8 +35,7 @@ export function CopyContentButton({
         "justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors p-2 rounded-lg dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500"
       }
       aria-label={copyLabel}
-      data-tooltip-id="global"
-      data-tooltip-content={copyLabel}
+      {...tooltip(copyLabel)}
     >
       <CopyIcon className="w-4 h-4" />
     </button>

@@ -21,8 +21,8 @@ export function AttachmentPreviewUnavailable({
   metadata,
   isFileLoaded,
   loadStatus,
-  openPreview,
-  isGlobalViewerOpen,
+  downloadAttachment,
+  isDownloading,
 }) {
   return (
     <Stack
@@ -76,10 +76,10 @@ export function AttachmentPreviewUnavailable({
             fullWidth
             mt="5"
             theme="light-slate"
-            onClick={openPreview}
-            disabled={isGlobalViewerOpen}
+            onClick={downloadAttachment}
+            disabled={isDownloading}
           >
-            {isGlobalViewerOpen ? (
+            {isDownloading ? (
               <LoadingSpinner className="h-4 w-4" />
             ) : (
               <DownloadIcon className="h-4 w-4" />

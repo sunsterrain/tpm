@@ -17,10 +17,10 @@ export function CustomModelEditorStack({
 }) {
   const {
     getParameterGroup,
-    enabled,
+    usesTypingMindProxy,
     capabilitiesAutoCheck,
-    response,
-    setEnabled,
+    testResponse,
+    setUsesTypingMindProxy,
     setCapabilitiesAutoCheck,
     setVisionSupported,
     setPdfSupported,
@@ -85,9 +85,9 @@ export function CustomModelEditorStack({
           locked={locked}
           _={_}
           renderCapabilityCheckbox={renderCapabilityCheckbox}
-          enabled={systemMessageSupported}
+          systemMessageSupported={systemMessageSupported}
           setSystemMessageSupported={setSystemMessageSupported}
-          response={response}
+          testResponse={testResponse}
           streamOutputSupported={streamOutputSupported}
           setStreamOutputSupported={setStreamOutputSupported}
           pluginSupported={pluginSupported}
@@ -153,8 +153,8 @@ export function CustomModelEditorStack({
           bodyRows={bodyRows}
           setBodyRows={setBodyRows}
           showProxyOptions={showProxyOptions}
-          enabled={enabled}
-          setEnabled={setEnabled}
+          usesTypingMindProxy={usesTypingMindProxy}
+          setUsesTypingMindProxy={setUsesTypingMindProxy}
           proxyExpiryHours={proxyExpiryHours}
           setProxyExpiryHours={setProxyExpiryHours}
         />

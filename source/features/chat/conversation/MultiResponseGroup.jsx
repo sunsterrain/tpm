@@ -1,14 +1,14 @@
+import { PickResponseHint } from "./PickResponseHint.jsx";
+import { ResponseScrollButtons } from "./ResponseScrollButtons.jsx";
 import { AddModelResponsePopover } from "./AddModelResponsePopover.jsx";
 import { ResponsePicker } from "./ResponsePicker.jsx";
 import { ResponseTab } from "./ResponseTab.jsx";
-import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.jsx";
-import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
 
 import { useWidenMultiResponse, useContentWidth } from "../../settings/appearancePreferences.js";
 
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
-import { useLingui, Trans } from "@lingui/react";
+import { useLingui } from "@lingui/react";
 
 import { useMemo, useState } from "react";
 
@@ -16,14 +16,9 @@ import { ResponseItem } from "./ResponseItem.jsx";
 import { StreamingResponse } from "./StreamingResponse.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 
-import { FloatingArrowButton } from "../ui/FloatingArrowButton.jsx";
-
 import {
   GroupErrorText,
-  InfoCircleIconSection,
-  MultiResponseInfoIcon,
   ResponseColumns,
-  ResponseScrollControls,
   ResponseTabList,
   StickyResponseTabs,
 } from "./MultiResponseGroupElements.jsx";
@@ -57,53 +52,79 @@ export function MultiResponseGroup({
   const [activeResponseID, setActiveResponseID] = useState(
     searchMatchedResponseID || message.primaryResponseID || responses[0]?.id,
   );
-  const [hasSearchMatchedResponseID, setHasSearchMatchedResponseID] = useState(
+  const [showsAllResponses, setShowsAllResponses] = useState(
     !!searchMatchedResponseID || !message.primaryResponseID,
   );
   const [highlightedResponseID, setHighlightedResponseID] = useState(null);
-  const [expandedResponses, setExpandedResponses] = useState({});
+  const [streamingResponses, setStreamingResponses] = useState({});
   const selectedIndex = useMemo(
-    () => responses.findIndex((item) => item.id === activeResponseID),
+    () => responses.findIndex((response) => response.id === activeResponseID),
     [responses, activeResponseID],
   );
-  const hasPrevious = selectedIndex > 0;
-  const hasNext = selectedIndex < responses.length - 1;
-  const primaryResponse = responses.find((item) => item.id === message.primaryResponseID);
+  const primaryResponse = responses.find((response) => response.id === message.primaryResponseID);
   const generator = useMemo(
     () => (!readOnly && primaryResponse ? getGenerator(primaryResponse.id) : null),
     [primaryResponse, getGenerator, readOnly],
   );
   const [deltaMessage, setDeltaMessage] = useState(null);
   const [loading, setLoading] = useState(!!generator && !generator.isClosed());
-  const hasCombinedResponse = useMemo(() => responses.some((item) => item.combined), [responses]);
+  const hasCombinedResponse = useMemo(
+    () => responses.some((response) => response.combined),
+    [responses],
+  );
   const { divRef, scrollToResponse } = useResponseScrolling({
     message,
     readOnly,
     responses,
     getGenerator,
-    setExpandedResponses,
+    setStreamingResponses,
     generator,
     setLoading,
     setDeltaMessage,
-    hasSearchMatchedResponseID,
-    setHasSearchMatchedResponseID,
+    showsAllResponses,
+    setShowsAllResponses,
     searchMatchedResponseID,
     setHighlightedResponseID,
     setActiveResponseID,
     activeResponseID,
   });
   const modelInfoByResponse = Object.fromEntries(
-    responses.map((item) => [
-      item.id,
-      item.modelInfo ||
-        getModelInfo(item.model) || {
-          title: item.model,
+    responses.map((response) => [
+      response.id,
+      response.modelInfo ||
+        getModelInfo(response.model) || {
+          title: response.model,
         },
     ]),
   );
   if (!responses.length) return null;
   const activeResponse =
-    primaryResponse || responses.find((item) => item.id === activeResponseID) || responses[0];
+    primaryResponse ||
+    responses.find((response) => response.id === activeResponseID) ||
+    responses[0];
+  const showResponse = (responseID) => {
+    setActiveResponseID(responseID);
+    setHighlightedResponseID(responseID);
+    scrollToResponse(responseID);
+  };
+  const deleteResponse = (response) => {
+    onDeleteResponseItem({ messageUUID: message.uuid, responseID: response.id });
+    if (response.id !== activeResponseID) return;
+    const fallbackResponse = responses.findLast(
+      (otherResponse) => otherResponse.id !== response.id,
+    );
+    if (fallbackResponse) {
+      showResponse(fallbackResponse.id);
+    } else {
+      setActiveResponseID(null);
+      setHighlightedResponseID(null);
+    }
+  };
+  const pickAsPrimary = (response) => {
+    onSetPrimaryResponse({ messageUUID: message.uuid, responseID: response.id });
+    setShowsAllResponses(false);
+    setHighlightedResponseID(null);
+  };
   return (
     <div
       data-element-id="multi-response-group"
@@ -114,16 +135,15 @@ export function MultiResponseGroup({
         mb="2"
         mt="2"
         mx="auto"
-        className={joinClassNames()}
         style={{
           maxWidth: contentWidth,
         }}
       >
         <ResponsePicker
-          hasSearchMatchedResponseID={hasSearchMatchedResponseID}
-          setHasSearchMatchedResponseID={setHasSearchMatchedResponseID}
+          showsAllResponses={showsAllResponses}
+          setShowsAllResponses={setShowsAllResponses}
           readOnly={readOnly}
-          found={primaryResponse}
+          primaryResponse={primaryResponse}
           message={message}
           isLastMessageInThread={isLastMessageInThread}
           onSetPrimaryResponse={onSetPrimaryResponse}
@@ -131,7 +151,7 @@ export function MultiResponseGroup({
           modelInfoByResponse={modelInfoByResponse}
         />
       </Stack>
-      {hasSearchMatchedResponseID ? (
+      {showsAllResponses ? (
         <>
           <StickyResponseTabs
             style={{
@@ -139,17 +159,15 @@ export function MultiResponseGroup({
             }}
           >
             <ResponseTabList>
-              {responses.map((item) => (
+              {responses.map((response) => (
                 <ResponseTab
-                  key={item.id}
-                  item={item}
+                  key={response.id}
+                  response={response}
                   modelInfoByResponse={modelInfoByResponse}
-                  setActiveResponseID={setActiveResponseID}
-                  setId={setHighlightedResponseID}
-                  scrollToResponse={scrollToResponse}
+                  onShow={showResponse}
                   activeResponseID={activeResponseID}
                   message={message}
-                  expandedResponses={expandedResponses}
+                  streamingResponses={streamingResponses}
                 />
               ))}
               {!readOnly && showModelSelection ? (
@@ -163,74 +181,20 @@ export function MultiResponseGroup({
                   setHighlightedResponseID={setHighlightedResponseID}
                   hasCombinedResponse={hasCombinedResponse}
                   onAddFinalizeResponseClicked={onAddFinalizeResponseClicked}
-                  setHasSearchMatchedResponseID={setHasSearchMatchedResponseID}
+                  setShowsAllResponses={setShowsAllResponses}
                 />
               ) : null}
             </ResponseTabList>
           </StickyResponseTabs>
           {readOnly || message.primaryResponseID ? null : (
-            <div
-              className={joinClassNames("z-[5] mx-auto")}
-              style={{
-                maxWidth: contentWidth,
-              }}
-            >
-              <InfoCircleIconSection>
-                <MultiResponseInfoIcon />
-                <Trans
-                  id="HHtxz6"
-                  /* Pick a primary response or continue the chat in parallel with {0} models. */ values={{
-                    0: responses.length,
-                  }}
-                />
-              </InfoCircleIconSection>
-            </div>
+            <PickResponseHint responseCount={responses.length} maxWidth={contentWidth} />
           )}
           {responses.length > 1 ? (
-            <ResponseScrollControls>
-              {hasPrevious ? (
-                <FloatingArrowButton
-                  data-element-id="multi-response-previous-button"
-                  onClick={() => {
-                    if (hasPrevious) {
-                      const item = responses[selectedIndex - 1];
-                      setActiveResponseID(item.id);
-                      setHighlightedResponseID(item.id);
-                      scrollToResponse(item.id);
-                    }
-                  }}
-                  data-tooltip-id="global"
-                  data-tooltip-content={translate({
-                    id: "mll8XW" /* Previous response */,
-                  })}
-                >
-                  <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </FloatingArrowButton>
-              ) : (
-                <div />
-              )}
-              {hasNext ? (
-                <FloatingArrowButton
-                  data-element-id="multi-response-next-button"
-                  onClick={() => {
-                    if (hasNext) {
-                      const item = responses[selectedIndex + 1];
-                      setActiveResponseID(item.id);
-                      setHighlightedResponseID(item.id);
-                      scrollToResponse(item.id);
-                    }
-                  }}
-                  data-tooltip-id="global"
-                  data-tooltip-content={translate({
-                    id: "13MqoW" /* Next response */,
-                  })}
-                >
-                  <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </FloatingArrowButton>
-              ) : (
-                <div />
-              )}
-            </ResponseScrollControls>
+            <ResponseScrollButtons
+              responses={responses}
+              activeResponseIndex={selectedIndex}
+              onShow={showResponse}
+            />
           ) : null}
           <ResponseColumns
             ref={divRef}
@@ -259,50 +223,22 @@ export function MultiResponseGroup({
                   setHighlightedResponseID(null);
                   scrollToResponse(response.id);
                 }}
-                onDelete={() => {
-                  onDeleteResponseItem({
-                    messageUUID: message.uuid,
-                    responseID: response.id,
-                  });
-                  if (response.id === activeResponseID) {
-                    const fallbackResponseIndex = responses.findLastIndex(
-                      (otherResponse) => otherResponse.id !== response.id,
-                    );
-                    if (fallbackResponseIndex >= 0) {
-                      const fallbackResponse = responses[fallbackResponseIndex];
-                      setActiveResponseID(fallbackResponse.id);
-                      setHighlightedResponseID(fallbackResponse.id);
-                      scrollToResponse(fallbackResponse.id);
-                    } else {
-                      setActiveResponseID(null);
-                      setHighlightedResponseID(null);
-                    }
-                  }
-                }}
-                onClickSetPrimary={() => {
-                  onSetPrimaryResponse({
-                    messageUUID: message.uuid,
-                    responseID: response.id,
-                  });
-                  setHasSearchMatchedResponseID(false);
-                  setHighlightedResponseID(null);
-                }}
+                onDelete={() => deleteResponse(response)}
+                onClickSetPrimary={() => pickAsPrimary(response)}
                 renderMessage={renderMessage}
                 renderAvatar={renderAvatar}
                 lookupPluginByCallParam={lookupPluginByCallParam}
                 widenResponse={widenMultiResponse}
                 setWidenResponse={setWidenMultiResponse}
                 finalized={hasCombinedResponse}
-                onReply={(event) => {
+                onReply={(replyContent) => {
                   onResponseReplied({
                     responseID: response.id,
                     messageUUID: message.uuid,
-                    replyContent: event,
+                    replyContent,
                   });
                 }}
-                onShowResponseInfo={() => {
-                  onShowResponseInfo(response);
-                }}
+                onShowResponseInfo={() => onShowResponseInfo(response)}
                 showMultiResponseInfo={showMultiResponseInfo}
                 key={response.id}
               />

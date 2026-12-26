@@ -15,12 +15,12 @@ import { GreenCheckIcon } from "./ui/GreenCheckIcon.jsx";
 
 export function McpConnectorSetupForm({
   checkConnectorURL,
-  content,
+  npxCommandWithPort,
   translate,
   connectorURL,
   setConnectorURL,
-  serverURL,
-  changeServerURL,
+  connectorAuthToken,
+  setConnectorAuthToken,
   connectorType,
   selectConnectorType,
   connectionStatus,
@@ -59,9 +59,9 @@ export function McpConnectorSetupForm({
         </Stack>
         <CommandSnippetRow>
           <Text truncate ps="2">
-            {content}
+            {npxCommandWithPort}
           </Text>
-          <CopyContentButton content={content} />
+          <CopyContentButton content={npxCommandWithPort} />
         </CommandSnippetRow>
       </div>
       <Stack space="1">
@@ -87,8 +87,8 @@ export function McpConnectorSetupForm({
           <StyledTextInput
             data-element-id="mcp-setup-remote-token-input"
             placeholder="xxxxxxxxxxxxxxxxxxxxxxx"
-            value={serverURL}
-            onChange={(event) => changeServerURL(event.target.value)}
+            value={connectorAuthToken}
+            onChange={(event) => setConnectorAuthToken(event.target.value)}
           />
         </div>
       </Stack>

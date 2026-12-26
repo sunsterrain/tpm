@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { SelectableModelItem } from "./SelectableModelItem.jsx";
 import { ModelSortButtons } from "./ModelSortButtons.jsx";
 import { ModelListToolbar } from "./ModelListToolbar.jsx";
@@ -130,7 +131,7 @@ export function ModelList({
       setIsDeleting(false);
     }
   };
-  const isMissing = !showHandle;
+  const selectsOnClick = !showHandle;
   const getDefaultModel = useMemo(
     () => (Array.isArray(defaultModel) ? defaultModel : [defaultModel]),
     [defaultModel],
@@ -255,7 +256,7 @@ export function ModelList({
                               />
                             ) : null}
                             <SelectableModelItem
-                              isMissing={isMissing}
+                              selectsOnClick={selectsOnClick}
                               isSelectingMultiple={isSelectingMultiple}
                               onModelSelected={onModelSelected}
                               modelInfo={modelInfo}
@@ -295,14 +296,13 @@ export function ModelList({
                                     updateModelSettingLoading ||
                                     (getDefaultModel.includes(modelInfo?.id) && modelInfo.installed)
                                   }
-                                  data-tooltip-id="global"
-                                  data-tooltip-content={
+                                  {...tooltip(
                                     getDefaultModel.includes(modelInfo?.id) && modelInfo.installed
                                       ? translate({
                                           id: "t620--" /* You can't disable the default model */,
                                         })
-                                      : null
-                                  }
+                                      : null,
+                                  )}
                                 />
                               ) : null}
                             </Row>

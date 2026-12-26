@@ -1,3 +1,4 @@
+import { tooltip } from "../../../../shared/ui/tooltip.js";
 import { AlertCircleIcon } from "../../../../shared/icons/AlertCircleIcon.jsx";
 import { PluginIcon } from "../../../plugins/PluginIcon.jsx";
 import { getMemoryTitleAndDescription } from "../../../agents/memoryCommandRuntimeHelpers.js";
@@ -176,10 +177,11 @@ export function ToolCallSummary({
             aria-label={_({
               id: "8KfdG4" /* View tool error */,
             })}
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "oegfSO" /* Tool call failed */,
-            })}
+            {...tooltip(
+              _({
+                id: "oegfSO" /* Tool call failed */,
+              }),
+            )}
           >
             <AlertCircleIcon className="w-4 h-4" />
           </ToolUseErrorButton>

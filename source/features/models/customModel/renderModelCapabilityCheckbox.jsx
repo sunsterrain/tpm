@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
 import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.jsx";
@@ -12,7 +13,7 @@ import { ToggleDescription } from "../../../shared/ui/layout/ToggleDescription.j
 import { ModelEditorTitleGroup } from "./ModelEditorTitleGroup.jsx";
 
 export function renderModelCapabilityCheckbox(
-  { _, capabilitiesAutoCheck, locked, response },
+  { _, capabilitiesAutoCheck, locked, testResponse },
   { key, enabled, setEnabled, label, description, checkValue },
 ) {
   if (!capabilitiesAutoCheck)
@@ -29,13 +30,13 @@ export function renderModelCapabilityCheckbox(
       />
     );
   const status =
-    response.status === "completed"
+    testResponse.status === "completed"
       ? checkValue === undefined
         ? "failed"
         : checkValue
           ? "supported"
           : "unsupported"
-      : response.status;
+      : testResponse.status;
   const statusDetails = {
     idle: {
       className: "text-slate-400 dark:text-slate-500",
@@ -81,9 +82,7 @@ export function renderModelCapabilityCheckbox(
           noShrink
           w="11"
           className={joinClassNames("h-6", statusDetails.className)}
-          data-tooltip-id="global"
-          data-tooltip-content={statusDetails.tooltip}
-          data-tooltip-place="top"
+          {...tooltip(statusDetails.tooltip, { place: "top" })}
         >
           {statusDetails.icon}
         </Text>

@@ -1,6 +1,6 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
 import { useState, useEffect } from "react";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
-import Cookies from "js-cookie";
 
 /** Loads the knowledge base tags of the signed-in account once. */
 export function useKnowledgeBaseTags() {
@@ -9,12 +9,7 @@ export function useKnowledgeBaseTags() {
   });
   const updateKnowledgeBaseTags = async () => {
     try {
-      const response = await fetch(resolveApiOrigin() + "/api/cloud/knowledge/tags", {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-        },
-      });
+      const response = await fetchAsCloudUser(resolveApiOrigin() + "/api/cloud/knowledge/tags");
       if (response.status >= 400) {
         const json = await response.json();
         console.error(json);

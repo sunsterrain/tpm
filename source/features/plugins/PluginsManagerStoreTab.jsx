@@ -8,7 +8,7 @@ import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { MenuItem, Disclosure } from "@headlessui/react";
+import { Disclosure } from "@headlessui/react";
 import { PluginsListItem } from "./PluginsListItem.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -19,7 +19,7 @@ import { PluginSectionToggle } from "./ui/PluginSectionToggle.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 
-import { ListActionMenuItem } from "../../shared/ui/buttons/ListActionMenuItem.jsx";
+import { ListMenuItem } from "../../shared/ui/ListMenuItem.jsx";
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.jsx";
 import { MoreActionsPanel } from "../../shared/ui/menus/MoreActionsPanel.jsx";
 import { MoreActionsTrigger } from "../../shared/ui/buttons/MoreActionsTrigger.jsx";
@@ -62,7 +62,7 @@ export function PluginsManagerStoreTab({
   setSearchText,
   setIsBulkActionMode,
   isBulkActionMode,
-  filtered,
+  selectablePlugins,
   selectedPluginIDs,
   setSelectedPluginIDs,
   allPlugins,
@@ -71,7 +71,7 @@ export function PluginsManagerStoreTab({
   scheduleSync,
   managed,
   isBulkUpdating,
-  handleConfirmed,
+  deleteSelectedPlugins,
   filteredPlugins,
   otherPlugins,
   enabledPluginsMap,
@@ -155,16 +155,14 @@ export function PluginsManagerStoreTab({
               <MenuDotsIcon />
             </MoreActionsTrigger>
             <MoreActionsPanel data-element-id="plugins-manager-options-menu" className="w-[160px]">
-              <MenuItem>
-                <ListActionMenuItem
-                  data-element-id="plugins-manager-bulk-mode-menu-item"
-                  padding="slim"
-                  onClick={() => setIsBulkActionMode(true)}
-                >
-                  <ListLayoutIcon className="w-4 h-4" />
-                  <Trans id="knMzjB" /* Bulk action */ />
-                </ListActionMenuItem>
-              </MenuItem>
+              <ListMenuItem
+                icon={<ListLayoutIcon className="w-4 h-4" />}
+                data-element-id="plugins-manager-bulk-mode-menu-item"
+                padding="slim"
+                onClick={() => setIsBulkActionMode(true)}
+              >
+                <Trans id="knMzjB" /* Bulk action */ />
+              </ListMenuItem>
             </MoreActionsPanel>
           </Dropdown>
         </Row>
@@ -172,10 +170,12 @@ export function PluginsManagerStoreTab({
           <Row justify="end" gap="2">
             <LabeledCheckbox
               data-element-id="plugins-manager-select-all-checkbox"
-              checked={filtered.length > 0 && selectedPluginIDs.size === filtered.length}
+              checked={
+                selectablePlugins.length > 0 && selectedPluginIDs.size === selectablePlugins.length
+              }
               onChange={(event) => {
                 if (event.target.checked) {
-                  setSelectedPluginIDs(new Set(filtered.map((item) => item.uuid)));
+                  setSelectedPluginIDs(new Set(selectablePlugins.map((item) => item.uuid)));
                 } else {
                   setSelectedPluginIDs(new Set());
                 }
@@ -190,7 +190,7 @@ export function PluginsManagerStoreTab({
               scheduleSync={scheduleSync}
               managed={managed}
               isBulkUpdating={isBulkUpdating}
-              handleConfirmed={handleConfirmed}
+              handleConfirmed={deleteSelectedPlugins}
             />
             <SidebarThemedIconButton
               data-element-id="plugins-manager-exit-bulk-mode-button"

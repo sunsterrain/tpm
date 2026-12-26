@@ -13,14 +13,12 @@ export function PluginCallDebugInfo({ setIsDebugInfoOpen, isDebugInfoOpen, calle
   return (
     <OutlinedPanelSection>
       <PreviewSectionButton
+        icon={isDebugInfoOpen ? <ExpandedChevron /> : <CollapsedChevron />}
         data-element-id="plugins-preview-debug-button"
         onClick={() => setIsDebugInfoOpen((previousFlag) => !previousFlag)}
         fullWidth
       >
-        {isDebugInfoOpen ? <ExpandedChevron /> : <CollapsedChevron />}
-        <span>
-          <Trans id="a5Zg1q" /* Debug info */ />
-        </span>
+        <Trans id="a5Zg1q" /* Debug info */ />
       </PreviewSectionButton>
       {isDebugInfoOpen ? (
         calledFunction ? (

@@ -44,12 +44,12 @@ export const handleGetMemoriesByEntityScopes = async ({ getMemoriesByEntity, sco
 };
 
 const handleStore = ({ store, id }) => {
-  const found = (store || []).find((item) => item.id === id);
-  return found
+  const existingMemory = (store || []).find((item) => item.id === id);
+  return existingMemory
     ? {
-        memory: found,
-        scope: found.scope,
-        entityID: found.entityID ?? null,
+        memory: existingMemory,
+        scope: existingMemory.scope,
+        entityID: existingMemory.entityID ?? null,
       }
     : null;
 };

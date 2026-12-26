@@ -1,3 +1,4 @@
+import { tooltip } from "./tooltip.js";
 import { RawContentPreview } from "./RawContentPreview.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import ReactMarkdown from "react-markdown";
@@ -116,6 +117,7 @@ export const MathRenderer = (props) => {
         {navbarItem}
         <MathBlockToolbar>
           <CodeBlockButton
+            icon={<EyeFlatIcon className="w-4 h-4" />}
             data-element-id="code-block-preview-button"
             type="button"
             className={
@@ -125,12 +127,10 @@ export const MathRenderer = (props) => {
             }
             onClick={() => setIsRawShown(false)}
           >
-            <EyeFlatIcon className="w-4 h-4" />
-            <span>
-              <Trans id="rdUucN" /* Preview */ />
-            </span>
+            <Trans id="rdUucN" /* Preview */ />
           </CodeBlockButton>
           <CodeBlockButton
+            icon={<CodeSlashIcon className="w-4 h-4" />}
             data-element-id="code-block-source-button"
             type="button"
             className={
@@ -140,10 +140,7 @@ export const MathRenderer = (props) => {
             }
             onClick={() => setIsRawShown(true)}
           >
-            <CodeSlashIcon className="w-4 h-4" />
-            <span>
-              <Trans id="wdxz7K" /* Source */ />
-            </span>
+            <Trans id="wdxz7K" /* Source */ />
           </CodeBlockButton>
           <CodeBlockButton
             data-element-id="code-block-copy-button"
@@ -154,17 +151,18 @@ export const MathRenderer = (props) => {
               setTimeout(() => setIsCopied(false), 2e3);
               navigator.clipboard.writeText(children);
             }}
-            data-tooltip-id="global"
-            data-tooltip-content={_(
-              isCopied
-                ? {
-                    id: "PiH3UR" /* Copied! */,
-                  }
-                : {
-                    id: "NmPNJJ" /* Copy code */,
-                  },
+            {...tooltip(
+              _(
+                isCopied
+                  ? {
+                      id: "PiH3UR" /* Copied! */,
+                    }
+                  : {
+                      id: "NmPNJJ" /* Copy code */,
+                    },
+              ),
+              { place: "top" },
             )}
-            data-tooltip-place="top"
           >
             <CopySolidIcon className="w-4 h-4" />
           </CodeBlockButton>
@@ -174,11 +172,12 @@ export const MathRenderer = (props) => {
               type="button"
               variant="editor"
               onClick={onPinArtifact}
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "xgss0e" /* Show in artifacts panel */,
-              })}
-              data-tooltip-place="top"
+              {...tooltip(
+                _({
+                  id: "xgss0e" /* Show in artifacts panel */,
+                }),
+                { place: "top" },
+              )}
             >
               <PreviewGlyph />
             </CodeBlockButton>
@@ -189,11 +188,12 @@ export const MathRenderer = (props) => {
               type="button"
               variant="editor"
               onClick={onUnpinArtifacts}
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "enkk1U" /* View inline in chat */,
-              })}
-              data-tooltip-place="top"
+              {...tooltip(
+                _({
+                  id: "enkk1U" /* View inline in chat */,
+                }),
+                { place: "top" },
+              )}
             >
               <PreviewGlyph />
             </CodeBlockButton>

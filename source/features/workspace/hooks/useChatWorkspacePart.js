@@ -73,7 +73,7 @@ export function useChatWorkspacePart({
     },
     [updateChatFields],
   );
-  const handleScheduleSync = useCallback(
+  const updateChatTags = useCallback(
     async (targetChatID, tags) => {
       mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields({
@@ -130,7 +130,7 @@ export function useChatWorkspacePart({
     startCharacterChat,
     openProfileSettings,
     renameChat,
-    handleScheduleSync,
+    updateChatTags,
     updateIsOpen,
     handleProfileClick,
     handleToggleFavorite,

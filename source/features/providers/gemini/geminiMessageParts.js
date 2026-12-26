@@ -19,9 +19,9 @@ export const resolveMetaBlobText = async (
   if (!text) return null;
   if (typeof text == "string") return text;
   if (typeof text != "object" || !text.metaBlobID) return null;
-  const found = items?.find((item) => item.id === text.metaBlobID);
-  if (!found) return null;
-  const { rawText } = await parseAttachmentWithCache(found, {
+  const attachment = items?.find((item) => item.id === text.metaBlobID);
+  if (!attachment) return null;
+  const { rawText } = await parseAttachmentWithCache(attachment, {
     cacheController,
     blobStorageController,
   });

@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import {
   CurrentCharacterCard,
   ChangeAiAgentColumn,
@@ -25,7 +26,7 @@ export function CurrentAgentCard({
   onChange,
   onReset,
   assignedPluginBadges,
-  isMissing,
+  hasEnforcedVoice,
   memoryCount,
   memories,
 }) {
@@ -45,10 +46,11 @@ export function CurrentAgentCard({
                     <button
                       type="button"
                       data-element-id="change-character-button"
-                      data-tooltip-id="global"
-                      data-tooltip-content={i18n._({
-                        id: "RRTUOA" /* Change AI agent */,
-                      })}
+                      {...tooltip(
+                        i18n._({
+                          id: "RRTUOA" /* Change AI agent */,
+                        }),
+                      )}
                       aria-label={i18n._({
                         id: "RRTUOA" /* Change AI agent */,
                       })}
@@ -61,10 +63,11 @@ export function CurrentAgentCard({
                   <button
                     type="button"
                     data-element-id="reset-character-button"
-                    data-tooltip-id="global"
-                    data-tooltip-content={i18n._({
-                      id: "OfhWJH" /* Reset */,
-                    })}
+                    {...tooltip(
+                      i18n._({
+                        id: "OfhWJH" /* Reset */,
+                      }),
+                    )}
                     aria-label={i18n._({
                       id: "OfhWJH" /* Reset */,
                     })}
@@ -84,12 +87,13 @@ export function CurrentAgentCard({
           ) : null}
           <MappedRow>
             {assignedPluginBadges}
-            {isMissing ? (
+            {hasEnforcedVoice ? (
               <Box
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "k5Es8x" /* This AI agent has an assigned voice */,
-                })}
+                {...tooltip(
+                  i18n._({
+                    id: "k5Es8x" /* This AI agent has an assigned voice */,
+                  }),
+                )}
                 tone="strong"
                 cursor="default"
                 className={joinClassNames(smallLabelClasses)}

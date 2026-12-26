@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { useLingui } from "@lingui/react";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
@@ -31,8 +32,7 @@ export function SelectMultipleButton({ elementId, onClick }) {
       data-element-id={elementId}
       type="button"
       onClick={onClick}
-      data-tooltip-id="global"
-      data-tooltip-content={label}
+      {...tooltip(label)}
       aria-label={label}
     >
       <ChecklistIcon className="w-5 h-5" />

@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
@@ -42,10 +43,11 @@ export function PluginsMenuSearchBar({
         aria-label={i18n._({
           id: "B4j_x4" /* Disable all plugins */,
         })}
-        data-tooltip-id="global"
-        data-tooltip-content={i18n._({
-          id: "B4j_x4" /* Disable all plugins */,
-        })}
+        {...tooltip(
+          i18n._({
+            id: "B4j_x4" /* Disable all plugins */,
+          }),
+        )}
         disabled={enabledPluginUUIDs.length === 0}
         onClick={disableAllPlugins}
       >
@@ -57,10 +59,11 @@ export function PluginsMenuSearchBar({
         aria-label={i18n._({
           id: "dMVx8s" /* New preset */,
         })}
-        data-tooltip-id="global"
-        data-tooltip-content={i18n._({
-          id: "dMVx8s" /* New preset */,
-        })}
+        {...tooltip(
+          i18n._({
+            id: "dMVx8s" /* New preset */,
+          }),
+        )}
         onClick={startNewPreset}
       >
         <PanelLayoutIcon className="w-5 h-5" />

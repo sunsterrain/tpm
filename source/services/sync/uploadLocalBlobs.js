@@ -107,8 +107,8 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
               [agent.id]: agent,
             });
           } else if (item.source === "blob_source_project") {
-            const found = folderList.find((folder) => folder.id === item.project?.id);
-            const projectFile = (found?.settings?.files || []).find(
+            const projectFolder = folderList.find((folder) => folder.id === item.project?.id);
+            const projectFile = (projectFolder?.settings?.files || []).find(
               (file) => file.metadata?.localBlobID === localBlobID,
             );
             if (!projectFile)
@@ -119,8 +119,8 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
               blobID,
               url: blobURL,
             };
-            found.syncedAt = null;
-            found.updatedAt = new Date();
+            projectFolder.syncedAt = null;
+            projectFolder.updatedAt = new Date();
             setFolderList(folderList);
           } else if (item.source === "blob_source_skill") {
             const uuid = item.plugin?.uuid;

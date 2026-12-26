@@ -13,6 +13,9 @@ import {
   ProviderSettingsActionsMenuList,
 } from "./ProviderSettingsActionsMenuElements.jsx";
 
+const menuItemClassName =
+  "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-base transition-colors disabled:opacity-50";
+
 export function ProviderSettingsActionsMenu({
   disabled = false,
   canTestConnection = false,
@@ -30,8 +33,6 @@ export function ProviderSettingsActionsMenu({
     }
   }, [isConfirming]);
   if (!canTestConnection && !canClearSettings) return null;
-  const text =
-    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-base transition-colors disabled:opacity-50";
   return (
     <Dropdown
       data-element-id="provider-settings-actions-menu"
@@ -67,7 +68,7 @@ export function ProviderSettingsActionsMenu({
                 }}
                 tone="strong"
                 focusRow={disabled ? undefined : "glass"}
-                className={joinClassNames(text)}
+                className={menuItemClassName}
               >
                 <ProviderActionsIcon />
                 <Trans id="e2zZ3E" /* Test connection */ />
@@ -94,7 +95,7 @@ export function ProviderSettingsActionsMenu({
                   setIsConfirming(true);
                 }}
                 className={joinClassNames(
-                  text,
+                  menuItemClassName,
                   "text-red-600 dark:text-red-400",
                   disabled
                     ? ""

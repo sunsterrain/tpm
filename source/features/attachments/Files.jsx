@@ -1,3 +1,5 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../services/api/responseError.js";
 import { KnowledgeBaseFilesHeader } from "./KnowledgeBaseFilesHeader.jsx";
 import { KnowledgeBaseGuideDialog } from "./KnowledgeBaseGuideDialog.jsx";
 
@@ -5,7 +7,6 @@ import { i18n } from "@lingui/core";
 
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.js";
-import Cookies from "js-cookie";
 import { useEffect, useState } from "react";
 import { SEARCH_KB_PLUGIN_ID } from "../../shared/constants/ApplicationConstants.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
@@ -30,19 +31,10 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
     try {
       setIsLoading(true);
       setErrorMessage("");
-      const response = await fetch(resolveApiOrigin() + "/api/cloud/knowledge/portal", {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-        },
-      });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+      const response = await fetchAsCloudUser(resolveApiOrigin() + "/api/cloud/knowledge/portal");
+      const responseError = await getResponseError({ i18n, response, translate: false });
+      if (responseError) {
+        setErrorMessage(responseError);
         return;
       }
       const responseData = await response.json();

@@ -445,11 +445,11 @@ export class ChatController extends EventEmitter {
     if (messageUUID && responseID) {
       return await this._saveChatData(this._chatID, (chat) => {
         const clonedData = structuredClone(chat);
-        const found = listMessageEntries(clonedData).find(
+        const messageEntry = listMessageEntries(clonedData).find(
           (item) => item.message.uuid === messageUUID,
         );
-        if (!found) return chat;
-        const message = found.message;
+        if (!messageEntry) return chat;
+        const message = messageEntry.message;
         if (message.type !== "tm_multi_responses") {
           console.error(
             `deleteResponseItem: message ${messageUUID} is not a multi-response message`,
@@ -468,8 +468,8 @@ export class ChatController extends EventEmitter {
           responseID === message.primaryResponseID ? null : message.primaryResponseID;
         const hasNoResponses = message.responses.length === 0;
         if (hasNoResponses) {
-          found.parentArray.splice(
-            found.parentArray.findIndex((parent) => parent.uuid === messageUUID),
+          messageEntry.parentArray.splice(
+            messageEntry.parentArray.findIndex((parent) => parent.uuid === messageUUID),
             1,
           );
         }

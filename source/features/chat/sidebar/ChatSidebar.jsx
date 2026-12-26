@@ -2,7 +2,6 @@ import { FolderChatList } from "./FolderChatList.jsx";
 import { SidebarBeginningPart } from "./SidebarBeginningPart.jsx";
 import { SidebarMiddlePart } from "./SidebarMiddlePart.jsx";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
-import { NavSecuritySection } from "../../account/NavSecuritySection.jsx";
 import { SidebarChatItem } from "./SidebarChatItem.jsx";
 import { useCompactSidebarLine, useSidebarColorHue } from "../../settings/appearancePreferences.js";
 import { useFolderCategoryExpanded } from "../history/chatListPreferences.js";
@@ -12,24 +11,17 @@ import { isWideViewport } from "../../../shared/utils/browser.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.js";
-import { Trans } from "@lingui/react";
 import { ChatFolder } from "./ChatFolder.jsx";
 import { FolderRenderHeader } from "./FolderRenderHeader.jsx";
-import { UnsyncedChatsReminder } from "../../backup/UnsyncedChatsReminder.jsx";
-import { OnboardingChecklist } from "../../workspace/OnboardingChecklist.jsx";
-import { LockedApiKeysNotice } from "../../providers/LockedApiKeysNotice.jsx";
-import { UpgradeOfferBadge } from "../../account/UpgradeOfferBadge.jsx";
-import * as StyledJsxStyle from "styled-jsx/style";
-import { FolderSelectDialog } from "./FolderSelectDialog.jsx";
-import { FolderDeleteDialog } from "./FolderDeleteDialog.jsx";
-import { ChatTagsDialog } from "./ChatTagsDialog.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { DemoInstanceLabel, SidebarContentColumn } from "./ChatSidebarElements.jsx";
+import { SidebarContentColumn } from "./ChatSidebarElements.jsx";
 import { useFolderActions } from "./useFolderActions.js";
 import { useChatSearch } from "./useChatSearch.js";
 import { useVisibleChats } from "./useVisibleChats.js";
 import { useChatSelection } from "./useChatSelection.js";
+import { SidebarFooter } from "./SidebarFooter.jsx";
+import { SidebarDialogs } from "./SidebarDialogs.jsx";
 
 export const ChatSidebar = memo(function ChatSidebar({
   chats,
@@ -290,18 +282,15 @@ export const ChatSidebar = memo(function ChatSidebar({
         setClientX(null);
       }}
     >
-      <Column id="navbar" grow className="jsx-7078ffb922cb3c38">
+      <Column id="navbar" grow>
         <nav
           data-element-id="side-bar-background"
-          className={
-            "jsx-7078ffb922cb3c38 " +
-            (joinClassNames(
-              resolvedSidebarTheme === "always-dark"
-                ? "bg-[color:--sidebar-color]"
-                : "text-slate-900 dark:text-white bg-slate-100 dark:bg-[color:--sidebar-color]",
-              "flex flex-col h-[calc(100dvh)] md:h-svh md:ps-[--workspace-width] pb-[--workspace-height] md:pb-0",
-            ) || "")
-          }
+          className={joinClassNames(
+            resolvedSidebarTheme === "always-dark"
+              ? "bg-[color:--sidebar-color]"
+              : "text-slate-900 dark:text-white bg-slate-100 dark:bg-[color:--sidebar-color]",
+            "flex flex-col h-[calc(100dvh)] md:h-svh md:ps-[--workspace-width] pb-[--workspace-height] md:pb-0",
+          )}
         >
           <SidebarBeginningPart
             resolvedSidebarTheme={resolvedSidebarTheme}
@@ -325,7 +314,7 @@ export const ChatSidebar = memo(function ChatSidebar({
             setSelectedChatSortOption={setSelectedChatSortOption}
             selectedChatIDs={selectedChatIDs}
             filteredChats={filteredChats}
-            setItems={setSelectedChatIDs}
+            setSelectedChatIDs={setSelectedChatIDs}
             moveToFolder={moveToFolder}
             moveChatsToFolder={moveChatsToFolder}
             viewArchivedChats={viewArchivedChats}
@@ -356,78 +345,36 @@ export const ChatSidebar = memo(function ChatSidebar({
             compactSidebarLine={compactSidebarLine}
             renderFolderChildren={renderFolderChildren}
           />
-          <div className="jsx-7078ffb922cb3c38 flex-shrink-0">
-            <UnsyncedChatsReminder
+          <div className="flex-shrink-0">
+            <SidebarFooter
               cloudTokenPayload={cloudTokenPayload}
-              onReview={onReviewUnsyncedChats}
-            />
-            {hostConfig.managed ? null : (
-              <OnboardingChecklist
-                setOpenAPIKeysPopup={setOpenAPIKeysPopup}
-                setOpenCloudLoginPopup={setOpenCloudLoginPopup}
-                setOpenBuy={setOpenBuy}
-                licenseVerified={licenseVerified}
-                setSidebarOpen={setSidebarOpen}
-              />
-            )}
-            {hostConfig.metadata?.isDemoInstance ? (
-              <DemoInstanceLabel>
-                <Trans id="SCsFmd" /* Demo Instance */ />
-              </DemoInstanceLabel>
-            ) : null}
-            <LockedApiKeysNotice setOpenDecrypt={setOpenDecrypt} />
-            {isWorkspaceBarHidden && setOpenSecurityPopup ? (
-              <NavSecuritySection
-                hostConfig={hostConfig}
-                isAlwaysDark={resolvedSidebarTheme === "always-dark"}
-                onOpen={() => setOpenSecurityPopup(true)}
-              />
-            ) : null}
-            <UpgradeOfferBadge
+              onReviewUnsyncedChats={onReviewUnsyncedChats}
               hostConfig={hostConfig}
-              licenseVerified={licenseVerified}
-              licensePlan={licensePlan}
+              setOpenAPIKeysPopup={setOpenAPIKeysPopup}
+              setOpenCloudLoginPopup={setOpenCloudLoginPopup}
               setOpenBuy={setOpenBuy}
+              licenseVerified={licenseVerified}
+              setSidebarOpen={setSidebarOpen}
+              setOpenDecrypt={setOpenDecrypt}
+              isWorkspaceBarHidden={isWorkspaceBarHidden}
+              setOpenSecurityPopup={setOpenSecurityPopup}
+              resolvedSidebarTheme={resolvedSidebarTheme}
+              licensePlan={licensePlan}
             />
           </div>
         </nav>
       </Column>
-      <StyledJsxStyle.default id="7078ffb922cb3c38">
-        {
-          "#navbar.jsx-7078ffb922cb3c38{--lightningcss-light: ;--lightningcss-dark:initial;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}"
-        }
-      </StyledJsxStyle.default>
-      <FolderSelectDialog
-        open={!!folderPicker}
-        setOpen={(open) => {
-          if (!open) {
-            setFolderPicker(null);
-          }
-        }}
+      <SidebarDialogs
+        folderPicker={folderPicker}
+        setFolderPicker={setFolderPicker}
         folders={folders}
-        onFolderSelected={handleFolderSelected}
-        excludedFolderIDs={folderPicker?.excludedFolderIDs || []}
-      />
-      <FolderDeleteDialog
-        open={!!folderDeletion}
-        setOpen={(open) => {
-          if (!open) {
-            setFolderDeletion(null);
-          }
-        }}
-        folder={folderDeletion?.folder}
-        onConfirmed={folderDeletion?.onConfirmed}
+        handleFolderSelected={handleFolderSelected}
+        folderDeletion={folderDeletion}
+        setFolderDeletion={setFolderDeletion}
         getDeletionCounts={getDeletionCounts}
-      />
-      <ChatTagsDialog
         chat={chat}
-        open={!!chat}
-        setOpen={(open) => {
-          if (!open) {
-            setChat(null);
-          }
-        }}
-        onUpdateTags={onUpdateChatTags}
+        setChat={setChat}
+        onUpdateChatTags={onUpdateChatTags}
       />
     </SidebarContentColumn>
   );

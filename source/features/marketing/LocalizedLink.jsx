@@ -10,10 +10,11 @@ function isFirstPartyHomeURL(url) {
       url,
       PublicSiteRouting.FIRST_PARTY_URL,
     );
-    const uRL = new URL(PublicSiteRouting.FIRST_PARTY_URL);
+    const parsedURL = new URL(PublicSiteRouting.FIRST_PARTY_URL);
     return (
-      protocol === uRL.protocol &&
-      hostname.replace(/^www\./, "") === uRL.hostname.replace(/^www\./, "") &&
+      protocol === parsedURL.protocol &&
+      hostname.replace(/^www\./, "") ===
+        parsedURL.hostname.replace(/^www\./, "") &&
       pathname === "/"
     );
   } catch {

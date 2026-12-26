@@ -84,8 +84,11 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
           "plugin_oauth",
           `width=600,height=600,left=${window.screen.width / 2 - 300},top=${window.screen.height / 2 - 300}`,
         );
-        const handleMessage = (uRL) => {
-          if (uRL.origin === window.location.origin && uRL.data === "plugin_oauth_success") {
+        const handleMessage = (parsedURL) => {
+          if (
+            parsedURL.origin === window.location.origin &&
+            parsedURL.data === "plugin_oauth_success"
+          ) {
             console.log("Plugin OAuth Success");
             completeOAuth();
             window.removeEventListener("message", handleMessage);

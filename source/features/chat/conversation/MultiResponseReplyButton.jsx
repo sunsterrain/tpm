@@ -18,13 +18,11 @@ export function MultiResponseReplyButton({ onSend }) {
         />
       ) : (
         <MultiResponseReplyButtonFrame
+          icon={<ReplyIcon />}
           data-element-id="multi-response-reply-button"
           onClick={() => setShowDocumentUploadAndTextInput(true)}
         >
-          <ReplyIcon />
-          <span>
-            <Trans id="ImOQa9" /* Reply */ />
-          </span>
+          <Trans id="ImOQa9" /* Reply */ />
         </MultiResponseReplyButtonFrame>
       )}
     </Stack>

@@ -27,6 +27,7 @@ export function DataActionButtons({
   return (
     <Row my="4" wrapItems gap="2">
       <ActionButton
+        icon={<OpenInNewIcon className="w-4 h-4 me-2" />}
         data-element-id="settings-data-export-button"
         onClick={() => setShowExportSelections((wasOpen) => !wasOpen)}
         type="button"
@@ -35,10 +36,7 @@ export function DataActionButtons({
         disabledCursor
         disabled={isProcessing}
       >
-        <OpenInNewIcon className="w-4 h-4 me-2" />
-        <span>
-          <Trans id="GS-Mus" /* Export */ />
-        </span>
+        <Trans id="GS-Mus" /* Export */ />
       </ActionButton>
       <ImportDataSection
         setIsProcessing={setIsProcessing}
@@ -48,19 +46,18 @@ export function DataActionButtons({
         isProcessing={isProcessing}
       />
       <SettingsDataDeleteAllButton
+        icon={<ButtonServerIcon />}
         data-element-id="settings-data-delete-all-button"
         type="button"
         onClick={() => setShowDeleteConfirmation(true)}
         disabled={isProcessing}
       >
-        <ButtonServerIcon />
-        <span>
-          <Trans id="mP_ptm" /* Delete All Local Data */ />
-        </span>
+        <Trans id="mP_ptm" /* Delete All Local Data */ />
       </SettingsDataDeleteAllButton>
       {allowImportFromOpenAI ? (
         <Row fullWidth gap="2" wrapItems>
           <SettingsDataImportOpenaiButton
+            icon={<ButtonImportIcon />}
             data-element-id="settings-data-import-openai-button"
             type="button"
             onClick={() => {
@@ -99,10 +96,7 @@ export function DataActionButtons({
             }}
             disabled={isProcessing}
           >
-            <ButtonImportIcon />
-            <span>
-              <Trans id="-wwQdk" /* Import From OpenAI */ />
-            </span>
+            <Trans id="-wwQdk" /* Import From OpenAI */ />
           </SettingsDataImportOpenaiButton>
           <Button
             data-element-id="settings-data-openai-guide-button"

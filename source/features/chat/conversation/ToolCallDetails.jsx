@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { CopyContentButton } from "../../../shared/ui/CopyContentButton.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { AlertCircleIcon } from "../../../shared/icons/AlertCircleIcon.jsx";
@@ -177,10 +178,11 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
               <Text
                 tabular
                 tone="soft"
-                data-tooltip-id="global"
-                data-tooltip-content={translate({
-                  id: "ZBRgS8" /* Execution time */,
-                })}
+                {...tooltip(
+                  translate({
+                    id: "ZBRgS8" /* Execution time */,
+                  }),
+                )}
               >
                 <ScreenReaderText>
                   <Trans id="ZBRgS8" /* Execution time */ />

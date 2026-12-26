@@ -13,15 +13,13 @@ export function FeedbackMenu({ link = "mailto:feedback@typingmind.com" }) {
   return (
     <div>
       <GlassMenuButton
+        icon={<FeedbackIcon className="h-4 w-4" aria-hidden="true" />}
         data-element-id="send-feedback-button"
         onClick={() => setIsOpen(true)}
         type="button"
         gap="2"
       >
-        <FeedbackIcon className="h-4 w-4" aria-hidden="true" />
-        <span>
-          <Trans id="PDCXEl" /* Support & Feedback */ />
-        </span>
+        <Trans id="PDCXEl" /* Support & Feedback */ />
       </GlassMenuButton>
       <AppDialog data-element-id="feedback-dialog" open={isOpen} setOpen={setIsOpen}>
         <Stack textAlign="center">

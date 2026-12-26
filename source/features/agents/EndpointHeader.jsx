@@ -25,19 +25,18 @@ export function EndpointHeader({ endpoint, setIsEditing, disabled, onDelete }) {
       </Row>
       <WrappingRow align="center" gap="2">
         <NeutralButton
+          icon={<ChevronUpIcon className="w-4 h-4" />}
           data-element-id="dynamic-context-endpoint-collapse-button"
           type="button"
           onClick={() => {
             setIsEditing(false);
           }}
         >
-          <ChevronUpIcon className="w-4 h-4" />
-          <span>
-            <Trans id="H86f9p" /* Collapse */ />
-          </span>
+          <Trans id="H86f9p" /* Collapse */ />
         </NeutralButton>
         {disabled ? null : (
           <ConfirmationButton
+            icon={<TrashIcon className="w-4 h-4" />}
             data-element-id="dynamic-context-endpoint-delete-button"
             onConfirmed={() => {
               onDelete();
@@ -52,10 +51,7 @@ export function EndpointHeader({ endpoint, setIsEditing, disabled, onDelete }) {
               </>
             )}
           >
-            <TrashIcon className="w-4 h-4" />
-            <span>
-              <Trans id="t_YqKh" /* Remove */ />
-            </span>
+            <Trans id="t_YqKh" /* Remove */ />
           </ConfirmationButton>
         )}
       </WrappingRow>

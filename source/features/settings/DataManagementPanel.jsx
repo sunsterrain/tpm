@@ -1,8 +1,6 @@
 import { DataActionButtons } from "./DataActionButtons.jsx";
 import { ExportSelectionFields } from "./ExportSelectionFields.jsx";
 
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-
 import { ArchivedChatsButton } from "./ArchivedChatsButton.jsx";
 import { DELETE_ALL_CONFIRM_TEXT } from "./settingsPanelHelpers.js";
 
@@ -46,7 +44,7 @@ export function DataManagementPanel({
   showExportSelections,
   exportSelections,
   setExportSelections,
-  setItems,
+  setDownloadLinks,
   setProgressText,
   countStoredData,
   setExportedData,
@@ -79,6 +77,8 @@ export function DataManagementPanel({
         />
       ) : (
         <DataManagementPanelFrame
+          loading={isCalculating}
+          icon={<span>→</span>}
           data-element-id="settings-data-calculate-button"
           onClick={() => {
             setIsCalculatingSize(true);
@@ -88,10 +88,7 @@ export function DataManagementPanel({
           }}
           disabled={isCalculating}
         >
-          {isCalculating ? <LoadingSpinner /> : <span>→</span>}
-          <span>
-            <Trans id="k4hw1m" /* Click to calculate your data usage */ />
-          </span>
+          <Trans id="k4hw1m" /* Click to calculate your data usage */ />
         </DataManagementPanelFrame>
       )}
       <DataActionButtons
@@ -128,7 +125,7 @@ export function DataManagementPanel({
           setExportSelections={setExportSelections}
           isProcessing={isProcessing}
           setIsProcessing={setIsProcessing}
-          setItems={setItems}
+          setItems={setDownloadLinks}
           setErrorMessage={setErrorMessage}
           setProgressText={setProgressText}
           countStoredData={countStoredData}
@@ -195,6 +192,7 @@ export function DataManagementPanel({
             />
           </Stack>
           <SettingsDataDeleteConfirmButton
+            icon={<ButtonServerIcon />}
             data-element-id="settings-data-delete-confirm-button"
             type="button"
             onClick={async () => {
@@ -203,10 +201,7 @@ export function DataManagementPanel({
             }}
             disabled={confirmationText !== DELETE_ALL_CONFIRM_TEXT}
           >
-            <ButtonServerIcon />
-            <span>
-              <Trans id="lcqFCW" /* Delete everything */ />
-            </span>
+            <Trans id="lcqFCW" /* Delete everything */ />
           </SettingsDataDeleteConfirmButton>
         </Stack>
       ) : null}

@@ -18,7 +18,7 @@ export function ElevenLabsSpeechPlayer({
   onCancelled,
   onRefused,
   speechSettings,
-  useOrgEndpoint,
+  isOrgAdmin,
 }) {
   const [elevenStability, setElevenStability] = useElevenStability(0.75);
   const [elevenClarity, setElevenClarity] = useElevenClarity(0.75);
@@ -34,7 +34,7 @@ export function ElevenLabsSpeechPlayer({
       fetchAudio={() => {
         const activeVoice = speechSettings?.elevenVoice ?? elevenVoice;
         return fetch(
-          useOrgEndpoint || chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey
+          isOrgAdmin || chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey
             ? `/api/hosted/voice/elevenlabs?voiceID=${activeVoice}&stream=true`
             : `https://api.elevenlabs.io/v1/text-to-speech/${activeVoice}/stream`,
           {

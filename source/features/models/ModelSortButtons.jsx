@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { SortAZSection } from "./ModelListElements.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SortDescendingIcon } from "../../shared/icons/SortDescendingIcon.jsx";
@@ -54,10 +55,11 @@ export function ModelSortButtons({
         h="10"
         confirmText={() => (
           <span
-            data-tooltip-id="global"
-            data-tooltip-content={translate({
-              id: "GdhD7H" /* Click again to confirm */,
-            })}
+            {...tooltip(
+              translate({
+                id: "GdhD7H" /* Click again to confirm */,
+              }),
+            )}
           >
             <Trans id="Aqw8Kb" /* Sure? */ />
           </span>

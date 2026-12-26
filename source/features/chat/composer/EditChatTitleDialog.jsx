@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Column } from "../../../shared/ui/Column.jsx";
@@ -85,10 +86,11 @@ export function EditChatTitleDialog({
               }
             }}
             disabled={isHeaderBusy}
-            data-tooltip-id="global"
-            data-tooltip-content={i18n._({
-              id: "X6WaFo" /* Regenerate title */,
-            })}
+            {...tooltip(
+              i18n._({
+                id: "X6WaFo" /* Regenerate title */,
+              }),
+            )}
             className="disabled:animate-spin"
           >
             <RefreshIcon className="w-5 h-5" />

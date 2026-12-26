@@ -1,5 +1,4 @@
 import { Text } from "../../shared/ui/Text.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { GlobeIcon } from "../../shared/icons/GlobeIcon.jsx";
 import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
 import { HammerIcon } from "../../shared/icons/HammerIcon.jsx";
@@ -159,6 +158,7 @@ export function McpConnectorCredentialsForm({
             <Row justify="start" gap="2">
               {connectionTestFunction ? (
                 <ActionButton
+                  loading={isTesting}
                   data-element-id="plugins-mcp-connector-test-button"
                   onClick={testAndSaveConnection}
                   type="submit"
@@ -167,10 +167,7 @@ export function McpConnectorCredentialsForm({
                   padding="compact"
                   disabled={disabled || isTesting}
                 >
-                  {isTesting ? <LoadingSpinner /> : null}
-                  <span>
-                    <Trans id="s7uMvM" /* Test Connection */ />
-                  </span>
+                  <Trans id="s7uMvM" /* Test Connection */ />
                 </ActionButton>
               ) : null}
               <ActionButton

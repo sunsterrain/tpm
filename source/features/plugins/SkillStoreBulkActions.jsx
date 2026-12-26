@@ -34,6 +34,7 @@ export function SkillStoreBulkActions({
       />
       <CenteredRow gap="2" nowrap>
         <ThemedButton
+          icon={isDisabled ? <LoadingSpinner className="text-white" /> : null}
           data-element-id="skills-store-install-selected-button"
           onClick={async () => {
             if ((await installSkills(selectedUUIDs)) && isMountedRef.current) {
@@ -45,16 +46,13 @@ export function SkillStoreBulkActions({
           disabled={selectedUUIDs.length === 0 || isDisabled}
           theme="green"
         >
-          {isDisabled ? <LoadingSpinner className="text-white" /> : null}
-          <span>
-            {isDisabled ? null : (
-              <>
-                <Trans id="TKQ7K-" /* Install */ />
-                {" ("}
-                {selectedUUIDs.length})
-              </>
-            )}
-          </span>
+          {isDisabled ? null : (
+            <>
+              <Trans id="TKQ7K-" /* Install */ />
+              {" ("}
+              {selectedUUIDs.length})
+            </>
+          )}
         </ThemedButton>
         <ThemedButton
           data-element-id="skills-store-cancel-select-button"

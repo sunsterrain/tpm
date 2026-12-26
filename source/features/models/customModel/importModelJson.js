@@ -9,12 +9,12 @@ export async function importModelJson({
   runTestFromServer,
   setSelectedTabID,
   showPricingInput,
-  id,
+  entryMethodID,
   apiType,
   jsonText,
 }) {
   let modelInfo = customModelTestingOptions;
-  if (id === "import-json") {
+  if (entryMethodID === "import-json") {
     const parseModelJSON = (json) => {
       if (!json || json.length < 1)
         throw Error(
@@ -48,13 +48,13 @@ export async function importModelJson({
           Object.prototype.hasOwnProperty.call(parsedJson, item),
         )
       ) {
-        const found = filtered.find(
+        const matchingModel = filtered.find(
           (item) => !Object.prototype.hasOwnProperty.call(parsedJson, item),
         );
         throw Error(
           _({
             id: "lRVSrT" /* Missing required key: */,
-          }) + ` ${found}`,
+          }) + ` ${matchingModel}`,
         );
       }
       if (
@@ -110,7 +110,7 @@ export async function importModelJson({
     }
   }
   if (
-    id === "input-manually" &&
+    entryMethodID === "input-manually" &&
     apiType === "bedrock-claude" &&
     !hasAWSCredentials(customModelTestingOptions)
   )
@@ -139,14 +139,14 @@ export async function importModelJson({
         },
       }),
     );
-  const isMissing = !!(
+  const canUseProxy = !!(
     modelInfo.useTypingMindProxy &&
     (modelInfo.expireTypingMindProxyAt === null ||
       Date.now() < modelInfo.expireTypingMindProxyAt)
   );
   if (
     !runTestFromServer &&
-    !isMissing &&
+    !canUseProxy &&
     navigator.onLine &&
     endpoint &&
     (await checkEndpointReachability(endpoint)).isCORSBlocked

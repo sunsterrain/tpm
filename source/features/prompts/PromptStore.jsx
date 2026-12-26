@@ -21,8 +21,8 @@ import { PromptStoreSearchInput } from "./PromptStoreElements.jsx";
 export function PromptStore({ onSelected }) {
   const { i18n } = useLingui();
   const localePromptStore = useMemo(() => getLocalePromptStore(i18n.locale), [i18n.locale]);
-  const [elevenAPIKey, setElevenAPIKey] = useState("");
-  const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
+  const [searchText, setSearchText] = useState("");
+  const debouncedValue = useDebouncedValue(searchText, 300);
   const [tagsForFilter, setTagsForFilter] = useState([]);
   const allTags = useMemo(() => {
     const map = new Map();
@@ -76,8 +76,8 @@ export function PromptStore({ onSelected }) {
                 placeholder={CoreI18n._({
                   id: "z-mgCt" /* Search prompts... */,
                 })}
-                value={elevenAPIKey}
-                onChange={(event) => setElevenAPIKey(event.target.value)}
+                value={searchText}
+                onChange={(event) => setSearchText(event.target.value)}
               />
               <SearchFieldIcon />
             </SearchBarFrame>
@@ -91,7 +91,7 @@ export function PromptStore({ onSelected }) {
         </Stack>
       )}
       <PromptStoreResults
-        elevenAPIKey={elevenAPIKey}
+        searchText={searchText}
         visiblePrompts={visiblePrompts}
         isSelectingMultiple={isSelectingMultiple}
         selectedPromptIDs={selectedPromptIDs}

@@ -74,15 +74,13 @@ export function ApiKeyEncryptionFields({
           {errorMessage ? <ErrorNotice role="alert">{errorMessage}</ErrorNotice> : null}
           <Row justify="center" align="none">
             <ThemedButton
+              icon={<LockIcon className="w-4 h-4" />}
               data-element-id="api-keys-encrypt-lock-button"
               onClick={applyEncryption}
               disabled={!encryptionPassword}
               type="submit"
             >
-              <LockIcon className="w-4 h-4" />
-              <span>
-                <Trans id="HD2Tiz" /* Lock */ />
-              </span>
+              <Trans id="HD2Tiz" /* Lock */ />
             </ThemedButton>
           </Row>
         </Stack>

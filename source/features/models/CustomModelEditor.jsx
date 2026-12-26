@@ -1,4 +1,3 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { modelInputClasses } from "./modelsHelpers.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
@@ -66,13 +65,13 @@ export function CustomModelEditor({
     capabilitiesAutoCheck,
     isAddingModels,
     modelPricingEntry,
-    response,
+    testResponse,
     selectedOrModels,
     setIsAddingModels,
-    setRecord,
-    setText,
-    id,
-    text,
+    setModelPricingEntry,
+    setErrorMessage,
+    entryMethodID,
+    errorMessage,
     openRouterAPIKey,
   } = form;
   const importSelectedModels = () =>
@@ -82,7 +81,7 @@ export function CustomModelEditor({
       onClose,
       selectedOrModels,
       setIsAddingModels,
-      setText,
+      setErrorMessage,
       showPricingInput,
       openRouterAPIKey,
     });
@@ -102,7 +101,7 @@ export function CustomModelEditor({
           autoComplete="off"
           value={modelPricingEntry[id]}
           onChange={(event) =>
-            setRecord((previousRecord) => ({
+            setModelPricingEntry((previousRecord) => ({
               ...previousRecord,
               [id]: event.target.value,
             }))
@@ -123,7 +122,7 @@ export function CustomModelEditor({
         _,
         capabilitiesAutoCheck,
         locked,
-        response,
+        testResponse,
       },
       ...args,
     );
@@ -154,9 +153,9 @@ export function CustomModelEditor({
         </CustomModelRequestNote>
       ) : null}
       <CustomModelActions ref={divRef}>
-        {text ? (
+        {errorMessage ? (
           <Paragraph scale="sm" tone="danger">
-            {text}
+            {errorMessage}
           </Paragraph>
         ) : null}
         <Row className="self-end" gap="2">
@@ -168,39 +167,35 @@ export function CustomModelEditor({
           >
             <Trans id="dEgA5A" /* Cancel */ />
           </ThemedButton>
-          {id === "import-openrouter" ? (
+          {entryMethodID === "import-openrouter" ? (
             <ThemedButton
+              loading={isAddingModels || loading}
               data-element-id="custom-model-openrouter-import-button"
               onClick={importSelectedModels}
               disabled={isAddingModels || loading || selectedOrModels.length === 0}
             >
-              {isAddingModels || loading ? <LoadingSpinner /> : null}
-              <span>
-                <Trans
-                  id="zB_DkZ"
-                  /* Import {0} models */ values={{
-                    0: selectedOrModels.length,
-                  }}
-                />
-              </span>
+              <Trans
+                id="zB_DkZ"
+                /* Import {0} models */ values={{
+                  0: selectedOrModels.length,
+                }}
+              />
             </ThemedButton>
           ) : (
             <ThemedButton
+              loading={locked || loading || isIconLoading}
               data-element-id="custom-model-save-button"
               type="submit"
               form="manual-form"
               disabled={locked || loading || isIconLoading}
             >
-              {locked || loading || isIconLoading ? <LoadingSpinner /> : null}
-              <span>
-                {id === "input-manually" &&
-                capabilitiesAutoCheck &&
-                response.status === "completed" ? (
-                  <Trans id="NH0rQn" /* Confirm & Proceed */ />
-                ) : (
-                  <Trans id="S7g7Xb" /* Test & Save */ />
-                )}
-              </span>
+              {entryMethodID === "input-manually" &&
+              capabilitiesAutoCheck &&
+              testResponse.status === "completed" ? (
+                <Trans id="NH0rQn" /* Confirm & Proceed */ />
+              ) : (
+                <Trans id="S7g7Xb" /* Test & Save */ />
+              )}
             </ThemedButton>
           )}
         </Row>

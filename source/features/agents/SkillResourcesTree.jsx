@@ -217,21 +217,23 @@ export function SkillResourcesTree({ openedSkill }) {
     return items;
   }, [length, _]);
   const [selectedResourceID, setSelectedResourceID] = useState("Overview");
-  const found = tabList.find((tab) => tab.id === selectedResourceID) || tabList[0];
+  const selectedResource = tabList.find((tab) => tab.id === selectedResourceID) || tabList[0];
   return (
     <Column fullHeight minHeightZero>
       <Stack noShrink>
         <TabBar
           data-element-id="skills-detail-tab"
           tabList={tabList}
-          selectedTab={found}
+          selectedTab={selectedResource}
           setSelectedTab={(selectedTab) => setSelectedResourceID(selectedTab.id)}
         />
       </Stack>
       <ScrollingPane mt="4">
-        {found.id === "Overview" ? <PluginSkillOverview plugin={openedSkill} /> : null}
-        {found.id === "Instructions" ? <PluginSkillInstructions plugin={openedSkill} /> : null}
-        {found.id === "Resources" ? <PluginResources plugin={openedSkill} /> : null}
+        {selectedResource.id === "Overview" ? <PluginSkillOverview plugin={openedSkill} /> : null}
+        {selectedResource.id === "Instructions" ? (
+          <PluginSkillInstructions plugin={openedSkill} />
+        ) : null}
+        {selectedResource.id === "Resources" ? <PluginResources plugin={openedSkill} /> : null}
       </ScrollingPane>
     </Column>
   );

@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { memo, useState } from "react";
 import { EMPTY_PINNED_MESSAGES } from "./EMPTY_PINNED_MESSAGES.js";
 import { emptyEstimatedCost } from "../generation/emptyEstimatedCost.js";
@@ -87,7 +88,7 @@ export const ConversationStart = memo(function ConversationStart({
     modelInfo,
     selectedMultimodelIDs,
   });
-  const isMissing = !persisted && messages.length === 0 && !currentFolder;
+  const canStartTemporaryChat = !persisted && messages.length === 0 && !currentFolder;
   const areActionButtonsEnabled = isChatFeatureEnabled("actionButtons", chatFeatures);
   const isChatInfoEnabled = isChatFeatureEnabled("showChatInfo", chatFeatures);
   const matchingConversationStartActions = conversationStartActions.filter(
@@ -115,9 +116,9 @@ export const ConversationStart = memo(function ConversationStart({
         )}
       >
         <CenteredRow gap="2" gapAt400="2">
-          {showTemporaryChatToggle && (isMissing || isTemporaryChat) ? (
+          {showTemporaryChatToggle && (canStartTemporaryChat || isTemporaryChat) ? (
             <TemporaryChatToggle
-              isMissing={isMissing}
+              canStartTemporaryChat={canStartTemporaryChat}
               renderShortcut={renderShortcut}
               isTemporaryChat={isTemporaryChat}
               setIsTemporaryChat={setIsTemporaryChat}
@@ -126,10 +127,11 @@ export const ConversationStart = memo(function ConversationStart({
           {pinnedMessages.length > 0 && (
             <PinnedMessageButton
               data-element-id="chat-header-pinned-messages-button"
-              data-tooltip-id="global"
-              data-tooltip-content={CoreI18n._({
-                id: "6dGmJN" /* Pin messages */,
-              })}
+              {...tooltip(
+                CoreI18n._({
+                  id: "6dGmJN" /* Pin messages */,
+                }),
+              )}
               onClick={onOpenPinnedMessages}
               position="relative"
               squareAspect

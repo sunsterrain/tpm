@@ -1,4 +1,3 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { GOOGLE_LOGIN_ERROR_PARAM } from "../authentication/authenticationConstants.js";
 import { loginFailedMessage } from "../authentication/loginFailedMessage.js";
@@ -35,12 +34,16 @@ export function OrgLoginGoogleButton() {
   const [isRedirecting, setIsRedirecting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
-    const uRL = new URL(window.location.href);
-    const searchParam = uRL.searchParams.get(GOOGLE_LOGIN_ERROR_PARAM);
+    const parsedURL = new URL(window.location.href);
+    const searchParam = parsedURL.searchParams.get(GOOGLE_LOGIN_ERROR_PARAM);
     if (searchParam) {
       setErrorMessage(i18n._(getGoogleSignInErrorMessage(searchParam)));
-      uRL.searchParams.delete(GOOGLE_LOGIN_ERROR_PARAM);
-      window.history.replaceState(window.history.state, "", uRL.pathname + uRL.search + uRL.hash);
+      parsedURL.searchParams.delete(GOOGLE_LOGIN_ERROR_PARAM);
+      window.history.replaceState(
+        window.history.state,
+        "",
+        parsedURL.pathname + parsedURL.search + parsedURL.hash,
+      );
     }
   }, [i18n]);
   useEffect(() => {
@@ -81,6 +84,8 @@ export function OrgLoginGoogleButton() {
   return (
     <div>
       <ThemedButton
+        loading={isRedirecting}
+        icon={<img className="h-5 w-5" src="/assets/oauth-logos/google.svg" alt={""} />}
         data-element-id="org-login-google-button"
         fullWidth
         text="sm"
@@ -89,14 +94,7 @@ export function OrgLoginGoogleButton() {
         onClick={startGoogleLogin}
         disabled={isRedirecting}
       >
-        {isRedirecting ? (
-          <LoadingSpinner />
-        ) : (
-          <img className="h-5 w-5" src="/assets/oauth-logos/google.svg" alt={""} />
-        )}
-        <span>
-          <Trans id="oZyG4C" /* Continue with Google */ />
-        </span>
+        <Trans id="oZyG4C" /* Continue with Google */ />
       </ThemedButton>
       {errorMessage ? (
         <Row role="alert" gap="2" mt="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>

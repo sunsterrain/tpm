@@ -199,16 +199,14 @@ export function ModelSettingsDialog({
           ) : null}
           <CenteredActions gap="2">
             <SaveModelSettingsButton
+              icon={<CheckFlatIcon className="w-4 h-4" />}
               data-element-id="save-model-settings-button"
               onClick={() => {
                 handleUpdateModelParameters();
                 setOpen(false);
               }}
             >
-              <CheckFlatIcon className="w-4 h-4" />
-              <span>
-                <Trans id="5zTU9p" /* Apply for current chat */ />
-              </span>
+              <Trans id="5zTU9p" /* Apply for current chat */ />
             </SaveModelSettingsButton>
             <DialogFooterButton
               data-element-id="model-settings-cancel-button"

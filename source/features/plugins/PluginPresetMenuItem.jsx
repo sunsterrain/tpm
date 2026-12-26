@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { PluginIcon } from "./PluginIcon.jsx";
@@ -83,10 +84,11 @@ export function PluginPresetMenuItem({
               0: preset.title,
             },
           })}
-          data-tooltip-id="global"
-          data-tooltip-content={i18n._({
-            id: "Wj4zia" /* Edit preset */,
-          })}
+          {...tooltip(
+            i18n._({
+              id: "Wj4zia" /* Edit preset */,
+            }),
+          )}
           onClick={(event) => {
             event.stopPropagation();
             onEdit(preset);

@@ -25,13 +25,13 @@ export function FirstSyncScreen({ open }) {
   const spanRef = useRef(null);
   useEffect(() => {
     if (!open) return;
-    const found = [...document.body.children].find((item) =>
+    const screenRoot = [...document.body.children].find((item) =>
       item.contains(spanRef.current),
     );
-    if (found && !found.inert) {
-      found.inert = true;
+    if (screenRoot && !screenRoot.inert) {
+      screenRoot.inert = true;
       return () => {
-        found.inert = false;
+        screenRoot.inert = false;
       };
     }
   }, [open]);

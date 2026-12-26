@@ -49,15 +49,13 @@ export function DecryptKeysForm({
         />
         {errorMessage ? <ErrorNotice role="alert">{errorMessage}</ErrorNotice> : null}
         <ThemedButton
+          icon={<UnlockIcon className="w-4 h-4" />}
           data-element-id="api-keys-decrypt-unlock-button"
           type="submit"
           disabled={!password}
           fullWidth
         >
-          <UnlockIcon className="w-4 h-4" />
-          <span>
-            <Trans id="VAOn4r" /* Unlock */ />
-          </span>
+          <Trans id="VAOn4r" /* Unlock */ />
         </ThemedButton>
         <Stack textAlign="center" className={joinClassNames(MUTED_TEXT_CLASS)}>
           <Trans

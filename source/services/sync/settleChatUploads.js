@@ -13,11 +13,11 @@ export const settleChatUploads = async ({ chatUploads, ackedChatIDs, retryChatID
     retryChatIDs,
   });
   const matchingUploads = chatUploads.uploads.filter((upload) => ackedChatIDs.has(upload.chatID));
-  const isMissing =
+  const canUploadChangesOnly =
     !resync && matchingUploads.length > 0 && matchingUploads.length <= MAX_CHATS_PER_DELTA_UPLOAD;
   const options = {};
-  const items = isMissing ? [] : matchingUploads.map((item) => item.chatID);
-  if (isMissing) {
+  const items = canUploadChangesOnly ? [] : matchingUploads.map((item) => item.chatID);
+  if (canUploadChangesOnly) {
     for (const item of matchingUploads) {
       if (Array.isArray(item.chat.messages)) {
         options[item.chatID] = {

@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { Label } from "../../shared/ui/Label.jsx";
@@ -171,10 +172,11 @@ export function AdminLimitRuleItem({
             previousRules.filter((previousRule) => previousRule.id !== rule.id),
           )
         }
-        data-tooltip-id="global"
-        data-tooltip-content={_({
-          id: "cnGeoo" /* Delete */,
-        })}
+        {...tooltip(
+          _({
+            id: "cnGeoo" /* Delete */,
+          }),
+        )}
       >
         <TrashIcon className="w-5 h-5" aria-hidden="true" />
         <ScreenReaderText>

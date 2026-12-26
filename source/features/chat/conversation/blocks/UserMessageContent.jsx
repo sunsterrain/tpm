@@ -75,6 +75,7 @@ export function UserMessageContent({
             />
           </PreserveContentNote>
           <ForkChatButton
+            icon={<BranchSplitIcon className="w-[18px] h-[18px]" />}
             data-element-id="fork-chat-button"
             onClick={() =>
               onForkChat(index, {
@@ -82,10 +83,7 @@ export function UserMessageContent({
               })
             }
           >
-            <BranchSplitIcon className="w-[18px] h-[18px]" />
-            <span>
-              <Trans id="JRJf8U" /* Fork Chat */ />
-            </span>
+            <Trans id="JRJf8U" /* Fork Chat */ />
           </ForkChatButton>
           <Tooltip anchorSelect=".fork-chat-button" place="top">
             <Trans id="d9HU83" /* Start a new chat from here */ />

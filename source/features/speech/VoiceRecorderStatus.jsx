@@ -64,6 +64,7 @@ export function VoiceRecorderStatus({
             {isListening ? (
               <>
                 <ActionButton
+                  icon={<StopSquareIcon className="w-4 h-4" />}
                   data-element-id="finish-voice-record-button"
                   variant="danger"
                   gap="2"
@@ -74,24 +75,20 @@ export function VoiceRecorderStatus({
                   autoFocus={true}
                   data-autofocus={true}
                 >
-                  <StopSquareIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="JmZ_-d" /* Finish */ />
-                  </span>
+                  <Trans id="JmZ_-d" /* Finish */ />
                 </ActionButton>
                 <RecordingActionButton
+                  icon={<TrashSolidIcon className="w-4 h-4" />}
                   data-element-id="cancel-voice-record-button"
                   onClick={() => stopListening(true)}
                 >
-                  <TrashSolidIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="dEgA5A" /* Cancel */ />
-                  </span>
+                  <Trans id="dEgA5A" /* Cancel */ />
                 </RecordingActionButton>
               </>
             ) : (
               <Stack textAlign="center" my="2">
                 <ActionButton
+                  icon={<CircleSolidIcon className="w-4 h-4" />}
                   data-element-id="voice-recorder-start-button"
                   onClick={startListening}
                   gap="2"
@@ -99,10 +96,7 @@ export function VoiceRecorderStatus({
                   autoFocus={true}
                   data-autofocus={true}
                 >
-                  <CircleSolidIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="w80YWM" /* Record */ />
-                  </span>
+                  <Trans id="w80YWM" /* Record */ />
                 </ActionButton>
               </Stack>
             )}

@@ -27,7 +27,7 @@ import { DynamicContextEndpointEditButton } from "./DynamicContextEndpointEditBu
 export function EndpointList({
   onDelete,
   onFieldChange,
-  hasUserIDVariable,
+  isOrgAdmin,
   endpoint,
   testFunction,
   hasCharacterIDVariable = true,
@@ -76,7 +76,7 @@ export function EndpointList({
         "lastUserMessage",
         "chatID",
         ...(hasCharacterIDVariable ? ["characterID"] : []),
-        ...(hasUserIDVariable ? ["userID"] : []),
+        ...(isOrgAdmin ? ["userID"] : []),
         ...(additionalVariables || []),
       ].map((item) => (
         <code

@@ -9,15 +9,15 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 function removePresignParameters(url) {
   if (!url) return url;
   try {
-    const uRL = new URL(url);
-    if (uRL.origin === window.location.origin) return url;
+    const parsedURL = new URL(url);
+    if (parsedURL.origin === window.location.origin) return url;
     if (
-      uRL.pathname.startsWith("/api/hosted/blobs/") ||
-      uRL.pathname.startsWith("/api/hosted-users/blobs/")
+      parsedURL.pathname.startsWith("/api/hosted/blobs/") ||
+      parsedURL.pathname.startsWith("/api/hosted-users/blobs/")
     ) {
-      uRL.protocol = window.location.protocol;
-      uRL.host = window.location.host;
-      return uRL.href;
+      parsedURL.protocol = window.location.protocol;
+      parsedURL.host = window.location.host;
+      return parsedURL.href;
     }
     return url;
   } catch (error) {
@@ -28,9 +28,9 @@ function removePresignParameters(url) {
 function isTrustedSyncBlobURL(url) {
   if (!url) return false;
   try {
-    const uRL = new URL(url);
-    if (uRL.origin === window.location.origin) return false;
-    return uRL.pathname.startsWith("/api/sync-v2/blobs/");
+    const parsedURL = new URL(url);
+    if (parsedURL.origin === window.location.origin) return false;
+    return parsedURL.pathname.startsWith("/api/sync-v2/blobs/");
   } catch (error) {
     return false;
   }

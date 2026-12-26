@@ -67,8 +67,8 @@ export function useSidePanel({ editingIndex, onCloseDesktopSidebar, sidebarOpen,
         });
         return;
       }
-      const isMissing = !!attachment.id && activePanel?.attachment?.id === attachment.id;
-      if (activePanel?.type === "attachment" && isMissing) {
+      const isShowingAttachment = !!attachment.id && activePanel?.attachment?.id === attachment.id;
+      if (activePanel?.type === "attachment" && isShowingAttachment) {
         closePanel();
       } else {
         openPanel({

@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Button } from "../../../shared/ui/Button.jsx";
 import { messageActionLabels } from "./messageActionLabels.js";
 
@@ -28,11 +29,10 @@ export function PinnedHeaderAction({
       box="9"
       outlineOffset
       group
-      data-tooltip-id="global"
-      data-tooltip-content={
+      {...tooltip(
         i18n._(messageActionLabels[item.label]) +
-        (options[shortcutNames[item.id]] ? ` (${renderShortcut(shortcutNames[item.id])})` : "")
-      }
+          (options[shortcutNames[item.id]] ? ` (${renderShortcut(shortcutNames[item.id])})` : ""),
+      )}
     >
       <item.icon className="w-[18px] h-[18px]" />
     </Button>

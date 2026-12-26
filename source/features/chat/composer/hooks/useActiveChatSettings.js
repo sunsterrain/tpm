@@ -170,11 +170,11 @@ export function useActiveChatSettings({
       providerInfo: providerInfoByID,
       apiType: modelInfo?.apiType,
     });
-    const found = mergeByName(
+    const effortParameter = mergeByName(
       providerApiType?.supportedParameters || [],
       modelInfo?.supportedParameters || [],
     ).find((item) => item.name === "reasoningEffort");
-    return Array.isArray(found?.options) ? found.options : null;
+    return Array.isArray(effortParameter?.options) ? effortParameter.options : null;
   }, [getProviderInfoByID, modelInfo]);
   const canToggleThinking =
     thinkingSupported &&

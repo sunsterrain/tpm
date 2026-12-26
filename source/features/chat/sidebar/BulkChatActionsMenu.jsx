@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { MenuTrigger } from "../../../shared/ui/MenuTrigger.jsx";
@@ -8,8 +9,7 @@ import { MobileOnlyText } from "../../../shared/ui/common/MobileOnlyText.jsx";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import { SelectionMenuPanel } from "../ui/SelectionMenuPanel.jsx";
-import { MenuItem } from "@headlessui/react";
-import { CompactMenuButton } from "../ui/CompactMenuButton.jsx";
+import { SelectionMenuItem } from "../ui/SelectionMenuItem.jsx";
 import { i18n } from "@lingui/core";
 import { EyeIcon } from "../../../shared/icons/EyeIcon.jsx";
 import { EyeOffIcon } from "../../../shared/icons/EyeOffIcon.jsx";
@@ -51,44 +51,32 @@ export function BulkChatActionsMenu({
             anchor="top end"
             width="48"
           >
-            <MenuItem>
-              {({ focus }) => (
-                <CompactMenuButton
-                  data-element-id="chat-select-mode-include-menu-item"
-                  onClick={onIncludeInContext}
-                  data-tooltip-id="global"
-                  data-tooltip-content={i18n._({
-                    id: "Pp3b0e" /* Include selected messages in the conversation context so the AI can see them in future res... */,
-                  })}
-                  data-tooltip-place={inlineStartPlace}
-                  gap="2"
-                  variant={focus ? "highlighted" : undefined}
-                  tone={focus ? undefined : "strong"}
-                >
-                  <EyeIcon className="w-4 h-4" />
-                  <Trans id="8W_ZNi" /* Include in context */ />
-                </CompactMenuButton>
+            <SelectionMenuItem
+              icon={EyeIcon}
+              data-element-id="chat-select-mode-include-menu-item"
+              onClick={onIncludeInContext}
+              {...tooltip(
+                i18n._({
+                  id: "Pp3b0e" /* Include selected messages in the conversation context so the AI can see them in future res... */,
+                }),
+                { place: inlineStartPlace },
               )}
-            </MenuItem>
-            <MenuItem>
-              {({ focus }) => (
-                <CompactMenuButton
-                  data-element-id="chat-select-mode-exclude-menu-item"
-                  onClick={onExcludeFromContext}
-                  data-tooltip-id="global"
-                  data-tooltip-content={i18n._({
-                    id: "9vsDNo" /* Exclude selected messages from the conversation context so the AI won't see them in future... */,
-                  })}
-                  data-tooltip-place={inlineStartPlace}
-                  gap="2"
-                  variant={focus ? "highlighted" : undefined}
-                  tone={focus ? undefined : "strong"}
-                >
-                  <EyeOffIcon className="w-4 h-4" />
-                  <Trans id="9q4vMl" /* Exclude from context */ />
-                </CompactMenuButton>
+            >
+              <Trans id="8W_ZNi" /* Include in context */ />
+            </SelectionMenuItem>
+            <SelectionMenuItem
+              icon={EyeOffIcon}
+              data-element-id="chat-select-mode-exclude-menu-item"
+              onClick={onExcludeFromContext}
+              {...tooltip(
+                i18n._({
+                  id: "9vsDNo" /* Exclude selected messages from the conversation context so the AI won't see them in future... */,
+                }),
+                { place: inlineStartPlace },
               )}
-            </MenuItem>
+            >
+              <Trans id="9q4vMl" /* Exclude from context */ />
+            </SelectionMenuItem>
             <div className={""}>
               <ConfirmationButton
                 data-element-id="chat-select-mode-delete-menu-item"

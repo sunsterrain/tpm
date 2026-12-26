@@ -46,7 +46,7 @@ export function WorkspaceDialogs({ workspace }) {
     licenseVerified,
     cloudTokenPayload,
     serverHostConfig,
-    setData,
+    setCloudStorageExceededData,
     setImportedData,
     setIsSidebarColorDialogOpen,
     licenseError,
@@ -64,10 +64,10 @@ export function WorkspaceDialogs({ workspace }) {
     isManageSharedLinksOpen,
     setIsManageSharedLinksOpen,
     initialType,
-    count,
+    sharedLinksKey,
     importedData,
     isBackupSyncDialogOpen,
-    data,
+    cloudStorageExceededData,
     isSpeechSettingsDialogOpen,
     setIsSpeechSettingsDialogOpen,
     isDecryptKeysDialogOpen,
@@ -106,9 +106,9 @@ export function WorkspaceDialogs({ workspace }) {
         verifyLicenseKey={workspaceSession.interval}
         onActivated={() => {
           if (cloudTokenPayload?.user) {
-            const uRL = new URL(window.location.href);
-            uRL.searchParams.delete("paddle_transaction_id");
-            window.history.replaceState({}, document.title, uRL);
+            const parsedURL = new URL(window.location.href);
+            parsedURL.searchParams.delete("paddle_transaction_id");
+            window.history.replaceState({}, document.title, parsedURL);
           } else
             setTimeout(() => {
               setIsDataModeDialogOpen(true);
@@ -180,7 +180,7 @@ export function WorkspaceDialogs({ workspace }) {
           open={isManageSharedLinksOpen}
           setOpen={setIsManageSharedLinksOpen}
           initialType={initialType}
-          key={initialType ? `${initialType}-${count}` : "default"}
+          key={initialType ? `${initialType}-${sharedLinksKey}` : "default"}
         />
       ) : null}
       <ImportDataDialog
@@ -204,8 +204,8 @@ export function WorkspaceDialogs({ workspace }) {
         }}
       />
       <CloudStorageLimitDialog
-        data={data}
-        setData={setData}
+        data={cloudStorageExceededData}
+        setData={setCloudStorageExceededData}
         onReviewStorage={() => {
           setIsBackupSyncDialogOpen(true);
         }}

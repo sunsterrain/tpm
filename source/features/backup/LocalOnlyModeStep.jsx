@@ -6,7 +6,6 @@ import { LicenseKeyDisplay } from "../../shared/ui/layout/LicenseKeyDisplay.jsx"
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 
 export function LocalOnlyModeStep({
   savedLicenseKey,
@@ -101,6 +100,8 @@ export function LocalOnlyModeStep({
       </Stack>
       <Stack my="2" textAlign="center">
         <ActionButton
+          loading={isContinuing}
+          icon={"→"}
           data-element-id="data-mode-local-confirm-button"
           onClick={() => {
             handleDeleteSearchParams();
@@ -110,10 +111,7 @@ export function LocalOnlyModeStep({
           gap="2"
           disabled={!hasConfirmed}
         >
-          {isContinuing ? <LoadingSpinner /> : "→"}
-          <span>
-            <Trans id="xGVfLh" /* Continue */ />
-          </span>
+          <Trans id="xGVfLh" /* Continue */ />
         </ActionButton>
       </Stack>
     </Stack>

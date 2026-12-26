@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import {
   ChatFileCard,
@@ -41,10 +42,7 @@ export function ChatFilesGrid({
               openFileMessage(attachment);
             }
           }}
-          data-tooltip-id="global"
-          data-tooltip-content={
-            attachment.internal ? internalFileHint : attachment.metadata?.name || ""
-          }
+          {...tooltip(attachment.internal ? internalFileHint : attachment.metadata?.name || "")}
           key={attachment.key}
         >
           {getCenteredRowNode(attachment, {

@@ -76,6 +76,7 @@ export function CustomLicenseReminderDialog({
       </Paragraph>
       <CenteredActions my="2" wrapItems gap="2">
         <PrimaryDialogButton
+          icon={<KeyAngledIcon className="w-4 h-4" />}
           data-element-id="custom-license-reminder-enter-key-button"
           onClick={() => {
             if (secondsLeft === 0) {
@@ -86,10 +87,7 @@ export function CustomLicenseReminderDialog({
             }, 1);
           }}
         >
-          <KeyAngledIcon className="w-4 h-4" />
-          <span>
-            <Trans id="IRwH-C" /* Enter License Key */ />
-          </span>
+          <Trans id="IRwH-C" /* Enter License Key */ />
         </PrimaryDialogButton>
       </CenteredActions>
       <CenteredActions mt="4" spaceX="2">

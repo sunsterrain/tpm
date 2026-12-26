@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
 import { SidebarIconButton } from "../settings/ui/SidebarIconButton.jsx";
@@ -218,10 +219,11 @@ function SkillInstallationControl({
     return (
       <SidebarIconButton
         className="w-5 h-5 text-green-600 dark:text-green-400"
-        data-tooltip-id="global"
-        data-tooltip-content={translate({
-          id: "eQkgKV" /* Installed */,
-        })}
+        {...tooltip(
+          translate({
+            id: "eQkgKV" /* Installed */,
+          }),
+        )}
       />
     );
   if (isInstalling) return <LoadingSpinner className="text-blue-600 dark:text-blue-400" />;
@@ -229,10 +231,11 @@ function SkillInstallationControl({
     return (
       <AlertCircleIcon
         className="w-5 h-5 text-red-600 dark:text-red-400"
-        data-tooltip-id="global"
-        data-tooltip-content={translate({
-          id: "Eje-qh" /* Install failed */,
-        })}
+        {...tooltip(
+          translate({
+            id: "Eje-qh" /* Install failed */,
+          }),
+        )}
       />
     );
   return (

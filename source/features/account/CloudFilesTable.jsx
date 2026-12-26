@@ -1,3 +1,4 @@
+import { SelectableTableRow } from "./ui/SelectableTableRow.jsx";
 import { CloudFilesTableHeader } from "./CloudFilesTableHeader.jsx";
 import { CloudFileDetailsCell } from "./CloudFileDetailsCell.jsx";
 import { CloudFileRowActions } from "./CloudFileRowActions.jsx";
@@ -21,8 +22,6 @@ import { RelativePaddedCell } from "../../shared/ui/common/RelativePaddedCell.js
 
 import { MutedTableCell } from "./ui/MutedTableCell.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.jsx";
 import { FileTableCell } from "../../shared/ui/common/FileTableCell.jsx";
 import { LoadingOverlay } from "../../shared/ui/layout/LoadingOverlay.jsx";
@@ -40,14 +39,14 @@ export function CloudFilesTable({
   toggleSelectedFile,
   deletingItemID,
   setDeletingItemID,
-  handleScheduleSync,
+  permanentlyDeleteFiles,
   pendingFileID,
   setPendingFileID,
-  deleteCloudFiles,
+  restoreFiles,
   deletingFileID,
   setDeletingFileID,
-  handleDownloadFiles,
-  count,
+  deleteFiles,
+  pageIndex,
   totalCount,
   changePage,
   pageCount,
@@ -68,15 +67,10 @@ export function CloudFilesTable({
           />
           <DividedTableBody data-element-id="cloud-files-list">
             {files.map((item) => (
-              <tr
+              <SelectableTableRow
                 data-element-id="cloud-files-item"
                 data-element-key={item.id}
-                className={joinClassNames(
-                  "transition-all cursor-pointer",
-                  selectedFiles[item.id]
-                    ? "bg-slate-900/10 dark:bg-white/10"
-                    : "hover:bg-slate-900/5 dark:hover:bg-white/5",
-                )}
+                selected={selectedFiles[item.id]}
                 onClick={() => toggleSelectedFile(item.id)}
                 key={item.id}
               >
@@ -109,10 +103,10 @@ export function CloudFilesTable({
                     item={item}
                     isBusy={isBusy}
                     setDeletingItemID={setDeletingItemID}
-                    handleScheduleSync={handleScheduleSync}
+                    permanentlyDeleteFiles={permanentlyDeleteFiles}
                     pendingFileID={pendingFileID}
                     setPendingFileID={setPendingFileID}
-                    deleteCloudFiles={deleteCloudFiles}
+                    restoreFiles={restoreFiles}
                   />
                 ) : (
                   <FileTableCell className="min-w-[80px]">
@@ -131,7 +125,7 @@ export function CloudFilesTable({
                           disabled={isBusy}
                           onConfirmed={async () => {
                             setDeletingFileID(item.id);
-                            await handleDownloadFiles([item]);
+                            await deleteFiles([item]);
                             setDeletingFileID(null);
                           }}
                         >
@@ -141,13 +135,13 @@ export function CloudFilesTable({
                     </Row>
                   </FileTableCell>
                 )}
-              </tr>
+              </SelectableTableRow>
             ))}
           </DividedTableBody>
         </DividedTable>
       </Stack>
       <CloudFilesPagination
-        count={count}
+        pageIndex={pageIndex}
         totalCount={totalCount}
         changePage={changePage}
         pageCount={pageCount}

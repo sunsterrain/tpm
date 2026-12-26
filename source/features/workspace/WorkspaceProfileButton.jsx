@@ -36,7 +36,7 @@ export function WorkspaceProfileButton({
   const amount = syncStats?.lastSyncAt
     ? (Date.now() - new Date(syncStats.lastSyncAt).getTime()) / 6e4
     : null;
-  const isMissing =
+  const needsSyncAttention =
     hasAccess && (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5));
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
@@ -56,7 +56,7 @@ export function WorkspaceProfileButton({
                 : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
             )}
           >
-            {isMissing ? (
+            {needsSyncAttention ? (
               <ProfileWarningBadge>
                 <SmallWarningTriangleIcon className="w-3 h-3 inline" />
               </ProfileWarningBadge>

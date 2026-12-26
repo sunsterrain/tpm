@@ -7,14 +7,14 @@ import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { RelativeHeaderCell } from "../../../shared/ui/common/RelativeHeaderCell.jsx";
 
 /** Column title that sorts the table; the arrow shows on hover or while sorted. */
-function SortableHeaderCell({ elementId, className, column, label, sort, toggleSort }) {
+function SortableHeaderCell({ elementId, className, column, label, sort, changeSort }) {
   return (
     <SharedLinksHeaderCell scope="col" className={className}>
       <button
         data-element-id={elementId}
         type="button"
         className="group inline-flex"
-        onClick={() => toggleSort(column)}
+        onClick={() => changeSort(column)}
       >
         {label}
         <span
@@ -35,9 +35,9 @@ function SortableHeaderCell({ elementId, className, column, label, sort, toggleS
 
 export function ManageSharedLinksTableHeader({
   selectedCount,
-  items,
-  updateRecord,
-  toggleSort,
+  links,
+  selectAll,
+  changeSort,
   sort,
 }) {
   return (
@@ -47,9 +47,9 @@ export function ManageSharedLinksTableHeader({
           <TableRowCheckbox
             data-element-id="manage-shared-links-select-all-checkbox"
             type="checkbox"
-            checked={selectedCount === items.length}
+            checked={selectedCount === links.length}
             onChange={(event) => {
-              updateRecord(event.target.checked);
+              selectAll(event.target.checked);
             }}
           />
         </RelativePaddedHeaderCell>
@@ -59,7 +59,7 @@ export function ManageSharedLinksTableHeader({
           column="title"
           label={<Trans id="MHrjPM" /* Title */ />}
           sort={sort}
-          toggleSort={toggleSort}
+          changeSort={changeSort}
         />
         <SortableHeaderCell
           elementId="manage-shared-links-sort-created-button"
@@ -67,7 +67,7 @@ export function ManageSharedLinksTableHeader({
           column="createdAt"
           label={<Trans id="4DIWvs" /* Shared At */ />}
           sort={sort}
-          toggleSort={toggleSort}
+          changeSort={changeSort}
         />
         <RelativeHeaderCell scope="col" />
       </tr>

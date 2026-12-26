@@ -27,8 +27,8 @@ export const PageFooterLink = ({
     let isExternal = true;
     try {
       if (link) {
-        const uRL = new URL(link);
-        isExternal = uRL.hostname !== "typingmind.com";
+        const parsedURL = new URL(link);
+        isExternal = parsedURL.hostname !== "typingmind.com";
       }
     } catch (error) {
       isExternal = true;

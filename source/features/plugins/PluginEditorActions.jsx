@@ -30,35 +30,33 @@ export function PluginEditorActions({
         ) : (
           <>
             <ThemedButton
+              icon={<CloseIcon className="w-4 h-4" />}
               data-element-id="plugins-editor-header-cancel-button"
               theme="light-slate"
               onClick={onCanceled}
             >
-              <CloseIcon className="w-4 h-4" />
-              <span>
-                <Trans id="dEgA5A" /* Cancel */ />
-              </span>
+              <Trans id="dEgA5A" /* Cancel */ />
             </ThemedButton>
             <ThemedButton
+              icon={
+                loading ? (
+                  <LoadingSpinner className="w-4 h-4" />
+                ) : plugin.id ? null : (
+                  <PlusIcon className="w-4 h-4" />
+                )
+              }
               data-element-id="plugins-editor-header-save-button"
               onClick={onSave}
               type="submit"
               disabled={loading || readOnly}
             >
-              {loading ? (
-                <LoadingSpinner className="w-4 h-4" />
-              ) : plugin.id ? null : (
-                <PlusIcon className="w-4 h-4" />
-              )}
-              <span>
-                {isAdmin === "create"
-                  ? _({
-                      id: "tZF1VG" /* Add plugin */,
-                    })
-                  : _({
-                      id: "cGD2Qu" /* Update plugin */,
-                    })}
-              </span>
+              {isAdmin === "create"
+                ? _({
+                    id: "tZF1VG" /* Add plugin */,
+                  })
+                : _({
+                    id: "cGD2Qu" /* Update plugin */,
+                  })}
             </ThemedButton>
           </>
         )}

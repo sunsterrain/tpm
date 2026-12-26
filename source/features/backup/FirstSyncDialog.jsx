@@ -38,15 +38,13 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
             ) : (
               <PutToBackgroundSection>
                 <ThemedButton
+                  icon={<ArrowDownIcon />}
                   data-element-id="first-sync-background-button"
                   theme="light-slate"
                   fullWidth
                   onClick={onPutToBackground}
                 >
-                  <ArrowDownIcon />
-                  <span>
-                    <Trans id="4bZkAM" /* Put to background */ />
-                  </span>
+                  <Trans id="4bZkAM" /* Put to background */ />
                 </ThemedButton>
                 <Paragraph mt="2" scale="xs" tone="grayMuted">
                   <Trans

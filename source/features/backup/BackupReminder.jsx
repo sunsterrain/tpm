@@ -101,6 +101,7 @@ export function BackupReminder({ open, setOpen, setIsBackupSyncDialogOpen }) {
       <SetupBackupSyncColumn>
         <ResponsiveGrid columns={1} gap={2}>
           <SmallPrimaryButton
+            icon={<DatabaseSolidIcon className="w-4 h-4" />}
             data-element-id="remind-backup-sync-setup-button"
             onClick={() => {
               setOpen(false);
@@ -116,10 +117,7 @@ export function BackupReminder({ open, setOpen, setIsBackupSyncDialogOpen }) {
             layout="inlineCenter"
             padding="md"
           >
-            <DatabaseSolidIcon className="w-4 h-4" />
-            <span>
-              <Trans id="ah70YE" /* Setup Backup & Sync */ />
-            </span>
+            <Trans id="ah70YE" /* Setup Backup & Sync */ />
           </SmallPrimaryButton>
           <RemindBackupSyncSkipButton
             data-element-id="remind-backup-sync-skip-button"

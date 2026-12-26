@@ -6,8 +6,7 @@ import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.jsx";
 import { MoreActionsPanel } from "../../shared/ui/menus/MoreActionsPanel.jsx";
-import { MenuItem } from "@headlessui/react";
-import { ListActionMenuItem } from "../../shared/ui/buttons/ListActionMenuItem.jsx";
+import { ListMenuItem } from "../../shared/ui/ListMenuItem.jsx";
 import { SortDescendingIcon } from "../../shared/icons/SortDescendingIcon.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.jsx";
@@ -57,35 +56,31 @@ export function ModelListToolbar({
                 <MenuDotsIcon />
               </MoreActionsTrigger>
               <MoreActionsPanel data-element-id="models-list-more-actions-menu-items" modal={false}>
-                <MenuItem>
-                  <ListActionMenuItem
-                    data-element-id="models-list-reorder-menu-item"
-                    onClick={() => {
-                      setShowHandle(true);
-                      setSearchText("");
-                    }}
-                  >
-                    <SortDescendingIcon className="w-5 h-5" />
-                    <Text nowrap>
-                      <Trans id="toJdZA" /* Reorder */ />
-                    </Text>
-                  </ListActionMenuItem>
-                </MenuItem>
-                <MenuItem>
-                  <ListActionMenuItem
-                    data-element-id="models-list-bulk-select-menu-item"
-                    onClick={() => {
-                      setIsSelectingMultiple(true);
-                      setSelectedModelIDs(new Set());
-                    }}
-                    disabled={!matchingModels.length}
-                  >
-                    <ListLayoutIcon className="w-5 h-5" />
-                    <Text nowrap>
-                      <Trans id="knMzjB" /* Bulk action */ />
-                    </Text>
-                  </ListActionMenuItem>
-                </MenuItem>
+                <ListMenuItem
+                  icon={<SortDescendingIcon className="w-5 h-5" />}
+                  data-element-id="models-list-reorder-menu-item"
+                  onClick={() => {
+                    setShowHandle(true);
+                    setSearchText("");
+                  }}
+                >
+                  <Text nowrap>
+                    <Trans id="toJdZA" /* Reorder */ />
+                  </Text>
+                </ListMenuItem>
+                <ListMenuItem
+                  icon={<ListLayoutIcon className="w-5 h-5" />}
+                  data-element-id="models-list-bulk-select-menu-item"
+                  onClick={() => {
+                    setIsSelectingMultiple(true);
+                    setSelectedModelIDs(new Set());
+                  }}
+                  disabled={!matchingModels.length}
+                >
+                  <Text nowrap>
+                    <Trans id="knMzjB" /* Bulk action */ />
+                  </Text>
+                </ListMenuItem>
               </MoreActionsPanel>
             </>
           )}

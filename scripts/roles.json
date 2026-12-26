@@ -158,7 +158,7 @@
   },
   "Agents": {
     "_Viewt_": "AgentEditor",
-    "_Viewsa": "TrainingExamples",
+    "_Viewsa": "AgentDetails",
     "_Viewsp": "AgentLibrary",
     "_VieweG": "MagicWandIcon"
   },

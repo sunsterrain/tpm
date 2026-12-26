@@ -13,6 +13,7 @@ export function ImportDataSection({
 }) {
   return (
     <ActionButton
+      icon={<ButtonImportIcon />}
       data-element-id="settings-data-import-button"
       type="button"
       onClick={() => {
@@ -91,10 +92,7 @@ export function ImportDataSection({
       disabledCursor
       disabled={isProcessing}
     >
-      <ButtonImportIcon />
-      <span>
-        <Trans id="l3s5ri" /* Import */ />
-      </span>
+      <Trans id="l3s5ri" /* Import */ />
     </ActionButton>
   );
 }

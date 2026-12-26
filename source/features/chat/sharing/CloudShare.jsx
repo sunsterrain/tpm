@@ -1,3 +1,5 @@
+import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../../services/api/responseError.js";
 import { CloudShareResult } from "./CloudShareResult.jsx";
 import { CloudShareForm } from "./CloudShareForm.jsx";
 import { ObjectPathPatcher } from "../../../shared/utils/ObjectPathPatcher.js";
@@ -13,7 +15,6 @@ import { getApiOrigin } from "../../../services/api/appUrls.js";
 import { useAvailablePlugins } from "../../agents/SkillArchiveUtilities.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { useLingui } from "@lingui/react";
-import Cookies from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { handleMessagesIsHiddenToolCall } from "../generation/handleMessagesIsHiddenToolCall.js";
@@ -100,16 +101,12 @@ export function CloudShare({ chatData, onOpenManageSharedLinks, showManageShared
           });
       }
       const contentChecksum = md5Hash(stableStringify(clonedValue));
-      const response = await fetch(apiOrigin + "/api/share", {
+      const response = await fetchAsCloudUser(apiOrigin + "/api/share", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-        },
-        body: JSON.stringify({
+        body: {
           chatData: clonedValue,
           c: contentChecksum,
-        }),
+        },
       });
       if (response.status === 413) {
         setUserMessage(
@@ -120,14 +117,9 @@ export function CloudShare({ chatData, onOpenManageSharedLinks, showManageShared
         setIsSharing(false);
         return;
       }
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setUserMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
-        setIsSharing(false);
-        return;
-      }
-      if (!response.ok) {
-        setUserMessage(i18n._(somethingWentWrongMessage));
+      const responseError = await getResponseError({ i18n, response, translate: false });
+      if (responseError) {
+        setUserMessage(responseError);
         setIsSharing(false);
         return;
       }

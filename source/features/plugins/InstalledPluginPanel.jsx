@@ -39,7 +39,7 @@ export function InstalledPluginPanel({
   setSelectedUUID,
   onCreatePlugin,
   onImportPlugin,
-  setIsOpen,
+  setIsSkillArchiveUploaderOpen,
   onLoginCloudSync,
   setUserMcpConnections,
   plugin,
@@ -53,7 +53,7 @@ export function InstalledPluginPanel({
   chatFeatures,
   onShare,
   isBulkUpdating,
-  handleConfirmed,
+  deletePlugin,
   showUpgradeNotice,
 }) {
   return (
@@ -61,14 +61,12 @@ export function InstalledPluginPanel({
       {!selectedUUID || isEditMode || preSelectedPlugin ? null : (
         <Box mb="2" from="onlyPhone">
           <ThemedButton
+            icon={<ArrowRightIcon className="w-4 h-4 rotate-180" />}
             data-element-id="plugins-manager-back-button"
             onClick={returnToStore}
             theme="transparent"
           >
-            <ArrowRightIcon className="w-4 h-4 rotate-180" />
-            <span>
-              <Trans id="iH8pgl" /* Back */ />
-            </span>
+            <Trans id="iH8pgl" /* Back */ />
           </ThemedButton>
         </Box>
       )}
@@ -102,7 +100,7 @@ export function InstalledPluginPanel({
           )}
           onSelectSingleUUID={setSelectedUUID}
           allPlugins={allPlugins}
-          onAddSkill={() => setIsOpen(true)}
+          onAddSkill={() => setIsSkillArchiveUploaderOpen(true)}
           onLoginCloudSync={onLoginCloudSync}
         />
       ) : null}
@@ -183,7 +181,7 @@ export function InstalledPluginPanel({
                 onShare={onShare}
                 setIsEditMode={setIsEditMode}
                 isBulkUpdating={isBulkUpdating}
-                handleConfirmed={handleConfirmed}
+                handleConfirmed={deletePlugin}
               />
               {showUpgradeNotice ? (
                 <Stack my="4" noShrink>

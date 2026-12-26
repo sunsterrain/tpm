@@ -5,8 +5,10 @@ import { IS_SELF_HOSTED_BUILD } from "../../../services/storage/ChatStorage.js";
 
 function getDedicatedEndpoint(url) {
   try {
-    const uRL = new URL(url);
-    return uRL.protocol === "https:" || uRL.protocol === "http:" ? uRL.origin : null;
+    const parsedURL = new URL(url);
+    return parsedURL.protocol === "https:" || parsedURL.protocol === "http:"
+      ? parsedURL.origin
+      : null;
   } catch (error) {
     return null;
   }

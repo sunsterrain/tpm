@@ -34,7 +34,7 @@ function SpeechSourceSettings({
             ...changes,
           })
         }
-        useOrgEndpoint={isOrgAdmin}
+        isOrgAdmin={isOrgAdmin}
       />
     );
   if (speechSource === "openai-text-to-speech")

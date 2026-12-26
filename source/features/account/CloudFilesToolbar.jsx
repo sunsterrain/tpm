@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { CloudFilesBulkActions } from "./CloudFilesBulkActions.jsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -24,19 +25,19 @@ import { SelectionCount, SelectionToolbar } from "./CloudFilesToolbarElements.js
 export function CloudFilesToolbar({
   showsDeletedFiles,
   selectedFileCount,
-  count,
+  totalSize,
   syncStats,
   numberFormat,
   totalCount,
   updateSelectedFiles,
-  handleScheduleSync,
+  permanentlyDeleteFiles,
   files,
   selectedFiles,
   isBusy,
   deletingItemID,
   pendingFileID,
-  deleteCloudFiles,
-  handleDownloadFiles,
+  restoreFiles,
+  deleteFiles,
   deletingFileID,
   isDeletingEveryFile,
   isDeleting,
@@ -56,10 +57,10 @@ export function CloudFilesToolbar({
             <Trans id="7FaY4u" /* Usage */ />
           </Paragraph>
           <Row gap="1" tone="bodyLight">
-            <span>{LocalizedFileSizeFormatter(count)}</span>•
+            <span>{LocalizedFileSizeFormatter(totalSize)}</span>•
             {syncStats?.totalUsageBytes ? (
               <span>
-                {numberFormat.format((count / syncStats.totalUsageBytes) * 100)}
+                {numberFormat.format((totalSize / syncStats.totalUsageBytes) * 100)}
                 %<Trans id="wWDq1N" /* of total usage */ />
               </span>
             ) : null}
@@ -93,9 +94,18 @@ export function CloudFilesToolbar({
           {showsDeletedFiles ? (
             <>
               <ConfirmationButton
+                icon={
+                  isBusy && !deletingItemID && !pendingFileID && selectedFileCount > 0 ? (
+                    <TrailingMutedText>
+                      <LoadingSpinner />
+                    </TrailingMutedText>
+                  ) : (
+                    <SmallTrashIcon />
+                  )
+                }
                 data-element-id="cloud-files-bulk-permanent-delete-button"
                 onConfirmed={() => {
-                  handleScheduleSync(files.filter((item) => selectedFiles[item.id]));
+                  permanentlyDeleteFiles(files.filter((item) => selectedFiles[item.id]));
                 }}
                 disabled={selectedFileCount === 0 || isBusy || deletingItemID}
                 variant="red"
@@ -114,10 +124,11 @@ export function CloudFilesToolbar({
                 outlineOffset
                 confirmText={() => (
                   <Text
-                    data-tooltip-id="global"
-                    data-tooltip-content={i18n._({
-                      id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
-                    })}
+                    {...tooltip(
+                      i18n._({
+                        id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
+                      }),
+                    )}
                     tone="white"
                     weight="medium"
                     px="2.5"
@@ -126,42 +137,33 @@ export function CloudFilesToolbar({
                   </Text>
                 )}
               >
-                {isBusy && !deletingItemID && !pendingFileID && selectedFileCount > 0 ? (
-                  <TrailingMutedText>
-                    <LoadingSpinner />
-                  </TrailingMutedText>
-                ) : (
-                  <SmallTrashIcon />
-                )}
-                <span>
-                  <Trans id="AHveU-" /* Delete permanently */ />
-                </span>
+                <Trans id="AHveU-" /* Delete permanently */ />
               </ConfirmationButton>
               <DestructiveConfirmButton
+                icon={
+                  isBusy && !pendingFileID && selectedFileCount > 0 ? (
+                    <TrailingMutedText>
+                      <LoadingSpinner />
+                    </TrailingMutedText>
+                  ) : (
+                    <UndoArrowIcon className="w-4 h-4 shrink-0" />
+                  )
+                }
                 data-element-id="cloud-files-bulk-restore-button"
                 onClick={async () => {
                   const matchingFiles = files.filter((item) => selectedFiles[item.id]);
-                  await deleteCloudFiles(matchingFiles);
+                  await restoreFiles(matchingFiles);
                 }}
                 disabled={selectedFileCount === 0 || isBusy || pendingFileID}
                 gap="1.5"
                 variant="green"
               >
-                {isBusy && !pendingFileID && selectedFileCount > 0 ? (
-                  <TrailingMutedText>
-                    <LoadingSpinner />
-                  </TrailingMutedText>
-                ) : (
-                  <UndoArrowIcon className="w-4 h-4 shrink-0" />
-                )}
-                <span>
-                  <Trans id="yKu_3Y" /* Restore */ />
-                </span>
+                <Trans id="yKu_3Y" /* Restore */ />
               </DestructiveConfirmButton>
             </>
           ) : (
             <CloudFilesBulkActions
-              handleDownloadFiles={handleDownloadFiles}
+              deleteFiles={deleteFiles}
               files={files}
               selectedFiles={selectedFiles}
               selectedFileCount={selectedFileCount}

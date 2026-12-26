@@ -1,11 +1,13 @@
+import { RemovePasskeyPanel } from "./security/RemovePasskeyPanel.jsx";
+import { RemoveAuthenticatorPanel } from "./security/RemoveAuthenticatorPanel.jsx";
+import { useRequestPending } from "./useRequestPending.js";
+import { useRecoveryCodesListener } from "./useRecoveryCodesListener.js";
+import { describeSecurityStatus } from "./securityStatus.js";
 import {
   applyRecoveryCodesFromRequest,
   clearCachedRecoveryCodes,
   getCachedRecoveryCodes,
-  isRequestPendingFor,
   nextRequestID,
-  pendingUserListeners,
-  recoveryCodesListeners,
   releasePending,
   setPendingUserID,
   setSignedInUserID,
@@ -14,7 +16,6 @@ import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { AccountSecurityCard } from "./security/AccountSecurityCard.jsx";
 import { AuthenticatorRow } from "./security/AuthenticatorRow.jsx";
 import { RecoveryCodesStatusRow } from "./security/RecoveryCodesStatusRow.jsx";
-import { RemoveMethodPanel } from "./security/RemoveMethodPanel.jsx";
 import { RenamePasskeyPanel } from "./security/RenamePasskeyPanel.jsx";
 import { SecurityOverview } from "./security/SecurityOverview.jsx";
 import { VerifyIdentityPanel } from "./security/VerifyIdentityPanel.jsx";
@@ -23,31 +24,26 @@ import { MfaMethodChooser } from "../authentication/MfaMethodChooser.jsx";
 import { MfaRecoveryCodesSetupPanel, MfaRecoveryCodesPanel } from "./MfaRecoveryCodesPanel.jsx";
 import { MfaProofForm } from "../authentication/MfaProofForm.jsx";
 import { AccountProfileSection } from "./AccountProfileSection.jsx";
-import { Trans, useLingui } from "@lingui/react";
+import { useLingui } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { useHostedUser } from "./HostedUserProvider.jsx";
-import {
-  isPasskeySupported,
-  getPasskeyDomains,
-  LOW_RECOVERY_CODES_THRESHOLD,
-  getUsablePasskeys,
-} from "../authentication/MfaVerificationForm.jsx";
+import { isPasskeySupported } from "../authentication/MfaVerificationForm.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { useMfaStatus } from "./useMfaStatus.js";
 import { useSecurityViewScroll } from "./useSecurityViewScroll.js";
 import { useSecurityRequests } from "./useSecurityRequests.js";
 
-const items = ["setup_required", "verify_required"];
-const MFA_OK_STATUSES = ["met", "verify_required"];
+const MFA_BANNER_STATES = ["setup_required", "verify_required"];
+
 export function formatMfaRequirementDate({ i18n, requiredFrom }) {
   if (!requiredFrom) return null;
   const date = new Date(requiredFrom);
   if (!Number.isFinite(date.getTime())) return null;
-  const isBusy = date.getFullYear() === new Date().getFullYear();
+  const isThisYear = date.getFullYear() === new Date().getFullYear();
   return i18n.date(date, {
     month: "short",
     day: "numeric",
-    ...(isBusy
+    ...(isThisYear
       ? {}
       : {
           year: "numeric",
@@ -60,7 +56,7 @@ export function getMfaBannerDismissedKey({ orgID, userID, requiredFrom }) {
 }
 
 export function isMfaRequirementBannerState(mfaRequirement) {
-  return items.includes(mfaRequirement?.state);
+  return MFA_BANNER_STATES.includes(mfaRequirement?.state);
 }
 
 function AccountSecurity({
@@ -99,19 +95,9 @@ function AccountSecurity({
       codes,
       entryName,
     });
-  const [isRequestPending, setIsRequestPending] = useState(() =>
-    isRequestPendingFor(currentUserID),
-  );
+  const isRequestPending = useRequestPending(currentUserID);
   const isCurrentUserReady =
     !!sessionUserID && sessionUserID === currentUserID && !isRequestPending;
-  useEffect(() => {
-    const updatePendingState = () => setIsRequestPending(isRequestPendingFor(currentUserID));
-    pendingUserListeners.add(updatePendingState);
-    updatePendingState();
-    return () => {
-      pendingUserListeners.delete(updatePendingState);
-    };
-  }, [currentUserID]);
   const { json, mfaErrorMessage, isStatusLoaded, refreshStatus, hasJson } =
     useMfaStatus(isMountedRef);
   const { divRef, sectionRef, sectionEndRef, showSecurityView } = useSecurityViewScroll({
@@ -134,23 +120,16 @@ function AccountSecurity({
   const isSameUser = sessionUserID === currentUserID;
   const isShowingCodes = proofKey === "codes" && isSameUser;
   const isBusy = isShowingCodes || loading || isConfirmingSetup || isPanelBusy || finishing;
-  useEffect(() => {
-    const handleRecoveryCodes = (recoveryCodesEvent) => {
-      if (
-        recoveryCodesEvent.userID === sessionUserID &&
-        recoveryCodesEvent.userID === currentUserID
-      ) {
-        setCodes(recoveryCodesEvent.codes);
-        setEntryName(recoveryCodesEvent.entryName);
-        setIsConfirmingSetup(false);
-        showSecurityView("codes");
-      }
-    };
-    recoveryCodesListeners.add(handleRecoveryCodes);
-    return () => {
-      recoveryCodesListeners.delete(handleRecoveryCodes);
-    };
-  }, [sessionUserID, currentUserID]);
+  useRecoveryCodesListener({
+    sessionUserID,
+    currentUserID,
+    onCodes: (recoveryCodesEvent) => {
+      setCodes(recoveryCodesEvent.codes);
+      setEntryName(recoveryCodesEvent.entryName);
+      setIsConfirmingSetup(false);
+      showSecurityView("codes");
+    },
+  });
   useMountEffect(() => {
     setCanUsePasskeysHere(isPasskeySupported());
     refreshStatus();
@@ -165,10 +144,10 @@ function AccountSecurity({
     requestNewCodes,
     submitSecurityForm,
     openPasskeyView,
-    handleRefreshStatus,
+    showOverviewWithMessage,
     renamePasskey,
-    handleMfaProofCancelButtonSubmit,
-    createRecoveryCodes,
+    removePasskey,
+    removeAuthenticator,
   } = useSecurityRequests({
     setError,
     showSecurityView,
@@ -185,7 +164,7 @@ function AccountSecurity({
     json,
     passkey,
   });
-  const handleReleasePending = ({ codes, name }) => {
+  const deliverSetupCodes = ({ codes, name }) => {
     releasePending(sessionUserID);
     setIsConfirmingSetup(false);
     if (
@@ -199,6 +178,19 @@ function AccountSecurity({
       setCodes(codes);
       showSecurityView("codes");
     }
+  };
+  const finishSetup = ({ codes, name = null, message }) => {
+    if (codes) {
+      deliverSetupCodes({ codes, name });
+      return;
+    }
+    releasePending(sessionUserID);
+    setIsConfirmingSetup(false);
+    showOverviewWithMessage({ message });
+  };
+  const cancelSetup = () => {
+    showOverview();
+    refreshStatus();
   };
   const handleConfirmingChange = (isConfirming) => {
     if (isConfirming) {
@@ -215,33 +207,25 @@ function AccountSecurity({
     setCodes(null);
     handleUpdateState("overview");
   };
-  const isMfaEnabled = !!json?.enabled;
-  const hasAuthenticator = !!json?.totp;
-  const passkeysItems = json?.passkeys?.items || [];
-  const hasPasskeys = passkeysItems.length > 0;
-  const hasOnlyPasskeys = isMfaEnabled && hasPasskeys && !hasAuthenticator;
-  const canUsePasskey = canUsePasskeysHere && getUsablePasskeys(json).length > 0;
-  const canAddPasskeyHere = canUsePasskeysHere && !!json?.passkeys?.canAddHere;
-  const domainHere = json?.passkeys?.domainHere;
-  const passkeyDomains = getPasskeyDomains(json).join(
-    translate({
-      id: "qEue6Q" /* or */,
-    }),
-  );
-  const needsRecentProof = !json?.recentlyVerified;
-  const isMfaSatisfied = MFA_OK_STATUSES.includes(json?.requirement?.state);
-  const remaining = json?.recoveryCodes?.remaining ?? 0;
-  const recoveryCodeTotal = json?.recoveryCodes?.total ?? 10;
-  const hasRecoveryCodes = !!json?.recoveryCodes;
-  const isLowOnRecoveryCodes = remaining > 0 && remaining <= LOW_RECOVERY_CODES_THRESHOLD;
-  const addedDate = json?.totp?.createdAt
-    ? i18n.date(new Date(json.totp.createdAt), {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      })
-    : null;
-  const isMfaAvailable = !!(json?.available || json?.enabled);
+  const {
+    isMfaEnabled,
+    hasAuthenticator,
+    passkeysItems,
+    hasPasskeys,
+    hasOnlyPasskeys,
+    canUsePasskey,
+    canAddPasskeyHere,
+    domainHere,
+    passkeyDomains,
+    needsRecentProof,
+    isMfaSatisfied,
+    remaining,
+    recoveryCodeTotal,
+    hasRecoveryCodes,
+    isLowOnRecoveryCodes,
+    addedDate,
+    isMfaAvailable,
+  } = describeSecurityStatus({ json, canUsePasskeysHere, translate, i18n });
   const canShowMfaView = !!json && !mfaErrorMessage && isMfaAvailable;
   const activeView = isShowingCodes || canShowMfaView ? proofKey : "overview";
   if (
@@ -258,7 +242,7 @@ function AccountSecurity({
             errorMessage={mfaErrorMessage}
             isMfaAvailable={isMfaAvailable}
             isMfaEnabled={isMfaEnabled}
-            isRequired={isMfaSatisfied}
+            isMfaSatisfied={isMfaSatisfied}
             canAddPasskeyHere={canAddPasskeyHere}
             setupDisabled={!isCurrentUserReady}
             authenticator={
@@ -327,27 +311,15 @@ function AccountSecurity({
             isSecondFactor={activeView === "addAuthenticator"}
             needsProof={activeView === "addAuthenticator" && needsRecentProof}
             canUsePasskeyProof={canUsePasskey}
-            onCancel={() => {
-              showOverview();
-              refreshStatus();
-            }}
+            onCancel={cancelSetup}
             onConfirmingChange={activeView === "setup" ? handleConfirmingChange : undefined}
-            onConfirmed={({ recoveryCodes, entryName }) => {
-              if (recoveryCodes)
-                handleReleasePending({
-                  codes: recoveryCodes,
-                  name: entryName,
-                });
-              else {
-                releasePending(sessionUserID);
-                setIsConfirmingSetup(false);
-                handleRefreshStatus({
-                  message: translate({
-                    id: "EkBBhW" /* Authenticator app added. */,
-                  }),
-                });
-              }
-            }}
+            onConfirmed={({ recoveryCodes, entryName }) =>
+              finishSetup({
+                codes: recoveryCodes,
+                name: entryName,
+                message: translate({ id: "EkBBhW" /* Authenticator app added. */ }),
+              })
+            }
           />
         ) : null}
         {activeView === "firstPasskey" ? (
@@ -357,26 +329,13 @@ function AccountSecurity({
             needsCode={false}
             onBusyChange={setIsPanelBusy}
             onConfirmingChange={handleConfirmingChange}
-            onCancel={() => {
-              showOverview();
-              refreshStatus();
-            }}
-            onAdded={({ recoveryCodes }) => {
-              if (recoveryCodes)
-                handleReleasePending({
-                  codes: recoveryCodes,
-                  name: null,
-                });
-              else {
-                releasePending(sessionUserID);
-                setIsConfirmingSetup(false);
-                handleRefreshStatus({
-                  message: translate({
-                    id: "vX10em" /* Passkey added. */,
-                  }),
-                });
-              }
-            }}
+            onCancel={cancelSetup}
+            onAdded={({ recoveryCodes }) =>
+              finishSetup({
+                codes: recoveryCodes,
+                message: translate({ id: "vX10em" /* Passkey added. */ }),
+              })
+            }
           />
         ) : null}
         {activeView === "addPasskey" ? (
@@ -389,13 +348,13 @@ function AccountSecurity({
             onAdded={({ recoveryCodes }) => {
               if (recoveryCodes) {
                 requestIDRef.current = nextRequestID();
-                handleReleasePending({
+                deliverSetupCodes({
                   codes: recoveryCodes,
                   name: null,
                 });
                 return;
               }
-              handleRefreshStatus({
+              showOverviewWithMessage({
                 message: translate({
                   id: "vX10em" /* Passkey added. */,
                 }),
@@ -413,43 +372,24 @@ function AccountSecurity({
           />
         ) : null}
         {activeView === "removePasskey" && passkey ? (
-          <RemoveMethodPanel
-            elementID="user-security-remove-passkey"
-            proofFormElementID="user-security-remove-passkey-code-form"
-            title={<Trans id="wQUy6Y" /* Remove "{0}"? */ values={{ 0: passkey.name }} />}
-            titleClassName="break-words"
-            description={
-              <Trans
-                id="AqVzP6" /* You won't be able to log in with this passkey. Your other two-factor methods keep working. */
-              />
-            }
-            confirmLabel={translate({ id: "IGepJ3" /* Remove passkey */ })}
+          <RemovePasskeyPanel
+            passkey={passkey}
             needsProof={needsProof}
             hasAuthenticator={hasAuthenticator}
             canUsePasskey={canUsePasskey}
             loading={loading}
             error={error}
-            onConfirm={handleMfaProofCancelButtonSubmit}
+            onConfirm={removePasskey}
             onCancel={showOverview}
           />
         ) : null}
         {activeView === "removeAuthenticator" ? (
-          <RemoveMethodPanel
-            elementID="user-security-remove-authenticator"
-            proofFormElementID="user-security-remove-authenticator-proof-form"
-            title={<Trans id="6cnTsp" /* Remove the authenticator app? */ />}
-            description={
-              <Trans
-                id="hHcHgR" /* You won't be able to log in with codes from it. Your passkeys and recovery codes keep work... */
-              />
-            }
-            confirmLabel={translate({ id: "OH33zi" /* Remove authenticator app */ })}
+          <RemoveAuthenticatorPanel
             needsProof={needsProof}
-            hasAuthenticator={true}
             canUsePasskey={canUsePasskey}
             loading={loading}
             error={error}
-            onConfirm={createRecoveryCodes}
+            onConfirm={removeAuthenticator}
             onCancel={showOverview}
           />
         ) : null}

@@ -1,3 +1,4 @@
+import { getResponseError } from "../../services/api/responseError.js";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -14,7 +15,6 @@ import {
   getBillingEnvironment,
 } from "../../services/browser/RuntimeEnvironment.js";
 import SharedEnvironment from "../../services/api/SharedEnvironment.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Box } from "../../shared/ui/Box.jsx";
@@ -37,19 +37,9 @@ export function UpgradeLicenseButton() {
         },
         method: "POST",
       });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(
-          handleI18nMessage({
-            i18n,
-            message: responseData.userMessage,
-          }) || i18n._(somethingWentWrongMessage),
-        );
-        setIsStartingUpgrade(false);
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+      const responseError = await getResponseError({ i18n, response });
+      if (responseError) {
+        setErrorMessage(responseError);
         setIsStartingUpgrade(false);
         return;
       }

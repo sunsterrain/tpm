@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
@@ -37,10 +38,11 @@ export function SetDefaultModelButtons({
           fitWidth
           className={showAddMultipleModelsAsDefault ? "!rounded-e-none !px-3" : ""}
           disabled={isDuplicating || updateModelSettingLoading}
-          data-tooltip-id="global"
-          data-tooltip-content={translate({
-            id: "5ofznM" /* Set this as the only default model */,
-          })}
+          {...tooltip(
+            translate({
+              id: "5ofznM" /* Set this as the only default model */,
+            }),
+          )}
         >
           <CheckIcon className="w-5 h-5 shrink-0" />
           {multiModelsSelected ? (

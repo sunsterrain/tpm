@@ -1,3 +1,4 @@
+import { tooltip } from "../../../../shared/ui/tooltip.js";
 import { ConfirmationButton } from "../../../../shared/ui/ConfirmationButton.jsx";
 import { usePluginOAuthTokens } from "../../../plugins/pluginPreferences.js";
 import { tryAgainLaterMessage } from "../../../../shared/constants/errorMessages.js";
@@ -99,10 +100,11 @@ export function PluginOauthDisconnectButton({ plugin }) {
           className="italic enabled:hover:underline"
           confirmText={() => (
             <Text
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "GdhD7H" /* Click again to confirm */,
-              })}
+              {...tooltip(
+                _({
+                  id: "GdhD7H" /* Click again to confirm */,
+                }),
+              )}
               tone="error"
               underlineOnHover
             >

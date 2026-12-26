@@ -17,7 +17,7 @@ import { ImageLoadError, ImageStage, ZoomControls } from "./ImageViewerDialogEle
 export function ImageViewerDialogView({
   show,
   onClose,
-  handleDialogClose,
+  updateShow,
   imageName,
   translate,
   zoomBy,
@@ -29,7 +29,7 @@ export function ImageViewerDialogView({
   resetView,
   CollapseIcon,
   setIsDownloading,
-  handleSrcName,
+  downloadImage,
   src,
   name,
   isDownloading,
@@ -54,7 +54,7 @@ export function ImageViewerDialogView({
 }) {
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
-      <Dialog onClose={handleDialogClose} className="relative z-[90]">
+      <Dialog onClose={updateShow} className="relative z-[90]">
         <FullScreenViewerPanel data-element-id="image-viewer-dialog" transition={true}>
           <ViewerDialogHeader>
             <ViewerDialogTitle title={imageName}>{imageName}</ViewerDialogTitle>
@@ -107,7 +107,7 @@ export function ImageViewerDialogView({
                 type="button"
                 onClick={async () => {
                   setIsDownloading(true);
-                  await handleSrcName({
+                  await downloadImage({
                     src,
                     name,
                   });
@@ -128,7 +128,7 @@ export function ImageViewerDialogView({
               <button
                 data-element-id="image-viewer-close-button"
                 type="button"
-                onClick={handleDialogClose}
+                onClick={updateShow}
                 aria-label={translate({
                   id: "l49ujN" /* Close image viewer */,
                 })}

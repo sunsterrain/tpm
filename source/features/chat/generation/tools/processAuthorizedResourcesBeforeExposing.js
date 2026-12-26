@@ -39,10 +39,10 @@ export async function processAuthorizedResourcesBeforeExposing(resources) {
       [];
     const authorizedCards = previousRunOutput.cards.map((card) => {
       if (card?.type === ATTACHMENT_REF_TYPE) {
-        const found = items.find((item) => item.id === card.id);
-        return found
+        const matchingItem = items.find((item) => item.id === card.id);
+        return matchingItem
           ? {
-              ...found,
+              ...matchingItem,
               image: card.image,
             }
           : card;

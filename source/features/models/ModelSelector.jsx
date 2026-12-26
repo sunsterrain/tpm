@@ -28,7 +28,7 @@ export function ModelSelector({
   inputClassName,
 }) {
   const { _ } = useLingui();
-  const found =
+  const chosenModel =
     allModels.find((allModel) => allModel.id === model) || allModels[0];
   const [inputText, setInputText] = useState("");
   const items = useMemo(
@@ -37,7 +37,7 @@ export function ModelSelector({
   );
   return (
     <Combobox
-      value={found}
+      value={chosenModel}
       onChange={(event) => {
         if (event) {
           setModel(event.id);
@@ -54,10 +54,10 @@ export function ModelSelector({
         align="none"
       >
         <FieldLeadingOverlay>
-          {found ? (
+          {chosenModel ? (
             <ModelAndProviderIcons
-              model={found.id}
-              defaultURL={found.iconUrl}
+              model={chosenModel.id}
+              defaultURL={chosenModel.iconUrl}
               size="rounded-small"
             />
           ) : (

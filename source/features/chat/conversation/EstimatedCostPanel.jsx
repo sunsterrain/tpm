@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -13,10 +14,11 @@ export function EstimatedCostPanel({ totalCostUSD }) {
         <Trans id="OPndva" /* Estimated cost */ />
       </StatLabel>
       <StatHeadingRow
-        data-tooltip-id="global"
-        data-tooltip-content={i18n._({
-          id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
-        })}
+        {...tooltip(
+          i18n._({
+            id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
+          }),
+        )}
       >
         <Text tone="strong">{`$${(totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
         <MutedHintIcon />

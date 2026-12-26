@@ -24,14 +24,15 @@ export function regenerateFromMessage(
   }
   const precedingMessages = messages.slice(0, index + 1);
   const slicedEntry = precedingMessages[index];
-  const isMissing = !!(slicedEntry.role === "tool" || slicedEntry.tool_calls?.length);
+  const isToolEntry = !!(slicedEntry.role === "tool" || slicedEntry.tool_calls?.length);
   const isUser = (message) =>
     !!(
       message.type === "tm_multi_responses" &&
       message.responses.some((response) =>
         response.messages.find((message) => message.role === "user"),
       )
-    ) || (isMissing ? message.role === "user" || message.role === "tool" : message.role === "user");
+    ) ||
+    (isToolEntry ? message.role === "user" || message.role === "tool" : message.role === "user");
   while (precedingMessages.length > 0) {
     if (!isUser(precedingMessages[precedingMessages.length - 1])) {
       precedingMessages.pop();

@@ -264,13 +264,13 @@ export const getMaxInlinePayloadLength = ({ runsOnServer }) =>
 
 const set = new Set(["http:", "https:"]);
 export const ToolboxPayloads = (url) => {
-  let uRL;
+  let parsedURL;
   try {
-    uRL = new URL(url);
+    parsedURL = new URL(url);
   } catch {
     return "[invalid URL]";
   }
-  return set.has(uRL.protocol)
-    ? `${uRL.origin}${uRL.pathname}`
-    : `[${uRL.protocol} URL]`;
+  return set.has(parsedURL.protocol)
+    ? `${parsedURL.origin}${parsedURL.pathname}`
+    : `[${parsedURL.protocol} URL]`;
 };

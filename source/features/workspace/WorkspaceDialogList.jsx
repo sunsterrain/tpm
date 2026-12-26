@@ -1,0 +1,213 @@
+import { ShareAgentDialog } from "./ShareAgentDialog.jsx";
+import { APIKeysDialog } from "./APIKeysDialog.jsx";
+import { DataModeDialog } from "./DataModeDialog.jsx";
+import { CloudLoginDialog } from "./CloudLoginDialog.jsx";
+import { ForkChatDialog } from "./ForkChatDialog.jsx";
+
+import { ShareChatDialog } from "../chat/sharing/ShareChatDialog.jsx";
+import { KbWelcomeDialog } from "../chat/composer/KbWelcomeDialog.jsx";
+import { AppDialog } from "../../shared/ui/Dialog.jsx";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { Tooltip } from "react-tooltip";
+import { PluginsDialog } from "../plugins/PluginsDialog.jsx";
+import { AccountDialog } from "../account/AccountDialog.jsx";
+import { BackupReminder } from "../backup/BackupReminder.jsx";
+import { FirstSyncDialog } from "../backup/FirstSyncDialog.jsx";
+import { FirstSyncScreen } from "../backup/FirstSyncScreen.jsx";
+import { FeedbackSupportList } from "./FeedbackSupportList.jsx";
+import { ProjectSettingsDialog } from "../chat/sidebar/ProjectSettingsDialog.jsx";
+import { ImportAgentsDialog } from "../agents/ImportAgentsDialog.jsx";
+import { OauthCallbackDialog } from "../plugins/OauthCallbackDialog.jsx";
+import { ExitIntentDialog } from "../marketing/ExitIntentDialog.jsx";
+import { UnsyncedChatsDialog } from "../backup/UnsyncedChatsDialog.jsx";
+import { SyncErrorDialog } from "../backup/SyncErrorDialog.jsx";
+import { AdminSessionExpiredDialog } from "../authentication/AdminSessionExpiredDialog.jsx";
+
+/** Every dialog of the chat workspace; each one shows itself when its own open flag is set. */
+export function WorkspaceDialogList({ workspace }) {
+  const {
+    character,
+    chatIDToShare,
+    cloudTokenPayload,
+    currentOpenProjectSettingsPopup,
+    isSyncScreenOpen,
+    workspaceActions,
+    workspaceSession,
+    hostConfig,
+    isOpen: isPluginsDialogOpen,
+    isUnsyncedChatsDialogOpen,
+    isKbWelcomeDialogOpen,
+    isForkingChat,
+    isBackupReminderOpen,
+    isInitialSyncPending,
+    openSupportPopup,
+    openAPIKeysPopup,
+    isDataModeDialogOpen,
+    openCloudLoginPopup,
+    isImportAgentsDialogOpen,
+    isExitIntentDialogOpen,
+    licenseKey,
+    licensePayload,
+    loadCloudSyncTokenFromCookie,
+    plugin,
+    requiresManagedProvider,
+    scheduleSync,
+    serverHostConfig,
+    setCharacter,
+    setChatIDToShare,
+    setCurrentOpenProjectSettingsPopup,
+    setOpenBuy,
+    setIsSyncScreenOpen,
+    setIsBackupSyncDialogOpen,
+    setIsOpen,
+    setIsUnsyncedChatsDialogOpen,
+    setIsKbWelcomeDialogOpen,
+    setIsForkingChat,
+    setIsBackupReminderOpen,
+    setOpenSupportPopup,
+    setOpenAPIKeysPopup,
+    setIsDataModeDialogOpen,
+    setOpenCloudLoginPopup,
+    setIsImportAgentsDialogOpen,
+    setIsExitIntentDialogOpen,
+    setTarget,
+    setForkError,
+    setSyncInitiatedOnDevice,
+    target,
+    forkError,
+    user,
+  } = workspace;
+  return (
+    <>
+      <PluginsDialog open={isPluginsDialogOpen} setOpen={setIsOpen} plugin={plugin} />
+      {serverHostConfig?.managed ? (
+        <AccountDialog
+          target={isInitialSyncPending ? null : target}
+          setTarget={setTarget}
+          opensAfterLogin={true}
+        />
+      ) : null}
+      <BackupReminder
+        open={isBackupReminderOpen}
+        setOpen={setIsBackupReminderOpen}
+        setIsBackupSyncDialogOpen={setIsBackupSyncDialogOpen}
+      />
+      <ForkChatDialog
+        isForkingChat={isForkingChat}
+        forkError={forkError}
+        setIsForkingChat={setIsForkingChat}
+        setForkError={setForkError}
+      />
+      <FirstSyncDialog
+        open={isSyncScreenOpen && user?.externalUserID !== "anonymous" && !isInitialSyncPending}
+        onClose={() => setIsSyncScreenOpen(false)}
+        onPutToBackground={() => {
+          setIsSyncScreenOpen(false);
+          setSyncInitiatedOnDevice(true);
+        }}
+      />
+      <FirstSyncScreen open={isInitialSyncPending} />
+      <Tooltip
+        className="hidden sm:block"
+        id="global"
+        effect="solid"
+        style={{
+          zIndex: 9999,
+          fontSize: "13px",
+          borderRadius: "7px",
+          padding: "5px 10px",
+        }}
+      />
+      <ShareAgentDialog
+        character={character}
+        onClose={() => setCharacter(null)}
+        onOpenManageSharedLinks={workspaceActions.handleOpenManageSharedLinks}
+      />
+      <AppDialog
+        data-element-id="support-dialog"
+        open={openSupportPopup}
+        setOpen={setOpenSupportPopup}
+        size="lg"
+      >
+        <FeedbackSupportList />
+      </AppDialog>
+      <APIKeysDialog
+        open={openAPIKeysPopup}
+        setOpen={setOpenAPIKeysPopup}
+        isAPIKeyOptional={hostConfig?.isAPIKeyOptional}
+      />
+      <DataModeDialog
+        open={isDataModeDialogOpen}
+        onClose={() => setIsDataModeDialogOpen(false)}
+        licensePayload={licensePayload}
+        licenseKey={licenseKey}
+        onCloudLogin={() => {
+          loadCloudSyncTokenFromCookie();
+          scheduleSync();
+        }}
+      />
+      <CloudLoginDialog
+        open={openCloudLoginPopup}
+        setOpen={setOpenCloudLoginPopup}
+        defaultEmail={licensePayload?.payload?.email}
+        onLoggedIn={() => {
+          loadCloudSyncTokenFromCookie();
+          scheduleSync({ debounceMs: 200 });
+        }}
+      />
+      {isChatFeatureEnabled("useProjectSettings", hostConfig.chatFeatures) ? (
+        <ProjectSettingsDialog
+          currentOpenProjectSettingsPopup={currentOpenProjectSettingsPopup}
+          setCurrentOpenProjectSettingsPopup={setCurrentOpenProjectSettingsPopup}
+        />
+      ) : null}
+      <ImportAgentsDialog
+        open={isImportAgentsDialogOpen}
+        setOpen={setIsImportAgentsDialogOpen}
+        selectCharacter={(character) =>
+          workspaceSession.chatActions.handleNewChatRequested({
+            character,
+          })
+        }
+      />
+      <OauthCallbackDialog />
+      <ExitIntentDialog
+        open={isExitIntentDialogOpen}
+        setOpen={setIsExitIntentDialogOpen}
+        setOpenBuy={setOpenBuy}
+      />
+      <ShareChatDialog
+        chatID={chatIDToShare}
+        open={!!chatIDToShare}
+        setOpen={() => setChatIDToShare(null)}
+        onOpenManageSharedLinks={workspaceActions.handleOpenManageSharedLinks}
+      />
+      <UnsyncedChatsDialog
+        open={isUnsyncedChatsDialogOpen}
+        setOpen={setIsUnsyncedChatsDialogOpen}
+        onChatSelected={(event) => {
+          workspaceSession.chatActions.updateCurrentTab("chat");
+          workspaceSession.openChat(event);
+        }}
+        onExportChats={workspaceActions.handleExportChats}
+      />
+      <KbWelcomeDialog
+        open={isKbWelcomeDialogOpen}
+        setOpen={setIsKbWelcomeDialogOpen}
+        onGotoKBClicked={() => workspaceSession.chatActions.updateCurrentTab("files")}
+      />
+      <SyncErrorDialog
+        onOpenSync={() => {
+          setIsBackupSyncDialogOpen(true);
+        }}
+      />
+      {requiresManagedProvider ? (
+        <AdminSessionExpiredDialog
+          open={workspaceSession.isCloudLoginOpen}
+          setOpen={() => {}}
+          email={cloudTokenPayload?.user?.email}
+        />
+      ) : null}
+    </>
+  );
+}

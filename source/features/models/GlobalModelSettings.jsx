@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
@@ -112,10 +113,11 @@ export function GlobalModelSettings() {
                 scaleSm="base"
                 confirmText={() => (
                   <span
-                    data-tooltip-id="global"
-                    data-tooltip-content={i18n._({
-                      id: "GdhD7H" /* Click again to confirm */,
-                    })}
+                    {...tooltip(
+                      i18n._({
+                        id: "GdhD7H" /* Click again to confirm */,
+                      }),
+                    )}
                   >
                     <Trans id="Aqw8Kb" /* Sure? */ />
                   </span>

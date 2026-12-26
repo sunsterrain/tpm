@@ -15,10 +15,10 @@ import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 
 export function ManageSharedLinksSelectionBar({
   selectedCount,
-  isDisabled,
-  items,
-  updateRecord,
-  isBusy,
+  isLoading,
+  links,
+  selectAll,
+  isUpdating,
   deletingItemID,
   deleteSharedLinks,
   selectedIDs,
@@ -36,7 +36,7 @@ export function ManageSharedLinksSelectionBar({
             <Text weight="semibold">
               <Trans id="Dil_yn" /* Total: */ />
             </Text>{" "}
-            {isDisabled ? <LoadingSpinner /> : <span>{items.length}</span>}
+            {isLoading ? <LoadingSpinner /> : <span>{links.length}</span>}
           </Row>
         </Row>
         <SelectedLinksRow
@@ -47,7 +47,7 @@ export function ManageSharedLinksSelectionBar({
         >
           <ManageSharedLinksClearSelectionButton
             data-element-id="manage-shared-links-clear-selection-button"
-            onClick={() => updateRecord(false)}
+            onClick={() => selectAll(false)}
           >
             <SmallCloseIcon className="text-gray-500 dark:text-zinc-100 w-6 h-6" />
           </ManageSharedLinksClearSelectionButton>
@@ -63,7 +63,7 @@ export function ManageSharedLinksSelectionBar({
             />
             :
           </Paragraph>
-          {isBusy && !deletingItemID ? (
+          {isUpdating && !deletingItemID ? (
             <Stack mx="4" tone="captionGray" weight="semibold">
               <LoadingSpinner />
             </Stack>

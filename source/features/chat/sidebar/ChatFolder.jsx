@@ -1,20 +1,11 @@
-import { TrashIcon } from "../../../shared/icons/TrashIcon.jsx";
-import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
-import { SettingsGearIcon } from "../../../shared/icons/SettingsGearIcon.jsx";
-import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.jsx";
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
-import { DocumentIcon } from "../../../shared/icons/DocumentIcon.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FolderDepthLines } from "./FolderDepthLines.jsx";
 import { FolderOpenIcon } from "./FolderOpenIcon.jsx";
-import { FolderPlusIcon } from "./FolderPlusIcon.jsx";
-import { FolderMoveIcon } from "./FolderMoveIcon.jsx";
 import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
-import { PaperclipIcon } from "../../../shared/icons/PaperclipIcon.jsx";
 import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
-import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
-import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { FolderFilledIcon } from "../../../shared/icons/FolderFilledIcon.jsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.js";
@@ -22,27 +13,15 @@ import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { i18n } from "@lingui/core";
-import { MenuItem } from "@headlessui/react";
-import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { Column } from "../../../shared/ui/Column.jsx";
-import { Row } from "../../../shared/ui/Row.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
-import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
-import { CompactMenuButton } from "../ui/CompactMenuButton.jsx";
-import { FolderMenuPanel } from "../../../shared/ui/menus/FolderMenuPanel.jsx";
-import { FolderMenuTrigger } from "../ui/FolderMenuTrigger.jsx";
-import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.jsx";
-import {
-  ChatFolderToggle,
-  EmptyFolderCenteredActions,
-  FolderChatCount,
-  NewChatSection,
-  UntitledRow,
-} from "./ChatFolderElements.jsx";
+import { ChatFolderToggle, NewChatSection, UntitledRow } from "./ChatFolderElements.jsx";
+import { FolderTitleInput } from "./FolderTitleInput.jsx";
+import { FolderTitleLabel } from "./FolderTitleLabel.jsx";
+import { FolderActionsMenu } from "./FolderActionsMenu.jsx";
+import { EmptyFolderNote } from "./EmptyFolderNote.jsx";
 
 export const ChatFolder = ({
   onEdit,
@@ -158,90 +137,26 @@ export const ChatFolder = ({
           )}
           <UntitledRow>
             {isEditingTitle ? (
-              <InlineTitleTextArea
-                data-element-id="chat-folder-title-textarea"
-                dir="auto"
-                type="text"
-                ref={titleInputRef}
-                value={inputText === undefined ? folder.title : inputText}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    saveFolderTitle();
-                  }
-                  if (event.key === "Escape") {
-                    event.preventDefault();
-                    cancelEditing();
-                  }
-                }}
-                onChange={(event) => setInputText(event.target.value)}
-                className={joinClassNames(
-                  "px-0.5 py-px ring-2 ring-blue-600 focus:ring-2",
-                  resolvedSidebarTheme === "always-dark"
-                    ? "text-white bg-gray-900"
-                    : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
-                )}
+              <FolderTitleInput
+                titleInputRef={titleInputRef}
+                inputText={inputText}
+                folder={folder}
+                saveFolderTitle={saveFolderTitle}
+                cancelEditing={cancelEditing}
+                setInputText={setInputText}
+                resolvedSidebarTheme={resolvedSidebarTheme}
               />
             ) : (
               <InlineRow scale="sm" weight="medium" fullWidth>
-                <span
-                  ref={spanRef}
-                  className="truncate min-w-0 [unicode-bidi:plaintext]"
-                  {...(isTitleTruncated
-                    ? {
-                        "data-tooltip-id": "global",
-                        "data-tooltip-content":
-                          folderTitle ||
-                          i18n._({
-                            id: "e43Ana" /* (Untitled) */,
-                          }),
-                      }
-                    : {})}
-                >
-                  {folderTitle ||
-                    i18n._({
-                      id: "e43Ana" /* (Untitled) */,
-                    })}
-                </span>
-                <FolderChatCount
-                  className={
-                    resolvedSidebarTheme === "always-dark"
-                      ? "text-white/70 bg-white/10"
-                      : "text-slate-900/70 bg-slate-900/10 dark:bg-white/10 dark:text-white/70"
-                  }
-                >
-                  {folder.childrenCount ?? 0}
-                </FolderChatCount>
-                {folder.settings?.assignedAgentID ||
-                model ||
-                folder.settings?.systemMessage?.length ||
-                folder.settings?.files?.length ? (
-                  <Row gap="0.5" ms="2" opacity="muted">
-                    {folder.settings?.assignedAgentID ? (
-                      <ResolvedImageAndCharacterAvatar
-                        character={getAgentByID(folder.settings?.assignedAgentID)}
-                        size="size4"
-                      />
-                    ) : null}
-                    {model ? <ModelAndProviderIcons model={model} size="extra-small" /> : null}
-                    {folder.settings?.systemMessage?.length ? (
-                      <DocumentIcon
-                        className="w-4 h-4"
-                        aria-label={i18n._({
-                          id: "nH6IjX" /* Defined system messages */,
-                        })}
-                      />
-                    ) : null}
-                    {folder.settings?.files?.length ? (
-                      <PaperclipIcon
-                        className="w-4 h-4"
-                        aria-label={i18n._({
-                          id: "2_fy8w" /* Attached files */,
-                        })}
-                      />
-                    ) : null}
-                  </Row>
-                ) : null}
+                <FolderTitleLabel
+                  spanRef={spanRef}
+                  isTitleTruncated={isTitleTruncated}
+                  folderTitle={folderTitle}
+                  resolvedSidebarTheme={resolvedSidebarTheme}
+                  folder={folder}
+                  model={model}
+                  getAgentByID={getAgentByID}
+                />
               </InlineRow>
             )}
           </UntitledRow>
@@ -277,138 +192,36 @@ export const ChatFolder = ({
                   setOpen(true);
                 }}
                 icon={PlusIcon}
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "q2-WzE" /* New Chat */,
-                })}
+                {...tooltip(
+                  i18n._({
+                    id: "q2-WzE" /* New Chat */,
+                  }),
+                )}
                 aria-label={i18n._({
                   id: "q2-WzE" /* New Chat */,
                 })}
                 size="small"
               />
-              <Dropdown position="relative" layout="inline" align="start">
-                <FolderMenuTrigger
-                  data-element-id="chat-folder-menu-button"
-                  variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-                  mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
-                  onClick={(event) => event.stopPropagation()}
-                >
-                  <MoreVerticalIcon className="w-4 h-4" />
-                </FolderMenuTrigger>
-                <PopTransition>
-                  <FolderMenuPanel
-                    data-element-id="chat-folder-menu"
-                    modal={false}
-                    anchor="bottom end"
-                    className="ring-opacity-5"
-                  >
-                    <MenuItem>
-                      <CompactMenuButton
-                        data-element-id="chat-folder-new-subfolder-menu-item"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onAddNewFolder();
-                        }}
-                        menuFocus
-                        tone="strong"
-                      >
-                        <FolderPlusIcon className="me-2 h-4 w-4" aria-hidden="true" />
-                        <Trans id="cD8LMQ" /* New Subfolder */ />
-                      </CompactMenuButton>
-                    </MenuItem>
-                    {isChatFeatureEnabled(
-                      "useProjectSettings",
-                      chatRuntimeContext.serverHostConfig?.chatFeatures,
-                    ) ? (
-                      <MenuItem>
-                        <CompactMenuButton
-                          data-element-id="chat-folder-project-settings-menu-item"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            onProjectSettingsClick(folder.id);
-                          }}
-                          menuFocus
-                          tone="strong"
-                        >
-                          <SettingsGearIcon className="me-2 h-4 w-4" aria-hidden="true" />
-                          <Trans id="Wsk5pi" /* Project Settings */ />
-                        </CompactMenuButton>
-                      </MenuItem>
-                    ) : null}
-                    <MenuItem>
-                      <CompactMenuButton
-                        data-element-id="chat-folder-rename-menu-item"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          startEditing();
-                        }}
-                        menuFocus
-                        tone="strong"
-                      >
-                        <EditPencilIcon className="me-2 h-4 w-4" aria-hidden="true" />
-                        <Trans id="2wxgft" /* Rename */ />
-                      </CompactMenuButton>
-                    </MenuItem>
-                    {onMoveToFolder ? (
-                      <MenuItem>
-                        <CompactMenuButton
-                          data-element-id="chat-folder-move-menu-item"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            onMoveToFolder(folder);
-                          }}
-                          menuFocus
-                          tone="strong"
-                        >
-                          <FolderMoveIcon className="me-2 h-4 w-4" aria-hidden="true" />
-                          <Trans id="_DMBqC" /* Move To Folder */ />
-                        </CompactMenuButton>
-                      </MenuItem>
-                    ) : null}
-                    <MenuItem>
-                      <CompactMenuButton
-                        data-element-id="chat-folder-delete-menu-item"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onDeleteFolder?.(folder);
-                        }}
-                        tone="red"
-                        className="data-[focus]:bg-red-600 data-[focus]:text-white"
-                      >
-                        <TrashIcon className="me-2 h-4 w-4" aria-hidden="true" />
-                        <Trans id="cnGeoo" /* Delete */ />
-                      </CompactMenuButton>
-                    </MenuItem>
-                  </FolderMenuPanel>
-                </PopTransition>
-              </Dropdown>
+              <FolderActionsMenu
+                resolvedSidebarTheme={resolvedSidebarTheme}
+                onAddNewFolder={onAddNewFolder}
+                chatRuntimeContext={chatRuntimeContext}
+                onProjectSettingsClick={onProjectSettingsClick}
+                folder={folder}
+                startEditing={startEditing}
+                onMoveToFolder={onMoveToFolder}
+                onDeleteFolder={onDeleteFolder}
+              />
             </NewChatSection>
           )}
         </div>
       </div>
-      {open && folder.childrenCount === 0 ? (
-        <Column
-          data-element-id="chat-folder-empty-panel"
-          position="relative"
-          mt="1"
-          ps="6"
-          gapY={compactStyle ? undefined : "2"}
-        >
-          <FolderDepthLines depth={1} />
-          <EmptyFolderCenteredActions
-            className={joinClassNames(
-              "h-10 border-dashed leading-normal",
-              resolvedSidebarTheme === "always-dark"
-                ? "text-slate-400 border-slate-600"
-                : "text-slate-500 border-slate-900/30 dark:text-slate-400 dark:border-slate-600",
-            )}
-          >
-            <span>
-              <Trans id="lUveJD" /* Empty folder */ />
-            </span>
-          </EmptyFolderCenteredActions>
-        </Column>
-      ) : null}
+      <EmptyFolderNote
+        open={open}
+        folder={folder}
+        compactStyle={compactStyle}
+        resolvedSidebarTheme={resolvedSidebarTheme}
+      />
     </Stack>
   );
 };

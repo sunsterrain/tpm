@@ -15,9 +15,9 @@ export function AccountDialog({ target, setTarget, showSecurity = true, opensAft
   const { _ } = useLingui();
   const [isBusy, setIsBusy] = useState(false);
   const { user } = useHostedUser();
-  const isMissing = !!user && user.externalUserID !== "anonymous";
+  const hasNamedAccount = !!user && user.externalUserID !== "anonymous";
   useMfaVerificationStatus({
-    enabled: showSecurity && isMissing,
+    enabled: showSecurity && hasNamedAccount,
   });
   const hasTarget = !!target;
   const [lastTarget, setLastTarget] = useState(target);

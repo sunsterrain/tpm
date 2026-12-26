@@ -34,7 +34,7 @@ export function CustomModelManualForm({
     setSelectedTabID,
     setJsonText,
     setOpenRouterAPIKey,
-    id,
+    entryMethodID,
     selectedTabID,
     jsonText,
     openRouterAPIKey,
@@ -42,7 +42,7 @@ export function CustomModelManualForm({
 
   return (
     <Stack pt="2">
-      {id === "input-manually" ? (
+      {entryMethodID === "input-manually" ? (
         <form
           data-element-id="custom-model-manual-form"
           id="manual-form"
@@ -85,7 +85,7 @@ export function CustomModelManualForm({
           />
         </form>
       ) : null}
-      {id === "import-json" ? (
+      {entryMethodID === "import-json" ? (
         <form
           data-element-id="custom-model-import-json-form"
           id="manual-form"
@@ -110,7 +110,7 @@ export function CustomModelManualForm({
           </Stack>
         </form>
       ) : null}
-      {id === "import-openrouter" ? (
+      {entryMethodID === "import-openrouter" ? (
         <OpenRouterApiKeyStep
           _={_}
           importOpenRouterModels={importOpenRouterModels}

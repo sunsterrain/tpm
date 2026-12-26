@@ -23,7 +23,6 @@ export function PlanChangePreviewStep({
   previewError,
   planChange,
   i18nLocale,
-  resultSummary,
   onBack,
   confirmPlanChange,
   isUpdating,
@@ -130,9 +129,7 @@ export function PlanChangePreviewStep({
               ) : null}
             </UpdatedPlanColumn>
           ) : null}
-          {planChange.updateSummary ? (
-            <PlanChangeCostSummary planChange={planChange} resultSummary={resultSummary} />
-          ) : null}
+          {planChange.updateSummary ? <PlanChangeCostSummary planChange={planChange} /> : null}
           <Row justify="end" gap="2" mt="2">
             <ThemedButton
               data-element-id="cloud-sync-subscription-plan-back-button"

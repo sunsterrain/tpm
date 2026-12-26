@@ -1,7 +1,7 @@
+import { NoneText } from "./ui/NoneText.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { LabeledText } from "./ui/LabeledText.jsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.jsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { ModelParametersEditor } from "../models/ModelParametersEditor.jsx";
@@ -18,9 +18,7 @@ export function AgentModelDetails({ character, allModels, _ }) {
             id: "hedKHR" /* A custom model */,
           })
         ) : (
-          <Text tone="captionGray" italic>
-            <Trans id="EdQY6l" /* None */ />
-          </Text>
+          <NoneText />
         )}
       </LabeledText>
       <div>

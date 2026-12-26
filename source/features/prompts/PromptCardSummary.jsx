@@ -8,26 +8,23 @@ import {
 import { Row } from "../../shared/ui/Row.jsx";
 import { Trans } from "@lingui/react";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
-import { i18n as CoreI18n } from "@lingui/core";
-import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.jsx";
-import { StarOutlineIcon } from "../../shared/icons/StarOutlineIcon.jsx";
 
+import { HexagonCircleIcon } from "../../shared/icons/HexagonCircleIcon.jsx";
+import { PromptLibraryIcon } from "../../shared/icons/PromptLibraryIcon.jsx";
+import { FavoritePromptButton, OwnPromptActions } from "./PromptCardActions.jsx";
+import { UsePromptButton } from "./UsePromptButton.jsx";
+import { countPromptParts } from "./promptList.js";
+
+/** Title of a prompt card with its counts; in the list layout also the actions. */
 export function PromptCardSummary({
   promptListLayout,
   prompt,
   i18n,
-  numVars,
-  numAgents,
-  numQueue,
-  HexagonIcon,
-  LibraryIcon,
-  renderButton,
   toggleFavorite,
-  getButton,
-  renderEditPromptButton,
-  renderConfirmationButton,
-  renderPromptActions,
+  ownActions,
+  applyPrompt,
 }) {
+  const { numVars, numAgents, numQueue } = countPromptParts(prompt.prompt);
   return (
     <SplitRow gap="4">
       <VariableRow className={promptListLayout === "list" ? "sm:w-auto sm:justify-start" : ""}>
@@ -35,36 +32,7 @@ export function PromptCardSummary({
           {prompt.titleMsg ? i18n._(prompt.titleMsg) : prompt.title}
         </PromptCardTitle>
         {numVars > 0 || numAgents > 0 || numQueue > 0 ? (
-          <VariableSection>
-            {numVars > 0 ? (
-              <Row textSize="xs" gapX="1">
-                <HexagonIcon className="w-3 h-3" />
-                {numVars}{" "}
-                {numVars === 1 ? (
-                  <Trans id="48CuDM" /* variable */ />
-                ) : (
-                  <Trans id="_AB7hm" /* variables */ />
-                )}
-              </Row>
-            ) : null}
-            {numAgents > 0 ? (
-              <Row textSize="xs" gapX="1">
-                <ChatbotIcon className="w-3 h-3" />
-                {numAgents}{" "}
-                {numAgents === 1 ? (
-                  <Trans id="fcYF58" /* agent */ />
-                ) : (
-                  <Trans id="ftfADk" /* agents */ />
-                )}
-              </Row>
-            ) : null}
-            {numQueue > 0 ? (
-              <Row textSize="xs" gapX="1">
-                <LibraryIcon className="w-3 h-3" />
-                {numQueue} <Trans id="E3ezcL" /* queue */ />
-              </Row>
-            ) : null}
-          </VariableSection>
+          <PromptPartCounts numVars={numVars} numAgents={numAgents} numQueue={numQueue} />
         ) : null}
       </VariableRow>
       {promptListLayout === "list" ? (
@@ -75,41 +43,48 @@ export function PromptCardSummary({
             event.stopPropagation();
           }}
         >
-          {renderButton({
-            elementId: "prompt-library-favorite-button",
-            tooltipContent: prompt?.favoritedAt
-              ? CoreI18n._({
-                  id: "oGlwk-" /* Unfavorite */,
-                })
-              : CoreI18n._({
-                  id: "6Ki4Pv" /* Favorite */,
-                }),
-            iconClassName: prompt?.favoritedAt
-              ? "!text-yellow-500 dark:group-hover:!text-yellow-500"
-              : "",
-            icon: prompt.favoritedAt ? StarFilledIcon : StarOutlineIcon,
-            onClick: () => toggleFavorite(prompt),
-          })}
-          {prompt.isOrgPrompt ? null : (
-            <>
-              {getButton({
-                prompt,
-              })}
-              {renderEditPromptButton({
-                prompt,
-              })}
-              {renderConfirmationButton({
-                prompt,
-              })}
-            </>
-          )}
+          <FavoritePromptButton prompt={prompt} toggleFavorite={toggleFavorite} />
+          {prompt.isOrgPrompt ? null : <OwnPromptActions {...ownActions} />}
           <div className="ms-2">
-            {renderPromptActions({
-              prompt,
-            })}
+            <UsePromptButton prompt={prompt} applyPrompt={applyPrompt} />
           </div>
         </PromptLibraryPromptRowActionsPanel>
       ) : null}
     </SplitRow>
+  );
+}
+
+function PromptPartCounts({ numVars, numAgents, numQueue }) {
+  return (
+    <VariableSection>
+      {numVars > 0 ? (
+        <PromptPartCount icon={HexagonCircleIcon} count={numVars}>
+          {numVars === 1 ? (
+            <Trans id="48CuDM" /* variable */ />
+          ) : (
+            <Trans id="_AB7hm" /* variables */ />
+          )}
+        </PromptPartCount>
+      ) : null}
+      {numAgents > 0 ? (
+        <PromptPartCount icon={ChatbotIcon} count={numAgents}>
+          {numAgents === 1 ? <Trans id="fcYF58" /* agent */ /> : <Trans id="ftfADk" /* agents */ />}
+        </PromptPartCount>
+      ) : null}
+      {numQueue > 0 ? (
+        <PromptPartCount icon={PromptLibraryIcon} count={numQueue}>
+          <Trans id="E3ezcL" /* queue */ />
+        </PromptPartCount>
+      ) : null}
+    </VariableSection>
+  );
+}
+
+function PromptPartCount({ icon: Icon, count, children }) {
+  return (
+    <Row textSize="xs" gapX="1">
+      <Icon className="w-3 h-3" />
+      {count} {children}
+    </Row>
   );
 }

@@ -170,6 +170,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
             {showHeading && (
               <Row justify="center" mt="2" align="none">
                 <ReviewWidgetSnoozeButton
+                  icon={<ClockIcon />}
                   data-element-id="review-widget-snooze-button"
                   onClick={async () => {
                     setReviewMetrics((previousReviewMetrics) => ({
@@ -181,10 +182,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   }}
                   type="button"
                 >
-                  <ClockIcon />
-                  <span>
-                    <Trans id="y_AqEB" /* Remind me later */ />
-                  </span>
+                  <Trans id="y_AqEB" /* Remind me later */ />
                 </ReviewWidgetSnoozeButton>
               </Row>
             )}

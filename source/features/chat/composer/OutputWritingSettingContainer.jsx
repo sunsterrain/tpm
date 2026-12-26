@@ -1,87 +1,15 @@
-import { OutputSettingLabel } from "./OutputSettingLabel.jsx";
 import { Trans } from "@lingui/react";
-import { Column } from "../../../shared/ui/Column.jsx";
-import { DarkSelectField } from "../ui/DarkSelectField.jsx";
+import { OutputSettingSelect } from "./OutputSettingSelect.jsx";
+import { WRITING_STYLES } from "./outputSettingChoices.js";
 
 export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
   return (
-    <Column data-element-id="output-writing-setting-container" gapY="1">
-      <OutputSettingLabel
-        elementIdPrefix="output-writing-setting"
-        label={<Trans id="R2ZXpR" /* Writing Style */ />}
-        isChanged={outputStyle !== ""}
-        onReset={() => {
-          setOutputStyle("");
-        }}
-      />
-      <DarkSelectField
-        data-element-id="output-writing-setting-options"
-        value={outputStyle}
-        onChange={(event) => {
-          setOutputStyle(event.target.value);
-        }}
-      >
-        <option value={""}>
-          <Trans id="ovBPCi" /* Default */ />
-        </option>
-        <option value="Academic">
-          <Trans id="ChasOQ" /* Academic */ />
-        </option>
-        <option value="Analytical">
-          <Trans id="-Bu_ke" /* Analytical */ />
-        </option>
-        <option value="Argumentative">
-          <Trans id="JeWEj-" /* Argumentative */ />
-        </option>
-        <option value="Conversational">
-          <Trans id="hzExWo" /* Conversational */ />
-        </option>
-        <option value="Creative">
-          <Trans id="0xD_Jm" /* Creative */ />
-        </option>
-        <option value="Critical">
-          <Trans id="J5nbej" /* Critical */ />
-        </option>
-        <option value="Descriptive">
-          <Trans id="42aQMm" /* Descriptive */ />
-        </option>
-        <option value="Epigrammatic">
-          <Trans id="npLws9" /* Epigrammatic */ />
-        </option>
-        <option value="Epistolary">
-          <Trans id="QhCUtA" /* Epistolary */ />
-        </option>
-        <option value="Expository">
-          <Trans id="MHwMyE" /* Expository */ />
-        </option>
-        <option value="Informative">
-          <Trans id="xazJTP" /* Informative */ />
-        </option>
-        <option value="Instructive">
-          <Trans id="2oyZ_L" /* Instructive */ />
-        </option>
-        <option value="Journalistic">
-          <Trans id="lulNQ0" /* Journalistic */ />
-        </option>
-        <option value="Metaphorical">
-          <Trans id="Uo2nri" /* Metaphorical */ />
-        </option>
-        <option value="Narrative">
-          <Trans id="Sn9236" /* Narrative */ />
-        </option>
-        <option value="Persuasive">
-          <Trans id="jAz6__" /* Persuasive */ />
-        </option>
-        <option value="Poetic">
-          <Trans id="mcGYQP" /* Poetic */ />
-        </option>
-        <option value="Satirical">
-          <Trans id="4uPDxA" /* Satirical */ />
-        </option>
-        <option value="Technical">
-          <Trans id="wanXT9" /* Technical */ />
-        </option>
-      </DarkSelectField>
-    </Column>
+    <OutputSettingSelect
+      elementIdPrefix="output-writing-setting"
+      label={<Trans id="R2ZXpR" /* Writing Style */ />}
+      value={outputStyle}
+      onChange={setOutputStyle}
+      options={WRITING_STYLES}
+    />
   );
 }

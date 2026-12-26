@@ -17,20 +17,20 @@ export const handleStoreDetail = ({
   const { title } = parseMemoryPage(detail);
   const clonedStore = cloneMemoryList(store);
   const scopedEntityID = scope === "global" ? null : entityID;
-  const found = clonedStore.find(
+  const savedMemory = clonedStore.find(
     (item) =>
       matchesMemoryScope(item, {
         scope,
         entityID: scopedEntityID,
       }) && getMemoryTitleAndDescription(item).title.toLowerCase() === title.toLowerCase(),
   );
-  if (found) {
-    found.detail = detail;
-    found.updatedAt = new Date().toISOString();
-    found.syncedAt = null;
+  if (savedMemory) {
+    savedMemory.detail = detail;
+    savedMemory.updatedAt = new Date().toISOString();
+    savedMemory.syncedAt = null;
     return {
       store: clonedStore,
-      memory: found,
+      memory: savedMemory,
       deduped: true,
     };
   }

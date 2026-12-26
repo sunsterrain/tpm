@@ -1,4 +1,5 @@
 import { joinClassNames } from "../utils/joinClassNames.js";
+import { withIconContent } from "./withIconContent.jsx";
 import { NEUTRAL_BUTTON_CLASS } from "./AccountFormStyles.js";
 
 // A plain grey button with a hover background.
@@ -7,7 +8,7 @@ export function NeutralButton({ className, ...props }) {
   return (
     <button
       className={joinClassNames(NEUTRAL_BUTTON_CLASS, className)}
-      {...props}
+      {...withIconContent(props)}
     />
   );
 }

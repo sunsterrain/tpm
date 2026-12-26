@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { LandingPromotionDialog } from "./LandingPromotionDialog.jsx";
 import { LandingHighlightsPanel } from "./LandingHighlightsPanel.jsx";
 
@@ -140,10 +141,11 @@ export function LandingPage({
                   <LandingTeamSolutionLink
                     data-element-id="landing-team-solution-link"
                     target="_blank"
-                    data-tooltip-id="global"
-                    data-tooltip-content={_({
-                      id: "VSZEwA" /* Explore our solution for teams */,
-                    })}
+                    {...tooltip(
+                      _({
+                        id: "VSZEwA" /* Explore our solution for teams */,
+                      }),
+                    )}
                     href={localizeHref("https://custom.typingmind.com/?ref=typingmind")}
                   >
                     <Trans id="2OR4ny" /* For Teams */ />

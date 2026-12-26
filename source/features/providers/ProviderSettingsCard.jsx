@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ProviderCardLayout } from "./ProviderCardLayout.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -105,10 +106,11 @@ export function ProviderSettingsCard({
             disabled={loading}
             onClick={() => onSettingFieldChange?.(matchingRequiredSetting.name, "")}
             className={joinClassNames("shrink-0", secretEditButtonClasses)}
-            data-tooltip-id="global"
-            data-tooltip-content={translate({
-              id: "ePK91l" /* Edit */,
-            })}
+            {...tooltip(
+              translate({
+                id: "ePK91l" /* Edit */,
+              }),
+            )}
             aria-label={translate({
               id: "ePK91l" /* Edit */,
             })}

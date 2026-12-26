@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { useState } from "react";
 import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
 import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
@@ -53,10 +54,11 @@ export function ModelPresetNameEditor({ existingPreset, onSave, onRename }) {
           <ModelSettingsPresetRenameButton
             data-element-id="model-settings-preset-rename-button"
             type="button"
-            data-tooltip-id="global"
-            data-tooltip-content={i18n._({
-              id: "D75sQI" /* Rename preset */,
-            })}
+            {...tooltip(
+              i18n._({
+                id: "D75sQI" /* Rename preset */,
+              }),
+            )}
             onClick={() => {
               if (existingPreset) {
                 setIsRenaming(true);

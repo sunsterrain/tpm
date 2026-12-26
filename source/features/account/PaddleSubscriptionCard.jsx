@@ -1,4 +1,3 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { translateSubscriptionStatus } from "./accountHelpers.js";
 import { Trans } from "@lingui/react";
@@ -68,15 +67,13 @@ export function PaddleSubscriptionCard({
             </ThemedButton>
           ) : null}
           <ThemedButton
+            loading={isOpeningBillingPortal}
             data-element-id="cloud-sync-subscription-manage-billing-button"
             onClick={onManageBilling}
             disabled={isOpeningBillingPortal}
             nowrap
           >
-            {isOpeningBillingPortal ? <LoadingSpinner /> : null}
-            <span>
-              <Trans id="53hao2" /* Manage Billing */ />
-            </span>
+            <Trans id="53hao2" /* Manage Billing */ />
           </ThemedButton>
         </UpdatePlanSection>
       </CancelledRow>

@@ -114,8 +114,8 @@ export async function sync(context, lastSyncAt, { resync = false, lastSyncBySect
     setDefaultModelParameters,
     setSyncLoading,
     setProviderSettings,
-    setRecord,
-    setState,
+    setSyncDetails,
+    setSyncError,
     setStateUpdateHistory,
     setSyncInitiatedOnDevice,
     setSyncStats,
@@ -152,7 +152,7 @@ export async function sync(context, lastSyncAt, { resync = false, lastSyncBySect
   };
   const userID = jwtOrNull?.user?.id;
   const stopWithError = (message) => {
-    setState(message);
+    setSyncError(message);
     setSyncStatus("error");
     setSyncInitiatedOnDevice(true);
     setSyncLoading(false);
@@ -160,7 +160,7 @@ export async function sync(context, lastSyncAt, { resync = false, lastSyncBySect
   try {
     let allData;
     setSyncLoading(true);
-    setState("");
+    setSyncError("");
     let blobUploadStatus = null;
     const isOverStorageAllowance = exceedsStorageAllowance(syncStats || {});
     if (settingsEnabledMap.attachments && !isOverStorageAllowance) {
@@ -184,7 +184,7 @@ export async function sync(context, lastSyncAt, { resync = false, lastSyncBySect
           source: "sync-get-dataerror",
         },
       });
-      setState(
+      setSyncError(
         CoreI18n._({
           id: "rl6b8I" /* Sorry, there has been a problem with the sync data. Open the Console might clarify the iss... */,
         }),
@@ -211,7 +211,7 @@ export async function sync(context, lastSyncAt, { resync = false, lastSyncBySect
     if (isFirstSync) {
       allData.includeChatsToDownload = true;
     }
-    setRecord((previousRecord) => ({
+    setSyncDetails((previousRecord) => ({
       unsyncedChats: previousRecord.unsyncedChats,
       pendingChangesCount: allData.changesCount,
       blobUploadStatus,
@@ -321,7 +321,7 @@ export async function sync(context, lastSyncAt, { resync = false, lastSyncBySect
     if (resync && chatIDsToSync.size) {
       await markChatsUnsynced(chatIDsToSync);
     }
-    setRecord((previousRecord) => ({
+    setSyncDetails((previousRecord) => ({
       unsyncedChats: Lodash.default.isEqual(previousRecord.unsyncedChats, unsyncedChats)
         ? previousRecord.unsyncedChats
         : unsyncedChats,
@@ -369,7 +369,7 @@ export async function sync(context, lastSyncAt, { resync = false, lastSyncBySect
         userID,
       },
     });
-    setState(
+    setSyncError(
       CoreI18n._({
         id: "cNnfG2" /* Sorry, there has been a problem with the sync process. Open the Console might clarify the... */,
       }),

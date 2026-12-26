@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { AttachmentDescription } from "./AttachmentDescription.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../shared/icons/DownloadIcon.jsx";
@@ -148,10 +149,11 @@ export function AttachmentItem({
               aria-label={_({
                 id: "GHIVqM" /* Rename attachment */,
               })}
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "2wxgft" /* Rename */,
-              })}
+              {...tooltip(
+                _({
+                  id: "2wxgft" /* Rename */,
+                }),
+              )}
             >
               <EditPencilIcon className="h-3.5 w-3.5" />
             </AttachmentRenameButton>
@@ -168,10 +170,11 @@ export function AttachmentItem({
               aria-label={_({
                 id: "ueLv9s" /* Download attachment */,
               })}
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "mzI_c-" /* Download */,
-              })}
+              {...tooltip(
+                _({
+                  id: "mzI_c-" /* Download */,
+                }),
+              )}
             >
               <DownloadIcon className="h-4 w-4" />
             </AttachmentDownloadButton>
@@ -199,10 +202,11 @@ export function AttachmentItem({
       </Stack>
       {showError ? (
         <AttachmentWarningMark
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "YAbrGo" /* This attachment is not synced to the cloud */,
-          })}
+          {...tooltip(
+            _({
+              id: "YAbrGo" /* This attachment is not synced to the cloud */,
+            }),
+          )}
         >
           <WarningTriangleIcon className="h-4 w-4" />
         </AttachmentWarningMark>

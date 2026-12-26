@@ -151,13 +151,18 @@ export function useProjectSettingsForm({
     getIds(files) !== getIds(savedFiles) ||
     JSON.stringify(dynamicContextEndpoints) !== JSON.stringify(savedDynamicContextEndpoints) ||
     memoryEnabled !== hasMemoryEnabled;
+  const discardChanges = () => {
+    revokeBlobUrls(files);
+    setFolderTitle(folder?.title || "");
+    setDraftSystemMessage(systemMessage);
+    setModel(savedModel);
+    setFiles(savedFiles);
+    setDynamicContextEndpoints(savedDynamicContextEndpoints);
+    setSelectedAgentID(assignedAgentID);
+    setMemoryEnabled(hasMemoryEnabled);
+    setIsEditingTitle(false);
+  };
   return {
-    systemMessage,
-    savedModel,
-    savedFiles,
-    assignedAgentID,
-    savedDynamicContextEndpoints,
-    hasMemoryEnabled,
     draftSystemMessage,
     setDraftSystemMessage,
     model,
@@ -176,6 +181,7 @@ export function useProjectSettingsForm({
     setIsEditingTitle,
     forceUploadFile,
     saveProjectSettings,
+    discardChanges,
     hasUnsavedChanges,
   };
 }

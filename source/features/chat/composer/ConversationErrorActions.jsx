@@ -39,6 +39,7 @@ export function ConversationErrorActions({
         </PrimaryPillButton>
       ) : agentErrorType === "agent_not_found" ? (
         <PrimaryPillButton
+          icon={<CloseIcon className="w-4 h-4" />}
           data-element-id="chat-error-remove-agent-button"
           onClick={() => {
             clearErrors();
@@ -48,27 +49,22 @@ export function ConversationErrorActions({
           variant="danger"
           disabled={loading}
         >
-          <CloseIcon className="w-4 h-4" />
-          <span>
-            <Trans
-              id="V69Ifk"
-              /* Remove "{0}" from chat */ values={{
-                0: fallbackCharacter?.title,
-              }}
-            />
-          </span>
+          <Trans
+            id="V69Ifk"
+            /* Remove "{0}" from chat */ values={{
+              0: fallbackCharacter?.title,
+            }}
+          />
         </PrimaryPillButton>
       ) : (
         <PrimaryPillButton
+          icon={<RefreshFlatIcon className="w-4 h-4" />}
           data-element-id="chat-error-regenerate-button"
           onClick={regenerateLastMessage}
           type="submit"
           disabled={loading}
         >
-          <RefreshFlatIcon className="w-4 h-4" />
-          <span>
-            <Trans id="6exX-8" /* Regenerate */ />
-          </span>
+          <Trans id="6exX-8" /* Regenerate */ />
         </PrimaryPillButton>
       )}
     </Stack>

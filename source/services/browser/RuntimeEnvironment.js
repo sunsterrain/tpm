@@ -88,11 +88,11 @@ export const RuntimeEnvironment = () =>
     : "/api/openai-proxy/v1/chat/completions";
 
 export const getIndividualAppBaseUrl = () => {
-  const isMissing = !!(
+  const hasIndividualAppURL = !!(
     SharedEnvironment.sharedEnv.INDIVIDUAL_APP_URL ||
     SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL
   );
-  return isDevelopment() && !isMissing ? "" : getIndividualAppUrl();
+  return isDevelopment() && !hasIndividualAppURL ? "" : getIndividualAppUrl();
 };
 
 export const getTrackingApiOrigin = () => {

@@ -20,8 +20,8 @@ export function AgentInstructionField({
   setInstruction,
   handleKeyDown,
   isOrgAdmin,
-  enabled,
-  setEnabled,
+  overrideSystemInstruction,
+  setOverrideSystemInstruction,
 }) {
   return (
     <Stack space="3">
@@ -79,8 +79,8 @@ export function AgentInstructionField({
                 id: "nn8KcR" /* By default, the AI agent's instruction will be appended to the app's default system instru... */,
               })
         }
-        enabled={enabled}
-        setEnabled={setEnabled}
+        enabled={overrideSystemInstruction}
+        setEnabled={setOverrideSystemInstruction}
       />
     </Stack>
   );

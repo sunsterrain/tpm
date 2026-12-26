@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { LAST_VERSION_DATE_KEY } from "./changelogConstants.js";
 import { CHANGELOG_URL } from "./changelogFeed.js";
 import { NewVersionAlert } from "./NewVersionAlert.jsx";
@@ -161,10 +162,7 @@ export function ChangelogButton({ showChangelog, currentVersion, small = false }
           <WorkspaceChangelogButton
             aria-label={label}
             data-element-id="workspace-changelog-button"
-            data-tooltip-id="global"
-            data-tooltip-content={label}
-            data-tooltip-hidden={open}
-            data-tooltip-place={inlineEndPlace}
+            {...tooltip(label, { place: inlineEndPlace, hidden: open })}
             onPointerEnter={beforeEnter}
             onFocus={beforeEnter}
             className={joinClassNames(

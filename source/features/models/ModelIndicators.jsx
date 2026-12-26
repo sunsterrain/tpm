@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { useLingui } from "@lingui/react";
 import { Row } from "../../shared/ui/Row.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
@@ -15,10 +16,11 @@ export function ModelIndicators({ showCustomParamsIndicator, showLimitsIndicator
             layout="inlineFlex"
             noShrink
             className="text-orange-600"
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "x8gUnR" /* Custom parameters applied */,
-            })}
+            {...tooltip(
+              _({
+                id: "x8gUnR" /* Custom parameters applied */,
+              }),
+            )}
           >
             <SlidersIcon className="h-3 w-3" />
           </Text>
@@ -28,10 +30,11 @@ export function ModelIndicators({ showCustomParamsIndicator, showLimitsIndicator
             layout="inlineFlex"
             noShrink
             className="text-slate-400"
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "FWdNXB" /* Access and limits applied */,
-            })}
+            {...tooltip(
+              _({
+                id: "FWdNXB" /* Access and limits applied */,
+              }),
+            )}
           >
             <SunIcon className="h-3 w-3" />
           </Text>

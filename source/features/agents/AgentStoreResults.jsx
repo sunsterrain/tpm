@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Trans, useLingui } from "@lingui/react";
@@ -18,7 +19,7 @@ import { ActionButton } from "../../shared/ui/ActionButton.jsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 
 export function AgentStoreResults({
-  elevenAPIKey,
+  searchText,
   matchingAgents,
   agentsByCategory,
   installedIDs,
@@ -30,7 +31,7 @@ export function AgentStoreResults({
   const { _ } = useLingui();
   return (
     <ContainerBox overflow="auto" my="2">
-      {elevenAPIKey && matchingAgents.length === 0 ? (
+      {searchText && matchingAgents.length === 0 ? (
         <Box textAlign="center" tone="captionGray">
           <Trans id="pvU-A0" /* No agents found */ />
         </Box>
@@ -97,10 +98,11 @@ export function AgentStoreResults({
                             onSelected([character.id]);
                             setSelectedAgentIDs([]);
                           }}
-                          data-tooltip-id="global"
-                          data-tooltip-content={_({
-                            id: "TKQ7K-" /* Install */,
-                          })}
+                          {...tooltip(
+                            _({
+                              id: "TKQ7K-" /* Install */,
+                            }),
+                          )}
                           variant="success"
                           gap="2"
                           padding="compact"

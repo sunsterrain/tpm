@@ -1,3 +1,5 @@
+import { ComposerActionButton } from "./ComposerActionButton.jsx";
+import { OpenEditorButton } from "./OpenEditorButton.jsx";
 import {
   useWorkspaceOptions,
   useChatSession,
@@ -10,7 +12,6 @@ import { ChatbotIcon } from "../../../shared/icons/ChatbotIcon.jsx";
 import { SearchShortcutButton } from "../search/SearchShortcutButton.jsx";
 import { composerActionButtonClasses } from "./composerActionButtonClasses.js";
 import { MessageCostEstimate } from "../conversation/MessageCostEstimate.jsx";
-import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.jsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
 import { BookmarkBookIcon } from "../../../shared/icons/BookmarkBookIcon.jsx";
 import { PlusIcon } from "../../../shared/icons/PlusIcon.jsx";
@@ -29,6 +30,8 @@ import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.jsx";
 import { ComposerAlertDot, OpenAiAgentsSection } from "./ComposerActionsElements.jsx";
+
+const trackPinnedAction = (type) => trackVercelEvent("pinned-input-actions", { type });
 
 export function ComposerActions() {
   const {
@@ -119,76 +122,55 @@ export function ComposerActions() {
         {editingIndex === -1 &&
         isChatFeatureEnabled("pickCharacters", chatFeatures) &&
         !hiddenInputActions.includes("open-ai-characters") ? (
-          <button
-            data-element-id="chat-input-agents-button"
+          <ComposerActionButton
+            elementID="chat-input-agents-button"
             ref={characterListButtonRef}
-            aria-label={i18n._({
+            label={i18n._({
               id: "5QB-9J" /* Open AI agents */,
             })}
-            data-tooltip-content={i18n._({
-              id: "5QB-9J" /* Open AI agents */,
-            })}
-            data-tooltip-id="global"
             onClick={() => {
-              trackVercelEvent("pinned-input-actions", {
-                type: "ai-characters",
-              });
+              trackPinnedAction("ai-characters");
               dialogs.agentList.setOpen((wasOpen) => !wasOpen);
             }}
-            className={composerActionButtonClasses.default}
           >
             <ChatbotIcon className="w-5 h-5" />
             <ScreenReaderText>
               <Trans id="uHkL3b" /* AI Agents */ />
             </ScreenReaderText>
-          </button>
+          </ComposerActionButton>
         ) : null}
         {editingIndex === -1 &&
         isChatFeatureEnabled("promptLibrary", chatFeatures) &&
         !hiddenInputActions.includes("open-prompt-library") ? (
-          <button
-            data-element-id="chat-input-prompt-library-button"
+          <ComposerActionButton
+            elementID="chat-input-prompt-library-button"
             ref={promptLibraryButtonRef}
-            aria-label={i18n._({
+            label={i18n._({
               id: "YlMBWw" /* Open prompt library */,
             })}
-            data-tooltip-content={i18n._({
-              id: "YlMBWw" /* Open prompt library */,
-            })}
-            data-tooltip-id="global"
             onClick={() => {
               dialogs.promptLibrary.setOpen((wasOpen) => !wasOpen);
-              trackVercelEvent("pinned-input-actions", {
-                type: "prompt-library",
-              });
+              trackPinnedAction("prompt-library");
             }}
-            className={composerActionButtonClasses.default}
           >
             <BookmarkBookIcon className="w-5 h-5" />
             <ScreenReaderText>
               <Trans id="MqJtNb" /* Prompt Library */ />
             </ScreenReaderText>
-          </button>
+          </ComposerActionButton>
         ) : null}
         {editingIndex === -1 &&
         isChatFeatureEnabled("outputSettings", chatFeatures) &&
         !hiddenInputActions.includes("open-output-settings") ? (
-          <button
-            data-element-id="chat-input-output-settings-button"
-            aria-label={i18n._({
+          <ComposerActionButton
+            elementID="chat-input-output-settings-button"
+            label={i18n._({
               id: "C1eqRN" /* Open style & instructions */,
             })}
-            data-tooltip-content={i18n._({
-              id: "C1eqRN" /* Open style & instructions */,
-            })}
-            data-tooltip-id="global"
             onClick={() => {
               dialogs.outputSettings.setOpen(true);
-              trackVercelEvent("pinned-input-actions", {
-                type: "output-settings",
-              });
+              trackPinnedAction("output-settings");
             }}
-            className={composerActionButtonClasses.default}
           >
             <Text position="relative">
               <MagicWandIcon className="w-5 h-5" />
@@ -197,7 +179,7 @@ export function ComposerActions() {
               </ScreenReaderText>
               {hasOutputSettings ? <ComposerAlertDot /> : null}
             </Text>
-          </button>
+          </ComposerActionButton>
         ) : null}
         {isChatFeatureEnabled("uploadDocument", chatFeatures) ? (
           <UploadDocumentButtonView
@@ -211,11 +193,7 @@ export function ComposerActions() {
                   : null,
               composerActionButtonClasses.default,
             )}
-            onTrack={() => {
-              trackVercelEvent("pinned-input-actions", {
-                type: "upload-files",
-              });
-            }}
+            onTrack={() => trackPinnedAction("upload-files")}
           />
         ) : null}
         {isChatFeatureEnabled("voiceInput", chatFeatures) ? (
@@ -248,11 +226,7 @@ export function ComposerActions() {
             setOpen={dialogs.voiceInput.setOpen}
             open={dialogs.voiceInput.isOpen}
             shortcut={renderShortcut("openVoiceInput")}
-            onTrack={() => {
-              trackVercelEvent("pinned-input-actions", {
-                type: "voice-input",
-              });
-            }}
+            onTrack={() => trackPinnedAction("voice-input")}
           />
         ) : null}
         {editingIndex === -1 && canUseOwnKeys && !hiddenInputActions.includes("toggle-kb") ? (
@@ -260,11 +234,7 @@ export function ComposerActions() {
             <ToggleKbButton
               enableKB={enableKB}
               setEnableKB={setKnowledgeBaseEnabled}
-              onTrack={() => {
-                trackVercelEvent("pinned-input-actions", {
-                  type: "toggle-kb",
-                });
-              }}
+              onTrack={() => trackPinnedAction("toggle-kb")}
             />
           </div>
         ) : null}
@@ -279,11 +249,7 @@ export function ComposerActions() {
               }}
               supportedReasoningEfforts={supportedReasoningEfforts}
               onUpdateThinkingOptions={updateThinkingOptions}
-              onTrack={() => {
-                trackVercelEvent("pinned-input-actions", {
-                  type: "toggle-thinking",
-                });
-              }}
+              onTrack={() => trackPinnedAction("toggle-thinking")}
             />
           </div>
         ) : null}
@@ -295,55 +261,21 @@ export function ComposerActions() {
             <BackgroundModeButton
               enableBackgroundMode={enableBackgroundMode}
               setEnableBackgroundMode={setEnableBackgroundMode}
-              onTrack={() => {
-                trackVercelEvent("pinned-input-actions", {
-                  type: "toggle-background-mode",
-                });
-              }}
+              onTrack={() => trackPinnedAction("toggle-background-mode")}
             />
           </div>
         ) : null}
         {shouldShowDraftEditorButton ||
         (editingIndex === -1 && !hiddenInputActions.includes("open-editor")) ? (
-          <button
-            data-element-id="chat-input-open-editor-button"
-            type="button"
-            aria-label={i18n._({
-              id: "-2KIdc" /* Open Editor */,
-            })}
-            data-tooltip-content={
-              shouldShowDraftEditorButton
-                ? undefined
-                : i18n._({
-                    id: "-2KIdc" /* Open Editor */,
-                  })
-            }
-            data-tooltip-id={shouldShowDraftEditorButton ? undefined : "global"}
+          <OpenEditorButton
+            showsLabel={shouldShowDraftEditorButton}
+            isHighlighted={!openEditorClicked}
             onClick={() => {
               openDraftEditor();
               setOpenEditorClicked(true);
-              trackVercelEvent("pinned-input-actions", {
-                type: "open-editor",
-              });
+              trackPinnedAction("open-editor");
             }}
-            className={joinClassNames(
-              composerActionButtonClasses.default,
-              shouldShowDraftEditorButton
-                ? "!w-auto px-2 bg-white/70 ring-1 ring-inset ring-slate-900/10 dark:bg-white/5 dark:ring-white/15"
-                : "",
-            )}
-          >
-            <PencilLineIcon className="w-5 h-5 shrink-0" />
-            {shouldShowDraftEditorButton ? (
-              <Text
-                scale="sm"
-                nowrap
-                className={joinClassNames(openEditorClicked ? "" : "animate-activity-text")}
-              >
-                <Trans id="-2KIdc" /* Open Editor */ />
-              </Text>
-            ) : null}
-          </button>
+          />
         ) : null}
       </OpenAiAgentsSection>
       {draftContent.length && isWideViewport() ? (

@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { ExpandDiagonalIcon } from "../../../shared/icons/ExpandDiagonalIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { OpenInSquareIcon } from "../../../shared/icons/OpenInSquareIcon.jsx";
@@ -171,7 +172,7 @@ export function MermaidDiagram({ code }) {
   const [retryCount, setRetryCount] = useState(0);
   const currentDiagram =
     highlighted?.code === code && highlighted?.isDarkMode === isDarkMode ? highlighted : null;
-  const isMissing = !!currentDiagram?.error;
+  const hasDiagramError = !!currentDiagram?.error;
   useEffect(() => {
     let objectURL;
     const abortController = new AbortController();
@@ -214,7 +215,7 @@ export function MermaidDiagram({ code }) {
   return (
     <RetryCard dir="ltr">
       <RetrySection>
-        {isMissing ? (
+        {hasDiagramError ? (
           <button
             data-element-id="mermaid-block-retry-button"
             type="button"
@@ -237,21 +238,22 @@ export function MermaidDiagram({ code }) {
               id: "OwIqiD" /* Full screen */,
             })}
             aria-haspopup="dialog"
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "OwIqiD" /* Full screen */,
-            })}
+            {...tooltip(
+              _({
+                id: "OwIqiD" /* Full screen */,
+              }),
+            )}
           >
             <ExpandDiagonalIcon className="h-3.5 w-3.5" />
           </button>
         ) : null}
       </RetrySection>
-      {isMissing ? (
+      {hasDiagramError ? (
         <DiagramErrorMessage role="status">
           <Trans id="wZpq0v" /* Unable to render this diagram. You can view its source below. */ />
         </DiagramErrorMessage>
       ) : null}
-      {isMissing ? (
+      {hasDiagramError ? (
         <DiagramSource>
           <code>{code}</code>
         </DiagramSource>

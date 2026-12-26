@@ -20,11 +20,11 @@ export function CustomModelBasicFields({
   const {
     setModelTitle,
     modelTitle,
-    setSrc,
+    setIconUrl,
     setCustomModelDescription,
     setContextLength,
     setModelID,
-    src,
+    iconUrl,
     customModelDescription,
     contextLength,
     modelID,
@@ -39,9 +39,9 @@ export function CustomModelBasicFields({
         isIconLoading={isIconLoading}
         locked={locked}
         setIsIconLoading={setIsIconLoading}
-        setSrc={setSrc}
+        setIconUrl={setIconUrl}
         showIconInput={showIconInput}
-        src={src}
+        iconUrl={iconUrl}
         uploadIconAsPublic={uploadIconAsPublic}
       />
       <ResponsiveGrid

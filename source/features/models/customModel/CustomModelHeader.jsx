@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Trans } from "@lingui/react";
 import { ExternalLinkIcon } from "../../../shared/icons/ExternalLinkIcon.jsx";
@@ -17,16 +18,16 @@ export function CustomModelHeader({ form, _, items, locked }) {
     isAddingModels,
     isDisabled,
     isExistingModel,
-    setEnabled,
+    setUsesTypingMindProxy,
     setCapabilitiesAutoCheck,
     setModels,
-    setRecord,
-    setResponse,
+    setModelPricingEntry,
+    setTestResponse,
     setSelectedOrModels,
-    setSrc,
+    setIconUrl,
     setExternalImageURLSupported,
     setProxyExpiryHours,
-    setId,
+    setEntryMethodID,
     setEndpoint,
     setSupportedParameters,
     setApiType,
@@ -35,14 +36,14 @@ export function CustomModelHeader({ form, _, items, locked }) {
     setBodyRows,
     setAuthType,
     setAuthHeaderRows,
-    setText,
+    setErrorMessage,
     setSelectedTabID,
     setCustomModelDescription,
     setContextLength,
     setModelID,
     setJsonText,
     setOpenRouterAPIKey,
-    id,
+    entryMethodID,
   } = form;
 
   return (
@@ -60,10 +61,11 @@ export function CustomModelHeader({ form, _, items, locked }) {
           href="https://docs.typingmind.com/manage-and-connect-ai-models#custom-models"
           target="_blank"
           rel="noopener"
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "gxcccc" /* Learn how to add a custom model */,
-          })}
+          {...tooltip(
+            _({
+              id: "gxcccc" /* Learn how to add a custom model */,
+            }),
+          )}
           aria-label={_({
             id: "gxcccc" /* Learn how to add a custom model */,
           })}
@@ -83,16 +85,16 @@ export function CustomModelHeader({ form, _, items, locked }) {
                   isAddingModels,
                   isDisabled,
                   locked,
-                  setEnabled,
+                  setUsesTypingMindProxy,
                   setCapabilitiesAutoCheck,
                   setModels,
-                  setRecord,
-                  setResponse,
+                  setModelPricingEntry,
+                  setTestResponse,
                   setSelectedOrModels,
-                  setSrc,
+                  setIconUrl,
                   setExternalImageURLSupported,
                   setProxyExpiryHours,
-                  setId,
+                  setEntryMethodID,
                   setEndpoint,
                   setSupportedParameters,
                   setApiType,
@@ -101,14 +103,14 @@ export function CustomModelHeader({ form, _, items, locked }) {
                   setBodyRows,
                   setAuthType,
                   setAuthHeaderRows,
-                  setText,
+                  setErrorMessage,
                   setSelectedTabID,
                   setCustomModelDescription,
                   setContextLength,
                   setModelID,
                   setJsonText,
                   setOpenRouterAPIKey,
-                  id,
+                  entryMethodID,
                 },
                 item,
               ),

@@ -36,7 +36,7 @@ export function McpConnectorSetup({
   lastCheckedTimeAgo,
   setSavedMCPConnectorDetails,
   setConnectorType,
-  changeServerURL,
+  setConnectorAuthToken,
   setConnectionStatus,
   setErrorMessage,
   stopPolling,
@@ -47,10 +47,10 @@ export function McpConnectorSetup({
   setSelectedConnectorType,
   selectConnectorType,
   checkConnectorURL,
-  content,
+  npxCommandWithPort,
   connectorURL,
   setConnectorURL,
-  serverURL,
+  connectorAuthToken,
   connectionStatus,
   saveAndConnect,
   errorMessage,
@@ -134,7 +134,7 @@ export function McpConnectorSetup({
               onConfirmed={() => {
                 setSavedMCPConnectorDetails(undefined);
                 setConnectorType("");
-                changeServerURL("");
+                setConnectorAuthToken("");
                 setConnectionStatus("waiting");
                 setErrorMessage("");
                 stopPolling();
@@ -182,12 +182,12 @@ export function McpConnectorSetup({
           {connectorType === "remote" ? (
             <McpConnectorSetupForm
               checkConnectorURL={checkConnectorURL}
-              content={content}
+              npxCommandWithPort={npxCommandWithPort}
               translate={translate}
               connectorURL={connectorURL}
               setConnectorURL={setConnectorURL}
-              serverURL={serverURL}
-              changeServerURL={changeServerURL}
+              connectorAuthToken={connectorAuthToken}
+              setConnectorAuthToken={setConnectorAuthToken}
               connectorType={connectorType}
               selectConnectorType={selectConnectorType}
               connectionStatus={connectionStatus}

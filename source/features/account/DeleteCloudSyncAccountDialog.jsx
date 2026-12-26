@@ -1,7 +1,8 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../services/api/responseError.js";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
 import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";
@@ -42,26 +43,12 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
     setIsDeleting(true);
     setErrorMessage("");
     try {
-      const response = await fetch(resolveApiOrigin() + "/api/cloud/account", {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-        },
+      const response = await fetchAsCloudUser(resolveApiOrigin() + "/api/cloud/account", {
         method: "DELETE",
       });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(
-          handleI18nMessage({
-            i18n,
-            message: responseData.userMessage,
-          }) || i18n._(somethingWentWrongMessage),
-        );
-        setIsDeleting(false);
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+      const responseError = await getResponseError({ i18n, response });
+      if (responseError) {
+        setErrorMessage(responseError);
         setIsDeleting(false);
         return;
       }
@@ -90,10 +77,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
       showCloseButton={false}
     >
       <DeleteAccountWarningBadge>
-        <ExclamationTriangleIcon
-          aria-hidden="true"
-          className="h-8 w-8 text-red-600"
-        />
+        <ExclamationTriangleIcon aria-hidden="true" className="h-8 w-8 text-red-600" />
       </DeleteAccountWarningBadge>
       <DeleteCloudSyncAccountDialogHeading>
         <Trans id="jNPtQ7" /* Delete Cloud Sync account */ />
@@ -105,9 +89,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
           />
         </p>
         <Paragraph weight="bold">
-          <Trans
-            id="_3UNhI" /* Your synced cloud data will no longer be accessible. */
-          />
+          <Trans id="_3UNhI" /* Your synced cloud data will no longer be accessible. */ />
         </Paragraph>
         <p>
           <Trans id="2xOCJW" /* This action cannot be undone. */ />
@@ -142,11 +124,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
         <DeleteCloudSyncAccountConfirmButton
           data-element-id="delete-cloud-sync-account-confirm-button"
           onClick={deleteAccount}
-          disabled={
-            isDeleting ||
-            !confirmationValue ||
-            typedConfirmation !== confirmationValue
-          }
+          disabled={isDeleting || !confirmationValue || typedConfirmation !== confirmationValue}
         >
           {isDeleting ? (
             <>

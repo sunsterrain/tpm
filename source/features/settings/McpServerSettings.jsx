@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ActiveMcpServers } from "./ActiveMcpServers.jsx";
 
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
@@ -221,10 +222,11 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
         <Stack position="relative" fullWidth fullHeight>
           <McpServersFormatJsonButton
             data-element-id="mcp-servers-format-json-button"
-            data-tooltip-id="global"
-            data-tooltip-content={i18n._({
-              id: "7NUdYt" /* Format JSON */,
-            })}
+            {...tooltip(
+              i18n._({
+                id: "7NUdYt" /* Format JSON */,
+              }),
+            )}
             onClick={() => {
               try {
                 const parsed = JSON.parse(draftMCPServersJSON);

@@ -9,10 +9,10 @@ export const applyModelParameters = ({
 }) => {
   const items = mergeByName(parameterDefinitions);
   Object.entries(modelParameters).forEach(([key, modelParameter]) => {
-    const found = items.find((item) => item.name === key);
-    if (!found) return;
+    const matchingParameter = items.find((item) => item.name === key);
+    if (!matchingParameter) return;
     const transformedParameter = (
-      parameterTransformers?.[found.transformer] ||
+      parameterTransformers?.[matchingParameter.transformer] ||
       (({ value: parameterDefinitionOption, parameterDefinition }) => {
         if (!parameterDefinition) return null;
         const { keyName, type } = parameterDefinition;
@@ -43,7 +43,7 @@ export const applyModelParameters = ({
       })
     )({
       value: modelParameter,
-      parameterDefinition: found,
+      parameterDefinition: matchingParameter,
     });
     if (transformedParameter) {
       if (Array.isArray(transformedParameter)) {

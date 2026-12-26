@@ -13,7 +13,7 @@ import { WarningNotice } from "../../shared/ui/WarningNotice.jsx";
 /** The picture of the profile, with the upload button. */
 export function ProfilePictureRow({
   selectedProfile,
-  isMissing,
+  hasLoginToken,
   setIsUploadingPicture,
   updateProfileField,
   isUploadingPicture,
@@ -34,7 +34,7 @@ export function ProfilePictureRow({
         <WrappingRow align="center" gap="2">
           <ImageUploader
             isPublic={true}
-            disabled={!isMissing}
+            disabled={!hasLoginToken}
             onLoadingStateChanged={setIsUploadingPicture}
             onUploaded={(event) => updateProfileField("picURL", event)}
           />
@@ -50,7 +50,7 @@ export function ProfilePictureRow({
             </NeutralButton>
           ) : null}
         </WrappingRow>
-        {isMissing ? null : (
+        {hasLoginToken ? null : (
           <WarningNotice>
             <Trans id="H7F5bT" /* Sign in to TypingMind Cloud to upload a profile picture. */ />
           </WarningNotice>

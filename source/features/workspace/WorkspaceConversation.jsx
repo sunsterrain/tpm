@@ -38,13 +38,13 @@ export function WorkspaceConversation({
     createGenerator,
     getModelInfo,
     temporaryChatStoreRef,
-    setText,
+    setChatTitle,
     setGlobalLoading,
     showFirstMsgTooltip,
     setShowFirstMsgTooltip,
     initialChatSystemMessage,
     setIsKbWelcomeDialogOpen,
-    setData,
+    setCloudStorageExceededData,
   } = workspace;
   return (
     <SharedChatMessages
@@ -75,7 +75,7 @@ export function WorkspaceConversation({
             });
             chatController.on("titleUpdated", (titleUpdatedEvent) => {
               if (requestedChatID === chatID) {
-                setText(titleUpdatedEvent);
+                setChatTitle(titleUpdatedEvent);
               }
             });
             chatController.on("loadingStateUpdated", (loadingStateUpdatedEvent) => {
@@ -208,7 +208,7 @@ export function WorkspaceConversation({
             onOpenProjectSettings={setCurrentOpenProjectSettingsPopup}
             onEditChatTitle={part.renameChat}
             onDeleteChat={workspaceSession.chatActions.handleDeleteChatsByIDs}
-            setCloudStorageExceedPopupData={setData}
+            setCloudStorageExceedPopupData={setCloudStorageExceededData}
             key={chatID}
           />
         );

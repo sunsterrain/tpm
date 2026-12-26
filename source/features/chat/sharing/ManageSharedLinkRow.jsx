@@ -14,17 +14,17 @@ import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 
 export function ManageSharedLinkRow({
-  items,
+  links,
   selectedIDs,
   toggleSelected,
-  character,
+  shareType,
   deletingItemID,
   setDeletingItemID,
   deleteSharedLinks,
 }) {
   return (
     <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
-      {items.map((item) => (
+      {links.map((item) => (
         <tr
           data-element-id="manage-shared-links-item"
           data-element-key={item.id}
@@ -59,7 +59,7 @@ export function ManageSharedLinkRow({
               <div>
                 <ManageSharedLinksItemOpenLink
                   data-element-id="manage-shared-links-item-open-link"
-                  href={getSharedResourceURL(character, item)}
+                  href={getSharedResourceURL(shareType, item)}
                   target="_blank"
                   onClick={(event) => event.stopPropagation()}
                 >

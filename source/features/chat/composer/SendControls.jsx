@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { useChatSession, useComposerModel, useComposerDraft } from "./context/composerContexts.js";
 import { ChevronUpIcon } from "../../../shared/icons/ChevronUpIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
@@ -56,10 +57,11 @@ function SendControlButtons({
           aria-label={i18n._({
             id: "dEgA5A" /* Cancel */,
           })}
-          data-tooltip-id="global"
-          data-tooltip-content={i18n._({
-            id: "dEgA5A" /* Cancel */,
-          })}
+          {...tooltip(
+            i18n._({
+              id: "dEgA5A" /* Cancel */,
+            }),
+          )}
           data-element-id="cancel-pending-send-button"
           onClick={() => {
             cancelWaitingSend();
@@ -240,10 +242,11 @@ export function SendControls() {
                 })
               }
               disabled={loading || !hasDraftContent}
-              data-tooltip-id="global"
-              data-tooltip-content={i18n._({
-                id: "alTZor" /* Edit the message without regenerating the rest of the conversation. */,
-              })}
+              {...tooltip(
+                i18n._({
+                  id: "alTZor" /* Edit the message without regenerating the rest of the conversation. */,
+                }),
+              )}
               truncate
             >
               <span>

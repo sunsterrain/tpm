@@ -31,16 +31,14 @@ export function LockedApiKeysNotice({ setOpenDecrypt }) {
           <Trans id="HXdJo7" /* API keys are locked */ />
         </Stack>
         <MiniActionButton
+          icon={<UnlockSolidIcon className="w-4 h-4" />}
           data-element-id="api-keys-unlock-button"
           onClick={() => {
             setOpenDecrypt(true);
           }}
           className="flex-shrink-0"
         >
-          <UnlockSolidIcon className="w-4 h-4" />
-          <span>
-            <Trans id="tUYydg" /* Unlock Now */ />
-          </span>
+          <Trans id="tUYydg" /* Unlock Now */ />
         </MiniActionButton>
       </ApiKeysAreLockedRow>
     );

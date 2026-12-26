@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { ChatItemActionsPanel } from "./ChatItemActionsPanel.jsx";
 import { ChatItemPreview } from "./ChatItemPreview.jsx";
 
@@ -196,8 +197,7 @@ export function ChatItemSelectPanel({
               tone="error"
               role="img"
               aria-label={getSyncFailureLabel()}
-              data-tooltip-id="global"
-              data-tooltip-content={getSyncFailureLabel()}
+              {...tooltip(getSyncFailureLabel())}
             >
               <SmallWarningTriangleIcon className="w-4 h-4" />
             </Text>

@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -12,12 +13,12 @@ import { SmallTrashIcon } from "./ui/SmallTrashIcon.jsx";
 
 export function SharedLinksSelectionBar({
   selectedCount,
-  isDisabled,
+  isLoading,
   sortedLinksCount,
   selectAll,
   deleteSharedLinks,
-  isLoading,
-  deletingId,
+  isUpdating,
+  deletingItemID,
 }) {
   return (
     <SplitRow
@@ -32,7 +33,7 @@ export function SharedLinksSelectionBar({
         <Text weight="semibold">
           <Trans id="Dil_yn" /* Total: */ />
         </Text>{" "}
-        {isDisabled ? (
+        {isLoading ? (
           <LoadingSpinner />
         ) : (
           <span>
@@ -79,13 +80,14 @@ export function SharedLinksSelectionBar({
                 isDeleteAll: true,
               });
             }}
-            disabled={selectedCount === 0 || isLoading}
+            disabled={selectedCount === 0 || isUpdating}
             confirmText={() => (
               <Text
-                data-tooltip-id="global"
-                data-tooltip-content={CoreI18n._({
-                  id: "GdhD7H" /* Click again to confirm */,
-                })}
+                {...tooltip(
+                  CoreI18n._({
+                    id: "GdhD7H" /* Click again to confirm */,
+                  }),
+                )}
                 tone="white"
                 weight="medium"
                 px="2.5"
@@ -94,7 +96,7 @@ export function SharedLinksSelectionBar({
               </Text>
             )}
           >
-            {isLoading && !deletingId ? (
+            {isUpdating && !deletingItemID ? (
               <TrailingMutedText>
                 <LoadingSpinner />
               </TrailingMutedText>

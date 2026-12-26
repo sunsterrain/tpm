@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import {
   ModelsListModelSelect,
   ModelListTitle,
@@ -14,7 +15,7 @@ import { ModelCapabilityIndicators } from "./ModelCapabilityIndicators.jsx";
 import { ModelIndicators } from "./ModelIndicators.jsx";
 
 export function SelectableModelItem({
-  isMissing,
+  selectsOnClick,
   isSelectingMultiple,
   onModelSelected,
   modelInfo,
@@ -30,7 +31,7 @@ export function SelectableModelItem({
       data-element-id="models-list-model-select-button"
       role="button"
       onClick={() => {
-        if (isMissing && !isSelectingMultiple) {
+        if (selectsOnClick && !isSelectingMultiple) {
           onModelSelected(modelInfo);
         }
       }}
@@ -51,10 +52,11 @@ export function SelectableModelItem({
             ) : null}
             {getDefaultModel.includes(modelInfo.id) ? (
               <ModelEnabledMark
-                data-tooltip-id="global"
-                data-tooltip-content={translate({
-                  id: "OtTlfU" /* Default model */,
-                })}
+                {...tooltip(
+                  translate({
+                    id: "OtTlfU" /* Default model */,
+                  }),
+                )}
               >
                 <CheckIcon className="w-2.5 h-2.5" />
               </ModelEnabledMark>

@@ -176,7 +176,7 @@ export function ArtifactPreviewAndToolbar({
   const frameHeight = contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3);
   const [isCopied, setIsCopied] = useState(false);
   const [isShowingCode, setIsShowingCode] = useState(false);
-  const isMissing = !IS_SELF_HOSTED_BUILD;
+  const isHostedBuild = !IS_SELF_HOSTED_BUILD;
   const iframeRef = useRef(null);
   const { html, hasMissingAttachments } = useHTMLWithAttachments(data.source);
   useEffect(() => {
@@ -233,7 +233,7 @@ export function ArtifactPreviewAndToolbar({
       },
       disabled: html === null,
     },
-    isMissing
+    isHostedBuild
       ? {
           key: "open-in-window",
           label: _({

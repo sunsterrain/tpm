@@ -1,6 +1,5 @@
 import { Text } from "../../shared/ui/Text.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useExtensionURLs } from "./appPreferences.js";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -56,6 +55,7 @@ export function ExtensionSettings() {
           className="dark:border-gray-500"
         />
         <ActionButton
+          loading={isInstalling}
           data-element-id="settings-extensions-install-button"
           onClick={function () {
             let script;
@@ -106,10 +106,7 @@ export function ExtensionSettings() {
           padding="compact"
           disabled={isInstalling}
         >
-          {isInstalling ? <LoadingSpinner /> : null}
-          <span>
-            <Trans id="TKQ7K-" /* Install */ />
-          </span>
+          <Trans id="TKQ7K-" /* Install */ />
         </ActionButton>
       </EnterExtensionUrlRow>
       {wasInstalled ? (

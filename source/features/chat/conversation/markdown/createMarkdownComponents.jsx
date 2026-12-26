@@ -151,10 +151,10 @@ export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen }
       parameters.properties?.className?.includes("language-attachment")
     ) {
       const trimmed = parameters.children?.[0]?.value?.trim() || "";
-      const found = [TM_ATTACHMENT_HASH_PREFIX, TM_ATTACHMENT_URL_PREFIX].find((item) =>
+      const attachmentPrefix = [TM_ATTACHMENT_HASH_PREFIX, TM_ATTACHMENT_URL_PREFIX].find((item) =>
         trimmed.startsWith(item),
       );
-      const attachmentID = found ? trimmed.slice(found.length) : "";
+      const attachmentID = attachmentPrefix ? trimmed.slice(attachmentPrefix.length) : "";
       if (/^[A-Za-z0-9_-]+$/.test(attachmentID))
         return (
           <Stack my="4">

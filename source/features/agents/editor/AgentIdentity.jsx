@@ -41,8 +41,8 @@ export function AgentIdentity({
   showOrgUserVisibilityLabel,
   setInstruction,
   isOrgAdmin,
-  enabled,
-  setEnabled,
+  overrideSystemInstruction,
+  setOverrideSystemInstruction,
 }) {
   return (
     <Stack as="section" fullHeight py="3">
@@ -169,8 +169,8 @@ export function AgentIdentity({
               setInstruction={setInstruction}
               handleKeyDown={handleKeyDown}
               isOrgAdmin={isOrgAdmin}
-              enabled={enabled}
-              setEnabled={setEnabled}
+              overrideSystemInstruction={overrideSystemInstruction}
+              setOverrideSystemInstruction={setOverrideSystemInstruction}
             />
           ),
         })}

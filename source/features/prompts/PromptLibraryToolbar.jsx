@@ -23,10 +23,10 @@ import { GridIcon } from "../../shared/icons/GridIcon.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 
 export function PromptLibraryToolbar({
-  renderSearchInput,
+  searchInput,
   searchText,
   tagSuggestions,
-  setItems,
+  setSelectedTags,
   selectedTags,
   promptLibrarySortBy,
   setPromptLibrarySortBy,
@@ -37,7 +37,7 @@ export function PromptLibraryToolbar({
     <Stack space="4" spaceSm="6">
       <PromptFilterRow>
         <Stack className="sm:block" hidden fullWidth>
-          {renderSearchInput()}
+          {searchInput}
         </Stack>
         <PromptTagFilter
           from={searchText ? "smallFlex" : undefined}
@@ -62,7 +62,7 @@ export function PromptLibraryToolbar({
                       data-element-id="prompt-library-tag-filter-menu-item"
                       data-element-key={tagSuggestion.id}
                       onClick={() => {
-                        setItems((previousTags) =>
+                        setSelectedTags((previousTags) =>
                           previousTags.some((tag) => tag.id === tagSuggestion.id)
                             ? previousTags.filter((tag) => tag.id !== tagSuggestion.id)
                             : [...previousTags, tagSuggestion],
@@ -129,7 +129,7 @@ export function PromptLibraryToolbar({
                 data-element-id="prompt-library-tag-filter-remove-button"
                 data-element-key={selectedTag.id}
                 onClick={() => {
-                  setItems((previousTags) =>
+                  setSelectedTags((previousTags) =>
                     previousTags.filter((tag) => tag.id !== selectedTag.id),
                   );
                 }}

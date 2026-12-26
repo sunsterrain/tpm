@@ -11,14 +11,12 @@ export function ArchivedChatsButton({ onViewArchivedChats }) {
         <Trans id="-Lpf4M" /* Archived Chats */ />
       </Heading>
       <SettingsSmallButton
+        icon={<ArchivedChatsIcon aria-hidden="true" />}
         data-element-id="settings-archived-chats-view-button"
         type="button"
         onClick={onViewArchivedChats}
       >
-        <ArchivedChatsIcon aria-hidden="true" />
-        <span>
-          <Trans id="f9_4E5" /* View Archived Chats */ />
-        </span>
+        <Trans id="f9_4E5" /* View Archived Chats */ />
       </SettingsSmallButton>
     </Stack>
   );

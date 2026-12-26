@@ -1,3 +1,4 @@
+import { downloadBlob } from "../../../shared/utils/downloadFile.js";
 import { IS_TYPINGMIND_MAC_APP } from "../../../shared/utils/browser.js";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
@@ -60,13 +61,6 @@ export async function exportChats({ chatStoreRef, serverHostConfig }, chatIDs) {
     const blob = new Blob([JSON.stringify(exportData)], {
       type: "application/json",
     });
-    const objectUrl = URL.createObjectURL(blob);
-    const downloadLink = document.createElement("a");
-    downloadLink.setAttribute("href", objectUrl);
-    downloadLink.setAttribute("download", fileName);
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    downloadLink.remove();
-    URL.revokeObjectURL(objectUrl);
+    downloadBlob({ blob, fileName });
   }
 }

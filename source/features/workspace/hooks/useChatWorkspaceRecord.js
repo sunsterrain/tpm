@@ -89,7 +89,7 @@ export function useChatWorkspaceRecord({
       window.localStorage.setItem("TM_crossTabLastSynced", new Date().getTime());
     }
   }, []);
-  const handleScheduleSync = useCallback(
+  const setChatsArchived = useCallback(
     async (items, isArchived = true) => {
       mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
@@ -138,7 +138,7 @@ export function useChatWorkspaceRecord({
   );
   return {
     recordResultCallback: mergeUpdatedChats,
-    setChatsArchived: handleScheduleSync,
+    setChatsArchived,
     refreshChats,
     record: sidebarColorVariables,
     verifyLicenseKeyRef,

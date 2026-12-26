@@ -1,3 +1,4 @@
+import { downloadBlob } from "../../shared/utils/downloadFile.js";
 import * as Jszip from "jszip";
 import { v4 as uuidv4 } from "uuid";
 import { collectSyncedBlobs } from "../../services/storage/ChatStorage.js";
@@ -153,14 +154,7 @@ export class ZipBatchWriter {
   }
   async download({ filename, onProgress }) {
     const blob = await this.generateZipStreaming(onProgress);
-    const objectUrl = URL.createObjectURL(blob);
-    const downloadLink = document.createElement("a");
-    downloadLink.href = objectUrl;
-    downloadLink.download = filename || this.filename;
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    document.body.removeChild(downloadLink);
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1e3);
+    downloadBlob({ blob, fileName: filename || this.filename, revokeDelay: 1000 });
   }
   _isCompressedType(mimeType) {
     return [

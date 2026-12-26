@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { secretEditButtonClasses } from "./providerSettingsConstants.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
@@ -37,10 +38,11 @@ export function ProviderSettingsSecretEditButton({
           disabled={disabled}
           onClick={() => onChange("")}
           className={joinClassNames("shrink-0 -me-2", secretEditButtonClasses)}
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "ePK91l" /* Edit */,
-          })}
+          {...tooltip(
+            _({
+              id: "ePK91l" /* Edit */,
+            }),
+          )}
           aria-label={_({
             id: "ePK91l" /* Edit */,
           })}

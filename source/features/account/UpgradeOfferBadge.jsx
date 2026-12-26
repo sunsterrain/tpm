@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { GemIcon } from "../../shared/icons/GemIcon.jsx";
 import { useDismissedUpgradeOfferPromotionIDs } from "./accountPreferences.js";
@@ -37,8 +38,10 @@ export function UpgradeOfferBadge({ hostConfig, licenseVerified, licensePlan, se
         })
       : null;
   const hosted = IS_SELF_HOSTED_BUILD || hostConfig.hosted || hostConfig.managed;
-  const isMissing = !!dismissedUpgradeOfferPromotionIDs?.[promotionId];
-  if (!(promotionUpgradePrice && licenseVerified === true && isOwnApp && !hosted && !isMissing))
+  const isOfferDismissed = !!dismissedUpgradeOfferPromotionIDs?.[promotionId];
+  if (
+    !(promotionUpgradePrice && licenseVerified === true && isOwnApp && !hosted && !isOfferDismissed)
+  )
     return null;
   const price = `$${formatPrice(promotionUpgradePrice.price)}`;
   return (
@@ -80,10 +83,11 @@ export function UpgradeOfferBadge({ hostConfig, licenseVerified, licensePlan, se
         aria-label={_({
           id: "yz7wBu" /* Close */,
         })}
-        data-tooltip-id="global"
-        data-tooltip-content={_({
-          id: "yz7wBu" /* Close */,
-        })}
+        {...tooltip(
+          _({
+            id: "yz7wBu" /* Close */,
+          }),
+        )}
         onClick={() =>
           setDismissedUpgradeOfferPromotionIDs((previousDismissedUpgradeOfferPromotionIDs) => ({
             ...(previousDismissedUpgradeOfferPromotionIDs || {}),

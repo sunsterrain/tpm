@@ -102,7 +102,7 @@ export function WebsearchCallsBlockView({ calls }) {
   const { i18n, _ } = useLingui();
   const items = Array.isArray(calls) ? calls.filter(Boolean) : [];
   if (!items.length) return null;
-  const found =
+  const webSearchTool =
     (getProviderTools() || []).find(
       (providerTool) => providerTool.providerToolID === "PROVIDER_WEB_SEARCH",
     ) || null;
@@ -125,11 +125,11 @@ export function WebsearchCallsBlockView({ calls }) {
         return (
           <SearchWebRow key={item?.id || `${index}:${query || description}`}>
             <IconTile>
-              <PluginIcon size="extra-small" plugin={found} />
+              <PluginIcon size="extra-small" plugin={webSearchTool} />
             </IconTile>
             <ToolCallSummaryRow>
               <Text weight="semibold">
-                {found?.title || <Trans id="waaE9P" /* Search Web */ />}
+                {webSearchTool?.title || <Trans id="waaE9P" /* Search Web */ />}
               </Text>
               <Text
                 style={{

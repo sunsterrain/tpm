@@ -3,7 +3,6 @@ import { Column } from "../../../shared/ui/Column.jsx";
 import { formLabelClasses, modelInputClasses } from "../modelsHelpers.js";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
-import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { OpenRouterModelList } from "../OpenRouterModelList.jsx";
 import { RequiredLabel } from "../ui/RequiredLabel.jsx";
 import { InlineHelpIcon } from "../ui/InlineHelpIcon.jsx";
@@ -45,16 +44,14 @@ export function OpenRouterApiKeyStep({
             }}
           />
           <ThemedButton
+            loading={isDisabled}
             data-element-id="custom-model-openrouter-load-button"
             onClick={importOpenRouterModels}
             disabled={isDisabled || !openRouterAPIKey}
             height="11"
             className="flex-shrink-0"
           >
-            {isDisabled ? <LoadingSpinner /> : null}
-            <span>
-              <Trans id="q9j23-" /* Check API Key */ />
-            </span>
+            <Trans id="q9j23-" /* Check API Key */ />
           </ThemedButton>
         </Column>
         <MutedHintRow>

@@ -46,48 +46,43 @@ export function ChatTitleMenuContainer({
         >
           <MenuItem>
             <ChatTitleMenuItem
+              icon={<EditPencilIcon className="w-[18px] h-[18px]" />}
               data-element-id="chat-title-edit-menu-item"
               onClick={() => {
                 onEditChatTitle?.();
               }}
             >
-              <EditPencilIcon className="w-[18px] h-[18px]" />
-              <span>
-                <Trans id="ZBdbv9" /* Edit title */ />
-              </span>
+              <Trans id="ZBdbv9" /* Edit title */ />
             </ChatTitleMenuItem>
           </MenuItem>
           {isChatFeatureEnabled("actionButtons.share", chatFeatures) ? (
             <MenuItem>
               <ChatTitleMenuItem
+                icon={<ShareNodesIcon className="w-[18px] h-[18px]" />}
                 data-element-id="chat-title-share-menu-item"
                 onClick={() => {
                   onShareChat?.();
                 }}
               >
-                <ShareNodesIcon className="w-[18px] h-[18px]" />
-                <span>
-                  <Trans id="Z8lGw6" /* Share */ />
-                </span>
+                <Trans id="Z8lGw6" /* Share */ />
               </ChatTitleMenuItem>
             </MenuItem>
           ) : null}
           <MenuItem>
             <ChatTitleMenuItem
+              icon={<DocumentExportIcon className="w-[18px] h-[18px]" />}
               data-element-id="chat-title-export-menu-item"
               onClick={() => {
                 onExportChat?.();
               }}
             >
-              <DocumentExportIcon className="w-[18px] h-[18px]" />
-              <span>
-                <Trans id="GS-Mus" /* Export */ />
-              </span>
+              <Trans id="GS-Mus" /* Export */ />
             </ChatTitleMenuItem>
           </MenuItem>
           <DividerBlock />
           <MenuItem as="div">
             <ConfirmationButton
+              icon={<TrashIcon className="w-[18px] h-[18px]" />}
               data-element-id="chat-title-delete-menu-item"
               onConfirmed={(event) => {
                 onDeleteChat?.();
@@ -115,10 +110,7 @@ export function ChatTitleMenuContainer({
                 </span>
               )}
             >
-              <TrashIcon className="w-[18px] h-[18px]" />
-              <span>
-                <Trans id="cnGeoo" /* Delete */ />
-              </span>
+              <Trans id="cnGeoo" /* Delete */ />
             </ConfirmationButton>
           </MenuItem>
         </ChatHeaderMenuPanel>

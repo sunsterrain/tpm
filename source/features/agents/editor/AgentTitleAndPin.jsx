@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
@@ -54,16 +55,15 @@ export function AgentTitleAndPin({
           <IconButton
             data-element-id="agents-editor-pin-button"
             onClick={() => setPinned(!pinned)}
-            data-tooltip-id="global"
-            data-tooltip-content={
+            {...tooltip(
               pinned
                 ? _({
                     id: "Vl0t8k" /* Unpin this AI agent on the main page */,
                   })
                 : _({
                     id: "NGcwCb" /* Pin this AI agent on the main page */,
-                  })
-            }
+                  }),
+            )}
             rounded="sm"
             transition="all"
             padding="icon"

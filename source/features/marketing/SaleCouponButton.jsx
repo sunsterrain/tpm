@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Trans, useLingui } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { PricingSaleCopyCodeButton } from "./PricingSaleCopyCodeButton.jsx";
@@ -37,15 +38,16 @@ export function CouponCodeCopyButton({ code }) {
           code,
         },
       })}
-      data-tooltip-id="global"
-      data-tooltip-content={_(
-        isCopied
-          ? {
-              id: "6V3Ea3" /* Copied */,
-            }
-          : {
-              id: "oRH1PC" /* Copy code */,
-            },
+      {...tooltip(
+        _(
+          isCopied
+            ? {
+                id: "6V3Ea3" /* Copied */,
+              }
+            : {
+                id: "oRH1PC" /* Copy code */,
+              },
+        ),
       )}
     >
       <span

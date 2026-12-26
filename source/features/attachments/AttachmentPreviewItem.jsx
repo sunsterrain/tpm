@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import {
   AttachmentAndImageViewerAttachmentItem,
   AttachmentImageFrame,
@@ -75,10 +76,11 @@ export function AttachmentPreviewItem({
       ) : null}
       {showError ? (
         <AttachmentImageWarning
-          data-tooltip-id="global"
-          data-tooltip-content={translate({
-            id: "YAbrGo" /* This attachment is not synced to the cloud */,
-          })}
+          {...tooltip(
+            translate({
+              id: "YAbrGo" /* This attachment is not synced to the cloud */,
+            }),
+          )}
         >
           <WarningTriangleIcon className="h-4 w-4" />
         </AttachmentImageWarning>

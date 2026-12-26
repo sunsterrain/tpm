@@ -34,6 +34,7 @@ export function ResponseMoreMenuItems({ moreMenuItems, close, inlineStartPlace }
             <MenuItem key={item.id}>
               {({ focus }) => (
                 <ResponseMoreMenuItem
+                  icon={<item.Icon className="w-4 h-4" />}
                   data-element-id="response-more-menu-item"
                   data-element-key={item.id}
                   onClickCapture={(event) => {
@@ -53,8 +54,7 @@ export function ResponseMoreMenuItems({ moreMenuItems, close, inlineStartPlace }
                     item.className,
                   )}
                 >
-                  <item.Icon className={joinClassNames("w-4 h-4")} />
-                  <span>{item.label}</span>
+                  {item.label}
                 </ResponseMoreMenuItem>
               )}
             </MenuItem>

@@ -57,7 +57,7 @@ export function LicenseCostComparison() {
         <Stack position="relative" hidden className="sm:block">
           <ResponsiveGrid columns={12}>
             <ComparisonColumnHeading />
-            <TypingMindRow className={joinClassNames("col-span-5")}>
+            <TypingMindRow className="col-span-5">
               <img
                 src="/logo.png"
                 alt={""}

@@ -1,3 +1,4 @@
+import { downloadBlob } from "../../shared/utils/downloadFile.js";
 import { AttachmentViewerPanel } from "./preview/AttachmentViewerPanel.jsx";
 import { i18n } from "@lingui/core";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -126,7 +127,7 @@ function DocumentPreview({ attachment, onClose }) {
   const [href, setHref] = useState(null);
   const [downloadFailed, setDownloadFailed] = useState(false);
   const [loadStatus, setLoadStatus] = useState("loading");
-  const [isGlobalViewerOpen, setIsGlobalViewerOpen] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
   const [pageCount, setPageCount] = useState(0);
   const previewFormat = classifyPreviewFormat(attachment);
@@ -167,9 +168,8 @@ function DocumentPreview({ attachment, onClose }) {
   }, []);
   const onError = useCallback(() => setLoadStatus("error"), []);
   const onLoad = useCallback(() => setLoadStatus("loaded"), []);
-  const openPreview = async () => {
-    let objectURL;
-    setIsGlobalViewerOpen(true);
+  const downloadAttachment = async () => {
+    setIsDownloading(true);
     setDownloadFailed(false);
     try {
       const documentBlob =
@@ -177,21 +177,12 @@ function DocumentPreview({ attachment, onClose }) {
         (await fetchDocumentBlob({
           url,
         }));
-      objectURL = URL.createObjectURL(documentBlob);
-      const downloadLink = document.createElement("a");
-      downloadLink.href = objectURL;
-      downloadLink.download = documentTitle;
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      downloadLink.remove();
+      downloadBlob({ blob: documentBlob, fileName: documentTitle });
     } catch (error) {
       console.error("Failed to download attachment:", error);
       setDownloadFailed(true);
     } finally {
-      if (objectURL) {
-        URL.revokeObjectURL(objectURL);
-      }
-      setIsGlobalViewerOpen(false);
+      setIsDownloading(false);
     }
   };
   useEffect(() => {
@@ -266,8 +257,8 @@ function DocumentPreview({ attachment, onClose }) {
       isSourceShown={isSourceShown}
       href={href}
       isFileLoaded={isFileLoaded}
-      openPreview={openPreview}
-      isGlobalViewerOpen={isGlobalViewerOpen}
+      downloadAttachment={downloadAttachment}
+      isDownloading={isDownloading}
       onClose={onClose}
       downloadFailed={downloadFailed}
       loading={loading}

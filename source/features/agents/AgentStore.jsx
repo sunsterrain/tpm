@@ -22,8 +22,8 @@ import { StoreFilterLink } from "../../shared/ui/buttons/StoreFilterLink.jsx";
 export function AgentStore({ onSelected, installedIDs }) {
   const { _ } = useLingui();
   const builtInAgents = useMemo(() => getBuiltInAgents(), []);
-  const [elevenAPIKey, setElevenAPIKey] = useState("");
-  const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
+  const [searchText, setSearchText] = useState("");
+  const debouncedValue = useDebouncedValue(searchText, 300);
   const matchingAgents = useMemo(
     () => filterAgentsBySearch(builtInAgents, debouncedValue),
     [debouncedValue, builtInAgents],
@@ -31,16 +31,16 @@ export function AgentStore({ onSelected, installedIDs }) {
   const agentsByCategory = useMemo(() => {
     const total = matchingAgents.reduce((accumulator, item) => {
       (item.categories || []).forEach((category) => {
-        let found = accumulator.find((group) => group.id === category);
-        if (!found) {
-          found = {
+        let categoryGroup = accumulator.find((group) => group.id === category);
+        if (!categoryGroup) {
+          categoryGroup = {
             id: category,
             title: category,
             data: [],
           };
-          accumulator.push(found);
+          accumulator.push(categoryGroup);
         }
-        found.data.push(item);
+        categoryGroup.data.push(item);
       });
       return accumulator;
     }, []);
@@ -86,13 +86,13 @@ export function AgentStore({ onSelected, installedIDs }) {
               placeholder={_({
                 id: "NQ-qi8" /* Search agents... */,
               })}
-              value={elevenAPIKey}
-              onChange={(event) => setElevenAPIKey(event.target.value)}
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
             />
           </SplitRow>
         )}
         <AgentStoreResults
-          elevenAPIKey={elevenAPIKey}
+          searchText={searchText}
           matchingAgents={matchingAgents}
           agentsByCategory={agentsByCategory}
           installedIDs={installedIDs}

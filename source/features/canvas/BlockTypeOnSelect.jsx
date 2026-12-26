@@ -13,7 +13,7 @@ import {
 
 export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
   const blockTypeOptions = getBlockTypeOptions();
-  const found =
+  const selectedBlockType =
     blockTypeOptions.find((blockTypeOption) => blockTypeOption.type === blockType) ||
     blockTypeOptions[0];
   return (
@@ -28,9 +28,9 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
             data-tooltip-id={open ? undefined : "global"}
             data-tooltip-content={`${i18n._({
               id: "_fn1Fe" /* Text style */,
-            })}: ${found.label}`}
+            })}: ${selectedBlockType.label}`}
           >
-            <BlockTypeSymbol>{found.symbol}</BlockTypeSymbol>
+            <BlockTypeSymbol>{selectedBlockType.symbol}</BlockTypeSymbol>
             <TinyChevronDown />
           </TextStyleMenuButton>
           <EditorMenuPanel modal={false} portal={true} anchor="bottom start" width="44">
@@ -39,10 +39,10 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
                 <BlockTypeOptionButton
                   type="button"
                   onClick={() => onSelect(blockTypeOption.type)}
-                  fill={found.type === blockTypeOption.type ? "grayDim" : undefined}
+                  fill={selectedBlockType.type === blockTypeOption.type ? "grayDim" : undefined}
                 >
                   <span className={blockTypeOption.preview}>{blockTypeOption.label}</span>
-                  {found.type === blockTypeOption.type ? (
+                  {selectedBlockType.type === blockTypeOption.type ? (
                     <CheckIcon className="h-3.5 w-3.5 shrink-0" />
                   ) : null}
                 </BlockTypeOptionButton>

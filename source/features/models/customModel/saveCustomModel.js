@@ -12,11 +12,11 @@ export async function saveCustomModel(
     onAdd,
     onClose,
     onUpdate,
-    setEnabled,
+    setUsesTypingMindProxy,
     setCapabilitiesAutoCheck,
-    setRecord,
-    setSrc,
-    setState,
+    setModelPricingEntry,
+    setIconUrl,
+    setCustomModelID,
     setExternalImageURLSupported,
     setProxyExpiryHours,
     setEndpoint,
@@ -25,18 +25,18 @@ export async function saveCustomModel(
     setUseProxy,
     setFilteredHeaderRows,
     setBodyRows,
-    setText,
+    setErrorMessage,
     setCustomModelDescription,
     setContextLength,
     setModelID,
-    id,
+    entryMethodID,
     endpoint,
     apiType,
     modelID,
   },
   customModelTestingOptions,
 ) {
-  if (id === "import-json") {
+  if (entryMethodID === "import-json") {
     await onAdd([
       {
         ...customModelTestingOptions,
@@ -63,10 +63,10 @@ export async function saveCustomModel(
         },
       ]);
     }
-    setState("");
+    setCustomModelID("");
     setModelTitle("");
     setCustomModelDescription("");
-    setSrc("");
+    setIconUrl("");
     setEndpoint("");
     setModelID("");
     setApiType("openai");
@@ -76,18 +76,18 @@ export async function saveCustomModel(
     setFilteredHeaderRows([]);
     setBodyRows([]);
     setExternalImageURLSupported(true);
-    setRecord({
+    setModelPricingEntry({
       prompt: "",
       completion: "",
       cache_creation: "",
       cache_read: "",
     });
     setCapabilitiesAutoCheck(isAutoCheckInitiallyOn);
-    setEnabled(false);
+    setUsesTypingMindProxy(false);
     setProxyExpiryHours(null);
     onClose?.();
   } else
-    setText(
+    setErrorMessage(
       _({
         id: "wwrAsK" /* Please fill in all required fields */,
       }),

@@ -1,9 +1,9 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ClockDottedIcon } from "../../shared/icons/ClockDottedIcon.jsx";
 import { ClockHistoryIcon } from "../../shared/icons/ClockHistoryIcon.jsx";
 import { useNewBackgroundBadgeClosed } from "../settings/appearancePreferences.js";
 import { i18n } from "@lingui/core";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { ComposerToggleButton } from "../../shared/ui/buttons/ComposerToggleButton.jsx";
 
 export function BackgroundModeButton({
@@ -24,16 +24,15 @@ export function BackgroundModeButton({
       }}
       data-element-id="toggle-thinking-button"
       variant={enableBackgroundMode ? "tinted" : "menu"}
-      data-tooltip-content={
+      {...tooltip(
         enableBackgroundMode
           ? i18n._({
               id: "ouEPKC" /* Disable background mode */,
             })
           : i18n._({
               id: "s6PV49" /* Enable background mode */,
-            })
-      }
-      data-tooltip-id="global"
+            }),
+      )}
       aria-pressed={!!enableBackgroundMode}
       aria-label={i18n._({
         id: "nP2rcq" /* Toggle background mode */,
@@ -49,9 +48,9 @@ export function BackgroundModeButton({
             })}
       </ScreenReaderText>
       {enableBackgroundMode ? (
-        <ClockHistoryIcon className={joinClassNames("w-5 h-5 flex-shrink-0")} />
+        <ClockHistoryIcon className="w-5 h-5 flex-shrink-0" />
       ) : (
-        <ClockDottedIcon className={joinClassNames("w-5 h-5 flex-shrink-0")} />
+        <ClockDottedIcon className="w-5 h-5 flex-shrink-0" />
       )}
     </ComposerToggleButton>
   );

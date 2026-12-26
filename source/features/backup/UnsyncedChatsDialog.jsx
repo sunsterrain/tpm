@@ -173,14 +173,13 @@ export function UnsyncedChatsDialog({ open, setOpen, onChatSelected, onExportCha
         </ThemedButton>
         {hasUnsyncedChats ? (
           <ThemedButton
+            loading={isExporting}
+            icon={<ArrowUpIcon className="w-4 h-4" />}
             data-element-id="unsynced-chats-export-button"
             onClick={exportUnsyncedChats}
             disabled={isExporting || isLoading}
           >
-            {isExporting ? <LoadingSpinner /> : <ArrowUpIcon className="w-4 h-4" />}
-            <span>
-              <Trans id="_j9Vjn" /* Export Backup */ />
-            </span>
+            <Trans id="_j9Vjn" /* Export Backup */ />
           </ThemedButton>
         ) : null}
       </DialogButtonRow>

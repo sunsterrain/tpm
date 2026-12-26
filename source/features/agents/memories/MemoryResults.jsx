@@ -30,7 +30,7 @@ export function MemoryResults({
   getScope,
   setMemory,
   memoryDetailsByID,
-  handleScheduleSync,
+  deleteMemory,
   memory,
 }) {
   return (
@@ -113,7 +113,7 @@ export function MemoryResults({
                   noShrink
                   tone="error"
                   underlineOnHover
-                  onConfirmed={() => handleScheduleSync(item)}
+                  onConfirmed={() => deleteMemory(item)}
                 >
                   <Trans id="cnGeoo" /* Delete */ />
                 </ConfirmationButton>

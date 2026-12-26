@@ -1,3 +1,4 @@
+import { createEmptyHeaderRow } from "./useMcpConnectionForm.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -6,14 +7,13 @@ import { ConnectionSecretInput } from "./ui/ConnectionSecretInput.jsx";
 import { RemoveTextButton } from "../../shared/ui/buttons/RemoveTextButton.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { McpNewHeaderAddButton } from "./McpConnectionFormElements.jsx";
-import { v4 as uuidv4 } from "uuid";
 
 export function McpCustomHeadersFields({
   hasCustomHeaders,
   setHasCustomHeaders,
   locked,
   headerRows,
-  updateItems,
+  updateHeaderRow,
   setHeaderRows,
 }) {
   const { _: translate } = useLingui();
@@ -47,7 +47,7 @@ export function McpCustomHeadersFields({
                 data-element-id="mcp-new-header-name-input"
                 type="text"
                 value={headerRow.key}
-                onChange={(event) => updateItems(index, "key", event.target.value)}
+                onChange={(event) => updateHeaderRow(index, "key", event.target.value)}
                 placeholder={translate({
                   id: "HUk3sK" /* Header name */,
                 })}
@@ -57,7 +57,7 @@ export function McpCustomHeadersFields({
                 data-element-id="mcp-new-header-value-input"
                 type="text"
                 value={headerRow.value}
-                onChange={(event) => updateItems(index, "value", event)}
+                onChange={(event) => updateHeaderRow(index, "value", event)}
                 placeholder={translate({
                   id: "odaos8" /* Header value */,
                 })}
@@ -83,14 +83,7 @@ export function McpCustomHeadersFields({
             data-element-id="mcp-new-header-add-button"
             type="button"
             onClick={() => {
-              setHeaderRows([
-                ...headerRows,
-                {
-                  id: uuidv4(),
-                  key: "",
-                  value: "",
-                },
-              ]);
+              setHeaderRows([...headerRows, createEmptyHeaderRow()]);
             }}
             disabled={locked}
           >

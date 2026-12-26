@@ -72,6 +72,7 @@ export function SpeechPlayerControls({ content, onStopped, speechSettings }) {
     <CenteredRow gap="2" wrapItems>
       {playbackState.speaking && !playbackState.paused && (
         <SpeechPlayerButton
+          icon={<PauseIcon className="w-4 h-4" />}
           data-element-id="speech-player-pause-button"
           onClick={() => {
             window.speechSynthesis.pause();
@@ -79,14 +80,12 @@ export function SpeechPlayerControls({ content, onStopped, speechSettings }) {
           }}
           type="submit"
         >
-          <PauseIcon className="w-4 h-4" />
-          <span>
-            <Trans id="IgrLD_" /* Pause */ />
-          </span>
+          <Trans id="IgrLD_" /* Pause */ />
         </SpeechPlayerButton>
       )}
       {playbackState.paused && (
         <SpeechPlayerButton
+          icon={<PlaySolidIcon className="w-4 h-4" />}
           data-element-id="speech-player-resume-button"
           onClick={() => {
             window.speechSynthesis.resume();
@@ -94,14 +93,12 @@ export function SpeechPlayerControls({ content, onStopped, speechSettings }) {
           }}
           type="submit"
         >
-          <PlaySolidIcon className="w-4 h-4" />
-          <span>
-            <Trans id="v39wLo" /* Resume */ />
-          </span>
+          <Trans id="v39wLo" /* Resume */ />
         </SpeechPlayerButton>
       )}
       {playbackState.speaking && (
         <SpeechPlayerButton
+          icon={<SquareSolidIcon className="w-4 h-4" />}
           data-element-id="speech-player-stop-button"
           onClick={() => {
             window.speechSynthesis.cancel();
@@ -109,10 +106,7 @@ export function SpeechPlayerControls({ content, onStopped, speechSettings }) {
           }}
           type="submit"
         >
-          <SquareSolidIcon className="w-4 h-4" />
-          <span>
-            <Trans id="ygCKqB" /* Stop */ />
-          </span>
+          <Trans id="ygCKqB" /* Stop */ />
         </SpeechPlayerButton>
       )}
     </CenteredRow>

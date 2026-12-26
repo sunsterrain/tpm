@@ -23,7 +23,8 @@ export function SettingsNavigation({ sections = [] }) {
   );
   const [isMobile, setIsMobile] = useState(false);
   const [openSections, setOpenSections] = useState({});
-  const found = sections.find((section) => section.id === activeSection?.id) || activeSection;
+  const currentSection =
+    sections.find((section) => section.id === activeSection?.id) || activeSection;
   useEffect(() => {
     function handleResize() {
       setIsMobile(window.innerWidth < 768);
@@ -101,9 +102,11 @@ export function SettingsNavigation({ sections = [] }) {
       </Stack>
       {isMobile ? null : (
         <Stack fullWidth minZero>
-          {found?.hideLabel ? null : <h1 className="text-xl font-bold mb-2">{found?.label}</h1>}
-          <div data-element-id="settings-section-panel" data-element-key={found?.id}>
-            {found?.renderSection?.()}
+          {currentSection?.hideLabel ? null : (
+            <h1 className="text-xl font-bold mb-2">{currentSection?.label}</h1>
+          )}
+          <div data-element-id="settings-section-panel" data-element-key={currentSection?.id}>
+            {currentSection?.renderSection?.()}
           </div>
         </Stack>
       )}

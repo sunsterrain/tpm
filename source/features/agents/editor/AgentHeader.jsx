@@ -71,14 +71,12 @@ export function AgentHeader({
             </ThemedButton>
           ) : (
             <ThemedButton
+              loading={isGeneratingFields || isUpdating}
               data-element-id="save-ai-character-button"
               onClick={handleSaveAgent}
               disabled={isGeneratingFields || isUpdating || isAvatarUploading || isLoadingLimits}
             >
-              {isGeneratingFields || isUpdating ? <LoadingSpinner /> : null}
-              <span>
-                <Trans id="tfDRzk" /* Save */ />
-              </span>
+              <Trans id="tfDRzk" /* Save */ />
             </ThemedButton>
           )}
           <ThemedButton

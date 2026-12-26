@@ -1,15 +1,14 @@
+import { AdminMenuItem } from "./ui/AdminMenuItem.jsx";
 import { MoreVerticalFilledIcon } from "../../shared/icons/MoreVerticalFilledIcon.jsx";
 import { AccountIcon, UserEditIcon, PowerIcon } from "../../shared/icons/libraryIcons.js";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { Trans } from "@lingui/react";
-import { MenuItem } from "@headlessui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { AccountMenuPanel } from "../../shared/ui/menus/AccountMenuPanel.jsx";
-import { AdminMenuButton } from "./ui/AdminMenuButton.jsx";
 import {
   AdminAccountBadge,
   AdminAccountMenu,
@@ -66,42 +65,28 @@ export function AdminAccountSummary({ setOpenOrgUserProfilePopup }) {
             className="-top-1/2"
           >
             <Stack px="1" py="1">
-              <MenuItem>
-                {({ focus }) => (
-                  <AdminMenuButton
-                    data-element-id="admin-account-edit-info-menu-item"
-                    position="relative"
-                    className={`${focus ? "bg-blue-600 text-white" : "text-gray-900"} group space-x-2 ps-2 pe-3 py-2`}
-                    onClick={() => setOpenOrgUserProfilePopup(true)}
-                  >
-                    <UserEditIcon className="w-4 h-4" />
-                    <span>
-                      <Trans id="Dx6IaP" /* Edit Info */ />
-                    </span>
-                    {user.profile?.firstName && user.profile?.lastName ? null : (
-                      <AdminAlertPingDot />
-                    )}
-                  </AdminMenuButton>
-                )}
-              </MenuItem>
-              <MenuItem>
-                {({ focus }) => (
-                  <AdminMenuButton
-                    data-element-id="admin-account-logout-menu-item"
-                    onClick={() => {
-                      if (window.confirm("Are you sure you want to logout?")) {
-                        logout();
-                      }
-                    }}
-                    className={`${focus ? "bg-blue-600 text-white" : "text-gray-900"} group space-x-2 ps-2 pe-3 py-2`}
-                  >
-                    <PowerIcon className="w-4 h-4" />
-                    <span>
-                      <Trans id="nOhz3x" /* Logout */ />
-                    </span>
-                  </AdminMenuButton>
-                )}
-              </MenuItem>
+              <AdminMenuItem
+                data-element-id="admin-account-edit-info-menu-item"
+                position="relative"
+                onClick={() => setOpenOrgUserProfilePopup(true)}
+              >
+                <UserEditIcon className="w-4 h-4" />
+                <span>
+                  <Trans id="Dx6IaP" /* Edit Info */ />
+                </span>
+                {user.profile?.firstName && user.profile?.lastName ? null : <AdminAlertPingDot />}
+              </AdminMenuItem>
+              <AdminMenuItem
+                icon={<PowerIcon className="w-4 h-4" />}
+                data-element-id="admin-account-logout-menu-item"
+                onClick={() => {
+                  if (window.confirm("Are you sure you want to logout?")) {
+                    logout();
+                  }
+                }}
+              >
+                <Trans id="nOhz3x" /* Logout */ />
+              </AdminMenuItem>
             </Stack>
           </AccountMenuPanel>
         </PopTransition>

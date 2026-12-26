@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -119,6 +120,7 @@ export function McpServerConfigField({ details = {}, setDetails, variables, disa
       {stableStringify(parsedJson) !== stableStringify(details?.serverConfig || "") ? (
         <WrappingRow align="center" gap="2">
           <ThemedButton
+            icon={<CheckIcon className="w-4 h-4" />}
             data-element-id="plugins-mcp-config-save-button"
             onClick={() => {
               setDetails({
@@ -127,23 +129,20 @@ export function McpServerConfigField({ details = {}, setDetails, variables, disa
               });
             }}
             type="submit"
-            data-tooltip-id="global"
-            data-tooltip-content={
+            {...tooltip(
               handleParser
                 ? ""
                 : _({
                     id: "JuQIKl" /* Invalid MCP server config */,
-                  })
-            }
+                  }),
+            )}
             disabled={disabled || !handleParser}
             text="sm"
           >
-            <CheckIcon className="w-4 h-4" />
-            <span>
-              <Trans id="tfDRzk" /* Save */ />
-            </span>
+            <Trans id="tfDRzk" /* Save */ />
           </ThemedButton>
           <ThemedButton
+            icon={<CloseIcon className="w-4 h-4" />}
             data-element-id="plugins-mcp-config-discard-button"
             theme="light-slate"
             onClick={() => {
@@ -152,10 +151,7 @@ export function McpServerConfigField({ details = {}, setDetails, variables, disa
             disabled={disabled}
             text="sm"
           >
-            <CloseIcon className="w-4 h-4" />
-            <span>
-              <Trans id="3EbjfR" /* Discard changes */ />
-            </span>
+            <Trans id="3EbjfR" /* Discard changes */ />
           </ThemedButton>
         </WrappingRow>
       ) : null}

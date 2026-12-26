@@ -1,4 +1,3 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { v4 as uuidv4 } from "uuid";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
@@ -25,9 +24,9 @@ export const TrainingDataFileUploader = memo(function ({
     setIsUploading(true);
     try {
       const map = new Map();
-      const isMissing = storeAsMemoryBlob && !forceUploadFile;
+      const keepsBlobInMemory = storeAsMemoryBlob && !forceUploadFile;
       const items = await filesToAttachments(event.target.files, {
-        saveBlob: isMissing
+        saveBlob: keepsBlobInMemory
           ? async ({ id, blob }) => {
               map.set(id, URL.createObjectURL(blob));
             }
@@ -55,7 +54,7 @@ export const TrainingDataFileUploader = memo(function ({
         );
       }
       let filesToUpload = items;
-      if (isMissing) {
+      if (keepsBlobInMemory) {
         filesToUpload = items.map((item) => {
           if (item instanceof Error) return item;
           const memoryBlobURL = map.get(item.metadata?.localBlobID);
@@ -124,15 +123,14 @@ export const TrainingDataFileUploader = memo(function ({
   return (
     <>
       <AdminTrainingDataAddFilesButton
+        loading={isUploading}
+        icon={<PaperclipIcon className="w-5 h-5" />}
         data-element-id="admin-training-data-add-files-button"
         disabled={disabled || isUploading}
         cursor={isUploading ? "default" : "pointer"}
         onClick={() => inputRef.current?.click()}
       >
-        {isUploading ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
-        <span>
-          <Trans id="Vhdpu5" /* Select files */ />
-        </span>
+        <Trans id="Vhdpu5" /* Select files */ />
       </AdminTrainingDataAddFilesButton>
       <HiddenInput
         data-element-id="admin-training-data-file-input"

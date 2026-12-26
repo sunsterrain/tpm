@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ClipboardIcon } from "../../shared/icons/ClipboardIcon.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
@@ -50,9 +51,9 @@ import {
 
 export function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
   const { _ } = useLingui();
-  const isMissing = !plugin?.hideUsageInUserConversation;
+  const showsPluginName = !plugin?.hideUsageInUserConversation;
   const title =
-    (isMissing && plugin?.title) ||
+    (showsPluginName && plugin?.title) ||
     _({
       id: "xdkqLV" /* Artifact */,
     });
@@ -60,7 +61,7 @@ export function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
   return (
     <ArtifactCard data-element-id="artifact-card-button" type="button" onClick={onClick}>
       <ArtifactIconTile>
-        {isMissing ? (
+        {showsPluginName ? (
           <PluginIcon plugin={plugin} size="regular" />
         ) : (
           <ModularGridIcon className="h-6 w-6" />
@@ -543,11 +544,11 @@ function ArtifactStatusIcon({ status }) {
 
 function getStatus({ content, callID }) {
   if (!Array.isArray(content) || !callID) return RUNNING_STATUS;
-  const found = content.find(
+  const callOutput = content.find(
     (item) => item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && item?.callID === callID,
   );
-  if (!found) return RUNNING_STATUS;
-  const output = found.output;
+  if (!callOutput) return RUNNING_STATUS;
+  const output = callOutput.output;
   return output?.stderr ? "error" : "finished";
 }
 
@@ -565,7 +566,7 @@ export function ToolCodeBlock({ block, content }) {
     content,
     callID: block?.id,
   });
-  const found =
+  const codeExecutionTool =
     (getProviderTools() || []).find(
       (providerTool) => providerTool.providerToolID === "PROVIDER_CODE_EXECUTION",
     ) || null;
@@ -580,11 +581,11 @@ export function ToolCodeBlock({ block, content }) {
           className={`w-3 h-3 text-gray-400 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
         />
         <IconTile>
-          <PluginIcon size="extra-small" plugin={found} />
+          <PluginIcon size="extra-small" plugin={codeExecutionTool} />
         </IconTile>
         <ToolCallSummaryRow>
           <InlineRow weight="semibold" gap="1">
-            {found?.title || <Trans id="tyxkc0" /* Code Execution */ />}
+            {codeExecutionTool?.title || <Trans id="tyxkc0" /* Code Execution */ />}
             <ArtifactStatusIcon status={status} />
           </InlineRow>
           {isExpanded ? null : (
@@ -615,10 +616,11 @@ export function ToolCodeBlock({ block, content }) {
                 }),
               );
             }}
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "NmPNJJ" /* Copy code */,
-            })}
+            {...tooltip(
+              _({
+                id: "NmPNJJ" /* Copy code */,
+              }),
+            )}
           >
             <ClipboardIcon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
           </ProviderToolCallCopyButton>

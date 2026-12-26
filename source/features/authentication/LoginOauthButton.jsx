@@ -6,6 +6,15 @@ export function LoginOauthButton({ connection }) {
   return (
     <Stack mt="4" textAlign="center" mx="auto">
       <ThemedButton
+        icon={
+          connection.iconURL ? (
+            <img
+              className="w-5 h-5 rounded-full overflow-hidden"
+              src={connection.iconURL}
+              alt={connection.name}
+            />
+          ) : null
+        }
         data-element-id="login-oauth-button"
         data-element-key={connection.id}
         fullWidth
@@ -18,21 +27,12 @@ export function LoginOauthButton({ connection }) {
           window.location.href = text;
         }}
       >
-        {connection.iconURL ? (
-          <img
-            className="w-5 h-5 rounded-full overflow-hidden"
-            src={connection.iconURL}
-            alt={connection.name}
-          />
-        ) : null}
-        <span>
-          <Trans
-            id="e_ToF5"
-            /* Sign in with {0} */ values={{
-              0: connection.name,
-            }}
-          />
-        </span>
+        <Trans
+          id="e_ToF5"
+          /* Sign in with {0} */ values={{
+            0: connection.name,
+          }}
+        />
       </ThemedButton>
     </Stack>
   );

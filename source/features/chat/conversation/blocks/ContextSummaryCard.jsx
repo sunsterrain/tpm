@@ -1,3 +1,4 @@
+import { tooltip } from "../../../../shared/ui/tooltip.js";
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import {
@@ -13,7 +14,7 @@ import { MessageItem } from "../MessageContent.jsx";
 export function ContextSummaryCard({
   message,
   contentWidth,
-  isMissing,
+  isSummaryPending,
   _,
   showRaw,
   setShowRaw,
@@ -34,7 +35,7 @@ export function ContextSummaryCard({
       }}
     >
       <Stack weight="semibold">
-        {isMissing ? (
+        {isSummaryPending ? (
           <>
             <SummarizingSpinner />
             <Trans id="y9yTo2" /* Summarizing context... */ />
@@ -43,13 +44,14 @@ export function ContextSummaryCard({
           <span>
             <ContextSummaryIcon />
             <span
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "QodY4d" /* {0} messages from the begining of the conversation has been condensed into a summary. You... */,
-                values: {
-                  0: message.contextSummary?.summarizedMessagesCount || "Some",
-                },
-              })}
+              {...tooltip(
+                _({
+                  id: "QodY4d" /* {0} messages from the begining of the conversation has been condensed into a summary. You... */,
+                  values: {
+                    0: message.contextSummary?.summarizedMessagesCount || "Some",
+                  },
+                }),
+              )}
             >
               <Trans id="Gn62Xj" /* Context summarized */ />{" "}
             </span>
@@ -65,7 +67,7 @@ export function ContextSummaryCard({
           </span>
         )}
       </Stack>
-      {showRaw && !isMissing ? (
+      {showRaw && !isSummaryPending ? (
         <div>
           <ContextSummaryHeading>
             <Trans
@@ -75,7 +77,7 @@ export function ContextSummaryCard({
           <ContextSummaryText>{message.contextSummary?.content}</ContextSummaryText>
         </div>
       ) : null}
-      {isMissing ? null : (
+      {isSummaryPending ? null : (
         <MessageItem
           showCopy={false}
           index={index}

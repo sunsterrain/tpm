@@ -104,10 +104,10 @@ function useStaleVersionCheck({ isFirstParty, loadedSHA }) {
   }, [isFirstParty, loadedSHA]);
   useEffect(() => {
     if (!isFirstParty) return;
-    const uRL = new URL(window.location.href);
-    if (uRL.searchParams.has("v")) {
-      uRL.searchParams.delete("v");
-      window.history.replaceState(window.history.state, "", uRL.toString());
+    const parsedURL = new URL(window.location.href);
+    if (parsedURL.searchParams.has("v")) {
+      parsedURL.searchParams.delete("v");
+      window.history.replaceState(window.history.state, "", parsedURL.toString());
     }
     interval();
     let intervalID = null;
@@ -142,9 +142,9 @@ function useStaleVersionCheck({ isFirstParty, loadedSHA }) {
       emitStaleVersionBanner();
       return;
     }
-    const uRL = new URL(window.location.href);
-    uRL.searchParams.set("v", vercelGitSHA);
-    window.location.assign(uRL.toString());
+    const parsedURL = new URL(window.location.href);
+    parsedURL.searchParams.set("v", vercelGitSHA);
+    window.location.assign(parsedURL.toString());
   }, [vercelGitSHA]);
   return {
     mustReload: !!vercelGitSHA,
@@ -162,12 +162,12 @@ function StaleVersionReloadDialog() {
   const [hasReloadFailed, setHasReloadFailed] = useState(false);
   const themedButtonRef = useRef(null);
   const [dialogElement, setDialogElement] = useState(null);
-  const isMissing = mustReload && !isReloading && !hasReloadFailed;
+  const shouldReloadNow = mustReload && !isReloading && !hasReloadFailed;
   useEffect(() => {
-    if (isMissing) {
+    if (shouldReloadNow) {
       themedButtonRef.current?.focus();
     }
-  }, [isMissing]);
+  }, [shouldReloadNow]);
   useEffect(() => {
     const modalElement = dialogElement?.closest('[data-element-id="pop-up-modal"]');
     if (!mustReload || !modalElement) return;

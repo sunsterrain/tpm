@@ -1,0 +1,67 @@
+import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { Trans } from "@lingui/react";
+import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.js";
+import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
+
+import { Row } from "../../shared/ui/Row.jsx";
+import { Paragraph } from "../../shared/ui/Paragraph.jsx";
+
+/** Links to buy or recover a key and the Activate button, below the license key field. */
+export function LicenseKeyActivation({
+  recoverLink,
+  isActivating,
+  canActivate,
+  onActivate,
+  onBuyOrUpgrade,
+}) {
+  return (
+    <>
+      <Paragraph mt="4" scale="sm" tone="body">
+        <Trans
+          id="OQp4Du"
+          /* Don't have one? <0>Buy a license key</0> */ components={{
+            0: (
+              <TextLinkButton
+                data-element-id="settings-license-buy-inline-button"
+                onClick={() => {
+                  onBuyOrUpgrade?.();
+                }}
+              />
+            ),
+          }}
+        />
+      </Paragraph>
+      <Paragraph mt="1" scale="sm" tone="body">
+        <Trans id="4TQrIR" /* Lost your license key? */ />{" "}
+        <a
+          data-element-id="settings-license-recover-link"
+          className={LINK_BUTTON_CLASS}
+          href={recoverLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Trans id="XiyT-i" /* Recover license key */ />
+        </a>
+      </Paragraph>
+      <Row mt="6" justify="center" align="none">
+        <ThemedButton
+          icon={
+            isActivating ? (
+              <LoadingSpinner className="w-4 h-4" />
+            ) : (
+              <CheckIcon className="w-4 h-4" />
+            )
+          }
+          data-element-id="settings-license-activate-button"
+          size="compact"
+          disabled={isActivating || !canActivate}
+          onClick={onActivate}
+        >
+          <Trans id="FeBqGm" /* Activate license */ />
+        </ThemedButton>
+      </Row>
+    </>
+  );
+}

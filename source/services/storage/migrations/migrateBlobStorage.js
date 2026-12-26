@@ -46,13 +46,13 @@ export const migrateBlobStorage = async () => {
                   localBlobID: id,
                   type: mimeType,
                 };
-                const found = message.pluginResponse?.data?.content?.find(
+                const imagePart = message.pluginResponse?.data?.content?.find(
                   (part) => part?.image_url?.url === url,
                 );
-                if (found) {
-                  found.image_url = undefined;
-                  found.type = "tm_image_file";
-                  found.metadata = {
+                if (imagePart) {
+                  imagePart.image_url = undefined;
+                  imagePart.type = "tm_image_file";
+                  imagePart.metadata = {
                     localBlobID: id,
                     type: mimeType,
                   };

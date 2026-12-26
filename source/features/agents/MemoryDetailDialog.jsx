@@ -63,20 +63,20 @@ export function MemoryDetailDialog({ memory, open, setOpen }) {
       id: "2GT3Hf" /* Global */,
     });
   else if (memory?.scope === "agent") {
-    const found = [...(userCharacters || []), ...systemCharacters].find(
+    const memoryAgent = [...(userCharacters || []), ...systemCharacters].find(
       (item) => item?.id === memory.entityID,
     );
     text =
-      found?.title ||
-      found?.id ||
+      memoryAgent?.title ||
+      memoryAgent?.id ||
       i18n._({
         id: "Ef7StM" /* Unknown */,
       });
   } else if (memory?.scope === "project") {
-    const found = (folderList || []).find((folder) => folder?.id === memory.entityID);
+    const memoryFolder = (folderList || []).find((folder) => folder?.id === memory.entityID);
     text =
-      localizeExamplesFolderTitle(found) ||
-      found?.id ||
+      localizeExamplesFolderTitle(memoryFolder) ||
+      memoryFolder?.id ||
       i18n._({
         id: "Ef7StM" /* Unknown */,
       });

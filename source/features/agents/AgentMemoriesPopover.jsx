@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { BookIcon } from "../../shared/icons/BookIcon.jsx";
 import { useMemo, useState } from "react";
 import { MemoryDetailDialog } from "./MemoryDetailDialog.jsx";
@@ -63,10 +64,11 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
             aria-label={i18n._({
               id: "QCEzof" /* Memories */,
             })}
-            data-tooltip-id="global"
-            data-tooltip-content={i18n._({
-              id: "QCEzof" /* Memories */,
-            })}
+            {...tooltip(
+              i18n._({
+                id: "QCEzof" /* Memories */,
+              }),
+            )}
             layout="inlineCenter"
             tone="faint"
             slateOutline

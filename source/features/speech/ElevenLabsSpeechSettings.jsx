@@ -40,7 +40,7 @@ export function ElevenLabsSpeechSettings({
   setShowAdvanced,
   speechSettings,
   handleChangeSpeechSetting,
-  useOrgEndpoint,
+  isOrgAdmin,
 }) {
   const { i18n, _ } = useLingui();
   const [isTestingVoice, setIsTestingVoice] = useState(false);
@@ -61,13 +61,13 @@ export function ElevenLabsSpeechSettings({
       if (
         !elevenAPIKey &&
         !chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey &&
-        !useOrgEndpoint
+        !isOrgAdmin
       ) {
         setVoices(ElevenLabsVoiceCatalog.voices);
         return;
       }
       const response = await fetch(
-        chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey || useOrgEndpoint
+        chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey || isOrgAdmin
           ? "/api/hosted-users/voice/voices"
           : "https://api.elevenlabs.io/v1/voices",
         {

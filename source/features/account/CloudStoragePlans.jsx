@@ -1,3 +1,4 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
 import { CloudStoragePlanCard } from "./CloudStoragePlanCard.jsx";
 
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
@@ -10,7 +11,6 @@ import {
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
 import { useLingui, Trans } from "@lingui/react";
-import Cookies from "js-cookie";
 
 import { useState } from "react";
 
@@ -33,15 +33,11 @@ export function CloudStoragePlans({ showExpandControl = true }) {
     setIsStartingCheckout(true);
     setBalanceText("");
     try {
-      const response = await fetch(resolveApiOrigin() + "/api/cloud/storage/buy-more", {
-        body: JSON.stringify({
+      const response = await fetchAsCloudUser(resolveApiOrigin() + "/api/cloud/storage/buy-more", {
+        body: {
           storage,
           redirect: window.location.href,
           usePaddle,
-        }),
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
         method: "POST",
       });

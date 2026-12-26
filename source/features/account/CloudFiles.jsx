@@ -64,10 +64,10 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     toggleSelectedFile,
     changeSort,
     changePage,
-    handleScheduleSync,
+    deleteFiles,
     deleteAllFiles,
-    deleteCloudFiles,
     restoreFiles,
+    permanentlyDeleteFiles,
     changeDeletedType,
     selectedFileCount,
     isDeletingEveryFile,
@@ -149,19 +149,19 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           <CloudFilesToolbar
             showsDeletedFiles={showsDeletedFiles}
             selectedFileCount={selectedFileCount}
-            count={totalSize}
+            totalSize={totalSize}
             syncStats={syncStats}
             numberFormat={numberFormat}
             totalCount={totalCount}
             updateSelectedFiles={updateSelectedFiles}
-            handleScheduleSync={restoreFiles}
+            permanentlyDeleteFiles={permanentlyDeleteFiles}
             files={cloudFiles}
             selectedFiles={selectedFiles}
             isBusy={isBusy}
             deletingItemID={deletingItemID}
             pendingFileID={pendingFileID}
-            deleteCloudFiles={deleteCloudFiles}
-            handleDownloadFiles={handleScheduleSync}
+            restoreFiles={restoreFiles}
+            deleteFiles={deleteFiles}
             deletingFileID={deletingFileID}
             isDeletingEveryFile={isDeletingEveryFile}
             isDeleting={isDeleting}
@@ -190,14 +190,14 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             toggleSelectedFile={toggleSelectedFile}
             deletingItemID={deletingItemID}
             setDeletingItemID={setDeletingItemID}
-            handleScheduleSync={restoreFiles}
+            permanentlyDeleteFiles={permanentlyDeleteFiles}
             pendingFileID={pendingFileID}
             setPendingFileID={setPendingFileID}
-            deleteCloudFiles={deleteCloudFiles}
+            restoreFiles={restoreFiles}
             deletingFileID={deletingFileID}
             setDeletingFileID={setDeletingFileID}
-            handleDownloadFiles={handleScheduleSync}
-            count={pageIndex}
+            deleteFiles={deleteFiles}
+            pageIndex={pageIndex}
             totalCount={totalCount}
             changePage={changePage}
             pageCount={pageCount}

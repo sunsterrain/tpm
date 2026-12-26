@@ -1,11 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { defaultCloudFilesSection } from "./accountHelpers.js";
 import { DATA_TYPE_LABELS, resourceTypes } from "../backup/dataTypes.js";
-import { getApiOrigin } from "../../services/api/appUrls.js";
-import Cookies from "js-cookie";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { toast } from "react-hot-toast";
-import { i18n as CoreI18n } from "@lingui/core";
+import { createCloudFileActions, postCloudStorage } from "./cloudFileActions.js";
+
+const FILES_PER_PAGE = 50;
 
 /** The files in cloud storage: loading, sorting, paging, selecting, deleting and restoring them. */
 export function useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync }) {
@@ -98,190 +97,24 @@ export function useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync }
     });
     setIsBusy(false);
   };
-  const handleScheduleSync = async (files) => {
-    setIsBusy(true);
-    setErrorMessage(null);
-    try {
-      if (
-        !(
-          await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/delete", {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-            },
-            method: "POST",
-            body: JSON.stringify({
-              ids: files.map((item) => item.id),
-              type: dataType,
-            }),
-          })
-        ).ok
-      ) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
-        return;
-      }
-      scheduleSync();
-      loadFiles({
-        selectedType: dataType,
-      });
-      toast.success(
-        CoreI18n._({
-          id: "uNTuV6" /* Deleted successfully! */,
-        }),
-      );
-    } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
-      console.error(error);
-    } finally {
-      setIsBusy(false);
-      setSelectedFiles({});
-      setDeletingFileID(null);
-    }
-  };
-  const deleteAllFiles = async () => {
-    setIsBusy(true);
-    setErrorMessage(null);
-    setIsDeleting(true);
-    try {
-      if (
-        !(
-          await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/delete", {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-            },
-            method: "POST",
-            body: JSON.stringify({
-              isDeleteAll: true,
-              type: dataType,
-            }),
-          })
-        ).ok
-      ) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
-        return;
-      }
-      scheduleSync();
-      setPageIndex(0);
-      await loadFiles({
-        selectedType: dataType,
-        page: 0,
-      });
-      toast.success(
-        CoreI18n._({
-          id: "uNTuV6" /* Deleted successfully! */,
-        }),
-      );
-    } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
-      console.error(error);
-    } finally {
-      setIsBusy(false);
-      setIsDeleting(false);
-      setIsDeleteDialogOpen(false);
-      setSelectedFiles({});
-    }
-  };
-  const deleteCloudFiles = async (files) => {
-    setIsBusy(true);
-    setErrorMessage(null);
-    try {
-      if (
-        !(
-          await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/restore", {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-            },
-            method: "POST",
-            body: JSON.stringify({
-              ids: files.map((item) => item.id),
-              type: selectedDeletedType,
-            }),
-          })
-        ).ok
-      ) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
-        return;
-      }
-      scheduleSync();
-      const result = await loadFiles({
-        selectedType: dataType,
-        selectedDeletedType,
-      });
-      if (!result.items?.length && pageIndex > 0) {
-        setPageIndex(pageIndex - 1);
-        await loadFiles({
-          page: pageIndex - 1,
-          selectedType: dataType,
-          selectedDeletedType,
-        });
-      }
-      toast.success(
-        CoreI18n._({
-          id: "wg0w_G" /* Restored successfully! */,
-        }),
-      );
-    } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
-      console.error(error);
-    } finally {
-      setIsBusy(false);
-      setSelectedFiles({});
-    }
-  };
-  const restoreFiles = async (files) => {
-    setIsBusy(true);
-    setErrorMessage(null);
-    try {
-      if (
-        !(
-          await fetch(
-            getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage/permanent-delete",
-            {
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-              },
-              method: "POST",
-              body: JSON.stringify({
-                ids: files.map((item) => item.id),
-                type: selectedDeletedType,
-              }),
-            },
-          )
-        ).ok
-      ) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
-        return;
-      }
-      scheduleSync();
-      const result = await loadFiles({
-        selectedType: dataType,
-        selectedDeletedType,
-      });
-      if (!result.items?.length && pageIndex > 0) {
-        setPageIndex(pageIndex - 1);
-        await loadFiles({
-          page: pageIndex - 1,
-          selectedType: dataType,
-          selectedDeletedType,
-        });
-      }
-      toast.success(
-        CoreI18n._({
-          id: "WUFbV_" /* Permanently deleted! */,
-        }),
-      );
-    } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
-      console.error(error);
-    } finally {
-      setIsBusy(false);
-      setSelectedFiles({});
-      setDeletingItemID(null);
-    }
-  };
+  const { deleteFiles, deleteAllFiles, restoreFiles, permanentlyDeleteFiles } =
+    createCloudFileActions({
+      dataType,
+      selectedDeletedType,
+      pageIndex,
+      serverHostConfig,
+      i18n,
+      scheduleSync,
+      loadFiles,
+      setIsBusy,
+      setErrorMessage,
+      setSelectedFiles,
+      setPageIndex,
+      setIsDeleting,
+      setIsDeleteDialogOpen,
+      setDeletingFileID,
+      setDeletingItemID,
+    });
   function loadFiles(options = {}) {
     return fetchFiles({
       page: options.page ?? pageIndex,
@@ -293,20 +126,13 @@ export function useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync }
   const fetchFiles = async ({ page, sort, selectedType, selectedDeletedType }) => {
     try {
       setErrorMessage(null);
-      const response = await fetch(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage", {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-        },
-        method: "POST",
-        body: JSON.stringify({
-          offset: 50 * page,
-          limit: 50,
-          orderBy: sort?.sortBy,
-          orderDir: sort?.order,
-          type: selectedType,
-          deletedType: selectedType === resourceTypes.RECENTLY_DELETED ? selectedDeletedType : null,
-        }),
+      const response = await postCloudStorage(serverHostConfig, "", {
+        offset: FILES_PER_PAGE * page,
+        limit: FILES_PER_PAGE,
+        orderBy: sort?.sortBy,
+        orderDir: sort?.order,
+        type: selectedType,
+        deletedType: selectedType === resourceTypes.RECENTLY_DELETED ? selectedDeletedType : null,
       });
       if (!response.ok) throw Error("Error on getting storage data");
       const json = await response.json();
@@ -314,23 +140,13 @@ export function useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync }
       setTotalCount(json.count);
       setTotalSize(json.totalSize);
       if (selectedType === resourceTypes.RECENTLY_DELETED) {
-        const rememberLoadedPage = ({ deletedType, files, totalResult, totalSize, page, sort }) => {
-          deletedFilesRef.current[deletedType] = {
-            files,
-            totalResult,
-            totalSize,
-            page,
-            sort,
-          };
-        };
-        rememberLoadedPage({
-          deletedType: selectedDeletedType,
+        deletedFilesRef.current[selectedDeletedType] = {
           files: json.items,
           totalResult: json.count,
           totalSize: json.totalSize,
           page,
           sort,
-        });
+        };
       }
       return json;
     } catch (error) {
@@ -385,7 +201,7 @@ export function useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync }
       setConfirmText("");
     }
   }, [isDeleteDialogOpen]);
-  const pageCount = Math.ceil(totalCount / 50) - 1;
+  const pageCount = Math.ceil(totalCount / FILES_PER_PAGE) - 1;
   return {
     isBusy,
     deletingFileID,
@@ -414,10 +230,10 @@ export function useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync }
     toggleSelectedFile,
     changeSort,
     changePage,
-    handleScheduleSync,
+    deleteFiles,
     deleteAllFiles,
-    deleteCloudFiles,
     restoreFiles,
+    permanentlyDeleteFiles,
     changeDeletedType,
     selectedFileCount,
     isDeletingEveryFile,

@@ -220,6 +220,7 @@ export function AgentMemory({
             ) : null}
             <div>
               <LinkButton
+                icon={<PlusSolidIcon className="w-4 h-4" />}
                 data-element-id="ai-characters-add-training-examples"
                 onClick={() => {
                   setTrainingExamples((previousTrainingExamples) => [
@@ -235,10 +236,7 @@ export function AgentMemory({
                 layout="rowCenter"
                 gap="1"
               >
-                <PlusSolidIcon className="w-4 h-4" />
-                <span>
-                  <Trans id="N9WKcZ" /* Add New Prompt */ />
-                </span>
+                <Trans id="N9WKcZ" /* Add New Prompt */ />
               </LinkButton>
             </div>
           </>

@@ -33,11 +33,13 @@ export function useChatSelection(visibleChatIDs) {
             chatIDIndex < visibleChatIDIndex
               ? visibleChatIDs.slice(chatIDIndex, visibleChatIDIndex + 1)
               : visibleChatIDs.slice(visibleChatIDIndex, chatIDIndex + 1);
-          const isMissing = !!selectedChatIDs.find((chatID) => chatID === lastSelectedChatID);
+          const isLastChatSelected = !!selectedChatIDs.find(
+            (chatID) => chatID === lastSelectedChatID,
+          );
           let remainingItems = previousItems.filter(
             (previousItem) => !items.includes(previousItem),
           );
-          if (isMissing) {
+          if (isLastChatSelected) {
             remainingItems = [...remainingItems, ...items];
           }
           return remainingItems;

@@ -27,7 +27,7 @@ export function AgentSelector({
   size,
 }) {
   const [query, setQuery] = useState("");
-  const found =
+  const selectedAgent =
     allAgents.find((agent) => agent.id === selectedAgentID) || allAgents[0];
   const items = useMemo(
     () =>
@@ -40,7 +40,7 @@ export function AgentSelector({
   );
   return (
     <Combobox
-      value={found}
+      value={selectedAgent}
       onChange={(event) => {
         if (event) {
           setSelectedAgentID(event?.id);
@@ -57,8 +57,11 @@ export function AgentSelector({
         align="none"
       >
         <FieldLeadingOverlay>
-          {found ? (
-            <ResolvedImageAndCharacterAvatar character={found} size="size7" />
+          {selectedAgent ? (
+            <ResolvedImageAndCharacterAvatar
+              character={selectedAgent}
+              size="size7"
+            />
           ) : (
             <ResolvedImageAndCharacterAvatar size="size7" />
           )}
@@ -91,7 +94,7 @@ export function AgentSelector({
           scaleSm={size === "small" ? "sm" : undefined}
           className={joinClassNames(
             "ps-[45px]",
-            found?.id === "" ? "italic" : "",
+            selectedAgent?.id === "" ? "italic" : "",
           )}
         />
       </Row>

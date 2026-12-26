@@ -9,114 +9,50 @@ import {
   useChatPanels,
 } from "./context/composerContexts.js";
 
-import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
-import { TypingMindLogoHeading } from "../ui/TypingMindLogoHeading.jsx";
 import { MessageHistory } from "../conversation/MessageHistory.jsx";
 
-import { getToolCallsFromMessage } from "../conversation/messages.js";
-import { isChatFeatureEnabled } from "../chatFeatures.js";
-import {
-  REMARK_PLUGINS,
-  REHYPE_PLUGINS,
-  MARKDOWN_COMPONENTS,
-} from "../conversation/MessageRendering.js";
-import { MathRenderer } from "../../../shared/ui/MathRenderer.jsx";
-import { Trans } from "@lingui/react";
-import { PinnedCharacters } from "../../agents/PinnedCharacters.jsx";
-import { CurrentCharacter } from "../../agents/CurrentCharacter.jsx";
-import { DynamicContextResults } from "../../agents/DynamicContextResults.jsx";
-import { ContextLengthLimitButton } from "../../models/ContextLengthLimitButton.jsx";
-import { ApiKeyProviders } from "../../providers/ApiKeyProviders.jsx";
-
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { Row } from "../../../shared/ui/Row.jsx";
-import { ContinueChatButton } from "../ui/ContinueChatButton.jsx";
-import {
-  ChatInitialContextButton,
-  ChatSpaceMiddlePartSection,
-  CustomModelMissingNotice,
-  TemporaryChatSection,
-  WelcomeMessageColumn,
-} from "./ConversationBodyElements.jsx";
+import { ChatSpaceMiddlePartSection } from "./ConversationBodyElements.jsx";
 import { AgentWelcomeMessage } from "./AgentWelcomeMessage.jsx";
-import { PluginSignInPrompt } from "./PluginSignInPrompt.jsx";
-import { SearchKeywordList } from "./SearchKeywordList.jsx";
-import { ExampleChatNotice } from "./ExampleChatNotice.jsx";
-import { ContinueResponseButton } from "./ContinueResponseButton.jsx";
-import { ResponseErrorNotice } from "./ResponseErrorNotice.jsx";
+import { ConversationIntro } from "./ConversationIntro.jsx";
+import { ConversationNotices } from "./ConversationNotices.jsx";
 
 export function ConversationBody() {
   const {
     allPlugins,
-    allowResetCharacter,
     chatFeatures,
-    customBrandSection,
-    isLicenseRequired,
     isAnonymousUser,
-    orgForcedCharacter,
-    systemCharacters,
-    showWelcomeMessage,
-    welcomeMessage,
-    initialChatSystemMessage,
     installedModels,
-    useClientSideModel,
     canShowMultiResponseInfo,
-    usesManagedKeysOnly,
     showOpenInCodePen,
     showPlayButton,
     showKnowledgeBaseResults,
     isTextToSpeechEnabled,
     fontSize,
     contentWidth,
-    logoAlign,
-    searchEngine,
   } = useWorkspaceOptions();
-  const { onNewChatRequested, onSpeechSettingClick, setOpenBuy, setOpenCharacterList, router } =
-    useChatPageActions();
+  const { onSpeechSettingClick } = useChatPageActions();
   const {
     messages,
-    lastMessage,
     deltaMessage,
-    streamedContent,
     loading,
-    agentError,
-    agentErrorType,
-    agentErrorText,
-    isNewChat,
-    persisted,
-    isTemporaryChat,
-    canContinueResponse,
     searchTarget,
     highlightedMessageIndex,
-    skippedMessagesCount,
     lastMessageMinHeight,
     messageHistoryRef,
     chatMessagesScrollerRef,
     composerContainerRef,
-    checkIsExampleChat,
-    contextResults,
   } = useChatSession();
   const {
     assistantTitle,
     fallbackCharacter,
-    clearCharacter,
     findCharacterByID,
     modelInfo,
     fallbackModel,
     getModelInfo,
-    responseModels,
-    selectCharacter,
     lookupPluginByCallParam,
-    memories,
   } = useComposerModel();
-  const {
-    editingIndex,
-    appendReplyAndSubmit,
-    ensureReadyToSend,
-    ensureLicensedFeatures,
-    clearErrors,
-    isProviderConfigured,
-  } = useComposerDraft();
+  const { editingIndex } = useComposerDraft();
   const {
     startEditingMessage,
     togglePinnedMessage,
@@ -126,11 +62,8 @@ export function ConversationBody() {
     setMessageThreadIndex,
     openToolCall,
     showResponseInfo,
-    markCompleted,
     getWelcomeMessages,
-    getMainResponse,
     getToolResultMessage,
-    regenerateLastMessage,
     handleWebSearchSourcesClick,
     renderAvatar,
     choosePrimaryResponse,
@@ -150,16 +83,7 @@ export function ConversationBody() {
     selectedMessageUUIDs,
     setSelectedMessageUUIDs,
   } = useMessageSelection();
-  const {
-    artifactVersions,
-    selectArtifact,
-    pinArtifacts,
-    setPinArtifacts,
-    setModelInfoDialogModel,
-    pluginNeedingSignIn,
-    setPluginNeedingSignIn,
-    modelSettings,
-  } = useChatPanels();
+  const { artifactVersions, selectArtifact, pinArtifacts, setPinArtifacts } = useChatPanels();
 
   return (
     <ChatSpaceMiddlePartSection
@@ -167,123 +91,7 @@ export function ConversationBody() {
       data-element-id="chat-space-middle-part"
     >
       <Stack padding="4" position="relative" className="dynamic-chat-content-container">
-        {isTemporaryChat ? (
-          <Stack mx="auto" padding="4" textAlign="center">
-            <TemporaryChatSection>
-              <Trans id="fcu9l_" /* Temporary Chat */ />
-            </TemporaryChatSection>
-            <Stack mt="2" tone="captionGray" textSize="sm">
-              <Trans id="NXJNUg" /* This chat won't appear in your history */ />
-            </Stack>
-          </Stack>
-        ) : (
-          <>
-            {fallbackCharacter || !isNewChat ? null : (
-              <>
-                {customBrandSection ? (
-                  customBrandSection(logoAlign)
-                ) : (
-                  <TypingMindLogoHeading align={logoAlign} />
-                )}
-                {welcomeMessage && isNewChat && showWelcomeMessage && (
-                  <Row maxWidth="full" justify="center" align="none">
-                    <WelcomeMessageColumn
-                      style={{
-                        maxWidth: contentWidth,
-                      }}
-                    >
-                      <MathRenderer
-                        remarkPlugins={REMARK_PLUGINS}
-                        rehypePlugins={REHYPE_PLUGINS}
-                        components={MARKDOWN_COMPONENTS}
-                      >
-                        {welcomeMessage}
-                      </MathRenderer>
-                    </WelcomeMessageColumn>
-                  </Row>
-                )}
-              </>
-            )}
-          </>
-        )}
-        {isNewChat &&
-        !fallbackCharacter &&
-        isChatFeatureEnabled("pickCharacters", chatFeatures) &&
-        !orgForcedCharacter ? (
-          <PinnedCharacters
-            systemCharacters={systemCharacters}
-            onCharacterSelected={(event) => {
-              if (isNewChat && !persisted) {
-                onNewChatRequested({
-                  character: event,
-                });
-              } else if (isNewChat && persisted) {
-                selectCharacter(event);
-              }
-            }}
-            onOpen={() => setOpenCharacterList(true)}
-            showDefaultCharacters={isChatFeatureEnabled("defaultCharacters", chatFeatures)}
-            allowOpen={
-              isChatFeatureEnabled("pickCharacters", chatFeatures) &&
-              isChatFeatureEnabled("navBar", chatFeatures)
-            }
-          />
-        ) : null}
-        {fallbackCharacter ? (
-          <CurrentCharacter
-            showResetButtons={messages.length === 0 && allowResetCharacter}
-            onReset={() => {
-              if (isNewChat && !persisted) {
-                onNewChatRequested();
-              } else if (isNewChat && persisted) {
-                selectCharacter(null);
-              }
-              const uRL = new URL(window.location.href);
-              if (uRL.searchParams.has("agent")) {
-                router.replace(uRL.pathname);
-              }
-            }}
-            onChange={() => {
-              setOpenCharacterList(true);
-              clearErrors();
-            }}
-            allowChange={
-              isChatFeatureEnabled("pickCharacters", chatFeatures) &&
-              isChatFeatureEnabled("navBar", chatFeatures)
-            }
-            character={fallbackCharacter}
-            installedPlugins={allPlugins}
-            responseModels={responseModels}
-            showPlugins={isChatFeatureEnabled("usePlugins", chatFeatures)}
-            memories={memories}
-            compact={messages.length > 0}
-            contentWidth={contentWidth}
-            onOpenDetails={() => setModelInfoDialogModel(fallbackModel || true)}
-          />
-        ) : null}
-        {initialChatSystemMessage ? (
-          <Row px="6" justify="center" align="none">
-            <ChatInitialContextButton
-              data-element-id="chat-initial-context-button"
-              onClick={() => modelSettings.openModelSettings()}
-            >
-              <CheckIcon className="text-green-500" />
-              <span>
-                <Trans id="BjFC8p" /* Initial Context Applied */ />
-              </span>
-            </ChatInitialContextButton>
-          </Row>
-        ) : null}
-        {contextResults.length ? (
-          <Stack
-            mx="auto"
-            style={{
-              maxWidth: contentWidth,
-            }}
-          >
-            <DynamicContextResults results={contextResults} />
-          </Stack>
-        ) : null}
+        <ConversationIntro />
         {messages.length === 0 && getWelcomeMessages().length
           ? getWelcomeMessages().map((welcomeMessage, index) => (
               <AgentWelcomeMessage
@@ -365,94 +173,7 @@ export function ConversationBody() {
           maxWidth: contentWidth,
         }}
       >
-        {pluginNeedingSignIn ? (
-          <PluginSignInPrompt
-            setPluginNeedingSignIn={setPluginNeedingSignIn}
-            pluginNeedingSignIn={pluginNeedingSignIn}
-            getMainResponse={getMainResponse}
-            messages={messages}
-          />
-        ) : null}
-        {skippedMessagesCount > 0 ? (
-          <ContextLengthLimitButton
-            skippedMessagesCount={skippedMessagesCount}
-            model={fallbackModel}
-          />
-        ) : null}
-        {!loading && modelInfo.isUsingFallbackModel ? (
-          <CustomModelMissingNotice>
-            <div>
-              <Trans
-                id="CH5FaG"
-                /* The custom model used for this chat is currently not available on your device. The default... */ values={{
-                  0: modelInfo.title || modelInfo.modelID,
-                }}
-                components={{
-                  0: <b />,
-                }}
-              />
-            </div>
-          </CustomModelMissingNotice>
-        ) : null}
-        {!loading && messages[messages.length - 1]?.keywords?.length ? (
-          <SearchKeywordList messages={messages} searchEngine={searchEngine} />
-        ) : null}
-        {checkIsExampleChat() ? (
-          <ExampleChatNotice onNewChatRequested={onNewChatRequested} />
-        ) : null}
-        {useClientSideModel && !checkIsExampleChat() ? (
-          <ApiKeyProviders providerID={modelInfo.providerID} onCompleted={markCompleted} />
-        ) : null}
-        {messages.length &&
-        !loading &&
-        !streamedContent &&
-        getToolCallsFromMessage(messages[messages.length - 1])?.length ? (
-          <div className="ps-14 pe-4">
-            <ContinueChatButton
-              data-element-id="chat-continue-button"
-              theme="slate"
-              size="size10"
-              onClick={() => {
-                getMainResponse(messages);
-              }}
-              type="submit"
-              disabled={loading}
-            >
-              {"→ "}
-              <span>
-                <Trans id="xGVfLh" /* Continue */ />
-              </span>
-            </ContinueChatButton>
-          </div>
-        ) : null}
-        {canContinueResponse ? (
-          <ContinueResponseButton
-            ensureReadyToSend={ensureReadyToSend}
-            ensureLicensedFeatures={ensureLicensedFeatures}
-            lastMessage={lastMessage}
-            appendReplyAndSubmit={appendReplyAndSubmit}
-            loading={loading}
-          />
-        ) : null}
-        {agentErrorText ? (
-          <ResponseErrorNotice
-            agentErrorText={agentErrorText}
-            messages={messages}
-            isProviderConfigured={isProviderConfigured}
-            isLicenseRequired={isLicenseRequired}
-            usesManagedKeysOnly={usesManagedKeysOnly}
-            agentError={agentError}
-            modelInfo={modelInfo}
-            agentErrorType={agentErrorType}
-            getMainResponse={getMainResponse}
-            loading={loading}
-            clearErrors={clearErrors}
-            clearCharacter={clearCharacter}
-            fallbackCharacter={fallbackCharacter}
-            regenerateLastMessage={regenerateLastMessage}
-            setOpenBuy={setOpenBuy}
-          />
-        ) : null}
+        <ConversationNotices />
       </Stack>
       <div
         data-element-id="scroll-padding"

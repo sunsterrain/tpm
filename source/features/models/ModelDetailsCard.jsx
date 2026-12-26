@@ -1,20 +1,12 @@
+import { DefaultModelBadge } from "./DefaultModelBadge.jsx";
+import { ModelEditButtons } from "./ModelEditButtons.jsx";
+import { ModelJson } from "./ModelJson.jsx";
 import { SetDefaultModelButtons } from "./SetDefaultModelButtons.jsx";
 import { ModelSpecifications } from "./ModelSpecifications.jsx";
-import { ClipboardIcon } from "../../shared/icons/ClipboardIcon.jsx";
-import { ClipboardCheckIcon } from "../../shared/icons/ClipboardCheckIcon.jsx";
 
 import { TabBar } from "../../shared/ui/TabBar.jsx";
 
-import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
-import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIcon.jsx";
-import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
-import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { detailEditButtonClasses } from "./modelsHelpers.js";
-
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { Trans } from "@lingui/react";
 
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -22,12 +14,7 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 
-import {
-  DefaultCard,
-  DefaultSection,
-  ModelJsonView,
-  PricingSection,
-} from "./ModelDetailsCardElements.jsx";
+import { DefaultCard, PricingSection } from "./ModelDetailsCardElements.jsx";
 
 export function ModelDetailsCard({
   modelInfo,
@@ -48,19 +35,16 @@ export function ModelDetailsCard({
   setSelectedTab,
   showModelPricing,
   modelPricingEntry,
-  renderPrice,
   capabilities,
   providerToolDetails,
   setShowMore,
   showMore,
-  setIsCopied,
-  isCopied,
   extraTabs,
 }) {
   return (
     <DefaultCard>
       <Stack px="4" antialiased>
-        <WrappingRow align="center" justify="between" gap="4" className={joinClassNames()}>
+        <WrappingRow align="center" justify="between" gap="4">
           <Row justify="start" gap="2">
             <ModelAndProviderIcons
               model={modelInfo.id}
@@ -71,59 +55,18 @@ export function ModelDetailsCard({
               <Text scale="sm" className="sm:text-base" weight="semibold">
                 {modelInfo.title}
               </Text>
-              {isDefault ? (
-                <DefaultSection>
-                  <CheckIcon className="w-4 h-4" />
-                  <Text scale="xs" weight="semibold">
-                    <Trans id="ovBPCi" /* Default */ />
-                  </Text>
-                </DefaultSection>
-              ) : null}
+              {isDefault ? <DefaultModelBadge /> : null}
             </Row>
           </Row>
           <Row gap="1">
             {modelInfo.source || modelInfo.system ? null : (
-              <Row gap="1">
-                <button
-                  data-element-id="models-detail-edit-button"
-                  onClick={onEdit}
-                  type="submit"
-                  className={joinClassNames("w-10", detailEditButtonClasses)}
-                  data-tooltip-id="global"
-                  data-tooltip-content={translate({
-                    id: "ePK91l" /* Edit */,
-                  })}
-                  disabled={isDuplicating || updateModelSettingLoading}
-                >
-                  <EditPencilIcon className="w-5 h-5" />
-                </button>
-                <button
-                  data-element-id="models-detail-duplicate-button"
-                  disabled={isDuplicating || updateModelSettingLoading}
-                  onClick={duplicateModel}
-                  className={joinClassNames("w-10", detailEditButtonClasses)}
-                  data-tooltip-id="global"
-                  data-tooltip-content={translate({
-                    id: "euc6Ns" /* Duplicate */,
-                  })}
-                >
-                  <OverlappingSquaresIcon className="w-5 h-5" />
-                </button>
-                <ConfirmationButton
-                  data-element-id="models-detail-delete-button"
-                  onConfirmed={onDelete}
-                  type="submit"
-                  px="2.5"
-                  className={joinClassNames(detailEditButtonClasses)}
-                  data-tooltip-id="global"
-                  data-tooltip-content={translate({
-                    id: "cnGeoo" /* Delete */,
-                  })}
-                  disabled={isDuplicating || updateModelSettingLoading}
-                >
-                  <TrashIcon className="w-5 h-5" />
-                </ConfirmationButton>
-              </Row>
+              <ModelEditButtons
+                onEdit={onEdit}
+                onDuplicate={duplicateModel}
+                onDelete={onDelete}
+                disabled={isDuplicating || updateModelSettingLoading}
+                translate={translate}
+              />
             )}
             <SetDefaultModelButtons
               canSetAsDefault={canSetAsDefault}
@@ -160,38 +103,12 @@ export function ModelDetailsCard({
                 modelInfo={modelInfo}
                 showModelPricing={showModelPricing}
                 modelPricingEntry={modelPricingEntry}
-                renderPrice={renderPrice}
                 capabilities={capabilities}
                 providerToolDetails={providerToolDetails}
                 setShowMore={setShowMore}
                 showMore={showMore}
               />
-              {showMore ? (
-                <Stack mt="2" position="relative">
-                  <button
-                    data-element-id="models-detail-copy-json-button"
-                    onClick={() => {
-                      const modelInfoJSON = JSON.stringify(modelInfo, null, 2);
-                      navigator.clipboard.writeText(modelInfoJSON);
-                      setIsCopied(true);
-                      setTimeout(() => {
-                        setIsCopied(false);
-                      }, 2e3);
-                    }}
-                    className="absolute top-2 end-2"
-                    aria-label={translate({
-                      id: "kjMqSj" /* Copy JSON */,
-                    })}
-                  >
-                    {isCopied ? (
-                      <ClipboardCheckIcon className="w-5 h-5 text-green-600 dark:text-green-500" />
-                    ) : (
-                      <ClipboardIcon className="w-5 h-5" />
-                    )}
-                  </button>
-                  <ModelJsonView>{JSON.stringify(modelInfo, null, 2)}</ModelJsonView>
-                </Stack>
-              ) : null}
+              {showMore ? <ModelJson modelInfo={modelInfo} translate={translate} /> : null}
             </Stack>
           </Column>
         ) : null}

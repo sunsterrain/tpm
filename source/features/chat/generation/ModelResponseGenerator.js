@@ -399,9 +399,11 @@ export class ModelResponseGenerator extends EventEmitter {
     items
       .map((item) => {
         if (item.type === "tm_multi_responses") {
-          const found = item.responses.find((response) => response.id === item.primaryResponseID);
+          const primaryResponse = item.responses.find(
+            (response) => response.id === item.primaryResponseID,
+          );
           const matchingResponse = item.responses.find((response) => response.model === modelID);
-          return (found || matchingResponse || item.responses[0]).messages;
+          return (primaryResponse || matchingResponse || item.responses[0]).messages;
         }
         return item;
       })

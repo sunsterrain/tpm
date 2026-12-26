@@ -60,9 +60,7 @@ export function PricingPlanCards({ plans, i18n, promotion, handleRememberPageLoc
             {plan?.isPopular && plan?.originalPrice ? (
               <PlanDiscountRibbon percent={discountPercentage(plan)} />
             ) : null}
-            <PlanSummaryColumn
-              className={joinClassNames("col-start-1 row-start-1 sm:col-auto sm:row-auto")}
-            >
+            <PlanSummaryColumn className="col-start-1 row-start-1 sm:col-auto sm:row-auto">
               <Row justifySm="center" gap="2">
                 {plan.icon}
                 <PlanSubtitle>

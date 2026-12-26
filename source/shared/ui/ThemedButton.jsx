@@ -1,10 +1,11 @@
 import { ordered } from "./ordered.js";
 import { THEMED_BUTTON_LOOKS } from "./themedButtonLooks.js";
 import { joinClassNames } from "../utils/joinClassNames.js";
+import { withIconContent } from "./withIconContent.jsx";
 import { forwardRef } from "react";
 
 const ThemedButtonWithRef = forwardRef(function (
-  { children, theme = "blue", size = "default", as: Element = "button", ...props },
+  { theme = "blue", size = "default", as: Element = "button", ...props },
   ref,
 ) {
   const { className, rest } = ordered(props, THEMED_BUTTON_LOOKS);
@@ -38,10 +39,8 @@ const ThemedButtonWithRef = forwardRef(function (
         "antialiased justify-center items-center gap-1.5 inline-flex text-center font-semibold disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors",
       )}
       type="button"
-      {...rest}
-    >
-      {children}
-    </Element>
+      {...withIconContent(rest)}
+    />
   );
 });
 

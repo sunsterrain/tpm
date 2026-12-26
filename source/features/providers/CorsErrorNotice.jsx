@@ -59,7 +59,7 @@ export function CorsErrorNotice({ modelID, modelInfo }) {
   const matchingSettingDefinition = (provider?.settingDefinitions || []).find(
     (settingDefinition) => settingDefinition.name === "useTypingMindProxy",
   );
-  const isMissing =
+  const suggestsProxy =
     !!matchingSettingDefinition &&
     !provider.useTypingMindProxy &&
     !isProviderOverriddenByProfile(modelInfo.providerID);
@@ -106,7 +106,7 @@ export function CorsErrorNotice({ modelID, modelInfo }) {
           id="eqr3af" /* You can disable TypingMind AI Gateway anytime from the model settings. */
         />
       </Stack>
-      {isMissing ? (
+      {suggestsProxy ? (
         <Stack weight="normal">
           <Trans
             id="ISZEPH"

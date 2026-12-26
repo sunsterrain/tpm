@@ -26,7 +26,7 @@ export function read(page, raw) {
       }
       // Custom properties are listed in declaration order, which is not a visual difference: sort.
       parts = parts.sort();
-      out.push(el.tagName.toLowerCase() + "|" + [r.x, r.y, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(",") + "|" + (raw ? hash(parts.join(";")) + "|" + [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join("").trim().slice(0, 60) + "|" + (el.innerText || "").trim().slice(0, 60) + "|" + parts.join(";") : hash(parts.join(";")) + (light ? "|" + String(el.getAttribute("class") || "").trim().split(/\s+/).sort().join(" ").slice(0, 200) + "|" + String(el.parentElement?.getAttribute("class") || "").trim().split(/\s+/).sort().join(" ").slice(0, 160) : "")));
+      out.push(el.tagName.toLowerCase() + "|" + [r.x, r.y, r.width, r.height].map((n) => Math.round(n * 10) / 10).join(",") + "|" + (raw ? hash(parts.join(";")) + "|" + [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join("").trim().slice(0, 60) + "|" + (el.innerText || "").trim().slice(0, 60) + "|" + parts.join(";") : hash(parts.join(";")) + (light ? "|" + String(el.getAttribute("class") || "").replace(/\bjsx-[0-9a-f]+\b/g, "").trim().split(/\s+/).sort().join(" ").slice(0, 200) + "|" + String(el.parentElement?.getAttribute("class") || "").trim().split(/\s+/).sort().join(" ").slice(0, 160) : "")));
     }
     return out;
   }, raw);

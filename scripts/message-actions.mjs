@@ -108,7 +108,7 @@ async function walk(root, browser, label) {
             [element, ...element.querySelectorAll("*")].map((node) => {
               const attributes = [...node.attributes]
                 .filter(({ name: key, value }) => !["id", "style", "d"].includes(key) && !/headlessui/.test(value))
-                .map(({ name: key, value }) => `${key}=${key === "class" ? value.split(/\s+/).filter(Boolean).sort().join(" ") : value}`);
+                .map(({ name: key, value }) => `${key}=${key === "class" ? value.split(/\s+/).filter((name) => name && !/^jsx-[0-9a-f]+$/.test(name)).sort().join(" ") : value}`);
               const text = [...node.childNodes]
                 .filter((child) => child.nodeType === 3)
                 .map((child) => child.data)

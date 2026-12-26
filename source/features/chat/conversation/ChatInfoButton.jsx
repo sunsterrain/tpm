@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Button } from "../../../shared/ui/Button.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -21,10 +22,11 @@ export function ChatInfoButton({
       data-element-id="chat-info-button"
       data-element-key={item.id}
       onClick={(event) => runAction(item.id, event)}
-      data-tooltip-id="global"
-      data-tooltip-content={CoreI18n._({
-        id: "B8fJxx" /* About this chat */,
-      })}
+      {...tooltip(
+        CoreI18n._({
+          id: "B8fJxx" /* About this chat */,
+        }),
+      )}
       aria-label={CoreI18n._({
         id: "B8fJxx" /* About this chat */,
       })}

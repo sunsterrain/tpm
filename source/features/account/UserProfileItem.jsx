@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import {
@@ -46,10 +47,11 @@ export function UserProfileItem({
             aria-label={CoreI18n._({
               id: "kWdFj-" /* Active profile. Click to deselect */,
             })}
-            data-tooltip-id="global"
-            data-tooltip-content={CoreI18n._({
-              id: "8J70rq" /* Click to deselect the profile */,
-            })}
+            {...tooltip(
+              CoreI18n._({
+                id: "8J70rq" /* Click to deselect the profile */,
+              }),
+            )}
             onClick={clearCurrentProfile}
           >
             <CheckCircleFilledIcon className="h-5 w-5" />
@@ -112,10 +114,11 @@ export function UserProfileItem({
               aria-label={CoreI18n._({
                 id: "9uPju4" /* This profile has custom API keys linked */,
               })}
-              data-tooltip-id="global"
-              data-tooltip-content={CoreI18n._({
-                id: "9uPju4" /* This profile has custom API keys linked */,
-              })}
+              {...tooltip(
+                CoreI18n._({
+                  id: "9uPju4" /* This profile has custom API keys linked */,
+                }),
+              )}
             >
               <ProfileKeyIcon />
             </span>
@@ -164,10 +167,11 @@ export function UserProfileItem({
             px="2.5"
             confirmText={() => (
               <SureText
-                data-tooltip-id="global"
-                data-tooltip-content={CoreI18n._({
-                  id: "GdhD7H" /* Click again to confirm */,
-                })}
+                {...tooltip(
+                  CoreI18n._({
+                    id: "GdhD7H" /* Click again to confirm */,
+                  }),
+                )}
               >
                 <Trans id="Aqw8Kb" /* Sure? */ />
               </SureText>

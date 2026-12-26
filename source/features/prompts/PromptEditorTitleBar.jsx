@@ -92,14 +92,13 @@ export function PromptEditorTitleBar({
           </ThemedButton>
         ) : (
           <ThemedButton
+            loading={loading}
+            icon={<PlusIcon className="w-4 h-4" />}
             data-element-id="add-new-prompt-button"
             disabled={loading}
             onClick={submitPrompt}
           >
-            {loading ? <LoadingSpinner /> : <PlusIcon className="w-4 h-4" />}
-            <span>
-              <Trans id="OawP82" /* Add prompt */ />
-            </span>
+            <Trans id="OawP82" /* Add prompt */ />
           </ThemedButton>
         )}
         <ThemedButton

@@ -1,3 +1,5 @@
+import { ModelCapability } from "./ModelCapability.jsx";
+import { listModelFacts } from "./modelFacts.js";
 import { ModelPricingDetails } from "./ModelPricingDetails.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import {
@@ -11,8 +13,6 @@ import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 
@@ -21,7 +21,6 @@ export function ModelSpecifications({
   modelInfo,
   showModelPricing,
   modelPricingEntry,
-  renderPrice,
   capabilities,
   providerToolDetails,
   setShowMore,
@@ -29,66 +28,7 @@ export function ModelSpecifications({
 }) {
   return (
     <Column gap="4">
-      {[
-        {
-          label: translate({
-            id: "IzB3v0" /* Model ID */,
-          }),
-          value: modelInfo.modelID,
-        },
-        {
-          label: translate({
-            id: "aemBRq" /* Provider */,
-          }),
-          value:
-            modelInfo.source ||
-            translate({
-              id: "8Tg_JR" /* Custom */,
-            }),
-        },
-        {
-          label: translate({
-            id: "KVpqIC" /* Context length */,
-          }),
-          value: modelInfo.contextLength ? modelInfo.contextLength.toLocaleString() : "?",
-        },
-        {
-          label: translate({
-            id: "FWZpK9" /* API type */,
-          }),
-          value: modelInfo.apiType,
-        },
-        ...(modelInfo.releaseDate
-          ? [
-              {
-                label: translate({
-                  id: "-yA1gj" /* Release date */,
-                }),
-                value: modelInfo.releaseDate,
-              },
-            ]
-          : []),
-        ...(modelInfo.knowledgeCutoffDate
-          ? [
-              {
-                label: translate({
-                  id: "t1kI6Z" /* Knowledge cutoff */,
-                }),
-                value: modelInfo.knowledgeCutoffDate,
-              },
-            ]
-          : []),
-        ...(modelInfo.endpoint && !modelInfo.system
-          ? [
-              {
-                label: translate({
-                  id: "RrAETR" /* API endpoint */,
-                }),
-                value: modelInfo.endpoint,
-              },
-            ]
-          : []),
-      ].map((item) => (
+      {listModelFacts(modelInfo, translate).map((item) => (
         <PricingGrid key={item.label}>
           <Paragraph tone="body" className="col-span-1">
             {item.label}
@@ -102,7 +42,6 @@ export function ModelSpecifications({
         <ModelPricingDetails
           modelInfo={modelInfo}
           modelPricingEntry={modelPricingEntry}
-          renderPrice={renderPrice}
           translate={translate}
         />
       ) : null}
@@ -117,47 +56,9 @@ export function ModelSpecifications({
           }}
           gap={2}
         >
-          {capabilities.map((capability) => {
-            const Icon = capability.icon;
-            return (
-              <Row gap="2" cursor="default" key={capability.label}>
-                <Text
-                  rounded="md"
-                  padding="1"
-                  className={joinClassNames(
-                    capability.isSupported
-                      ? "bg-blue-100 text-blue-600 dark:bg-blue-800 dark:text-blue-200"
-                      : "bg-neutral-200 text-neutral-400 dark:bg-neutral-600",
-                  )}
-                  aria-label={
-                    capability.isSupported
-                      ? translate({
-                          id: "LLMkAZ" /* supported */,
-                        })
-                      : translate({
-                          id: "Q6cB11" /* not supported */,
-                        })
-                  }
-                >
-                  {capability.isSupported ? (
-                    <Icon className="w-3.5 h-3.5" />
-                  ) : (
-                    <CloseIcon className="w-3.5 h-3.5" />
-                  )}
-                </Text>
-                <Text
-                  scale="sm"
-                  className={joinClassNames(
-                    capability.isSupported
-                      ? "text-slate-900 dark:text-white"
-                      : "text-neutral-400 dark:text-neutral-500",
-                  )}
-                >
-                  {capability.label}
-                </Text>
-              </Row>
-            );
-          })}
+          {capabilities.map((capability) => (
+            <ModelCapability key={capability.label} {...capability} translate={translate} />
+          ))}
         </ResponsiveGrid>
       </Row>
       {providerToolDetails.length > 0 ? (

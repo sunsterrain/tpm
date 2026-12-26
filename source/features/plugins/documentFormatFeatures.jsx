@@ -1,22 +1,17 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { DataAnalysisIcon } from "../../shared/icons/DataAnalysisIcon.jsx";
 import { options } from "./pluginOAuthCredentialsFormConstants.js";
 import { FormatIconFrame } from "./PluginOAuthCredentialsFormElements.jsx";
 import { StackedCopyIcon } from "../../shared/icons/StackedCopyIcon.jsx";
 import { TableIcon } from "../../shared/icons/TableIcon.jsx";
 import { ImageIcon } from "../../shared/icons/ImageIcon.jsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { PieChartIcon } from "../../shared/icons/PieChartIcon.jsx";
 import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
 
 export function DocumentFormatIcon({ name }) {
   const option = options[name];
   return (
-    <FormatIconFrame
-      data-tooltip-id="global"
-      data-tooltip-content={name}
-      aria-label={name}
-      role="img"
-    >
+    <FormatIconFrame {...tooltip(name)} aria-label={name} role="img">
       <svg aria-hidden="true" className="h-4 w-4" width="16" height="16">
         <use href={`/assets/toolbox/sprite.svg#${option}`} />
       </svg>

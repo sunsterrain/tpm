@@ -1,0 +1,9 @@
+/* The font family that the text styles in site.css refer to. */
+body {
+  --font-inter: "Inter", "Inter Fallback";
+}
+
+/* The sidebar is always dark, so its scrollbars and inputs are too. */
+#navbar {
+  color-scheme: dark;
+}

@@ -26,7 +26,7 @@ export function AdminLimitRules({ rules, setRules, supportedLimitTypes, disabled
     supportedLimitTypes.includes(limitRuleTypeOption.limitBy),
   );
   const filteredRules = rules.filter((rule) => supportedLimitTypes.includes(rule.limitBy));
-  const found =
+  const unusedLimitType =
     matchingLimitRuleTypeOptions.find(
       (item) => !rules.some((rule) => rule.limitBy === item.limitBy),
     ) || matchingLimitRuleTypeOptions[0];
@@ -50,6 +50,7 @@ export function AdminLimitRules({ rules, setRules, supportedLimitTypes, disabled
         />
       ))}
       <Button
+        icon={<PlusIcon className="w-4 h-4" />}
         data-element-id="admin-limits-rule-add-button"
         type="button"
         disabled={disabled}
@@ -57,14 +58,14 @@ export function AdminLimitRules({ rules, setRules, supportedLimitTypes, disabled
           setRules((previousRules) => [
             ...previousRules,
             createLimitRule({
-              limitBy: found.limitBy,
-              limitCheckIn: found.limitCheckIn,
+              limitBy: unusedLimitType.limitBy,
+              limitCheckIn: unusedLimitType.limitCheckIn,
               timeUnit: getFirstUnusedTimeUnit({
                 rules: previousRules,
-                limitBy: found.limitBy,
+                limitBy: unusedLimitType.limitBy,
               }),
-              timeValue: found.defaultTimeValue,
-              quantity: found.defaultQuantity,
+              timeValue: unusedLimitType.defaultTimeValue,
+              quantity: unusedLimitType.defaultQuantity,
             }),
           ]);
         }}
@@ -73,10 +74,7 @@ export function AdminLimitRules({ rules, setRules, supportedLimitTypes, disabled
         padding="y2"
         className={joinClassNames(LINK_BUTTON_CLASS)}
       >
-        <PlusIcon className="w-4 h-4" />
-        <span>
-          <Trans id="O8tK4v" /* Add rule */ />
-        </span>
+        <Trans id="O8tK4v" /* Add rule */ />
       </Button>
     </Stack>
   );

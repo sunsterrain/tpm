@@ -33,19 +33,23 @@ export function SearchKeywordList({ messages, searchEngine }) {
       <ConversationActionsRow>
         {messages[messages.length - 1]?.keywords?.map((keyword, index) => (
           <ChatSearchKeywordButton
+            icon={<SearchEngineIcon searchEngine={searchEngine} />}
             data-element-id="chat-search-keyword-button"
             data-element-key={keyword}
             onClick={(event) => {
-              const uRL = new URL(getSearchEngineURL(searchEngine));
-              uRL.searchParams.append("q", keyword);
+              const parsedURL = new URL(getSearchEngineURL(searchEngine));
+              parsedURL.searchParams.append("q", keyword);
               const screenX = event.screenX;
               const screenY = event.screenY;
-              window.open(uRL, "_blank", `width=800,height=600,left=${screenX},top=${screenY}`);
+              window.open(
+                parsedURL,
+                "_blank",
+                `width=800,height=600,left=${screenX},top=${screenY}`,
+              );
             }}
             key={index}
           >
-            <SearchEngineIcon searchEngine={searchEngine} />
-            <span>{keyword}</span>
+            {keyword}
           </ChatSearchKeywordButton>
         ))}
       </ConversationActionsRow>

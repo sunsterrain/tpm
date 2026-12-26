@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { EstimatedCostPanel } from "./EstimatedCostPanel.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Heading } from "../../../shared/ui/Heading.jsx";
@@ -52,10 +53,11 @@ export function ChatStatistics({
           ) : modelInfo.promptCachingSupported ? (
             promptCachingEnabled ? (
               <Row
-                data-tooltip-id="global"
-                data-tooltip-content={CoreI18n._({
-                  id: "V-yWeE" /* Caching is supported but not yet activated for this chat. Some models requires a minimum n... */,
-                })}
+                {...tooltip(
+                  CoreI18n._({
+                    id: "V-yWeE" /* Caching is supported but not yet activated for this chat. Some models requires a minimum n... */,
+                  }),
+                )}
                 fitWidth
                 cursor="default"
                 justify="start"
@@ -67,10 +69,11 @@ export function ChatStatistics({
               </Row>
             ) : (
               <Row
-                data-tooltip-id="global"
-                data-tooltip-content={CoreI18n._({
-                  id: "offBHa" /* Caching not enabled for this chat. */,
-                })}
+                {...tooltip(
+                  CoreI18n._({
+                    id: "offBHa" /* Caching not enabled for this chat. */,
+                  }),
+                )}
                 fitWidth
                 cursor="default"
                 weight="semibold"
@@ -85,10 +88,11 @@ export function ChatStatistics({
             )
           ) : (
             <Row
-              data-tooltip-id="global"
-              data-tooltip-content={CoreI18n._({
-                id: "WoAd6M" /* Model does not support prompt caching. */,
-              })}
+              {...tooltip(
+                CoreI18n._({
+                  id: "WoAd6M" /* Model does not support prompt caching. */,
+                }),
+              )}
               fitWidth
               cursor="default"
               weight="semibold"

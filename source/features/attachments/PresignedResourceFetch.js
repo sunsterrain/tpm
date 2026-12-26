@@ -13,9 +13,9 @@ const headers = {
 
 let isDirectFetchBlocked = false;
 const getBlobCacheKey = (url) => {
-  const uRL = new URL(url);
-  uRL.searchParams.delete("presign_token");
-  return "file-blob-" + uRL.toString();
+  const parsedURL = new URL(url);
+  parsedURL.searchParams.delete("presign_token");
+  return "file-blob-" + parsedURL.toString();
 };
 
 export const handleUrlBlob = async ({ url, blob }) => {
@@ -50,9 +50,9 @@ const getResponse = async (url, abortController) => {
     !isDirectFetchBlocked
   ) {
     try {
-      const uRL = new URL(url, window.location.href);
-      uRL.searchParams.set("cors", "1");
-      const response = await fetch(uRL.toString(), abortController);
+      const parsedURL = new URL(url, window.location.href);
+      parsedURL.searchParams.set("cors", "1");
+      const response = await fetch(parsedURL.toString(), abortController);
       if (!(response.redirected && !response.ok)) return response;
     } catch (error) {
       if (error.name === "AbortError") throw error;

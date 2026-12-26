@@ -312,3 +312,9 @@ The owner then ran all tests on `tpm-rebuild-16.zip` with `tpm-test-update-17.zi
 ## Large functions and icons (2026-12-25)
 
 Digest `04c0e53e3b09867769373d42f7d434fa32b1e9d055d2ba9151cfa52c0bf13fd2`. Run on this tree: `typecheck`, `audit-source` 2652 files and 0 issues, orphans 0, `check-architecture`, `check-calls` 46046 names and 0 lost, `check-props` 38374 props and 0 lost, `check-missing-props` 0 missing, six unit test files. Old against new code: sync 22 scenarios, Claude 37, OpenAI chat 38, OpenAI Responses 54, Gemini 48, data import 16, 74 icons drawn; 0 differences. Not run: build, the full unit tests, every browser test.
+
+The owner then ran all tests on `tpm-rebuild-18.zip` and reported that they passed. In the sweep 60 of 61 buttons matched directly and 1 when it was checked again.
+
+## Repeated markup, screens and the plugin runner (2026-12-26)
+
+Digest `e04cf09ec7e7894a286d3653612d8dc46396d72fd5d344249ff61c5319152b58`. Run on this tree: `typecheck`, `audit-source` 2818 files and 0 issues, orphans 0, `check-architecture`, `check-calls` 46257 names and 0 lost, `check-props` 38385 props and 0 lost, `check-missing-props` 3381 components and 0 missing, the unit test files one by one (no failures; tests that read the build used an older one). Old against new code: Gemini 20,000 random conversations, Claude 37 scenarios, model capability tests 3,000 random setups, plugin runner 20,000 random runs, sync 22 scenarios early in the round; 0 differences. Not run: build, every browser comparison, `recover`. They go to the owner with `tpm-rebuild-19.zip`.

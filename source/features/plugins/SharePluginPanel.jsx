@@ -1,3 +1,5 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../services/api/responseError.js";
 import { useState } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import { JsonFileIcon, CloudIcon } from "../../shared/icons/libraryIcons.js";
@@ -6,7 +8,6 @@ import { PublicShareLinkPanel } from "../chat/sharing/PublicShareLinkPanel.jsx";
 import { getApiOrigin } from "../../services/api/appUrls.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import Cookies from "js-cookie";
 import { PluginJsonExport } from "./PluginJsonExport.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -28,34 +29,25 @@ export function SharePluginPanel({
   const [link, setLink] = useState("");
   const [deleteLink, setDeleteLink] = useState("");
   const [isSharingJSON, setIsSharingJSON] = useState(false);
-  const isMissing = !chatRuntimeContext.userCanUse("share");
+  const needsUpgrade = !chatRuntimeContext.userCanUse("share");
   const createShareLink = async () => {
     setIsSharingLink(true);
     setErrorMessage("");
     try {
-      const response = await fetch(
+      const response = await fetchAsCloudUser(
         getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/api/shared_plugins",
         {
-          body: JSON.stringify({
+          body: {
             plugin,
             isOrgAdmin,
-          }),
-          headers: {
-            "Content-Type": "application/json",
-            "x-license-token": chatRuntimeContext.lastVerifiedToken || "",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
           method: "POST",
+          headers: { "x-license-token": chatRuntimeContext.lastVerifiedToken || "" },
         },
       );
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
-        setIsSharingLink(false);
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+      const responseError = await getResponseError({ i18n, response, translate: false });
+      if (responseError) {
+        setErrorMessage(responseError);
         setIsSharingLink(false);
         return;
       }
@@ -91,7 +83,7 @@ export function SharePluginPanel({
         <PluginJsonExport plugin={plugin} />
       ) : (
         <div>
-          {isMissing ? (
+          {needsUpgrade ? (
             <Stack mt="2">
               <FeatureUpgradeNotice />
             </Stack>
@@ -104,15 +96,13 @@ export function SharePluginPanel({
             <ResponsiveGrid columns={2} gap={4} align="center">
               <Row justify="end">
                 <ActionButton
+                  icon={<CloudIcon className="h-5 w-5" />}
                   data-element-id="plugins-share-link-button"
-                  disabled={isSharingLink || isMissing}
+                  disabled={isSharingLink || needsUpgrade}
                   onClick={createShareLink}
                   gap="space1"
                 >
-                  <CloudIcon className="h-5 w-5" />
-                  <span>
-                    <Trans id="WNypG5" /* Secret Link */ />
-                  </span>
+                  <Trans id="WNypG5" /* Secret Link */ />
                 </ActionButton>
               </Row>
               <div>
@@ -120,15 +110,13 @@ export function SharePluginPanel({
               </div>
               <Row justify="end">
                 <ActionButton
+                  icon={<JsonFileIcon className="h-5 w-5" />}
                   data-element-id="plugins-share-json-button"
-                  disabled={isSharingLink || isMissing}
+                  disabled={isSharingLink || needsUpgrade}
                   onClick={() => setIsSharingJSON(true)}
                   gap="space1"
                 >
-                  <JsonFileIcon className="h-5 w-5" />
-                  <span>
-                    <Trans id="B2Zb_F" /* JSON */ />
-                  </span>
+                  <Trans id="B2Zb_F" /* JSON */ />
                 </ActionButton>
               </Row>
               <div>

@@ -9,10 +9,10 @@ import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
 
 export function ResponsePicker({
-  hasSearchMatchedResponseID,
-  setHasSearchMatchedResponseID,
+  showsAllResponses,
+  setShowsAllResponses,
   readOnly,
-  found,
+  primaryResponse,
   message,
   isLastMessageInThread,
   onSetPrimaryResponse,
@@ -23,17 +23,13 @@ export function ResponsePicker({
     <MultiResponseSelectModeButton
       data-element-id="multi-response-select-mode-button"
       type="button"
-      aria-expanded={hasSearchMatchedResponseID}
+      aria-expanded={showsAllResponses}
       onClick={() => {
-        const hasNoSearchMatchedResponseID = !hasSearchMatchedResponseID;
-        setHasSearchMatchedResponseID(hasNoSearchMatchedResponseID);
+        const willShowAllResponses = !showsAllResponses;
+        setShowsAllResponses(willShowAllResponses);
         if (!readOnly) {
-          if (hasNoSearchMatchedResponseID || found) {
-            if (
-              hasNoSearchMatchedResponseID &&
-              message.primaryResponseID &&
-              isLastMessageInThread
-            ) {
+          if (willShowAllResponses || primaryResponse) {
+            if (willShowAllResponses && message.primaryResponseID && isLastMessageInThread) {
               onSetPrimaryResponse({
                 messageUUID: message.uuid,
                 responseID: null,
@@ -48,39 +44,39 @@ export function ResponsePicker({
         }
       }}
     >
-      {hasSearchMatchedResponseID ? (
+      {showsAllResponses ? (
         <span>
           <Trans id="4naYOx" /* Multi-model response */ />
         </span>
       ) : (
         <Text layout="rowStart" ms="2">
-          {responses.map((item) => (
+          {responses.map((response) => (
             <Text
               position="relative"
               className={joinClassNames(
                 "-ms-2",
-                item.id === message.primaryResponseID
+                response.id === message.primaryResponseID
                   ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600"
                   : "",
               )}
-              key={item.id}
+              key={response.id}
             >
-              {item.combined ? (
+              {response.combined ? (
                 <ResponseIconBadge box="4">
                   <ArrowRightFromFrameIcon className="w-3 h-3" />
                 </ResponseIconBadge>
               ) : (
                 <ModelAndProviderIcons
-                  model={item.model}
+                  model={response.model}
                   size="extra-small"
-                  defaultURL={modelInfoByResponse[item.id]?.iconUrl}
+                  defaultURL={modelInfoByResponse[response.id]?.iconUrl}
                 />
               )}
             </Text>
           ))}
         </Text>
       )}
-      {hasSearchMatchedResponseID ? (
+      {showsAllResponses ? (
         <ChevronDownIcon className="w-4 h-4" />
       ) : (
         <ChevronRightIcon className="w-4 h-4" />

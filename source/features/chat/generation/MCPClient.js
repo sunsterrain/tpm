@@ -69,8 +69,8 @@ export class MCPClient {
     if (!this.sseSessionEndpoint) {
       await this._waitForSSESession();
     }
-    const uRL = new URL(this.url);
-    return new URL(this.sseSessionEndpoint, uRL.origin).toString();
+    const parsedURL = new URL(this.url);
+    return new URL(this.sseSessionEndpoint, parsedURL.origin).toString();
   };
   _sendNotification = async ({ method, params }) => {
     if (this.disconnected)

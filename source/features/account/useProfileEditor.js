@@ -28,7 +28,7 @@ export function useProfileEditor({
   const customInstructionInputID = useId();
   const id = selectedProfile?.id ?? null;
   const activeProfileIDRef = useRef(id);
-  const isMissing = !!(Cookies.get("typingmindcloud_token") || Cookies.get("org_token"));
+  const hasLoginToken = !!(Cookies.get("typingmindcloud_token") || Cookies.get("org_token"));
   useEffect(() => {
     if (activeProfileIDRef.current === id) return;
     const current = activeProfileIDRef.current;
@@ -165,7 +165,7 @@ export function useProfileEditor({
     nameInputID,
     informationInputID,
     customInstructionInputID,
-    isMissing,
+    hasLoginToken,
     updateProfile,
     updateProfileField,
     handleTestSettings,

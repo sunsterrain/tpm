@@ -40,7 +40,7 @@ export function AccountProfileSection() {
   const hasUnsavedChanges = items.some(
     (item) => profileDraft[item] !== profileFormValues[item],
   );
-  const isMissing =
+  const hasFullName =
     !!profileDraft.firstName.trim() && !!profileDraft.lastName.trim();
   const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [isRetrying, setIsRetrying] = useState(false);
@@ -84,7 +84,7 @@ export function AccountProfileSection() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (hasUnsavedChanges && !isFormDisabled) {
-      if (!isMissing) {
+      if (!hasFullName) {
         setShowValidation(true);
         return;
       }

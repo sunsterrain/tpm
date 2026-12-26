@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { PLUGIN_PERMISSION_OPTIONS } from "../../shared/constants/ApplicationConstants.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
@@ -61,13 +62,13 @@ export function AddToStoreCardButton({
 }) {
   return (
     <AddPluginButton
+      icon={<PlusIcon className="h-6 w-6 shrink-0" aria-hidden="true" />}
       data-element-id={elementID}
       type="button"
       onClick={onClick}
       disabled={disabled}
     >
-      <PlusIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
-      <span>{children}</span>
+      {children}
     </AddPluginButton>
   );
 }
@@ -139,8 +140,7 @@ export function ExpandingSearchInput({ searchText, placeholder, onBlur, ...rest 
       onClick={() => setIsExpanded(true)}
       aria-label={restEntry}
       aria-expanded={false}
-      data-tooltip-id="global"
-      data-tooltip-content={restEntry}
+      {...tooltip(restEntry)}
     >
       <SearchIcon className="h-5 w-5" aria-hidden="true" />
     </SearchExpandButton>

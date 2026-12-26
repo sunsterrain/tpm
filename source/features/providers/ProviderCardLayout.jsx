@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Column } from "../../shared/ui/Column.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -51,10 +52,11 @@ export function ProviderCardLayout({
             target="_blank"
             rel="noopener noreferrer"
             hoverTone="accent"
-            data-tooltip-id="global"
-            data-tooltip-content={translate({
-              id: "R70oN4" /* Learn how to get your API key */,
-            })}
+            {...tooltip(
+              translate({
+                id: "R70oN4" /* Learn how to get your API key */,
+              }),
+            )}
             aria-label={translate({
               id: "R70oN4" /* Learn how to get your API key */,
             })}

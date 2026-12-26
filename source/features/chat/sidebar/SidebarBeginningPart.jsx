@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { SelectedChatsActionBar } from "./SelectedChatsActionBar.jsx";
 import { SidebarNewChatRow } from "./SidebarNewChatRow.jsx";
 import { SidebarSearchBar } from "./SidebarSearchBar.jsx";
@@ -49,7 +50,7 @@ export function SidebarBeginningPart({
   setSelectedChatSortOption,
   selectedChatIDs,
   filteredChats,
-  setItems,
+  setSelectedChatIDs,
   moveToFolder,
   moveChatsToFolder,
   viewArchivedChats,
@@ -61,18 +62,15 @@ export function SidebarBeginningPart({
   setIsConfirmingBulkDelete,
 }) {
   return (
-    <div className="jsx-7078ffb922cb3c38 flex-shrink-0">
+    <div className="flex-shrink-0">
       <div
         data-element-id="sidebar-beginning-part"
-        className={
-          "jsx-7078ffb922cb3c38 " +
-          (joinClassNames(
-            resolvedSidebarTheme === "always-dark"
-              ? "bg-[--workspace-color]"
-              : "bg-slate-100 dark:bg-[--workspace-color]",
-            "p-2 space-y-3",
-          ) || "")
-        }
+        className={joinClassNames(
+          resolvedSidebarTheme === "always-dark"
+            ? "bg-[--workspace-color]"
+            : "bg-slate-100 dark:bg-[--workspace-color]",
+          "p-2 space-y-3",
+        )}
       >
         <SidebarNewChatRow
           startNewChat={startNewChat}
@@ -90,11 +88,10 @@ export function SidebarBeginningPart({
             resolvedSidebarTheme={resolvedSidebarTheme}
           />
           <div
-            className={
-              "jsx-7078ffb922cb3c38 " +
-              (joinClassNames("opacity-100 w-auto", "flex items-center shrink-0 transition-all") ||
-                "")
-            }
+            className={joinClassNames(
+              "opacity-100 w-auto",
+              "flex items-center shrink-0 transition-all",
+            )}
           >
             {isSelecting ? (
               <SidebarThemedIconButton
@@ -115,10 +112,11 @@ export function SidebarBeginningPart({
                   setIsSelecting(true);
                 }}
                 data-element-id="select-chats-symbol"
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "hJGyn0" /* Select multiple chats */,
-                })}
+                {...tooltip(
+                  i18n._({
+                    id: "hJGyn0" /* Select multiple chats */,
+                  }),
+                )}
                 icon={ListLayoutIcon}
                 size="medium"
                 aria-label={i18n._({
@@ -138,7 +136,7 @@ export function SidebarBeginningPart({
           </div>
         </SearchChatsSection>
         {tags.length > 0 || selectedModelIDs.length > 0 ? (
-          <WrappingRow className="jsx-7078ffb922cb3c38" gap="2" align="center">
+          <WrappingRow gap="2" align="center">
             {tags.map((tag, index) => (
               <SidebarTagFilterButton
                 data-element-id="sidebar-tag-filter-button"
@@ -153,7 +151,7 @@ export function SidebarBeginningPart({
                 }}
                 key={tag.id}
               >
-                <span className="jsx-7078ffb922cb3c38">{tag.name}</span>
+                <span>{tag.name}</span>
                 <CloseThinIcon />
               </SidebarTagFilterButton>
             ))}
@@ -172,9 +170,7 @@ export function SidebarBeginningPart({
                   }}
                   key={selectedModelID}
                 >
-                  <Text className="jsx-7078ffb922cb3c38" truncate>
-                    {matchingModel?.title || selectedModelID}
-                  </Text>
+                  <Text truncate>{matchingModel?.title || selectedModelID}</Text>
                   <CloseIcon className="w-3 h-3 shrink-0" />
                 </SidebarModelFilterButton>
               );
@@ -182,7 +178,7 @@ export function SidebarBeginningPart({
           </WrappingRow>
         ) : null}
         {isSelecting && (
-          <Row className="jsx-7078ffb922cb3c38" fullWidth gapX="2">
+          <Row fullWidth gapX="2">
             <CheckboxField
               data-element-id="sidebar-select-all-checkbox"
               type="checkbox"
@@ -191,12 +187,11 @@ export function SidebarBeginningPart({
               }
               onChange={() => {
                 if (selectedChatIDs.length !== filteredChats.length) {
-                  setItems(filteredChats.map((chat) => chat.id));
+                  setSelectedChatIDs(filteredChats.map((chat) => chat.id));
                 } else {
-                  setItems([]);
+                  setSelectedChatIDs([]);
                 }
               }}
-              className="jsx-7078ffb922cb3c38"
             />
             <SelectedChatsActionBar
               selectedChatIDs={selectedChatIDs}

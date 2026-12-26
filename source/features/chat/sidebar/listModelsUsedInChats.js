@@ -7,14 +7,14 @@ export const listModelsUsedInChats = (listedChats, allModels) => {
   for (const chat of listedChats) {
     for (const chatModelId of getChatModelIds(chat)) {
       if (!chatModelId || modelsByID.has(chatModelId)) continue;
-      const found =
+      const chatModel =
         allModels.find((model) => model.id === chatModelId) ||
         MODEL_CATALOG.find((catalogModel) => catalogModel.id === chatModelId);
       const modelInfo = chat.modelInfo?.id === chatModelId ? chat.modelInfo : null;
       modelsByID.set(chatModelId, {
         id: chatModelId,
-        title: found?.title || modelInfo?.title || chatModelId,
-        iconUrl: found?.iconUrl || modelInfo?.iconUrl,
+        title: chatModel?.title || modelInfo?.title || chatModelId,
+        iconUrl: chatModel?.iconUrl || modelInfo?.iconUrl,
       });
     }
   }

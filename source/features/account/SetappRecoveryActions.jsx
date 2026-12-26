@@ -32,9 +32,9 @@ export function SetappRecoveryActions() {
         onClick={(event) => {
           event.currentTarget.disabled = true;
           setTimeout(() => {
-            const uRL = new URL(window.location.href);
-            uRL.searchParams.set("fallbackAnonymous", "1");
-            window.location.href = uRL.toString();
+            const parsedURL = new URL(window.location.href);
+            parsedURL.searchParams.set("fallbackAnonymous", "1");
+            window.location.href = parsedURL.toString();
           }, 100);
         }}
         type="submit"

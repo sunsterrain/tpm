@@ -11,8 +11,8 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 export function LowRecoveryCodesPanel({
   recoveryCodesRemaining,
   isRunningLowOnRecoveryCodes,
-  isDisabled,
-  updateIsDisabled,
+  isVerifying,
+  verifySecondFactor,
 }) {
   return (
     <Stack data-element-id="login-mfa-low-codes-panel" my="4">
@@ -43,14 +43,14 @@ export function LowRecoveryCodesPanel({
             text="sm"
             height="11"
             theme="slate"
-            disabled={isDisabled}
+            disabled={isVerifying}
             onClick={() =>
-              updateIsDisabled({
+              verifySecondFactor({
                 getNewCodes: true,
               })
             }
           >
-            {isDisabled ? <LoadingSpinner /> : null}
+            {isVerifying ? <LoadingSpinner /> : null}
             <Trans id="xMp41t" /* Get new codes */ />
           </ThemedButton>
           <ThemedButton
@@ -59,9 +59,9 @@ export function LowRecoveryCodesPanel({
             text="sm"
             height="11"
             theme="transparent"
-            disabled={isDisabled}
+            disabled={isVerifying}
             onClick={() =>
-              updateIsDisabled({
+              verifySecondFactor({
                 getNewCodes: false,
               })
             }
@@ -77,14 +77,14 @@ export function LowRecoveryCodesPanel({
           height="11"
           mt="4"
           theme="slate"
-          disabled={isDisabled}
+          disabled={isVerifying}
           onClick={() =>
-            updateIsDisabled({
+            verifySecondFactor({
               getNewCodes: false,
             })
           }
         >
-          {isDisabled ? <LoadingSpinner /> : null}
+          {isVerifying ? <LoadingSpinner /> : null}
           <Trans id="xGVfLh" /* Continue */ />
         </ThemedButton>
       )}

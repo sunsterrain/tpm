@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -52,10 +53,11 @@ export function ModelMenuItem({
           {onDismiss ? (
             <Row
               position="relative"
-              data-tooltip-id="global"
-              data-tooltip-content={i18n._({
-                id: "oGCy-V" /* Dismiss this model */,
-              })}
+              {...tooltip(
+                i18n._({
+                  id: "oGCy-V" /* Dismiss this model */,
+                }),
+              )}
               align="none"
             >
               <ModelPickerDismissModelButton
@@ -89,14 +91,13 @@ export function ModelMenuItem({
                   0: modelInfo.title,
                 },
               })}
-              data-tooltip-id="global"
-              data-tooltip-content={
+              {...tooltip(
                 isMultiModelActive
                   ? undefined
                   : i18n._({
                       id: "PGA9Wi" /* Activate multi-model */,
-                    })
-              }
+                    }),
+              )}
               layout="inlineCenter"
               onClick={(event) => {
                 event.stopPropagation();

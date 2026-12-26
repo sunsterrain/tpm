@@ -564,7 +564,7 @@
 "AgentsParts/SettingsCharacterSpeechSourceSelect.jsx":[
   {"name":"TestAudioCard","of":"Box","looks":{"space":"4","mt":"4","ps":"4","sideLine":"startThick","className":"dark:border-zinc-600"}}
 ],
-"AgentsParts/TrainingExamples.jsx":[
+"AgentsParts/AgentDetails.jsx":[
   {"name":"ExampleDivider","of":"Box","looks":{"fill":"gray","my":"4","className":"h-px first:hidden"}},
   {"name":"ExamplesChevron","of":"ChevronRightIcon","looks":{"className":"h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90"}}
 ],

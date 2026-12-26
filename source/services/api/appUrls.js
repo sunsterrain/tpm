@@ -31,9 +31,9 @@ export function getOrganizationURL(organization, { allowCustomDomain = true } = 
       hostname = `${organization.subdomain}.${INSTANCE_BASE_HOSTNAME}`;
     }
   } else {
-    const uRL = new URL(getIndividualAppUrl());
-    text = uRL.protocol.replace(":", "");
-    hostname = uRL.host;
+    const parsedURL = new URL(getIndividualAppUrl());
+    text = parsedURL.protocol.replace(":", "");
+    hostname = parsedURL.host;
   }
   return `${text}://${hostname}`;
 }

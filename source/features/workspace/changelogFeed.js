@@ -2,12 +2,12 @@ export const CHANGELOG_URL = "https://feedback.typingmind.com/changelog/";
 export const CHANGELOG_FEED_URL = `${CHANGELOG_URL}feed.json`;
 const safeChangelogUrl = (url) => {
   try {
-    const uRL = new URL(url);
+    const parsedURL = new URL(url);
     if (
-      uRL.origin === "https://feedback.typingmind.com" &&
-      uRL.pathname.startsWith("/changelog/")
+      parsedURL.origin === "https://feedback.typingmind.com" &&
+      parsedURL.pathname.startsWith("/changelog/")
     )
-      return uRL.href;
+      return parsedURL.href;
   } catch {}
   return CHANGELOG_URL;
 };

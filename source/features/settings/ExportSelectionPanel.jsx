@@ -29,6 +29,7 @@ export function ExportSelectionPanel({
 }) {
   return (
     <SettingsSmallButton
+      icon={<SaveDownloadIcon className="w-4 h-4 me-2" />}
       data-element-id="settings-data-download-button"
       onClick={() => {
         setIsProcessing(true);
@@ -200,10 +201,7 @@ export function ExportSelectionPanel({
       type="button"
       disabled={isProcessing}
     >
-      <SaveDownloadIcon className="w-4 h-4 me-2" />
-      <span>
-        <Trans id="IFNYKF" /* Download File */ />
-      </span>
+      <Trans id="IFNYKF" /* Download File */ />
     </SettingsSmallButton>
   );
 }

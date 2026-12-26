@@ -18,7 +18,7 @@ export function CloudAccountMenu({
   isBusy,
   addPasskey,
   logOutOtherSessions,
-  isMissing,
+  isPersonalAccount,
   setIsDeleteCloudSyncAccountDialogOpen,
 }) {
   return (
@@ -61,7 +61,7 @@ export function CloudAccountMenu({
               <Trans id="8EbbNt" /* Log out of other sessions */ />
             </DangerMenuItem>
           </MenuItem>
-          {isMissing ? (
+          {isPersonalAccount ? (
             <MenuItem>
               <DangerMenuItem
                 data-element-id="settings-cloud-account-delete-menu-item"

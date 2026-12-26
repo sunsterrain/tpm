@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { keyboardShortcuts as defaultKeyboardShortcuts } from "../../settings/settingsDefaults.js";
 import { useKeyboardShortcut } from "../useKeyboardShortcut.js";
 import { i18n } from "@lingui/core";
@@ -24,10 +25,11 @@ export function SearchShortcutButton({ children, className, setOpen }) {
       })}
       className={className}
       onClick={() => setOpen(true)}
-      data-tooltip-id="global"
-      data-tooltip-content={i18n._({
-        id: "AMCFfq" /* Type "/" for shortcuts... */,
-      })}
+      {...tooltip(
+        i18n._({
+          id: "AMCFfq" /* Type "/" for shortcuts... */,
+        }),
+      )}
     >
       {children}
     </button>

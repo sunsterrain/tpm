@@ -31,7 +31,7 @@ function SecurityOverviewContent({
   passkeys,
   recoveryCodes,
   canAddPasskeyHere,
-  isRequired,
+  isMfaSatisfied,
   onTurnOff,
   setupDisabled,
   onSetUp,
@@ -108,7 +108,7 @@ function SecurityOverviewContent({
             isMfaEnabled ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10" : "mt-4",
           )}
         >
-          {isMfaEnabled && isRequired ? (
+          {isMfaEnabled && isMfaSatisfied ? (
             <MutedText as="p" data-element-id="user-security-required-note">
               <Trans id="t-edqY" /* Your workspace requires 2FA, so it can't be turned off. */ />
             </MutedText>
@@ -153,7 +153,7 @@ export function SecurityOverview({
   errorMessage,
   isMfaAvailable,
   isMfaEnabled,
-  isRequired,
+  isMfaSatisfied,
   canAddPasskeyHere,
   setupDisabled,
   authenticator,
@@ -189,7 +189,7 @@ export function SecurityOverview({
         passkeys={passkeys}
         recoveryCodes={recoveryCodes}
         canAddPasskeyHere={canAddPasskeyHere}
-        isRequired={isRequired}
+        isMfaSatisfied={isMfaSatisfied}
         onTurnOff={onTurnOff}
         setupDisabled={setupDisabled}
         onSetUp={onSetUp}

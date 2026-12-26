@@ -76,6 +76,13 @@ export function EndpointFields({
       ) : null}
       <div>
         <ThemedButton
+          icon={
+            showLoadingSpinner ? (
+              <LoadingSpinner className="w-4 h-4" />
+            ) : (
+              <ArrowRightIcon className="w-4 h-4" />
+            )
+          }
           data-element-id="dynamic-context-endpoint-test-button"
           onClick={() => {
             testEndpoint();
@@ -84,14 +91,7 @@ export function EndpointFields({
           text="sm"
           disabled={showLoadingSpinner || disabled}
         >
-          {showLoadingSpinner ? (
-            <LoadingSpinner className="w-4 h-4" />
-          ) : (
-            <ArrowRightIcon className="w-4 h-4" />
-          )}
-          <span>
-            <Trans id="NFYITQ" /* Test Endpoint */ />
-          </span>
+          <Trans id="NFYITQ" /* Test Endpoint */ />
         </ThemedButton>
       </div>
       {errorMessage ? (

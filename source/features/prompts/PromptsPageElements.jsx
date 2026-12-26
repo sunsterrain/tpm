@@ -1,17 +1,6 @@
 import { Field } from "../../shared/ui/Field.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 
-export function PromptUseLabel(props) {
-  return (
-    <Text
-      tone="grayQuiet"
-      transition="all"
-      className="group-hover/button:text-black dark:group-hover/button:text-white"
-      {...props}
-    />
-  );
-}
-
 export function PromptLibrarySearchInput(props) {
   return (
     <Field

@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2618 files, 0 audit issues, 0 orphans, digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2818 files, 0 audit issues, 0 orphans, digest `e04cf09ec7e7894a286d3653612d8dc46396d72fd5d344249ff61c5319152b58`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -156,9 +156,9 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Build and run every test on `tpm-rebuild-18.zip`.** Every test passed for the owner on `tpm-rebuild-16.zip` with `tpm-test-update-17.zip`. Since then about 300 files changed and nothing has been built. See "Checked" and "Not run" in section 24.
-2. **Try by hand what no test covers:** the canvas editor (images, custom blocks, switching to Markdown and back), highlighted matches in chat search, importing and resetting settings, sync between two devices, sign-in for an organization, voice recording.
-3. **Optional: the largest functions.** About 30 have 345 to 530 lines. The largest: `SessionProvider` (527), `ConversationMessages` (478), `AccountSecurity` (419), `ConversationBody` (418), `useCloudFiles` (416), `ChatSidebar` and `useChatWorkspaceView` (401 each). `SessionProvider` is mostly state and effects that depend on each other and on their order; split it only with sync tests at hand.
+1. **Build and run every test on `tpm-rebuild-19.zip`.** Every test passed for the owner on `tpm-rebuild-18.zip`. Since then about 600 files changed and nothing has been built. See "Checked" and "Not run" in section 24.
+2. **Try by hand what no test covers.** From this round: plugins (web request, JavaScript, MCP, image cards), the custom model editor with "test capabilities", skills import, billing, shared links, several answers side by side, the attachment viewer and downloads, two-factor and organization login, cloud files. From earlier rounds: the canvas editor, highlighted matches in chat search, importing and resetting settings, sync between two devices, voice recording.
+3. **The largest functions.** About 40 have 250 to 401 lines, the largest is `useChatWorkspaceView` (401). Next: `AccountSecurity` (363), `useChatComposerState` (363), `useWorkspaceSession` (360), `ChatSidebar` (356), `chatWorkspaceMountEffect` (354), `PageMetadata` (352), `AgentEditor` (347), `useOrganizationSignIn` (344), `migrateBlobStorage` (335), `MessageHistory` (334), `useAgentEditorState` (325). `ConversationMessages` (372) is mostly the props it hands on and can stay. Small leftovers: raw class strings in `NavigationSidebarLayout`, `PinnedCharacterGrid`, `OnboardingChecklistPanel` and `SidebarSearchBar`, the "Sure?" confirm wrappers, and some locals called `filtered`, `sliced`, `replaced` or `...Node`.
 4. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
 5. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
@@ -458,7 +458,26 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
 
-### Last round: large functions and icons (`tpm-rebuild-18.zip`)
+### Last round: repeated markup, screens and the plugin runner (`tpm-rebuild-19.zip`)
+
+| Area | Where the pieces are |
+|---|---|
+| Buttons and icons | Buttons take `icon` and `loading` instead of an icon wrapped in a `<span>` (`shared/ui/withIconContent.jsx`). `MutedSpinner`, `ListMenuItem` and `ConfirmDeleteIconButton` replace copies |
+| Tooltips | `shared/ui/tooltip.js` builds the tooltip attributes (it replaced 164 copies in 118 files) |
+| Styles | The `styled-jsx` leftovers are gone. The font and global rules are in `styles/app.css` |
+| Requests and downloads | `services/api/fetchAsCloudUser.js`, `services/api/responseError.js`, `shared/utils/downloadFile.js` (replaced 11 copies) |
+| Settings lists | `OutputSettingSelect.jsx` with `outputSettingChoices.js` (format, tone, style), `ChatFilterChecklist.jsx` |
+| Account | User panel, security, two-factor, linked devices, subscription, shared links, storage report: `features/account/` |
+| Models | Model details, prices, custom model editor, `useOpenRouterImport.js`; the capability tests are a table in `customModel/capabilityProbes.js` |
+| Agents, prompts, plugins, skills | Library cards, agent details, plugin manager, MCP connection form, skills import |
+| Chat | Startup screens, dialogs, sidebar menus, conversation body, message history, several answers side by side, attachment viewer, sharing |
+| AI providers | `gemini/buildGeminiContents.js` with one file per author of a message; `claude/buildClaudeRequest.js` and `readClaudeAnswer.js` |
+| Running a plugin | `chat/generation/tools/pluginHandler.js` calls `runPluginFunction.js` (one function per kind of plugin) and `pluginOutput.js` (what the model is told, saving images) |
+| Sync | `SessionProvider` is split; the effects keep their order |
+
+**Compared old against new code, all equal:** Gemini conversations (20,000 random ones), Claude requests (37 scenarios), model capability tests (3,000 random setups), the plugin runner (20,000 random runs), sync (22 scenarios, run early in the round). One known difference: in the capability tests the prompt caching request is started last instead of first, in the same moment. Everything else, mainly screens, was only read and checked statically.
+
+### Earlier round: large functions and icons (`tpm-rebuild-18.zip`)
 
 | Area | Where the pieces are |
 |---|---|
@@ -469,7 +488,7 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 | Theme colours | `shared/themes/`: `getThemeStyles`, `accentThemeColors`, `accentThemeRules`, `citrusSunsetTheme` replace `buildPageMetadataCss` |
 | Workspace | `features/workspace/Workspace*.jsx`; `useWorkspaceSession` was `useChatWorkspaceHandleNewChatRequestedResult` |
 | Chat screens | `features/chat/sidebar/use*.js`, `features/chat/composer/*Popup.jsx`, `*Notice.jsx`, `handleComposerKeyDown.js`, `handleComposerPaste.js`, `features/chat/conversation/` |
-| Agents, plugins, account | `features/agents/Agent*Details.jsx`, `TrainingExampleList`, `features/plugins/usePluginDraft.js`, `features/account/use*.js` |
+| Agents, plugins, account | `features/agents/Agent*Details.jsx`, `AppliedLimitList` (was `TrainingExampleList`), `features/plugins/usePluginDraft.js`, `features/account/use*.js` |
 | Sign-in, voice | `useCloudLogin`, `useOrganizationSignIn`, `features/speech/useWhisperRecording.js` |
 | Icons | 77 copied drawings are imports from `react-icons` in `shared/icons/libraryIcons.js`. 11 files keep a `GenIcon` drawing: the installed version has no icon with exactly the same output, so replacing them could change what is drawn |
 
@@ -477,7 +496,7 @@ Rules kept while splitting: effects and hooks run in their old order, `key` stay
 
 **Compared old against new code, all equal:** sync (22 scenarios), Claude (37), OpenAI chat (38), OpenAI Responses (54), Gemini (48), data import (16), and the drawn output of 74 icons (the other 3 were chosen by the same comparison). The theme style sheet is equal except for two trailing spaces. The split screens, the reply generator and the sign-in screens were only read and checked statically.
 
-### Earlier round: components and names (`tpm-rebuild-16.zip`)
+### Before that: components and names (`tpm-rebuild-16.zip`)
 
 | Area | Change |
 |---|---|
@@ -500,7 +519,7 @@ Rules kept while splitting: effects and hooks run in their old order, `key` stay
 
 `check-missing-props` cannot see a prop that only some uses leave out. The props in `optional-props.json` were compared with the first recovered source: none of them was passed there either. When the check reports a prop, first look for a dropped or renamed one. Run it with `-- --update` only when the prop really is optional.
 
-### Before that: splits, types, no exceptions
+### Before that: splits, types, no import exceptions
 
 | Area | Change |
 |---|---|
@@ -536,13 +555,13 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `04c0e53e3b09867769373d42f7d434fa32b1e9d055d2ba9151cfa52c0bf13fd2` (`tpm-rebuild-18.zip`). Only the quick checks were run: `typecheck`, `audit-source` (2652 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (46046 names, 0 lost), `check-props` (38374 props, 0 lost), `check-missing-props` (3251 components, 0 missing, 154 known optional), six unit test files (adapters, API contract, utilities, model selection, composer, spreadsheets), and the comparisons above. The code of the home page was bundled and loaded once without a browser; it loads without an error, but nothing was drawn or clicked.
+Digest `e04cf09ec7e7894a286d3653612d8dc46396d72fd5d344249ff61c5319152b58` (`tpm-rebuild-19.zip`). Run: `typecheck`, `audit-source` (2818 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (46257 names, 0 lost), `check-props` (38385 props, 0 lost), `check-missing-props` (3381 components, 0 missing, 152 known optional), the unit test files one by one (all pass, but against an older build where a test reads the build), and the comparisons above.
 
 ### Not run on this tree
 
-`build`, the full `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean install.
+`build`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean install.
 
-The owner reported that every test passed on `tpm-rebuild-16.zip` (digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c`) with `tpm-test-update-17.zip`, and that the sweep and the account test are much faster. That result does not cover this tree. The owner runs builds and tests: finish the code changes, hand over the package with the commands, and wait for the results.
+The owner reported that every test passed on `tpm-rebuild-18.zip` (digest `04c0e53e3b09867769373d42f7d434fa32b1e9d055d2ba9151cfa52c0bf13fd2`). In the sweep 60 of 61 buttons matched directly and 1 matched when it was checked again; that button had a tooltip that was still fading out, and the comparison now ignores fading tooltips. That result does not cover this tree. The owner runs builds and tests: finish the code changes, hand over the package with the commands, and wait for the results.
 
 ### Faster sweep and account test
 

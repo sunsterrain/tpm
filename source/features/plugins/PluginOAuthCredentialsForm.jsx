@@ -33,7 +33,7 @@ export function PluginOAuthCredentialsForm({
   const clientSecret = oauthCredentials?.clientSecret || "";
   const [draftClientID, setDraftClientID] = useState(clientID);
   const [draftClientSecret, setDraftClientSecret] = useState(clientSecret);
-  const isMissing =
+  const hasUnsavedChanges =
     !sharedOAuthConnection && (draftClientID !== clientID || draftClientSecret !== clientSecret);
   return (
     <Column gap="4">
@@ -104,11 +104,11 @@ export function PluginOAuthCredentialsForm({
           }}
           theme="blue"
           fitWidth
-          disabled={disabled || !isMissing}
+          disabled={disabled || !hasUnsavedChanges}
         >
           <Trans id="YqNpok" /* Save credentials */ />
         </ThemedButton>
-        {isMissing ? (
+        {hasUnsavedChanges ? (
           <ThemedButton
             data-element-id="plugins-oauth-credentials-discard-button"
             onClick={() => {

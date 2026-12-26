@@ -57,12 +57,12 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       return;
     }
     const origin = new URL(verifyURL).origin;
-    const handleMessage = (uRL) => {
-      if (uRL.origin === origin) {
-        if (uRL.data?.type === "typingmind-public-chat-pass") {
+    const handleMessage = (parsedURL) => {
+      if (parsedURL.origin === origin) {
+        if (parsedURL.data?.type === "typingmind-public-chat-pass") {
           clearTimeout(timeoutID);
-          startPublicSession(uRL.data.pass);
-        } else if (uRL.data?.type === "typingmind-public-chat-pass-error") {
+          startPublicSession(parsedURL.data.pass);
+        } else if (parsedURL.data?.type === "typingmind-public-chat-pass-error") {
           setErrorMessage(
             i18n._({
               id: "3i1D2L" /* We couldn't verify your browser. Please try again. */,
@@ -89,10 +89,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   return isUnlocked || isMemberLogin ? (
     children
   ) : (
-    <PublicChatSessionGateColumn
-      as="main"
-      data-element-id="public-chat-session-gate"
-    >
+    <PublicChatSessionGateColumn as="main" data-element-id="public-chat-session-gate">
       {errorMessage ? (
         <>
           <Paragraph role="alert" tone="red" scale="sm" maxWidth="sm">

@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { i18n } from "@lingui/core";
 import { MinusIcon } from "../../../shared/icons/MinusIcon.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
@@ -30,11 +31,7 @@ export function SelectedModelsSection({
       ) : null}
       {selectedModels.map((modelInfo) => (
         <SplitRow gap="2" key={modelInfo.id}>
-          <SelectedModelRow
-            title={modelInfo.title}
-            data-tooltip-id="global"
-            data-tooltip-content={modelInfo.title}
-          >
+          <SelectedModelRow title={modelInfo.title} {...tooltip(modelInfo.title)}>
             <ModelAndProviderIcons
               model={modelInfo.id}
               defaultURL={modelInfo.iconUrl}

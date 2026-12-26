@@ -6,7 +6,6 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 export function NewChatCard(props) {
   return (
     <ContainerBox
-      className="jsx-7078ffb922cb3c38"
       layout="row"
       align="center"
       justify="center"
@@ -20,7 +19,6 @@ export function SearchChatsSection(props) {
   return (
     <Stack
       h="11"
-      className="jsx-7078ffb922cb3c38"
       justify="start"
       align="center"
       gap="2"
@@ -41,7 +39,7 @@ export function SidebarTagFilterButton(props) {
       wrap="nowrap"
       tone="white"
       px="1"
-      className="jsx-7078ffb922cb3c38 py-[2px] rounded-sm hover:opacity-70"
+      className="py-[2px] rounded-sm hover:opacity-70"
       {...props}
     />
   );
@@ -58,7 +56,7 @@ export function SidebarModelFilterButton(props) {
       tone="white"
       maxWidth="full"
       px="1"
-      className="jsx-7078ffb922cb3c38 bg-slate-500 py-[2px] rounded-sm hover:opacity-70"
+      className="bg-slate-500 py-[2px] rounded-sm hover:opacity-70"
       {...props}
     />
   );

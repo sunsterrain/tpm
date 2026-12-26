@@ -1,4 +1,3 @@
-import * as StyledJsxStyle from "styled-jsx/style";
 import superjson from "superjson";
 import { loadLocale, resolveLocaleAlias, captureAttributionFromUrl } from "../i18n/Localization.js";
 import dynamic from "next/dynamic";
@@ -17,7 +16,6 @@ import { PopupStackProvider } from "../shared/ui/PopupStackContext.jsx";
 import { SessionProvider } from "../services/sync/SessionProvider.jsx";
 import { HostedUserProvider } from "../features/account/HostedUserProvider.jsx";
 import { resolveStoredLocale } from "../i18n/LocaleCookie.js";
-import * as Font from "../shared/ui/Font.js";
 import { useRouter } from "next/router";
 import { Toaster } from "react-hot-toast";
 import { IS_SELF_HOSTED_BUILD } from "../services/storage/ChatStorage.js";
@@ -38,18 +36,6 @@ function LocaleMessagesLoader({ locale }) {
 function AppShellProviders({ children }) {
   const { direction } = useTextDirection();
   return <Provider dir={direction}>{children}</Provider>;
-}
-
-const interFont = {
-  className: Font.default.className,
-  style: {
-    fontFamily: "'Inter', 'Inter Fallback'",
-    fontStyle: "normal",
-  },
-};
-
-if (Font.default.variable != null) {
-  interFont.variable = Font.default.variable;
 }
 
 polyfillFindLastIndex();
@@ -129,11 +115,12 @@ function App({ Component, pageProps = {} } = {}) {
       await loadLocale(storedLocale);
     }
   };
-  const uRL = useRouter();
-  if (uRL.query?.debugMode === "storage") return <StorageDebug />;
+  const nextRouter = useRouter();
+  if (nextRouter.query?.debugMode === "storage") return <StorageDebug />;
   const hasOrg = !!chatRuntimeContext?.org;
-  const isPublicMarketingPage = !IS_SELF_HOSTED_BUILD && !hasOrg && isMarketingRoute(uRL.pathname);
-  return uRL.pathname === "/sandbox" ? (
+  const isPublicMarketingPage =
+    !IS_SELF_HOSTED_BUILD && !hasOrg && isMarketingRoute(nextRouter.pathname);
+  return nextRouter.pathname === "/sandbox" ? (
     <Component {...chatRuntimeContext} />
   ) : (
     <StorageErrorNotice>
@@ -146,49 +133,15 @@ function App({ Component, pageProps = {} } = {}) {
                 <McpConnectorProvider>
                   <HostedUserProvider>
                     <PopupStackProvider>
-                      <StyledJsxStyle.default
-                        id="76792b7607d818f0"
-                        dynamic={[interFont.style.fontFamily]}
-                      >{`body{--font-inter:${interFont.style.fontFamily}}`}</StyledJsxStyle.default>
                       {isPublicMarketingPage ? (
                         <>
                           <LazySaleBanner />
-                          <div
-                            className={
-                              StyledJsxStyle.default.dynamic([
-                                ["76792b7607d818f0", [interFont.style.fontFamily]],
-                              ]) + " relative flow-root"
-                            }
-                          >
-                            <Component
-                              {...chatRuntimeContext}
-                              className={
-                                StyledJsxStyle.default.dynamic([
-                                  ["76792b7607d818f0", [interFont.style.fontFamily]],
-                                ]) +
-                                " " +
-                                ((chatRuntimeContext &&
-                                  chatRuntimeContext.className != null &&
-                                  chatRuntimeContext.className) ||
-                                  "")
-                              }
-                            />
+                          <div className="relative flow-root">
+                            <Component {...chatRuntimeContext} />
                           </div>
                         </>
                       ) : (
-                        <Component
-                          {...chatRuntimeContext}
-                          className={
-                            StyledJsxStyle.default.dynamic([
-                              ["76792b7607d818f0", [interFont.style.fontFamily]],
-                            ]) +
-                            " " +
-                            ((chatRuntimeContext &&
-                              chatRuntimeContext.className != null &&
-                              chatRuntimeContext.className) ||
-                              "")
-                          }
-                        />
+                        <Component {...chatRuntimeContext} />
                       )}
                       {chatRuntimeContext.serverHostConfig?.firstParty ? (
                         <LazyStaleVersionReloadDialog />

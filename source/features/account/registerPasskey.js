@@ -1,19 +1,13 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
-import Cookies from "js-cookie";
 import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
 import { captureException } from "@sentry/browser";
 
 export const registerPasskey = async () => {
   let browserSupportsWebAuthnAutofillResult;
-  const response = await fetch(
+  const response = await fetchAsCloudUser(
     resolveApiOrigin() + "/api/cloud/account/passkeys/register",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-      },
-    },
+    { method: "POST" },
   );
   if (!response.ok) throw Error("Failed to create passkey. Please try again.");
   const optionsJSON = await response.json();
@@ -31,17 +25,13 @@ export const registerPasskey = async () => {
   }
   if (
     !(
-      await fetch(
+      await fetchAsCloudUser(
         resolveApiOrigin() + "/api/cloud/account/passkeys/verify-register",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
-          body: JSON.stringify({
+          body: {
             credential: browserSupportsWebAuthnAutofillResult,
-          }),
+          },
         },
       )
     ).ok

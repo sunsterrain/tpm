@@ -1,5 +1,4 @@
 import { Text } from "../../shared/ui/Text.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SecretInput } from "../../shared/ui/SecretInput.jsx";
 import { Trans } from "@lingui/react";
@@ -141,6 +140,7 @@ export function PluginUserSettingsForm({
       </Stack>
       {readOnly || (userSettings || []).length === 0 ? null : (
         <ThemedButton
+          loading={isSaving}
           data-element-id="plugins-user-settings-save-button"
           onClick={saveSettings}
           disabled={!hasChanges || isSaving || readOnly}
@@ -148,10 +148,7 @@ export function PluginUserSettingsForm({
           theme="blue"
           fitWidth
         >
-          {isSaving ? <LoadingSpinner /> : null}
-          <span>
-            <Trans id="tfDRzk" /* Save */ />
-          </span>
+          <Trans id="tfDRzk" /* Save */ />
         </ThemedButton>
       )}
     </Column>

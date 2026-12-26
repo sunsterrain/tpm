@@ -1,9 +1,5 @@
-import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { DeleteConfirmText } from "../../shared/ui/text/DeleteConfirmText.jsx";
 import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react";
-import { DeleteIconSlot } from "../../shared/ui/text/DeleteIconSlot.jsx";
-import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
+import { ConfirmDeleteIconButton } from "../../shared/ui/buttons/ConfirmDeleteIconButton.jsx";
 
 export function DeleteAgentButton({
   character,
@@ -12,8 +8,9 @@ export function DeleteAgentButton({
   scheduleSync,
   deleteAllCharacterVersions,
 }) {
+  const removeLabel = i18n._({ id: "t_YqKh" /* Remove */ });
   return (
-    <ConfirmationButton
+    <ConfirmDeleteIconButton
       data-element-id="agents-card-delete-button"
       data-element-key={character.id}
       onConfirmed={() => {
@@ -29,34 +26,8 @@ export function DeleteAgentButton({
         scheduleSync();
         deleteAllCharacterVersions();
       }}
-      padding="iconLg"
-      tone="error"
-      outlineColor="red"
-      confirmText={() => (
-        <DeleteConfirmText
-          aria-label={i18n._({
-            id: "BTpdhg" /* Click to confirm */,
-          })}
-          data-tooltip-content={i18n._({
-            id: "BTpdhg" /* Click to confirm */,
-          })}
-          data-tooltip-id="global"
-        >
-          <Trans id="Aqw8Kb" /* Sure? */ />
-        </DeleteConfirmText>
-      )}
-    >
-      <DeleteIconSlot
-        aria-label={i18n._({
-          id: "t_YqKh" /* Remove */,
-        })}
-        data-tooltip-content={i18n._({
-          id: "t_YqKh" /* Remove */,
-        })}
-        data-tooltip-id="global"
-      >
-        <TrashIcon className="h-[18px] w-[18px]" />
-      </DeleteIconSlot>
-    </ConfirmationButton>
+      tooltipText={removeLabel}
+      iconLabel={removeLabel}
+    />
   );
 }

@@ -6,12 +6,12 @@ export function useResponseScrolling({
   readOnly,
   responses,
   getGenerator,
-  setExpandedResponses,
+  setStreamingResponses,
   generator,
   setLoading,
   setDeltaMessage,
-  hasSearchMatchedResponseID,
-  setHasSearchMatchedResponseID,
+  showsAllResponses,
+  setShowsAllResponses,
   searchMatchedResponseID,
   setHighlightedResponseID,
   setActiveResponseID,
@@ -27,12 +27,12 @@ export function useResponseScrolling({
     for (const item of responses) {
       const generator = getGenerator(item.id);
       if (!generator || generator.isClosed()) continue;
-      setExpandedResponses((previousRecord) => ({
+      setStreamingResponses((previousRecord) => ({
         ...previousRecord,
         [item.id]: true,
       }));
       const handleStreamChunk = () => {
-        setExpandedResponses((previousRecord) => ({
+        setStreamingResponses((previousRecord) => ({
           ...previousRecord,
           [item.id]: false,
         }));
@@ -71,30 +71,30 @@ export function useResponseScrolling({
   useEffect(() => {
     if (
       !readOnly &&
-      hasSearchMatchedResponseID &&
+      showsAllResponses &&
       message.primaryResponseID &&
       !primaryResponseIDRef.current
     ) {
-      setHasSearchMatchedResponseID(false);
+      setShowsAllResponses(false);
     }
   }, [message.primaryResponseID, readOnly]);
-  const hasSearchMatchedResponseIDRef = useRef(!!searchMatchedResponseID);
+  const showsAllResponsesRef = useRef(!!searchMatchedResponseID);
   useEffect(() => {
-    if (hasSearchMatchedResponseIDRef.current) {
-      hasSearchMatchedResponseIDRef.current = false;
+    if (showsAllResponsesRef.current) {
+      showsAllResponsesRef.current = false;
       return;
     }
-    if (hasSearchMatchedResponseID && message.primaryResponseID) {
+    if (showsAllResponses && message.primaryResponseID) {
       setHighlightedResponseID(message.primaryResponseID);
       setActiveResponseID(message.primaryResponseID);
       scrollToResponse(message.primaryResponseID);
     }
-  }, [hasSearchMatchedResponseID, message.primaryResponseID]);
+  }, [showsAllResponses, message.primaryResponseID]);
   useEffect(() => {
     if (searchMatchedResponseID) {
-      if (!hasSearchMatchedResponseID) {
-        hasSearchMatchedResponseIDRef.current = true;
-        setHasSearchMatchedResponseID(true);
+      if (!showsAllResponses) {
+        showsAllResponsesRef.current = true;
+        setShowsAllResponses(true);
       }
       setActiveResponseID(searchMatchedResponseID);
       scrollToResponse(searchMatchedResponseID, {

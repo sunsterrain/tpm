@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
@@ -42,10 +43,11 @@ export function ChatTitleRegeneration({ chatTitle, onRegenerateTitleClicked, con
         aria-label={i18n._({
           id: "X6WaFo" /* Regenerate title */,
         })}
-        data-tooltip-id="global"
-        data-tooltip-content={i18n._({
-          id: "X6WaFo" /* Regenerate title */,
-        })}
+        {...tooltip(
+          i18n._({
+            id: "X6WaFo" /* Regenerate title */,
+          }),
+        )}
         onClick={regenerateTitle}
         disabled={isRegenerating}
         aria-busy={isRegenerating}

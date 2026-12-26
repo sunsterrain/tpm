@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { ChatFileMenu } from "./ChatFileMenu.jsx";
 import { ChatFilesToolbar } from "./ChatFilesToolbar.jsx";
 import { ChatFilesGrid } from "./ChatFilesGrid.jsx";
@@ -136,30 +137,29 @@ export function ChatFileActions({
   );
   const renderAttachmentName = (attachment, textClassName) => {
     const hasBlobID = !!attachment.blobID;
-    const isMissing = !hasBlobID && syncsAttachments;
+    const isWaitingForUpload = !hasBlobID && syncsAttachments;
     return (
       <Text
-        data-tooltip-id="global"
-        data-tooltip-content={
+        {...tooltip(
           hasBlobID
             ? i18n._({
                 id: "_6R8Wm" /* Synced to cloud */,
               })
-            : isMissing
+            : isWaitingForUpload
               ? i18n._({
                   id: "GX2EO3" /* Syncing to cloud… */,
                 })
               : i18n._({
                   id: "mMm4ha" /* Stored on this device only */,
-                })
-        }
+                }),
+        )}
         layout="inlineFlex"
         noShrink
         className={joinClassNames(textClassName)}
       >
         {hasBlobID ? (
           <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
-        ) : isMissing ? (
+        ) : isWaitingForUpload ? (
           <LoadingSpinner className="w-4 h-4 text-slate-400 dark:text-slate-500" />
         ) : (
           <CloudOffIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />

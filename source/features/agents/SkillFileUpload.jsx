@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ShareIcon } from "../../shared/icons/ShareIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { formatBytes } from "../../shared/utils/text.js";
@@ -83,10 +84,11 @@ export function SkillFileUpload({ file, setFile, disabled }) {
             aria-label={_({
               id: "cILfnJ" /* Remove file */,
             })}
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "cILfnJ" /* Remove file */,
-            })}
+            {...tooltip(
+              _({
+                id: "cILfnJ" /* Remove file */,
+              }),
+            )}
           >
             <CloseIcon className="w-4 h-4" />
           </SkillsZipRemoveButton>

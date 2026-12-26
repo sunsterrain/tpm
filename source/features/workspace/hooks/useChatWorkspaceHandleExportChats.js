@@ -10,7 +10,7 @@ export function useChatWorkspaceHandleExportChats({
   recordResultCallback: mergeUpdatedChats,
   updateCurrentTab,
   chatStoreRef,
-  count,
+  lastLicenseReminderAt,
   hostConfig,
   getSystemCharacters,
   lastVerifiedToken,
@@ -18,8 +18,8 @@ export function useChatWorkspaceHandleExportChats({
   licenseVerified,
   scheduleSync,
   serverHostConfig,
-  setChatID,
-  setCount,
+  setChatIDToShare,
+  setSharedLinksKey,
   setLastLicenseReminderAt,
   setIsSpeechSettingsDialogOpen,
   setIsWellDoneCardVisible,
@@ -32,12 +32,14 @@ export function useChatWorkspaceHandleExportChats({
   decryptPassword,
 }) {
   const remindUnlicensedUse = useCallback(() => {
-    const elapsedSeconds = Math.floor((Date.now() - count) / 1e3);
+    const elapsedSeconds = Math.floor(
+      (Date.now() - lastLicenseReminderAt) / 1e3,
+    );
     if (licenseVerified === false && elapsedSeconds > 120) {
       setIsLicenseReminderDialogOpen(true);
       setLastLicenseReminderAt(Date.now());
     }
-  }, [count, licenseVerified]);
+  }, [lastLicenseReminderAt, licenseVerified]);
   const handleElapsedTime = useCallback(
     (elapsedSeconds) => {
       if (elapsedSeconds > 3) {
@@ -57,12 +59,12 @@ export function useChatWorkspaceHandleExportChats({
     const isShareType = Object.values(shareTypes).includes(shareType);
     setInitialType(isShareType ? shareType : null);
     if (isShareType) {
-      setCount((previousCount) => previousCount + 1);
+      setSharedLinksKey((previousCount) => previousCount + 1);
     }
     setIsManageSharedLinksOpen(true);
   };
   const updateChatID = useCallback((chatID) => {
-    setChatID(chatID);
+    setChatIDToShare(chatID);
   }, []);
   const handleExportChats = useCallback(
     (chatIDs) =>
@@ -89,7 +91,7 @@ export function useChatWorkspaceHandleExportChats({
       setPlugin(plugin);
     } else updateCurrentTab("plugins");
   }, []);
-  const handleScheduleSync = useCallback(
+  const moveChatsToFolder = useCallback(
     async (items, folderID) => {
       mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
@@ -149,7 +151,7 @@ export function useChatWorkspaceHandleExportChats({
     handleSearchChats,
     handleSpeechSettingClick,
     openPlugins,
-    handleScheduleSync,
+    moveChatsToFolder,
     orgForcedCharacter,
     licenseContext,
   };

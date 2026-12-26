@@ -42,16 +42,16 @@ export function useAgentFilter({ searchQuery, userCharacters, systemCharacters }
           (accumulator, item) => {
             (item.categories?.length ? item.categories : [UNCATEGORIZED_CATEGORY]).forEach(
               (category) => {
-                let found = accumulator.find((group) => group.id === category);
-                if (!found) {
-                  found = {
+                let categoryGroup = accumulator.find((group) => group.id === category);
+                if (!categoryGroup) {
+                  categoryGroup = {
                     id: category,
                     title: category,
                     data: [],
                   };
-                  accumulator.push(found);
+                  accumulator.push(categoryGroup);
                 }
-                found.data.push(item);
+                categoryGroup.data.push(item);
               },
             );
             return accumulator;

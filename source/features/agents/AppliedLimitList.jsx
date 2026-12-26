@@ -1,3 +1,4 @@
+import { NoneText } from "./ui/NoneText.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { OneTrainingExampleBlock } from "./ui/OneTrainingExampleBlock.jsx";
@@ -5,10 +6,9 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Trans } from "@lingui/react";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { TitledParagraph } from "./ui/TitledParagraph.jsx";
-import { Text } from "../../shared/ui/Text.jsx";
 
-/** The training examples of the agent. */
-export function TrainingExampleList({ limitRows }) {
+/** The usage limits of an agent. */
+export function AppliedLimitList({ limitRows }) {
   return (
     <Column pb="5" gap="5">
       {limitRows?.length ? (
@@ -41,9 +41,7 @@ export function TrainingExampleList({ limitRows }) {
           ))}
         </Stack>
       ) : (
-        <Text as="div" tone="captionGray" italic>
-          <Trans id="EdQY6l" /* None */ />
-        </Text>
+        <NoneText as="div" />
       )}
     </Column>
   );

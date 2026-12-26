@@ -7,7 +7,7 @@ export function SidebarContentColumn(props) {
       grow
       minHeightZero
       noPrint
-      className="jsx-7078ffb922cb3c38 bg-gray-800 max-w-[100vw]"
+      className="bg-gray-800 max-w-[100vw]"
       {...props}
     />
   );
@@ -16,7 +16,6 @@ export function SidebarContentColumn(props) {
 export function DemoInstanceLabel(props) {
   return (
     <Stack
-      className="jsx-7078ffb922cb3c38"
       textAlign="center"
       textSize="xs"
       extraClassName="text-gray-500"

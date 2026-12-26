@@ -278,10 +278,10 @@ const items = [
 ];
 
 export const getExtensionFromMimeType = (mimeType) => {
-  const found = Object.entries(MIME_TYPES_BY_EXTENSION).find(
+  const extensionEntry = Object.entries(MIME_TYPES_BY_EXTENSION).find(
     ([, knownMimeType]) => knownMimeType === mimeType,
   );
-  return found?.[0];
+  return extensionEntry?.[0];
 };
 
 export const arrayBufferToBase64 = (buffer) => {

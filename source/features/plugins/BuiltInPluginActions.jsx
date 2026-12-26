@@ -15,45 +15,40 @@ export function BuiltInPluginActions({ isSystemPlugin, plugin, onDuplicated, onC
           onConfirmed={onDuplicated}
           confirmText={() => (
             <ThemedButton
+              icon={<OverlappingSquaresIcon className="w-4 h-4" />}
               data-element-id="plugins-editor-duplicate-confirm-button"
               as="span"
               theme="light-slate"
             >
-              <OverlappingSquaresIcon className="w-4 h-4" />
-              <span>
-                <Trans id="Aqw8Kb" /* Sure? */ />
-              </span>
+              <Trans id="Aqw8Kb" /* Sure? */ />
             </ThemedButton>
           )}
         >
           <ThemedButton
+            icon={<OverlappingSquaresIcon className="w-4 h-4" />}
             data-element-id="plugins-editor-duplicate-initial-button"
             as="span"
             theme="light-slate"
           >
-            <OverlappingSquaresIcon className="w-4 h-4" />
-            <span>
-              <Trans id="euc6Ns" /* Duplicate */ />
-            </span>
+            <Trans id="euc6Ns" /* Duplicate */ />
           </ThemedButton>
         </ConfirmationButton>
       ) : null}
       <ThemedButton
+        icon={<CloseIcon className="w-4 h-4" />}
         data-element-id="plugins-editor-cancel-button"
         theme="light-slate"
         onClick={onCanceled}
       >
-        <CloseIcon className="w-4 h-4" />
-        <span>
-          <Trans id="dEgA5A" /* Cancel */ />
-        </span>
+        <Trans id="dEgA5A" /* Cancel */ />
       </ThemedButton>
       {isSystemPlugin ? null : (
-        <ThemedButton data-element-id="plugins-editor-save-button" onClick={onSave}>
-          <CheckIcon className="w-4 h-4" />
-          <span>
-            <Trans id="tfDRzk" /* Save */ />
-          </span>
+        <ThemedButton
+          icon={<CheckIcon className="w-4 h-4" />}
+          data-element-id="plugins-editor-save-button"
+          onClick={onSave}
+        >
+          <Trans id="tfDRzk" /* Save */ />
         </ThemedButton>
       )}
     </WrappingRow>

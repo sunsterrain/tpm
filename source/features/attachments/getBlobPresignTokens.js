@@ -68,17 +68,17 @@ const getPresignToken = async (url) => {
 };
 
 function appendTrustedParameter(url, paramName, paramValue) {
-  const uRL = new URL(url);
-  if (!isTrustedOrigin(uRL.origin)) {
+  const parsedURL = new URL(url);
+  if (!isTrustedOrigin(parsedURL.origin)) {
     const sameOriginURL = new URL(
-      `${uRL.pathname}${uRL.search}${uRL.hash}`,
+      `${parsedURL.pathname}${parsedURL.search}${parsedURL.hash}`,
       window.location.origin,
     );
     sameOriginURL.searchParams.append(paramName, paramValue);
     return sameOriginURL.toString();
   }
-  uRL.searchParams.append(paramName, paramValue);
-  return uRL.toString();
+  parsedURL.searchParams.append(paramName, paramValue);
+  return parsedURL.toString();
 }
 
 export const getBlobPresignTokens = async (items) => {

@@ -1,3 +1,4 @@
+import { clickDownloadLink } from "../../shared/utils/downloadFile.js";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -27,15 +28,13 @@ export function ShareAgentOptions({
         >
           <Row justify="start" justifySm="end">
             <ActionButton
+              icon={<CloudIcon className="h-5 w-5" />}
               data-element-id="agents-share-cloud-button"
               disabled={isSharing || isSharingNotAllowed}
               onClick={createShareLink}
               gap="space1"
             >
-              <CloudIcon className="h-5 w-5" />
-              <span>
-                <Trans id="WNypG5" /* Secret Link */ />
-              </span>
+              <Trans id="WNypG5" /* Secret Link */ />
             </ActionButton>
           </Row>
           <div>
@@ -45,33 +44,30 @@ export function ShareAgentOptions({
           </div>
           <Row justify="start" justifySm="end">
             <ActionButton
+              icon={<JsonFileIcon className="h-5 w-5" />}
               data-element-id="agents-share-download-json-button"
               disabled={isSharing}
               onClick={() => {
-                const downloadLink = window.document.createElement("a");
                 const { deletedAt, syncedAt, lastUsedAt, pinned, type, userTags, ...rest } =
                   buildSharedCharacter();
                 const json = JSON.stringify(rest);
                 const checksum = md5Hash(json);
-                downloadLink.setAttribute(
-                  "href",
-                  "data:application/json;charset=utf-8," +
+                clickDownloadLink({
+                  href:
+                    "data:application/json;charset=utf-8," +
                     encodeURIComponent(
                       JSON.stringify({
                         checksum,
                         data: rest,
                       }),
                     ),
-                );
-                downloadLink.setAttribute("download", `${snakeCase(character.title)}.json`);
-                downloadLink.click();
+                  fileName: `${snakeCase(character.title)}.json`,
+                  attach: false,
+                });
               }}
               gap="space1"
             >
-              <JsonFileIcon className="h-5 w-5" />
-              <span>
-                <Trans id="B2Zb_F" /* JSON */ />
-              </span>
+              <Trans id="B2Zb_F" /* JSON */ />
             </ActionButton>
           </Row>
           <div>

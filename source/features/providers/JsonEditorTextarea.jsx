@@ -22,7 +22,7 @@ export function JsonEditorTextarea({
 }) {
   const [inputText, setInputText] = useState(defaultValue);
   const hasChanges = inputText !== defaultValue;
-  const isMissing = !jsonObjectOnly || isJsonObjectText(inputText);
+  const isInputValid = !jsonObjectOnly || isJsonObjectText(inputText);
   return (
     <div>
       {hasChanges ? (
@@ -30,7 +30,7 @@ export function JsonEditorTextarea({
           <Trans id="ICsA6P" /* You have unsaved changes */ />
         </Stack>
       ) : null}
-      {jsonObjectOnly && !isMissing ? (
+      {jsonObjectOnly && !isInputValid ? (
         <Stack textSize="xs" tone="error" mb="1">
           <Trans id="TlBnce" /* Content must be a valid JSON object */ />
         </Stack>

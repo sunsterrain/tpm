@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import {
@@ -59,10 +60,11 @@ export function AgentPluginChoices({
                             return result;
                           });
                         }}
-                        data-tooltip-id="global"
-                        data-tooltip-content={_({
-                          id: "jGH3eg" /* This item is no longer available. */,
-                        })}
+                        {...tooltip(
+                          _({
+                            id: "jGH3eg" /* This item is no longer available. */,
+                          }),
+                        )}
                       >
                         <Trans id="t_YqKh" /* Remove */ />
                       </AgentsEditorUnavailablePluginRemoveButton>

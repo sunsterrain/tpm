@@ -71,7 +71,7 @@ function SpeechSourcePlayer({
         }}
         onRefused={handleRefused}
         speechSettings={speechSettings}
-        useOrgEndpoint={isOrgAdmin}
+        isOrgAdmin={isOrgAdmin}
       />
     ) : null;
   if (isPlaying)
@@ -83,7 +83,7 @@ function SpeechSourcePlayer({
         }}
         onRefused={handleRefused}
         speechSettings={speechSettings}
-        useOrgEndpoint={isOrgAdmin}
+        isOrgAdmin={isOrgAdmin}
       />
     );
   return null;
@@ -177,14 +177,12 @@ export const SpeechPlayer = forwardRef(function (
     <PlayRow>
       {isPlaying ? null : (
         <InMessagePlayButton
+          icon={<PlayIcon className="w-[18px] h-[18px] shrink-0" />}
           data-element-id="in-message-play-button"
           onClick={playSpeech}
           type="submit"
         >
-          <PlayIcon className="w-[18px] h-[18px] shrink-0" />
-          <span>
-            <Trans id="T91vKp" /* Play */ />
-          </span>
+          <Trans id="T91vKp" /* Play */ />
         </InMessagePlayButton>
       )}
       <SpeechSourcePlayer

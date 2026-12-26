@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { GemIcon } from "../../shared/icons/GemIcon.jsx";
 import { AlertTriangleIcon } from "../../shared/icons/AlertTriangleIcon.jsx";
 import { Trans } from "@lingui/react";
@@ -32,13 +33,11 @@ export function LicensePlanCard({ licensePayload, cloudTokenPayload, onUpgradeCl
             <>
               {licensePayload?.payload?.plan !== "premium" ? (
                 <LicensePlanCardFrame
+                  icon={<GemIcon className="w-3.5 h-3.5 inline -ms-1" />}
                   data-element-id="license-user-upgrade-button"
                   onClick={onUpgradeClick}
                 >
-                  <GemIcon className="w-3.5 h-3.5 inline -ms-1" />
-                  <span>
-                    <Trans id="kwkhPe" /* Upgrade */ />
-                  </span>
+                  <Trans id="kwkhPe" /* Upgrade */ />
                 </LicensePlanCardFrame>
               ) : (
                 <UpgradeGemIcon />
@@ -48,10 +47,11 @@ export function LicensePlanCard({ licensePayload, cloudTokenPayload, onUpgradeCl
         </Row>
         {cloudTokenPayload?.user ? null : (
           <DataLostWarningRow
-            data-tooltip-id="global"
-            data-tooltip-content={i18n._({
-              id: "F9qZ24" /* Your data is stored locally on this device and not synced to the cloud. You will lose all... */,
-            })}
+            {...tooltip(
+              i18n._({
+                id: "F9qZ24" /* Your data is stored locally on this device and not synced to the cloud. You will lose all... */,
+              }),
+            )}
           >
             <AlertTriangleIcon className="w-3 h-3 inline -ms-1" />
             <span>

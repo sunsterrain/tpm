@@ -2832,3 +2832,15 @@ Split the largest functions into named steps, hooks and components: sync, the th
 User: Keep going: pick the task up from the checkpoint above.
 
 Finished the icon comparison, updated HANDOFF, the evidence record and the list of renames, and packaged `tpm-rebuild-18.zip`. Not built and not tested in a browser. Next: the owner's results, then HANDOFF section 9.
+
+User: okay here is the result of the sweep command there was a difference but then it checked it again and it was fine or something?? all the other test were passed. if this is not an issue, then continue with the work and move along to the remaining functions.
+
+It was not an issue: a tooltip was still fading out. The comparison now ignores that. Split the session provider, conversation, sidebar and cloud file actions.
+
+User: by the way i still see minified components that have to be reversesd, for instancce in the userpanel i see: a cloud login button with its icon in a span, a spinner in a span, and a row with hand-written tooltip attributes. These are examples, search all files for such patterns.
+
+Searched all files. Buttons take their icon and loading state as parameters, one helper builds every tooltip, and menus, table rows, setting lists, signed-in requests and downloads use shared code. Took the user panel, account, models, agents, prompts, plugins, skills, sharing and attachment screens apart into named components, and replaced the remaining wrongly guessed names.
+
+User: Keep going: pick the task up from the checkpoint above.
+
+Split the Gemini message builder, the Claude request, the model capability tests and the plugin runner, and compared each with the old code on random input: no differences. Updated HANDOFF, the evidence record and the list of renames, and packaged `tpm-rebuild-19.zip`. Not built and not tested in a browser. Next: the owner's results, then HANDOFF section 9.

@@ -69,8 +69,8 @@ export function ModelHeaders({
   bodyRows,
   setBodyRows,
   showProxyOptions,
-  enabled,
-  setEnabled,
+  usesTypingMindProxy,
+  setUsesTypingMindProxy,
   proxyExpiryHours,
   setProxyExpiryHours,
 }) {
@@ -240,8 +240,8 @@ export function ModelHeaders({
       </section>
       {showProxyOptions ? (
         <GatewayOptionsField
-          enabled={enabled}
-          setEnabled={setEnabled}
+          usesTypingMindProxy={usesTypingMindProxy}
+          setUsesTypingMindProxy={setUsesTypingMindProxy}
           _={_}
           proxyExpiryHours={proxyExpiryHours}
           setProxyExpiryHours={setProxyExpiryHours}

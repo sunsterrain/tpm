@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ReferralOfferCard } from "./ReferralOfferCard.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { ReferralStat } from "./ReferralStat.jsx";
@@ -71,16 +72,15 @@ export function ReferralOverview({
           data-element-id="settings-referral-copy-button"
           type="button"
           onClick={copyReferralLink}
-          data-tooltip-id="global"
-          data-tooltip-content={
+          {...tooltip(
             isCopied
               ? i18n._({
                   id: "PiH3UR" /* Copied! */,
                 })
               : i18n._({
                   id: "y1eoq1" /* Copy link */,
-                })
-          }
+                }),
+          )}
         >
           <CopyIcon className="w-4 h-4" />
           <Text ms="2" scale="sm" weight="semibold">

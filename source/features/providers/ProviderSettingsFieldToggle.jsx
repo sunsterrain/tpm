@@ -36,7 +36,7 @@ export function ProviderSettingsFieldToggle({
     </Paragraph>
   ) : null;
   if (setting.type === "boolean") {
-    const isMissing = typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
+    const isTurnedOn = typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
     return (
       <Stack layout="row" align="center" gap="3">
         <Column grow>
@@ -48,7 +48,7 @@ export function ProviderSettingsFieldToggle({
           data-element-key={setting.name}
           ariaLabel={setting.label}
           locked={disabled}
-          enabled={hasDraftValue ? !!draftValue : isMissing}
+          enabled={hasDraftValue ? !!draftValue : isTurnedOn}
           setEnabled={(enabled) => onChange(enabled)}
         />
       </Stack>

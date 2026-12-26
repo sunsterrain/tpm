@@ -1,5 +1,5 @@
+import { SelectableTableRow } from "./ui/SelectableTableRow.jsx";
 import { DividedTableBody } from "./ui/DividedTableBody.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { RelativePaddedCell } from "../../shared/ui/common/RelativePaddedCell.jsx";
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.jsx";
 import { GrayTableCell } from "../../shared/ui/common/GrayTableCell.jsx";
@@ -16,26 +16,21 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 
 export function SharedLinkRow({
-  sortedItems,
+  links,
   selectedIDs,
   toggleSelected,
-  chat,
+  shareType,
   deletingItemID,
   setDeletingItemID,
   deleteSharedLinks,
 }) {
   return (
     <DividedTableBody>
-      {sortedItems.map((item) => (
-        <tr
+      {links.map((item) => (
+        <SelectableTableRow
           data-element-id="shared-links-item"
           data-element-key={item.id}
-          className={joinClassNames(
-            "transition-all cursor-pointer",
-            selectedIDs[item.id]
-              ? "bg-slate-900/10 dark:bg-white/10"
-              : "hover:bg-slate-900/5 dark:hover:bg-white/5",
-          )}
+          selected={selectedIDs[item.id]}
           onClick={() => toggleSelected(item.id)}
           key={item.id}
         >
@@ -62,7 +57,7 @@ export function SharedLinkRow({
               <div>
                 <SharedLinkOpenButton
                   data-element-id="shared-links-item-open-link"
-                  href={getSharedResourceURL(chat, item)}
+                  href={getSharedResourceURL(shareType, item)}
                   target="_blank"
                   onClick={(event) => event.stopPropagation()}
                 >
@@ -93,7 +88,7 @@ export function SharedLinkRow({
               </Stack>
             </Row>
           </NarrowTableCell>
-        </tr>
+        </SelectableTableRow>
       ))}
     </DividedTableBody>
   );

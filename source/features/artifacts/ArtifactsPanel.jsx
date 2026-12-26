@@ -85,7 +85,7 @@ function ArtifactsPanel({
   isExampleChat = false,
 }) {
   const chatRuntimeContext = useChatRuntimeContext();
-  const isMissing = !isExampleChat && !chatRuntimeContext.userCanUse("artifacts");
+  const artifactsNeedUpgrade = !isExampleChat && !chatRuntimeContext.userCanUse("artifacts");
   const components = useMemo(
     () =>
       createMarkdownComponents({
@@ -212,7 +212,7 @@ function ArtifactsPanel({
         {rowNode}
       </Row>
     ) : null;
-  const isSelectedArtifactMissing = isMissing && !items.includes(selectedArtifact.name);
+  const isSelectedArtifactMissing = artifactsNeedUpgrade && !items.includes(selectedArtifact.name);
   const navbarTrailingActions = (
     <button
       data-element-id="artifacts-panel-close-button"

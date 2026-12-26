@@ -102,29 +102,25 @@ export function ProjectInfo({
               <Column justify="center">
                 {showSettingsAndDetails ? (
                   <ChatTitleMenuItem
+                    icon={<EditPencilIcon className="w-[18px] h-[18px]" />}
                     data-element-id="project-info-settings-button"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
                     }}
                   >
-                    <EditPencilIcon className="w-[18px] h-[18px]" />
-                    <span>
-                      <Trans id="jXsah0" /* Project settings */ />
-                    </span>
+                    <Trans id="jXsah0" /* Project settings */ />
                   </ChatTitleMenuItem>
                 ) : null}
                 <ChatTitleMenuItem
+                  icon={<PlusIcon className="w-[18px] h-[18px]" />}
                   data-element-id="project-info-new-chat-button"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
                   }}
                 >
-                  <PlusIcon className="w-[18px] h-[18px]" />
-                  <span>
-                    <Trans id="j7PcTp" /* New chat in folder */ />
-                  </span>
+                  <Trans id="j7PcTp" /* New chat in folder */ />
                 </ChatTitleMenuItem>
               </Column>
               {showSettingsAndDetails ? (

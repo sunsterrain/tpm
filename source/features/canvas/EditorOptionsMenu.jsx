@@ -1,3 +1,4 @@
+import { downloadBlob } from "../../shared/utils/downloadFile.js";
 import {
   RichEditorSection,
   RichEditorButton,
@@ -126,12 +127,7 @@ export function EditorOptionsMenu({
                     const blob = new Blob([getRawContent()], {
                       type: "text/markdown",
                     });
-                    const objectUrl = URL.createObjectURL(blob);
-                    const downloadLink = document.createElement("a");
-                    downloadLink.href = objectUrl;
-                    downloadLink.download = `message-${Date.now()}.md`;
-                    downloadLink.click();
-                    URL.revokeObjectURL(objectUrl);
+                    downloadBlob({ blob, fileName: `message-${Date.now()}.md`, attach: false });
                   },
                 },
               ].map((item) => (

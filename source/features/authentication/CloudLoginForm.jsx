@@ -70,14 +70,12 @@ export function CloudLoginForm({
           </Box>
           <CenteredActions gap="2">
             <ThemedButton
+              icon={<KeyVerticalIcon />}
               data-element-id="login-add-passkey-button"
               onClick={createPasskey}
               disabled={isSubmitting}
             >
-              <KeyVerticalIcon />
-              <span>
-                <Trans id="Dhgw41" /* Add a Passkey */ />
-              </span>
+              <Trans id="Dhgw41" /* Add a Passkey */ />
             </ThemedButton>
             <ThemedButton
               data-element-id="login-skip-passkey-button"

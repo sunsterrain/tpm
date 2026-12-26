@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -9,10 +10,11 @@ export function TokenExpirationStatus({ expirationInfo }) {
   const { remainingTime } = expirationInfo;
   return (
     <ExpiredText
-      data-tooltip-id="global"
-      data-tooltip-content={_({
-        id: "2YNPhJ" /* This MCP server does not support OAuth token refresh. You will need to manually re-authent... */,
-      })}
+      {...tooltip(
+        _({
+          id: "2YNPhJ" /* This MCP server does not support OAuth token refresh. You will need to manually re-authent... */,
+        }),
+      )}
     >
       {expirationInfo.isExpired ? (
         <>

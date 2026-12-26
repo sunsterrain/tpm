@@ -1,3 +1,5 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../services/api/responseError.js";
 import { useCloudToken } from "../account/useCloudToken.js";
 import { useState, useRef, useCallback, useEffectEvent, useEffect } from "react";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
@@ -89,20 +91,9 @@ export function useCloudLogin({ defaultEmail, onLoggedIn, i18n }) {
             cfToken,
           }),
         });
-        if (response.status >= 400) {
-          const responseData = await response.json();
-          setErrorMessage(
-            handleI18nMessage({
-              i18n,
-              message: responseData.userMessage,
-            }) || i18n._(somethingWentWrongMessage),
-          );
-          resetCaptcha();
-          setIsSubmitting(false);
-          return;
-        }
-        if (!response.ok) {
-          setErrorMessage(i18n._(somethingWentWrongMessage));
+        const responseError = await getResponseError({ i18n, response });
+        if (responseError) {
+          setErrorMessage(responseError);
           resetCaptcha();
           setIsSubmitting(false);
           return;
@@ -159,19 +150,9 @@ export function useCloudLogin({ defaultEmail, onLoggedIn, i18n }) {
             : {}),
         }),
       });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(
-          handleI18nMessage({
-            i18n,
-            message: responseData.userMessage,
-          }) || i18n._(somethingWentWrongMessage),
-        );
-        setIsSubmitting(false);
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+      const responseError = await getResponseError({ i18n, response });
+      if (responseError) {
+        setErrorMessage(responseError);
         setIsSubmitting(false);
         return;
       }
@@ -200,13 +181,10 @@ export function useCloudLogin({ defaultEmail, onLoggedIn, i18n }) {
       let passkeyResponse;
       setLoginMethod("passkey");
       setIsSubmitting(true);
-      const response = await fetch(resolveApiOrigin() + "/api/cloud/account/passkeys/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-        },
-      });
+      const response = await fetchAsCloudUser(
+        resolveApiOrigin() + "/api/cloud/account/passkeys/login",
+        { method: "POST" },
+      );
       if (!response.ok) {
         toast.error(
           CoreI18n._({
@@ -240,18 +218,14 @@ export function useCloudLogin({ defaultEmail, onLoggedIn, i18n }) {
         }
         return;
       }
-      const verifyResponse = await fetch(
+      const verifyResponse = await fetchAsCloudUser(
         resolveApiOrigin() + "/api/cloud/account/passkeys/verify-login",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
-          body: JSON.stringify({
+          body: {
             credential: passkeyResponse,
             challenge: optionsJSON.challenge,
-          }),
+          },
         },
       );
       const responseData = await verifyResponse.json();

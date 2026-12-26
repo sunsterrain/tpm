@@ -9,13 +9,13 @@ import { useLastConnectorChecked } from "./pluginPreferences.js";
 const items = [50880, 50881];
 const ALLOWED_URL_SCHEMES = ["http", "https"];
 const handleConnectorURLAuthToken = ({ connectorURL, authToken }) => {
-  const uRL = new URL(connectorURL);
+  const parsedURL = new URL(connectorURL);
   let text = "";
-  if (uRL.protocol === "https:") {
+  if (parsedURL.protocol === "https:") {
     text += "CERTFILE=cert_file_path KEYFILE=key_file_path ";
   }
-  if (uRL.port) {
-    text += `PORT=${uRL.port} `;
+  if (parsedURL.port) {
+    text += `PORT=${parsedURL.port} `;
   }
   return `${text}npx @typingmind/mcp ${authToken}`;
 };
@@ -203,7 +203,7 @@ export function McpSetupPanel({ onDoneClick }) {
       lastCheckedTimeAgo={DateTimeFormattingResult}
       setSavedMCPConnectorDetails={setSavedMCPConnectorDetails}
       setConnectorType={setConnectorType}
-      changeServerURL={setConnectorAuthToken}
+      setConnectorAuthToken={setConnectorAuthToken}
       setConnectionStatus={setConnectionStatus}
       setErrorMessage={setErrorMessage}
       stopPolling={stopPolling}
@@ -214,10 +214,10 @@ export function McpSetupPanel({ onDoneClick }) {
       setSelectedConnectorType={setSelectedConnectorType}
       selectConnectorType={selectConnectorType}
       checkConnectorURL={checkConnectorURL}
-      content={npxCommandWithPort}
+      npxCommandWithPort={npxCommandWithPort}
       connectorURL={connectorURL}
       setConnectorURL={setConnectorURL}
-      serverURL={connectorAuthToken}
+      connectorAuthToken={connectorAuthToken}
       connectionStatus={connectionStatus}
       saveAndConnect={saveAndConnect}
       errorMessage={errorMessage}

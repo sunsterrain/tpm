@@ -6,8 +6,7 @@ import { SelectionCountBadge } from "../../shared/ui/text/SelectionCountBadge.js
 import { Text } from "../../shared/ui/Text.jsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { ScrollingMenuPanel } from "../../shared/ui/menus/ScrollingMenuPanel.jsx";
-import { MenuItem } from "@headlessui/react";
-import { ListActionMenuItem } from "../../shared/ui/buttons/ListActionMenuItem.jsx";
+import { ListMenuItem } from "../../shared/ui/ListMenuItem.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ProhibitedIcon } from "../../shared/icons/ProhibitedIcon.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
@@ -24,6 +23,22 @@ export function PluginBulkActionsBar({
   isBulkUpdating,
   handleConfirmed,
 }) {
+  const setSelectedPluginsEnabled = (isEnabled) => {
+    const matchingPlugins = allPlugins.filter((plugin) => selectedPluginIDs.has(plugin.uuid));
+    setEnabledPluginsMap((previousEnabledPluginsMap) => {
+      const result = {
+        ...previousEnabledPluginsMap,
+      };
+      matchingPlugins.forEach((item) => {
+        result[item.id] = {
+          enabled: isEnabled,
+        };
+      });
+      return result;
+    });
+    stopBulkAction();
+    scheduleSync();
+  };
   return (
     <Dropdown position="relative" grow="fill" fullWidth key="bulk-action-menu">
       <BulkActionsTrigger
@@ -41,58 +56,20 @@ export function PluginBulkActionsBar({
         </Text>
       </BulkActionsTrigger>
       <ScrollingMenuPanel data-element-id="plugins-manager-bulk-actions-menu" gap="1">
-        <MenuItem>
-          <ListActionMenuItem
-            data-element-id="plugins-manager-bulk-enable-menu-item"
-            onClick={() => {
-              const matchingPlugins = allPlugins.filter((plugin) =>
-                selectedPluginIDs.has(plugin.uuid),
-              );
-              setEnabledPluginsMap((previousEnabledPluginsMap) => {
-                const result = {
-                  ...previousEnabledPluginsMap,
-                };
-                matchingPlugins.forEach((item) => {
-                  result[item.id] = {
-                    enabled: true,
-                  };
-                });
-                return result;
-              });
-              stopBulkAction();
-              scheduleSync();
-            }}
-          >
-            <CheckIcon className="w-4 h-4" />
-            <Trans id="PaQ3df" /* Enable */ />
-          </ListActionMenuItem>
-        </MenuItem>
-        <MenuItem>
-          <ListActionMenuItem
-            data-element-id="plugins-manager-bulk-disable-menu-item"
-            onClick={() => {
-              const matchingPlugins = allPlugins.filter((plugin) =>
-                selectedPluginIDs.has(plugin.uuid),
-              );
-              setEnabledPluginsMap((previousEnabledPluginsMap) => {
-                const result = {
-                  ...previousEnabledPluginsMap,
-                };
-                matchingPlugins.forEach((item) => {
-                  result[item.id] = {
-                    enabled: false,
-                  };
-                });
-                return result;
-              });
-              stopBulkAction();
-              scheduleSync();
-            }}
-          >
-            <ProhibitedIcon className="w-4 h-4" />
-            <Trans id="cO9-2L" /* Disable */ />
-          </ListActionMenuItem>
-        </MenuItem>
+        <ListMenuItem
+          icon={<CheckIcon className="w-4 h-4" />}
+          data-element-id="plugins-manager-bulk-enable-menu-item"
+          onClick={() => setSelectedPluginsEnabled(true)}
+        >
+          <Trans id="PaQ3df" /* Enable */ />
+        </ListMenuItem>
+        <ListMenuItem
+          icon={<ProhibitedIcon className="w-4 h-4" />}
+          data-element-id="plugins-manager-bulk-disable-menu-item"
+          onClick={() => setSelectedPluginsEnabled(false)}
+        >
+          <Trans id="cO9-2L" /* Disable */ />
+        </ListMenuItem>
         {managed ||
         isBulkUpdating ||
         !allPlugins.some(

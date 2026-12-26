@@ -42,7 +42,7 @@ export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError })
     };
   }, [blob, onLoad, onError]);
   if (blobText === null) return null;
-  const isMissing = !!language && blobText.length <= 2e5;
+  const canHighlightSyntax = !!language && blobText.length <= 2e5;
   const length = blobText.split("\n").length;
   const minWidth = `${0.6 * String(length).length + 1.5}em`;
   return (
@@ -67,7 +67,7 @@ export function TextBlobPreview({ blob, isMarkdown, language, onLoad, onError })
             {blobText}
           </MathRenderer>
         </MarkdownPreview>
-      ) : isMissing ? (
+      ) : canHighlightSyntax ? (
         <Highlight
           language={language}
           showLineNumbers={true}

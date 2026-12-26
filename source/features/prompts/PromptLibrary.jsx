@@ -1,8 +1,8 @@
+import { PromptCard } from "./PromptCard.jsx";
+import { PromptSearchInput } from "./PromptSearchInput.jsx";
+import { PromptStoreDialog } from "./PromptStoreDialog.jsx";
+import { filterPrompts, sortPrompts } from "./promptList.js";
 import { PromptLibraryHeader } from "./PromptLibraryHeader.jsx";
-import { PromptCardSummary } from "./PromptCardSummary.jsx";
-
-import { StarOutlineIcon } from "../../shared/icons/StarOutlineIcon.jsx";
-import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.jsx";
 
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
 
@@ -10,43 +10,27 @@ import { EmptyPromptLibrary } from "./EmptyPromptLibrary.jsx";
 import { PromptEditor } from "./PromptEditor.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import {
-  TEMPLATE_VARIABLE_REGEX,
-  MENTION_REGEX,
-  HORIZONTAL_RULE_SPLIT_REGEX,
-} from "../../shared/constants/ApplicationConstants.js";
 import { i18n as CoreI18n } from "@lingui/core";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-hot-toast";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { Column } from "../../shared/ui/Column.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
 
-import { Text } from "../../shared/ui/Text.jsx";
-
-import {
-  NothingFoundForCard,
-  PromptCardDescription,
-  PromptLibraryPromptActionsPanel,
-  PromptLibraryPromptItemColumn,
-  PromptLibraryPromptTagButton,
-  WarningTriangleIconRow,
-} from "./PromptLibraryElements.jsx";
+import { NothingFoundForCard, WarningTriangleIconRow } from "./PromptLibraryElements.jsx";
 
 export function PromptLibrary({
   promptItem,
   isPromptEditorOpen,
   showPrompts,
   allPrompts,
-  renderSearchInput,
+  setSearchText,
   setIsPromptEditorOpen,
   canUseCommunityPrompts,
   openPromptStore,
   searchText,
   tagSuggestions,
-  setItems,
+  setSelectedTags,
   selectedTags,
   promptLibrarySortBy,
   setPromptLibrarySortBy,
@@ -54,22 +38,16 @@ export function PromptLibrary({
   promptListLayout,
   hasSystemPromptsForOnlyMembers,
   user,
-  filterPrompts,
   taggedPrompts,
   setPromptItem,
   i18n,
-  HexagonIcon,
-  LibraryIcon,
-  renderButton,
   toggleFavorite,
-  getButton,
-  renderEditPromptButton,
-  renderConfirmationButton,
-  renderPromptActions,
+  duplicatePrompt,
+  deletePrompt,
+  applyPrompt,
   setUserPrompts,
   scheduleSync,
   userPrompts,
-  PromptStoreDialogView,
   isPromptStoreDialogOpen,
   localePromptStore,
 }) {
@@ -80,13 +58,15 @@ export function PromptLibrary({
           <PromptLibraryHeader
             showPrompts={showPrompts}
             allPrompts={allPrompts}
-            renderSearchInput={renderSearchInput}
+            searchInput={
+              <PromptSearchInput searchText={searchText} setSearchText={setSearchText} />
+            }
             setIsPromptEditorOpen={setIsPromptEditorOpen}
             canUseCommunityPrompts={canUseCommunityPrompts}
             openPromptStore={openPromptStore}
             searchText={searchText}
             tagSuggestions={tagSuggestions}
-            setItems={setItems}
+            setSelectedTags={setSelectedTags}
             selectedTags={selectedTags}
             promptLibrarySortBy={promptLibrarySortBy}
             setPromptLibrarySortBy={setPromptLibrarySortBy}
@@ -132,143 +112,22 @@ export function PromptLibrary({
                   : "@[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4",
               )}
             >
-              {filterPrompts(
-                [...(taggedPrompts || [])].sort((left, right) => {
-                  if (left.favoritedAt && !right.favoritedAt) return -1;
-                  if (!left.favoritedAt && right.favoritedAt) return 1;
-                  if (promptLibrarySortBy === "title") return left.title.localeCompare(right.title);
-                  if (promptLibrarySortBy === "createdAt")
-                    return new Date(right.createdAt) - new Date(left.createdAt);
-                  if (promptLibrarySortBy === "lastUsedAt")
-                    return new Date(right.lastUsedAt) - new Date(left.lastUsedAt);
-                  return 0;
-                }),
-                searchText,
-              )
+              {filterPrompts(sortPrompts(taggedPrompts, promptLibrarySortBy), searchText)
                 .filter((item) => item?.prompt)
-                .map((prompt) => {
-                  const promptText = prompt.prompt;
-                  const length = (promptText.match(TEMPLATE_VARIABLE_REGEX) || []).length;
-                  const { numVars, numAgents, numQueue } = {
-                    numVars: length,
-                    numAgents: (promptText.match(MENTION_REGEX) || []).length,
-                    numQueue: (promptText.match(HORIZONTAL_RULE_SPLIT_REGEX) || []).length,
-                  };
-                  return (
-                    <PromptLibraryPromptItemColumn
-                      data-element-id="prompt-library-prompt-item"
-                      data-element-key={prompt.id}
-                      cursor={prompt.isOrgPrompt ? "default" : "pointer"}
-                      onClick={() => {
-                        if (!prompt.isOrgPrompt) {
-                          setPromptItem(prompt);
-                        }
-                      }}
-                      key={prompt.id}
-                    >
-                      <Column gap="3">
-                        <PromptCardSummary
-                          promptListLayout={promptListLayout}
-                          prompt={prompt}
-                          i18n={i18n}
-                          numVars={numVars}
-                          numAgents={numAgents}
-                          numQueue={numQueue}
-                          HexagonIcon={HexagonIcon}
-                          LibraryIcon={LibraryIcon}
-                          renderButton={renderButton}
-                          toggleFavorite={toggleFavorite}
-                          getButton={getButton}
-                          renderEditPromptButton={renderEditPromptButton}
-                          renderConfirmationButton={renderConfirmationButton}
-                          renderPromptActions={renderPromptActions}
-                        />
-                        {prompt.description || prompt.tags?.length > 0 ? (
-                          <Row
-                            gap="4"
-                            justify={promptListLayout === "list" ? undefined : "between"}
-                          >
-                            {prompt.description ? (
-                              <PromptCardDescription
-                                style={{
-                                  overflowWrap: "anywhere",
-                                }}
-                              >
-                                {prompt.descriptionMsg
-                                  ? i18n._(prompt.descriptionMsg)
-                                  : prompt.description}
-                              </PromptCardDescription>
-                            ) : null}
-                            {prompt.tags?.length ? (
-                              <Row gap="1">
-                                {prompt.tags.slice(0, 3).map((tag) => (
-                                  <PromptLibraryPromptTagButton
-                                    data-element-id="prompt-library-prompt-tag-button"
-                                    data-element-key={tag.id}
-                                    onClick={(event) => {
-                                      event.stopPropagation();
-                                      setItems([tag]);
-                                    }}
-                                    key={tag.id}
-                                  >
-                                    {tag.name}
-                                  </PromptLibraryPromptTagButton>
-                                ))}
-                                {prompt.tags.length > 3 && (
-                                  <Text scale="xs" tone="grayMuted">
-                                    +{prompt.tags.length - 3}
-                                  </Text>
-                                )}
-                              </Row>
-                            ) : null}
-                          </Row>
-                        ) : null}
-                      </Column>
-                      <PromptLibraryPromptActionsPanel
-                        data-element-id="prompt-library-prompt-actions-panel"
-                        data-element-key={prompt.id}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                        }}
-                        from={promptListLayout === "list" ? "onlyPhone" : undefined}
-                      >
-                        <Row>
-                          {renderButton({
-                            elementId: "prompt-library-favorite-button",
-                            tooltipContent: prompt?.favoritedAt
-                              ? CoreI18n._({
-                                  id: "oGlwk-" /* Unfavorite */,
-                                })
-                              : CoreI18n._({
-                                  id: "6Ki4Pv" /* Favorite */,
-                                }),
-                            iconClassName: prompt.favoritedAt
-                              ? "!text-yellow-500 dark:group-hover:!text-yellow-500"
-                              : "",
-                            icon: prompt.favoritedAt ? StarFilledIcon : StarOutlineIcon,
-                            onClick: () => toggleFavorite(prompt),
-                          })}
-                          {prompt.isOrgPrompt ? null : (
-                            <Row>
-                              {getButton({
-                                prompt,
-                              })}
-                              {renderEditPromptButton({
-                                prompt,
-                              })}
-                              {renderConfirmationButton({
-                                prompt,
-                              })}
-                            </Row>
-                          )}
-                        </Row>
-                        {renderPromptActions({
-                          prompt,
-                        })}
-                      </PromptLibraryPromptActionsPanel>
-                    </PromptLibraryPromptItemColumn>
-                  );
-                })}
+                .map((prompt) => (
+                  <PromptCard
+                    prompt={prompt}
+                    promptListLayout={promptListLayout}
+                    i18n={i18n}
+                    setSelectedTags={setSelectedTags}
+                    toggleFavorite={toggleFavorite}
+                    duplicatePrompt={duplicatePrompt}
+                    editPrompt={setPromptItem}
+                    deletePrompt={deletePrompt}
+                    applyPrompt={applyPrompt}
+                    key={prompt.id}
+                  />
+                ))}
             </Stack>
           )}
         </Stack>
@@ -317,7 +176,7 @@ export function PromptLibrary({
         />
       ) : null}
       {canUseCommunityPrompts ? (
-        <PromptStoreDialogView
+        <PromptStoreDialog
           open={isPromptStoreDialogOpen}
           setOpen={openPromptStore}
           onSelected={(event) => {

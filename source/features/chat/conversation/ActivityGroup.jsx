@@ -29,7 +29,8 @@ export function ActivityGroup({
     duration = `${minutes}m ${number % 60}s`;
   }
   const hasNoParts = group.parts.length === 0;
-  const isMissing = !hasNoParts && group.parts.every((part) => part.renderOnly === "thinking");
+  const hasOnlyThinking =
+    !hasNoParts && group.parts.every((part) => part.renderOnly === "thinking");
   const part = group.parts.at(-1);
   const isThinking = part?.renderOnly === "thinking";
   const active =
@@ -66,7 +67,7 @@ export function ActivityGroup({
           )
     : _(
         hasDuration
-          ? isMissing
+          ? hasOnlyThinking
             ? {
                 id: "21AypO" /* Thought for {duration} */,
                 values: {

@@ -2,10 +2,31 @@ import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { parameterGroups } from "../modelDefaults.js";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.js";
-import { mapOpenRouterModel } from "../modelsHelpers.js";
 import { saveCustomModel } from "./saveCustomModel.js";
 import { testCustomModel } from "./testCustomModel.js";
 import { useCustomModelTesting } from "./useCustomModelTesting.js";
+import { useOpenRouterImport } from "./useOpenRouterImport.js";
+
+const awsCredentialKeys = ["awsAccessKey", "awsSecretKey", "awsRegion"];
+
+/** Which authentication option the saved headers of a model stand for. */
+function getSavedAuthType(savedAuthHeaderRows) {
+  if (savedAuthHeaderRows.length === 0) return "no-auth";
+  return savedAuthHeaderRows.some((headerRow) => awsCredentialKeys.includes(headerRow.key))
+    ? "aws-credentials"
+    : "api-key-header";
+}
+
+/** Saved prices as the text shown in the price fields. */
+function getPricingEntry(savedPrices) {
+  const priceText = (name) => savedPrices?.[name]?.toString() || "";
+  return {
+    prompt: priceText("prompt"),
+    completion: priceText("completion"),
+    cache_creation: priceText("cache_creation"),
+    cache_read: priceText("cache_read"),
+  };
+}
 
 export function useCustomModelForm({
   _,
@@ -39,28 +60,11 @@ export function useCustomModelForm({
     customModel?.headerRows?.filter((headerRow) => headerRow.isAuthHeader !== true) || [],
   );
   const [bodyRows, setBodyRows] = useState(customModel?.bodyRows || []);
-  const [authType, setAuthType] = useState(
-    savedAuthHeaderRows.length === 0
-      ? "no-auth"
-      : savedAuthHeaderRows.some(
-            (item) =>
-              item.key === "awsAccessKey" ||
-              item.key === "awsSecretKey" ||
-              item.key === "awsRegion",
-          )
-        ? "aws-credentials"
-        : "api-key-header",
-  );
+  const [authType, setAuthType] = useState(getSavedAuthType(savedAuthHeaderRows));
   const [authHeaderRows, setAuthHeaderRows] = useState(
     savedAuthHeaderRows.length > 0
       ? savedAuthHeaderRows
-      : [
-          {
-            id: uuidv4(),
-            key: "Authorization",
-            value: "",
-          },
-        ],
+      : [{ id: uuidv4(), key: "Authorization", value: "" }],
   );
   const [pluginSupported, setPluginSupported] = useState(customModel?.pluginSupported ?? false);
   const [visionSupported, setVisionSupported] = useState(customModel?.visionSupported ?? false);
@@ -91,17 +95,10 @@ export function useCustomModelForm({
   );
   const [entryMethodID, setEntryMethodID] = useState(items[0].id);
   const [jsonText, setJsonText] = useState("");
-  const [openRouterAPIKey, setOpenRouterAPIKey] = useState("");
-  const [models, setModels] = useState([]);
-  const [selectedOrModels, setSelectedOrModels] = useState([]);
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [isAddingModels, setIsAddingModels] = useState(false);
-  const [modelPricingEntry, setModelPricingEntry] = useState({
-    prompt: customModel?.pricePerMillionTokens?.prompt?.toString() || "",
-    completion: customModel?.pricePerMillionTokens?.completion?.toString() || "",
-    cache_creation: customModel?.pricePerMillionTokens?.cache_creation?.toString() || "",
-    cache_read: customModel?.pricePerMillionTokens?.cache_read?.toString() || "",
-  });
+  const openRouterImport = useOpenRouterImport({ _, i18n, setErrorMessage });
+  const [modelPricingEntry, setModelPricingEntry] = useState(
+    getPricingEntry(customModel?.pricePerMillionTokens),
+  );
   const getParameterGroup = (apiType) => parameterGroups[apiType] || parameterGroups.global;
   const isAutoCheckInitiallyOn = !customModel || (customModel?.capabilitiesAutoCheck ?? false);
   const [capabilitiesAutoCheck, setCapabilitiesAutoCheck] = useState(isAutoCheckInitiallyOn);
@@ -125,19 +122,19 @@ export function useCustomModelForm({
     _,
     getParameterGroup,
     modelTitle,
-    enabled: usesTypingMindProxy,
+    usesTypingMindProxy,
     capabilitiesAutoCheck,
     error,
     i18n,
     modelPricingEntry,
     runTestFromServer,
-    setResponse: setTestResponse,
-    setText: setErrorMessage,
+    setTestResponse,
+    setErrorMessage,
     setSelectedTabID,
     showPricingInput,
     showProxyOptions,
-    src: iconUrl,
-    state: customModelID,
+    iconUrl,
+    customModelID,
     visionSupported,
     pdfSupported,
     externalImageURLSupported,
@@ -147,7 +144,7 @@ export function useCustomModelForm({
     promptCachingSupported,
     providerTools,
     proxyExpiryHours,
-    id: entryMethodID,
+    entryMethodID,
     endpoint,
     supportedParameters,
     apiType,
@@ -174,11 +171,11 @@ export function useCustomModelForm({
         onAdd,
         onClose,
         onUpdate,
-        setEnabled: setUsesTypingMindProxy,
+        setUsesTypingMindProxy,
         setCapabilitiesAutoCheck,
-        setRecord: setModelPricingEntry,
-        setSrc: setIconUrl,
-        setState: setCustomModelID,
+        setModelPricingEntry,
+        setIconUrl,
+        setCustomModelID,
         setExternalImageURLSupported,
         setProxyExpiryHours,
         setEndpoint,
@@ -187,23 +184,23 @@ export function useCustomModelForm({
         setUseProxy,
         setFilteredHeaderRows,
         setBodyRows,
-        setText: setErrorMessage,
+        setErrorMessage,
         setCustomModelDescription,
         setContextLength,
         setModelID,
-        id: entryMethodID,
+        entryMethodID,
         endpoint,
         apiType,
         modelID,
       },
       customModelTestingOptions,
     );
-  const importAndSaveCustomModel = async () => {
+  // Locks the form while a save runs and shows the message of anything that goes wrong.
+  const runLockedSave = async (save) => {
     setLocked(true);
     setErrorMessage("");
     try {
-      const customModelTestingOptions = await handleImportModelJson();
-      await handleSaveCustomModel(customModelTestingOptions);
+      await save();
     } catch (error) {
       console.error(error);
       setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
@@ -211,6 +208,8 @@ export function useCustomModelForm({
       setLocked(false);
     }
   };
+  const importAndSaveCustomModel = () =>
+    runLockedSave(async () => handleSaveCustomModel(await handleImportModelJson()));
   const handleTestCustomModel = () =>
     testCustomModel({
       probeCapabilities: handleProbeModelCapabilities,
@@ -218,7 +217,7 @@ export function useCustomModelForm({
       divRef,
       i18n,
       setLocked,
-      setResponse: setTestResponse,
+      setTestResponse,
       setVisionSupported,
       setPdfSupported,
       setExternalImageURLSupported,
@@ -229,21 +228,11 @@ export function useCustomModelForm({
       setProviderTools,
       setSupportedParameters,
       setPluginSupported,
-      setText: setErrorMessage,
+      setErrorMessage,
       setSelectedTabID,
     });
-  const saveTestedCustomModel = async () => {
-    setLocked(true);
-    setErrorMessage("");
-    try {
-      await handleSaveCustomModel(customModelTestingOptions);
-    } catch (error) {
-      console.error(error);
-      setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
-    } finally {
-      setLocked(false);
-    }
-  };
+  const saveTestedCustomModel = () =>
+    runLockedSave(() => handleSaveCustomModel(customModelTestingOptions));
   const testOrSaveCustomModel = async () => {
     if (entryMethodID === "input-manually" && capabilitiesAutoCheck) {
       if (testResponse.status === "completed") {
@@ -255,71 +244,26 @@ export function useCustomModelForm({
       await importAndSaveCustomModel();
     }
   };
-  const importOpenRouterModels = async () => {
-    setIsDisabled(true);
-    setErrorMessage("");
-    try {
-      const response = await fetch("https://openrouter.ai/api/v1/models/user", {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${openRouterAPIKey}`,
-          "Content-Type": "application/json",
-        },
-      });
-      if (response.status === 401 || response.status === 403) {
-        setErrorMessage(
-          _({
-            id: "zEycHG" /* Invalid API key. Please check your API key and try again. */,
-          }),
-        );
-        return;
-      }
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(responseData.userMessage || i18n._(somethingWentWrongMessage));
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
-        return;
-      }
-      const fetchedModels = ((await response.json()).data || []).map(mapOpenRouterModel);
-      setModels(fetchedModels);
-      setSelectedOrModels([]);
-    } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
-      console.error("or test failed", error);
-    } finally {
-      setIsDisabled(false);
-    }
-  };
   return {
+    ...openRouterImport,
     handleSaveCustomModel: importAndSaveCustomModel,
     testOrSaveCustomModel,
     setModelTitle,
     getParameterGroup,
     divRef,
     modelTitle,
-    enabled: usesTypingMindProxy,
+    usesTypingMindProxy,
     capabilitiesAutoCheck,
     isAutoCheckInitiallyOn,
     tabList,
-    isAddingModels,
-    importOpenRouterModels,
-    isDisabled,
     isExistingModel,
-    models,
     modelPricingEntry,
-    response: testResponse,
-    selectedOrModels,
-    setEnabled: setUsesTypingMindProxy,
+    testResponse,
+    setUsesTypingMindProxy,
     setCapabilitiesAutoCheck,
-    setIsAddingModels,
-    setModels,
-    setRecord: setModelPricingEntry,
-    setResponse: setTestResponse,
-    setSelectedOrModels,
-    setSrc: setIconUrl,
+    setModelPricingEntry,
+    setTestResponse,
+    setIconUrl,
     setVisionSupported,
     setPdfSupported,
     setExternalImageURLSupported,
@@ -329,7 +273,7 @@ export function useCustomModelForm({
     setPromptCachingSupported,
     setProviderTools,
     setProxyExpiryHours,
-    setId: setEntryMethodID,
+    setEntryMethodID,
     setEndpoint,
     setSupportedParameters,
     setApiType,
@@ -339,14 +283,13 @@ export function useCustomModelForm({
     setAuthType,
     setAuthHeaderRows,
     setPluginSupported,
-    setText: setErrorMessage,
+    setErrorMessage,
     setSelectedTabID,
     setCustomModelDescription,
     setContextLength,
     setModelID,
     setJsonText,
-    setOpenRouterAPIKey,
-    src: iconUrl,
+    iconUrl,
     visionSupported,
     pdfSupported,
     externalImageURLSupported,
@@ -356,7 +299,7 @@ export function useCustomModelForm({
     promptCachingSupported,
     providerTools,
     proxyExpiryHours,
-    id: entryMethodID,
+    entryMethodID,
     endpoint,
     supportedParameters,
     apiType,
@@ -365,12 +308,11 @@ export function useCustomModelForm({
     authType,
     authHeaderRows,
     pluginSupported,
-    text: errorMessage,
+    errorMessage,
     selectedTabID,
     customModelDescription,
     contextLength,
     modelID,
     jsonText,
-    openRouterAPIKey,
   };
 }

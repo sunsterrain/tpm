@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Menu, MenuItem } from "@headlessui/react";
 import {
   ChatHeaderMoreButton,
@@ -35,10 +36,11 @@ export function MoreActionsMenu({
           <ChatHeaderMoreButton
             data-element-id="chat-header-more-button"
             variant={open ? "highlighted" : "toolbar"}
-            data-tooltip-id="global"
-            data-tooltip-content={CoreI18n._({
-              id: "JcD7qf" /* More actions */,
-            })}
+            {...tooltip(
+              CoreI18n._({
+                id: "JcD7qf" /* More actions */,
+              }),
+            )}
           >
             <ChevronDownIcon className="w-[18px] h-[18px] shrink-0" />
           </ChatHeaderMoreButton>
@@ -75,12 +77,7 @@ export function MoreActionsMenu({
                       ) : null}
                     </CenteredRow>
                     <Row gapX="1">
-                      {item.note ? (
-                        <HoverInfoIcon
-                          data-tooltip-id="global"
-                          data-tooltip-content={i18n._(item.note)}
-                        />
-                      ) : null}
+                      {item.note ? <HoverInfoIcon {...tooltip(i18n._(item.note))} /> : null}
                       <PinActionButton
                         data-element-id="chat-header-hide-action-button"
                         data-element-key={item.id}

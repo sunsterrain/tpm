@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { RadialIndicatorIcon } from "../../shared/icons/RadialIndicatorIcon.jsx";
 import { thinkingEffortOptions } from "./thinkingEffortOptions.js";
 import { CountIcon } from "./ReasoningEffortIcons.jsx";
@@ -40,10 +41,11 @@ export function ThinkingEffortButton({
       }}
       data-element-id="toggle-thinking-button"
       variant="tinted"
-      data-tooltip-content={i18n._({
-        id: "mQepIa" /* Disable thinking mode */,
-      })}
-      data-tooltip-id="global"
+      {...tooltip(
+        i18n._({
+          id: "mQepIa" /* Disable thinking mode */,
+        }),
+      )}
       aria-pressed={true}
       aria-label={i18n._({
         id: "aXYSXE" /* Toggle thinking mode */,
@@ -59,10 +61,11 @@ export function ThinkingEffortButton({
     <Menu as={Fragment}>
       <ToggleThinkingButton
         data-element-id="toggle-thinking-button"
-        data-tooltip-content={i18n._({
-          id: "9B5tBr" /* Enable thinking mode */,
-        })}
-        data-tooltip-id="global"
+        {...tooltip(
+          i18n._({
+            id: "9B5tBr" /* Enable thinking mode */,
+          }),
+        )}
         aria-pressed={false}
         aria-label={i18n._({
           id: "aXYSXE" /* Toggle thinking mode */,
@@ -86,6 +89,7 @@ export function ThinkingEffortButton({
           {items.map((item) => (
             <MenuItem key={item.value}>
               <ModelSettingsThinkingEffortMenuItem
+                icon={<CountIcon count={item.arrowCount} icon={item.icon} />}
                 data-element-id="model-settings-thinking-effort-menu-item"
                 data-element-key={item.value}
                 onClick={() => {
@@ -96,8 +100,7 @@ export function ThinkingEffortButton({
                   onTrack?.();
                 }}
               >
-                <CountIcon count={item.arrowCount} icon={item.icon} />
-                <span>{item.label()}</span>
+                {item.label()}
               </ModelSettingsThinkingEffortMenuItem>
             </MenuItem>
           ))}

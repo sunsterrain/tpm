@@ -39,7 +39,7 @@ export function useWorkspaceSession({
   licenseKey,
   licensePayload,
   licenseVerified,
-  list,
+  router,
   loadUser,
   query,
   mountedChatsRef,
@@ -88,7 +88,7 @@ export function useWorkspaceSession({
   setShowNotification,
   setCharacterFromLink,
   setForkError,
-  setText,
+  setChatTitle,
   setThemeMode,
   setUserMemories,
   setViewArchivedChats,
@@ -152,7 +152,7 @@ export function useWorkspaceSession({
     setSentFirstMessage,
     setCharacterFromLink,
     setForkError,
-    setText,
+    setChatTitle,
     setViewArchivedChats,
   });
   useMountEffect(() =>
@@ -219,15 +219,15 @@ export function useWorkspaceSession({
       const characterByID = findCharacterByID(agent);
       if (characterByID) {
         setCharacterFromLink(characterByID);
-        list.replace({
-          pathname: list.pathname,
+        router.replace({
+          pathname: router.pathname,
           query: {
             ...rest,
           },
         });
       }
     }
-  }, [query, characterFromLink, findCharacterByID, list, hostConfig.loginRequired]);
+  }, [query, characterFromLink, findCharacterByID, router, hostConfig.loginRequired]);
   useEffect(() => {
     Object.entries(workspaceData.record).forEach(([key, recordResultRecordEntry]) => {
       document.body.style.setProperty(key, recordResultRecordEntry);
@@ -301,10 +301,10 @@ export function useWorkspaceSession({
   const hasSendFirstMessage = () =>
     !!new URLSearchParams(window.location.search).get("send-first-message");
   const clearFirstMessageQuery = useCallback(() => {
-    const { "send-first-message": firstMessage, ...query } = list.query;
-    list.push(
+    const { "send-first-message": firstMessage, ...query } = router.query;
+    router.push(
       {
-        pathname: list.pathname,
+        pathname: router.pathname,
         query,
       },
       undefined,
@@ -312,7 +312,7 @@ export function useWorkspaceSession({
         shallow: true,
       },
     );
-  }, [list]);
+  }, [router]);
   useEffect(() => {
     workspaceData.verifyLicenseKeyRef.current = () => {
       if (!lastVerifiedToken && licenseKey) {
@@ -350,13 +350,19 @@ export function useWorkspaceSession({
       setChatID(chat.id);
       setCurrentTab("chat");
       setLastOpenedChatID(chat.id);
-      setText(chat.title);
+      setChatTitle(chat.title);
       setDefaultEditingIndex(-1);
       if (historyState?.search) {
         setShouldScrollToMessage(Date.now());
       }
     },
-    [setChatID, setLastOpenedChatID, setText, setDefaultEditingIndex, setShouldScrollToMessage],
+    [
+      setChatID,
+      setLastOpenedChatID,
+      setChatTitle,
+      setDefaultEditingIndex,
+      setShouldScrollToMessage,
+    ],
   );
   return {
     hasSendFirstMessage,

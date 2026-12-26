@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { StatusDot } from "../../shared/ui/StatusDot.jsx";
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
 import { CUSTOM_PROVIDER } from "../providers/ProviderCatalog.js";
@@ -112,8 +113,7 @@ export const ProviderSettingsProviderList = ({
                 {provider.id !== CUSTOM_PROVIDER.id ? (
                   <Text
                     padding="1"
-                    data-tooltip-id="global"
-                    data-tooltip-content={
+                    {...tooltip(
                       checkProviderConfigured(provider.id)
                         ? _({
                             id: "QHcLEN" /* Connected */,
@@ -124,8 +124,8 @@ export const ProviderSettingsProviderList = ({
                             })
                           : _({
                               id: "jjaYji" /* API key not configured */,
-                            })
-                    }
+                            }),
+                    )}
                   >
                     {checkProviderConfigured(provider.id) ? (
                       <ProviderEnabledDot />
@@ -144,10 +144,11 @@ export const ProviderSettingsProviderList = ({
                       event.stopPropagation();
                       setProviderID(provider.id);
                     }}
-                    data-tooltip-id="global"
-                    data-tooltip-content={_({
-                      id: "ywFj2D" /* Configuration */,
-                    })}
+                    {...tooltip(
+                      _({
+                        id: "ywFj2D" /* Configuration */,
+                      }),
+                    )}
                   >
                     <SettingsGearIcon className="w-[18px] h-[18px]" />
                   </ProviderSettingsProviderConfigButton>

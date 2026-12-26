@@ -28,15 +28,13 @@ export function McpSettings({ onPluginShortcutClick }) {
       ) : (
         <SetupMcpConnectorSection>
           <ThemedButton
+            icon={<WifiIcon className="w-4 h-4" />}
             data-element-id="settings-mcp-setup-button"
             onClick={() => {
               setIsOpen(true);
             }}
           >
-            <WifiIcon className="w-4 h-4" />
-            <span>
-              <Trans id="8jseD1" /* Setup MCP Connector */ />
-            </span>
+            <Trans id="8jseD1" /* Setup MCP Connector */ />
           </ThemedButton>
         </SetupMcpConnectorSection>
       )}

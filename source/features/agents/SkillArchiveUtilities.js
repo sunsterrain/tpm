@@ -94,14 +94,14 @@ export const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) =
             ...item,
             deprecatedMessage,
           };
-        const found = BuiltInPluginCatalog.find(
+        const matchingBuiltInPlugin = BuiltInPluginCatalog.find(
           (builtInPlugin) =>
             builtInPlugin.uuid === item.sourceUUID || builtInPlugin.uuid === item.uuid,
         );
-        return found
+        return matchingBuiltInPlugin
           ? {
               ...item,
-              ...found,
+              ...matchingBuiltInPlugin,
               uuid: item.uuid,
               sourceUUID: item.sourceUUID,
               createdAt: item.createdAt,

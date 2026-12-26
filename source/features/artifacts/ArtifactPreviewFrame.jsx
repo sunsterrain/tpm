@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Row } from "../../shared/ui/Row.jsx";
 import {
   ArtifactWarningIcon,
@@ -59,10 +60,11 @@ export function ArtifactPreviewFrame({
             aria-label={_({
               id: "AbTaZu" /* Missing attachments */,
             })}
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "KyRC1f" /* Some attachments are not available. This artifact may be incomplete. */,
-            })}
+            {...tooltip(
+              _({
+                id: "KyRC1f" /* Some attachments are not available. This artifact may be incomplete. */,
+              }),
+            )}
           />
         ) : null}
         <ArtifactViewSwitch>
@@ -98,9 +100,7 @@ export function ArtifactPreviewFrame({
                 DISABLED_CLASSES,
               )}
               onClick={item.onClick}
-              data-tooltip-id="global"
-              data-tooltip-content={item.label}
-              data-tooltip-place="top"
+              {...tooltip(item.label, { place: "top" })}
               key={item.key}
             >
               {item.icon}

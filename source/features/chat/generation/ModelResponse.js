@@ -65,15 +65,15 @@ export const getOAuthAuthorizeURL = ({
   prompt,
   accessType,
 }) => {
-  const uRL = new URL(authorizationURL);
-  uRL.searchParams.append("redirect_uri", redirectURI);
-  uRL.searchParams.append("scope", scope);
-  uRL.searchParams.append("state", state);
-  uRL.searchParams.append("response_type", responseType);
-  uRL.searchParams.append("client_id", clientID);
-  uRL.searchParams.append("prompt", prompt);
-  uRL.searchParams.append("access_type", accessType);
-  return uRL.toString();
+  const parsedURL = new URL(authorizationURL);
+  parsedURL.searchParams.append("redirect_uri", redirectURI);
+  parsedURL.searchParams.append("scope", scope);
+  parsedURL.searchParams.append("state", state);
+  parsedURL.searchParams.append("response_type", responseType);
+  parsedURL.searchParams.append("client_id", clientID);
+  parsedURL.searchParams.append("prompt", prompt);
+  parsedURL.searchParams.append("access_type", accessType);
+  return parsedURL.toString();
 };
 
 const redactOAuthRequestParams = (requestParams) => {

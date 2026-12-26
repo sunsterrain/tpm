@@ -325,7 +325,7 @@
       "value#2": "changes",
       "value#3": "changes"
     },
-    "AgentsParts/TrainingExamples.jsx": {
+    "AgentsParts/AgentDetails.jsx": {
       "callback": "renderSection"
     },
     "AppProviders.jsx": {
@@ -3331,7 +3331,7 @@
     "AgentsParts/AgentsStoreSelectAllCheckbox.jsx": {
       "item3": "group"
     },
-    "AgentsParts/TrainingExamples.jsx": {
+    "AgentsParts/AgentDetails.jsx": {
       "item2": "tag"
     },
     "AppProvidersParts/AppCrashReloadButton.jsx": {

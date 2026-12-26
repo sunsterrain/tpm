@@ -10,16 +10,16 @@ export function resetCustomModelForm(
     isAddingModels,
     isDisabled,
     locked,
-    setEnabled,
+    setUsesTypingMindProxy,
     setCapabilitiesAutoCheck,
     setModels,
-    setRecord,
-    setResponse,
+    setModelPricingEntry,
+    setTestResponse,
     setSelectedOrModels,
-    setSrc,
+    setIconUrl,
     setExternalImageURLSupported,
     setProxyExpiryHours,
-    setId,
+    setEntryMethodID,
     setEndpoint,
     setSupportedParameters,
     setApiType,
@@ -28,14 +28,14 @@ export function resetCustomModelForm(
     setBodyRows,
     setAuthType,
     setAuthHeaderRows,
-    setText,
+    setErrorMessage,
     setSelectedTabID,
     setCustomModelDescription,
     setContextLength,
     setModelID,
     setJsonText,
     setOpenRouterAPIKey,
-    id,
+    entryMethodID,
   },
   item,
 ) {
@@ -45,11 +45,11 @@ export function resetCustomModelForm(
       data-element-key={item.id}
       type="button"
       onClick={() => {
-        setId(item.id);
+        setEntryMethodID(item.id);
         setSelectedTabID("authentication");
         setModelTitle("");
         setCustomModelDescription("");
-        setSrc("");
+        setIconUrl("");
         setEndpoint("");
         setModelID("");
         setApiType("openai");
@@ -59,16 +59,16 @@ export function resetCustomModelForm(
         setFilteredHeaderRows([]);
         setBodyRows([]);
         setExternalImageURLSupported(true);
-        setText("");
+        setErrorMessage("");
         setJsonText("");
-        setRecord({
+        setModelPricingEntry({
           prompt: "",
           completion: "",
           cache_creation: "",
           cache_read: "",
         });
         setCapabilitiesAutoCheck(isAutoCheckInitiallyOn);
-        setEnabled(false);
+        setUsesTypingMindProxy(false);
         setProxyExpiryHours(null);
         setAuthType("no-auth");
         setAuthHeaderRows([
@@ -81,7 +81,7 @@ export function resetCustomModelForm(
         setOpenRouterAPIKey("");
         setModels([]);
         setSelectedOrModels([]);
-        setResponse({
+        setTestResponse({
           status: "idle",
           result: null,
         });
@@ -94,7 +94,7 @@ export function resetCustomModelForm(
       padding="compact"
       wrap="nowrap"
       className={joinClassNames(
-        id === item.id
+        entryMethodID === item.id
           ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm"
           : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50",
       )}

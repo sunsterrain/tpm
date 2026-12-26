@@ -31,7 +31,7 @@ export function PluginPresetDialog({
   onDelete,
 }) {
   const isOpen = preset !== null;
-  const isMissing = !preset?.id;
+  const isNewPreset = !preset?.id;
   const [presetTitle, setPresetTitle] = useState("");
   const [pluginUUIDs, setPluginUUIDs] = useState([]);
   const [searchValue, setSearchValue] = useState("");
@@ -64,7 +64,7 @@ export function PluginPresetDialog({
       size="lg"
       showCloseButton={false}
       title={
-        isMissing
+        isNewPreset
           ? i18n._({
               id: "08JbI8" /* New plugin preset */,
             })
@@ -170,7 +170,7 @@ export function PluginPresetDialog({
             />
           </Box>
           <Row gap="2">
-            {isMissing ? null : (
+            {isNewPreset ? null : (
               <ConfirmationButton
                 data-element-id="plugin-preset-delete-button"
                 tone="danger"

@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { memo } from "react";
 import { useShortcutRenderer } from "../useShortcutRenderer.js";
 import { messageActionLabels } from "./messageActionLabels.js";
@@ -141,13 +142,12 @@ export const ConversationActions = memo(function ConversationActions({
           key={item.id}
         >
           <MessageActionIconSlot
-            data-tooltip-id="global"
-            data-tooltip-content={
+            {...tooltip(
               i18n._(messageActionLabels[item.label]) +
-              (options[shortcutNames[item.id]]
-                ? ` (${renderShortcut(shortcutNames[item.id])})`
-                : "")
-            }
+                (options[shortcutNames[item.id]]
+                  ? ` (${renderShortcut(shortcutNames[item.id])})`
+                  : ""),
+            )}
           >
             <item.icon className="w-[18px] h-[18px] transition-all" />
           </MessageActionIconSlot>

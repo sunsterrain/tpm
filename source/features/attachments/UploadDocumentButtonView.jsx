@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { forwardRef, memo, useImperativeHandle, useRef, useState } from "react";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.jsx";
@@ -79,10 +80,11 @@ export const UploadDocumentButtonView = memo(
           onTrack?.();
           inputRef.current?.click();
         }}
-        data-tooltip-content={_({
-          id: "xfXHtn" /* Upload images/documents */,
-        })}
-        data-tooltip-id="global"
+        {...tooltip(
+          _({
+            id: "xfXHtn" /* Upload images/documents */,
+          }),
+        )}
       >
         {isUploading ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
         <HiddenInput

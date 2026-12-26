@@ -1,9 +1,10 @@
+import { PlanChangeResult } from "./PlanChangeResult.jsx";
 import { CreCard } from "../PaddleSubscriptionCardElements.jsx";
 import { Trans } from "@lingui/react";
 import { formatPaddleAmount } from "../accountHelpers.js";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 
-export function PlanChangeCostSummary({ planChange, resultSummary }) {
+export function PlanChangeCostSummary({ planChange }) {
   return (
     <CreCard>
       {planChange.updateSummary.credit ? (
@@ -54,7 +55,7 @@ export function PlanChangeCostSummary({ planChange, resultSummary }) {
               }}
             />
           ) : (
-            resultSummary
+            <PlanChangeResult planChange={planChange} />
           )}
         </Paragraph>
       ) : null}

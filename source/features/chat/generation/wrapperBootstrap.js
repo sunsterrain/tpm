@@ -76,16 +76,16 @@ export function wrapperBootstrap() {
       map.set(iframe.contentWindow, options);
       return;
     }
-    const uRL = map.get(event.source);
-    if (uRL && uRL.activeID !== null) {
+    const frameState = map.get(event.source);
+    if (frameState && frameState.activeID !== null) {
       try {
         parsedEventData = JSON.parse(event.data);
       } catch {
         return;
       }
-      if (parsedEventData && parsedEventData.id === uRL.activeID) {
-        uRL.activeID = null;
-        uRL.port.postMessage({
+      if (parsedEventData && parsedEventData.id === frameState.activeID) {
+        frameState.activeID = null;
+        frameState.port.postMessage({
           type: "result",
           result: parsedEventData,
         });

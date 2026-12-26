@@ -81,6 +81,7 @@ export function PluginFunctionsSection({
           ))}
         </Stack>
         <Button
+          icon={<PlusIcon className="w-4 h-4" />}
           data-element-id="plugins-editor-add-function-button"
           type="button"
           onClick={() => {
@@ -96,10 +97,7 @@ export function PluginFunctionsSection({
           className={joinClassNames(LINK_BUTTON_CLASS)}
           disabled={loading || readOnly}
         >
-          <PlusIcon className="w-4 h-4" />
-          <span>
-            <Trans id="BNsYjM" /* Add new function */ />
-          </span>
+          <Trans id="BNsYjM" /* Add new function */ />
         </Button>
       </IndentedFormSection>
     </PluginsEditorSectionItem>

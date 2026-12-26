@@ -17,7 +17,7 @@ import {
 import { DEFAULT_MEMORY_SETTINGS } from "../../features/agents/MemoryCommandRuntime.js";
 
 export async function resetUserSettings({
-  updater,
+  setQueueDelaySeconds,
   setUserMcpConnections,
   setActionButtonsLabel,
   setAutoArchiveOldChats,
@@ -117,7 +117,7 @@ export async function resetUserSettings({
   setAutoArchiveOldChats("");
   setAutoDeleteArchivedChats("");
   setCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD);
-  updater(DEFAULT_QUEUE_DELAY_SECONDS);
+  setQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS);
   setSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
   setCompactSidebarLine(false);
   setSidebarWidth("");

@@ -167,6 +167,7 @@ export function InitialSync({ active, failedHint, footer }) {
             </Paragraph>
           ) : null}
           <ThemedButton
+            icon={<RefreshIcon />}
             data-element-id="first-sync-retry-button"
             fullWidth
             mt="6"
@@ -176,10 +177,7 @@ export function InitialSync({ active, failedHint, footer }) {
               });
             }}
           >
-            <RefreshIcon />
-            <span>
-              <Trans id="KDw4GX" /* Try again */ />
-            </span>
+            <Trans id="KDw4GX" /* Try again */ />
           </ThemedButton>
         </Column>
       ) : (

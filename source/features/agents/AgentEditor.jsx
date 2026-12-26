@@ -65,7 +65,7 @@ export function AgentEditor({
     closeIfConfirmed,
     renderFieldset,
     dynamicContextEndpoints,
-    enabled,
+    overrideSystemInstruction,
     isEnforceDefaultModel,
     isEnforceAssignedPlugins,
     isEnforceSpeechSettings,
@@ -84,7 +84,7 @@ export function AgentEditor({
     modelParameters,
     welcomeMessageRef,
     setDynamicContextEndpoints,
-    setEnabled,
+    setOverrideSystemInstruction,
     setIsEnforceDefaultModel,
     setIsEnforceAssignedPlugins,
     setIsEnforceSpeechSettings,
@@ -236,8 +236,8 @@ export function AgentEditor({
               showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
               setInstruction={setInstruction}
               isOrgAdmin={isOrgAdmin}
-              enabled={enabled}
-              setEnabled={setEnabled}
+              overrideSystemInstruction={overrideSystemInstruction}
+              setOverrideSystemInstruction={setOverrideSystemInstruction}
             />
             <Stack as="section" fullHeight py="3">
               <Column className="m-3" gap="3">

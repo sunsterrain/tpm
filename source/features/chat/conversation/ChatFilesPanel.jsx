@@ -1,3 +1,4 @@
+import { clickDownloadLink } from "../../../shared/utils/downloadFile.js";
 import { ChatInfoPanel } from "./ChatInfoPanel.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as sharedI18n } from "@lingui/core";
@@ -220,12 +221,7 @@ function ChatFilesPanel({
         );
         return;
       }
-      const downloadLink = document.createElement("a");
-      downloadLink.setAttribute("href", objectURL);
-      downloadLink.setAttribute("download", name);
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      downloadLink.remove();
+      clickDownloadLink({ href: objectURL, fileName: name });
       if (objectURL.startsWith("blob:")) {
         setTimeout(() => URL.revokeObjectURL(objectURL), 100);
       }

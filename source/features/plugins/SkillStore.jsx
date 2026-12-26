@@ -98,16 +98,14 @@ export function SkillStore({
   );
   const addSkillButton = onAddSkill ? (
     <ThemedButton
+      icon={<SmallPlusIcon />}
       data-element-id="skills-store-add-button"
       onClick={() => onAddSkill()}
       fullWidth
       nowrap
       className="sm:w-fit max-w-sm"
     >
-      <SmallPlusIcon />
-      <span>
-        <Trans id="GBQjiV" /* Add skill */ />
-      </span>
+      <Trans id="GBQjiV" /* Add skill */ />
     </ThemedButton>
   ) : null;
   return (

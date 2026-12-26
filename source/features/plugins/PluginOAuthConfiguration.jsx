@@ -241,6 +241,7 @@ export function PluginOAuthConfiguration({
           prompt !== oauthConfig?.prompt)) ? (
         <WrappingRow align="center" gap="2">
           <ThemedButton
+            icon={<CheckIcon className="w-4 h-4" />}
             data-element-id="plugins-oauth-save-button"
             onClick={() => {
               onUpdated(
@@ -258,12 +259,10 @@ export function PluginOAuthConfiguration({
             type="submit"
             text="sm"
           >
-            <CheckIcon className="w-4 h-4" />
-            <span>
-              <Trans id="tfDRzk" /* Save */ />
-            </span>
+            <Trans id="tfDRzk" /* Save */ />
           </ThemedButton>
           <ThemedButton
+            icon={<CloseIcon className="w-4 h-4" />}
             data-element-id="plugins-oauth-discard-button"
             theme="light-slate"
             onClick={() => {
@@ -278,10 +277,7 @@ export function PluginOAuthConfiguration({
             type="submit"
             text="sm"
           >
-            <CloseIcon className="w-4 h-4" />
-            <span>
-              <Trans id="3EbjfR" /* Discard changes */ />
-            </span>
+            <Trans id="3EbjfR" /* Discard changes */ />
           </ThemedButton>
         </WrappingRow>
       ) : null}

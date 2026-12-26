@@ -52,7 +52,7 @@ async function walk(root, browser, label) {
           return [copy, ...copy.querySelectorAll("*")].map((node) => {
             const attributes = [...node.attributes]
               .filter(({ name, value }) => !["id", "style"].includes(name) && !/headlessui|preset_\d/.test(value))
-              .map(({ name, value }) => `${name}=${name === "class" ? value.split(/\s+/).filter(Boolean).sort().join(" ") : value}`);
+              .map(({ name, value }) => `${name}=${name === "class" ? value.split(/\s+/).filter((name) => name && !/^jsx-[0-9a-f]+$/.test(name)).sort().join(" ") : value}`);
             const text = [...node.childNodes].filter((child) => child.nodeType === 3).map((child) => child.data).join("|");
             return [node.tagName, ...attributes.sort(), text].join(" ; ");
           });

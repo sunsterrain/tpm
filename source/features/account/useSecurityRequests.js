@@ -92,7 +92,7 @@ export function useSecurityRequests({
     setNeedsProof(!json?.canChangePasskeysWithoutCode);
     handleUpdateState(nextView);
   };
-  const handleRefreshStatus = async ({ message }) => {
+  const showOverviewWithMessage = async ({ message }) => {
     toast.success(message);
     setLoading(true);
     await refreshStatus();
@@ -139,13 +139,13 @@ export function useSecurityRequests({
       );
       return;
     }
-    await handleRefreshStatus({
+    await showOverviewWithMessage({
       message: translate({
         id: "E14hKK" /* Passkey renamed. */,
       }),
     });
   };
-  const handleMfaProofCancelButtonSubmit = async (mfaProof) => {
+  const removePasskey = async (mfaProof) => {
     setLoading(true);
     setError(null);
     const { ok, json } = await requestMfaEndpoint({
@@ -157,7 +157,7 @@ export function useSecurityRequests({
     });
     setLoading(false);
     if (ok) {
-      await handleRefreshStatus({
+      await showOverviewWithMessage({
         message: translate({
           id: "fdadZs" /* Passkey removed. */,
         }),
@@ -179,7 +179,7 @@ export function useSecurityRequests({
       }
     }
   };
-  const createRecoveryCodes = async (mfaProof) => {
+  const removeAuthenticator = async (mfaProof) => {
     setLoading(true);
     setError(null);
     const { ok, json } = await requestMfaEndpoint({
@@ -188,7 +188,7 @@ export function useSecurityRequests({
     });
     setLoading(false);
     if (ok) {
-      await handleRefreshStatus({
+      await showOverviewWithMessage({
         message: translate({
           id: "OBswWE" /* Authenticator app removed. */,
         }),
@@ -210,9 +210,9 @@ export function useSecurityRequests({
     requestNewCodes,
     submitSecurityForm,
     openPasskeyView,
-    handleRefreshStatus,
+    showOverviewWithMessage,
     renamePasskey,
-    handleMfaProofCancelButtonSubmit,
-    createRecoveryCodes,
+    removePasskey,
+    removeAuthenticator,
   };
 }

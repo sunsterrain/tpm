@@ -104,16 +104,14 @@ export function McpStore({
   );
   const themedButtonNode = hideAddButton ? null : (
     <ThemedButton
+      icon={<SmallPlusIcon />}
       data-element-id="mcps-store-add-button"
       onClick={() => setIsCreatingConnection(true)}
       fullWidth
       nowrap
       className="sm:w-fit max-w-sm"
     >
-      <SmallPlusIcon />
-      <span>
-        <Trans id="wIoM8K" /* Add MCP */ />
-      </span>
+      <Trans id="wIoM8K" /* Add MCP */ />
     </ThemedButton>
   );
   if (isCreatingConnection)

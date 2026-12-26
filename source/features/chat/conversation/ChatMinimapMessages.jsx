@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import {
   ChatMinimapContent,
   ChatMinimapMessage,
@@ -10,7 +11,6 @@ import { Trans } from "@lingui/react";
 import { LazyRenderContainer } from "../../../shared/ui/LazyRenderContainer.jsx";
 import { i18n } from "@lingui/core";
 import { UserFilledIcon } from "../../../shared/icons/UserFilledIcon.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.js";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
@@ -59,7 +59,7 @@ export function ChatMinimapMessages({
                     />
                   ) : (
                     <>
-                      <UserFilledIcon className={joinClassNames("w-4 h-4 inline-block")} />
+                      <UserFilledIcon className="w-4 h-4 inline-block" />
                     </>
                   )
                 ) : (
@@ -75,10 +75,11 @@ export function ChatMinimapMessages({
               </Paragraph>
               {item.updatedAt || item.createdAt ? (
                 <MinimapDate
-                  data-tooltip-id="global"
-                  data-tooltip-content={formatLocalizedDate(
-                    new Date(item.updatedAt || item.createdAt),
-                    "dd MMM yyyy, HH:mm:ss",
+                  {...tooltip(
+                    formatLocalizedDate(
+                      new Date(item.updatedAt || item.createdAt),
+                      "dd MMM yyyy, HH:mm:ss",
+                    ),
                   )}
                 >
                   {formatLocalizedDate(new Date(item.updatedAt || item.createdAt), "HH:mm")}

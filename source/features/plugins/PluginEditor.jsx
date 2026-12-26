@@ -294,14 +294,12 @@ export function PluginEditor({
                       <Trans id="ZSVW8C" /* Preview outdated */ />
                     </Text>
                     <ThemedButton
+                      icon={<RefreshIcon className="w-4 h-4" />}
                       data-element-id="plugins-editor-refresh-preview-button"
                       theme="light-slate"
                       onClick={savePlugin}
                     >
-                      <RefreshIcon className="w-4 h-4" />
-                      <span>
-                        <Trans id="HpK_8d" /* Reload */ />
-                      </span>
+                      <Trans id="HpK_8d" /* Reload */ />
                     </ThemedButton>
                   </PreviewOutdatedRow>
                 ) : null}

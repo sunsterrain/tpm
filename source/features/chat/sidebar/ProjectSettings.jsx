@@ -1,16 +1,8 @@
-import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
-import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
-import { ConfigurableToggleSwitch } from "../../../shared/ui/ConfigurableToggleSwitch.jsx";
-import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls.js";
 import { useMemorySettings } from "../../agents/agentPreferences.js";
 import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.js";
 import { DynamicContextEndpointEditor } from "../../agents/DynamicContextEndpointEditor.jsx";
-import { AttachmentAndImageViewer } from "../../attachments/AttachmentAndImageViewer.jsx";
-import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUploader.jsx";
 import { ModelSelector } from "../../models/ModelSelector.jsx";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
-import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
-import { v4 as uuidv4 } from "uuid";
 import { useUserCharacters } from "../../agents/useUserCharacters.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
@@ -22,26 +14,21 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo } from "react";
 import { AgentSelector } from "../../agents/AgentSelector.jsx";
-import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { AmberNotice } from "../../../shared/ui/common/AmberNotice.jsx";
-import { OrangeSmallNote } from "../../../shared/ui/common/OrangeSmallNote.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
-import { AttachmentChipRow } from "../../../shared/ui/layout/AttachmentChipRow.jsx";
 import {
   DynamicContextCard,
   NewSystemInstructionTextArea,
-  ProjectFieldTitle,
-  ProjectIconEditMark,
   ProjectSettingsFolderIcon,
-  ProjectSettingsTitle,
-  ProjectSettingsTitleEditButton,
 } from "./ProjectSettingsElements.jsx";
+import { ProjectFieldHeading } from "./ProjectFieldHeading.jsx";
 import { useProjectSettingsForm } from "./useProjectSettingsForm.js";
+import { ProjectTitleField } from "./ProjectTitleField.jsx";
+import { ProjectFilesField } from "./ProjectFilesField.jsx";
+import { ProjectMemoryField } from "./ProjectMemoryField.jsx";
+import { ProjectSettingsFooter } from "./ProjectSettingsFooter.jsx";
 
 export function ProjectSettings({
   folder,
@@ -62,22 +49,16 @@ export function ProjectSettings({
     chatRuntimeContext.serverHostConfig?.chatFeatures,
   );
   const { installedModels } = useInstalledModels();
-  const [items] = useUserCharacters(null);
-  const getSystemCharacters = useMemo(
+  const [userCharacters] = useUserCharacters(null);
+  const systemCharacters = useMemo(
     () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
     [chatRuntimeContext?.serverHostConfig?.systemCharacters],
   );
-  const getGetSystemCharacters = useMemo(
-    () => (items ? [...items, ...getSystemCharacters] : getSystemCharacters),
-    [items, getSystemCharacters],
+  const allAgents = useMemo(
+    () => (userCharacters ? [...userCharacters, ...systemCharacters] : systemCharacters),
+    [userCharacters, systemCharacters],
   );
   const {
-    systemMessage,
-    savedModel,
-    savedFiles,
-    assignedAgentID,
-    savedDynamicContextEndpoints,
-    hasMemoryEnabled,
     draftSystemMessage,
     setDraftSystemMessage,
     model,
@@ -96,6 +77,7 @@ export function ProjectSettings({
     setIsEditingTitle,
     forceUploadFile,
     saveProjectSettings,
+    discardChanges,
     hasUnsavedChanges,
   } = useProjectSettingsForm({
     folder,
@@ -108,52 +90,18 @@ export function ProjectSettings({
   });
   if (!folder) return null;
   const locked = !chatRuntimeContext.userCanUse("project");
-  const renderFieldHeading = ({ title, description }) => (
-    <Column gap="1" antialiased>
-      <ProjectFieldTitle>{title}</ProjectFieldTitle>
-      <Paragraph tone="body" scale="xs">
-        {description}
-      </Paragraph>
-    </Column>
-  );
   return (
     <Column gapY="4">
       <Row justify="start" gap="2">
         <ProjectSettingsFolderIcon aria-hidden="true" />
-        <Stack grow minZero>
-          <Box tone="body" textSize="xs">
-            <Trans id="e0NrBM" /* Project */ />
-          </Box>
-          {isEditingTitle ? (
-            <ProjectSettingsTitle
-              data-element-id="project-settings-title-input"
-              type="text"
-              value={folderTitle}
-              onChange={(event) => setFolderTitle(event.target.value)}
-              onBlur={() => setIsEditingTitle(false)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  setIsEditingTitle(false);
-                }
-                if (event.key === "Escape") {
-                  setFolderTitle(folder?.title || "");
-                  setIsEditingTitle(false);
-                }
-              }}
-              autoFocus={true}
-            />
-          ) : (
-            <ProjectSettingsTitleEditButton
-              data-element-id="project-settings-title-edit-button"
-              onClick={() => !locked && setIsEditingTitle(true)}
-            >
-              {folderTitle && folderTitle !== folder.title
-                ? folderTitle
-                : localizeExamplesFolderTitle(folder)}
-              <ProjectIconEditMark />
-            </ProjectSettingsTitleEditButton>
-          )}
-        </Stack>
+        <ProjectTitleField
+          isEditingTitle={isEditingTitle}
+          folderTitle={folderTitle}
+          setFolderTitle={setFolderTitle}
+          setIsEditingTitle={setIsEditingTitle}
+          folder={folder}
+          locked={locked}
+        />
       </Row>
       <Box tone="body">
         <Trans
@@ -169,14 +117,14 @@ export function ProjectSettings({
         gap={6}
       >
         <Column gap="2">
-          {renderFieldHeading({
-            title: i18n._({
+          <ProjectFieldHeading
+            title={i18n._({
               id: "XC1WDF" /* Project context & instructions */,
-            }),
-            description: i18n._({
+            })}
+            description={i18n._({
               id: "g6OdIQ" /* This will be appended to the system instruction for all chats in this project. Note that t... */,
-            }),
-          })}
+            })}
+          />
           <NewSystemInstructionTextArea
             data-element-id="new-system-instruction"
             placeholder={i18n._({
@@ -190,14 +138,14 @@ export function ProjectSettings({
         <Column gap="4">
           {isModelSettingsEnabled ? (
             <Column gap="2">
-              {renderFieldHeading({
-                title: i18n._({
+              <ProjectFieldHeading
+                title={i18n._({
                   id: "473JrP" /* Starting model */,
-                }),
-                description: i18n._({
+                })}
+                description={i18n._({
                   id: "6b-97c" /* The model to start new chats with. When you create a new chat within this project, it will... */,
-                }),
-              })}
+                })}
+              />
               <ModelSelector
                 size="small"
                 disabled={locked}
@@ -218,18 +166,20 @@ export function ProjectSettings({
             </Column>
           ) : null}
           <Column gap="2">
-            {renderFieldHeading({
-              title: i18n._({
+            <ProjectFieldHeading
+              title={i18n._({
                 id: "c8gY9W" /* Assigned AI agent */,
-              }),
-              description: isModelSettingsEnabled
-                ? i18n._({
-                    id: "XYFDKq" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
-                  })
-                : i18n._({
-                    id: "ehOKt_" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
-                  }),
-            })}
+              })}
+              description={
+                isModelSettingsEnabled
+                  ? i18n._({
+                      id: "XYFDKq" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
+                    })
+                  : i18n._({
+                      id: "ehOKt_" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
+                    })
+              }
+            />
             <AgentSelector
               selectedAgentID={selectedAgentID}
               setSelectedAgentID={setSelectedAgentID}
@@ -241,88 +191,25 @@ export function ProjectSettings({
                     id: "GJ5Aft" /* (No assigned AI agent) */,
                   }),
                 },
-                ...getGetSystemCharacters,
+                ...allAgents,
               ]}
               size="small"
             />
           </Column>
           {showMemorySection ? (
-            <Column gap="2">
-              {renderFieldHeading({
-                title: (
-                  <InlineRow gap="1">
-                    <Trans id="v8o-Rn" /* Memory */ />
-                  </InlineRow>
-                ),
-                description: i18n._({
-                  id: "rPHtpe" /* Allow this project to use memories shared across its chats. */,
-                }),
-              })}
-              <ConfigurableToggleSwitch
-                data-element-id="project-settings-memory-toggle"
-                className="w-full"
-                allowShrink={true}
-                size="small"
-                labelClassName="text-sm font-medium"
-                label={i18n._({
-                  id: "m66F3F" /* Use memory for this project */,
-                })}
-                enabled={memoryEnabled}
-                setEnabled={setMemoryEnabled}
-                locked={locked}
-              />
-              {enableProject ? null : (
-                <AmberNotice>
-                  <Trans
-                    id="nQ0KdV" /* Project scoped memory is not enabled. Go to Memory > Settings and enable it to use this fe... */
-                  />
-                </AmberNotice>
-              )}
-            </Column>
+            <ProjectMemoryField
+              memoryEnabled={memoryEnabled}
+              setMemoryEnabled={setMemoryEnabled}
+              locked={locked}
+              enableProject={enableProject}
+            />
           ) : null}
-          <Column gap="2">
-            {renderFieldHeading({
-              title: i18n._({
-                id: "IK1rrU" /* Project documents */,
-              }),
-              description: i18n._({
-                id: "vadr8e" /* These files will be embeded directly to the system instruction for all chats in this proje... */,
-              }),
-            })}
-            <Stack textAlign="start">
-              <TrainingDataFileUploader
-                forceUploadFile={forceUploadFile}
-                storeAsMemoryBlob={!forceUploadFile}
-                disabled={locked}
-                onAttachmentsParsed={(event) => {
-                  setFiles((previousState) => [
-                    ...previousState,
-                    ...event.map((item) => ({
-                      id: uuidv4(),
-                      ...item,
-                    })),
-                  ]);
-                }}
-              />
-            </Stack>
-            {files.length > 0 ? (
-              <AttachmentChipRow>
-                {files.map((attachmentFile, index) => (
-                  <AttachmentAndImageViewer
-                    attachmentFile={attachmentFile}
-                    showDownload={true}
-                    onRemove={() => {
-                      revokeBlobUrls([attachmentFile]);
-                      setFiles((previousState) =>
-                        previousState.filter((file, fileIndex) => fileIndex !== index),
-                      );
-                    }}
-                    key={attachmentFile.id}
-                  />
-                ))}
-              </AttachmentChipRow>
-            ) : null}
-          </Column>
+          <ProjectFilesField
+            forceUploadFile={forceUploadFile}
+            locked={locked}
+            setFiles={setFiles}
+            files={files}
+          />
           {showDynamicContextSection ? (
             <div>
               <DynamicContextCard>
@@ -338,64 +225,11 @@ export function ProjectSettings({
           ) : null}
         </Column>
       </ResponsiveGrid>
-      <Row justify="end" gap="2">
-        {hasUnsavedChanges ? (
-          <OrangeSmallNote>
-            <Trans id="TKppIR" /* You have unsaved changes. */ />
-          </OrangeSmallNote>
-        ) : null}
-        {hasUnsavedChanges ? (
-          <ConfirmationButton
-            data-element-id="project-settings-discard-button"
-            onConfirmed={() => {
-              revokeBlobUrls(files);
-              setFolderTitle(folder?.title || "");
-              setDraftSystemMessage(systemMessage);
-              setModel(savedModel);
-              setFiles(savedFiles);
-              setDynamicContextEndpoints(savedDynamicContextEndpoints);
-              setSelectedAgentID(assignedAgentID);
-              setMemoryEnabled(hasMemoryEnabled);
-              setIsEditingTitle(false);
-            }}
-            hoverFill="redPressed"
-            rounded="xl"
-            weight="semibold"
-            scale="sm"
-            padding="wide"
-            wrap="nowrap"
-            antialiased
-            tone="white"
-            fill="redStrong"
-            h="10"
-            scaleSm="base"
-            confirmText={() => (
-              <span
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "GdhD7H" /* Click again to confirm */,
-                })}
-              >
-                <Trans id="Aqw8Kb" /* Sure? */ />
-              </span>
-            )}
-          >
-            <span>
-              <Trans id="3EbjfR" /* Discard changes */ />
-            </span>
-          </ConfirmationButton>
-        ) : null}
-        <ThemedButton
-          data-element-id="project-settings-save-button"
-          onClick={saveProjectSettings}
-          theme="slate"
-          size="size10"
-        >
-          <span>
-            <Trans id="tfDRzk" /* Save */ />
-          </span>
-        </ThemedButton>
-      </Row>
+      <ProjectSettingsFooter
+        hasUnsavedChanges={hasUnsavedChanges}
+        discardChanges={discardChanges}
+        saveProjectSettings={saveProjectSettings}
+      />
     </Column>
   );
 }

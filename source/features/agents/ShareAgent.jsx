@@ -1,3 +1,5 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../services/api/responseError.js";
 import { ShareAgentOptions } from "./ShareAgentOptions.jsx";
 import { useState } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
@@ -10,7 +12,6 @@ import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
 import { useAvailablePlugins } from "./SkillArchiveUtilities.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import Cookies from "js-cookie";
 
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -35,9 +36,7 @@ export function ShareAgent({
     const filtered = Object.values(character.assignedPlugins || {})
       .filter(
         (assignedPlugin) =>
-          !BuiltInPluginCatalog.find(
-            (builtInPlugin) => builtInPlugin.id === assignedPlugin.id,
-          ),
+          !BuiltInPluginCatalog.find((builtInPlugin) => builtInPlugin.id === assignedPlugin.id),
       )
       .map((item) => allPlugins.find((plugin) => plugin.id === item.id))
       .filter(Boolean);
@@ -53,32 +52,20 @@ export function ShareAgent({
     setIsSharing(true);
     setErrorMessage("");
     try {
-      const response = await fetch(
-        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-          "/api/shared_characters",
+      const response = await fetchAsCloudUser(
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) + "/api/shared_characters",
         {
-          body: JSON.stringify({
+          body: {
             character: buildSharedCharacter(),
             isOrgAdmin,
-          }),
-          headers: {
-            "Content-Type": "application/json",
-            "x-license-token": chatRuntimeContext.lastVerifiedToken || "",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
           method: "POST",
+          headers: { "x-license-token": chatRuntimeContext.lastVerifiedToken || "" },
         },
       );
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(
-          responseData.userMessage || i18n._(somethingWentWrongMessage),
-        );
-        setIsSharing(false);
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+      const responseError = await getResponseError({ i18n, response, translate: false });
+      if (responseError) {
+        setErrorMessage(responseError);
         setIsSharing(false);
         return;
       }
@@ -126,9 +113,7 @@ export function ShareAgent({
           character={character}
         />
       )}
-      {errorMessage ? (
-        <BoldCenteredError>{errorMessage}</BoldCenteredError>
-      ) : null}
+      {errorMessage ? <BoldCenteredError>{errorMessage}</BoldCenteredError> : null}
     </div>
   );
 }

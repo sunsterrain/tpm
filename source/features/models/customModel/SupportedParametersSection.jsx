@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
@@ -12,7 +13,7 @@ export function SupportedParametersSection({
   renderCapabilityCheckbox,
   supportedParameters,
   setSupportedParameters,
-  response,
+  testResponse,
 }) {
   return (
     <Stack pt="2">
@@ -47,13 +48,9 @@ export function SupportedParametersSection({
                   );
                 },
                 label: parameterDefinition.title,
-                checkValue: response.result?.supportedParameters?.[parameterDefinition.id],
+                checkValue: testResponse.result?.supportedParameters?.[parameterDefinition.id],
               })}
-              <span
-                data-tooltip-id="global"
-                data-tooltip-content={parameterDefinition.description}
-                data-tooltip-place="top"
-              >
+              <span {...tooltip(parameterDefinition.description, { place: "top" })}>
                 <HelpCircleIcon className="text-gray-400" />
               </span>
             </Row>

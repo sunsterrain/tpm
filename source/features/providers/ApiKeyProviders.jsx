@@ -1,5 +1,4 @@
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useProviderSettings } from "./providerPreferences.js";
 import ConfettiExplosion from "react-confetti-explosion";
 import { ModelAndProviderIcons } from "../models/ModelAndProviderIcons.jsx";
@@ -222,18 +221,13 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             ) : null}
             <CenteredActions mt="4" spaceX="2">
               <ActionButton
+                loading={isSaving}
+                icon={<CheckIcon className="w-4 h-4" />}
                 data-element-id="api-keys-provider-save-button"
                 disabled={isSaving}
                 gap="space1"
               >
-                {isSaving ? (
-                  <LoadingSpinner />
-                ) : (
-                  <CheckIcon className="w-4 h-4" />
-                )}
-                <span>
-                  <Trans id="S7g7Xb" /* Test & Save */ />
-                </span>
+                <Trans id="S7g7Xb" /* Test & Save */ />
               </ActionButton>
               <ApiKeysProviderCancelButton
                 data-element-id="api-keys-provider-cancel-button"

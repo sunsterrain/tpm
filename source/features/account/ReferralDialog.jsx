@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ReferralShareButtons } from "./ReferralShareButtons.jsx";
 import { CopyIcon } from "../../shared/icons/CopyIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
@@ -85,10 +86,11 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   data-element-id="referral-popup-snooze-button"
                   type="button"
                   onClick={onSnooze}
-                  data-tooltip-id="global"
-                  data-tooltip-content={i18n._({
-                    id: "Dd7YLj" /* Maybe later */,
-                  })}
+                  {...tooltip(
+                    i18n._({
+                      id: "Dd7YLj" /* Maybe later */,
+                    }),
+                  )}
                   aria-label={i18n._({
                     id: "yz7wBu" /* Close */,
                   })}

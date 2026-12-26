@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -36,8 +37,7 @@ export function ModelPresetList({ presets, allModels, onSelect, onDelete }) {
                     .slice(0, MAX_PRESET_ICONS)
                     .map((modelInfo, index) => (
                       <span
-                        data-tooltip-id="global"
-                        data-tooltip-content={modelInfo.title}
+                        {...tooltip(modelInfo.title)}
                         className={index > 0 ? "-ms-2" : ""}
                         key={modelInfo.id}
                       >
@@ -61,10 +61,11 @@ export function ModelPresetList({ presets, allModels, onSelect, onDelete }) {
               <ModelPickerPresetRemoveButton
                 data-element-id="model-picker-preset-remove-button"
                 type="button"
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "BcUx6b" /* Remove preset */,
-                })}
+                {...tooltip(
+                  i18n._({
+                    id: "BcUx6b" /* Remove preset */,
+                  }),
+                )}
                 onClick={(event) => {
                   event.stopPropagation();
                   onDelete(preset.id);

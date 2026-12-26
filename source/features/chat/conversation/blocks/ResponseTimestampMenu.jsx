@@ -1,3 +1,4 @@
+import { tooltip } from "../../../../shared/ui/tooltip.js";
 import { ResponseTimestampDetails } from "./ResponseTimestampDetails.jsx";
 import { ResponseMoreMenuItems } from "./ResponseMoreMenuItems.jsx";
 import { OverlappingSquaresIcon } from "../../../../shared/icons/OverlappingSquaresIcon.jsx";
@@ -25,7 +26,7 @@ export function ResponseTimestampMenu({
   showTimestamp,
   message,
   createdAtLabel,
-  editedAt,
+  timestampText,
   pinMessageToUrl,
   chatFeatures,
   showRegenerate,
@@ -59,7 +60,7 @@ export function ResponseTimestampMenu({
             <ResponseTimestampDetails
               message={message}
               createdAtLabel={createdAtLabel}
-              editedAt={editedAt}
+              editedAt={timestampText}
               pinMessageToUrl={pinMessageToUrl}
             />
           )}
@@ -72,11 +73,12 @@ export function ResponseTimestampMenu({
                 id: "MGQhyW" /* Regenerate message */,
               })}
               data-element-id="regenerate-message-button"
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "6exX-8" /* Regenerate */,
-              })}
-              data-tooltip-place="top"
+              {...tooltip(
+                _({
+                  id: "6exX-8" /* Regenerate */,
+                }),
+                { place: "top" },
+              )}
               onClick={() => {
                 onRegenerateMessage?.(message);
               }}
@@ -92,17 +94,16 @@ export function ResponseTimestampMenu({
                 id: "QjH-ZX" /* Edit message */,
               })}
               data-element-id="edit-message-button"
-              data-tooltip-id="global"
-              data-tooltip-content={
+              {...tooltip(
                 editDisabled
                   ? _({
                       id: "SEDPsr" /* Edit is not supported */,
                     })
                   : _({
                       id: "ePK91l" /* Edit */,
-                    })
-              }
-              data-tooltip-place="top"
+                    }),
+                { place: "top" },
+              )}
               onClick={() => onEditMessage(index)}
               disabled={editDisabled}
             >
@@ -123,11 +124,12 @@ export function ResponseTimestampMenu({
                     })
               }
               data-element-id="copy-message-button"
-              data-tooltip-id="global"
-              data-tooltip-content={_({
-                id: "he3ygx" /* Copy */,
-              })}
-              data-tooltip-place="top"
+              {...tooltip(
+                _({
+                  id: "he3ygx" /* Copy */,
+                }),
+                { place: "top" },
+              )}
               onClick={() => {
                 if (textContent) {
                   navigator.clipboard.writeText(textContent);

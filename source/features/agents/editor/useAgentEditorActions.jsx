@@ -253,6 +253,13 @@ export function useAgentEditorActions({
       disabled={!agentTitle.trim() || isGeneratingFields}
     >
       <AgentsEditorAutoFillButton
+        icon={
+          isGeneratingFields ? (
+            <SpinnerIcon className="h-4 w-4 animate-spin" />
+          ) : (
+            <MagicWandDuotoneIcon className="h-4 w-4" />
+          )
+        }
         data-element-id="agents-editor-auto-fill-button"
         onClick={() => getAgentFields(fieldName)}
         className={joinClassNames(
@@ -260,15 +267,8 @@ export function useAgentEditorActions({
           allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md",
         )}
       >
-        {isGeneratingFields ? (
-          <SpinnerIcon className="h-4 w-4 animate-spin" />
-        ) : (
-          <MagicWandDuotoneIcon className="h-4 w-4" />
-        )}
-        <span>
-          <Trans id="xBo-m8" /* Auto fill */ />
-          {canFillWithAI ? null : <span className="ms-1">🔒</span>}
-        </span>
+        <Trans id="xBo-m8" /* Auto fill */ />
+        {canFillWithAI ? null : <span className="ms-1">🔒</span>}
       </AgentsEditorAutoFillButton>
       {allowSelectModelAutoFill ? (
         <Listbox value={getModelToAutoFillCharacter} onChange={setModelToAutoFillCharacter}>

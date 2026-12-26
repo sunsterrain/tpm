@@ -7,12 +7,12 @@ export async function addSelectedModels({
   onClose,
   selectedOrModels,
   setIsAddingModels,
-  setText,
+  setErrorMessage,
   showPricingInput,
   openRouterAPIKey,
 }) {
   setIsAddingModels(true);
-  setText("");
+  setErrorMessage("");
   try {
     await onAdd(
       selectedOrModels.map((selectedOrModel) => ({
@@ -50,7 +50,7 @@ export async function addSelectedModels({
     onClose?.();
   } catch (error) {
     console.error(error);
-    setText(error.message || i18n._(somethingWentWrongMessage));
+    setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
   } finally {
     setIsAddingModels(false);
   }

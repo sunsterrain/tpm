@@ -243,10 +243,10 @@ export function useOrganizationSignIn({
     }
   }, []);
   const readConnectionTrust = () => {
-    const uRL = new URL(window.location.href);
-    if (uRL.searchParams.has("connectionTrust")) {
-      uRL.searchParams.delete("connectionTrust");
-      window.history.replaceState(null, "", uRL.toString());
+    const parsedURL = new URL(window.location.href);
+    if (parsedURL.searchParams.has("connectionTrust")) {
+      parsedURL.searchParams.delete("connectionTrust");
+      window.history.replaceState(null, "", parsedURL.toString());
     }
   };
   const handleVerified = async ({ redirectPath, mfaRequired }) => {
@@ -268,15 +268,15 @@ export function useOrganizationSignIn({
     onSignedIn();
   };
   const handleReplaceState = () => {
-    const uRL = new URL(window.location.href);
-    uRL.searchParams.set("mfa", "1");
-    window.history.replaceState(null, "", uRL.toString());
+    const parsedURL = new URL(window.location.href);
+    parsedURL.searchParams.set("mfa", "1");
+    window.history.replaceState(null, "", parsedURL.toString());
   };
   const readMfaFromURL = () => {
-    const uRL = new URL(window.location.href);
-    if (uRL.searchParams.has("mfa")) {
-      uRL.searchParams.delete("mfa");
-      window.history.replaceState(null, "", uRL.toString());
+    const parsedURL = new URL(window.location.href);
+    if (parsedURL.searchParams.has("mfa")) {
+      parsedURL.searchParams.delete("mfa");
+      window.history.replaceState(null, "", parsedURL.toString());
     }
   };
   const onSignedIn = async () => {

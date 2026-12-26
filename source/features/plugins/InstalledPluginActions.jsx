@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { Row } from "../../shared/ui/Row.jsx";
 import { isSkillPlugin } from "../agents/skills.js";
 import { PluginToolbarButton } from "./ui/PluginToolbarButton.jsx";
@@ -30,10 +31,11 @@ export function InstalledPluginActions({
           onClick={() => {
             onShare(plugin);
           }}
-          data-tooltip-id="global"
-          data-tooltip-content={i18n._({
-            id: "CB-kHM" /* Share plugin */,
-          })}
+          {...tooltip(
+            i18n._({
+              id: "CB-kHM" /* Share plugin */,
+            }),
+          )}
         >
           <ShareNodesIcon className="w-5 h-5" />
         </PluginToolbarButton>
@@ -42,10 +44,11 @@ export function InstalledPluginActions({
         <PluginToolbarButton
           data-element-id="plugins-manager-edit-button"
           onClick={() => setIsEditMode(true)}
-          data-tooltip-id="global"
-          data-tooltip-content={i18n._({
-            id: "CL5Gfb" /* Edit plugin */,
-          })}
+          {...tooltip(
+            i18n._({
+              id: "CL5Gfb" /* Edit plugin */,
+            }),
+          )}
         >
           <EditPencilIcon className="w-5 h-5" />
         </PluginToolbarButton>
@@ -70,15 +73,13 @@ export function InstalledPluginActions({
           )}
         >
           <ThemedButton
+            icon={<TrashIcon className="w-5 h-5" />}
             data-element-id="plugins-manager-uninstall-initial-button"
             as="span"
             size="size10"
             theme="red"
           >
-            <TrashIcon className="w-5 h-5" />
-            <span>
-              <Trans id="fo0VXg" /* Uninstall */ />
-            </span>
+            <Trans id="fo0VXg" /* Uninstall */ />
           </ThemedButton>
         </ConfirmationButton>
       )}

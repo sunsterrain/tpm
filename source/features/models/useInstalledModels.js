@@ -75,8 +75,8 @@ export const useInstalledModels = () => {
   );
   const getAvailableDefaultModel = useCallback(() => {
     if (Array.isArray(defaultModel)) {
-      const found = defaultModel.find((item) => getModelInfo(item));
-      if (found) return found;
+      const firstAvailableModel = defaultModel.find((item) => getModelInfo(item));
+      if (firstAvailableModel) return firstAvailableModel;
     } else if (getModelInfo(defaultModel)) return defaultModel;
     return hostDefaultModel && getModelInfo(hostDefaultModel)
       ? hostDefaultModel

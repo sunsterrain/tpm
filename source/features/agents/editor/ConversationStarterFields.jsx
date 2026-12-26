@@ -55,6 +55,7 @@ export function ConversationStarterFields({
         </SplitRow>
       ))}
       <LinkButton
+        icon={<PlusSolidIcon className="w-4 h-4" />}
         data-element-id="agents-editor-conversation-starter-add-button"
         onClick={() => {
           setConversationStarters((previousState) => [
@@ -69,10 +70,7 @@ export function ConversationStarterFields({
         layout="rowCenter"
         gap="1"
       >
-        <PlusSolidIcon className="w-4 h-4" />
-        <span>
-          <Trans id="-7MTQz" /* Add Conversation Starters */ />
-        </span>
+        <Trans id="-7MTQz" /* Add Conversation Starters */ />
       </LinkButton>
     </Stack>
   );

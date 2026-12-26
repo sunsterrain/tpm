@@ -16,9 +16,9 @@ export function CustomModelCapabilitiesSection({
   locked,
   _,
   renderCapabilityCheckbox,
-  enabled,
+  systemMessageSupported,
   setSystemMessageSupported,
-  response,
+  testResponse,
   streamOutputSupported,
   setStreamOutputSupported,
   pluginSupported,
@@ -63,7 +63,7 @@ export function CustomModelCapabilitiesSection({
           <Stack mt="3" space="3">
             {renderCapabilityCheckbox({
               key: "systemMessageSupported",
-              enabled,
+              enabled: systemMessageSupported,
               setEnabled: setSystemMessageSupported,
               label: _({
                 id: "0PIl7J" /* Support System Role */,
@@ -71,7 +71,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "gLOEtC" /* Enable if the model supports the "system" role. */,
               }),
-              checkValue: response.result?.features?.systemMessageSupported,
+              checkValue: testResponse.result?.features?.systemMessageSupported,
             })}
             {renderCapabilityCheckbox({
               key: "streamOutputSupported",
@@ -83,7 +83,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "jdrKSV" /* Enable if the model supports streaming output ("stream": true). */,
               }),
-              checkValue: response.result?.features?.streamOutputSupported,
+              checkValue: testResponse.result?.features?.streamOutputSupported,
             })}
             {renderCapabilityCheckbox({
               key: "pluginSupported",
@@ -95,7 +95,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "JU7IcQ" /* Enable if the model supports the functions or tools call. */,
               }),
-              checkValue: response.result?.features?.pluginSupported,
+              checkValue: testResponse.result?.features?.pluginSupported,
             })}
             {renderCapabilityCheckbox({
               key: "visionSupported",
@@ -107,7 +107,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "oOoBur" /* Enable if the model supports image input. */,
               }),
-              checkValue: response.result?.features?.visionSupported,
+              checkValue: testResponse.result?.features?.visionSupported,
             })}
             {renderCapabilityCheckbox({
               key: "pdfSupported",
@@ -119,7 +119,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "n3Q6KL" /* Enable if the model accepts PDF files as native input. */,
               }),
-              checkValue: response.result?.features?.pdfSupported,
+              checkValue: testResponse.result?.features?.pdfSupported,
             })}
             {renderCapabilityCheckbox({
               key: "externalImageURLSupported",
@@ -131,7 +131,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "uNbXuf" /* Enable if the model accepts images provided as URLs. */,
               }),
-              checkValue: response.result?.features?.externalImageURLSupported,
+              checkValue: testResponse.result?.features?.externalImageURLSupported,
             })}
             {renderCapabilityCheckbox({
               key: "thinkingSupported",
@@ -143,7 +143,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "RmQpTX" /* Enable if the model supports extended thinking/reasoning mode. */,
               }),
-              checkValue: response.result?.features?.thinkingSupported,
+              checkValue: testResponse.result?.features?.thinkingSupported,
             })}
             {renderCapabilityCheckbox({
               key: "promptCachingSupported",
@@ -155,7 +155,7 @@ export function CustomModelCapabilitiesSection({
               description: _({
                 id: "7r867J" /* Enable if the model supports prompt caching to reduce latency and cost. */,
               }),
-              checkValue: response.result?.features?.promptCachingSupported,
+              checkValue: testResponse.result?.features?.promptCachingSupported,
             })}
           </Stack>
         </div>
@@ -182,7 +182,7 @@ export function CustomModelCapabilitiesSection({
                 },
                 label: providerToolDefinition.name,
                 description: providerToolDefinition.shortDescription,
-                checkValue: response.result?.providerTools?.[providerToolDefinition.id],
+                checkValue: testResponse.result?.providerTools?.[providerToolDefinition.id],
               }),
             )}
           </Stack>
@@ -194,7 +194,7 @@ export function CustomModelCapabilitiesSection({
           renderCapabilityCheckbox={renderCapabilityCheckbox}
           supportedParameters={supportedParameters}
           setSupportedParameters={setSupportedParameters}
-          response={response}
+          testResponse={testResponse}
         />
       </Stack>
     </Stack>

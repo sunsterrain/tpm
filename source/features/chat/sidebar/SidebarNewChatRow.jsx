@@ -43,18 +43,15 @@ export function SidebarNewChatRow({
         <button
           data-element-id="sidebar-chat-profiles-button"
           onClick={onProfileClick}
-          className={
-            "jsx-7078ffb922cb3c38 " +
-            (joinClassNames(
-              resolvedSidebarTheme === "always-dark"
-                ? "hover:bg-white/20 focus:bg-white/20"
-                : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
-              "p-1 -m-1 cursor-default group flex items-center justify-center font-medium flex-col focus:outline-none focus:ring-0 rounded-[15px] flex-shrink-0 focus:outline-0 transition-colors",
-            ) || "")
-          }
+          className={joinClassNames(
+            resolvedSidebarTheme === "always-dark"
+              ? "hover:bg-white/20 focus:bg-white/20"
+              : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
+            "p-1 -m-1 cursor-default group flex items-center justify-center font-medium flex-col focus:outline-none focus:ring-0 rounded-[15px] flex-shrink-0 focus:outline-0 transition-colors",
+          )}
         >
           <UserProfileImage className="w-11 h-11 rounded-xl" />
-          <ScreenReaderText className="jsx-7078ffb922cb3c38">
+          <ScreenReaderText>
             <Trans id="lO1Uso" /* Chat Profiles */ />
           </ScreenReaderText>
         </button>

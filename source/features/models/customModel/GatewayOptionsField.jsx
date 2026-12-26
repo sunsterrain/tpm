@@ -11,8 +11,8 @@ import { modelInputClasses } from "../modelsHelpers.js";
 import { Text } from "../../../shared/ui/Text.jsx";
 
 export function GatewayOptionsField({
-  enabled,
-  setEnabled,
+  usesTypingMindProxy,
+  setUsesTypingMindProxy,
   _,
   proxyExpiryHours,
   setProxyExpiryHours,
@@ -31,13 +31,13 @@ export function GatewayOptionsField({
       <Stack mt="3" space="3">
         <LabeledToggleSwitch
           data-element-id="custom-model-proxy-checkbox"
-          enabled={enabled}
-          setEnabled={setEnabled}
+          enabled={usesTypingMindProxy}
+          setEnabled={setUsesTypingMindProxy}
           label={_({
             id: "7aE5UL" /* Route requests via TypingMind Cloud */,
           })}
         />
-        {enabled ? (
+        {usesTypingMindProxy ? (
           <Box space="2" ps="1" ms="12">
             <ModelFieldLabel>
               <Trans id="1x1o1C" /* TypingMind AI Gateway Expiration */ />

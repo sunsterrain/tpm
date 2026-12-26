@@ -13,8 +13,8 @@ export const createProviderToolTimer = () => {
           startedAt: now,
         };
       }
-      const isMissing = !!messageText.trim() && messageText !== previousText;
-      if (result && result.finishedAt == null && isMissing) {
+      const hasNewText = !!messageText.trim() && messageText !== previousText;
+      if (result && result.finishedAt == null && hasNewText) {
         result = {
           ...result,
           finishedAt: now,

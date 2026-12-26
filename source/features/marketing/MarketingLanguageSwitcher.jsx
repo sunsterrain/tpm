@@ -25,7 +25,7 @@ export function MarketingLanguageSwitcher({ tone = "light", anchor = "bottom end
   const { _ } = useLingui();
   const router = useRouter();
   const { pageLocale, isMarketingPage } = useSiteLocale();
-  const found =
+  const currentLanguage =
     SiteLocaleAndPathUtilities.SITE_LANGUAGES.find((item) => item.locale === pageLocale) ||
     SiteLocaleAndPathUtilities.SITE_LANGUAGES[0];
   if (isMarketingPage) {
@@ -40,17 +40,17 @@ export function MarketingLanguageSwitcher({ tone = "light", anchor = "bottom end
           aria-label={_({
             id: "yIvxGy" /* Language: {0} */,
             values: {
-              0: found.nativeName,
+              0: currentLanguage.nativeName,
             },
           })}
           className={joinClassNames(languageSwitcherToneClasses[tone])}
         >
-          {getLocaleFlag(found.locale) ? (
-            <LocaleFlag locale={found.locale} size="small" />
+          {getLocaleFlag(currentLanguage.locale) ? (
+            <LocaleFlag locale={currentLanguage.locale} size="small" />
           ) : (
             <SmallGlobeIcon />
           )}
-          <span>{found.nativeName}</span>
+          <span>{currentLanguage.nativeName}</span>
           <ChevronDownIcon className="h-3 w-3 shrink-0 opacity-70" />
         </MarketingLanguageSwitcherButton>
         <MarketingLanguageSwitcherPanel

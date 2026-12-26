@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { useLingui } from "@lingui/react";
@@ -35,8 +36,7 @@ export function TableViewerDialog({ className, children, ...rest }) {
             type="button"
             onClick={() => copyTable(tableRef.current)}
             aria-label={copyLabel}
-            data-tooltip-id="global"
-            data-tooltip-content={copyLabel}
+            {...tooltip(copyLabel)}
             className={buttonClassName}
           >
             {copied ? (
@@ -53,10 +53,11 @@ export function TableViewerDialog({ className, children, ...rest }) {
               id: "JGwI_a" /* Expand table */,
             })}
             aria-haspopup="dialog"
-            data-tooltip-id="global"
-            data-tooltip-content={_({
-              id: "JGwI_a" /* Expand table */,
-            })}
+            {...tooltip(
+              _({
+                id: "JGwI_a" /* Expand table */,
+              }),
+            )}
             className={buttonClassName}
           >
             <ExpandDiagonalIcon className={ICON_CLASS_NAME} />

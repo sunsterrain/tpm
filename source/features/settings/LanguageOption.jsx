@@ -12,7 +12,7 @@ import {
 
 export function LanguageOption({ language, selected, switching, onSelect }) {
   const { locale, name, nativeName } = language;
-  const isMissing = !!nativeName && nativeName !== name;
+  const showsNativeName = !!nativeName && nativeName !== name;
   return (
     <LanguageOptionFrame
       type="button"
@@ -32,14 +32,10 @@ export function LanguageOption({ language, selected, switching, onSelect }) {
         {selected ? <SelectedLanguageCheck /> : null}
       </LanguageFlagFrame>
       <Text minZero grow>
-        <TruncatedTitle
-          lang={isMissing ? locale : undefined}
-          block
-          weight="medium"
-        >
-          {isMissing ? nativeName : name}
+        <TruncatedTitle lang={showsNativeName ? locale : undefined} block weight="medium">
+          {showsNativeName ? nativeName : name}
         </TruncatedTitle>
-        {isMissing ? <TruncatedCaption>{name}</TruncatedCaption> : null}
+        {showsNativeName ? <TruncatedCaption>{name}</TruncatedCaption> : null}
       </Text>
       {switching ? <LanguageLoadingSpinner /> : null}
     </LanguageOptionFrame>

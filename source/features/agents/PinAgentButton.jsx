@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { AgentsCardPinButton } from "./StaticCategoryNavigationElements.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { isAgentPinned } from "./agents.js";
@@ -56,8 +57,7 @@ export function PinAgentButton({
           );
         }
       }}
-      data-tooltip-id="global"
-      data-tooltip-content={
+      {...tooltip(
         isAgentPinned({
           character,
           characterSettings,
@@ -67,8 +67,8 @@ export function PinAgentButton({
             })
           : i18n._({
               id: "NGcwCb" /* Pin this AI agent on the main page */,
-            })
-      }
+            }),
+      )}
       aria-label={
         isAgentPinned({
           character,

@@ -76,9 +76,9 @@ export function DataModeSelection({
     }
   }, []);
   const handleDeleteSearchParams = () => {
-    const uRL = new URL(window.location.href);
-    uRL.searchParams.delete("paddle_transaction_id");
-    window.history.replaceState({}, document.title, uRL);
+    const parsedURL = new URL(window.location.href);
+    parsedURL.searchParams.delete("paddle_transaction_id");
+    window.history.replaceState({}, document.title, parsedURL);
   };
   return (
     <div>

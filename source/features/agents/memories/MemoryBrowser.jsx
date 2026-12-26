@@ -216,7 +216,7 @@ export function MemoryBrowser() {
     ],
     [],
   );
-  const handleScheduleSync = async (memoryToDelete) => {
+  const deleteMemory = async (memoryToDelete) => {
     await setUserMemories(
       (previousUserMemories) =>
         removeMemory({
@@ -250,7 +250,7 @@ export function MemoryBrowser() {
       getScope={getScope}
       setMemory={setMemory}
       memoryDetailsByID={memoryDetailsByID}
-      handleScheduleSync={handleScheduleSync}
+      deleteMemory={deleteMemory}
       memory={memory}
     />
   );

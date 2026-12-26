@@ -1,4 +1,5 @@
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
+import { getResponseError } from "../../services/api/responseError.js";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import {
   resolveI18nLocale,
@@ -10,10 +11,8 @@ import {
   translateSubscriptionStatus,
   formatStripeAmount,
 } from "./accountHelpers.js";
-import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
 import { useLingui, Trans } from "@lingui/react";
-import Cookies from "js-cookie";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -65,29 +64,18 @@ export function StripeSubscriptionCard({ subscription }) {
     setIsOpeningSubscription(true);
     setErrorMessage("");
     try {
-      const response = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/manage", {
-        body: JSON.stringify({
-          redirect: window.location.href,
-        }),
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+      const response = await fetchAsCloudUser(
+        resolveApiOrigin() + "/api/cloud/subscriptions/manage",
+        {
+          body: {
+            redirect: window.location.href,
+          },
+          method: "POST",
         },
-        method: "POST",
-      });
-      if (response.status >= 400) {
-        const responseData = await response.json();
-        setErrorMessage(
-          handleI18nMessage({
-            i18n,
-            message: responseData.userMessage,
-          }) || i18n._(somethingWentWrongMessage),
-        );
-        setIsOpeningSubscription(false);
-        return;
-      }
-      if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+      );
+      const responseError = await getResponseError({ i18n, response });
+      if (responseError) {
+        setErrorMessage(responseError);
         setIsOpeningSubscription(false);
         return;
       }
@@ -134,15 +122,13 @@ export function StripeSubscriptionCard({ subscription }) {
           )}
         </TypingMindCloudSection>
         <CloudSyncStripeSubscriptionManageBillingButton
+          loading={isOpeningSubscription}
           data-element-id="cloud-sync-stripe-subscription-manage-billing-button"
           type="button"
           onClick={openSubscriptionPage}
           disabled={isOpeningSubscription}
         >
-          {isOpeningSubscription ? <LoadingSpinner /> : null}
-          <span>
-            <Trans id="2Eoi_a" /* View details */ />
-          </span>
+          <Trans id="2Eoi_a" /* View details */ />
         </CloudSyncStripeSubscriptionManageBillingButton>
       </SplitRow>
       {!hasSeveralItems && dataEntry ? (

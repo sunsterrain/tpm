@@ -23,7 +23,7 @@ export interface MemorySettings {
 
 /**
  * Everything the user can set, as it is synced between devices. The names are the keys in
- * services/sync/sessionProviderMemo.js and part of the saved data; the default values are in
+ * services/sync/describeSyncedSettings.js and part of the saved data; the default values are in
  * services/sync/resetUserSettings.js. In the browser each one is stored on its own, under
  * `TM_use` + the name with a capital.
  */

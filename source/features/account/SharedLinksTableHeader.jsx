@@ -27,13 +27,7 @@ function SortableHeaderCell({ elementId, sortKey, label, inactiveClassName, sort
   );
 }
 
-export function SharedLinksTableHeader({
-  selectedCount,
-  sortedItems,
-  selectAll,
-  changeSort,
-  sort,
-}) {
+export function SharedLinksTableHeader({ selectedCount, links, selectAll, changeSort, sort }) {
   return (
     <thead>
       <tr>
@@ -42,7 +36,7 @@ export function SharedLinksTableHeader({
             data-element-id="shared-links-select-all-checkbox"
             type="checkbox"
             centered
-            checked={selectedCount === sortedItems.length}
+            checked={selectedCount === links.length}
             onChange={(event) => {
               selectAll(event.target.checked);
             }}

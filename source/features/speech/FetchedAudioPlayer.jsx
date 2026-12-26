@@ -1,3 +1,4 @@
+import { downloadBlob } from "../../shared/utils/downloadFile.js";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
@@ -87,14 +88,10 @@ export function FetchedAudioPlayer({
           setIsDownloading(false);
           return;
         }
-        const blob = await audio.blob();
-        const objectUrl = window.URL.createObjectURL(blob);
-        const downloadLink = document.createElement("a");
-        downloadLink.setAttribute("href", objectUrl);
-        downloadLink.setAttribute("download", `audio-${Date.now()}.mp3`);
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        downloadLink.remove();
+        downloadBlob({
+          blob: await audio.blob(),
+          fileName: `audio-${Date.now()}.mp3`,
+        });
       } catch (error) {
         console.error(error);
       }

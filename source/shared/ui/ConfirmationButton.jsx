@@ -1,3 +1,4 @@
+import { tooltip } from "./tooltip.js";
 import { Button } from "./Button.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -8,6 +9,7 @@ export function ConfirmationButton({
   type = "button",
   onConfirmed,
   children,
+  icon,
   className,
   disabled,
   defaultText,
@@ -20,10 +22,11 @@ export function ConfirmationButton({
     confirmText ||
     (() => (
       <Text
-        data-tooltip-id="global"
-        data-tooltip-content={_({
-          id: "GdhD7H" /* Click again to confirm */,
-        })}
+        {...tooltip(
+          _({
+            id: "GdhD7H" /* Click again to confirm */,
+          }),
+        )}
         underlineOnHover
         weight="semibold"
       >
@@ -64,7 +67,14 @@ export function ConfirmationButton({
             disabled,
             loading,
           })
-        : children ||
+        : (icon ? (
+            <>
+              {icon}
+              <span>{children}</span>
+            </>
+          ) : (
+            children
+          )) ||
           (
             defaultText ||
             (() =>

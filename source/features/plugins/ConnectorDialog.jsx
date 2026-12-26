@@ -51,9 +51,9 @@ import {
 function getPrivateConnectorAddress(savedMCPConnectorDetails) {
   if (!savedMCPConnectorDetails?.url) return null;
   try {
-    const uRL = new URL(savedMCPConnectorDetails.url);
-    const hostname = uRL.hostname;
-    const port = uRL.port || (uRL.protocol === "https:" ? "443" : "80");
+    const parsedURL = new URL(savedMCPConnectorDetails.url);
+    const hostname = parsedURL.hostname;
+    const port = parsedURL.port || (parsedURL.protocol === "https:" ? "443" : "80");
     return `${hostname}:${port}`;
   } catch {
     return savedMCPConnectorDetails.url;
@@ -224,23 +224,23 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
       }
     }
   }, [getAvailableConnectors]);
-  const checkConnectorStatus = useCallback(async (found) => {
+  const checkConnectorStatus = useCallback(async (openedConnector) => {
     try {
       setStatusByConnectorID((previousRecord) => ({
         ...previousRecord,
-        [found.id]: "checking",
+        [openedConnector.id]: "checking",
       }));
       await new Promise((resolve) => setTimeout(resolve, 1e3));
-      const readyStatus = await found.getReadyStatus();
+      const readyStatus = await openedConnector.getReadyStatus();
       setStatusByConnectorID((previousRecord) => ({
         ...previousRecord,
-        [found.id]: readyStatus ? "ready" : "not-ready",
+        [openedConnector.id]: readyStatus ? "ready" : "not-ready",
       }));
     } catch (error) {
-      console.error(`Error checking status for ${found.id}:`, error);
+      console.error(`Error checking status for ${openedConnector.id}:`, error);
       setStatusByConnectorID((previousRecord) => ({
         ...previousRecord,
-        [found.id]: "not-ready",
+        [openedConnector.id]: "not-ready",
       }));
     }
   }, []);

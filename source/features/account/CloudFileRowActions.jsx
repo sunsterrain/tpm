@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { FileTableCell } from "../../shared/ui/common/FileTableCell.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -14,10 +15,10 @@ export function CloudFileRowActions({
   item,
   isBusy,
   setDeletingItemID,
-  handleScheduleSync,
+  permanentlyDeleteFiles,
   pendingFileID,
   setPendingFileID,
-  deleteCloudFiles,
+  restoreFiles,
 }) {
   return (
     <FileTableCell className="min-w-[160px]">
@@ -35,15 +36,16 @@ export function CloudFileRowActions({
               disabled={isBusy}
               onConfirmed={async () => {
                 setDeletingItemID(item.id);
-                await handleScheduleSync([item]);
+                await permanentlyDeleteFiles([item]);
                 setDeletingItemID(null);
               }}
               confirmText={() => (
                 <Text
-                  data-tooltip-id="global"
-                  data-tooltip-content={i18n._({
-                    id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
-                  })}
+                  {...tooltip(
+                    i18n._({
+                      id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
+                    }),
+                  )}
                   tone="danger"
                   weight="semibold"
                   underlineOnHover
@@ -70,7 +72,7 @@ export function CloudFileRowActions({
               onClick={async (event) => {
                 event.stopPropagation();
                 setPendingFileID(item.id);
-                await deleteCloudFiles([item]);
+                await restoreFiles([item]);
                 setPendingFileID(null);
               }}
             >

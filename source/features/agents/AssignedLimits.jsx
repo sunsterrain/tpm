@@ -112,6 +112,7 @@ export function AssignedLimits({
             )}
             <div>
               <LinkButton
+                icon={<PlusSolidIcon className="w-4 h-4" />}
                 data-element-id="admin-limits-assigned-limit-add-button"
                 disabled={isLoading || disabled}
                 onClick={() => {
@@ -128,10 +129,7 @@ export function AssignedLimits({
                 layout="rowCenter"
                 gap="1"
               >
-                <PlusSolidIcon className="w-4 h-4" />
-                <span>
-                  <Trans id="qtYf-J" /* Add Limit */ />
-                </span>
+                <Trans id="qtYf-J" /* Add Limit */ />
               </LinkButton>
             </div>
           </Stack>

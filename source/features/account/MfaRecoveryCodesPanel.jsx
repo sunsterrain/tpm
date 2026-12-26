@@ -1,3 +1,4 @@
+import { downloadBlob } from "../../shared/utils/downloadFile.js";
 import { AuthenticatorSetupStep } from "./AuthenticatorSetupStep.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -95,21 +96,17 @@ export function MfaRecoveryCodesPanel({
               const blob = new Blob([formattedRecoveryCodesText], {
                 type: "text/plain",
               });
-              const objectUrl = URL.createObjectURL(blob);
-              const downloadLink = document.createElement("a");
-              downloadLink.href = objectUrl;
-              const replaced = (entryName || "")
+              const accountName = (entryName || "")
                 .replace(/^TypingMind \((.*)\)$/, "$1")
                 .toLowerCase()
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-|-$/g, "");
-              downloadLink.download = replaced
-                ? `typingmind-${replaced}-recovery-codes.txt`
-                : "typingmind-recovery-codes.txt";
-              document.body.appendChild(downloadLink);
-              downloadLink.click();
-              downloadLink.remove();
-              URL.revokeObjectURL(objectUrl);
+              downloadBlob({
+                blob,
+                fileName: accountName
+                  ? `typingmind-${accountName}-recovery-codes.txt`
+                  : "typingmind-recovery-codes.txt",
+              });
             }}
           >
             <DownloadIcon className="h-4 w-4 shrink-0" />

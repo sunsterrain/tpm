@@ -402,3 +402,26 @@ Their contents were split into new files or merged into a shared component. To f
 | `features/settings/SystemThemeIcon.js` | `SystemThemeIcon` in `libraryIcons.js` |
 | `shared/ui/DialogView.js` | `shared/icons/DragHandleIcon.jsx` |
 | `features/settings/SettingsPanelElements.jsx` | `ArchivedChatsButton.jsx`, `exportSectionOptions.jsx`, `shared/icons/ExtensionsIcon.jsx` |
+
+# Renames after `tpm-rebuild-18.zip`
+
+Where one old name has several new ones, each file got the name of what it does there.
+
+| Old | New |
+|---|---|
+| `features/agents/TrainingExamples.jsx` | `AgentDetails.jsx` |
+| `features/agents/TrainingExampleList.jsx` | `AppliedLimitList.jsx` |
+| `features/agents/renderAgentAction.jsx` | `AgentActionButton.jsx` |
+| `shared/ui/Font.js` | `styles/app.css` |
+| `services/sync/sessionProviderMemo.js` | part of the split `SessionProvider` |
+| `isDisabled` (where it meant loading) | `isLoading` |
+| `updateRecord` (select all) | `selectAll` |
+| `items` (shared links) | `links` |
+| `filtered` (plugins) | `selectablePlugins` |
+| `showThemedButton` | `showsSavedKey` |
+| `handleSubmit` | `verifyProof`, `verifyCode`, `submitConnection` or `loadPreviews` |
+| `hasSearchMatchedResponseID` | `showsAllResponses` |
+| `divRef` (messages) | `messageListRef` |
+| `clientSideMCPClient` | `tools` |
+| `uRL` | `parsedURL` |
+| `isMissing` | `selectsOnClick`, `canStartTemporaryChat`, `isSummaryPending`, `isPersonalAccount`, `hasLoginToken`, `hasIndividualAppURL` or `shouldReloadNow` |

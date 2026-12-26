@@ -52,7 +52,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
     nameInputID,
     informationInputID,
     customInstructionInputID,
-    isMissing,
+    hasLoginToken,
     updateProfile,
     updateProfileField,
     handleTestSettings,
@@ -84,6 +84,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
           </Stack>
           <Stack mt="4" space="4">
             <Button
+              icon={<ChevronLeftIcon className="w-4 h-4" />}
               data-element-id="profile-setting-back-button"
               disabled={isUploadingPicture}
               onClick={() => {
@@ -94,10 +95,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               gap="1"
               className={joinClassNames(LINK_BUTTON_CLASS)}
             >
-              <ChevronLeftIcon className="w-4 h-4" />
-              <span>
-                <Trans id="tgg7_2" /* Back to profiles */ />
-              </span>
+              <Trans id="tgg7_2" /* Back to profiles */ />
             </Button>
             <Stack space="2">
               <FormLabel data-element-id="profile-setting-name" htmlFor={nameInputID}>
@@ -117,7 +115,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
             </Stack>
             <ProfilePictureRow
               selectedProfile={selectedProfile}
-              isMissing={isMissing}
+              hasLoginToken={hasLoginToken}
               setIsUploadingPicture={setIsUploadingPicture}
               updateProfileField={updateProfileField}
               isUploadingPicture={isUploadingPicture}

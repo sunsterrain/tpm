@@ -24,11 +24,11 @@ export function SharedChatMessages({
           return;
         }
         if (chatData.character) {
-          const found = [...(systemCharacters || []), ...(userCharacters || [])].find(
+          const sharedAgent = [...(systemCharacters || []), ...(userCharacters || [])].find(
             (item) => item.id === chatData.character.id,
           );
-          if (found) {
-            chatData.character = found;
+          if (sharedAgent) {
+            chatData.character = sharedAgent;
           }
         }
         setPreloadChatData(chatData);

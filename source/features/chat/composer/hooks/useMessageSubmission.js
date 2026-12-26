@@ -140,12 +140,13 @@ export function useMessageSubmission({
   const getChatTitle = useCallback(
     async (messages) => {
       const storedLocale = resolveStoredLocale() || "en";
-      const found = SupportedLocaleCatalog.find((item) => item.locale === storedLocale);
+      const chatLanguage = SupportedLocaleCatalog.find((item) => item.locale === storedLocale);
       const prompt = titleGenerationSettings?.prompt;
-      const isMissing = !!prompt && prompt !== chatTitlePrompt;
+      const usesCustomTitlePrompt = !!prompt && prompt !== chatTitlePrompt;
       const chatTitleGenerationPrompt =
-        metadata?.chatTitleGenerationPrompt || (isMissing ? prompt : "");
-      const languageHint = chatTitleGenerationPrompt || !found ? "" : `Answer in ${found.name}`;
+        metadata?.chatTitleGenerationPrompt || (usesCustomTitlePrompt ? prompt : "");
+      const languageHint =
+        chatTitleGenerationPrompt || !chatLanguage ? "" : `Answer in ${chatLanguage.name}`;
       chatController.updateCreateGenerator(createResponseGenerator);
       return await chatController.generateChatTitle({
         messages,

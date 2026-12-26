@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import { AddModelTile } from "./MultiResponseGroupElements.jsx";
 import { Popover } from "@headlessui/react";
 import { AddResponseTrigger } from "../ui/AddResponseTrigger.jsx";
@@ -18,7 +19,7 @@ export function AddModelResponsePopover({
   setHighlightedResponseID,
   hasCombinedResponse,
   onAddFinalizeResponseClicked,
-  setHasSearchMatchedResponseID,
+  setShowsAllResponses,
 }) {
   const { _: translate } = useLingui();
   return (
@@ -29,10 +30,11 @@ export function AddModelResponsePopover({
             <>
               <AddResponseTrigger
                 data-element-id="multi-response-add-model-button"
-                data-tooltip-id="global"
-                data-tooltip-content={translate({
-                  id: "0eL7n8" /* Add a response from a new model */,
-                })}
+                {...tooltip(
+                  translate({
+                    id: "0eL7n8" /* Add a response from a new model */,
+                  }),
+                )}
                 fill={open ? "grayDeep" : undefined}
                 hoverFill={open ? undefined : "gray"}
               >
@@ -73,10 +75,11 @@ export function AddModelResponsePopover({
             <>
               <AddResponseTrigger
                 data-element-id="multi-response-add-finalize-button"
-                data-tooltip-id="global"
-                data-tooltip-content={translate({
-                  id: "sXf8fi" /* Add a finalize response that combine all existing responses */,
-                })}
+                {...tooltip(
+                  translate({
+                    id: "sXf8fi" /* Add a finalize response that combine all existing responses */,
+                  }),
+                )}
                 fill={open ? "grayDeep" : undefined}
                 hoverFill={open ? undefined : "gray"}
               >
@@ -99,7 +102,7 @@ export function AddModelResponsePopover({
                     });
                     close();
                     setActiveResponseID(combinedResponse.id);
-                    setHasSearchMatchedResponseID(false);
+                    setShowsAllResponses(false);
                     setLoading(true);
                   }}
                 />

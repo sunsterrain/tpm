@@ -81,15 +81,13 @@ export function CloudShareForm({
       </CenteredRow>
       <Stack my="4" textAlign="center">
         <ActionButton
+          icon={<ShareOutlineIcon className="w-4 h-4" />}
           data-element-id="cloud-share-create-button"
           disabled={isSharing || !hasConfirmedPublic}
           onClick={shareChat}
           gap="space1"
         >
-          <ShareOutlineIcon className="w-4 h-4" />
-          <span>
-            <Trans id="QxxWAu" /* Share Now */ />
-          </span>
+          <Trans id="QxxWAu" /* Share Now */ />
         </ActionButton>
       </Stack>
     </div>

@@ -1,22 +1,10 @@
 import { ModelProviderColumn } from "./ModelProviderColumn.jsx";
-import { TabBar } from "../../shared/ui/TabBar.jsx";
-import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ProviderSettingsProviderList } from "./ProviderSettingsProviderList.jsx";
 
-import { ModelDetails } from "./ModelDetails.jsx";
 import { GlobalModelSettings } from "./GlobalModelSettings.jsx";
-import { CustomModelEditor } from "./CustomModelEditor.jsx";
 import { Trans } from "@lingui/react";
-import { defaultModelId } from "./modelDefaults.js";
-import { cloneValue } from "../../shared/utils/data.js";
-import { v4 as uuidv4 } from "uuid";
-import { i18n } from "@lingui/core";
 import { ProviderSettings } from "../providers/ProviderSettings.jsx";
-import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Box } from "../../shared/ui/Box.jsx";
@@ -26,9 +14,12 @@ import {
   ModelsBackButton,
   ModelsTabColumn,
   ModelsTabContentFrame,
-  ModelsTabIntroduction,
   ParametersRow,
 } from "./ModelsTabContentElements.jsx";
+import { ModelsTabHeader } from "./ModelsTabHeader.jsx";
+import { SelectedModelDetails } from "./SelectedModelDetails.jsx";
+import { AddCustomModelDialog } from "./AddCustomModelDialog.jsx";
+import { EditCustomModelDialog } from "./EditCustomModelDialog.jsx";
 
 export function ModelsTabContent({
   areCustomModelsEnabled,
@@ -70,41 +61,13 @@ export function ModelsTabContent({
   return (
     <ModelsTabContentFrame data-element-id="models-tab-content">
       <Column gap="4" className="sm:h-full">
-        <Stack space="2">
-          <div>
-            <SplitRow align="start" gap="2" ps="2">
-              <div>
-                <Heading scale="xl3" weight="bold">
-                  <Trans id="__nm2_" /* Models */ />
-                </Heading>
-              </div>
-              <div>
-                {areCustomModelsEnabled ? (
-                  <ThemedButton
-                    onClick={() => setIsAddModelDialogOpen(true)}
-                    data-element-id="add-custom-model-button"
-                    nowrap
-                  >
-                    <span>
-                      <Trans id="QafHeA" /* Add custom model */ />
-                    </span>
-                  </ThemedButton>
-                ) : null}
-              </div>
-            </SplitRow>
-            <ModelsTabIntroduction>
-              <Trans
-                id="V7tkSw" /* Manage your models and add custom models */
-              />
-            </ModelsTabIntroduction>
-          </div>
-          <TabBar
-            data-element-id="models-tab-list"
-            tabList={tabList}
-            selectedTab={selectedTab}
-            setSelectedTab={setSelectedTab}
-          />
-        </Stack>
+        <ModelsTabHeader
+          areCustomModelsEnabled={areCustomModelsEnabled}
+          setIsAddModelDialogOpen={setIsAddModelDialogOpen}
+          tabList={tabList}
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+        />
         {selectedTab?.id === "model-list" ? (
           <ModelsTabColumn>
             {selectedModelID ? (
@@ -160,149 +123,25 @@ export function ModelsTabContent({
                 modelsWithCustomParams={modelsWithCustomParams}
               />
               {selectedModelID ? (
-                <ModelDetails
-                  modelID={selectedModelID}
-                  onEdit={() => {
-                    setCustomModel(
-                      customModels.find(
-                        (customModel) => customModel.id === selectedModelID,
-                      ),
-                    );
-                  }}
-                  onDelete={() => {
-                    setCustomModels((previousCustomModels) =>
-                      previousCustomModels.filter(
-                        (previousCustomModel) =>
-                          previousCustomModel.id !== selectedModelID,
-                      ),
-                    );
-                    setSelectedModelID(null);
-                  }}
-                  onSetDefault={() => {
-                    if (selectedModelID) {
-                      setDefaultModel(selectedModelID);
-                      setUserInstalledModelIDs(
-                        (previousUserInstalledModelIDs) =>
-                          previousUserInstalledModelIDs.includes(
-                            selectedModelID,
-                          )
-                            ? previousUserInstalledModelIDs
-                            : [
-                                ...previousUserInstalledModelIDs,
-                                selectedModelID,
-                              ],
-                      );
-                    }
-                  }}
-                  onToggleMultiDefault={() => {
-                    if (
-                      Array.isArray(defaultModel) &&
-                      defaultModel.includes(selectedModelID)
-                    )
-                      setDefaultModel((previousDefaultModel) => {
-                        if (Array.isArray(previousDefaultModel)) {
-                          const filtered = previousDefaultModel.filter(
-                            (item) => item !== selectedModelID,
-                          );
-                          return filtered.length === 0
-                            ? [defaultModelId]
-                            : filtered;
-                        }
-                        return defaultModelId;
-                      });
-                    else {
-                      setDefaultModel((previousDefaultModel) =>
-                        Array.isArray(previousDefaultModel)
-                          ? [...previousDefaultModel, selectedModelID]
-                          : [previousDefaultModel, selectedModelID],
-                      );
-                      setUserInstalledModelIDs(
-                        (previousUserInstalledModelIDs) =>
-                          previousUserInstalledModelIDs.includes(
-                            selectedModelID,
-                          )
-                            ? previousUserInstalledModelIDs
-                            : [
-                                ...previousUserInstalledModelIDs,
-                                selectedModelID,
-                              ],
-                      );
-                    }
-                  }}
-                  isDefault={
-                    Array.isArray(defaultModel)
-                      ? defaultModel.includes(selectedModelID)
-                      : defaultModel === selectedModelID
-                  }
-                  multiModelsSelected={
-                    Array.isArray(defaultModel) && defaultModel.length > 1
-                  }
-                  onDuplicate={() => {
-                    const matchingCustomModel = customModels.find(
-                      (customModel) => customModel.id === selectedModelID,
-                    );
-                    const replaced = matchingCustomModel.title.replace(
-                      / copy( \(\d+\))?$/,
-                      "",
-                    );
-                    let number = 0;
-                    customModels.forEach((customModel) => {
-                      const match = customModel.title.match(
-                        RegExp(`^${replaced} copy(?: \\((\\d+)\\))?$`),
-                      );
-                      if (match) {
-                        const copyNumber = match[1]
-                          ? parseInt(match[1], 10)
-                          : 1;
-                        number = Math.max(number, copyNumber);
-                      }
-                    });
-                    const lastCopyNumber = number;
-                    const text =
-                      lastCopyNumber === 0
-                        ? `${replaced} copy`
-                        : `${replaced} copy (${lastCopyNumber + 1})`;
-                    const options = {
-                      ...cloneValue(matchingCustomModel),
-                      title: text,
-                      id: uuidv4(),
-                    };
-                    setCustomModels([...customModels, options]);
-                    setSelectedModelID(options.id);
-                    if (modelsSettings[matchingCustomModel.id]) {
-                      setModelsSettings((previousModelsSettings) => ({
-                        ...previousModelsSettings,
-                        [options.id]: {
-                          ...previousModelsSettings?.[matchingCustomModel.id],
-                        },
-                      }));
-                    }
-                  }}
-                  modelInfo={allModels.find(
-                    (model) => model.id === selectedModelID,
-                  )}
-                  showModelPricing={!managed}
-                  enforceDefaultModel={enforceDefaultModel}
-                  extraTabs={
-                    canEditModelParameters
-                      ? [
-                          {
-                            id: "parameters",
-                            label: i18n._({
-                              id: "F18WP3" /* Parameters */,
-                            }),
-                            hasIndicator:
-                              modelsWithCustomParams.includes(selectedModelID),
-                            content: (
-                              <ModelInfoView
-                                modelInfo={getModelInfo(selectedModelID)}
-                              />
-                            ),
-                          },
-                        ]
-                      : []
-                  }
+                <SelectedModelDetails
                   key={selectedModelID}
+                  selectedModelID={selectedModelID}
+                  setCustomModel={setCustomModel}
+                  customModels={customModels}
+                  setCustomModels={setCustomModels}
+                  setSelectedModelID={setSelectedModelID}
+                  setDefaultModel={setDefaultModel}
+                  setUserInstalledModelIDs={setUserInstalledModelIDs}
+                  defaultModel={defaultModel}
+                  modelsSettings={modelsSettings}
+                  setModelsSettings={setModelsSettings}
+                  allModels={allModels}
+                  managed={managed}
+                  enforceDefaultModel={enforceDefaultModel}
+                  canEditModelParameters={canEditModelParameters}
+                  modelsWithCustomParams={modelsWithCustomParams}
+                  ModelInfoView={ModelInfoView}
+                  getModelInfo={getModelInfo}
                 />
               ) : (
                 <WideScreenPlaceholder className="@[780px]:flex flex-col">
@@ -332,57 +171,20 @@ export function ModelsTabContent({
           </ModelSettingsScrollArea>
         ) : null}
       </Column>
-      <AppDialog
-        data-element-id="models-add-custom-model-dialog"
-        position="top"
-        open={isAddModelDialogOpen}
-        setOpen={setIsAddModelDialogOpen}
-        showCloseButton={false}
-        size="5xl"
-      >
-        <CustomModelEditor
-          onAdd={(event) => {
-            setCustomModels([...customModels, ...event]);
-            setUserInstalledModelIDs((previousUserInstalledModelIDs) => [
-              ...event.map((item) => item.id),
-              ...previousUserInstalledModelIDs,
-            ]);
-          }}
-          links={serverHostConfig?.links}
-          onClose={() => setIsAddModelDialogOpen(false)}
-          showIconInput={true}
-          showPricingInput={true}
-          showClaudeBedrockOption={false}
-        />
-      </AppDialog>
-      <AppDialog
-        data-element-id="models-edit-custom-model-dialog"
-        position="top"
-        open={customModel !== null}
-        setOpen={() => setCustomModel(null)}
-        showCloseButton={false}
-        size="5xl"
-      >
-        {customModel ? (
-          <div>
-            <CustomModelEditor
-              customModel={customModel}
-              onUpdate={(event) => {
-                setCustomModels((previousCustomModels) =>
-                  [...previousCustomModels].map((item) =>
-                    item.id === event.id ? event : item,
-                  ),
-                );
-              }}
-              links={serverHostConfig?.links}
-              onClose={() => setCustomModel(null)}
-              showIconInput={true}
-              showPricingInput={true}
-              showClaudeBedrockOption={false}
-            />
-          </div>
-        ) : null}
-      </AppDialog>
+      <AddCustomModelDialog
+        isAddModelDialogOpen={isAddModelDialogOpen}
+        setIsAddModelDialogOpen={setIsAddModelDialogOpen}
+        setCustomModels={setCustomModels}
+        customModels={customModels}
+        setUserInstalledModelIDs={setUserInstalledModelIDs}
+        serverHostConfig={serverHostConfig}
+      />
+      <EditCustomModelDialog
+        customModel={customModel}
+        setCustomModel={setCustomModel}
+        setCustomModels={setCustomModels}
+        serverHostConfig={serverHostConfig}
+      />
     </ModelsTabContentFrame>
   );
 }

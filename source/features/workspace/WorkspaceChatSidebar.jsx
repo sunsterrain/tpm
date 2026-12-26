@@ -32,7 +32,7 @@ export function WorkspaceChatSidebar({ workspace, setSidebarOpen }) {
       chats={chats}
       syncFailureReasonByChatID={unsyncedReasonByChat}
       searchChats={workspaceActions.handleSearchChats}
-      moveChatsToFolder={workspaceActions.handleScheduleSync}
+      moveChatsToFolder={workspaceActions.moveChatsToFolder}
       chatsLoaded={chatsLoaded}
       onArchiveChat={part.archiveChat}
       onArchiveMultipleChats={workspaceSession.chatActions.archiveChats}
@@ -40,7 +40,7 @@ export function WorkspaceChatSidebar({ workspace, setSidebarOpen }) {
       onUnarchiveMultipleChats={part.unarchiveChats}
       onDeleteChats={workspaceSession.chatActions.handleDeleteChatsByIDs}
       onEditChatTitle={part.renameChat}
-      onUpdateChatTags={part.handleScheduleSync}
+      onUpdateChatTags={part.updateChatTags}
       onDuplicateChat={workspaceSession.chatActions.duplicateChat}
       onNewChatRequested={workspaceSession.chatActions.handleNewChatRequested}
       onCreateNewChatInFolder={workspaceSession.chatActions.startChatInFolder}

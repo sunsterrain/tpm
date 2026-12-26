@@ -145,9 +145,10 @@ async function pageText(page) {
       const write = (node) => {
         if (node.nodeType === 3) return node.data;
         if (node.nodeType !== 1 || /SCRIPT|STYLE|LINK/.test(node.tagName)) return "";
+        if (node.classList.contains("react-tooltip__closing")) return ""; // fading out, how long depends on how busy the computer is
         // A tab before each attribute, so a difference can be told per attribute.
         const attributes = [...node.attributes]
-          .map(({ name, value }) => [name, name === "class" ? [...new Set(value.split(/\s+/))].filter(Boolean).sort().join(" ") : value.replace(/\s/g, " ")])
+          .map(({ name, value }) => [name, name === "class" ? [...new Set(value.split(/\s+/))].filter((name) => name && !/^jsx-[0-9a-f]+$/.test(name)).sort().join(" ") : value.replace(/\s/g, " ")])
           .filter(([name, value]) => name !== "class" || value)
           .map(([name, value]) => `\t${name}=${value}`);
         return `\n<${node.tagName}${attributes.sort().join("")}\t|${"value" in node ? String(node.value).replace(/\s/g, " ") : ""}>${[...node.childNodes].map(write).join("")}`;

@@ -14,9 +14,9 @@ export function CustomModelNameAndIconFields({
   isIconLoading,
   locked,
   setIsIconLoading,
-  setSrc,
+  setIconUrl,
   showIconInput,
-  src,
+  iconUrl,
   uploadIconAsPublic,
 }) {
   return (
@@ -38,8 +38,8 @@ export function CustomModelNameAndIconFields({
       </div>
       {showIconInput ? (
         <Row gap="2">
-          {src ? (
-            <CustomModelIcon src={src} alt={""} />
+          {iconUrl ? (
+            <CustomModelIcon src={iconUrl} alt={""} />
           ) : (
             <ModelIconLabel>
               <Trans id="wwu18a" /* Icon */ />
@@ -47,15 +47,15 @@ export function CustomModelNameAndIconFields({
           )}
           <ImageUploader
             onLoadingStateChanged={setIsIconLoading}
-            onUploaded={(event) => setSrc(event)}
+            onUploaded={(event) => setIconUrl(event)}
             disabled={locked}
             isPublic={uploadIconAsPublic}
           />
-          {src ? (
+          {iconUrl ? (
             <RemoveTextButton
               data-element-id="custom-model-icon-remove-button"
               type="button"
-              onClick={() => setSrc("")}
+              onClick={() => setIconUrl("")}
               mutedWhenDisabled
               disabledFill="hoverClear"
               disabled={locked || isIconLoading}

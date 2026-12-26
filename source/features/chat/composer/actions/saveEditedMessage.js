@@ -26,10 +26,11 @@ export async function saveEditedMessage(
   else {
     const newAttachments = [];
     const attachmentParts = attachmentFiles.map((attachmentFile) => {
-      const found = item.content?.find?.(
+      const existingPart = item.content?.find?.(
         (part) => part === attachmentFile || (attachmentFile.id && part.id === attachmentFile.id),
       );
-      if (found) return found.type === ATTACHMENT_REF_TYPE ? found : attachmentFile;
+      if (existingPart)
+        return existingPart.type === ATTACHMENT_REF_TYPE ? existingPart : attachmentFile;
       const messageBlock = createMessageBlock({
         block: attachmentFile,
         source: {

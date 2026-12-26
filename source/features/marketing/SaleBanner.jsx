@@ -43,17 +43,17 @@ function SaleBanner() {
       });
     }
   }, [saleBannerDismissedKey]);
-  const isMissing =
+  const isBannerDismissed =
     !!saleBannerDismissedKey &&
     dismissal?.key === saleBannerDismissedKey &&
     !dismissal.dismissed;
   useLayoutEffect(() => {
-    if (!isMissing) return;
+    if (!isBannerDismissed) return;
     const style = document.documentElement.style;
     style.setProperty(text, "2.25rem");
     return () => style.removeProperty(text);
-  }, [isMissing]);
-  if (!isMissing) return null;
+  }, [isBannerDismissed]);
+  if (!isBannerDismissed) return null;
   const { percentOff, code, endDate, endDateShort } = campaign;
   return (
     <MarketingSaleBannerPanel

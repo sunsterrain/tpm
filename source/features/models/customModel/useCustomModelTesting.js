@@ -8,19 +8,19 @@ export function useCustomModelTesting({
   _,
   getParameterGroup,
   modelTitle,
-  enabled: useTypingMindProxy,
+  usesTypingMindProxy: useTypingMindProxy,
   capabilitiesAutoCheck,
   error,
   i18n,
   modelPricingEntry,
   runTestFromServer,
-  setResponse,
-  setText,
+  setTestResponse,
+  setErrorMessage,
   setSelectedTabID,
   showPricingInput,
   showProxyOptions,
-  src,
-  state,
+  iconUrl,
+  customModelID,
   visionSupported,
   pdfSupported,
   externalImageURLSupported,
@@ -30,7 +30,7 @@ export function useCustomModelTesting({
   promptCachingSupported,
   providerTools,
   proxyExpiryHours,
-  id,
+  entryMethodID,
   endpoint,
   supportedParameters,
   apiType,
@@ -79,9 +79,9 @@ export function useCustomModelTesting({
   const customModelTestingOptions = {
     title: modelTitle,
     description: customModelDescription,
-    iconUrl: src,
+    iconUrl: iconUrl,
     endpoint,
-    id: state,
+    id: customModelID,
     modelID,
     apiType,
     contextLength,
@@ -132,12 +132,12 @@ export function useCustomModelTesting({
   };
   useEffect(() => {
     if (error !== undefined) {
-      setText(error);
+      setErrorMessage(error);
     }
   }, [error]);
   useEffect(() => {
-    if (id === "input-manually" && capabilitiesAutoCheck) {
-      setResponse((previousRecord) => ({
+    if (entryMethodID === "input-manually" && capabilitiesAutoCheck) {
+      setTestResponse((previousRecord) => ({
         status:
           previousRecord.status === "completed" ||
           previousRecord.status === "failed"
@@ -146,13 +146,13 @@ export function useCustomModelTesting({
         result: null,
       }));
     } else {
-      setResponse({
+      setTestResponse({
         status: "idle",
         result: null,
       });
     }
   }, [
-    id,
+    entryMethodID,
     capabilitiesAutoCheck,
     endpoint,
     modelID,
@@ -211,7 +211,7 @@ export function useCustomModelTesting({
       {
         getParameterGroup,
         runModelTest,
-        setResponse,
+        setTestResponse,
       },
       modelInfo,
     );
@@ -224,7 +224,7 @@ export function useCustomModelTesting({
       runTestFromServer,
       setSelectedTabID,
       showPricingInput,
-      id,
+      entryMethodID,
       apiType,
       jsonText,
     });

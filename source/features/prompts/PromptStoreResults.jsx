@@ -1,3 +1,4 @@
+import { tooltip } from "../../shared/ui/tooltip.js";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Trans } from "@lingui/react";
@@ -14,7 +15,7 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 
 export function PromptStoreResults({
-  elevenAPIKey,
+  searchText,
   visiblePrompts,
   isSelectingMultiple,
   selectedPromptIDs,
@@ -23,7 +24,7 @@ export function PromptStoreResults({
 }) {
   return (
     <ContainerBox overflow="auto" my="2">
-      {elevenAPIKey && visiblePrompts.length === 0 ? (
+      {searchText && visiblePrompts.length === 0 ? (
         <Box tone="body" textSize="base" textAlign="center">
           <Trans id="KaEIDi" /* No prompts found */ />
         </Box>
@@ -80,10 +81,11 @@ export function PromptStoreResults({
                     onSelected([item.id]);
                     setSelectedPromptIDs([]);
                   }}
-                  data-tooltip-id="global"
-                  data-tooltip-content={CoreI18n._({
-                    id: "m16xKo" /* Add */,
-                  })}
+                  {...tooltip(
+                    CoreI18n._({
+                      id: "m16xKo" /* Add */,
+                    }),
+                  )}
                 >
                   <PlusIcon />
                 </PromptStorePromptAddButton>

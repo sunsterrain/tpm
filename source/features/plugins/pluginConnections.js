@@ -1,20 +1,16 @@
+import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.js";
 import { getMcpConnectOrigin, isDevelopment } from "../../services/browser/RuntimeEnvironment.js";
-import Cookies from "js-cookie";
 import { APP_VERSION } from "../../services/storage/ChatStorage.js";
 import { getOrganizationURL } from "../../services/api/appUrls.js";
 
 export const mcpConnectFetch = async (url, requestOptions = {}) => {
   const mcpConnectOrigin = getMcpConnectOrigin();
-  return await fetch(mcpConnectOrigin + "/api/mcp-connect/fetch", {
+  return await fetchAsCloudUser(mcpConnectOrigin + "/api/mcp-connect/fetch", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-    },
-    body: JSON.stringify({
+    body: {
       url,
       options: requestOptions,
-    }),
+    },
   });
 };
 

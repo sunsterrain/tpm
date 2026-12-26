@@ -30,7 +30,7 @@ export function useChatWorkspaceHandleNewChatRequested({
   setSentFirstMessage,
   setCharacterFromLink,
   setForkError,
-  setText,
+  setChatTitle,
   setViewArchivedChats,
 }) {
   const handleAddChats = useCallback(async (id) => {
@@ -51,14 +51,14 @@ export function useChatWorkspaceHandleNewChatRequested({
       await refreshChats();
       setViewArchivedChats(false);
       if (chat.title) {
-        setText(chat.title);
+        setChatTitle(chat.title);
       }
       if (!window.location.hash.startsWith("#chat=")) {
         window.location.hash = "#chat=" + chat.id;
       }
       remindBackup();
     },
-    [remindBackup, setText, setSentFirstMessage, refreshChats],
+    [remindBackup, setChatTitle, setSentFirstMessage, refreshChats],
   );
   const updateCurrentTab = (currentTab) => {
     setCurrentTab(currentTab);
@@ -82,14 +82,14 @@ export function useChatWorkspaceHandleNewChatRequested({
         } else {
           setDefaultEditingIndex(-1);
         }
-        setText(clonedChat.chatTitle);
+        setChatTitle(clonedChat.chatTitle);
         await addExistingChat({
           ...clonedChat,
           id: current,
           createdAt: new Date(),
         });
       } else {
-        setText("");
+        setChatTitle("");
         setDefaultEditingIndex(-1);
       }
       updateCurrentTab("chat");

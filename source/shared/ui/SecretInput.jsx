@@ -1,3 +1,4 @@
+import { tooltip } from "./tooltip.js";
 import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
 import { TrashIcon } from "../icons/TrashIcon.jsx";
@@ -66,10 +67,11 @@ export function SecretInput({
           aria-label={_({
             id: "y2FLm7" /* Remove saved value */,
           })}
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "y2FLm7" /* Remove saved value */,
-          })}
+          {...tooltip(
+            _({
+              id: "y2FLm7" /* Remove saved value */,
+            }),
+          )}
         >
           <TrashIcon width="16px" height="16px" />
         </button>
@@ -118,15 +120,16 @@ export function SecretInput({
             type="button"
             className={buttonClassName}
             onClick={() => setShowEyeOffIcon(!showEyeOffIcon)}
-            data-tooltip-id="global"
-            data-tooltip-content={_(
-              showEyeOffIcon
-                ? {
-                    id: "vLyv1R" /* Hide */,
-                  }
-                : {
-                    id: "8vETh9" /* Show */,
-                  },
+            {...tooltip(
+              _(
+                showEyeOffIcon
+                  ? {
+                      id: "vLyv1R" /* Hide */,
+                    }
+                  : {
+                      id: "8vETh9" /* Show */,
+                    },
+              ),
             )}
           >
             {showEyeOffIcon ? (

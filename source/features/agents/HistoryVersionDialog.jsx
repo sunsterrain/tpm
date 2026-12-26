@@ -1,6 +1,6 @@
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { TrainingExamples } from "./TrainingExamples.jsx";
+import { AgentDetails } from "./AgentDetails.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SaveAiCharacterChangesButton } from "./ui/SaveAiCharacterChangesButton.jsx";
 import { Trans } from "@lingui/react";
@@ -34,7 +34,7 @@ export function HistoryVersionDialog({
       <div className="min-h-screen">
         {matchingCharacterVersion ? (
           <Column gap="4">
-            <TrainingExamples
+            <AgentDetails
               character={matchingCharacterVersion.data}
               showKnowledgeBaseSection={true}
               allModels={allModels}

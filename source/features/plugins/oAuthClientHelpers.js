@@ -164,14 +164,14 @@ export class OAuthFlowClient {
     if (items && items.length > 0) {
       authorizationParams.scope = items.join(" ");
     }
-    const uRL = new URL(authorization_endpoint);
+    const parsedURL = new URL(authorization_endpoint);
     Object.entries(authorizationParams).forEach(([key, paramValue]) => {
       if (paramValue != null && paramValue !== "") {
-        uRL.searchParams.set(key, paramValue);
+        parsedURL.searchParams.set(key, paramValue);
       }
     });
     return {
-      authURL: uRL.toString(),
+      authURL: parsedURL.toString(),
       oauthConfig,
       oauthClient,
     };

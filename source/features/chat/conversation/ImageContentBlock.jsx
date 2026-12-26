@@ -122,15 +122,15 @@ export function ImageContentBlock({
   const attachment = attachmentRegistry?.[attachmentID];
   if (inline) {
     const name = attachment?.metadata?.name || children || alt || attachmentID;
-    const isMissing = !!(attachment && onViewAttachment);
-    const Tag = isMissing ? "button" : "span";
+    const canOpenAttachment = !!(attachment && onViewAttachment);
+    const Tag = canOpenAttachment ? "button" : "span";
     return (
       <Tag
-        type={isMissing ? "button" : undefined}
+        type={canOpenAttachment ? "button" : undefined}
         title={typeof name == "string" ? name : undefined}
-        className={`inline-flex max-w-full items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 align-middle text-start text-xs font-medium leading-4 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${isMissing ? "cursor-pointer transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:border-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300" : ""}`}
+        className={`inline-flex max-w-full items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 align-middle text-start text-xs font-medium leading-4 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${canOpenAttachment ? "cursor-pointer transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:border-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300" : ""}`}
         onClick={
-          isMissing
+          canOpenAttachment
             ? () =>
                 onViewAttachment({
                   attachment,

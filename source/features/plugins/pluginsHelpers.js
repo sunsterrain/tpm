@@ -109,8 +109,8 @@ export const getPluginIconUrl = (plugin) => {
   if (plugin.iconUrl) return plugin.iconUrl;
   if (plugin.author?.url) {
     try {
-      const uRL = new URL(plugin.author.url);
-      return `https://www.google.com/s2/favicons?domain=${uRL.hostname}&sz=64`;
+      const parsedURL = new URL(plugin.author.url);
+      return `https://www.google.com/s2/favicons?domain=${parsedURL.hostname}&sz=64`;
     } catch (error) {}
   }
   return null;

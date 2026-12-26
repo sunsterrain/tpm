@@ -68,15 +68,13 @@ function ShareModeContent({
         <ResponsiveGrid columns={2} gap={4} align="center">
           <Row justify="end">
             <ActionButton
+              icon={<CloudIcon className="h-5 w-5" />}
               data-element-id="share-chat-secret-link-button"
               disabled={isDisabled}
               onClick={() => setShareMode("typingmind")}
               gap="space1"
             >
-              <CloudIcon className="h-5 w-5" />
-              <span>
-                <Trans id="WNypG5" /* Secret Link */ />
-              </span>
+              <Trans id="WNypG5" /* Secret Link */ />
             </ActionButton>
           </Row>
           <div>
@@ -86,15 +84,13 @@ function ShareModeContent({
           </div>
           <Row justify="end">
             <ActionButton
+              icon={<DocumentTextIcon className="h-5 w-5" />}
               data-element-id="share-chat-markdown-button"
               disabled={isDisabled}
               onClick={() => setShareMode("text")}
               gap="space1"
             >
-              <DocumentTextIcon className="h-5 w-5" />
-              <span>
-                <Trans id="yJvxHg" /* Text (Markdown) */ />
-              </span>
+              <Trans id="yJvxHg" /* Text (Markdown) */ />
             </ActionButton>
           </Row>
           <div>
@@ -102,15 +98,13 @@ function ShareModeContent({
           </div>
           <Row justify="end">
             <ActionButton
+              icon={<JsonFileIcon className="h-5 w-5" />}
               data-element-id="share-chat-json-button"
               disabled={isDisabled}
               onClick={() => setShareMode("json-fine-tune")}
               gap="space1"
             >
-              <JsonFileIcon className="h-5 w-5" />
-              <span>
-                <Trans id="B2Zb_F" /* JSON */ />
-              </span>
+              <Trans id="B2Zb_F" /* JSON */ />
             </ActionButton>
           </Row>
           <div>
@@ -132,15 +126,13 @@ function ShareModeContent({
           </div>
           <Row justify="end">
             <ActionButton
+              icon={<DocumentTextIcon className="h-5 w-5" />}
               data-element-id="share-chat-html-button"
               disabled={isDisabled}
               onClick={() => setShareMode("html")}
               gap="space1"
             >
-              <DocumentTextIcon className="h-5 w-5" />
-              <span>
-                <Trans id="94nlq2" /* HTML Webpage */ />
-              </span>
+              <Trans id="94nlq2" /* HTML Webpage */ />
             </ActionButton>
           </Row>
           <div>
@@ -150,15 +142,13 @@ function ShareModeContent({
             <>
               <Row justify="end">
                 <ActionButton
+                  icon={<PdfFileIcon className="h-5 w-5" />}
                   data-element-id="share-chat-print-button"
                   disabled={isDisabled}
                   onClick={onPrint}
                   gap="space1"
                 >
-                  <PdfFileIcon className="h-5 w-5" />
-                  <span>
-                    <Trans id="R3vQ4L" /* Print / PDF */ />
-                  </span>
+                  <Trans id="R3vQ4L" /* Print / PDF */ />
                 </ActionButton>
               </Row>
               <div>
@@ -261,12 +251,12 @@ export function ShareChatPanel({
         ...chatData,
         messages: chatData.messages.flatMap((message) => {
           if (message.type === "tm_multi_responses") {
-            const found =
+            const shownResponse =
               message.responses?.find(
                 (response) =>
                   response.id === (message.primaryResponseID || message.responses[0]?.id),
               ) || message.responses?.[0];
-            return (found?.messages || []).filter(Boolean);
+            return (shownResponse?.messages || []).filter(Boolean);
           }
           return message;
         }),

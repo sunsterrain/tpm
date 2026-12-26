@@ -160,8 +160,8 @@ export function chatWorkspaceMountEffect({
   });
   exec(() => {
     const initialGithubUrl = takeSkillUrlToInstall();
-    const isMissing = !serverHostConfig?.managed && !serverHostConfig?.hosted;
-    if (initialGithubUrl && isMissing) {
+    const isUnmanagedHost = !serverHostConfig?.managed && !serverHostConfig?.hosted;
+    if (initialGithubUrl && isUnmanagedHost) {
       setInitialGithubUrl(initialGithubUrl);
     }
   });

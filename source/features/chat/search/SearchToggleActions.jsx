@@ -1,3 +1,4 @@
+import { tooltip } from "../../../shared/ui/tooltip.js";
 import {
   SearchToggleActionItem,
   DisableField,
@@ -37,8 +38,7 @@ export function SearchToggleActions({
               <span>{i18n._(toggleItem.titleMsg)}</span>
               {toggleItem?.note ? (
                 <HoverInfoIcon
-                  data-tooltip-id="global"
-                  data-tooltip-content={i18n._(toggleItem.note)}
+                  {...tooltip(i18n._(toggleItem.note))}
                   aria-label={i18n._(toggleItem.note)}
                 />
               ) : null}

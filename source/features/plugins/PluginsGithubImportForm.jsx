@@ -54,15 +54,13 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
           disabled={isImporting}
         />
         <ThemedButton
+          icon={isImporting ? <LoadingSpinner className="w-4 h-4" /> : null}
           type="submit"
           disabled={isImporting}
           data-element-id="continue-import-plugin-button"
           noShrink
         >
-          {isImporting ? <LoadingSpinner className="w-4 h-4" /> : null}
-          <span>
-            <Trans id="KhmHXQ" /* Load plugin */ />
-          </span>
+          <Trans id="KhmHXQ" /* Load plugin */ />
         </ThemedButton>
       </Column>
       {errorMessage ? <ErrorNotice>{errorMessage}</ErrorNotice> : null}
