@@ -7,8 +7,6 @@ import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { PluginFunctions } from "../../PluginFunctions.jsx";
 import { Button } from "../../../../shared/ui/Button.jsx";
 import { createNewFunction } from "../../pluginDefinitions.ts";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
-import { LINK_BUTTON_CLASS } from "../../../../shared/ui/AccountFormStyles.ts";
 import { PlusIcon } from "../../../../shared/icons/PlusIcon.jsx";
 
 /** The functions the AI can call. */
@@ -81,7 +79,7 @@ export function PluginFunctionsSection({
           ))}
         </Stack>
         <Button
-          icon={<PlusIcon className="w-4 h-4" />}
+          icon={<PlusIcon size="4" />}
           data-element-id="plugins-editor-add-function-button"
           type="button"
           onClick={() => {
@@ -94,7 +92,7 @@ export function PluginFunctionsSection({
           }}
           layout="inlineRow"
           gap="1.5"
-          className={joinClassNames(LINK_BUTTON_CLASS)}
+          variant="textLink"
           disabled={loading || readOnly}
         >
           <Trans id="BNsYjM" /* Add new function */ />

@@ -1,10 +1,9 @@
 import { SvgIcon } from "../ui/SvgIcon.jsx";
-import { joinClassNames } from "../utils/joinClassNames.ts";
 
 export function GradientMagicWandIcon({ className }) {
   return (
     <SvgIcon
-      className={joinClassNames(className || "w-5 h-5")}
+      className={className || "w-5 h-5"}
       stroke="currentColor"
       fill="url(#grad456)"
       strokeWidth="0"

@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { EyeOffIcon } from "../../../shared/icons/EyeOffIcon.jsx";
 import { EyeIcon } from "../../../shared/icons/EyeIcon.jsx";
 import { ClipboardCheckIcon } from "../../../shared/icons/ClipboardCheckIcon.jsx";
@@ -309,9 +310,9 @@ export function ContentBlock({ block }) {
     return (
       <AttachmentNameLabel scale="xs">
         <AttachmentClipIcon />
-        <span className="break-all">
+        <Text breakAll>
           {block.skill}/{block.path}
-        </span>
+        </Text>
       </AttachmentNameLabel>
     );
   }

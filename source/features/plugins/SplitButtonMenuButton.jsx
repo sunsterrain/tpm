@@ -1,6 +1,5 @@
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -21,7 +20,7 @@ export function SplitButtonMenuButton({
   "data-element-id": elementID,
 }) {
   return (
-    <Stack layout="inline" align="center" className={joinClassNames(className)}>
+    <Stack layout="inline" align="center" className={className}>
       <ThemedButton
         data-element-id={elementID}
         onClick={onClick}
@@ -36,7 +35,7 @@ export function SplitButtonMenuButton({
           <ScreenReaderText>
             <Trans id="aR3Jrq" /* Open options */ />
           </ScreenReaderText>
-          <ChevronDownIcon className="w-5 h-5" aria-hidden="true" />
+          <ChevronDownIcon size="5" aria-hidden="true" />
         </SplitButtonTrigger>
         <SplitButtonMenuPanel data-element-id="split-button-menu" width="60">
           {items.map(({ id, label, Icon, onClick }) => (

@@ -52,7 +52,7 @@ export function UpgradeOfferBadge({ hostConfig, licenseVerified, licensePlan, se
         onClick={() => setOpenBuy(true)}
       >
         <OfferIconBadge rounded="lg">
-          <GemIcon className="h-5 w-5" aria-hidden="true" />
+          <GemIcon size="5" aria-hidden="true" />
         </OfferIconBadge>
         <Text minZero dir="auto">
           <Text block weight="semibold">
@@ -95,7 +95,7 @@ export function UpgradeOfferBadge({ hostConfig, licenseVerified, licensePlan, se
           }))
         }
       >
-        <CloseIcon className="h-4 w-4" aria-hidden="true" />
+        <CloseIcon size="4" aria-hidden="true" />
       </UpgradeOfferBadgeCloseButton>
     </Stack>
   );

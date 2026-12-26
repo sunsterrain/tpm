@@ -76,14 +76,14 @@ function SaleBanner() {
         </MarketingSaleBannerOfferLink>
         <span aria-hidden="true">·</span>
         <Text layout="inlineFlex" alignItems="center" gap="1.5">
-          <Text hidden className="lg:inline">
+          <Text hidden displayLg="inline">
             <Trans id="G5u0JQ" /* Use code */ />
           </Text>
           <CouponCodeCopyButton code={code} />
         </Text>
-        <span className="hidden text-white/90 md:inline">
+        <Text hidden displayMd="inline" className="text-white/90">
           <span aria-hidden="true">{"· "}</span>
-          <Text hidden className="lg:inline">
+          <Text hidden displayLg="inline">
             <Trans
               id="Q-niJN"
               /* Ends {endDate} */ values={{
@@ -91,21 +91,21 @@ function SaleBanner() {
               }}
             />
           </Text>
-          <span className="lg:hidden">
+          <Text displayLg="hidden">
             <Trans
               id="Z2PtAw"
               /* Ends {endDateShort} */ values={{
                 endDateShort,
               }}
             />
-          </span>
-        </span>
+          </Text>
+        </Text>
         <MarketingSaleBannerCtaLink
           href={localizedPath(BUY_PATH)}
           data-element-id="marketing-sale-banner-cta-link"
         >
           <Trans id="ADdmVT" /* Get the deal */ />
-          <ArrowRightIcon className="h-3 w-3" />
+          <ArrowRightIcon size="3" />
         </MarketingSaleBannerCtaLink>
       </OffPremiumRow>
       <MarketingSaleBannerDismissButton
@@ -126,7 +126,7 @@ function SaleBanner() {
         })}
         data-element-id="marketing-sale-banner-dismiss-button"
       >
-        <CloseIcon className="h-4 w-4" />
+        <CloseIcon size="4" />
       </MarketingSaleBannerDismissButton>
     </MarketingSaleBannerPanel>
   );

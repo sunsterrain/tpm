@@ -68,7 +68,7 @@ export function AgentStoreResults({
                     <Stack padding="4">
                       {installedIDs.includes(character.id) ? (
                         <CenteredRow gap="2" textSize="sm">
-                          <CheckIcon className="text-green-500" />
+                          <CheckIcon tone="green-500" />
                         </CenteredRow>
                       ) : isSelectingMultiple ? (
                         <LabeledCheckbox

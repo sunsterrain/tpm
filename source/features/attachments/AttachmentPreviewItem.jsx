@@ -35,7 +35,7 @@ export function AttachmentPreviewItem({
     >
       <AttachmentImageFrame>
         {isLoading && !src ? (
-          <Box fill="slate" fullHeight className="w-[60px]" />
+          <Box fill="slate" fullHeight w="60px" />
         ) : (
           <img
             src={src}
@@ -71,7 +71,7 @@ export function AttachmentPreviewItem({
             },
           })}
         >
-          <CloseIcon className="h-3.5 w-3.5" />
+          <CloseIcon size="3.5" />
         </AttachmentRemoveButton>
       ) : null}
       {showError ? (
@@ -82,7 +82,7 @@ export function AttachmentPreviewItem({
             }),
           )}
         >
-          <WarningTriangleIcon className="h-4 w-4" />
+          <WarningTriangleIcon size="4" />
         </AttachmentImageWarning>
       ) : null}
     </AttachmentAndImageViewerAttachmentItem>

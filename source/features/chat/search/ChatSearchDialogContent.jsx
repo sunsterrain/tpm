@@ -79,7 +79,7 @@ export function ChatSearchDialogContent({
       }}
     >
       {({ activeOption }) => (
-        <Column gap="2" className="max-h-[calc(100vh-200px)]">
+        <Column gap="2" maxHeight="calc(100vh-200px)">
           {isChatFeatureEnabled("commandK", chatFeatures) ? (
             <SearchBarFrame shrinkNone>
               <SearchInputComboboxField

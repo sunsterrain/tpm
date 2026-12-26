@@ -17,14 +17,21 @@ export function EnabledBadge({ enabled }) {
       <Trans id="Z5HWHd" /* On */ />
     </span>
   ) : (
-    <span
-      className={joinClassNames(
-        BADGE_CLASS,
-        "bg-slate-900/5 text-slate-600 ring-slate-200 dark:bg-white/5 dark:text-slate-400 dark:ring-white/10",
-      )}
+    <Text
+      tone="body"
+      layout="inlineRow"
+      scale="xs"
+      weight="medium"
+      gap="1.5"
+      rounded="lg"
+      px="2"
+      py="1"
+      fill="inkFaint"
+      ring="1"
+      className="ring-inset ring-slate-200 dark:bg-white/5 dark:ring-white/10"
     >
       <Text box="1.5" rounded="full" className="bg-slate-400" />
       <Trans id="az8lvo" /* Off */ />
-    </span>
+    </Text>
   );
 }

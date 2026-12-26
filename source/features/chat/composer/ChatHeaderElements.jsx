@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { Button } from "../../../shared/ui/Button.jsx";
 import { Field } from "../../../shared/ui/Field.jsx";
@@ -94,7 +95,7 @@ export function HeaderSaleFrame(props) {
   );
 }
 
-export function ChatBuyLicenseButton(props) {
+export function ChatBuyLicenseButton({ activePromotion, ...props }) {
   return (
     <Button
       layout="inlineCenter"
@@ -114,6 +115,12 @@ export function ChatBuyLicenseButton(props) {
       h="11"
       outlineColor="red"
       outlineWidth="2"
+      className={joinClassNames(
+        "bg-gradient-to-r shadow-red-500/25 hover:shadow-red-500/35 active:shadow-red-500/20",
+        activePromotion
+          ? "border-pink-300/70 from-pink-500 to-red-600"
+          : "border-red-300/70 from-red-600 via-rose-600 to-orange-500",
+      )}
       {...props}
     />
   );

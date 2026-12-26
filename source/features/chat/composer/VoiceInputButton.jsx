@@ -1,14 +1,14 @@
+import { ComposerIconButton } from "../../../shared/ui/buttons/ComposerIconButton.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MicrophoneIcon } from "../../../shared/icons/MicrophoneIcon.jsx";
 import { Recording } from "../../speech/Recording.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 
-export function VoiceInputButton({ onCompleted, className, open, setOpen, shortcut, onTrack }) {
+export function VoiceInputButton({ onCompleted, hidden, open, setOpen, shortcut, onTrack }) {
   return (
     <>
-      <button
+      <ComposerIconButton
         type="button"
         aria-label={i18n._({
           id: "gPuz_0" /* Voice input */,
@@ -18,10 +18,7 @@ export function VoiceInputButton({ onCompleted, className, open, setOpen, shortc
           onTrack?.();
         }}
         data-element-id="voice-input-button"
-        className={joinClassNames(
-          className ||
-            "rounded-md py-1 px-1 flex items-center justify-center transition-all space-x-2 shrink-0 text-gray-500 hover:text-gray-900 dark:hover:text-white",
-        )}
+        hidden={hidden}
         {...tooltip(
           i18n._({
             id: "eFYnxX" /* Send audio messages{0} */,
@@ -31,8 +28,8 @@ export function VoiceInputButton({ onCompleted, className, open, setOpen, shortc
           }),
         )}
       >
-        <MicrophoneIcon className="w-5 h-5" />
-      </button>
+        <MicrophoneIcon size="5" />
+      </ComposerIconButton>
       <AppDialog
         data-element-id="voice-input-options-dialog"
         open={open}

@@ -1,3 +1,5 @@
+import { Text } from "../../../../shared/ui/Text.jsx";
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { DownloadDocumentIcon } from "../../../../shared/icons/DownloadDocumentIcon.jsx";
 import { topLevelDomains } from "./topLevelDomains.ts";
 import { CodeBlock, MermaidDiagram } from "../CodeBlock.jsx";
@@ -25,11 +27,11 @@ export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen }
         {children}
       </TableViewerDialog>
     ) : (
-      <div className="overflow-auto tm-table">
+      <Box overflow="auto" className="tm-table">
         <table className={className} {...rest}>
           {children}
         </table>
-      </div>
+      </Box>
     ),
   li({ node, inline, className, children, ...rest }) {
     const domain = children && children[0];
@@ -78,14 +80,16 @@ export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen }
       return (
         <CitationPill data-source-indices={sourceIndices}>
           {indices.slice(0, 3).map((item, index) => (
-            <img
+            <Box
+              as="img"
               src={`https://www.google.com/s2/favicons?domain=${item}&sz=64`}
               alt={""}
-              className="w-3 h-3 rounded-sm"
+              box="3"
+              rounded="sm"
               key={index}
             />
           ))}
-          {indices.length > 3 ? <span className="text-[10px]">+{indices.length - 3}</span> : null}
+          {indices.length > 3 ? <Text scale="tiny">+{indices.length - 3}</Text> : null}
         </CitationPill>
       );
     }
@@ -95,7 +99,7 @@ export const createMarkdownComponents = ({ showTableActions, showOpenInCodePen }
       );
       return (
         <DownloadPill data-file-index={fileIndex}>
-          <DownloadDocumentIcon className="w-3 h-3" />
+          <DownloadDocumentIcon size="3" />
         </DownloadPill>
       );
     }

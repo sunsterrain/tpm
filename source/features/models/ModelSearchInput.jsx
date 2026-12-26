@@ -31,7 +31,7 @@ export function ModelSearchInput({ onSelected, allModels, disabled, size = "medi
           scaleSm={size === "small" ? "sm" : undefined}
         />
       </Row>
-      <Stack overflow="auto" scrollbar className="max-h-[300px]">
+      <Stack overflow="auto" scrollbar maxHeight="300px">
         {matchingModels.map((item) => (
           <ModelPickerModelItem
             data-element-id="model-picker-model-item"
@@ -49,7 +49,7 @@ export function ModelSearchInput({ onSelected, allModels, disabled, size = "medi
                 defaultURL={item.iconUrl}
                 size="rounded-small"
               />
-              <OptionTitle className={size === "small" ? "sm:text-sm" : ""}>
+              <OptionTitle textSizeSm={size === "small" ? "sm" : undefined}>
                 {item.title}
               </OptionTitle>
             </InlineRow>

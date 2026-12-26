@@ -95,7 +95,7 @@ export function AgentSettingsColumn({
   } = editorOptions;
   return (
     <Stack as="section" fullHeight py="3">
-      <Column className="m-3" gap="3">
+      <Column margin="3" gap="3">
         {showModelSection ? (
           <>
             <AgentEditorStack

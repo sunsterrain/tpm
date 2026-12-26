@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { MfaProofForm } from "./MfaProofForm.jsx";
 import {
@@ -130,9 +131,11 @@ export function MfaRequired({
     <Trans id="z5n1Xp" /* Your workspace requires two-factor authentication */ />
   );
   return (
-    <div
+    <Box
       data-element-id="mfa-required-screen"
-      className="min-h-[100svh] bg-slate-50 dark:bg-slate-950"
+      fill="slateFaint"
+      minHeight="100svh"
+      className="dark:bg-slate-950"
     >
       <AppDialog
         data-element-id="mfa-required-dialog"
@@ -222,6 +225,6 @@ export function MfaRequired({
           />
         ) : null}
       </AppDialog>
-    </div>
+    </Box>
   );
 }

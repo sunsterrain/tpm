@@ -51,7 +51,7 @@ export function PluginsMenuSearchBar({
         disabled={enabledPluginUUIDs.length === 0}
         onClick={disableAllPlugins}
       >
-        <CircleLineIcon className="w-5 h-5" />
+        <CircleLineIcon size="5" />
       </DisableAllPluginsButton>
       <NewPluginPresetButton
         type="button"
@@ -66,7 +66,7 @@ export function PluginsMenuSearchBar({
         )}
         onClick={startNewPreset}
       >
-        <PanelLayoutIcon className="w-5 h-5" />
+        <PanelLayoutIcon size="5" />
       </NewPluginPresetButton>
     </Row>
   );

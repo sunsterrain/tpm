@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { useSession } from "../../services/sync/Session.ts";
 import { SyncIcon } from "../../shared/icons/libraryIcons.ts";
 import { PingingDot } from "../../shared/ui/layout/PingingDot.jsx";
@@ -6,23 +7,23 @@ import { SyncedDot } from "./SyncedDot.jsx";
 export function SyncStatusIndicator() {
   const { syncStatus } = useSession();
   if (syncStatus === "scheduled") {
-    return <div className="w-2 h-2 rounded-full bg-orange-500" />;
+    return <Box box="2" rounded="full" fill="orange" />;
   }
   if (syncStatus === "started") {
     return (
       <SyncedDot>
-        <div className="animate-spin ">
+        <Box animate="spin">
           <SyncIcon className=" text-white scale-x-[-1] " />
-        </div>
+        </Box>
       </SyncedDot>
     );
   }
   if (syncStatus === "error") {
     return (
-      <div className="w-2 h-2 rounded-full bg-red-500">
+      <Box box="2" rounded="full" fill="dot">
         {" "}
         <PingingDot />
-      </div>
+      </Box>
     );
   }
   return null;

@@ -5,7 +5,7 @@ import { AlertCircleIconSection } from "./AlertCircleIconSection.jsx";
 export function InlineErrorMessage({ message }) {
   return (
     <AlertCircleIconSection>
-      <AlertCircleIcon className="w-4 h-4 mt-0.5 shrink-0" />
+      <AlertCircleIcon size="4" noShrink mt="0.5" />
       <Paragraph wrapText="keepAndWrap">{message}</Paragraph>
     </AlertCircleIconSection>
   );

@@ -1,10 +1,11 @@
+import { LoginColumns } from "./LoginPageLayoutElements.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
   MARKDOWN_COMPONENTS,
 } from "../chat/conversation/MessageRendering.ts";
 import { MathRenderer } from "../../shared/ui/MathRenderer.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "../organization/OrganizationLogin.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -16,18 +17,14 @@ export function LoginPageLayout({ hostConfig }) {
   const loginMessage = hostConfig?.metadata?.loginMessage;
   const hasLoginMessage = loginMessage?.trim()?.length > 0;
   return (
-    <div
-      data-element-id="login-page-bg"
-      className={joinClassNames(
-        hasLoginMessage ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex",
-        "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto",
-      )}
-    >
+    <LoginColumns data-element-id="login-page-bg" hasLoginMessage={hasLoginMessage}>
       <LoginContainer data-element-id="login-container">
         <Stack textAlign="center" mb="6">
           <LoginLogoFrame>
-            <img
-              className="w-10 rounded-lg"
+            <Box
+              as="img"
+              rounded="lg"
+              w="10"
               src={hostConfig.logoURL || "/logo.png"}
               alt={hostConfig.name}
             />
@@ -71,6 +68,6 @@ export function LoginPageLayout({ hostConfig }) {
           </ProseBlock>
         </LoginMessage>
       ) : null}
-    </div>
+    </LoginColumns>
   );
 }

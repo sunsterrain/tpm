@@ -1,7 +1,6 @@
+import { ResponseTabIcon } from "./ResponseTabElements.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MultiResponseTab, UnreadResponseDot } from "./MultiResponseGroupElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { Text } from "../../../shared/ui/Text.jsx";
 import { ResponseIconBadge } from "../ui/ResponseIconBadge.jsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.jsx";
 import { CornerModelIcon } from "../ui/CornerModelIcon.jsx";
@@ -30,22 +29,10 @@ export function ResponseTab({
           : "") + modelInfoByResponse[response.id]?.title || response.model,
       )}
       onClick={() => onShow(response.id)}
-      className={joinClassNames(
-        "sm:p-2 border-b-2",
-        response.id === activeResponseID
-          ? "border-blue-500"
-          : "border-transparent hover:border-blue-300",
-      )}
+      selected={response.id === activeResponseID}
       key={response.id}
     >
-      <Text
-        position="relative"
-        className={joinClassNames(
-          response.id === message.primaryResponseID
-            ? "outline outline-2 outline-green-500 rounded-full outline-offset-2"
-            : "",
-        )}
-      >
+      <ResponseTabIcon primary={response.id === message.primaryResponseID}>
         {response.combined ? (
           <ResponseIconBadge>
             <ArrowRightFromFrameIcon />
@@ -66,7 +53,7 @@ export function ResponseTab({
         )}
         {response.error ? <RedCornerDot /> : null}
         {streamingResponses[response.id] ? <UnreadResponseDot /> : null}
-      </Text>
+      </ResponseTabIcon>
     </MultiResponseTab>
   );
 }

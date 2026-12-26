@@ -1,24 +1,16 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 
 export function WorkspaceExpandButton(props) {
-  return (
-    <Button
-      transition="colors"
-      cursor="default"
-      noShrink
-      noOutline
-      {...props}
-    />
-  );
+  return <Button transition="colors" cursor="default" noShrink noOutline {...props} />;
 }
 
 export function WorkspaceTabLabel(props) {
-  return (
-    <Text layout="center" noShrink nowrap fullWidth overflowHidden {...props} />
-  );
+  return <Text layout="center" noShrink nowrap fullWidth overflowHidden {...props} />;
 }
 
 export function NewChatRow(props) {
@@ -48,7 +40,7 @@ export function NewChatSection(props) {
   );
 }
 
-export function WorkspaceLogoButtonCompactButton(props) {
+export function WorkspaceLogoButtonCompactButton({ alwaysDark, ...props }) {
   return (
     <Button
       rounded="tenPx"
@@ -58,6 +50,9 @@ export function WorkspaceLogoButtonCompactButton(props) {
       cursor="default"
       noShrink
       noOutline
+      className={
+        alwaysDark ? "sm:hover:bg-white/20" : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20"
+      }
       {...props}
     />
   );
@@ -71,6 +66,42 @@ export function WorkspaceLogoFrame(props) {
       overflowHidden
       shrinkNone
       className="group-hover:hidden"
+      {...props}
+    />
+  );
+}
+
+export function WorkspaceBarFrame({ expandedMode, isAlwaysDark, ...props }) {
+  return (
+    <Box
+      edges="bottomStart"
+      justify="between"
+      position="absolute"
+      gapX="3"
+      gapXMd="4"
+      pxMd="1"
+      pb="safe"
+      pt="0"
+      group
+      layer="70"
+      ps="1"
+      pe="2"
+      h="var(--workspace-height)"
+      w="screen"
+      noPrint
+      hMd="svh"
+      wMd="--workspace-width"
+      directionMd="col"
+      topMd="0"
+      className={joinClassNames(
+        "bg-[var(--workspace-color)]",
+        expandedMode ? "flex md:py-2 " : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
+        isAlwaysDark
+          ? "bg-[--workspace-color]"
+          : expandedMode
+            ? "bg-slate-100 dark:bg-[--workspace-color]"
+            : "border-e border-slate-100 dark:border-white/10 bg-white dark:bg-[--main-dark-color] hover:bg-slate-50 dark:hover:bg-[--workspace-color] transition-colors",
+      )}
       {...props}
     />
   );

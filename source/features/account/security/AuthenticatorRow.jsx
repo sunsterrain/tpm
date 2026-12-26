@@ -1,5 +1,5 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { DANGER_LINK_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
+import { Button } from "../../../shared/ui/Button.jsx";
+import { Text } from "../../../shared/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { TermLabel } from "../ui/TermLabel.jsx";
@@ -34,29 +34,31 @@ export function AuthenticatorRow({
             />
           ) : null}
           {hasOnlyPasskeys ? (
-            <p data-element-id="user-security-backup-note" className="break-words">
+            <Text as="p" data-element-id="user-security-backup-note" breakWords>
               <Trans
                 id="riZcoL" /* Not set up. Add one to log in where your passkeys don't work, such as the desktop app. */
               />
-            </p>
+            </Text>
           ) : null}
         </TermValue>
       </Stack>
       {hasAuthenticator && hasPasskeys ? (
-        <button
+        <Button
           type="button"
           data-element-id="user-security-remove-authenticator-button"
           aria-label={translate({
             id: "OH33zi" /* Remove authenticator app */,
           })}
-          className={joinClassNames(
-            DANGER_LINK_CLASS,
-            "shrink-0 self-start -my-2.5 py-2.5 sm:self-center",
-          )}
+          variant="dangerLink"
+          noShrink
+          py="2.5"
+          my="-2.5"
+          alignSelf="start"
+          alignSelfSm="center"
           onClick={onRemove}
         >
           <Trans id="t_YqKh" /* Remove */ />
-        </button>
+        </Button>
       ) : null}
       {hasAuthenticator ? null : (
         <UserSecurityAddAuthenticatorTextLink

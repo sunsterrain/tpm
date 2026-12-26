@@ -20,8 +20,6 @@ import { i18n } from "@lingui/core";
 import { ProjectInfo } from "../sidebar/ProjectInfo.jsx";
 import { ChatTitleMenuContainer } from "../conversation/ChatTitleMenuContainer.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-
 import {
   BreadcrumbSlash,
   ChatOpenSidebar,
@@ -93,16 +91,14 @@ export function ChatHeader() {
             aria-label={i18n._({
               id: "OdnLE4" /* Open sidebar */,
             })}
-            className={joinClassNames(
-              "p-2.5",
-              isChatFeatureEnabled("showWorkspaceBar", chatFeatures) ? "md:hidden" : "",
-            )}
+            padding="2.5"
+            displayMd={
+              isChatFeatureEnabled("showWorkspaceBar", chatFeatures) ? "hidden" : undefined
+            }
             onClick={onSidebarMenuClick}
             onTouchEnd={onSidebarMenuClick}
           >
-            <IndentListIcon
-              className={joinClassNames(sidebarOpen ? "" : "rotate-180", "w-6 h-6 shrink-0")}
-            />
+            <IndentListIcon size="6" noShrink turn={sidebarOpen ? undefined : "180"} />
           </ChatOpenSidebar>
         ) : null}
         {currentFolder && isWideViewport() ? (

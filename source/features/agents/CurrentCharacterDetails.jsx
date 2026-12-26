@@ -69,7 +69,7 @@ export function CurrentCharacterDetails({
             )}
             tone="faint"
           >
-            <LockIcon className="h-3.5 w-3.5" />
+            <LockIcon size="3.5" />
           </Text>
         </Text>
       ),

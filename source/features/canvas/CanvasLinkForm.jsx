@@ -55,16 +55,17 @@ export function CanvasLinkForm({
           <Trans id="484LKL" /* Remove link */ />
         </Button>
       ) : null}
-      <button
+      <Button
         type="button"
         onClick={() => {
           setIsLinkEditorOpen(false);
           lexicalComposerContext.focus();
         }}
-        className="px-2 text-xs"
+        scale="xs"
+        padding="chip"
       >
         <Trans id="dEgA5A" /* Cancel */ />
-      </button>
+      </Button>
       {linkError ? (
         <Text role="alert" fullWidth scale="xs" tone="danger">
           {linkError}

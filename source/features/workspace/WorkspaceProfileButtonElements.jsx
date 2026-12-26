@@ -1,3 +1,4 @@
+import { UserProfileImage } from "../account/UserProfileImage.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { PopoverCard } from "../../shared/ui/PopoverCard.jsx";
@@ -68,4 +69,8 @@ export function ProfilePopoverCard(props) {
       {...props}
     />
   );
+}
+
+export function WorkspaceProfileImage({ small, ...props }) {
+  return <UserProfileImage className={small ? "h-9 w-9 shrink-0" : ""} {...props} />;
 }

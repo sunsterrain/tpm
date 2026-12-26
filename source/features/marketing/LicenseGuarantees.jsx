@@ -12,7 +12,7 @@ function FeatureLabelRow({ children }) {
   return (
     <Row gap="0.5" gapSm="1" pxSm="4">
       <GuaranteeCheck>
-        <CheckIcon className="w-3 h-3" />
+        <CheckIcon size="3" />
       </GuaranteeCheck>
       <Text weight="medium" scale="xs" nowrap>
         {children}

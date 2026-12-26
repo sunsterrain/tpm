@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { ThinkingSummary } from "../ui/ThinkingSummary.jsx";
 import {
@@ -11,9 +12,9 @@ export function FinalizeInstructionDetails({ prompt }) {
     return (
       <FinalizeInstructionDetailsFrame>
         <ThinkingSummary>
-          <span className="hover:underline">
+          <Text underlineOnHover>
             <Trans id="Ha21G-" /* Finalize instruction */ />
-          </span>
+          </Text>
           <FinalizeChevron />
         </ThinkingSummary>
         <FinalizePromptText>{prompt}</FinalizePromptText>

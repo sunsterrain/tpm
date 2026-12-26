@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Anchor } from "../../shared/ui/Anchor.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
@@ -38,7 +39,7 @@ export function LandingFeatureGrid(props) {
   );
 }
 
-export function LandingFeatureTabSummary(props) {
+export function LandingFeatureTabSummary({ selected, ...props }) {
   return (
     <SummaryLine
       scale="xl"
@@ -48,12 +49,17 @@ export function LandingFeatureTabSummary(props) {
       transition="colors"
       cursor="pointer"
       marker="none"
+      className={
+        selected
+          ? "font-semibold text-slate-900"
+          : "font-medium text-slate-600 border-b border-slate-200"
+      }
       {...props}
     />
   );
 }
 
-export function FeatureTabDescription(props) {
+export function FeatureTabDescription({ selected, ...props }) {
   return (
     <Box
       textAlign="start"
@@ -61,6 +67,7 @@ export function FeatureTabDescription(props) {
       tone="captionSlate"
       transition="all"
       duration="300"
+      className={selected ? "border-b-2 border-slate-900" : ""}
       {...props}
     />
   );
@@ -527,6 +534,22 @@ export function LandingScrollThumb(props) {
   return (
     <ScrollAreaThumb
       className="flex-1 bg-gray-400 rounded-full relative dark:bg-zinc-700"
+      {...props}
+    />
+  );
+}
+
+export function LandingFeatureRow({ groupHeading, first, ...props }) {
+  return (
+    <Row
+      as="li"
+      align="start"
+      mb="1"
+      transition="all"
+      className={joinClassNames(
+        "text-slate-100",
+        groupHeading ? (first ? "" : "mt-5") : "",
+      )}
       {...props}
     />
   );

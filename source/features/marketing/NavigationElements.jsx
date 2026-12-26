@@ -12,9 +12,20 @@ export function NavContainer(props) {
   );
 }
 
-export function NavSidebarContainer(props) {
+export function NavSidebarContainer({ isSidebarOpen, ...props }) {
   return (
-    <Box fullWidth position="fixed" overflow="hidden" edges="all" {...props} />
+    <Box
+      fullWidth
+      position="fixed"
+      overflow="hidden"
+      edges="all"
+      className={
+        isSidebarOpen
+          ? "translate-x-0 opacity-100"
+          : "translate-x-[-100%] rtl:translate-x-full opacity-0"
+      }
+      {...props}
+    />
   );
 }
 

@@ -156,7 +156,7 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }) {
     return (
       <Stack space="1" textAlign="center">
         <LockIconRow>
-          <LockIcon className="h-4 w-4 shrink-0" />
+          <LockIcon size="4" noShrink />
           <Trans id="uxcgu1" /* Your API key is encrypted with a password */ />
         </LockIconRow>
         <MutedText>

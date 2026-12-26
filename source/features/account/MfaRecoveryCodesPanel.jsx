@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AuthenticatorSetupStep } from "./AuthenticatorSetupStep.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
@@ -7,7 +8,6 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
@@ -18,7 +18,6 @@ import {
 } from "../authentication/MfaVerificationForm.jsx";
 import { MfaProofFields } from "./MfaProofFields.jsx";
 import { useEffect, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -75,14 +74,15 @@ export function MfaRecoveryCodesPanel({
         })}
       >
         {codes.map((code) => (
-          <li
+          <Box
+            as="li"
             data-element-id="mfa-recovery-code-item"
             data-element-key={code}
-            className="break-all"
+            breakAll
             key={code}
           >
             {code}
-          </li>
+          </Box>
         ))}
       </MfaRecoveryCodesList>
       <DownloadColumn>
@@ -109,7 +109,7 @@ export function MfaRecoveryCodesPanel({
               });
             }}
           >
-            <DownloadIcon className="h-4 w-4 shrink-0" />
+            <DownloadIcon size="4" noShrink />
             <Trans id="mzI_c-" /* Download */ />
           </ThemedButton>
           <ThemedButton
@@ -329,7 +329,7 @@ export function MfaRecoveryCodesSetupPanel({
         />
       ) : null}
       {setupStep === "proof" ? null : mfaErrorMessage ? (
-        <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
+        <WarningAlert tone="error">
           <Stack minZero grow>
             <div>{mfaErrorMessage}</div>
             <Row mt="2" gap="2" align="none">

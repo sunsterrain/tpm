@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { Button } from "../../../shared/ui/Button.jsx";
 import { IconButton } from "../../../shared/ui/IconButton.jsx";
@@ -49,7 +50,7 @@ export function ResponseTabList(props) {
   );
 }
 
-export function MultiResponseTab(props) {
+export function MultiResponseTab({ selected, ...props }) {
   return (
     <IconButton
       layout="rowStart"
@@ -57,6 +58,12 @@ export function MultiResponseTab(props) {
       transition="colors"
       padding="icon"
       wrap="nowrap"
+      className={joinClassNames(
+        "sm:p-2 border-b-2",
+        selected
+          ? "border-blue-500"
+          : "border-transparent hover:border-blue-300",
+      )}
       {...props}
     />
   );

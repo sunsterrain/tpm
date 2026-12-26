@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { useEffect, useState } from "react";
 import { ArrowRightFromFrameIcon } from "../../shared/icons/ArrowRightFromFrameIcon.jsx";
@@ -67,66 +68,75 @@ export function ModelComparisonDemo() {
         </DemoPromptBubble>
       </InlineRow>
       <InlineRow gap="2" scale="xs" tone="captionSlate">
-        <Trans id="4naYOx" /* Multi-model response */ /> <ChevronDownIcon className="w-3 h-3" />
+        <Trans id="4naYOx" /* Multi-model response */ /> <ChevronDownIcon size="3" />
       </InlineRow>
       <InlineRow gap="3">
         {items.map((item, index) => (
           <ComparisonAnswerColumn key={index}>
             <Text position="relative">
               <ComparisonAvatar
-                className={joinClassNames(
-                  "transition-transform duration-300",
-                  activeIndex === index
-                    ? "ring-1 ring-green-500 ring-offset-2 scale-125"
-                    : "scale-100",
-                )}
+                transition="transform"
+                duration="300"
+                selected={activeIndex === index}
               >
                 <CoverImage loading="lazy" decoding="async" src={item.logo} alt={item.model} />
               </ComparisonAvatar>
-              {activeIndex === index ? <PingRing edges="all" className="bg-green-400" /> : null}
+              {activeIndex === index ? <PingRing edges="all" fill="green-400" /> : null}
             </Text>
           </ComparisonAnswerColumn>
         ))}
         <ComparisonDivider />
-        <RoundIconSlot className="ring-1 ring-slate-900/10">
-          <ArrowRightFromFrameIcon className="w-4 h-4 shrink-0" />
+        <RoundIconSlot ring="1" className="ring-slate-900/10">
+          <ArrowRightFromFrameIcon size="4" noShrink />
         </RoundIconSlot>
       </InlineRow>
       <DemoMessageBubble>
         <ComparisonModelLogo>
-          <img
+          <Box
+            as="img"
             loading="lazy"
             decoding="async"
             src={items[activeIndex].logo}
             alt={items[activeIndex].model}
-            className={`transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
+            transition="opacity"
+            duration="300"
+            opacity={isVisible ? "full" : "none"}
           />
         </ComparisonModelLogo>
         <DemoTextColumn layout="start">
-          <span
-            className={`text-xs text-slate-600 font-medium tracking-tight transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
+          <Text
+            tone="captionSlate"
+            scale="xs"
+            weight="medium"
+            transition="opacity"
+            tracking="tight"
+            duration="300"
+            opacity={isVisible ? "full" : "none"}
           >
             {items[activeIndex].model}
-          </span>
+          </Text>
           <Text
             skeleton
             rounded="full"
             fill="inkFaint"
             opacity={isVisible ? "full" : "none"}
-            className={joinClassNames("h-2", items[activeIndex].bars[0])}
+            h="2"
+            className={items[activeIndex].bars[0]}
           />
           <Text
             skeleton
             rounded="full"
             fill="inkSoft"
             opacity={isVisible ? "full" : "none"}
-            className={joinClassNames("h-2", items[activeIndex].bars[1])}
+            h="2"
+            className={items[activeIndex].bars[1]}
           />
           <Text
             skeleton
             rounded="full"
             opacity={isVisible ? "full" : "none"}
-            className={joinClassNames("h-2 bg-slate-900/15", items[activeIndex].bars[2])}
+            h="2"
+            className={joinClassNames("bg-slate-900/15", items[activeIndex].bars[2])}
           />
         </DemoTextColumn>
       </DemoMessageBubble>

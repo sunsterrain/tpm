@@ -69,7 +69,7 @@ export function UserProfileList({
             setIsAddingProfile(true);
           }}
         >
-          <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+          <PlusIcon size="6" tone="blue-600 | blue-400" />
         </ProfileSettingAddProfileButton>
         <Paragraph scale="sm" weight="semibold" tone="strong">
           <Trans id="aoFVdB" /* Add profile */ />

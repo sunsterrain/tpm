@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { i18n } from "@lingui/core";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
@@ -24,7 +25,7 @@ export function ChatConversationStarterItem({
       }}
     >
       <CenteredRow gap="2">
-        <span className="line-clamp-2">{conversationStarter.text}</span>
+        <Text lineClamp="2">{conversationStarter.text}</Text>
       </CenteredRow>
       <ChatConversationStarterEditButton
         data-element-id="chat-conversation-starter-edit-button"
@@ -39,7 +40,7 @@ export function ChatConversationStarterItem({
         }}
         data-tooltip-id="starter-tooltip"
       >
-        <EditPencilIcon className="w-4 h-4" />
+        <EditPencilIcon size="4" />
       </ChatConversationStarterEditButton>
     </ChatConversationStarterItemFrame>
   );

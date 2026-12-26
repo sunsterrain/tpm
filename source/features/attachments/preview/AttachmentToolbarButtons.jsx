@@ -35,7 +35,7 @@ export function AttachmentSourceToggle({ isSourceShown, setIsSourceShown }) {
       {...tooltip(label)}
       className={joinClassNames(TOOLBAR_BUTTON_CLASS, "w-9 shrink-0")}
     >
-      {isSourceShown ? <EyeIcon className="h-4 w-4" /> : <CodeFileIcon className="h-4 w-4" />}
+      {isSourceShown ? <EyeIcon size="4" /> : <CodeFileIcon size="4" />}
     </button>
   );
 }
@@ -59,7 +59,7 @@ export function OpenAttachmentInNewTabLink({ href }) {
       w="9"
       className={TOOLBAR_BUTTON_CLASS}
     >
-      <ArrowUpRightIcon className="h-4 w-4" />
+      <ArrowUpRightIcon size="4" />
     </Anchor>
   );
 }
@@ -84,11 +84,7 @@ export function DownloadAttachmentButton({ downloadAttachment, isDownloading }) 
       w="9"
       className={TOOLBAR_BUTTON_CLASS}
     >
-      {isDownloading ? (
-        <LoadingSpinner className="h-4 w-4" />
-      ) : (
-        <DownloadIcon className="h-4 w-4" />
-      )}
+      {isDownloading ? <LoadingSpinner className="h-4 w-4" /> : <DownloadIcon size="4" />}
     </Button>
   );
 }

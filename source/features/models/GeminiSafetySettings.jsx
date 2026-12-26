@@ -1,4 +1,5 @@
-import { labelClassName } from "./parameterLabelClass.ts";
+import { SafetyThresholdLabel } from "./GeminiSafetySettingsElements.jsx";
+import { Text } from "../../shared/ui/Text.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { SafetySettingLink } from "./ui/SafetySettingLink.jsx";
 import { SAFETY_CATEGORIES } from "./geminiSafetyCategories.ts";
@@ -10,15 +11,13 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
 import { GEMINI_SAFETY_THRESHOLDS } from "./geminiSafetyThresholds.ts";
-import { Stack } from "../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 export function GeminiSafetySettings({ safetySettings, readOnly, onPatchModelParameters }) {
   const { _, i18n } = useLingui();
   return (
     <div>
-      <div className={labelClassName}>
-        <span className=" align-middle">
+      <Row weight="semibold" gapX="2" wrapItems antialiased wrapItemsSm="nowrap">
+        <Text vertical="middle">
           <Trans id="COlLrc" /* Safety settings (Gemini only): */ />{" "}
           {_(
             safetySettings === null
@@ -29,7 +28,7 @@ export function GeminiSafetySettings({ safetySettings, readOnly, onPatchModelPar
                   id: "8Tg_JR" /* Custom */,
                 },
           )}
-        </span>
+        </Text>
         {readOnly ? null : safetySettings === null ? (
           <SafetySettingLink
             data-element-id="model-settings-safety-enable-button"
@@ -59,7 +58,7 @@ export function GeminiSafetySettings({ safetySettings, readOnly, onPatchModelPar
             (<Trans id="L-rMC9" /* Reset to default */ />)
           </SafetySettingLink>
         )}
-      </div>
+      </Row>
       <HintBlock>
         <Trans id="ArkuA2" /* Content is blocked based on the probability that it is harmful. */ />
       </HintBlock>
@@ -71,13 +70,15 @@ export function GeminiSafetySettings({ safetySettings, readOnly, onPatchModelPar
                 data-element-id="model-settings-safety-category-item"
                 data-element-key={item.name}
               >
-                <Paragraph className="min-w-[120px]" tone="strong">
+                <Paragraph minWidth="120px" tone="strong">
                   {i18n._(item.label)}
                 </Paragraph>
                 <RangeSlider
                   data-element-id="model-settings-safety-category-input"
                   type="range"
-                  className="transparent cursor-pointer appearance-none"
+                  plainLook
+                  cursor="pointer"
+                  className="transparent"
                   min={0}
                   max={3}
                   step={1}
@@ -93,21 +94,16 @@ export function GeminiSafetySettings({ safetySettings, readOnly, onPatchModelPar
                 />
               </Row>
               <Row>
-                <p className="min-w-[120px]" />
+                <Text as="p" minWidth="120px" />
                 <ParameterPresetGrid>
                   {GEMINI_SAFETY_THRESHOLDS.map((presetOption, index) => (
-                    <Stack
-                      minZero
-                      textAlign="center"
-                      className={joinClassNames(
-                        "col-span-2",
-                        index === 0 && "!text-start !col-span-1",
-                        index === GEMINI_SAFETY_THRESHOLDS.length - 1 && "!text-end !col-span-1",
-                      )}
+                    <SafetyThresholdLabel
+                      first={index === 0}
+                      last={index === GEMINI_SAFETY_THRESHOLDS.length - 1}
                       key={presetOption.label}
                     >
                       {i18n._(presetOption.labelMsg)}
-                    </Stack>
+                    </SafetyThresholdLabel>
                   ))}
                 </ParameterPresetGrid>
               </Row>

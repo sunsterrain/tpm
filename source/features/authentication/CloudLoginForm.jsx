@@ -61,7 +61,7 @@ export function CloudLoginForm({
             <Trans id="zCP5Au" /* Faster Login with Passkeys */ />
           </FasterLoginWithPasskeysSection>
           <Stack my="4">
-            <KeyVerticalIcon className="w-16 h-16 mx-auto text-green-600" />
+            <KeyVerticalIcon size="16" mx="auto" className="text-green-600" />
           </Stack>
           <Box tone="grayLight" textAlign="center" my="4">
             <Trans
@@ -129,7 +129,7 @@ export function CloudLoginForm({
               disabled={isSubmitting || !allowChangeEmail}
               placeholder="example@gmail.com"
               disabledTone="gray"
-              className="dark:border-zinc-500"
+              lineColor="dark zinc-500"
               value={email}
               onChange={(event) => {
                 setEmail(event.target.value);

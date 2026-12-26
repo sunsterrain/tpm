@@ -1,3 +1,4 @@
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
 import { WebsearchCallsBlockView } from "./WebsearchCallsBlockView.jsx";
 import { ResponseCitations } from "./ResponseCitations.jsx";
@@ -28,13 +29,16 @@ export function AssistantMessageContent({
   onWebSearchSourcesClick,
 }) {
   return (
-    <div
+    <Box
       ref={containerRef}
       data-element-id="ai-response"
       data-message-uuid={message.uuid}
       dir="auto"
+      prose="full"
+      breakWords
+      maxWidth="full"
       className={joinClassNames(
-        "prose max-w-full dark:prose-invert break-words unicode-plaintext",
+        "unicode-plaintext",
         {
           small: "prose-sm",
           medium: "prose-base leading-6",
@@ -92,6 +96,6 @@ export function AssistantMessageContent({
           }
         />
       ) : null}
-    </div>
+    </Box>
   );
 }

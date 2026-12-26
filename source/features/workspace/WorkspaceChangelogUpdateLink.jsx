@@ -1,6 +1,5 @@
 import { changelogLabelMessages } from "./changelogLabelMessages.ts";
 import { changelogLabelClasses } from "./changelogLabelClasses.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -43,11 +42,11 @@ export function WorkspaceChangelogUpdateLink({ update }) {
         <ChangelogUpdateSummary>
           {tag ? (
             <ChangelogUpdateTag
-              className={joinClassNames(
-                "leading-4",
+              leading="4"
+              className={
                 changelogLabelClasses[tag] ||
-                  "bg-slate-900/5 text-slate-600 dark:bg-white/10 dark:text-slate-300",
-              )}
+                "bg-slate-900/5 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+              }
             >
               {translatedTag}
             </ChangelogUpdateTag>

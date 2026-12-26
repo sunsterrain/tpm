@@ -260,7 +260,7 @@ export function CloudAccountSettings({ cloudUser, showSyncSettings, allowCloudSu
               { place: "top" },
             )}
           >
-            <RefreshIcon className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`} />
+            <RefreshIcon size="4" animate={syncLoading || loading ? "spin" : undefined} />
           </CloudAccountSettingsFrame>
         </SplitRow>
         <CloudAccountMenu

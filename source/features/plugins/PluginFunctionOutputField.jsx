@@ -2,8 +2,6 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
 import { Trans } from "@lingui/react";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FunctionJsonView } from "./PluginFunctionsElements.jsx";
 
 export function PluginFunctionOutputField({ outputType, setOutputType, disabled, options }) {
@@ -27,7 +25,7 @@ export function PluginFunctionOutputField({ outputType, setOutputType, disabled,
         options={options}
       />
       {outputType === "content_blocks" ? (
-        <Stack space="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
+        <Stack space="2" tone="body" textSize="sm">
           <p>
             <Trans
               id="LXUKVZ" /* Return an object with a content array. Text blocks go to the AI, and embedded resources ar... */

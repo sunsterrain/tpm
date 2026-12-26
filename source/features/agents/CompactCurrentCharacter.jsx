@@ -57,7 +57,7 @@ export function CompactCurrentCharacter({
         </Text>
         {hasUnavailablePlugins ? (
           <CharacterWarningMark role="img" aria-label={unavailableMessage}>
-            <SmallWarningTriangleIcon className="h-4 w-4" aria-hidden="true" />
+            <SmallWarningTriangleIcon size="4" aria-hidden="true" />
           </CharacterWarningMark>
         ) : null}
       </CurrentCharacterDetailsButton>

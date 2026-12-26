@@ -1,5 +1,5 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { Fragment, useEffect, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -10,11 +10,9 @@ import {
   SettingsNavigationHeading,
 } from "./SettingsNavigationElements.jsx";
 
-function getSettingsSectionClassName({ isMobile, openSections, section, activeSection }) {
-  if (isMobile && openSections[section.label]) return "bg-slate-900/15 dark:bg-white/20";
-  if (isMobile) return "bg-slate-900/5 dark:bg-white/5";
-  if (section.label === activeSection.label) return "dark:bg-white/20 bg-slate-900/15";
-  return "dark:hover:bg-white/10 dark:active:bg-white/20 hover:bg-slate-900/10 active:bg-slate-900/15";
+function getNavItemState({ isMobile, isOpen, isActive }) {
+  if (isMobile) return isOpen ? "current" : "closed";
+  return isActive ? "current" : "idle";
 }
 
 export function SettingsNavigation({ sections = [] }) {
@@ -39,9 +37,9 @@ export function SettingsNavigation({ sections = [] }) {
         as="nav"
         data-element-id="settings-nav-list"
         shrinkNone
-        className={joinClassNames(
-          isMobile ? "w-full" : "w-[220px] bg-white dark:bg-[--main-dark-color]",
-        )}
+        fullWidth={isMobile}
+        fill={isMobile ? undefined : "main"}
+        w={isMobile ? undefined : "220px"}
         aria-label={i18n._({
           id: "KNbXtB" /* Settings navigation */,
         })}
@@ -56,10 +54,12 @@ export function SettingsNavigation({ sections = [] }) {
               <SettingsNavItem
                 data-element-id="settings-nav-item"
                 data-element-key={section.id}
-                className={joinClassNames(
-                  "my-1",
-                  getSettingsSectionClassName({ isMobile, openSections, section, activeSection }),
-                )}
+                my="1"
+                state={getNavItemState({
+                  isMobile,
+                  isOpen: openSections[section.label],
+                  isActive: section.label === activeSection.label,
+                })}
                 onClick={() => {
                   if (isMobile) {
                     setOpenSections((previousRecord) => ({
@@ -103,7 +103,9 @@ export function SettingsNavigation({ sections = [] }) {
       {isMobile ? null : (
         <Stack fullWidth minZero>
           {currentSection?.hideLabel ? null : (
-            <h1 className="text-xl font-bold mb-2">{currentSection?.label}</h1>
+            <Text as="h1" scale="xl" weight="bold" mb="2">
+              {currentSection?.label}
+            </Text>
           )}
           <div data-element-id="settings-section-panel" data-element-key={currentSection?.id}>
             {currentSection?.renderSection?.()}

@@ -84,7 +84,7 @@ export function MemoryDetailDialog({ memory, open, setOpen }) {
   return (
     <AppDialog data-element-id="memory-detail-dialog" open={open} setOpen={setOpen} size="lg">
       <Row align="start" gap="3">
-        <CenteredRow noShrink rounded="xl" className={`h-10 w-10 ${option.className}`}>
+        <CenteredRow noShrink rounded="xl" box="10" className={option.className}>
           <Icon className="h-5 w-5" aria-hidden="true" />
         </CenteredRow>
         <Stack minZero grow>

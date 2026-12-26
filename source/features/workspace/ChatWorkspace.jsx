@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import {
   ThirdPartyCookiesNotice,
   InsecureOriginNotice,
@@ -66,17 +67,17 @@ export function ChatWorkspace({ fatalError = false }) {
       </noscript>
       <WorkspaceLayout workspace={workspace} />
       <CustomBodyCode hostConfig={hostConfig} />
-      <button
+      <Button
         data-element-id="nav-buy-button"
         type="button"
         id="nav-buy-button"
-        className="hidden"
+        hidden
         onClick={() => {
           setOpenBuy(true);
         }}
       >
         <Trans id="nUFPp3" /* Buy A License */ />
-      </button>
+      </Button>
       <WorkspaceDialogList workspace={workspace} />
 
       <WorkspaceTips

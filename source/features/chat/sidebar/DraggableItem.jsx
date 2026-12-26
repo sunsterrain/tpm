@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { useDraggable } from "@dnd-kit/core";
 import { useMemo } from "react";
 
@@ -24,9 +25,9 @@ export function DraggableItem({ id, data, children, customHandlePosition }) {
       {...(customHandlePosition ? undefined : attributes)}
       className="min-w-0 w-full"
     >
-      <div className="select-none lg:select-auto touch-manipulation">
+      <Box unselectable selectLg="auto" className="touch-manipulation">
         {customHandlePosition ? children(dragHandle) : children}
-      </div>
+      </Box>
     </div>
   );
 }

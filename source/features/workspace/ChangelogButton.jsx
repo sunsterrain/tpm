@@ -15,7 +15,6 @@ import { Transition } from "@headlessui/react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CenteredPopover } from "./ui/CenteredPopover.jsx";
 import { PingRing } from "../../shared/ui/text/PingRing.jsx";
 import {
@@ -63,16 +62,6 @@ function useNewVersionAvailable(vercelGitSHA) {
     };
   }, [vercelGitSHA]);
   return isStale;
-}
-
-function getChangelogButtonColors({ sidebarTheme, open }) {
-  return sidebarTheme === "always-dark"
-    ? open
-      ? "text-white bg-white/20"
-      : "text-white/70 sm:hover:bg-white/20"
-    : open
-      ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
-      : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20";
 }
 
 function useChangelogUpdates({ limit, locale }) {
@@ -165,14 +154,10 @@ export function ChangelogButton({ showChangelog, currentVersion, small = false }
             {...tooltip(label, { place: inlineEndPlace, hidden: open })}
             onPointerEnter={beforeEnter}
             onFocus={beforeEnter}
-            className={joinClassNames(
-              getChangelogButtonColors({
-                sidebarTheme: resolvedSidebarTheme,
-                open,
-              }),
-            )}
+            open={open}
+            alwaysDark={resolvedSidebarTheme === "always-dark"}
           >
-            <RocketIcon className="h-[18px] w-[18px] shrink-0" />
+            <RocketIcon size="18px" noShrink />
             {newVersionAvailable ? (
               <ChangelogDotFrame>
                 <PingRing className="bg-blue-500 motion-reduce:animate-none" />
@@ -193,10 +178,9 @@ export function ChangelogButton({ showChangelog, currentVersion, small = false }
             <WorkspaceChangelogPanel
               data-element-id="workspace-changelog-panel"
               anchor={isWideViewport() ? "right end" : "top end"}
-              className={joinClassNames(
-                "[--anchor-gap:20px] [--anchor-padding:8px] w-[calc(100vw-16px)] sm:w-[380px]",
-                small ? "md:[--anchor-gap:15px]" : "md:[--anchor-gap:25px]",
-              )}
+              w="calc(100vw-16px)"
+              wSm="380px"
+              small={small}
             >
               {showChangelog ? (
                 <WorkspaceUpdates

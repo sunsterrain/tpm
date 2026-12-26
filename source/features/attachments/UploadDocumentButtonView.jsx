@@ -1,3 +1,4 @@
+import { ComposerIconButton } from "../../shared/ui/buttons/ComposerIconButton.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { forwardRef, memo, useImperativeHandle, useRef, useState } from "react";
@@ -10,11 +11,25 @@ import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";
 
+/** Small gray paperclip button, used outside the main message box. */
+function PlainUploadButton({ isBusy, ...props }) {
+  return (
+    <button
+      {...props}
+      className={joinClassNames(
+        "rounded-md py-1 px-1 flex items-center justify-center transition-all space-x-2 shrink-0 text-gray-500 hover:text-gray-900 dark:hover:text-white",
+        isBusy ? "cursor-default" : "cursor-pointer",
+      )}
+    />
+  );
+}
+
 export const UploadDocumentButtonView = memo(
   forwardRef(function UploadDocumentButtonView(
-    { onAttachmentsParsed, className, onTrack },
+    { onAttachmentsParsed, look = "plain", isHidden = false, onTrack },
     forwardedRef,
   ) {
+    const UploadButton = look === "composer" ? ComposerIconButton : PlainUploadButton;
     const { i18n, _ } = useLingui();
     const [isUploading, setIsUploading] = useState(false);
     const inputRef = useRef(null);
@@ -65,17 +80,14 @@ export const UploadDocumentButtonView = memo(
       }
     };
     return (
-      <button
+      <UploadButton
         data-element-id="upload-document-button"
         type="button"
         aria-label={_({
           id: "xfXHtn" /* Upload images/documents */,
         })}
-        className={joinClassNames(
-          className ||
-            "rounded-md py-1 px-1 flex items-center justify-center transition-all space-x-2 shrink-0 text-gray-500 hover:text-gray-900 dark:hover:text-white",
-          isUploading ? "cursor-default" : "cursor-pointer",
-        )}
+        hidden={isHidden ? "always" : undefined}
+        isBusy={isUploading}
         onClick={() => {
           onTrack?.();
           inputRef.current?.click();
@@ -86,7 +98,7 @@ export const UploadDocumentButtonView = memo(
           }),
         )}
       >
-        {isUploading ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
+        {isUploading ? <LoadingSpinner /> : <PaperclipIcon size="5" />}
         <HiddenInput
           data-element-id="upload-document-file-input"
           ref={inputRef}
@@ -98,7 +110,7 @@ export const UploadDocumentButtonView = memo(
           onChange={handleChange}
           multiple={true}
         />
-      </button>
+      </UploadButton>
     );
   }),
 );

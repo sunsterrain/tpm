@@ -1,6 +1,5 @@
 import { useWorkspaceOptions } from "./context/composerContexts.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { ComposerTextArea } from "./ComposerTextArea.jsx";
@@ -15,7 +14,7 @@ export function InputRow() {
   const { showFirstMsgTooltip } = useWorkspaceOptions();
 
   return (
-    <Stack data-element-id="input-row" fullWidth position="relative" className={joinClassNames()}>
+    <Stack data-element-id="input-row" fullWidth position="relative">
       {showFirstMsgTooltip ? (
         <EnterMessageTip>
           <EnterMessageTipBubble>

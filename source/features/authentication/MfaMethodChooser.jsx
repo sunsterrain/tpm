@@ -11,6 +11,21 @@ import { Text } from "../../shared/ui/Text.jsx";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.jsx";
 import { MfaMethodLabel, MfaMethodRadio } from "./MfaMethodChooserElements.jsx";
 
+function getOptionClassName({ checked, focus }) {
+  return joinClassNames(
+    "flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm outline-none",
+    checked
+      ? "border-blue-600 ring-2 ring-blue-600 dark:border-blue-500 dark:ring-blue-500"
+      : "border-slate-200 dark:border-white/10",
+    focus ? "ring-2 ring-blue-600 ring-offset-2 dark:ring-offset-slate-900" : "",
+  );
+}
+
+/** Card for one login method, outlined in blue when it is chosen. */
+function MfaMethodOption(props) {
+  return <Radio className={getOptionClassName} {...props} />;
+}
+
 export function MfaMethodChooser({
   passkeyDomain,
   onChoose,
@@ -59,19 +74,10 @@ export function MfaMethodChooser({
         className="flex flex-col gap-2"
       >
         {methods.map((item) => (
-          <Radio
+          <MfaMethodOption
             value={item.id}
             data-element-id="mfa-method-option"
             data-element-key={item.id}
-            className={({ checked, focus }) =>
-              joinClassNames(
-                "flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm outline-none",
-                checked
-                  ? "border-blue-600 ring-2 ring-blue-600 dark:border-blue-500 dark:ring-blue-500"
-                  : "border-slate-200 dark:border-white/10",
-                focus ? "ring-2 ring-blue-600 ring-offset-2 dark:ring-offset-slate-900" : "",
-              )
-            }
             key={item.id}
           >
             {({ checked }) => (
@@ -94,7 +100,7 @@ export function MfaMethodChooser({
                 </Text>
               </>
             )}
-          </Radio>
+          </MfaMethodOption>
         ))}
       </RadioGroup>
       <DialogButtonRow mt="5">

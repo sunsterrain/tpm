@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import {
   useWorkspaceOptions,
   useComposerModel,
@@ -5,7 +6,6 @@ import {
 } from "./context/composerContexts.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { renderAttachmentFile } from "./actions/renderAttachmentFile.jsx";
 import { InfoCircleIcon } from "../../../shared/icons/InfoCircleIcon.jsx";
 import { Trans } from "@lingui/react";
@@ -39,12 +39,9 @@ export function ChatInputAttachmentList() {
   } = useComposerDraft();
 
   return (
-    <div inert={inert} className={inert ? "opacity-50" : ""}>
+    <Box inert={inert} opacity={inert ? "half" : undefined}>
       {draftAttachments.length ? (
-        <WrappingAttachmentRow
-          data-element-id="chat-input-attachment-list"
-          className={joinClassNames()}
-        >
+        <WrappingAttachmentRow data-element-id="chat-input-attachment-list">
           {draftAttachments.map((draftAttachment, index) =>
             renderAttachmentFile(
               {
@@ -74,7 +71,7 @@ export function ChatInputAttachmentList() {
       ) : null}
       {isMessageSplitEnabled && (draftContent || "").indexOf("\n----") > -1 ? (
         <MessagesWillBeQueuedSection>
-          <InfoCircleIcon className="w-5 h-5 flex-shrink-0" />
+          <InfoCircleIcon size="5" shrinkNone />
           <Column gap="1">
             <Stack textSize="sm" weight="semibold" leading="5">
               <Trans
@@ -98,6 +95,6 @@ export function ChatInputAttachmentList() {
           </Column>
         </MessagesWillBeQueuedSection>
       ) : null}
-    </div>
+    </Box>
   );
 }

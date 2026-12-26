@@ -85,7 +85,7 @@ export function McpServerApprovalNotice({
                       <Trans id="TvY_XA" /* Documentation */ />
                     </TextLink>
                     {(selectedServer.support || selectedServer.author?.url) && (
-                      <span className="text-red-400 dark:text-red-500">•</span>
+                      <Text tone="red-400 | red-500">•</Text>
                     )}
                   </>
                 ) : null}
@@ -100,9 +100,7 @@ export function McpServerApprovalNotice({
                     >
                       <Trans id="XYLcNv" /* Support */ />
                     </TextLink>
-                    {selectedServer.author?.url && (
-                      <span className="text-red-400 dark:text-red-500">•</span>
-                    )}
+                    {selectedServer.author?.url && <Text tone="red-400 | red-500">•</Text>}
                   </>
                 ) : null}
                 {selectedServer.author?.url ? (

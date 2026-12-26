@@ -1,5 +1,7 @@
+import { SidebarSectionTitle } from "./SidebarSectionTitle.jsx";
+import { FolderCategoryHeader } from "./FolderCategorySectionElements.jsx";
+import { Text } from "../../../shared/ui/Text.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
 import { Trans } from "@lingui/react";
@@ -36,47 +38,41 @@ export function FolderCategorySection({
     }));
   };
   return (
-    <div
+    <FolderCategoryHeader
       onClick={() => {
         setFolderCategoryExpanded(
           (previousFolderCategoryExpanded) => !previousFolderCategoryExpanded,
         );
       }}
       data-element-id="folders-category-toggle-button"
-      className={joinClassNames(
-        resolvedSidebarTheme === "always-dark"
-          ? "sm:hover:bg-white/10 sm:active:bg-white/15"
-          : "sm:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:sm:hover:bg-white/10 dark:sm:active:bg-white/15",
-        "flex items-center justify-between pe-0.5 rounded-lg",
-      )}
+      alwaysDark={resolvedSidebarTheme === "always-dark"}
     >
-      <span
-        className={joinClassNames(
-          "cursor-default font-semibold text-sm px-2 py-2.5 flex items-center justify-start gap-2",
-          resolvedSidebarTheme === "always-dark"
-            ? "text-white"
-            : "dark:text-slate-300 text-slate-900",
-        )}
+      <SidebarSectionTitle
+        layout="rowStart"
+        scale="sm"
+        gap="2"
+        py="2.5"
+        cursor="default"
+        alwaysDark={resolvedSidebarTheme === "always-dark"}
       >
-        {folderCategoryExpanded ? (
-          <ChevronDownIcon className="w-3 h-3" />
-        ) : (
-          <ChevronRightIcon className="w-3 h-3" />
-        )}
+        {folderCategoryExpanded ? <ChevronDownIcon size="3" /> : <ChevronRightIcon size="3" />}
         <span>
           <Trans id="HSh8u_" /* Folders */ />
         </span>
-        <span
-          className={joinClassNames(
-            resolvedSidebarTheme === "always-dark"
-              ? "text-white/70 bg-white/10"
-              : "text-slate-900/70 bg-slate-900/10 dark:text-white/70 dark:bg-white/10",
-            "whitespace-nowrap text-xs h-4 px-1 rounded-full flex items-center justify-center",
-          )}
+        <Text
+          layout="row"
+          scale="xs"
+          nowrap
+          rounded="full"
+          px="1"
+          h="4"
+          justify="center"
+          tone={resolvedSidebarTheme === "always-dark" ? "white/70" : "slate-900/70 | white/70"}
+          fill={resolvedSidebarTheme === "always-dark" ? "whiteGlass" : "slateGlass"}
         >
           {visibleFolders.filter((folder) => !folder.parentID).length}
-        </span>
-      </span>
+        </Text>
+      </SidebarSectionTitle>
       <CenteredRow px="2" gap="2">
         <SidebarThemedIconButton
           onClick={(event) => {
@@ -129,7 +125,7 @@ export function FolderCategorySection({
             className="group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto"
             onClick={(event) => event.stopPropagation()}
           >
-            <MoreVerticalIcon className="w-4 h-4" />
+            <MoreVerticalIcon size="4" />
           </FolderMenuTrigger>
           <PopTransition>
             <FolderMenuPanel
@@ -156,6 +152,6 @@ export function FolderCategorySection({
           </PopTransition>
         </Dropdown>
       </CenteredRow>
-    </div>
+    </FolderCategoryHeader>
   );
 }

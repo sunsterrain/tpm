@@ -117,7 +117,7 @@ export function ImageUploader({
           </>
         ) : (
           <>
-            <UploadIcon className="w-5 h-5" />
+            <UploadIcon size="5" />
             <span>
               <Trans id="6MxxvO" /* Upload image */ />
             </span>

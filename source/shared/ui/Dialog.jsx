@@ -1,3 +1,4 @@
+import { Text } from "./Text.jsx";
 import { ThemedButton } from "./ThemedButton.jsx";
 import { useLingui } from "@lingui/react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
@@ -142,10 +143,9 @@ export function AppDialog({
         onClose={openingPopupIDs[openingPopupIDs.length - 1] === id ? setOpen : () => {}}
       >
         <TransitionChildSection
-          className={joinClassNames(
-            "sm:block",
-            position === "top" ? "items-start pt-12" : "items-center pt-4",
-          )}
+          displaySm="block"
+          align={position === "top" ? "start" : "center"}
+          pt={position === "top" ? "12" : "4"}
         >
           <TransitionChild
             as={Fragment}
@@ -167,9 +167,9 @@ export function AppDialog({
               )}
             />
           </TransitionChild>
-          <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">
+          <Text hidden from="inline-block" verticalSm="middle" hSm="screen" aria-hidden="true">
             ​
-          </span>
+          </Text>
           <FreezeView freeze={!open}>
             {draggable ? (
               <ReactDraggable.default

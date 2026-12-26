@@ -134,12 +134,9 @@ export function PromptOrganizationFields({
                   </PromptExampleSummary>
                   <PromptExampleList>
                     {promptEditorExample.content.map((item, index) => (
-                      <li
-                        className="text-sm dark:text-gray-200 text-gray-700 space-y-1.5"
-                        key={index}
-                      >
+                      <Box as="li" tone="grayBody" space="1.5" textSize="sm" key={index}>
                         {item}
-                      </li>
+                      </Box>
                     ))}
                   </PromptExampleList>
                 </details>

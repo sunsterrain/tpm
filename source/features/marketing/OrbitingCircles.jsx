@@ -27,7 +27,8 @@ export function OrbitingCircles({
         layer="10"
         insetTo="sides"
         dashed
-        className={joinClassNames("self-center", orbitWidthClass, orbitClassName)}
+        alignSelf="center"
+        className={joinClassNames(orbitWidthClass, orbitClassName)}
       />
       {Children.map(children, (child, index) => {
         const angle = (360 / Children.count(children)) * index;

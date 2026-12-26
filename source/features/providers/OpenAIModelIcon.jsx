@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 
@@ -13,7 +14,9 @@ const ICON_SIZE_CLASS_NAMES = {
 
 export function OpenAIModelIcon({ size, model = "gpt-3.5-turbo" }) {
   return (
-    <div
+    <Box
+      shrinkNone
+      tone="white"
       className={joinClassNames(
         model.startsWith("gpt-4") || model.startsWith("chatgpt-4o")
           ? "bg-[#a26bf7]"
@@ -25,7 +28,6 @@ export function OpenAIModelIcon({ size, model = "gpt-3.5-turbo" }) {
               model.startsWith("gpt-6")
             ? "bg-[#0d0d0d]"
             : "bg-[#5bc083]",
-        "flex-shrink-0 text-white",
         ICON_SIZE_CLASS_NAMES[size] ?? " p-0.5 w-6 h-6 rounded-sm",
       )}
     >
@@ -35,6 +37,6 @@ export function OpenAIModelIcon({ size, model = "gpt-3.5-turbo" }) {
           fill="currentColor"
         />
       </SvgIcon>
-    </div>
+    </Box>
   );
 }

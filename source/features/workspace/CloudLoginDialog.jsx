@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -18,10 +19,10 @@ export function CloudLoginDialog({ open, setOpen, defaultEmail, onLoggedIn }) {
       padding={false}
     >
       <WorkspaceMessageColumn>
-        <div className="sm:w-1/2">
+        <Box wSm="1/2">
           <CloudLoginIntro />
-        </div>
-        <CenteredRow className="sm:w-1/2" padding="4">
+        </Box>
+        <CenteredRow wSm="1/2" padding="4">
           <CloudLoginForm
             defaultEmail={defaultEmail}
             onLoggedIn={() => {

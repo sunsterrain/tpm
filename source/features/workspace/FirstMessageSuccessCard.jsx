@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { DelayedTransition } from "../../shared/ui/DelayedTransition.jsx";
 import {
   WellDoneCard,
@@ -23,14 +24,16 @@ export function FirstMessageSuccessCard({ setIsWellDoneCardVisible }) {
       leaveTo="opacity-0 translate-y-4 h-0"
     >
       <WellDoneCard>
-        <div
-          className="relative h-36 bg-cover bg-center"
+        <Box
+          position="relative"
+          h="36"
+          className="bg-cover bg-center"
           style={{
             backgroundImage: "url('/assets/onboarding/sky-background.webp')",
           }}
         >
           <WorkspaceLoadingLogo src="/assets/onboarding/starred-chat-icon.webp" alt={""} />
-        </div>
+        </Box>
         <Stack padding="4">
           <Stack space="0.5" textAlign="center">
             <WellDoneHeading>

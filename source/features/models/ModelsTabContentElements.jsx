@@ -59,3 +59,25 @@ export function ModelSettingsScrollArea(props) {
     />
   );
 }
+
+export function ModelDetailsPlaceholder({ wideOnly, ...props }) {
+  return (
+    <Box
+      as="aside"
+      fill="main"
+      fillLg="transparent | transparent"
+      fullWidth
+      position="sticky"
+      mt="-2"
+      pt="2"
+      shrinkNone
+      layer="20"
+      top="-6"
+      positionLg="static"
+      layerLg="auto"
+      wLg="290px"
+      className={wideOnly ? "hidden @[780px]:block" : ""}
+      {...props}
+    />
+  );
+}

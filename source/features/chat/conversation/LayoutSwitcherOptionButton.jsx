@@ -1,20 +1,12 @@
 import { useState } from "react";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { CHAT_LAYOUT_OPTIONS } from "./CHAT_LAYOUT_OPTIONS.ts";
 import { LayoutSwitcherOption } from "./LayoutSwitcherOption.jsx";
 
 export function LayoutSwitcherOptionButton({ onLayoutChange, defaultLayout = "list", className }) {
   const [selectedLayoutID, setSelectedLayoutID] = useState(defaultLayout);
   return (
-    <Row
-      gap="1"
-      fitWidth
-      transition="colors"
-      justifySm="center"
-      className={joinClassNames(className)}
-      align="none"
-    >
+    <Row gap="1" fitWidth transition="colors" justifySm="center" className={className} align="none">
       {CHAT_LAYOUT_OPTIONS.map((item) => (
         <LayoutSwitcherOption
           data-element-id="layout-switcher-option-button"
@@ -24,11 +16,7 @@ export function LayoutSwitcherOptionButton({ onLayoutChange, defaultLayout = "li
             setSelectedLayoutID(id);
             onLayoutChange?.(id);
           }}
-          className={joinClassNames(
-            selectedLayoutID === item.id
-              ? "bg-slate-900/25 dark:bg-white/25 text-slate-900 dark:text-white"
-              : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
-          )}
+          selected={selectedLayoutID === item.id}
           key={item.id}
         >
           <item.icon className="h-4 w-4 shrink-0" />

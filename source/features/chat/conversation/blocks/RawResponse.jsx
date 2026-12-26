@@ -1,3 +1,4 @@
+import { Text } from "../../../../shared/ui/Text.jsx";
 import { RawContentPreview } from "../../../../shared/ui/RawContentPreview.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
@@ -23,7 +24,7 @@ export function RawResponse({ message, rawContent, rendersTools }) {
                 functionCallName: message.function_call.name,
               }}
               components={{
-                0: <code className="font-semibold" />,
+                0: <Text as="code" weight="semibold" />,
               }}
             />
           </Stack>

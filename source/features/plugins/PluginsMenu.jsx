@@ -1,3 +1,5 @@
+import { PluginCountBadge } from "./PluginsMenuElements.jsx";
+import { PluginsDropdown } from "./PluginsMenuElements.jsx";
 import { PluginPresetsPanel } from "./PluginPresetsPanel.jsx";
 
 import { PluginsMenuSearchBar } from "./PluginsMenuSearchBar.jsx";
@@ -11,12 +13,8 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { PluginPresetDialog } from "./PluginPresetDialog.jsx";
 
-import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-
 import { Column } from "../../shared/ui/Column.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { HeaderMenuTrigger } from "../../shared/ui/buttons/HeaderMenuTrigger.jsx";
 import { MenuChevronDown } from "../../shared/ui/icons/MenuChevronDown.jsx";
@@ -62,7 +60,7 @@ export function PluginsMenu({
   setActivatePlugins,
 }) {
   return (
-    <Dropdown position="fromSmall" className={hidePluginsOnMobile ? "hidden sm:block" : ""}>
+    <PluginsDropdown hiddenOnMobile={hidePluginsOnMobile}>
       {({ open }) => (
         <>
           <PluginPresetDialog
@@ -85,16 +83,9 @@ export function PluginsMenu({
               renderPluginGroup(readyToUsePlugins)
             ) : (
               <>
-                <InlineRow
-                  rounded="full"
-                  justify="center"
-                  className={joinClassNames(
-                    "p-[4px]",
-                    activatePlugins ? "bg-blue-600" : "dark:bg-slate-400 bg-slate-900/50",
-                  )}
-                >
-                  <ModularGridIcon className="text-white h-4 w-4" />
-                </InlineRow>
+                <PluginCountBadge active={activatePlugins}>
+                  <ModularGridIcon size="4" tone="white" />
+                </PluginCountBadge>
               </>
             )}
             <MenuChevronDown />
@@ -118,7 +109,7 @@ export function PluginsMenu({
                   : undefined
               }
               fullHeightAuto={!(allPlugins.length > 7 && activatePlugins && allowModifyPlugins)}
-              className="sm:mx-0"
+              mxSm="0"
             >
               <Column tone="strong" fullHeight gap="2">
                 {activatePlugins && allowModifyPlugins ? (
@@ -167,6 +158,6 @@ export function PluginsMenu({
           </PopTransition>
         </>
       )}
-    </Dropdown>
+    </PluginsDropdown>
   );
 }

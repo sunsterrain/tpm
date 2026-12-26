@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Anchor } from "../../shared/ui/Anchor.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
@@ -5,7 +6,7 @@ import { Heading } from "../../shared/ui/Heading.jsx";
 import { IconButton } from "../../shared/ui/IconButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 
-export function ReviewWidgetPanel(props) {
+export function ReviewWidgetPanel({ concealed, ...props }) {
   return (
     <Box
       toast="slideUp"
@@ -16,6 +17,10 @@ export function ReviewWidgetPanel(props) {
       layer="100"
       maxWidth="full"
       duration="300"
+      className={joinClassNames(
+        "data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
+        concealed && "!duration-0 opacity-0 pointer-events-none",
+      )}
       {...props}
     />
   );

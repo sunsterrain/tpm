@@ -56,8 +56,12 @@ export function WorkspaceTabButton({
       {expandedMode ? (
         <WorkspaceTabLabel
           weight={active ? "semibold" : "normal"}
+          leading="4"
+          mx="auto"
+          alignSelf="stretch"
+          wMd="58px"
           className={joinClassNames(
-            "mx-auto self-stretch leading-4 text-ellipsis md:w-[58px]",
+            "text-ellipsis",
             workspaceTabTextOverride[elementID] || "text-xs",
           )}
         >

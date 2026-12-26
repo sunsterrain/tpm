@@ -1,3 +1,4 @@
+import { Row } from "../../shared/ui/Row.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -56,7 +57,15 @@ export function AgentsPinnedSaveButton(props) {
   );
 }
 
-export function SingleCharacterContainer(props) {
+function getEditingClass({ isEditing, isList }) {
+  if (!isEditing) return "cursor-pointer";
+  const frame =
+    "hover:bg-slate-900/10 dark:hover:bg-white/20 border border-solid shadow-sm border-slate-200 dark:border-slate-700 cursor-grab";
+  return isList ? `${frame} py-[calc(0.5rem-1px)] ps-[29px] pe-7` : `${frame} p-[calc(0.5rem-1px)]`;
+}
+
+/** Card of one pinned agent; gets a frame and a grab cursor while the list is being edited. */
+export function SingleCharacterContainer({ isEditing, isList, ...props }) {
   return (
     <Stack
       layout="inline"
@@ -65,6 +74,10 @@ export function SingleCharacterContainer(props) {
       rounded="lg"
       fullHeight
       group
+      justify={isList ? "start" : "center"}
+      align={isList ? undefined : "center"}
+      minHeight="76px"
+      className={getEditingClass({ isEditing, isList })}
       {...props}
     />
   );
@@ -86,24 +99,19 @@ export function AgentsPinnedUnpinButton(props) {
 }
 
 export function PinnedCharacterList(props) {
-  return (
-    <Box
-      align="start"
-      justify="start"
-      gap="1"
-      className="flex-col"
-      {...props}
-    />
-  );
+  return <Box align="start" justify="start" gap="1" className="flex-col" {...props} />;
 }
 
 export function CharacterTitle(props) {
+  return <Box tone="strong" textSize="base" weight="semibold" lineClamp="1" {...props} />;
+}
+
+export function PinnedCharactersHeading({ isEditing, ...props }) {
   return (
-    <Box
-      tone="strong"
-      textSize="base"
-      weight="semibold"
-      lineClamp="1"
+    <Row
+      group
+      align="none"
+      className={isEditing ? "flex-col space-y-0.5 items-start" : "items-center gap-2 sm:gap-4"}
       {...props}
     />
   );

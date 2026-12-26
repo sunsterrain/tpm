@@ -1,3 +1,4 @@
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../../shared/ui/Text.jsx";
 import { InlineRow } from "../../../../shared/ui/InlineRow.jsx";
@@ -35,12 +36,9 @@ export function WebSearchSources({ sources, onClick }) {
               ? `https://www.google.com/s2/favicons?domain=${faviconDomain}&sz=64`
               : "";
             return (
-              <SourceFavicon
-                className={index === 0 ? "" : "-ms-2"}
-                key={item.id || item.url || index}
-              >
+              <SourceFavicon ms={index === 0 ? undefined : "-2"} key={item.id || item.url || index}>
                 {src ? (
-                  <img src={src} alt={""} className="w-4 h-4" loading="lazy" />
+                  <Box as="img" src={src} alt={""} box="4" loading="lazy" />
                 ) : (
                   <Text box="4" />
                 )}

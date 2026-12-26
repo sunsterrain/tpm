@@ -61,3 +61,7 @@ export function ChatInputTextboxText(props) {
     />
   );
 }
+
+export function ComposerTextAreaFrame({ editing, ...props }) {
+  return <Stack fullWidth position="relative" className={editing ? "editing" : ""} {...props} />;
+}

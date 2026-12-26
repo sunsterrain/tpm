@@ -28,11 +28,7 @@ export function TemporaryChatToggle({
       )}
       disabled={!canStartTemporaryChat}
       variant={canStartTemporaryChat ? "toolbar" : undefined}
-      className={
-        isTemporaryChat
-          ? "px-2 text-slate-900 dark:text-white bg-slate-900/20 dark:bg-white/20"
-          : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-      }
+      isTemporaryChat={isTemporaryChat}
       onClick={() => {
         if (canStartTemporaryChat) {
           setIsTemporaryChat(!isTemporaryChat);
@@ -40,12 +36,12 @@ export function TemporaryChatToggle({
       }}
     >
       {isTemporaryChat ? (
-        <ChatVerifiedIcon className="w-[18px] h-[18px] shrink-0" />
+        <ChatVerifiedIcon size="18px" noShrink />
       ) : (
-        <DashedChatIcon className="w-[18px] h-[18px] shrink-0" />
+        <DashedChatIcon size="18px" noShrink />
       )}
       {isTemporaryChat ? (
-        <Text hidden className="sm:inline-block">
+        <Text hidden from="inline-block">
           <Trans id="P_2ChW" /* Temporary */ />
         </Text>
       ) : null}

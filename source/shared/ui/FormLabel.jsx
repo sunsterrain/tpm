@@ -1,8 +1,7 @@
-import { joinClassNames } from "../utils/joinClassNames.ts";
-import { FIELD_LABEL_CLASS } from "./AccountFormStyles.ts";
+import { Text } from "./Text.jsx";
 
 // The bold name of a form field.
-// `as` picks the element. `className` adds classes; every other prop goes to the element.
-export function FormLabel({ as: Tag = "label", className, ...props }) {
-  return <Tag className={joinClassNames(FIELD_LABEL_CLASS, className)} {...props} />;
+// Every other prop goes to Text, so spacing and size are props here too.
+export function FormLabel({ as = "label", ...props }) {
+  return <Text as={as} look="fieldLabel" {...props} />;
 }

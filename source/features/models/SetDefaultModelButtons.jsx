@@ -1,3 +1,4 @@
+import { SetDefaultButton } from "./SetDefaultModelButtonsElements.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -29,14 +30,10 @@ export function SetDefaultModelButtons({
   return (
     <Row align="none">
       {canSetAsDefault ? (
-        <ThemedButton
+        <SetDefaultButton
           data-element-id="models-detail-set-default-button"
           onClick={onSetDefault}
-          theme="slate"
-          size="size10"
-          nowrap
-          fitWidth
-          className={showAddMultipleModelsAsDefault ? "!rounded-e-none !px-3" : ""}
+          joinedToMenu={showAddMultipleModelsAsDefault}
           disabled={isDuplicating || updateModelSettingLoading}
           {...tooltip(
             translate({
@@ -44,13 +41,13 @@ export function SetDefaultModelButtons({
             }),
           )}
         >
-          <CheckIcon className="w-5 h-5 shrink-0" />
+          <CheckIcon size="5" noShrink />
           {multiModelsSelected ? (
             <Trans id="IRsEme" /* Set as single default */ />
           ) : (
             <Trans id="PPcets" /* Set as default */ />
           )}
-        </ThemedButton>
+        </SetDefaultButton>
       ) : null}
       {canSetAsDefault && showAddMultipleModelsAsDefault ? (
         <ModelsDetailMultiDefaultMenu data-element-id="models-detail-multi-default-menu">
@@ -68,7 +65,7 @@ export function SetDefaultModelButtons({
               <ScreenReaderText>
                 <Trans id="2Tlx3a" /* Open default model actions */ />
               </ScreenReaderText>
-              <ChevronDownIcon className="w-5 h-5" />
+              <ChevronDownIcon size="5" />
             </ThemedButton>
           </MenuButton>
           <ModelsDetailMultiDefaultMenuItems
@@ -82,14 +79,14 @@ export function SetDefaultModelButtons({
               >
                 {isDefault ? (
                   <>
-                    <MinusIcon className="w-4 h-4" />
+                    <MinusIcon size="4" />
                     <span>
                       <Trans id="nBSNmR" /* Remove from default multi-model */ />
                     </span>{" "}
                   </>
                 ) : (
                   <>
-                    <PlusIcon className="w-4 h-4" />
+                    <PlusIcon size="4" />
                     <span>
                       <Trans id="YWFuGJ" /* Add to default multi-model */ />
                     </span>

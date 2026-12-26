@@ -1,3 +1,5 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { IconPopoverTrigger } from "../../../shared/ui/buttons/IconPopoverTrigger.jsx";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { Field } from "../../../shared/ui/Field.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
@@ -37,17 +39,7 @@ export function NoResultsFoundText(props) {
 }
 
 export function SortByCard(props) {
-  return (
-    <Box
-      tone="body"
-      caps
-      textSize="xs"
-      weight="semibold"
-      pt="1"
-      px="2"
-      {...props}
-    />
-  );
+  return <Box tone="body" caps textSize="xs" weight="semibold" pt="1" px="2" {...props} />;
 }
 
 export function ChatFilterSortOption(props) {
@@ -64,4 +56,19 @@ export function ChatFilterSortOption(props) {
 
 export function ResetRow(props) {
   return <Row pt="2" borderTop line="slate" justify="end" gap="1" {...props} />;
+}
+
+export function ChatFilterTrigger({ alwaysDark, open, ...props }) {
+  return (
+    <IconPopoverTrigger
+      position="relative"
+      className={joinClassNames(
+        alwaysDark
+          ? "text-white sm:hover:bg-white/20"
+          : "text-slate-900 sm:hover:bg-slate-900/20 dark:text-white sm:dark:hover:bg-white/20",
+        alwaysDark ? (open ? "bg-white/25" : "") : open ? "bg-slate-900/25 dark:bg-white/25" : "",
+      )}
+      {...props}
+    />
+  );
 }

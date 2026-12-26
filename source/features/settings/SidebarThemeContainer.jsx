@@ -1,35 +1,26 @@
+import { ThemedScrollThumb } from "./SidebarThemeContainerElements.jsx";
+import { ThemedScrollbar } from "./SidebarThemeContainerElements.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import { useResolvedSidebarTheme } from "./useResolvedSidebarTheme.ts";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
-import { Root, Viewport, ScrollAreaScrollbar, ScrollAreaThumb } from "@radix-ui/react-scroll-area";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { Root, Viewport } from "@radix-ui/react-scroll-area";
 
 export function SidebarThemeContainer({ children }) {
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <Root className="w-full h-full overflow-hidden relative">
       <Viewport className="w-full h-full relative">
-        <div className="max-w-[calc(100vw)] md:max-w-[calc(var(--sidebar-width)-var(--workspace-width))] p-2">
+        <Box
+          padding="2"
+          maxWidth="calc(100vw)"
+          maxWidthMd="calc(var(--sidebar-width)-var(--workspace-width))"
+        >
           {children}
-        </div>
+        </Box>
       </Viewport>
-      <ScrollAreaScrollbar
-        className={joinClassNames(
-          resolvedSidebarTheme === "always-dark"
-            ? "hover:bg-white/30"
-            : "dark:hover:bg-white/30 hover:bg-slate-900/10",
-          "flex select-none touch-none p-0.5 transition-colors duration-[160ms] ease-out data-[orientation=vertical]:w-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2",
-        )}
-        orientation="vertical"
-      >
-        <ScrollAreaThumb
-          className={joinClassNames(
-            resolvedSidebarTheme === "always-dark"
-              ? "bg-white/50"
-              : "bg-slate-900/20 dark:bg-white/50",
-            "flex-1 rounded-[10px] relative before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-full before:h-full before:min-w-[20px] before:min-h-[44px] z-10",
-          )}
-        />
-      </ScrollAreaScrollbar>
+      <ThemedScrollbar alwaysDark={resolvedSidebarTheme === "always-dark"}>
+        <ThemedScrollThumb alwaysDark={resolvedSidebarTheme === "always-dark"} />
+      </ThemedScrollbar>
     </Root>
   );
 }

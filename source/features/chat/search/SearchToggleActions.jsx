@@ -1,3 +1,4 @@
+import { SearchOptionSwitch } from "./SearchToggleActionsElements.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import {
   SearchToggleActionItem,
@@ -6,8 +7,6 @@ import {
 } from "./ChatSearchDialogContentElements.jsx";
 import { HoverInfoIcon } from "../ui/HoverInfoIcon.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { Switch } from "@headlessui/react";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { ToggleKnob } from "../../../shared/ui/text/ToggleKnob.jsx";
@@ -48,15 +47,10 @@ export function SearchToggleActions({
                 </Text>
               ) : null}
             </SearchActionLabel>
-            <Switch
+            <SearchOptionSwitch
               checked={toggleActions[toggleItem.id].enabled}
               onChange={toggleActions[toggleItem.id].setEnabled}
-              className={joinClassNames(
-                toggleActions[toggleItem.id].enabled
-                  ? "bg-blue-600 border-transparent"
-                  : "bg-slate-100 border-slate-400 dark:bg-slate-950 dark:border-slate-600",
-                "focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 h-6 w-10 group cursor-pointer relative inline-flex items-center flex-shrink-0 rounded-full border transition-all duration-200 ease-in-out",
-              )}
+              on={toggleActions[toggleItem.id].enabled}
               data-element-id={
                 toggleActions[toggleItem.id].enabled
                   ? "plugins-switch-enabled"
@@ -81,14 +75,13 @@ export function SearchToggleActions({
                     : "translateX(3px)",
                 }}
                 box="4"
-                className={joinClassNames(
-                  "transform ring-0 duration-200 ease-in-out",
-                  toggleActions[toggleItem.id].enabled
-                    ? "bg-white"
-                    : "bg-slate-600 dark:bg-slate-400",
-                )}
+                ring="0"
+                duration="200"
+                ease="in-out"
+                fill={toggleActions[toggleItem.id].enabled ? "white" : "slate-600 | slate-400"}
+                className="transform"
               />
-            </Switch>
+            </SearchOptionSwitch>
           </DisableField>
           <Stack px="1" py="1" fitWidth>
             <PinActionButton

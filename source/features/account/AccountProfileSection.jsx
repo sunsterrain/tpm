@@ -6,8 +6,6 @@ import { useLingui, Trans } from "@lingui/react";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -124,13 +122,7 @@ export function AccountProfileSection() {
         <Trans id="vERlcd" /* Profile */ />
       </FormTitle>
       {!user && hasLoadFailed ? (
-        <Row
-          role="alert"
-          align="start"
-          gap="2"
-          mt="3"
-          className={joinClassNames(ERROR_NOTICE_CLASS)}
-        >
+        <Row role="alert" align="start" gap="2" mt="3" surface="errorNotice">
           <InlineWarningIcon />
           <Stack minZero grow>
             <div>

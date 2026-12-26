@@ -1,3 +1,4 @@
+import { EditorToolbarArea } from "./EditorToolbarButtonsElements.jsx";
 import { RewriteSection } from "./EditorToolbarElements.jsx";
 import { CanvasFormattingToolbar } from "./CanvasFormattingToolbar.jsx";
 import { i18n } from "@lingui/core";
@@ -26,7 +27,7 @@ export function EditorToolbarButtons({
 }) {
   return (
     <RewriteSection>
-      <div className={rewriteTarget ? "invisible" : undefined}>
+      <EditorToolbarArea concealed={rewriteTarget}>
         <CanvasFormattingToolbar
           disabled={loading || isRaw}
           rewriteActions={
@@ -92,7 +93,7 @@ export function EditorToolbarButtons({
                 }
               }}
             >
-              <ReplyIcon className="h-4 w-4" />
+              <ReplyIcon size="4" />
             </ToolbarFormatButton>
             <ToolbarFormatButton
               label={i18n._({
@@ -107,7 +108,7 @@ export function EditorToolbarButtons({
                 }
               }}
             >
-              <ReplyIcon className="h-4 w-4 -scale-x-100" />
+              <ReplyIcon size="4" className="-scale-x-100" />
             </ToolbarFormatButton>
           </Row>
           <EditorOptionsMenu
@@ -119,7 +120,7 @@ export function EditorToolbarButtons({
             onClose={onClose}
           />
         </CanvasFormattingToolbar>
-      </div>
+      </EditorToolbarArea>
       {rewriteTarget ? (
         <Row position="absolute" edges="all" py="2">
           <CanvasCustomPromptForm

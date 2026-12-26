@@ -1,5 +1,4 @@
-import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { McpAuthorizationNotice } from "./McpAuthorizationButtonsElements.jsx";
 import { McpAuthenticationRequired } from "./McpAuthenticationRequired.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SpinningRefreshIcon } from "./ui/SpinningRefreshIcon.jsx";
@@ -20,14 +19,7 @@ export function McpAuthorizationButtons({
   isConnecting,
 }) {
   return (
-    <SplitRow
-      gap="4"
-      padding="4"
-      rounded="xl"
-      className={joinClassNames(
-        authURL ? "bg-yellow-50 dark:bg-yellow-400/20" : "bg-blue-50 dark:bg-blue-400/20",
-      )}
-    >
+    <McpAuthorizationNotice needsSignIn={authURL}>
       <McpAuthenticationRequired
         authURL={authURL}
         isConnected={isConnected}
@@ -50,7 +42,7 @@ export function McpAuthorizationButtons({
             </>
           ) : (
             <>
-              <ArrowUpRightIcon className="w-5 h-5" />
+              <ArrowUpRightIcon size="5" />
               <Trans id="OX6vme" /* Authenticate */ />
             </>
           )}
@@ -70,12 +62,12 @@ export function McpAuthorizationButtons({
             </>
           ) : (
             <>
-              <ArrowRightIcon className="w-5 h-5" />
+              <ArrowRightIcon size="5" />
               <Trans id="iSLIjg" /* Connect */ />
             </>
           )}
         </ThemedButton>
       )}
-    </SplitRow>
+    </McpAuthorizationNotice>
   );
 }

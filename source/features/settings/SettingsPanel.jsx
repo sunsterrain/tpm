@@ -24,7 +24,7 @@ function SettingsPanel({
   onNavigateToKB,
 }) {
   return (
-    <Stack padding="6" className="h-screen" overflow="yAuto">
+    <Stack padding="6" h="screen" overflow="yAuto">
       <SettingsPanelContent
         userDataStoreRef={userDataStoreRef}
         hostConfig={hostConfig}

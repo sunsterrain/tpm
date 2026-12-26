@@ -4,7 +4,6 @@ import {
   useComposerModel,
   useComposerDraft,
 } from "./context/composerContexts.ts";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { DelayedTransition } from "../../../shared/ui/DelayedTransition.jsx";
 import { Tooltip } from "react-tooltip";
@@ -41,12 +40,22 @@ export function ChatComposerSection() {
       fallbackCharacter.conversationStarters?.length &&
       !hasDraftContent ? (
         <TryAskingSection
-          className={joinClassNames(
+          overflow={
             fallbackCharacter.conversationStarters.length > 4 ||
-              (fallbackCharacter.conversationStarters.length > 2 && window.innerWidth < 768)
-              ? "max-h-[148px] overflow-auto custom-scrollbar"
-              : "",
-          )}
+            (fallbackCharacter.conversationStarters.length > 2 && window.innerWidth < 768)
+              ? "auto"
+              : undefined
+          }
+          scrollbar={
+            fallbackCharacter.conversationStarters.length > 4 ||
+            (fallbackCharacter.conversationStarters.length > 2 && window.innerWidth < 768)
+          }
+          maxHeight={
+            fallbackCharacter.conversationStarters.length > 4 ||
+            (fallbackCharacter.conversationStarters.length > 2 && window.innerWidth < 768)
+              ? "148px"
+              : undefined
+          }
         >
           <SuggestionsHeading>
             <Trans id="eP1iDc" /* Try asking */ />

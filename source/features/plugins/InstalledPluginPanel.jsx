@@ -61,7 +61,7 @@ export function InstalledPluginPanel({
       {!selectedUUID || isEditMode || preSelectedPlugin ? null : (
         <Box mb="2" from="onlyPhone">
           <ThemedButton
-            icon={<ArrowRightIcon className="w-4 h-4 rotate-180" />}
+            icon={<ArrowRightIcon size="4" turn="180" />}
             data-element-id="plugins-manager-back-button"
             onClick={returnToStore}
             theme="transparent"
@@ -71,8 +71,8 @@ export function InstalledPluginPanel({
         </Box>
       )}
       {selectedUUID || showPluginsStore ? null : (
-        <WideScreenPlaceholder mt="20" className="sm:flex flex-col">
-          <Box squareAspect w="20" className="dark:opacity-80">
+        <WideScreenPlaceholder mt="20" column displaySm="flex">
+          <Box squareAspect w="20" opacity="dark 80">
             <img src="/assets/modellist-icon.webp" />
           </Box>
           <Paragraph tone="soft" scale="xs" antialiased>

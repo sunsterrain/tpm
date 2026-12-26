@@ -72,8 +72,12 @@ export function LandingPrivacySection({ ctaText, onBuyClick }) {
           ].map((item, index) => (
             <Column textAlign="start" gap="1" key={index}>
               <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
-              <h5 className="text-2xl sm:text-3xl font-medium">{item.title}</h5>
-              <p className="text-slate-600">{item.description}</p>
+              <Text as="h5" scale="xl2" weight="medium" textSizeSm="3xl">
+                {item.title}
+              </Text>
+              <Text as="p" tone="captionSlate">
+                {item.description}
+              </Text>
             </Column>
           ))}
         </Column>

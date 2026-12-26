@@ -76,12 +76,36 @@ export function ServerIconLarge(props) {
   );
 }
 
-export function McpConnectorItem(props) {
-  return <Button rounded="lg" fullWidth transition="all" align="start" padding="card" {...props} />;
+export function McpConnectorItem({ selected, ...props }) {
+  return (
+    <Button
+      rounded="lg"
+      fullWidth
+      transition="all"
+      align="start"
+      padding="card"
+      className={
+        selected
+          ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
+          : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600"
+      }
+      {...props}
+    />
+  );
 }
 
-export function ConnectorOptionRadio(props) {
-  return <CenteredRow rounded="full" mt="0.5" shrinkNone box="5" sideLine="thick" {...props} />;
+export function ConnectorOptionRadio({ selected, ...props }) {
+  return (
+    <CenteredRow
+      rounded="full"
+      mt="0.5"
+      shrinkNone
+      box="5"
+      sideLine="thick"
+      className={selected ? "border-blue-500 bg-blue-500" : "border-gray-400 dark:border-gray-500"}
+      {...props}
+    />
+  );
 }
 
 export function CheckingColumn(props) {

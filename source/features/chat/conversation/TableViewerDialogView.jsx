@@ -1,11 +1,9 @@
+import { Box } from "../../../shared/ui/Box.jsx";
+import { Button } from "../../../shared/ui/Button.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { useCopyTable } from "./tableViewerDialogHelpers.ts";
-import {
-  VIEWER_BUTTON_CLASS,
-  VIEWER_ICON_SIZE_CLASS,
-} from "../../attachments/AttachmentAndImageViewer.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Transition, Dialog } from "@headlessui/react";
 import { useCallback, useRef, useState } from "react";
@@ -31,7 +29,7 @@ export function TableViewerDialogView({ children, onClose }) {
               <Trans id="4hJhzz" /* Table */ />
             </ViewerDialogTitle>
             <Row noShrink gap="1">
-              <button
+              <Button
                 data-element-id="table-viewer-copy-button"
                 type="button"
                 onClick={() => copyTable(tableRef.current)}
@@ -44,15 +42,23 @@ export function TableViewerDialogView({ children, onClose }) {
                         id: "Q-T9qu" /* Copy table */,
                       },
                 )}
-                className={VIEWER_BUTTON_CLASS}
+                layout="rowCenter"
+                box="9"
+                rounded="full"
+                transition="colors"
+                noShrink
+                ring
+                tone="white/90"
+                outlineColor="white"
+                outlineWidth="2"
+                hoverFill="white/15"
+                disabledFill="hoverClear"
+                disabledOpacity="40"
+                activeFill="white/25"
               >
-                {copied ? (
-                  <CheckIcon className={VIEWER_ICON_SIZE_CLASS} />
-                ) : (
-                  <OverlappingSquaresIcon className={VIEWER_ICON_SIZE_CLASS} />
-                )}
-              </button>
-              <button
+                {copied ? <CheckIcon size="18px" /> : <OverlappingSquaresIcon size="18px" />}
+              </Button>
+              <Button
                 data-element-id="table-viewer-close-button"
                 type="button"
                 onClick={handleDialogClose}
@@ -60,10 +66,22 @@ export function TableViewerDialogView({ children, onClose }) {
                   id: "f3PdaA" /* Close table viewer */,
                 })}
                 data-autofocus={true}
-                className={VIEWER_BUTTON_CLASS}
+                layout="rowCenter"
+                box="9"
+                rounded="full"
+                transition="colors"
+                noShrink
+                ring
+                tone="white/90"
+                outlineColor="white"
+                outlineWidth="2"
+                hoverFill="white/15"
+                disabledFill="hoverClear"
+                disabledOpacity="40"
+                activeFill="white/25"
               >
-                <CloseIcon className={VIEWER_ICON_SIZE_CLASS} />
-              </button>
+                <CloseIcon size="18px" />
+              </Button>
             </Row>
           </ViewerDialogHeader>
           <TableViewerBackdropPanel
@@ -78,9 +96,9 @@ export function TableViewerDialogView({ children, onClose }) {
             }}
           >
             <TableDocument dir="auto">
-              <table ref={tableRef} className="my-0">
+              <Box as="table" ref={tableRef} my="0">
                 {children}
-              </table>
+              </Box>
             </TableDocument>
           </TableViewerBackdropPanel>
         </FullScreenViewerPanel>

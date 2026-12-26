@@ -3,8 +3,6 @@ import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -29,7 +27,8 @@ export function PasskeyLoginPanel({
           <TextLinkButton
             type="button"
             data-element-id="login-mfa-use-recovery-code-button"
-            className="-my-2.5 py-2.5"
+            py="2.5"
+            my="-2.5"
             disabled={isPasskeyPending}
             onClick={() => {
               setMfaErrorMessage(null);
@@ -41,13 +40,7 @@ export function PasskeyLoginPanel({
         </Column>
       ) : null}
       {mfaErrorMessage ? (
-        <Row
-          role="alert"
-          align="start"
-          gap="2"
-          mt="2"
-          className={joinClassNames(ERROR_NOTICE_CLASS)}
-        >
+        <Row role="alert" align="start" gap="2" mt="2" surface="errorNotice">
           <InlineWarningIcon />
           <Stack minZero grow>
             {mfaErrorMessage}

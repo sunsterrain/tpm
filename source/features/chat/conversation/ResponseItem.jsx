@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { ResponseHeader } from "./ResponseHeader.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 
@@ -5,7 +6,6 @@ import { FinalizeInstructionDetails } from "../generation/FinalizeInstructionDet
 import { MultiResponseReplyButton } from "./MultiResponseReplyButton.jsx";
 import { InputQueue } from "../composer/InputQueue.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { StreamingResponse } from "./StreamingResponse.jsx";
@@ -14,7 +14,7 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { DeleteSection, ResponseErrorText } from "./ResponseItemElements.jsx";
 
 export function ResponseItem({
-  className,
+  hiddenOnSmallScreens = false,
   isPrimary,
   isHighlighted,
   response,
@@ -71,17 +71,18 @@ export function ResponseItem({
       data-element-id="multi-response-item"
       data-element-key={response.id}
       fullHeight
-      className={joinClassNames(className)}
+      className={hiddenOnSmallScreens ? "hidden sm:block" : undefined}
       id={"response-" + response.id}
     >
       <DeleteSection
-        className={joinClassNames(
-          "sm:py-4 sm:shadow-lg sm:border",
-          isHighlighted ? "sm:outline sm:outline-2 outline-blue-500" : "",
-          widenResponse ? "sm:w-[800px]" : "sm:w-[600px]",
-          muted && !isHighlighted ? "opacity-50 hover:opacity-100" : "",
-          isPrimary ? "sm:border-green-500" : "sm:border-gray-200 sm:dark:border-gray-600",
-        )}
+        pySm="4"
+        shadowSm="lg"
+        borderWidthSm="base"
+        wSm={widenResponse ? "800px" : "600px"}
+        opacity={muted && !isHighlighted ? "half" : undefined}
+        hoverOpacity={muted && !isHighlighted ? "100" : undefined}
+        lineSm={isPrimary ? "green-500" : "gray-200 | gray-600"}
+        isHighlighted={isHighlighted}
       >
         <ResponseHeader
           onTitleClick={onTitleClick}
@@ -127,9 +128,9 @@ export function ResponseItem({
           <MultiResponseReplyButton onSend={onReply} />
         )}
         {inputQueue?.length ? (
-          <div className="absolute bottom-4 end-4">
+          <Box position="absolute" bottom="4" end="4">
             <InputQueue inputQueue={inputQueue} />
-          </div>
+          </Box>
         ) : null}
       </DeleteSection>
     </Stack>

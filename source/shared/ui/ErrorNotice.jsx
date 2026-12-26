@@ -1,8 +1,7 @@
-import { joinClassNames } from "../utils/joinClassNames.ts";
-import { ERROR_NOTICE_CLASS } from "./AccountFormStyles.ts";
+import { Stack } from "./Stack.jsx";
 
 // A red box for an error message.
-// `as` picks the element. `className` adds classes; every other prop goes to the element.
-export function ErrorNotice({ as: Tag = "div", className, ...props }) {
-  return <Tag className={joinClassNames(ERROR_NOTICE_CLASS, className)} {...props} />;
+// Every other prop goes to Stack, so spacing and size are props here too.
+export function ErrorNotice(props) {
+  return <Stack surface="errorNotice" {...props} />;
 }

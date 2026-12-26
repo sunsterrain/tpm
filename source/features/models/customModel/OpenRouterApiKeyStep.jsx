@@ -1,6 +1,7 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { formLabelClasses, modelInputClasses } from "../modelsHelpers.ts";
+import { formLabelClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { OpenRouterModelList } from "../OpenRouterModelList.jsx";
@@ -25,7 +26,7 @@ export function OpenRouterApiKeyStep({
           <Trans id="gIGMO1" /* Open Router API Key */ />
         </RequiredLabel>
         <Column responsiveRow gap="2">
-          <input
+          <Field
             dir="ltr"
             data-element-id="custom-model-openrouter-api-key-input"
             type="password"
@@ -35,7 +36,16 @@ export function OpenRouterApiKeyStep({
             placeholder={_({
               id: "hITuUq" /* Enter Open Router API Key */,
             })}
-            className={modelInputClasses}
+            variant="inset"
+            rounded="xl"
+            padding="x4"
+            fullWidth
+            text="sm"
+            borderless
+            h="11"
+            focusRing="2"
+            disabledCursor="default"
+            placeholderOpacity="50"
             onKeyDown={(event) => {
               if (event.key === "Enter" && openRouterAPIKey) {
                 event.preventDefault();

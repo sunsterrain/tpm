@@ -41,7 +41,7 @@ export function AgentAvatarField({
         />
         {isAvatarUploading || isAvatarShuffling ? (
           <IconUploadOverlay>
-            <RadialSpinnerIcon className="w-5 h-5" />
+            <RadialSpinnerIcon size="5" />
           </IconUploadOverlay>
         ) : null}
         <Menu>
@@ -49,7 +49,7 @@ export function AgentAvatarField({
             data-element-id="agents-editor-avatar-button"
             disabled={isAvatarShuffling || isAvatarUploading || isGeneratingFields || isUpdating}
           >
-            <PencilLineIcon className="w-5 h-5" />
+            <PencilLineIcon size="5" />
           </AgentsEditorAvatarButton>
           <AgentsEditorAvatarMenu
             data-element-id="agents-editor-avatar-menu"
@@ -69,7 +69,7 @@ export function AgentAvatarField({
                     setTimeout(() => setIsAvatarShuffling(false), 200);
                   }}
                 >
-                  <ShuffleIcon className="w-5 h-5" />
+                  <ShuffleIcon size="5" />
                   <Trans id="inqLC_" /* Rotate avatar */ />
                 </AgentsEditorAvatarRotateMenuItem>
               </MenuItem>

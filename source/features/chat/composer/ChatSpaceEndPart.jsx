@@ -1,3 +1,6 @@
+import { ComposerFrame } from "./ChatSpaceEndPartElements.jsx";
+import { Button } from "../../../shared/ui/Button.jsx";
+import { Box } from "../../../shared/ui/Box.jsx";
 import {
   useWorkspaceOptions,
   useComposerDraft,
@@ -10,7 +13,6 @@ import { CaretDownIcon } from "../../../shared/icons/libraryIcons.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { InputRow } from "./InputRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import {
   ComposerHintRow,
   DropFilesHereCenteredActions,
@@ -45,23 +47,20 @@ export function ChatSpaceEndPart() {
   const { dialogs } = useChatPanels();
 
   return (
-    <div data-element-id="chat-space-end-part" className="pb-safe">
+    <Box data-element-id="chat-space-end-part" pb="safe">
       {editingIndex > -1 ? (
         <EditMessageLabel data-element-id="edit-message-label">
           <span>
             <Trans id="QjH-ZX" /* Edit message */ />
           </span>
-          <PencilFilledIcon className="w-3 h-3 shrink-0" />
+          <PencilFilledIcon size="3" noShrink />
         </EditMessageLabel>
       ) : null}
-      <div
+      <ComposerFrame
         {...getRootProps()}
-        className={joinClassNames(
-          "transition-colors rounded-xl pt-0 mb-4",
-          inert ? "bg-gray-200 dark:bg-neutral-900" : "bg-slate-100 dark:bg-slate-950",
-          editingIndex > -1 ? "border border-blue-600 rounded-ss-none" : "",
-          showFirstMsgTooltip ? "outline-2 outline-blue-500 outline" : "",
-        )}
+        inert={inert}
+        editing={editingIndex > -1}
+        showFirstMsgTooltip={showFirstMsgTooltip}
       >
         {isDragActive ? (
           <DropFilesHereCenteredActions>
@@ -80,7 +79,7 @@ export function ChatSpaceEndPart() {
             <Trans id="PeRQRx" /* Press [Tab] to move to the next fill-in-the-blank position. */ />
           </Stack>
         ) : null}
-      </div>
+      </ComposerFrame>
       {messageCharacterLimit ||
       footerMessage ||
       isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
@@ -100,12 +99,13 @@ export function ChatSpaceEndPart() {
                 id="SaOL3y"
                 /* The current chat may come with limits. <0>See details</0> */ components={{
                   0: (
-                    <button
+                    <Button
                       data-element-id="chat-input-usage-limits-details-button"
                       onClick={() => {
                         dialogs.chatLimits.setOpen(true);
                       }}
-                      className="underline font-bold"
+                      weight="bold"
+                      underline
                     />
                   ),
                 }}
@@ -114,6 +114,6 @@ export function ChatSpaceEndPart() {
           ) : null}
         </ComposerHintRow>
       ) : null}
-    </div>
+    </Box>
   );
 }

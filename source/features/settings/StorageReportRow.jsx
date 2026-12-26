@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { exportStoredChat } from "./storageReport.ts";
 import { i18n } from "@lingui/core";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
@@ -57,7 +58,7 @@ export function StorageReportRow({ localItem, position, isDeleting, onDelete }) 
             </Button>
           </WrappingRow>
         ) : (
-          <span className="text-gray-400">—</span>
+          <Text tone="grayFaint">—</Text>
         )}
       </PaddedCellCompact>
     </tr>

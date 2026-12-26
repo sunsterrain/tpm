@@ -7,7 +7,6 @@ import { useLingui, Trans } from "@lingui/react";
 import { fileToAttachment } from "./AttachmentContentBuilders.ts";
 import { estimateTokenCountMemoized } from "./TextRangeExtractor.ts";
 import { saveBlob } from "../../services/storage/ChatStorage.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { v4 as uuidv4 } from "uuid";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
@@ -115,7 +114,7 @@ export const EmbeddedChatInput = forwardRef(function (
   return (
     <div>
       {textFiles.length ? (
-        <WrappingAttachmentRow className={joinClassNames()}>
+        <WrappingAttachmentRow>
           {textFiles.map((attachmentFile) => (
             <AttachmentAndImageViewer
               attachmentFile={attachmentFile}
@@ -160,7 +159,7 @@ export const EmbeddedChatInput = forwardRef(function (
         </WrappingAttachmentRow>
       ) : null}
       <Row align="end" justify="center" gap="2">
-        <CenteredRow className="h-[36px]">
+        <CenteredRow h="36px">
           <UploadDocumentButtonView
             onAttachmentsParsed={(event) => {
               setTextFiles((previousItems) => [...previousItems, ...event]);
@@ -211,7 +210,7 @@ export const EmbeddedChatInput = forwardRef(function (
               }),
             )}
           >
-            <RepeatIcon className="w-5 h-5" />
+            <RepeatIcon size="5" />
           </ThemedButton>
         ) : null}
       </Row>

@@ -1,3 +1,10 @@
+import {
+  FIELD_LABEL_CLASS,
+  FIELD_TITLE_CLASS,
+  INLINE_CODE_CLASS,
+  INLINE_LINK_CLASS,
+  MUTED_TEXT_CLASS,
+} from "./AccountFormStyles.ts";
 const TONE = {
   body: "text-slate-600 dark:text-slate-400",
   captionGray: "text-gray-500",
@@ -46,6 +53,11 @@ const TONE = {
   whiteStrong: "text-white/85",
   whiteSoft: "text-white/80",
   whiteFaint: "text-white/50",
+  "amber-700 | amber-400": "text-amber-700 dark:text-amber-400",
+  "white/70": "text-white/70",
+  "slate-900/70 | white/70": "text-slate-900/70 dark:text-white/70",
+  "slate-800": "text-slate-800",
+  "red-400 | red-500": "text-red-400 dark:text-red-500",
 };
 
 const SCALE = {
@@ -58,6 +70,9 @@ const SCALE = {
   xs: "text-xs",
   fine: "text-[11px]",
   tiny: "text-[10px]",
+  "5xl": "text-5xl",
+  "4xl": "text-4xl",
+  "8px": "text-[8px]",
 };
 
 const WEIGHT = {
@@ -65,6 +80,7 @@ const WEIGHT = {
   medium: "font-medium",
   semibold: "font-semibold",
   normal: "font-normal",
+  light: "font-light",
 };
 
 const LAYOUT = {
@@ -92,6 +108,7 @@ const ROUNDED = {
   base: "rounded",
   lg: "rounded-lg",
   xl: "rounded-xl",
+  "10px": "rounded-[10px]",
 };
 
 const MARGIN_BOTTOM_CLASSES = {
@@ -128,6 +145,7 @@ const PADDING = {
   1.5: "p-1.5",
   3: "p-3",
   4: "p-4",
+  "4px": "p-[4px]",
 };
 
 const PADDING_X = {
@@ -149,11 +167,14 @@ const PADDING_Y = {
   3: "py-3",
   4: "py-4",
   6: "py-6",
+  "0.5px": "py-[0.5px]",
+  "3.5": "py-3.5",
 };
 
 const POSITION = {
   absolute: "absolute",
   relative: "relative",
+  sticky: "sticky",
 };
 
 const FILL = {
@@ -186,12 +207,15 @@ const FILL = {
   yellow: "bg-yellow-500",
   redStrong: "bg-red-600",
   slateGlassStrong: "bg-slate-900/20 dark:bg-white/20",
+  slateGlassRow: "bg-slate-900/10 dark:bg-white/20",
   inkFaint: "bg-slate-900/5",
   inkSoft: "bg-slate-900/10",
   inkMid: "bg-slate-900/20",
   whiteGlass: "bg-white/10",
   redSoft: "bg-red-50 dark:bg-red-900/20",
   amberSoft: "bg-amber-50 dark:bg-amber-900/20",
+  "slate-600 | slate-400": "bg-slate-600 dark:bg-slate-400",
+  "green-400": "bg-green-400",
 };
 
 const LINE = {
@@ -227,6 +251,7 @@ const TRANSITION = {
   colors: "transition-colors",
   opacity: "transition-opacity",
   some: "transition",
+  transform: "transition-transform",
 };
 
 const BOX = {
@@ -242,6 +267,7 @@ const BOX = {
   12: "h-12 w-12",
   1.5: "h-1.5 w-1.5",
   2.5: "h-2.5 w-2.5",
+  "3.5": "w-3.5 h-3.5",
 };
 
 const LEADING = {
@@ -250,6 +276,7 @@ const LEADING = {
   none: "leading-none",
   tight: "leading-tight",
   relaxed: "leading-relaxed",
+  "4": "leading-4",
 };
 
 const ALIGN = {
@@ -266,6 +293,7 @@ const PS = {
   7: "ps-7",
   1.5: "ps-1.5",
   2.5: "ps-2.5",
+  "0.5": "ps-0.5",
 };
 
 const PE = {
@@ -279,10 +307,12 @@ const MS = {
   7: "ms-7",
   1.5: "ms-1.5",
   auto: "ms-auto",
+  "-2": "-ms-2",
 };
 
 const ME = {
   2: "me-2",
+  "1": "me-1",
 };
 
 const MAX_WIDTH = {
@@ -292,6 +322,7 @@ const MAX_WIDTH = {
   lg: "max-w-lg",
   "2xl": "max-w-2xl",
   "4xl": "max-w-4xl",
+  "300px": "max-w-[300px]",
 };
 
 const OPACITY = {
@@ -299,6 +330,7 @@ const OPACITY = {
   half: "opacity-50",
   dim: "opacity-75",
   full: "opacity-100",
+  "70": "opacity-70",
 };
 
 const INSET_TO = {
@@ -310,11 +342,18 @@ const INSET_TO = {
 const LINE_CLAMP = {
   1: "line-clamp-1",
   2: "line-clamp-2",
+  "3": "line-clamp-3",
 };
 
 const H = {
   8: "h-8",
   11: "h-11",
+  "3": "h-3",
+  "2.5": "h-2.5",
+  "4": "h-4",
+  "2": "h-2",
+  "6": "h-6",
+  "22px": "h-[22px]",
 };
 
 const W = {
@@ -331,6 +370,12 @@ const W = {
   auto: "w-auto",
   "2/3": "w-2/3",
   "1/2": "w-1/2",
+  "3/4": "w-3/4",
+  "2/5": "w-2/5",
+  "139px": "w-[139px]",
+  "250px": "w-[250px]",
+  "18px": "w-[18px]",
+  px: "w-px",
 };
 
 const JUSTIFY = {
@@ -354,6 +399,8 @@ const FROM = {
   small: "sm:block",
   smallInline: "sm:inline",
   onlyPhone: "sm:hidden",
+  "inline-block": "sm:inline-block",
+  flex: "sm:flex",
 };
 
 const COMPOSER_WIDTH = {
@@ -415,16 +462,19 @@ const MAX_HEIGHT = {
   96: "max-h-96",
   200: "max-h-[200px]",
   400: "max-h-[400px]",
+  "64": "max-h-64",
 };
 
 const SHADOW = {
   sm: "shadow-sm",
   md: "shadow-md",
+  base: "shadow",
 };
 
 const OUTLINE = {
   off: "focus-visible:outline-offset-2 focus-visible:outline-blue-500",
   blue: "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500",
+  none: "outline-none",
 };
 
 const SIDE_LINE = {
@@ -432,7 +482,16 @@ const SIDE_LINE = {
   startThick: "border-s-2",
 };
 
+const LOOK = {
+  muted: MUTED_TEXT_CLASS,
+  fieldLabel: FIELD_LABEL_CLASS,
+  fieldTitle: FIELD_TITLE_CLASS,
+  inlineLink: INLINE_LINK_CLASS,
+  inlineCode: INLINE_CODE_CLASS,
+};
+
 export const TEXT_LOOKS = {
+  look: LOOK,
   tone: TONE,
   scale: SCALE,
   weight: WEIGHT,
@@ -522,4 +581,59 @@ export const TEXT_LOOKS = {
   shadow: SHADOW,
   outline: OUTLINE,
   sideLine: SIDE_LINE,
+  minWidth: {
+    "160px": "min-w-[160px]",
+    "80px": "min-w-[80px]",
+    "71px": "min-w-[71px]",
+    "120px": "min-w-[120px]",
+  },
+  top: { "4": "top-4" },
+  start: { "4": "start-4" },
+  disabledTone: { "neutral-400": "disabled:text-neutral-400" },
+  disabledDecoration: { "no-underline": "disabled:no-underline" },
+  textSizeSm: {
+    sm: "sm:text-sm",
+    base: "sm:text-base",
+    "4xl": "sm:text-4xl",
+    "2xl": "sm:text-2xl",
+    "6xl": "sm:text-6xl",
+    "5xl": "sm:text-5xl",
+    xl: "sm:text-xl",
+    "3xl": "sm:text-3xl",
+  },
+  mx: { "0.5": "mx-0.5", auto: "mx-auto" },
+  decoration: { "line-through": "line-through" },
+  hoverShadow: { md: "hover:shadow-md" },
+  animate: { "activity-text": "animate-activity-text" },
+  rotate: { "0": "rotate-0", "-90": "-rotate-90" },
+  ring: { "0": "ring-0", "1": "ring-1" },
+  duration: { "200": "duration-200", "300": "duration-300" },
+  ease: { "in-out": "ease-in-out" },
+  gapX: { "0.5": "gap-x-0.5" },
+  spaceX: { "2": "space-x-2" },
+  insetX: { "0": "inset-x-0" },
+  alignSelf: { center: "self-center", stretch: "self-stretch" },
+  justifySelf: { start: "justify-self-start" },
+  leadingSm: { normal: "sm:leading-normal" },
+  pb: { "1": "pb-1", "5": "pb-5" },
+  textSizeLg: { "6xl": "lg:text-6xl" },
+  whitespaceMd: { nowrap: "md:whitespace-nowrap" },
+  mtSm: { "0.5": "sm:mt-0.5" },
+  pxSm: { "3": "sm:px-3", "4": "sm:px-4" },
+  pySm: { "3": "sm:py-3" },
+  displayLg: { inline: "lg:inline", hidden: "lg:hidden" },
+  displayMd: { inline: "md:inline" },
+  spanCols: { "start-1": "col-start-1", "1": "col-span-1" },
+  spanRows: { "start-1": "row-start-1" },
+  fontFamily: { sans: "font-sans" },
+  aspect: { "498/160": "aspect-[498/160]" },
+  whitespace: { normal: "whitespace-normal" },
+  wrapItems: "flex-wrap",
+  psMd: { "198px": "md:ps-[198px]" },
+  growWide: "flex-grow",
+  minHeight: { "14px": "min-h-[14px]" },
+  origin: { "top-left": "origin-top-left" },
+  wMd: { "58px": "md:w-[58px]" },
+  verticalSm: { middle: "sm:align-middle" },
+  hSm: { screen: "sm:h-screen" },
 };

@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { i18n } from "@lingui/core";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -35,13 +36,13 @@ export function ModelPickerTrigger({
       ) : (
         <CenteredRow ps="4" gapX="1.5">
           {selectedModels.slice(0, 3).map((selectedModel) => (
-            <div className="-ms-4" key={selectedModel.id}>
+            <Box ms="-4" key={selectedModel.id}>
               <ModelAndProviderIcons
                 size="size6"
                 model={selectedModel.id}
                 defaultURL={selectedModel.iconUrl || fallbackModelIcon}
               />
-            </div>
+            </Box>
           ))}
           {selectedModels.length > 3 ? (
             <Text weight="normal" scale="sm">

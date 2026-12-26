@@ -1,3 +1,5 @@
+import { Field } from "../../../shared/ui/Field.jsx";
+import { Box } from "../../../shared/ui/Box.jsx";
 import { GatewayOptionsField } from "./GatewayOptionsField.jsx";
 
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
@@ -38,21 +40,19 @@ function DeleteRowButton({ elementId, onConfirmed }) {
   );
 }
 
-function ModelTextInput({
-  elementId,
-  className = modelInputClasses,
-  placeholder,
-  value,
-  onValueChange,
-  disabled,
-}) {
+const inputSpans = {
+  key: "col-span-2 sm:col-span-1",
+  value: "col-span-3 order-last sm:col-span-1 sm:order-none",
+};
+
+function ModelTextInput({ elementId, span, placeholder, value, onValueChange, disabled }) {
   return (
     <input
       dir="ltr"
       data-element-id={elementId}
       type="text"
       placeholder={placeholder}
-      className={className}
+      className={joinClassNames(modelInputClasses, inputSpans[span])}
       autoComplete="off"
       disabled={disabled}
       value={value}
@@ -116,7 +116,7 @@ export function ModelHeaders({
             >
               <ModelTextInput
                 elementId="custom-model-header-key-input"
-                className={joinClassNames(modelInputClasses, "col-span-2 sm:col-span-1")}
+                span="key"
                 placeholder={_({
                   id: "F6Go3M" /* Header Key */,
                 })}
@@ -124,7 +124,7 @@ export function ModelHeaders({
                 value={headerRow.key}
                 onValueChange={(key) => updateHeaderRow(index, { key })}
               />
-              <div className="order-last col-span-3 sm:-order-none sm:col-span-1">
+              <Box spanCols="3" spanColsSm="1" order="last" className="sm:-order-none">
                 <SecretInput
                   data-element-id="custom-model-header-value-input"
                   type="text"
@@ -136,7 +136,7 @@ export function ModelHeaders({
                   value={headerRow.value}
                   onChange={(value) => updateHeaderRow(index, { value })}
                 />
-              </div>
+              </Box>
               <DeleteRowButton
                 elementId="custom-model-header-delete-button"
                 onConfirmed={() => removeHeaderRow(index)}
@@ -177,9 +177,19 @@ export function ModelHeaders({
               key={bodyRow.id}
             >
               <HeaderFieldGrid>
-                <select
+                <Field
+                  as="select"
                   data-element-id="custom-model-body-param-type-select"
-                  className={modelInputClasses}
+                  variant="inset"
+                  rounded="xl"
+                  padding="x4"
+                  fullWidth
+                  text="sm"
+                  borderless
+                  h="11"
+                  focusRing="2"
+                  disabledCursor="default"
+                  placeholderOpacity="50"
                   value={bodyRow.type}
                   onChange={(event) => updateBodyRow(index, { type: event.target.value })}
                 >
@@ -188,7 +198,7 @@ export function ModelHeaders({
                       {customParamTypeOption}
                     </option>
                   ))}
-                </select>
+                </Field>
                 <ModelTextInput
                   elementId="custom-model-body-param-key-input"
                   placeholder={_({
@@ -201,10 +211,7 @@ export function ModelHeaders({
               </HeaderFieldGrid>
               <ModelTextInput
                 elementId="custom-model-body-param-value-input"
-                className={joinClassNames(
-                  modelInputClasses,
-                  "col-span-3 order-last sm:col-span-1 sm:order-none",
-                )}
+                span="value"
                 placeholder={_({
                   id: "i-CFi4" /* Property Value */,
                 })}

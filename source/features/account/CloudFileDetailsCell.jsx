@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { TableCell } from "../../shared/ui/TableCell.jsx";
 import { resourceTypes } from "../backup/dataTypes.ts";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
@@ -46,7 +47,7 @@ export function CloudFileDetailsCell({ dataType, item }) {
                 {item.contentType?.startsWith("image") ? (
                   blobURL ? (
                     <div>
-                      <img src={blobURL} className="h-[100px] object-contain" />
+                      <Box as="img" src={blobURL} h="100px" fit="contain" />
                     </div>
                   ) : (
                     <LoadingSpinner />
@@ -64,7 +65,7 @@ export function CloudFileDetailsCell({ dataType, item }) {
                     <Tooltip id={"expired-file" + item.id}>
                       <Stack textSize="xs" space="2" mb="2">
                         <Row justify="start" gap="2">
-                          <WarningTriangleIcon className="w-5 h-5" />
+                          <WarningTriangleIcon size="5" />
                           <Stack weight="medium">
                             <Trans id="lyLs7B" /* Expired File */ />
                           </Stack>
@@ -88,7 +89,9 @@ export function CloudFileDetailsCell({ dataType, item }) {
                     </Tooltip>
                     <WarningTriangleIcon
                       data-tooltip-id={"expired-file" + item.id}
-                      className="shrink-0 text-yellow-500 block"
+                      noShrink
+                      block
+                      tone="yellow-500"
                       width="16"
                       height="16"
                     />

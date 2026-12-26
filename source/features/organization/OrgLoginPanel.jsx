@@ -1,10 +1,8 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { OrgLoginCodeStep } from "./OrgLoginCodeStep.jsx";
 import { SsoConnectionList } from "./SsoConnectionList.jsx";
 import { OrgLoginGoogleButton } from "./OrgLoginGoogleButton.jsx";
 import { LoginOauthButton } from "../authentication/LoginOauthButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-
-import { MUTED_TEXT_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -121,7 +119,7 @@ export function OrgLoginPanel({
             </>
           ) : null}
           {hostConfig.oauthConnections?.length && canChooseLoginMethod ? (
-            <div className={hostConfig.allowLoginWithEmail ? "" : "mt-4"}>
+            <Box mt={hostConfig.allowLoginWithEmail ? undefined : "4"}>
               {hostConfig.allowLoginWithEmail ? (
                 <OrDivider>
                   <Trans id="BzEFor" /* or */ />
@@ -130,7 +128,7 @@ export function OrgLoginPanel({
               {hostConfig.oauthConnections.map((oauthConnection) => (
                 <LoginOauthButton connection={oauthConnection} key={oauthConnection.id} />
               ))}
-            </div>
+            </Box>
           ) : null}
         </div>
       )}
@@ -146,7 +144,8 @@ export function OrgLoginPanel({
           data-element-id="org-login-owner-email-link-container"
           textAlign="center"
           mt="6"
-          className={joinClassNames(MUTED_TEXT_CLASS)}
+          tone="body"
+          textSize="sm"
         >
           <Button
             type="button"
@@ -168,7 +167,7 @@ export function OrgLoginPanel({
       hostConfig.allowLoginWithEmail ||
       hostConfig.allowGoogleLogin ||
       hostConfig.oauthConnections?.length ? null : (
-        <Stack textAlign="center" mt="4" className={joinClassNames(ERROR_NOTICE_CLASS)}>
+        <Stack textAlign="center" mt="4" surface="errorNotice">
           <Trans
             id="_6BsWs" /* There are no login options available. Please contact the admin of this instance for more i... */
           />

@@ -89,3 +89,19 @@ export function CompletedText(props) {
     />
   );
 }
+
+export function OnboardingBarFrame({ followsAppTheme, ...props }) {
+  return (
+    <Box
+      space="4"
+      padding="4"
+      rounded="xl"
+      className={
+        followsAppTheme
+          ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
+          : "text-white bg-[--workspace-color]"
+      }
+      {...props}
+    />
+  );
+}

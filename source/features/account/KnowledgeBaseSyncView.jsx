@@ -28,7 +28,7 @@ export function KnowledgeBaseSyncView({ setActiveView, syncStats, numberFormat, 
         </Heading>
       </Column>
       <MistPanel>
-        <Row className="flex-row" gap="2">
+        <Row direction="row" gap="2">
           <Paragraph leading="none" scale="base" weight="medium">
             <Trans id="7FaY4u" /* Usage */ />
           </Paragraph>

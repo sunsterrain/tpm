@@ -1,6 +1,6 @@
+import { StorageUsageFill } from "./StorageUsageSummaryElements.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { StorageBreakdownBar } from "./AccountElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 export function StorageUsageSummary({ storageBreakdown, limitUsageBytes, syncLoading }) {
   const total = Object.values(storageBreakdown).reduce(
@@ -11,16 +11,9 @@ export function StorageUsageSummary({ storageBreakdown, limitUsageBytes, syncLoa
   return (
     <Stack fullWidth opacity={syncLoading ? "half" : undefined}>
       <StorageBreakdownBar>
-        <Stack
-          rounded="lg"
-          fullHeight
-          className={joinClassNames(
-            usedPercentage > 90
-              ? "bg-red-500"
-              : usedPercentage > 60
-                ? "bg-yellow-500"
-                : "bg-green-500",
-          )}
+        <StorageUsageFill
+          nearlyFull={usedPercentage > 90}
+          gettingFull={usedPercentage > 60}
           style={{
             width: `${Math.min(usedPercentage, 100)}%`,
           }}

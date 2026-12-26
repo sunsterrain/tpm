@@ -27,7 +27,8 @@ export function ResponseMoreMenuItems({ moreMenuItems, close, inlineStartPlace }
         anchor={{
           to: "bottom end",
         }}
-        className="pb-4 !overflow-visible"
+        pb="4"
+        className="!overflow-visible"
       >
         <ResponseMenuCard>
           {moreMenuItems.map((item) => (
@@ -46,8 +47,8 @@ export function ResponseMoreMenuItems({ moreMenuItems, close, inlineStartPlace }
                   data-tooltip-id={item.tooltip ? "global" : undefined}
                   data-tooltip-content={item.tooltip}
                   data-tooltip-place={inlineStartPlace}
+                  minWidth="90px"
                   className={joinClassNames(
-                    "min-w-[90px]",
                     focus
                       ? "bg-slate-900/20 dark:bg-white/20"
                       : "text-slate-900 dark:text-white active:bg-slate-900/25 dark:active:bg-white/25",

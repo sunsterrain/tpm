@@ -36,7 +36,8 @@ export function UnsyncedChatsReminder({ cloudTokenPayload, onReview }) {
           <MiniActionButton
             data-element-id="remind-unsynced-chats-review-button"
             onClick={onReview}
-            className="ms-auto flex-shrink-0"
+            ms="auto"
+            shrinkNone
           >
             <span>
               <Trans id="qIFm9t" /* Review Chats */ />
@@ -48,7 +49,7 @@ export function UnsyncedChatsReminder({ cloudTokenPayload, onReview }) {
               setLastRemindedUnsyncedChats(Date.now());
             }}
           >
-            <CloseIcon className="w-4 h-4" />
+            <CloseIcon size="4" />
           </RemindUnsyncedChatsDismissButton>
         </WrappingRow>
       </Stack>

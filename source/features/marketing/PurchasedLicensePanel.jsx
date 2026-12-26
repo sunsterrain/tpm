@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import {
   UpgradeToPremiumSection,
   PricingChangeLicenseKeyButton,
@@ -22,7 +23,7 @@ export function PurchasedLicensePanel({
   return (
     <UpgradeToPremiumSection as="section">
       <Stack space="2" textSize="sm" textAlign="center">
-        <Heading scale="xl3" className="sm:text-4xl" weight="semibold">
+        <Heading scale="xl3" textSizeSm="4xl" weight="semibold">
           {isPaidLicensePlan ? (
             <Trans id="XZFk-E" /* Upgrade to Premium */ />
           ) : (
@@ -56,7 +57,7 @@ export function PurchasedLicensePanel({
                 0: capitalize(licensePayload?.payload?.plan || "?"),
               }}
               components={{
-                0: <b className="text-green-600 dark:text-green-400" />,
+                0: <Text as="b" tone="positive" />,
               }}
             />
           </div>
@@ -75,7 +76,7 @@ export function PurchasedLicensePanel({
         text="sm"
       >
         <Trans id="FfwaxB" /* Buy another license */ />
-        <ArrowRightIcon className="w-4 h-4" />
+        <ArrowRightIcon size="4" />
       </ThemedButton>
     </UpgradeToPremiumSection>
   );

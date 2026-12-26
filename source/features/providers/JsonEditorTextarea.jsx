@@ -39,11 +39,7 @@ export function JsonEditorTextarea({
         data-element-id="json-editor-textarea"
         type="text"
         placeholder={'{ "max_tokens": 1000 }'}
-        className={
-          hasChanges
-            ? "border-orange-500 dark:border-orange-900/20 focus:ring-orange-500 focus:border-orange-500 "
-            : "border-gray-300 dark:border-white/20 focus:ring-blue-500 focus:border-blue-500 "
-        }
+        hasChanges={hasChanges}
         value={inputText}
         autoComplete="off"
         onChange={(event) => setInputText(event.target.value)}

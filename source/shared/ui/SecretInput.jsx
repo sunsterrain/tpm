@@ -1,3 +1,4 @@
+import { Button } from "./Button.jsx";
 import { tooltip } from "./tooltip.ts";
 import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
@@ -38,15 +39,19 @@ export function SecretInput({
       layout="row"
       align="center"
       gap="3"
-      className={joinClassNames(className)}
+      className={className}
     >
       <Text growToFill truncate>
         ••••••••{getMaskedSecretSuffix(lastSentValue)}
       </Text>
-      <button
+      <Button
         data-element-id="secret-input-change-button"
         type="button"
-        className={toggleClassName}
+        variant="linkHover"
+        weight="medium"
+        scale="sm"
+        fadedWhenDisabled
+        hoverTone="dark blue-300"
         onClick={() =>
           setDraft({
             storedValue: lastSentValue,
@@ -56,7 +61,7 @@ export function SecretInput({
         disabled={disabled}
       >
         <Trans id="o-XJ9D" /* Change */ />
-      </button>
+      </Button>
       {required ? null : (
         <button
           data-element-id="secret-input-remove-button"
@@ -113,7 +118,7 @@ export function SecretInput({
           return updateSecret(event.target.value);
         }}
       />
-      <Row position="absolute" edges="row" className="end-4" gap="2">
+      <Row position="absolute" edges="row" end="4" gap="2">
         {isRevealable ? (
           <button
             data-element-id="secret-input-reveal-button"
@@ -140,10 +145,14 @@ export function SecretInput({
           </button>
         ) : null}
         {autoFocus ? (
-          <button
+          <Button
             data-element-id="secret-input-cancel-button"
             type="button"
-            className={toggleClassName}
+            variant="linkHover"
+            weight="medium"
+            scale="sm"
+            fadedWhenDisabled
+            hoverTone="dark blue-300"
             onClick={() => {
               setDraft(null);
               onChange(draft.storedValue);
@@ -151,7 +160,7 @@ export function SecretInput({
             disabled={disabled}
           >
             <Trans id="dEgA5A" /* Cancel */ />
-          </button>
+          </Button>
         ) : null}
       </Row>
     </Stack>

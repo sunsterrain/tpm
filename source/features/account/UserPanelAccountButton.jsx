@@ -14,7 +14,7 @@ export function UserPanelAccountButton({
     return (
       <UserPanelMenuButton
         data-element-id="user-panel-account-button"
-        icon={<UserOutlineIcon className="h-4 w-4 text-gray-300" />}
+        icon={<UserOutlineIcon size="4" className="text-gray-300" />}
         onClick={onOpenAccount}
       >
         <Trans id="AeXO77" /* Account */ />

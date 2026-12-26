@@ -1,5 +1,6 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { formLabelClasses, modelInputClasses } from "../modelsHelpers.ts";
+import { formLabelClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
@@ -25,11 +26,20 @@ export function CustomModelNameAndIconFields({
         <RequiredLabel className={formLabelClasses}>
           <Trans id="6YtxFj" /* Name */ />
         </RequiredLabel>
-        <input
+        <Field
           data-element-id="custom-model-name-input"
           type="text"
           placeholder={formatExample("Kimi 2.5")}
-          className={modelInputClasses}
+          variant="inset"
+          rounded="xl"
+          padding="x4"
+          fullWidth
+          text="sm"
+          borderless
+          h="11"
+          focusRing="2"
+          disabledCursor="default"
+          placeholderOpacity="50"
           value={modelTitle}
           onChange={(event) => setModelTitle(event.target.value)}
           disabled={locked}

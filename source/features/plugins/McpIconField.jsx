@@ -10,7 +10,7 @@ import { McpIconLabel, McpIconPreview } from "./McpConnectionFormElements.jsx";
 export function McpIconField({ iconURL, setIconURL, disabled }) {
   const { _: translate } = useLingui();
   return (
-    <Row className="flex-row" gap="2">
+    <Row direction="row" gap="2">
       <Row gap="4">
         {iconURL ? (
           <McpIconPreview

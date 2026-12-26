@@ -34,12 +34,13 @@ export function CloudAccountMenu({
           data-element-id="settings-cloud-account-menu-button"
           disabled={isBusy}
         >
-          <MoreVerticalIcon className="w-3.5 h-3.5" />
+          <MoreVerticalIcon size="3.5" />
         </SettingsCloudAccountMenu>
         <AnchoredMenuPanel
           data-element-id="settings-cloud-account-menu"
           anchor="bottom end"
-          className="max-w-[200px] sm:min-w-[200px]"
+          maxWidth="200px"
+          minWidthSm="200px"
         >
           <MenuItem>
             <SyncMenuButton
@@ -47,7 +48,7 @@ export function CloudAccountMenu({
               onClick={addPasskey}
               disabled={isBusy}
             >
-              {isBusy ? <LoadingSpinner /> : <KeyVerticalIcon className="w-4 h-4 shrink-0" />}
+              {isBusy ? <LoadingSpinner /> : <KeyVerticalIcon size="4" noShrink />}
               <Trans id="9iRvvH" /* Add new Passkey */ />
             </SyncMenuButton>
           </MenuItem>
@@ -57,7 +58,7 @@ export function CloudAccountMenu({
               onClick={logOutOtherSessions}
               disabled={isBusy}
             >
-              {isBusy ? <LoadingSpinner /> : <SignOutIcon className="w-4 h-4 shrink-0" />}
+              {isBusy ? <LoadingSpinner /> : <SignOutIcon size="4" noShrink />}
               <Trans id="8EbbNt" /* Log out of other sessions */ />
             </DangerMenuItem>
           </MenuItem>

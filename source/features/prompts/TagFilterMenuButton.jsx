@@ -42,7 +42,7 @@ export function TagFilterMenuButton({ allTags, tagsForFilter, setTagsForFilter, 
             <SelectedTagCount>({tagsForFilter.length})</SelectedTagCount>
           )}
         </InlineRow>
-        <ChevronDownIcon className="ms-2 shrink-0 h-5 w-5" aria-hidden="true" />
+        <ChevronDownIcon size="5" noShrink ms="2" aria-hidden="true" />
       </TagFilterTrigger>
       <TagFilterMenuPanel
         data-element-id="tag-filter-menu"

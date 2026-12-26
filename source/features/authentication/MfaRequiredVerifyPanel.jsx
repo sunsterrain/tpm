@@ -1,7 +1,5 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { MfaProofFields } from "../account/MfaProofFields.jsx";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -30,7 +28,7 @@ export function MfaRequiredVerifyPanel({
     <div data-element-id="mfa-required-verify-panel">
       <MfaShieldIcon aria-hidden="true" />
       <WrappingDialogTitle as="h2">{heading}</WrappingDialogTitle>
-      <Paragraph mb="4" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+      <Paragraph mb="4" mt="1" look="muted">
         {hasLoadedStatus ? (
           activeMethod === "passkey" ? (
             <Trans id="hxKpuw" /* Use your passkey to continue. */ />
@@ -64,17 +62,13 @@ export function MfaRequiredVerifyPanel({
           aria-label={translate({
             id: "yQE2r9" /* Loading */,
           })}
-          className="min-h-[8rem]"
+          minHeight="8rem"
         >
           <LoadingSpinner />
         </CenteredRow>
       )}
       {passkeyIsOnAnotherDevice ? (
-        <Paragraph
-          data-element-id="mfa-required-passkey-elsewhere-note"
-          mt="4"
-          className={joinClassNames(MUTED_TEXT_CLASS)}
-        >
+        <Paragraph data-element-id="mfa-required-passkey-elsewhere-note" mt="4" look="muted">
           {passkeysSupported ? (
             <Trans
               id="UwgguB"

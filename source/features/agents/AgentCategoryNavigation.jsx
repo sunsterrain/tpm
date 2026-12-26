@@ -1,7 +1,6 @@
 import { Root, Viewport } from "@radix-ui/react-scroll-area";
 import { Trans } from "@lingui/react";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import {
   AgentsCategoryNavItem,
@@ -16,23 +15,14 @@ export function AgentCategoryNavigation({ agentCategories, selectedCategory, onS
     <CategoryNavigation>
       <Root className="h-full w-full -ms-3 ps-1" type="hover">
         <Viewport className="h-full w-full">
-          <Column
-            gap="0.5"
-            className="min-h-[600px]"
-            pb="6"
-            data-element-id="static-category-navigation"
-          >
+          <Column gap="0.5" minHeight="600px" pb="6" data-element-id="static-category-navigation">
             {agentCategories.map((category) => (
               <AgentsCategoryNavItem
                 data-element-id="agents-category-nav-item"
                 data-element-key={category.id}
                 onClick={() => onSelect(category.id)}
-                className={joinClassNames(
-                  "max-w-[180px] dark:hover:bg-gray-600/70",
-                  selectedCategory === category.id
-                    ? "bg-blue-100 dark:bg-gray-600/70"
-                    : "hover:bg-gray-200",
-                )}
+                maxWidth="180px"
+                selected={selectedCategory === category.id}
                 aria-current={selectedCategory === category.id || undefined}
                 key={category.id}
               >

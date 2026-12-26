@@ -51,7 +51,9 @@ function SpeechVolumeSettingView() {
           aria-label={i18n._({
             id: "tmbEZW" /* Text-to-speech volume */,
           })}
-          className="transparent cursor-pointer appearance-none"
+          plainLook
+          cursor="pointer"
+          className="transparent"
           min={0}
           max={1}
           step={0.05}

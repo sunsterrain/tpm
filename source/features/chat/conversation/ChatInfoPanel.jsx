@@ -102,7 +102,7 @@ export function ChatInfoPanel({
             id: "mO95sp" /* Close panel */,
           })}
         >
-          <CloseIcon className="h-5 w-5" />
+          <CloseIcon size="5" />
         </ChatInfoCloseButton>
       </ClosePanelRow>
       <ScrollingPane padding="4">

@@ -1,14 +1,14 @@
+import { PluginSettingLabel } from "./PluginUserSettingsFormElements.jsx";
+import { Field } from "../../shared/ui/Field.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SecretInput } from "../../shared/ui/SecretInput.jsx";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { isMaskedSecret } from "../../shared/utils/maskedSecrets.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { BlockFieldLabel } from "../../shared/ui/fields/BlockFieldLabel.jsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.jsx";
 
 const className =
@@ -54,16 +54,12 @@ export function PluginUserSettingsForm({
             key={index}
           >
             <div>
-              <BlockFieldLabel
-                className={joinClassNames(
-                  userSetting.required && !settingsDraft[userSetting.name]
-                    ? "text-red-600 dark:text-red-400"
-                    : "",
-                )}
+              <PluginSettingLabel
+                missing={userSetting.required && !settingsDraft[userSetting.name]}
               >
                 {userSetting.label}
                 {userSetting.required ? " *" : ""}
-              </BlockFieldLabel>
+              </PluginSettingLabel>
               {userSetting.description ? (
                 <Text as="div" scale="xs" tone="soft">
                   {userSetting.description}
@@ -111,11 +107,14 @@ export function PluginUserSettingsForm({
                     }}
                   />
                 ) : (
-                  <input
+                  <Field
                     data-element-id="plugins-user-settings-input"
                     type={userSetting.type || "text"}
                     placeholder={userSetting.placeholder || userSetting.label}
-                    className={className}
+                    variant="inset"
+                    scale="tall"
+                    layout="plain"
+                    rounded="lg"
                     autoComplete="new-password"
                     data-1p-ignore={true}
                     data-lpignore="true"

@@ -28,12 +28,7 @@ export function ReasoningEffortBadge({ effort }) {
         {Array.from({
           length,
         }).map((item, index) => (
-          <ChevronUpIcon
-            className="-my-[4px] first:mt-0 last:mb-0"
-            width="12px"
-            height="12px"
-            key={index}
-          />
+          <ChevronUpIcon my="-4px" firstMt="0" lastMb="0" width="12px" height="12px" key={index} />
         ))}
       </EffortBadgeBars>
     );

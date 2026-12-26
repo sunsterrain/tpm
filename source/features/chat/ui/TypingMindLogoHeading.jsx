@@ -1,5 +1,4 @@
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Box } from "../../../shared/ui/Box.jsx";
 import {
@@ -16,18 +15,16 @@ export function TypingMindLogoHeading({ align = "center" }) {
       pb="6"
       px="4"
       antialiased
-      className={joinClassNames(
-        "@[377px]:pb-8",
-        align === "top" ? "pt-8" : "pt-[calc(50svh-200px)]",
-      )}
+      pt={align === "top" ? "8" : "calc(50svh-200px)"}
+      className="@[377px]:pb-8"
     >
       <LogoHeadingColumn>
         <LogoHeadingRow>
           <LogoHeadingImage src="/logo.png" alt="TypingMind" />
-          <div className="text-3xl md:text-5xl">
+          <Box textSize="3xl" textSizeMd="5xl">
             <WordmarkTyping>Typing</WordmarkTyping>
             <WordmarkMind>Mind</WordmarkMind>
-          </div>
+          </Box>
         </LogoHeadingRow>
         <Box textSize="base" tone="captionGray">
           <Trans id="LyDP_G" /* The best frontend for AI */ />

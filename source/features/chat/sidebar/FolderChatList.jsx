@@ -21,11 +21,7 @@ const ShowMoreChatsRow = ({ depth, folderID, elementID, isAlwaysDark, count, onC
       data-element-id={elementID}
       data-element-key={folderID}
       onClick={onClick}
-      className={
-        isAlwaysDark
-          ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90"
-          : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90"
-      }
+      isAlwaysDark={isAlwaysDark}
     >
       <Trans
         id="d4CyQZ"

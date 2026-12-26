@@ -112,9 +112,9 @@ export const StorageDebug = () => {
           </Box>
         </LargestStorageItemsHeader>
         <Stack overflow="xAuto">
-          <table className="w-full text-xs">
+          <Box as="table" fullWidth textSize="xs">
             <thead>
-              <tr className="bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+              <Box as="tr" tone="grayMuted" fill="grayFaint" className="dark:bg-gray-800">
                 <CompactTableHeaderCell>#</CompactTableHeaderCell>
                 <CompactTableHeaderCell>
                   {i18n._({
@@ -131,7 +131,7 @@ export const StorageDebug = () => {
                     id: "7L01XJ" /* Actions */,
                   })}
                 </CompactTableHeaderCell>
-              </tr>
+              </Box>
             </thead>
             <tbody
               data-element-id="storage-report-item-list"
@@ -147,7 +147,7 @@ export const StorageDebug = () => {
                 />
               ))}
             </tbody>
-          </table>
+          </Box>
         </Stack>
       </LargestStorageItemsCard>
     </StorageDebugPage>

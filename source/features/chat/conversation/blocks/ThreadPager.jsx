@@ -17,7 +17,7 @@ export function ThreadPager({ message, threadIndex, disabled, onSetMessageThread
         }
         disabled={isLocked}
       >
-        <ChevronRightIcon className="w-4 h-4 rotate-180" />
+        <ChevronRightIcon size="4" turn="180" />
       </button>{" "}
       <span>
         {threadIndex + 1}
@@ -35,7 +35,7 @@ export function ThreadPager({ message, threadIndex, disabled, onSetMessageThread
           })
         }
       >
-        <ChevronRightIcon className="w-4 h-4" />
+        <ChevronRightIcon size="4" />
       </button>{" "}
     </ResponseFooterRow>
   );

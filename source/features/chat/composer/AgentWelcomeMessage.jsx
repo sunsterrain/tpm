@@ -1,5 +1,4 @@
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 
 /** One of the welcome messages the agent opens the chat with. */
@@ -16,7 +15,7 @@ export function AgentWelcomeMessage({
   showOpenInCodePen,
 }) {
   return (
-    <Stack rounded="lg" px="4" className={joinClassNames()}>
+    <Stack rounded="lg" px="4">
       <ConversationMessages
         defaultShowAudio={false}
         renderAvatar={renderAvatar}

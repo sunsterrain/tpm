@@ -1,4 +1,3 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.jsx";
 
 /** The text field for renaming a folder. */
@@ -29,12 +28,12 @@ export function FolderTitleInput({
         }
       }}
       onChange={(event) => setInputText(event.target.value)}
-      className={joinClassNames(
-        "px-0.5 py-px ring-2 ring-blue-600 focus:ring-2",
-        resolvedSidebarTheme === "always-dark"
-          ? "text-white bg-gray-900"
-          : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
-      )}
+      py="px"
+      px="0.5"
+      focusRing="2"
+      ring="2"
+      ringLine="blue-600"
+      alwaysDark={resolvedSidebarTheme === "always-dark"}
     />
   );
 }

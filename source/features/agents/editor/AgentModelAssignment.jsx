@@ -38,7 +38,8 @@ export function AgentModelAssignment({
         <CompactSelectField
           data-element-id="agents-editor-model-select"
           variant="ringGrayPlain"
-          className="dark:ring-gray-500 dark:focus:ring-blue-500"
+          focusRing="dark blue-500"
+          className="dark:ring-gray-500"
           value={defaultModel || ""}
           onChange={(event) => {
             const inputValue = event.target.value || null;

@@ -43,12 +43,12 @@ export function SubscriptionPlanSummary({
           <span>
             <Trans id="72c5Qo" /* Total */ />
           </span>
-          <span className="tabular-nums">
+          <Text tabular>
             {formatPaddleAmount(subscriptionTotal, currencyCode)}
             <Text tone="soft" weight="normal">
               {billingIntervalLabel}
             </Text>
-          </span>
+          </Text>
         </PaddleTotalRow>
       </Column>
     </Column>

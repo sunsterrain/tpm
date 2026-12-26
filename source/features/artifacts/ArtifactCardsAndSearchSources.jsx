@@ -1,9 +1,9 @@
+import { DisclosureChevron } from "../../shared/ui/DisclosureChevron.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ClipboardIcon } from "../../shared/icons/ClipboardIcon.jsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
@@ -64,7 +64,7 @@ export function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
         {showsPluginName ? (
           <PluginIcon plugin={plugin} size="regular" />
         ) : (
-          <ModularGridIcon className="h-6 w-6" />
+          <ModularGridIcon size="6" />
         )}
       </ArtifactIconTile>
       <Text minZero grow>
@@ -213,7 +213,9 @@ export function ResponseTruncatedNotice({ message, reason = "answer" }) {
         <Stack weight="semibold" my="2">
           <Trans id="PfQA36" /* Possible workarounds */ />:
         </Stack>
-        <ul className="list-decimal ps-4">{items}</ul>
+        <Box as="ul" ps="4" marker="decimal">
+          {items}
+        </Box>
       </div>
     </PossibleWorkaroundsSection>
   );
@@ -397,7 +399,7 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        {popoverState.openAbove ? null : <div className="h-2" />}
+        {popoverState.openAbove ? null : <Box h="2" />}
         <SourcePopoverCard>
           {popoverState.popupType === "webSearch" ? (
             <WebSearchSourcesList sources={popoverState.sources} compact={true} />
@@ -418,7 +420,7 @@ export function SearchSourcesPopover({ containerRef, webSearchSources, fileAttac
             />
           ) : null}
         </SourcePopoverCard>
-        {popoverState.openAbove ? <div className="h-2" /> : null}
+        {popoverState.openAbove ? <Box h="2" /> : null}
       </Stack>
     );
   }
@@ -467,7 +469,7 @@ export function ArtifactCards({ cards, title }) {
                 })}
               />
             ) : card.type === "tm_image_file" ? (
-              <div className="h-[100px]">
+              <Box h="100px">
                 <AttachmentBlobUrlHook attachment={card}>
                   {({ blobURL }) => (
                     <img
@@ -481,10 +483,12 @@ export function ArtifactCards({ cards, title }) {
                     />
                   )}
                 </AttachmentBlobUrlHook>
-              </div>
+              </Box>
             ) : (
               <>
-                {card.icon ? <img src={card.icon} className="w-8 h-8 m-0 rounded-md" /> : null}
+                {card.icon ? (
+                  <Box as="img" src={card.icon} box="8" rounded="md" flushMargin />
+                ) : null}
                 <Stack truncate>
                   <Stack weight="semibold" truncate>
                     {card.title}
@@ -503,10 +507,10 @@ export function ArtifactCards({ cards, title }) {
             <PluginsResponseCard
               data-element-id="plugins-response-card-link"
               data-element-key={card.id || card.link}
-              className={joinClassNames(
-                "shadow max-w-[300px] hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-md",
-                text,
-              )}
+              maxWidth="300px"
+              shadow="base"
+              hoverShadow="md"
+              className={joinClassNames("hover:bg-gray-50 dark:hover:bg-gray-600", text)}
               href={card.link}
               target="_blank"
               rel="noreferrer noopener"
@@ -518,7 +522,9 @@ export function ArtifactCards({ cards, title }) {
             <PluginsResponseCardItem
               data-element-id="plugins-response-card-item"
               data-element-key={card.id || card.image?.url || card.metadata?.name}
-              className={joinClassNames("shadow max-w-[450px]", text)}
+              shadow="base"
+              maxWidth="450px"
+              className={text}
               key={card.id || index}
             >
               {imgElement}
@@ -536,10 +542,10 @@ function ArtifactStatusIcon({ status }) {
     return <LoadingSpinner className="w-3 h-3 text-blue-500" />;
   }
   if (status === "finished") {
-    return <CheckCircleFilledIcon className="w-3 h-3 text-green-500" />;
+    return <CheckCircleFilledIcon size="3" tone="green-500" />;
   }
   if (status === "error") {
-    return <AlertCircleIcon className="w-3 h-3 text-red-500" />;
+    return <AlertCircleIcon size="3" tone="red-500" />;
   }
   return null;
 }
@@ -579,9 +585,7 @@ export function ToolCodeBlock({ block, content }) {
         type="button"
         onClick={() => setIsExpanded(!isExpanded)}
       >
-        <ChevronRightIcon
-          className={`w-3 h-3 text-gray-400 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
-        />
+        <DisclosureChevron size="3" tone="gray-400" expanded={isExpanded} />
         <IconTile>
           <PluginIcon size="extra-small" plugin={codeExecutionTool} />
         </IconTile>
@@ -624,7 +628,7 @@ export function ToolCodeBlock({ block, content }) {
               }),
             )}
           >
-            <ClipboardIcon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+            <ClipboardIcon size="4" tone="gray-600 | gray-300" />
           </ProviderToolCallCopyButton>
           <ToolCodeText>
             <code>{code}</code>

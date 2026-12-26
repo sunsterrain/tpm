@@ -1,10 +1,9 @@
+import { Button } from "../../../shared/ui/Button.jsx";
 import { NewChatCard } from "./SidebarBeginningPartElements.jsx";
-import { IconTextButton } from "../ui/IconTextButton.jsx";
+import { NewChatButton } from "./NewChatButton.jsx";
 import { i18n } from "@lingui/core";
-import { ChatBubbleIcon } from "../../../shared/icons/ChatBubbleIcon.jsx";
 import { getHueBackgroundColor } from "../../../shared/utils/colors.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { UserProfileImage } from "../../account/UserProfileImage.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { Trans } from "@lingui/react";
@@ -22,17 +21,12 @@ export function SidebarNewChatRow({
 }) {
   return (
     <NewChatCard>
-      <IconTextButton
+      <NewChatButton
         onClick={startNewChat}
         data-element-id="new-chat-button-in-side-bar"
         text={i18n._({
           id: "hIQkLb" /* New chat */,
         })}
-        icon={ChatBubbleIcon}
-        iconPosition="first"
-        size="medium"
-        className="w-full !px-2 @[250px]:!ps-3 @[250px]:!pe-4"
-        textClassName="hidden @[250px]:inline"
         style={{
           backgroundColor: getHueBackgroundColor({
             hue,
@@ -40,21 +34,32 @@ export function SidebarNewChatRow({
         }}
       />
       {isChatFeatureEnabled("yourProfile", hostConfig.chatFeatures) ? (
-        <button
+        <Button
           data-element-id="sidebar-chat-profiles-button"
           onClick={onProfileClick}
-          className={joinClassNames(
-            resolvedSidebarTheme === "always-dark"
-              ? "hover:bg-white/20 focus:bg-white/20"
-              : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
-            "p-1 -m-1 cursor-default group flex items-center justify-center font-medium flex-col focus:outline-none focus:ring-0 rounded-[15px] flex-shrink-0 focus:outline-0 transition-colors",
-          )}
+          layout="rowCenter"
+          rounded="15px"
+          weight="medium"
+          transition="colors"
+          padding="icon"
+          cursor="default"
+          focusOutline="none"
+          group
+          noOutline
+          pull="-1"
+          shrinkNone
+          column
+          focusRingBy="0"
+          hoverFill={resolvedSidebarTheme === "always-dark" ? "white" : "slate-900/15 | white/20"}
+          focusFill={
+            resolvedSidebarTheme === "always-dark" ? "white/20" : "slate-900/15 | white/20"
+          }
         >
           <UserProfileImage className="w-11 h-11 rounded-xl" />
           <ScreenReaderText>
             <Trans id="lO1Uso" /* Chat Profiles */ />
           </ScreenReaderText>
-        </button>
+        </Button>
       ) : null}
       {isWorkspaceBarHidden ? null : (
         <SidebarThemedIconButton

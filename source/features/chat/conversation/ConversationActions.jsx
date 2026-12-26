@@ -10,7 +10,6 @@ import { keyboardShortcuts } from "../../settings/settingsDefaults.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { useLingui } from "@lingui/react";
 import { useKeyboardShortcut } from "../useKeyboardShortcut.ts";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import {
   ItemDataElementIdItemIdButton,
   MessageActionIcon,
@@ -122,10 +121,10 @@ export const ConversationActions = memo(function ConversationActions({
           onClick={() => runAction(item.id)}
           data-element-id={item.dataElementID || item.id}
           data-element-key={item.id}
-          className={joinClassNames(
+          className={
             item.buttonStyle ||
-              "dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
-          )}
+            "dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white"
+          }
           key={item.id}
         >
           <MessageActionIconSlot

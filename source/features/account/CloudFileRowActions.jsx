@@ -21,7 +21,7 @@ export function CloudFileRowActions({
   restoreFiles,
 }) {
   return (
-    <FileTableCell className="min-w-[160px]">
+    <FileTableCell minWidth="160px">
       <Row justify="end" gap="3">
         <Stack position="relative">
           {deletingItemID === item.id ? (

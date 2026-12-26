@@ -1,10 +1,11 @@
+import { FileDropButton } from "./FileDropButton.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ShareIcon } from "../../shared/icons/ShareIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { formatBytes } from "../../shared/utils/text.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -21,7 +22,6 @@ import {
 export function SkillFileUpload({ file, setFile, disabled }) {
   const { _ } = useLingui();
   const inputRef = useRef(null);
-  const [isDraggingOver, setIsDraggingOver] = useState(false);
   const openFilePicker = () => {
     if (!disabled) {
       inputRef.current?.click();
@@ -90,44 +90,24 @@ export function SkillFileUpload({ file, setFile, disabled }) {
               }),
             )}
           >
-            <CloseIcon className="w-4 h-4" />
+            <CloseIcon size="4" />
           </SkillsZipRemoveButton>
         </ChangeRow>
       ) : (
-        <button
+        <FileDropButton
           data-element-id="skills-zip-choose-button"
-          type="button"
           onClick={openFilePicker}
-          onDragOver={(event) => {
-            event.preventDefault();
-            if (!disabled) {
-              setIsDraggingOver(true);
-            }
-          }}
-          onDragLeave={() => setIsDraggingOver(false)}
-          onDrop={(event) => {
-            event.preventDefault();
-            setIsDraggingOver(false);
-            if (!disabled) {
-              selectZipFile(event.dataTransfer.files);
-            }
-          }}
+          onFilesDropped={selectZipFile}
           disabled={disabled}
-          className={
-            "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-6 transition-colors disabled:opacity-60 " +
-            (isDraggingOver
-              ? "border-blue-500 bg-blue-50 dark:bg-blue-500/10"
-              : "border-slate-300 dark:border-white/15 hover:border-slate-400 dark:hover:border-white/25 bg-slate-50 dark:bg-white/5")
-          }
         >
-          <ShareIcon className="w-6 h-6 text-slate-500 dark:text-slate-400" />
+          <ShareIcon size="6" tone="slate-500 | slate-400" />
           <Text scale="sm" weight="medium" tone="heading">
             <Trans id="rOLGwq" /* Click to choose a .skill, .zip, or SKILL.md file */ />
           </Text>
           <Text scale="xs" tone="soft">
             <Trans id="nSLpIe" /* or drag and drop it here */ />
           </Text>
-        </button>
+        </FileDropButton>
       )}
       <Paragraph scale="xs" tone="soft">
         <Trans

@@ -72,14 +72,7 @@ export function McpConnectorTypePicker({
           ],
         },
       ].map((item) => (
-        <ConnectorChoiceCard
-          className={
-            item.id === selectedConnectorType
-              ? "border-blue-500 ring-1 ring-blue-500"
-              : "dark:border-zinc-600 border-gray-200"
-          }
-          key={item.label}
-        >
+        <ConnectorChoiceCard selected={item.id === selectedConnectorType} key={item.label}>
           <ConnectorChoiceHeader>
             <Row justify="start" gap="2">
               <input

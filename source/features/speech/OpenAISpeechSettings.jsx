@@ -110,7 +110,9 @@ export function OpenAISpeechSettings({
               <RangeSlider
                 data-element-id="settings-openai-speech-speed-input"
                 type="range"
-                className="transparent cursor-pointer appearance-none"
+                plainLook
+                cursor="pointer"
+                className="transparent"
                 min={0.25}
                 max={4}
                 step={0.05}

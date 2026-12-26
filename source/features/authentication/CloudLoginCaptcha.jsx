@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
@@ -76,13 +77,16 @@ export function CloudLoginCaptcha({ onVerify, onOff, onError, refreshKey = 0 }) 
           <Trans id="-_yPwB" /* Complete the check below to continue. */ />
         </Paragraph>
       ) : null}
-      <iframe
+      <Box
+        as="iframe"
         ref={iframeRef}
         src={captchaURL.href}
         title={_({
           id: "yHrk88" /* Verification */,
         })}
-        className="block w-full border-0"
+        layout="block"
+        fullWidth
+        borderWidth="0"
         style={{
           height,
         }}

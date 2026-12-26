@@ -98,7 +98,7 @@ export function StripeSubscriptionCard({ subscription }) {
       data-element-key={subscription.id}
       gap="1"
     >
-      <SplitRow className="flex-row" align="start" gap="3">
+      <SplitRow direction="row" align="start" gap="3">
         <TypingMindCloudSection>
           <span>
             {hasSeveralItems ? <Trans id="Ie5XDH" /* TypingMind Cloud */ /> : cloudStoragePlanName}
@@ -113,7 +113,7 @@ export function StripeSubscriptionCard({ subscription }) {
               <Trans id="F6pfE9" /* Active */ />
             </PlanStatusTag>
           ) : (
-            <PlanStatusTag className="bg-gray-500">
+            <PlanStatusTag fill="gray-500">
               {translateSubscriptionStatus({
                 i18n,
                 status,
@@ -166,10 +166,10 @@ export function StripeSubscriptionCard({ subscription }) {
             <span>
               <Trans id="72c5Qo" /* Total */ />
             </span>
-            <span className="tabular-nums">
+            <Text tabular>
               {formatStripeAmount(total, subscriptionItemCurrency)}
               {intervalLabel}
-            </span>
+            </Text>
           </StripeTotalRow>
         </Column>
       ) : null}

@@ -2864,3 +2864,11 @@ Turned every plain logic file into TypeScript and brought the type check from 1,
 User: keep going
 
 Checked that the development server compiles the new files and serves the start page. Packaged `tpm-rebuild-22.zip`. Not built and not compared in a browser. Next: the owner's `npm run test-all`, then components to `.tsx` feature by feature, with real types in place of `any`.
+
+User: there is still code that can be turned into components, like in ModelListRow, ModelList and ModelSelector; these are just examples. Do these have to be reverse engineered before the TypeScript work? Also one test failed (orphans), fix this first.
+
+Fixed the orphan test: the script counted type declaration files. It had shown a hint of this before update 22 and that was missed. Then searched all of `source/` for class strings with conditions and turned them into named components with props, by script where the pattern was regular and by hand for the rest. This goes before the TypeScript step for components, so props are typed once. Packaged `tpm-rebuild-23.zip`. Not built and not compared in a browser. Next: the owner's `npm run test-all`, then components to `.tsx` feature by feature, with real types for `any`.
+
+User: 3 of 9 tests failed on update 23 (landing page, New chat button, sweep). Fix them and post the code here to test again.
+
+The button had lost three classes when it was rewritten by hand in update 23; put back. It caused all differences in `test-editors` and the sweep. The landing page test now brings all three looping demos to their first step before it reads the page. Drew nearly all components before and after to look for other lost classes: none found. Packaged `tpm-rebuild-24.zip`. Not built and not compared in a browser. Next: the owner's `npm run test-all`, then components to `.tsx` feature by feature, with real types for `any`.

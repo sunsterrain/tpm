@@ -69,30 +69,38 @@ export function ResolvedImage({ src, className, ...rest }) {
   );
 }
 
-export function ResolvedImageAndCharacterAvatar({ character, size }) {
-  const avatarURL = character?.avatarURL;
+const avatarSizeClasses = {
+  small: "w-5 h-5 rounded-sm",
+  "rounded-small": "w-5 h-5 rounded-full",
+  "rounded-medium": "w-8 h-8 rounded-full",
+  medium: "w-9 h-9 rounded-md ",
+  default: "w-20 h-20 rounded-lg ",
+  semibig: " w-28 h-28 rounded-lg ",
+  big: "w-32 h-32 rounded-lg ",
+  size10: "w-10 h-10 rounded-full",
+  size16: "w-16 h-16 rounded-full",
+  size3: "w-3 h-3 rounded-full",
+  size7: "w-7 h-7 rounded-full",
+  size4: "w-4 h-4 rounded-full",
+};
+
+const placeholderIconSizeClasses = {
+  small: "w-3 h-3",
+  "rounded-small": "w-3 h-3",
+  "rounded-medium": "w-4 h-4",
+  medium: "w-5 h-5",
+  default: "w-8 h-8",
+  big: "w-8 h-8",
+  size10: "w-5 h-5",
+  size16: "w-8 h-8",
+  size7: "w-4 h-4",
+  size4: "w-2 h-2",
+};
+
+/** Shown for an agent without a picture. */
+function AvatarPlaceholder({ size }) {
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
-  const avatarSizeClass = {
-    small: "w-5 h-5 rounded-sm",
-    "rounded-small": "w-5 h-5 rounded-full",
-    "rounded-medium": "w-8 h-8 rounded-full",
-    medium: "w-9 h-9 rounded-md ",
-    default: "w-20 h-20 rounded-lg ",
-    semibig: " w-28 h-28 rounded-lg ",
-    big: "w-32 h-32 rounded-lg ",
-    size10: "w-10 h-10 rounded-full",
-    size16: "w-16 h-16 rounded-full",
-    size3: "w-3 h-3 rounded-full",
-    size7: "w-7 h-7 rounded-full",
-    size4: "w-4 h-4 rounded-full",
-  }[size || "default"];
-  return avatarURL ? (
-    <ResolvedImage
-      data-element-id="current-character-avatar"
-      src={avatarURL}
-      className={joinClassNames("error-fallback-gray flex-shrink-0 object-cover", avatarSizeClass)}
-    />
-  ) : (
+  return (
     <CenteredRow
       data-element-id="current-character-avatar"
       shrinkNone
@@ -100,25 +108,26 @@ export function ResolvedImageAndCharacterAvatar({ character, size }) {
         resolvedSidebarTheme === "always-dark"
           ? "text-slate-500 bg-slate-200"
           : "text-slate-700 bg-slate-300 dark:text-slate-500 dark:bg-slate-200",
-        avatarSizeClass,
+        avatarSizeClasses[size],
       )}
     >
-      <UserFilledIcon
-        className={joinClassNames(
-          {
-            small: "w-3 h-3",
-            "rounded-small": "w-3 h-3",
-            "rounded-medium": "w-4 h-4",
-            medium: "w-5 h-5",
-            default: "w-8 h-8",
-            big: "w-8 h-8",
-            size10: "w-5 h-5",
-            size16: "w-8 h-8",
-            size7: "w-4 h-4",
-            size4: "w-2 h-2",
-          }[size || "default"],
-        )}
-      />
+      <UserFilledIcon className={placeholderIconSizeClasses[size]} />
     </CenteredRow>
+  );
+}
+
+/** Picture of an agent. `size` also sets how round it is. */
+export function ResolvedImageAndCharacterAvatar({ character, size }) {
+  const avatarSize = size || "default";
+  if (!character?.avatarURL) return <AvatarPlaceholder size={avatarSize} />;
+  return (
+    <ResolvedImage
+      data-element-id="current-character-avatar"
+      src={character.avatarURL}
+      className={joinClassNames(
+        "error-fallback-gray flex-shrink-0 object-cover",
+        avatarSizeClasses[avatarSize],
+      )}
+    />
   );
 }

@@ -38,7 +38,7 @@ export function ArtifactPublicLink({
             readOnly={true}
           />
           <ThemedButton
-            icon={<CopyIcon className="w-4 h-4" width="16px" height="16px" />}
+            icon={<CopyIcon size="4" width="16px" height="16px" />}
             data-element-id="share-artifact-copy-button"
             noShrink
             className="h-10"

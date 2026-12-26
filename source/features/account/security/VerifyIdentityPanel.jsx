@@ -1,8 +1,6 @@
 import { DialogSectionHeading } from "../../../shared/ui/DialogSectionHeading.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { ERROR_NOTICE_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
 import { MutedText } from "../../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import { MfaProofFields } from "../MfaProofFields.jsx";
@@ -51,7 +49,7 @@ export function VerifyIdentityPanel({
       {isRequestingCodes && canSkipProof ? (
         <WrappingRow justify="end" gap="3">
           {error ? (
-            <Stack role="alert" fullWidth className={joinClassNames(ERROR_NOTICE_CLASS)}>
+            <Stack role="alert" fullWidth surface="errorNotice">
               {error}
             </Stack>
           ) : null}

@@ -33,7 +33,9 @@ export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCo
       position="top"
     >
       <Stack space="4">
-        <h1 className="text-xl font-bold">{title}</h1>
+        <Text as="h1" scale="xl" weight="bold">
+          {title}
+        </Text>
         <Column align="start" justify="center" gap="8">
           <Column gap="2">
             {createdAt ? (
@@ -48,9 +50,9 @@ export function ResponseStatsDialog({ open, setOpen, response, modelInfo, showCo
             ) : null}
             {messageCreatedAt ? (
               <Row tone="soft" gap="2">
-                <span className="min-w-[71px]">
+                <Text minWidth="71px">
                   <Trans id="JGvwnU" /* Last used */ />:
-                </span>
+                </Text>
                 <Text weight="medium" tone="strong">
                   {new Date(messageCreatedAt).toLocaleString()}
                 </Text>

@@ -1,12 +1,6 @@
 import { useLingui, Trans } from "@lingui/react";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
-import {
-  LINK_BUTTON_CLASS,
-  DANGER_LINK_CLASS,
-  MUTED_TEXT_CLASS,
-} from "../../shared/ui/AccountFormStyles.ts";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { TermLabel } from "./ui/TermLabel.jsx";
@@ -103,25 +97,25 @@ export function PasskeyManagement({
                     )}
                   </div>
                   {item.canSignIn === false ? (
-                    <div
+                    <Box
                       data-element-id="user-security-passkey-readd-hint"
                       data-element-key={item.id}
-                      className="break-words"
+                      breakWords
                     >
                       <Trans
                         id="QssVEf" /* To sign in with this passkey without an email code, add a new passkey, then remove this on... */
                       />
-                    </div>
+                    </Box>
                   ) : null}
                   {item.usableHere ? null : (
-                    <div className="break-words">
+                    <Box breakWords>
                       <Trans
                         id="ZxKZCn"
                         /* Works only at {0} */ values={{
                           0: item.domain,
                         }}
                       />
-                    </div>
+                    </Box>
                   )}
                 </Stack>
                 <Row noShrink gap="4">
@@ -135,13 +129,14 @@ export function PasskeyManagement({
                         0: item.name,
                       },
                     })}
-                    className="-my-2.5 py-2.5"
+                    py="2.5"
+                    my="-2.5"
                     onClick={() => onRename(item)}
                   >
                     <Trans id="2wxgft" /* Rename */ />
                   </TextLinkButton>
                   {canRemove ? (
-                    <button
+                    <Button
                       type="button"
                       data-element-id="user-security-passkey-remove-button"
                       data-element-key={item.id}
@@ -151,11 +146,13 @@ export function PasskeyManagement({
                           0: item.name,
                         },
                       })}
-                      className={joinClassNames(DANGER_LINK_CLASS, "-my-2.5 py-2.5")}
+                      variant="dangerLink"
+                      py="2.5"
+                      my="-2.5"
                       onClick={() => onRemove(item)}
                     >
                       <Trans id="t_YqKh" /* Remove */ />
-                    </button>
+                    </Button>
                   ) : null}
                 </Row>
               </SecuritySettingRow>
@@ -163,11 +160,7 @@ export function PasskeyManagement({
           </List>
         ) : null}
         {addPasskeyHint ? (
-          <Paragraph
-            data-element-id="user-security-passkey-unavailable"
-            mt="2"
-            className={joinClassNames(MUTED_TEXT_CLASS)}
-          >
+          <Paragraph data-element-id="user-security-passkey-unavailable" mt="2" look="muted">
             {addPasskeyHint}
           </Paragraph>
         ) : (
@@ -177,10 +170,12 @@ export function PasskeyManagement({
             layout="inlineRow"
             gap="1"
             py="2.5"
-            className={joinClassNames("mt-2 -mb-2.5", LINK_BUTTON_CLASS)}
+            variant="textLink"
+            mt="2"
+            mb="-2.5"
             onClick={onAdd}
           >
-            <PlusIcon className="h-4 w-4" aria-hidden="true" />
+            <PlusIcon size="4" aria-hidden="true" />
             <Trans id="Oa4IM-" /* Add a passkey */ />
           </Button>
         )}

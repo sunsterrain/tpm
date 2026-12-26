@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { ResponsiveTitleBar } from "../../shared/ui/layout/ResponsiveTitleBar.jsx";
 import { KnowledgeBaseHeading, CloudLoginPrompt } from "./FilesElements.jsx";
@@ -47,7 +48,7 @@ export function KnowledgeBaseFilesHeader({
       {cloudTokenPayload ? (
         <>
           {connectorsFrameURL ? (
-            <iframe className="flex-grow border-t border-gray-200" src={connectorsFrameURL} />
+            <Box as="iframe" borderTop line="light" growWide src={connectorsFrameURL} />
           ) : (
             <CenteredRow fullWidth fullHeight>
               {isLoading ? <LoadingSpinner /> : null}
@@ -61,9 +62,12 @@ export function KnowledgeBaseFilesHeader({
         </>
       ) : (
         <Column align="center" justify="center" growWide>
-          <img
+          <Box
+            as="img"
             src="/assets/kb-connections-small.png"
-            className="w-full max-w-[467px] aspect-[895/467]"
+            fullWidth
+            maxWidth="467px"
+            aspect="895/467"
           />
           <CenteredDialogText>
             <Stack my="4" tone="captionGray" space="2">

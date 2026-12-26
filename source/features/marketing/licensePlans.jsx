@@ -13,7 +13,7 @@ export const licensePlans = [
     featuresHeading: {
       id: "qbgW-C" /* Highlights */,
     },
-    icon: <StandardIcon className="w-6 h-6 shrink-0 text-purple-500 dark:text-purple-400" />,
+    icon: <StandardIcon size="6" noShrink className="text-purple-500 dark:text-purple-400" />,
     price: 39,
     paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_STANDARD_PRICE_ID,
     features: [
@@ -62,7 +62,7 @@ export const licensePlans = [
     featuresHeading: {
       id: "rlIAuV" /* Everything from Standard, plus */,
     },
-    icon: <ExtendedIcon className="w-6 h-6 shrink-0 text-yellow-500 dark:text-yellow-400" />,
+    icon: <ExtendedIcon size="6" noShrink tone="yellow-500" className="dark:text-yellow-400" />,
     price: 79,
     paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_EXTENDED_PRICE_ID,
     features: [
@@ -114,7 +114,7 @@ export const licensePlans = [
     featuresHeading: {
       id: "Uawwp7" /* Everything from Extended, plus */,
     },
-    icon: <PremiumIcon className="w-6 h-6 shrink-0 text-sky-500 dark:text-sky-400" />,
+    icon: <PremiumIcon size="6" noShrink className="text-sky-500 dark:text-sky-400" />,
     paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_PREMIUM_PRICE_ID,
     features: [
       {

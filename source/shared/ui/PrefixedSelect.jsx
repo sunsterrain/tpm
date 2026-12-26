@@ -55,7 +55,7 @@ export function PrefixedSelect({
       </select>
     </Label>
   ) : (
-    <SelectSection className={joinClassNames(containerClassName)}>
+    <SelectSection className={containerClassName}>
       <select
         className={joinClassNames(
           "bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 focus:ring-blue-600 focus:ring-2 border-none rounded-xl h-11 w-full min-w-0 truncate appearance-none px-4 pe-8",

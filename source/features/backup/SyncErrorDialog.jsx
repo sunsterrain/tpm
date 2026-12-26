@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { useLastDismissedSyncErrorAt } from "./syncPreferences.ts";
 import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
@@ -45,7 +46,7 @@ export function SyncErrorDialog({ onOpenSync }) {
       showCloseButton={false}
     >
       <DialogHeading>
-        <span className="me-1">⚠️</span>
+        <Text me="1">⚠️</Text>
         <span>
           <Trans id="O7hKeS" /* You have unsynced changes */ />
         </span>

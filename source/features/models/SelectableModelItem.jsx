@@ -8,7 +8,6 @@ import {
 import { Row } from "../../shared/ui/Row.jsx";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans, useLingui } from "@lingui/react";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ModelCapabilityIndicators } from "./ModelCapabilityIndicators.jsx";
@@ -42,7 +41,7 @@ export function SelectableModelItem({
           defaultURL={modelInfo.iconUrl}
           size="rounded-small"
         />
-        <Column gap="1" grow minZero className={joinClassNames()}>
+        <Column gap="1" grow minZero>
           <Row align="start" gap="1">
             <ModelListTitle title={modelInfo.title}>{modelInfo.title}</ModelListTitle>
             {isRecentlyReleased ? (
@@ -58,7 +57,7 @@ export function SelectableModelItem({
                   }),
                 )}
               >
-                <CheckIcon className="w-2.5 h-2.5" />
+                <CheckIcon size="2.5" />
               </ModelEnabledMark>
             ) : null}
           </Row>

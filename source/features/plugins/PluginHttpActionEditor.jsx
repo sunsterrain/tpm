@@ -7,9 +7,7 @@ import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { httpMethodOptions } from "./pluginsHelpers.ts";
-import { CARD_BORDER_CLASS, INLINE_CODE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
@@ -75,17 +73,14 @@ export function PluginHttpActionEditor({
   };
   const methodHasBody = (inputValue) => ["POST", "PUT", "PATCH"].includes(inputValue);
   return (
-    <Stack space="4" padding="4" className={joinClassNames(CARD_BORDER_CLASS)}>
+    <Stack space="4" padding="4" surface="borderedCard">
       <MutedText>
         <div>
           <Trans id="TJCWpw" /* Available variables */ />
           {":"}{" "}
           {variables.length
             ? variables.map((variable) => (
-                <code
-                  className={joinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
-                  key={variable}
-                >{`{${variable}}`}</code>
+                <Text as="code" look="inlineCode" mx="0.5" key={variable}>{`{${variable}}`}</Text>
               ))
             : _({
                 id: "DzGwzA" /* (No variables) */,
@@ -169,13 +164,7 @@ export function PluginHttpActionEditor({
       ) : null}
       <WrappingRow align="center" gapX="4" gapY="2">
         <ThemedButton
-          icon={
-            isTesting ? (
-              <LoadingSpinner className="w-4 h-4" />
-            ) : (
-              <ArrowRightIcon className="w-4 h-4" />
-            )
-          }
+          icon={isTesting ? <LoadingSpinner className="w-4 h-4" /> : <ArrowRightIcon size="4" />}
           data-element-id="plugins-action-test-button"
           onClick={() => {
             runTest();

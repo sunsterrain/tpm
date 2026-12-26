@@ -34,7 +34,7 @@ export function ChatFilterOptions({
         value={searchText}
         onChange={(event) => setSearchText(event.target.value)}
       />
-      <Stack className="max-h-[260px]" overflow="yAuto" scrollbar>
+      <Stack maxHeight="260px" overflow="yAuto" scrollbar>
         {filteredModels.length > 0 ? (
           <ChatFilterChecklist
             title={<Trans id="__nm2_" /* Models */ />}

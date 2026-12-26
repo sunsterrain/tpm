@@ -15,17 +15,19 @@ export function FeatureCard({
 }) {
   return (
     <FeatureCardFrame
-      className={joinClassNames("rounded-[23px] border-slate-300 hover:shadow-lg", className)}
+      rounded="23px"
+      hoverShadow="lg"
+      className={joinClassNames("border-slate-300", className)}
     >
       <FeatureCardContent>
-        <Stack grow className={joinClassNames(contentSectionClassName)}>
+        <Stack grow className={contentSectionClassName}>
           {children}
         </Stack>
-        <Column gap="1" padding="4" className={joinClassNames(titleSectionClassName)}>
+        <Column gap="1" padding="4" className={titleSectionClassName}>
           <Stack
             textAlign="start"
             weight="medium"
-            className={joinClassNames(titleClassName || "text-lg sm:text-xl")}
+            className={titleClassName || "text-lg sm:text-xl"}
           >
             {title}
           </Stack>

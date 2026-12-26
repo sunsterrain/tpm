@@ -25,7 +25,7 @@ export function ResponseScrollButtons({ responses, activeResponseIndex, onShow }
             }),
           )}
         >
-          <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+          <ChevronLeftIcon size="5" tone="gray-600 | gray-300" />
         </FloatingArrowButton>
       ) : (
         <div />
@@ -40,7 +40,7 @@ export function ResponseScrollButtons({ responses, activeResponseIndex, onShow }
             }),
           )}
         >
-          <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+          <ChevronRightIcon size="5" tone="gray-600 | gray-300" />
         </FloatingArrowButton>
       ) : (
         <div />

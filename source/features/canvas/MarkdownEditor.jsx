@@ -21,7 +21,6 @@ import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.ts";
 import { ImageNode } from "./ImageNode.jsx";
 import { CustomBlockNode } from "./CustomBlockNode.ts";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { EditorToolbar } from "./EditorToolbar.jsx";
@@ -89,7 +88,7 @@ export const MarkdownEditor = ({
   const [editorKey, setEditorKey] = useState(0);
   return (
     <Column
-      className={joinClassNames(className)}
+      className={className}
       onKeyDownCapture={(event) => {
         event.stopPropagation();
         if (isRaw && (event.metaKey || event.ctrlKey) && !event.altKey) {

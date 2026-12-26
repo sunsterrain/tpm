@@ -57,7 +57,7 @@ export function ModelListToolbar({
               </MoreActionsTrigger>
               <MoreActionsPanel data-element-id="models-list-more-actions-menu-items" modal={false}>
                 <ListMenuItem
-                  icon={<SortDescendingIcon className="w-5 h-5" />}
+                  icon={<SortDescendingIcon size="5" />}
                   data-element-id="models-list-reorder-menu-item"
                   onClick={() => {
                     setShowHandle(true);
@@ -69,7 +69,7 @@ export function ModelListToolbar({
                   </Text>
                 </ListMenuItem>
                 <ListMenuItem
-                  icon={<ListLayoutIcon className="w-5 h-5" />}
+                  icon={<ListLayoutIcon size="5" />}
                   data-element-id="models-list-bulk-select-menu-item"
                   onClick={() => {
                     setIsSelectingMultiple(true);

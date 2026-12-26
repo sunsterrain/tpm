@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { FolderChoiceButton } from "./FolderSelectDialogElements.jsx";
 import { FolderDepthLines } from "./FolderDepthLines.jsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
@@ -33,14 +33,14 @@ export function FolderSelectDialog({
       <Column
         data-element-id="folder-select-list"
         mt="4"
-        className="max-h-[calc(100vh-400px)]"
+        maxHeight="calc(100vh-400px)"
         overflow="yAuto"
       >
         <FolderSelectRootButton
           data-element-id="folder-select-root-button"
           onClick={() => updateOpen("ROOT")}
         >
-          <InlineRow fullWidth className="space-x-2">
+          <InlineRow fullWidth spaceX="2">
             <FolderChoiceIcon />
             <Text truncate minZero>
               <Trans id="8uJpao" /* (Root) */ />
@@ -59,15 +59,10 @@ export function FolderSelectDialog({
               key={folder.id}
             >
               <FolderDepthLines depth={folder.depth} />
-              <button
+              <FolderChoiceButton
                 data-element-id="folder-select-folder-button"
                 disabled={isDisabled}
-                className={joinClassNames(
-                  "duration-300 py-2 pe-2 rounded-md text-start relative w-full",
-                  isDisabled
-                    ? "opacity-50 cursor-not-allowed"
-                    : "hover:bg-black/10 dark:hover:bg-white/20 cursor-default",
-                )}
+                isDisabled={isDisabled}
                 onClick={() => {
                   if (!isDisabled) {
                     updateOpen(folder.id);
@@ -77,7 +72,7 @@ export function FolderSelectDialog({
                   paddingInlineStart: `calc(0.5rem + ${16 * folder.depth}px)`,
                 }}
               >
-                <InlineRow fullWidth className="space-x-2">
+                <InlineRow fullWidth spaceX="2">
                   <FolderChoiceIcon />
                   <Text truncate minZero>
                     {localizeExamplesFolderTitle(folder) ||
@@ -86,7 +81,7 @@ export function FolderSelectDialog({
                       })}
                   </Text>
                 </InlineRow>
-              </button>
+              </FolderChoiceButton>
             </FolderSelectItem>
           );
         })}

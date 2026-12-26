@@ -1,6 +1,6 @@
+import { PlanFeatureTitle } from "./PlansRenderBuyButtonElements.jsx";
 import { planFeatures } from "./planFeatures.ts";
 import { PRICING_TOOLTIP_ID } from "./PricingTooltip.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { TableCell } from "../../shared/ui/TableCell.jsx";
@@ -46,15 +46,26 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
             <TableHeader
               px="2"
               py="3"
-              className={joinClassNames("w-2/5 sm:px-3", STICKY_HEADER_CLASS)}
+              position="sticky"
+              fill="white"
+              layer="10"
+              insetTo="top"
+              w="2/5"
+              pxSm="3"
+              className="dark:bg-[#09090b]"
             />
             {plans.map((plan) => (
               <PlanHeaderCell
-                className={joinClassNames("sm:px-3", STICKY_HEADER_CLASS)}
+                position="sticky"
+                fill="white"
+                layer="10"
+                insetTo="top"
+                pxSm="3"
+                className="dark:bg-[#09090b]"
                 key={plan.id}
               >
                 <Stack space="2">
-                  <Stack textSize="sm" className="sm:text-base" weight="semibold">
+                  <Stack textSize="sm" textSizeSm="base" weight="semibold">
                     {plan.name}
                   </Stack>
                   {renderBuyButton ? renderBuyButton(plan) : null}
@@ -74,18 +85,14 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
               const rowBorderClass = index ? "border-t border-slate-100 dark:border-zinc-800" : "";
               return (
                 <tr key={feature.name.id}>
-                  <PlanFeatureCell className={joinClassNames("sm:px-4 sm:py-3", rowBorderClass)}>
-                    <span
+                  <PlanFeatureCell pxSm="4" pySm="3" className={rowBorderClass}>
+                    <PlanFeatureTitle
                       data-tooltip-id={feature.tooltip ? PRICING_TOOLTIP_ID : undefined}
                       data-tooltip-content={feature.tooltip ? i18n._(feature.tooltip) : undefined}
-                      className={
-                        feature.tooltip
-                          ? "underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
-                          : ""
-                      }
+                      explained={feature.tooltip}
                     >
                       {i18n._(feature.name)}
-                    </span>
+                    </PlanFeatureTitle>
                   </PlanFeatureCell>
                   {COMPARED_PLAN_IDS.map((planID) => (
                     <TableCell
@@ -93,7 +100,9 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                       layout="center"
                       px="2"
                       py="2.5"
-                      className={joinClassNames("sm:px-3 sm:py-3", rowBorderClass)}
+                      pxSm="3"
+                      pySm="3"
+                      className={rowBorderClass}
                     >
                       <PlanFeatureAvailability isIncluded={feature[planID]} />
                     </TableCell>

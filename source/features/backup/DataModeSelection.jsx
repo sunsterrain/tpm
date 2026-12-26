@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { LocalOnlyModeStep } from "./LocalOnlyModeStep.jsx";
 
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
@@ -83,9 +84,9 @@ export function DataModeSelection({
   return (
     <div>
       <fieldset>
-        <legend className="text-lg font-bold text-center">
+        <Text as="legend" scale="lg" weight="bold" layout="center">
           <Trans id="KrokRF" /* Choose how your data is stored */ />
-        </legend>
+        </Text>
         <DataModeListRadioGroup
           data-element-id="data-mode-list"
           value={dataMode}
@@ -143,7 +144,7 @@ export function DataModeSelection({
               onCloudSyncDone();
             }}
           />
-          <hr className="my-4 border-gray-200 dark:border-gray-700" />
+          <Box as="hr" line="gray" my="4" />
           <BulletList>
             <li>
               <Trans

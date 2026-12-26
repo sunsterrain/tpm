@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { AgentActionButton } from "./AgentActionButton.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 
@@ -51,7 +52,9 @@ export function AgentCard({
         </Stack>
         <Column align="start" justify="start" gap="1">
           <AgentCardTitleRow>
-            <div className="line-clamp-1 [unicode-bidi:plaintext]">{character.title}</div>
+            <Box lineClamp="1" className="[unicode-bidi:plaintext]">
+              {character.title}
+            </Box>
             {character.premium && !canUsePremiumAgents ? (
               <Text
                 {...tooltip(
@@ -62,7 +65,7 @@ export function AgentCard({
                 tone="warning"
                 ms="auto"
               >
-                <LockFilledIcon className="h-4 w-4 shrink-0" />
+                <LockFilledIcon size="4" noShrink />
               </Text>
             ) : null}
           </AgentCardTitleRow>

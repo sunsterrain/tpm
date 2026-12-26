@@ -38,7 +38,8 @@ export function ClearOutputSettingsButton({
       outlineColor="blue"
       justify="center"
       leading="normal"
-      className="hover:bg-blue-600/20 active:bg-blue-600/25 ring-inset dark:ring-blue-400 items-center gap"
+      ringBy="inset"
+      className="hover:bg-blue-600/20 active:bg-blue-600/25 dark:ring-blue-400 items-center gap"
     >
       <Trans id="L-rMC9" /* Reset to default */ />
     </Button>

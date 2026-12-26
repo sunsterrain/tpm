@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import {
@@ -10,12 +11,13 @@ import {
 
 export function DiscountRibbon({ percent, className }) {
   return (
-    <div
-      className={joinClassNames(
-        className,
-        "-scale-x-100 sm:scale-x-100",
-        "pointer-events-none w-[46px] select-none lg:w-[58px]",
-      )}
+    <Box
+      clickThrough
+      w="46px"
+      unselectable
+      wLg="58px"
+      scaleToSm="x-100"
+      className={joinClassNames("-scale-x-100", className)}
     >
       <RibbonTopCorner />
       <RibbonFold />
@@ -30,6 +32,6 @@ export function DiscountRibbon({ percent, className }) {
           <Trans id="ZLR4Iz" /* OFF */ />
         </OffCard>
       </DiscountRibbonFrame>
-    </div>
+    </Box>
   );
 }

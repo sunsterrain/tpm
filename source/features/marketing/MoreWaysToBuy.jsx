@@ -39,9 +39,9 @@ export function MoreWaysToBuy({ handleRememberPageLocale, localizeHref }) {
             sm: 4,
           }}
         >
-          <div className="contents sm:block sm:space-y-2">
+          <Box spaceSm="2" display="contents" displaySm="block">
             <Column gap="2">
-              <ApiKeyIcon className="w-5 h-5 text-green-600 dark:text-green-400" />
+              <ApiKeyIcon size="5" tone="green-600 | green-400" />
               <BulkLicenseHeading>
                 <Trans id="HttmMg" /* Bulk license */ />
               </BulkLicenseHeading>
@@ -56,7 +56,7 @@ export function MoreWaysToBuy({ handleRememberPageLocale, localizeHref }) {
                 }}
               />
             </SharedLicenseNote>
-          </div>
+          </Box>
           <WrappingRowBox>
             <LicenseDiscountRow>
               <LicenseDiscountText>
@@ -91,7 +91,7 @@ export function MoreWaysToBuy({ handleRememberPageLocale, localizeHref }) {
         </BulkLicenseGrid>
         <ForTeamsColumn>
           <Stack space="2">
-            <UserGroupIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <UserGroupIcon size="5" tone="blue-600 | blue-400" />
             <ForTeamsHeading>
               {"TypingMind "}
               <Trans id="Ank_43" /* for Teams */ />

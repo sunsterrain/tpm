@@ -10,7 +10,8 @@ export function MfaLogOutRow({ isSigningOut, onLogOut }) {
       <TextLinkButton
         type="button"
         data-element-id="mfa-required-log-out-button"
-        className="-my-2.5 py-2.5"
+        py="2.5"
+        my="-2.5"
         disabled={isSigningOut}
         onClick={onLogOut}
       >

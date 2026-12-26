@@ -2,7 +2,7 @@ import { SvgIcon } from "../../../shared/ui/SvgIcon.jsx";
 
 export function AssistantTypingIcon() {
   return (
-    <SvgIcon className="h-5 w-5" viewBox="0 0 24 24">
+    <SvgIcon size="5" viewBox="0 0 24 24">
       <rect
         className="opacity-animation"
         x="6"

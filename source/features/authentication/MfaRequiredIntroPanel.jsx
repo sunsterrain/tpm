@@ -1,6 +1,4 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { MfaShieldIcon } from "./ui/MfaShieldIcon.jsx";
@@ -19,7 +17,7 @@ export function MfaRequiredIntroPanel({
     <div data-element-id="mfa-required-intro-panel">
       <MfaShieldIcon aria-hidden="true" />
       <WrappingDialogTitle as="h2">{heading}</WrappingDialogTitle>
-      <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+      <Paragraph mt="1" look="muted">
         {canAddPasskeyHere ? (
           <Trans
             id="uiB1qy"

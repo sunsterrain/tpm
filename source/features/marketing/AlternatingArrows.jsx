@@ -1,7 +1,6 @@
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 import { useEffect, useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { DemoMessageBubble } from "./ui/DemoMessageBubble.jsx";
@@ -55,7 +54,7 @@ export const AlternatingArrows = () => {
             fill={side === "left" ? "inkMid" : "white"}
             pulse={side === "left"}
           >
-            <ChevronLeftIcon className="w-4 h-4" />
+            <ChevronLeftIcon size="4" />
           </Text>
           <span>
             {side === "left" ? 1 : 2}
@@ -68,7 +67,7 @@ export const AlternatingArrows = () => {
             fill={side === "right" ? "inkMid" : "white"}
             pulse={side === "right"}
           >
-            <ChevronRightIcon className="w-4 h-4" />
+            <ChevronRightIcon size="4" />
           </Text>
         </AssistantNameRow>
         <DemoMessageBubble mt="2">
@@ -93,7 +92,9 @@ export const AlternatingArrows = () => {
               skeleton
               rounded="full"
               fill="inkFaint"
-              className={joinClassNames("h-2", side === "left" ? "w-3/4" : "w-full")}
+              h="2"
+              w={side === "left" ? "3/4" : undefined}
+              fullWidth={!(side === "left")}
             />{" "}
           </DemoTextColumn>
         </DemoMessageBubble>

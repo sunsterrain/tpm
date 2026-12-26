@@ -8,14 +8,14 @@ import { Row } from "../../shared/ui/Row.jsx";
 export function ModelPricingDetails({ modelInfo, modelPricingEntry, translate }) {
   return (
     <PricingGrid>
-      <Paragraph tone="body" className="col-span-1">
+      <Paragraph tone="body" spanCols="1">
         <Trans id="aHCEmh" /* Pricing */ />
-        <span className="text-[11px]">
+        <Text scale="fine">
           {" "}
           <span dir="auto">
             <Trans id="QRzxq5" /* /1M tokens */ />
           </span>
-        </span>
+        </Text>
       </Paragraph>
       <Text as="div" tone="strong" weight="medium">
         {modelInfo?.source ? (

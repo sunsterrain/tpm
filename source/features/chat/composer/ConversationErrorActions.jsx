@@ -39,7 +39,7 @@ export function ConversationErrorActions({
         </PrimaryPillButton>
       ) : agentErrorType === "agent_not_found" ? (
         <PrimaryPillButton
-          icon={<CloseIcon className="w-4 h-4" />}
+          icon={<CloseIcon size="4" />}
           data-element-id="chat-error-remove-agent-button"
           onClick={() => {
             clearErrors();

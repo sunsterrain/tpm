@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { Trans } from "@lingui/react";
@@ -8,8 +9,11 @@ export function LoginOauthButton({ connection }) {
       <ThemedButton
         icon={
           connection.iconURL ? (
-            <img
-              className="w-5 h-5 rounded-full overflow-hidden"
+            <Box
+              as="img"
+              box="5"
+              rounded="full"
+              overflow="hidden"
               src={connection.iconURL}
               alt={connection.name}
             />

@@ -372,6 +372,3 @@ export const KEYBOARD_SHORTCUT_LETTERS = [
   "Y",
   "Z",
 ];
-
-export const adminTableHeaderClasses =
-  "font-semibold px-3 py-3.5 text-sm text-slate-900 dark:text-white";

@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { useState } from "react";
 import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.jsx";
 import { HelpCircleIcon } from "../../shared/icons/libraryIcons.ts";
@@ -31,12 +32,13 @@ export function AdminSupportMenu({ link, compact }) {
         <DialogHeading scale="xl2" mb="10" weight="bold">
           <Trans id="GNJ1kd" /* Help & Support */ />
         </DialogHeading>
-        <iframe
+        <Box
+          as="iframe"
           src={link}
           style={{
             height: 600,
           }}
-          className="w-full"
+          fullWidth
         />
       </AppDialog>
     </div>

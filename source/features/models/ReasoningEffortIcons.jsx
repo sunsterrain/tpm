@@ -11,16 +11,11 @@ export function CountIcon({ count, icon }) {
     return <BoltPlusIcon width="18px" height="18px" />;
   }
   return (
-    <InlineRow column className="w-[18px]">
+    <InlineRow column w="18px">
       {Array.from({
         length: count,
       }).map((item, index) => (
-        <ChevronUpIcon
-          className="-my-[8px] first:mt-0 last:mb-0"
-          width="12px"
-          height="12px"
-          key={index}
-        />
+        <ChevronUpIcon my="-8px" firstMt="0" lastMb="0" width="12px" height="12px" key={index} />
       ))}
     </InlineRow>
   );

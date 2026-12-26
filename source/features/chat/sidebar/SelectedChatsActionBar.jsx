@@ -1,7 +1,7 @@
+import { SelectionActionLabel } from "./SelectedChatsActionBarElements.jsx";
 import { BulkActionMenuItem } from "./BulkActionMenuItem.jsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.jsx";
 import { SidebarBulkActionMenu } from "./SidebarBeginningPartElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { Trans } from "@lingui/react";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
@@ -33,34 +33,24 @@ export function SelectedChatsActionBar({
       <SidebarBulkActionMenu
         data-element-id="sidebar-bulk-action-menu-button"
         disabled={!selectedChatIDs.length}
-        className={joinClassNames(
-          "ps-3.5 leading-tight",
-          resolvedSidebarTheme === "always-dark"
-            ? "hover:bg-gray-500 disabled:border-neutral-600 disabled:text-neutral-500 border-slate-600 text-white hover:bg-white/20 active:bg-white/25"
-            : "text-slate-900 border-slate-400 hover:bg-slate-900/10 active:bg-slate-900/15 disabled:text-neutral-400 disabled:border-neutral-300 dark:disabled:border-neutral-600 dark:disabled:text-neutral-500 dark:border-slate-600 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25",
-        )}
+        ps="3.5"
+        leading="tight"
+        alwaysDark={resolvedSidebarTheme === "always-dark"}
       >
         <InlineRow gap="0.5">
           <Trans id="s68EDj" /* Bulk Action */ />
-          <span
-            className={joinClassNames(
-              "text-sm font-medium leading-tight",
-              resolvedSidebarTheme === "always-dark"
-                ? "group-disabled:text-neutral-500 text-slate-400 "
-                : "text-slate-400 group-disabled:text-neutral-300 dark:group-disabled:text-neutral-500 dark:text-slate-400 ",
-            )}
-          >
+          <SelectionActionLabel alwaysDark={resolvedSidebarTheme === "always-dark"}>
             ({selectedChatIDs.length})
-          </span>
+          </SelectionActionLabel>
         </InlineRow>
-        <ChevronDownIcon className="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true" />
+        <ChevronDownIcon size="18px" shrinkNone aria-hidden="true" />
       </SidebarBulkActionMenu>
       <PopTransition>
         <AccountMenuPanel
           data-element-id="sidebar-bulk-action-menu"
           modal={false}
           placement="belowStart"
-          className="end-0"
+          end="0"
         >
           <Stack px="1" py="1">
             <BulkActionMenuItem

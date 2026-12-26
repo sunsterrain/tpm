@@ -55,7 +55,7 @@ export function CloudStorageLimitDialog({ data, setData, onReviewStorage, onCont
             data-element-id="cloud-storage-limit-back-button"
             onClick={() => setWide(false)}
           >
-            <ChevronLeftIcon className="w-4 h-4" />
+            <ChevronLeftIcon size="4" />
             <Trans id="iH8pgl" /* Back */ />
           </CloudStorageLimitBackButton>
           <CloudStoragePlans showExpandControl={false} />
@@ -64,7 +64,7 @@ export function CloudStorageLimitDialog({ data, setData, onReviewStorage, onCont
         <Column gap="4">
           <Row gap="3">
             <StorageWarningTile>
-              <SmallWarningTriangleIcon className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+              <SmallWarningTriangleIcon size="5" className="text-orange-600 dark:text-orange-400" />
             </StorageWarningTile>
             <div>
               <Heading scale="base" weight="semibold" tone="strong">

@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { isSkillPlugin } from "../agents/skills.ts";
@@ -37,7 +38,7 @@ export function InstalledPluginActions({
             }),
           )}
         >
-          <ShareNodesIcon className="w-5 h-5" />
+          <ShareNodesIcon size="5" />
         </PluginToolbarButton>
       )}
       {plugin.mcpHttpPlugin || isSkillPlugin(plugin) ? null : (
@@ -50,7 +51,7 @@ export function InstalledPluginActions({
             }),
           )}
         >
-          <EditPencilIcon className="w-5 h-5" />
+          <EditPencilIcon size="5" />
         </PluginToolbarButton>
       )}
       {plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" || isBulkUpdating ? null : (
@@ -65,15 +66,15 @@ export function InstalledPluginActions({
               size="size10"
               theme="red"
             >
-              <TrashIcon className="w-5 h-5" />
-              <span className="hover:underline">
+              <TrashIcon size="5" />
+              <Text underlineOnHover>
                 <Trans id="Aqw8Kb" /* Sure? */ />
-              </span>
+              </Text>
             </ThemedButton>
           )}
         >
           <ThemedButton
-            icon={<TrashIcon className="w-5 h-5" />}
+            icon={<TrashIcon size="5" />}
             data-element-id="plugins-manager-uninstall-initial-button"
             as="span"
             size="size10"

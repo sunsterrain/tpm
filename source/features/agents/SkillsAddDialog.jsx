@@ -132,7 +132,7 @@ export function SkillsAddDialog({
             rounded="lg"
             extraClassName="text-blue-700 dark:text-blue-400"
           >
-            <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <InfoCircleIcon size="4" noShrink mt="0.5" />
             <p>
               <Trans
                 id="EMlHLP" /* Sign in to TypingMind Cloud to add skills from GitHub. Creating an account is free. */

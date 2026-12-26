@@ -63,3 +63,16 @@ export function PlanFeatureGroupCell(props) {
 export function PlanFeatureCell(props) {
   return <TableCell tone="ink" scale="sm" px="3" py="2.5" {...props} />;
 }
+
+export function PlanFeatureTitle({ explained, ...props }) {
+  return (
+    <span
+      className={
+        explained
+          ? "underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
+          : ""
+      }
+      {...props}
+    />
+  );
+}

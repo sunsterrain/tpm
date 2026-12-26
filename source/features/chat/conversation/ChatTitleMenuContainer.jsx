@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
@@ -30,9 +31,9 @@ export function ChatTitleMenuContainer({
       <HeaderMenuTrigger data-element-id="chat-title-menu-button" variant="toolbarLight">
         <ChatTitleText>
           {chatTitle || (
-            <i className="text-gray-500">
+            <Text as="i" tone="captionGray">
               <Trans id="hIQkLb" /* New chat */ />
-            </i>
+            </Text>
           )}
         </ChatTitleText>
         <MutedChevronDown aria-hidden="true" />
@@ -46,7 +47,7 @@ export function ChatTitleMenuContainer({
         >
           <MenuItem>
             <ChatTitleMenuItem
-              icon={<EditPencilIcon className="w-[18px] h-[18px]" />}
+              icon={<EditPencilIcon size="18px" />}
               data-element-id="chat-title-edit-menu-item"
               onClick={() => {
                 onEditChatTitle?.();
@@ -58,7 +59,7 @@ export function ChatTitleMenuContainer({
           {isChatFeatureEnabled("actionButtons.share", chatFeatures) ? (
             <MenuItem>
               <ChatTitleMenuItem
-                icon={<ShareNodesIcon className="w-[18px] h-[18px]" />}
+                icon={<ShareNodesIcon size="18px" />}
                 data-element-id="chat-title-share-menu-item"
                 onClick={() => {
                   onShareChat?.();
@@ -70,7 +71,7 @@ export function ChatTitleMenuContainer({
           ) : null}
           <MenuItem>
             <ChatTitleMenuItem
-              icon={<DocumentExportIcon className="w-[18px] h-[18px]" />}
+              icon={<DocumentExportIcon size="18px" />}
               data-element-id="chat-title-export-menu-item"
               onClick={() => {
                 onExportChat?.();
@@ -82,7 +83,7 @@ export function ChatTitleMenuContainer({
           <DividerBlock />
           <MenuItem as="div">
             <ConfirmationButton
-              icon={<TrashIcon className="w-[18px] h-[18px]" />}
+              icon={<TrashIcon size="18px" />}
               data-element-id="chat-title-delete-menu-item"
               onConfirmed={(event) => {
                 onDeleteChat?.();

@@ -10,7 +10,7 @@ export function SortIndicator({ className, active, inactiveClassName, ascending 
         ascending ? "-scale-y-100" : "",
       )}
     >
-      <ChevronDownIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <ChevronDownIcon size="3.5" noShrink aria-hidden="true" />
     </span>
   );
 }

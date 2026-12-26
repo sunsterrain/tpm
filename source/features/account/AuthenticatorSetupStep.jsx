@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import {
   RecoveryCodesColumn,
   QrCodeFrame,
@@ -10,8 +11,6 @@ import { Trans, useLingui } from "@lingui/react";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.jsx";
 
@@ -27,12 +26,14 @@ export function AuthenticatorSetupStep({
     <RecoveryCodesColumn>
       <QrCodeFrame>
         {qrCodeURL && !isStarting ? (
-          <img
+          <Box
+            as="img"
             src={qrCodeURL}
             alt={_({
               id: "fx_ldP" /* QR code to add TypingMind to your authenticator app */,
             })}
-            className="h-full w-full"
+            fullWidth
+            fullHeight
           />
         ) : hasQRCodeFailed ? (
           <QrCodeErrorText>
@@ -47,7 +48,7 @@ export function AuthenticatorSetupStep({
           <FormLabel as="div">
             <Trans id="5Onwpd" /* Setup key */ />
           </FormLabel>
-          <Paragraph mt="0.5" className={joinClassNames(MUTED_TEXT_CLASS)}>
+          <Paragraph mt="0.5" look="muted">
             <Trans
               id="SaiVRo" /* If you can't scan the QR code, enter this key in your authenticator app. */
             />

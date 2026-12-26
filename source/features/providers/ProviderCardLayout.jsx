@@ -1,6 +1,5 @@
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ProviderCardLabel } from "./ui/ProviderCardLabel.jsx";
 import { translateApiSettingText } from "./translateApiSettingText.ts";
@@ -24,11 +23,17 @@ export function ProviderCardLayout({
   return (
     <Column
       gap="2"
-      className={joinClassNames(
-        variant === "popup" ? "" : "md:flex-row md:items-center md:justify-between",
-      )}
+      justifyMd={variant === "popup" ? undefined : "between"}
+      directionMd={variant === "popup" ? undefined : "row"}
+      alignMd={variant === "popup" ? undefined : "center"}
     >
-      <Row gap="2" fitHeight className={variant === "popup" ? "shrink-0" : "w-full md:w-[190px]"}>
+      <Row
+        gap="2"
+        fitHeight
+        noShrink={variant === "popup"}
+        fullWidth={!(variant === "popup")}
+        wMd={variant === "popup" ? undefined : "190px"}
+      >
         {variant === "popup" ? (
           <ProviderCardLabel htmlFor={requiredInputID}>
             {translateApiSettingText({
@@ -61,11 +66,11 @@ export function ProviderCardLayout({
               id: "R70oN4" /* Learn how to get your API key */,
             })}
           >
-            <ExternalLinkIcon className="w-4 h-4" />
+            <ExternalLinkIcon size="4" />
           </GuideIconLink>
         ) : null}
         {statusOrMenu ? (
-          <Box noShrink ms="auto" className="md:hidden">
+          <Box noShrink ms="auto" displayMd="hidden">
             {statusOrMenu}
           </Box>
         ) : null}

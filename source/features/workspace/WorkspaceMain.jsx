@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { Column } from "../../shared/ui/Column.jsx";
 import {
   LazyAgents,
   LazyModels,
@@ -42,13 +42,12 @@ export function WorkspaceMain({
     list: chatWorkspaceViewList,
   } = workspace;
   return (
-    <main
-      className={joinClassNames(
-        "relative flex flex-col overflow-y-auto",
-        currentTab === "chat"
-          ? "h-[100svh]"
-          : "h-[calc(100svh-var(--workspace-height))] sm:h-[100svh]",
-      )}
+    <Column
+      as="main"
+      position="relative"
+      overflow="yAuto"
+      h={currentTab === "chat" ? "100svh" : "calc(100svh-var(--workspace-height))"}
+      hSm={currentTab === "chat" ? undefined : "100svh"}
     >
       {hostConfig.mfaRequirement?.state === "upcoming" ? (
         <MfaRequiredBanner
@@ -146,6 +145,6 @@ export function WorkspaceMain({
           />
         ) : null
       ) : null}
-    </main>
+    </Column>
   );
 }

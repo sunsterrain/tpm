@@ -84,7 +84,7 @@ export function ChatSnapshotsList({ chatID, onRequestCloudLogin, onViewSnapshot 
     return (
       <Stack layout="column" align="center" justify="center" gap="4" py="8" textAlign="center">
         <Box fill="slate" padding="4" rounded="full">
-          <CloudFilledIcon className="w-8 h-8 text-slate-400 dark:text-slate-500" />
+          <CloudFilledIcon size="8" tone="slate-400 | slate-500" />
         </Box>
         <Stack space="2">
           <Paragraph weight="medium" tone="strong">

@@ -1,3 +1,4 @@
+import { SubmitButtonRow } from "../../shared/ui/SubmitButtonRow.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { useState } from "react";
@@ -6,10 +7,8 @@ import {
   authenticateWithPasskey,
   getMfaErrorMessage,
 } from "../authentication/MfaVerificationForm.jsx";
-import { WARNING_NOTICE_CLASS, ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -73,7 +72,7 @@ export function MfaProofFields({
   if (!canUsePasskey && !showCodeField)
     return (
       <Column data-element-id={elementID} gap="3">
-        <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
+        <WarningAlert>
           <Stack minZero grow>
             {unavailableMessage}
           </Stack>
@@ -113,7 +112,7 @@ export function MfaProofFields({
             <TextLinkButton
               type="button"
               data-element-id="mfa-use-passkey-button"
-              className="py-1"
+              padding="y1"
               disabled={loading || disabled}
               onClick={() => chooseMethod("passkey")}
             >
@@ -139,7 +138,8 @@ export function MfaProofFields({
           <TextLinkButton
             type="button"
             data-element-id="mfa-use-code-button"
-            className="-my-2.5 py-2.5"
+            py="2.5"
+            my="-2.5"
             disabled={isDisabled || disabled}
             onClick={() => chooseMethod("code")}
           >
@@ -152,13 +152,7 @@ export function MfaProofFields({
         </Column>
       ) : null}
       {displayedError ? (
-        <Row
-          role="alert"
-          align="start"
-          gap="2"
-          mt="2"
-          className={joinClassNames(ERROR_NOTICE_CLASS)}
-        >
+        <Row role="alert" align="start" gap="2" mt="2" surface="errorNotice">
           <InlineWarningIcon />
           <Stack minZero grow>
             <div>{displayedError}</div>
@@ -166,14 +160,7 @@ export function MfaProofFields({
           </Stack>
         </Row>
       ) : null}
-      <Row
-        gap="2"
-        mt="2"
-        className={joinClassNames(
-          fullWidthSubmit ? "flex-col" : "flex-col-reverse sm:flex-row sm:justify-end",
-        )}
-        align="none"
-      >
+      <SubmitButtonRow fullWidth={fullWidthSubmit}>
         {onCancel && !fullWidthSubmit ? (
           <ThemedButton
             data-element-id="mfa-proof-cancel-button"
@@ -207,7 +194,7 @@ export function MfaProofFields({
             <Trans id="dEgA5A" /* Cancel */ />
           </ThemedButton>
         ) : null}
-      </Row>
+      </SubmitButtonRow>
     </Column>
   );
 }

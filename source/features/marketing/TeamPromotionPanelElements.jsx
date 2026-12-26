@@ -52,13 +52,14 @@ export function UnifiedWorkspaceTitle(props) {
   );
 }
 
-export function TeamDescription(props) {
+export function TeamDescription({ inApp, ...props }) {
   return (
     <Paragraph
       tone="slateBody"
       scale="base"
       layout="center"
       maxWidth="2xl"
+      className={inApp ? "dark:text-slate-200" : ""}
       {...props}
     />
   );
@@ -115,9 +116,16 @@ export function TeamFeatureIconFrame(props) {
   );
 }
 
-export function TeamFeatureLabel(props) {
+export function TeamFeatureLabel({ inApp, ...props }) {
   return (
-    <Text scale="xs" weight="semibold" nowrap transition="colors" {...props} />
+    <Text
+      scale="xs"
+      weight="semibold"
+      nowrap
+      transition="colors"
+      className={inApp ? "dark:text-slate-100" : ""}
+      {...props}
+    />
   );
 }
 

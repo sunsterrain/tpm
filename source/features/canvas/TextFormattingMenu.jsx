@@ -1,5 +1,5 @@
+import { FormattingMenuGroup } from "./TextFormattingMenuElements.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -31,10 +31,7 @@ export function TextFormattingMenu({ disabled, symbol, sections }) {
         {sections
           .filter((section) => section.actions.length)
           .map((section, index) => (
-            <div
-              className={index ? "mt-1 border-t border-gray-200 pt-1 dark:border-gray-700" : ""}
-              key={section.label}
-            >
+            <FormattingMenuGroup separated={index} key={section.label}>
               <InsertMenuSectionLabel>{section.label}</InsertMenuSectionLabel>
               {section.actions.map(({ label, icon: Icon, symbol, active, onClick }) => {
                 let actionIcon = null;
@@ -48,19 +45,18 @@ export function TextFormattingMenu({ disabled, symbol, sections }) {
                     <InsertMenuButton
                       type="button"
                       onClick={onClick}
-                      className={joinClassNames(
-                        "min-h-10 data-[focus]:bg-gray-100 dark:data-[focus]:bg-zinc-700",
-                        active ? "bg-gray-100 dark:bg-zinc-700" : "",
-                      )}
+                      focusRow="gray-100 | zinc-700"
+                      minHeight="10"
+                      active={active}
                     >
                       {actionIcon}
                       <Text grow>{label}</Text>
-                      {active ? <CheckIcon className="h-4 w-4 shrink-0" /> : null}
+                      {active ? <CheckIcon size="4" noShrink /> : null}
                     </InsertMenuButton>
                   </MenuItem>
                 );
               })}
-            </div>
+            </FormattingMenuGroup>
           ))}
       </InsertMenuPanel>
     </Dropdown>

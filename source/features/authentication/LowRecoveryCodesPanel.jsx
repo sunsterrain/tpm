@@ -2,8 +2,6 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { Trans } from "@lingui/react";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -31,7 +29,7 @@ export function LowRecoveryCodesPanel({
         )}
       </FormTitle>
       {isRunningLowOnRecoveryCodes ? (
-        <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+        <Paragraph mt="1" look="muted">
           <Trans id="oV0MEr" /* Get new codes so that you always have a way to log in. */ />
         </Paragraph>
       ) : null}

@@ -6,8 +6,6 @@ import { InlineLink } from "../../../shared/ui/InlineLink.jsx";
 import { PluginEditorActions } from "../PluginEditorActions.jsx";
 import { BuiltInPluginActions } from "../BuiltInPluginActions.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { ERROR_NOTICE_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
 
 export function PluginEditorToolbar({
   isAdmin,
@@ -23,7 +21,7 @@ export function PluginEditorToolbar({
   return (
     <WrappingRow align="center" justify="between" gap="3">
       <NeedHelpCreatingPluginsRow>
-        <OpenBookIcon className="w-4 h-4 shrink-0" />
+        <OpenBookIcon size="4" noShrink />
         <span>
           <Trans id="KwhrYp" /* Need help creating plugins? */ />
         </span>
@@ -56,7 +54,7 @@ export function PluginEditorToolbar({
             onSave={saveBuiltPlugin}
           />
           {error ? (
-            <Stack fullWidth className={joinClassNames(ERROR_NOTICE_CLASS)}>
+            <Stack fullWidth surface="errorNotice">
               {error}
             </Stack>
           ) : null}

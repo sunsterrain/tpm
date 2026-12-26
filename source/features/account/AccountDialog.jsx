@@ -70,7 +70,7 @@ export function AccountDialog({ target, setTarget, showSecurity = true, opensAft
             })}
             onClick={setOpen}
           >
-            <CloseIcon className="h-5 w-5" aria-hidden="true" />
+            <CloseIcon size="5" aria-hidden="true" />
           </ThemedButton>
         )}
       </SplitRow>

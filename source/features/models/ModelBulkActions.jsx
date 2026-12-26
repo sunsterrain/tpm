@@ -10,7 +10,6 @@ import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { ScrollingMenuPanel } from "../../shared/ui/menus/ScrollingMenuPanel.jsx";
 import { MenuItem } from "@headlessui/react";
 import { ModelsListBulkDeleteMenuItem } from "./ModelListElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
@@ -59,7 +58,7 @@ export function ModelBulkActions({
             </SelectionCountBadge>
           </InlineRow>
           <Text padding="0.5">
-            <ChevronDownIcon className="w-5 h-5" />
+            <ChevronDownIcon size="5" />
           </Text>
         </BulkActionsTrigger>
         <ScrollingMenuPanel data-element-id="models-list-bulk-action-menu-items" gap="2">
@@ -74,16 +73,13 @@ export function ModelBulkActions({
                     setIsConfirmingDelete(true);
                   }
                 }}
-                className={joinClassNames(
-                  "hover:bg-red-600 active:bg-red-600/25",
-                  focus ? "bg-red-600 text-white" : "text-red-500",
-                  isConfirmingDelete && "!bg-red-500 text-white",
-                )}
+                focus={focus}
+                isConfirmingDelete={isConfirmingDelete}
                 disabled={isDeleting}
               >
-                <span className="ps-0.5">
-                  <TrashIcon className="w-4 h-4" aria-hidden="true" />
-                </span>
+                <Text ps="0.5">
+                  <TrashIcon size="4" aria-hidden="true" />
+                </Text>
                 <span>
                   {isConfirmingDelete ? (
                     <Trans id="Aqw8Kb" /* Sure? */ />

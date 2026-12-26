@@ -158,10 +158,9 @@ export function PromptEditor({
         onCancel={onCancel}
       />
       <PromptDetailsSection
-        className={joinClassNames(
-          "@[640px]:pt-4 pt-24 @[640px]:grid-cols-2",
-          editorContentClassName,
-        )}
+        pt="24"
+        columnsAt640="2"
+        className={joinClassNames("@[640px]:pt-4", editorContentClassName)}
       >
         <PromptDetailsFields
           inputRef={inputRef}

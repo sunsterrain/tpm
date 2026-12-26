@@ -1,3 +1,4 @@
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { ResponseBlock } from "./ResponseBlock.jsx";
 import { AssistantMessageContent } from "./AssistantMessageContent.jsx";
 import { MessageToolUse } from "./MessageToolUse.jsx";
@@ -186,7 +187,7 @@ export const ConversationMessages = memo(function ConversationMessages({
   if (message.type === "tool-response" && message.format === "error") return null;
   if (usesConnectedAccount)
     return (
-      <div className="overflow-x-clip">
+      <Box overflowX="clip">
         <ConnectedAccountNote>
           <Trans
             id="mo4Tok"
@@ -198,7 +199,7 @@ export const ConversationMessages = memo(function ConversationMessages({
             }}
           />
         </ConnectedAccountNote>
-      </div>
+      </Box>
     );
   if (
     isMessageHidden({

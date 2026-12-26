@@ -74,7 +74,7 @@ export function ApiKeyEncryptionFields({
           {errorMessage ? <ErrorNotice role="alert">{errorMessage}</ErrorNotice> : null}
           <Row justify="center" align="none">
             <ThemedButton
-              icon={<LockIcon className="w-4 h-4" />}
+              icon={<LockIcon size="4" />}
               data-element-id="api-keys-encrypt-lock-button"
               onClick={applyEncryption}
               disabled={!encryptionPassword}

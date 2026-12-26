@@ -68,7 +68,7 @@ function SendControlButtons({
             requestAnimationFrame(() => focusTextInput(true));
           }}
         >
-          <CloseIcon aria-hidden="true" className="h-4 w-4" />
+          <CloseIcon aria-hidden="true" size="4" />
         </CancelPendingSendButton>
       </Stack>
     );
@@ -81,7 +81,7 @@ function SendControlButtons({
         data-element-id="send-button"
         truncate
       >
-        <ArrowDownFromBarIcon className="w-4 h-4" />
+        <ArrowDownFromBarIcon size="4" />
         <Trans id="b24kPi" /* Queue */ />
       </ThemedButton>
     ) : null;
@@ -127,7 +127,7 @@ function SendControlButtons({
                 <ScreenReaderText>
                   <Trans id="aR3Jrq" /* Open options */ />
                 </ScreenReaderText>
-                <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
+                <ChevronUpIcon aria-hidden="true" size="5" />
               </MoreOptions>
               <ChatInputOptions data-element-id="chat-input-options-menu" anchor="top end">
                 <EnterToSendGrid>

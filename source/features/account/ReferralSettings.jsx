@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ReferralOverview } from "./ReferralOverview.jsx";
 
 import { useEffect, useRef, useState } from "react";
@@ -64,9 +65,9 @@ export function ReferralSettings() {
   }, []);
   if (isLoading)
     return (
-      <div className="text-sm text-slate-500 dark:text-slate-400 py-4">
+      <Box tone="soft" textSize="sm" py="4">
         <Trans id="Pwqkdw" /* Loading… */ />
-      </div>
+      </Box>
     );
   if (errorMessage || !referral)
     return (

@@ -14,8 +14,6 @@ import { CoverImage } from "../../../../shared/ui/common/CoverImage.jsx";
 import { PluginIcon } from "../../PluginIcon.jsx";
 import { Column } from "../../../../shared/ui/Column.jsx";
 import { ImageUploader } from "../../../attachments/ImageUploader.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
-import { MUTED_TEXT_CLASS } from "../../../../shared/ui/AccountFormStyles.ts";
 import { StyledTextarea } from "../../../../shared/ui/StyledTextarea.jsx";
 
 /** Name, icon and overview of the plugin. */
@@ -109,7 +107,7 @@ export function PluginDetailsSection({
                 <Trans id="qz2cv8" /* (Markdown supported) */ />
               </MutedText>
             </WrappingRow>
-            <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+            <Stack mt="1" tone="body" textSize="sm">
               <Trans
                 id="i5udnt" /* Describe to the users what your plugin does and how to use it with examples. */
               />

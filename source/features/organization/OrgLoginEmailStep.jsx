@@ -3,13 +3,6 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { KeyIcon } from "../../shared/icons/KeyIcon.jsx";
 import { CloudLoginCaptcha } from "../authentication/CloudLoginCaptcha.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-
-import {
-  FIELD_LABEL_CLASS,
-  ERROR_NOTICE_CLASS,
-  WARNING_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.ts";
 
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -51,7 +44,7 @@ export function OrgLoginEmailStep({
   return (
     <div>
       {useAltLogin ? (
-        <Row align="start" gap="2" my="2" className={joinClassNames(WARNING_NOTICE_CLASS)}>
+        <Row align="start" gap="2" my="2" surface="warningNotice">
           <InlineExclamationIcon />
           <span>
             <Trans
@@ -61,7 +54,7 @@ export function OrgLoginEmailStep({
         </Row>
       ) : null}
       <Stack my="4">
-        <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
+        <Stack mb="2" tone="strong" layout="block" textSize="sm" weight="semibold">
           <Trans id="C3nD_1" /* Enter your email */ />
         </Stack>
         <StyledTextInput
@@ -102,7 +95,7 @@ export function OrgLoginEmailStep({
         />
       ) : null}
       {loginErrorMessage ? (
-        <Row role="alert" gap="2" my="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
+        <Row role="alert" gap="2" my="3" surface="errorNotice">
           <SmallWarningIcon />
           {loginErrorMessage}
         </Row>
@@ -125,7 +118,7 @@ export function OrgLoginEmailStep({
         <Stack mt="3">
           <ThemedButton
             loading={passkeySignIn.signingIn}
-            icon={<KeyIcon className="h-4 w-4 shrink-0" />}
+            icon={<KeyIcon size="4" noShrink />}
             data-element-id="org-login-passkey-button"
             fullWidth
             text="sm"

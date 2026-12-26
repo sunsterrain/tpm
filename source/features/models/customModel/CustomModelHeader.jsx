@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { Trans } from "@lingui/react";
@@ -49,13 +50,13 @@ export function CustomModelHeader({ form, _, items, locked }) {
   return (
     <EditCustomModelSection>
       <Row gap="2">
-        <h1 className="text-xl font-bold tracking-tight">
+        <Text as="h1" scale="xl" weight="bold" tracking="tight">
           {isExistingModel ? (
             <Trans id="9GiKKG" /* Edit Custom Model */ />
           ) : (
             <Trans id="d2W4ef" /* Add Custom Model */ />
           )}
-        </h1>
+        </Text>
         <GuideIconLink
           data-element-id="custom-model-docs-link"
           href="https://docs.typingmind.com/manage-and-connect-ai-models#custom-models"

@@ -48,10 +48,10 @@ export function FirstSyncScreen({ open }) {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <FirstSyncBackdrop className="dark:bg-gray-950 sm:bg-gray-50 sm:dark:bg-gray-900" />
+            <FirstSyncBackdrop fillSm="gray-50 | gray-900" className="dark:bg-gray-950" />
           </TransitionChild>
           <Box position="fixed" overflow="yAuto" edges="all">
-            <CenteredRow className="min-h-full" padding="4" paddingSm="6">
+            <CenteredRow minHeight="full" padding="4" paddingSm="6">
               <TransitionChild
                 as={Fragment}
                 enter="transition duration-300 ease-out"

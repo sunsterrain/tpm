@@ -1,3 +1,6 @@
+import { PlanFeatureLabel } from "./PricingPlanCardsElements.jsx";
+import { PlanPrice } from "./PricingPlanCardsElements.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import {
@@ -16,7 +19,6 @@ import {
   PlanLogoFrame,
   PlanFootnotes,
 } from "./PricingPlanItemElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { discountPercentage } from "./discountPercentage.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Trans } from "@lingui/react";
@@ -49,18 +51,23 @@ export function PricingPlanCards({ plans, i18n, promotion, handleRememberPageLoc
           <PricingPlanItemFrame
             data-element-id="pricing-plan-item"
             data-element-key={plan.id}
-            className={joinClassNames(
-              "dark:bg-[#09090b] sm:max-w-none grid-cols-[minmax(0,45fr)_minmax(0,55fr)] sm:grid-cols-[minmax(0,1fr)] sm:grid-rows-subgrid sm:row-span-3 sm:gap-y-2",
-              plan?.isPopular
-                ? "border-2 border-sky-500 shadow-md p-[15px]"
-                : "border border-slate-900/10 dark:border-white/15 p-4",
-            )}
+            columns="minmax(0,45fr) minmax(0,55fr)"
+            gapYSm="2"
+            columnsSm="minmax(0,1fr)"
+            maxWidthSm="none"
+            spanRowsSm="3"
+            popular={plan?.isPopular}
             key={plan.name}
           >
             {plan?.isPopular && plan?.originalPrice ? (
               <PlanDiscountRibbon percent={discountPercentage(plan)} />
             ) : null}
-            <PlanSummaryColumn className="col-start-1 row-start-1 sm:col-auto sm:row-auto">
+            <PlanSummaryColumn
+              spanCols="start-1"
+              spanRowsSm="auto"
+              spanRows="start-1"
+              spanColsSm="auto"
+            >
               <Row justifySm="center" gap="2">
                 {plan.icon}
                 <PlanSubtitle>
@@ -76,14 +83,9 @@ export function PricingPlanCards({ plans, i18n, promotion, handleRememberPageLoc
                 {plan?.originalPrice ? (
                   <Stack space="1">
                     <PlanPriceRow>
-                      <div
-                        className={joinClassNames(
-                          formatPrice(plan.price).length > 3 ? "text-3xl sm:text-4xl" : "text-4xl",
-                          "shrink-0 whitespace-nowrap bg-gradient-to-r from-pink-500 to-red-600 bg-clip-text text-center font-extrabold text-transparent dark:from-pink-400 dark:to-red-500",
-                        )}
-                      >
+                      <PlanPrice longPrice={formatPrice(plan.price).length > 3}>
                         ${formatPrice(plan.price)}
-                      </div>
+                      </PlanPrice>
                       <OriginalPriceText>
                         ${plan.originalPrice}
                         <PriceStrikeLine />
@@ -91,7 +93,9 @@ export function PricingPlanCards({ plans, i18n, promotion, handleRememberPageLoc
                     </PlanPriceRow>
                   </Stack>
                 ) : (
-                  <div className="text-center text-4xl font-extrabold">${plan.price}</div>
+                  <Box textSize="4xl" textAlign="center" weight="extrabold">
+                    ${plan.price}
+                  </Box>
                 )}
               </Stack>
               {plan?.subtitle ? (
@@ -117,13 +121,10 @@ export function PricingPlanCards({ plans, i18n, promotion, handleRememberPageLoc
               <Stack as="ul" space="1">
                 {plan.features.map((feature) => (
                   <Stack as="li" cursor="default" key={feature.name.id}>
-                    <Row
+                    <PlanFeatureLabel
                       data-tooltip-id={feature?.tooltip ? PRICING_TOOLTIP_ID : undefined}
                       data-tooltip-content={feature.tooltip ? i18n._(feature.tooltip) : undefined}
-                      gap="1"
-                      className={joinClassNames(
-                        feature?.tooltip ? "underline decoration-dotted decoration-slate-500" : "",
-                      )}
+                      explained={feature?.tooltip}
                     >
                       <PlanFeatureIcon />
                       <Paragraph scale="sm">
@@ -138,15 +139,15 @@ export function PricingPlanCards({ plans, i18n, promotion, handleRememberPageLoc
                           i18n._(feature.name)
                         )}
                       </Paragraph>
-                    </Row>
+                    </PlanFeatureLabel>
                     {feature?.logos ? (
                       <PlanLogoRow>
                         {feature.logos.map((logo, index) => (
                           <PlanLogoFrame
-                            className={joinClassNames(
-                              "h-3.5 w-3.5",
-                              index >= 5 ? "hidden sm:flex" : "flex",
-                            )}
+                            box="3.5"
+                            hidden={index >= 5}
+                            from={index >= 5 ? "flex" : undefined}
+                            flex={!(index >= 5)}
                             key={logo.alt}
                           >
                             <BrandLogo

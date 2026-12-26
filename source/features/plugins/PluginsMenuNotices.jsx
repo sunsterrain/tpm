@@ -40,7 +40,7 @@ export function PluginsMenuNotices({
         >
           <Row gap="1" truncate>
             <PluginSettingsIconSlot>
-              <SettingsGearIcon className="w-5 h-5" />
+              <SettingsGearIcon size="5" />
             </PluginSettingsIconSlot>
             <Text truncate>
               <Trans id="ohUJJM" /* Plugins */ />

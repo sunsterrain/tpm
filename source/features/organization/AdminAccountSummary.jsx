@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { AdminMenuItem } from "./ui/AdminMenuItem.jsx";
 import { MoreVerticalFilledIcon } from "../../shared/icons/MoreVerticalFilledIcon.jsx";
 import { AccountIcon, UserEditIcon, PowerIcon } from "../../shared/icons/libraryIcons.ts";
@@ -21,11 +22,11 @@ export function AdminAccountSummary({ setOpenOrgUserProfilePopup }) {
   const { user, logout } = useHostedUser();
   return (
     <Row align="start" fullWidth>
-      <div className="self-center me-2">
+      <Box me="2" alignSelf="center">
         <AdminAccountBadge>
           <AccountIcon className="h-4 w-4 text-white" />
         </AdminAccountBadge>
-      </div>
+      </Box>
       <Stack truncate>
         <Stack layout="block" weight="semibold" mb="0.5">
           {user.profile?.firstName && user.profile?.lastName ? (
@@ -62,7 +63,7 @@ export function AdminAccountSummary({ setOpenOrgUserProfilePopup }) {
             data-element-id="admin-account-menu"
             modal={false}
             placement="end"
-            className="-top-1/2"
+            top="-1/2"
           >
             <Stack px="1" py="1">
               <AdminMenuItem

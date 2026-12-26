@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { useEffect } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -13,9 +14,9 @@ export function ReloadAfterDelay() {
   }, []);
   return (
     <FullScreenMessage gap="6" fill="grayFaint">
-      <div className="text-5xl text-gray-900 text-center">
+      <Box textSize="5xl" textAlign="center" className="text-gray-900">
         <Trans id="eNdQmV" /* Sorry... */ />
-      </div>
+      </Box>
       <Stack weight="medium" tone="captionGray" textAlign="center">
         <Trans id="ZbgGUE" /* The server is experiencing a temporary problem. */ />
         <br />

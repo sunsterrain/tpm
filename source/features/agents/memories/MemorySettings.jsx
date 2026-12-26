@@ -53,7 +53,7 @@ export function MemorySettings() {
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
                 <Row gapX="2" pe="2">
-                  <GlobeIcon className="h-6 w-6 shrink-0 text-green-500" aria-hidden="true" />
+                  <GlobeIcon size="6" noShrink tone="green-500" aria-hidden="true" />
                   <div>
                     {i18n._({
                       id: "MqHdML" /* Global memory */,

@@ -1,5 +1,6 @@
+import { Text } from "../../../shared/ui/Text.jsx";
+import { Box } from "../../../shared/ui/Box.jsx";
 import { TagInputSuggestionList } from "../PromptTagsInputElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 /** Matching tags, and the choice to create a new one. */
 export function TagSuggestions({
@@ -21,15 +22,16 @@ export function TagSuggestions({
       role="listbox"
     >
       {items.map((item, index) => (
-        <li
+        <Box
+          as="li"
           data-element-id="tag-input-suggestion-item"
           data-element-key={item.id}
-          className={joinClassNames(
-            "truncate p-2 cursor-pointer",
-            highlightedIndex === index
-              ? "bg-blue-500 text-white"
-              : "hover:bg-blue-100 dark:hover:bg-blue-900",
-          )}
+          padding="2"
+          truncate
+          cursor="pointer"
+          tone={highlightedIndex === index ? "white" : undefined}
+          fill={highlightedIndex === index ? "blue-500" : undefined}
+          hoverFill={highlightedIndex === index ? undefined : "blue-100 | blue-900"}
           onClick={() => {
             addTag(item);
             setShowSuggestions(false);
@@ -40,17 +42,18 @@ export function TagSuggestions({
           key={item.id}
         >
           {item.name}
-        </li>
+        </Box>
       ))}
       {canCreateTag && (
-        <li
+        <Box
+          as="li"
           data-element-id="tag-input-new-tag-item"
-          className={joinClassNames(
-            "truncate p-2 cursor-pointer",
-            highlightedIndex === items.length
-              ? "bg-blue-500 text-white"
-              : "hover:bg-blue-100 dark:hover:bg-blue-900",
-          )}
+          padding="2"
+          truncate
+          cursor="pointer"
+          tone={highlightedIndex === items.length ? "white" : undefined}
+          fill={highlightedIndex === items.length ? "blue-500" : undefined}
+          hoverFill={highlightedIndex === items.length ? undefined : "blue-100 | blue-900"}
           onClick={() => {
             addTag(tagName);
             setShowSuggestions(false);
@@ -59,8 +62,8 @@ export function TagSuggestions({
           role="option"
           aria-selected={highlightedIndex === items.length}
         >
-          <span className="opacity-70">{resolvedNewTagText}</span> {tagName}
-        </li>
+          <Text opacity="70">{resolvedNewTagText}</Text> {tagName}
+        </Box>
       )}
     </TagInputSuggestionList>
   );

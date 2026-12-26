@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -30,7 +31,7 @@ export function KnowledgeBaseGuideDialog({ isOpen, setIsOpen, goToAgentPage }) {
         <Stack textSize="base" space="2">
           <Row gap="2">
             <AccentIconBadge>
-              <OpenBookIcon className="w-4 h-4" />
+              <OpenBookIcon size="4" />
             </AccentIconBadge>
             <Paragraph scale="lg" weight="semibold">
               <Trans id="QTYFtz" /* How to enable Knowledge Base */ />
@@ -43,9 +44,10 @@ export function KnowledgeBaseGuideDialog({ isOpen, setIsOpen, goToAgentPage }) {
               />
             </p>
             <KnowledgeBaseDemoFrame>
-              <img
+              <Box
+                as="img"
                 src="/assets/enable-search-knowledge-base-guide.png"
-                className="w-full"
+                fullWidth
                 alt={i18n._({
                   id: "m3Q4rl" /* Enable search knowledge base demo */,
                 })}
@@ -56,7 +58,7 @@ export function KnowledgeBaseGuideDialog({ isOpen, setIsOpen, goToAgentPage }) {
         <Stack textSize="base" space="2">
           <Row gap="2">
             <AccentIconBadge>
-              <ChatbotIcon className="w-4 h-4" />
+              <ChatbotIcon size="4" />
             </AccentIconBadge>
             <Paragraph scale="lg" weight="semibold">
               <Trans id="QP1jA8" /* How to use with AI Agents */ />

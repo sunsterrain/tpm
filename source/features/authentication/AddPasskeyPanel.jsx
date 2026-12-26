@@ -6,8 +6,6 @@ import { MfaProofStepTitle } from "./MfaProofStepTitle.jsx";
 import { MfaProofFields } from "../account/MfaProofFields.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -61,7 +59,7 @@ export function AddPasskeyPanel({
       {proofStep === "intro" || proofStep === "prompt" ? (
         <Column gap="3">
           {error ? (
-            <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
+            <WarningAlert tone="error">
               <Stack minZero grow>
                 {error}
               </Stack>

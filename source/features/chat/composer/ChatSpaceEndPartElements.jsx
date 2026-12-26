@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { CenteredActions } from "../../../shared/ui/CenteredActions.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -38,13 +39,18 @@ export function DropFilesHereCenteredActions(props) {
 }
 
 export function ComposerHintRow(props) {
+  return <CenteredRow wrapItems tone="captionGray" gap="2" px="4" pb="2" {...props} />;
+}
+
+export function ComposerFrame({ inert, editing, showFirstMsgTooltip, ...props }) {
   return (
-    <CenteredRow
-      wrapItems
-      tone="captionGray"
-      gap="2"
-      px="4"
-      pb="2"
+    <div
+      className={joinClassNames(
+        "transition-colors rounded-xl pt-0 mb-4",
+        inert ? "bg-gray-200 dark:bg-neutral-900" : "bg-slate-100 dark:bg-slate-950",
+        editing ? "border border-blue-600 rounded-ss-none" : "",
+        showFirstMsgTooltip ? "outline-2 outline-blue-500 outline" : "",
+      )}
       {...props}
     />
   );

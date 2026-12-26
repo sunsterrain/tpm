@@ -10,20 +10,20 @@ import { PluginPreview } from "../PluginPreview.jsx";
 
 export function PluginPreviewColumn({ previewPlugin, hasUnsavedChanges, savePlugin, previewKey }) {
   return (
-    <Stack fullWidth className="min-h-[calc(100vh-50px)]" pb="2">
+    <Stack fullWidth minHeight="calc(100vh-50px)" pb="2">
       <Column fullHeight gap="4">
         <Box tone="strong" textSize="base" weight="semibold">
           <Trans id="A7RLct" /* Test & preview */ />
         </Box>
         {previewPlugin ? (
-          <Stack position="relative" grow className="min-h-[calc(100vh-50px)]">
+          <Stack position="relative" grow minHeight="calc(100vh-50px)">
             {hasUnsavedChanges ? (
               <PreviewOutdatedRow>
                 <Text tone="amber" weight="semibold">
                   <Trans id="ZSVW8C" /* Preview outdated */ />
                 </Text>
                 <ThemedButton
-                  icon={<RefreshIcon className="w-4 h-4" />}
+                  icon={<RefreshIcon size="4" />}
                   data-element-id="plugins-editor-refresh-preview-button"
                   theme="light-slate"
                   onClick={savePlugin}

@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { FeatureUnavailableNotice } from "./FeatureUnavailableNotice.jsx";
 
@@ -16,13 +17,13 @@ export function FeatureUpgradeNotice({ name }) {
         }}
       />
       {"."}{" "}
-      <button
+      <Button
         data-element-id="feature-not-available-buy-button"
         onClick={() => document.getElementById("nav-buy-button").click()}
-        className="underline"
+        underline
       >
         <Trans id="HPC6Gz" /* Buy or Upgrade Here */ />
-      </button>
+      </Button>
       .
     </FeatureUnavailableNotice>
   );

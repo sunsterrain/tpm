@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.jsx";
 import { HammerIcon } from "../../shared/icons/HammerIcon.jsx";
 import { OpenPackageIcon } from "../../shared/icons/OpenPackageIcon.jsx";
@@ -8,27 +9,28 @@ import { ATTACHMENT_CMD_TYPE } from "../attachments/attachmentsPlugin.ts";
 import { MEMORY_RUNTIME_ID } from "../agents/MemoryCommandRuntime.ts";
 import { isSkillPlugin, SKILL_RUNTIME_ID } from "../agents/skills.ts";
 import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 function PluginIconImage({ plugin }) {
   if (plugin?.iconURL)
     return (
-      <img
+      <Box
+        as="img"
         src={plugin.iconURL}
-        className={joinClassNames(
-          "w-full h-full rounded object-contain",
-          plugin.iconURL?.endsWith(".svg") ? "dark:invert " : "",
-        )}
+        fullWidth
+        rounded="base"
+        fullHeight
+        fit="contain"
+        invert={plugin.iconURL?.endsWith(".svg") ? "dark base" : undefined}
       />
     );
   if (plugin?.emoji) return <span>{plugin?.emoji}</span>;
   if (isSkillPlugin(plugin) || plugin?.id === SKILL_RUNTIME_ID)
-    return <SparkleHexagonIcon className="w-full h-full" />;
-  if (plugin?.id === MEMORY_RUNTIME_ID) return <BookIcon className="w-full h-full" />;
-  if (plugin?.id === ATTACHMENT_CMD_TYPE) return <PaperclipIcon className="w-full h-full" />;
+    return <SparkleHexagonIcon size="full" />;
+  if (plugin?.id === MEMORY_RUNTIME_ID) return <BookIcon size="full" />;
+  if (plugin?.id === ATTACHMENT_CMD_TYPE) return <PaperclipIcon size="full" />;
   if (plugin?.id === TOOLBOX_PLUGIN.id) return <OpenPackageIcon className="w-full h-full" />;
-  if (plugin?.mcpDetails?.generated) return <HammerIcon className="w-7 h-7" />;
-  return <ModularGridIcon className="w-4 h-4" />;
+  if (plugin?.mcpDetails?.generated) return <HammerIcon size="7" />;
+  return <ModularGridIcon size="4" />;
 }
 
 export function PluginIcon({ plugin, size = "small", className }) {

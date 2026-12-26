@@ -1,3 +1,4 @@
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { Text } from "../../../../shared/ui/Text.jsx";
 import { useState } from "react";
 import { IsHttpUrl } from "../../../../shared/utils/IsHttpUrl.ts";
@@ -12,7 +13,7 @@ import {
 export function ResponseCitations({ citations }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <details open={isOpen} className="text-slate-900 dark:text-white mb-1 text-sm">
+    <Box as="details" open={isOpen} tone="strong" textSize="sm" mb="1">
       <ResponseCitationsToggle
         data-element-id="response-citations-toggle-button"
         onClick={(event) => {
@@ -23,9 +24,9 @@ export function ResponseCitations({ citations }) {
         <span>
           <Trans id="u7yVRn" /* Sources: */ />
         </span>
-        <span className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}>
+        <Text transition="transform" rotate={isOpen ? "0" : "-90"} className="transform">
           ▼
-        </span>
+        </Text>
       </ResponseCitationsToggle>
       <ResponseCitationsList data-element-id="response-citations-list">
         {citations.map((citation, index) => (
@@ -45,6 +46,6 @@ export function ResponseCitations({ citations }) {
           </Row>
         ))}
       </ResponseCitationsList>
-    </details>
+    </Box>
   );
 }

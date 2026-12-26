@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -46,7 +47,7 @@ export function AgentPluginChoices({
                           iconURL: item.iconURL,
                         }}
                       />{" "}
-                      <span className="line-through">{item.title || item.id}</span>{" "}
+                      <Text decoration="line-through">{item.title || item.id}</Text>{" "}
                       <AgentsEditorUnavailablePluginRemoveButton
                         data-element-id="agents-editor-unavailable-plugin-remove-button"
                         data-element-key={item.id}

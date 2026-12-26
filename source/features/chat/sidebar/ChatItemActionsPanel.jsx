@@ -53,7 +53,7 @@ export function ChatItemActionsPanel({
                 }),
               )}
             >
-              <TrashIcon className="w-5 h-5 md:w-4 md:h-4" />
+              <TrashIcon size="5" sizeMd="4" />
             </ConfirmationButton>
             {chat.archivedAt ? null : (
               <ChatItemFavoriteButton
@@ -81,11 +81,7 @@ export function ChatItemActionsPanel({
                 mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
                 revealOnHover={!chat.favoritedAt}
               >
-                {chat.favoritedAt ? (
-                  <StarredChatIcon />
-                ) : (
-                  <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4" />
-                )}
+                {chat.favoritedAt ? <StarredChatIcon /> : <StarOutlineIcon size="5" sizeMd="4" />}
               </ChatItemFavoriteButton>
             )}
             <FolderMenuTrigger
@@ -97,7 +93,7 @@ export function ChatItemActionsPanel({
               variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
               mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
             >
-              <MoreVerticalIcon className="w-5 h-5 md:w-4 md:h-4" />
+              <MoreVerticalIcon size="5" sizeMd="4" />
             </FolderMenuTrigger>
             <ChatItemMenuActions
               chat={chat}

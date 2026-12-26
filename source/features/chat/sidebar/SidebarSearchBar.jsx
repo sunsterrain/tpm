@@ -1,4 +1,7 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { SidebarSearchClearButton } from "./SidebarSearchBarElements.jsx";
+import { SidebarSearchIconSlot } from "./SidebarSearchBarElements.jsx";
+import { SidebarSearchField } from "./SidebarSearchBarElements.jsx";
+import { Row } from "../../../shared/ui/Row.jsx";
 import { i18n } from "@lingui/core";
 import { SearchIcon } from "../../../shared/icons/SearchIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
@@ -6,10 +9,9 @@ import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 export function SidebarSearchBar({ searchText, setSearchText, resolvedSidebarTheme }) {
   const isAlwaysDark = resolvedSidebarTheme === "always-dark";
   return (
-    <div className="w-[calc(100%-80px)] flex h-full items-center relative transition-[width] ease-in-out">
-      <input
+    <Row position="relative" fullHeight transition="width" w="calc(100%-80px)" ease="in-out">
+      <SidebarSearchField
         data-element-id="search-chats-bar"
-        type="text"
         placeholder={i18n._({
           id: "a4xYoA" /* Search chats */,
         })}
@@ -20,35 +22,23 @@ export function SidebarSearchBar({ searchText, setSearchText, resolvedSidebarThe
             setSearchText("");
           }
         }}
-        className={joinClassNames(
-          "w-full grow h-full ps-8 pe-6 text-base leading-normal rounded-xl col-start-1 row-start-1 border-0 focus:ring-2 focus:ring-blue-600 focus:ring-inset",
-          isAlwaysDark
-            ? "placeholder:text-white/70 text-white bg-[color:--sidebar-color]"
-            : "dark:placeholder:text-white/70 placeholder:text-slate-500 text-slate-900 bg-slate-900/10 dark:text-white dark:bg-[color:--sidebar-color]",
-        )}
+        alwaysDark={isAlwaysDark}
       />
-      <span
-        className={joinClassNames(
-          "pointer-events-none absolute inset-x-0 ps-2 self-center justify-self-start",
-          isAlwaysDark ? "text-white/70" : "dark:text-white/70 text-slate-500",
-        )}
-      >
-        <SearchIcon className="h-5 w-5" />
-      </span>
-      <button
+      <SidebarSearchIconSlot alwaysDark={isAlwaysDark}>
+        <SearchIcon size="5" />
+      </SidebarSearchIconSlot>
+      <SidebarSearchClearButton
         data-element-id="sidebar-search-clear-button"
         aria-label={i18n._({
           id: "V8yTm6" /* Clear search */,
         })}
         onClick={() => setSearchText("")}
-        className={joinClassNames(
-          isAlwaysDark ? "text-white" : "dark:text-white text-slate-500",
-          searchText ? "block" : "hidden",
-          "ms-auto transition-all me-2 w-4 h-4 absolute inset-x-0 self-center justify-self-end focus-visible:outline-blue-600",
-        )}
+        layout={searchText ? "block" : undefined}
+        hidden={!searchText}
+        alwaysDark={isAlwaysDark}
       >
-        <CloseIcon className="w-4 h-4" />
-      </button>
-    </div>
+        <CloseIcon size="4" />
+      </SidebarSearchClearButton>
+    </Row>
   );
 }

@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.jsx";
 import { useEffect, useState } from "react";
 import { useUserProfiles } from "./accountPreferences.ts";
@@ -33,12 +34,17 @@ export function UserProfileImage({ className }) {
   const picURL = matchingUserProfile?.picURL || currentUser?.profile?.profilePictureURL;
   if (picURL) {
     return (
-      <img
+      <Box
+        as="img"
         src={picURL}
         data-element-id="user-profile-image"
+        rounded="lg"
+        overflow="hidden"
+        transition="all"
+        fit="cover"
         className={joinClassNames(
+          "error-fallback-gray",
           className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
-          "object-cover rounded-lg transition-all error-fallback-gray overflow-hidden",
         )}
       />
     );
@@ -50,24 +56,26 @@ export function UserProfileImage({ className }) {
           backgroundColor: avatarColor,
         }}
         tone="white"
-        className={joinClassNames(className || "shrink-0 h-9 w-9 md:w-10 md:h-10")}
+        className={className || "shrink-0 h-9 w-9 md:w-10 md:h-10"}
       >
-        <div className="text-xl font-extrabold">{displayName.toUpperCase()}</div>
+        <Box textSize="xl" weight="extrabold">
+          {displayName.toUpperCase()}
+        </Box>
       </AvatarFrame>
     );
   }
   return (
     <AvatarFrame
       layout="inline"
+      column
       className={joinClassNames(
-        "flex-col",
         resolvedSidebarTheme === "always-dark"
           ? "bg-[#e5e7eb] text-[#9ca3af]"
           : "bg-gray-300 text-slate-900 dark:bg-[#e5e7eb] dark:text-[#9ca3af]",
         className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
       )}
     >
-      <UserOutlineIcon data-element-id="user-profile-symbol" className="h-5 w-5 flex-shrink-0" />
+      <UserOutlineIcon data-element-id="user-profile-symbol" size="5" shrinkNone />
     </AvatarFrame>
   );
 }

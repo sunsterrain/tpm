@@ -33,7 +33,7 @@ export function LicensePlanCard({ licensePayload, cloudTokenPayload, onUpgradeCl
             <>
               {licensePayload?.payload?.plan !== "premium" ? (
                 <LicensePlanCardFrame
-                  icon={<GemIcon className="w-3.5 h-3.5 inline -ms-1" />}
+                  icon={<GemIcon size="3.5" shown="inline" ms="-1" />}
                   data-element-id="license-user-upgrade-button"
                   onClick={onUpgradeClick}
                 >

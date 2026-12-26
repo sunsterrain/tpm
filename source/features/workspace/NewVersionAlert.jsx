@@ -13,7 +13,7 @@ export function NewVersionAlert({ children }) {
   return (
     <NewVersionAlertSection data-element-id="new-version-alert">
       <RoundedIconSlot tone="white" fill="accent">
-        <RefreshIcon className="h-4 w-4" aria-hidden="true" />
+        <RefreshIcon size="4" aria-hidden="true" />
       </RoundedIconSlot>
       <Stack minZero grow>
         <Paragraph scale="sm" weight="semibold" tone="strong">

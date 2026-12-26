@@ -65,7 +65,7 @@ export const ProviderSettingsProviderList = ({
             }}
           >
             <RoundIconSlot fill="slateGlass">
-              <AppsIcon className="w-[18px] h-[18px]" />
+              <AppsIcon size="18px" />
             </RoundIconSlot>
             <ProviderNameColumn>
               <Text scale="sm" weight="medium">
@@ -150,7 +150,7 @@ export const ProviderSettingsProviderList = ({
                       }),
                     )}
                   >
-                    <SettingsGearIcon className="w-[18px] h-[18px]" />
+                    <SettingsGearIcon size="18px" />
                   </ProviderSettingsProviderConfigButton>
                 ) : null}
               </Row>

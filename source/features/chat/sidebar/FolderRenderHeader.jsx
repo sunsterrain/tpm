@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import {
@@ -47,9 +48,11 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
     },
   });
   return (
-    <div
+    <Box
       ref={droppable.setNodeRef}
-      className={droppable.isOver ? "relative bg-blue-500/30 rounded-lg" : "relative"}
+      position="relative"
+      rounded={droppable.isOver ? "lg" : undefined}
+      fill={droppable.isOver ? "blue-500/30" : undefined}
       style={{
         opacity: isDragging ? 0.3 : undefined,
       }}
@@ -65,14 +68,20 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
       {children}
       <FolderDropLineInside ref={afterContentDroppable.setNodeRef} aria-hidden="true" />
       {beforeDroppable.isOver || afterDroppable.isOver || afterContentDroppable.isOver ? (
-        <div
-          className={`absolute inset-x-0 h-0.5 bg-blue-500 pointer-events-none ${beforeDroppable.isOver ? "top-0" : "bottom-0"}`}
+        <Box
+          position="absolute"
+          fill="blue-500"
+          clickThrough
+          insetTo="sides"
+          h="0.5"
+          top={beforeDroppable.isOver ? "0" : undefined}
+          bottom={beforeDroppable.isOver ? undefined : "0"}
           style={{
             marginInlineStart: 16 * folder.depth,
           }}
           aria-hidden="true"
         />
       ) : null}
-    </div>
+    </Box>
   );
 }

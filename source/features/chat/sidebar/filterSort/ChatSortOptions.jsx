@@ -3,7 +3,6 @@ import { SortByCard, ChatFilterSortOption } from "../ChatFilterSortElements.jsx"
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { chatSortOptions } from "../chatSortOptions.ts";
-import { chatFilterRowClasses } from "../chatFilterRowClasses.ts";
 import { Text } from "../../../../shared/ui/Text.jsx";
 
 export function ChatSortOptions({ draftSortOption, setDraftSortOption, i18n }) {
@@ -14,15 +13,26 @@ export function ChatSortOptions({ draftSortOption, setDraftSortOption, i18n }) {
       </SortByCard>
       <Stack
         data-element-id="chat-filter-sort-options-list"
-        className="max-h-[200px]"
+        maxHeight="200px"
         overflow="yAuto"
         scrollbar
       >
         {chatSortOptions.map((chatSortOption) => (
-          <label
+          <Text
+            as="label"
             data-element-id="chat-filter-sort-option-item"
             data-element-key={chatSortOption.id}
-            className={chatFilterRowClasses}
+            layout="row"
+            scale="base"
+            gap="2"
+            rounded="10px"
+            px="2"
+            py="1.5"
+            fullWidth
+            transition="colors"
+            cursor="pointer"
+            textSizeSm="sm"
+            className="hover:bg-slate-900/10 dark:hover:bg-white/20 active:bg-slate-900/[15%] dark:active:bg-white/25"
             key={chatSortOption.id}
           >
             <ChatFilterSortOption
@@ -34,7 +44,7 @@ export function ChatSortOptions({ draftSortOption, setDraftSortOption, i18n }) {
             <Text truncate weight="semibold">
               {i18n._(chatSortOption.name)}
             </Text>
-          </label>
+          </Text>
         ))}
       </Stack>
     </Column>

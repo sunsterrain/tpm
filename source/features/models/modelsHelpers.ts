@@ -14,9 +14,6 @@ export const modelInputClasses =
 export const formLabelClasses =
   "block antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white mb-2";
 
-export const modelSectionHeadingClasses =
-  "text-sm font-semibold text-slate-900 dark:text-white antialiased";
-
 export const mapOpenRouterModel = (openRouterModel: any) => {
   let pricePerMillionTokens;
   const startsWithPrefix =

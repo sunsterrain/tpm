@@ -33,10 +33,8 @@ export function PromptEditorTitleBar({
   return (
     <PromptEditorHeader
       data-element-id="prompt-editor-header"
-      className={joinClassNames(
-        "@[640px]:sticky @[640px]:gap-5 dark:border-zinc-700",
-        editorHeaderClassName,
-      )}
+      line="dark zinc-700"
+      className={joinClassNames("@[640px]:sticky @[640px]:gap-5", editorHeaderClassName)}
     >
       <Column minZero truncate>
         <PromptTitleRow>
@@ -93,7 +91,7 @@ export function PromptEditorTitleBar({
         ) : (
           <ThemedButton
             loading={loading}
-            icon={<PlusIcon className="w-4 h-4" />}
+            icon={<PlusIcon size="4" />}
             data-element-id="add-new-prompt-button"
             disabled={loading}
             onClick={submitPrompt}

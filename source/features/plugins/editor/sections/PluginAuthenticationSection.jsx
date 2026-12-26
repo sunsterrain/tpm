@@ -5,8 +5,6 @@ import { IndentedFormSection } from "../../ui/IndentedFormSection.jsx";
 import { PrefixedSelect } from "../../../../shared/ui/PrefixedSelect.jsx";
 import { AuthenticationSettingsGroup } from "../PluginsEditorModeTabElements.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
-import { MUTED_TEXT_CLASS, WARNING_NOTICE_CLASS } from "../../../../shared/ui/AccountFormStyles.ts";
 import { PluginOAuthConfiguration } from "../../PluginOAuthConfiguration.jsx";
 import { InlineLink } from "../../../../shared/ui/InlineLink.jsx";
 
@@ -47,7 +45,7 @@ export function PluginAuthenticationSection({
           <AuthenticationSettingsGroup>
             {authenticationType === "AUTH_TYPE_OAUTH" ? (
               <Stack space="2">
-                <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+                <Stack mt="1" tone="body" textSize="sm">
                   <Trans
                     id="p_gs19" /* Set up your OAuth connection for this plugin. The user will need to authenticate before us... */
                   />
@@ -65,7 +63,7 @@ export function PluginAuthenticationSection({
                 />
               </Stack>
             ) : authenticationType === "AUTH_TYPE_API_KEY" ? (
-              <Stack space="2" className={joinClassNames(WARNING_NOTICE_CLASS)}>
+              <Stack space="2" surface="warningNotice">
                 <Stack weight="semibold">
                   <Trans id="CcJuiO" /* API Key Authentication */ />
                 </Stack>

@@ -18,7 +18,7 @@ export function ReferralShareButtons({ buttonClassName, shareLinks }) {
           window.open(shareLinks.email, "_blank", "noopener,noreferrer");
         }}
       >
-        <MailIcon className="w-3.5 h-3.5" />
+        <MailIcon size="3.5" />
         <span>
           <Trans id="O3oNi5" /* Email */ />
         </span>

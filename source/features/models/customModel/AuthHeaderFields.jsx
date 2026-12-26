@@ -1,3 +1,4 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 import { Trans } from "@lingui/react";
@@ -23,12 +24,21 @@ export function AuthHeaderFields({
         <ModelFieldLabel>
           <Trans id="F6Go3M" /* Header Key */ />
         </ModelFieldLabel>
-        <input
+        <Field
           dir="ltr"
           data-element-id="custom-model-auth-header-key-input"
           type="text"
           placeholder={getExamplePlaceholder("Authorization")}
-          className={modelInputClasses}
+          variant="inset"
+          rounded="xl"
+          padding="x4"
+          fullWidth
+          text="sm"
+          borderless
+          h="11"
+          focusRing="2"
+          disabledCursor="default"
+          placeholderOpacity="50"
           value={authHeaderRows[0]?.key || ""}
           onChange={(event) => {
             const updatedRows = [...authHeaderRows];

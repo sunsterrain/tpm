@@ -42,7 +42,7 @@ export function MoreActionsMenu({
               }),
             )}
           >
-            <ChevronDownIcon className="w-[18px] h-[18px] shrink-0" />
+            <ChevronDownIcon size="18px" noShrink />
           </ChatHeaderMoreButton>
           <PopTransition>
             <ChatHeaderMenuPanel

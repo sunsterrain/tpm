@@ -1,3 +1,4 @@
+import { PresetModelIcon } from "./ModelPresetListElements.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
@@ -36,9 +37,9 @@ export function ModelPresetList({ presets, allModels, onSelect, onDelete }) {
                   {getPresetModels(preset, allModels)
                     .slice(0, MAX_PRESET_ICONS)
                     .map((modelInfo, index) => (
-                      <span
+                      <PresetModelIcon
                         {...tooltip(modelInfo.title)}
-                        className={index > 0 ? "-ms-2" : ""}
+                        overlapping={index > 0}
                         key={modelInfo.id}
                       >
                         <ModelAndProviderIcons
@@ -46,7 +47,7 @@ export function ModelPresetList({ presets, allModels, onSelect, onDelete }) {
                           defaultURL={modelInfo.iconUrl}
                           size="size6"
                         />
-                      </span>
+                      </PresetModelIcon>
                     ))}
                   {preset.modelIDs?.length > MAX_PRESET_ICONS ? (
                     <Text scale="xs" tone="body" ms="1">
@@ -74,7 +75,7 @@ export function ModelPresetList({ presets, allModels, onSelect, onDelete }) {
                   id: "BcUx6b" /* Remove preset */,
                 })}
               >
-                <CloseIcon className="w-4 h-4" />
+                <CloseIcon size="4" />
               </ModelPickerPresetRemoveButton>
             </MenuChoiceRow>
           )}

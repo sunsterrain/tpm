@@ -18,7 +18,6 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { HostedUserMenu } from "../../authentication/HostedUserMenu.jsx";
 import { ChatMinimap } from "./ChatMinimap.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { PinnedMessageButton } from "../ui/PinnedMessageButton.jsx";
 import {
   ChatSpaceBeginningPartColumn,
@@ -109,11 +108,10 @@ export const ConversationStart = memo(function ConversationStart({
     <ChatSpaceBeginningPartColumn data-element-id="chat-space-beginning-part">
       <CurrentChatTitle
         data-element-id="current-chat-title"
-        className={joinClassNames(
-          "ps-[52px]",
-          showBuyButton && hasSaleBuyButton ? "pe-40 sm:pe-52" : "",
-          showBuyButton && !hasSaleBuyButton ? "pe-32 sm:pe-48" : "",
-        )}
+        ps="52px"
+        pe={showBuyButton && hasSaleBuyButton ? "40" : undefined}
+        peSm={showBuyButton && hasSaleBuyButton ? "52" : undefined}
+        leavesRoomForBuyButton={showBuyButton && !hasSaleBuyButton}
       >
         <CenteredRow gap="2" gapAt400="2">
           {showTemporaryChatToggle && (canStartTemporaryChat || isTemporaryChat) ? (
@@ -136,7 +134,7 @@ export const ConversationStart = memo(function ConversationStart({
               position="relative"
               squareAspect
             >
-              <PinIcon className="w-[18px] h-[18px] shrink-0" />
+              <PinIcon size="18px" noShrink />
               <PinnedMessageCount>{pinnedMessages.length}</PinnedMessageCount>
             </PinnedMessageButton>
           )}

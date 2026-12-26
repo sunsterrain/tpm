@@ -136,7 +136,7 @@ export function CharacterSummary({
             <Column align="center" justify="center" gap="4">
               <ResolvedImageAndCharacterAvatar character={character} size="default" />
               <Stack textAlign="center">
-                <Stack textSize="lg" weight="semibold" className="text-balance">
+                <Stack textSize="lg" weight="semibold" wrapText="balance">
                   {character.title}
                 </Stack>{" "}
                 {character.description ? (

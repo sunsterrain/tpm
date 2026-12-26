@@ -1,8 +1,8 @@
 import { joinClassNames } from "../utils/joinClassNames.ts";
-import { Field, Label, Switch } from "@headlessui/react";
+import { Field, Label } from "@headlessui/react";
 import { Text } from "./Text.jsx";
 import { Box } from "./Box.jsx";
-import { ToggleKnob } from "./text/ToggleKnob.jsx";
+import { ToggleSwitchControl } from "./ToggleSwitchControl.jsx";
 
 export function ConfigurableToggleSwitch({
   locked,
@@ -53,34 +53,14 @@ export function ConfigurableToggleSwitch({
           ) : null}
         </Label>
       ) : null}
-      <Switch
-        dir="ltr"
-        disabled={locked}
-        checked={enabled}
-        onChange={setEnabled}
-        aria-label={ariaLabel}
-        data-element-id={enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"}
-        className={joinClassNames(
-          locked ? "opacity-50" : "",
-          enabled
-            ? "bg-[color:var(--brand-color,#2563eb)] border-transparent"
-            : "bg-slate-100 border-slate-400 dark:bg-slate-950 dark:border-slate-600",
-          size === "small" ? "h-6 w-10" : "h-8 w-12 ",
-          "rtl:-scale-x-100 group cursor-default relative inline-flex items-center flex-shrink-0 rounded-full border transition-all duration-200 ease-in-out",
-        )}
-      >
-        <ToggleKnob
-          aria-hidden="true"
-          style={{
-            transform: enabled ? "translateX(19px)" : "translateX(3px)",
-          }}
-          box={size === "small" ? "4" : "6"}
-          className={joinClassNames(
-            "transform ring-0 duration-200 ease-in-out",
-            enabled ? "bg-white" : "bg-slate-600 dark:bg-slate-400",
-          )}
-        />
-      </Switch>
+      <ToggleSwitchControl
+        look="outlined"
+        size={size}
+        locked={locked}
+        enabled={enabled}
+        setEnabled={setEnabled}
+        ariaLabel={ariaLabel}
+      />
     </Field>
   );
 }

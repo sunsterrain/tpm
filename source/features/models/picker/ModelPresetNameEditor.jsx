@@ -69,7 +69,7 @@ export function ModelPresetNameEditor({ existingPreset, onSave, onRename }) {
               id: "D75sQI" /* Rename preset */,
             })}
           >
-            <PencilLineIcon className="w-4 h-4" />
+            <PencilLineIcon size="4" />
           </ModelSettingsPresetRenameButton>
         </>
       )}
@@ -79,7 +79,7 @@ export function ModelPresetNameEditor({ existingPreset, onSave, onRename }) {
       data-element-id="model-settings-preset-save-button"
       onClick={onSave}
     >
-      <PlusIcon className="w-4 h-4" />
+      <PlusIcon size="4" />
       <Trans id="n818DK" /* Save model preset */ />
     </ModelSettingsPresetSaveButton>
   );

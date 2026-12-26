@@ -336,3 +336,11 @@ The owner then ran `npm run test-all` on `tpm-rebuild-21.zip` and reported that 
 ## Plain logic in TypeScript (2026-12-26)
 
 Digest `64799c4f45b085032fc5f37673ef4bf290853e391a667d815cf4b81d6057817a`. Run on this tree: `typecheck` 0 errors, `audit-source` 2876 files and 0 issues, orphans 0, `check-architecture`, `check-calls` 46530 names and 0 lost, `check-props` 38520 props and 0 lost, `check-missing-props` 0 missing. Running code compared with update 21: 708 files the same, 37 different, listed in HANDOFF section 24. The development server returned the start page (200) without compile errors. Not run: `build` and the whole `test-unit`. `test-all` was started by mistake against an older build and stopped; it says nothing about this tree.
+
+## Class strings become components (2026-12-26)
+
+Digest `ea9635cf432608fe8192a734f80d29c7299e2dff0661833737fc0289c6aa9b3d`. Owner's run of `tpm-rebuild-22.zip`: built; 8 of 9 test commands passed; `test-unit` failed on one orphan test, fixed here. Run on this tree: the static checks listed in section 24 of HANDOFF.md, `typecheck` 0 errors, nine unit test files. Rendered 776 of the 949 changed components with unchanged props, before (`tpm-rebuild-22.zip`) and after, with generated props: 14879 renderings, 0 differences; a changed class put in on purpose was reported. Not run: `build`, the full unit tests, every browser comparison.
+
+## Fixes after the owner's run of update 23 (2026-12-26)
+
+Digest `5df713fba3f86c610de5350cca25a3939ac3d046ea7fbd1a13f0e21d3c4ec647`. Owner's run of `tpm-rebuild-23.zip`: built; 6 of 9 test commands passed. `test` failed on the landing page (5 zero-size elements), `test-editors` and the sweep on the New chat button (2 and 61 differences). Causes and fixes are in section 24 of HANDOFF.md. Run on this tree: the static checks and `typecheck` (0 errors); one pass of the changed `scripts/parity.mjs` over the original site only (54 seconds, 2701, 417 and 2636 entries, the same counts as in earlier runs); the wider drawing check described in section 24. Three unit test files passed (orphans, looks, model selection). Not run: `build`, the other unit tests, every comparison of the rebuilt site in a browser.

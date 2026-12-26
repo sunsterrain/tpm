@@ -71,7 +71,8 @@ export function McpCustomHeadersFields({
                     setHeaderRows(headerRows.filter((row, rowIndex) => rowIndex !== index));
                   }}
                   padding="cozy"
-                  className="self-start sm:self-auto"
+                  alignSelf="start"
+                  alignSelfSm="auto"
                   disabled={locked}
                 >
                   <Trans id="t_YqKh" /* Remove */ />

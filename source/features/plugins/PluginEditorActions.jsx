@@ -1,6 +1,6 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice.jsx";
-import { WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { Trans, useLingui } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
@@ -22,15 +22,22 @@ export function PluginEditorActions({
       {error ? <ErrorNotice>{error}</ErrorNotice> : null}
       <WrappingRow align="center" gap="2">
         {plugin.system ? (
-          <span className={WARNING_NOTICE_CLASS}>
+          <Text
+            tone="amber-700 | amber-400"
+            scale="sm"
+            rounded="lg"
+            px="3"
+            py="2"
+            className="bg-amber-50 dark:bg-amber-500/10"
+          >
             <Trans
               id="XmhWD2" /* This is a built-in system plugin, you can view the details but cannot edit or delete it. */
             />
-          </span>
+          </Text>
         ) : (
           <>
             <ThemedButton
-              icon={<CloseIcon className="w-4 h-4" />}
+              icon={<CloseIcon size="4" />}
               data-element-id="plugins-editor-header-cancel-button"
               theme="light-slate"
               onClick={onCanceled}
@@ -42,7 +49,7 @@ export function PluginEditorActions({
                 loading ? (
                   <LoadingSpinner className="w-4 h-4" />
                 ) : plugin.id ? null : (
-                  <PlusIcon className="w-4 h-4" />
+                  <PlusIcon size="4" />
                 )
               }
               data-element-id="plugins-editor-header-save-button"

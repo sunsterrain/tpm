@@ -1,3 +1,4 @@
+import { LayoutSwitchButton } from "../../shared/ui/buttons/LayoutSwitchButton.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -132,7 +133,7 @@ export function PromptViewSwitch(props) {
 }
 
 export function PromptLibraryLayoutButton(props) {
-  return <Button rounded="md" padding="slim" border line="transparent" fullHeight {...props} />;
+  return <LayoutSwitchButton rounded="md" padding="slim" border line="transparent" {...props} />;
 }
 
 export function ActivePromptTag(props) {

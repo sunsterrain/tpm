@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { ClockIcon } from "../../shared/icons/ClockIcon.jsx";
 import { useReviewMetrics } from "../account/accountPreferences.ts";
@@ -17,7 +18,6 @@ import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ExperienceRatingButton } from "./ui/ExperienceRatingButton.jsx";
 import {
   GoodRow,
@@ -108,11 +108,10 @@ export const ReviewWidget = ({ requestShowTip }) => {
     <Transition show={!!reviewLinkURL}>
       <ReviewWidgetPanel
         data-element-id="review-widget-panel"
-        className={joinClassNames(
-          "sm:pb-6 sm:pe-6 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
-          !isFrameLoaded && reviewLinkURL && "!duration-0 opacity-0 pointer-events-none",
-          showHeading ? "w-[550px]" : "w-[400px]",
-        )}
+        peSm="6"
+        pbSm="6"
+        w={showHeading ? "550px" : "400px"}
+        concealed={!isFrameLoaded && reviewLinkURL}
       >
         <ShareYourExperienceCard>
           <SplitRow>
@@ -122,20 +121,21 @@ export const ReviewWidget = ({ requestShowTip }) => {
               </ShareYourExperienceHeading>
             ) : (
               <Row>
-                <img
+                <Box
+                  as="img"
                   src="/assets/testimonials/tonydinh.png"
                   width={40}
                   height={40}
-                  className="rounded-full"
+                  rounded="full"
                 />
-                <div className="ms-2">
+                <Box ms="2">
                   <Stack textSize="sm" weight="medium">
                     Tony Dinh
                   </Stack>
-                  <div className="text-xs text-gray-100">
+                  <Box textSize="xs" className="text-gray-100">
                     <Trans id="7A7bWo" /* Founder @TypingMind */ />
-                  </div>
-                </div>
+                  </Box>
+                </Box>
               </Row>
             )}
             <ReviewWidgetCloseButton
@@ -146,7 +146,9 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   trackVercelEvent("close-review-widget");
                 }
               }}
-              className={joinClassNames("duration-200", showHeading && "absolute end-4")}
+              duration="200"
+              position={showHeading ? "absolute" : undefined}
+              end={showHeading ? "4" : undefined}
             >
               <CloseThinIcon size={20} />
             </ReviewWidgetCloseButton>
@@ -157,13 +159,16 @@ export const ReviewWidget = ({ requestShowTip }) => {
           <Stack
             rounded="lg"
             overflow="hidden"
-            className={joinClassNames(!showHeading && "w-[1px] h-[1px] opacity-0")}
+            box={!showHeading ? "1px" : undefined}
+            opacity={!showHeading ? "none" : undefined}
           >
-            <iframe
+            <Box
+              as="iframe"
               src={reviewLinkURL}
               width="100%"
               height={400}
-              className="h-[950px] max-h-[calc(100vh-200px)]"
+              h="950px"
+              maxHeight="calc(100vh-200px)"
               onLoad={() => {
                 setIsFrameLoaded(true);
               }}

@@ -2,8 +2,6 @@ import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { CARD_BORDER_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
@@ -53,7 +51,7 @@ export function PluginOAuthConfiguration({
     }
   }, [sharedConnection, oauthConfig]);
   return (
-    <Stack space="4" padding="4" className={joinClassNames(CARD_BORDER_CLASS)}>
+    <Stack space="4" padding="4" surface="borderedCard">
       {sharedOAuthConnections?.length > 0 ? (
         <WarningNotice>
           <Trans
@@ -137,7 +135,7 @@ export function PluginOAuthConfiguration({
           prompt !== oauthConfig?.prompt)) ? (
         <WrappingRow align="center" gap="2">
           <ThemedButton
-            icon={<CheckIcon className="w-4 h-4" />}
+            icon={<CheckIcon size="4" />}
             data-element-id="plugins-oauth-save-button"
             onClick={() => {
               onUpdated(
@@ -158,7 +156,7 @@ export function PluginOAuthConfiguration({
             <Trans id="tfDRzk" /* Save */ />
           </ThemedButton>
           <ThemedButton
-            icon={<CloseIcon className="w-4 h-4" />}
+            icon={<CloseIcon size="4" />}
             data-element-id="plugins-oauth-discard-button"
             theme="light-slate"
             onClick={() => {

@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { CopyContentButton } from "../../shared/ui/CopyContentButton.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
@@ -40,12 +41,16 @@ export function MobileAppTip({ requestShowTip }) {
   if (installMobileTipDismissed || managed) return null;
   return (
     <Transition show={show}>
-      <GetTheMobileAppCard className="bottom-10 end-10 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]">
+      <GetTheMobileAppCard
+        bottom="10"
+        end="10"
+        className="data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]"
+      >
         <div className={""}>
           <SplitRow mb="2">
-            <div className="font-semibold text-gray-800">
+            <Box weight="semibold" tone="gray-800">
               <Trans id="eWFzVe" /* Get the mobile app! */ />
-            </div>
+            </Box>
             <button
               data-element-id="mobile-app-tip-dismiss-button"
               onClick={() => {
@@ -56,23 +61,27 @@ export function MobileAppTip({ requestShowTip }) {
                 }, 1000);
               }}
             >
-              <CloseIcon className="w-5 h-5 text-gray-500 hover:text-gray-700" />
+              <CloseIcon size="5" className="text-gray-500 hover:text-gray-700" />
             </button>
           </SplitRow>
           <CenteredRow gap="2" fullWidth>
-            <img
+            <Box
+              as="img"
               src="/assets/mobile-qr.webp"
               alt={i18n._({
                 id: "toutGW" /* QR Code */,
               })}
-              className="w-24 h-24 mx-auto shrink-0"
+              noShrink
+              mx="auto"
+              h="24"
+              w="24"
             />
             <Stack space="2">
-              <div className="text-sm text-gray-800">
+              <Box textSize="sm" tone="gray-800">
                 <Trans
                   id="VIBRY9" /* Use TypingMind on your phone and sync your chats across devices. Install it by visiting th... */
                 />
-              </div>
+              </Box>
               <TypingmindComMobileRow>
                 <span>typingmind.com/mobile</span>
                 <CopyContentButton content="https://www.typingmind.com/mobile" />

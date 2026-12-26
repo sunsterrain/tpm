@@ -1,5 +1,4 @@
 import { LandingBuyLicenseButton } from "./LandingBuyLicenseButton.jsx";
-import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { FeatureGrid } from "./FeatureGrid.jsx";
 import { FeatureCard } from "./FeatureCard.jsx";
 import { PromptCachingPreview } from "../models/PromptCachingPreview.jsx";
@@ -15,7 +14,6 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { SlidingArrowRight } from "./ui/SlidingArrowRight.jsx";
 import {
   ReviewsHeaderGrid,
   ReviewsHeading,
@@ -66,14 +64,16 @@ export function LandingReviewsSection({ _, openBuyDialog, ctaText }) {
                 src="/assets/landing-page/five-stars-trustpilot.svg"
               />
             </Text>
-            <blockquote className="text-slate-800 leading-6 text-base tracking-tight">
+            <Text as="blockquote" tone="slate-800" scale="base" leading="6" tracking="tight">
               {
                 "My experience with TypingMind has been nothing but excellent... It is easy to use for the novice user and"
               }{" "}
               <b>has powerful features for advanced users.</b>
-            </blockquote>
+            </Text>
             <InlineRow gap="2" scale="sm">
-              <cite className="text-slate-600 not-italic">— Brad Nickel</cite>
+              <Text as="cite" tone="captionSlate" className="not-italic">
+                — Brad Nickel
+              </Text>
               <a
                 data-element-id="landing-trustpilot-review-link"
                 href="https://www.trustpilot.com/reviews/65da3b4692c1f432e0f9f207"

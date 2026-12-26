@@ -1,3 +1,4 @@
+import { FileChip } from "./FileChip.jsx";
 import { useLingui } from "@lingui/react";
 import { AttachmentBlobUrlHook } from "../../attachments/AttachmentBlobUrlHook.jsx";
 import {
@@ -123,12 +124,9 @@ export function ImageContentBlock({
   if (inline) {
     const name = attachment?.metadata?.name || children || alt || attachmentID;
     const canOpenAttachment = !!(attachment && onViewAttachment);
-    const Tag = canOpenAttachment ? "button" : "span";
     return (
-      <Tag
-        type={canOpenAttachment ? "button" : undefined}
+      <FileChip
         title={typeof name == "string" ? name : undefined}
-        className={`inline-flex max-w-full items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 align-middle text-start text-xs font-medium leading-4 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${canOpenAttachment ? "cursor-pointer transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:border-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300" : ""}`}
         onClick={
           canOpenAttachment
             ? () =>
@@ -142,13 +140,13 @@ export function ImageContentBlock({
           {attachment ? (
             <AttachmentTypeIcon attachment={attachment} className="h-3.5 w-3.5" />
           ) : (
-            <PaperclipIcon className="h-3.5 w-3.5" />
+            <PaperclipIcon size="3.5" />
           )}
         </InlineRow>
         <Text minZero truncate>
           {name}
         </Text>
-      </Tag>
+      </FileChip>
     );
   }
   if (!attachment) {

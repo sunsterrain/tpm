@@ -37,7 +37,7 @@ export const Sparkle = ({ id, x: left, y: top, color, delay, scale }) => (
     key={id}
   >
     <SparkleIcon
-      className="w-5 h-5"
+      size="5"
       style={{
         color,
       }}

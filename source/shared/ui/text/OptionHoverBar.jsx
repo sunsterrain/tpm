@@ -1,6 +1,7 @@
 import { Text } from "../Text.jsx";
 
-export function OptionHoverBar(props) {
+/** Rounded bar behind an option, filled while the option has focus. */
+export function OptionHoverBar({ highlighted, ...props }) {
   return (
     <Text
       underneath="hover"
@@ -12,6 +13,7 @@ export function OptionHoverBar(props) {
       pe="2"
       insetTo="end"
       behind
+      fill={highlighted ? "slateGlassRow" : undefined}
       {...props}
     />
   );

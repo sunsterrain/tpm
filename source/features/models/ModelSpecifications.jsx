@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ModelCapability } from "./ModelCapability.jsx";
 import { listModelFacts } from "./modelFacts.ts";
 import { ModelPricingDetails } from "./ModelPricingDetails.jsx";
@@ -30,12 +31,12 @@ export function ModelSpecifications({
     <Column gap="4">
       {listModelFacts(modelInfo, translate).map((item) => (
         <PricingGrid key={item.label}>
-          <Paragraph tone="body" className="col-span-1">
+          <Paragraph tone="body" spanCols="1">
             {item.label}
           </Paragraph>
-          <div className="col-span-2">
+          <Box spanCols="2">
             <ModelFactValue>{item.value}</ModelFactValue>
-          </div>
+          </Box>
         </PricingGrid>
       ))}
       {showModelPricing ? (
@@ -46,7 +47,7 @@ export function ModelSpecifications({
         />
       ) : null}
       <Row gap="4" align="none">
-        <Paragraph tone="body" className="w-[139px]">
+        <Paragraph tone="body" w="139px">
           <Trans id="PpZkda" /* Features */ />
         </Paragraph>
         <ResponsiveGrid
@@ -63,14 +64,14 @@ export function ModelSpecifications({
       </Row>
       {providerToolDetails.length > 0 ? (
         <Row gap="4" align="none">
-          <Paragraph tone="body" className="w-[139px]">
+          <Paragraph tone="body" w="139px">
             <Trans id="7rAV9D" /* Provider tools */ />
           </Paragraph>
           <WrappingRow gap="2">
             {providerToolDetails.map((item) => (
               <Row gap="2" cursor="default" key={item.id}>
                 <CapabilityIconFrame>
-                  <img src={item.iconURL} alt={item.name} className="w-3.5 h-3.5 dark:invert" />
+                  <Box as="img" src={item.iconURL} alt={item.name} box="3.5" invert="dark base" />
                 </CapabilityIconFrame>
                 <Text scale="sm" tone="strong">
                   {item.name}
@@ -82,10 +83,10 @@ export function ModelSpecifications({
       ) : null}
       {modelInfo.source || modelInfo.system ? null : (
         <JsonSourceGrid>
-          <Paragraph tone="body" className="col-span-1">
+          <Paragraph tone="body" spanCols="1">
             <Trans id="XDMosx" /* JSON source */ />
           </Paragraph>
-          <div className="col-span-2">
+          <Box spanCols="2">
             <LinkButton
               data-element-id="models-detail-json-toggle-button"
               onClick={() => setShowMore(!showMore)}
@@ -98,7 +99,7 @@ export function ModelSpecifications({
                 <Trans id="Y6SK9K" /* Show source */ />
               )}
             </LinkButton>
-          </div>
+          </Box>
         </JsonSourceGrid>
       )}
     </Column>

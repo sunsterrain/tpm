@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { PromptStoreBulkActions } from "./PromptStoreBulkActions.jsx";
 import { PromptStoreResults } from "./PromptStoreResults.jsx";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.jsx";
@@ -49,7 +50,7 @@ export function PromptStore({ onSelected }) {
   const [selectedPromptIDs, setSelectedPromptIDs] = useState([]);
   const [isSelectingMultiple, setIsSelectingMultiple] = useState(false);
   return (
-    <div className="space-y-6 min-h-[450px]">
+    <Box space="6" minHeight="450px">
       {isSelectingMultiple ? (
         <PromptStoreBulkActions
           selectedPromptIDs={selectedPromptIDs}
@@ -63,12 +64,12 @@ export function PromptStore({ onSelected }) {
           <StoreFilterLink
             data-element-id="prompt-store-select-multiple-button"
             onClick={() => setIsSelectingMultiple(true)}
-            className="w-fit"
+            w="fit"
           >
-            <ChecklistIcon className="w-4 h-4" />
+            <ChecklistIcon size="4" />
             <Trans id="MZXtNc" /* Select multiple prompts */ />
           </StoreFilterLink>
-          <CenteredRow fullWidth className="sm:w-fit" gap="2">
+          <CenteredRow fullWidth wSm="fit" gap="2">
             <SearchBarFrame fullWidth>
               <PromptStoreSearchInput
                 data-element-id="prompt-store-search-input"
@@ -98,6 +99,6 @@ export function PromptStore({ onSelected }) {
         setSelectedPromptIDs={setSelectedPromptIDs}
         onSelected={onSelected}
       />
-    </div>
+    </Box>
   );
 }

@@ -105,7 +105,7 @@ export function ModelSettingsDialog({
             {isMultiModelMode ? (
               <WarningConfirmCard>
                 <Row gap="2">
-                  <InfoCircleIcon className="h-5 w-5 text-yellow-500 shrink-0" aria-hidden="true" />
+                  <InfoCircleIcon size="5" noShrink tone="yellow-500" aria-hidden="true" />
                   <YellowNoticeColumn>
                     <p>
                       <Trans
@@ -127,7 +127,7 @@ export function ModelSettingsDialog({
                   allModels={installedModels}
                   model={draftModelID}
                   setModel={setDraftModelID}
-                  inputClassName="w-full cursor-default !rounded-md bg-white text-start text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm sm:leading-6 dark:bg-zinc-800 dark:text-white"
+                  fieldVariant="outlined"
                 />
               </Stack>
             ) : null}

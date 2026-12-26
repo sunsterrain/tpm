@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { Field } from "../../shared/ui/Field.jsx";
@@ -5,7 +6,7 @@ import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 
-export function AttachmentItemFrame(props) {
+export function AttachmentItemFrame({ isViewable, ...props }) {
   return (
     <Stack
       tone="strong"
@@ -21,6 +22,11 @@ export function AttachmentItemFrame(props) {
       transition="colors"
       maxWidth="full"
       isolate
+      className={joinClassNames(
+        "group/attachment dark:border-white/15",
+        isViewable &&
+          "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
+      )}
       {...props}
     />
   );

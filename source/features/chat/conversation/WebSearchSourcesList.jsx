@@ -1,11 +1,13 @@
+import { WebSearchSourceExcerpt } from "./WebSearchSourcesListElements.jsx";
+import { WebSearchSourceBody } from "./WebSearchSourcesListElements.jsx";
+import { WebSearchSourceIconFrame } from "./WebSearchSourcesListElements.jsx";
+import { WebSearchSourceCard } from "./WebSearchSourcesListElements.jsx";
 import { OpenInSquareIcon } from "../../../shared/icons/OpenInSquareIcon.jsx";
 import { getHostname } from "../../artifacts/artifactCardsAndSearchSourcesHelpers.ts";
 import { IsHttpUrl } from "../../../shared/utils/IsHttpUrl.ts";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Box } from "../../../shared/ui/Box.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { AvatarFrame } from "../../../shared/ui/layout/AvatarFrame.jsx";
 import {
   SourceOpenIconSlot,
   SourceTitle,
@@ -43,9 +45,11 @@ function getItems(sourceItems) {
 export function WebSearchSourcesList({ sources, compact = false, emptyState = null }) {
   const sourceItems = getItems(sources);
   return sourceItems.length ? (
-    <div
+    <Box
       data-element-id="web-search-sources-list"
-      className={joinClassNames("space-y-2", compact ? "" : "max-h-[60vh] overflow-auto")}
+      space="2"
+      overflow={compact ? undefined : "auto"}
+      maxHeight={compact ? undefined : "60vh"}
     >
       {sourceItems.map((item, index) => {
         const url = item.url;
@@ -57,15 +61,10 @@ export function WebSearchSourcesList({ sources, compact = false, emptyState = nu
         const hostname = getHostname(url);
         const snippets = item.snippets;
         return (
-          <div
+          <WebSearchSourceCard
             data-element-id="web-search-sources-item"
             data-element-key={url}
-            className={joinClassNames(
-              "w-full rounded-xl",
-              compact
-                ? "p-2 hover:bg-gray-100 dark:hover:bg-zinc-700"
-                : "p-3 border border-gray-200 dark:border-zinc-800",
-            )}
+            compact={compact}
             key={url || index}
           >
             <WebSearchSourcesItem
@@ -74,57 +73,38 @@ export function WebSearchSourcesList({ sources, compact = false, emptyState = nu
               target="_blank"
               rel="noreferrer"
             >
-              <AvatarFrame
-                overflow="hidden"
-                fixedSize
-                className={
-                  compact
-                    ? "w-5 h-5"
-                    : "w-9 h-9 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800"
-                }
-              >
+              <WebSearchSourceIconFrame compact={compact}>
                 {src ? (
-                  <img
-                    src={src}
-                    alt={""}
-                    className={compact ? "w-4 h-4" : "w-5 h-5"}
-                    loading="lazy"
-                  />
+                  <Box as="img" src={src} alt={""} box={compact ? "4" : "5"} loading="lazy" />
                 ) : (
                   <Text box={compact ? "4" : "5"} />
                 )}
-              </AvatarFrame>
+              </WebSearchSourceIconFrame>
               <Stack minZero grow>
-                <SourceTitle className={compact ? "" : "font-semibold"}>{title}</SourceTitle>
+                <SourceTitle compact={compact}>{title}</SourceTitle>
                 <Box tone="grayMuted" textSize="xs" truncate>
                   {hostname || url}
                 </Box>
               </Stack>
               {compact ? null : (
                 <SourceOpenIconSlot>
-                  <OpenInSquareIcon className="w-4 h-4" />
+                  <OpenInSquareIcon size="4" />
                 </SourceOpenIconSlot>
               )}
             </WebSearchSourcesItem>
             {snippets.length > 0 ? (
-              <Box space="1" mt="2" className={compact ? "ps-7" : "ps-12 space-y-2"}>
+              <WebSearchSourceBody compact={compact}>
                 {snippets.map((snippet, index) => (
-                  <Box
-                    tone="grayLight"
-                    rounded="lg"
-                    textSize="xs"
-                    className={compact ? "line-clamp-2" : "p-2 bg-gray-50 dark:bg-zinc-900/50"}
-                    key={index}
-                  >
+                  <WebSearchSourceExcerpt compact={compact} key={index}>
                     {snippet}
-                  </Box>
+                  </WebSearchSourceExcerpt>
                 ))}
-              </Box>
+              </WebSearchSourceBody>
             ) : null}
-          </div>
+          </WebSearchSourceCard>
         );
       })}
-    </div>
+    </Box>
   ) : (
     emptyState
   );

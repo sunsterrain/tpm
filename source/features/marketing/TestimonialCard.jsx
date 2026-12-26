@@ -1,14 +1,13 @@
+import { TestimonialSourceBadge } from "./TestimonialCardElements.jsx";
 import { testimonialBadgeSources } from "./testimonialBadgeSources.ts";
 import { StarRating } from "./StarRating.jsx";
 import { testimonialSourceColorClasses } from "./testimonialSourceColorClasses.ts";
 import { testimonialSourceLogos } from "./testimonialSourceLogos.ts";
 import { TestimonialAvatar } from "./TestimonialAvatar.jsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import {
   TestimonialBox,
@@ -43,20 +42,13 @@ export function TestimonialCard({ testimonial, showSource = true }) {
               rating={5}
               className={testimonialSourceColorClasses[testimonial.source] || "text-amber-400"}
             />
-            <InlineRow
-              noShrink
-              justify="center"
-              className={joinClassNames(
-                "h-3.5 w-3.5",
-                isTestimonialBadgeSource ? "bg-blue-950 rounded-full overflow-hidden" : "",
-              )}
-            >
+            <TestimonialSourceBadge onBlue={isTestimonialBadgeSource}>
               <SpriteImage
                 src={testimonialSourceLogos[testimonial.source] || ""}
                 className="h-3.5 w-3.5"
                 alt={testimonial.source}
               />
-            </InlineRow>
+            </TestimonialSourceBadge>
           </TestimonialRating>
         ) : null}
       </Row>

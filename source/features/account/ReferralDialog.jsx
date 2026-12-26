@@ -68,7 +68,12 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
     <Transition show={show}>
       <ReferralPopupDialog
         data-element-id="referral-popup-dialog"
-        className="bottom-4 end-4 sm:bottom-6 sm:end-6 w-[calc(100vw-2rem)] data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]"
+        w="calc(100vw-2rem)"
+        bottom="4"
+        end="4"
+        bottomSm="6"
+        endSm="6"
+        className="data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]"
         role="dialog"
         aria-labelledby="referral-tip-title"
       >
@@ -95,7 +100,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                     id: "yz7wBu" /* Close */,
                   })}
                 >
-                  <CloseIcon className="w-4 h-4" />
+                  <CloseIcon size="4" />
                 </ReferralPopupSnoozeButton>
               </SplitRow>
               <ReferralDialogDescription>
@@ -122,7 +127,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               type="button"
               onClick={copyReferralLink}
             >
-              <CopyIcon className="w-3.5 h-3.5" />
+              <CopyIcon size="3.5" />
               <Text ms="1.5" scale="xs" weight="semibold">
                 {isLinkCopied
                   ? i18n._({

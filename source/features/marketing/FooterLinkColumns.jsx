@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import {
   MarketingFooterFrame,
   MarketingFooterContent,
@@ -49,20 +50,22 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
           }}
           gap={8}
         >
-          <Column className="col-span-1" gap="6">
+          <Column spanCols="1" gap="6">
             <Column gap="2">
               <FooterWordmark>
                 <FooterLogoFrame>
-                  <img
+                  <Box
+                    as="img"
                     loading="lazy"
                     decoding="async"
                     src="/logo.png"
                     alt="TypingMind"
-                    className="w-10 h-10 shrink-0"
+                    box="10"
+                    noShrink
                   />
                 </FooterLogoFrame>
                 <span>
-                  Typing<span className="text-blue-500">Mind</span>
+                  Typing<Text tone="accentLight">Mind</Text>
                 </span>
               </FooterWordmark>
               <Paragraph layout="start" tone="grayPale" scale="sm">
@@ -71,7 +74,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
             </Column>
             <Row as="ul" position="relative" layer="10" extraClassName="flex-row">
               {socialLinks.map((socialLink) => (
-                <li className="-ms-2" key={socialLink.name}>
+                <Box as="li" ms="-2" key={socialLink.name}>
                   <PageFooterSocialLink
                     data-element-id="page-footer-social-link"
                     data-element-key={socialLink.link}
@@ -81,14 +84,14 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
                     <socialLink.icon className="h-5 w-5" />
                   </PageFooterSocialLink>
                   <ScreenReaderText>{socialLink.name}</ScreenReaderText>
-                </li>
+                </Box>
               ))}
             </Row>
             <Row as="ul" gap="2">
               {COMPLIANCE_BADGES.map((item) => (
-                <li className="h-14 w-14 aspect-square" key={item.name}>
+                <Box as="li" box="14" squareAspect key={item.name}>
                   <FooterBadgeSprite alt={item.name} src={item.link} />
-                </li>
+                </Box>
               ))}
             </Row>
             <Column as="ul" gap="4">
@@ -127,7 +130,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
               rememberPageLocale,
               data: footerProductLinks,
             })}
-            <br className="sm:hidden block" />
+            <Box as="br" layout="block" from="onlyPhone" />
             {PageFooterLink({
               name: _({
                 id: "uyJsf6" /* About */,
@@ -137,7 +140,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
               rememberPageLocale,
               data: footerCompanyLinks,
             })}
-            <br className="sm:hidden block" />
+            <Box as="br" layout="block" from="onlyPhone" />
             {PageFooterLink({
               name: _({
                 id: "s-MGs7" /* Resources */,
@@ -147,7 +150,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
               rememberPageLocale,
               data: footerBlogLinks,
             })}
-            <br className="sm:hidden block" />
+            <Box as="br" layout="block" from="onlyPhone" />
             {PageFooterLink({
               name: _({
                 id: "Q_eZYF" /* Legal & Security */,
@@ -157,7 +160,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
               rememberPageLocale,
               data: footerLegalLinks,
             })}
-            <br className="sm:hidden block" />
+            <Box as="br" layout="block" from="onlyPhone" />
             {PageFooterLink({
               name: _({
                 id: "FvET-4" /* Use cases */,
@@ -167,7 +170,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
               rememberPageLocale,
               data: [...teamExamples, ...industryExamples],
             })}
-            <br className="sm:hidden block" />
+            <Box as="br" layout="block" from="onlyPhone" />
             {PageFooterLink({
               name: _({
                 id: "5xK1jE" /* Customer stories */,
@@ -177,7 +180,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
               rememberPageLocale,
               data: footerCaseStudyLinks,
             })}
-            <br className="sm:hidden block" />
+            <Box as="br" layout="block" from="onlyPhone" />
             {PageFooterLink({
               name: _({
                 id: "9d6Ymc" /* Free tools */,
@@ -187,7 +190,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
               rememberPageLocale,
               data: footerToolLinks,
             })}
-            <br className="sm:hidden block" />
+            <Box as="br" layout="block" from="onlyPhone" />
             {PageFooterLink({
               name: _({
                 id: "KkOthv" /* Guide */,
@@ -217,7 +220,7 @@ export function FooterLinkColumns({ localizeHref, rememberPageLocale }) {
             gap="2"
           >
             <Text position="relative" flex box="2">
-              <PingRing className="bg-green-400" />
+              <PingRing fill="green-400" />
               <FooterStatusDot />
             </Text>
             <Text tone="grayPale" scale="sm">

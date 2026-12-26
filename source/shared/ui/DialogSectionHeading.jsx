@@ -1,16 +1,9 @@
-import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Heading } from "./Heading.jsx";
 import { DialogTitleText } from "./DialogTitleText.jsx";
 
 export function DialogSectionHeading({ inDialog, className, children }) {
   return inDialog ? (
-    <DialogTitleText
-      as="h2"
-      tone="strong"
-      scale="xl"
-      weight="semibold"
-      className={joinClassNames(className)}
-    >
+    <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold" className={className}>
       {children}
     </DialogTitleText>
   ) : (
@@ -21,7 +14,8 @@ export function DialogSectionHeading({ inDialog, className, children }) {
       tone="strong"
       scale="base"
       weight="semibold"
-      className={joinClassNames("outline-none", className)}
+      outline="none"
+      className={className}
     >
       {children}
     </Heading>

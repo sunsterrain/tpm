@@ -1,3 +1,4 @@
+import { Button } from "../../../shared/ui/Button.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { DismissPluginAuthenticationSection } from "./ConversationBodyElements.jsx";
 import { i18n } from "@lingui/core";
@@ -17,16 +18,18 @@ export function PluginSignInPrompt({
   return (
     <Stack px="4">
       <DismissPluginAuthenticationSection>
-        <button
+        <Button
           data-element-id="chat-plugin-auth-dismiss-button"
-          className="absolute end-2 top-2"
+          position="absolute"
+          edge="top2"
+          end="2"
           aria-label={i18n._({
             id: "UM7E_l" /* Dismiss plugin authentication */,
           })}
           onClick={() => setPluginNeedingSignIn(null)}
         >
           <CloseSolidIcon className="w-6 h-6 text-gray-500 hover:opacity-50" />
-        </button>
+        </Button>
         <Row justify="start" gap="4" mb="2">
           <PluginIcon size="regular" plugin={pluginNeedingSignIn} />
           <Stack weight="bold">

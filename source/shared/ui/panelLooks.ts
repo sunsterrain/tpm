@@ -55,6 +55,8 @@ const LAYER = {
   70: "z-[70]",
   80: "z-[80]",
   100: "z-[100]",
+  "301": "z-[301]",
+  "210": "z-[210]",
 };
 
 const LAYOUT = {
@@ -104,6 +106,7 @@ const SCROLL = {
 const MAX_HEIGHT = {
   tall: "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px]",
   list: "max-h-72",
+  "calc(100svh-100px)": "max-h-[calc(100svh-100px)]",
 };
 
 const HEIGHT = {
@@ -121,6 +124,7 @@ const FILL = {
 const RING = {
   glass: "ring-1 ring-black/5 dark:ring-white/[15%]",
   black: "ring-1 ring-black ring-opacity-5",
+  "1": "ring-1",
 };
 
 const SHADOW = {
@@ -156,4 +160,23 @@ export const PANEL_LOOKS = {
   shadow: SHADOW,
   rowLines: "divide-y divide-gray-100",
   smooth: "antialiased",
+  maxWidth: { "200px": "max-w-[200px]" },
+  minWidthSm: { "200px": "sm:min-w-[200px]" },
+  w: {
+    "280px": "w-[280px]",
+    "500px": "w-[500px]",
+    "300px": "w-[300px]",
+    "320px": "w-[320px]",
+    "min(360px,calc(100vw-2rem))": "w-[min(360px,calc(100vw-2rem))]",
+    "160px": "w-[160px]",
+    "calc(100vw-16px)": "w-[calc(100vw-16px)]",
+  },
+  start: { "4": "start-4" },
+  end: { "4": "end-4", "0": "end-0" },
+  endSm: { auto: "sm:end-auto" },
+  startSm: { "0": "sm:start-0" },
+  wSm: { "360px": "sm:w-[360px]", "320px": "sm:w-[320px]", "380px": "sm:w-[380px]" },
+  pb: { "4": "pb-4" },
+  top: { "-1/2": "-top-1/2" },
+  mxSm: { "0": "sm:mx-0" },
 };

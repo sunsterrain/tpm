@@ -141,11 +141,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
               window.getSelection().removeAllRanges();
             }}
           >
-            <QuoteBubbleIcon
-              width="18px"
-              height="18px"
-              className="shrink-0 text-slate-500 dark:text-slate-400"
-            />
+            <QuoteBubbleIcon width="18px" height="18px" tone="slate-500 | slate-400" noShrink />
             <Text scale="sm" nowrap>
               <Trans id="ZhhOwV" /* Quote */ />
             </Text>
@@ -161,7 +157,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
               window.getSelection().removeAllRanges();
             }}
           >
-            <ChatSparkleIcon className="shrink-0 text-slate-500 dark:text-slate-400" />
+            <ChatSparkleIcon tone="slate-500 | slate-400" noShrink />
             <Text scale="sm" nowrap>
               <Trans id="EaH0Xm" /* Ask... */ />
             </Text>
@@ -177,7 +173,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                 anchor={{
                   to: "bottom end",
                 }}
-                className="z-[301]"
+                layer="301"
               >
                 <HideMenuCard>
                   <MenuItem>
@@ -185,12 +181,16 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                       <TextSelectionHideMenuItem
                         data-element-id="text-selection-hide-menu-item"
                         onClick={closeToolbar}
-                        className={`${focus ? "bg-slate-900/10 dark:bg-white/10" : ""} group min-h-8 py-1.5`}
+                        group
+                        py="1.5"
+                        minHeight="8"
+                        focus={focus}
                       >
                         <EyeOffIcon
                           width="16px"
                           height="16px"
-                          className="shrink-0 text-slate-500 dark:text-slate-400"
+                          tone="slate-500 | slate-400"
+                          noShrink
                         />
                         <Trans id="qPpLAS" /* Hide menu */ />
                       </TextSelectionHideMenuItem>

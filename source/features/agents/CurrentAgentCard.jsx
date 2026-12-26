@@ -9,12 +9,10 @@ import {
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { i18n } from "@lingui/core";
-import { iconButtonClasses } from "./ui/iconButtonClasses.ts";
+import { CardIconButton } from "./ui/CardIconButton.jsx";
 import { SwapArrowsIcon } from "../../shared/icons/SwapArrowsIcon.jsx";
 import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { smallLabelClasses } from "./ui/smallLabelClasses.ts";
 import { SpeakerWavesIcon } from "../../shared/icons/SpeakerWavesIcon.jsx";
 import { Trans } from "@lingui/react";
 import { AgentMemoriesPopover } from "./AgentMemoriesPopover.jsx";
@@ -35,51 +33,37 @@ export function CurrentAgentCard({
       <ChangeAiAgentColumn>
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
         <Stack textAlign="center">
-          <div className={showResetButtons ? "md:px-20" : ""}>
+          <Box pxMd={showResetButtons ? "20" : undefined}>
             <Stack layout="inlineBlock" position="relative">
-              <Stack textSize="lg" weight="semibold" className="text-balance">
+              <Stack textSize="lg" weight="semibold" wrapText="balance">
                 {character.title}
               </Stack>
               {showResetButtons ? (
                 <ChangeAiAgentSection>
                   {allowChange ? (
-                    <button
-                      type="button"
+                    <CardIconButton
                       data-element-id="change-character-button"
-                      {...tooltip(
-                        i18n._({
-                          id: "RRTUOA" /* Change AI agent */,
-                        }),
-                      )}
-                      aria-label={i18n._({
+                      label={i18n._({
                         id: "RRTUOA" /* Change AI agent */,
                       })}
                       onClick={onChange}
-                      className={iconButtonClasses}
                     >
-                      <SwapArrowsIcon className="w-5 h-5 md:w-4 md:h-4" />
-                    </button>
+                      <SwapArrowsIcon size="5" sizeMd="4" />
+                    </CardIconButton>
                   ) : null}
-                  <button
-                    type="button"
+                  <CardIconButton
                     data-element-id="reset-character-button"
-                    {...tooltip(
-                      i18n._({
-                        id: "OfhWJH" /* Reset */,
-                      }),
-                    )}
-                    aria-label={i18n._({
+                    label={i18n._({
                       id: "OfhWJH" /* Reset */,
                     })}
                     onClick={onReset}
-                    className={iconButtonClasses}
                   >
-                    <HistoryRefreshIcon className="w-5 h-5 md:w-4 md:h-4" />
-                  </button>
+                    <HistoryRefreshIcon size="5" sizeMd="4" />
+                  </CardIconButton>
                 </ChangeAiAgentSection>
               ) : null}
             </Stack>
-          </div>
+          </Box>
           {character.description ? (
             <CharacterCardDescription data-element-id="current-character-description">
               {character.description}
@@ -96,9 +80,9 @@ export function CurrentAgentCard({
                 )}
                 tone="strong"
                 cursor="default"
-                className={joinClassNames(smallLabelClasses)}
+                className="text-xs flex items-center antialiased font-semibold gap-1"
               >
-                <SpeakerWavesIcon className="w-4 h-4" />
+                <SpeakerWavesIcon size="4" />
                 <span>
                   <Trans id="KAXSwC" /* Voice */ />
                 </span>

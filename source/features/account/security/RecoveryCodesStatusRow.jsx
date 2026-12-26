@@ -1,3 +1,4 @@
+import { Text } from "../../../shared/ui/Text.jsx";
 import { TextLinkButton } from "../../../shared/ui/TextLinkButton.jsx";
 import { Trans } from "@lingui/react";
 import { LOW_RECOVERY_CODES_THRESHOLD } from "../../authentication/MfaVerificationForm.jsx";
@@ -27,10 +28,7 @@ export function RecoveryCodesStatusRow({
             />
           ) : null}
           {hasRecoveryCodes && isRunningLow ? (
-            <span
-              data-element-id="user-security-low-codes-warning"
-              className="text-amber-700 dark:text-amber-400"
-            >
+            <Text data-element-id="user-security-low-codes-warning" tone="amber-700 | amber-400">
               <Trans
                 id="nX4FfC"
                 /* {remaining} of {total} left. Running low. */ values={{
@@ -38,7 +36,7 @@ export function RecoveryCodesStatusRow({
                   total: recoveryCodeTotal,
                 }}
               />
-            </span>
+            </Text>
           ) : null}
           {hasRecoveryCodes && remaining > LOW_RECOVERY_CODES_THRESHOLD ? (
             <Trans
@@ -54,7 +52,8 @@ export function RecoveryCodesStatusRow({
       <TextLinkButton
         type="button"
         data-element-id="user-security-new-codes-button"
-        className="-my-2.5 py-2.5"
+        py="2.5"
+        my="-2.5"
         disabled={disabled}
         onClick={onRequestNewCodes}
       >

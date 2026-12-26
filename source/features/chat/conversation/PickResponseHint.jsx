@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { Trans } from "@lingui/react";
 
 import { InfoCircleIconSection, MultiResponseInfoIcon } from "./MultiResponseGroupElements.jsx";
@@ -5,8 +6,9 @@ import { InfoCircleIconSection, MultiResponseInfoIcon } from "./MultiResponseGro
 /** Explains that one answer can be picked, or the chat continued with all of them. */
 export function PickResponseHint({ responseCount, maxWidth }) {
   return (
-    <div
-      className="z-[5] mx-auto"
+    <Box
+      mx="auto"
+      layer="5"
       style={{
         maxWidth,
       }}
@@ -20,6 +22,6 @@ export function PickResponseHint({ responseCount, maxWidth }) {
           }}
         />
       </InfoCircleIconSection>
-    </div>
+    </Box>
   );
 }

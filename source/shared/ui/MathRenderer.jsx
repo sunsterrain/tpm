@@ -120,11 +120,9 @@ export const MathRenderer = (props) => {
             icon={<EyeFlatIcon className="w-4 h-4" />}
             data-element-id="code-block-preview-button"
             type="button"
-            className={
-              isRawShown
-                ? "bg-transparent ring-transparent"
-                : "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600"
-            }
+            fill={isRawShown ? "transparent" : undefined}
+            ringLine={isRawShown ? "transparent" : undefined}
+            variant={isRawShown ? undefined : "editor"}
             onClick={() => setIsRawShown(false)}
           >
             <Trans id="rdUucN" /* Preview */ />
@@ -133,11 +131,9 @@ export const MathRenderer = (props) => {
             icon={<CodeSlashIcon className="w-4 h-4" />}
             data-element-id="code-block-source-button"
             type="button"
-            className={
-              isRawShown
-                ? "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600"
-                : "bg-transparent ring-transparent"
-            }
+            variant={isRawShown ? "editor" : undefined}
+            fill={isRawShown ? undefined : "transparent"}
+            ringLine={isRawShown ? undefined : "transparent"}
             onClick={() => setIsRawShown(true)}
           >
             <Trans id="wdxz7K" /* Source */ />

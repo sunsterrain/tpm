@@ -166,7 +166,7 @@ export function SkillPreview({ preview }) {
   return (
     <GreenCard>
       <ReadyToInstallRow>
-        <SidebarIconButton className="w-4 h-4" />
+        <SidebarIconButton size="4" />
         <Trans id="33bEjA" /* Ready to install */ />
       </ReadyToInstallRow>
       <Row gap="3" align="none">
@@ -278,7 +278,7 @@ export function SkillPreviewList({
     <GreenCard>
       <SplitRow gap="3" mb="3">
         <SkillInstallationDialogSidebarIconButton>
-          <SidebarIconButton className="w-4 h-4" />
+          <SidebarIconButton size="4" />
           <Trans
             id="cydPNE"
             /* Found {0} skills — select which to install */ values={{

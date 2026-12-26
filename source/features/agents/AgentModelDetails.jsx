@@ -26,7 +26,7 @@ export function AgentModelDetails({ character, allModels, _ }) {
           <Trans id="n90Qyc" /* Model parameters: */ />
         </FieldLabel>
         {character.isEnforceDefaultModel && character.isEnforceModelParameters ? (
-          <Box padding="4" sideLine="startThick" className="dark:border-zinc-600">
+          <Box padding="4" sideLine="startThick" line="dark zinc-600">
             <ModelParametersEditor
               modelParameters={character?.modelParameters}
               supportedParameters={parameterGroups.global}

@@ -19,7 +19,7 @@ export function WorkspaceLoginError({ hostConfig, type }) {
     <FullScreenMessage gap="2" className="bg-[#f2edeb]">
       {hostConfig.externalAuthConfig?.type === "setapp" ? (
         <CenteredRow gap="2">
-          <img src="/assets/setapp-logo-vector.svg" className="h-48" />
+          <Box as="img" src="/assets/setapp-logo-vector.svg" h="48" />
         </CenteredRow>
       ) : null}
       <WorkspaceErrorPanel>
@@ -42,12 +42,12 @@ export function WorkspaceLoginError({ hostConfig, type }) {
         <br />
         <br />
       </WorkspaceErrorPanel>
-      <details className="max-w-lg mx-auto space-y-2">
-        <summary className="text-gray-500">
+      <Box as="details" space="2" mx="auto" maxWidth="lg">
+        <Text as="summary" tone="captionGray">
           <Text weight="semibold" cursor="pointer" underlineOnHover>
             <Trans id="dxFcof" /* View Full Error */ />
           </Text>
-        </summary>
+        </Text>
         <Stack fullWidth space="2" tone="blackPlain">
           <Stack weight="semibold" textSize="sm">
             {hostConfig.externalAuthError?.message}
@@ -66,7 +66,7 @@ export function WorkspaceLoginError({ hostConfig, type }) {
           ) : null}
           <AuthErrorDetails>{hostConfig.externalAuthError?.reason}</AuthErrorDetails>
         </Stack>
-      </details>
+      </Box>
       {hostConfig.externalAuthConfig?.type === "setapp" ? (
         <TemporaryErrorSection>
           <Stack textSize="xs" tone="captionGray" my="4">

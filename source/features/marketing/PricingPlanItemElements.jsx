@@ -1,3 +1,5 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { ArrowDownIcon } from "../../shared/icons/ArrowDownIcon.jsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -61,7 +63,7 @@ export function ReviewsRow(props) {
   );
 }
 
-export function PricingPlanItemFrame(props) {
+export function PricingPlanItemFrame({ popular, ...props }) {
   return (
     <Stack
       layout="grid"
@@ -74,6 +76,12 @@ export function PricingPlanItemFrame(props) {
       fill="white"
       transition="all"
       maxWidth="sm"
+      className={joinClassNames(
+        "dark:bg-[#09090b] sm:grid-rows-subgrid",
+        popular
+          ? "border-2 border-sky-500 shadow-md p-[15px]"
+          : "border border-slate-900/10 dark:border-white/15 p-4",
+      )}
       {...props}
     />
   );
@@ -81,17 +89,12 @@ export function PricingPlanItemFrame(props) {
 
 export function PlanDiscountRibbon(props) {
   return (
-    <DiscountRibbon
-      className="absolute -top-2 -start-1 sm:start-auto sm:-end-1 z-10"
-      {...props}
-    />
+    <DiscountRibbon className="absolute -top-2 -start-1 sm:start-auto sm:-end-1 z-10" {...props} />
   );
 }
 
 export function PlanSummaryColumn(props) {
-  return (
-    <Column align="center" justify="center" gap="3" fullWidth {...props} />
-  );
+  return <Column align="center" justify="center" gap="3" fullWidth {...props} />;
 }
 
 export function PlanSubtitle(props) {
@@ -215,6 +218,18 @@ export function PlanFootnotes(props) {
       gapX="1"
       mx="auto"
       maxWidth="xl"
+      {...props}
+    />
+  );
+}
+
+export function PlanExpandArrow({ expanded, ...props }) {
+  return (
+    <ArrowDownIcon
+      size="4"
+      transition="transform"
+      duration="300"
+      className={expanded ? "rotate-180" : "group-hover:translate-y-0.5 duration-200"}
       {...props}
     />
   );

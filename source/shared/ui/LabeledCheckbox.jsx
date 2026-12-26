@@ -1,4 +1,3 @@
-import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Text } from "./Text.jsx";
 import { Label } from "./Label.jsx";
 import { CheckboxToggleInput } from "./CheckboxToggleInput.jsx";
@@ -22,7 +21,7 @@ export function LabeledCheckbox({
       layout="row"
       align="center"
       gapX="2"
-      className={joinClassNames(containerClassName)}
+      className={containerClassName}
     >
       <CheckboxToggleInput
         data-element-id={checked ? "checkbox-checked" : "checkbox-unchecked"}
@@ -38,7 +37,7 @@ export function LabeledCheckbox({
           weight="semibold"
           layout={description ? "column" : undefined}
           gap={description ? "0.5" : undefined}
-          className={joinClassNames(labelClassName)}
+          className={labelClassName}
         >
           {label}
           {description ? (

@@ -1,4 +1,3 @@
-import { joinClassNames } from "../utils/joinClassNames.ts";
 import { SearchBarFrame } from "./layout/SearchBarFrame.jsx";
 import { SearchFieldIcon } from "./icons/SearchFieldIcon.jsx";
 
@@ -11,7 +10,7 @@ export function SearchInput({
   ...rest
 }) {
   return (
-    <SearchBarFrame className={joinClassNames(containerClassName)}>
+    <SearchBarFrame className={containerClassName}>
       <SearchFieldIcon aria-hidden="true" />
       <input
         {...rest}

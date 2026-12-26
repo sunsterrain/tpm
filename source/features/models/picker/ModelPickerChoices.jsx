@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { useMemo } from "react";
@@ -40,9 +41,9 @@ export function ModelPickerChoices({
   return (
     <MenuScrollSection gap="2">
       {showSearch ? (
-        <div className="flex-none">
+        <Box fixedSize>
           <ModelPickerSearchInput searchKeyword={searchKeyword} onChange={onSearchKeywordChange} />
-        </div>
+        </Box>
       ) : null}
       <Stack overflow="yAuto" scrollbar grow>
         {!searchKeyword && presets.length > 0 ? (

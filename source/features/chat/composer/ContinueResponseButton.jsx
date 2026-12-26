@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { ContinueChatButton } from "../ui/ContinueChatButton.jsx";
 import * as Lodash from "lodash";
 import { Trans } from "@lingui/react";
@@ -11,7 +12,7 @@ export function ContinueResponseButton({
   loading,
 }) {
   return (
-    <div className="ps-14 pe-4">
+    <Box ps="14" pe="4">
       <ContinueChatButton
         data-element-id="chat-continue-cutoff-button"
         theme="slate"
@@ -42,6 +43,6 @@ export function ContinueResponseButton({
           <Trans id="xGVfLh" /* Continue */ />
         </span>
       </ContinueChatButton>
-    </div>
+    </Box>
   );
 }

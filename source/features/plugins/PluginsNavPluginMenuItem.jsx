@@ -6,7 +6,6 @@ import { MenuItem } from "@headlessui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { GrayCountBadge } from "./ui/GrayCountBadge.jsx";
 import { PluginMenuRow } from "./ui/PluginMenuRow.jsx";
 import { PluginErrorDot } from "./PluginErrorDot.jsx";
@@ -30,12 +29,8 @@ export function PluginsNavPluginMenuItem({
         data-tooltip-id={disabled ? "global" : undefined}
         data-tooltip-content={disabled ? disabledReason : undefined}
         weight="normal"
-        className={joinClassNames(
-          "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 sm:text-sm",
-          disabled
-            ? "opacity-50 cursor-not-allowed"
-            : "cursor-pointer active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10",
-        )}
+        textSizeSm="sm"
+        disabled={disabled}
         onClick={() => {
           if (!disabled) {
             onOpenPluginSettings(plugin);

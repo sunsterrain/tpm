@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ConfirmPhraseField } from "./ConfirmPhraseField.jsx";
 import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -6,7 +7,6 @@ import { YellowNoticeColumn } from "../../shared/ui/common/YellowNoticeColumn.js
 import { Trans, useLingui } from "@lingui/react";
 import { RESOURCE_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.ts";
 import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ConfirmCancelButton } from "./ui/ConfirmCancelButton.jsx";
@@ -61,9 +61,9 @@ export function DeleteAllCloudFilesDialog({
                 isBusy || isDeleting || confirmText.trim().toLowerCase() !== deleteAllConfirmPhrase
               }
             >
-              <span className={joinClassNames(isDeleting ? "opacity-0" : "")}>
+              <Text opacity={isDeleting ? "none" : undefined}>
                 <Trans id="XHovrD" /* Yes, Delete all */ />
-              </span>
+              </Text>
               {isDeleting ? (
                 <Box edges="center" position="absolute">
                   <LoadingSpinner />

@@ -32,7 +32,7 @@ export function ChatSelectionMenu({
               selectedCount,
             }}
           />
-          <ChevronDownIcon className="w-4 h-4" />
+          <ChevronDownIcon size="4" />
         </MenuTrigger>
         <PopTransition>
           <SelectionMenuPanel

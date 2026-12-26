@@ -1,13 +1,12 @@
+import { CategoryScrollRow } from "./MobileCategoryNavigationElements.jsx";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightBoldIcon } from "../../shared/icons/libraryIcons.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   getAbsoluteScrollLeft,
   RightToLeftLayoutUtilities,
 } from "../../i18n/RightToLeftLayoutUtilities.ts";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
 import { CarouselArrowButton } from "./ui/CarouselArrowButton.jsx";
 import {
   MobileCategoryNavigationFrame,
@@ -51,20 +50,15 @@ export function MobileCategoryNavigation({ items, onClick, selectedCategory }) {
     }
   };
   return (
-    <Stack position="relative" fullWidth className="max-w-screen-xl">
-      <Row
+    <Stack position="relative" fullWidth maxWidth="screen-xl">
+      <CategoryScrollRow
         ref={divRef}
-        gap="5"
-        overflow="xAuto"
-        className={joinClassNames(
-          "scrollbar-hide scroll-smooth",
-          canScrollStart ? "ps-6" : canScrollEnd ? "pe-6" : "px-0",
-        )}
+        canScrollStart={canScrollStart}
+        canScrollEnd={canScrollEnd}
         style={{
           scrollbarWidth: "none",
           msOverflowStyle: "none",
         }}
-        align="none"
       >
         {items.map((item, index) => (
           <MobileCategoryNavigationFrame
@@ -78,7 +72,7 @@ export function MobileCategoryNavigation({ items, onClick, selectedCategory }) {
             {item.title}
           </MobileCategoryNavigationFrame>
         ))}
-      </Row>
+      </CategoryScrollRow>
       {canScrollStart && (
         <CarouselArrowButton
           data-element-id="agents-mobile-category-scroll-left-button"
@@ -86,7 +80,8 @@ export function MobileCategoryNavigation({ items, onClick, selectedCategory }) {
             id: "K3F3RN" /* Click to scroll left */,
           })}
           onClick={() => scrollByDirection("left")}
-          className="-start-0.5 transform"
+          start="-0.5"
+          className="transform"
         >
           <CategoryBackArrow />
         </CarouselArrowButton>
@@ -98,7 +93,8 @@ export function MobileCategoryNavigation({ items, onClick, selectedCategory }) {
             id: "QoDvq2" /* Click to scroll right */,
           })}
           onClick={() => scrollByDirection("right")}
-          className="-end-0.5 transform"
+          end="-0.5"
+          className="transform"
         >
           <ArrowRightBoldIcon className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
         </CarouselArrowButton>

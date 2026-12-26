@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
@@ -121,13 +122,17 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
         )
       ) : (
         <AdminAuthPanel>
-          <div className="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6">
-            <img
+          <Box mt="-4" mx="-4" mtSm="-6" mxSm="-6">
+            <Box
+              as="img"
               src="/assets/onboarding/trial-required.webp"
               alt={""}
-              className="h-56 w-full object-cover sm:h-[250px]"
+              fullWidth
+              h="56"
+              fit="cover"
+              hSm="250px"
             />
-          </div>
+          </Box>
           <AdminAuthHeading>
             {hasOrgHadTrial
               ? "You don't have an active subscription"

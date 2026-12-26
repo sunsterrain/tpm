@@ -7,7 +7,6 @@ import { ThemedBadge } from "../../shared/ui/ThemedBadge.jsx";
 import { AddPluginButton, SearchExpandButton } from "./PluginsElements.jsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { useLingui } from "@lingui/react";
@@ -36,7 +35,7 @@ export function PluginsPermissionCheckboxView({ permissions, setPermissions, dis
           containerClassName="items-start"
           labelClassName="text-sm"
           label={
-            <InlineRow gap="2" className="flex-wrap">
+            <InlineRow gap="2" wrapItems>
               <span>{item.label}</span>
               <ThemedBadge
                 theme="default-light"
@@ -62,7 +61,7 @@ export function AddToStoreCardButton({
 }) {
   return (
     <AddPluginButton
-      icon={<PlusIcon className="h-6 w-6 shrink-0" aria-hidden="true" />}
+      icon={<PlusIcon size="6" noShrink aria-hidden="true" />}
       data-element-id={elementID}
       type="button"
       onClick={onClick}
@@ -80,10 +79,11 @@ export function StoreSectionHeader({ title, leading, children, hidden = false })
         justify="between"
         gap="4"
         noShrink
-        className={joinClassNames(
-          "lg:flex-row lg:items-center",
-          leading ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6" : "pb-6",
-        )}
+        directionLg="row"
+        alignLg="center"
+        className={
+          leading ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6" : "pb-6"
+        }
       >
         {title ? (
           <Heading nowrap scale="xl2" weight="semibold">
@@ -96,11 +96,10 @@ export function StoreSectionHeader({ title, leading, children, hidden = false })
             align="center"
             gap="2"
             fullWidth
-            className={joinClassNames(
-              "md:flex-nowrap",
-              leading ? "md:justify-end" : "justify-between",
-              title ? "md:w-fit" : "",
-            )}
+            wrapItemsMd="nowrap"
+            justifyMd={leading ? "end" : undefined}
+            justify={leading ? undefined : "between"}
+            wMd={title ? "fit" : undefined}
           >
             {children}
           </WrappingRow>
@@ -142,7 +141,7 @@ export function ExpandingSearchInput({ searchText, placeholder, onBlur, ...rest 
       aria-expanded={false}
       {...tooltip(restEntry)}
     >
-      <SearchIcon className="h-5 w-5" aria-hidden="true" />
+      <SearchIcon size="5" aria-hidden="true" />
     </SearchExpandButton>
   );
 }

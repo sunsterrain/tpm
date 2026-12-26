@@ -36,7 +36,7 @@ export function PromptLibraryToolbar({
   return (
     <Stack space="4" spaceSm="6">
       <PromptFilterRow>
-        <Stack className="sm:block" hidden fullWidth>
+        <Stack displaySm="block" hidden fullWidth>
           {searchInput}
         </Stack>
         <PromptTagFilter
@@ -107,11 +107,7 @@ export function PromptLibraryToolbar({
                 data-element-id="prompt-library-layout-button"
                 data-element-key={item.id}
                 onClick={() => setPromptListLayout(item.id)}
-                className={
-                  promptListLayout === item.id
-                    ? "bg-gray-200 text-gray-800 group-hover:bg-gray-300 transition-colors dark:bg-zinc-700 dark:group-hover:bg-zinc-600 dark:text-gray-300"
-                    : ""
-                }
+                selected={promptListLayout === item.id}
                 key={item.id}
               >
                 <item.icon className="h-4 w-4 shrink-0" />

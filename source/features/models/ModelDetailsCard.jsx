@@ -52,7 +52,7 @@ export function ModelDetailsCard({
               size="rounded-small"
             />
             <Row gap="2">
-              <Text scale="sm" className="sm:text-base" weight="semibold">
+              <Text scale="sm" textSizeSm="base" weight="semibold">
                 {modelInfo.title}
               </Text>
               {isDefault ? <DefaultModelBadge /> : null}

@@ -1,5 +1,6 @@
+import { Button } from "../../../../shared/ui/Button.jsx";
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { tooltip } from "../../../../shared/ui/tooltip.ts";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import {
   SummarizingSpinner,
@@ -24,12 +25,20 @@ export function ContextSummaryCard({
   onEditMessage,
 }) {
   return (
-    <div
+    <Box
       data-element-id="context-summary-divider"
       data-element-key={message.uuid}
-      className={joinClassNames(
-        "relative group response-block text-xs text-gray-400 text-start p-2 dark:border-zinc-700 dark:text-zinc-500 hover:bg-gray-50 dark:hover:bg-gray-900 mx-auto my-2",
-      )}
+      hoverFill="gray-50 | gray-900"
+      position="relative"
+      padding="2"
+      textSize="xs"
+      textAlign="start"
+      mx="auto"
+      my="2"
+      group
+      tone="grayFaint"
+      line="dark zinc-700"
+      className="response-block dark:text-zinc-500"
       style={{
         maxWidth: contentWidth,
       }}
@@ -56,13 +65,14 @@ export function ContextSummaryCard({
               <Trans id="Gn62Xj" /* Context summarized */ />{" "}
             </span>
             {showRaw ? (
-              <button
+              <Button
                 data-element-id="response-collapse-raw-button"
                 onClick={() => setShowRaw(false)}
-                className="underline font-normal"
+                weight="normal"
+                underline
               >
                 <Trans id="-53zPu" /* (Collapse) */ />
-              </button>
+              </Button>
             ) : null}
           </span>
         )}
@@ -97,6 +107,6 @@ export function ContextSummaryCard({
           onlyShowActions={["edit", "show-raw", "delete"]}
         />
       )}
-    </div>
+    </Box>
   );
 }

@@ -131,10 +131,10 @@ export function AttachmentBlobUrlHook({
       <div>
         <UnknownAttachmentSection>
           <AttachmentLoadError>
-            <WarningTriangleIcon className="w-5 h-5 text-red-500" />
+            <WarningTriangleIcon size="5" tone="red-500" />
           </AttachmentLoadError>
           <Column>
-            <Column align="start" className="max-w-[300px]">
+            <Column align="start" maxWidth="300px">
               <UnknownAttachmentCard>
                 {attachment.metadata?.name ? (
                   <span>{attachment.metadata?.name}</span>

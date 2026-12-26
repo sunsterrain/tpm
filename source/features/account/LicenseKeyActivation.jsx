@@ -1,8 +1,8 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { Trans } from "@lingui/react";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 
 import { Row } from "../../shared/ui/Row.jsx";
@@ -35,25 +35,25 @@ export function LicenseKeyActivation({
       </Paragraph>
       <Paragraph mt="1" scale="sm" tone="body">
         <Trans id="4TQrIR" /* Lost your license key? */ />{" "}
-        <a
+        <Text
+          as="a"
           data-element-id="settings-license-recover-link"
-          className={LINK_BUTTON_CLASS}
+          tone="link"
+          scale="sm"
+          weight="semibold"
+          underlineOnHover
+          disabledTone="neutral-400"
+          disabledDecoration="no-underline"
           href={recoverLink}
           target="_blank"
           rel="noopener noreferrer"
         >
           <Trans id="XiyT-i" /* Recover license key */ />
-        </a>
+        </Text>
       </Paragraph>
       <Row mt="6" justify="center" align="none">
         <ThemedButton
-          icon={
-            isActivating ? (
-              <LoadingSpinner className="w-4 h-4" />
-            ) : (
-              <CheckIcon className="w-4 h-4" />
-            )
-          }
+          icon={isActivating ? <LoadingSpinner className="w-4 h-4" /> : <CheckIcon size="4" />}
           data-element-id="settings-license-activate-button"
           size="compact"
           disabled={isActivating || !canActivate}

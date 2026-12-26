@@ -31,7 +31,7 @@ export function ProjectInfoSummary({
             <Trans id="XC1WDF" /* Project context & instructions */ />
           </Text>
           <ProjectInfoHint>
-            <span className="line-clamp-3">{systemMessage}</span>
+            <Text lineClamp="3">{systemMessage}</Text>
           </ProjectInfoHint>
         </Column>
       ) : null}
@@ -99,7 +99,7 @@ export function ProjectInfoSummary({
             as="ul"
             data-element-id="project-info-memory-list"
             scrollbar
-            className="max-h-[7.5rem]"
+            maxHeight="7.5rem"
             overflow="yAuto"
           >
             {visibleMemories.map(({ memory, metadata }) => (

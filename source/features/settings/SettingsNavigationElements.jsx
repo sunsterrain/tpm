@@ -7,7 +7,14 @@ export function SettingsNavigationHeading(props) {
   return <Heading tone="soft" scale="xs" weight="semibold" ps="2" {...props} />;
 }
 
-export function SettingsNavItem(props) {
+const NAV_ITEM_STATES = {
+  current: "bg-slate-900/15 dark:bg-white/20",
+  closed: "bg-slate-900/5 dark:bg-white/5",
+  idle: "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/20",
+};
+
+/** Settings section in the menu; `state` is "current", "closed" (phone) or "idle". */
+export function SettingsNavItem({ state = "idle", ...props }) {
   return (
     <IconButton
       rounded="lg"
@@ -18,6 +25,7 @@ export function SettingsNavItem(props) {
       align="start"
       cursor="default"
       tone="strong"
+      className={NAV_ITEM_STATES[state]}
       {...props}
     />
   );

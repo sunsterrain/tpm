@@ -1,8 +1,7 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { GOOGLE_LOGIN_ERROR_PARAM } from "../authentication/authenticationConstants.ts";
 import { loginFailedMessage } from "../authentication/loginFailedMessage.ts";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -85,7 +84,7 @@ export function OrgLoginGoogleButton() {
     <div>
       <ThemedButton
         loading={isRedirecting}
-        icon={<img className="h-5 w-5" src="/assets/oauth-logos/google.svg" alt={""} />}
+        icon={<Box as="img" box="5" src="/assets/oauth-logos/google.svg" alt={""} />}
         data-element-id="org-login-google-button"
         fullWidth
         text="sm"
@@ -97,7 +96,7 @@ export function OrgLoginGoogleButton() {
         <Trans id="oZyG4C" /* Continue with Google */ />
       </ThemedButton>
       {errorMessage ? (
-        <Row role="alert" gap="2" mt="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
+        <Row role="alert" gap="2" mt="3" surface="errorNotice">
           <SmallWarningIcon />
           {errorMessage}
         </Row>

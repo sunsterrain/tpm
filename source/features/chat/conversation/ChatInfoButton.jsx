@@ -59,11 +59,11 @@ export function ChatInfoButton({
           }}
         >
           <HeaderInfoBadge>
-            <InfoIcon className="w-3 h-3" />
+            <InfoIcon size="3" />
           </HeaderInfoBadge>
         </HeaderCountBadge>
       ) : (
-        <CommentAlertIcon className="w-[18px] h-[18px] shrink-0" />
+        <CommentAlertIcon size="18px" noShrink />
       )}
     </Button>
   );

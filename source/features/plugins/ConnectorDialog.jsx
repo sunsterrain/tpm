@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { AvailableConnectorList } from "./AvailableConnectorList.jsx";
 
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
@@ -85,7 +86,7 @@ function ConnectorDetails({
                 cloudUserEmail: email,
               }}
               components={{
-                0: <span className="font-mono" />,
+                0: <Text mono />,
               }}
             />
           </ConnectorConnectedText>
@@ -306,12 +307,12 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
         />
       ) : isLoading ? (
         <Column align="center">
-          <div className="w-full max-w-[350px]">
+          <Box fullWidth maxWidth="350px">
             <McpConnectorLoginBackButton
               data-element-id="mcp-connector-login-back-button"
               onClick={() => setIsLoading(false)}
             >
-              <ChevronLeftIcon className="w-4 h-4" />
+              <ChevronLeftIcon size="4" />
               <Text scale="sm">
                 <Trans id="iH8pgl" /* Back */ />
               </Text>
@@ -327,7 +328,7 @@ export function ConnectorDialog({ open, setOpen, onSelect, currentConnectorID })
                 }
               }}
             />
-          </div>
+          </Box>
         </Column>
       ) : (
         <div>

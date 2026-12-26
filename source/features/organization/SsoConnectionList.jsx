@@ -113,7 +113,7 @@ export function SsoConnectionList({ hostConfig }) {
                       { place: "top" },
                     )}
                   >
-                    <InfoCircleIcon className="h-4 w-4" />
+                    <InfoCircleIcon size="4" />
                   </OrgLoginForceReloginHelpButton>
                 </CenteredRow>
               </Stack>

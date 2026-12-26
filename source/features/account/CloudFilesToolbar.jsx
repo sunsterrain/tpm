@@ -146,7 +146,7 @@ export function CloudFilesToolbar({
                       <LoadingSpinner />
                     </TrailingMutedText>
                   ) : (
-                    <UndoArrowIcon className="w-4 h-4 shrink-0" />
+                    <UndoArrowIcon size="4" noShrink />
                   )
                 }
                 data-element-id="cloud-files-bulk-restore-button"

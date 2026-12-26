@@ -1,4 +1,22 @@
+import {
+  DANGER_BUTTON_CLASS,
+  DANGER_LINK_CLASS,
+  LINK_BUTTON_CLASS,
+  NEUTRAL_BUTTON_CLASS,
+} from "./AccountFormStyles.ts";
+import {
+  BUTTON_BASE_CLASS,
+  MENU_ITEM_CLASS,
+  TAB_BUTTON_ACTIVE_CLASS,
+  TAB_BUTTON_HOVER_CLASS,
+} from "./TabButtonStyles.ts";
 const VARIANT = {
+  dangerLink: DANGER_LINK_CLASS,
+  dangerPlain: DANGER_BUTTON_CLASS,
+  textLink: LINK_BUTTON_CLASS,
+  neutral: NEUTRAL_BUTTON_CLASS,
+  menuRow: MENU_ITEM_CLASS,
+  tabBase: BUTTON_BASE_CLASS,
   card: "bg-white border border-gray-200 dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white hover:shadow-md hover:text-black shadow-sm text-gray-500",
   danger:
     "bg-red-600 border border-transparent disabled:bg-gray-400 focus:ring-red-500 hover:bg-red-700 shadow-sm text-white",
@@ -60,12 +78,14 @@ const ROUNDED = {
   tenPx: "rounded-[10px]",
   xl: "rounded-xl",
   "2xl": "rounded-2xl",
+  "15px": "rounded-[15px]",
 };
 
 const WEIGHT = {
   medium: "font-medium",
   normal: "font-normal",
   semibold: "font-semibold",
+  bold: "font-bold",
 };
 
 const LAYOUT = {
@@ -87,6 +107,7 @@ const GAP = {
   2: "gap-2",
   space1: "space-x-1",
   3: "gap-3",
+  "2.5": "gap-2.5",
 };
 
 const TRANSITION = {
@@ -119,6 +140,7 @@ const PADDING = {
   card: "p-4",
   listRow: "px-2 py-1.5",
   action: "px-4 py-2.5",
+  "2.5": "p-2.5",
 };
 
 const BOX = {
@@ -128,11 +150,13 @@ const BOX = {
   square: "aspect-square",
   7: "h-7 w-7",
   12: "h-12 w-12",
+  "4": "w-4 h-4",
 };
 
 const ALIGN = {
   center: "text-center",
   start: "text-start",
+  end: "items-end",
 };
 
 const CURSOR = {
@@ -183,6 +207,8 @@ const TONE = {
   whiteSoft: "text-white/80",
   whiteMuted: "text-white/70",
   whiteFaint: "text-white/50",
+  "white/90": "text-white/90",
+  "slate-900/70 | white/70": "text-slate-900/70 dark:text-white/70",
 };
 
 const GREY_WHEN_DISABLED = {
@@ -195,6 +221,7 @@ const MUTED_TEXT = {
   light: "disabled:text-neutral-400",
   sidebar: "disabled:text-neutral-50 dark:disabled:text-neutral-400",
   sidebarStrong: "disabled:text-neutral-500 dark:disabled:text-neutral-400",
+  white: "disabled:text-white",
 };
 
 const FOCUS_OUTLINE = {
@@ -251,8 +278,10 @@ const FILL = {
   greenStrong: "bg-green-600",
   redStrong: "bg-red-600",
   slateGlassStrong: "bg-slate-900/20 dark:bg-white/20",
+  slateGlassRow: "bg-slate-900/10 dark:bg-white/20",
   whiteGlass: "bg-white/10",
   whiteGlassStrong: "bg-white/20",
+  transparent: "bg-transparent",
 };
 
 const SHADOW = {
@@ -265,11 +294,13 @@ const PS = {
   2: "ps-2",
   1.5: "ps-1.5",
   2.5: "ps-2.5",
+  "3.5": "ps-3.5",
 };
 
 const PE = {
   9: "pe-9",
   2.5: "pe-2.5",
+  "2": "pe-2",
 };
 
 const MS = {
@@ -280,10 +311,12 @@ const MS = {
 
 const ME = {
   1: "me-1",
+  "2": "me-2",
 };
 
 const MAX_WIDTH = {
   full: "max-w-full",
+  "180px": "max-w-[180px]",
 };
 
 const OPACITY = {
@@ -299,6 +332,7 @@ const RING_LINE = {
   slate: "ring-1 ring-slate-400 dark:ring-slate-600",
   blue: "ring-1 ring-blue-600",
   gray: "ring-1 ring-inset ring-gray-300",
+  transparent: "ring-transparent",
 };
 
 const H = {
@@ -314,6 +348,8 @@ const W = {
   24: "w-24",
   fit: "w-fit",
   auto: "w-auto",
+  "8": "w-8",
+  "6": "w-6",
 };
 
 const OUTLINE_COLOR = {
@@ -337,6 +373,8 @@ const PY = {
   3: "py-3",
   1.5: "py-1.5",
   2.5: "py-2.5",
+  "4": "py-4",
+  "0.5": "py-0.5",
 };
 
 const PX = {
@@ -364,6 +402,7 @@ const LEADING = {
   5: "leading-5",
   normal: "leading-normal",
   none: "leading-none",
+  tight: "leading-tight",
 };
 
 const HOVER_FILL = {
@@ -380,6 +419,8 @@ const HOVER_FILL = {
   whitePlain: "hover:bg-white",
   grayDeep: "hover:bg-gray-700",
   toolbar: "enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700",
+  "white/15": "hover:bg-white/15",
+  "slate-900/15 | white/20": "hover:bg-slate-900/15 dark:hover:bg-white/20",
 };
 
 const HOVER_TONE = {
@@ -392,6 +433,7 @@ const HOVER_TONE = {
   blackPlain: "hover:text-black",
   accentLight: "hover:text-blue-500 dark:hover:text-blue-400",
   accentStrong: "hover:text-blue-700",
+  "dark blue-300": "dark:hover:text-blue-300",
 };
 
 const JOINED = {
@@ -423,11 +465,14 @@ const DISABLED_TONE = {
 
 const DISABLED_OPACITY = {
   30: "disabled:opacity-30",
+  "40": "disabled:opacity-40",
 };
 
 const FOCUS_ROW = {
   glass: "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20",
   gray: "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
+  "gray-100 | zinc-700": "data-[focus]:bg-gray-100 dark:data-[focus]:bg-zinc-700",
+  "red-500/10 | red-500/20": "data-[focus]:bg-red-500/10 dark:data-[focus]:bg-red-500/20",
 };
 
 const EDGE = {
@@ -442,9 +487,13 @@ const SIDE_LINE = {
 
 const PULL = {
   2: "-m-2",
+  "-1": "-m-1",
 };
 
+const TAB_STATE = { active: TAB_BUTTON_ACTIVE_CLASS, idle: TAB_BUTTON_HOVER_CLASS };
+
 export const BUTTON_LOOKS = {
+  tabState: TAB_STATE,
   variant: VARIANT,
   mutedWhenDisabled: "dark:disabled:text-neutral-500 disabled:text-neutral-400",
   slateOutline: "focus-visible:outline-slate-500",
@@ -529,4 +578,47 @@ export const BUTTON_LOOKS = {
   edge: EDGE,
   sideLine: SIDE_LINE,
   pull: PULL,
+  inlineBlock: "inline-block",
+  my: { "-2.5": "-my-2.5", "-0.5": "-my-0.5", "1": "my-1" },
+  mt: { "2": "mt-2" },
+  mb: { "-2.5": "-mb-2.5", "2": "mb-2", "4": "mb-4" },
+  borderBottom: { "2": "border-b-2" },
+  alignSelf: { start: "self-start", stretch: "self-stretch", center: "self-center" },
+  alignSelfSm: { center: "sm:self-center", auto: "sm:self-auto" },
+  mx: { "-1.5": "-mx-1.5" },
+  flex: "flex",
+  display: { "inline-flex": "inline-flex" },
+  start: { "-0.5": "-start-0.5" },
+  end: { "-0.5": "-end-0.5", "2": "end-2", "4": "end-4" },
+  fitHeight: "h-fit",
+  roundedStart: { md: "rounded-s-md" },
+  focusLayer: { "10": "focus:z-10" },
+  focusVisibleRing: { "2": "focus-visible:ring-2" },
+  roundedEnd: { md: "rounded-e-md" },
+  growWide: "flex-grow",
+  shrinkNone: "flex-shrink-0",
+  focusVisibleLayer: { "10": "focus-visible:z-10" },
+  minHeight: { "10": "min-h-10", "8": "min-h-8", "14": "min-h-14" },
+  displayMd: { hidden: "md:hidden" },
+  ringBy: { inset: "ring-inset" },
+  isolate: "isolate",
+  hSm: { "12": "sm:h-12" },
+  psSm: { "2": "sm:ps-2" },
+  peSm: { "3": "sm:pe-3" },
+  hoverShiftY: { "-0.5": "hover:-translate-y-0.5" },
+  activeShiftY: { "0": "active:translate-y-0" },
+  activeFill: { "white/25": "active:bg-white/25" },
+  minWidth: { "90px": "min-w-[90px]" },
+  disabledPointerEvents: { none: "disabled:pointer-events-none" },
+  duration: { "300": "duration-300", "200": "duration-200" },
+  column: "flex-col",
+  focusRingBy: { "0": "focus:ring-0" },
+  focusFill: {
+    "white/20": "focus:bg-white/20",
+    "slate-900/15 | white/20": "focus:bg-slate-900/15 dark:focus:bg-white/20",
+  },
+  insetX: { "0": "inset-x-0" },
+  justifySelf: { end: "justify-self-end" },
+  borderWidth: { "2": "border-2" },
+  disabledDecoration: { "no-underline": "disabled:no-underline" },
 };

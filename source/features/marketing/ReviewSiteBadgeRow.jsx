@@ -1,36 +1,26 @@
+import { ReviewSiteBadge } from "./ReviewSiteBadgeRowElements.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import { REVIEW_SITE_BADGES } from "./reviewSiteBadges.ts";
 import { useLingui } from "@lingui/react";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
-import { SplitRow } from "../../shared/ui/SplitRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ReviewSiteGrid } from "./ReviewSiteGrid.jsx";
 
 export function ReviewSiteBadgeRow({ size = "medium", includeDarkMode = false }) {
   const { _ } = useLingui();
   return (
     <ContainerBox>
-      <ReviewSiteGrid
-        className={joinClassNames(
-          "-mt-5",
-          size === "medium" ? "@[650px]:grid-cols-4" : "@[465px]:grid-cols-4",
-        )}
-      >
+      <ReviewSiteGrid mt="-5" roomy={size === "medium"}>
         {REVIEW_SITE_BADGES.map(({ name, badge, darkBadge }, index) => (
-          <SplitRow
-            className={joinClassNames(
-              "aspect-[572/506]",
-              size === "medium" ? "w-[145px] @[420px]:w-[160px]" : "w-[120px]",
-              index === 2 || index === 3
-                ? size === "medium"
-                  ? "-mt-8 @[650px]:mt-0"
-                  : "-mt-6 @[465px]:mt-0"
-                : "",
-            )}
+          <ReviewSiteBadge
+            roomy={size === "medium"}
+            secondRow={index === 2 || index === 3}
             key={index}
           >
-            <img
+            <Box
+              as="img"
               src={badge}
-              className={includeDarkMode ? "dark:hidden block" : "block"}
+              layout="block"
+              display={includeDarkMode ? "dark hidden" : undefined}
               alt={_({
                 id: "DmyGvx" /* {name} - TypingMind reviews */,
                 values: {
@@ -38,9 +28,11 @@ export function ReviewSiteBadgeRow({ size = "medium", includeDarkMode = false })
                 },
               })}
             />
-            <img
+            <Box
+              as="img"
               src={darkBadge}
-              className={includeDarkMode ? "dark:block hidden" : "hidden"}
+              hidden
+              display={includeDarkMode ? "dark block" : undefined}
               alt={_({
                 id: "DmyGvx" /* {name} - TypingMind reviews */,
                 values: {
@@ -48,7 +40,7 @@ export function ReviewSiteBadgeRow({ size = "medium", includeDarkMode = false })
                 },
               })}
             />
-          </SplitRow>
+          </ReviewSiteBadge>
         ))}
       </ReviewSiteGrid>
     </ContainerBox>

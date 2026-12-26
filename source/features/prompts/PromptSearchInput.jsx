@@ -23,7 +23,7 @@ export function PromptSearchInput({ searchText, setSearchText }) {
         }}
       />
       <PromptSearchIconSlot>
-        <SearchIcon className="w-4 h-4 shrink-0" />
+        <SearchIcon size="4" noShrink />
       </PromptSearchIconSlot>
     </Stack>
   );

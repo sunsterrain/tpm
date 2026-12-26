@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
@@ -51,7 +52,7 @@ export function OpenRouterModelList({ models, selectedOrModels, setSelectedOrMod
         />
       </Text>
       <OpenRouterModelTable>
-        <table className="min-w-full bg-white dark:bg-slate-800">
+        <Box as="table" fill="white" minWidth="full" className="dark:bg-slate-800">
           <OpenRouterTableHead>
             <tr>
               <TableHeaderCell>
@@ -78,7 +79,7 @@ export function OpenRouterModelList({ models, selectedOrModels, setSelectedOrMod
               </TableHeaderCell>
             </tr>
           </OpenRouterTableHead>
-          <tbody className="overflow-y-auto">
+          <Box as="tbody" overflow="yAuto">
             {matchingModels.length > 0 ? (
               matchingModels.map((orModel) => (
                 <OpenRouterModelRow
@@ -155,8 +156,8 @@ export function OpenRouterModelList({ models, selectedOrModels, setSelectedOrMod
                 </TableCell>
               </tr>
             )}
-          </tbody>
-        </table>
+          </Box>
+        </Box>
       </OpenRouterModelTable>
     </Column>
   );

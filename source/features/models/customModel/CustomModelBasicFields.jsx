@@ -1,6 +1,7 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { formLabelClasses, modelInputClasses } from "../modelsHelpers.ts";
+import { formLabelClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
 import { CustomModelNameAndIconFields } from "./CustomModelNameAndIconFields.jsx";
 import { RequiredLabel } from "../ui/RequiredLabel.jsx";
@@ -55,12 +56,21 @@ export function CustomModelBasicFields({
           <RequiredLabel className={formLabelClasses}>
             <Trans id="IzB3v0" /* Model ID */ />
           </RequiredLabel>
-          <input
+          <Field
             data-element-id="custom-model-id-input"
             dir="ltr"
             type="text"
             placeholder={formatExample("kimi-2.5")}
-            className={modelInputClasses}
+            variant="inset"
+            rounded="xl"
+            padding="x4"
+            fullWidth
+            text="sm"
+            borderless
+            h="11"
+            focusRing="2"
+            disabledCursor="default"
+            placeholderOpacity="50"
             autoComplete="off"
             value={modelID}
             onChange={(event) => setModelID(event.target.value)}
@@ -72,11 +82,20 @@ export function CustomModelBasicFields({
           <RequiredLabel className={formLabelClasses}>
             <Trans id="wmnTZp" /* Context Length */ />
           </RequiredLabel>
-          <input
+          <Field
             data-element-id="custom-model-context-length-input"
             type="text"
             placeholder={formatExample("128000")}
-            className={modelInputClasses}
+            variant="inset"
+            rounded="xl"
+            padding="x4"
+            fullWidth
+            text="sm"
+            borderless
+            h="11"
+            focusRing="2"
+            disabledCursor="default"
+            placeholderOpacity="50"
             autoComplete="off"
             value={contextLength}
             onChange={(event) => setContextLength(Number(event.target.value) || 0)}
@@ -90,13 +109,22 @@ export function CustomModelBasicFields({
           <ModelFieldLabel>
             <Trans id="Nu4oKW" /* Description */ />{" "}
           </ModelFieldLabel>
-          <input
+          <Field
             data-element-id="custom-model-description-input"
             type="text"
             placeholder={_({
               id: "H9-kKC" /* e.g., Suitable for simple creative writing tasks */,
             })}
-            className={modelInputClasses}
+            variant="inset"
+            rounded="xl"
+            padding="x4"
+            fullWidth
+            text="sm"
+            borderless
+            h="11"
+            focusRing="2"
+            disabledCursor="default"
+            placeholderOpacity="50"
             value={customModelDescription}
             onChange={(event) => setCustomModelDescription(event.target.value)}
             disabled={locked}

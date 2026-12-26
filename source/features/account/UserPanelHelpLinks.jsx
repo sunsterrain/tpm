@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { Trans } from "@lingui/react";
 import { InstallDesktopIcon } from "../../shared/icons/InstallDesktopIcon.jsx";
 import { InfoCircleSolidIcon } from "../../shared/icons/libraryIcons.ts";
@@ -44,7 +45,7 @@ export function UserPanelHelpLinks({ hostConfig, hasLicense, onOpenSupport }) {
           href="https://custom.typingmind.com?utm_source=tm_for_team"
           target="_blank"
         >
-          <img src="/logo.png" className="h-4 w-4 rounded-sm" />
+          <Box as="img" src="/logo.png" box="4" rounded="sm" />
           <span>
             <Trans id="qKkQ0P" /* TypingMind for Teams */ />
           </span>

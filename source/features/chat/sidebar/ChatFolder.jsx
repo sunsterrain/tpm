@@ -1,3 +1,4 @@
+import { ChatFolderHeader } from "./ChatFolderElements.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
@@ -16,7 +17,6 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ChatFolderToggle, NewChatSection, UntitledRow } from "./ChatFolderElements.jsx";
 import { FolderTitleInput } from "./FolderTitleInput.jsx";
 import { FolderTitleLabel } from "./FolderTitleLabel.jsx";
@@ -100,21 +100,15 @@ export const ChatFolder = ({
       data-element-id="chat-folder-item"
       data-element-key={folder.id}
       position="relative"
-      className={joinClassNames()}
       style={{
         paddingInlineStart: `${16 * depth}px`,
       }}
     >
       <FolderDepthLines depth={depth} />
-      <div
+      <ChatFolderHeader
         data-element-id="chat-folder"
-        className={joinClassNames(
-          resolvedSidebarTheme === "always-dark"
-            ? "text-white sm:hover:bg-white/10"
-            : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
-          isEditingTitle ? null : "select-none touch-manipulation [-webkit-touch-callout:none]",
-          "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
-        )}
+        alwaysDark={resolvedSidebarTheme === "always-dark"}
+        isEditingTitle={isEditingTitle}
         {...(isEditingTitle
           ? undefined
           : {
@@ -131,9 +125,9 @@ export const ChatFolder = ({
           }}
         >
           {open ? (
-            <FolderOpenIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
+            <FolderOpenIcon size="6" shrinkNone tone="slate-400" />
           ) : (
-            <FolderFilledIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
+            <FolderFilledIcon size="6" shrinkNone tone="slate-400" />
           )}
           <UntitledRow>
             {isEditingTitle ? (
@@ -215,7 +209,7 @@ export const ChatFolder = ({
             </NewChatSection>
           )}
         </div>
-      </div>
+      </ChatFolderHeader>
       <EmptyFolderNote
         open={open}
         folder={folder}

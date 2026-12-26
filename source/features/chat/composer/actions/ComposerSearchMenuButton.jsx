@@ -1,5 +1,4 @@
 import { SearchShortcutButton } from "../../search/SearchShortcutButton.jsx";
-import { composerActionButtonClasses } from "../composerActionButtonClasses.ts";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import { PlusIcon } from "../../../../shared/icons/PlusIcon.jsx";
 
@@ -21,7 +20,6 @@ export function ComposerSearchMenuButton({
   const { handleComposerSelection, selectModel, fallbackCharacter } = modelSelection;
   return (
     <SearchShortcutButton
-      className={composerActionButtonClasses.default}
       canUseCommunityPrompts={canUseCommunityPrompts}
       onSelected={handleComposerSelection}
       controlled={true}
@@ -35,7 +33,7 @@ export function ComposerSearchMenuButton({
       showCharacters={isChatFeatureEnabled("pickCharacters", chatFeatures) && !orgForcedCharacter}
       allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}
     >
-      <PlusIcon className="w-5 h-5 shrink-0" />
+      <PlusIcon size="5" noShrink />
     </SearchShortcutButton>
   );
 }

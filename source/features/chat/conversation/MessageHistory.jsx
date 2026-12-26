@@ -1,3 +1,4 @@
+import { MessageRowFrame } from "./MessageRowFrame.jsx";
 import { ChatStartDate } from "./ChatStartDate.jsx";
 import { StreamingTypingIndicator, isWritingText } from "./StreamingTypingIndicator.jsx";
 import { forwardRef, memo, useMemo, useState } from "react";
@@ -7,7 +8,6 @@ import { hasTextContent } from "./MessageContent.jsx";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../history/chatList.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.ts";
-import classNames from "classnames";
 import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { LazyRenderInView } from "../ui/LazyRenderInView.jsx";
@@ -175,15 +175,12 @@ export const MessageHistory = memo(
             };
             const renderMessageRow = () => {
               return (
-                <div
+                <MessageRowFrame
                   data-element-id={streaming ? "streaming-block" : undefined}
-                  className={classNames(
-                    "-mx-2 rounded-lg",
-                    isAlreadySaved ? "opacity-0" : "",
-                    editingIndex > -1 && index > editingIndex ? "opacity-50" : "",
-                    `message-index-${index}`,
-                    `message-id-${shownMessage.uuid}`,
-                  )}
+                  index={index}
+                  messageID={shownMessage.uuid}
+                  isInvisible={isAlreadySaved}
+                  isDimmed={editingIndex > -1 && index > editingIndex}
                   id={index === highlightedMessageIndex ? "highlighted-message" : undefined}
                 >
                   {isTmMultiResponses ? (
@@ -227,7 +224,7 @@ export const MessageHistory = memo(
                       contentWidth={contentWidth}
                     />
                   ) : null}
-                </div>
+                </MessageRowFrame>
               );
             };
             const isShortEnoughToRenderAll =

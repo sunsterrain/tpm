@@ -3,7 +3,6 @@ import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { LabeledCheckbox } from "../../../shared/ui/LabeledCheckbox.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { chatFilterRowClasses } from "./chatFilterRowClasses.ts";
 import { chatFilterSectionHeaderClasses } from "./chatFilterSectionHeaderClasses.ts";
 
@@ -31,9 +30,7 @@ export const ChatFilterChecklist = ({
             {" ("}
             {items.length})
           </span>
-          <ChevronDownIcon
-            className={joinClassNames("w-3.5 h-3.5 transition-transform", open ? "rotate-180" : "")}
-          />
+          <ChevronDownIcon size="3.5" transition="transform" turn={open ? "180" : undefined} />
         </DisclosureButton>
         <DisclosurePanel data-element-id={listElementID} role="group">
           {items.map((item) => {

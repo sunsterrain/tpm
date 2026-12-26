@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import {
   FooterCallToAction,
   ResponsiveGridSection,
@@ -40,9 +41,10 @@ export function FooterSignUpPanel({
             md: 5,
           }}
           gap={6}
-          className="z-10 relative"
+          position="relative"
+          layer="10"
         >
-          <div className="md:col-span-3 space-y-5">
+          <Box space="5" spanColsMd="3">
             <MarketingFooterHeading>
               <Trans
                 id="1q5uLv"
@@ -51,7 +53,7 @@ export function FooterSignUpPanel({
                 }}
               />
             </MarketingFooterHeading>
-            <CenteredRow className="md:justify-start" gap="2">
+            <CenteredRow justifyMd="start" gap="2">
               <ThemedButton
                 data-element-id="page-footer-buy-license-button"
                 onClick={() => {
@@ -75,8 +77,8 @@ export function FooterSignUpPanel({
                 </ThemedButton>
               ) : null}
             </CenteredRow>
-          </div>
-          <Column className="md:col-span-2" gap="2" gapLg="4">
+          </Box>
+          <Column spanColsMd="2" gap="2" gapLg="4">
             <Paragraph layout="start" scale="sm" className="text-slate-200">
               <Trans
                 id="1eJWrj" /* Get notified about new features and future giveaways by subscribing to our newsletter 👇 */
@@ -123,11 +125,15 @@ export function FooterSignUpPanel({
           </Column>
         </ResponsiveGrid>
         <FooterDecoration>
-          <img
+          <Box
+            as="img"
             loading="lazy"
             decoding="async"
             src="/assets/landing-page/YCMCbxm.webp"
-            className="sm:w-32 sm:h-32 w-20 h-20"
+            h="20"
+            w="20"
+            hSm="32"
+            wSm="32"
           />
         </FooterDecoration>
       </ResponsiveGridSection>

@@ -1,3 +1,4 @@
+import { PinnedCharactersHeading } from "./PinnedCharactersElements.jsx";
 import { PinnedCharacterGrid } from "./PinnedCharacterGrid.jsx";
 
 import { LayoutSwitcherOptionButton } from "../chat/conversation/LayoutSwitcherOptionButton.jsx";
@@ -19,7 +20,6 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 
 import { Row } from "../../shared/ui/Row.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { PinnedAgentsLink } from "./ui/PinnedAgentsLink.jsx";
 
@@ -99,18 +99,12 @@ export function PinnedCharacters({
             fullWidth
             align={isEditing ? undefined : "center"}
           >
-            <Row
-              group
-              className={joinClassNames(
-                isEditing ? "flex-col space-y-0.5 items-start" : "items-center gap-2 sm:gap-4",
-              )}
-              align="none"
-            >
+            <PinnedCharactersHeading isEditing={isEditing}>
               <YourAiAgentsSection>
                 <Trans id="NTiTcj" /* Your AI agents */ />
               </YourAiAgentsSection>
               {isEditing ? (
-                <Box tone="body" textSize="xs" className="leading-4">
+                <Box tone="body" textSize="xs" leading="4">
                   <Trans id="CjQccY" /* Tips: Drag to reorder your current AI agents */ />
                 </Box>
               ) : null}
@@ -121,7 +115,7 @@ export function PinnedCharacters({
                   className="opacity-100 group-hover:opacity-100 sm:opacity-0"
                 />
               ) : null}
-            </Row>
+            </PinnedCharactersHeading>
             {allowOpen ? (
               isEditing ? (
                 <Row gapX="2" align="none">
@@ -174,7 +168,7 @@ export function PinnedCharacters({
                   </AgentsPinnedSaveButton>
                 </Row>
               ) : (
-                <Row className="h-6" justify="start" gap="4">
+                <Row h="6" justify="start" gap="4">
                   <PinnedAgentsLink
                     data-element-id="agents-pinned-edit-button"
                     onClick={() => {
@@ -185,7 +179,7 @@ export function PinnedCharacters({
                   >
                     <Trans id="ePK91l" /* Edit */ />
                   </PinnedAgentsLink>
-                  <div className="h-6 w-[1px] bg-slate-200 dark:bg-slate-700" />
+                  <Box fill="slatePlain" h="6" w="1px" className="dark:bg-slate-700" />
                   <PinnedAgentsLink
                     data-element-id="agents-pinned-view-all-button"
                     onClick={onOpen}

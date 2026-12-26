@@ -93,7 +93,7 @@ export function EditChatTitleDialog({
             )}
             className="disabled:animate-spin"
           >
-            <RefreshIcon className="w-5 h-5" />
+            <RefreshIcon size="5" />
           </RegenerateTitleButton>
         </Row>
         <CenteredRow gap="2">

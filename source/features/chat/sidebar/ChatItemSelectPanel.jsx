@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChatItemActionsPanel } from "./ChatItemActionsPanel.jsx";
 import { ChatItemPreview } from "./ChatItemPreview.jsx";
@@ -17,8 +18,6 @@ import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 
 import { Text } from "../../../shared/ui/Text.jsx";
-
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.jsx";
 
@@ -48,20 +47,20 @@ function ChatItemLeadingControl({
         onClick={(event) => event.stopPropagation()}
       >
         <div data-element-id="chat-item-select-button" onClick={(event) => onCheck(chat, event)}>
-          <div className="pointer-events-none">
+          <Box clickThrough>
             <CheckboxField
               data-element-id="chat-item-select-checkbox"
               type="checkbox"
               checked={checked}
               onChange={() => {}}
             />
-          </div>
+          </Box>
         </div>
       </div>
     );
   if (thin) return null;
   return (
-    <div className="text-gray-300 flex-shrink-0">
+    <Box shrinkNone tone="grayPale">
       {chat.character?.avatarURL ? (
         <ResolvedImageAndCharacterAvatar character={chat.character} size="rounded-medium" />
       ) : overrideBotAvatarURL ? (
@@ -73,7 +72,7 @@ function ChatItemLeadingControl({
           defaultURL={chat.modelInfo?.iconUrl || fallbackAvatarURL}
         />
       )}
-    </div>
+    </Box>
   );
 }
 
@@ -121,15 +120,8 @@ export function ChatItemSelectPanel({
         }
       }}
       rounded={thin ? "lg" : "xl"}
-      className={joinClassNames(
-        resolvedSidebarTheme === "always-dark"
-          ? selected
-            ? "bg-white/20 text-white"
-            : "text-white pointer-fine:hover:bg-white/10 sm:active:bg-white/20"
-          : selected
-            ? "bg-slate-900/15 text-slate-900 dark:bg-white/20 dark:text-white"
-            : "pointer-fine:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:text-white pointer-fine:dark:hover:bg-white/10 sm:dark:active:bg-white/20",
-      )}
+      alwaysDark={resolvedSidebarTheme === "always-dark"}
+      selected={selected}
       role="button"
       tabIndex="0"
       onKeyDown={(event) => {
@@ -175,12 +167,12 @@ export function ChatItemSelectPanel({
                 }
               }}
               onChange={(event) => setChatTitle(event.target.value)}
-              className={joinClassNames(
-                "px-0.5 py-px ring-2 ring-blue-600 focus:ring-2",
-                resolvedSidebarTheme === "always-dark"
-                  ? "text-white bg-gray-900"
-                  : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
-              )}
+              py="px"
+              px="0.5"
+              focusRing="2"
+              ring="2"
+              ringLine="blue-600"
+              alwaysDark={resolvedSidebarTheme === "always-dark"}
             />
           ) : (
             <NewChatSection weight={selected ? "semibold" : "normal"} italic={!chat.title}>
@@ -199,7 +191,7 @@ export function ChatItemSelectPanel({
               aria-label={getSyncFailureLabel()}
               {...tooltip(getSyncFailureLabel())}
             >
-              <SmallWarningTriangleIcon className="w-4 h-4" />
+              <SmallWarningTriangleIcon size="4" />
             </Text>
           ) : null}
           <Row justify="start" gap="1.5">

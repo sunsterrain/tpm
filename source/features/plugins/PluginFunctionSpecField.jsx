@@ -50,7 +50,9 @@ export function PluginFunctionSpecField({ json, setJson, disabled }) {
             setJson(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2));
           }
         }}
-        className="flex items-end ms-auto"
+        layout="plainRow"
+        align="end"
+        ms="auto"
         disabled={disabled}
       >
         <Trans id="Ft7ytC" /* Fill example OpenAI Spec */ />

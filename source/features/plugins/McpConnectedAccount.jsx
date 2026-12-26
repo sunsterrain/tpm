@@ -20,7 +20,7 @@ export function McpConnectedAccount({
   return (
     <Box tone="heading" grow textSize="sm">
       <Paragraph layout="row" gap="1">
-        <SidebarIconButton className="w-4 h-4 text-green-600 dark:text-green-400" />
+        <SidebarIconButton size="4" tone="green-600 | green-400" />
         {via ? (
           onViaTextClicked ? (
             <Trans

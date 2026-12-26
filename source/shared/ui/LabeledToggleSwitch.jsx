@@ -1,9 +1,8 @@
-import { Switch } from "@headlessui/react";
+import { Box } from "./Box.jsx";
 import { Stack } from "./Stack.jsx";
 import { Row } from "./Row.jsx";
-import { joinClassNames } from "../utils/joinClassNames.ts";
 import { ToggleDescription } from "./layout/ToggleDescription.jsx";
-import { ToggleKnob } from "./text/ToggleKnob.jsx";
+import { ToggleSwitchControl } from "./ToggleSwitchControl.jsx";
 import { SwitchLabel } from "./SwitchLabel.jsx";
 
 export function LabeledToggleSwitch({
@@ -19,35 +18,16 @@ export function LabeledToggleSwitch({
   return (
     <Row data-element-id={elementID} data-element-key={elementKey} justify="start">
       <SwitchLabel>
-        <Switch
-          dir="ltr"
-          disabled={locked}
-          checked={enabled}
-          onChange={setEnabled}
-          data-element-id={enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"}
-          className={joinClassNames(
-            locked ? "opacity-50" : "",
-            enabled
-              ? "bg-blue-600"
-              : "custom-plugins-switch-disabled-state bg-gray-200  dark:bg-zinc-700",
-            small ? "h-4 w-7" : "h-6 w-11",
-            "rtl:-scale-x-100 cursor-default relative inline-flex flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2",
-          )}
-        >
-          <ToggleKnob
-            aria-hidden="true"
-            fill="white"
-            transition="some"
-            box={small ? "3" : "5"}
-            className={joinClassNames(
-              "transform shadow ring-0 duration-200 ease-in-out",
-              enabled ? (small ? "translate-x-3" : "translate-x-5") : "translate-x-0",
-            )}
-          />
-        </Switch>
+        <ToggleSwitchControl
+          look="filled"
+          size={small ? "small" : "medium"}
+          locked={locked}
+          enabled={enabled}
+          setEnabled={setEnabled}
+        />
         {label ? (
           <Stack fullWidth>
-            <div className="ms-2">{label}</div>
+            <Box ms="2">{label}</Box>
             <ToggleDescription>{description}</ToggleDescription>
           </Stack>
         ) : null}

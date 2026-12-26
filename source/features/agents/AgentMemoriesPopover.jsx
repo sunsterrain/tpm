@@ -40,9 +40,12 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
             outlineOffset
             outlineColor="blue"
             px="1.5"
-            className="-mx-1.5 -my-0.5 py-0.5 sm:hover:bg-slate-900/10 active:bg-slate-900/[15%] sm:dark:hover:bg-white/10 dark:active:bg-white/[15%]"
+            py="0.5"
+            my="-0.5"
+            mx="-1.5"
+            className="sm:hover:bg-slate-900/10 active:bg-slate-900/[15%] sm:dark:hover:bg-white/10 dark:active:bg-white/[15%]"
           >
-            <BookIcon className="h-3.5 w-3.5" />
+            <BookIcon size="3.5" />
             <span>
               <Trans
                 id="xcx021"
@@ -71,14 +74,14 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
             outlineOffset
             className="hover:bg-slate-900/10 hover:text-slate-600 dark:hover:bg-white/15 dark:hover:text-slate-300"
           >
-            <BookIcon className="h-4 w-4" />
+            <BookIcon size="4" />
           </PopoverTrigger>
         )}
         <ItemsPopoverCard
           data-element-id="agent-memories-panel"
           anchor="bottom"
           anchorGap="8"
-          className="w-[280px]"
+          w="280px"
         >
           <MemoriesText>
             <span>

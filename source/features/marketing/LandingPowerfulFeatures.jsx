@@ -30,7 +30,7 @@ export function LandingPowerfulFeatures({ ctaText, onBuyClick }) {
         <GradientDotBadge>
           <Trans id="I-dkiT" /* Powerful features */ />
         </GradientDotBadge>
-        <h2 className="text-4xl sm:text-6xl font-semibold">
+        <Text as="h2" scale="4xl" weight="semibold" textSizeSm="6xl">
           <Trans
             id="z2hWhS"
             /* Bring more value to <0> every token</0> */ components={{
@@ -47,7 +47,7 @@ export function LandingPowerfulFeatures({ ctaText, onBuyClick }) {
               ),
             }}
           />
-        </h2>
+        </Text>
         <Paragraph tone="slateBody" scale="base">
           <Trans
             id="CtE3I_" /* Advanced features to give you more control and power, effortlessly doubling your productiv... */

@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { LowRecoveryCodesPanel } from "./LowRecoveryCodesPanel.jsx";
 import { PasskeyLoginPanel } from "./PasskeyLoginPanel.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -12,8 +13,6 @@ import {
   MFA_OPEN_SECURITY_SESSION_KEY,
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "./MfaVerificationForm.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { LostAccessHelpMessage } from "./LostAccessHelpMessage.jsx";
 import { PasskeyUnavailableNote } from "./PasskeyUnavailableNote.jsx";
@@ -238,7 +237,7 @@ export function MfaLogin({
                     layout="inlineRow"
                     gap="2"
                     padding="y1"
-                    className={joinClassNames(LINK_BUTTON_CLASS)}
+                    variant="textLink"
                     disabled={loading || isPasskeyPending}
                     onClick={() => {
                       if (prefersPasskey) {
@@ -262,7 +261,7 @@ export function MfaLogin({
           </>
         )
       ) : (
-        <div data-element-id="login-mfa-checking-methods" className="min-h-[9rem]" />
+        <Box data-element-id="login-mfa-checking-methods" minHeight="9rem" />
       )}
       {!isSessionExpired && (hasLostAccessHelp || isRecoveryCodeEvent) ? (
         <MfaLostAccessHelp as="p" data-element-id="login-mfa-lost-access-help">

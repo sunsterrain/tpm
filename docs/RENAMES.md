@@ -491,3 +491,14 @@ Functions:
 | `handleFetchFnUrl` | `fetchWithAbortTimeout` |
 | `handleErrorKeys` | `reportStorageError` |
 | `handleUploadsPatchesEnabled` | `buildChatUploadFields` |
+
+# Renames after `tpm-rebuild-22.zip`
+
+| Before | After |
+|---|---|
+| `features/chat/ui/IconTextButton.jsx`, `IconTextButtonElements.jsx` | `NewChatButton.jsx`, `NewChatButtonElements.jsx` in the chat sidebar |
+| `features/chat/composer/composerActionButtonClasses.ts` | `shared/ui/buttons/ComposerIconButton.jsx` |
+| `features/artifacts/versionButtonClassName.ts` | Props of the buttons in `ArtifactVersionNavigation.jsx` |
+| `features/agents/ui/smallLabelClasses.ts` | Props of `Box` where it was used |
+| `features/agents/ui/iconButtonClasses.ts` | `features/agents/ui/CardIconButton.jsx` |
+| `secretEditButtonClasses` on two buttons | `features/providers/SecretEditButton.jsx` |

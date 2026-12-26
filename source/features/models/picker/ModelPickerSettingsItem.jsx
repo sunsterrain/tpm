@@ -17,7 +17,7 @@ export function ModelPickerSettingsItem({ isNewChat, onClick }) {
         }}
       >
         <ModelSettingsIconSlot>
-          <SettingsGearIcon className="w-5 h-5" />
+          <SettingsGearIcon size="5" />
         </ModelSettingsIconSlot>
         {isNewChat ? (
           <Stack truncate>

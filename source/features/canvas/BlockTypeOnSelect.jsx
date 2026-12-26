@@ -43,7 +43,7 @@ export function BlockTypeOnSelect({ blockType, onSelect, disabled }) {
                 >
                   <span className={blockTypeOption.preview}>{blockTypeOption.label}</span>
                   {selectedBlockType.type === blockTypeOption.type ? (
-                    <CheckIcon className="h-3.5 w-3.5 shrink-0" />
+                    <CheckIcon size="3.5" noShrink />
                   ) : null}
                 </BlockTypeOptionButton>
               </MenuItem>

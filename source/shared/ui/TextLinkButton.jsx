@@ -1,8 +1,7 @@
-import { joinClassNames } from "../utils/joinClassNames.ts";
-import { LINK_BUTTON_CLASS } from "./AccountFormStyles.ts";
+import { Button } from "./Button.jsx";
 
 // A button that looks like a blue link.
-// `className` adds classes; every other prop goes to the element.
-export function TextLinkButton({ className, ...props }) {
-  return <button className={joinClassNames(LINK_BUTTON_CLASS, className)} {...props} />;
+// Every other prop goes to Button, so spacing and size are props here too.
+export function TextLinkButton(props) {
+  return <Button variant="textLink" {...props} />;
 }

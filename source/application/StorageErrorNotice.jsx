@@ -75,7 +75,7 @@ export class StorageErrorNotice extends Component {
     if (this.state.storageQuotaExceeded) {
       return (
         <Column align="center" gap="4" padding="4" mx="auto" maxWidth="4xl" minScreen>
-          <div className="text-5xl">📦</div>
+          <Box textSize="5xl">📦</Box>
           <UnexpectedStorageErrorSection>
             {i18n._({
               id: "I95uOr" /* Unexpected Storage Error */,
@@ -88,7 +88,7 @@ export class StorageErrorNotice extends Component {
                   id: "nIDxP7" /* Your browser has a strict storage limit. Please follow these steps to move your data to a... */,
                 })}
               </p>
-              <ol className="list-decimal list-inside space-y-1 ms-1">
+              <Box as="ol" space="1" ms="1" marker="decimal" className="list-inside">
                 <li>
                   {i18n._({
                     id: "cm__Lf" /* Export and delete large chats or files below to free up space. */,
@@ -104,7 +104,7 @@ export class StorageErrorNotice extends Component {
                     id: "XdLV2d" /* Contact support if you need further assistance. */,
                   })}
                 </li>
-              </ol>
+              </Box>
             </StorageErrorAdvice>
           </StorageErrorExplanation>
           <Stack fullWidth>
@@ -115,7 +115,7 @@ export class StorageErrorNotice extends Component {
     }
     return (
       <Column align="center" justify="center" padding="4" minScreen>
-        <div className="text-7xl">💥</div>
+        <Box textSize="7xl">💥</Box>
         <Box weight="semibold" tone="error">
           {i18n._({
             id: "2a1XZX" /* Oops! The app has been corrupted due to an unexpected error. Opening the console log may r... */,
@@ -123,7 +123,7 @@ export class StorageErrorNotice extends Component {
         </Box>
         {this.state.error && (
           <Box mx="auto" maxWidth="2xl">
-            <details className="block w-full mt-10">
+            <Box as="details" layout="block" fullWidth mt="10">
               <SummaryLine cursor="pointer" underlineOnHover>
                 {i18n._({
                   id: "sdqPbk" /* View Technical Details */,
@@ -138,7 +138,7 @@ export class StorageErrorNotice extends Component {
               >
                 {this.state.error.stack}
               </ErrorCodeBlock>
-            </details>
+            </Box>
           </Box>
         )}
         <AppCrashReloadButton />

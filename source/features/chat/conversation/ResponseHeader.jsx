@@ -1,3 +1,4 @@
+import { PrimaryResponseButton } from "./ResponseHeaderElements.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { MultiResponseTitle, DeleteText } from "./ResponseItemElements.jsx";
@@ -11,7 +12,6 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { ResponseToolButton } from "../ui/ResponseToolButton.jsx";
 import { NarrowResponseIcon } from "./NarrowResponseIcon.jsx";
 import { WidenResponseIcon } from "./WidenResponseIcon.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { SidebarIconButton } from "../../settings/ui/SidebarIconButton.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
@@ -78,20 +78,13 @@ export function ResponseHeader({
             }),
           )}
         >
-          {widenResponse ? (
-            <NarrowResponseIcon className="w-5 h-5" />
-          ) : (
-            <WidenResponseIcon className="w-5 h-5" />
-          )}
+          {widenResponse ? <NarrowResponseIcon size="5" /> : <WidenResponseIcon size="5" />}
         </ResponseToolButton>
         {readOnly || finalized ? null : (
-          <ResponseToolButton
+          <PrimaryResponseButton
             data-element-id="multi-response-set-primary-button"
             onClick={onClickSetPrimary}
-            className={joinClassNames(
-              "dark:hover:text-white/80",
-              isPrimary ? "text-green-500" : "text-gray-400 hover:text-gray-500 ",
-            )}
+            isPrimary={isPrimary}
             {...tooltip(
               _(
                 isPrimary
@@ -104,12 +97,8 @@ export function ResponseHeader({
               ),
             )}
           >
-            {isPrimary ? (
-              <SidebarIconButton className="w-5 h-5" />
-            ) : (
-              <CheckIcon className="w-5 h-5" />
-            )}
-          </ResponseToolButton>
+            {isPrimary ? <SidebarIconButton size="5" /> : <CheckIcon size="5" />}
+          </PrimaryResponseButton>
         )}
         {readOnly ? null : (
           <ConfirmationButton
@@ -134,7 +123,7 @@ export function ResponseHeader({
               }),
             )}
           >
-            <TrashIcon className="w-5 h-5" />
+            <TrashIcon size="5" />
           </ConfirmationButton>
         )}
         {!readOnly && showMultiResponseInfo ? (
@@ -152,7 +141,7 @@ export function ResponseHeader({
               id: "ZCKc3z" /* About this response */,
             })}
           >
-            <InfoCircleIcon className="w-5 h-5" />
+            <InfoCircleIcon size="5" />
           </ResponseToolButton>
         ) : null}
       </Row>

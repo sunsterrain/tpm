@@ -1,7 +1,7 @@
+import { ResponsePickerIcon } from "./ResponsePickerElements.jsx";
 import { MultiResponseSelectModeButton } from "./MultiResponseGroupElements.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { ResponseIconBadge } from "../ui/ResponseIconBadge.jsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.jsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
@@ -51,19 +51,13 @@ export function ResponsePicker({
       ) : (
         <Text layout="rowStart" ms="2">
           {responses.map((response) => (
-            <Text
-              position="relative"
-              className={joinClassNames(
-                "-ms-2",
-                response.id === message.primaryResponseID
-                  ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600"
-                  : "",
-              )}
+            <ResponsePickerIcon
+              primary={response.id === message.primaryResponseID}
               key={response.id}
             >
               {response.combined ? (
                 <ResponseIconBadge box="4">
-                  <ArrowRightFromFrameIcon className="w-3 h-3" />
+                  <ArrowRightFromFrameIcon size="3" />
                 </ResponseIconBadge>
               ) : (
                 <ModelAndProviderIcons
@@ -72,15 +66,11 @@ export function ResponsePicker({
                   defaultURL={modelInfoByResponse[response.id]?.iconUrl}
                 />
               )}
-            </Text>
+            </ResponsePickerIcon>
           ))}
         </Text>
       )}
-      {showsAllResponses ? (
-        <ChevronDownIcon className="w-4 h-4" />
-      ) : (
-        <ChevronRightIcon className="w-4 h-4" />
-      )}
+      {showsAllResponses ? <ChevronDownIcon size="4" /> : <ChevronRightIcon size="4" />}
     </MultiResponseSelectModeButton>
   );
 }

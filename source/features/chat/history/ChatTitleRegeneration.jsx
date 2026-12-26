@@ -52,11 +52,7 @@ export function ChatTitleRegeneration({ chatTitle, onRegenerateTitleClicked, con
         disabled={isRegenerating}
         aria-busy={isRegenerating}
       >
-        {isRegenerating ? (
-          <LoadingSpinner className="w-4 h-4" />
-        ) : (
-          <RefreshIcon className="w-4 h-4" />
-        )}
+        {isRegenerating ? <LoadingSpinner className="w-4 h-4" /> : <RefreshIcon size="4" />}
       </RegenerateTitleButton>
     </div>
   );

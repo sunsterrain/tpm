@@ -50,9 +50,9 @@ export function ChatInfoDetails({
       ) : null}
       {lastAssistantMessage?.createdAt ? (
         <WrappingRow tone="soft" align="center" gap="2">
-          <span className="min-w-[71px]">
+          <Text minWidth="71px">
             <Trans id="JGvwnU" /* Last used */ />:
-          </span>
+          </Text>
           <Text weight="medium" tone="strong">
             {new Date(lastAssistantMessage?.createdAt).toLocaleString()}
           </Text>

@@ -79,11 +79,7 @@ export function AttachmentPreviewUnavailable({
             onClick={downloadAttachment}
             disabled={isDownloading}
           >
-            {isDownloading ? (
-              <LoadingSpinner className="h-4 w-4" />
-            ) : (
-              <DownloadIcon className="h-4 w-4" />
-            )}
+            {isDownloading ? <LoadingSpinner className="h-4 w-4" /> : <DownloadIcon size="4" />}
             <Trans id="WcWS__" /* Download file */ />
           </ThemedButton>
         ) : null}

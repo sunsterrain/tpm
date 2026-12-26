@@ -10,7 +10,6 @@ import { Column } from "../../shared/ui/Column.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { NewSystemInstruction } from "./ui/NewSystemInstruction.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { StrongSettingHeading } from "./ui/StrongSettingHeading.jsx";
 
 export function ModelParameterOverrides({
@@ -67,7 +66,8 @@ export function ModelParameterOverrides({
         <Stack
           space="4"
           mt="6"
-          className={joinClassNames(!overrideGlobalParams && "opacity-30 pointer-events-none")}
+          clickThrough={!overrideGlobalParams}
+          opacity={!overrideGlobalParams ? "30" : undefined}
         >
           <Column gap="2">
             <SplitRow wrapItems>

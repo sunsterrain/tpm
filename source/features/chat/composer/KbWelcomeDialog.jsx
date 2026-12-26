@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { DialogHeading } from "../../../shared/ui/DialogHeading.jsx";
 import { Trans } from "@lingui/react";
@@ -17,13 +18,20 @@ export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }) {
       <DialogHeading mb="4">
         <Trans id="hFjdEL" /* Search Knowledge Base */ />
       </DialogHeading>
-      <img
+      <Box
+        as="img"
         src="/assets/search-kb-demo-light.png"
-        className="dark:hidden w-full aspect-[1623/690]"
+        fullWidth
+        aspect="1623/690"
+        display="dark hidden"
       />
-      <img
+      <Box
+        as="img"
         src="/assets/search-kb-demo-dark.png"
-        className="hidden dark:block w-full aspect-[1623/690]"
+        fullWidth
+        hidden
+        aspect="1623/690"
+        display="dark block"
       />
       <CenteredDialogText>
         <Stack my="4" tone="captionGray" space="2">

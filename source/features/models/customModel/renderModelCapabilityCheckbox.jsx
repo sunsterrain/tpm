@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
@@ -87,7 +88,7 @@ export function renderModelCapabilityCheckbox(
           {statusDetails.icon}
         </Text>
         <Stack fullWidth>
-          <div className="ms-2">{label}</div>
+          <Box ms="2">{label}</Box>
           {description ? <ToggleDescription>{description}</ToggleDescription> : null}
         </Stack>
       </ModelEditorTitleGroup>

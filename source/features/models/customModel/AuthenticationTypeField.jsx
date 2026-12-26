@@ -1,6 +1,6 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 import { Trans } from "@lingui/react";
-import { modelInputClasses } from "../modelsHelpers.ts";
 import { v4 as uuidv4 } from "uuid";
 
 export function AuthenticationTypeField({ authType, setAuthType, setAuthHeaderRows, locked, _ }) {
@@ -9,9 +9,19 @@ export function AuthenticationTypeField({ authType, setAuthType, setAuthHeaderRo
       <ModelFieldLabel>
         <Trans id="K8IGKf" /* Authentication Type */ />
       </ModelFieldLabel>
-      <select
+      <Field
+        as="select"
         data-element-id="custom-model-auth-type-select"
-        className={modelInputClasses}
+        variant="inset"
+        rounded="xl"
+        padding="x4"
+        fullWidth
+        text="sm"
+        borderless
+        h="11"
+        focusRing="2"
+        disabledCursor="default"
+        placeholderOpacity="50"
         value={authType}
         onChange={(event) => {
           const inputValue = event.target.value;
@@ -61,7 +71,7 @@ export function AuthenticationTypeField({ authType, setAuthType, setAuthHeaderRo
             id: "McONsA" /* AWS Credentials */,
           })}
         </option>
-      </select>
+      </Field>
     </div>
   );
 }

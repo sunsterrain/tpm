@@ -63,7 +63,7 @@ export function FinalizeResponseSettings({ availableModels, onSelected }) {
           gap="1.5"
           scale="sm"
         >
-          <EditPencilIcon className="w-4 h-4" />
+          <EditPencilIcon size="4" />
           <Trans id="o7tDCG" /* Edit finalize instruction */ />
         </LinkButton>
       )}

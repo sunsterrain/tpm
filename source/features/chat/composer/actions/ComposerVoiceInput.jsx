@@ -1,6 +1,4 @@
 import { VoiceInputButton } from "../VoiceInputButton.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
-import { composerActionButtonClasses } from "../composerActionButtonClasses.ts";
 import { trackPinnedAction } from "./trackPinnedAction.ts";
 
 /** Dictate into the message box. */
@@ -40,14 +38,13 @@ export function ComposerVoiceInput({ loading, hiddenInputActions, dialogs, draft
           }
         }
       }}
-      className={joinClassNames(
+      hidden={
         editingIndex !== -1
-          ? "hidden sm:flex"
+          ? "onSmallScreens"
           : hiddenInputActions.includes("voice-input")
-            ? "hidden"
-            : null,
-        composerActionButtonClasses.default,
-      )}
+            ? "always"
+            : undefined
+      }
       setOpen={dialogs.voiceInput.setOpen}
       open={dialogs.voiceInput.isOpen}
       shortcut={renderShortcut("openVoiceInput")}

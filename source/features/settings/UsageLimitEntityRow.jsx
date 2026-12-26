@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { LIMIT_BY } from "../account/UsageLimitUtilities.ts";
 import { useLingui } from "@lingui/react";
 import { GlobalHeaderCell } from "./GlobalHeaderCell.jsx";
@@ -45,13 +46,13 @@ function getEntityLabel({ entity, i18n }) {
 export function UsageLimitEntityRow({ entity }) {
   const { i18n, _ } = useLingui();
   return (
-    <tr className="bg-slate-50 dark:bg-white/5">
+    <Box as="tr" fill="mist">
       <GlobalHeaderCell scope="colgroup" colSpan={3}>
         {getEntityLabel({
           entity,
           i18n,
         })}
       </GlobalHeaderCell>
-    </tr>
+    </Box>
   );
 }

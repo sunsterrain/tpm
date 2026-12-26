@@ -1,3 +1,4 @@
+import { Text } from "../../../../shared/ui/Text.jsx";
 import { PluginIcon } from "../../../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
 import { ToolCallSummary } from "./ToolCallSummary.jsx";
@@ -29,7 +30,7 @@ export function MessageToolUse({
                   0: functionInfo?.title,
                 }}
                 components={{
-                  0: <code className="font-semibold" />,
+                  0: <Text as="code" weight="semibold" />,
                 }}
               />
             </div>

@@ -4,7 +4,6 @@ import { KnowledgeBaseSyncView } from "./KnowledgeBaseSyncView.jsx";
 import { ConfirmPhraseField } from "./ConfirmPhraseField.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { TabBar } from "../../shared/ui/TabBar.jsx";
 import { useEffect, useState } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
@@ -94,9 +93,9 @@ function CloudSyncTabContent({
                       loading || isBusy || confirmText.trim().toLowerCase() !== confirmPhrase
                     }
                   >
-                    <span className={joinClassNames(isBusy ? "opacity-0" : "")}>
+                    <Text opacity={isBusy ? "none" : undefined}>
                       <Trans id="dz1nHT" /* Yes, Clear all storage */ />
-                    </span>
+                    </Text>
                     {isBusy && (
                       <Box edges="center" position="absolute">
                         <LoadingSpinner />

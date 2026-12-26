@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { PickResponseHint } from "./PickResponseHint.jsx";
 import { ResponseScrollButtons } from "./ResponseScrollButtons.jsx";
 import { AddModelResponsePopover } from "./AddModelResponsePopover.jsx";
@@ -6,7 +7,6 @@ import { ResponseTab } from "./ResponseTab.jsx";
 
 import { useWidenMultiResponse, useContentWidth } from "../../settings/appearancePreferences.ts";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.ts";
 import { useLingui } from "@lingui/react";
 
@@ -126,10 +126,11 @@ export function MultiResponseGroup({
     setHighlightedResponseID(null);
   };
   return (
-    <div
+    <Box
       data-element-id="multi-response-group"
       data-element-key={message.uuid}
-      className={joinClassNames(message.contextClearedAt ? "opacity-50 hover:opacity-100" : "")}
+      opacity={message.contextClearedAt ? "half" : undefined}
+      hoverOpacity={message.contextClearedAt ? "100" : undefined}
     >
       <Stack
         mb="2"
@@ -205,7 +206,7 @@ export function MultiResponseGroup({
           >
             {responses.map((response) => (
               <ResponseItem
-                className={response.id === activeResponseID ? "" : "hidden sm:block"}
+                hiddenOnSmallScreens={response.id !== activeResponseID}
                 response={response}
                 showThinkingBlock={showThinkingBlock}
                 readOnly={readOnly}
@@ -270,6 +271,6 @@ export function MultiResponseGroup({
           ) : null}
         </div>
       )}
-    </div>
+    </Box>
   );
 }

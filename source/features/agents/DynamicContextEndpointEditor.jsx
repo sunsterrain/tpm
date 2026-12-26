@@ -1,6 +1,4 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -96,7 +94,7 @@ export function DynamicContextEndpointEditor({
         <div>
           {readOnly ? null : MAX_DYNAMIC_CONTEXT_ENDPOINTS > dynamicContextEndpoints.length ? (
             <Button
-              icon={<PlusIcon className="w-4 h-4" />}
+              icon={<PlusIcon size="4" />}
               data-element-id="dynamic-context-add-endpoint-button"
               type="button"
               onClick={() => {
@@ -115,7 +113,7 @@ export function DynamicContextEndpointEditor({
               }}
               layout="inlineRow"
               gap="1.5"
-              className={joinClassNames(LINK_BUTTON_CLASS)}
+              variant="textLink"
               disabled={disabled}
             >
               <Trans id="LksjCS" /* Add context */ />

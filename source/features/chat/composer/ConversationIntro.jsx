@@ -151,7 +151,7 @@ export function ConversationIntro() {
       {initialChatSystemMessage ? (
         <Row px="6" justify="center" align="none">
           <ChatInitialContextButton
-            icon={<CheckIcon className="text-green-500" />}
+            icon={<CheckIcon tone="green-500" />}
             data-element-id="chat-initial-context-button"
             onClick={() => modelSettings.openModelSettings()}
           >

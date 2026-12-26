@@ -1,8 +1,7 @@
-import { joinClassNames } from "../utils/joinClassNames.ts";
-import { INLINE_LINK_CLASS } from "./AccountFormStyles.ts";
+import { Text } from "./Text.jsx";
 
 // An underlined blue link inside a sentence.
-// `className` adds classes; every other prop goes to the element.
-export function InlineLink({ className, ...props }) {
-  return <a className={joinClassNames(INLINE_LINK_CLASS, className)} {...props} />;
+// Every other prop goes to Text, so spacing and size are props here too.
+export function InlineLink(props) {
+  return <Text as="a" look="inlineLink" {...props} />;
 }

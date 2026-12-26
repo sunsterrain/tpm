@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { ArtifactVersionNavigation } from "./ArtifactVersionNavigation.jsx";
 
 import { SelectedArtifactPreview } from "./SelectedArtifactPreview.jsx";
@@ -9,17 +10,11 @@ import { i18n } from "@lingui/core";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { PluginIdentity } from "../plugins/PluginIdentity.ts";
 import { useCallback, useMemo } from "react";
-import {
-  BUTTON_BASE_CLASS,
-  TAB_BUTTON_HOVER_CLASS,
-  MENU_ITEM_CLASS,
-} from "../../shared/ui/TabButtonStyles.ts";
 import { createMarkdownComponents } from "../chat/conversation/markdown/createMarkdownComponents.jsx";
 
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuTrigger } from "../../shared/ui/MenuTrigger.jsx";
 import { PopTransition } from "../../shared/ui/PopTransition.jsx";
 import { MutedChevronDown } from "../../shared/ui/icons/MutedChevronDown.jsx";
@@ -148,11 +143,9 @@ function ArtifactsPanel({
         data-element-id="artifacts-panel-group-menu-button"
         fullWidth
         px="2.5"
-        className={joinClassNames(
-          "data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
-          BUTTON_BASE_CLASS,
-          TAB_BUTTON_HOVER_CLASS,
-        )}
+        variant="tabBase"
+        tabState="idle"
+        className="data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20"
       >
         <ArtifactTitleText>{getTitle(selectedPluginFunction, selectedArtifact)}</ArtifactTitleText>
         <MutedChevronDown />
@@ -161,18 +154,23 @@ function ArtifactsPanel({
         <ArtifactsPanelGroup
           data-element-id="artifacts-panel-group-menu"
           modal={false}
-          className="max-h-[calc(100svh-100px)] start-4 end-4 sm:end-auto sm:start-0"
+          maxHeight="calc(100svh-100px)"
+          start="4"
+          end="4"
+          endSm="auto"
+          startSm="0"
         >
           {artifactOptions.map((artifactOption) => {
             const isSelected = artifactOption.groupKey === selectedArtifactGroupID;
             return (
               <MenuItem key={artifactOption.groupKey}>
-                <button
+                <Button
                   data-element-id="artifacts-panel-group-menu-item"
                   data-element-key={artifactOption.groupKey}
                   type="button"
                   aria-current={isSelected ? "true" : undefined}
-                  className={joinClassNames(MENU_ITEM_CLASS, isSelected ? "font-medium" : "")}
+                  variant="menuRow"
+                  weight={isSelected ? "medium" : undefined}
                   onClick={() => {
                     if (!isSelected) {
                       selectArtifact(artifactOption.latestArtifactUUID);
@@ -181,7 +179,7 @@ function ArtifactsPanel({
                 >
                   <ArtifactMenuLabel>{artifactOption.label}</ArtifactMenuLabel>
                   {isSelected ? <SmallCheckIcon /> : null}
-                </button>
+                </Button>
               </MenuItem>
             );
           })}
@@ -215,17 +213,20 @@ function ArtifactsPanel({
   const isSelectedArtifactMissing =
     artifactsNeedUpgrade && !IMAGE_PLUGIN_IDS.includes(selectedArtifact.name);
   const navbarTrailingActions = (
-    <button
+    <Button
       data-element-id="artifacts-panel-close-button"
       type="button"
       aria-label={i18n._({
         id: "CFUwAU" /* Close artifact panel */,
       })}
       onClick={onClose}
-      className={joinClassNames(BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS, "w-9 shrink-0")}
+      variant="tabBase"
+      tabState="idle"
+      noShrink
+      w="9"
     >
-      <CloseIcon className="w-5 h-5" />
-    </button>
+      <CloseIcon size="5" />
+    </Button>
   );
   return (
     <SelectedArtifactPreview

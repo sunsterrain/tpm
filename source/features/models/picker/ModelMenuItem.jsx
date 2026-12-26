@@ -73,7 +73,7 @@ export function ModelMenuItem({
                   onDismiss(modelInfo);
                 }}
               >
-                <CloseIcon className="w-4 h-4" />
+                <CloseIcon size="4" />
               </ModelPickerDismissModelButton>
               <div className="[@media(hover:none)]:hidden pointer-fine:group-hover:hidden peer-focus:hidden">
                 <ModelCapabilityIndicators modelInfo={modelInfo} />
@@ -104,7 +104,7 @@ export function ModelMenuItem({
                 onAddToSelection(modelInfo.id);
               }}
             >
-              <PlusIcon className="w-4 h-4" />
+              <PlusIcon size="4" />
             </ModelSelectionIconButton>
           ) : null}
         </CenteredRow>

@@ -137,7 +137,7 @@ export const SortableFolderList = ({
       onDragCancel={handleDragCancel}
       collisionDetection={folderCollisionDetection}
     >
-      <div className={activeDrag ? "pointer-events-none" : undefined}>{children}</div>
+      <Box clickThrough={activeDrag}>{children}</Box>
       <DragOverlay
         dropAnimation={null}
         style={{

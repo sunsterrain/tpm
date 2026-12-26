@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { FILE_FORMAT } from "../FileFormatAndMimeUtilities.ts";
 
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -24,11 +25,15 @@ function AttachmentMediaFrame({ children }) {
 export function AttachmentImagePreview({ src, alt, onError }) {
   return (
     <AttachmentMediaFrame>
-      <img
+      <Box
+        as="img"
         src={src}
         alt={alt}
         onError={onError}
-        className="max-h-full max-w-full rounded-lg object-contain"
+        rounded="lg"
+        maxWidth="full"
+        fit="contain"
+        maxHeight="full"
       />
     </AttachmentMediaFrame>
   );
@@ -39,21 +44,27 @@ export function AttachmentPlayerPreview({ src, previewFormat, onError }) {
   return (
     <AttachmentMediaFrame>
       {previewFormat === FILE_FORMAT.AUDIO ? (
-        <audio
+        <Box
+          as="audio"
           data-element-id="attachment-viewer-audio"
           controls={true}
           src={src}
           onError={onError}
-          className="w-full max-w-md"
+          fullWidth
+          maxWidth="md"
         />
       ) : (
-        <video
+        <Box
+          as="video"
           data-element-id="attachment-viewer-video"
           controls={true}
           playsInline={true}
           src={src}
           onError={onError}
-          className="max-h-full max-w-full rounded-lg bg-black"
+          rounded="lg"
+          fill="black"
+          maxWidth="full"
+          maxHeight="full"
         />
       )}
     </AttachmentMediaFrame>

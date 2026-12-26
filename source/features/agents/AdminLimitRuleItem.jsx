@@ -33,7 +33,7 @@ export function AdminLimitRuleItem({
       gap="2"
       key={rule.id}
     >
-      <div className="w-28 shrink-0">
+      <Box noShrink w="28">
         <StyledTextInput
           data-element-id="admin-limits-rule-quantity-input"
           type="number"
@@ -51,8 +51,8 @@ export function AdminLimitRuleItem({
           required={true}
           min={1}
         />
-      </div>
-      <Label minZero growToFill className="w-36">
+      </Box>
+      <Label minZero growToFill w="36">
         <ScreenReaderText>
           <Trans id="CgohER" /* Rule type */ />
         </ScreenReaderText>
@@ -178,7 +178,7 @@ export function AdminLimitRuleItem({
           }),
         )}
       >
-        <TrashIcon className="w-5 h-5" aria-hidden="true" />
+        <TrashIcon size="5" aria-hidden="true" />
         <ScreenReaderText>
           <Trans id="cnGeoo" /* Delete */ />
         </ScreenReaderText>

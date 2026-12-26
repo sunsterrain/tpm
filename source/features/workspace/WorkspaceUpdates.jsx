@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { CloudOffIcon } from "../../shared/icons/CloudOffIcon.jsx";
 import { useRef } from "react";
 import { NewspaperIcon } from "../../shared/icons/NewspaperIcon.jsx";
@@ -39,7 +40,7 @@ function WorkspaceUpdatesFeed({
     );
   if (hasUpdates)
     return (
-      <ol data-element-id="workspace-changelog-update-list" className="space-y-0.5">
+      <Box as="ol" data-element-id="workspace-changelog-update-list" space="0.5">
         {updates.map((update) => (
           <li
             data-element-id="workspace-changelog-update-item"
@@ -49,13 +50,13 @@ function WorkspaceUpdatesFeed({
             <WorkspaceChangelogUpdateLink update={update} />
           </li>
         ))}
-      </ol>
+      </Box>
     );
   if (error)
     return (
       <CenteredFeedMessage>
         <UpdateIconBadge>
-          <CloudOffIcon className="h-5 w-5" aria-hidden="true" />
+          <CloudOffIcon size="5" aria-hidden="true" />
         </UpdateIconBadge>
         <Paragraph role="alert" mt="3" scale="sm" tone="bodyLight">
           <Trans id="V0dXB5" /* Unable to load the latest updates. */ />
@@ -75,7 +76,7 @@ function WorkspaceUpdatesFeed({
   return (
     <CenteredFeedMessage>
       <UpdateIconBadge>
-        <NewspaperIcon className="h-5 w-5" aria-hidden="true" />
+        <NewspaperIcon size="5" aria-hidden="true" />
       </UpdateIconBadge>
       <Paragraph mt="3" scale="sm" tone="soft">
         <Trans id="xwh17S" /* No updates yet. */ />

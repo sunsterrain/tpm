@@ -1,5 +1,4 @@
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ModelList } from "./ModelList.jsx";
 
 export function ModelProviderColumn({
@@ -18,10 +17,9 @@ export function ModelProviderColumn({
       fullWidth
       fullHeight
       shrinkNone
-      className={joinClassNames(
-        "@[780px]:w-[320px]",
-        selectedModelID ? "@[780px]:flex hidden" : "",
-      )}
+      hidden={selectedModelID}
+      displayAt780={selectedModelID ? "flex" : undefined}
+      className="@[780px]:w-[320px]"
     >
       <ModelList
         selectedModelID={selectedModelID}

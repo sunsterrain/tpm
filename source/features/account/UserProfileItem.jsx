@@ -54,7 +54,7 @@ export function UserProfileItem({
             )}
             onClick={clearCurrentProfile}
           >
-            <CheckCircleFilledIcon className="h-5 w-5" />
+            <CheckCircleFilledIcon size="5" />
           </ProfileSettingDeselectProfileButton>
         ) : null}
         <ProfileSettingSelectProfileButton
@@ -102,7 +102,7 @@ export function UserProfileItem({
               data-element-id="user-profile-image"
             />
           ) : (
-            <ProfileLeafIcon data-element-id="user-profile-symbol" className="h-6 w-6" />
+            <ProfileLeafIcon data-element-id="user-profile-symbol" size="6" />
           )}
         </ProfileSettingSelectProfileButton>
       </Stack>
@@ -140,7 +140,7 @@ export function UserProfileItem({
               setSelectedProfile(userProfile);
             }}
           >
-            <EditPencilIcon className="w-[18px] h-[18px]" />
+            <EditPencilIcon size="18px" />
           </ProfileSettingEditProfileButton>
           <ConfirmationButton
             data-element-id="profile-setting-delete-profile-button"
@@ -177,7 +177,7 @@ export function UserProfileItem({
               </SureText>
             )}
           >
-            <TrashIcon className="w-[18px] h-[18px]" />
+            <TrashIcon size="18px" />
           </ConfirmationButton>
         </CenteredRow>
       </Column>

@@ -1,4 +1,4 @@
-import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
+import { PluginEnabledSwitch } from "./PluginsDialogElements.jsx";
 import { useEnabledPluginsMap } from "./pluginPreferences.ts";
 import { PluginDetailsAndSettings } from "./PluginDetailsAndSettings.jsx";
 import { SkillResourcesTree } from "../agents/SkillResourcesTree.jsx";
@@ -34,10 +34,9 @@ export function PluginsDialog({ open, setOpen, plugin }) {
     >
       {plugin ? (
         <div>
-          <ConfigurableToggleSwitch
+          <PluginEnabledSwitch
             data-element-id="plugins-dialog-enable-toggle"
-            className={internalPlugin ? "mb-4" : undefined}
-            allowShrink={true}
+            spacedBelow={internalPlugin}
             enabled={!!enabledPluginsMap[plugin.id]?.enabled}
             setEnabled={(enabled) => {
               if (!isAllowed && enabled) setShowNotAllowed(true);
@@ -66,7 +65,6 @@ export function PluginsDialog({ open, setOpen, plugin }) {
                 ) : null}
               </PluginTitleHeading>
             }
-            labelOrder="last"
           />
           {!isAllowed && showNotAllowed ? (
             <Stack my="4">

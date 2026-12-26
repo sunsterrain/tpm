@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { Menu } from "@headlessui/react";
 import { Fragment } from "react";
 import {
@@ -37,13 +38,13 @@ export function AgentHistoryMenu({ historyVersions, onSelectHistoryVersion }) {
             to: "bottom",
             gap: 8,
           }}
-          className="w-[500px]"
+          w="500px"
         >
           <Stack py="1">
             <ChangeHistorySection>
               <Trans id="x6LYhd" /* Change History */ />
             </ChangeHistorySection>
-            <div className="max-h-[200px] overflow-y-auto">
+            <Box overflow="yAuto" maxHeight="200px">
               {historyVersions.map((historyVersion, index) => {
                 const versionNumber = historyVersions.length - index;
                 const revertedFromID =
@@ -117,7 +118,7 @@ export function AgentHistoryMenu({ historyVersions, onSelectHistoryVersion }) {
                   </ButtonMenuItem>
                 );
               })}
-            </div>
+            </Box>
           </Stack>
         </AgentsEditorHistoryMenu>
       </PopTransition>

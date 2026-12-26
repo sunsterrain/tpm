@@ -25,7 +25,7 @@ export function ConversationStarterFields({
             placeholder={_({
               id: "Xuxz6A" /* E.g., Hello assistant, what can you help me with? */,
             })}
-            className="dark:border-gray-500"
+            lineColor="dark gray-500"
             value={conversationStarter.text}
             onChange={(event) => {
               setConversationStarters((previousState) => {

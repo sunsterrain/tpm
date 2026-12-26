@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { AttachmentDescription } from "./AttachmentDescription.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
@@ -11,7 +12,6 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { AttachmentRemoveButton } from "./AttachmentRemoveButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { AttachmentChevron } from "../../shared/ui/icons/AttachmentChevron.jsx";
 import { CardTitle } from "../../shared/ui/text/CardTitle.jsx";
 import {
@@ -33,16 +33,17 @@ function AttachmentThumbnail({
   attachmentFile,
 }) {
   if (loading) return <LoadingSpinner className="h-5 w-5" />;
-  if (error) return <WarningTriangleIcon className="h-5 w-5 text-amber-500" />;
+  if (error) return <WarningTriangleIcon size="5" className="text-amber-500" />;
   if (thumbnailSrc)
     return (
-      <img
+      <Box
+        as="img"
         src={thumbnailSrc}
         alt={""}
-        className={joinClassNames(
-          "h-full w-full",
-          isImageAttachmentResult ? "object-cover" : "object-contain p-1",
-        )}
+        fullWidth
+        fullHeight
+        fit={isImageAttachmentResult ? "cover" : "contain"}
+        padding={isImageAttachmentResult ? undefined : "1"}
       />
     );
   return <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />;
@@ -87,12 +88,9 @@ export function AttachmentItem({
     <AttachmentItemFrame
       data-element-id="attachment-item"
       data-element-key={attachmentFile.id || metadata.localBlobID}
-      className={joinClassNames(
-        "group/attachment dark:border-white/15",
-        fullWidth ? "w-full" : "w-72",
-        isViewable &&
-          "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
-      )}
+      fullWidth={fullWidth}
+      w={fullWidth ? undefined : "72"}
+      isViewable={isViewable}
     >
       {loading && hasProgress ? (
         <ProgressNameView progress={uploadProgress} name={attachmentName} borderRadius={12} />
@@ -155,7 +153,7 @@ export function AttachmentItem({
                 }),
               )}
             >
-              <EditPencilIcon className="h-3.5 w-3.5" />
+              <EditPencilIcon size="3.5" />
             </AttachmentRenameButton>
           ) : null}
           {showDownload ? (
@@ -176,7 +174,7 @@ export function AttachmentItem({
                 }),
               )}
             >
-              <DownloadIcon className="h-4 w-4" />
+              <DownloadIcon size="4" />
             </AttachmentDownloadButton>
           ) : null}
           {showPasteAsText && onPasteAsText && metadata.source === "clipboard" && !isRenaming ? (
@@ -208,7 +206,7 @@ export function AttachmentItem({
             }),
           )}
         >
-          <WarningTriangleIcon className="h-4 w-4" />
+          <WarningTriangleIcon size="4" />
         </AttachmentWarningMark>
       ) : isViewable ? (
         <AttachmentChevron />
@@ -224,7 +222,7 @@ export function AttachmentItem({
             },
           })}
         >
-          <CloseIcon className="h-3.5 w-3.5" />
+          <CloseIcon size="3.5" />
         </AttachmentRemoveButton>
       ) : null}
     </AttachmentItemFrame>

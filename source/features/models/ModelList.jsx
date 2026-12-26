@@ -16,7 +16,6 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 
 import { Dragging } from "../../shared/ui/Dragging.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import { CenteredErrorNote } from "../../shared/ui/layout/CenteredErrorNote.jsx";
 
@@ -28,12 +27,9 @@ export function ModelList({
   allModels,
   onToggleModelInstalled,
   onUpdateInstalledModelsOrder,
-  className,
-  itemClassName,
   defaultModel,
   selectedModelID,
   onModelSelected,
-  modelListClassName,
   onDeleteModels,
   updateModelSettingLoading,
   showMoreActionButtons = true,
@@ -150,16 +146,8 @@ export function ModelList({
         }}
       >
         <SortableContext items={listedModels} strategy={verticalListSortingStrategy}>
-          <ModelListItemDetails
-            space={showHandle ? "2" : undefined}
-            className={joinClassNames(className)}
-          >
-            <Column
-              data-element-id="models-list-list"
-              fullWidth
-              gap={showHandle ? "2" : "1"}
-              className={joinClassNames(modelListClassName)}
-            >
+          <ModelListItemDetails space={showHandle ? "2" : undefined}>
+            <Column data-element-id="models-list-list" fullWidth gap={showHandle ? "2" : "1"}>
               {listedModels.map((modelInfo) => {
                 const showCustomParamsIndicator = modelsWithCustomParams.includes(modelInfo.id);
                 const showLimitsIndicator = modelsWithLimits.includes(modelInfo.id);
@@ -173,7 +161,6 @@ export function ModelList({
                         listeners={listeners}
                         attributes={attributes}
                         modelInfo={modelInfo}
-                        itemClassName={itemClassName}
                         isSelectingMultiple={isSelectingMultiple}
                         selectedModelIDs={selectedModelIDs}
                         selectedModelID={selectedModelID}

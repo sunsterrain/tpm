@@ -1,4 +1,5 @@
 import { tooltip } from "../../../shared/ui/tooltip.ts";
+import { Button } from "../../../shared/ui/Button.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { i18n } from "@lingui/core";
 import { SearchIcon } from "../../../shared/icons/SearchIcon.jsx";
@@ -6,19 +7,37 @@ import { VIEW_GRID, VIEW_LIST } from "./chatFilesPanelHelpers.ts";
 import { WidgetsIcon } from "../../../shared/icons/WidgetsIcon.jsx";
 import { EqualsIcon } from "../../../shared/icons/EqualsIcon.jsx";
 
+/** Round-cornered icon button that stays filled while `pressed`. */
+function ToolbarToggleButton({ pressed, icon: Icon, ...props }) {
+  return (
+    <Button
+      type="button"
+      layout="rowCenter"
+      rounded="lg"
+      padding="iconMd"
+      transition="colors"
+      tone={pressed ? "strong" : "soft"}
+      fill={pressed ? "slateGlassRow" : undefined}
+      hoverFill={pressed ? undefined : "glassSoft"}
+      className="focus-visible:outline-blue-500 focus-visible:outline-offset-2"
+      {...props}
+    >
+      <Icon size="4" />
+    </Button>
+  );
+}
+
 export function ChatFilesToolbar({
   showSearchInput,
   closeSearch,
   setShowSearchInput,
-  getToggleClassName,
   viewMode,
   setViewMode,
 }) {
   return (
     <Row gap="0.5" noShrink>
-      <button
+      <ToolbarToggleButton
         data-element-id="chat-files-search-button"
-        type="button"
         aria-label={i18n._({
           id: "ENYSmi" /* Search files */,
         })}
@@ -28,13 +47,11 @@ export function ChatFilesToolbar({
           }),
         )}
         onClick={() => (showSearchInput ? closeSearch() : setShowSearchInput(true))}
-        className={getToggleClassName(showSearchInput)}
-      >
-        <SearchIcon className="w-4 h-4" />
-      </button>
-      <button
+        pressed={showSearchInput}
+        icon={SearchIcon}
+      />
+      <ToolbarToggleButton
         data-element-id="chat-files-grid-view-button"
-        type="button"
         aria-label={i18n._({
           id: "5gqNQl" /* Grid view */,
         })}
@@ -45,13 +62,11 @@ export function ChatFilesToolbar({
           }),
         )}
         onClick={() => setViewMode(VIEW_GRID)}
-        className={getToggleClassName(viewMode === VIEW_GRID)}
-      >
-        <WidgetsIcon className="w-4 h-4" />
-      </button>
-      <button
+        pressed={viewMode === VIEW_GRID}
+        icon={WidgetsIcon}
+      />
+      <ToolbarToggleButton
         data-element-id="chat-files-list-view-button"
-        type="button"
         aria-label={i18n._({
           id: "5NZpX8" /* List view */,
         })}
@@ -62,10 +77,9 @@ export function ChatFilesToolbar({
           }),
         )}
         onClick={() => setViewMode(VIEW_LIST)}
-        className={getToggleClassName(viewMode === VIEW_LIST)}
-      >
-        <EqualsIcon className="w-4 h-4" />
-      </button>
+        pressed={viewMode === VIEW_LIST}
+        icon={EqualsIcon}
+      />
     </Row>
   );
 }

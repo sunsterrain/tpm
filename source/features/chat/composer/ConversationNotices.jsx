@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import {
   useWorkspaceOptions,
   useChatPageActions,
@@ -91,7 +92,7 @@ export function ConversationNotices() {
       !loading &&
       !streamedContent &&
       getToolCallsFromMessage(messages[messages.length - 1])?.length ? (
-        <div className="ps-14 pe-4">
+        <Box ps="14" pe="4">
           <ContinueChatButton
             data-element-id="chat-continue-button"
             theme="slate"
@@ -107,7 +108,7 @@ export function ConversationNotices() {
               <Trans id="xGVfLh" /* Continue */ />
             </span>
           </ContinueChatButton>
-        </div>
+        </Box>
       ) : null}
       {canContinueResponse ? (
         <ContinueResponseButton

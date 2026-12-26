@@ -37,7 +37,7 @@ export function ElevenLabsCustomVoices({
             placeholder={_({
               id: "6YtxFj" /* Name */,
             })}
-            className="dark:border-gray-500"
+            lineColor="dark gray-500"
             autoComplete="off"
             disabled={isDisabled}
             value={elevenCustomVoice.name}

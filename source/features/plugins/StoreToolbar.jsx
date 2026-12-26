@@ -35,7 +35,7 @@ export function SelectMultipleButton({ elementId, onClick }) {
       {...tooltip(label)}
       aria-label={label}
     >
-      <ChecklistIcon className="w-5 h-5" />
+      <ChecklistIcon size="5" />
     </SquareToolbarButton>
   );
 }

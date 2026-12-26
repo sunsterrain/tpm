@@ -23,7 +23,6 @@ import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import {
   McpServersFormatJsonButton,
   McpServersJsonText,
@@ -139,7 +138,7 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
               disabled={isSaving}
               onClick={onSetupConnector}
             >
-              <WifiIcon className="w-4 h-4" />
+              <WifiIcon size="4" />
               <Trans id="cJN_mG" /* Setup Connector */ />
             </ThemedButton>
           </div>
@@ -150,7 +149,7 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
               disabled={isSaving}
               onClick={discardChanges}
             >
-              <CloseIcon className="w-4 h-4" />
+              <CloseIcon size="4" />
               <Trans id="dEgA5A" /* Cancel */ />
             </ThemedButton>
             <ThemedButton
@@ -158,7 +157,7 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
               disabled={isSaving}
               onClick={saveServers}
             >
-              {isSaving ? <LoadingSpinner /> : <CheckIcon className="w-4 h-4" />}
+              {isSaving ? <LoadingSpinner /> : <CheckIcon size="4" />}
               <Trans id="IUwGEM" /* Save Changes */ />
             </ThemedButton>
           </Row>
@@ -173,7 +172,7 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
                 disabled={isSaving}
                 onClick={onSetupConnector}
               >
-                <WifiIcon className="w-4 h-4 text-red-500" />
+                <WifiIcon size="4" tone="red-500" />
                 <Trans id="cJN_mG" /* Setup Connector */ />
               </ThemedButton>
             ) : null}
@@ -185,7 +184,7 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
               onClick={() => saveAndStartServers()}
               theme="slate"
             >
-              <RefreshIcon className={joinClassNames("w-4 h-4", isSaving && "animate-spin")} />
+              <RefreshIcon size="4" animate={isSaving ? "spin" : undefined} />
               <Trans id="lCF0wC" /* Refresh */ />
             </ThemedButton>
             <ThemedButton
@@ -196,7 +195,7 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
               }}
               theme="slate"
             >
-              <EditPencilIcon className="w-4 h-4" />
+              <EditPencilIcon size="4" />
               <Trans id="OxG7d7" /* Edit Servers */ />
             </ThemedButton>
           </Row>
@@ -246,16 +245,15 @@ export function McpServerSettings({ onSetupConnector, onPluginShortcutClick }) {
               }
             }}
           >
-            <MagicWandIcon className="w-4 h-4" />
+            <MagicWandIcon size="4" />
           </McpServersFormatJsonButton>
           <McpServersJsonText
             data-element-id="mcp-servers-json-textarea"
             rows={15}
             disabled={isSaving}
-            className={joinClassNames(
-              "dark:placeholder:text-slate-400 grow py-4 disabled:text-slate-500",
-              errorMessage ? "text-red-500" : "text-slate-900 dark:text-white",
-            )}
+            py="4"
+            growToFill
+            errorMessage={errorMessage}
             placeholder={mcpServersConfigExample}
             value={draftMCPServersJSON}
             onChange={(event) => {

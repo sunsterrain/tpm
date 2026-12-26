@@ -18,16 +18,7 @@ export function LoginContainer(props) {
 }
 
 export function LoginLogoFrame(props) {
-  return (
-    <Stack
-      mb="4"
-      layout="inline"
-      align="center"
-      gapX="2"
-      rounded="lg"
-      {...props}
-    />
-  );
+  return <Stack mb="4" layout="inline" align="center" gapX="2" rounded="lg" {...props} />;
 }
 
 export function LoginMessage(props) {
@@ -38,6 +29,20 @@ export function LoginMessage(props) {
       px="2"
       maxWidth="full"
       className="place-items-center md:overflow-y-auto"
+      {...props}
+    />
+  );
+}
+
+export function LoginColumns({ hasLoginMessage, ...props }) {
+  return (
+    <Box
+      fillSm="neutral-100 | neutral-900"
+      px="6"
+      py="8"
+      overflow="auto"
+      h="screen"
+      className={hasLoginMessage ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex"}
       {...props}
     />
   );

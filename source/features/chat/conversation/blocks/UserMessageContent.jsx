@@ -27,7 +27,7 @@ export function UserMessageContent({
         <div>
           <DocumentAttachedRow>
             <AttachedFilesTile>
-              <PaperclipIcon className="w-4 h-4" />
+              <PaperclipIcon size="4" />
             </AttachedFilesTile>
             <div>
               <Stack weight="semibold">
@@ -75,7 +75,7 @@ export function UserMessageContent({
             />
           </PreserveContentNote>
           <ForkChatButton
-            icon={<BranchSplitIcon className="w-[18px] h-[18px]" />}
+            icon={<BranchSplitIcon size="18px" />}
             data-element-id="fork-chat-button"
             onClick={() =>
               onForkChat(index, {

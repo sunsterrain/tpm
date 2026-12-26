@@ -1,8 +1,8 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { CircleLineIcon } from "../../shared/icons/CircleLineIcon.jsx";
 import { licenseComparisonRows } from "./licenseComparisonRows.ts";
 import { FeatureDescription } from "./PricingTooltip.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
@@ -29,22 +29,22 @@ export function LicenseCostComparison() {
   const { i18n, _ } = useLingui();
   const includedMark = (
     <FeatureMarkSlot>
-      <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
+      <CheckCircleFilledIcon size="4" tone="blue-600 | blue-500" />
     </FeatureMarkSlot>
   );
   const excludedMark = (
     <FeatureMarkSlot>
-      <CircleLineIcon className="w-4 h-4 text-orange-400 dark:text-orange-300" />
+      <CircleLineIcon size="4" className="text-orange-400 dark:text-orange-300" />
     </FeatureMarkSlot>
   );
   const cellBorderClass = "border-t border-slate-900/10 dark:border-white/10";
   return (
     <Stack as="section" mt="20" textAlign="start" space="8">
       <Stack textAlign="center" space="2">
-        <Heading scale="xl2" className="sm:text-3xl" weight="semibold">
+        <Heading scale="xl2" textSizeSm="3xl" weight="semibold">
           <Trans id="6nIz3E" /* One license vs. monthly subscriptions */ />
         </Heading>
-        <Paragraph tone="bodyLight" scale="sm" className="sm:text-base">
+        <Paragraph tone="bodyLight" scale="sm" textSizeSm="base">
           <Trans
             id="vzMeTv"
             /* How TypingMind compares to <0>ChatGPT Plus and Claude Pro</0> */ components={{
@@ -53,16 +53,19 @@ export function LicenseCostComparison() {
           />
         </Paragraph>
       </Stack>
-      <div className="bg-white dark:bg-[#09090b]">
-        <Stack position="relative" hidden className="sm:block">
+      <Box fill="white" className="dark:bg-[#09090b]">
+        <Stack position="relative" hidden displaySm="block">
           <ResponsiveGrid columns={12}>
             <ComparisonColumnHeading />
-            <TypingMindRow className="col-span-5">
-              <img
+            <TypingMindRow spanCols="5">
+              <Box
+                as="img"
                 src="/logo.png"
                 alt={""}
                 aria-hidden="true"
-                className="h-6 w-6 shrink-0 rounded-md"
+                box="6"
+                noShrink
+                rounded="md"
               />
               <Text scale="base" weight="semibold">
                 TypingMind
@@ -76,22 +79,28 @@ export function LicenseCostComparison() {
             {licenseComparisonRows.map((licenseComparisonRow, index) => (
               <ResponsiveGrid columns={12} key={licenseComparisonRow.label.id}>
                 <ComparisonFeatureLabel
-                  className={joinClassNames("col-span-3", index > 0 ? cellBorderClass : "")}
+                  spanCols="3"
+                  line={index > 0 ? "glass" : undefined}
+                  borderTop={index > 0}
                 >
                   {i18n._(licenseComparisonRow.label)}
                 </ComparisonFeatureLabel>
                 <ComparisonFeatureRow
-                  className={joinClassNames("col-span-5", index > 0 ? cellBorderClass : "")}
+                  spanCols="5"
+                  line={index > 0 ? "glass" : undefined}
+                  borderTop={index > 0}
                 >
-                  <span className="sm:mt-0.5">{includedMark}</span>
+                  <Text mtSm="0.5">{includedMark}</Text>
                   <span>
                     <FeatureDescription features={licenseComparisonRow.typingmind} i18n={i18n} />
                   </span>
                 </ComparisonFeatureRow>
                 <ComparisonFeatureRow
-                  className={joinClassNames("col-span-4", index > 0 ? cellBorderClass : "")}
+                  spanCols="4"
+                  line={index > 0 ? "glass" : undefined}
+                  borderTop={index > 0}
                 >
-                  <span className="sm:mt-0.5">{excludedMark}</span>
+                  <Text mtSm="0.5">{excludedMark}</Text>
                   <span>
                     <FeatureDescription features={licenseComparisonRow.subs} i18n={i18n} />
                   </span>
@@ -111,11 +120,14 @@ export function LicenseCostComparison() {
                 <Row gap="1.5" textSize="base" weight="semibold">
                   {includedMark}
                   <InlineRow gap="1">
-                    <img
+                    <Box
+                      as="img"
                       src="/logo.png"
                       alt={""}
                       aria-hidden="true"
-                      className="h-4 w-4 shrink-0 rounded"
+                      box="4"
+                      noShrink
+                      rounded="base"
                     />
                     TypingMind
                   </InlineRow>
@@ -136,7 +148,7 @@ export function LicenseCostComparison() {
             </Stack>
           ))}
         </TypingMindList>
-      </div>
+      </Box>
     </Stack>
   );
 }

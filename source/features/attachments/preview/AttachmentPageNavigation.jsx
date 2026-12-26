@@ -1,7 +1,6 @@
+import { Button } from "../../../shared/ui/Button.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { i18n } from "@lingui/core";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.ts";
 import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
@@ -22,7 +21,7 @@ export function AttachmentPageNavigation({ isPresentation, pageNumber, pdfViewer
       noShrink
       textSize="sm"
     >
-      <button
+      <Button
         data-element-id="attachment-viewer-previous-page-button"
         type="button"
         aria-label={
@@ -36,14 +35,13 @@ export function AttachmentPageNavigation({ isPresentation, pageNumber, pdfViewer
         }
         disabled={pageNumber === 1}
         onClick={() => pdfViewerRef.current?.scrollToPage(pageNumber - 1)}
-        className={joinClassNames(
-          BUTTON_BASE_CLASS,
-          TAB_BUTTON_HOVER_CLASS,
-          "w-8 disabled:opacity-30",
-        )}
+        variant="tabBase"
+        tabState="idle"
+        w="8"
+        disabledOpacity="30"
       >
-        <ChevronLeftIcon className="h-4 w-4" />
-      </button>
+        <ChevronLeftIcon size="4" />
+      </Button>
       <Text
         aria-live="polite"
         aria-label={
@@ -71,7 +69,7 @@ export function AttachmentPageNavigation({ isPresentation, pageNumber, pdfViewer
         {" / "}
         {pageCount}
       </Text>
-      <button
+      <Button
         data-element-id="attachment-viewer-next-page-button"
         type="button"
         aria-label={
@@ -85,14 +83,13 @@ export function AttachmentPageNavigation({ isPresentation, pageNumber, pdfViewer
         }
         disabled={pageNumber === pageCount}
         onClick={() => pdfViewerRef.current?.scrollToPage(pageNumber + 1)}
-        className={joinClassNames(
-          BUTTON_BASE_CLASS,
-          TAB_BUTTON_HOVER_CLASS,
-          "w-8 disabled:opacity-30",
-        )}
+        variant="tabBase"
+        tabState="idle"
+        w="8"
+        disabledOpacity="30"
       >
-        <ChevronRightIcon className="h-4 w-4" />
-      </button>
+        <ChevronRightIcon size="4" />
+      </Button>
     </Row>
   );
 }

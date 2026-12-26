@@ -4,7 +4,6 @@ import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
 import { HammerIcon } from "../../shared/icons/HammerIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
@@ -21,9 +20,9 @@ import {
 } from "./McpConnectorSettingsElements.jsx";
 
 function PluginTypeIcon({ type }) {
-  if (type === "mcp" || type === "mcp_http") return <HammerIcon className="w-4 h-4" />;
-  if (type === "javascript") return <CodeFileIcon className="w-4 h-4" />;
-  if (type === "http") return <GlobeIcon className="w-4 h-4" />;
+  if (type === "mcp" || type === "mcp_http") return <HammerIcon size="4" />;
+  if (type === "javascript") return <CodeFileIcon size="4" />;
+  if (type === "http") return <GlobeIcon size="4" />;
   return <McpTypeInitials>{type?.substring(0, 2).toUpperCase() || "?"}</McpTypeInitials>;
 }
 
@@ -101,12 +100,7 @@ export function McpConnectorCredentialsForm({
           />
         </Text>
       </Stack>
-      <ConnectorUrlCard
-        className={joinClassNames(
-          "dark:border-gray-500",
-          hasUnsavedChanges() ? "outline outline-2 outline-orange-500" : "",
-        )}
-      >
+      <ConnectorUrlCard unsaved={hasUnsavedChanges()}>
         <Stack fullWidth>
           <FieldLabel weight="semibold">
             <Trans id="drkIWs" /* Connector URL */ />*
@@ -120,7 +114,7 @@ export function McpConnectorCredentialsForm({
                 id: "SAMK08" /* http://mcp.yourcompany.com:12345 */,
               })}
               focusLineDark="blue"
-              className="dark:border-gray-500"
+              lineColor="dark gray-500"
               autoComplete="off"
               value={connectorURL}
               onChange={(event) => setConnectorURL(event.target.value)}

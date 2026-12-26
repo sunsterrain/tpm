@@ -48,7 +48,7 @@ export function ResponseTimestampDetails({ message, createdAtLabel, editedAt, pi
       >
         {message.updatedAt ? (
           <>
-            <ChatEditIcon className="me-0.5 h-3 w-3" />
+            <ChatEditIcon size="3" me="0.5" />
             {formatLocalizedDate(new Date(message.updatedAt), "HH:mm")}
           </>
         ) : (

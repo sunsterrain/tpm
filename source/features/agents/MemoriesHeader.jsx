@@ -56,13 +56,19 @@ export function MemoriesHeader({
           setSelectedTab={setSelectedTab}
         />
       )}
-      <Box fullWidth mt="6" growWide className={isSavedTabHidden ? "flex" : "max-w-[800px]"}>
+      <Box
+        fullWidth
+        mt="6"
+        growWide
+        layout={isSavedTabHidden ? "row" : undefined}
+        maxWidth={isSavedTabHidden ? undefined : "800px"}
+      >
         {selectedTab.id === "settings" ? (
           <MemorySettings />
         ) : isMemoryOff ? (
           <EmptyMemoriesColumn>
             <MemoryBookmarkTile>
-              <BookmarkRibbonIcon className="w-10 h-10" />
+              <BookmarkRibbonIcon size="10" />
             </MemoryBookmarkTile>
             <GiveYourAiAMemoryHeading>
               <Trans id="xxjzWm" /* Give your AI a memory */ />

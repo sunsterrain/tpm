@@ -45,7 +45,7 @@ export function ModelEditButtons({ onEdit, onDuplicate, onDelete, disabled, tran
         disabled={disabled}
         {...tooltip(translate({ id: "cnGeoo" /* Delete */ }))}
       >
-        <TrashIcon className="w-5 h-5" />
+        <TrashIcon size="5" />
       </ConfirmationButton>
     </Row>
   );

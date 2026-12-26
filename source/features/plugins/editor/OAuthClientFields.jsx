@@ -3,8 +3,6 @@ import { Trans } from "@lingui/react";
 import { FieldLabel } from "../../../shared/ui/FieldLabel.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { FormLabel } from "../../../shared/ui/FormLabel.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { MUTED_TEXT_CLASS } from "../../../shared/ui/AccountFormStyles.ts";
 import { OauthDebugLogsNote } from "../OauthDebugLogsNote.jsx";
 import { InlineLink } from "../../../shared/ui/InlineLink.jsx";
 import { StyledTextInput } from "../../../shared/ui/StyledTextInput.jsx";
@@ -60,7 +58,7 @@ export function OAuthClientFields({
           <FormLabel as="span">
             <Trans id="vWNv6D" /* Token URL */ />
           </FormLabel>
-          <Text block mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+          <Text block mt="1" look="muted">
             <Trans
               id="GSIi_s" /* Check your OAuth provider's document for the token URL. It is usually something like https... */
             />

@@ -37,7 +37,9 @@ export function DynamicContextResults({ results }) {
         <DynamicContextResultsFrame
           data-element-id="dynamic-context-results-expand-button"
           onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
-          className={isExpanded ? "flex w-full" : "inline-flex"}
+          fullWidth={isExpanded}
+          flex={isExpanded}
+          display={isExpanded ? undefined : "inline-flex"}
         >
           {hasFailedResponse ? (
             <>
@@ -60,7 +62,7 @@ export function DynamicContextResults({ results }) {
             </>
           ) : (
             <>
-              <DocumentIcon className="h-5 w-5 shrink-0" />
+              <DocumentIcon size="5" noShrink />
               <span>
                 <Trans
                   id="pEwOrQ"

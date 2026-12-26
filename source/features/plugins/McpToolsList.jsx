@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { Trans } from "@lingui/react";
 import { useState } from "react";
@@ -24,14 +25,14 @@ export function McpToolsList({
   const length = tools.length;
   return (
     <div>
-      <h5 className="font-semibold text-slate-900 dark:text-white mb-3">
+      <Text as="h5" tone="strong" weight="semibold" mb="3">
         <Trans
           id="RcbSmw"
           /* Tools ({toolsCount}) */ values={{
             toolsCount: length,
           }}
         />
-      </h5>
+      </Text>
       <Stack space="2">
         {tools.map((tool, index) => {
           const toolKey = `${tool.name || index}`;
@@ -80,7 +81,7 @@ export function McpToolsList({
                   <Stack mt="1">
                     {tool.description.length > 100 && !isExpanded ? (
                       <Stack position="relative">
-                        <ClampedItemDescription className="whitespace-normal">
+                        <ClampedItemDescription whitespace="normal">
                           {tool.description}
                         </ClampedItemDescription>
                         <McpToolsItemShowMoreButton

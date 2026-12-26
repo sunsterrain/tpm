@@ -1,5 +1,5 @@
+import { PluginListButton } from "./PluginsListItemElements.jsx";
 import { StatusDot } from "../../shared/ui/StatusDot.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { hasRequiredPluginSettings } from "./pluginDefinitions.ts";
 import { PluginIcon } from "./PluginIcon.jsx";
@@ -20,7 +20,7 @@ export function PluginsListItem({
 }) {
   const isDisabled = plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL";
   return (
-    <button
+    <PluginListButton
       data-element-id="plugins-list-item"
       data-element-key={plugin.uuid}
       disabled={isEditMode}
@@ -33,15 +33,10 @@ export function PluginsListItem({
           onSelect(plugin.uuid);
         }
       }}
-      className={joinClassNames(
-        "justify-between focus-visible:outline-slate-900 dark:focus-visible:outline-white text-sm text-slate-900 dark:text-white w-full relative flex items-center gap-2 transition-all px-3 py-2.5 rounded-xl",
-        isBulkActionMode && isSelected
-          ? "bg-slate-900/20 dark:bg-white/20"
-          : plugin.uuid !== selectedUUID || isBulkActionMode
-            ? "hover:bg-slate-900/10 dark:hover:bg-white/20"
-            : "bg-slate-900/20 dark:bg-white/20",
-        isBulkActionMode && isDisabled ? "opacity-50 cursor-not-allowed" : "",
-      )}
+      cursor={isBulkActionMode && isDisabled ? "notAllowed" : undefined}
+      opacity={isBulkActionMode && isDisabled ? "half" : undefined}
+      checked={isBulkActionMode && isSelected}
+      idle={plugin.uuid !== selectedUUID || isBulkActionMode}
     >
       {isBulkActionMode ? (
         <SmallIconSlot>
@@ -78,6 +73,6 @@ export function PluginsListItem({
       ) : (
         <PluginDisabledDot />
       )}
-    </button>
+    </PluginListButton>
   );
 }

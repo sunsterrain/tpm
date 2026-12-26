@@ -33,7 +33,7 @@ export function InlineAgentLabel({ character, setCharacter }) {
         hoverTone="strong"
         padding="iconMd"
       >
-        <CloseIcon className="h-4 w-4" />
+        <CloseIcon size="4" />
       </Button>
     </InlineCharacterLabel>
   );

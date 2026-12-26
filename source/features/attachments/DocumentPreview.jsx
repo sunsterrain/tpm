@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AttachmentViewerPanel } from "./preview/AttachmentViewerPanel.jsx";
 import { i18n } from "@lingui/core";
@@ -25,7 +26,8 @@ function HtmlBlobPreviewFrame({ blob, name, onLoad }) {
   }, [blob]);
   if (previewURL) {
     return (
-      <iframe
+      <Box
+        as="iframe"
         src={previewURL}
         title={i18n._({
           id: "KmmyNb" /* {name} preview */,
@@ -35,7 +37,11 @@ function HtmlBlobPreviewFrame({ blob, name, onLoad }) {
         })}
         sandbox="allow-scripts allow-modals"
         onLoad={onLoad}
-        className="min-h-0 w-full flex-1 border-0 bg-white"
+        fullWidth
+        grow
+        minHeightZero
+        fill="white"
+        borderWidth="0"
       />
     );
   }

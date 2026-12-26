@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { AppDialog } from "../../../shared/ui/Dialog.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { ChangelogSection } from "../WorkspaceLayoutElements.jsx";
@@ -34,12 +35,13 @@ export function ChangelogDialog({ isChangelogOpen, setIsChangelogOpen }) {
         </TextLink>
       </Stack>
       {isChangelogOpen ? (
-        <iframe
+        <Box
+          as="iframe"
           src="https://www.typingmind.com/changelog"
           style={{
             height: 600,
           }}
-          className="w-full"
+          fullWidth
         />
       ) : null}
     </AppDialog>

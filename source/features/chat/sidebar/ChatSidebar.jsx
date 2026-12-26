@@ -1,3 +1,5 @@
+import { ChatSidebarPanel } from "./ChatSidebarElements.jsx";
+import { Box } from "../../../shared/ui/Box.jsx";
 import { SidebarBeginningPart } from "./SidebarBeginningPart.jsx";
 import { SidebarMiddlePart } from "./SidebarMiddlePart.jsx";
 import { memo, useEffect, useMemo, useState } from "react";
@@ -9,7 +11,6 @@ import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { SidebarContentColumn } from "./ChatSidebarElements.jsx";
 import { useFolderActions } from "./useFolderActions.ts";
 import { useChatSearch } from "./useChatSearch.ts";
@@ -196,14 +197,9 @@ export const ChatSidebar = memo(function ChatSidebar({
       }}
     >
       <Column id="navbar" grow>
-        <nav
+        <ChatSidebarPanel
           data-element-id="side-bar-background"
-          className={joinClassNames(
-            resolvedSidebarTheme === "always-dark"
-              ? "bg-[color:--sidebar-color]"
-              : "text-slate-900 dark:text-white bg-slate-100 dark:bg-[color:--sidebar-color]",
-            "flex flex-col h-[calc(100dvh)] md:h-svh md:ps-[--workspace-width] pb-[--workspace-height] md:pb-0",
-          )}
+          alwaysDark={resolvedSidebarTheme === "always-dark"}
         >
           <SidebarBeginningPart
             resolvedSidebarTheme={resolvedSidebarTheme}
@@ -258,7 +254,7 @@ export const ChatSidebar = memo(function ChatSidebar({
             compactSidebarLine={compactSidebarLine}
             renderFolderChildren={renderFolderChildren}
           />
-          <div className="flex-shrink-0">
+          <Box shrinkNone>
             <SidebarFooter
               cloudTokenPayload={cloudTokenPayload}
               onReviewUnsyncedChats={onReviewUnsyncedChats}
@@ -274,8 +270,8 @@ export const ChatSidebar = memo(function ChatSidebar({
               resolvedSidebarTheme={resolvedSidebarTheme}
               licensePlan={licensePlan}
             />
-          </div>
-        </nav>
+          </Box>
+        </ChatSidebarPanel>
       </Column>
       <SidebarDialogs
         folderPicker={folderPicker}

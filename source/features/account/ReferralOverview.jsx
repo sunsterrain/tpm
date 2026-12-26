@@ -82,7 +82,7 @@ export function ReferralOverview({
                 }),
           )}
         >
-          <CopyIcon className="w-4 h-4" />
+          <CopyIcon size="4" />
           <Text ms="2" scale="sm" weight="semibold">
             {isCopied
               ? i18n._({
@@ -108,7 +108,7 @@ export function ReferralOverview({
             window.open(shareLinks.email, "_blank", "noopener,noreferrer");
           }}
         >
-          <MailIcon className="w-4 h-4" />
+          <MailIcon size="4" />
           <span>
             <Trans id="O3oNi5" /* Email */ />
           </span>

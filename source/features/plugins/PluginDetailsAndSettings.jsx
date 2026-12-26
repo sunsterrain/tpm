@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { PluginSettingsTabs } from "./PluginSettingsTabs.jsx";
 
 import { useLingui, Trans } from "@lingui/react";
@@ -150,10 +151,12 @@ export function PluginSkillInstructions({ plugin }) {
 export function PluginSkillOverview({ plugin }) {
   const skill = plugin?.skill || {};
   return (
-    <section className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
+    <Box as="section" fill="mist" padding="4" rounded="xl">
       <Box prose="small" textSize="sm" maxWidth="full">
         {skill.description ? (
-          <p className="whitespace-pre-wrap">{skill.description}</p>
+          <Text as="p" wrapText="keepLoose">
+            {skill.description}
+          </Text>
         ) : (
           <Paragraph italic tone="soft">
             <Trans id="nsi5FV" /* No description provided. */ />
@@ -163,25 +166,25 @@ export function PluginSkillOverview({ plugin }) {
       {skill.compatibility || skill.sourceURL ? (
         <SkillFacts>
           {skill.compatibility ? (
-            <Row gap="2" className="sm:col-span-2" align="none">
-              <dt className="font-semibold">
+            <Row gap="2" spanColsSm="2" align="none">
+              <Box as="dt" weight="semibold">
                 <Trans id="Na6zmY" /* Compatibility */ />
-              </dt>
+              </Box>
               <dd>{skill.compatibility}</dd>
             </Row>
           ) : null}
           {skill.sourceURL ? (
             <SourceRow>
-              <dt className="font-semibold shrink-0">
+              <Box as="dt" noShrink weight="semibold">
                 <Trans id="wdxz7K" /* Source */ />
-              </dt>
-              <dd className="min-w-0 flex-1">
+              </Box>
+              <Box as="dd" grow minZero>
                 <SkillsSourceLink sourceURL={skill.sourceURL} />
-              </dd>
+              </Box>
             </SourceRow>
           ) : null}
         </SkillFacts>
       ) : null}
-    </section>
+    </Box>
   );
 }

@@ -20,7 +20,7 @@ export function ChatSpaceBeginningPartColumn(props) {
   );
 }
 
-export function CurrentChatTitle(props) {
+export function CurrentChatTitle({ leavesRoomForBuyButton, ...props }) {
   return (
     <Row
       justify="end"
@@ -29,12 +29,13 @@ export function CurrentChatTitle(props) {
       gapX="2"
       tone="black"
       ms="auto"
+      className={leavesRoomForBuyButton ? "pe-32 sm:pe-48" : ""}
       {...props}
     />
   );
 }
 
-export function ChatHeaderTemporaryChatButton(props) {
+export function ChatHeaderTemporaryChatButton({ isTemporaryChat, ...props }) {
   return (
     <Button
       slateOutline
@@ -49,6 +50,11 @@ export function ChatHeaderTemporaryChatButton(props) {
       disabledCursor
       group
       h="9"
+      className={
+        isTemporaryChat
+          ? "px-2 text-slate-900 dark:text-white bg-slate-900/20 dark:bg-white/20"
+          : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+      }
       {...props}
     />
   );

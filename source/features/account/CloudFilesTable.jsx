@@ -109,7 +109,7 @@ export function CloudFilesTable({
                     restoreFiles={restoreFiles}
                   />
                 ) : (
-                  <FileTableCell className="min-w-[80px]">
+                  <FileTableCell minWidth="80px">
                     <Row justify="end">
                       <Stack position="relative">
                         {deletingFileID === item.id && (

@@ -12,9 +12,6 @@ export const DANGER_LINK_CLASS =
   "text-sm font-semibold text-red-600 dark:text-red-400 hover:underline disabled:text-neutral-400 disabled:no-underline";
 
 export const MUTED_TEXT_CLASS = "text-sm text-slate-600 dark:text-slate-400";
-export const DISABLED_FIELDS_CLASS =
-  "[&_input:disabled]:opacity-60 [&_select:disabled]:opacity-60 [&_textarea:disabled]:opacity-60";
-
 export const FIELD_LABEL_CLASS = "block text-sm font-semibold text-slate-900 dark:text-white";
 
 export const INLINE_LINK_CLASS = "text-blue-600 font-medium dark:text-blue-400 underline";

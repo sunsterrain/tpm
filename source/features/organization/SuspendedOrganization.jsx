@@ -1,15 +1,13 @@
 import { ExclamationIcon } from "../../shared/icons/ExclamationIcon.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { Trans } from "@lingui/react";
 import { Box } from "../../shared/ui/Box.jsx";
 
 function SuspendedOrganizationNotice({ forAdmin = false }) {
   return (
-    <Row role="alert" align="start" gap="2" className={joinClassNames(ERROR_NOTICE_CLASS)}>
-      <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
+    <Row role="alert" align="start" gap="2" surface="errorNotice">
+      <ExclamationIcon size="4" noShrink mt="0.5" />
       <span>
         {forAdmin ? (
           <Trans

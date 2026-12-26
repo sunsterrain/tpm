@@ -124,7 +124,7 @@ export const TrainingDataFileUploader = memo(function ({
     <>
       <AdminTrainingDataAddFilesButton
         loading={isUploading}
-        icon={<PaperclipIcon className="w-5 h-5" />}
+        icon={<PaperclipIcon size="5" />}
         data-element-id="admin-training-data-add-files-button"
         disabled={disabled || isUploading}
         cursor={isUploading ? "default" : "pointer"}

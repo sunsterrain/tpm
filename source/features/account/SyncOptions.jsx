@@ -8,7 +8,6 @@ import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
 import { SmallFaintSpan } from "../../shared/ui/common/SmallFaintSpan.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Label } from "../../shared/ui/Label.jsx";
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.jsx";
 import { SettingsSectionSummaryLine } from "./ui/SettingsSectionSummaryLine.jsx";
@@ -49,7 +48,7 @@ export function SyncOptions() {
               layout="row"
               align="center"
               gapX="2"
-              className={joinClassNames(syncOptionSection.fullWidth && "xs:col-span-2")}
+              spanColsXs={syncOptionSection.fullWidth ? "2" : undefined}
               key={syncOptionSection.id}
             >
               <CheckboxField

@@ -2,7 +2,6 @@ import { tooltip } from "../../shared/ui/tooltip.ts";
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { PluginIcon } from "./PluginIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -36,12 +35,9 @@ export function PluginPresetMenuItem({
       data-tooltip-content={disabled ? disabledReason : undefined}
       group
       weight={active ? "semibold" : "normal"}
-      className={joinClassNames(
-        "sm:text-sm outline-none focus-visible:bg-slate-900/10 dark:focus-visible:bg-white/20",
-        disabled
-          ? "opacity-50 cursor-not-allowed"
-          : "cursor-pointer hover:bg-slate-900/10 active:bg-slate-900/[15%] dark:hover:bg-white/20 dark:active:bg-white/25",
-      )}
+      textSizeSm="sm"
+      focusStyle="keyboard"
+      disabled={disabled}
       onClick={() => {
         if (!disabled) {
           onApply(preset);
@@ -73,7 +69,7 @@ export function PluginPresetMenuItem({
           </Text>
         ) : null}
         <PresetActiveMark>
-          {active ? <CheckIcon className="h-5 w-5" aria-hidden="true" /> : null}
+          {active ? <CheckIcon size="5" aria-hidden="true" /> : null}
         </PresetActiveMark>
         <PluginPresetEditButton
           data-element-id="plugin-preset-edit-button"
@@ -94,7 +90,7 @@ export function PluginPresetMenuItem({
             onEdit(preset);
           }}
         >
-          <EditPencilIcon className="w-4 h-4" />
+          <EditPencilIcon size="4" />
         </PluginPresetEditButton>
       </Row>
     </PluginMenuRow>

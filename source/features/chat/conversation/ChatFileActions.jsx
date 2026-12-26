@@ -28,8 +28,6 @@ import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-
 import {
   ChatFilesFilterButton,
   FileFilterRow,
@@ -166,13 +164,6 @@ export function ChatFileActions({
         <AttachmentTypeIcon attachment={attachment} className={iconClassName} />
       </CenteredRow>
     );
-  const getToggleClassName = (showSearchInput) =>
-    joinClassNames(
-      "p-2 rounded-lg transition-colors flex items-center justify-center focus-visible:outline-blue-500 focus-visible:outline-offset-2",
-      showSearchInput
-        ? "bg-slate-900/10 text-slate-900 dark:bg-white/20 dark:text-white"
-        : "text-slate-500 hover:bg-slate-900/10 dark:text-slate-400 dark:hover:bg-white/10",
-    );
   const closeSearch = () => {
     setShowSearchInput(false);
     setSearchText("");
@@ -190,11 +181,7 @@ export function ChatFileActions({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActiveFilterID(item.id)}
-                className={
-                  isSelected
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                    : "text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:hover:text-white dark:bg-gray-700 dark:hover:bg-gray-600"
-                }
+                isSelected={isSelected}
                 key={item.id}
               >
                 {item.label}
@@ -208,7 +195,6 @@ export function ChatFileActions({
           showSearchInput={showSearchInput}
           closeSearch={closeSearch}
           setShowSearchInput={setShowSearchInput}
-          getToggleClassName={getToggleClassName}
           viewMode={viewMode}
           setViewMode={setViewMode}
         />

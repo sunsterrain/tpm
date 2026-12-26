@@ -46,7 +46,7 @@ export function ActiveMcpServers({
                 data-element-id="mcp-servers-plugins-shortcut-button"
                 onClick={onPluginShortcutClick}
               >
-                <ModularGridIcon className="text-blue-500" />{" "}
+                <ModularGridIcon tone="blue-500" />{" "}
                 <Text weight="medium" scale="sm">
                   <Trans id="ohUJJM" /* Plugins */ />
                 </Text>
@@ -73,7 +73,7 @@ export function ActiveMcpServers({
               key={item.id}
             >
               <Row justify="start" gap="2">
-                <HammerIcon className="w-5 h-5" />
+                <HammerIcon size="5" />
                 {matchingPlugin ? <span>{matchingPlugin.title}</span> : <span>{item.id}</span>}
                 <span>
                   (

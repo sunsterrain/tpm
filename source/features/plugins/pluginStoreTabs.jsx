@@ -10,20 +10,20 @@ export const getPluginStoreTabs = () => [
     title: i18n._({
       id: "ohUJJM" /* Plugins */,
     }),
-    icon: <AppsIcon className="w-4 h-4" />,
+    icon: <AppsIcon size="4" />,
   },
   {
     id: "MCP_STORE",
     title: i18n._({
       id: "-45XiS" /* MCPs */,
     }),
-    icon: <ModelContextProtocolIcon className="w-4 h-4" />,
+    icon: <ModelContextProtocolIcon size="4" />,
   },
   {
     id: "SKILL_STORE",
     title: i18n._({
       id: "PCSkw2" /* Skills */,
     }),
-    icon: <SparkleHexagonIcon className="w-4 h-4" />,
+    icon: <SparkleHexagonIcon size="4" />,
   },
 ];

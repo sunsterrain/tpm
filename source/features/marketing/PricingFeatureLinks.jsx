@@ -12,7 +12,6 @@ import { pricingSections } from "./pricingSections.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.jsx";
 
@@ -20,7 +19,7 @@ export function PricingFeatureLinks() {
   const { i18n } = useLingui();
   return (
     <Column as="section" mt="24" paddingSm="2" gap="8">
-      <DialogHeading scale="xl3" className="sm:text-4xl">
+      <DialogHeading scale="xl3" textSizeSm="4xl">
         <Trans id="I8g_BK" /* Explore all features */ />
       </DialogHeading>
       <PricingFeatureColumns>
@@ -64,15 +63,18 @@ export function PricingFeatureLinks() {
                           );
                         if (logo.text)
                           return (
-                            <span
-                              className={joinClassNames(
-                                logo.color,
-                                "rounded px-1.5 py-[0.5px] text-[8px] font-semibold uppercase",
-                              )}
+                            <Text
+                              scale="8px"
+                              weight="semibold"
+                              rounded="base"
+                              px="1.5"
+                              py="0.5px"
+                              uppercase
+                              className={logo.color}
                               key={logo.text}
                             >
                               {logo.text}
-                            </span>
+                            </Text>
                           );
                         return (
                           <PricingBrandLogo name={logo.sprite} alt={logo.alt} key={logo.alt} />
@@ -93,7 +95,7 @@ export function PricingFeatureLinks() {
           </PricingFeatureGroup>
         ))}
       </PricingFeatureColumns>
-      <Row justify="center" className="-mt-6" align="none">
+      <Row justify="center" mt="-6" align="none">
         <PricingFeatureList
           data-element-id="pricing-feature-list-link"
           href="https://docs.typingmind.com/feature-list"

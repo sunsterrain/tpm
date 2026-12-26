@@ -41,19 +41,25 @@ async function appearance(page) {
   // Whether the composer has focus after a reload depends on when its autofocus effect runs, and
   // focus rings change the style hash. Clear focus on both sides so it can't decide the result.
   await page.evaluate(() => document.activeElement?.blur?.());
-  // The landing logo strip reveals one logo per second forever. Wait for it to restart
-  // (one logo shown), then stop the page clock so both sides are read in the same state.
-  // The model comparison demo also moves its highlight to the next avatar every second; wait for
-  // the first avatar to be highlighted at the same moment so both timers are in the same phase.
-  const synced = () => {
+  // Three demos on the landing page loop forever on timers: the logo strip, the highlighted avatar
+  // of the model comparison and the steps of the deep research demo. Stop the page clock, then move
+  // it forward in small steps until each demo is at its first step, so both sides are read in the
+  // same state.
+  const demosAtFirstStep = () => {
     if (document.querySelectorAll(".fade-scale").length > 1) return false;
     const avatars = [...document.querySelectorAll("span.w-8.h-8.transition-transform.duration-300")];
-    return !avatars.length || avatars[0].classList.contains("scale-125");
+    if (avatars.length && !avatars[0].classList.contains("scale-125")) return false;
+    const researchSteps = [...document.querySelectorAll("span.max-h-0, span.max-h-20")];
+    return !researchSteps.length || researchSteps.filter((step) => step.classList.contains("max-h-20")).length === 1;
   };
-  const both = await page.waitForFunction(synced, null, { timeout: 30000, polling: 20 }).then(() => true, () => false);
-  if (!both) console.log("WARNING: logo strip and comparison demo never lined up; synced on the logo strip only");
-  if (!both) await page.waitForFunction(() => { const n = document.querySelectorAll(".fade-scale").length; return n <= 1; }, null, { timeout: 30000, polling: 20 });
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 20);
+  const clockStep = 200, longestWait = 300000;
+  let waited = 0;
+  while (!(await page.evaluate(demosAtFirstStep))) {
+    assert.ok(waited < longestWait, "the landing page demos never reached their first step together");
+    await page.clock.runFor(clockStep);
+    waited += clockStep;
+  }
   await page.waitForTimeout(150);
   // Read until two reads in a row agree, so a late portal or lazy element can't race the snapshot.
   try {

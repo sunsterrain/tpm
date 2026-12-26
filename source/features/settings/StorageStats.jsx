@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
+import { DisclosureChevron } from "../../shared/ui/DisclosureChevron.jsx";
 import { useEffect, useState } from "react";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
 import { StorageDebug } from "./StorageDebug.jsx";
@@ -143,11 +143,7 @@ export function StorageStats() {
           type="button"
           onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
         >
-          <ChevronRightIcon
-            width={16}
-            height={16}
-            className={`me-1 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
-          />
+          <DisclosureChevron width={16} height={16} me="1" expanded={isExpanded} />
           <Trans id="7lIehl" /* Debug pages */ />
         </StorageStatsDebugPagesButton>
         {isExpanded ? (

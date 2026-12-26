@@ -1,3 +1,4 @@
+import { Button } from "../../../../shared/ui/Button.jsx";
 import { tooltip } from "../../../../shared/ui/tooltip.ts";
 import { AlertCircleIcon } from "../../../../shared/icons/AlertCircleIcon.jsx";
 import { PluginIcon } from "../../../plugins/PluginIcon.jsx";
@@ -156,18 +157,19 @@ export function ToolCallSummary({
         ) : isAttachmentCommand ? (
           <Text weight="semibold">{plugin.title}</Text>
         ) : (
-          <button
+          <Button
             data-element-id="tool-use-details-button"
             onClick={onToolCallClick}
-            className="hover:underline cursor-pointer"
+            cursor="pointer"
+            underlineOnHover
           >
             <Text weight="semibold">{plugin?.title || toolCall.function?.name}</Text>
             {pluginFunctions?.length > 1 && pluginFunction ? (
-              <span className="ms-1">{pluginFunction.name}</span>
+              <Text ms="1">{pluginFunction.name}</Text>
             ) : mcpFunction ? (
-              <span className="ms-1">{toolCall.annotations?.title || toolCall.function.name}</span>
+              <Text ms="1">{toolCall.annotations?.title || toolCall.function.name}</Text>
             ) : null}
-          </button>
+          </Button>
         )}
         {hasError ? (
           <ToolUseErrorButton
@@ -183,7 +185,7 @@ export function ToolCallSummary({
               }),
             )}
           >
-            <AlertCircleIcon className="w-4 h-4" />
+            <AlertCircleIcon size="4" />
           </ToolUseErrorButton>
         ) : null}
         {detail ? (

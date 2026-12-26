@@ -1,5 +1,4 @@
 import { LocaleFlag } from "../../i18n/LocaleFlag.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { TruncatedCaption } from "../../shared/ui/text/TruncatedCaption.jsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.jsx";
@@ -20,12 +19,8 @@ export function LanguageOption({ language, selected, switching, onSelect }) {
       aria-current={selected ? "true" : undefined}
       aria-busy={switching ? "true" : undefined}
       onClick={() => onSelect(locale)}
-      className={joinClassNames(
-        "min-h-14",
-        selected
-          ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:border-blue-500 dark:bg-blue-500/10 dark:ring-blue-500"
-          : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/5",
-      )}
+      minHeight="14"
+      selected={selected}
     >
       <LanguageFlagFrame aria-hidden="true">
         <LocaleFlag locale={locale} size="small" />

@@ -1,3 +1,5 @@
+import { CouponButtonLabel } from "./SaleCouponButtonElements.jsx";
+import { Text } from "../../shared/ui/Text.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Trans, useLingui } from "@lingui/react";
 import { useEffect, useState } from "react";
@@ -50,13 +52,11 @@ export function CouponCodeCopyButton({ code }) {
         ),
       )}
     >
-      <span className={isCopied ? "invisible col-start-1 row-start-1" : "col-start-1 row-start-1"}>
-        {code}
-      </span>
+      <CouponButtonLabel concealed={isCopied}>{code}</CouponButtonLabel>
       {isCopied ? (
-        <span className="col-start-1 row-start-1 font-sans" aria-live="polite">
+        <Text spanCols="start-1" spanRows="start-1" fontFamily="sans" aria-live="polite">
           <Trans id="6V3Ea3" /* Copied */ />
-        </span>
+        </Text>
       ) : null}
     </PricingSaleCopyCodeButton>
   );

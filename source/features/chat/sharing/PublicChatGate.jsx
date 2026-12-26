@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { useCallback, useEffect, useState } from "react";
@@ -122,13 +123,16 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
         </PublicChatSessionMemberLoginButton>
       ) : null}
       {verifyURL && !errorMessage ? (
-        <iframe
+        <Box
+          as="iframe"
           data-element-id="public-chat-verify-frame"
           title={i18n._({
             id: "yHrk88" /* Verification */,
           })}
           src={verifyURL}
-          className="h-20 w-[320px] border-0"
+          h="20"
+          w="320px"
+          borderWidth="0"
           key={attempt}
         />
       ) : null}

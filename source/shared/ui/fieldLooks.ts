@@ -85,6 +85,8 @@ const PS = {
   4: "ps-4",
   9: "ps-9",
   10: "ps-10",
+  "45px": "ps-[45px]",
+  "8": "ps-8",
 };
 
 const PE = {
@@ -92,6 +94,7 @@ const PE = {
   3: "pe-3",
   8: "pe-8",
   10: "pe-10",
+  "6": "pe-6",
 };
 
 const MS = {
@@ -148,11 +151,14 @@ const PY = {
   3: "py-3",
   1.5: "py-1.5",
   2.5: "py-2.5",
+  px: "py-px",
+  "4": "py-4",
 };
 
 const PX = {
   2: "px-2",
   3: "px-3",
+  "0.5": "px-0.5",
 };
 
 const MT = {
@@ -174,11 +180,18 @@ const CHECK = {
 const LINE_COLOR = {
   gray300: "border-gray-300",
   slate: "border-slate-300",
+  "dark white/20": "dark:border-white/20",
+  "dark gray-600": "dark:border-gray-600",
+  "dark gray-500": "dark:border-gray-500",
+  "dark zinc-500": "dark:border-zinc-500",
 };
 
 const FOCUS_RING = {
   blueStrong: "focus:ring-blue-600",
   blue: "focus:ring-blue-500",
+  "dark blue-500": "dark:focus:ring-blue-500",
+  "0": "focus:ring-0",
+  "2": "focus:ring-2",
 };
 
 const FOCUS_LINE_DARK = {
@@ -256,4 +269,19 @@ export const FIELD_LOOKS = {
   disabledOpacity: DISABLED_OPACITY,
   disabledCursor: DISABLED_CURSOR,
   p: P,
+  noShrink: "shrink-0",
+  italic: "italic",
+  wSm: { auto: "sm:w-auto" },
+  me: { "2": "me-2" },
+  position: { relative: "relative" },
+  minHeight: { "36px": "min-h-[36px]" },
+  maxHeight: { "500px": "max-h-[500px]" },
+  ring: { "2": "ring-2" },
+  ringLine: { "blue-600": "ring-blue-600" },
+  growToFill: "grow",
+  spanCols: { "start-1": "col-start-1" },
+  spanRows: { "start-1": "row-start-1" },
+  placeholderOpacity: { "50": "placeholder:opacity-50" },
+  minWidth: { "80px": "min-w-[80px]" },
+  cursor: { pointer: "cursor-pointer" },
 };

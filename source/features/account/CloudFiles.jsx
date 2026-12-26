@@ -74,7 +74,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
     pageCount,
   } = useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync });
   return (
-    <ContainerBox layout="column" gapY="4" className="min-h-[450px]">
+    <ContainerBox layout="column" gapY="4" minHeight="450px">
       <Column gapY="4">
         <BackButton
           data-element-id="cloud-files-back-button"
@@ -169,7 +169,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           />
           {dataType === resourceTypes.BLOB ? (
             <InfoCircleIconRow>
-              <InfoCircleIcon className="w-5 h-5 flex-shrink-0 text-slate-500" />
+              <InfoCircleIcon size="5" shrinkNone tone="slate-500" />
               <span>
                 <Trans
                   id="n4yjgM" /* These files may be used in your chats, projects, or agents. Deleting a file here will not... */

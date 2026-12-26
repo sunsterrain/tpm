@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../shared/icons/DownloadIcon.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -211,7 +212,8 @@ export function ImageViewerDialogView({
                 <Trans id="0QFf90" /* Unable to load this image. */ />
               </ImageLoadError>
             ) : (
-              <img
+              <Box
+                as="img"
                 ref={imgRef}
                 src={src}
                 alt={alt || name || ""}
@@ -222,10 +224,12 @@ export function ImageViewerDialogView({
                   transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
                   transition: isAnimating ? "transform 150ms ease-out" : "none",
                 }}
+                maxWidth="full"
+                fit="contain"
+                maxHeight="full"
+                opacity={imageStatus === "loaded" ? undefined : "none"}
                 className={joinClassNames(
-                  "max-h-full max-w-full object-contain",
                   imageClassName,
-                  imageStatus === "loaded" ? "" : "opacity-0",
                   isZoomed ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
                 )}
               />

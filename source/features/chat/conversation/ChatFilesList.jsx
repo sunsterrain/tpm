@@ -1,6 +1,6 @@
+import { ChatFileOpenButton } from "./ChatFilesListElements.jsx";
 import { DividedColumn } from "../../../shared/ui/common/DividedColumn.jsx";
 import { ChatFileListRow, ChatFileIconTile, ChatFileSize } from "./ChatFileActionsElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { GrowingTextColumn } from "../../../shared/ui/text/GrowingTextColumn.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { i18n } from "@lingui/core";
@@ -23,12 +23,8 @@ export function ChatFilesList({
           data-element-key={attachment.key}
           key={attachment.key}
         >
-          <button
-            type="button"
-            className={joinClassNames(
-              "py-2 px-2 flex items-center gap-3 flex-1 min-w-0",
-              attachment.internal ? "cursor-default" : "",
-            )}
+          <ChatFileOpenButton
+            readOnly={attachment.internal}
             onClick={() => openFileMessage(attachment)}
             {...(attachment.internal
               ? {
@@ -51,7 +47,7 @@ export function ChatFilesList({
               </Text>
               <ChatFileSize>{formatBytes(attachment.metadata?.size || 0)}</ChatFileSize>
             </GrowingTextColumn>
-          </button>
+          </ChatFileOpenButton>
           {attachment.internal ? null : (
             <Row gap="1" px="2">
               {renderText(attachment, "p-2")}

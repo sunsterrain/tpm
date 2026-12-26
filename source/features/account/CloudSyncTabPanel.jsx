@@ -43,21 +43,23 @@ export function CloudSyncTabPanel({
                 id="sNAHE5"
                 /* By signing up, you agree to our <0>Privacy Policy</0> and <1>Terms of Service</1>. */ components={{
                   0: (
-                    <a
+                    <Text
+                      as="a"
                       data-element-id="cloud-sync-privacy-link"
                       href={serverHostConfig?.links?.privacy || "/privacy"}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-blue-500"
+                      tone="accentLight"
                     />
                   ),
                   1: (
-                    <a
+                    <Text
+                      as="a"
                       data-element-id="cloud-sync-terms-link"
                       href={serverHostConfig?.links?.terms || "/terms"}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-blue-500"
+                      tone="accentLight"
                     />
                   ),
                 }}

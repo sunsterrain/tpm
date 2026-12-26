@@ -106,11 +106,7 @@ export function McpConnectionForm({ onClose, onSubmit, connection, callbackURL }
         <div>
           <McpNewAdvancedToggle
             icon={
-              showsAdvancedOptions ? (
-                <ChevronDownIcon className="w-3 h-3" />
-              ) : (
-                <ChevronRightIcon className="w-3 h-3" />
-              )
+              showsAdvancedOptions ? <ChevronDownIcon size="3" /> : <ChevronRightIcon size="3" />
             }
             data-element-id="mcp-new-advanced-toggle-button"
             type="button"

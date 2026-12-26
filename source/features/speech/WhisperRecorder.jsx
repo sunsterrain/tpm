@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { WhisperRecorderActions } from "./WhisperRecorderActions.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
@@ -87,9 +88,9 @@ export function WhisperRecorder({
               <MicrophoneSolidIcon className="w-8 h-8 animate-listening" />
             </RecordingControlPill>
           </RecorderButtonFrame>
-          <div className=" animate-listening">
+          <Box animate="listening">
             <Trans id="95r17U" /* Listening... */ />
-          </div>
+          </Box>
           <RecordingCountdown />
         </ListeningCard>
       ) : (
@@ -156,7 +157,7 @@ export function WhisperRecorder({
                   data-element-id="whisper-recorder-upload-button"
                   cursor="pointer"
                   disabledCursor
-                  className="disabled:no-underline"
+                  disabledDecoration="no-underline"
                   onClick={() => inputRef.current?.click()}
                   disabled={isRecording || isTranscribing}
                 />

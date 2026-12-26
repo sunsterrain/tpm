@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import {
   ArtifactsPanelColumn,
   PluginViewHint,
@@ -21,7 +22,7 @@ export function SelectedArtifactPreview({
 }) {
   return (
     <ArtifactsPanelColumn>
-      <div className="isolate">
+      <Box isolate>
         {selectedArtifact.format === "html" ||
         selectedArtifact.pluginResponse?.type === "render_html" ||
         selectedArtifact.pluginResponse?.type === "html" ? (
@@ -58,12 +59,12 @@ export function SelectedArtifactPreview({
             )}
           </MathRenderer>
         ) : null}
-      </div>
+      </Box>
       {isSelectedArtifactMissing ? (
         <PluginViewHint>
-          <div className="max-w-lg">
+          <Box maxWidth="lg">
             <FeatureUpgradeNotice />
-          </div>
+          </Box>
           <ArtifactsPanelViewInChatButton
             data-element-id="artifacts-panel-view-in-chat-button"
             onClick={onUnpinArtifacts}

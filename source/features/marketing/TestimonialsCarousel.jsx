@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { testimonials } from "./testimonials.jsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
@@ -58,34 +59,26 @@ export function TestimonialsCarousel() {
           onClick={() => {
             setPageIndex((previousCount) => (previousCount - 1 + pageCount) % pageCount);
           }}
-          className={
-            pageIndex === 0
-              ? "px-2 opacity-50"
-              : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75"
-          }
+          atEnd={pageIndex === 0}
           aria-label={_({
             id: "pRjlio" /* Previous testimonials */,
           })}
           disabled={pageIndex === 0}
         >
-          <ArrowRightIcon className="-rotate-180 h-6 w-6" />
+          <ArrowRightIcon size="6" turn="-180" />
         </TestimonialArrowButton>
         <TestimonialArrowButton
           data-element-id="testimonials-next-button"
           onClick={() => {
             setPageIndex((previousCount) => (previousCount + 1) % pageCount);
           }}
-          className={
-            pageIndex === pageCount - 1
-              ? "px-2 opacity-50"
-              : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75"
-          }
+          atEnd={pageIndex === pageCount - 1}
           aria-label={_({
             id: "AK0FOm" /* Next testimonials */,
           })}
           disabled={pageIndex === pageCount - 1}
         >
-          <ArrowRightIcon className="h-6 w-6" />
+          <ArrowRightIcon size="6" />
         </TestimonialArrowButton>
       </TestimonialControls>
       <TestimonialColumns>
@@ -133,7 +126,7 @@ export function TestimonialsCarousel() {
                   </div>
                 </Row>
               </SplitRow>
-              <div className="text-slate-600">{testimonial.quote}</div>
+              <Box tone="captionSlate">{testimonial.quote}</Box>
             </TestimonialsItem>
           ))}
       </TestimonialColumns>

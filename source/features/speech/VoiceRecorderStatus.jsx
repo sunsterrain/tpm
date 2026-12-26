@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { RecordingControlPill } from "./ui/RecordingControlPill.jsx";
 import {
@@ -54,9 +55,9 @@ export function VoiceRecorderStatus({
               {interimText || finalText ? (
                 <div>{interimText || finalText}</div>
               ) : (
-                <div className="italic text-gray-500">
+                <Box tone="captionGray" italic>
                   <Trans id="hYlkID" /* Start talking... */ />
-                </div>
+                </Box>
               )}
             </StartTalkingCard>
           ) : null}

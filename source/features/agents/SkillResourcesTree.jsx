@@ -1,5 +1,5 @@
+import { DisclosureChevron } from "../../shared/ui/DisclosureChevron.jsx";
 import { TabBar } from "../../shared/ui/TabBar.jsx";
-import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import {
   PluginSkillInstructions,
@@ -10,7 +10,6 @@ import { formatBytes } from "../../shared/utils/text.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { DetailsEmptyNote } from "../../shared/ui/text/DetailsEmptyNote.jsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.jsx";
 import {
@@ -41,12 +40,7 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
           paddingInlineStart: `${20 * depth + 4}px`,
         }}
       >
-        <ChevronRightIcon
-          className={joinClassNames(
-            "w-3.5 h-3.5 shrink-0 transition-transform",
-            expanded ? "rotate-90 rtl:-rotate-90" : "",
-          )}
-        />
+        <DisclosureChevron size="3.5" noShrink expanded={expanded} />
         <SkillFolderIcon />
         <Text truncate grow layout="start">
           {name}

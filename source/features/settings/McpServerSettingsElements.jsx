@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -30,7 +31,7 @@ export function McpServersFormatJsonButton(props) {
   );
 }
 
-export function McpServersJsonText(props) {
+export function McpServersJsonText({ errorMessage, ...props }) {
   return (
     <TextAreaField
       layout="filled"
@@ -42,6 +43,10 @@ export function McpServersJsonText(props) {
       hint="slateLight"
       fullHeight
       mono
+      className={joinClassNames(
+        "dark:placeholder:text-slate-400 disabled:text-slate-500",
+        errorMessage ? "text-red-500" : "text-slate-900 dark:text-white",
+      )}
       {...props}
     />
   );

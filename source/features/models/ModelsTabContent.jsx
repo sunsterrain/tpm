@@ -1,3 +1,4 @@
+import { ModelDetailsPlaceholder } from "./ModelsTabContentElements.jsx";
 import { ModelProviderColumn } from "./ModelProviderColumn.jsx";
 import { ProviderSettingsProviderList } from "./ProviderSettingsProviderList.jsx";
 
@@ -6,7 +7,6 @@ import { Trans } from "@lingui/react";
 import { ProviderSettings } from "../providers/ProviderSettings.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { WideScreenPlaceholder } from "../../shared/ui/layout/WideScreenPlaceholder.jsx";
 import {
@@ -60,7 +60,7 @@ export function ModelsTabContent({
 }) {
   return (
     <ModelsTabContentFrame data-element-id="models-tab-content">
-      <Column gap="4" className="sm:h-full">
+      <Column gap="4" hSm="full">
         <ModelsTabHeader
           areCustomModelsEnabled={areCustomModelsEnabled}
           setIsAddModelDialogOpen={setIsAddModelDialogOpen}
@@ -88,12 +88,7 @@ export function ModelsTabContent({
               </ModelsBackButton>
             ) : null}
             {managed ? null : (
-              <aside
-                className={joinClassNames(
-                  "w-full lg:w-[290px] -mt-2 pt-2 flex-shrink-0 sticky -top-6 z-20 bg-white dark:bg-[--main-dark-color] lg:static lg:z-auto lg:bg-transparent dark:lg:bg-transparent",
-                  selectedModelID ? "hidden @[780px]:block" : "",
-                )}
-              >
+              <ModelDetailsPlaceholder wideOnly={selectedModelID}>
                 <ProviderSettingsProviderList
                   providers={getProviders}
                   selectedProviderID={selectedProviderID}
@@ -106,7 +101,7 @@ export function ModelsTabContent({
                   onPatchSettings={handlePatchSettings}
                   onTestSettings={handleTestSettings}
                 />
-              </aside>
+              </ModelDetailsPlaceholder>
             )}
             <ParametersRow>
               <ModelProviderColumn
@@ -142,8 +137,8 @@ export function ModelsTabContent({
                   getModelInfo={getModelInfo}
                 />
               ) : (
-                <WideScreenPlaceholder className="@[780px]:flex flex-col">
-                  <Box squareAspect w="20" className="dark:opacity-80">
+                <WideScreenPlaceholder column displayAt780="flex">
+                  <Box squareAspect w="20" opacity="dark 80">
                     <img src="/assets/modellist-icon.webp" />
                   </Box>
                   <Paragraph tone="soft" scale="xs" antialiased>
@@ -155,9 +150,9 @@ export function ModelsTabContent({
           </ModelsTabColumn>
         ) : null}
         {selectedTab?.id !== "api-keys" || managed ? null : (
-          <div className="max-w-3xl">
+          <Box maxWidth="3xl">
             <ProviderSettings isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional} />
-          </div>
+          </Box>
         )}
         {selectedTab?.id === "global-settings" ? (
           <ModelSettingsScrollArea>

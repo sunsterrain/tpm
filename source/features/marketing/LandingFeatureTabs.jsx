@@ -1,8 +1,8 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { LandingSectionTitle } from "./LandingPageElements.jsx";
 import { LandingFeatureGrid } from "./LandingPageElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { LandingFeatureTabSummary } from "./LandingPageElements.jsx";
 import { FeatureTabDescription } from "./LandingPageElements.jsx";
@@ -29,11 +29,11 @@ export function LandingFeatureTabs({
   return (
     <Stack space="10" maxWidth="6xl" mx="auto">
       <LandingSectionTitle>{title}</LandingSectionTitle>
-      <LandingFeatureGrid className={joinClassNames(className)}>
-        <Column gapY="2" className={joinClassNames(showImageFirst ? "sm:order-2" : "sm:order-1")}>
+      <LandingFeatureGrid className={className}>
+        <Column gapY="2" orderSm={showImageFirst ? "2" : "1"}>
           {items.map((item, index) => (
             <Stack position="relative" group key={index}>
-              <details open={openIndex === index} className="group no-marker">
+              <Box as="details" open={openIndex === index} group className="no-marker">
                 <LandingFeatureTabSummary
                   data-element-id="landing-feature-tab"
                   data-element-key={item.id}
@@ -41,21 +41,15 @@ export function LandingFeatureTabs({
                     event.preventDefault();
                     setOpenIndex(index);
                   }}
-                  className={
-                    openIndex === index
-                      ? "font-semibold text-slate-900"
-                      : "font-medium text-slate-600 border-b border-slate-200"
-                  }
+                  selected={openIndex === index}
                 >
                   {item.text}
                 </LandingFeatureTabSummary>
                 <FeatureTabDescription
-                  className={joinClassNames(
-                    openIndex === index ? "border-b-2 border-slate-900" : "",
-                    openIndex === index
-                      ? "opacity-100 max-h-40"
-                      : "opacity-0 max-h-0 overflow-hidden",
-                  )}
+                  opacity={openIndex === index ? "full" : "none"}
+                  maxHeight={openIndex === index ? "40" : "0"}
+                  overflow={openIndex === index ? undefined : "hidden"}
+                  selected={openIndex === index}
                 >
                   {item.description}
                 </FeatureTabDescription>
@@ -67,18 +61,20 @@ export function LandingFeatureTabs({
                     <LandingScreenshotInset>
                       <LandingFrostedBackdrop />
                       <LandingScreenshotFrame overflow="hidden" noShrink>
-                        <img
+                        <Box
+                          as="img"
                           loading="lazy"
                           decoding="async"
                           src={item.image}
                           alt={item.text}
-                          className="w-full aspect-[1420/1080]"
+                          fullWidth
+                          aspect="1420/1080"
                         />
                       </LandingScreenshotFrame>
                     </LandingScreenshotInset>
                   </LandingFadeSlide>
                 </FeatureTabStage>
-              </details>
+              </Box>
               {openIndex !== index && (
                 <FeatureTabProgressTrack>
                   <FeatureTabProgressFill />
@@ -88,10 +84,10 @@ export function LandingFeatureTabs({
           ))}
         </Column>
         <FeatureTabPictures
-          className={joinClassNames(
-            "@[1000px]:block min-h-[300px] aspect-[1420/1080]",
-            showImageFirst ? "sm:order-1" : "sm:order-2",
-          )}
+          minHeight="300px"
+          aspect="1420/1080"
+          orderSm={showImageFirst ? "1" : "2"}
+          className="@[1000px]:block"
         >
           {items.map((item, index) => (
             <LandingFadeSlide
@@ -102,12 +98,14 @@ export function LandingFeatureTabs({
               <LandingScreenshotInset>
                 <LandingFrostedBackdrop />
                 <LandingScreenshotFrame>
-                  <img
+                  <Box
+                    as="img"
                     loading="lazy"
                     decoding="async"
                     src={item.image}
                     alt={item.text}
-                    className="w-full aspect-[1420/1080]"
+                    fullWidth
+                    aspect="1420/1080"
                   />
                 </LandingScreenshotFrame>
               </LandingScreenshotInset>

@@ -59,7 +59,7 @@ export function ChatMinimapMessages({
                     />
                   ) : (
                     <>
-                      <UserFilledIcon className="w-4 h-4 inline-block" />
+                      <UserFilledIcon size="4" inlineBlock />
                     </>
                   )
                 ) : (

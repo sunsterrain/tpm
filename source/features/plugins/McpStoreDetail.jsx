@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { McpStoreDetailContent } from "./McpStoreDetailContent.jsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -89,7 +90,7 @@ export function McpStoreDetail({
             <Trans id="TKQ7K-" /* Install */ />
           </ThemedButton>
         </InstallRow>
-        <hr className="my-6" />
+        <Box as="hr" my="6" />
         <ResponsiveGrid
           columns={{
             base: 1,

@@ -44,7 +44,7 @@ export function PluginOAuthConnectionNotice({
           </ConfirmationButton>
         </SplitRow>
       ) : (
-        <SplitRow gap="4" className="bg-blue-50 dark:bg-blue-400/20" padding="4" rounded="xl">
+        <SplitRow gap="4" fill="blue-50 | blue-400/20" padding="4" rounded="xl">
           <Paragraph grow scale="sm" tone="heading">
             <Trans
               id="ABRN9T" /* You are not connected. Please authenticate to use this plugin. */
@@ -56,7 +56,7 @@ export function PluginOAuthConnectionNotice({
             theme="slate"
             nowrap
           >
-            <ArrowRightIcon className="w-5 h-5" />
+            <ArrowRightIcon size="5" />
             <Trans id="OiEBnL" /* Authenticate now */ />
           </ThemedButton>
         </SplitRow>

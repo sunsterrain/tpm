@@ -1,5 +1,7 @@
+import { TabSkeletonItems } from "./WorkspaceTabSkeletonElements.jsx";
+import { TabSkeletonHeader } from "./WorkspaceTabSkeletonElements.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import { DynamicImportReloadButton } from "./DynamicImportReloadButton.jsx";
-import { skeletonBlockClasses } from "./ui/skeletonBlockClasses.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
@@ -19,86 +21,114 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
   const isTeamsTab = tab === "teams";
   return (
     <WorkspaceTabSkeletonSection aria-busy="true" data-element-id="workspace-tab-skeleton">
-      <div
+      <Box
         aria-hidden="true"
-        className={`space-y-6 motion-safe:animate-pulse ${isFormTab ? "max-w-4xl" : ""}`}
+        space="6"
+        maxWidth={isFormTab ? "4xl" : undefined}
+        className="motion-safe:animate-pulse"
       >
-        <div
-          className={
-            isTeamsTab
-              ? "mx-auto flex max-w-xl flex-col items-center gap-4 py-8"
-              : "flex flex-wrap items-start justify-between gap-4"
-          }
-        >
+        <TabSkeletonHeader isTeamsTab={isTeamsTab}>
           <Stack
             space="3"
             fullWidth
-            className={`max-w-md ${isTeamsTab ? "flex flex-col items-center" : ""}`}
+            maxWidth="md"
+            layout={isTeamsTab ? "column" : undefined}
+            align={isTeamsTab ? "center" : undefined}
           >
-            <div className={`${skeletonBlockClasses} h-8 w-40`} />
-            <div className={`${skeletonBlockClasses} h-3 w-full`} />
+            <Box fill="slate-200/70 | white/10" rounded="md" h="8" w="40" />
+            <Box fill="slate-200/70 | white/10" fullWidth rounded="md" h="3" />
           </Stack>
-          <div className={`${skeletonBlockClasses} h-9 w-28 shrink-0`} />
-        </div>
+          <Box fill="slate-200/70 | white/10" noShrink rounded="md" h="9" w="28" />
+        </TabSkeletonHeader>
         {isTeamsTab ? (
           <ResponsiveGrid
             columns={{
               sm: 3,
             }}
             gap={4}
-            className="mx-auto max-w-4xl"
+            mx="auto"
+            maxWidth="4xl"
           >
             {[0, 1, 2].map((item) => (
               <SkeletonCard key={item}>
-                <div className={`${skeletonBlockClasses} h-10 w-10`} />
-                <div className={`${skeletonBlockClasses} h-4 w-3/4`} />
-                <div className={`${skeletonBlockClasses} h-3 w-full`} />
-                <div className={`${skeletonBlockClasses} h-3 w-2/3`} />
+                <Box fill="slate-200/70 | white/10" box="10" rounded="md" />
+                <Box fill="slate-200/70 | white/10" rounded="md" h="4" w="3/4" />
+                <Box fill="slate-200/70 | white/10" fullWidth rounded="md" h="3" />
+                <Box fill="slate-200/70 | white/10" rounded="md" h="3" w="2/3" />
               </SkeletonCard>
             ))}
           </ResponsiveGrid>
         ) : (
           <>
             <Row gap="3" align="none">
-              <div className={`${skeletonBlockClasses} h-9 w-full max-w-sm`} />
-              <div className={`${skeletonBlockClasses} h-9 w-20 shrink-0`} />
+              <Box fill="slate-200/70 | white/10" fullWidth rounded="md" maxWidth="sm" h="9" />
+              <Box fill="slate-200/70 | white/10" noShrink rounded="md" h="9" w="20" />
             </Row>
             <Row gap="6" align="none">
               {tab === "models" ? (
                 <SkeletonSidebar>
                   {[0, 1, 2, 3, 4, 5].map((item) => (
                     <Row gap="3" key={item}>
-                      <div className={`${skeletonBlockClasses} h-8 w-8 shrink-0 rounded-full`} />
-                      <div className={`${skeletonBlockClasses} h-3 w-28`} />
+                      <Box
+                        fill="slate-200/70 | white/10"
+                        box="8"
+                        noShrink
+                        rounded="full"
+                        className="rounded-md"
+                      />
+                      <Box fill="slate-200/70 | white/10" rounded="md" h="3" w="28" />
                     </Row>
                   ))}
                 </SkeletonSidebar>
               ) : null}
-              <Stack
-                grow
-                minZero
-                className={`${isGridTab ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
-              >
+              <TabSkeletonItems isGridTab={isGridTab}>
                 {[0, 1, 2, 3, 4, 5].map((item) => (
                   <SkeletonListRow key={item}>
                     {isFormTab ? null : (
-                      <div className={`${skeletonBlockClasses} h-10 w-10 shrink-0 rounded-lg`} />
+                      <Box
+                        fill="slate-200/70 | white/10"
+                        box="10"
+                        noShrink
+                        rounded="lg"
+                        className="rounded-md"
+                      />
                     )}
                     <SkeletonTextGroup>
-                      <div className={`${skeletonBlockClasses} h-3 w-2/3 max-w-48`} />
-                      <div className={`${skeletonBlockClasses} h-2.5 w-full max-w-sm`} />
-                      {isGridTab ? <div className={`${skeletonBlockClasses} h-2.5 w-3/4`} /> : null}
+                      <Box
+                        fill="slate-200/70 | white/10"
+                        rounded="md"
+                        maxWidth="48"
+                        h="3"
+                        w="2/3"
+                      />
+                      <Box
+                        fill="slate-200/70 | white/10"
+                        fullWidth
+                        rounded="md"
+                        maxWidth="sm"
+                        h="2.5"
+                      />
+                      {isGridTab ? (
+                        <Box fill="slate-200/70 | white/10" rounded="md" h="2.5" w="3/4" />
+                      ) : null}
                     </SkeletonTextGroup>
                     {isFormTab ? (
-                      <div className={`${skeletonBlockClasses} h-6 w-10 shrink-0 rounded-full`} />
+                      <Box
+                        fill="slate-200/70 | white/10"
+                        noShrink
+                        rounded="full"
+                        h="6"
+                        w="10"
+                        className="rounded-md"
+                      />
                     ) : null}
                   </SkeletonListRow>
                 ))}
-              </Stack>
+              </TabSkeletonItems>
             </Row>
           </>
         )}
-      </div>
+      </Box>
     </WorkspaceTabSkeletonSection>
   );
 }

@@ -54,7 +54,7 @@ export function ChatFileMenu({
               className,
             )}
           >
-            <MoreVerticalIcon className="w-4 h-4" />
+            <MoreVerticalIcon size="4" />
           </ChatFileActionsTrigger>
           <ChatFileActionsPanel
             data-element-id="chat-files-actions-menu"
@@ -88,7 +88,7 @@ export function ChatFileMenu({
                   onDelete(attachment);
                 }}
               >
-                <TrashIcon aria-hidden="true" className="w-4 h-4" />
+                <TrashIcon aria-hidden="true" size="4" />
                 <Trans id="cnGeoo" /* Delete */ />
               </ConfirmationButton>
             ) : null}

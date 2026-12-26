@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
@@ -19,7 +20,7 @@ export function CategoryNavigation(props) {
   return <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden" {...props} />;
 }
 
-export function AgentsCategoryNavItem(props) {
+export function AgentsCategoryNavItem({ selected, ...props }) {
   return (
     <Button
       padding="slim"
@@ -32,6 +33,10 @@ export function AgentsCategoryNavItem(props) {
       cursor="default"
       truncate
       outlineColor="blueBright"
+      className={joinClassNames(
+        "dark:hover:bg-gray-600/70",
+        selected ? "bg-blue-100 dark:bg-gray-600/70" : "hover:bg-gray-200",
+      )}
       {...props}
     />
   );

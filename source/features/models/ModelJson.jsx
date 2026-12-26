@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { useState } from "react";
 import { ClipboardCheckIcon } from "../../shared/icons/ClipboardCheckIcon.jsx";
 import { ClipboardIcon } from "../../shared/icons/ClipboardIcon.jsx";
@@ -15,18 +16,20 @@ export function ModelJson({ modelInfo, translate }) {
   };
   return (
     <Stack mt="2" position="relative">
-      <button
+      <Button
         data-element-id="models-detail-copy-json-button"
         onClick={copyJson}
-        className="absolute top-2 end-2"
+        position="absolute"
+        edge="top2"
+        end="2"
         aria-label={translate({ id: "kjMqSj" /* Copy JSON */ })}
       >
         {isCopied ? (
-          <ClipboardCheckIcon className="w-5 h-5 text-green-600 dark:text-green-500" />
+          <ClipboardCheckIcon size="5" className="text-green-600 dark:text-green-500" />
         ) : (
-          <ClipboardIcon className="w-5 h-5" />
+          <ClipboardIcon size="5" />
         )}
-      </button>
+      </Button>
       <ModelJsonView>{json}</ModelJsonView>
     </Stack>
   );

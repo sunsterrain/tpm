@@ -97,12 +97,12 @@ export function ProjectInfo({
               data-element-id="project-info-panel"
               anchor="bottom start"
               anchorGap="4"
-              className="w-[320px]"
+              w="320px"
             >
               <Column justify="center">
                 {showSettingsAndDetails ? (
                   <ChatTitleMenuItem
-                    icon={<EditPencilIcon className="w-[18px] h-[18px]" />}
+                    icon={<EditPencilIcon size="18px" />}
                     data-element-id="project-info-settings-button"
                     onClick={() => {
                       close();
@@ -113,7 +113,7 @@ export function ProjectInfo({
                   </ChatTitleMenuItem>
                 ) : null}
                 <ChatTitleMenuItem
-                  icon={<PlusIcon className="w-[18px] h-[18px]" />}
+                  icon={<PlusIcon size="18px" />}
                   data-element-id="project-info-new-chat-button"
                   onClick={() => {
                     close();

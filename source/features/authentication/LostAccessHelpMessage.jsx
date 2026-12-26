@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 
 import { LoginMfaSupportEmailLink } from "./LoginMfaSupportEmailLink.jsx";
@@ -39,7 +40,7 @@ export function LostAccessHelpMessage({
         {adminContactEmail}
       </TextLink>
     ) : (
-      <span className="break-words">{adminContactEmail}</span>
+      <Text breakWords>{adminContactEmail}</Text>
     )
   ) : null;
   if (isRecoveryCodeEvent) {

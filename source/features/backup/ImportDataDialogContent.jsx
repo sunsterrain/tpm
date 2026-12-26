@@ -153,7 +153,7 @@ export function ImportDataDialogContent({
     >
       <Row gap="3">
         <DialogIconTile>
-          <UploadIcon className="w-5 h-5" aria-hidden="true" />
+          <UploadIcon size="5" aria-hidden="true" />
         </DialogIconTile>
         <Stack minZero>
           <Heading scale="lg" weight="semibold" tone="strong">
@@ -203,7 +203,7 @@ export function ImportDataDialogContent({
         ) : null}
         {isConfirmStep ? (
           <WarningTriangleIconRow role="note">
-            <WarningTriangleIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+            <WarningTriangleIcon size="4" shrinkNone aria-hidden="true" />
             <p>
               <Trans
                 id="t6puwr" /* Imported data will be treated as new and may duplicate data you already have. */

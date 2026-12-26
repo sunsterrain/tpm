@@ -1,3 +1,4 @@
+import { Field } from "../../shared/ui/Field.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { SecretInput } from "../../shared/ui/SecretInput.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -50,9 +51,12 @@ export function PluginOAuthCredentialsForm({
             <FieldTitle label={<Trans id="cPsPnt" /* OAuth Callback URL for this plugin */ />}>
               <Trans id="0WKTdg" /* This URL is only valid for the current plugin. */ />
             </FieldTitle>
-            <input
+            <Field
               data-element-id="plugins-oauth-credentials-redirect-url-input"
-              className={inputClassName}
+              variant="inset"
+              scale="tall"
+              layout="plain"
+              rounded="lg"
               type="text"
               value={getCallbackURL()}
               readOnly={true}
@@ -63,9 +67,12 @@ export function PluginOAuthCredentialsForm({
           <FieldTitle label={<Trans id="FHJMtd" /* OAuth Client ID */ />}>
             <Trans id="adLo0Q" /* Get the client ID from your OAuth provider. */ />
           </FieldTitle>
-          <input
+          <Field
             data-element-id="plugins-oauth-credentials-client-id-input"
-            className={inputClassName}
+            variant="inset"
+            scale="tall"
+            layout="plain"
+            rounded="lg"
             type="text"
             autoCorrect="off"
             autoComplete="off"

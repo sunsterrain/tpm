@@ -62,7 +62,7 @@ export function SelectAPlanColumn(props) {
   return <Column mt="1" gap="3" pt="3" borderTop line="slateGlass" {...props} />;
 }
 
-export function CloudSyncSubscriptionPlanItem(props) {
+export function CloudSyncSubscriptionPlanItem({ selected, ...props }) {
   return (
     <Label
       layout="column"
@@ -72,6 +72,11 @@ export function CloudSyncSubscriptionPlanItem(props) {
       bordered
       cursor="pointer"
       transition="colors"
+      className={
+        selected
+          ? "border-blue-600 ring-1 ring-blue-600 bg-blue-50 dark:bg-blue-500/10"
+          : "border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5"
+      }
       {...props}
     />
   );

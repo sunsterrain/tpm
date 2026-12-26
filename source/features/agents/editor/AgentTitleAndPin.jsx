@@ -1,12 +1,11 @@
+import { AgentPinIconButton } from "./AgentTitleAndPinElements.jsx";
+import { AgentAvatarFrame } from "./AgentTitleAndPinElements.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { GradientMagicWandIcon } from "../../../shared/icons/GradientMagicWandIcon.jsx";
 import { AgentHeaderTitle } from "./AgentHeaderElements.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
-import { IconButton } from "../../../shared/ui/IconButton.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { PinFilledIcon } from "../../../shared/icons/PinFilledIcon.jsx";
 import { PinOutlineIcon } from "../../../shared/icons/PinOutlineIcon.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
@@ -23,16 +22,7 @@ export function AgentTitleAndPin({
 }) {
   return (
     <Row gap="2">
-      <CenteredRow
-        rounded="md"
-        bordered
-        box="10"
-        className={
-          avatarURL
-            ? "border-gray-200 dark:border-zinc-700"
-            : "border-dashed border-gray-400 dark:border-zinc-600"
-        }
-      >
+      <AgentAvatarFrame hasAvatar={avatarURL}>
         {avatarURL ? (
           <ResolvedImageAndCharacterAvatar
             character={{
@@ -43,7 +33,7 @@ export function AgentTitleAndPin({
         ) : (
           <GradientMagicWandIcon />
         )}
-      </CenteredRow>
+      </AgentAvatarFrame>
       <div>
         <AgentHeaderTitle>
           <Text truncate>
@@ -52,7 +42,7 @@ export function AgentTitleAndPin({
                 id: "ObO4w4" /* New AI agent */,
               })}
           </Text>
-          <IconButton
+          <AgentPinIconButton
             data-element-id="agents-editor-pin-button"
             onClick={() => setPinned(!pinned)}
             {...tooltip(
@@ -64,21 +54,14 @@ export function AgentTitleAndPin({
                     id: "NGcwCb" /* Pin this AI agent on the main page */,
                   }),
             )}
-            rounded="sm"
-            transition="all"
-            padding="icon"
-            className={joinClassNames(
-              pinned
-                ? "hover:bg-blue-50 dark:hover:bg-blue-700/40"
-                : "hover:bg-gray-100 dark:hover:bg-gray-800/80",
-            )}
+            pinned={pinned}
           >
             {pinned ? (
-              <PinFilledIcon className="text-blue-500 h-4 w-4" />
+              <PinFilledIcon size="4" tone="blue-500" />
             ) : (
-              <PinOutlineIcon className="text-gray-400 h-4 w-4" />
+              <PinOutlineIcon size="4" tone="gray-400" />
             )}
-          </IconButton>
+          </AgentPinIconButton>
         </AgentHeaderTitle>
         <InlineRow gap="1" scale="xs" tone="gray">
           {isExistingCharacter ? (

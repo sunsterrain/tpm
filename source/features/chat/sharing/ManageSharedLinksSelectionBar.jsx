@@ -7,7 +7,6 @@ import {
   SelectedLinksRow,
   ManageSharedLinksClearSelectionButton,
 } from "./ManageSharedLinksElements.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { SmallCloseIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -30,7 +29,8 @@ export function ManageSharedLinksSelectionBar({
           position="absolute"
           fullHeight
           edges="topStart"
-          className={selectedCount > 0 ? "opacity-0 -z-10" : ""}
+          layer={selectedCount > 0 ? "-10" : undefined}
+          opacity={selectedCount > 0 ? "none" : undefined}
         >
           <Row spaceX="1">
             <Text weight="semibold">
@@ -40,10 +40,9 @@ export function ManageSharedLinksSelectionBar({
           </Row>
         </Row>
         <SelectedLinksRow
-          className={joinClassNames(
-            "dark:bg-zinc-700",
-            selectedCount > 0 ? "opacity-1" : "opacity-0 pointer-events-none",
-          )}
+          opacity={selectedCount > 0 ? "1" : "none"}
+          clickThrough={!(selectedCount > 0)}
+          className="dark:bg-zinc-700"
         >
           <ManageSharedLinksClearSelectionButton
             data-element-id="manage-shared-links-clear-selection-button"

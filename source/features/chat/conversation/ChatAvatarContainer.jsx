@@ -92,7 +92,8 @@ export function ChatAvatarContainer({
               <Stack
                 position="relative"
                 mx="auto"
-                className={`${showAvatar ? "ps-12" : "ps-2"} pe-2`}
+                pe="2"
+                ps={showAvatar ? "12" : "2"}
                 style={{
                   maxWidth: contentWidth,
                 }}
@@ -102,7 +103,7 @@ export function ChatAvatarContainer({
                     data-element-id="chat-avatar-container"
                     position="absolute"
                     edge="top2"
-                    className="start-2"
+                    start="2"
                   >
                     {renderAvatar(hasNoFinalError ? undefined : error.message)}
                   </Box>

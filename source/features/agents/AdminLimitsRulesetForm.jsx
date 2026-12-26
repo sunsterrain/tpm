@@ -6,7 +6,6 @@ import { UsedByLimitsNote } from "./AgentsPageElements.jsx";
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
@@ -106,7 +105,7 @@ export const AdminLimitsRulesetForm = ({
         event.preventDefault();
         handleSavingChange();
       }}
-      className={joinClassNames(className)}
+      className={className}
     >
       {title ? <RulesetFormTitle as="h3">{title}</RulesetFormTitle> : null}
       <FieldLabel layout="column" gap="2">

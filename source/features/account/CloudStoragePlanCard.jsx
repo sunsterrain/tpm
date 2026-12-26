@@ -42,7 +42,7 @@ export function CloudStoragePlanCard({
             }
           }}
         >
-          <CloudFilledIcon className="w-8 h-8" />
+          <CloudFilledIcon size="8" />
           <span>TypingMind Cloud</span>
         </CloudStorageTitle>
         <Column gap="2">
@@ -62,7 +62,7 @@ export function CloudStoragePlanCard({
         storage={storage}
         setStorage={setStorage}
       />
-      <SplitRow className="flex-row" gap="2">
+      <SplitRow direction="row" gap="2">
         {isShowingAll ? null : (
           <CloudStorageShowMoreButton
             data-element-id="cloud-storage-show-more-button"
@@ -73,7 +73,7 @@ export function CloudStoragePlanCard({
         )}
         <CloudStorageBuyButton
           loading={isStartingCheckout}
-          icon={<RocketIcon className="w-4 h-4" />}
+          icon={<RocketIcon size="4" />}
           data-element-id="cloud-storage-buy-button"
           type="button"
           onClick={startCheckout}

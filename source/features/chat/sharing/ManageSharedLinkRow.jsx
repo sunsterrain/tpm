@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { SharedLinkRowFrame } from "./ManageSharedLinkRowElements.jsx";
 import { RelativePaddedCell } from "../../../shared/ui/common/RelativePaddedCell.jsx";
 import { TableRowCheckbox } from "../ui/TableRowCheckbox.jsx";
 import { GrayTableCell } from "../../../shared/ui/common/GrayTableCell.jsx";
@@ -25,15 +25,10 @@ export function ManageSharedLinkRow({
   return (
     <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
       {links.map((item) => (
-        <tr
+        <SharedLinkRowFrame
           data-element-id="manage-shared-links-item"
           data-element-key={item.id}
-          className={joinClassNames(
-            "cursor-pointer",
-            selectedIDs[item.id]
-              ? "bg-blue-50 dark:bg-gray-900"
-              : "hover:bg-gray-50 dark:hover:bg-zinc-900",
-          )}
+          selected={selectedIDs[item.id]}
           onClick={() => toggleSelected(item.id)}
           key={item.id}
         >
@@ -91,7 +86,7 @@ export function ManageSharedLinkRow({
               </Stack>
             </Row>
           </NarrowTableCell>
-        </tr>
+        </SharedLinkRowFrame>
       ))}
     </tbody>
   );

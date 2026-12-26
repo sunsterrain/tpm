@@ -85,7 +85,8 @@ export function MemoryResults({
                     noShrink
                     rounded="lg"
                     mt="0.5"
-                    className={`h-8 w-8 ${memoryScopeStyle.className}`}
+                    box="8"
+                    className={memoryScopeStyle.className}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </CenteredRow>

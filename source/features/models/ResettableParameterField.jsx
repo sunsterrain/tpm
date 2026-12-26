@@ -85,7 +85,9 @@ export function ParameterSlider({
     <RangeSlider
       data-element-id={`${elementIdPrefix}-input`}
       type="range"
-      className="transparent cursor-pointer appearance-none"
+      plainLook
+      cursor="pointer"
+      className="transparent"
       value={value}
       min={definition?.min ?? 0}
       max={definition?.max ?? defaultMax}

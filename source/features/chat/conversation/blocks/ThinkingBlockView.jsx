@@ -1,3 +1,4 @@
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { ChevronDownIcon } from "../../../../shared/icons/ChevronDownIcon.jsx";
 import { useRef, useState } from "react";
 import { getMessageText } from "../messageText.ts";
@@ -14,11 +15,14 @@ export function ThinkingBlockView({ durationSeconds, content, renderTextContent 
   const [isOpen, setIsOpen] = useState(false);
   const detailsRef = useRef(null);
   return (
-    <details
+    <Box
+      as="details"
       ref={detailsRef}
       open={isOpen}
       data-element-id="thinking-block"
-      className="text-slate-900 dark:text-white mb-4 scroll-mt-32"
+      tone="strong"
+      mb="4"
+      className="scroll-mt-32"
     >
       <ThinkingSummary
         data-element-id="thinking-block-toggle-button"
@@ -44,9 +48,9 @@ export function ThinkingBlockView({ durationSeconds, content, renderTextContent 
             </span>
           )}
         </Text>
-        <span className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}>
-          <ChevronDownIcon className="w-4 h-4" />
-        </span>
+        <Text transition="transform" rotate={isOpen ? "0" : "-90"} className="transform">
+          <ChevronDownIcon size="4" />
+        </Text>
       </ThinkingSummary>
       <ThinkingText>
         <ThinkingBlockCollapseButton
@@ -67,6 +71,6 @@ export function ThinkingBlockView({ durationSeconds, content, renderTextContent 
         </ThinkingBlockCollapseButton>
         {renderTextContent(getMessageText(content))}
       </ThinkingText>
-    </details>
+    </Box>
   );
 }

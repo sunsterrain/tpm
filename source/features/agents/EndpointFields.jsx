@@ -80,7 +80,7 @@ export function EndpointFields({
             showLoadingSpinner ? (
               <LoadingSpinner className="w-4 h-4" />
             ) : (
-              <ArrowRightIcon className="w-4 h-4" />
+              <ArrowRightIcon size="4" />
             )
           }
           data-element-id="dynamic-context-endpoint-test-button"

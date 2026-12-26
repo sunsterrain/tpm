@@ -146,7 +146,7 @@ export function ShareArtifact({
       ) : (
         <ThemedButton
           loading={isSharing}
-          icon={<LinkIcon className="w-4 h-4" width="16px" height="16px" />}
+          icon={<LinkIcon size="4" width="16px" height="16px" />}
           data-element-id="share-artifact-create-link-button"
           fullWidth
           disabled={isSharing || needsUpgrade}

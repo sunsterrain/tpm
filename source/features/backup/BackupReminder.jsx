@@ -1,3 +1,5 @@
+import { Box } from "../../shared/ui/Box.jsx";
+import { Field } from "../../shared/ui/Field.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useRemindBackupDone, useLastReminded } from "./syncPreferences.ts";
 import { ShieldHalfIcon, DatabaseSolidIcon } from "../../shared/icons/libraryIcons.ts";
@@ -23,10 +25,10 @@ import {
 function ReminderCheckbox({ elementId, checked, onCheckedChange, label }) {
   return (
     <FieldLabel layout="rowStart" gap="1">
-      <input
+      <Field
         data-element-id={elementId}
         type="checkbox"
-        className="me-2"
+        me="2"
         checked={checked}
         onChange={(event) => {
           onCheckedChange(event.target.checked);
@@ -62,12 +64,13 @@ export function BackupReminder({ open, setOpen, setIsBackupSyncDialogOpen }) {
         <Trans id="y-HKwM" /* Keep your data safe! */ />
       </KeepYourDataSafeHeading>
       <ResponsiveCenteredRow justify="start">
-        <img
+        <Box
+          as="img"
           src="/assets/privacy-badge.png"
           alt={i18n._({
             id: "SnV-up" /* Privacy Icon */,
           })}
-          className="w-48 h-48"
+          box="48"
         />
         <Stack my="4" space="2">
           <Heading level={3} scale="lg" weight="semibold">
@@ -135,11 +138,11 @@ export function BackupReminder({ open, setOpen, setIsBackupSyncDialogOpen }) {
       </SetupBackupSyncColumn>
       {shouldRemind ? (
         <Stack mt="4">
-          <div className="text-orange-600 text-xs">
+          <Box textSize="xs" className="text-orange-600">
             <Trans
               id="HW9F5K" /* Please confirm that you may lose your data the browser cache or site data is cleared. */
             />
-          </div>
+          </Box>
           <Stack my="4" space="2">
             <div>
               <ReminderCheckbox

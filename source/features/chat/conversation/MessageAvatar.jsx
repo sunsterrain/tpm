@@ -1,13 +1,12 @@
-import { UserFilledIcon } from "../../../shared/icons/UserFilledIcon.jsx";
-import { ImageFilledIcon } from "../../../shared/icons/ImageFilledIcon.jsx";
 import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.ts";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { useLingui } from "@lingui/react";
-import classNames from "classnames";
 import { Button } from "../../../shared/ui/Button.jsx";
 import {
+  UserAvatarButton,
+  UserAvatarPlaceholder,
   AvatarCharacterBadge,
   CharacterAvatar,
   PluginAvatarTile,
@@ -36,15 +35,7 @@ export function MessageAvatar({
   if (message.role === "user") {
     const avatarURL = character ? character.avatarURL || "" : undefined;
     return (
-      <button
-        data-element-id="message-user-avatar-button"
-        type="button"
-        onClick={onUserProfileClick}
-        className={classNames(
-          "bg-gray-200 text-gray-500 hover:bg-gray-300 focus-visible:outline-slate-500 w-8 h-8 rounded-full flex-none flex items-center justify-center hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 group active:bg-slate-900/25 overflow-hidden transition-all",
-          onUserProfileClick ? "" : "pointer-events-none",
-        )}
-      >
+      <UserAvatarButton onClick={onUserProfileClick}>
         {userProfilePicURL ? (
           <UserAvatarImage
             src={userProfilePicURL}
@@ -53,20 +44,7 @@ export function MessageAvatar({
             })}
           />
         ) : (
-          <>
-            <UserFilledIcon
-              className={classNames(
-                "w-4 h-4 inline-block",
-                onUserProfileClick ? "group-hover:hidden" : "",
-              )}
-            />
-            <ImageFilledIcon
-              className={classNames(
-                "w-4 h-4 hidden",
-                onUserProfileClick ? "group-hover:inline-block" : "",
-              )}
-            />
-          </>
+          <UserAvatarPlaceholder editable={Boolean(onUserProfileClick)} />
         )}
         {avatarURL !== undefined ? (
           <AvatarCharacterBadge>
@@ -78,7 +56,7 @@ export function MessageAvatar({
             />
           </AvatarCharacterBadge>
         ) : null}
-      </button>
+      </UserAvatarButton>
     );
   }
   if (message.role === "tool" || message.role === "function") {

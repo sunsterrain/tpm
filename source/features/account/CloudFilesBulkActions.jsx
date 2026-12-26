@@ -82,7 +82,7 @@ export function CloudFilesBulkActions({
             data-element-id="cloud-files-bulk-actions-menu-button"
             disabled={isBusy || isDeleting || deletingFileID}
           >
-            <ChevronDownIcon className="w-4 h-4" />
+            <ChevronDownIcon size="4" />
           </CloudFilesBulkActionsMenu>
           <AnchoredMenuPanel
             data-element-id="cloud-files-bulk-actions-menu"
@@ -94,7 +94,7 @@ export function CloudFilesBulkActions({
                 data-element-id="cloud-files-delete-all-menu-item"
                 onClick={() => setIsDeleteDialogOpen(true)}
               >
-                <TrashIcon className="w-4 h-4" />
+                <TrashIcon size="4" />
                 <Trans
                   id="YfacLa"
                   /* Delete all ({totalResult}) */ values={{

@@ -52,19 +52,19 @@ export function PluginBulkActionsBar({
           </SelectionCountBadge>
         </InlineRow>
         <Text padding="0.5">
-          <ChevronDownIcon className="w-5 h-5" />
+          <ChevronDownIcon size="5" />
         </Text>
       </BulkActionsTrigger>
       <ScrollingMenuPanel data-element-id="plugins-manager-bulk-actions-menu" gap="1">
         <ListMenuItem
-          icon={<CheckIcon className="w-4 h-4" />}
+          icon={<CheckIcon size="4" />}
           data-element-id="plugins-manager-bulk-enable-menu-item"
           onClick={() => setSelectedPluginsEnabled(true)}
         >
           <Trans id="PaQ3df" /* Enable */ />
         </ListMenuItem>
         <ListMenuItem
-          icon={<ProhibitedIcon className="w-4 h-4" />}
+          icon={<ProhibitedIcon size="4" />}
           data-element-id="plugins-manager-bulk-disable-menu-item"
           onClick={() => setSelectedPluginsEnabled(false)}
         >
@@ -85,13 +85,13 @@ export function PluginBulkActionsBar({
             fullWidth
             confirmText={() => (
               <SureRow>
-                <TrashIcon className="w-4 h-4" />
+                <TrashIcon size="4" />
                 <Trans id="Aqw8Kb" /* Sure? */ />
               </SureRow>
             )}
           >
             <UninstallRow>
-              <TrashIcon className="w-4 h-4" />
+              <TrashIcon size="4" />
               <Trans id="fo0VXg" /* Uninstall */ />
             </UninstallRow>
           </ConfirmationButton>

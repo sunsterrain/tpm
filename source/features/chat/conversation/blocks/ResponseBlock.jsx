@@ -6,7 +6,6 @@ import {
   ArtifactErrorBoundary,
 } from "../../../artifacts/ArtifactCardsAndSearchSources.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { Box } from "../../../../shared/ui/Box.jsx";
 import {
   PushPinSymbolPinFilledIcon,
@@ -47,17 +46,10 @@ export function ResponseBlock({
         opacity={message.contextClearedAt && !selectMode ? "half" : undefined}
         cursor={selectMode ? "pointer" : undefined}
         rounded={selectMode ? undefined : "2xl"}
-        className={joinClassNames(
-          "response-block scroll-mt-32",
-          selectMode && selected
-            ? "bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-50 dark:hover:bg-blue-900/20"
-            : "",
-          isPinned
-            ? "bg-yellow-50 hover:bg-yellow-50 dark:bg-opacity-10 dark:bg-yellow-300 is-pinned my-6"
-            : !isThinkingOnly
-              ? "hover:bg-[rgba(0,0,0,0.02)] dark:hover:bg-white/5"
-              : "",
-        )}
+        selectMode={selectMode}
+        selected={selected}
+        isPinned={isPinned}
+        highlightOnHover={!isThinkingOnly}
         style={{
           maxWidth: contentWidth,
         }}
@@ -78,12 +70,7 @@ export function ResponseBlock({
         ) : null}
         {isPinned && <PushPinSymbolPinFilledIcon data-element-id="push-pin-symbol" />}
         {!showAvatar || invisibleAvatar || selectMode ? null : (
-          <Box
-            data-element-id="chat-avatar-container"
-            position="absolute"
-            edge="top2"
-            className="start-2"
-          >
+          <Box data-element-id="chat-avatar-container" position="absolute" edge="top2" start="2">
             {avatar}
           </Box>
         )}

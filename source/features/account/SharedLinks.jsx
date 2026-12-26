@@ -15,7 +15,6 @@ import { Heading } from "../../shared/ui/Heading.jsx";
 import { DividedTable } from "../../shared/ui/common/DividedTable.jsx";
 
 import { BackButton } from "./ui/BackButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CenteredErrorNote } from "../../shared/ui/layout/CenteredErrorNote.jsx";
 
 import { UnderlinedTabButton } from "../../shared/ui/buttons/UnderlinedTabButton.jsx";
@@ -40,7 +39,7 @@ export function SharedLinks({ onBackButtonClicked }) {
     deleteSharedLinks,
   } = useSharedLinks();
   return (
-    <Column gapY="4" className="min-h-[450px]">
+    <Column gapY="4" minHeight="450px">
       <Column gapY="4">
         <BackButton
           data-element-id="shared-links-back-button"
@@ -64,12 +63,9 @@ export function SharedLinks({ onBackButtonClicked }) {
             <UnderlinedTabButton
               data-element-id="shared-links-type-tab"
               data-element-key={item.value}
-              className={joinClassNames(
-                "py-4 border-b-2",
-                shareType === item.value
-                  ? "border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500"
-                  : "border-transparent text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
-              )}
+              py="4"
+              borderBottom="2"
+              selected={shareType === item.value}
               onClick={() => setShareType(item.value)}
               disabled={isLoading}
             >

@@ -36,7 +36,7 @@ export function LockedApiKeysNotice({ setOpenDecrypt }) {
           onClick={() => {
             setOpenDecrypt(true);
           }}
-          className="flex-shrink-0"
+          shrinkNone
         >
           <Trans id="tUYydg" /* Unlock Now */ />
         </MiniActionButton>

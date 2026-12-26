@@ -6,7 +6,6 @@ import {
   CloudConnectorIcon,
   PrivateConnectorIcon,
 } from "./ConnectorDialogElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -27,22 +26,12 @@ export function AvailableConnectorList({
           data-element-id="mcp-connector-item"
           data-element-key={availableConnector.id}
           onClick={() => setAvailableConnectorID(availableConnector.id)}
-          className={joinClassNames(
-            "border-2",
-            availableConnectorID === availableConnector.id
-              ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-              : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600",
-          )}
+          borderWidth="2"
+          selected={availableConnectorID === availableConnector.id}
           key={availableConnector.id}
         >
-          <Column responsiveRow className="sm:items-start" gap="3">
-            <ConnectorOptionRadio
-              className={
-                availableConnectorID === availableConnector.id
-                  ? "border-blue-500 bg-blue-500"
-                  : "border-gray-400 dark:border-gray-500"
-              }
-            >
+          <Column responsiveRow alignSm="start" gap="3">
+            <ConnectorOptionRadio selected={availableConnectorID === availableConnector.id}>
               {availableConnectorID === availableConnector.id ? (
                 <Box box="2" rounded="full" fill="white" />
               ) : null}

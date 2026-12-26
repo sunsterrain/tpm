@@ -1,11 +1,10 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { WorkspaceContentArea } from "./NavigationSidebarLayoutElements.jsx";
 import {
   NavigationResizeHandle,
   NavContainer,
   NavSidebarContainer,
   NavigationToggleDock,
 } from "./NavigationElements.jsx";
-import { Box } from "../../shared/ui/Box.jsx";
 import { isRtlDocument, getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.ts";
 
 const SLIDE_TRANSITION = {
@@ -87,11 +86,12 @@ export function NavigationSidebarLayout({
         data-element-id="nav-container"
         style={isSidebarOpen || isResizing ? undefined : SLIDE_TRANSITION}
         opacity={isSidebarReady ? undefined : "none"}
-        className={joinClassNames(
-          "pb-[--workspace-height] md:pb-0",
-          isResizing ? "" : "transition sm:delay-150 duration-300",
-          getNavContainerClass({ hasNav: !!renderNav, isSidebarOpen }),
-        )}
+        pb="--workspace-height"
+        pbMd="0"
+        transition={isResizing ? undefined : "some"}
+        duration={isResizing ? undefined : "300"}
+        delaySm={isResizing ? undefined : "150"}
+        className={getNavContainerClass({ hasNav: !!renderNav, isSidebarOpen })}
       >
         {renderWorkspace
           ? renderWorkspace({
@@ -104,12 +104,9 @@ export function NavigationSidebarLayout({
           transition={isResizing ? undefined : "some"}
           duration={isResizing ? undefined : "300"}
           hidden={!isChatTab}
-          className={joinClassNames(
-            "md:static md:w-auto",
-            isSidebarOpen
-              ? "translate-x-0 opacity-100"
-              : "translate-x-[-100%] rtl:translate-x-full opacity-0",
-          )}
+          positionMd="static"
+          wMd="auto"
+          isSidebarOpen={isSidebarOpen}
         >
           {renderNav
             ? renderNav({
@@ -128,17 +125,12 @@ export function NavigationSidebarLayout({
           />
         ) : null}
       </NavContainer>
-      <Box
+      <WorkspaceContentArea
         data-element-id="main-content-area"
-        grow
-        ps="0"
         from={isShowingSidebar ? "medium" : undefined}
         layout={isShowingSidebar ? undefined : "row"}
-        className={joinClassNames(
-          "flex-col md:pb-0 md:ps-[--current-sidebar-width]",
-          isResizing ? "" : "transition-[padding] duration-300",
-          isChatTab ? "" : "pb-[--workspace-height]",
-        )}
+        isResizing={isResizing}
+        isChatTab={isChatTab}
         {...createSwipeToOpenHandlers({
           touchStart,
           setTouchStart,
@@ -151,7 +143,7 @@ export function NavigationSidebarLayout({
           setSidebarOpen: setIsSidebarOpen,
           closeDesktopSidebar,
         })}
-      </Box>
+      </WorkspaceContentArea>
     </div>
   );
 }

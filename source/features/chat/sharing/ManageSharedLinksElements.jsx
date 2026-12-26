@@ -41,7 +41,7 @@ export function SharedLinksTabs(props) {
   );
 }
 
-export function ManageSharedLinksTypeTab(props) {
+export function ManageSharedLinksTypeTab({ selected, ...props }) {
   return (
     <Button
       rounded="md"
@@ -54,6 +54,11 @@ export function ManageSharedLinksTypeTab(props) {
       focusOutline="none"
       w="fit"
       justify="between"
+      className={
+        selected
+          ? "bg-blue-100 hover:bg-blue-200 text-black border-blue-500 dark:bg-gray-700 dark:text-white"
+          : "bg-gray-100 hover:bg-gray-200 border-transparent dark:bg-gray-800 dark:text-gray-300 text-gray-700"
+      }
       {...props}
     />
   );

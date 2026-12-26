@@ -1,6 +1,12 @@
 import { OptionList } from "../OptionList.jsx";
 
-export function SelectorOptionList(props) {
+const MAX_HEIGHTS = {
+  "300px": "[--anchor-max-height:300px]",
+  "388px": "[--anchor-max-height:388px]",
+};
+
+/** Floating list under a selector field, as wide as the field. */
+export function SelectorOptionList({ maxHeight, ...props }) {
   return (
     <OptionList
       surface="popup"
@@ -9,6 +15,10 @@ export function SelectorOptionList(props) {
       padding="2"
       placement="floating"
       scroll="hidden"
+      anchor={{ to: "bottom start", gap: 10 }}
+      modal={false}
+      style={{ width: "var(--input-width)" }}
+      className={MAX_HEIGHTS[maxHeight]}
       {...props}
     />
   );

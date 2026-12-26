@@ -53,9 +53,9 @@ export function LocalMcpConnectorSteps({
       {connectionStatus === "waiting" ? (
         <StatusMessageRow>
           <LoadingSpinner />{" "}
-          <span className="text-orange-500">
+          <Text tone="warning">
             <Trans id="dLkENx" /* Waiting for server to start... */ />
-          </span>
+          </Text>
         </StatusMessageRow>
       ) : null}
       {connectionStatus === "connected" ? (

@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { useEffect, useState } from "react";
 import { useLicenseKey } from "./accountPreferences.ts";
 import { capitalize } from "../chat/conversation/messageText.ts";
@@ -44,7 +45,7 @@ export function CustomLicenseBuyDialog({
             <Box weight="bold" tone="successLight">
               <Trans id="nAl9s9" /* Thank you for your purchase! */ />
             </Box>
-            <div className="text-gray-500">
+            <Box tone="captionGray">
               <Trans
                 id="WQv9_K"
                 /* Your license key is: <0>***{0}</0> */ values={{
@@ -54,14 +55,15 @@ export function CustomLicenseBuyDialog({
                   0: <code />,
                 }}
               />
-              <button
+              <Button
                 data-element-id="custom-license-buy-change-key-button"
                 onClick={openLicenseKeyDialog}
-                className="text-blue-500 hover:underline inline-block"
+                variant="link"
+                inlineBlock
               >
                 (<Trans id="07FUrc" /* change */ />)
-              </button>
-            </div>
+              </Button>
+            </Box>
             {licensePayload ? (
               <div>
                 <div>
@@ -71,7 +73,7 @@ export function CustomLicenseBuyDialog({
                       0: capitalize(licensePayload?.payload?.plan || "?"),
                     }}
                     components={{
-                      0: <b className="text-green-500" />,
+                      0: <Text as="b" tone="successLight" />,
                     }}
                   />
                 </div>
@@ -93,12 +95,13 @@ export function CustomLicenseBuyDialog({
       ) : (
         <>
           {chatRuntimeContext.serverHostConfig?.customPricingEmbedURL ? (
-            <iframe
+            <Box
+              as="iframe"
               src={chatRuntimeContext.serverHostConfig?.customPricingEmbedURL}
               style={{
                 height: 600,
               }}
-              className="w-full"
+              fullWidth
             />
           ) : (
             <div>

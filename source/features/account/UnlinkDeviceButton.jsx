@@ -1,9 +1,9 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useState } from "react";
 import { useLicenseKey } from "./accountPreferences.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
-import { DANGER_LINK_CLASS, DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 import { getAppStorage } from "../../services/storage/Storage.ts";
 import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironment.ts";
@@ -49,13 +49,13 @@ export function UnlinkDeviceButton() {
     return (
       <Stack mt="4" textAlign="center">
         <div>
-          <button
+          <Button
             data-element-id="unlink-device-button"
             onClick={() => setIsConfirming(true)}
-            className={DANGER_LINK_CLASS}
+            variant="dangerLink"
           >
             <Trans id="W2RH-r" /* Unlink this device */ />
-          </button>
+          </Button>
         </div>
         {isConfirming ? (
           <Stack mt="2">
@@ -74,16 +74,16 @@ export function UnlinkDeviceButton() {
               >
                 <Trans id="dEgA5A" /* Cancel */ />
               </NeutralButton>
-              <button
+              <Button
                 data-element-id="unlink-device-confirm-button"
                 type="button"
-                className={DANGER_BUTTON_CLASS}
+                variant="dangerPlain"
                 onClick={unlinkDevice}
                 disabled={isUnlinking}
               >
                 {isUnlinking ? <LoadingSpinner className="w-4 h-4" /> : null}
                 <Trans id="ghhuly" /* Unlink device */ />
-              </button>
+              </Button>
             </UnlinkConfirmation>
           </Stack>
         ) : null}

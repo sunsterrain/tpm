@@ -44,7 +44,7 @@ export function PaddleSubscriptionCard({
               <Trans id="F6pfE9" /* Active */ />
             </SubscriptionStatusTag>
           ) : (
-            <SubscriptionStatusTag className="bg-gray-500">
+            <SubscriptionStatusTag fill="gray-500">
               {translateSubscriptionStatus({
                 i18n,
                 status: subscriptionStatus,

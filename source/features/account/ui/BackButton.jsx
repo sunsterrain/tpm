@@ -13,7 +13,7 @@ export function BackButton({ "data-element-id": elementId, onClick, children }) 
       scale="sm"
       className="dark:hover:text-blue-400"
     >
-      <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
+      <ChevronLeftIcon size="3.5" noShrink />
       {children}
     </LinkButton>
   );

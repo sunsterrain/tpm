@@ -1,6 +1,5 @@
+import { Field } from "../../shared/ui/Field.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { modelInputClasses } from "./modelsHelpers.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -92,12 +91,23 @@ export function CustomModelEditor({
         <FieldAffix ps="3" insetTo="start">
           <Text tone="captionGray">$</Text>
         </FieldAffix>
-        <input
+        <Field
           data-element-id="custom-model-pricing-input"
           data-element-key={id}
           type="text"
           placeholder="0.00"
-          className={joinClassNames(modelInputClasses, "!ps-7 !pe-[112px] min-w-[80px]")}
+          variant="inset"
+          rounded="xl"
+          padding="x4"
+          fullWidth
+          text="sm"
+          borderless
+          h="11"
+          focusRing="2"
+          disabledCursor="default"
+          placeholderOpacity="50"
+          minWidth="80px"
+          className="!ps-7 !pe-[112px]"
           autoComplete="off"
           value={modelPricingEntry[id]}
           onChange={(event) =>
@@ -158,7 +168,7 @@ export function CustomModelEditor({
             {errorMessage}
           </Paragraph>
         ) : null}
-        <Row className="self-end" gap="2">
+        <Row alignSelf="end" gap="2">
           <ThemedButton
             data-element-id="custom-model-cancel-button"
             theme="transparent"

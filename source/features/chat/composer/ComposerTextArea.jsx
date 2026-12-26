@@ -1,3 +1,4 @@
+import { ComposerTextAreaFrame } from "./ComposerTextAreaElements.jsx";
 import {
   useWorkspaceOptions,
   useChatPageActions,
@@ -21,6 +22,14 @@ import { OutputSettingsPopup } from "./OutputSettingsPopup.jsx";
 import { AgentListPopup } from "./AgentListPopup.jsx";
 import { handleComposerPaste } from "./handleComposerPaste.ts";
 import { handleComposerKeyDown } from "./handleComposerKeyDown.ts";
+
+const fontSizes = {
+  small: "sm:text-sm sm:leading-5",
+  medium: "text-base leading-6",
+  large: "text-lg",
+  extra: "text-xl",
+  "2extra": "text-2xl",
+};
 
 export function ComposerTextArea() {
   const {
@@ -89,11 +98,9 @@ export function ComposerTextArea() {
     <Stack fullWidth opacity={inert ? "half" : undefined} grayscale={inert} inert={inert}>
       {character ? <InlineAgentLabel character={character} setCharacter={setCharacter} /> : null}
       <div>
-        <Stack
+        <ComposerTextAreaFrame
           data-element-id="chat-input-textbox-container"
-          fullWidth
-          position="relative"
-          className={joinClassNames(editingIndex > -1 ? "editing" : "")}
+          editing={editingIndex > -1}
         >
           {editingIndex === -1 && isOutputSettingsOpen ? (
             <OutputSettingsPopup
@@ -252,20 +259,18 @@ export function ComposerTextArea() {
                     })
             }
             data-element-id="chat-input-textbox"
+            focusRing="0"
+            position="relative"
+            minHeight="36px"
+            maxHeight="500px"
             className={joinClassNames(
-              "relative min-h-[36px] main-chat-input focus:ring-0 max-h-[500px] unicode-plaintext",
-              {
-                small: "sm:text-sm sm:leading-5",
-                medium: "text-base leading-6",
-                large: "text-lg",
-                extra: "text-xl",
-                "2extra": "text-2xl",
-              }[fontSize] || "",
+              "main-chat-input unicode-plaintext",
+              fontSizes[fontSize] || "",
             )}
             maxLength={maxLength}
             maxRows={10}
           />
-        </Stack>
+        </ComposerTextAreaFrame>
       </div>
     </Stack>
   );

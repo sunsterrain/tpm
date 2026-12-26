@@ -1,3 +1,4 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
@@ -39,22 +40,19 @@ export function PlanSelectionStep({
           <CloudSyncSubscriptionPlanItem
             data-element-id="cloud-sync-subscription-plan-item"
             data-element-key={plan.priceId}
-            className={
-              selectedPriceID === plan.priceId
-                ? "border-blue-600 ring-1 ring-blue-600 bg-blue-50 dark:bg-blue-500/10"
-                : "border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5"
-            }
+            selected={selectedPriceID === plan.priceId}
             key={plan.priceId}
           >
             <Row gap="3">
-              <input
+              <Field
                 data-element-id="cloud-sync-subscription-plan-input"
                 type="radio"
                 name={`change-plan-${subscription.id}`}
                 value={plan.priceId}
                 checked={selectedPriceID === plan.priceId}
                 onChange={() => onSelectPlan(plan.priceId)}
-                className="accent-blue-600 shrink-0"
+                noShrink
+                className="accent-blue-600"
               />
               <SplitRow grow gap="2">
                 <InlineRow scale="sm" weight="medium" gap="1.5">

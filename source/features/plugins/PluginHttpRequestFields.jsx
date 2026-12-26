@@ -5,8 +5,6 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { MUTED_TEXT_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
 import { requestBodyFormatOptions, responseTransformOptions } from "./pluginsHelpers.ts";
 import { InlineLink } from "../../shared/ui/InlineLink.jsx";
@@ -96,7 +94,7 @@ export function PluginHttpRequestFields({
             <FormLabel as="div">
               <Trans id="dZjnSE" /* Request Body Format */ />
             </FormLabel>
-            <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+            <Stack mt="1" tone="body" textSize="sm">
               <Trans
                 id="Ffcffi" /* If 'FormData' is selected, the request body JSON will be converted to FormData. */
               />
@@ -119,7 +117,7 @@ export function PluginHttpRequestFields({
             <FormLabel as="div">
               <Trans id="gF9SeK" /* Post-Processing */ />
             </FormLabel>
-            <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+            <Stack mt="1" tone="body" textSize="sm">
               <Trans id="EuE1GI" /* Note: Post-Processing only works with JSON responses. */ />{" "}
               <InlineLink
                 data-element-id="plugins-action-post-processing-docs-link"

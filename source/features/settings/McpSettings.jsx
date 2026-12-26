@@ -28,7 +28,7 @@ export function McpSettings({ onPluginShortcutClick }) {
       ) : (
         <SetupMcpConnectorSection>
           <ThemedButton
-            icon={<WifiIcon className="w-4 h-4" />}
+            icon={<WifiIcon size="4" />}
             data-element-id="settings-mcp-setup-button"
             onClick={() => {
               setIsOpen(true);

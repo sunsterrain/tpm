@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
@@ -183,10 +184,13 @@ export function InitialSync({ active, failedHint, footer }) {
       ) : (
         <>
           <Column align="center" textAlign="center">
-            <img
+            <Box
+              as="img"
               src={serverHostConfig.logoURL || "/logo.png"}
               alt={serverHostConfig.name}
-              className="h-12 w-12 rounded-xl object-cover"
+              box="12"
+              rounded="xl"
+              fit="cover"
             />
             <SyncDialogTitle as="h2">
               <Trans id="5g8jp2" /* Syncing your data */ />
@@ -198,7 +202,7 @@ export function InitialSync({ active, failedHint, footer }) {
             </Paragraph>
           </Column>
           <Stack mt="8">
-            <SplitRow className="min-h-[30px]" align="end" gap="4">
+            <SplitRow minHeight="30px" align="end" gap="4">
               <SyncPercentText>
                 {hasProgress
                   ? i18n.number(progressPercent / 100, {
@@ -229,7 +233,10 @@ export function InitialSync({ active, failedHint, footer }) {
                   rounded="full"
                   fullHeight
                   fill="accent"
-                  className="transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                  transition="width"
+                  duration="500"
+                  ease="out"
+                  className="motion-reduce:transition-none"
                   style={{
                     width: `${100 * progress.fraction}%`,
                   }}
@@ -241,12 +248,13 @@ export function InitialSync({ active, failedHint, footer }) {
                   fill="accent"
                   edges="row"
                   insetTo="start"
-                  className="indeterminate-progress w-1/3"
+                  w="1/3"
+                  className="indeterminate-progress"
                 />
               )}
             </FirstSyncProgressBar>
           </Stack>
-          <ol data-element-id="first-sync-steps" className="mt-6 space-y-3">
+          <Box as="ol" data-element-id="first-sync-steps" space="3" mt="6">
             {visibleSyncPhases.map((syncPhase, currentStepIndex) => {
               const stepStatus = getStepStatus({
                 stepIndex: currentStepIndex,
@@ -284,18 +292,20 @@ export function InitialSync({ active, failedHint, footer }) {
                 </Row>
               );
             })}
-          </ol>
+          </Box>
           {isStalled && !isFinishing ? (
             <SlowSyncNotice>
               <Trans id="6vhi7n" /* This is taking longer than usual. */ />{" "}
-              <button
+              <Button
                 data-element-id="first-sync-reload-button"
                 type="button"
                 onClick={() => window.location.reload()}
-                className="font-semibold underline underline-offset-2"
+                weight="semibold"
+                underline
+                className="underline-offset-2"
               >
                 <Trans id="U_eBjN" /* Reload the page */ />
-              </button>
+              </Button>
             </SlowSyncNotice>
           ) : null}
         </>

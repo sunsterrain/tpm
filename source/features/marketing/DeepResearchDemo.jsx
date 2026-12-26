@@ -11,9 +11,25 @@ import { DemoPromptBubble } from "./ui/DemoPromptBubble.jsx";
 import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
 import { ResearchPlanText } from "./DeepResearchDemoElements.jsx";
 
-function DeepResearchToolCall({ className, children }) {
+/** Step of the demo that slides in when it becomes `visible`. */
+function RevealStep({ visible, className, children }) {
   return (
-    <span className={className}>
+    <span
+      className={joinClassNames(
+        className,
+        visible
+          ? "visible max-h-20 translate-y-0 transition-all duration-500"
+          : "invisible max-h-0 translate-y-2 overflow-hidden",
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+function DeepResearchToolCall({ visible, children }) {
+  return (
+    <RevealStep visible={visible} className="ms-8 flex items-center gap-1">
       <DemoIconTile>
         <img
           loading="lazy"
@@ -22,7 +38,7 @@ function DeepResearchToolCall({ className, children }) {
         />
       </DemoIconTile>
       <Text weight="medium">{children}</Text>
-    </span>
+    </RevealStep>
   );
 }
 
@@ -47,24 +63,18 @@ export const DeepResearchDemo = () => {
     }, 800);
     return () => clearInterval(intervalID);
   }, []);
-  const handleJoinClassNames = (section, className) =>
-    joinClassNames(
-      className,
-      visibleSections.has(section)
-        ? "visible max-h-20 translate-y-0 transition-all duration-500"
-        : "invisible max-h-0 translate-y-2 overflow-hidden",
-    );
+  const isVisible = (section) => visibleSections.has(section);
   return (
     <DemoPanelColumn cursor="default">
-      <span className={handleJoinClassNames(1, "flex items-center gap-2 text-sm text-slate-600")}>
+      <RevealStep visible={isVisible(1)} className="flex items-center gap-2 text-sm text-slate-600">
         <RoundAvatar>
           <FullSizeSprite src="/assets/ai-characters/casey.webp" />
         </RoundAvatar>
         <DemoPromptBubble layout="start">
           <Trans id="nAjhKM" /* research the EV market from 2010 until now */ />
         </DemoPromptBubble>
-      </span>
-      <span className={handleJoinClassNames(2, "flex items-center gap-1")}>
+      </RevealStep>
+      <RevealStep visible={isVisible(2)} className="flex items-center gap-1">
         <Text box="6" block>
           <img
             loading="lazy"
@@ -75,9 +85,9 @@ export const DeepResearchDemo = () => {
         <Text scale="xs" weight="medium" tone="captionSlate">
           <Trans id="KwCGoz" /* Deep Research › */ />
         </Text>
-      </span>
+      </RevealStep>
       <ResearchPlanText>
-        <span className={handleJoinClassNames(3, "flex items-center gap-2")}>
+        <RevealStep visible={isVisible(3)} className="flex items-center gap-2">
           <Text box="6" block>
             <img
               loading="lazy"
@@ -102,12 +112,14 @@ export const DeepResearchDemo = () => {
               />
             </Text>
           </InlineRow>
-        </span>
-        <span className={handleJoinClassNames(4, "ms-8")}>
+        </RevealStep>
+        <RevealStep visible={isVisible(4)} className="ms-8">
           <Trans id="lPYh4j" /* Here is the planned approach for this research task: */ />
-        </span>
-        <span className={handleJoinClassNames(5, "ms-8")}>...</span>
-        <DeepResearchToolCall className={handleJoinClassNames(6, "ms-8 flex items-center gap-1")}>
+        </RevealStep>
+        <RevealStep visible={isVisible(5)} className="ms-8">
+          ...
+        </RevealStep>
+        <DeepResearchToolCall visible={isVisible(6)}>
           <Trans
             id="gCotps"
             /* Deep Research <0>Search Web...</0> */ components={{
@@ -115,7 +127,7 @@ export const DeepResearchDemo = () => {
             }}
           />
         </DeepResearchToolCall>
-        <DeepResearchToolCall className={handleJoinClassNames(7, "ms-8 flex items-center gap-1")}>
+        <DeepResearchToolCall visible={isVisible(7)}>
           <Trans
             id="6oy2tQ"
             /* Deep Research <0>Extract Web Page...</0> */ components={{
@@ -123,7 +135,7 @@ export const DeepResearchDemo = () => {
             }}
           />
         </DeepResearchToolCall>
-        <DeepResearchToolCall className={handleJoinClassNames(8, "ms-8 flex items-center gap-1")}>
+        <DeepResearchToolCall visible={isVisible(8)}>
           <Trans
             id="K3cvT9"
             /* Deep Research <0>Research Plan...</0> */ components={{

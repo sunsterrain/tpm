@@ -115,7 +115,7 @@ export function McpStore({
             <Trans id="dn-x7E" /* Add URL */ />
           </Paragraph>
         </StoreTitleRow>
-        <ScrollingPane className="overflow-x-hidden">
+        <ScrollingPane overflowX="hidden">
           <McpConnectionForm
             callbackURL={oauthCallbackURL}
             onClose={() => setIsCreatingConnection(false)}

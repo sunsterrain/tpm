@@ -28,11 +28,11 @@ export function FileSyncStatusIcon({ hasBlobID, isWaitingForUpload, textClassNam
       className={joinClassNames(textClassName)}
     >
       {hasBlobID ? (
-        <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
+        <CloudFilledIcon size="4" tone="blue-600 | blue-500" />
       ) : isWaitingForUpload ? (
         <LoadingSpinner className="w-4 h-4 text-slate-400 dark:text-slate-500" />
       ) : (
-        <CloudOffIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+        <CloudOffIcon size="4" tone="slate-400 | slate-500" />
       )}
     </Text>
   );

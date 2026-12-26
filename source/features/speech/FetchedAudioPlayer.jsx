@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
@@ -167,13 +168,14 @@ export function FetchedAudioPlayer({ onCancelled, onRefused, fetchAudio, allowDo
       <div>
         <Trans id="kWu0yk" /* Waiting for previous audio to finish... */ />
       </div>
-      <button
+      <Button
         data-element-id="audio-player-cancel-button"
         onClick={onCancelled}
-        className="text-red-500 hover:underline"
+        tone="error"
+        underlineOnHover
       >
         <Trans id="dEgA5A" /* Cancel */ />
-      </button>
+      </Button>
     </LoadingSpinnerRow>
   ) : (
     <>

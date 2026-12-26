@@ -43,7 +43,7 @@ export function BulkChatActionsMenu({
           <MobileOnlyText>
             <Trans id="r1LXoG" /* Bulk */ />
           </MobileOnlyText>
-          <ChevronDownIcon className="w-4 h-4" />
+          <ChevronDownIcon size="4" />
         </MenuTrigger>
         <PopTransition>
           <SelectionMenuPanel
@@ -96,7 +96,7 @@ export function BulkChatActionsMenu({
                   </Text>
                 )}
               >
-                <TrashIcon className="w-4 h-4" />
+                <TrashIcon size="4" />
                 <Trans id="cnGeoo" /* Delete */ />
               </ConfirmationButton>
             </div>
@@ -109,7 +109,7 @@ export function BulkChatActionsMenu({
         theme="transparent"
         truncate
       >
-        <CloseIcon className="w-4 h-4" />
+        <CloseIcon size="4" />
         <Trans id="ydzS9x" /* Exit */ />
       </ThemedButton>
     </Row>

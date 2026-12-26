@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import {
   LandingFeatureColumn,
   TryForFreeGrid,
@@ -16,10 +17,10 @@ import { GradientBackdrop } from "./GradientBackdrop.jsx";
 export function LandingPageHero({ ctaText, openBuyDialog, showTryFreeButton, onTryNow }) {
   const { _ } = useLingui();
   return (
-    <div className="relative sm:mx-auto rounded-t-2xl sm:rounded-t-[45px]">
+    <Box position="relative" mxSm="auto" roundedTop="2xl" roundedTopSm="45px">
       <LandingFeatureColumn>
-        <Stack space="3" mx="auto" className="sm:max-w-none">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold">
+        <Stack space="3" mx="auto" maxWidthSm="none">
+          <Text as="h1" scale="4xl" weight="bold" textSizeSm="5xl" textSizeLg="6xl">
             <Trans
               id="JkIU05"
               /* The best <0> frontend for AI</0> */ components={{
@@ -37,12 +38,12 @@ export function LandingPageHero({ ctaText, openBuyDialog, showTryFreeButton, onT
                 ),
               }}
             />
-          </h1>
-          <p className="text-slate-800 text-lg sm:text-xl md:whitespace-nowrap">
+          </Text>
+          <Text as="p" tone="slate-800" scale="lg" textSizeSm="xl" whitespaceMd="nowrap">
             <Trans
               id="ppDL3t" /* Advanced chat UI for AI. All models in one place. Private and local. */
             />
-          </p>
+          </Text>
         </Stack>
         <TryForFreeGrid>
           <LandingBuyLicenseButton
@@ -72,21 +73,23 @@ export function LandingPageHero({ ctaText, openBuyDialog, showTryFreeButton, onT
           ) : null}
         </TryForFreeGrid>
         <ResponsiveCenteredRow mx="auto">
-          <div className="w-[200px] aspect-[628/143]">
-            <img
+          <Box w="200px" aspect="628/143">
+            <Box
+              as="img"
               decoding="async"
               src="/assets/landing-page/user-avatars.webp"
-              className="w-[200px] aspect-[628/143]"
+              w="200px"
+              aspect="628/143"
               alt={_({
                 id: "rQ9ctm" /* 20,641+ happy customers use TypingMind daily */,
               })}
             />
-          </div>
+          </Box>
           <Paragraph scale="sm" tone="captionSlate" layout="start">
             <Trans
               id="POlfVr"
               /* <0>20,641+</0> happy customers use TypingMind daily */ components={{
-                0: <b className="text-slate-900" />,
+                0: <Text as="b" tone="slateStrong" />,
               }}
             />
           </Paragraph>
@@ -94,6 +97,6 @@ export function LandingPageHero({ ctaText, openBuyDialog, showTryFreeButton, onT
         <ReviewSiteBadgeRow />
         <GradientBackdrop />
       </LandingFeatureColumn>
-    </div>
+    </Box>
   );
 }

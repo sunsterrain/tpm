@@ -44,7 +44,7 @@ export function AddModelResponsePopover({
                 data-element-id="multi-response-add-model-panel"
                 anchor="bottom"
                 padding="2"
-                className="w-[300px]"
+                w="300px"
               >
                 <ModelSearchInput
                   onSelected={(event) => {
@@ -90,7 +90,7 @@ export function AddModelResponsePopover({
                 anchor="bottom"
                 padding="4"
                 width="screen"
-                className="sm:w-[360px]"
+                wSm="360px"
               >
                 <FinalizeResponseSettings
                   availableModels={availableModels}

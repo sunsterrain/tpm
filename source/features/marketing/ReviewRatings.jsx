@@ -27,7 +27,7 @@ export function ReviewRatings() {
           <Column align="center" gap="2" key={reviewRating.name}>
             <CenteredRow>
               <AwardLeaf />
-              <Box tone="strong" textAlign="center" className="w-[106px]">
+              <Box tone="strong" textAlign="center" w="106px">
                 <Paragraph nowrap scale="fine" weight="semibold">
                   {i18n._(reviewRating.title)}
                 </Paragraph>
@@ -45,7 +45,8 @@ export function ReviewRatings() {
             <Row gap="1.5">
               <ReviewStarSprite src={reviewRating.logo} alt={reviewRating.name} />
               {reviewRating.starsImage ? (
-                <img
+                <Box
+                  as="img"
                   src={reviewRating.starsImage}
                   alt={_({
                     id: "AE6I7t" /* {stars} out of 5 */,
@@ -53,7 +54,9 @@ export function ReviewRatings() {
                       stars,
                     },
                   })}
-                  className="h-4 w-auto shrink-0"
+                  noShrink
+                  h="4"
+                  w="auto"
                 />
               ) : (
                 <StarRating rating={reviewRating.stars} className={reviewRating.starColor} />

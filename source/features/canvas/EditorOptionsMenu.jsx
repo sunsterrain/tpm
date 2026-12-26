@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import {
   RichEditorSection,
@@ -17,7 +18,6 @@ import { toast } from "react-hot-toast";
 import { $getRoot } from "lexical";
 import { $generateHtmlFromNodes } from "@lexical/html";
 import { MenuItem } from "@headlessui/react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 
@@ -45,7 +45,7 @@ export function EditorOptionsMenu({
           padding="chip"
           fadedWhenDisabled
         >
-          <MoreVerticalIcon className="w-4 h-4" />
+          <MoreVerticalIcon size="4" />
         </MenuTrigger>
         <PopTransition>
           <CopyMarkdownMenu
@@ -54,7 +54,7 @@ export function EditorOptionsMenu({
             anchor="bottom center"
             className="dark:divide-gray-700"
           >
-            <div className="inline-flex flex-col">
+            <Box layout="inline" column>
               {[
                 {
                   label: i18n._({
@@ -135,14 +135,14 @@ export function EditorOptionsMenu({
                   <EditorOptionButton
                     onClick={item.onClick}
                     disabled={item.disabled}
-                    className={joinClassNames(item.className)}
+                    className={item.className}
                     key={item.label}
                   >
                     {item.label}
                   </EditorOptionButton>
                 </MenuItem>
               ))}
-            </div>
+            </Box>
           </CopyMarkdownMenu>
         </PopTransition>
       </EditorDropdown>

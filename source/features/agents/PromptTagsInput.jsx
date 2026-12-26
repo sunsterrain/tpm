@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { RoomyTextField } from "./ui/RoomyTextField.jsx";
 import { EditableTag } from "./tags/EditableTag.jsx";
 import { TagSuggestions } from "./tags/TagSuggestions.jsx";
@@ -178,7 +177,8 @@ export const PromptTagsInput = ({
               setShowSuggestions(true);
             }}
             placeholder={resolvedPlaceholder}
-            className={joinClassNames("dark:border-gray-500", inputClassName)}
+            lineColor="dark gray-500"
+            className={inputClassName}
             aria-label={resolvedPlaceholder}
             aria-autocomplete="list"
             aria-controls="tag-suggestions"

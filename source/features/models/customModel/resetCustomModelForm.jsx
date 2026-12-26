@@ -1,6 +1,5 @@
-import { Button } from "../../../shared/ui/Button.jsx";
+import { EntryMethodButton } from "./resetCustomModelFormElements.jsx";
 import { v4 as uuidv4 } from "uuid";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 export function resetCustomModelForm(
   {
@@ -40,10 +39,9 @@ export function resetCustomModelForm(
   item,
 ) {
   return (
-    <Button
+    <EntryMethodButton
       data-element-id="custom-model-input-method-tab"
       data-element-key={item.id}
-      type="button"
       onClick={() => {
         setEntryMethodID(item.id);
         setSelectedTabID("authentication");
@@ -87,20 +85,10 @@ export function resetCustomModelForm(
         });
       }}
       disabled={locked || isDisabled || isAddingModels}
-      rounded="md"
-      weight="medium"
-      transition="colors"
-      scale="sm"
-      padding="compact"
-      wrap="nowrap"
-      className={joinClassNames(
-        entryMethodID === item.id
-          ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm"
-          : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50",
-      )}
+      selected={entryMethodID === item.id}
       key={item.id}
     >
       {item.title}
-    </Button>
+    </EntryMethodButton>
   );
 }

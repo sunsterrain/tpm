@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ChipIcon } from "../providers/ChipIcon.jsx";
 import { OpenAIModelIcon } from "../providers/OpenAIModelIcon.jsx";
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
@@ -7,7 +8,7 @@ import { ProviderLogoTile } from "./ProviderLogoTile.jsx";
 function AnthropicModelIcon({ className }) {
   return (
     <div className={className || "bg-[#c49d7f] w-8 h-8 flex items-center justify-center"}>
-      <SvgIcon className="w-6" viewBox="0 0 46 32" fill="none">
+      <SvgIcon w="6" viewBox="0 0 46 32" fill="none">
         <path
           d="M32.73 0h-6.945L38.45 32h6.945L32.73 0ZM12.665 0 0 32h7.082l2.59-6.72h13.25l2.59 6.72h7.082L19.929 0h-7.264Zm-.702 19.337 4.334-11.246 4.334 11.246h-8.668Z"
           fill="#000000"
@@ -87,7 +88,7 @@ export function ModelAndProviderIcons({ model, size, defaultURL }) {
           PROVIDER_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6 rounded-sm",
         )}
       >
-        <img src="/assets/gemini.webp" className="w-full h-full object-contain" />
+        <Box as="img" src="/assets/gemini.webp" fullWidth fullHeight fit="contain" />
       </ProviderLogoTile>
     );
   }
@@ -138,21 +139,22 @@ export function ModelAndProviderIcons({ model, size, defaultURL }) {
   }
   if (defaultURL) {
     return (
-      <img
+      <Box
+        as="img"
         src={defaultURL}
-        className={joinClassNames(
-          "flex-none flex-shrink-0 bg-white",
-          PROVIDER_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6 rounded-sm",
-        )}
+        shrinkNone
+        fill="white"
+        fixedSize
+        className={PROVIDER_ICON_SIZE_CLASS_NAMES[size] ?? "w-6 h-6 rounded-sm"}
       />
     );
   }
   return (
     <ChipIcon
-      className={joinClassNames(
-        "text-slate-500 bg-slate-200 flex-shrink-0",
-        TILE_ICON_SIZE_CLASS_NAMES[size] ?? "p-0.5 w-6 h-6 rounded-sm",
-      )}
+      shrinkNone
+      tone="slate-500"
+      backdrop="slate-200"
+      className={TILE_ICON_SIZE_CLASS_NAMES[size] ?? "p-0.5 w-6 h-6 rounded-sm"}
     />
   );
 }

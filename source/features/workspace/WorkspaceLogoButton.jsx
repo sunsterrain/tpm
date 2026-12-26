@@ -1,5 +1,4 @@
 import { WorkspaceLogoButtonCompactButton, WorkspaceLogoFrame } from "./WorkspaceBarElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { CoverImage } from "../../shared/ui/common/CoverImage.jsx";
 import { OutdentListIcon } from "../../shared/icons/OutdentListIcon.jsx";
 import { UndoArrowIcon } from "../../shared/icons/UndoArrowIcon.jsx";
@@ -22,12 +21,8 @@ export function WorkspaceLogoButton({
           onOpenSidebar?.();
         }
       }}
-      className={joinClassNames(
-        "mb-4",
-        resolvedSidebarTheme === "always-dark"
-          ? "sm:hover:bg-white/20"
-          : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20",
-      )}
+      mb="4"
+      alwaysDark={resolvedSidebarTheme === "always-dark"}
     >
       {currentTab === "chat" ? (
         <WorkspaceLogoFrame>
@@ -48,21 +43,17 @@ export function WorkspaceLogoButton({
       ) : null}
       {currentTab === "chat" ? (
         <OutdentListIcon
-          className={joinClassNames(
-            resolvedSidebarTheme === "always-dark"
-              ? "text-white/70"
-              : "text-slate-900/70 dark:text-white/70",
-            "w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block",
-          )}
+          size="18px"
+          shrinkNone
+          hidden
+          tone={resolvedSidebarTheme === "always-dark" ? "white/70" : "slate-900/70 | white/70"}
+          className="group-hover:block"
         />
       ) : (
         <UndoArrowIcon
-          className={joinClassNames(
-            resolvedSidebarTheme === "always-dark"
-              ? "text-white/70"
-              : "text-slate-900/70 dark:text-white/70",
-            "w-[18px] h-[18px] flex-shrink-0",
-          )}
+          size="18px"
+          shrinkNone
+          tone={resolvedSidebarTheme === "always-dark" ? "white/70" : "slate-900/70 | white/70"}
         />
       )}
     </WorkspaceLogoButtonCompactButton>

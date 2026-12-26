@@ -2,7 +2,7 @@ import { IconButton } from "../../../shared/ui/IconButton.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 
-export function DeleteSection(props) {
+export function DeleteSection({ isHighlighted, ...props }) {
   return (
     <Stack
       fullWidth
@@ -12,6 +12,7 @@ export function DeleteSection(props) {
       fullHeight
       shrinkNone
       transition="all"
+      className={isHighlighted ? "sm:outline sm:outline-2 outline-blue-500" : ""}
       {...props}
     />
   );
@@ -32,15 +33,7 @@ export function MultiResponseTitle(props) {
 }
 
 export function DeleteText(props) {
-  return (
-    <Text
-      tone="error"
-      underlineOnHover
-      weight="semibold"
-      scale="sm"
-      {...props}
-    />
-  );
+  return <Text tone="error" underlineOnHover weight="semibold" scale="sm" {...props} />;
 }
 
 export function ResponseErrorText(props) {

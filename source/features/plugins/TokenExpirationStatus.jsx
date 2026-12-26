@@ -18,7 +18,7 @@ export function TokenExpirationStatus({ expirationInfo }) {
     >
       {expirationInfo.isExpired ? (
         <>
-          <WarningTriangleIcon className="w-3 h-3 text-yellow-500" />
+          <WarningTriangleIcon size="3" tone="yellow-500" />
           <span className="text-yellow-600 dark:text-yellow-400">
             <Trans id="M1RnFv" /* Expired */ />
           </span>

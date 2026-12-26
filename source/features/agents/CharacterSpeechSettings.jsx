@@ -155,7 +155,7 @@ export function CharacterSpeechSettings({
               placeholder={_({
                 id: "y8MW1k" /* Example text... */,
               })}
-              className="dark:border-gray-600"
+              lineColor="dark gray-600"
               autoComplete="off"
               value={inputText}
               onChange={(event) => setInputText(event.target.value)}

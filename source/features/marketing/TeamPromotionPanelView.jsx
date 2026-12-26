@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { trustedBrandLogos } from "./teamPromotionPanelConstants.ts";
 import { Trans } from "@lingui/react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
@@ -25,7 +26,7 @@ export function TeamPromotionPanelView() {
           </TeamCustomersText>
         </TeamCustomersCount>
         <TeamLogoStrip>
-          <div className="flex marquee-track">
+          <Box layout="row" className="marquee-track">
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
               <CenteredRow noShrink px="5" pxMd="8" key={`a-${index}`}>
                 <PartnerLogoSprite src={trustedBrandLogo.src} alt={trustedBrandLogo.name} />
@@ -36,7 +37,7 @@ export function TeamPromotionPanelView() {
                 <PartnerLogoSprite src={trustedBrandLogo.src} alt={trustedBrandLogo.name} />
               </CenteredRow>
             ))}
-          </div>
+          </Box>
         </TeamLogoStrip>
       </TeamCustomersColumn>
     </TeamCustomersBand>

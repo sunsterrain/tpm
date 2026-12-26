@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { sleep } from "../../shared/utils/sleep.ts";
@@ -39,7 +40,7 @@ function PurchaseActivationStatus({
     return (
       <div>
         {isOpen && showConfetti && (
-          <CenteredRow className="z-[9999]" position="relative">
+          <CenteredRow layer="9999" position="relative">
             <ConfettiExplosion zIndex={9999} />
           </CenteredRow>
         )}
@@ -96,9 +97,9 @@ function PurchaseActivationStatus({
   if (isLicenseNotFound) return <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />;
   if (errorMessage)
     return (
-      <div role="alert" className="text-center text-red-500">
+      <Box role="alert" textAlign="center" tone="error">
         {errorMessage}
-      </div>
+      </Box>
     );
   if (isLoading || !responseData) return null;
   return (

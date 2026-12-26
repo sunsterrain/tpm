@@ -1,3 +1,6 @@
+import { Button } from "../../../shared/ui/Button.jsx";
+import { Box } from "../../../shared/ui/Box.jsx";
+import { Row } from "../../../shared/ui/Row.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ExpandDiagonalIcon } from "../../../shared/icons/ExpandDiagonalIcon.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
@@ -34,12 +37,17 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
   const divRef = useRef(null);
   return (
     <Stack data-element-id="response-code-block-panel" position="relative" dir="ltr">
-      <div
+      <Row
         ref={divRef}
-        className={`sticky top-0 flex items-center bg-gray-200 dark:bg-gray-900 ps-[12px] pe-1 ${language ? "justify-between" : "justify-end"}`}
+        position="sticky"
+        ps="12px"
+        pe="1"
+        insetTo="top"
+        justify={language ? "between" : "end"}
+        className="bg-gray-200 dark:bg-gray-900"
       >
         {language ? (
-          <Text scale="xs" className="font-light">
+          <Text scale="xs" weight="light">
             {language}
           </Text>
         ) : null}
@@ -53,11 +61,7 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
             }, 2000);
           }}
         >
-          {showCheckIcon ? (
-            <CheckIcon className="w-3 h-3" />
-          ) : (
-            <OverlappingSquaresIcon className="w-3 h-3" />
-          )}
+          {showCheckIcon ? <CheckIcon size="3" /> : <OverlappingSquaresIcon size="3" />}
           {_(
             showCheckIcon
               ? {
@@ -68,13 +72,14 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
                 },
           )}
         </ResponseCodeBlockCopyButton>
-      </div>
+      </Row>
       <div>{children}</div>
       <Stack textAlign="center" spaceX="2">
         {showOpenInCodePen && language && FILE_EXTENSIONS.hasOwnProperty(language) ? (
-          <form
+          <Box
+            as="form"
             data-element-id="response-code-block-codepen-form"
-            className="inline-block"
+            layout="inlineBlock"
             action="https://codepen.io/pen/define"
             method="POST"
             target="_blank"
@@ -91,10 +96,9 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
               data-element-id="response-code-block-codepen-button"
               type="submit"
             >
-              <Trans id="jZlMgr" /* Open in CodePen */ />{" "}
-              <OpenInSquareIcon className="h-3 w-3 inline-block" />
+              <Trans id="jZlMgr" /* Open in CodePen */ /> <OpenInSquareIcon size="3" inlineBlock />
             </ResponseCodeBlockCodepenButton>
-          </form>
+          </Box>
         ) : null}
       </Stack>
     </Stack>
@@ -216,17 +220,29 @@ export function MermaidDiagram({ code }) {
     <RetryCard dir="ltr">
       <RetrySection>
         {hasDiagramError ? (
-          <button
+          <Button
             data-element-id="mermaid-block-retry-button"
             type="button"
-            className={buttonClassName}
+            layout="inlineCenter"
+            padding="listRow"
+            tone="bodyLight"
+            hoverTone="strong"
+            rounded="md"
+            weight="medium"
+            gap="1.5"
+            transition="colors"
+            scale="xs"
+            ring
+            outlineColor="blueBright"
+            outlineWidth="2"
+            className="hover:bg-slate-200 dark:hover:bg-slate-700"
             onClick={() => {
               setHighlighted(null);
               setRetryCount((previousCount) => previousCount + 1);
             }}
           >
             <Trans id="6gRgw8" /* Retry */ />
-          </button>
+          </Button>
         ) : null}
         {currentDiagram?.url ? (
           <button
@@ -244,7 +260,7 @@ export function MermaidDiagram({ code }) {
               }),
             )}
           >
-            <ExpandDiagonalIcon className="h-3.5 w-3.5" />
+            <ExpandDiagonalIcon size="3.5" />
           </button>
         ) : null}
       </RetrySection>
@@ -259,12 +275,16 @@ export function MermaidDiagram({ code }) {
         </DiagramSource>
       ) : currentDiagram?.url ? (
         <Stack overflow="auto" py="2" className="[@media(hover:none)]:pt-10">
-          <img
+          <Box
+            as="img"
             src={currentDiagram.url}
             alt={_({
               id: "8PifYj" /* Mermaid diagram */,
             })}
-            className="mx-auto block h-auto max-w-full"
+            layout="block"
+            mx="auto"
+            maxWidth="full"
+            h="auto"
             onError={() =>
               setHighlighted({
                 code,
@@ -281,7 +301,7 @@ export function MermaidDiagram({ code }) {
             id: "Q7XuGe" /* Rendering diagram */,
           })}
           layout="row"
-          className="min-h-32"
+          minHeight="32"
           align="center"
           justify="center"
           extraClassName="text-slate-400"

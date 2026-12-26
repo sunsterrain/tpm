@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 
 import { Trans } from "@lingui/react";
@@ -9,7 +10,7 @@ import { BackArrowIcon } from "./ui/BackArrowIcon.jsx";
 /** Switches between single sign-on and the other ways to log in. */
 export function OrgLoginSsoSwitch({ hostConfig, isSsoSelected, setIsSsoSelected }) {
   return isSsoSelected ? (
-    <div className={hostConfig.allowLoginWithEmail ? "" : "mt-8"}>
+    <Box mt={hostConfig.allowLoginWithEmail ? undefined : "8"}>
       {hostConfig.allowLoginWithEmail ? (
         <OrDivider>
           <Trans id="BzEFor" /* or */ />
@@ -38,7 +39,7 @@ export function OrgLoginSsoSwitch({ hostConfig, isSsoSelected, setIsSsoSelected 
           </>
         )}
       </ThemedButton>
-    </div>
+    </Box>
   ) : (
     <Stack mt="4">
       <ThemedButton

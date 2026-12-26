@@ -1,3 +1,4 @@
+import { Box } from "../shared/ui/Box.jsx";
 import superjson from "superjson";
 import { loadLocale, resolveLocaleAlias, captureAttributionFromUrl } from "../i18n/Localization.ts";
 import dynamic from "next/dynamic";
@@ -136,9 +137,9 @@ function App({ Component, pageProps = {} } = {}) {
                       {isPublicMarketingPage ? (
                         <>
                           <LazySaleBanner />
-                          <div className="relative flow-root">
+                          <Box position="relative" className="flow-root">
                             <Component {...chatRuntimeContext} />
-                          </div>
+                          </Box>
                         </>
                       ) : (
                         <Component {...chatRuntimeContext} />

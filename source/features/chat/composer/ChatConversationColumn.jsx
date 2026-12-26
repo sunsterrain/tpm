@@ -61,7 +61,7 @@ export function ChatConversationColumn() {
           checkIsExampleChat() ||
           (requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat)
         }
-        className={selectMode || isDraftEditorOpen ? "hidden" : ""}
+        display={selectMode || isDraftEditorOpen ? "hidden" : undefined}
       >
         <ChatComposerSection />
       </FloatingColumnFooter>

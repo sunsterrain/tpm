@@ -9,7 +9,6 @@ import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx"
 import { EmptyPromptLibrary } from "./EmptyPromptLibrary.jsx";
 import { PromptEditor } from "./PromptEditor.jsx";
 import { Trans } from "@lingui/react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n as CoreI18n } from "@lingui/core";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-hot-toast";
@@ -52,7 +51,7 @@ export function PromptLibrary({
   localePromptStore,
 }) {
   return (
-    <ContainerBox className="h-screen overflow-y-auto">
+    <ContainerBox overflow="yAuto" h="screen">
       {promptItem || isPromptEditorOpen ? null : (
         <Stack padding="6" space="4" spaceSm="6">
           <PromptLibraryHeader
@@ -75,13 +74,13 @@ export function PromptLibrary({
           />
           {hasSystemPromptsForOnlyMembers && !user && (
             <WarningTriangleIconRow>
-              <WarningTriangleIcon className="w-5 h-5" />
+              <WarningTriangleIcon size="5" />
               <Trans id="m1DS6L" /* Please login to see all available prompts */ />
             </WarningTriangleIconRow>
           )}
           {showPrompts ? (
             allPrompts.length === 0 ? (
-              <CenteredRow className="h-[70vh]">
+              <CenteredRow h="70vh">
                 <EmptyPromptLibrary
                   canAddNew={true}
                   onAddClick={() => setIsPromptEditorOpen(true)}
@@ -105,12 +104,10 @@ export function PromptLibrary({
               layout="grid"
               gap="4"
               columns="1"
-              className={joinClassNames(
-                "auto-rows-fr",
-                promptListLayout === "list"
-                  ? ""
-                  : "@[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4",
-              )}
+              columnsAt1000={promptListLayout === "list" ? undefined : "3"}
+              columnsAt640={promptListLayout === "list" ? undefined : "2"}
+              columnsAt1400={promptListLayout === "list" ? undefined : "4"}
+              className="auto-rows-fr"
             >
               {filterPrompts(sortPrompts(taggedPrompts, promptLibrarySortBy), searchText)
                 .filter((item) => item?.prompt)

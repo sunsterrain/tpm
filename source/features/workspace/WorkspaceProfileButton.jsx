@@ -1,13 +1,13 @@
+import { WorkspaceProfileImage } from "./WorkspaceProfileButtonElements.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import { SyncStatusIndicator } from "../backup/SyncStatusIndicator.jsx";
 import { SmallWarningTriangleIcon } from "../../shared/icons/SmallWarningTriangleIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
 import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useSession } from "../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { UserProfileImage } from "../account/UserProfileImage.jsx";
 import { UserPanel } from "../account/UserPanel.jsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { CenteredPopover } from "./ui/CenteredPopover.jsx";
@@ -49,25 +49,30 @@ export function WorkspaceProfileButton({
             })}
             data-element-id="workspace-profile-button"
             fill={open ? "whiteGlass" : undefined}
-            className={joinClassNames(
-              "flex-col focus:ring-0",
-              resolvedSidebarTheme === "always-dark"
-                ? "hover:bg-white/20 focus:bg-white/20"
-                : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
-            )}
+            column
+            focusRingBy="0"
+            hoverFill={resolvedSidebarTheme === "always-dark" ? "white" : "slate-900/15 | white/20"}
+            focusFill={
+              resolvedSidebarTheme === "always-dark" ? "white/20" : "slate-900/15 | white/20"
+            }
           >
             {needsSyncAttention ? (
               <ProfileWarningBadge>
-                <SmallWarningTriangleIcon className="w-3 h-3 inline" />
+                <SmallWarningTriangleIcon size="3" shown="inline" />
               </ProfileWarningBadge>
             ) : null}
-            <UserProfileImage className={small ? "h-9 w-9 shrink-0" : ""} />
+            <WorkspaceProfileImage small={small} />
             <ScreenReaderText>
               <Trans id="WzMCru" /* User Profile */ />
             </ScreenReaderText>
-            <div className={joinClassNames("absolute bottom-1", small ? "end-0" : "end-1")}>
+            <Box
+              position="absolute"
+              bottom="1"
+              edges={small ? "end" : undefined}
+              end={small ? undefined : "1"}
+            >
               <SyncStatusIndicator />
-            </div>
+            </Box>
           </WorkspaceProfileButtonFrame>
           <WorkspaceUserPanel data-element-id="workspace-user-panel" anchor="top end">
             <ProfilePopoverCard

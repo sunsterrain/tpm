@@ -14,19 +14,6 @@ export function TabBar({
   inline = false,
   "data-element-id": elementID,
 }) {
-  const colorClasses = {
-    blue: {
-      active:
-        "border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500",
-      inactive: "text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
-    },
-    slate: {
-      active:
-        "border-slate-900 text-slate-900 disabled:border-neutral-400 dark:border-white dark:text-white",
-      inactive: "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
-    },
-  };
-  const option = colorClasses[theme] || colorClasses.blue;
   return (
     <Row
       as="ul"
@@ -49,12 +36,10 @@ export function TabBar({
             data-element-id="tab-bar-tab"
             data-element-key={tab.id}
             position="relative"
-            className={joinClassNames(
-              "py-4",
-              selectedTab?.id === tab.id
-                ? joinClassNames("border-b-2", option.active)
-                : joinClassNames("border-b-2 border-transparent", option.inactive),
-            )}
+            py="4"
+            borderBottom="2"
+            selected={selectedTab?.id === tab.id}
+            theme={theme}
             onClick={() => setSelectedTab(tab)}
             disabled={disabled}
           >

@@ -1,3 +1,4 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
@@ -41,14 +42,15 @@ export function PromptStoreResults({
             <PromptTagRow key={item.id}>
               <Column gap="4">
                 <StorePromptTitle>{item.title}</StorePromptTitle>
-                <p
+                <Text
+                  as="p"
                   style={{
                     overflowWrap: "anywhere",
                   }}
-                  className="line-clamp-1"
+                  lineClamp="1"
                 >
                   {item.prompt}
-                </p>
+                </Text>
                 <PromptTagText>
                   <Trans
                     id="L6Cyx4"

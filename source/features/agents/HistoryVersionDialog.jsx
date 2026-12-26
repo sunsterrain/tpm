@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { AgentDetails } from "./AgentDetails.jsx";
@@ -31,7 +32,7 @@ export function HistoryVersionDialog({
       }}
       showCloseButton={false}
     >
-      <div className="min-h-screen">
+      <Box minScreen>
         {matchingCharacterVersion ? (
           <Column gap="4">
             <AgentDetails
@@ -106,7 +107,7 @@ export function HistoryVersionDialog({
             </Row>
           </Column>
         ) : null}
-      </div>
+      </Box>
     </AppDialog>
   );
 }

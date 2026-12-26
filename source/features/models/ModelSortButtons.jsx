@@ -34,7 +34,7 @@ export function ModelSortButtons({
         theme="light-slate"
         className="me-auto"
       >
-        <SortDescendingIcon className="w-5 h-5 shrink-0" />
+        <SortDescendingIcon size="5" noShrink />
         <Text nowrap>
           <Trans id="1_ytlt" /* Sort A–Z */ />
         </Text>

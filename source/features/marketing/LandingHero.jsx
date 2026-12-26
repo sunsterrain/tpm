@@ -60,7 +60,7 @@ export function LandingHero({ title, description, intro, ctaText, benefits, onBu
                       }}
                       gradient
                       inlineBlock
-                      className="pb-1"
+                      pb="1"
                     />
                   ),
                 }}
@@ -104,19 +104,22 @@ export function LandingHero({ title, description, intro, ctaText, benefits, onBu
           </Paragraph>
         </LandingHeroOffer>
         <ResponsiveCenteredRow mt="8" gapSm="3">
-          <img
+          <Box
+            as="img"
             decoding="async"
             src="/assets/landing-page/user-avatars.webp"
             alt={_({
               id: "rQ9ctm" /* 20,641+ happy customers use TypingMind daily */,
             })}
-            className="w-[180px] aspect-[628/143] mix-blend-multiply"
+            w="180px"
+            aspect="628/143"
+            className="mix-blend-multiply"
           />
           <Paragraph scale="sm" tone="captionSlate">
             <Trans
               id="POlfVr"
               /* <0>20,641+</0> happy customers use TypingMind daily */ components={{
-                0: <b className="text-slate-900" />,
+                0: <Text as="b" tone="slateStrong" />,
               }}
             />
           </Paragraph>
@@ -136,7 +139,7 @@ export function LandingHero({ title, description, intro, ctaText, benefits, onBu
         ).map((benefit) => (
           <HeroBenefitItem as="li" key={benefit}>
             <HeroBenefitCheck>
-              <CheckIcon thick={true} className="h-3.5 w-3.5" />
+              <CheckIcon thick={true} size="3.5" />
             </HeroBenefitCheck>
             <HeroBenefitText>{benefit}</HeroBenefitText>
           </HeroBenefitItem>

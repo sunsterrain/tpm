@@ -23,7 +23,9 @@ export function SpeechSlider({
       <RangeSlider
         data-element-id={elementId}
         type="range"
-        className="transparent cursor-pointer appearance-none"
+        plainLook
+        cursor="pointer"
+        className="transparent"
         min={0}
         max={max}
         step={step}

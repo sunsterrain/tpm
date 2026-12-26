@@ -1,15 +1,13 @@
-import { tooltip } from "../../shared/ui/tooltip.ts";
+import { ProviderSettingsFrame } from "./ProviderSettingsCardElements.jsx";
 import { ProviderCardLayout } from "./ProviderCardLayout.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 
-import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
+import { SecretEditButton } from "./SecretEditButton.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
-import { secretEditButtonClasses } from "./providerSettingsConstants.ts";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { ProviderSettingsActionsMenu } from "./ProviderSettingsActionsMenu.jsx";
@@ -18,7 +16,6 @@ import { ProviderSettingsSecretEditButton } from "./ProviderSettingsSecretEditBu
 import { ProviderSettingsFieldToggle } from "./ProviderSettingsFieldToggle.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
@@ -100,39 +97,24 @@ export function ProviderSettingsCard({
     canClearSavedSetting || actionsMenu ? (
       <Row noShrink gap="1">
         {canClearSavedSetting ? (
-          <button
+          <SecretEditButton
             data-element-id="provider-settings-card-edit-button"
-            type="button"
             disabled={loading}
             onClick={() => onSettingFieldChange?.(matchingRequiredSetting.name, "")}
-            className={joinClassNames("shrink-0", secretEditButtonClasses)}
-            {...tooltip(
-              translate({
-                id: "ePK91l" /* Edit */,
-              }),
-            )}
-            aria-label={translate({
+            label={translate({
               id: "ePK91l" /* Edit */,
             })}
-          >
-            <EditPencilIcon className="w-5 h-5" />
-          </button>
+          />
         ) : null}
         {statusOrMenu ? <Box from="medium">{statusOrMenu}</Box> : null}
       </Row>
     ) : null;
   return (
-    <Column
-      as="form"
+    <ProviderSettingsFrame
       data-element-id="provider-settings-card-form"
       data-element-key={provider.id}
       onSubmit={onSubmit}
-      gap="2"
-      className={joinClassNames(
-        variant === "popup"
-          ? ""
-          : "rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-transparent",
-      )}
+      plain={variant === "popup"}
     >
       <ProviderCardLayout
         variant={variant}
@@ -144,7 +126,7 @@ export function ProviderSettingsCard({
         editActions={editActions}
       />
       {optionalSettings.length > 0 ? (
-        <div className={variant === "popup" ? "" : "md:ps-[198px]"}>
+        <Box psMd={variant === "popup" ? undefined : "198px"}>
           <ProviderSettingsCardAdvancedButton
             data-element-id="provider-settings-card-advanced-button"
             type="button"
@@ -178,13 +160,14 @@ export function ProviderSettingsCard({
               ))}
             </ProviderOptionalSettings>
           ) : null}
-        </div>
+        </Box>
       ) : null}
       {editing ? (
         <Row
           gap="2"
           mt="2"
-          className={joinClassNames(variant === "popup" ? "flex-row-reverse" : "md:ps-[198px]")}
+          direction={variant === "popup" ? "row-reverse" : undefined}
+          psMd={variant === "popup" ? undefined : "198px"}
           align="none"
         >
           <>
@@ -222,15 +205,10 @@ export function ProviderSettingsCard({
         </Row>
       ) : null}
       {error ? (
-        <Paragraph
-          tone="danger"
-          scale="sm"
-          mt="1"
-          className={joinClassNames(variant === "popup" ? "" : "md:ps-[198px]")}
-        >
+        <Paragraph tone="danger" scale="sm" mt="1" psMd={variant === "popup" ? undefined : "198px"}>
           {error}
         </Paragraph>
       ) : null}
-    </Column>
+    </ProviderSettingsFrame>
   );
 }

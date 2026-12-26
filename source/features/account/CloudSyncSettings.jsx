@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { CloudSyncStatusPanel } from "./CloudSyncStatusPanel.jsx";
 import { CloudStorageUsagePanel } from "./CloudStorageUsagePanel.jsx";
 import { CloudDataTypeTabs } from "./CloudDataTypeTabs.jsx";
@@ -84,8 +85,8 @@ export function CloudSyncSettings({
             {!syncLoading && syncError ? <ErrorMessage>{syncError}</ErrorMessage> : null}
             {syncDetails.unsyncedChats?.length ? (
               <WarningTriangleIconRow>
-                <SmallWarningTriangleIcon className="w-5 h-5 shrink-0 text-red-500" />
-                <div className="flex-1 min-w-[12rem]">
+                <SmallWarningTriangleIcon size="5" noShrink tone="red-500" />
+                <Box grow minWidth="12rem">
                   <Paragraph scale="sm" weight="semibold" tone="dangerInk">
                     <Trans
                       id="DoTv0a"
@@ -99,7 +100,7 @@ export function CloudSyncSettings({
                       id="b2Rfvo" /* Your local copies are still available. Review them and export a backup. */
                     />
                   </p>
-                </div>
+                </Box>
                 <SettingsCloudSyncReviewUnsyncedButton
                   data-element-id="settings-cloud-sync-review-unsynced-button"
                   type="button"
@@ -176,7 +177,7 @@ export function CloudSyncSettings({
                 >
                   <InlineRow gap="2">
                     <DarkIconBadge>
-                      <ShareNodesIcon className="w-3.5 h-3.5" />
+                      <ShareNodesIcon size="3.5" />
                     </DarkIconBadge>
                     <span>
                       <Trans id="4-XAJf" /* Shared Links */ />
@@ -192,7 +193,7 @@ export function CloudSyncSettings({
                 >
                   <InlineRow gap="2">
                     <DarkIconBadge>
-                      <TrashIcon className="w-3.5 h-3.5" />
+                      <TrashIcon size="3.5" />
                     </DarkIconBadge>
                     <span>
                       <Trans id="0TGy7N" /* Recently Deleted */ />

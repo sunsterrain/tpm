@@ -24,7 +24,7 @@ export function SpeechApiKeyField({
   return (
     <Stack space={space}>
       <FieldLabel weight="semibold" fixed>
-        <span className={apiKey ? "" : "text-red-500"}>{title}</span>: (
+        <Text tone={apiKey ? undefined : "error"}>{title}</Text>: (
         <TextLink
           data-element-id={`${elementIdPrefix}-register-link`}
           href={registerUrl}
@@ -53,7 +53,7 @@ export function SpeechApiKeyField({
           type="submit"
           disabled={isDisabled}
           gap="2"
-          className="flex-shrink-0"
+          shrinkNone
         >
           <span>
             <Trans id="hlKjs_" /* Check Key */ />

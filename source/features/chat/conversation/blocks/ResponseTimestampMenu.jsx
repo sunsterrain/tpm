@@ -11,7 +11,6 @@ import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import { Trans } from "@lingui/react";
 import { RefreshIcon } from "../../../../shared/icons/RefreshIcon.jsx";
 
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { MenuDotsIcon } from "../../../../shared/ui/icons/MenuDotsIcon.jsx";
 import {
   CopyMessage,
@@ -51,10 +50,10 @@ export function ResponseTimestampMenu({
           aria-label={_({
             id: "-nYs0G" /* Message actions */,
           })}
-          className={joinClassNames(
-            "dark:bg-slate-950 rounded-[9px] shadow -bottom-6 group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto",
-            open && "!opacity-100 !pointer-events-auto",
-          )}
+          rounded="9px"
+          shadow="base"
+          bottom="-6"
+          open={open}
         >
           {showTimestamp && (message.createdAt || message.updatedAt) && (
             <ResponseTimestampDetails
@@ -83,7 +82,7 @@ export function ResponseTimestampMenu({
                 onRegenerateMessage?.(message);
               }}
             >
-              <RefreshIcon className="w-5 h-5 shrink-0" />
+              <RefreshIcon size="5" noShrink />
             </RegenerateMessage>
           ) : null}
           {isChatFeatureEnabled("messageActions.edit", chatFeatures) &&
@@ -107,7 +106,7 @@ export function ResponseTimestampMenu({
               onClick={() => onEditMessage(index)}
               disabled={editDisabled}
             >
-              <EditPencilIcon className="w-5 h-5 shrink-0" />
+              <EditPencilIcon size="5" noShrink />
             </EditMessage>
           ) : null}
           {isChatFeatureEnabled("messageActions.copy", chatFeatures) &&
@@ -139,7 +138,7 @@ export function ResponseTimestampMenu({
               padding={isCopied ? "chip" : undefined}
               w={isCopied ? "fit" : "9"}
             >
-              <OverlappingSquaresIcon className="w-5 h-5 shrink-0" />
+              <OverlappingSquaresIcon size="5" noShrink />
               {isCopied ? (
                 <span>
                   <Trans id="PiH3UR" /* Copied! */ />

@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import {
   VariableRow,
@@ -27,7 +28,10 @@ export function PromptCardSummary({
   const { numVars, numAgents, numQueue } = countPromptParts(prompt.prompt);
   return (
     <SplitRow gap="4">
-      <VariableRow className={promptListLayout === "list" ? "sm:w-auto sm:justify-start" : ""}>
+      <VariableRow
+        justifySm={promptListLayout === "list" ? "start" : undefined}
+        wSm={promptListLayout === "list" ? "auto" : undefined}
+      >
         <PromptCardTitle>
           {prompt.titleMsg ? i18n._(prompt.titleMsg) : prompt.title}
         </PromptCardTitle>
@@ -45,9 +49,9 @@ export function PromptCardSummary({
         >
           <FavoritePromptButton prompt={prompt} toggleFavorite={toggleFavorite} />
           {prompt.isOrgPrompt ? null : <OwnPromptActions {...ownActions} />}
-          <div className="ms-2">
+          <Box ms="2">
             <UsePromptButton prompt={prompt} applyPrompt={applyPrompt} />
-          </div>
+          </Box>
         </PromptLibraryPromptRowActionsPanel>
       ) : null}
     </SplitRow>

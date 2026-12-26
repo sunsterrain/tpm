@@ -1,6 +1,5 @@
+import { AgentPinToggle } from "./PinAgentButtonElements.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { AgentsCardPinButton } from "./StaticCategoryNavigationElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { isAgentPinned } from "./agents.ts";
 import { i18n } from "@lingui/core";
 import { PinFilledIcon } from "../../shared/icons/PinFilledIcon.jsx";
@@ -15,18 +14,13 @@ export function PinAgentButton({
   setPinnedCharacterOrder,
 }) {
   return (
-    <AgentsCardPinButton
+    <AgentPinToggle
       data-element-id="agents-card-pin-button"
       data-element-key={character.id}
-      className={joinClassNames(
-        "disabled:select-none",
-        isAgentPinned({
-          character,
-          characterSettings,
-        })
-          ? "text-blue-500 opacity-100"
-          : "text-gray-400 hover:text-black dark:hover:text-white",
-      )}
+      pinned={isAgentPinned({
+        character,
+        characterSettings,
+      })}
       id={`pin-character-${character.id}`}
       onClick={(event) => {
         let pinned;
@@ -86,10 +80,10 @@ export function PinAgentButton({
         character,
         characterSettings,
       }) ? (
-        <PinFilledIcon className="w-[18px] h-[18px]" />
+        <PinFilledIcon size="18px" />
       ) : (
-        <PinOutlineIcon className="w-[18px] h-[18px]" />
+        <PinOutlineIcon size="18px" />
       )}
-    </AgentsCardPinButton>
+    </AgentPinToggle>
   );
 }

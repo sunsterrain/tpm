@@ -1,3 +1,5 @@
+import { SidebarTopArea } from "./SidebarBeginningPartElements.jsx";
+import { Box } from "../../../shared/ui/Box.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { SelectedChatsActionBar } from "./SelectedChatsActionBar.jsx";
 import { SidebarNewChatRow } from "./SidebarNewChatRow.jsx";
@@ -19,7 +21,6 @@ import { Text } from "../../../shared/ui/Text.jsx";
 
 import { Row } from "../../../shared/ui/Row.jsx";
 import { WrappingRow } from "../../../shared/ui/WrappingRow.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.jsx";
 import {
@@ -62,15 +63,10 @@ export function SidebarBeginningPart({
   setIsConfirmingBulkDelete,
 }) {
   return (
-    <div className="flex-shrink-0">
-      <div
+    <Box shrinkNone>
+      <SidebarTopArea
         data-element-id="sidebar-beginning-part"
-        className={joinClassNames(
-          resolvedSidebarTheme === "always-dark"
-            ? "bg-[--workspace-color]"
-            : "bg-slate-100 dark:bg-[--workspace-color]",
-          "p-2 space-y-3",
-        )}
+        alwaysDark={resolvedSidebarTheme === "always-dark"}
       >
         <SidebarNewChatRow
           startNewChat={startNewChat}
@@ -87,12 +83,7 @@ export function SidebarBeginningPart({
             setSearchText={setSearchText}
             resolvedSidebarTheme={resolvedSidebarTheme}
           />
-          <div
-            className={joinClassNames(
-              "opacity-100 w-auto",
-              "flex items-center shrink-0 transition-all",
-            )}
-          >
+          <Row noShrink transition="all" opacity="full" w="auto">
             {isSelecting ? (
               <SidebarThemedIconButton
                 onClick={stopSelecting}
@@ -133,7 +124,7 @@ export function SidebarBeginningPart({
               selectedOption={selectedChatSortOption}
               setSelectedOption={setSelectedChatSortOption}
             />
-          </div>
+          </Row>
         </SearchChatsSection>
         {tags.length > 0 || selectedModelIDs.length > 0 ? (
           <WrappingRow gap="2" align="center">
@@ -171,7 +162,7 @@ export function SidebarBeginningPart({
                   key={selectedModelID}
                 >
                   <Text truncate>{matchingModel?.title || selectedModelID}</Text>
-                  <CloseIcon className="w-3 h-3 shrink-0" />
+                  <CloseIcon size="3" noShrink />
                 </SidebarModelFilterButton>
               );
             })}
@@ -209,7 +200,7 @@ export function SidebarBeginningPart({
             />
           </Row>
         )}
-      </div>
-    </div>
+      </SidebarTopArea>
+    </Box>
   );
 }

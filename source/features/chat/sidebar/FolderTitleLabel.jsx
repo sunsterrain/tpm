@@ -38,11 +38,8 @@ export function FolderTitleLabel({
           })}
       </span>
       <FolderChatCount
-        className={
-          resolvedSidebarTheme === "always-dark"
-            ? "text-white/70 bg-white/10"
-            : "text-slate-900/70 bg-slate-900/10 dark:bg-white/10 dark:text-white/70"
-        }
+        tone={resolvedSidebarTheme === "always-dark" ? "white/70" : "slate-900/70 | white/70"}
+        fill={resolvedSidebarTheme === "always-dark" ? "whiteGlass" : "slateGlass"}
       >
         {folder.childrenCount ?? 0}
       </FolderChatCount>
@@ -60,7 +57,7 @@ export function FolderTitleLabel({
           {model ? <ModelAndProviderIcons model={model} size="extra-small" /> : null}
           {folder.settings?.systemMessage?.length ? (
             <DocumentIcon
-              className="w-4 h-4"
+              size="4"
               aria-label={i18n._({
                 id: "nH6IjX" /* Defined system messages */,
               })}
@@ -68,7 +65,7 @@ export function FolderTitleLabel({
           ) : null}
           {folder.settings?.files?.length ? (
             <PaperclipIcon
-              className="w-4 h-4"
+              size="4"
               aria-label={i18n._({
                 id: "2_fy8w" /* Attached files */,
               })}

@@ -3,7 +3,6 @@ import {
   RightToLeftLayoutUtilities,
   isRtlDocument,
 } from "../../../i18n/RightToLeftLayoutUtilities.ts";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Transition } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { useEffect, useRef, useState } from "react";
@@ -82,10 +81,15 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             ? `${clampedWidth}px`
             : "min(50cqw,var(--panel-max-width))",
         }}
-        className={joinClassNames(
-          "transition-[width,flex-basis,opacity,transform] ease-in-out motion-reduce:duration-0 w-[min(100%,var(--panel-max-width))] lg:relative lg:z-20 lg:block lg:w-0 lg:basis-[var(--panel-width)] data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0",
-          width !== null ? "!transition-none select-none" : "",
-        )}
+        transition="width,flex-basis,opacity,transform"
+        w="min(100%,var(--panel-max-width))"
+        ease="in-out"
+        positionLg="relative"
+        layerLg="20"
+        displayLg="block"
+        wLg="0"
+        basisLg="var(--panel-width)"
+        resizing={width !== null}
       >
         <ChatRightPanelResizeButton
           data-element-id="chat-right-panel-resize-button"
@@ -149,7 +153,7 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           }}
         />
         {width !== null ? <PanelResizeHandle aria-hidden="true" /> : null}
-        <Stack fullHeight fullWidth className="lg:w-[var(--panel-width)]">
+        <Stack fullHeight fullWidth wLg="var(--panel-width)">
           {panelContent?.children}
         </Stack>
       </ChatRightPanelFrame>

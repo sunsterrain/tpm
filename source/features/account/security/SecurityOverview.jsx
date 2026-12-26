@@ -1,12 +1,7 @@
+import { SecurityActionsRow } from "./SecurityOverviewElements.jsx";
+import { Button } from "../../../shared/ui/Button.jsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import {
-  MUTED_TEXT_CLASS,
-  ERROR_NOTICE_CLASS,
-  FIELD_LABEL_CLASS,
-  DANGER_LINK_CLASS,
-} from "../../../shared/ui/AccountFormStyles.ts";
 import { MutedText } from "../../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -39,13 +34,7 @@ function SecurityOverviewContent({
 }) {
   if (errorMessage)
     return (
-      <Stack
-        role="alert"
-        layout="row"
-        align="start"
-        gap="2"
-        className={joinClassNames(ERROR_NOTICE_CLASS)}
-      >
+      <Stack role="alert" layout="row" align="start" gap="2" surface="errorNotice">
         <InlineWarningIcon />
         <Stack minZero grow>
           <div>{errorMessage}</div>
@@ -76,7 +65,8 @@ function SecurityOverviewContent({
             data-step-heading={true}
             tabIndex={-1}
             scale="base"
-            className={joinClassNames("outline-none", FIELD_LABEL_CLASS)}
+            look="fieldLabel"
+            outline="none"
           >
             <Trans id="EIU345" /* Two-factor authentication */ />
           </Heading>
@@ -89,7 +79,7 @@ function SecurityOverviewContent({
             {recoveryCodes}
           </SecurityMethodList>
         ) : (
-          <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+          <Paragraph mt="1" look="muted">
             {canAddPasskeyHere ? (
               <Trans
                 id="Wk2T67" /* Add a second step when you log in: a passkey or a code from an authenticator app. */
@@ -101,26 +91,22 @@ function SecurityOverviewContent({
             )}
           </Paragraph>
         )}
-        <WrappingRow
-          align="center"
-          gap="3"
-          className={joinClassNames(
-            isMfaEnabled ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10" : "mt-4",
-          )}
-        >
+        <SecurityActionsRow isMfaEnabled={isMfaEnabled}>
           {isMfaEnabled && isMfaSatisfied ? (
             <MutedText as="p" data-element-id="user-security-required-note">
               <Trans id="t-edqY" /* Your workspace requires 2FA, so it can't be turned off. */ />
             </MutedText>
           ) : isMfaEnabled ? (
-            <button
+            <Button
               type="button"
               data-element-id="user-security-turn-off-button"
-              className={joinClassNames(DANGER_LINK_CLASS, "-my-2.5 py-2.5")}
+              variant="dangerLink"
+              py="2.5"
+              my="-2.5"
               onClick={onTurnOff}
             >
               <Trans id="hY1AcQ" /* Turn off 2FA */ />
-            </button>
+            </Button>
           ) : (
             <ThemedButton
               data-element-id="user-security-set-up-button"
@@ -130,7 +116,7 @@ function SecurityOverviewContent({
               <Trans id="TqD3H5" /* Set up 2FA */ />
             </ThemedButton>
           )}
-        </WrappingRow>
+        </SecurityActionsRow>
       </div>
     );
   return (
@@ -173,7 +159,7 @@ export function SecurityOverview({
           layout="row"
           gap="2"
           mb="3"
-          className={joinClassNames(MUTED_TEXT_CLASS)}
+          look="muted"
         >
           <LoadingSpinner />
           <Trans id="PbR51_" /* Finishing your last request… */ />

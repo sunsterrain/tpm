@@ -1,23 +1,19 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { ComboboxSearchPanel } from "../../shared/ui/menus/ComboboxSearchPanel.jsx";
+import { ComboboxListOption } from "../../shared/ui/menus/ComboboxListOption.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.ts";
 import { useUserCharacters } from "./useUserCharacters.ts";
-import { Combobox, ComboboxOption } from "@headlessui/react";
+import { Combobox } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { CenteredMutedText } from "./ui/CenteredMutedText.jsx";
-import { OptionList } from "../../shared/ui/OptionList.jsx";
-import { ComboboxInputFrame } from "../../shared/ui/layout/ComboboxInputFrame.jsx";
 import { ComboboxOptionDescription } from "../../shared/ui/layout/ComboboxOptionDescription.jsx";
 import { ComboboxOptionTitle } from "../../shared/ui/layout/ComboboxOptionTitle.jsx";
-import { ComboboxSearchField } from "../../shared/ui/fields/ComboboxSearchField.jsx";
-import { ComboboxSearchIcon } from "../../shared/ui/icons/ComboboxSearchIcon.jsx";
 
 export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
   const [inputText, setInputText] = useState("");
@@ -103,80 +99,49 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
     >
       {({ activeOption }) => (
         <Column antialiased gap="2">
-          <ComboboxInputFrame>
-            <ComboboxSearchField
-              data-element-id="agents-combobox-search-input"
-              type="search"
-              onChange={(event) => {
-                setInputText(event.target.value);
-              }}
-              placeholder={i18n._({
-                id: "4IdIIf" /* Search AI agents... */,
-              })}
-              onKeyDownCapture={(event) => {
-                if (event.key === "Escape") {
-                  resetSearch();
-                }
-                if (event.key === "Backspace" && inputText.length === 0) {
-                  resetSearch({
-                    reset: true,
-                  });
-                }
-              }}
-              ref={comboboxInputRef}
-            />
-            <ComboboxSearchIcon aria-hidden="true" />
-          </ComboboxInputFrame>
-          <Stack scrollbar className="h-48" overflow="auto">
-            <OptionList
-              data-element-id="agents-combobox-list"
-              as="div"
-              static={true}
-              textSize="fine"
-              padding="y1"
-              width="full"
-              quiet
-            >
-              <div>
-                {visibleCharacters.characters.map((character) => (
-                  <ComboboxOption
-                    data-element-id="agents-combobox-item"
-                    data-element-key={character.id}
-                    as="div"
-                    className={({ focus }) =>
-                      joinClassNames(
-                        "p-2 cursor-default select-none rounded-xl",
-                        focus && "bg-slate-900/10 transition-colors dark:bg-white/20",
-                      )
-                    }
-                    value={character}
-                    key={character.id}
-                  >
-                    <Row justify="start" textAlign="start" gap="2">
-                      <ResolvedImageAndCharacterAvatar size="rounded-small" character={character} />
-                      <ComboboxOptionTitle>{character.title}</ComboboxOptionTitle>
-                      <ComboboxOptionDescription>{character.description}</ComboboxOptionDescription>
-                    </Row>
-                  </ComboboxOption>
-                ))}
-                {matchingCharacters.length === 0 ? (
-                  <CenteredMutedText>
-                    <Trans id="2Pl7Xj" /* No AI agents found */ />
-                  </CenteredMutedText>
-                ) : null}
-                {visibleCharacters.hiddenCount > 0 ? (
-                  <CenteredMutedText>
-                    {i18n._({
-                      id: "yN4Oln" /* {0} more AI agents hidden... */,
-                      values: {
-                        0: visibleCharacters.hiddenCount,
-                      },
-                    })}
-                  </CenteredMutedText>
-                ) : null}
-              </div>
-            </OptionList>
-          </Stack>
+          <ComboboxSearchPanel
+            elementIDPrefix="agents-combobox"
+            placeholder={i18n._({
+              id: "4IdIIf" /* Search AI agents... */,
+            })}
+            searchText={inputText}
+            onSearch={setInputText}
+            onClose={resetSearch}
+            inputRef={comboboxInputRef}
+          >
+            <div>
+              {visibleCharacters.characters.map((character) => (
+                <ComboboxListOption
+                  data-element-id="agents-combobox-item"
+                  data-element-key={character.id}
+                  padded
+                  value={character}
+                  key={character.id}
+                >
+                  <Row justify="start" textAlign="start" gap="2">
+                    <ResolvedImageAndCharacterAvatar size="rounded-small" character={character} />
+                    <ComboboxOptionTitle>{character.title}</ComboboxOptionTitle>
+                    <ComboboxOptionDescription>{character.description}</ComboboxOptionDescription>
+                  </Row>
+                </ComboboxListOption>
+              ))}
+              {matchingCharacters.length === 0 ? (
+                <CenteredMutedText>
+                  <Trans id="2Pl7Xj" /* No AI agents found */ />
+                </CenteredMutedText>
+              ) : null}
+              {visibleCharacters.hiddenCount > 0 ? (
+                <CenteredMutedText>
+                  {i18n._({
+                    id: "yN4Oln" /* {0} more AI agents hidden... */,
+                    values: {
+                      0: visibleCharacters.hiddenCount,
+                    },
+                  })}
+                </CenteredMutedText>
+              ) : null}
+            </div>
+          </ComboboxSearchPanel>
         </Column>
       )}
     </Combobox>

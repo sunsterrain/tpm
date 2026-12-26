@@ -1,7 +1,4 @@
-import { tooltip } from "../../shared/ui/tooltip.ts";
-import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.jsx";
-import { secretEditButtonClasses } from "./providerSettingsConstants.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { SecretEditButton } from "./SecretEditButton.jsx";
 import { maskSecret } from "./ProviderCatalog.ts";
 import { useLingui } from "@lingui/react";
 import { useEffect, useRef } from "react";
@@ -31,24 +28,16 @@ export function ProviderSettingsSecretEditButton({
     <SavedSecretRow>
       <MaskedSecretText dir="ltr">{maskSecret(savedValue)}</MaskedSecretText>
       {showEditButton ? (
-        <button
+        <SecretEditButton
           data-element-id="provider-settings-secret-edit-button"
           data-element-key={setting.name}
-          type="button"
+          pullsToEdge
           disabled={disabled}
           onClick={() => onChange("")}
-          className={joinClassNames("shrink-0 -me-2", secretEditButtonClasses)}
-          {...tooltip(
-            _({
-              id: "ePK91l" /* Edit */,
-            }),
-          )}
-          aria-label={_({
+          label={_({
             id: "ePK91l" /* Edit */,
           })}
-        >
-          <EditPencilIcon className="w-5 h-5" />
-        </button>
+        />
       ) : null}
     </SavedSecretRow>
   ) : (

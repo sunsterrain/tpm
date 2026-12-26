@@ -32,7 +32,7 @@ export function LandingPromotionDialog({ open, onClosed, setOpen, renderBanner }
         >
           <LandingDialogBackdrop className="bg-opacity-60" />
         </TransitionChild>
-        <ContainerBox className="antialiased fixed inset-0">
+        <ContainerBox position="fixed" antialiased edges="all">
           <LandingDialogFrame>
             <TransitionChild
               as={Fragment}

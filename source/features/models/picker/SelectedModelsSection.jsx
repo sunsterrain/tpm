@@ -57,7 +57,7 @@ export function SelectedModelsSection({
                   },
                 })}
               >
-                <MinusIcon className="w-4 h-4" />
+                <MinusIcon size="4" />
               </ModelSelectionIconButton>
             ) : null}
           </Row>

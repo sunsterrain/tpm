@@ -1,10 +1,11 @@
+import { ComposerIconButton } from "../../../shared/ui/buttons/ComposerIconButton.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { keyboardShortcuts as defaultKeyboardShortcuts } from "../../settings/settingsDefaults.ts";
 import { useKeyboardShortcut } from "../useKeyboardShortcut.ts";
 import { i18n } from "@lingui/core";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.ts";
 
-export function SearchShortcutButton({ children, className, setOpen }) {
+export function SearchShortcutButton({ children, setOpen }) {
   const [keyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);
   useKeyboardShortcut(
     `mod+${keyboardShortcuts.search}`,
@@ -18,12 +19,11 @@ export function SearchShortcutButton({ children, className, setOpen }) {
     },
   );
   return (
-    <button
+    <ComposerIconButton
       data-element-id="search-shortcut-button"
       aria-label={i18n._({
         id: "BLJI-6" /* Open chat shortcuts */,
       })}
-      className={className}
       onClick={() => setOpen(true)}
       {...tooltip(
         i18n._({
@@ -32,6 +32,6 @@ export function SearchShortcutButton({ children, className, setOpen }) {
       )}
     >
       {children}
-    </button>
+    </ComposerIconButton>
   );
 }

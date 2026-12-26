@@ -1,3 +1,4 @@
+import { Button } from "../../../shared/ui/Button.jsx";
 import { TagInputTagItem } from "../PromptTagsInputElements.jsx";
 
 export function EditableTag({ tag, setTagName, updateTags, index, inputRef, _ }) {
@@ -15,14 +16,16 @@ export function EditableTag({ tag, setTagName, updateTags, index, inputRef, _ })
       })}
     >
       <span>{tag.name}</span>
-      <button
+      <Button
         data-element-id="tag-input-tag-delete-button"
         type="button"
         onClick={(event) => {
           event.stopPropagation();
           updateTags(index);
         }}
-        className="text-gray-500 hover:text-red-500 focus:text-red-500 focus:outline-none"
+        tone="captionGray"
+        focusOutline="none"
+        className="hover:text-red-500 focus:text-red-500"
         aria-label={_({
           id: "w61W3L" /* Remove {0} */,
           values: {
@@ -31,7 +34,7 @@ export function EditableTag({ tag, setTagName, updateTags, index, inputRef, _ })
         })}
       >
         ✕
-      </button>
+      </Button>
     </TagInputTagItem>
   );
 }

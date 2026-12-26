@@ -87,7 +87,8 @@ export function AgentLibraryHeader({
                     data-element-id="create-chatacter"
                     onClick={() => setShowAddCharacter(true)}
                     fullWidth
-                    className="flex-grow self-stretch"
+                    alignSelf="stretch"
+                    growWide
                   >
                     <span>
                       <Trans id="1DAtaq" /* Create AI agent */ />

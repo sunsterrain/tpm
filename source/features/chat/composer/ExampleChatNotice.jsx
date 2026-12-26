@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { Trans } from "@lingui/react";
@@ -7,7 +8,7 @@ import { PrimaryPillButton } from "../ui/PrimaryPillButton.jsx";
 export function ExampleChatNotice({ onNewChatRequested }) {
   return (
     <Stack textAlign="center" my="8">
-      <hr className="my-10" />
+      <Box as="hr" my="10" />
       <Text as="div" scale="sm" tone="captionGray">
         <Trans id="vBSaD3" /* This is an example chat for demonstration purposes */ />
       </Text>

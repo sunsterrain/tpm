@@ -98,7 +98,7 @@ export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, on
       position="top"
       showCloseButton={false}
     >
-      <Column className="h-[80vh]">
+      <Column h="80vh">
         <ChatSnapshotColumn>
           <Stack minZero>
             <Heading scale="lg" weight="semibold">
@@ -122,7 +122,7 @@ export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, on
               }}
               disabled={!chat}
             >
-              <RefreshIcon className="w-4 h-4" />
+              <RefreshIcon size="4" />
               <Text hidden from="smallInline">
                 <Trans id="EHhaDa" /* Restore as new chat */ />
               </Text>
@@ -135,7 +135,7 @@ export function ChatSnapshotViewerDialog({ open, setOpen, chatID, snapshotID, on
               theme="transparent"
               onClick={() => setOpen(false)}
             >
-              <CloseIcon className="w-4 h-4" />
+              <CloseIcon size="4" />
               <Trans id="yz7wBu" /* Close */ />
             </ThemedButton>
           </Row>

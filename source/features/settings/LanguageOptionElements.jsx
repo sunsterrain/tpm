@@ -3,7 +3,7 @@ import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 
-export function LanguageOptionFrame(props) {
+export function LanguageOptionFrame({ selected, ...props }) {
   return (
     <Button
       rounded="xl"
@@ -20,6 +20,11 @@ export function LanguageOptionFrame(props) {
       outlineWidth="2"
       px="2.5"
       minWidthNone
+      className={
+        selected
+          ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:border-blue-500 dark:bg-blue-500/10 dark:ring-blue-500"
+          : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/5"
+      }
       {...props}
     />
   );

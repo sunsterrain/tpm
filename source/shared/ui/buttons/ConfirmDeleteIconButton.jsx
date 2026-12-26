@@ -22,7 +22,7 @@ export function ConfirmDeleteIconButton({ tooltipText, iconLabel, ...props }) {
       {...props}
     >
       <DeleteIconSlot aria-label={iconLabel} {...tooltip(tooltipText)}>
-        <TrashIcon className="h-[18px] w-[18px]" />
+        <TrashIcon size="18px" />
       </DeleteIconSlot>
     </ConfirmationButton>
   );

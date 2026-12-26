@@ -20,7 +20,7 @@ export function findOrphans(sourceDir) {
   const all = new Set([...modules, ...pages]);
   const resolve = (from, spec) => {
     const base = path.normalize(path.join(path.dirname(from), spec));
-    for (const c of [base, base + ".tsx", base + ".ts", base + ".jsx", base + ".js", path.join(base, "index.jsx"), path.join(base, "index.js")])
+    for (const c of [base, base + ".tsx", base + ".ts", base + ".jsx", base + ".js", base + ".d.ts", path.join(base, "index.jsx"), path.join(base, "index.js"), path.join(base, "index.d.ts")])
       if (all.has(c)) return c;
     if (/\.(json|css)$/.test(spec) && fs.existsSync(base)) return null;
     return undefined;
@@ -61,7 +61,8 @@ export function findOrphans(sourceDir) {
       },
     });
   }
-  const orphans = modules.filter((m) => !seen.has(m)).map((m) => path.relative(root, m)).sort();
+  // Declaration files hold no running code. TypeScript finds them by itself, so nothing has to import them.
+  const orphans = modules.filter((m) => !m.endsWith(".d.ts") && !seen.has(m)).map((m) => path.relative(root, m)).sort();
   return { total: modules.length, reached: [...seen].filter((s) => modules.includes(s)).length, orphans, unresolved, computed: [...new Set(computed)] };
 }
 

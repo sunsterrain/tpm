@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { CopyContentButton } from "../../shared/ui/CopyContentButton.jsx";
 import { ImageContentBlock } from "../chat/conversation/ImageContentBlock.jsx";
 import { Trans } from "@lingui/react";
@@ -34,9 +35,9 @@ export function ToolboxInputDetails({ input, language }) {
         <ToolboxSessionDetails>
           {filteredAttachmentIDs.length ? (
             <>
-              <dt className={dtClassName}>
+              <Box as="dt" tone="grayMuted">
                 <Trans id="sER-bs" /* Files */ />
-              </dt>
+              </Box>
               <ToolboxChipList>
                 {filteredAttachmentIDs.map((attachmentID) => (
                   <ImageContentBlock attachmentID={attachmentID} inline={true} key={attachmentID} />
@@ -46,13 +47,13 @@ export function ToolboxInputDetails({ input, language }) {
           ) : null}
           {packageNames.length ? (
             <>
-              <dt className={dtClassName}>
+              <Box as="dt" tone="grayMuted">
                 {language === "python" ? (
                   <Trans id="IzOaIb" /* Packages */ />
                 ) : (
                   <Trans id="o2Ucvk" /* Libraries */ />
                 )}
-              </dt>
+              </Box>
               <ToolboxChipList>
                 {packageNames.map((item) => (
                   <ToolboxCodeChip key={item}>{item}</ToolboxCodeChip>
@@ -62,9 +63,9 @@ export function ToolboxInputDetails({ input, language }) {
           ) : null}
           {typeof input.session_id == "string" && input.session_id ? (
             <>
-              <dt className={dtClassName}>
+              <Box as="dt" tone="grayMuted">
                 <Trans id="CqO9qC" /* Session */ />
-              </dt>
+              </Box>
               <ToolboxSessionValue>{input.session_id}</ToolboxSessionValue>
             </>
           ) : null}

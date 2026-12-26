@@ -44,7 +44,7 @@ export function FileFilterRow(props) {
   );
 }
 
-export function ChatFilesFilterButton(props) {
+export function ChatFilesFilterButton({ isSelected, ...props }) {
   return (
     <Button
       rounded="full"
@@ -55,6 +55,11 @@ export function ChatFilesFilterButton(props) {
       wrap="nowrap"
       outlineOffset
       outlineColor="blueBright"
+      className={
+        isSelected
+          ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+          : "text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:hover:text-white dark:bg-gray-700 dark:hover:bg-gray-600"
+      }
       {...props}
     />
   );

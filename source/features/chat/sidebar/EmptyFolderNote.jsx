@@ -1,7 +1,6 @@
 import { FolderDepthLines } from "./FolderDepthLines.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../../shared/ui/Column.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { EmptyFolderCenteredActions } from "./ChatFolderElements.jsx";
 
 /** Shown inside an open folder that has no chats. */
@@ -16,12 +15,10 @@ export function EmptyFolderNote({ open, folder, compactStyle, resolvedSidebarThe
     >
       <FolderDepthLines depth={1} />
       <EmptyFolderCenteredActions
-        className={joinClassNames(
-          "h-10 border-dashed leading-normal",
-          resolvedSidebarTheme === "always-dark"
-            ? "text-slate-400 border-slate-600"
-            : "text-slate-500 border-slate-900/30 dark:text-slate-400 dark:border-slate-600",
-        )}
+        leading="normal"
+        h="10"
+        dashed
+        alwaysDark={resolvedSidebarTheme === "always-dark"}
       >
         <span>
           <Trans id="lUveJD" /* Empty folder */ />

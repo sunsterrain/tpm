@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { useEffect, useState } from "react";
 import { useChatUniqueTags } from "../history/chatListPreferences.ts";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
@@ -22,7 +23,7 @@ export function ChatTagsDialog({ chat, open, setOpen, onUpdateTags }) {
       size="lg"
     >
       <CurrentTagsRow>
-        <div className="grow">
+        <Box growToFill>
           <Paragraph mb="2" weight="medium">
             <Trans id="n6bA7l" /* Tags: */ />
           </Paragraph>
@@ -38,7 +39,7 @@ export function ChatTagsDialog({ chat, open, setOpen, onUpdateTags }) {
               suggestions={suggestions}
             />
           ) : null}
-        </div>
+        </Box>
       </CurrentTagsRow>
     </AppDialog>
   );

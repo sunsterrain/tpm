@@ -21,29 +21,29 @@ export function MessageSkeleton({ visible, className }) {
         <Stack px="2.5" py="2" key={changelogSkeletonRow.id}>
           <SplitRow align="start" gap="3">
             <Stack minZero grow>
-              <Row className="h-5">
-                <Text fullWidth className={joinClassNames("h-3", combinedClassName)} />
+              <Row h="5">
+                <Text fullWidth h="3" className={combinedClassName} />
               </Row>
-              <Row className="h-5">
-                <span
+              <Row h="5">
+                <Text
+                  h="3"
                   className={joinClassNames(
                     combinedClassName,
-                    "h-3",
                     changelogSkeletonRow.titleWidth,
                   )}
                 />
               </Row>
             </Stack>
-            <Row className="h-5" noShrink>
-              <span className={joinClassNames(combinedClassName, "h-2.5 w-9")} />
+            <Row h="5" noShrink>
+              <Text h="2.5" w="9" className={combinedClassName} />
             </Row>
           </SplitRow>
-          <Row mt="0.5" className="h-[18px]" gap="1.5">
-            <Text noShrink w="12" className={joinClassNames("h-4", combinedClassName)} />
-            <span
+          <Row mt="0.5" h="18px" gap="1.5">
+            <Text noShrink w="12" h="4" className={combinedClassName} />
+            <Text
+              h="2"
               className={joinClassNames(
                 combinedClassName,
-                "h-2",
                 changelogSkeletonRow.summaryWidth,
               )}
             />

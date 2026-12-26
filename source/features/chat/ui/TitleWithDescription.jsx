@@ -1,13 +1,8 @@
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { OptionDescriptionText, OptionTitleText } from "./TitleWithDescriptionElements.jsx";
 
 export const TitleWithDescription = ({ title, description, active }) => (
   <div>
-    <OptionTitleText className={joinClassNames(active && "!text-white")}>{title}</OptionTitleText>
-    {description && (
-      <OptionDescriptionText className={joinClassNames(active && "!text-gray-300")}>
-        {description}
-      </OptionDescriptionText>
-    )}
+    <OptionTitleText active={active}>{title}</OptionTitleText>
+    {description && <OptionDescriptionText active={active}>{description}</OptionDescriptionText>}
   </div>
 );

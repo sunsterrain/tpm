@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
+import { Box } from "../../../../shared/ui/Box.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { MessageItem } from "../MessageContent.jsx";
@@ -13,12 +13,21 @@ export function ClearContextDivider({
   onDeleteMessage,
 }) {
   return (
-    <div
+    <Box
       data-element-id="clear-context-divider"
       data-element-key={message.uuid}
-      className={joinClassNames(
-        "relative group response-block text-xs text-gray-400 text-center my-10 border-b border-gray-300 p-2 dark:border-zinc-700 dark:text-zinc-500 hover:bg-gray-50 dark:hover:bg-gray-900 mx-auto",
-      )}
+      hoverFill="gray-50 | gray-900"
+      position="relative"
+      padding="2"
+      textSize="xs"
+      textAlign="center"
+      mx="auto"
+      my="10"
+      borderBottom
+      group
+      tone="grayFaint"
+      line="medium"
+      className="response-block dark:border-zinc-700 dark:text-zinc-500"
       style={{
         maxWidth: contentWidth,
       }}
@@ -44,6 +53,6 @@ export function ClearContextDivider({
         message={message}
         onlyShowActions={["delete"]}
       />
-    </div>
+    </Box>
   );
 }

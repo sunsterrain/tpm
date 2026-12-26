@@ -1,7 +1,8 @@
+import { OnboardingBarFrame } from "./OnboardingChecklistElements.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import { OnboardingChecklistPanel } from "./OnboardingChecklistPanel.jsx";
 
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useSentFirstMessage, useDismissedOnboarding } from "../account/accountPreferences.ts";
 
 import { isWideViewport } from "../../shared/utils/browser.ts";
@@ -98,32 +99,25 @@ export function OnboardingChecklist({
   if (completedPercent >= 100) {
     return (
       <Stack padding="2">
-        <div
-          className={joinClassNames(
-            "rounded-xl p-4 space-y-4",
-            followsAppTheme
-              ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
-              : "text-white bg-[--workspace-color]",
-          )}
-        >
+        <OnboardingBarFrame followsAppTheme={followsAppTheme}>
           <Column align="center" justify="start" gap="2">
             <RoundIconSlot box="12" fill="green">
-              <CheckIcon className="w-8 h-8 text-white" />
+              <CheckIcon size="8" tone="white" />
             </RoundIconSlot>
             <Text scale="base" weight="bold">
               <Trans id="Ooe1lZ" /* Great job! You are now all set! */ />
             </Text>
           </Column>
-          <div
-            className={joinClassNames(
-              "text-sm text-center my-2",
-              followsAppTheme ? "text-slate-600 dark:text-slate-400" : "text-slate-400",
-            )}
+          <Box
+            textSize="sm"
+            textAlign="center"
+            my="2"
+            tone={followsAppTheme ? "body" : "slate-400"}
           >
             <Trans
               id="pcGj5q" /* Read our documentations to explore more awesome features of TypingMind, or click "Finish"... */
             />
-          </div>
+          </Box>
           <ResponsiveGrid columns={2} gap={2} mt="4">
             <OnboardingChecklistDocsLink
               data-element-id="onboarding-checklist-docs-link"
@@ -148,7 +142,7 @@ export function OnboardingChecklist({
               </span>
             </SmallPrimaryButton>
           </ResponsiveGrid>
-        </div>
+        </OnboardingBarFrame>
       </Stack>
     );
   }

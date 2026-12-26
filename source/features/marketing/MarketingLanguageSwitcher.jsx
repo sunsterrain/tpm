@@ -43,7 +43,7 @@ export function MarketingLanguageSwitcher({ tone = "light", anchor = "bottom end
               0: currentLanguage.nativeName,
             },
           })}
-          className={joinClassNames(languageSwitcherToneClasses[tone])}
+          className={languageSwitcherToneClasses[tone]}
         >
           {getLocaleFlag(currentLanguage.locale) ? (
             <LocaleFlag locale={currentLanguage.locale} size="small" />
@@ -51,15 +51,14 @@ export function MarketingLanguageSwitcher({ tone = "light", anchor = "bottom end
             <SmallGlobeIcon />
           )}
           <span>{currentLanguage.nativeName}</span>
-          <ChevronDownIcon className="h-3 w-3 shrink-0 opacity-70" />
+          <ChevronDownIcon size="3" noShrink fade="70" />
         </MarketingLanguageSwitcherButton>
         <MarketingLanguageSwitcherPanel
           data-element-id="marketing-language-switcher-panel"
           unmount={false}
-          className={joinClassNames(
-            "w-[min(360px,calc(100vw-2rem))] ring-1 ring-slate-200 bg-white",
-            dropdownAnchorClasses[anchor],
-          )}
+          ring="1"
+          w="min(360px,calc(100vw-2rem))"
+          className={joinClassNames("ring-slate-200 bg-white", dropdownAnchorClasses[anchor])}
         >
           <ResponsiveGrid
             as="ul"

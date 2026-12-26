@@ -1,7 +1,6 @@
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useLingui } from "@lingui/react";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Text } from "../../shared/ui/Text.jsx";
 import { SlidersIcon } from "../../shared/icons/SlidersIcon.jsx";
 import { SunIcon } from "../../shared/icons/SunIcon.jsx";
@@ -10,7 +9,7 @@ export function ModelIndicators({ showCustomParamsIndicator, showLimitsIndicator
   const { _ } = useLingui();
   if (showCustomParamsIndicator || showLimitsIndicator) {
     return (
-      <Row gap="2" className={joinClassNames(className)}>
+      <Row gap="2" className={className}>
         {showCustomParamsIndicator ? (
           <Text
             layout="inlineFlex"
@@ -22,7 +21,7 @@ export function ModelIndicators({ showCustomParamsIndicator, showLimitsIndicator
               }),
             )}
           >
-            <SlidersIcon className="h-3 w-3" />
+            <SlidersIcon size="3" />
           </Text>
         ) : null}
         {showLimitsIndicator ? (
@@ -36,7 +35,7 @@ export function ModelIndicators({ showCustomParamsIndicator, showLimitsIndicator
               }),
             )}
           >
-            <SunIcon className="h-3 w-3" />
+            <SunIcon size="3" />
           </Text>
         ) : null}
       </Row>

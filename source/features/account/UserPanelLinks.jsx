@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
@@ -11,7 +12,7 @@ export function UserPanelLinks({ hostConfig }) {
   return (
     <Stack padding="4">
       <SplitRow gap="2">
-        <div className="text-[11px] leading-4">
+        <Box textSize="fine" leading="4">
           <Stack tone="whiteFaint" weight="normal" textAlign="start">
             {hostConfig.hosted ? (
               hostConfig.brand
@@ -38,7 +39,7 @@ export function UserPanelLinks({ hostConfig }) {
             )}
           </Stack>
           {hostConfig.hosted ? (
-            <div className="text-white/50">
+            <Box tone="whiteFaint">
               <TextLink
                 data-element-id="user-panel-privacy-link"
                 variant="hoverUnderline"
@@ -123,7 +124,7 @@ export function UserPanelLinks({ hostConfig }) {
                   </>
                 )
               ) : null}
-            </div>
+            </Box>
           ) : (
             <Stack tone="whiteFaint" textAlign="start" weight="normal">
               <TextLink
@@ -163,7 +164,7 @@ export function UserPanelLinks({ hostConfig }) {
               </TextLink>
             </Stack>
           )}
-        </div>
+        </Box>
         <CenteredRow gap="2">
           {isChatFeatureEnabled("changeUILanguage", hostConfig.chatFeatures) ? (
             <LanguageButton />

@@ -112,7 +112,7 @@ export function PluginCatalogResults({
               <div>
                 {installedUUIDs.includes(plugin.uuid) ? (
                   <InstalledMark>
-                    <CheckIcon className="w-4 h-4" />
+                    <CheckIcon size="4" />
                   </InstalledMark>
                 ) : (
                   <StoreInstallButton

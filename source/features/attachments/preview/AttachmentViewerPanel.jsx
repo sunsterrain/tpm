@@ -1,3 +1,4 @@
+import { Button } from "../../../shared/ui/Button.jsx";
 import { AttachmentViewerTitle } from "./AttachmentViewerTitle.jsx";
 import { AttachmentPageNavigation } from "./AttachmentPageNavigation.jsx";
 import { AttachmentPreviewUnavailable } from "./AttachmentPreviewUnavailable.jsx";
@@ -8,11 +9,9 @@ import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.jsx";
 import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
-import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.ts";
 
 import { Stack } from "../../../shared/ui/Stack.jsx";
 
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import {
   AttachmentErrorMessage,
   AttachmentToolbar,
@@ -108,17 +107,20 @@ export function AttachmentViewerPanel({
             isDownloading={isDownloading}
           />
         ) : null}
-        <button
+        <Button
           data-element-id="attachment-viewer-close-button"
           type="button"
           onClick={onClose}
           aria-label={i18n._({
             id: "UHaz0_" /* Close attachment panel */,
           })}
-          className={joinClassNames(BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS, "w-9 shrink-0")}
+          variant="tabBase"
+          tabState="idle"
+          noShrink
+          w="9"
         >
-          <CloseIcon className="h-5 w-5" />
-        </button>
+          <CloseIcon size="5" />
+        </Button>
       </AttachmentToolbar>
       {downloadFailed ? (
         <AttachmentErrorMessage role="alert">

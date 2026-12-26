@@ -31,7 +31,7 @@ export function FolderActionsMenu({
         mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
         onClick={(event) => event.stopPropagation()}
       >
-        <MoreVerticalIcon className="w-4 h-4" />
+        <MoreVerticalIcon size="4" />
       </FolderMenuTrigger>
       <PopTransition>
         <FolderMenuPanel

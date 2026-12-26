@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { McpsStoreItem, McpStoreItemTitle } from "./McpStoreElements.jsx";
 import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -32,10 +33,13 @@ export function McpStoreItem({
         <Row justify="start" gap="4" fullWidth>
           <Stack shrinkNone>
             {getPluginIconUrl(server) ? (
-              <img
+              <Box
+                as="img"
                 src={getPluginIconUrl(server)}
                 alt={server.name}
-                className="w-10 h-10 rounded-lg object-contain"
+                box="10"
+                rounded="lg"
+                fit="contain"
                 onError={(event) => {
                   event.target.style.display = "none";
                 }}

@@ -177,7 +177,7 @@ export const SpeechPlayer = forwardRef(function (
     <PlayRow>
       {isPlaying ? null : (
         <InMessagePlayButton
-          icon={<PlayIcon className="w-[18px] h-[18px] shrink-0" />}
+          icon={<PlayIcon size="18px" noShrink />}
           data-element-id="in-message-play-button"
           onClick={playSpeech}
           type="submit"
@@ -207,7 +207,7 @@ export const SpeechPlayer = forwardRef(function (
           <ScreenReaderText>
             <Trans id="Tz0i8g" /* Settings */ />
           </ScreenReaderText>
-          <SettingsGearIcon className="w-5 h-5" />
+          <SettingsGearIcon size="5" />
         </AudioControlSettingsButton>
       ) : null}
     </PlayRow>

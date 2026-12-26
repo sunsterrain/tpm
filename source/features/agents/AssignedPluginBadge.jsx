@@ -1,8 +1,6 @@
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.jsx";
-import { smallLabelClasses } from "./ui/smallLabelClasses.ts";
 
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.jsx";
@@ -19,7 +17,12 @@ export function AssignedPluginBadge({
   return (
     <Box
       tone={available ? "strong" : "danger"}
-      className={joinClassNames(smallLabelClasses)}
+      layout="row"
+      align="center"
+      gap="1"
+      textSize="xs"
+      weight="semibold"
+      antialiased
       data-tooltip-id={tooltipID}
       tabIndex={available ? undefined : 0}
     >
@@ -28,7 +31,7 @@ export function AssignedPluginBadge({
           <PluginIcon plugin={assignedPlugin} />
         </Text>
       ) : (
-        <WarningTriangleIcon className="w-4 h-4" />
+        <WarningTriangleIcon size="4" />
       )}
       <span>{label}</span>
       {available ? null : (

@@ -1,6 +1,4 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { Trans } from "@lingui/react";
 
@@ -10,7 +8,7 @@ import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.jsx";
 export function MfaSessionExpiredPanel({ message, onStartOver }) {
   return (
     <div>
-      <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
+      <WarningAlert>
         <span>{message}</span>
       </WarningAlert>
       <ThemedButton

@@ -42,8 +42,20 @@ export function RecommendedConnectorTag(props) {
   );
 }
 
-export function ConnectorChoiceCard(props) {
-  return <Label layout="block" rounded="lg" bordered cursor="pointer" shadow="md" {...props} />;
+export function ConnectorChoiceCard({ selected, ...props }) {
+  return (
+    <Label
+      layout="block"
+      rounded="lg"
+      bordered
+      cursor="pointer"
+      shadow="md"
+      className={
+        selected ? "border-blue-500 ring-1 ring-blue-500" : "dark:border-zinc-600 border-gray-200"
+      }
+      {...props}
+    />
+  );
 }
 
 export function ConnectorChoiceHeader(props) {

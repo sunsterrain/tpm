@@ -1,12 +1,11 @@
+import { PlanExpandArrow } from "./PricingPlanItemElements.jsx";
 import { PricingPlanCards } from "./PricingPlanCards.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 
 import { LicenseGuarantees } from "./LicenseGuarantees.jsx";
 import { KeyIcon } from "../../shared/icons/KeyIcon.jsx";
-import { ArrowDownIcon } from "../../shared/icons/ArrowDownIcon.jsx";
 
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { PricingSaleHeadlinePanel } from "./PricingSaleHeadlinePanel.jsx";
 import { PlansRenderBuyButton } from "./PlansRenderBuyButton.jsx";
@@ -50,12 +49,14 @@ export function PricingPlanItem({
         <CenteredRow justifySm={showBranding ? "between" : undefined}>
           {showBranding ? (
             <PlanWordmark>
-              <img
+              <Box
+                as="img"
                 src="/logo.png"
                 alt="TypingMind"
                 width="100"
                 height="100"
-                className="h-7 w-7 rounded-lg"
+                box="7"
+                rounded="lg"
               />
               <Text scale="lg" weight="bold">
                 Typing
@@ -64,14 +65,16 @@ export function PricingPlanItem({
             </PlanWordmark>
           ) : null}
           <ReviewsRow>
-            <img
+            <Box
+              as="img"
               src="/assets/onboarding/four-half-stars-trustpilot.svg"
               alt={translate({
                 id: "QuiHOK" /* 4.6 stars */,
               })}
               width="512"
               height="96"
-              className="h-4 w-auto"
+              h="4"
+              w="auto"
             />
             <span>
               <Trans
@@ -97,7 +100,7 @@ export function PricingPlanItem({
           </ReviewsRow>
         </CenteredRow>
         <Stack space="2">
-          <DialogHeading scale="xl3" className="sm:text-4xl">
+          <DialogHeading scale="xl3" textSizeSm="4xl">
             <Trans id="Wc4YZZ" /* Get a lifetime license */ />
           </DialogHeading>
           <Box tone="bodyLight" textSize="base" textAlign="center">
@@ -124,7 +127,7 @@ export function PricingPlanItem({
               text="sm"
               theme="transparent"
             >
-              <KeyIcon className="w-3.5 h-3.5" />
+              <KeyIcon size="3.5" />
               <Trans id="aysBZ6" /* I already have a License Key */ />
             </ThemedButton>
           ) : null}
@@ -136,12 +139,7 @@ export function PricingPlanItem({
             aria-expanded={isExpanded}
             onClick={() => setIsExpanded((wasExpanded) => !wasExpanded)}
           >
-            <ArrowDownIcon
-              className={joinClassNames(
-                "w-4 h-4 transition-transform duration-300",
-                isExpanded ? "rotate-180" : "group-hover:translate-y-0.5 duration-200",
-              )}
-            />
+            <PlanExpandArrow expanded={isExpanded} />
             <Trans id="qCo0Wf" /* Compare all plan features */ />
           </ThemedButton>
         </WrappingRow>

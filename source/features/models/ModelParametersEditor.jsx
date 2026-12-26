@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { ContextLimitField } from "./ContextLimitField.jsx";
 import { GeminiSafetySettings } from "./GeminiSafetySettings.jsx";
 import { PromptCachingField } from "./PromptCachingField.jsx";
@@ -50,7 +51,7 @@ export function ModelParametersEditor({
     [supportedParameters],
   );
   return (
-    <fieldset disabled={readOnly} className="space-y-4">
+    <Box as="fieldset" disabled={readOnly} space="4">
       {supportedNames.has("contextLimit") && (
         <ContextLimitField
           contextLimit={contextLimit}
@@ -195,6 +196,6 @@ export function ModelParametersEditor({
           onPatchModelParameters={onPatchModelParameters}
         />
       ) : null}
-    </fieldset>
+    </Box>
   );
 }

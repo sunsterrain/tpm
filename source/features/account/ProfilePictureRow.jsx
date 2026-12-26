@@ -24,7 +24,7 @@ export function ProfilePictureRow({
         {selectedProfile.picURL ? (
           <CoverAvatarImage src={selectedProfile.picURL} alt={""} />
         ) : (
-          <UserOutlineIcon className="h-8 w-8" />
+          <UserOutlineIcon size="8" />
         )}
       </LargeAvatarTile>
       <Stack minZero grow space="2">
@@ -43,7 +43,8 @@ export function ProfilePictureRow({
               data-element-id="profile-setting-remove-image-button"
               type="button"
               disabled={isUploadingPicture}
-              className="disabled:text-neutral-400 disabled:hover:bg-transparent"
+              mutedText="light"
+              disabledFill="hoverClear"
               onClick={() => updateProfileField("picURL", "")}
             >
               <Trans id="t_YqKh" /* Remove */ />

@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.jsx";
@@ -31,7 +32,7 @@ function LibraryResultGroup({ title, elementId, type, items, highlighted }) {
 
 export function ChatSearchResults({ searchText, chatResults, libraryResults, matchingChats }) {
   return (
-    <div className="h-[300px] mt-2">
+    <Box mt="2" h="300px">
       {searchText.length < 2 ? (
         <Paragraph layout="center" tone="soft">
           <Trans id="4elSI1" /* Type 2 or more characters to search... */ />
@@ -115,6 +116,6 @@ export function ChatSearchResults({ searchText, chatResults, libraryResults, mat
           <Trans id="ow3fug" /* Nothing found */ />
         </Paragraph>
       )}
-    </div>
+    </Box>
   );
 }

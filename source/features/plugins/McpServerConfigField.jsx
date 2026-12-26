@@ -1,10 +1,10 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
 import { MCP_CONFIG_EXAMPLE } from "./pluginsHelpers.ts";
-import { INLINE_CODE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
 import { tryParseJson } from "../../shared/utils/data.ts";
 import { useLingui, Trans } from "@lingui/react";
@@ -14,7 +14,6 @@ import stableStringify from "fast-json-stable-stringify";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.jsx";
 
 export function McpServerConfigField({ details = {}, setDetails, variables, disabled }) {
@@ -71,10 +70,12 @@ export function McpServerConfigField({ details = {}, setDetails, variables, disa
               {":"}{" "}
               {variables.length
                 ? variables.map((variable) => (
-                    <code
-                      className={joinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
+                    <Text
+                      as="code"
+                      look="inlineCode"
+                      mx="0.5"
                       key={variable}
-                    >{`{${variable}}`}</code>
+                    >{`{${variable}}`}</Text>
                   ))
                 : _({
                     id: "DzGwzA" /* (No variables) */,
@@ -98,7 +99,9 @@ export function McpServerConfigField({ details = {}, setDetails, variables, disa
               setJson(MCP_CONFIG_EXAMPLE);
             }
           }}
-          className="flex items-end ms-auto"
+          layout="plainRow"
+          align="end"
+          ms="auto"
           disabled={disabled}
         >
           <Trans id="YWycwF" /* Fill example configuration */ />
@@ -120,7 +123,7 @@ export function McpServerConfigField({ details = {}, setDetails, variables, disa
       {stableStringify(parsedJson) !== stableStringify(details?.serverConfig || "") ? (
         <WrappingRow align="center" gap="2">
           <ThemedButton
-            icon={<CheckIcon className="w-4 h-4" />}
+            icon={<CheckIcon size="4" />}
             data-element-id="plugins-mcp-config-save-button"
             onClick={() => {
               setDetails({
@@ -142,7 +145,7 @@ export function McpServerConfigField({ details = {}, setDetails, variables, disa
             <Trans id="tfDRzk" /* Save */ />
           </ThemedButton>
           <ThemedButton
-            icon={<CloseIcon className="w-4 h-4" />}
+            icon={<CloseIcon size="4" />}
             data-element-id="plugins-mcp-config-discard-button"
             theme="light-slate"
             onClick={() => {

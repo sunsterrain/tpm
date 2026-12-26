@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { sharedLinkTypes, useSharedLinks } from "./useSharedLinks.jsx";
 import { ManageSharedLinksSelectionBar } from "./ManageSharedLinksSelectionBar.jsx";
 import { ManageSharedLinksTableHeader } from "./ManageSharedLinksTableHeader.jsx";
@@ -11,8 +12,6 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
-
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import { CenteredErrorNote } from "../../../shared/ui/layout/CenteredErrorNote.jsx";
 import { CenteredLoadingArea } from "../../../shared/ui/layout/CenteredLoadingArea.jsx";
@@ -65,12 +64,8 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 data-element-id="manage-shared-links-type-tab"
                 data-element-key={item.value}
                 onClick={() => setShareType(item.value)}
-                className={joinClassNames(
-                  "disabled:pointer-events-none",
-                  shareType === item.value
-                    ? "bg-blue-100 hover:bg-blue-200 text-black border-blue-500 dark:bg-gray-700 dark:text-white"
-                    : "bg-gray-100 hover:bg-gray-200 border-transparent dark:bg-gray-800 dark:text-gray-300 text-gray-700",
-                )}
+                disabledPointerEvents="none"
+                selected={shareType === item.value}
                 disabled={isLoading}
                 key={item.value}
               >
@@ -84,7 +79,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       </SharedLinksToolbar>
       {errorMessage && <CenteredErrorNote>{errorMessage}</CenteredErrorNote>}
       {links.length > 0 ? (
-        <div className={joinClassNames(isUpdating ? "opacity-70" : "")}>
+        <Box opacity={isUpdating ? "muted" : undefined}>
           <ManageSharedLinksSelectionBar
             selectedCount={selectedCount}
             isLoading={isLoading}
@@ -115,7 +110,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
               />
             </SharedLinksTable>
           </Stack>
-        </div>
+        </Box>
       ) : isLoading || errorMessage ? (
         errorMessage ? null : (
           <CenteredLoadingArea>

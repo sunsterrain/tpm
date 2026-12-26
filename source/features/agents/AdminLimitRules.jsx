@@ -2,8 +2,6 @@ import { AdminLimitRuleItem } from "./AdminLimitRuleItem.jsx";
 
 import { limitRuleTypeOptions, limitTimeUnits } from "./agentsPageHelpers.ts";
 import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
-import { LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { createLimitRule } from "../account/UsageLimitUtilities.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -50,7 +48,7 @@ export function AdminLimitRules({ rules, setRules, supportedLimitTypes, disabled
         />
       ))}
       <Button
-        icon={<PlusIcon className="w-4 h-4" />}
+        icon={<PlusIcon size="4" />}
         data-element-id="admin-limits-rule-add-button"
         type="button"
         disabled={disabled}
@@ -72,7 +70,7 @@ export function AdminLimitRules({ rules, setRules, supportedLimitTypes, disabled
         layout="inlineRow"
         gap="1"
         padding="y2"
-        className={joinClassNames(LINK_BUTTON_CLASS)}
+        variant="textLink"
       >
         <Trans id="O8tK4v" /* Add rule */ />
       </Button>

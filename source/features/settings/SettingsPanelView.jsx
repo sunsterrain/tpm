@@ -129,9 +129,9 @@ export function SettingsPanelView() {
       )}
       {isChatFeatureEnabled("multiModels", chatRuntimeContext.serverHostConfig?.chatFeatures) ? (
         <DisclosureGroup>
-          <summary className="cursor-pointer">
+          <Text as="summary" cursor="pointer">
             <Row gapX="2">
-              <CenteredRow w="10" className="h-6" shrinkNone>
+              <CenteredRow w="10" h="6" shrinkNone>
                 <SettingsPanelChevron width="16px" height="16px" />
               </CenteredRow>
               <FinalizeMultiModelResponsesSection>
@@ -147,7 +147,7 @@ export function SettingsPanelView() {
                 </Text>
               </FinalizeMultiModelResponsesSection>
             </Row>
-          </summary>
+          </Text>
           <NestedNote>
             <FinalizeInstructionField
               initialValues={finalizeResponseSettings}

@@ -1,6 +1,6 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { useTheme } from "../../application/useTheme.ts";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { BrandNameSection, BrandTaglineCard } from "./CustomBrandSectionContainerElements.jsx";
 
 export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
@@ -10,19 +10,22 @@ export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
       data-element-id="custom-brand-section-container"
       pb="6"
       px="6"
-      className={joinClassNames(align === "top" ? "pt-6" : "pt-[calc(50svh-200px)]")}
+      pt={align === "top" ? "6" : "calc(50svh-200px)"}
     >
       {hostConfig.bannerURL ? (
-        <img
+        <Box
+          as="img"
           src={(isDarkMode && hostConfig.darkBannerURL) || hostConfig.bannerURL}
           alt={hostConfig.brand}
           data-element-id="brand-banner"
-          className="max-w-[600px] w-full"
+          fullWidth
+          maxWidth="600px"
         />
       ) : (
         <div>
           <CenteredRow spaceX="2">
-            <img
+            <Box
+              as="img"
               src={
                 (isDarkMode && hostConfig.darkLogoURL) ||
                 hostConfig.logoURL ||
@@ -30,7 +33,9 @@ export function CustomBrandSectionContainer({ hostConfig, align = "top" }) {
               }
               alt={hostConfig.brand}
               data-element-id="brand-icon"
-              className="rounded-lg w-12 h-12 object-cover"
+              box="12"
+              rounded="lg"
+              fit="cover"
             />
             <BrandNameSection data-element-id="brand-name">
               <span>{hostConfig.brand}</span>

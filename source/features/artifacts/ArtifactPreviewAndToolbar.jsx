@@ -199,7 +199,7 @@ export function ArtifactPreviewAndToolbar({
       label: _({
         id: "EWPtMO" /* Code */,
       }),
-      icon: <CodeFileIcon className="w-4 h-4 shrink-0" />,
+      icon: <CodeFileIcon size="4" noShrink />,
       selected: isShowingCode,
       onClick: () => setIsShowingCode(true),
     },
@@ -214,11 +214,7 @@ export function ArtifactPreviewAndToolbar({
         : _({
             id: "NmPNJJ" /* Copy code */,
           }),
-      icon: isCopied ? (
-        <ArtifactCopiedIcon />
-      ) : (
-        <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
-      ),
+      icon: isCopied ? <ArtifactCopiedIcon /> : <OverlappingSquaresIcon size="4" noShrink />,
       onClick: () => {
         if (html !== null) {
           setIsCopied(true);
@@ -239,7 +235,7 @@ export function ArtifactPreviewAndToolbar({
           label: _({
             id: "N5skTB" /* Open in separate window */,
           }),
-          icon: <ExternalLinkIcon className="w-4 h-4 shrink-0" />,
+          icon: <ExternalLinkIcon size="4" noShrink />,
           onClick: () => {
             if (IS_TYPINGMIND_MAC_APP) {
               window.alert(
@@ -261,7 +257,7 @@ export function ArtifactPreviewAndToolbar({
           label: _({
             id: "P11XmC" /* Share artifact */,
           }),
-          icon: <LinkIcon className="w-4 h-4 shrink-0" />,
+          icon: <LinkIcon size="4" noShrink />,
           onClick: () =>
             onShareArtifact({
               source: data.source,
@@ -275,7 +271,7 @@ export function ArtifactPreviewAndToolbar({
           label: _({
             id: "xgss0e" /* Show in artifacts panel */,
           }),
-          icon: <SidePanelIcon className="w-4 h-4 shrink-0" />,
+          icon: <SidePanelIcon size="4" noShrink />,
           onClick: onPinArtifact,
         }
       : null,
@@ -285,7 +281,7 @@ export function ArtifactPreviewAndToolbar({
           label: _({
             id: "enkk1U" /* View inline in chat */,
           }),
-          icon: <InlineViewIcon className="w-4 h-4 shrink-0" aria-hidden="true" />,
+          icon: <InlineViewIcon size="4" noShrink aria-hidden="true" />,
           onClick: onUnpinArtifacts,
         }
       : null,

@@ -1,3 +1,4 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { useProviderSettings } from "./providerPreferences.ts";
 import ConfettiExplosion from "react-confetti-explosion";
@@ -133,10 +134,10 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             <ConfettiExplosion />
           </CenteredRow>
         ) : null}
-        <button
+        <Button
           data-element-id="api-keys-provider-open-button"
           id="enter-api-key-btn"
-          className="hidden"
+          hidden
           onClick={resetDraft}
         />
         <AppDialog
@@ -216,7 +217,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             <CenteredActions mt="4" spaceX="2">
               <ActionButton
                 loading={isSaving}
-                icon={<CheckIcon className="w-4 h-4" />}
+                icon={<CheckIcon size="4" />}
                 data-element-id="api-keys-provider-save-button"
                 disabled={isSaving}
                 gap="space1"

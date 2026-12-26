@@ -1,3 +1,4 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { AuthenticationTypeField } from "./AuthenticationTypeField.jsx";
 import { AuthHeaderFields } from "./AuthHeaderFields.jsx";
 import { SecretInput } from "../../../shared/ui/SecretInput.jsx";
@@ -66,9 +67,19 @@ export function ModelApiOptions({
         <RequiredLabel className={formLabelClasses}>
           <Trans id="KHn76P" /* API Type */ />
         </RequiredLabel>
-        <select
+        <Field
+          as="select"
           data-element-id="custom-model-api-type-select"
-          className={modelInputClasses}
+          variant="inset"
+          rounded="xl"
+          padding="x4"
+          fullWidth
+          text="sm"
+          borderless
+          h="11"
+          focusRing="2"
+          disabledCursor="default"
+          placeholderOpacity="50"
           value={apiType}
           onChange={(event) => {
             const inputValue = event.target.value;
@@ -115,14 +126,14 @@ export function ModelApiOptions({
             <option value="bedrock-claude">Claude via Bedrock</option>
           ) : null}
           <option value="gemini">Gemini API</option>
-        </select>
+        </Field>
       </div>
       {apiType !== "bedrock-claude" ? (
         <div>
           <ModelFieldLabel>
             <Trans id="T3juzf" /* Endpoint URL */ /> <Text tone="error">*</Text>
           </ModelFieldLabel>
-          <input
+          <Field
             data-element-id="custom-model-endpoint-input"
             dir="ltr"
             type="text"
@@ -131,7 +142,16 @@ export function ModelApiOptions({
                 ? "https://generativelanguage.googleapis.com/v1beta/models"
                 : "http://localhost:8080/v1/completions",
             )}
-            className={modelInputClasses}
+            variant="inset"
+            rounded="xl"
+            padding="x4"
+            fullWidth
+            text="sm"
+            borderless
+            h="11"
+            focusRing="2"
+            disabledCursor="default"
+            placeholderOpacity="50"
             value={endpoint}
             autoComplete="off"
             onChange={(event) => setEndpoint(event.target.value)}
@@ -141,14 +161,14 @@ export function ModelApiOptions({
           {defaultApiEndpoints[apiType] ? (
             <MutedHintRow>
               <InlineHelpIcon />
-              <p className="break-all">
+              <Text as="p" breakAll>
                 <Trans
                   id="nE7Ohu"
                   /* Endpoint must be compatible with {0} API format */ values={{
                     0: defaultApiEndpoints[apiType],
                   }}
                 />
-              </p>
+              </Text>
             </MutedHintRow>
           ) : null}
         </div>

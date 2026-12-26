@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Box } from "../../shared/ui/Box.jsx";
 import { SecretInput } from "../../shared/ui/SecretInput.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -34,7 +35,7 @@ export function McpTypeInitials(props) {
   );
 }
 
-export function ConnectorUrlCard(props) {
+export function ConnectorUrlCard({ unsaved, ...props }) {
   return (
     <Box
       fill="raised"
@@ -45,6 +46,10 @@ export function ConnectorUrlCard(props) {
       bordered
       line="medium"
       shadow="md"
+      className={joinClassNames(
+        "dark:border-gray-500",
+        unsaved ? "outline outline-2 outline-orange-500" : "",
+      )}
       {...props}
     />
   );

@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
@@ -39,11 +40,7 @@ export function TableViewerDialog({ className, children, ...rest }) {
             {...tooltip(copyLabel)}
             className={buttonClassName}
           >
-            {copied ? (
-              <CheckIcon className={ICON_CLASS_NAME} />
-            ) : (
-              <OverlappingSquaresIcon className={ICON_CLASS_NAME} />
-            )}
+            {copied ? <CheckIcon size="3.5" /> : <OverlappingSquaresIcon size="3.5" />}
           </button>
           <button
             data-element-id="table-block-expand-button"
@@ -60,15 +57,15 @@ export function TableViewerDialog({ className, children, ...rest }) {
             )}
             className={buttonClassName}
           >
-            <ExpandDiagonalIcon className={ICON_CLASS_NAME} />
+            <ExpandDiagonalIcon size="3.5" />
           </button>
         </TableActionButtons>
       </TableActionsRow>
-      <div className="overflow-auto tm-table">
+      <Box overflow="auto" className="tm-table">
         <table ref={tableRef} className={joinClassNames(className, "mt-0")} {...rest}>
           {children}
         </table>
-      </div>
+      </Box>
       {showTableViewerDialog ? (
         <TableViewerDialogView onClose={() => setShowTableViewerDialog(false)}>
           {children}

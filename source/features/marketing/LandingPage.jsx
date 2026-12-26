@@ -1,3 +1,6 @@
+import { LandingFeatureRow } from "./LandingPageElements.jsx";
+import { Text } from "../../shared/ui/Text.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LandingPromotionDialog } from "./LandingPromotionDialog.jsx";
 import { LandingHighlightsPanel } from "./LandingHighlightsPanel.jsx";
@@ -17,7 +20,6 @@ import { LandingSectionSpacer } from "./LandingSectionSpacer.jsx";
 import { landingCustomerLogos } from "./landingCustomerLogos.ts";
 
 import { SpriteImage, useSiteLocale } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { trackVercelEvent } from "../account/accountHelpers.ts";
 import { useLingui, Trans } from "@lingui/react";
 
@@ -29,7 +31,6 @@ import { MarketingFooter } from "./MarketingFooter.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
-import { Row } from "../../shared/ui/Row.jsx";
 
 import { Paragraph } from "../../shared/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
@@ -73,21 +74,15 @@ function LandingFeatureListSection({ ctaText, onBuyClick }) {
       >
         <FeatureGroupList>
           {featureGroups.map((featureGroup, index) => (
-            <Row
-              as="li"
-              align="start"
-              mb="1"
-              transition="all"
+            <LandingFeatureRow
               textSize={featureGroup?.type === "group" ? "base" : "sm"}
               weight={featureGroup?.type === "group" ? "semibold" : undefined}
-              className={joinClassNames(
-                "text-slate-100",
-                featureGroup?.type === "group" ? (index === 0 ? "" : "mt-5") : "",
-              )}
+              groupHeading={featureGroup?.type === "group"}
+              first={index === 0}
               key={index}
             >
               {i18n._(featureGroup.name)}
-            </Row>
+            </LandingFeatureRow>
           ))}
         </FeatureGroupList>
       </Stack>
@@ -122,22 +117,27 @@ export function LandingPage({
       {withBanner ? <LandingSaleBannerButton onClick={openBuyDialog} /> : null}
       {withHero ? (
         <>
-          <div
-            className={joinClassNames(
-              "absolute h-[600px] w-full top-0 -z-10 opacity-60 bg-gradient-to-b from-blue-100 via-cyan-50 to-white",
-              withPopup ? "rounded-t-2xl sm:rounded-t-[45px] " : "",
-            )}
+          <Box
+            fullWidth
+            position="absolute"
+            layer="-10"
+            opacity="60"
+            insetTo="top"
+            h="600px"
+            roundedTop={withPopup ? "2xl" : undefined}
+            roundedTopSm={withPopup ? "45px" : undefined}
+            className="bg-gradient-to-b from-blue-100 via-cyan-50 to-white"
           />
           <LandingLogoSection>
             <LandingLogoRow>
               <LandingLogoImage decoding="async" src="/logo.png" alt="TypingMind" />
-              <div className="text-base md:text-xl">
+              <Box textSize="base" textSizeMd="xl">
                 <LandingLogoTyping>Typing</LandingLogoTyping>
                 <LandingLogoMind>Mind</LandingLogoMind>
-              </div>
+              </Box>
               {showFloatingTeamAd ? (
                 <>
-                  <div className="h-6 w-[2px] bg-gray-300" />
+                  <Box h="6" w="2px" className="bg-gray-300" />
                   <LandingTeamSolutionLink
                     data-element-id="landing-team-solution-link"
                     target="_blank"
@@ -186,7 +186,7 @@ export function LandingPage({
           mx="auto"
         >
           {landingCustomerLogos.map((landingCustomerLogo, index) => (
-            <CenteredRow className="-m-2 md:-m-4" key={index}>
+            <CenteredRow margin="-2" marginMd="-4" key={index}>
               <TrustedByLogo>
                 <SpriteImage
                   src={landingCustomerLogo.src}
@@ -232,9 +232,9 @@ export function LandingPage({
             justify="between"
           >
             <Stack space="2">
-              <h2 className="text-5xl sm:text-6xl font-semibold">
+              <Text as="h2" scale="5xl" weight="semibold" textSizeSm="6xl">
                 <Trans id="43OfE5" /* What our customers say */ />
-              </h2>
+              </Text>
               <Paragraph tone="slateBody" scale="base">
                 <Trans
                   id="xigP7E" /* With hundreds of thousands of productive users using TypingMind daily, here's what they ha... */

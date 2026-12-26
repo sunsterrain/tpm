@@ -58,7 +58,7 @@ export function EmbeddedChatToolbar({
                 }),
               )}
             >
-              <BroomIcon className="w-5 h-5" />
+              <BroomIcon size="5" />
             </ThemedButton>
           </Row>
         </Row>

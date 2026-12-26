@@ -2,7 +2,6 @@ import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.jsx";
 import { Fragment, useEffect, useState } from "react";
 import { secretEditButtonClasses } from "./providerSettingsConstants.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { MenuButton, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
@@ -43,7 +42,7 @@ export function ProviderSettingsActionsMenu({
         <ScreenReaderText>
           <Trans id="cMq8Ah" /* Open provider setting actions */ />
         </ScreenReaderText>
-        <MoreVerticalIcon className="w-5 h-5" />
+        <MoreVerticalIcon size="5" />
       </MenuButton>
       <ProviderSettingsActionsMenuList
         data-element-id="provider-settings-actions-menu-list"
@@ -64,7 +63,15 @@ export function ProviderSettingsActionsMenu({
                 }}
                 tone="strong"
                 focusRow={disabled ? undefined : "glass"}
-                className={menuItemClassName}
+                layout="row"
+                padding="cozy"
+                rounded="lg"
+                gap="2.5"
+                fullWidth
+                transition="colors"
+                scale="base"
+                align="start"
+                fadedWhenDisabled
               >
                 <ProviderActionsIcon />
                 <Trans id="e2zZ3E" /* Test connection */ />
@@ -75,7 +82,7 @@ export function ProviderSettingsActionsMenu({
         {canClearSettings ? (
           <MenuItem as={Fragment}>
             {({ close }) => (
-              <button
+              <Button
                 data-element-id="provider-settings-clear-menu-item"
                 type="button"
                 disabled={disabled}
@@ -90,19 +97,25 @@ export function ProviderSettingsActionsMenu({
                   }
                   setIsConfirming(true);
                 }}
-                className={joinClassNames(
-                  menuItemClassName,
-                  "text-red-600 dark:text-red-400",
-                  disabled ? "" : "data-[focus]:bg-red-500/10 dark:data-[focus]:bg-red-500/20",
-                )}
+                layout="row"
+                padding="cozy"
+                tone="danger"
+                rounded="lg"
+                gap="2.5"
+                fullWidth
+                transition="colors"
+                scale="base"
+                align="start"
+                fadedWhenDisabled
+                focusRow={disabled ? undefined : "red-500/10 | red-500/20"}
               >
-                <TrashIcon className="w-5 h-5 shrink-0" />
+                <TrashIcon size="5" noShrink />
                 {isConfirming ? (
                   <Trans id="Aqw8Kb" /* Sure? */ />
                 ) : (
                   <Trans id="dKyuDO" /* Clear settings */ />
                 )}
-              </button>
+              </Button>
             )}
           </MenuItem>
         ) : null}

@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { CopyContentButton } from "../../../shared/ui/CopyContentButton.jsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
@@ -155,13 +156,11 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
             ) : null}
           </Stack>
         </Row>
-        <FailedText
-          className={`ms-auto h-6 items-center ${hasError ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
-        >
+        <FailedText ms="auto" h="6" alignItems="center" tone={hasError ? "danger" : "soft"}>
           {hasError ? (
-            <AlertCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            <AlertCircleIcon size="3.5" aria-hidden="true" />
           ) : toolResultMessage ? (
-            <CheckIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            <CheckIcon size="3.5" aria-hidden="true" />
           ) : null}
           {hasError ? (
             <Trans id="7Bj3x9" /* Failed */ />
@@ -194,32 +193,53 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
           ) : null}
         </FailedText>
       </WrappingRow>
-      <section
-        className={sectionClassName}
+      <Box
+        as="section"
+        line="gray"
+        rounded="xl"
+        overflow="hidden"
+        bordered
         aria-label={translate({
           id: "XU5AOg" /* Input */,
         })}
       >
-        <div className={containerClassName}>
+        <Row line="gray" justify="between" gap="3" px="4" py="2" borderBottom>
           <Heading level={4} scale="sm" weight="medium">
             <Trans id="XU5AOg" /* Input */ />
           </Heading>
           <CopyContentButton data-element-id="tool-call-input-copy-button" content={json} />
-        </div>
+        </Row>
         {language && typeof input?.code == "string" ? (
           <ToolboxInputDetails input={input} language={language} />
         ) : (
-          <pre className={codeClassName}>{json}</pre>
+          <Text
+            as="pre"
+            wrapText="keepAndWrap"
+            scale="xs"
+            padding="4"
+            fill="grayFaint"
+            leading="relaxed"
+            mono
+            scroll="auto"
+            maxHeight="64"
+            className="dark:bg-gray-900/50"
+          >
+            {json}
+          </Text>
         )}
-      </section>
+      </Box>
       {!isPluginOutput || hasFiles ? (
-        <section
-          className={sectionClassName}
+        <Box
+          as="section"
+          line="gray"
+          rounded="xl"
+          overflow="hidden"
+          bordered
           aria-label={translate({
             id: "gh06VD" /* Output */,
           })}
         >
-          <div className={containerClassName}>
+          <Row line="gray" justify="between" gap="3" px="4" py="2" borderBottom>
             <Heading level={4} scale="sm" weight="medium">
               <Trans id="gh06VD" /* Output */ />
             </Heading>
@@ -229,7 +249,7 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
                 content={messageText}
               />
             ) : null}
-          </div>
+          </Row>
           <ToolCallResultContent
             hasError={hasError}
             toolResultMessage={toolResultMessage}
@@ -239,7 +259,7 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
             codeClassName={codeClassName}
             getJson={getJson}
           />
-        </section>
+        </Box>
       ) : null}
       {hasError && !isPluginOutput ? (
         <ErrorSection
@@ -250,12 +270,26 @@ export function ToolCallDetails({ toolCall, lookupPluginByCallParam, getToolResu
         >
           <ErrorRow>
             <ErrorHeading>
-              <AlertCircleIcon className="w-4 h-4" />
+              <AlertCircleIcon size="4" />
               <Trans id="SlfejT" /* Error */ />
             </ErrorHeading>
             <CopyContentButton data-element-id="tool-call-error-copy-button" content={resultText} />
           </ErrorRow>
-          <pre className={`${codeClassName} text-red-700 dark:text-red-300`}>{resultText}</pre>
+          <Text
+            as="pre"
+            tone="dangerSoft"
+            wrapText="keepAndWrap"
+            scale="xs"
+            padding="4"
+            fill="grayFaint"
+            leading="relaxed"
+            mono
+            scroll="auto"
+            maxHeight="64"
+            className="dark:bg-gray-900/50"
+          >
+            {resultText}
+          </Text>
         </ErrorSection>
       ) : null}
     </Stack>

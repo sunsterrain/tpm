@@ -1,3 +1,5 @@
+import { InlineRow } from "../../shared/ui/InlineRow.jsx";
+import { Dropdown } from "../../shared/ui/Dropdown.jsx";
 import { Button } from "../../shared/ui/Button.jsx";
 import { MenuPanel } from "../../shared/ui/MenuPanel.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
@@ -61,4 +63,22 @@ export function ManagePluginsRow(props) {
 
 export function PluginSettingsIconSlot(props) {
   return <Text layout="row" justify="center" className="w-[24px] h-[24px]" {...props} />;
+}
+
+export function PluginsDropdown({ hiddenOnMobile, ...props }) {
+  return (
+    <Dropdown position="fromSmall" className={hiddenOnMobile ? "hidden sm:block" : ""} {...props} />
+  );
+}
+
+export function PluginCountBadge({ active, ...props }) {
+  return (
+    <InlineRow
+      rounded="full"
+      justify="center"
+      padding="4px"
+      className={active ? "bg-blue-600" : "dark:bg-slate-400 bg-slate-900/50"}
+      {...props}
+    />
+  );
 }

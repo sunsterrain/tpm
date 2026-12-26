@@ -1,5 +1,4 @@
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 
@@ -25,9 +24,9 @@ export const StarRating = ({ rating, size = "h-4 w-4", ...rest }) => {
       stars.push(
         <span {...rest} key={index}>
           {index < rating && rating < index + 1 ? (
-            <HalfStarIcon className={joinClassNames(size, "shrink-0")} aria-hidden="true" />
+            <HalfStarIcon noShrink className={size} aria-hidden="true" />
           ) : (
-            <StarFilledIcon className={joinClassNames(size, "shrink-0")} aria-hidden="true" />
+            <StarFilledIcon noShrink className={size} aria-hidden="true" />
           )}
         </span>,
       );

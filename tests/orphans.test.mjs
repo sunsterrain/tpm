@@ -38,6 +38,19 @@ test("reports unresolved literal imports and computed dynamic imports", () => {
   assert.deepEqual(r.computed, ["modules/A.jsx"]);
 });
 
+test("finds the folder of a type import and does not report declaration files", () => {
+  const d = fixture({
+    "pages/index.jsx": 'import "../shared/a.ts";',
+    "shared/a.ts": 'import type { A } from "./types"; export const a: A = 1;',
+    "shared/types/index.d.ts": "export type A = number;",
+    "shared/types/globals.d.ts": "declare const app: string;",
+    "shared/old.ts": "export const old = 1;",
+  });
+  const r = findOrphans(d);
+  assert.deepEqual(r.orphans, ["shared/old.ts"]);
+  assert.deepEqual(r.unresolved, []);
+});
+
 test("the active tree has no orphans", { skip: !fs.existsSync("source/pages") }, () => {
   const r = findOrphans("source");
   assert.deepEqual(r.orphans, []);

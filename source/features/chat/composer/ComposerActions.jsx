@@ -1,3 +1,4 @@
+import { ComposerActionsRow } from "./ComposerActionsElements.jsx";
 import { ComposerActionButton } from "./ComposerActionButton.jsx";
 import { OpenEditorButton } from "./OpenEditorButton.jsx";
 import {
@@ -9,7 +10,6 @@ import {
   useChatPanels,
 } from "./context/composerContexts.ts";
 import { ChatbotIcon } from "../../../shared/icons/ChatbotIcon.jsx";
-import { composerActionButtonClasses } from "./composerActionButtonClasses.ts";
 import { MessageCostEstimate } from "../conversation/MessageCostEstimate.jsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.jsx";
 import { BookmarkBookIcon } from "../../../shared/icons/BookmarkBookIcon.jsx";
@@ -24,8 +24,6 @@ import { ThinkingEffortButton } from "../../models/ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../../models/BackgroundModeButton.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.jsx";
 import { ComposerAlertDot, OpenAiAgentsSection } from "./ComposerActionsElements.jsx";
 import { ComposerSearchMenuButton } from "./actions/ComposerSearchMenuButton.jsx";
 import { ComposerVoiceInput } from "./actions/ComposerVoiceInput.jsx";
@@ -63,10 +61,7 @@ export function ComposerActions() {
   const { dialogs } = useChatPanels();
 
   return (
-    <GrowingLabelRow
-      inert={inert}
-      className={joinClassNames(inert ? "opacity-50 grayscale" : "scroll-indicator-gradient")}
-    >
+    <ComposerActionsRow inert={inert}>
       <OpenAiAgentsSection>
         {editingIndex === -1 ? (
           <ComposerSearchMenuButton
@@ -89,7 +84,7 @@ export function ComposerActions() {
               dialogs.agentList.setOpen((wasOpen) => !wasOpen);
             }}
           >
-            <ChatbotIcon className="w-5 h-5" />
+            <ChatbotIcon size="5" />
             <ScreenReaderText>
               <Trans id="uHkL3b" /* AI Agents */ />
             </ScreenReaderText>
@@ -109,7 +104,7 @@ export function ComposerActions() {
               trackPinnedAction("prompt-library");
             }}
           >
-            <BookmarkBookIcon className="w-5 h-5" />
+            <BookmarkBookIcon size="5" />
             <ScreenReaderText>
               <Trans id="MqJtNb" /* Prompt Library */ />
             </ScreenReaderText>
@@ -129,7 +124,7 @@ export function ComposerActions() {
             }}
           >
             <Text position="relative">
-              <MagicWandIcon className="w-5 h-5" />
+              <MagicWandIcon size="5" />
               <ScreenReaderText>
                 <Trans id="WKm6XW" /* Style & Instructions */ />
               </ScreenReaderText>
@@ -141,14 +136,11 @@ export function ComposerActions() {
           <UploadDocumentButtonView
             ref={uploadDocumentButtonRef}
             onAttachmentsParsed={addDraftAttachments}
-            className={joinClassNames(
-              editingIndex !== -1 && messages[editingIndex]?.role === "user"
-                ? null
-                : hiddenInputActions.includes("upload-files")
-                  ? "hidden"
-                  : null,
-              composerActionButtonClasses.default,
-            )}
+            look="composer"
+            isHidden={
+              hiddenInputActions.includes("upload-files") &&
+              !(editingIndex !== -1 && messages[editingIndex]?.role === "user")
+            }
             onTrack={() => trackPinnedAction("upload-files")}
           />
         ) : null}
@@ -221,6 +213,6 @@ export function ComposerActions() {
           modelInfo={modelInfo}
         />
       ) : null}
-    </GrowingLabelRow>
+    </ComposerActionsRow>
   );
 }

@@ -37,7 +37,7 @@ export function CopyContentButton({
       aria-label={copyLabel}
       {...tooltip(copyLabel)}
     >
-      <CopyIcon className="w-4 h-4" />
+      <CopyIcon size="4" />
     </button>
   );
 }

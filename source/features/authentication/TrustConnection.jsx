@@ -1,14 +1,9 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { TRUST_CONNECTION_EXPIRED_ERRORS } from "./authenticationConstants.ts";
 import { requestConnectionTrust } from "./requestConnectionTrust.ts";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import {
-  WARNING_NOTICE_CLASS,
-  MUTED_TEXT_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { FormTitle } from "../../shared/ui/FormTitle.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
@@ -128,7 +123,7 @@ export function TrustConnection({
       </Row>
       {isExpired ? (
         <div>
-          <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
+          <WarningAlert>
             <span>{errorMessage}</span>
           </WarningAlert>
           <ThemedButton
@@ -151,7 +146,7 @@ export function TrustConnection({
           noValidate={true}
           gap="2"
         >
-          <Paragraph id={descriptionID} mb="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
+          <Paragraph id={descriptionID} mb="2" look="muted">
             <Trans
               id="Q_P2Af"
               /* This is your first sign-in with <0>{connectionName}</0> ({connectionKind}). To keep your a... */ values={{
@@ -160,8 +155,8 @@ export function TrustConnection({
                 maskedEmail,
               }}
               components={{
-                0: <strong className="break-words font-semibold text-slate-900 dark:text-white" />,
-                1: <strong className="break-all font-semibold text-slate-900 dark:text-white" />,
+                0: <Text as="strong" tone="strong" weight="semibold" breakWords />,
+                1: <Text as="strong" tone="strong" weight="semibold" breakAll />,
               }}
             />
           </Paragraph>
@@ -189,7 +184,8 @@ export function TrustConnection({
             <TextLinkButton
               type="button"
               data-element-id="login-connection-trust-resend-button"
-              className="-my-2.5 py-2.5"
+              py="2.5"
+              my="-2.5"
               onClick={resendEmail}
               disabled={isResending || readOnly}
             >
@@ -198,14 +194,7 @@ export function TrustConnection({
           </Column>
           <div aria-live="polite">
             {errorMessage ? (
-              <Row
-                id={errorID}
-                role="alert"
-                align="start"
-                gap="2"
-                mt="2"
-                className={joinClassNames(ERROR_NOTICE_CLASS)}
-              >
+              <Row id={errorID} role="alert" align="start" gap="2" mt="2" surface="errorNotice">
                 <InlineWarningIcon />
                 <Stack minZero grow>
                   {errorMessage}
@@ -213,7 +202,7 @@ export function TrustConnection({
               </Row>
             ) : null}
             {resendNotice && !errorMessage ? (
-              <Stack mt="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
+              <Stack mt="2" tone="body" textSize="sm">
                 {resendNotice}
               </Stack>
             ) : null}

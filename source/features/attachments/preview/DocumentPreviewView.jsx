@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import {
   postMessageToIframe,
@@ -108,12 +109,16 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
     };
   }, [isViewerReady, blob, onError]);
   return (
-    <iframe
+    <Box
+      as="iframe"
       ref={iframeRef}
       title={title}
       sandbox="allow-scripts"
       src={src}
-      className="min-h-0 w-full flex-1 border-0"
+      fullWidth
+      grow
+      minHeightZero
+      borderWidth="0"
     />
   );
 });

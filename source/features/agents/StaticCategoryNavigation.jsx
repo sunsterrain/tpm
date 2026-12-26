@@ -88,7 +88,7 @@ export function StaticCategoryNavigation({
           onSelect={handleSelectAgent}
         />
       )}
-      <div className="flex-grow lg:ps-48 lg:ms-5">
+      <Box growWide psLg="48" msLg="5">
         {showAgents ? (
           <ContainerBox px="6">
             {filteredAgents?.length > 0 ? (
@@ -119,11 +119,9 @@ export function StaticCategoryNavigation({
                         layout="grid"
                         gap="4"
                         columns="1"
-                        className={
-                          characterListLayout === "list"
-                            ? ""
-                            : "@[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4"
-                        }
+                        columnsAt1000={characterListLayout === "list" ? undefined : "3"}
+                        columnsAt640={characterListLayout === "list" ? undefined : "2"}
+                        columnsAt1400={characterListLayout === "list" ? undefined : "4"}
                       >
                         {sortAgents(category.data, characterListSortBy).map((character) => (
                           <AgentCard
@@ -163,12 +161,12 @@ export function StaticCategoryNavigation({
             ) : null}
           </ContainerBox>
         ) : null}
-      </div>
+      </Box>
       {showAgents && filteredAgents?.length === 0 ? (
         <NoAgentsFoundColumn>
           {debouncedValue ? (
             <>
-              <FolderSearchIcon className="h-10 w-10 text-gray-400" />
+              <FolderSearchIcon size="10" tone="gray-400" />
               <Trans
                 id="ypvWKm"
                 /* No AI agents found for "{debouncedSearch}" */ values={{
@@ -177,7 +175,7 @@ export function StaticCategoryNavigation({
               />
             </>
           ) : (
-            <CenteredRow className="min-h-[70vh]" py="8">
+            <CenteredRow minHeight="70vh" py="8">
               <EmptyAgentLibrary
                 canAddNew={canAddNew}
                 onCreateClick={() => setShowAddCharacter(true)}

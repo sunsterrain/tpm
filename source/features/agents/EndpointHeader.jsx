@@ -1,3 +1,4 @@
+import { DangerConfirmationButton } from "../../shared/ui/buttons/DangerConfirmationButton.jsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ThemedBadge } from "../../shared/ui/ThemedBadge.jsx";
@@ -5,8 +6,6 @@ import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.jsx";
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.jsx";
 import { Trans, useLingui } from "@lingui/react";
-import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 
 export function EndpointHeader({ endpoint, setIsEditing, disabled, onDelete }) {
@@ -25,7 +24,7 @@ export function EndpointHeader({ endpoint, setIsEditing, disabled, onDelete }) {
       </Row>
       <WrappingRow align="center" gap="2">
         <NeutralButton
-          icon={<ChevronUpIcon className="w-4 h-4" />}
+          icon={<ChevronUpIcon size="4" />}
           data-element-id="dynamic-context-endpoint-collapse-button"
           type="button"
           onClick={() => {
@@ -35,16 +34,15 @@ export function EndpointHeader({ endpoint, setIsEditing, disabled, onDelete }) {
           <Trans id="H86f9p" /* Collapse */ />
         </NeutralButton>
         {disabled ? null : (
-          <ConfirmationButton
-            icon={<TrashIcon className="w-4 h-4" />}
+          <DangerConfirmationButton
+            icon={<TrashIcon size="4" />}
             data-element-id="dynamic-context-endpoint-delete-button"
             onConfirmed={() => {
               onDelete();
             }}
-            className={DANGER_BUTTON_CLASS}
             confirmText={() => (
               <>
-                <TrashIcon className="w-4 h-4" />
+                <TrashIcon size="4" />
                 <span>
                   <Trans id="Aqw8Kb" /* Sure? */ />
                 </span>
@@ -52,7 +50,7 @@ export function EndpointHeader({ endpoint, setIsEditing, disabled, onDelete }) {
             )}
           >
             <Trans id="t_YqKh" /* Remove */ />
-          </ConfirmationButton>
+          </DangerConfirmationButton>
         )}
       </WrappingRow>
     </WrappingRow>

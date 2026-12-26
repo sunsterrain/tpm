@@ -52,7 +52,7 @@ export function ExtensionSettings() {
             id: "rcyeIO" /* Enter extension URL */,
           })}
           focusLineDark="blue"
-          className="dark:border-gray-500"
+          lineColor="dark gray-500"
         />
         <ActionButton
           loading={isInstalling}

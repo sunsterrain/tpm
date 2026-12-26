@@ -1,10 +1,11 @@
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { Box } from "../../../../shared/ui/Box.jsx";
 import { Button } from "../../../../shared/ui/Button.jsx";
 import { MenuPanel } from "../../../../shared/ui/MenuPanel.jsx";
 import { MenuTrigger } from "../../../../shared/ui/MenuTrigger.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
 
-export function TimestampRow(props) {
+export function TimestampRow({ open, ...props }) {
   return (
     <Stack
       layout="row"
@@ -19,6 +20,10 @@ export function TimestampRow(props) {
       clickThrough
       opacity="none"
       edge="end2"
+      className={joinClassNames(
+        "dark:bg-slate-950 group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto",
+        open && "!opacity-100 !pointer-events-auto",
+      )}
       {...props}
     />
   );

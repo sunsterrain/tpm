@@ -6,7 +6,7 @@ import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { StarFilledIcon } from "../../../shared/icons/StarFilledIcon.jsx";
 
-export function ChatItemFrame(props) {
+export function ChatItemFrame({ alwaysDark, selected, ...props }) {
   return (
     <Row
       justify="start"
@@ -17,6 +17,15 @@ export function ChatItemFrame(props) {
       gapX="2"
       group
       cursor="default"
+      className={
+        alwaysDark
+          ? selected
+            ? "bg-white/20 text-white"
+            : "text-white pointer-fine:hover:bg-white/10 sm:active:bg-white/20"
+          : selected
+            ? "bg-slate-900/15 text-slate-900 dark:bg-white/20 dark:text-white"
+            : "pointer-fine:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:text-white pointer-fine:dark:hover:bg-white/10 sm:dark:active:bg-white/20"
+      }
       {...props}
     />
   );
@@ -94,8 +103,17 @@ export function ChatItemTagButton(props) {
   );
 }
 
-export function NoMessagesRow(props) {
+export function NoMessagesRow({ alwaysDark, ...props }) {
   return (
-    <SplitRow minZero textSize="xs" weight="normal" gapX="0.5" {...props} />
+    <SplitRow
+      minZero
+      textSize="xs"
+      weight="normal"
+      gapX="0.5"
+      className={
+        alwaysDark ? "text-white/70" : "text-slate-900/70 dark:text-white/70"
+      }
+      {...props}
+    />
   );
 }

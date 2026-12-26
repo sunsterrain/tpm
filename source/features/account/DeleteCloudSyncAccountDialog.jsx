@@ -143,7 +143,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
           data-element-id="delete-cloud-sync-account-cancel-button"
           onClick={() => setOpen(false)}
           disabled={isDeleting}
-          className="disabled:text-white"
+          mutedText="white"
         >
           <Trans id="dEgA5A" /* Cancel */ />
         </DialogFooterButton>

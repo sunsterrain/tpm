@@ -18,3 +18,12 @@ export function MfaRequiredBannerDismissButton(props) {
     />
   );
 }
+
+export function MfaBannerFrame({ fullWidth, ...props }) {
+  return (
+    <div
+      className={fullWidth ? "sticky top-0 z-40 bg-white dark:bg-[--main-dark-color]" : undefined}
+      {...props}
+    />
+  );
+}

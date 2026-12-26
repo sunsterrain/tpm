@@ -45,7 +45,7 @@ export function InsertMenuSymbol(props) {
   return <Text className="w-4" noShrink scale="xs" weight="medium" {...props} />;
 }
 
-export function InsertMenuButton(props) {
+export function InsertMenuButton({ active, ...props }) {
   return (
     <Button
       rounded="sm"
@@ -56,6 +56,16 @@ export function InsertMenuButton(props) {
       padding="slim"
       align="start"
       tone="grayStrongSoft"
+      className={active ? "bg-gray-100 dark:bg-zinc-700" : ""}
+      {...props}
+    />
+  );
+}
+
+export function FormattingMenuGroup({ separated, ...props }) {
+  return (
+    <div
+      className={separated ? "mt-1 border-t border-gray-200 pt-1 dark:border-gray-700" : ""}
       {...props}
     />
   );

@@ -1,3 +1,4 @@
+import { Box } from "../../../shared/ui/Box.jsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import {
   ChatItemTitleArea,
@@ -7,7 +8,6 @@ import {
 } from "./ChatItemSelectPanelElements.jsx";
 import { Fragment } from "react";
 import { nameToHexColor } from "../../../shared/utils/colors.ts";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
@@ -45,25 +45,19 @@ export function ChatItemPreview({ chat, onSelectTag, resolvedSidebarTheme, highl
           </ChatItemTagsList>
         </ChatItemTitleArea>
       ) : null}
-      <NoMessagesRow
-        className={joinClassNames(
-          resolvedSidebarTheme === "always-dark"
-            ? "text-white/70"
-            : "text-slate-900/70 dark:text-white/70",
-        )}
-      >
+      <NoMessagesRow alwaysDark={resolvedSidebarTheme === "always-dark"}>
         {chat.tags?.length ? null : (
-          <div className="truncate [unicode-bidi:plaintext]">
+          <Box truncate className="[unicode-bidi:plaintext]">
             {highlightedPreview || chat?.preview?.substring?.(0, 100) || (
               <i>
                 <Trans id="LU6cPE" /* No messages */ />
               </i>
             )}
-          </div>
+          </Box>
         )}
         {chat?.lastMessageCreatedAt && (
-          <InlineRow justify="end" className="gap-x-0.5">
-            <Text scale="xs" className="leading-4">
+          <InlineRow justify="end" gapX="0.5">
+            <Text scale="xs" leading="4">
               •
             </Text>
             <span>

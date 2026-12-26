@@ -1,6 +1,5 @@
 import { LazyRenderContainer } from "../../shared/ui/LazyRenderContainer.jsx";
 import { ModelsListModelItem } from "./ModelListElements.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { SelectableModelItem } from "./SelectableModelItem.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
@@ -8,20 +7,56 @@ import { Handle } from "../../shared/ui/Dragging.jsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.jsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 
-function getModelListItemClassName({
-  isSelectingMultiple,
-  selectedModelIDs,
+function getRowState({ isSelectingMultiple, isChecked, showHandle, isOpen }) {
+  if (isSelectingMultiple) return isChecked ? "selected" : "selectable";
+  if (showHandle) return "draggable";
+  return isOpen ? "selected" : "idle";
+}
+
+/** Checkbox shown while several models are being selected. */
+function ModelRowCheckbox({ modelID, checked, setSelectedModelIDs }) {
+  return (
+    <LabeledCheckbox
+      data-element-id="models-list-model-checkbox"
+      id={`checkbox-${modelID}`}
+      type="checkbox"
+      checked={checked}
+      containerClassName="relative z-10"
+      onChange={() => {
+        setSelectedModelIDs((previousIDs) => {
+          const nextIDs = new Set(previousIDs);
+          if (!nextIDs.delete(modelID)) nextIDs.add(modelID);
+          return nextIDs;
+        });
+      }}
+    />
+  );
+}
+
+/** Switches a model on or off. The default model can't be switched off. */
+function ModelInstalledToggle({
   modelInfo,
-  showHandle,
-  selectedModelID,
+  isDefault,
+  disabled,
+  onToggleModelInstalled,
+  translate,
 }) {
-  if (isSelectingMultiple)
-    return selectedModelIDs.has(modelInfo.id)
-      ? "bg-slate-900/20 dark:bg-white/20"
-      : "hover:bg-gray-100 text-gray-900 dark:text-white dark:hover:bg-zinc-900";
-  if (showHandle) return "shadow-sm border border-slate-200 dark:border-slate-700 cursor-grab";
-  if (selectedModelID === modelInfo.id) return "bg-slate-900/20 dark:bg-white/20";
-  return " hover:bg-slate-900/10 dark:hover:bg-white/20";
+  const isLockedDefault = isDefault && modelInfo.installed;
+  return (
+    <ConfigurableToggleSwitch
+      data-element-id="models-list-model-installed-toggle"
+      enabled={modelInfo.installed}
+      setEnabled={() =>
+        onToggleModelInstalled({ modelID: modelInfo.id, enabled: !modelInfo.installed })
+      }
+      locked={disabled || isLockedDefault}
+      {...tooltip(
+        isLockedDefault
+          ? translate({ id: "t620--" /* You can't disable the default model */ })
+          : null,
+      )}
+    />
+  );
 }
 
 /** One model in the list, with its checkbox, details and on/off switch or drag handle. */
@@ -30,7 +65,6 @@ export function ModelListRow({
   listeners,
   attributes,
   modelInfo,
-  itemClassName,
   isSelectingMultiple,
   selectedModelIDs,
   selectedModelID,
@@ -47,6 +81,7 @@ export function ModelListRow({
   updateModelSettingLoading,
   translate,
 }) {
+  const isChecked = selectedModelIDs.has(modelInfo.id);
   return (
     <div
       {...(showHandle
@@ -60,35 +95,18 @@ export function ModelListRow({
         <ModelsListModelItem
           data-element-id="models-list-model-item"
           data-element-key={modelInfo.id}
-          className={joinClassNames(
-            itemClassName,
-            getModelListItemClassName({
-              isSelectingMultiple,
-              selectedModelIDs,
-              modelInfo,
-              showHandle,
-              selectedModelID,
-            }),
-          )}
+          state={getRowState({
+            isSelectingMultiple,
+            isChecked,
+            showHandle,
+            isOpen: selectedModelID === modelInfo.id,
+          })}
         >
           {isSelectingMultiple ? (
-            <LabeledCheckbox
-              data-element-id="models-list-model-checkbox"
-              id={`checkbox-${modelInfo.id}`}
-              type="checkbox"
-              checked={selectedModelIDs.has(modelInfo.id)}
-              containerClassName="relative z-10"
-              onChange={() => {
-                setSelectedModelIDs((previousState) => {
-                  const previousStateSet = new Set(previousState);
-                  if (previousState.has(modelInfo.id)) {
-                    previousStateSet.delete(modelInfo.id);
-                  } else {
-                    previousStateSet.add(modelInfo.id);
-                  }
-                  return previousStateSet;
-                });
-              }}
+            <ModelRowCheckbox
+              modelID={modelInfo.id}
+              checked={isChecked}
+              setSelectedModelIDs={setSelectedModelIDs}
             />
           ) : null}
           <SelectableModelItem
@@ -106,34 +124,12 @@ export function ModelListRow({
             {showHandle ? (
               <Handle className="w-5 h-5" />
             ) : showToggleInstalled ? (
-              <ConfigurableToggleSwitch
-                data-element-id="models-list-model-installed-toggle"
-                enabled={modelInfo.installed}
-                setEnabled={() => {
-                  if (modelInfo.installed) {
-                    onToggleModelInstalled({
-                      modelID: modelInfo.id,
-                      enabled: false,
-                    });
-                  } else {
-                    onToggleModelInstalled({
-                      modelID: modelInfo.id,
-                      enabled: true,
-                    });
-                  }
-                }}
-                locked={
-                  isSelectingMultiple ||
-                  updateModelSettingLoading ||
-                  (defaultModelIDs.includes(modelInfo?.id) && modelInfo.installed)
-                }
-                {...tooltip(
-                  defaultModelIDs.includes(modelInfo?.id) && modelInfo.installed
-                    ? translate({
-                        id: "t620--" /* You can't disable the default model */,
-                      })
-                    : null,
-                )}
+              <ModelInstalledToggle
+                modelInfo={modelInfo}
+                isDefault={defaultModelIDs.includes(modelInfo.id)}
+                disabled={isSelectingMultiple || updateModelSettingLoading}
+                onToggleModelInstalled={onToggleModelInstalled}
+                translate={translate}
               />
             ) : null}
           </Row>

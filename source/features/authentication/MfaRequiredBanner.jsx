@@ -1,3 +1,4 @@
+import { MfaBannerFrame } from "./MfaRequiredBannerElements.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ShieldIcon } from "../../shared/icons/ShieldIcon.jsx";
@@ -66,9 +67,7 @@ export function MfaRequiredBanner({
   });
   return (
     <>
-      <div
-        className={fullWidth ? "sticky top-0 z-40 bg-white dark:bg-[--main-dark-color]" : undefined}
-      >
+      <MfaBannerFrame fullWidth={fullWidth}>
         <BlueNoticeRow
           data-element-id="mfa-required-banner"
           role="status"
@@ -76,7 +75,7 @@ export function MfaRequiredBanner({
           rounded={fullWidth ? undefined : "lg"}
           className="text-blue-700 dark:text-blue-400"
         >
-          <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
+          <ShieldIcon aria-hidden="true" size="4" noShrink mt="2" />
           <WillRequireTwoFRow>
             <Paragraph minZero breakWords py="1.5">
               {workspaceName && formattedMfaRequirementDate ? (
@@ -132,10 +131,10 @@ export function MfaRequiredBanner({
               setIsDismissed(true);
             }}
           >
-            <CloseIcon aria-hidden="true" className="h-4 w-4" />
+            <CloseIcon aria-hidden="true" size="4" />
           </MfaRequiredBannerDismissButton>
         </BlueNoticeRow>
-      </div>
+      </MfaBannerFrame>
       {accountDialog}
     </>
   );

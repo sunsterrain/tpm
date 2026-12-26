@@ -15,7 +15,7 @@ export function BuiltInPluginActions({ isSystemPlugin, plugin, onDuplicated, onC
           onConfirmed={onDuplicated}
           confirmText={() => (
             <ThemedButton
-              icon={<OverlappingSquaresIcon className="w-4 h-4" />}
+              icon={<OverlappingSquaresIcon size="4" />}
               data-element-id="plugins-editor-duplicate-confirm-button"
               as="span"
               theme="light-slate"
@@ -25,7 +25,7 @@ export function BuiltInPluginActions({ isSystemPlugin, plugin, onDuplicated, onC
           )}
         >
           <ThemedButton
-            icon={<OverlappingSquaresIcon className="w-4 h-4" />}
+            icon={<OverlappingSquaresIcon size="4" />}
             data-element-id="plugins-editor-duplicate-initial-button"
             as="span"
             theme="light-slate"
@@ -35,7 +35,7 @@ export function BuiltInPluginActions({ isSystemPlugin, plugin, onDuplicated, onC
         </ConfirmationButton>
       ) : null}
       <ThemedButton
-        icon={<CloseIcon className="w-4 h-4" />}
+        icon={<CloseIcon size="4" />}
         data-element-id="plugins-editor-cancel-button"
         theme="light-slate"
         onClick={onCanceled}
@@ -44,7 +44,7 @@ export function BuiltInPluginActions({ isSystemPlugin, plugin, onDuplicated, onC
       </ThemedButton>
       {isSystemPlugin ? null : (
         <ThemedButton
-          icon={<CheckIcon className="w-4 h-4" />}
+          icon={<CheckIcon size="4" />}
           data-element-id="plugins-editor-save-button"
           onClick={onSave}
         >

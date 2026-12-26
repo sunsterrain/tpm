@@ -167,7 +167,7 @@ export function AzureWhisperSettings() {
                 type="submit"
                 disabled={isSaving}
                 gap="2"
-                className="flex-shrink-0"
+                shrinkNone
               >
                 <span>
                   <Trans id="hlKjs_" /* Check Key */ />

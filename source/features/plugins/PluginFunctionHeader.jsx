@@ -1,10 +1,10 @@
+import { DangerConfirmationButton } from "../../shared/ui/buttons/DangerConfirmationButton.jsx";
 import { TrashIcon } from "../../shared/icons/TrashIcon.jsx";
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
-import { DANGER_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 
 import { NeutralButton } from "../../shared/ui/NeutralButton.jsx";
 
@@ -42,7 +42,7 @@ export function PluginFunctionHeader({
               onConfirmed={onDiscard}
               confirmText={() => (
                 <ThemedButton
-                  icon={<CloseIcon className="w-4 h-4" />}
+                  icon={<CloseIcon size="4" />}
                   data-element-id="plugins-function-discard-confirm-button"
                   text="sm"
                   as="span"
@@ -53,7 +53,7 @@ export function PluginFunctionHeader({
               )}
             >
               <ThemedButton
-                icon={<CloseIcon className="w-4 h-4" />}
+                icon={<CloseIcon size="4" />}
                 data-element-id="plugins-function-discard-initial-button"
                 text="sm"
                 as="span"
@@ -63,7 +63,7 @@ export function PluginFunctionHeader({
               </ThemedButton>
             </ConfirmationButton>
             <ThemedButton
-              icon={<CheckIcon className="w-4 h-4" />}
+              icon={<CheckIcon size="4" />}
               data-element-id="plugins-function-save-button"
               text="sm"
               onClick={onSave}
@@ -74,7 +74,7 @@ export function PluginFunctionHeader({
         ) : (
           <>
             <NeutralButton
-              icon={<ChevronUpIcon className="w-4 h-4" />}
+              icon={<ChevronUpIcon size="4" />}
               data-element-id="plugins-function-collapse-button"
               type="button"
               onClick={onCollapse}
@@ -82,16 +82,15 @@ export function PluginFunctionHeader({
               <Trans id="H86f9p" /* Collapse */ />
             </NeutralButton>
             {!canDelete ? null : (
-              <ConfirmationButton
-                icon={<TrashIcon className="w-4 h-4" />}
+              <DangerConfirmationButton
+                icon={<TrashIcon size="4" />}
                 data-element-id="plugins-function-remove-button"
                 onConfirmed={() => {
                   onDelete();
                 }}
-                className={DANGER_BUTTON_CLASS}
                 confirmText={() => (
                   <>
-                    <TrashIcon className="w-4 h-4" />
+                    <TrashIcon size="4" />
                     <span>
                       <Trans id="Aqw8Kb" /* Sure? */ />
                     </span>
@@ -99,7 +98,7 @@ export function PluginFunctionHeader({
                 )}
               >
                 <Trans id="t_YqKh" /* Remove */ />
-              </ConfirmationButton>
+              </DangerConfirmationButton>
             )}
           </>
         )}

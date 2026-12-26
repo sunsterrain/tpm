@@ -5,10 +5,8 @@ import { StyledTextarea } from "../../shared/ui/StyledTextarea.jsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 
-import { INLINE_CODE_CLASS, CARD_BORDER_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 
@@ -79,10 +77,7 @@ export function EndpointList({
         ...(isOrgAdmin ? ["userID"] : []),
         ...(additionalVariables || []),
       ].map((item) => (
-        <code
-          className={joinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
-          key={item}
-        >{`{${item}}`}</code>
+        <Text as="code" look="inlineCode" mx="0.5" key={item}>{`{${item}}`}</Text>
       ))}
     </MutedText>
   );
@@ -92,7 +87,7 @@ export function EndpointList({
       data-element-key={endpoint.id}
       space="4"
       padding="4"
-      className={joinClassNames(CARD_BORDER_CLASS)}
+      surface="borderedCard"
     >
       <EndpointHeader
         endpoint={endpoint}
@@ -176,7 +171,9 @@ export function EndpointList({
       data-element-id="dynamic-context-endpoint-edit-button"
       data-element-key={endpoint.id}
       onClick={() => setIsEditing(true)}
-      className={joinClassNames(CARD_BORDER_CLASS)}
+      line="slateGlass"
+      rounded="xl"
+      border
     >
       {endpoint.source === "static" ? (
         <>

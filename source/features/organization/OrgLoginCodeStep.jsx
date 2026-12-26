@@ -1,14 +1,9 @@
+import { Button } from "../../shared/ui/Button.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import { OrgLoginAccountRow, OrgLoginAccountIcon } from "./OrgLoginPanelElements.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import {
-  FIELD_LABEL_CLASS,
-  INLINE_LINK_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../../shared/ui/AccountFormStyles.ts";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.jsx";
@@ -42,7 +37,7 @@ export function OrgLoginCodeStep({
             {email}
           </Text>
         </OrgLoginAccountRow>
-        <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
+        <Stack mb="2" tone="strong" layout="block" textSize="sm" weight="semibold">
           <Trans id="qF0AL2" /* Enter the code here */ />
         </Stack>
         <StyledTextInput
@@ -67,9 +62,11 @@ export function OrgLoginCodeStep({
             id="4-9ATe"
             /* Don't see the email? Check your spam folder. If you have problem receiving emails from our... */ components={{
               0: (
-                <button
+                <Button
                   data-element-id="org-login-alternative-method-button"
-                  className={INLINE_LINK_CLASS}
+                  tone="link"
+                  weight="medium"
+                  underline
                   onClick={() => {
                     setUseAltLogin(true);
                     setIsCodeSent(false);
@@ -81,7 +78,7 @@ export function OrgLoginCodeStep({
         </MutedText>
       )}
       {organizationLoginFailedMessage ? (
-        <Row role="alert" gap="2" my="3" className={joinClassNames(ERROR_NOTICE_CLASS)}>
+        <Row role="alert" gap="2" my="3" surface="errorNotice">
           <SmallWarningIcon />
           {organizationLoginFailedMessage}
         </Row>

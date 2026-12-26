@@ -1,6 +1,5 @@
 import { WifiIcon } from "../../shared/icons/WifiIcon.jsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { Row } from "../../shared/ui/Row.jsx";
 import {
@@ -71,7 +70,8 @@ export const ConnectorSetupDemo = () => (
         gap="1.5"
         position="absolute"
         layer="10"
-        className={joinClassNames("max-w-[120px]", item.position?.transform || "")}
+        maxWidth="120px"
+        className={item.position?.transform || ""}
         style={{
           top: item?.position?.top,
           left: item?.position?.left,
@@ -96,7 +96,7 @@ export const ConnectorSetupDemo = () => (
     <ConnectorDotBottom />
     <ConnectorDotStart />
     <ConnectorSetupPill>
-      <WifiIcon className="w-4 h-4" /> <Trans id="CBXVBx" /* Setup connector */ />
+      <WifiIcon size="4" /> <Trans id="CBXVBx" /* Setup connector */ />
     </ConnectorSetupPill>
     <ConnectorDotEnd
       style={{

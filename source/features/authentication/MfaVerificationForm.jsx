@@ -1,8 +1,8 @@
+import { SubmitButtonRow } from "../../shared/ui/SubmitButtonRow.jsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useId, useRef, useState } from "react";
-import { ERROR_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
 import { MutedText } from "../../shared/ui/MutedText.jsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.jsx";
@@ -13,7 +13,6 @@ import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.jsx";
 import { MfaCodeInput } from "./MfaVerificationFormElements.jsx";
 
@@ -342,7 +341,9 @@ export function MfaCodeForm({
             <TextLinkButton
               type="button"
               data-element-id="mfa-switch-method-button"
-              className={extraMethodAction ? "py-1" : "-my-2.5 py-2.5"}
+              padding={extraMethodAction ? "y1" : undefined}
+              py={extraMethodAction ? undefined : "2.5"}
+              my={extraMethodAction ? undefined : "-2.5"}
               onClick={() => {
                 const nextMethod = usesRecoveryCode ? "totp" : "recovery_code";
                 setNextMethod(nextMethod);
@@ -362,14 +363,7 @@ export function MfaCodeForm({
       ) : null}
       <div>
         {error ? (
-          <Row
-            id={errorID}
-            role="alert"
-            align="start"
-            gap="2"
-            mt="2"
-            className={joinClassNames(ERROR_NOTICE_CLASS)}
-          >
+          <Row id={errorID} role="alert" align="start" gap="2" mt="2" surface="errorNotice">
             <InlineWarningIcon />
             <Stack minZero grow>
               <div>{error}</div>
@@ -378,14 +372,7 @@ export function MfaCodeForm({
           </Row>
         ) : null}
       </div>
-      <Row
-        gap="2"
-        mt="2"
-        className={joinClassNames(
-          fullWidthSubmit ? "flex-col" : "flex-col-reverse sm:flex-row sm:justify-end",
-        )}
-        align="none"
-      >
+      <SubmitButtonRow fullWidth={fullWidthSubmit}>
         {onCancel && !fullWidthSubmit ? (
           <ThemedButton
             data-element-id="mfa-cancel-button"
@@ -425,7 +412,7 @@ export function MfaCodeForm({
               })}
           </ThemedButton>
         ) : null}
-      </Row>
+      </SubmitButtonRow>
     </Column>
   );
 }

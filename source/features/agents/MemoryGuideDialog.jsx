@@ -31,7 +31,7 @@ export function MemoryGuideDialog({ isOpen, setIsOpen, enableGlobal, enableMemor
         <MemoryExplanationCard>
           <Row align="start" gap="3">
             <MemoryScopeBadge fill="accent">
-              <BookmarkRibbonIcon className="w-4 h-4" />
+              <BookmarkRibbonIcon size="4" />
             </MemoryScopeBadge>
             <Stack minZero space="1.5">
               <Paragraph scale="lg" weight="semibold">
@@ -94,7 +94,7 @@ export function MemoryGuideDialog({ isOpen, setIsOpen, enableGlobal, enableMemor
         <MemoryExplanationCard>
           <Row align="start" gap="3">
             <MemoryScopeBadge className="bg-emerald-600">
-              <UserFilledIcon className="h-4 w-4" aria-hidden="true" />
+              <UserFilledIcon size="4" aria-hidden="true" />
             </MemoryScopeBadge>
             <Stack minZero space="1.5">
               <Paragraph scale="lg" weight="semibold">

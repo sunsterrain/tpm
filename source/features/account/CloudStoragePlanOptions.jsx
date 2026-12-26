@@ -1,3 +1,4 @@
+import { StorageOptionDot } from "./CloudStoragePlanOptionsElements.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import {
@@ -8,8 +9,6 @@ import {
   CurrentPlanCheck,
 } from "./CloudStoragePlansElements.jsx";
 import { Trans } from "@lingui/react";
-import { RoundIconSlot } from "../../shared/ui/text/RoundIconSlot.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 
@@ -129,18 +128,9 @@ export function CloudStoragePlanOptions({ isShowingAll, storage, setStorage }) {
                 <Trans id="WEYdDv" /* Recommended */ />
               </RecommendedText>
             ) : null}
-            <RoundIconSlot
-              box="5"
-              position="absolute"
-              className={joinClassNames(
-                "top-4 start-4 ring-1 ring-inset",
-                item.label === storage
-                  ? "bg-blue-600 ring-blue-700 dark:bg-blue-400 dark:ring-blue-500"
-                  : "bg-white ring-slate-400",
-              )}
-            >
+            <StorageOptionDot selected={item.label === storage}>
               {item.label === storage ? <PlanFeatureCheck /> : null}
-            </RoundIconSlot>
+            </StorageOptionDot>
             <CloudStoragePlanCheckbox
               data-element-id="cloud-storage-plan-checkbox"
               type="radio"

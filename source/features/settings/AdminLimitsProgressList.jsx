@@ -1,7 +1,6 @@
-import { adminTableHeaderClasses } from "./settingsPanelHelpers.ts";
+import { Box } from "../../shared/ui/Box.jsx";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.jsx";
 import { SidebarThemedIconButton } from "./ui/SidebarIconButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { UsageLimitEntityRow } from "./UsageLimitEntityRow.jsx";
 import { UsageLimitRuleRow } from "./UsageLimitRuleRow.jsx";
@@ -17,10 +16,29 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
       <DividedTable data-element-id="admin-limits-progress-list">
         <thead>
           <tr>
-            <th scope="col" className={joinClassNames(adminTableHeaderClasses, "w-28 text-start")}>
+            <Box
+              as="th"
+              scope="col"
+              tone="strong"
+              textSize="sm"
+              textAlign="start"
+              weight="semibold"
+              px="3"
+              py="3.5"
+              w="28"
+            >
               <Trans id="yRkqG9" /* Limit */ />
-            </th>
-            <th scope="col" className={joinClassNames(adminTableHeaderClasses, "text-start")}>
+            </Box>
+            <Box
+              as="th"
+              scope="col"
+              tone="strong"
+              textSize="sm"
+              textAlign="start"
+              weight="semibold"
+              px="3"
+              py="3.5"
+            >
               <UsageRow>
                 <Trans id="7FaY4u" /* Usage */ />
                 <SidebarThemedIconButton
@@ -40,12 +58,16 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
                   followSidebarTheme={false}
                 />
               </UsageRow>
-            </th>
+            </Box>
             <TableHeader
               scope="col"
               layout="start"
               w="48"
-              className={joinClassNames(adminTableHeaderClasses)}
+              tone="strong"
+              scale="sm"
+              weight="semibold"
+              px="3"
+              py="3.5"
             >
               <Trans id="NzGdtw" /* Next reset */ />
             </TableHeader>

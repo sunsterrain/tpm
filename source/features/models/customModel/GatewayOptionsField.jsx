@@ -1,3 +1,4 @@
+import { Field } from "../../../shared/ui/Field.jsx";
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
 import { Trans } from "@lingui/react";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
@@ -6,8 +7,6 @@ import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx"
 import { Box } from "../../../shared/ui/Box.jsx";
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { modelInputClasses } from "../modelsHelpers.ts";
 import { Text } from "../../../shared/ui/Text.jsx";
 
 export function GatewayOptionsField({
@@ -43,9 +42,20 @@ export function GatewayOptionsField({
               <Trans id="1x1o1C" /* TypingMind AI Gateway Expiration */ />
             </ModelFieldLabel>
             <Row gap="2" wrapItems>
-              <select
+              <Field
+                as="select"
                 data-element-id="custom-model-proxy-expiration-select"
-                className={joinClassNames(modelInputClasses, "!w-auto !pe-8")}
+                variant="inset"
+                rounded="xl"
+                padding="x4"
+                fullWidth
+                text="sm"
+                borderless
+                h="11"
+                focusRing="2"
+                disabledCursor="default"
+                placeholderOpacity="50"
+                className="!w-auto !pe-8"
                 value={proxyExpiryHours === null ? "never" : "custom"}
                 onChange={(event) =>
                   setProxyExpiryHours(event.target.value === "never" ? null : 24)
@@ -62,15 +72,25 @@ export function GatewayOptionsField({
                     id: "80MShm" /* Custom duration */,
                   })}
                 </option>
-              </select>
+              </Field>
               {proxyExpiryHours !== null ? (
                 <>
-                  <input
+                  <Field
                     data-element-id="custom-model-proxy-expiration-hours-input"
                     type="number"
                     min="1"
                     max="720"
-                    className={joinClassNames(modelInputClasses, "!w-24")}
+                    variant="inset"
+                    rounded="xl"
+                    padding="x4"
+                    fullWidth
+                    text="sm"
+                    borderless
+                    h="11"
+                    focusRing="2"
+                    disabledCursor="default"
+                    placeholderOpacity="50"
+                    className="!w-24"
                     value={proxyExpiryHours}
                     onChange={(event) =>
                       setProxyExpiryHours(

@@ -1,11 +1,7 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
-import {
-  MUTED_TEXT_CLASS,
-  DISABLED_FIELDS_CLASS,
-  LINK_BUTTON_CLASS,
-} from "../../shared/ui/AccountFormStyles.ts";
 import { getAppStorage } from "../../services/storage/Storage.ts";
 import { getIndividualAppUrl } from "../../services/browser/RuntimeEnvironment.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -89,9 +85,9 @@ export function LinkedDeviceManagement({
   };
   const looksLikeOpenAIKey = !!licenseKey && licenseKey.startsWith("sk-");
   return (
-    <div className="max-w-lg">
+    <Box maxWidth="lg">
       {showsSavedKey ? null : (
-        <Paragraph mt="0.5" className={`${MUTED_TEXT_CLASS}`}>
+        <Paragraph mt="0.5" look="muted">
           <Trans id="sevoZH" /* Enter your license key to unlock all premium features. */ />
         </Paragraph>
       )}
@@ -100,7 +96,10 @@ export function LinkedDeviceManagement({
           <LicenseErrorMessage licenseError={licenseError} manageURL={manageURL} i18n={i18n} />
         </Box>
       ) : null}
-      <Stack mt="4" className={`${DISABLED_FIELDS_CLASS}`}>
+      <Stack
+        mt="4"
+        className="[&_input:disabled]:opacity-60 [&_select:disabled]:opacity-60 [&_textarea:disabled]:opacity-60"
+      >
         {showsSavedKey ? (
           <SavedLicenseKeyRow
             savedLicenseKey={savedLicenseKey}
@@ -123,15 +122,21 @@ export function LinkedDeviceManagement({
       </Stack>
       {showsSavedKey && savedLicenseKey && !hasLicenseServerConfig ? (
         <Paragraph mt="1.5" scale="sm" tone="body">
-          <a
+          <Text
+            as="a"
             data-element-id="settings-license-replace-key-link"
-            className={LINK_BUTTON_CLASS}
+            tone="link"
+            scale="sm"
+            weight="semibold"
+            underlineOnHover
+            disabledTone="neutral-400"
+            disabledDecoration="no-underline"
             href={`${getIndividualAppUrl()}/license-manager`}
             target="_blank"
             rel="noopener noreferrer"
           >
             <Trans id="RoIeT5" /* Replace a leaked key */ />
-          </a>
+          </Text>
         </Paragraph>
       ) : null}
       {errorMessage ? <RedFieldError role="alert">{errorMessage}</RedFieldError> : null}
@@ -159,7 +164,7 @@ export function LinkedDeviceManagement({
               0: capitalize(licensePayload?.payload?.plan || "?"),
             }}
             components={{
-              0: <b className="font-semibold text-slate-900 dark:text-white" />,
+              0: <Text as="b" tone="strong" weight="semibold" />,
             }}
           />
         </Box>
@@ -177,6 +182,6 @@ export function LinkedDeviceManagement({
           <UnlinkDeviceButton />
         </div>
       </div>
-    </div>
+    </Box>
   );
 }

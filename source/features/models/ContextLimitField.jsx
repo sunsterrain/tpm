@@ -1,4 +1,4 @@
-import { labelClassName } from "./parameterLabelClass.ts";
+import { Row } from "../../shared/ui/Row.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import {
   ModelSettingsContextLimitResetButton,
@@ -11,7 +11,7 @@ export function ContextLimitField({ contextLimit, readOnly, onPatchModelParamete
   const { _ } = useLingui();
   return (
     <div>
-      <div className={labelClassName}>
+      <Row weight="semibold" gapX="2" wrapItems antialiased wrapItemsSm="nowrap">
         <span>
           <Trans id="7ki9Qg" /* Context limit: */ />{" "}
           {Number(contextLimit) === 0
@@ -32,7 +32,7 @@ export function ContextLimitField({ contextLimit, readOnly, onPatchModelParamete
             (<Trans id="L-rMC9" /* Reset to default */ />)
           </ModelSettingsContextLimitResetButton>
         )}
-      </div>
+      </Row>
       <ContextLimitHint>
         <Trans
           id="k2UV77" /* The number of messages to include in the context for the AI assistant. When set to 1, the... */

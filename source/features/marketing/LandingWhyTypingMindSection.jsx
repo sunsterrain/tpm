@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import { LandingBuyLicenseButton } from "./LandingBuyLicenseButton.jsx";
 import { FeatureGrid } from "./FeatureGrid.jsx";
 import { FeatureCard } from "./FeatureCard.jsx";
@@ -43,7 +44,7 @@ export function LandingWhyTypingMindSection({ openBuyDialog, ctaText, _ }) {
         <GradientDotBadge>
           <Trans id="8ZThxJ" /* Why TypingMind */ />
         </GradientDotBadge>
-        <DialogHeading scale="xl3" className="sm:text-5xl">
+        <DialogHeading scale="xl3" textSizeSm="5xl">
           <Trans
             id="AQ-gYl"
             /* The all-in-one platform for <0> AI chats</0> */ components={{
@@ -76,7 +77,7 @@ export function LandingWhyTypingMindSection({ openBuyDialog, ctaText, _ }) {
           contentSectionClassName="flex items-center justify-center mx-auto overflow-hidden w-full h-full"
           className="col-span-1 overflow-hidden"
         >
-          <CenteredRow position="relative" className="w-[400px]" squareAspect>
+          <CenteredRow position="relative" w="400px" squareAspect>
             <BuyLicenseGlowImage
               loading="lazy"
               decoding="async"
@@ -192,9 +193,9 @@ export function LandingWhyTypingMindSection({ openBuyDialog, ctaText, _ }) {
               "mermaid-diagram",
               "interactive-canvas",
             ].map((item, index) => (
-              <div className="w-[250px] aspect-[1158/280]" key={index}>
+              <Box w="250px" aspect="1158/280" key={index}>
                 <img loading="lazy" decoding="async" src={`/assets/landing-page/${item}.webp`} />
-              </div>
+              </Box>
             ))}
           </AnimatedList>
         </FeatureCard>

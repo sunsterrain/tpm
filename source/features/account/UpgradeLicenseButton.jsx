@@ -122,7 +122,7 @@ export function UpgradeLicenseButton() {
         <span>
           <Trans id="XZFk-E" /* Upgrade to Premium */ />
         </span>
-        {isStartingUpgrade ? <LoadingSpinner /> : <ArrowRightIcon className="w-4 h-4" />}
+        {isStartingUpgrade ? <LoadingSpinner /> : <ArrowRightIcon size="4" />}
       </ThemedButton>
       {errorMessage && (
         <Box tone="danger" textSize="sm">

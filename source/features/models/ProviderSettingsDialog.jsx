@@ -175,7 +175,7 @@ export const ProviderSettingsDialog = ({
       showCloseButton={false}
     >
       <Column gap="4">
-        <DialogHeading scale="base" className="sm:text-xl" noShrink>
+        <DialogHeading scale="base" textSizeSm="xl" noShrink>
           {provider?.title}{" "}
           {_({
             id: "ywFj2D" /* Configuration */,

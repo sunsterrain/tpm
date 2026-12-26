@@ -42,9 +42,9 @@ export function BackgroundModeButton({ enableBackgroundMode, setEnableBackground
             })}
       </ScreenReaderText>
       {enableBackgroundMode ? (
-        <ClockHistoryIcon className="w-5 h-5 flex-shrink-0" />
+        <ClockHistoryIcon size="5" shrinkNone />
       ) : (
-        <ClockDottedIcon className="w-5 h-5 flex-shrink-0" />
+        <ClockDottedIcon size="5" shrinkNone />
       )}
     </ComposerToggleButton>
   );

@@ -1,4 +1,3 @@
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { StrokePath } from "../../shared/ui/StrokePath.jsx";
 import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
 import { OrbitingStatusIcon, StatusIconFrame } from "./LandingStatusIconElements.jsx";
@@ -9,7 +8,11 @@ export function LandingStatusIcon({ className }) {
       <SvgIcon
         aria-hidden="true"
         fill="currentColor"
-        className={joinClassNames(className, "absolute top-0 start-0 z-10")}
+        position="absolute"
+        top="0"
+        start="0"
+        layer="10"
+        className={className}
         width={22}
         height={22}
         viewBox="0 0 18 18"

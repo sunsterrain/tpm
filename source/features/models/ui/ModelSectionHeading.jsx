@@ -1,5 +1,9 @@
-import { modelSectionHeadingClasses } from "../modelsHelpers.ts";
+import { Text } from "../../../shared/ui/Text.jsx";
 
 export function ModelSectionHeading({ children }) {
-  return <h4 className={modelSectionHeadingClasses}>{children}</h4>;
+  return (
+    <Text as="h4" tone="strong" scale="sm" weight="semibold" antialiased>
+      {children}
+    </Text>
+  );
 }

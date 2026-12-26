@@ -5,9 +5,7 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 
-import { MUTED_TEXT_CLASS, LINK_BUTTON_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useGenerator } from "../chat/generation/useGenerator.ts";
 import { useProviders } from "../providers/useProviders.ts";
 import { useLingui, Trans } from "@lingui/react";
@@ -75,16 +73,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
       </DialogHeading>
       {selectedProfile ? (
         <>
-          <Stack
-            data-element-id="profile-setting-description"
-            mt="1"
-            className={joinClassNames(MUTED_TEXT_CLASS)}
-          >
+          <Stack data-element-id="profile-setting-description" mt="1" tone="body" textSize="sm">
             <Trans id="IaRlsW" /* The AI will remember your information on all future chats. */ />
           </Stack>
           <Stack mt="4" space="4">
             <Button
-              icon={<ChevronLeftIcon className="w-4 h-4" />}
+              icon={<ChevronLeftIcon size="4" />}
               data-element-id="profile-setting-back-button"
               disabled={isUploadingPicture}
               onClick={() => {
@@ -93,7 +87,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               }}
               layout="inlineRow"
               gap="1"
-              className={joinClassNames(LINK_BUTTON_CLASS)}
+              variant="textLink"
             >
               <Trans id="tgg7_2" /* Back to profiles */ />
             </Button>
@@ -186,7 +180,8 @@ export function ProfileSettings({ hostConfig, onDone }) {
             data-element-id="profile-setting-description"
             space="1"
             mt="1"
-            className={joinClassNames(MUTED_TEXT_CLASS)}
+            tone="body"
+            textSize="sm"
           >
             <div>
               <Trans

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "../organization/OrganizationLogin.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";
@@ -12,10 +11,7 @@ export function LoginButton({ hostConfig, onLoggedIn, small }) {
     <>
       <LoginButtonFrame
         data-element-id="login-button"
-        className={joinClassNames(
-          "hover:bg-slate-900/80 active:bg-slate-900/75 dark:focus-visible:outline-white dark:text-slate-800 dark:hover:bg-slate-200/80 dark:active:bg-slate-200/75 dark:disabled:bg-neutral-700",
-          small ? "!text-sm" : "text-base",
-        )}
+        small={small}
         onClick={() => setIsOpen(true)}
         id="org-login-button"
       >

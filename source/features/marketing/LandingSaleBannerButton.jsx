@@ -1,6 +1,5 @@
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.jsx";
 import { SaleCouponButton } from "./SaleCouponButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useActivePromotion } from "./useActivePromotion.ts";
 import { Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
@@ -37,11 +36,12 @@ export const LandingSaleBannerButton = ({ onClick }) => {
       <LandingSaleBanner
         data-element-id="landing-sale-banner-button"
         onClick={onClick}
-        className={joinClassNames(
-          "sticky top-0 text-white z-[100]",
-          campaign ? "bg-gradient-to-r from-pink-500 to-red-600" : "bg-red-700",
-          isOutOfView ? "" : "rounded-t-2xl",
-        )}
+        position="sticky"
+        tone="white"
+        layer="100"
+        insetTo="top"
+        roundedTop={isOutOfView ? undefined : "2xl"}
+        campaign={campaign}
       >
         {campaign ? (
           <Text nowrap>
@@ -77,7 +77,7 @@ export const LandingSaleBannerButton = ({ onClick }) => {
             />
           </span>
         )}
-        <ArrowRightIcon className="w-4 h-4" />
+        <ArrowRightIcon size="4" />
       </LandingSaleBanner>
     </>
   );

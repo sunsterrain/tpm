@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Button } from "../../../shared/ui/Button.jsx";
 import { CenteredActions } from "../../../shared/ui/CenteredActions.jsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.jsx";
@@ -32,17 +33,7 @@ export function UntitledRow(props) {
 }
 
 export function FolderChatCount(props) {
-  return (
-    <InlineRow
-      scale="xs"
-      nowrap
-      rounded="full"
-      px="1"
-      ms="1"
-      justify="center"
-      {...props}
-    />
-  );
+  return <InlineRow scale="xs" nowrap rounded="full" px="1" ms="1" justify="center" {...props} />;
 }
 
 export function NewChatSection(props) {
@@ -60,7 +51,7 @@ export function NewChatSection(props) {
   );
 }
 
-export function EmptyFolderCenteredActions(props) {
+export function EmptyFolderCenteredActions({ alwaysDark, ...props }) {
   return (
     <CenteredActions
       padding="2"
@@ -70,6 +61,26 @@ export function EmptyFolderCenteredActions(props) {
       mb="2"
       mt="2"
       bordered
+      className={
+        alwaysDark
+          ? "text-slate-400 border-slate-600"
+          : "text-slate-500 border-slate-900/30 dark:text-slate-400 dark:border-slate-600"
+      }
+      {...props}
+    />
+  );
+}
+
+export function ChatFolderHeader({ alwaysDark, isEditingTitle, ...props }) {
+  return (
+    <div
+      className={joinClassNames(
+        alwaysDark
+          ? "text-white sm:hover:bg-white/10"
+          : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
+        isEditingTitle ? null : "select-none touch-manipulation [-webkit-touch-callout:none]",
+        "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
+      )}
       {...props}
     />
   );

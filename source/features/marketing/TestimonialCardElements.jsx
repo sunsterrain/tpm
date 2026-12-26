@@ -1,3 +1,4 @@
+import { InlineRow } from "../../shared/ui/InlineRow.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 
@@ -40,6 +41,18 @@ export function TestimonialRating(props) {
       noShrink
       align="end"
       gap="1.5"
+      {...props}
+    />
+  );
+}
+
+export function TestimonialSourceBadge({ onBlue, ...props }) {
+  return (
+    <InlineRow
+      noShrink
+      justify="center"
+      box="3.5"
+      className={onBlue ? "bg-blue-950 rounded-full overflow-hidden" : ""}
       {...props}
     />
   );

@@ -1,3 +1,4 @@
+import { Field } from "../../shared/ui/Field.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { BulletList } from "./ui/BulletList.jsx";
@@ -82,10 +83,10 @@ export function LocalOnlyModeStep({
       </div>
       <Stack my="4">
         <FieldLabel layout="rowStart" gap="1" className="text-red-500">
-          <input
+          <Field
             data-element-id="data-mode-understood-checkbox"
             type="checkbox"
-            className="me-2"
+            me="2"
             checked={hasConfirmed}
             onChange={(event) => {
               setHasConfirmed(event.target.checked);

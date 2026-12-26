@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.jsx";
+import { DisclosureChevron } from "../../../shared/ui/DisclosureChevron.jsx";
 import { EXPLANATION_ARG_KEY } from "../../../shared/constants/ApplicationConstants.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
 import { getToolCalls } from "./MessageContent.jsx";
@@ -100,12 +100,15 @@ export function ActivityGroup({
       data-element-id="assistant-activity-status"
       className="flex items-center gap-2 min-w-0 max-w-full h-12 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
     >
-      <Text truncate className={`${group.active ? "animate-activity-text" : ""}`}>
+      <Text truncate animate={group.active ? "activity-text" : undefined}>
         {activityTitle}
       </Text>
-      <ChevronRightIcon
+      <DisclosureChevron
         aria-hidden="true"
-        className={`w-4 h-4 shrink-0 transition-transform ${hasMatchingPart ? "" : "invisible"} ${expanded ? "rotate-90 rtl:-rotate-90" : ""}`}
+        size="4"
+        noShrink
+        expanded={expanded}
+        invisible={!hasMatchingPart}
       />
     </Tag>
   );

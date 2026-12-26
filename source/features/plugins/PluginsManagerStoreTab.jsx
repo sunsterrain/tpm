@@ -5,7 +5,6 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.jsx";
 import { SearchInput } from "../../shared/ui/SearchInput.jsx";
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Disclosure } from "@headlessui/react";
@@ -102,10 +101,10 @@ export function PluginsManagerStoreTab({
     <Column
       fullWidth
       from={selectedUUID ? "smallFlex" : undefined}
-      className={joinClassNames(
-        "sm:max-w-[250px] sm:h-full",
-        preSelectedPlugin || isEditMode ? "hidden sm:hidden" : "",
-      )}
+      hSm="full"
+      maxWidthSm="250px"
+      hidden={preSelectedPlugin || isEditMode}
+      displaySm={preSelectedPlugin || isEditMode ? "hidden" : undefined}
     >
       {showPluginsStore ? (
         <StoreColumn>
@@ -134,7 +133,7 @@ export function PluginsManagerStoreTab({
           ))}
         </StoreColumn>
       ) : null}
-      <Column my="2" gap="2" className="sm:flex-shrink-0">
+      <Column my="2" gap="2" shrinkBySm="0">
         <Paragraph tone="soft" scale="sm" weight="medium">
           <Trans id="eQkgKV" /* Installed */ />
         </Paragraph>
@@ -154,9 +153,9 @@ export function PluginsManagerStoreTab({
             <MoreActionsTrigger data-element-id="plugins-manager-options-menu-button">
               <MenuDotsIcon />
             </MoreActionsTrigger>
-            <MoreActionsPanel data-element-id="plugins-manager-options-menu" className="w-[160px]">
+            <MoreActionsPanel data-element-id="plugins-manager-options-menu" w="160px">
               <ListMenuItem
-                icon={<ListLayoutIcon className="w-4 h-4" />}
+                icon={<ListLayoutIcon size="4" />}
                 data-element-id="plugins-manager-bulk-mode-menu-item"
                 padding="slim"
                 onClick={() => setIsBulkActionMode(true)}

@@ -1,6 +1,5 @@
+import { Text } from "../../shared/ui/Text.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { WARNING_NOTICE_CLASS } from "../../shared/ui/AccountFormStyles.ts";
 import { MailIcon } from "../../shared/icons/MailIcon.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
@@ -13,8 +12,8 @@ export function UnverifiedOrganizationNotice({
   isSubmitting,
 }) {
   return (
-    <Row role="alert" align="start" gap="2" my="3" className={joinClassNames(WARNING_NOTICE_CLASS)}>
-      <MailIcon className="mt-0.5 h-4 w-4 shrink-0" />
+    <Row role="alert" align="start" gap="2" my="3" surface="warningNotice">
+      <MailIcon size="4" noShrink mt="0.5" />
       <Stack minZero grow>
         {unverifiedOrg.verificationEmailSent ? (
           <Trans
@@ -23,7 +22,7 @@ export function UnverifiedOrganizationNotice({
               0: unverifiedOrg.maskedAdminEmail,
             }}
             components={{
-              0: <strong className="break-words" />,
+              0: <Text as="strong" breakWords />,
             }}
           />
         ) : (
@@ -34,7 +33,7 @@ export function UnverifiedOrganizationNotice({
                 0: unverifiedOrg.maskedAdminEmail,
               }}
               components={{
-                0: <strong className="break-words" />,
+                0: <Text as="strong" breakWords />,
               }}
             />
             <Stack mt="2">

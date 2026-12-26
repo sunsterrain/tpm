@@ -1,3 +1,4 @@
+import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 
@@ -26,6 +27,16 @@ export function ComposerAlertDot(props) {
       inlineBlock
       fill="orange"
       className="bottom-[0.9px] -end-[0.8px]"
+      {...props}
+    />
+  );
+}
+
+export function ComposerActionsRow({ inert, ...props }) {
+  return (
+    <GrowingLabelRow
+      inert={inert}
+      className={inert ? "opacity-50 grayscale" : "scroll-indicator-gradient"}
       {...props}
     />
   );

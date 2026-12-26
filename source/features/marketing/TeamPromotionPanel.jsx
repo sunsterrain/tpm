@@ -37,7 +37,8 @@ export function TeamPromotionPanel({ inApp = false }) {
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
-      className={joinClassNames(inApp ? "sm:min-h-screen py-20" : "py-28")}
+      py={inApp ? "20" : "28"}
+      minHeightSm={inApp ? "screen" : undefined}
     >
       <TeamIntroductionColumn>
         <TeamIntroPill>
@@ -52,7 +53,7 @@ export function TeamPromotionPanel({ inApp = false }) {
             }}
           />
         </UnifiedWorkspaceTitle>
-        <TeamDescription className={joinClassNames("mx-auto", inApp ? "dark:text-slate-200" : "")}>
+        <TeamDescription mx="auto" inApp={inApp}>
           <Trans
             id="dgEL9C"
             /* Centralized AI workspaces for any LLM. <0> Secure and private. Save your team hours per we... */ components={{
@@ -104,10 +105,7 @@ export function TeamPromotionPanel({ inApp = false }) {
                     )}
                   />
                 </TeamFeatureIconFrame>
-                <TeamFeatureLabel
-                  tone={isActive ? "blackPlain" : "slateMuted"}
-                  className={inApp ? "dark:text-slate-100" : ""}
-                >
+                <TeamFeatureLabel tone={isActive ? "blackPlain" : "slateMuted"} inApp={inApp}>
                   {i18n._(item.label)}
                 </TeamFeatureLabel>
                 {isActive ? (

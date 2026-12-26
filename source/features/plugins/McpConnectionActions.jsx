@@ -43,7 +43,7 @@ export function McpConnectionActions({
                 id: "JcD7qf" /* More actions */,
               })}
             >
-              <MoreVerticalIcon className="w-5 h-5" />
+              <MoreVerticalIcon size="5" />
             </IconPopoverTrigger>
             <McpConnectionMoreMenu data-element-id="mcp-connection-more-menu" anchor="bottom end">
               <Stack px="1">
@@ -68,7 +68,7 @@ export function McpConnectionActions({
                 >
                   {isDisconnecting ? (
                     <>
-                      <RefreshIcon className="w-4 h-4 animate-spin" />
+                      <RefreshIcon size="4" animate="spin" />
                       <span>
                         <Trans id="P1i39T" /* Disconnecting... */ />
                       </span>

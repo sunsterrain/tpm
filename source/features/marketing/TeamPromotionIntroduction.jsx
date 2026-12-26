@@ -1,3 +1,4 @@
+import { Box } from "../../shared/ui/Box.jsx";
 import {
   AiCompanyComSection,
   TeamBrowserFrame,
@@ -6,7 +7,6 @@ import {
   TeamScreenshots,
 } from "./TeamPromotionPanelElements.jsx";
 import { Stack } from "../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Row } from "../../shared/ui/Row.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 import { teamHighlights } from "./teamHighlights.jsx";
@@ -19,7 +19,8 @@ export function TeamPromotionIntroduction({ inApp, activeItem }) {
       <Stack
         position="relative"
         mx="auto"
-        className={joinClassNames(inApp ? "sm:w-3/4" : "max-w-[58rem]")}
+        wSm={inApp ? "3/4" : undefined}
+        maxWidth={inApp ? undefined : "58rem"}
       >
         <TeamBrowserFrame>
           <TeamBrowserBar>
@@ -81,7 +82,9 @@ export function TeamPromotionIntroduction({ inApp, activeItem }) {
                   <rect x="5" y="11" width="14" height="10" rx="2" />
                   <path d="M8 11V7a4 4 0 118 0v4" />
                 </svg>
-                <span className="text-gray-600 font-normal">ai.company.com</span>
+                <Text weight="normal" className="text-gray-600">
+                  ai.company.com
+                </Text>
               </AiCompanyComRow>
             </Row>
           </TeamBrowserBar>
@@ -91,7 +94,8 @@ export function TeamPromotionIntroduction({ inApp, activeItem }) {
             }}
           >
             {teamHighlights.map((item) => (
-              <img
+              <Box
+                as="img"
                 loading="lazy"
                 decoding="async"
                 width="3160"
@@ -100,10 +104,14 @@ export function TeamPromotionIntroduction({ inApp, activeItem }) {
                   id: "DKZO1B" /* The comprehensive AI chat solution for teams */,
                 })}
                 src={`/assets/landing-page/${item.image}`}
-                className={joinClassNames(
-                  item.name === activeItem.name ? "opacity-100" : "opacity-0",
-                  "transition-opacity duration-300 absolute inset-0 w-full h-full object-cover",
-                )}
+                fullWidth
+                position="absolute"
+                fullHeight
+                edges="all"
+                transition="opacity"
+                duration="300"
+                fit="cover"
+                opacity={item.name === activeItem.name ? "full" : "none"}
                 key={item.name}
               />
             ))}

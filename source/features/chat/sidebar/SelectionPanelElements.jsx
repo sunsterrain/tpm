@@ -77,7 +77,7 @@ export function HideMenuCard(props) {
   );
 }
 
-export function TextSelectionHideMenuItem(props) {
+export function TextSelectionHideMenuItem({ focus, ...props }) {
   return (
     <Button
       rounded="lg"
@@ -88,6 +88,7 @@ export function TextSelectionHideMenuItem(props) {
       scale="sm"
       padding="chip"
       wrap="nowrap"
+      className={focus ? "bg-slate-900/10 dark:bg-white/10" : ""}
       {...props}
     />
   );

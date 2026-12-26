@@ -1,6 +1,6 @@
+import { RewriteActionsPanel } from "./CanvasRewriteActionsElements.jsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.jsx";
 import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
@@ -21,27 +21,16 @@ export const CanvasRewriteActions = ({
   const isBlackVariant = variant === "black";
   return (
     <>
-      <fieldset
-        className={joinClassNames(
-          "flex h-7 shrink-0 rounded-md border disabled:opacity-50",
-          isBlackVariant
-            ? "border-slate-900 bg-slate-900 text-white shadow-sm dark:border-white/20"
-            : "border-gray-200 bg-white text-gray-700 dark:border-gray-500 dark:bg-zinc-900 dark:text-gray-200",
-        )}
-        disabled={loading}
-      >
+      <RewriteActionsPanel isBlackVariant={isBlackVariant} disabled={loading}>
         <RewriteButton
           type="button"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onRewrite()}
-          className={joinClassNames(
-            "rounded-s-md focus-visible:z-10",
-            isBlackVariant
-              ? "enabled:hover:bg-white/10"
-              : "enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700",
-          )}
+          roundedStart="md"
+          focusVisibleLayer="10"
+          isBlackVariant={isBlackVariant}
         >
-          <MagicWandIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          <MagicWandIcon size="3.5" aria-hidden="true" />
           <Trans id="HLaotW" /* Rewrite */ />
         </RewriteButton>
         <EditorDropdown>
@@ -50,14 +39,12 @@ export const CanvasRewriteActions = ({
             aria-label={i18n._({
               id: "2-YHv5" /* Rewrite options */,
             })}
-            className={joinClassNames(
-              "w-6 rounded-e-md focus-visible:z-10",
-              isBlackVariant
-                ? "border-white/20 enabled:hover:bg-white/10 data-[open]:bg-white/10"
-                : "border-gray-200 dark:border-gray-500 enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 data-[open]:bg-gray-100 dark:data-[open]:bg-zinc-700",
-            )}
+            w="6"
+            roundedEnd="md"
+            focusVisibleLayer="10"
+            isBlackVariant={isBlackVariant}
           >
-            <ChevronDownIcon aria-hidden="true" className="h-3 w-3" />
+            <ChevronDownIcon aria-hidden="true" size="3" />
           </RewriteOptionsMenuButton>
           <PopTransition>
             <EditorMenuPanel
@@ -95,7 +82,7 @@ export const CanvasRewriteActions = ({
             </EditorMenuPanel>
           </PopTransition>
         </EditorDropdown>
-      </fieldset>
+      </RewriteActionsPanel>
     </>
   );
 };

@@ -73,7 +73,7 @@ export function AgentStore({ onSelected, installedIDs }) {
                   data-element-id="agents-store-select-multiple-button"
                   onClick={() => setIsSelectingMultiple(true)}
                 >
-                  <ChecklistIcon className="w-4 h-4" />
+                  <ChecklistIcon size="4" />
                   <Trans id="pvt8IL" /* Select multiple agents */ />
                 </StoreFilterLink>
               </CenteredRow>
@@ -82,7 +82,8 @@ export function AgentStore({ onSelected, installedIDs }) {
               data-element-id="agents-store-search-input"
               type="search"
               ms="auto"
-              className="dark:border-white/20 sm:w-auto"
+              lineColor="dark white/20"
+              wSm="auto"
               placeholder={_({
                 id: "NQ-qi8" /* Search agents... */,
               })}

@@ -34,10 +34,9 @@ export function AgentHeader({
   return (
     <AiAgentEditorHeader
       data-element-id="ai-agent-editor-header"
-      className={joinClassNames(
-        "dark:bg-black sm:sticky dark:border-zinc-700",
-        editorHeaderClassName || "top-0",
-      )}
+      line="dark zinc-700"
+      positionSm="sticky"
+      className={joinClassNames("dark:bg-black", editorHeaderClassName || "top-0")}
     >
       <AgentTitleAndPin
         avatarURL={avatarURL}
