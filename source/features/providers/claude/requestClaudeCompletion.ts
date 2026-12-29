@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ProviderTool } from "../../../shared/types";
 import type { Message, Model } from "../../../shared/types";
 import { buildClaudeMessages } from "./buildClaudeMessages.ts";
@@ -52,7 +54,7 @@ export async function requestClaudeCompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (chunk: any) => {},
+  onStreamTextChunk = (chunk: Record<string, any>) => {},
   onStreamFinished = () => {},
   onAPIStatusChanged = () => {},
   onModelUnavailable = () => {},
@@ -101,8 +103,8 @@ export async function requestClaudeCompletion({
   promptCachingEnabled?: boolean | null | undefined;
   thinkingOptions?: Record<string, any>;
   onRequestPrepared?: (...args: any[]) => any;
-  cacheController?: (value: any) => any;
-  blobStorageController?: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   customLLMDependencies?: Record<string, any>;
 } = {}) {
   let response;

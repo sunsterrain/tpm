@@ -1,3 +1,5 @@
+import type { ChatFeatures } from "../chatFeatures.ts";
+import type { ChatController } from "../generation/ChatController.ts";
 import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.tsx";
 import { useActivePromotion } from "../../marketing/useActivePromotion.ts";
@@ -63,7 +65,7 @@ export interface ChatComposerProps {
   onUnauthorized: (() => void) | null;
   setOpenBuy: Dispatch<SetStateAction<boolean>>;
   chatID: string;
-  onMessagesCountChanged: () => void;
+  onMessagesCountChanged: (count: any) => void;
   onTemporaryChatStarted: (id: string) => void;
   onNewChatPersisted: (chat: Chat) => void;
   onNewChatRequested: (value?: {
@@ -86,9 +88,9 @@ export interface ChatComposerProps {
   orgDefaultModel: any;
   welcomeMessage: any;
   showWelcomeMessage: boolean;
-  chatFeatures: any;
+  chatFeatures: ChatFeatures;
   orgPrompts: Prompt[];
-  chatController: any;
+  chatController: ChatController;
   footerMessage: any;
   onSpeechSettingClick: () => void;
   allowCustomModel: boolean;

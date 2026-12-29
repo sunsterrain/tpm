@@ -5,7 +5,23 @@ import { Row } from "../../shared/ui/Row.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { Heading } from "../../shared/ui/Heading.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { FeedbackSupportListFrame } from "./FeedbackSupportListFrame.tsx";
+import { Anchor } from "../../shared/ui/Anchor.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+
+function FeedbackSupportListFrame(props: TextProps) {
+  return (
+    <Anchor
+      block
+      rounded="lg"
+      padding="4"
+      fill="white"
+      transition="some"
+      shadow="md"
+      className="dark:bg-gray-900 hover:bg-gray-100"
+      {...props}
+    />
+  );
+}
 
 export function FeedbackSupportList({ showContact = true }: { showContact?: boolean }) {
   const { i18n } = useLingui();

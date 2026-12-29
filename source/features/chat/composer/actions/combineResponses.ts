@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Agent, Message, Plugin } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { buildFinalizeMessages } from "../../generation/buildFinalizeMessages.ts";
@@ -35,7 +36,7 @@ export function combineResponses(
         finalizePrompt: any;
       },
     ) => void;
-    chatController: any;
+    chatController: ChatController;
     chatID: string;
     currentFolder: Folder;
     enhancedRendering: boolean;

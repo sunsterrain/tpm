@@ -86,11 +86,11 @@ export const ChatFolder = ({
       updatedAt: new Date(),
       syncedAt: null,
     });
-    setInputText(undefined);
+    setInputText(undefined!);
     setIsEditingTitle(false);
   };
   const cancelEditing = () => {
-    setInputText(undefined);
+    setInputText(undefined!);
     setIsEditingTitle(false);
   };
   const startEditing = useCallback(() => {

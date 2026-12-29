@@ -4,7 +4,25 @@ import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.tsx";
-import { ElevenModelWarning } from "./ElevenModelWarning.tsx";
+import { Box } from "../../shared/ui/Box.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function ElevenModelWarning(props: StackProps) {
+  return (
+    <Box
+      line="redSoft"
+      padding="2"
+      rounded="lg"
+      textSize="xs"
+      mt="2"
+      bordered
+      tone="red"
+      fill="danger"
+      className="dark:text-red-500 dark:bg-red-900/10"
+      {...props}
+    />
+  );
+}
 
 interface ElevenLabsStabilityFieldProps {
   speechSettings: Record<string, any> | undefined;

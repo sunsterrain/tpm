@@ -7,11 +7,45 @@ import { Trans } from "@lingui/react";
 import { Fragment } from "react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { TwoColumnSetting } from "./ui/TwoColumnSetting.tsx";
-import {
-  ShortcutsUnavailableNote,
-  OpenSearchSection,
-  ShortcutSettingsFrame,
-} from "./ShortcutSettingsElements.tsx";
+import { SelectField } from "../../shared/ui/SelectField.tsx";
+import type { FieldProps } from "../../shared/ui/Field.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function ShortcutsUnavailableNote(props: StackProps) {
+  return (
+    <Stack
+      layout="block"
+      padding="4"
+      textSize="xs"
+      textAlign="center"
+      tone="captionGray"
+      className="md:hidden"
+      {...props}
+    />
+  );
+}
+
+function OpenSearchSection(props: StackProps) {
+  return <Stack space="4" my="4" hidden className="md:block" {...props} />;
+}
+
+function ShortcutSettingsFrame(props: FieldProps) {
+  return (
+    <SelectField
+      variant="ringGray"
+      rounded="md"
+      layout="borderless"
+      ps="3"
+      pe="10"
+      w="fit"
+      py="1.5"
+      leading="sm6"
+      scaleSm="sm"
+      className="min-w-[140px]"
+      {...props}
+    />
+  );
+}
 
 export const ShortcutSettings = () => {
   const [savedShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(keyboardShortcuts);

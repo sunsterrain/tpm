@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Agent, Plugin, PluginFunction } from "../../../../shared/types";
 import { resolveVariableDefaults } from "../../../plugins/Toolbox.ts";
 import { resolvePluginOutput } from "../../../plugins/pluginExecution.ts";
@@ -8,7 +9,7 @@ import { runPluginFunction } from "./runPluginFunction.ts";
 import { describePluginOutput, hasImagesToSave, savePluginCardImages } from "./pluginOutput.ts";
 
 export async function pluginHandler(
-  this: any,
+  this: ModelResponseGenerator,
   {
     callID,
     plugin,
@@ -30,7 +31,7 @@ export async function pluginHandler(
   },
 ) {
   try {
-    const pluginSettingValues = await this.getPluginSettingValuesByUUID(plugin.uuid);
+    const pluginSettingValues = await this.getPluginSettingValuesByUUID!(plugin.uuid);
     const pluginVariables = {
       ...resolveVariableDefaults(pluginSettingValues, plugin.userSettings || []),
       OAUTH_PLUGIN_ACCESS_TOKEN: "",

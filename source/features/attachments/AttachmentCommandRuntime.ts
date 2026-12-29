@@ -1,3 +1,4 @@
+import type { BlobStorageController, CacheController } from "../chat/generation/generatorTypes.ts";
 import type { Attachment, Model } from "../../shared/types";
 import { AttachmentTextExtractionView } from "./AttachmentTextExtraction.ts";
 import { MAX_TEXT_RANGE_LINES, MAX_TEXT_RANGE_CHARACTERS } from "./TextRangeExtractor.ts";
@@ -120,13 +121,8 @@ const readAttachmentLines = async ({
 }: {
   attachment: Attachment;
   params: Record<string, any>;
-  cacheController: (value: {
-    cacheKey: string;
-    cacheGroup: string;
-    fn: () => Promise<Record<any, any>>;
-    expireInSeconds: number;
-  }) => void;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
 }) => {
   const isGrepCommand = params.command === ATTACHMENT_COMMANDS.GREP;
   const {
@@ -210,13 +206,8 @@ export const runAttachmentCommand = async ({
   params: Record<string, any>;
   getAttachmentsByIDs: (attachmentIDs: string[]) => Promise<any>;
   modelInfo: Model;
-  cacheController: (value: {
-    cacheKey: string;
-    cacheGroup: string;
-    fn: () => Promise<Record<any, any>>;
-    expireInSeconds: number;
-  }) => void;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
 }) => {
   let parsedParams;
   try {

@@ -2,7 +2,9 @@ import { Button } from "../../shared/ui/Button.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { MutedText } from "../../shared/ui/MutedText.tsx";
 import { Trans } from "@lingui/react";
-import { OrgLoginAccountRow, OrgLoginAccountIcon } from "./OrgLoginPanelElements.tsx";
+import { MailIcon } from "../../shared/icons/MailIcon.tsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
@@ -10,7 +12,27 @@ import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import type { HostConfig } from "../../shared/types";
-import type { Dispatch, ReactNode, RefObject, SetStateAction } from "react";
+import type { Dispatch, ReactNode, RefObject, SetStateAction, ComponentProps } from "react";
+
+function OrgLoginAccountRow(props: StackProps) {
+  return (
+    <CenteredRow
+      my="3"
+      gap="2"
+      rounded="xl"
+      fill="slateMist"
+      px="4"
+      py="2.5"
+      weight="semibold"
+      extraClassName="text-slate-900 dark:bg-white/10 dark:text-white"
+      {...props}
+    />
+  );
+}
+
+function OrgLoginAccountIcon(props: ComponentProps<typeof MailIcon>) {
+  return <MailIcon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" {...props} />;
+}
 
 interface OrgLoginCodeStepProps {
   email: string;

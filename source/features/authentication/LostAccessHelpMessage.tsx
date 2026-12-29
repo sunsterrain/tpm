@@ -1,9 +1,21 @@
 import { Text } from "../../shared/ui/Text.tsx";
 import { Trans } from "@lingui/react";
 
-import { LoginMfaSupportEmailLink } from "./LoginMfaSupportEmailLink.tsx";
+import type { TextLinkProps } from "../../shared/ui/TextLink.tsx";
 import { TextLink } from "../../shared/ui/TextLink.tsx";
 import type { ReactNode } from "react";
+
+function LoginMfaSupportEmailLink(props: TextLinkProps) {
+  return (
+    <TextLink
+      data-element-id="login-mfa-support-email-link"
+      variant="linkSoft"
+      weight="medium"
+      className="break-words"
+      {...props}
+    />
+  );
+}
 
 interface LostAccessHelpMessageProps {
   lostAccessHelp: any;

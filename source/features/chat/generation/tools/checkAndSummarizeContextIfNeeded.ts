@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message, Model, Provider } from "../../../../shared/types";
 import { CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD } from "../ModelResponse.ts";
 import { getMessageText } from "../../conversation/messageText.ts";
@@ -7,7 +8,7 @@ import { requestModelCompletion } from "../../../providers/requestModelCompletio
 import { v4 as uuidv4 } from "uuid";
 
 export async function checkAndSummarizeContextIfNeeded(
-  this: any,
+  this: ModelResponseGenerator,
   {
     messages,
     modelInfo,

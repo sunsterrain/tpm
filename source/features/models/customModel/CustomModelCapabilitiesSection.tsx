@@ -12,6 +12,25 @@ import { ModelSectionHeading } from "../ui/ModelSectionHeading.tsx";
 import type { ProviderTool, Translate } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
+/** What the test of a custom model found out. `true` means the model supports the feature. */
+interface CapabilityTestResponse {
+  result?: {
+    features?: {
+      systemMessageSupported?: boolean;
+      streamOutputSupported?: boolean;
+      pluginSupported?: boolean;
+      visionSupported?: boolean;
+      pdfSupported?: boolean;
+      externalImageURLSupported?: boolean;
+      thinkingSupported?: boolean;
+      promptCachingSupported?: boolean;
+    };
+    providerTools?: Record<string, boolean | undefined>;
+    [key: string]: any;
+  } | null;
+  [key: string]: any;
+}
+
 interface CustomModelCapabilitiesSectionProps {
   capabilitiesAutoCheck: boolean;
   setCapabilitiesAutoCheck: (enabled: SetStateAction<boolean>) => void;
@@ -20,7 +39,7 @@ interface CustomModelCapabilitiesSectionProps {
   renderCapabilityCheckbox: (args: Record<string, any> | any[]) => any;
   systemMessageSupported: boolean;
   setSystemMessageSupported: Dispatch<SetStateAction<boolean>>;
-  testResponse: any;
+  testResponse: CapabilityTestResponse;
   streamOutputSupported: boolean;
   setStreamOutputSupported: Dispatch<SetStateAction<boolean>>;
   pluginSupported: boolean;

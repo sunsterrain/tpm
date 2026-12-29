@@ -75,7 +75,7 @@ export function MfaProofForm({
       method,
     });
   };
-  const requestPasskeySetup = async (mfaProof: any) => {
+  const requestPasskeySetup = async (mfaProof: { method: string; credential: any } | undefined) => {
     const { ok, json } = await requestMfaEndpoint({
       path: "/passkeys/setup",
       body: mfaProof || {},

@@ -7,12 +7,50 @@ import { getBlobPresignTokens } from "./getBlobPresignTokens.ts";
 import { getBlobObjectURL } from "../../services/storage/ChatStorage.ts";
 import { Column } from "../../shared/ui/Column.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
-import {
-  AttachmentLoadError,
-  UnknownAttachmentCard,
-  UnknownAttachmentSection,
-} from "./AttachmentBlobUrlHookElements.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { Attachment } from "../../shared/types";
+
+function UnknownAttachmentSection(props: StackProps) {
+  return (
+    <Stack
+      line="slate"
+      layout="row"
+      align="center"
+      justify="center"
+      gap="2"
+      position="relative"
+      padding="2"
+      bordered
+      fullHeight
+      fitWidth
+      fill="white"
+      className="group/attachment dark:bg-slate-950/90 border-1 rounded-[8px]"
+      {...props}
+    />
+  );
+}
+
+function AttachmentLoadError(props: StackProps) {
+  return (
+    <Stack
+      tone="body"
+      fill="slate"
+      layout="row"
+      align="center"
+      justify="center"
+      rounded="base"
+      shrinkNone
+      squareAspect
+      className="h-[44px]"
+      {...props}
+    />
+  );
+}
+
+function UnknownAttachmentCard(props: StackProps) {
+  return <Box tone="strong" textSize="sm" weight="medium" truncate leading="5" {...props} />;
+}
 
 export function useAttachmentBlobUrl(attachment: Attachment | undefined) {
   const [blobURL, setBlobURL] = useState<string | null>(null);

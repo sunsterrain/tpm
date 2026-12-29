@@ -1,9 +1,10 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message } from "../../../../shared/types";
 import { LOAD_SKILL_FUNCTION, SKILL_PLUGIN_UUID } from "../../../agents/skills.ts";
 
 export async function loadSkillHandler(
-  this: any,
-  { callID, params }: { callID: string; params: any },
+  this: ModelResponseGenerator,
+  { callID, params }: { callID: string; params: string },
 ) {
   let name;
   const returnToolError = (message: string) =>

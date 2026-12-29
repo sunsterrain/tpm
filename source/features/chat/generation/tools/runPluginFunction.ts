@@ -34,7 +34,7 @@ async function runHTTPPlugin(
     plugin: Plugin;
     targetPluginFunction: PluginFunction;
     params: string;
-    pluginSettingValues: any;
+    pluginSettingValues: Record<string, any>;
     pluginVariables: any;
   },
 ) {

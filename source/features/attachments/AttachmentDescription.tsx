@@ -1,3 +1,4 @@
+import type { AttachmentMetadata } from "../../shared/types";
 import type { Translate } from "../../shared/types";
 import { CharactersCard } from "./AttachmentItemElements.tsx";
 import { formatBytes } from "../../shared/utils/text.ts";
@@ -10,7 +11,7 @@ interface AttachmentDescriptionProps {
   fileTypeLabel: boolean;
   isImageAttachmentResult: boolean;
   _: Translate;
-  metadata: any;
+  metadata: AttachmentMetadata;
   showEstimatedCost: boolean | undefined;
   estimatedCost: ReactNode;
 }

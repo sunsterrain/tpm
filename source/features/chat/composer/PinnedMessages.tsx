@@ -8,8 +8,35 @@ import {
 import { Stack } from "../../../shared/ui/Stack.tsx";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.tsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
-import { ChatPinnedMessageItem, UnpinMessageIcon } from "./PinnedMessagesElements.tsx";
+import { Box } from "../../../shared/ui/Box.tsx";
+import { CloseCircleIcon } from "../../../shared/icons/libraryIcons.ts";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Message, Plugin } from "../../../shared/types";
+
+function ChatPinnedMessageItem(props: StackProps) {
+  return (
+    <Box
+      position="relative"
+      rounded="md"
+      my="4"
+      cursor="pointer"
+      fill="grayFaint"
+      className="hover:first:[&>div]:bg-[unset] hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-600"
+      {...props}
+    />
+  );
+}
+
+function UnpinMessageIcon(props: {}) {
+  return (
+    <CloseCircleIcon
+      className="w-5 h-5 text-gray-400 hover:text-gray-600
+                      dark:text-zinc-100 dark:hover:text-zinc-400
+                    "
+      {...props}
+    />
+  );
+}
 
 export function PinnedMessages() {
   const { allPlugins, showOpenInCodePen, showKnowledgeBaseResults, fontSize, contentWidth } =

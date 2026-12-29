@@ -113,7 +113,7 @@ export function LicensePricing({
       [AB_PRICING_TIERS_KEY]: getOrAssignAbVariant(AB_PRICING_TIERS_KEY),
     });
   }, []);
-  const handleRememberPageLocale = (plan: any) => {
+  const handleRememberPageLocale = (plan: Record<string, any>) => {
     if (!isOwnAppUrl(window.location.origin)) {
       window.location.href = `${getNormalizedIndividualAppUrl()}/buy`;
       return;

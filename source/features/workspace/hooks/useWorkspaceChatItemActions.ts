@@ -19,7 +19,17 @@ export function useWorkspaceChatItemActions({
   setIsProfileSettingsOpen,
   setIsUnsyncedChatsDialogOpen,
 }: {
-  updateChatFields: (targetChatID: string, fields: any) => Promise<any>;
+  updateChatFields: (
+    targetChatID: string,
+    fields:
+      | {
+          character: { id: string; title: string; avatarURL: string | undefined };
+          chatParams: null;
+          updatedAt: Date;
+          syncedAt: null;
+        }
+      | { chatTitle: string; syncedAt: null },
+  ) => Promise<any>;
   openChat: (...args: any[]) => any;
   mergeUpdatedChats: (updatedChats: Chat[]) => void;
   setChatsArchived: (chatIDs: string[], archived: boolean) => any;

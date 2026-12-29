@@ -1,3 +1,4 @@
+import type { ChatSnapshot } from "../../../shared/types";
 import { CloudFilledIcon } from "../../../shared/icons/CloudFilledIcon.tsx";
 import { useEffect, useState } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
@@ -39,7 +40,7 @@ export function ChatSnapshotsList({
 }: ChatSnapshotsListProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [snapshots, setSnapshots] = useState<any[]>([]);
+  const [snapshots, setSnapshots] = useState<ChatSnapshot[]>([]);
   const { cloudTokenPayload } = useHostedUser();
   const hasCloudTokenPayload = !!cloudTokenPayload;
   useEffect(() => {

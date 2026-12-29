@@ -8,7 +8,12 @@ import { Column } from "../../shared/ui/Column.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
-import { ReviewStarSprite } from "./ReviewStarSprite.tsx";
+import { SpriteImage } from "../../i18n/SiteLocaleHook.tsx";
+import type { ComponentProps } from "react";
+
+function ReviewStarSprite(props: WithDefaults<ComponentProps<typeof SpriteImage>, "className">) {
+  return <SpriteImage className="block h-5 w-5 shrink-0 object-contain" {...props} />;
+}
 
 export function ReviewRatings() {
   const { i18n, _ } = useLingui();

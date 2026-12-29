@@ -1,4 +1,5 @@
-import type { Attachment } from "../../../../shared/types";
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
+import type { Attachment, ContentPart } from "../../../../shared/types";
 import { collectAttachmentParameterIDs } from "../../../plugins/AttachmentParameterUtilities.ts";
 import { estimateBase64Length } from "../../../plugins/ToolboxPayloads.ts";
 import { textToBase64 } from "../../../attachments/AttachmentContentBuilders.ts";
@@ -6,7 +7,7 @@ import { isPublicUrl } from "../../../../shared/utils/PublicNetworkAddressValida
 import { fetchResourceBlob } from "../../../attachments/PresignedResourceFetch.ts";
 
 export async function resolveAttachmentParamsForPlugin(
-  this: any,
+  this: ModelResponseGenerator,
   {
     parameters,
     params,
@@ -47,14 +48,14 @@ export async function resolveAttachmentParamsForPlugin(
   }
   const presignedAttachments = await this._createPresignedURLsForAttachments(attachments);
   const attachmentParams = await Promise.all(
-    presignedAttachments.map(async (presignedAttachment: any) => {
+    presignedAttachments.map(async (presignedAttachment: ContentPart) => {
       const isTextFile =
         presignedAttachment.type === "tm_text_file" && typeof presignedAttachment.text == "string";
       let url = presignedAttachment.sync?.url || presignedAttachment.metadata?.base64;
       if (!url && presignedAttachment.metadata?.localBlobID) {
         if (!this.blobStorageController)
           throw Error("Blob file found but blobStorageController is not provided.");
-        url = await this.blobStorageController.getBlobBase64(
+        url = await this.blobStorageController!.getBlobBase64(
           presignedAttachment.metadata.localBlobID,
         );
       }
@@ -62,7 +63,7 @@ export async function resolveAttachmentParamsForPlugin(
         url =
           presignedAttachment.text === ""
             ? "data:text/plain;base64,"
-            : textToBase64(presignedAttachment.text);
+            : textToBase64(presignedAttachment.text!);
       }
       if (inlineContent) {
         if (!url) throw Error(`Unable to load attachment: ${presignedAttachment.id}`);
@@ -87,7 +88,7 @@ export async function resolveAttachmentParamsForPlugin(
   if (inlineContent && validateInlineContentLength) {
     validateInlineContentLength(
       attachmentParams.reduce(
-        (accumulator, attachmentParam) => accumulator + attachmentParam.url.length,
+        (accumulator, attachmentParam) => accumulator + attachmentParam.url!.length,
         0,
       ),
     );

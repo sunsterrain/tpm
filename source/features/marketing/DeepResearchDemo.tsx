@@ -9,8 +9,22 @@ import { DemoIconTile } from "./ui/DemoIconTile.tsx";
 import { DemoPanelColumn } from "../../shared/ui/layout/DemoPanelColumn.tsx";
 import { DemoPromptBubble } from "./ui/DemoPromptBubble.tsx";
 import { FullSizeSprite } from "./ui/FullSizeSprite.tsx";
-import { ResearchPlanText } from "./DeepResearchDemoElements.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import type { ReactNode } from "react";
+
+function ResearchPlanText(props: TextProps) {
+  return (
+    <Text
+      layout="start"
+      scale="xs"
+      flex
+      column
+      gap="2"
+      extraClassName="text-slate-600"
+      {...props}
+    />
+  );
+}
 
 interface RevealStepProps {
   visible: boolean;

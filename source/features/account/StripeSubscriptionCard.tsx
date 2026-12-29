@@ -1,3 +1,4 @@
+import type { StripeSubscription } from "../../shared/types";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { getResponseError } from "../../services/api/responseError.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
@@ -21,14 +22,55 @@ import { MediumSlateParagraph } from "./ui/MediumSlateParagraph.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { PlanStatusTag } from "./ui/PlanStatusTag.tsx";
 import { SubscriptionCard } from "./ui/SubscriptionCard.tsx";
-import {
-  CloudSyncStripeSubscriptionManageBillingButton,
-  StripeTotalRow,
-  TypingMindCloudSection,
-} from "./StripeSubscriptionCardElements.tsx";
-import type { Key } from "react";
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { Key, ComponentProps } from "react";
 
-export function StripeSubscriptionCard({ subscription }: { subscription: any }) {
+function TypingMindCloudSection(props: StackProps) {
+  return (
+    <Stack
+      textSize="sm"
+      weight="medium"
+      layout="inline"
+      align="center"
+      wrapItems
+      gap="2"
+      {...props}
+    />
+  );
+}
+
+function CloudSyncStripeSubscriptionManageBillingButton(props: ComponentProps<typeof LinkButton>) {
+  return (
+    <LinkButton
+      variant="linkSoft"
+      weight="medium"
+      layout="inlineRow"
+      gap="1.5"
+      transition="colors"
+      scale="xs"
+      noShrink
+      className="focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
+      {...props}
+    />
+  );
+}
+
+function StripeTotalRow(props: ComponentProps<typeof SplitRow>) {
+  return (
+    <SplitRow
+      gap="2"
+      pt="1"
+      borderTop
+      line="slateGlass"
+      weight="medium"
+      extraClassName="text-slate-800 dark:text-slate-100"
+      {...props}
+    />
+  );
+}
+
+export function StripeSubscriptionCard({ subscription }: { subscription: StripeSubscription }) {
   const { i18n }: any = useLingui();
   const i18nLocale = resolveI18nLocale(i18n);
   const [isOpeningSubscription, setIsOpeningSubscription] = useState(false);

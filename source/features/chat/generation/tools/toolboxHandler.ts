@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Model, PluginFunction } from "../../../../shared/types";
 import {
   buildToolboxPayload,
@@ -15,7 +16,7 @@ import {
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
 
 export async function toolboxHandler(
-  this: any,
+  this: ModelResponseGenerator,
   {
     callID,
     params,

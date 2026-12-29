@@ -1,4 +1,5 @@
-import type { Plugin } from "../../shared/types"; import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
+import type { Plugin } from "../../shared/types";
+import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { SearchInput } from "../../shared/ui/SearchInput.tsx";
@@ -16,12 +17,37 @@ import { Column } from "../../shared/ui/Column.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
 import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
-import {
-  NoPluginsFoundSection,
-  PluginPresetPluginItem,
-  PluginPresetPluginList,
-  PresetDialogDescription,
-} from "./PluginPresetDialogElements.tsx";
+import { Label } from "../../shared/ui/Label.tsx";
+import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+
+function PresetDialogDescription(props: TextProps) {
+  return <Paragraph mt="2" layout="center" scale="sm" tone="soft" {...props} />;
+}
+
+function PluginPresetPluginList(props: StackProps) {
+  return (
+    <Box
+      line="slateGlass"
+      rounded="xl"
+      overflow="yAuto"
+      bordered
+      scrollbar
+      className="max-h-[45vh] divide-y divide-slate-100 dark:divide-white/5"
+      {...props}
+    />
+  );
+}
+
+function NoPluginsFoundSection(props: StackProps) {
+  return <Stack textSize="sm" textAlign="center" tone="soft" py="6" {...props} />;
+}
+
+function PluginPresetPluginItem(props: StackProps) {
+  return <Label layout="row" align="center" gap="3" px="3" py="2" cursor="pointer" {...props} />;
+}
 
 interface PluginPresetDialogProps {
   preset: any;

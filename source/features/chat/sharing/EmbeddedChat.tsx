@@ -1,7 +1,7 @@
 import type { Message } from "../../../shared/types";
 import { useEmbeddedChatSession } from "./useEmbeddedChatSession.ts";
 import { EmbeddedChatToolbar } from "./EmbeddedChatToolbar.tsx";
-import { findPluginForToolCall } from "./findPluginForToolCall.ts";
+
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { useLingui } from "@lingui/react";
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.tsx";
@@ -20,6 +20,19 @@ import {
 } from "./EmbeddedChatElements.tsx";
 import type { Plugin, ToolCall } from "../../../shared/types";
 import type { SetStateAction } from "react";
+
+/** The plugin a tool call belongs to: by its own id, or by the function name it calls. */
+function findPluginForToolCall(plugins: Plugin[], toolCall: ToolCall) {
+  if (toolCall.pluginUUID)
+    return plugins.find((plugin: Plugin) => plugin.uuid === toolCall.pluginUUID);
+  if (!toolCall.function) return undefined;
+  const functionName = toolCall.function.name;
+  return plugins.find((plugin: Plugin) =>
+    Array.isArray(plugin.mcpDetails?.tools)
+      ? plugin.mcpDetails.tools.some((tool) => tool === functionName)
+      : plugin.id === functionName,
+  );
+}
 
 interface EmbeddedChatProps {
   plugins?: Plugin[];

@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import type { I18n } from "@lingui/core";
 import { useState, useCallback, useRef, useEffect } from "react";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
@@ -183,7 +184,7 @@ export function useOrganizationSignIn({
   defaultEmail: string;
   hostConfig: HostConfig;
   user: Record<string, any> | undefined | null;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   onLoggedIn: () => any;
   allowChangeEmail: boolean;
   i18n: I18n;

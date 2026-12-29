@@ -3,7 +3,7 @@ import { ShareAgent } from "../agents/ShareAgent.tsx";
 import type { Agent } from "../../shared/types";
 
 interface ShareAgentDialogProps {
-  character: Agent;
+  character: Agent | null;
   onClose: () => void;
   onOpenManageSharedLinks: (shareType?: string) => void;
 }
@@ -22,7 +22,7 @@ export function ShareAgentDialog({
       setOpen={onClose}
     >
       <ShareAgent
-        character={character}
+        character={character!}
         onOpenManageSharedLinks={() => {
           onClose();
           onOpenManageSharedLinks();

@@ -1,7 +1,8 @@
+import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
 import { LazySettingsPanel } from "./lazyWorkspaceTabs.tsx";
 
 /** The settings screen, wired to the workspace state. */
-export function WorkspaceSettings({ workspace }: { workspace: any }) {
+export function WorkspaceSettings({ workspace }: { workspace: ChatWorkspaceView }) {
   const {
     hostConfig,
     workspaceActions,

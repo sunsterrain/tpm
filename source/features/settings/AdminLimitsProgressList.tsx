@@ -7,9 +7,13 @@ import { UsageLimitRuleRow } from "./UsageLimitRuleRow.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { DividedTable } from "../../shared/ui/common/DividedTable.tsx";
 import { TableHeader } from "../../shared/ui/TableHeader.tsx";
-import { UsageRow } from "./UsageRow.tsx";
+import { Row } from "../../shared/ui/Row.tsx";
 import type { UsageLimitRule } from "../../shared/types";
-import type { MouseEventHandler } from "react";
+import type { MouseEventHandler, ComponentProps } from "react";
+
+function UsageRow(props: ComponentProps<typeof Row>) {
+  return <Row mx="auto" fullWidth maxWidth="2xl" gap="1" {...props} />;
+}
 
 interface AdminLimitsProgressListProps {
   entities: any[];

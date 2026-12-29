@@ -1,3 +1,4 @@
+import type { ConversationStarter } from "../../../shared/types";
 import type { Translate } from "../../../shared/types";
 import { Stack } from "../../../shared/ui/Stack.tsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
@@ -13,7 +14,7 @@ interface ConversationStarterFieldsProps {
   isGeneratingFields: boolean;
   isUpdating: boolean;
   setConversationStarters: (value: (previousState: any) => any[]) => void;
-  conversationStarters: any[];
+  conversationStarters: ConversationStarter[];
 }
 
 export function ConversationStarterFields({

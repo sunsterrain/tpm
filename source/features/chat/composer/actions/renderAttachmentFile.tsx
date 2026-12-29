@@ -1,3 +1,4 @@
+import type { ChatFeatures } from "../../chatFeatures.ts";
 import type { RefObject } from "react";
 import { AttachmentAndImageViewer } from "../../../attachments/AttachmentAndImageViewer.tsx";
 import { fetchPresignedText } from "../../../attachments/PresignedResourceFetch.ts";
@@ -9,10 +10,10 @@ import type { Model, Attachment } from "../../../../shared/types";
 interface RenderAttachmentFileInput {
   allowToShowCostEstimation: boolean;
   focusTextInput: (value: boolean) => void;
-  chatFeatures: any;
+  chatFeatures: ChatFeatures;
   content: any[];
   editingIndex: number;
-  fallbackModel: Model;
+  fallbackModel: string;
   handleMessageContentUpdate: (
     content: string | ((previousContent: any) => any) | null | undefined,
   ) => void;

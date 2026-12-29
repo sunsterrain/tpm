@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2930 files, 0 audit issues, 0 orphans, digest `c7942cf39ef26882904b1ce6f50752f46637f5ba3872e3b4229dc2b60bdb12c8`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2688 files, 0 audit issues, 0 orphans, digest `c099fa1f5951f3d0df1bd696f415995f1f9ebb3e80bcda64f06258eb2807249e`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -157,10 +157,10 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Build and run every test on `tpm-rebuild-25.zip` with `npm run test-all`.** On `tpm-rebuild-24.zip` all 9 passed.
+1. **Build and run every test on `tpm-rebuild-26.zip` with `npm run test-all`.** On `tpm-rebuild-25.zip` all 9 passed.
 2. **Try by hand what no test covers.** First: add a passkey (account security and the two-factor setup form) and passkey autofill on organisation sign-in, see "Bug fixed" below. Then: folders and swipe in the chat sidebar, agent editor, plugin editor, custom model test and save, canvas toolbar, voice recording, provider settings, licence check at startup, pricing table.
 3. **Functions over 250 lines.** Ten are left on purpose because they only wire pieces together or read well from top to bottom: `ConversationMessages`, `useChatComposerState`, `useWorkspaceSession`, `useChatWorkspaceView`, `ChatComposer`, `useAgentEditorState`, `sync`, `ChatSidebar`, `tools/run`, `useCustomModelForm`.
-4. **Fewer `any`.** Every component is `.tsx` and type-checked. The four files in `source/pages` stay `.jsx` on purpose (see "Components in TypeScript" in section 24). 5,389 uses of `any` are left, from 8,196. Type them from the root, by hand: one good type at the source fixes its users. Good roots for next time: the `parameters` of `normalizeToolParametersSchema`, `props`/`parsedJson`/`delta` in `ContextWindowTruncation`, `openRouterModel`, the composer's key `event`, `block` in `renderMessageBlock`, the `result` of `syncChanges`, `workspaceSession` and `serverHostConfig` in `WorkspaceConversation`, `gesture` in `ImageViewerDialog`, `usage` in the model prices, and the return types of `tryParseJson` and the app storage `get`.
+4. **Fewer `any`.** Every component is `.tsx` and type-checked. The four files in `source/pages` stay `.jsx` on purpose (see "Components in TypeScript" in section 24). 5,115 uses of `any` are left, from 8,196; 1,531 of 2,684 files have none. Type them from the root, by hand: one good type at the source fixes its users. Good roots for next time: `target` of events, `current` of refs, `activeSession` and `sandbox` in the plugin runner, `selectedArtifact`, `props` in `ContextWindowTruncation`, `runResult` in the plugin toolbox. A "property does not exist" error can be a real mistake of the rebuild: compare with the original before you change the type.
 5. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
 ## 10. Promotion record, 2026-12-21
@@ -459,6 +459,15 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
 
+### Small files merged, and three fixes (2026-12-29, `tpm-rebuild-26.zip`)
+
+- **Three mistakes of the rebuild, fixed.** The type checker pointed at them; each was compared with the original. No test covers them.
+  - `features/workspace/WorkspaceMain.tsx`: "Use prompt" on the Prompts page called `push` on something undefined, so it would crash. It uses the router again.
+  - `features/workspace/WorkspaceLayout.tsx`: the browser tab never showed the name of the open chat. The title was read from a name that did not exist.
+  - `features/workspace/dialogs/LicenseKeyDialog.tsx`: the dialog got the wrong function for checking a licence key, so entering a key there would fail.
+- **243 small files merged** into the one file that used them: 2,930 files became 2,688 (one new: `features/chat/generation/generatorTypes.ts`). The list is in `docs/RENAMES.md`. Rule for new code: a helper or component with one user goes in that user's file, until a second file needs it.
+- **`any` went from 5,389 to 5,115.** New shared types cover memories, billing, limits, cloud files and provider replies. Three guessed types were wrong and are corrected: `fallbackModel` is a model id, `currencyCode` and `blobURL` are strings.
+
 ### Components in TypeScript (2026-12-27, `tpm-rebuild-25.zip`)
 
 - **All components are `.tsx`** and are checked by `npm run typecheck`. Imports name the extension. Types are imported with `import type`.
@@ -641,9 +650,9 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `c7942cf39ef26882904b1ce6f50752f46637f5ba3872e3b4229dc2b60bdb12c8` (`tpm-rebuild-25.zip`). Run: `typecheck` (0 errors), `test-unit` (342 of 342), `audit-source` (2930 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (0 lost), `check-props` (41282 props, 0 lost), `check-missing-props` (3531 components, 0 missing). The whole page was bundled and loaded in Node without an error.
+Digest `c099fa1f5951f3d0df1bd696f415995f1f9ebb3e80bcda64f06258eb2807249e` (`tpm-rebuild-26.zip`). Run: `typecheck` (0 errors), `test-unit` (342 of 342), `audit-source` (2688 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (0 lost), `check-props` (41282 props, 0 lost), `check-missing-props` (3531 components, 0 missing). The whole page was bundled and loaded in Node without an error.
 
-The code without its types was compared with `tpm-rebuild-24.zip`: 2912 of 2930 files are the same. The other 18 are listed in "Components in TypeScript".
+Merging the small files moved code only: all 6,329 top-level statements are the same before and after. The typing work after the merge changed no running code (2,689 files compared without their types, 0 different). The running code differs from `tpm-rebuild-25.zip` only in the three fixes listed in "Small files merged, and three fixes".
 
 Older check: compared with `tpm-rebuild-22.zip`: of the 949 changed components with unchanged props, 776 were rendered to HTML with the same generated props before and after. 14879 renderings, 0 differences (the order of classes is ignored). The other 173 need a provider or a browser. Components whose props changed are not in that comparison.
 

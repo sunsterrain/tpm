@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { Heading } from "../../shared/ui/Heading.tsx";
 import { Trans } from "@lingui/react";
@@ -25,7 +26,7 @@ interface ExportSelectionFieldsProps {
   setProgressText: Dispatch<SetStateAction<string>>;
   countStoredData: () => void;
   setExportedData: (exportPayload: { data: Record<string, any> }) => void;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   i18n: I18n;
   exportedData: any;
   setIsCopied: Dispatch<SetStateAction<boolean>>;

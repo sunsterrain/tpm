@@ -47,7 +47,9 @@ export function EndpointList({
   const { _ } = useLingui();
   const [isEditing, setIsEditing] = useState(false);
   const [isTesting, setIsTesting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<any>(null);
+  const [errorMessage, setErrorMessage] = useState<
+    { error: string; text: any } | { error: any } | null | undefined
+  >(null);
   useMountEffect(() => {
     if (!endpoint.name) {
       setIsEditing(true);

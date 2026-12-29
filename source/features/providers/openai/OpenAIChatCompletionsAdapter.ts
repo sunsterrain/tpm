@@ -66,7 +66,7 @@ export const mergeByName = (...args: any[]) => {
 
 export const pickAllowedParameters = (
   parameters: Record<string, any> = {},
-  supportedParameters: any[],
+  supportedParameters: any[] | undefined,
 ) => {
   const result: Record<string, any> = {};
   const toolNames = getToolNames(supportedParameters);

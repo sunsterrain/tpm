@@ -87,7 +87,7 @@ function useSharedPersistedState(
   const storeRef = useRef<any>(null);
   const [sharedValue, setSharedValue] = useState(() => get(sharedStateKey, initialValue));
   const subscriptionRef = useRef<any[]>([]);
-  useEventListener("storage", ({ key, newValue }: { key: string; newValue: any }) => {
+  useEventListener("storage", ({ key, newValue }: { key: string; newValue: string }) => {
     if (key === sharedStateKey) {
       let parsedNewValue;
       try {
@@ -242,5 +242,5 @@ function createStorageStateHook<Value>(
   return useState as PersistedStateHook<Value>;
 }
 
-export const createPersistedState = <Value,>(settingName: string) =>
+export const createPersistedState = <Value>(settingName: string) =>
   createStorageStateHook<Value>("TM_" + settingName);

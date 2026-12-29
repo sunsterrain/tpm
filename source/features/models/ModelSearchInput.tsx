@@ -1,4 +1,5 @@
-import type { Model } from "../../shared/types"; import { ModelAndProviderIcons } from "./ModelAndProviderIcons.tsx";
+import type { Model } from "../../shared/types";
+import { ModelAndProviderIcons } from "./ModelAndProviderIcons.tsx";
 import { filterByTitleSearch } from "../../shared/utils/text.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
@@ -8,7 +9,45 @@ import { InlineRow } from "../../shared/ui/InlineRow.tsx";
 import { OptionHoverBar } from "../../shared/ui/text/OptionHoverBar.tsx";
 import { OptionTitle } from "../../shared/ui/text/OptionTitle.tsx";
 import { SearchEmptyNote } from "../../shared/ui/layout/SearchEmptyNote.tsx";
-import { ModelPickerModelItem, ModelSearchInputFrame } from "./ModelSearchInputElements.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import { Field } from "../../shared/ui/Field.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import type { FieldProps } from "../../shared/ui/Field.tsx";
+
+function ModelSearchInputFrame(props: FieldProps) {
+  return (
+    <Field
+      variant="soft15"
+      layout="filled"
+      dimmedWhenDisabled="dark"
+      greyWhenDisabled
+      rounded="xl"
+      padding="x4"
+      fullWidth
+      text="base"
+      font="normal"
+      leading="normal"
+      growWide
+      {...props}
+    />
+  );
+}
+
+function ModelPickerModelItem(props: ButtonProps) {
+  return (
+    <Button
+      tone="strong"
+      rounded="xl"
+      layout="block"
+      fullWidth
+      padding="iconMd"
+      cursor="pointer"
+      position="relative"
+      className="select-none hover:bg-gray-100 dark:hover:bg-gray-600"
+      {...props}
+    />
+  );
+}
 
 interface ModelSearchInputProps {
   onSelected: (event: Model) => void;

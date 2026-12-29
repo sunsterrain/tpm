@@ -1,7 +1,51 @@
 import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Text } from "../../shared/ui/Text.tsx";
-import { BackdropLogo, TestimonialAuthor, TestimonialColumn } from "./GradientBackdropElements.tsx";
+import { Column } from "../../shared/ui/Column.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function TestimonialColumn(props: StackProps) {
+  return (
+    <Column
+      align="center"
+      gap="6"
+      position="relative"
+      rounded="3xl"
+      mx="auto"
+      overflow="hidden"
+      cursor="default"
+      maxWidth="4xl"
+      {...props}
+    />
+  );
+}
+
+function BackdropLogo(props: StackProps) {
+  return (
+    <Stack
+      w="9"
+      className="sm:w-12"
+      rounded="full"
+      overflow="hidden"
+      shrinkNone
+      squareAspect
+      {...props}
+    />
+  );
+}
+
+function TestimonialAuthor(props: StackProps) {
+  return (
+    <Column
+      textSize="sm"
+      className="sm:text-base"
+      textAlign="start"
+      extraClassName="text-slate-900"
+      {...props}
+    />
+  );
+}
 
 const alt = "Mirel Vasile";
 export function GradientBackdrop({ className }: { className?: string }) {

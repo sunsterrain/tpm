@@ -77,7 +77,7 @@ export function PluginEditor({
     setPreviewKey,
   });
   const { userSettingsJSON, hasUnsavedChanges, savePlugin } = draft;
-  const runTestHttpAction = async (httpActionToTest: any, testVariables = {}) => {
+  const runTestHttpAction = async (httpActionToTest: HttpAction, testVariables = {}) => {
     let parsedVariables;
     try {
       parsedVariables = userSettingsJSON && JSON.parse(userSettingsJSON);

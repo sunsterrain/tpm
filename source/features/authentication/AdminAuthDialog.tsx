@@ -9,9 +9,17 @@ import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.tsx";
-import { AdminAuthHeading, AdminAuthPanel } from "./AdminAuthDialogElements.tsx";
+import { Heading } from "../../shared/ui/Heading.tsx";
 import type { HostConfig } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ComponentProps } from "react";
+
+function AdminAuthPanel(props: ComponentProps<"div">) {
+  return <div className="antialiased bg-white -m-4 sm:-m-6 p-4 sm:p-6" {...props} />;
+}
+
+function AdminAuthHeading(props: ComponentProps<typeof Heading>) {
+  return <Heading mt="6" scale="xl" weight="semibold" tone="slateStrong" {...props} />;
+}
 
 function TrialExplanation({
   hasOrgHadTrial,

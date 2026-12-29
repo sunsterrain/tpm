@@ -11,12 +11,30 @@ import {
 import { Row } from "../../../shared/ui/Row.tsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
 import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
-import { formatStoragePlanLabel, formatStoragePlanPrice } from "./storagePlanText.ts";
+import { planIntervalLabels, planIntervalPerLabels } from "../accountHelpers.ts";
 import { Text } from "../../../shared/ui/Text.tsx";
 import { QuantityStepButton } from "../ui/QuantityStepButton.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import type { I18n } from "@lingui/core";
 import type { MouseEvent, RefObject } from "react";
+
+function formatStoragePlanPrice({ i18n, plan }: { i18n: I18n; plan: Record<string, any> }) {
+  const planIntervalPerLabel = planIntervalPerLabels[plan?.interval];
+  return planIntervalPerLabel && plan?.unitPrice
+    ? i18n._(planIntervalPerLabel, {
+        price: plan.unitPrice,
+      })
+    : plan?.displayPrice;
+}
+
+function formatStoragePlanLabel({ i18n, plan }: { i18n: I18n; plan: Record<string, any> }) {
+  const planIntervalLabel = planIntervalLabels[plan?.interval];
+  return planIntervalLabel && plan?.storageGB
+    ? i18n._(planIntervalLabel, {
+        storageGB: plan.storageGB,
+      })
+    : plan?.label;
+}
 
 interface PlanSelectionStepProps {
   containerRef: RefObject<HTMLDivElement | null>;

@@ -17,12 +17,26 @@ import { GradientDotBadge } from "./ui/GradientDotBadge.tsx";
 import { FullSizeSprite } from "./ui/FullSizeSprite.tsx";
 import { LandingSection } from "./ui/LandingSection.tsx";
 import { SmallSpriteBox } from "./ui/SmallSpriteBox.tsx";
-import {
-  LandingFeatureFigure,
-  BuyLicenseGlowImage,
-  BuyLicenseLogo,
-} from "./LandingWhyTypingMindSectionElements.tsx";
-import type { MouseEvent } from "react";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+import type { MouseEvent, ComponentProps } from "react";
+
+function BuyLicenseGlowImage(props: ComponentProps<"img">) {
+  return (
+    <img
+      className="absolute self-center mx-auto inset-0 w-[300px] aspect-square -z-0 opacity-30"
+      {...props}
+    />
+  );
+}
+
+function BuyLicenseLogo(props: TextProps) {
+  return <Text box="8" rounded="lg" position="relative" layer="10" overflowHidden {...props} />;
+}
+
+function LandingFeatureFigure(props: StackProps) {
+  return <Stack w="2/3" squareAspect overflow="hidden" mx="auto" {...props} />;
+}
 
 interface ImageFeatureCardProps {
   title: string;

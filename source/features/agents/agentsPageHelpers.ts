@@ -11,7 +11,7 @@ export const nameUserGroupTags = ({
   orgUserGroups,
 }: {
   tags: string[];
-  orgUserGroups: any[];
+  orgUserGroups: any[] | undefined;
 }) =>
   (tags || []).map((tag: string) => {
     const options =

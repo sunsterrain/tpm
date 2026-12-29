@@ -55,7 +55,7 @@ interface ConversationMessagesProps {
   generalInstructions?: any;
   onForkChat?: any;
   isEditting?: any;
-  defaultShowAudio?: any;
+  defaultShowAudio?: boolean | null | undefined;
   onSpeechSettingClick?: () => void;
   audioEnabled?: boolean;
   functionInfo?: any;
@@ -92,7 +92,7 @@ interface ConversationMessagesProps {
   onWebSearchSourcesClick?: any;
   onShareArtifact?: any;
   hideTrainingMessages?: boolean;
-  modelLabel?: any;
+  modelLabel?: string | null | undefined;
   shouldShowInteractiveHTML?: boolean;
 }
 

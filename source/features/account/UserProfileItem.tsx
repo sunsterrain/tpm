@@ -1,3 +1,4 @@
+import type { UserProfile } from "../../shared/types";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Column } from "../../shared/ui/Column.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
@@ -23,12 +24,12 @@ import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
 import type { MouseEventHandler, ReactNode } from "react";
 
 interface UserProfileItemProps {
-  userProfile: any;
-  matchingUserProfile: any;
+  userProfile: UserProfile;
+  matchingUserProfile: UserProfile;
   clearCurrentProfile: MouseEventHandler<HTMLButtonElement>;
   name: ReactNode;
   setUserProfiles: (nextStateOrUpdater: any[]) => void;
-  userProfiles: any[];
+  userProfiles: UserProfile[];
   onDone: () => void;
   hasMatchingProviderSetting: (selectedProfile: { id: string }) => any;
   setSelectedProfile: (selectedProfile: { id: string }) => void;

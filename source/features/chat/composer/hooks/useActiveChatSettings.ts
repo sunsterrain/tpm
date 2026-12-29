@@ -1,3 +1,4 @@
+import type { Chat } from "../../../../shared/types";
 import type { Dispatch } from "react";
 import type {
   Agent,
@@ -64,7 +65,7 @@ export function useActiveChatSettings({
   allPlugins: Plugin[];
   attachmentRegistry: Record<string, Attachment>;
   charactersByMessageLimits: any[];
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   enabledPluginsMap: any;
   fallbackCharacter: Agent;
   getProviderInfoByID: (providerID: string) => any;
@@ -82,7 +83,7 @@ export function useActiveChatSettings({
   outputStyle: any;
   outputTone: any;
   overrideBotAvatarURL: string;
-  preloadChatData: any;
+  preloadChatData: Chat;
   chatUploadsRef: { current: any };
   searchTarget: { messageIndex: number; matchedResponseID: string | undefined } | null;
   setDefaultModelParameters: (value: any) => void;

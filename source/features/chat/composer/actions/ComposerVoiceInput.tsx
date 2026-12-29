@@ -4,7 +4,12 @@ import { trackPinnedAction } from "./trackPinnedAction.ts";
 interface ComposerVoiceInputProps {
   loading: boolean;
   hiddenInputActions: string[];
-  dialogs: any;
+  dialogs: {
+    [k: string]: {
+      isOpen: any;
+      setOpen: (nextOpen: boolean | ((wasOpen: boolean) => boolean)) => void;
+    };
+  };
   draft: any;
 }
 

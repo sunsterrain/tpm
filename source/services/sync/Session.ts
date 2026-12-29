@@ -8,7 +8,7 @@ export const serialQueue = createSerialQueue();
 
 export interface SessionContextValue {
   syncLoading: boolean;
-  syncError: any;
+  syncError: boolean;
   syncStats: SyncStats | null;
   setSyncStats: (nextStateOrUpdater: any) => void;
   sync: () => Promise<any> | null;

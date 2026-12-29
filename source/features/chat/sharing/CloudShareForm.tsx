@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../ChatRuntimeContext.tsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../shared/ui/Text.tsx";
@@ -12,7 +13,7 @@ import { ShareOutlineIcon } from "../../../shared/icons/libraryIcons.ts";
 import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface CloudShareFormProps {
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   userMessage: string | null;
   hasConfirmedPublic: boolean;
   setHasConfirmedPublic: Dispatch<SetStateAction<boolean>>;

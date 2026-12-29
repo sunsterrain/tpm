@@ -27,7 +27,10 @@ export class AuthenticationRequiredError extends Error {
 
   constructor(
     message: string,
-    { responseHeaders, responseBodyText }: { responseHeaders: Record<string, any> | {}; responseBodyText?: any },
+    {
+      responseHeaders,
+      responseBodyText,
+    }: { responseHeaders: Record<string, any> | {}; responseBodyText?: any },
   ) {
     super(message);
     this.responseHeaders = responseHeaders;
@@ -446,7 +449,23 @@ export function getSandboxParamsExpression(text: string) {
 
 export const SESSION_IDLE_TIMEOUT = 3_600_000;
 export const MAX_SESSIONS = 10;
-export const sessions = new Map<any, any>();
+/** A sandbox kept running so that a plugin can be called again without starting over. */
+export interface PluginSession {
+  id: string;
+  runtime: string;
+  name: string;
+  networkAccess: boolean;
+  lastUsedAt: number;
+  /** Set once the first call is done. */
+  expiresAt?: number;
+  /** Calls that are still running. */
+  pending: number;
+  queue: Promise<unknown>;
+  sandbox?: any;
+  expirationTimer?: ReturnType<typeof setTimeout>;
+  destroyed?: boolean;
+}
+export const sessions = new Map<string, PluginSession>();
 export function unavailableSessionError() {
   const responseError: any = Error(
     "This session expired, was closed to free capacity, or is no longer available. Omit session_id to start a new session, reload the required attachments, and recreate any saved variables.",

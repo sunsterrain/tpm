@@ -1,3 +1,5 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
+import type { Plugin } from "../../../../shared/types";
 import type { ContentPart } from "../../../../shared/types";
 import { buildImageAttachment } from "../../../attachments/buildImageAttachment.ts";
 import { buildFileAttachment } from "../../../attachments/buildFileAttachment.ts";
@@ -16,13 +18,18 @@ import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceRes
 import { formatAttachmentDescription } from "../../../attachments/AttachmentPromptFormatter.ts";
 
 export async function processToolContentBlocks(
-  this: any,
+  this: ModelResponseGenerator,
   {
     content,
     callID,
     pluginItem,
     source,
-  }: { content: any[]; callID: string; pluginItem: any; source: any },
+  }: {
+    content: any[];
+    callID: string;
+    pluginItem: any;
+    source: { kind: string; [key: string]: any };
+  },
 ) {
   let blocks;
   let records;

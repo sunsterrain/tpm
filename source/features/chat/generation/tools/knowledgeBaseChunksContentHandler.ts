@@ -1,11 +1,12 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message } from "../../../../shared/types";
 import { READ_KB_DOCUMENT_PLUGIN } from "../../../../shared/constants/ApplicationConstants.ts";
 
 export async function knowledgeBaseChunksContentHandler(
-  this: any,
+  this: ModelResponseGenerator,
   { callID, params }: { callID: string; params: string },
 ) {
-  const returnToolError = (message?: Message) =>
+  const returnToolError = (message?: string) =>
     this._toolErrorMessage({
       name: READ_KB_DOCUMENT_PLUGIN.id,
       callID,
@@ -16,7 +17,7 @@ export async function knowledgeBaseChunksContentHandler(
   try {
     const parsed = JSON.parse(params);
     const { documentID, chunkIndex, chunkCount } = parsed;
-    const knowledgeBaseChunksContent = await this.getKnowledgeBaseChunksContent({
+    const knowledgeBaseChunksContent = await this.getKnowledgeBaseChunksContent!({
       documentID,
       chunkIndex,
       chunkCount,

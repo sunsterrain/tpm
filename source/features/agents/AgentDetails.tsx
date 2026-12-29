@@ -1,5 +1,11 @@
-import type { Model } from "../../shared/types"; import { NoneText } from "./ui/NoneText.tsx";
-import { AgentDetailSection } from "./AgentDetailSection.tsx";
+import type { Model } from "../../shared/types";
+import { NoneText } from "./ui/NoneText.tsx";
+import { SpacedDisclosure } from "../../shared/ui/common/SpacedDisclosure.tsx";
+import { Box } from "../../shared/ui/Box.tsx";
+import { CollapsibleSectionSummary } from "./ui/CollapsibleSectionSummary.tsx";
+import { ChevronRightFlatIcon } from "../../shared/icons/libraryIcons.ts";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { ReactNode } from "react";
 import { SpeechSourceName } from "./SpeechSourceName.tsx";
 import { AssignedPluginList } from "./AssignedPluginList.tsx";
 import { AgentKnowledgeScope } from "./AgentKnowledgeScope.tsx";
@@ -21,6 +27,37 @@ import { LabeledText } from "./ui/LabeledText.tsx";
 import { AgentProfileDetails } from "./AgentProfileDetails.tsx";
 import { AgentModelDetails } from "./AgentModelDetails.tsx";
 import type { Agent } from "../../shared/types";
+
+function ExampleDivider(props: StackProps) {
+  return <Box fill="gray" my="4" className="h-px first:hidden" {...props} />;
+}
+
+function ExamplesChevron(props: {}) {
+  return (
+    <ChevronRightFlatIcon
+      className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90"
+      {...props}
+    />
+  );
+}
+
+/** One section of the agent details that folds open and shut. */
+function AgentDetailSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <>
+      <ExampleDivider />
+      <SpacedDisclosure open={true}>
+        <CollapsibleSectionSummary scale="lg">
+          <ExamplesChevron />
+          <span>{title}</span>
+        </CollapsibleSectionSummary>
+        <Box ps="7" pe="2">
+          {children}
+        </Box>
+      </SpacedDisclosure>
+    </>
+  );
+}
 
 interface AgentDetailsProps {
   character: Agent;

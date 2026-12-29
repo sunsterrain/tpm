@@ -11,11 +11,31 @@ import { ChatComposerStack } from "./ChatComposerStack.tsx";
 import { ChatConversationStarterItem } from "./ChatConversationStarterItem.tsx";
 import { ChatInputAttachmentList } from "./ChatInputAttachmentList.tsx";
 import { ChatSpaceEndPart } from "./ChatSpaceEndPart.tsx";
-import {
-  SuggestionsHeading,
-  SuggestionsPanel,
-  TryAskingSection,
-} from "./ChatComposerSectionElements.tsx";
+import { Box } from "../../../shared/ui/Box.tsx";
+import { Stack } from "../../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
+function SuggestionsPanel(props: StackProps) {
+  return (
+    <Box
+      fullWidth
+      mx="auto"
+      pt="2.5"
+      transition="all"
+      noPrint
+      className="@container/chat-composer"
+      {...props}
+    />
+  );
+}
+
+function TryAskingSection(props: StackProps) {
+  return <Stack layout="grid" gap="2" columns="1" mb="1" columnsSm="2" {...props} />;
+}
+
+function SuggestionsHeading(props: StackProps) {
+  return <Box tone="soft" textSize="xs" weight="medium" className="col-span-full" {...props} />;
+}
 
 export function ChatComposerSection() {
   const { contentWidth } = useWorkspaceOptions();

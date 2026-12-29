@@ -1,3 +1,4 @@
+import type { ActivityGroup as ActivityGroupData } from "../../../shared/types";
 import { DisclosureChevron } from "../../../shared/ui/DisclosureChevron.tsx";
 import { EXPLANATION_ARG_KEY } from "../../../shared/constants/ApplicationConstants.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
@@ -7,7 +8,7 @@ import { Text } from "../../../shared/ui/Text.tsx";
 import type { ContentPart } from "../../../shared/types";
 
 interface ActivityGroupProps {
-  group: any;
+  group: ActivityGroupData;
   expanded: boolean;
   onToggle: () => void;
   lookupPluginByCallParam: (call: { function: { name: string; arguments: string } }) => any;
@@ -23,8 +24,8 @@ export function ActivityGroup({
 }: ActivityGroupProps) {
   let duration;
   const { _ } = useLingui();
-  const startTime = new Date(group.startedAt).getTime();
-  const elapsedMilliseconds = new Date(group.finishedAt).getTime() - startTime;
+  const startTime = new Date(group.startedAt!).getTime();
+  const elapsedMilliseconds = new Date(group.finishedAt!).getTime() - startTime;
   const hasDuration =
     group.startedAt != null &&
     group.finishedAt != null &&

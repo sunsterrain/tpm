@@ -19,13 +19,15 @@ import { AmberNotice } from "../../../shared/ui/common/AmberNotice.tsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
 
 import { FormGroupCaption } from "../ui/FormGroupCaption.tsx";
-import type { ContentPart, DynamicContextEndpoint, Message, Translate } from "../../../shared/types";
+import type {
+  ContentPart,
+  DynamicContextEndpoint,
+  Message,
+  Translate,
+} from "../../../shared/types";
 import type { Dispatch, KeyboardEvent, ReactElement, ReactNode, SetStateAction } from "react";
 
-function getTrainingDataAccessLabel(
-  trainingDataAcessibility: string | undefined,
-  _: Translate,
-) {
+function getTrainingDataAccessLabel(trainingDataAcessibility: string | undefined, _: Translate) {
   if (trainingDataAcessibility === "NONE")
     return _({
       id: "oPoLg-" /* No access */,
@@ -53,7 +55,7 @@ interface AgentMemoryProps {
   renderBadgeLabel: (label: string | number | null) => ReactNode;
   setMemoryEnabled: Dispatch<SetStateAction<boolean>>;
   showMemoryDisabledWarning: boolean;
-  hasModelSection: any;
+  hasModelSection: (() => any) | null | undefined;
   trainingFiles: ContentPart[];
   showOrgUserVisibilityLabel: boolean;
   defaultModel: string | null;

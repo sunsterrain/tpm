@@ -10,7 +10,12 @@ import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironme
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { RedFieldError } from "./ui/RedFieldError.tsx";
-import { UnlinkConfirmation } from "./UnlinkConfirmation.tsx";
+import { Column } from "../../shared/ui/Column.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function UnlinkConfirmation(props: StackProps) {
+  return <Column mt="3" responsiveRow justifySm="center" gap="2" {...props} />;
+}
 
 export function UnlinkDeviceButton() {
   const [isConfirming, setIsConfirming] = useState(false);

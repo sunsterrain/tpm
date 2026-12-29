@@ -1,5 +1,6 @@
 import type { Chat } from "../../../shared/types";
-import type { Agent, Prompt } from "../../../shared/types"; import { Box } from "../../../shared/ui/Box.tsx";
+import type { Agent, Prompt } from "../../../shared/types";
+import { Box } from "../../../shared/ui/Box.tsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.tsx";
@@ -50,7 +51,7 @@ interface ChatSearchResultsProps {
   searchText: string;
   chatResults: { filteredChats: Chat[]; highlighted: Record<string, any> };
   libraryResults: { prompts: Prompt[]; characters: Agent[]; highlighted: Record<string, any> };
-  matchingChats: any[];
+  matchingChats: Chat[];
 }
 
 export function ChatSearchResults({

@@ -88,9 +88,9 @@ function SkillFileItem({ file, depth }: { file: any; depth: number }) {
 }
 
 interface SkillTreeNodeProps {
-  node: any;
+  node: Record<string, any>;
   depth: number;
-  expandedPaths: any;
+  expandedPaths: Set<unknown>;
   toggle: (value: string) => void;
 }
 

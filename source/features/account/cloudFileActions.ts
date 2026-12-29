@@ -62,7 +62,7 @@ export function createCloudFileActions({
     onFinished,
   }: {
     action?: string;
-    body: any;
+    body: Record<string, any>;
     refreshList: () => void;
     successMessage?: () => string;
     onFinished?: () => void;

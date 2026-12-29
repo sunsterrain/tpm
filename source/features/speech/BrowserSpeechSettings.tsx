@@ -7,8 +7,15 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.tsx";
 import { SliderFieldLabel } from "./ui/SliderFieldLabel.tsx";
-import { SpeechUnsupportedNotice } from "./SpeechUnsupportedNotice.tsx";
+import { Box } from "../../shared/ui/Box.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.ts";
+
+function SpeechUnsupportedNotice(props: StackProps) {
+  return (
+    <Box padding="4" textAlign="center" tone="captionGray" className="text-red-500" {...props} />
+  );
+}
 
 interface BrowserSpeechSettingsProps {
   speechSettings?: Record<string, any>;

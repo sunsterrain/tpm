@@ -1,3 +1,4 @@
+import type { UserProfile } from "../../shared/types";
 import { Row } from "../../shared/ui/Row.tsx";
 import { LargeAvatarTile } from "../../shared/ui/layout/LargeAvatarTile.tsx";
 import { CoverAvatarImage } from "./ui/CoverAvatarImage.tsx";
@@ -12,7 +13,7 @@ import { WarningNotice } from "../../shared/ui/WarningNotice.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 interface ProfilePictureRowProps {
-  selectedProfile: any;
+  selectedProfile: UserProfile;
   hasLoginToken: boolean;
   setIsUploadingPicture: Dispatch<SetStateAction<boolean>>;
   updateProfileField: (fieldName: string, inputValue: SetStateAction<string> | string) => void;

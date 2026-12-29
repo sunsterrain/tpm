@@ -1,3 +1,4 @@
+import type { ProviderTool } from "../../../shared/types";
 import type { Model } from "../../../shared/types";
 import { resolveProviderTools, mergeByName } from "./OpenAIChatCompletionsAdapter.ts";
 import { applyModelParameters } from "../applyModelParameters.ts";
@@ -72,7 +73,7 @@ export function buildResponsesRequestBody({
   usesFlexTier: boolean;
   functions: any[] | undefined;
   providerTools: any[] | undefined;
-  providerToolDefinitions: any[];
+  providerToolDefinitions: ProviderTool[];
   temperature: number | null | undefined;
   presencePenalty: any;
   frequencyPenalty: any;

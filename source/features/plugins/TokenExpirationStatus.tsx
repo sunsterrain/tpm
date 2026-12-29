@@ -2,7 +2,11 @@ import { tooltip } from "../../shared/ui/tooltip.ts";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.tsx";
-import { ExpiredText } from "./ExpiredText.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+
+function ExpiredText(props: TextProps) {
+  return <Text ms="2" layout="inlineFlex" extraClassName="items-center" gap="1" {...props} />;
+}
 
 interface TokenExpirationStatusProps {
   expirationInfo: { isExpired: boolean; remainingTime: string } | null;

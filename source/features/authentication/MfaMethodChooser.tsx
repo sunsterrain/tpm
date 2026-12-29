@@ -1,6 +1,6 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.tsx";
-import { Description, RadioGroup, Radio } from "@headlessui/react";
+import { Description, RadioGroup, Radio, Label } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { useState } from "react";
 import { MutedText } from "../../shared/ui/MutedText.tsx";
@@ -9,8 +9,19 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { Column } from "../../shared/ui/Column.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.tsx";
-import { MfaMethodLabel, MfaMethodRadio } from "./MfaMethodChooserElements.tsx";
+import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import type { ComponentProps, MouseEvent } from "react";
+
+function MfaMethodRadio(props: TextProps) {
+  return <InlineRow noShrink rounded="full" mt="0.5" box="5" border justify="center" {...props} />;
+}
+
+function MfaMethodLabel(props: ComponentProps<typeof Label>) {
+  return (
+    <Label className="block cursor-pointer font-medium text-slate-900 dark:text-white" {...props} />
+  );
+}
 
 function getOptionClassName({ checked, focus }: { checked?: boolean; focus?: boolean }) {
   return joinClassNames(

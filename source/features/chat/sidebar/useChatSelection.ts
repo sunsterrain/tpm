@@ -1,3 +1,4 @@
+import type { Chat } from "../../../shared/types";
 import { useState, useEffect, useCallback, useMemo } from "react";
 
 /** Selecting several chats at once, with shift-click for a range. */
@@ -60,7 +61,7 @@ export function useChatSelection(visibleChatIDs: string[]) {
   const onCheck = useMemo(
     () =>
       isSelecting
-        ? (listedChat: any, event: any) => {
+        ? (listedChat: Chat, event: any) => {
             if (isSelecting) {
               selectChatRange(listedChat.id, event);
             }

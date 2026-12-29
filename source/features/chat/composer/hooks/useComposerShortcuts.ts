@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Agent, Message, Model, ModelParameters } from "../../../../shared/types";
 import { useKeyboardShortcut } from "../../useKeyboardShortcut.ts";
 import { getMessageText } from "../../conversation/messageText.ts";
@@ -32,7 +33,7 @@ export function useComposerShortcuts({
   focusTextInput: () => any;
   clearDraft: () => void;
   canUseTemporaryChats: boolean;
-  chatController: any;
+  chatController: ChatController;
   chatID: string;
   currentFolder: boolean;
   fallbackCharacter: Agent;

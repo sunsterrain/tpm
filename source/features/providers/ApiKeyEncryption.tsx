@@ -1,3 +1,4 @@
+import type { UserProfile } from "../../shared/types";
 import type { PluginSettingDefinition } from "../../shared/types";
 import { ApiKeyEncryptionFields } from "./ApiKeyEncryptionFields.tsx";
 
@@ -26,7 +27,7 @@ function tryDecryptPayload(encryptedText: string, password: string) {
 }
 
 interface ApiKeyEncryptionProps {
-  selectedProfile?: any;
+  selectedProfile?: UserProfile;
   setSelectedProfile?: (encryptProfile: (profile: any) => any) => void;
 }
 
@@ -93,7 +94,7 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }: ApiKey
     }
     if (selectedProfile) {
       const id = selectedProfile.id;
-      const encryptProfile = (profile: any) => {
+      const encryptProfile = (profile: UserProfile) => {
         if (!profile || profile.id !== id) return profile;
         const encryptedSettings = {
           ...(profile.providerSettings || {}),

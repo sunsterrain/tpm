@@ -119,7 +119,7 @@ function PromptsPage({ usePrompt, orgPrompts, canUseCommunityPrompts }: PromptsP
     () => !!chatFeatures?.systemPromptsForOnlyMembers,
     [chatFeatures?.systemPromptsForOnlyMembers],
   );
-  const applyPrompt = (prompt: any) => {
+  const applyPrompt = (prompt: Prompt) => {
     if (prompt.isOrgPrompt) {
       setPromptSettings({
         ...promptSettings,
@@ -168,7 +168,7 @@ function PromptsPage({ usePrompt, orgPrompts, canUseCommunityPrompts }: PromptsP
     setStoredUserPrompts([...userPrompts!, copiedPrompt]);
     scheduleSync();
   };
-  const deletePrompt = (prompt: any) => {
+  const deletePrompt = (prompt: Prompt) => {
     setStoredUserPrompts(userPrompts!.filter((userPrompt) => userPrompt.id !== prompt.id));
     setDeletedPromptIDs((previousDeletedPromptIDs: string[]) => [
       ...previousDeletedPromptIDs,

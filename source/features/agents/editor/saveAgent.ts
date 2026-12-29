@@ -1,4 +1,4 @@
-import type { UsageLimitRule } from "../../../shared/types";
+import type { AssignedLimit } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
@@ -27,11 +27,11 @@ export async function saveAgent({
   instruction,
 }: {
   _: Translate;
-  getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: any[]; }>;
+  getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: ContentPart[] }>;
   releaseBlobURLs: (items: ContentPart[]) => void;
   dynamicContextEndpoints: DynamicContextEndpoint[];
   i18n: I18n;
-  limits: UsageLimitRule[];
+  limits: AssignedLimit[];
   onAdd: (...args: any[]) => any;
   onCancel: () => void;
   setAgentTitle: Dispatch<SetStateAction<string>>;

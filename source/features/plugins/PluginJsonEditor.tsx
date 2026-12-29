@@ -33,7 +33,7 @@ export function PluginJsonEditor({
   const { _ } = useLingui();
   const { serverHostConfig } = useChatRuntimeContext() || {};
   const [showsVisualEditor, setShowsVisualEditor] = useState(false);
-  const [httpAction, setHttpAction] = useState<any>(null);
+  const [httpAction, setHttpAction] = useState<HttpAction | null | undefined>(null);
   const isHTTPPlugin = useMemo(() => /"implementationType":\s*"http"/g.test(json), [json]);
   const [variables, setVariables] = useState<any[]>([]);
   useEffect(() => {

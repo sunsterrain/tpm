@@ -144,7 +144,7 @@ export const stripeCloudPlanEndsAtEndMessage = {
   id: "b5sUkO" /* Your Stripe Cloud plan ends at the end of its billing period. You can buy storage here aft... */,
 };
 
-export function formatPaddleAmount(total: number, currencyCode: boolean) {
+export function formatPaddleAmount(total: any, currencyCode: string) {
   const fixed = (Number(total) / 100).toFixed(2);
   return `${currencyCode || "USD"} ${fixed}`;
 }

@@ -21,7 +21,7 @@ import { MfaRecoveryCodesLeftPanel } from "./MfaRecoveryCodesLeftPanel.tsx";
 import { MfaLogOutRow } from "./MfaLogOutRow.tsx";
 
 interface MfaRequiredProps {
-  requirement: any;
+  requirement: Record<string, any> | null | undefined;
   workspaceName: string;
   onLogout: () => void;
   logoutClearsLocalData?: boolean;

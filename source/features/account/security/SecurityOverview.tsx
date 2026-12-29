@@ -1,5 +1,5 @@
 import type { Translate } from "../../../shared/types";
-import { SecurityActionsRow } from "./SecurityOverviewElements.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import { Button } from "../../../shared/ui/Button.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
@@ -17,6 +17,20 @@ import {
 import { useLingui } from "@lingui/react";
 import { EnabledBadge } from "./EnabledBadge.tsx";
 import type { MouseEvent, MouseEventHandler, ReactNode } from "react";
+
+function SecurityActionsRow({
+  isMfaEnabled,
+  ...props
+}: Omit<StackProps, "isMfaEnabled"> & { isMfaEnabled: boolean }) {
+  return (
+    <WrappingRow
+      align="center"
+      gap="3"
+      className={isMfaEnabled ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10" : "mt-4"}
+      {...props}
+    />
+  );
+}
 
 interface SecurityOverviewContentProps {
   errorMessage: ReactNode;

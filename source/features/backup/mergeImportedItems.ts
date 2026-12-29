@@ -13,7 +13,10 @@ export function mergeByID(currentItems: any[] | null, importedItems: any[], idKe
 }
 
 /** Merges profiles; the profile in use stays the current one. */
-export function mergeImportedProfiles(currentProfiles: any[], importedProfiles: any[]) {
+export function mergeImportedProfiles(
+  currentProfiles: Record<string, any>[],
+  importedProfiles: any[],
+) {
   let currentProfile: any;
   const { userProfiles } = migrateUserProfileAPIKeys(importedProfiles);
   const profilesByID: Record<string, any> = {};

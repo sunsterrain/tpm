@@ -6,9 +6,27 @@ import { CustomModelEditorStack } from "./CustomModelEditorStack.tsx";
 import { CustomModelBasicFields } from "./CustomModelBasicFields.tsx";
 import { OpenRouterApiKeyStep } from "./OpenRouterApiKeyStep.tsx";
 import { Box } from "../../../shared/ui/Box.tsx";
-import { CustomModelJsonText } from "./CustomModelJsonText.tsx";
+import { TextAreaField } from "../../../shared/ui/TextAreaField.tsx";
+import type { FieldProps } from "../../../shared/ui/Field.tsx";
 import type { useCustomModelForm } from "./useCustomModelForm.ts";
 import type { Dispatch, SetStateAction } from "react";
+
+function CustomModelJsonText(props: FieldProps) {
+  return (
+    <TextAreaField
+      variant="soft10"
+      layout="filledInset"
+      rounded="xl"
+      fullWidth
+      text="sm"
+      leading="6"
+      block
+      mono
+      className="p-4 placeholder:opacity-50"
+      {...props}
+    />
+  );
+}
 
 interface CustomModelManualFormProps {
   form: ReturnType<typeof useCustomModelForm>;

@@ -6,7 +6,12 @@ import { preconnect } from "react-dom";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { CloudLoginCaptchaPopupButton } from "./CloudLoginCaptchaPopupButton.tsx";
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+import type { ComponentProps } from "react";
+
+function CloudLoginCaptchaPopupButton(props: ComponentProps<typeof LinkButton>) {
+  return <LinkButton weight="medium" fullWidth scale="sm" align="center" {...props} />;
+}
 
 interface CloudLoginCaptchaProps {
   onVerify: (token: string) => void;

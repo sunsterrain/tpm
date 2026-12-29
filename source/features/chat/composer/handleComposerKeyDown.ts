@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import type { Dispatch } from "react";
 import type { Agent, Message, Chat } from "../../../shared/types";
 /** Handles the keys that send, edit or open a picker from the message box. */
@@ -40,14 +41,27 @@ export function handleComposerKeyDown(
     setCharacter: Dispatch<any>;
     fallbackCharacter: Agent;
     isNewChat: boolean;
-    onNewChatRequested: (value?: { clonedChat?: Chat | undefined; defaultEditting?: boolean | undefined; character?: Agent | undefined; } | undefined) => void;
-    dialogs: any;
+    onNewChatRequested: (
+      value?:
+        | {
+            clonedChat?: Chat | undefined;
+            defaultEditting?: boolean | undefined;
+            character?: Agent | undefined;
+          }
+        | undefined,
+    ) => void;
+    dialogs: {
+      [k: string]: {
+        isOpen: any;
+        setOpen: (nextOpen: boolean | ((wasOpen: boolean) => boolean)) => void;
+      };
+    };
     isOutputSettingsOpen: boolean;
     setIsOutputSettingsOpen: (value: boolean) => void;
     stopGenerators: () => Promise<void>;
     selectNextPlaceholder: () => any;
   },
-  event: any,
+  event: KeyboardEvent<HTMLElement> & { isComposing?: boolean },
 ) {
   if (!event.isComposing && event.keyCode !== 229) {
     if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.shiftKey) {

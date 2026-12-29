@@ -24,7 +24,23 @@ import { OrangeSmallNote } from "../../shared/ui/common/OrangeSmallNote.tsx";
 import { NewSystemInstruction } from "./ui/NewSystemInstruction.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
 import { StrongSettingHeading } from "./ui/StrongSettingHeading.tsx";
-import { DefaultPrimaryModelText } from "./DefaultPrimaryModelText.tsx";
+import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+
+function DefaultPrimaryModelText(props: TextProps) {
+  return (
+    <Paragraph
+      tone="strong"
+      scale="sm"
+      weight="semibold"
+      layout="row"
+      gap="2"
+      antialiased
+      leading="5"
+      {...props}
+    />
+  );
+}
 
 export function GlobalModelSettings() {
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);

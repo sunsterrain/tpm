@@ -1,3 +1,4 @@
+import type { Memory } from "../../shared/types";
 import { load, JSON_SCHEMA } from "js-yaml";
 
 export const DEFAULT_MEMORY_QUERY_LIMIT = 20;
@@ -42,7 +43,7 @@ export const parseMemoryPage = (text: string) => {
   };
 };
 
-export const getMemoryTitleAndDescription = (memory: any) => {
+export const getMemoryTitleAndDescription = (memory: Memory) => {
   if (!memory)
     return {
       title: "",
@@ -61,11 +62,21 @@ export const cloneMemoryList = (store: any) =>
   }));
 
 export const matchesMemoryScope = (
-  memoryScope: any,
+  memoryScope: Memory,
   { scope, entityID }: { scope: string; entityID: string | null },
 ) => memoryScope.scope === scope && (scope === "global" || memoryScope.entityID === entityID);
 
-export const filterMemoriesByScopes = ({ store, scopes }: { store: any[]; scopes: any }) => {
+export const filterMemoriesByScopes = ({
+  store,
+  scopes,
+}: {
+  store: any[];
+  scopes:
+    | string[]
+    | { scope: string; entityID: string }[]
+    | { scope: string; entityID: any }[]
+    | undefined;
+}) => {
   const memories = store || [];
   return scopes
     ? memories.filter((item) => scopes.some((scope: any) => matchesMemoryScope(item, scope)))

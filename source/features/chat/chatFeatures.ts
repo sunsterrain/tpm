@@ -93,7 +93,10 @@ const defaultChatFeatures: Record<string, any> = {
   useMemory: true,
 };
 
-export const isChatFeatureEnabled = (text: string, chatFeatures: Record<string, any> | null | undefined): boolean => {
+export const isChatFeatureEnabled = (
+  text: string,
+  chatFeatures: Record<string, any> | null | undefined,
+): boolean => {
   const [featureName, subFeatureName] = text.split(".");
   const chatFeature = subFeatureName
     ? (chatFeatures?.[featureName]?.[subFeatureName] ??
@@ -105,3 +108,5 @@ export const isChatFeatureEnabled = (text: string, chatFeatures: Record<string, 
       )
     : !!chatFeature;
 };
+
+export type ChatFeatures = Record<string, any>;

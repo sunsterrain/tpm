@@ -11,14 +11,14 @@ interface CreateFolderRenderersInput {
   searchText: string;
   resolvedSidebarTheme: string;
   compactSidebarLine: boolean;
-  onToggleFavorite: () => void;
+  onToggleFavorite: (chat: any) => void;
   highlighted: Record<string, any>;
   handleSelect: (listedChat: ChatListItem) => void;
   chatID: string;
   syncFailureReasonByChatID: any;
   handleDelete: (targetChatID: string) => void;
-  onArchiveChat: () => void;
-  onUnarchiveChat: () => void;
+  onArchiveChat: (chatID: string) => void;
+  onUnarchiveChat: (chatID: string) => void;
   onEditChatTitle: string;
   globalLoading: any;
   selectedChatIDs: string[];
@@ -26,8 +26,8 @@ interface CreateFolderRenderersInput {
   hostConfig: HostConfig;
   handleSelectTag: (tag: string) => void;
   handleExport: (targetChatID: string) => void;
-  onDuplicateChat: () => void;
-  onOpenShareChatPopup: () => void;
+  onDuplicateChat: (chatID: string) => void;
+  onOpenShareChatPopup: (chatID: string) => void;
   handleOpenTagsPopup: (chat: Chat) => void;
   onProjectSettingsClick: (id: string) => void;
   onCreateNewChatInFolder: (folder: Folder) => void;
@@ -128,7 +128,7 @@ export function createFolderRenderers({
   ) => (
     <ChatFolder
       folder={folder}
-      depth={folder.depth}
+      depth={folder.depth!}
       onProjectSettingsClick={onProjectSettingsClick}
       onEdit={handleEdit}
       onDeleteFolder={handleDeleteFolder}
@@ -154,7 +154,7 @@ export function createFolderRenderers({
       {savedFolderOpenState[folder.id] ? (
         <>
           {visibleFolders.filter((item) => item.parentID === folder.id).map(renderFolder)}
-          {renderFolderChildren(folder.id, folder.depth + 1)}
+          {renderFolderChildren(folder.id, folder.depth! + 1)}
         </>
       ) : null}
     </FolderRenderHeader>

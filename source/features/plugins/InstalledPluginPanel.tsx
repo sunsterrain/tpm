@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { InstalledPluginHeader } from "./InstalledPluginHeader.tsx";
 
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
@@ -53,10 +54,10 @@ interface InstalledPluginPanelProps {
   setIsEditMode: Dispatch<SetStateAction<boolean>>;
   scheduleSync: () => void;
   enabledPluginsMap: Record<string, { enabled: boolean }>;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   setShowUpgradeNotice: Dispatch<SetStateAction<boolean>>;
   setEnabledPluginsMap: (nextStateOrUpdater: (previousEnabledPluginsMap: any) => any) => void;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   onShare: (event: Plugin) => void;
   isBulkUpdating: boolean;
   deletePlugin: () => Promise<void>;

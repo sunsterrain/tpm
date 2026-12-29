@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Agent, Message } from "../../../../shared/types";
 import {
   SEARCH_KB_PLUGIN,
@@ -9,10 +10,10 @@ import {
 } from "../../../knowledge/knowledgeSources.ts";
 
 export async function knowledgeBaseHandler(
-  this: any,
+  this: ModelResponseGenerator,
   { callID, params, agent }: { callID: string; params: string; agent: Agent },
 ) {
-  const returnToolError = (message?: Message) =>
+  const returnToolError = (message?: string) =>
     this._toolErrorMessage({
       name: SEARCH_KB_PLUGIN.id,
       callID,
@@ -22,7 +23,7 @@ export async function knowledgeBaseHandler(
   try {
     const query = JSON.parse(params).query;
     const { tags } = getTrainingDataQuery(agent);
-    const knowledgeBaseQueryResult = await this.getKnowledgeBaseQueryResult({
+    const knowledgeBaseQueryResult = await this.getKnowledgeBaseQueryResult!({
       query,
       tags,
     });

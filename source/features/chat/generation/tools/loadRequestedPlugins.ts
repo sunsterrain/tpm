@@ -5,7 +5,7 @@ export async function loadRequestedPlugins(
   pluginUUIDs: string[],
 ) {
   const requestedPlugins = await Promise.all(
-    pluginUUIDs.map(async (pluginUUID: string) => await generator.getPluginByUUID(pluginUUID)),
+    pluginUUIDs.map(async (pluginUUID: string) => await generator.getPluginByUUID!(pluginUUID)),
   );
   const existingRequestedPlugins = requestedPlugins.filter(
     (requestedPlugin) => requestedPlugin?.disabled,
@@ -15,7 +15,7 @@ export async function loadRequestedPlugins(
       code: "plugin_disabled",
       message:
         "Some plugins are disabled by your admin and cannot be used. Please reload the page and try again. Affected plugins: " +
-        existingRequestedPlugins.map((item) => item.title).join(","),
+        existingRequestedPlugins.map((item) => item!.title).join(","),
     });
     return null;
   }
@@ -24,7 +24,7 @@ export async function loadRequestedPlugins(
       (pluginUUID: string) =>
         !requestedPlugins
           .filter(Boolean)
-          .find((requestedPlugin) => requestedPlugin.uuid === pluginUUID),
+          .find((requestedPlugin) => requestedPlugin!.uuid === pluginUUID),
     );
     generator._sendEvent("error", {
       code: "plugin_not_found",

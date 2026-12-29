@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from "react";
 import { TimestampText } from "./ResponseTimestampMenuElements.tsx";
 import { Tooltip } from "react-tooltip";
 import { Stack } from "../../../../shared/ui/Stack.tsx";
@@ -11,7 +12,7 @@ interface ResponseTimestampDetailsProps {
   message: Message;
   createdAtLabel: string | null;
   editedAt: string | null;
-  pinMessageToUrl: any;
+  pinMessageToUrl: MouseEventHandler<HTMLButtonElement>;
 }
 
 export function ResponseTimestampDetails({

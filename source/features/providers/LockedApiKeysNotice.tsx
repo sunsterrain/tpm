@@ -5,7 +5,24 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { MiniActionButton } from "../../shared/ui/buttons/MiniActionButton.tsx";
-import { ApiKeysAreLockedRow } from "./ApiKeysAreLockedRow.tsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function ApiKeysAreLockedRow(props: StackProps) {
+  return (
+    <CenteredRow
+      tone="white"
+      className="bg-red-900"
+      padding="2"
+      textSize="xs"
+      weight="medium"
+      gap="2"
+      extraClassName="border-white/20"
+      borderTop
+      {...props}
+    />
+  );
+}
 
 export function LockedApiKeysNotice({
   setOpenDecrypt,
@@ -24,8 +41,14 @@ export function LockedApiKeysNotice({
             const providerSettingsByID = getProviderSettingsByID(provider.id);
             return providerSettingsByID
               ? settingDefinitions
-                  .filter((settingDefinition: PluginSettingDefinition) => settingDefinition.type === "password")
-                  .map((settingDefinition: PluginSettingDefinition) => providerSettingsByID[settingDefinition.name])
+                  .filter(
+                    (settingDefinition: PluginSettingDefinition) =>
+                      settingDefinition.type === "password",
+                  )
+                  .map(
+                    (settingDefinition: PluginSettingDefinition) =>
+                      providerSettingsByID[settingDefinition.name],
+                  )
               : [];
           })
           .filter((item) => typeof item == "string" && item.startsWith("encrypted-")).length) > 0

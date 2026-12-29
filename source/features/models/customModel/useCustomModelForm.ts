@@ -12,7 +12,7 @@ import type { TokenPrice } from "../../../shared/types";
 const awsCredentialKeys = ["awsAccessKey", "awsSecretKey", "awsRegion"];
 
 /** Which authentication option the saved headers of a model stand for. */
-function getSavedAuthType(savedAuthHeaderRows: any[]) {
+function getSavedAuthType(savedAuthHeaderRows: HeaderRow[]) {
   if (savedAuthHeaderRows.length === 0) return "no-auth";
   return savedAuthHeaderRows.some((headerRow: HeaderRow) =>
     awsCredentialKeys.includes(headerRow.key),

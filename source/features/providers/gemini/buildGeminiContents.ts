@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ContentPart, Message } from "../../../shared/types";
 import { buildGeminiModelParts } from "./buildGeminiModelParts.ts";
 import { buildGeminiUserParts } from "./buildGeminiUserParts.ts";
@@ -56,8 +58,8 @@ export async function buildGeminiContents({
   multimodalFunctionResponseSupported,
 }: {
   messages: Message[];
-  cacheController: (value: any) => any;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   pdfSupported: any;
   multimodalFunctionResponseSupported: boolean;
 }) {

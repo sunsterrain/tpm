@@ -15,15 +15,51 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { MemoryTagChip } from "./ui/MemoryTagChip.tsx";
-import {
-  MemoryDetailText,
-  MemoryDialogBody,
-  MemoryDialogTitle,
-  MemoryUpdatedRow,
-} from "./MemoryDetailDialogElements.tsx";
+import { Heading } from "../../shared/ui/Heading.tsx";
+import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import { useFolderList } from "../chat/history/chatListPreferences.ts";
 import type { Folder } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ComponentProps } from "react";
+
+function MemoryDialogTitle(props: ComponentProps<typeof Heading>) {
+  return (
+    <Heading
+      level={3}
+      scale="lg"
+      weight="semibold"
+      className="leading-snug"
+      tone="strong"
+      {...props}
+    />
+  );
+}
+
+function MemoryUpdatedRow(props: StackProps) {
+  return <WrappingRow mt="2" align="center" gapX="2" gapY="1" {...props} />;
+}
+
+function MemoryDialogBody(props: StackProps) {
+  return (
+    <Stack
+      rounded="xl"
+      mt="4"
+      px="4"
+      py="3"
+      overflow="yAuto"
+      scrollbar
+      fill="mist"
+      className="max-h-[50vh]"
+      {...props}
+    />
+  );
+}
+
+function MemoryDetailText(props: TextProps) {
+  return <Paragraph tone="ink" scale="sm" leading="relaxed" preLine {...props} />;
+}
 
 const SCOPE_DETAILS: Record<string, any> = {
   global: {

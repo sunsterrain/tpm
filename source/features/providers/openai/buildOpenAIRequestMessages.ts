@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ContentPart, Message, Model } from "../../../shared/types";
 import {
   chatContentTypesByRole,
@@ -128,8 +130,8 @@ export async function buildOpenAIRequestMessages({
   endpoint: string | URL | undefined;
   contextMessages: Message[];
   modelInfo: Model | undefined;
-  cacheController: any;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
 }) {
   const isOpenRouter = endpoint === "https://openrouter.ai/api/v1/chat/completions";
   const extraSupportedMessageProperties = [

@@ -1,4 +1,6 @@
-import type { ContentPart } from "../../../shared/types";
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
+import type { Attachment, ContentPart } from "../../../shared/types";
 import { getAnthropicCodeExecutionOriginalCall } from "./ClaudeMessageConversion.ts";
 import {
   PROVIDER_TOOL_CALL_TYPE,
@@ -19,13 +21,13 @@ export const convertClaudeContentBlock = async ({
   pdfSupported,
   externalImageURLSupported,
 }: {
-  block: any;
-  cacheController: (value: any) => void;
-  blobStorageController: any;
+  block: ContentPart;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   convertSubContent?: boolean;
   pdfSupported: boolean;
   externalImageURLSupported: boolean;
-}) => {
+}): Promise<any> => {
   if (block.type === "image_url" && block.image_url?.url) {
     let url = block.image_url?.url;
     if (!externalImageURLSupported && !url?.startsWith("data:image")) {
@@ -111,7 +113,7 @@ export const convertClaudeContentBlock = async ({
     if (block.type === "tm_blob_file")
       return {
         type: "text",
-        text: formatAttachmentDescription(block),
+        text: formatAttachmentDescription(block as Attachment),
       };
     const { mimeType, data } = Base64DataUrlParser(base64);
     return {
@@ -144,7 +146,7 @@ export const convertClaudeContentBlock = async ({
   if (block.type === PROVIDER_TOOL_CALL_TYPE || block.type === PROVIDER_TOOL_CALL_RESULT_TYPE) {
     if (block.name === PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION)
       return getAnthropicCodeExecutionOriginalCall({
-        block,
+        block: block as Attachment,
       });
     else return null;
   }

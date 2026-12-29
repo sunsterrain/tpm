@@ -4,11 +4,39 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../shared/ui/Stack.tsx";
 import { ActionButton } from "../shared/ui/ActionButton.tsx";
 import { Text } from "../shared/ui/Text.tsx";
-import {
-  AppCrashDataDumpText,
-  AppCrashRecoveryOptionsPanelDetails,
-  AppCrashRecoveryOptionsToggle,
-} from "./AppCrashReloadButtonElements.tsx";
+import { SummaryLine } from "../shared/ui/SummaryLine.tsx";
+import { TextAreaField } from "../shared/ui/TextAreaField.tsx";
+import type { FieldProps } from "../shared/ui/Field.tsx";
+import type { TextProps } from "../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
+
+function AppCrashRecoveryOptionsPanelDetails(props: ComponentProps<"details">) {
+  return (
+    <details
+      className="space-y-8 text-center p-4 rounded-md border border-gray-200 my-4"
+      {...props}
+    />
+  );
+}
+
+function AppCrashRecoveryOptionsToggle(props: TextProps) {
+  return (
+    <SummaryLine scale="lg" weight="semibold" my="4" cursor="pointer" underlineOnHover {...props} />
+  );
+}
+
+function AppCrashDataDumpText(props: FieldProps) {
+  return (
+    <TextAreaField
+      rounded="md"
+      fullWidth
+      bordered
+      p="2"
+      className="h-64 border-gray-200"
+      {...props}
+    />
+  );
+}
 
 export function AppCrashReloadButton() {
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);

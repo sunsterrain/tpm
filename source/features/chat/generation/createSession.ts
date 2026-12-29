@@ -1,3 +1,4 @@
+import type { PluginSession } from "./ModelResponse.ts";
 import { sessions, destroySession, MAX_SESSIONS, scheduleExpiration } from "./ModelResponse.ts";
 import { createPluginSandbox } from "./createPluginSandbox.ts";
 
@@ -11,7 +12,7 @@ export function createSession({
   networkAccess: boolean;
 }) {
   for (const session of sessions.values()) {
-    if (!session.sandbox.isConnected() || (!session.pending && session.expiresAt <= Date.now())) {
+    if (!session.sandbox.isConnected() || (!session.pending && session.expiresAt! <= Date.now())) {
       destroySession(session);
     }
   }
@@ -23,7 +24,7 @@ export function createSession({
     );
   }
   const uuid = crypto.randomUUID();
-  const session: any = {
+  const session: PluginSession = {
     id: uuid,
     runtime,
     name,

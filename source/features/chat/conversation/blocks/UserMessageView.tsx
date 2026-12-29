@@ -6,10 +6,14 @@ import {
 } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.tsx";
 import { Column } from "../../../../shared/ui/Column.tsx";
-import { UserMessageBlocks } from "./UserMessageBlocks.tsx";
+import type { StackProps } from "../../../../shared/ui/Stack.tsx";
 import { UserMessageBubble } from "./UserMessageBubble.tsx";
 import type { Attachment, ContentPart } from "../../../../shared/types";
 import type { Key } from "react";
+
+function UserMessageBlocks(props: StackProps) {
+  return <Column align="start" justify="start" gap="2" fullWidth mb="2" mt="1" {...props} />;
+}
 
 interface UserMessageViewProps {
   content: string | ContentPart[] | null | undefined;

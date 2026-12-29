@@ -1,8 +1,10 @@
+import type { Provider } from "../../../../shared/types";
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import { BackgroundRequestTimeoutError, PollAbortedError } from "../ModelResponse.ts";
 import { pollBackgroundMessage } from "../pollBackgroundMessage.ts";
 import { captureException } from "@sentry/browser";
 
-export async function pollBackgroundMessageResult(this: any) {
+export async function pollBackgroundMessageResult(this: ModelResponseGenerator) {
   if (this.backgroundRequest) {
     if (this.backgroundRequest.status !== "started") {
       console.warn("Background request is already finished", this.backgroundRequest.status);
@@ -31,7 +33,7 @@ export async function pollBackgroundMessageResult(this: any) {
       const pollResult = await Promise.race([
         pollBackgroundMessage({
           modelInfo,
-          providerInfo,
+          providerInfo: providerInfo as Provider,
           requestID: this.backgroundRequest.id,
           signal: this.abortController.signal,
           pollProgressCallback: () => {

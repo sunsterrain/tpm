@@ -3,15 +3,13 @@ import { Row } from "../../../shared/ui/Row.tsx";
 import { SearchInput } from "../../../shared/ui/SearchInput.tsx";
 import { i18n } from "@lingui/core";
 import { PrefixedSelect } from "../../../shared/ui/PrefixedSelect.tsx";
-import {
-  MemoriesEmptyMessage,
-  MemoryItem,
-  MemoryItemOpenButton,
-  MemoryItemTitle,
-  MemorySearchRow,
-} from "./MemoryBrowserElements.tsx";
+import { Box } from "../../../shared/ui/Box.tsx";
+import { Button } from "../../../shared/ui/Button.tsx";
+import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
+import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import { getMemoryScopeLabel, memoryScopeStyles } from "../memoriesHelpers.ts";
-import { getUpdatedLabel } from "./getUpdatedLabel.ts";
+import { formatDistanceToNow } from "date-fns";
 import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
 import { MemoryTagChip } from "../ui/MemoryTagChip.tsx";
 import { Text } from "../../../shared/ui/Text.tsx";
@@ -19,7 +17,73 @@ import { Trans } from "@lingui/react";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
 import { MemoryDetailDialog } from "../MemoryDetailDialog.tsx";
 import type { getMemoryTitleAndDescription } from "../memoryCommandRuntimeHelpers.ts";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ComponentProps } from "react";
+
+function MemoriesEmptyMessage(props: StackProps) {
+  return (
+    <Box
+      tone="soft"
+      fullWidth
+      rounded="xl"
+      textSize="sm"
+      textAlign="center"
+      px="4"
+      py="8"
+      dashed
+      sideLine="thick"
+      className="border-slate-300 dark:border-slate-600"
+      {...props}
+    />
+  );
+}
+
+function MemoryItem(props: ComponentProps<typeof Row>) {
+  return (
+    <Row
+      gap="3"
+      rounded="xl"
+      px="2"
+      py="2"
+      className="hover:bg-slate-100 dark:hover:bg-white/10"
+      {...props}
+    />
+  );
+}
+
+function MemoryItemOpenButton(props: ButtonProps) {
+  return (
+    <Button
+      layout="plainRow"
+      gap="3"
+      align="start"
+      cursor="pointer"
+      grow
+      minWidthNone
+      className="items-start"
+      {...props}
+    />
+  );
+}
+
+function MemoryItemTitle(props: StackProps) {
+  return (
+    <Box weight="semibold" truncate tone="slateStrong" className="dark:text-slate-100" {...props} />
+  );
+}
+
+function MemorySearchRow(props: StackProps) {
+  return <WrappingRow mt="1" align="center" gapX="2" gapY="1" {...props} />;
+}
+
+function getUpdatedLabel(timestamp: number) {
+  if (!timestamp) return "";
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : formatDistanceToNow(date, {
+        addSuffix: true,
+      });
+}
 
 interface MemoryResultsProps {
   searchText: string;

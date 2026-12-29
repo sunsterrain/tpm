@@ -1,3 +1,7 @@
+import type { Attachment } from "../../../shared/types";
+import type { ModelResponseGeneratorOptions } from "./generatorTypes.ts";
+import type { CacheController } from "./generatorTypes.ts";
+import type { BlobStorageController } from "./generatorTypes.ts";
 import type { ContentPart, Message, Plugin, PluginFunction } from "../../../shared/types";
 import { DynamicContextManager } from "./DynamicContextManager.ts";
 import {
@@ -56,62 +60,70 @@ interface LocalInput {
 }
 
 export class ModelResponseGenerator extends EventEmitter {
-  declare _advertisedSkillsByName: any;
-  declare _memoryAgentID: any;
-  declare _memoryAllowedScopes: any;
+  declare _advertisedSkillsByName: Map<string, any>;
+  declare _memoryChatID: string | null | undefined;
+  declare _memoryProjectID: string | null | undefined;
+  declare _memoryAgentID: string | null | undefined;
+  declare _memoryAllowedScopes: any[];
   declare _memoryRuntimePlugin: any;
-  declare _memoryScopes: any;
+  declare _memoryScopes: any[];
   declare _memoryStore: any;
-  declare _savedAttachments: any;
+  declare _savedAttachments: Record<string, Attachment>;
   declare abortController: AbortController;
-  declare activatedSkillNames: any;
+  declare activatedSkillNames: Set<string>;
   declare backgroundRequest: any;
-  declare backgroundRequestTimeout: any;
-  declare blobStorageController: any;
-  declare cacheController: any;
+  declare backgroundRequestTimeout: NonNullable<
+    ModelResponseGeneratorOptions["backgroundRequestTimeout"]
+  >;
+  declare blobStorageController: ModelResponseGeneratorOptions["blobStorageController"];
+  declare cacheController: ModelResponseGeneratorOptions["cacheController"];
   declare canQueueDuringGeneration: boolean;
-  declare checkPluginUsageLimit: any;
-  declare checkTokenUsageLimit: any;
-  declare closed: any;
-  declare createPresignedBlobURLs: any;
-  declare customLLMDependencies: any;
-  declare dynamicContextManager: any;
-  declare emitStreamEvent: any;
-  declare getAgentByID: any;
-  declare getAgentByName: any;
-  declare getAttachmentsByIDs: any;
-  declare getChatAttachmentRegistry: (...args: any[]) => any;
-  declare getConcealPluginOutputID: any;
-  declare getContextSummarySettings: (...args: any[]) => any;
-  declare getDefaultSystemModel: any;
-  declare getKnowledgeBaseChunksContent: any;
-  declare getKnowledgeBaseIndex: any;
-  declare getKnowledgeBaseQueryResult: any;
-  declare getMCPClientWithLock: any;
-  declare getMemoriesByEntity: any;
-  declare getModelByID: any;
-  declare getModelOverrideParamsByID: any;
-  declare getPluginByFunctionName: (...args: any[]) => any;
-  declare getPluginByUUID: any;
-  declare getPluginOAuthConfig: any;
-  declare getPluginSettingValuesByUUID: any;
-  declare getPluginUserCredentialsByUUID: any;
-  declare getPostMessageReminder: any;
-  declare getPrefillMessages: any;
-  declare getPriorityModelParams: any;
-  declare getProviderWithSettingsByID: any;
-  declare getSystemPrompt: (...args: any[]) => any;
-  declare id: string;
-  declare loadSkillResource: (...args: any[]) => any;
-  declare metadata: Record<string, any>;
-  declare onEventSent: any;
-  declare onRequestPrepared: any;
-  declare pluginExecutionTimeout: any;
-  declare pluginRunner: any;
-  declare remainingQueuedMessages: any;
-  declare saveChatAttachments: (...args: any[]) => any;
-  declare stateful: any;
-  declare substituteConcealedTexts: any;
+  declare checkPluginUsageLimit: ModelResponseGeneratorOptions["checkPluginUsageLimit"];
+  declare checkTokenUsageLimit: ModelResponseGeneratorOptions["checkTokenUsageLimit"];
+  declare closed: boolean;
+  declare createPresignedBlobURLs: ModelResponseGeneratorOptions["createPresignedBlobURLs"];
+  declare customLLMDependencies: ModelResponseGeneratorOptions["customLLMDependencies"];
+  declare dynamicContextManager: DynamicContextManager;
+  declare emitStreamEvent: ReturnType<typeof createModelResponseStreamEmitter> | null;
+  declare getAgentByID: ModelResponseGeneratorOptions["getAgentByID"];
+  declare getAgentByName: ModelResponseGeneratorOptions["getAgentByName"];
+  declare getAttachmentsByIDs: (attachmentIDs: string[]) => Promise<Attachment[]>;
+  declare getChatAttachmentRegistry: ModelResponseGeneratorOptions["getChatAttachmentRegistry"];
+  declare getConcealPluginOutputID: ModelResponseGeneratorOptions["getConcealPluginOutputID"];
+  declare getContextSummarySettings: NonNullable<
+    ModelResponseGeneratorOptions["getContextSummarySettings"]
+  >;
+  declare getDefaultSystemModel: ModelResponseGeneratorOptions["getDefaultSystemModel"];
+  declare getKnowledgeBaseChunksContent: ModelResponseGeneratorOptions["getKnowledgeBaseChunksContent"];
+  declare getKnowledgeBaseIndex: ModelResponseGeneratorOptions["getKnowledgeBaseIndex"];
+  declare getKnowledgeBaseQueryResult: ModelResponseGeneratorOptions["getKnowledgeBaseQueryResult"];
+  declare getMCPClientWithLock: ModelResponseGeneratorOptions["getMCPClientWithLock"];
+  declare getMemoriesByEntity: ModelResponseGeneratorOptions["getMemoriesByEntity"];
+  declare getModelByID: ModelResponseGeneratorOptions["getModelByID"];
+  declare getModelOverrideParamsByID: ModelResponseGeneratorOptions["getModelOverrideParamsByID"];
+  declare getPluginByFunctionName: ModelResponseGeneratorOptions["getPluginByFunctionName"];
+  declare getPluginByUUID: ModelResponseGeneratorOptions["getPluginByUUID"];
+  declare getPluginOAuthConfig: ModelResponseGeneratorOptions["getPluginOAuthConfig"];
+  declare getPluginSettingValuesByUUID: ModelResponseGeneratorOptions["getPluginSettingValuesByUUID"];
+  declare getPluginUserCredentialsByUUID: ModelResponseGeneratorOptions["getPluginUserCredentialsByUUID"];
+  declare getPostMessageReminder: ModelResponseGeneratorOptions["getPostMessageReminder"];
+  declare getPrefillMessages: ModelResponseGeneratorOptions["getPrefillMessages"];
+  declare getPriorityModelParams: ModelResponseGeneratorOptions["getPriorityModelParams"];
+  declare getProviderWithSettingsByID: ModelResponseGeneratorOptions["getProviderWithSettingsByID"];
+  declare getSystemPrompt: ModelResponseGeneratorOptions["getSystemPrompt"];
+  declare id: ModelResponseGeneratorOptions["id"];
+  declare loadSkillResource: ModelResponseGeneratorOptions["loadSkillResource"];
+  declare metadata: NonNullable<ModelResponseGeneratorOptions["metadata"]>;
+  declare onEventSent: ModelResponseGeneratorOptions["onEventSent"];
+  declare onRequestPrepared: ModelResponseGeneratorOptions["onRequestPrepared"];
+  declare pluginExecutionTimeout: NonNullable<
+    ModelResponseGeneratorOptions["pluginExecutionTimeout"]
+  >;
+  declare pluginRunner: ModelResponseGeneratorOptions["pluginRunner"];
+  declare remainingQueuedMessages: Message[];
+  declare saveChatAttachments: ModelResponseGeneratorOptions["saveChatAttachments"];
+  declare stateful: boolean;
+  declare substituteConcealedTexts: ModelResponseGeneratorOptions["substituteConcealedTexts"];
 
   constructor({
     id,
@@ -157,7 +169,7 @@ export class ModelResponseGenerator extends EventEmitter {
     backgroundRequestTimeout = 30_000,
     getChatAttachmentRegistry,
     streamTextDeltas = false,
-  }: any) {
+  }: ModelResponseGeneratorOptions) {
     super();
     this.id = id;
     this.metadata = metadata;
@@ -185,7 +197,7 @@ export class ModelResponseGenerator extends EventEmitter {
       if (uuid === READ_KB_DOCUMENT_PLUGIN.uuid) return READ_KB_DOCUMENT_PLUGIN;
       if (uuid === ATTACHMENTS_PLUGIN.uuid) return ATTACHMENTS_PLUGIN;
       if (uuid === MEMORY_PLUGIN_UUID) return this._memoryRuntimePlugin;
-      return await getPluginByUUID(uuid);
+      return await getPluginByUUID!(uuid);
     };
     this.getPluginByFunctionName = getPluginByFunctionName;
     this.getPluginSettingValuesByUUID = getPluginSettingValuesByUUID;
@@ -237,7 +249,14 @@ export class ModelResponseGenerator extends EventEmitter {
   async run(...args: any[]) {
     return run.call(this, ...args);
   }
-  getFirstResponseMessage = async (runOptions: any) =>
+  getFirstResponseMessage = async (
+    runOptions:
+      | { model: string; historyMessages: Message[] }
+      | { model: string; historyMessages: any }
+      | { model: string; historyMessages: { role: string; content: string }[] }
+      | null
+      | undefined,
+  ) =>
     new Promise<any>((resolve, reject) => {
       const cleanUp = () => {
         this.off(INTERNAL_MESSAGES_ADDED, handleMessagesAdded);
@@ -284,7 +303,7 @@ export class ModelResponseGenerator extends EventEmitter {
   _getMemoryStore = async () => {
     if (!this._memoryStore) {
       this._memoryStore = await loadMemoriesForScopes({
-        getMemoriesByEntity: this.getMemoriesByEntity,
+        getMemoriesByEntity: this.getMemoriesByEntity!,
         scopes: this._memoryScopes,
       });
     }
@@ -317,8 +336,8 @@ export class ModelResponseGenerator extends EventEmitter {
   }: {
     name: string;
     callID: string;
-    message: Message;
-    pluginUUID: string;
+    message: string;
+    pluginUUID?: string;
   }) => ({
     ...(callID
       ? {
@@ -348,7 +367,7 @@ export class ModelResponseGenerator extends EventEmitter {
     name: string;
     callID: string;
     content: any;
-    pluginUUID: string;
+    pluginUUID?: string;
     pluginResponse: any;
   }) => ({
     ...(callID
@@ -377,7 +396,7 @@ export class ModelResponseGenerator extends EventEmitter {
     readSkillResourceHandler.call(this, ...args);
   _loadSkillResourceContent = async ({ skillUUID, skill, path }: ContentPart) => {
     try {
-      const skillPlugin = await this.getPluginByUUID(skillUUID);
+      const skillPlugin = await this.getPluginByUUID!(skillUUID);
       if (skillPlugin?.skill && this.loadSkillResource) {
         const extracted = await this.loadSkillResource({
           skillPlugin,
@@ -438,8 +457,8 @@ export class ModelResponseGenerator extends EventEmitter {
   _processAuthorizedResourcesBeforeExposing = (resources: any) =>
     processAuthorizedResourcesBeforeExposing.call(this, resources);
   getPluginAccessToken = async (plugin: Plugin) => {
-    const pluginCredentials = await this.getPluginUserCredentialsByUUID(plugin.uuid);
-    const pluginSettingValues = await this.getPluginSettingValuesByUUID(plugin.uuid);
+    const pluginCredentials = await this.getPluginUserCredentialsByUUID!(plugin.uuid);
+    const pluginSettingValues = await this.getPluginSettingValuesByUUID!(plugin.uuid);
     return getPluginOAuthAccessToken({
       oauthCredentials: {
         PLUGIN_OAUTH_CLIENT_ID: pluginSettingValues?.PLUGIN_OAUTH_CLIENT_ID,
@@ -567,7 +586,7 @@ export class ModelResponseGenerator extends EventEmitter {
   _createPresignedURLsForAttachments = (
     ...args: Parameters<typeof createPresignedURLsForAttachments>
   ) => createPresignedURLsForAttachments.call(this, ...args);
-  _createPresignedURLsForMessageAttachments = (items: string[]) =>
+  _createPresignedURLsForMessageAttachments = (items: any[]) =>
     createPresignedURLsForMessageAttachments.call(this, items);
   _cutOffContextSummaries = (items: any[]) => {
     const systemMessages = items.filter((item) => item.role === "system");
@@ -669,7 +688,7 @@ export class ModelResponseGenerator extends EventEmitter {
     }
     {
       const { MCP_CONNECTOR_URL, MCP_CONNECTOR_AUTH_TOKEN } =
-        (await this.getPluginSettingValuesByUUID(plugin.uuid)) || {};
+        (await this.getPluginSettingValuesByUUID!(plugin.uuid)) || {};
       if (!MCP_CONNECTOR_URL || !MCP_CONNECTOR_AUTH_TOKEN)
         throw new PluginMCPConnectionError(
           `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title} / ${plugin.id})`,
@@ -700,7 +719,7 @@ export class ModelResponseGenerator extends EventEmitter {
       throw new PluginMCPConnectionError(
         `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title} / ${plugin.id})`,
       );
-    const pluginSettingValues = await this.getPluginSettingValuesByUUID(plugin.uuid);
+    const pluginSettingValues = await this.getPluginSettingValuesByUUID!(plugin.uuid);
     const variables = {
       ...contextVariables,
       ...resolveVariableDefaults(pluginSettingValues, plugin.userSettings || []),

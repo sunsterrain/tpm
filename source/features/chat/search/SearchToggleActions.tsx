@@ -1,4 +1,6 @@
-import { SearchOptionSwitch } from "./SearchToggleActionsElements.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { Switch } from "@headlessui/react";
+import type { ComponentProps } from "react";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import {
   SearchToggleActionItem,
@@ -16,12 +18,29 @@ import { UnpinnedIcon } from "../ui/UnpinnedIcon.tsx";
 import { PinnedIcon } from "../ui/PinnedIcon.tsx";
 import type { I18n } from "@lingui/core";
 
+function SearchOptionSwitch({
+  on,
+  ...props
+}: Omit<ComponentProps<typeof Switch>, "on"> & { on: boolean }) {
+  return (
+    <Switch
+      className={joinClassNames(
+        on
+          ? "bg-blue-600 border-transparent"
+          : "bg-slate-100 border-slate-400 dark:bg-slate-950 dark:border-slate-600",
+        "focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 h-6 w-10 group cursor-pointer relative inline-flex items-center flex-shrink-0 rounded-full border transition-all duration-200 ease-in-out",
+      )}
+      {...props}
+    />
+  );
+}
+
 interface SearchToggleActionsProps {
   matchingToggleItems: Record<string, any>[];
   i18n: I18n;
   renderShortcut: any;
   toggleActions: any;
-  hiddenInputActions: any[];
+  hiddenInputActions: string[];
   setHiddenInputActions: (value: (previousHiddenInputActions: any[]) => any[]) => void;
 }
 

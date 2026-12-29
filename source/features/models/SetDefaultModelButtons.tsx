@@ -1,5 +1,5 @@
 import type { Translate } from "../../shared/types";
-import { SetDefaultButton } from "./SetDefaultModelButtonsElements.tsx";
+import type { ThemedButtonProps } from "../../shared/ui/ThemedButton.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Row } from "../../shared/ui/Row.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -17,6 +17,22 @@ import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { MinusIcon } from "../../shared/icons/MinusIcon.tsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import type { MouseEvent, MouseEventHandler } from "react";
+
+function SetDefaultButton({
+  joinedToMenu,
+  ...props
+}: Omit<ThemedButtonProps, "joinedToMenu"> & { joinedToMenu: boolean }) {
+  return (
+    <ThemedButton
+      theme="slate"
+      size="size10"
+      nowrap
+      fitWidth
+      className={joinedToMenu ? "!rounded-e-none !px-3" : ""}
+      {...props}
+    />
+  );
+}
 
 interface SetDefaultModelButtonsProps {
   canSetAsDefault: boolean;

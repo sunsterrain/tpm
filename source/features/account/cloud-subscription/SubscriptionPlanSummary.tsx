@@ -7,7 +7,7 @@ import { formatPaddleAmount } from "../accountHelpers.ts";
 
 interface SubscriptionPlanSummaryProps {
   subscriptionItems: any[];
-  currencyCode: boolean;
+  currencyCode: string;
   subscriptionTotal: number;
   billingIntervalLabel: string;
 }

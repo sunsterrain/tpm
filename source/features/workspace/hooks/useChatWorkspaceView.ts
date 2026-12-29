@@ -357,3 +357,5 @@ export function useChatWorkspaceView() {
     viewArchivedChats,
   };
 }
+
+export type ChatWorkspaceView = ReturnType<typeof useChatWorkspaceView>;

@@ -1,5 +1,13 @@
 import type { I18n } from "@lingui/core";
-import { pluginLabels } from "./pluginLabels.ts";
+import { imagePluginLabels } from "./imagePluginLabels.ts";
+import { searchAndToolPluginLabels } from "./searchAndToolPluginLabels.ts";
+import { serverPluginLabels } from "./serverPluginLabels.ts";
+
+const pluginLabels: Record<string, any> = {
+  ...imagePluginLabels,
+  ...searchAndToolPluginLabels,
+  ...serverPluginLabels,
+};
 
 const SETTING_TRANSLATIONS: Record<string, any> = {
   "toolbox_run_js/networkAccess": {

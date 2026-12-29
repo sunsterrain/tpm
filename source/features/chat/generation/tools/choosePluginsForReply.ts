@@ -45,8 +45,8 @@ export async function choosePluginsForReply(
             .filter(Boolean)
             .map(async (item) =>
               item.uuid
-                ? await generator.getPluginByUUID(item.uuid)
-                : await generator.getPluginByFunctionName(item.id),
+                ? await generator.getPluginByUUID!(item.uuid)
+                : await generator.getPluginByFunctionName!(item.id),
             ),
         )
       : requestedPlugins

@@ -25,7 +25,7 @@ interface ChatFilesPanelProps {
   promptCachingEnabled?: boolean;
   chatTitle?: string;
   attachmentRegistry?: Record<string, Attachment>;
-  onDeleteAttachment?: (attachment: Attachment | null | undefined) => void;
+  onDeleteAttachment?: (attachment: any) => void;
   selectedMultimodelIDs?: string[];
   isTemporaryChat?: boolean;
   onRegenerateTitleClicked?: () => void;

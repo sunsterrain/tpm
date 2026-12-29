@@ -1,5 +1,6 @@
 import type { PluginSettingDefinition } from "../../shared/types";
-import { PluginSettingLabel } from "./PluginUserSettingsFormElements.tsx";
+import { BlockFieldLabel } from "../../shared/ui/fields/BlockFieldLabel.tsx";
+import type { FieldLabelProps } from "../../shared/ui/FieldLabel.tsx";
 import { Field } from "../../shared/ui/Field.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -13,12 +14,19 @@ import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.tsx";
 import type { Key } from "react";
 
+function PluginSettingLabel({
+  missing,
+  ...props
+}: Omit<FieldLabelProps, "missing"> & { missing: boolean }) {
+  return <BlockFieldLabel className={missing ? "text-red-600 dark:text-red-400" : ""} {...props} />;
+}
+
 const className =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 
 interface PluginUserSettingsFormProps {
   userSettings: any;
-  entries: any;
+  entries: Record<string, any>;
   onSave: (event: Record<string, any>) => void;
   readOnly?: boolean;
   showInput?: boolean;
@@ -85,7 +93,7 @@ export function PluginUserSettingsForm({
                     variant="inset"
                     value={settingsDraft[userSetting.name]}
                     onChange={(event) => {
-                      setSettingsDraft((previousState: any) => ({
+                      setSettingsDraft((previousState) => ({
                         ...previousState,
                         [userSetting.name]: event.target.value,
                       }));
@@ -95,7 +103,7 @@ export function PluginUserSettingsForm({
                     <option value={""}>
                       <Trans id="nMAlk3" /* (Default) */ />
                     </option>
-                    {(userSetting.values || []).map((optionValue: any, index: Key) => (
+                    {(userSetting.values || []).map((optionValue, index: Key) => (
                       <option value={optionValue} key={index}>
                         {userSetting.valueLabels?.[optionValue!] ?? optionValue}
                       </option>
@@ -110,7 +118,7 @@ export function PluginUserSettingsForm({
                     value={settingsDraft[userSetting.name]}
                     disabled={isSaving || readOnly}
                     onChange={(event) => {
-                      setSettingsDraft((previousState: any) => ({
+                      setSettingsDraft((previousState) => ({
                         ...previousState,
                         [userSetting.name]: event,
                       }));
@@ -135,7 +143,7 @@ export function PluginUserSettingsForm({
                         userSetting.type === "number"
                           ? Number(event.target.value)
                           : event.target.value;
-                      setSettingsDraft((previousState: any) => ({
+                      setSettingsDraft((previousState) => ({
                         ...previousState,
                         [userSetting.name]: settingValue,
                       }));

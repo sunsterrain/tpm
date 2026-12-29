@@ -60,7 +60,7 @@ function getSyncStats({
   syncStats,
   settingsEnabledMap,
 }: {
-  syncResponse: any;
+  syncResponse: SyncStats;
   syncStats: SyncStats;
   settingsEnabledMap: any;
 }) {
@@ -176,7 +176,7 @@ export async function sync(
     ...defaultExportSelections,
     ...syncSettingsEnabledMap,
   };
-  const userID = (jwtOrNull?.user)?.id;
+  const userID = jwtOrNull?.user?.id;
   const stopWithError = (message: string) => {
     setSyncError(message);
     setSyncStatus("error");

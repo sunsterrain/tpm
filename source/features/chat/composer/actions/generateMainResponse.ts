@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch } from "react";
 import type { MemorySettings } from "../../../../shared/types";
 import type { I18n } from "@lingui/core";
@@ -37,7 +38,7 @@ export async function generateMainResponse(
     createResponseGenerator: (...args: any[]) => any;
     subscribeToGenerator: (responseGenerator: any, value: { currentMessageCount: number }) => void;
     clearErrors: () => void;
-    chatController: any;
+    chatController: ChatController;
     chatID: string;
     currentFolder: Folder;
     enableBackgroundMode: boolean;

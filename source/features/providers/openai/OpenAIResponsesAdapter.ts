@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ProviderTool } from "../../../shared/types";
 import type { Message, Model } from "../../../shared/types";
 import { getMessageText } from "../../chat/conversation/messageText.ts";
@@ -45,7 +47,7 @@ export async function requestOpenAIResponsesCompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (chunk: any) => {},
+  onStreamTextChunk = (chunk: Record<string, any>) => {},
   onModelUnavailable = () => {},
   onContextSkipped = () => {},
   onFreeMessagesCountChanged = () => {},
@@ -88,8 +90,8 @@ export async function requestOpenAIResponsesCompletion({
   onAborted?: () => void;
   onStreamError?: (payload: Record<string, any>) => void;
   onRequestPrepared?: (...args: any[]) => any;
-  cacheController?: (value: any) => any;
-  blobStorageController?: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   promptCachingEnabled?: boolean | null | undefined;
   thinkingOptions?: Record<string, any>;
   runInBackground?: boolean;

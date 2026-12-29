@@ -7,9 +7,13 @@ import { Trans } from "@lingui/react";
 import { AdminLimitsProgressList } from "./AdminLimitsProgressList.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { NoUsageLimitsNote } from "./NoUsageLimitsNote.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function useUsageLimitProgress({ userID }: { userID?: any } = {}) {
+function NoUsageLimitsNote(props: StackProps) {
+  return <Stack py="8" textAlign="center" textSize="sm" tone="bodyLight" {...props} />;
+}
+
+function useUsageLimitProgress({ userID }: { userID?: string | number | boolean } = {}) {
   const url = userID
     ? `/api/hosted/usage-limit-progress?userID=${encodeURIComponent(userID)}`
     : "/api/hosted-users/usage-limit-progress";

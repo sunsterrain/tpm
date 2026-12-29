@@ -1,3 +1,4 @@
+import type { LimitGroup } from "../../shared/types";
 import type { I18n } from "@lingui/core";
 import { v4 as uuidv4 } from "uuid";
 
@@ -27,7 +28,7 @@ LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME;
 LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE;
 LIMIT_RULE_TYPE.MESSAGES_BY_TIME;
 LIMIT_RULE_TYPE.TOKENS_BY_TIME;
-export const isNamedLimitGroup = (limitGroup: any) => !!limitGroup?.name;
+export const isNamedLimitGroup = (limitGroup: LimitGroup) => !!limitGroup?.name;
 export const LIMIT_CHECK_IN = {
   PERIOD: "period",
   EVERYTIME: "everytime",
@@ -85,7 +86,7 @@ export const buildLimitGroupOptions = ({
   limit,
   i18n,
 }: {
-  limitGroups: any[];
+  limitGroups: LimitGroup[];
   limit: any;
   i18n: I18n;
 }) =>

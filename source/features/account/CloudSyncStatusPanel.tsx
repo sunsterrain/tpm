@@ -56,10 +56,10 @@ export function CloudSyncStatusPanel({
               <Trans id="uWx2ZP" /* Last sync */ />:
             </Text>{" "}
             <span>
-              <span>{new Date(syncStats.lastSyncAt).toLocaleString(i18nLocale)}</span>{" "}
+              <span>{new Date(syncStats.lastSyncAt!).toLocaleString(i18nLocale)}</span>{" "}
               <Text hidden from="inline-block">
                 (
-                {DateTimeFormatting(new Date(syncStats.lastSyncAt), {
+                {DateTimeFormatting(new Date(syncStats.lastSyncAt!), {
                   locale: i18n.locale,
                 })}
                 )

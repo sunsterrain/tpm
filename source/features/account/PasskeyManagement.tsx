@@ -1,3 +1,4 @@
+import type { Passkey } from "../../shared/types";
 import { useLingui, Trans } from "@lingui/react";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
@@ -19,12 +20,12 @@ const DATE_FORMAT = {
 };
 
 interface PasskeyManagementProps {
-  passkeys: any;
+  passkeys: { items?: Passkey[]; max: number; canAddHere?: boolean; [key: string]: any };
   canUsePasskeysHere: boolean;
   canRemove?: boolean;
   onAdd: MouseEventHandler<HTMLButtonElement>;
-  onRename: (value: string) => void;
-  onRemove: (value: string) => void;
+  onRename: (passkey: Passkey) => void;
+  onRemove: (passkey: Passkey) => void;
 }
 
 export function PasskeyManagement({
@@ -77,7 +78,7 @@ export function PasskeyManagement({
         ) : null}
         {registeredPasskeys.length > 0 ? (
           <List data-element-id="user-security-passkey-list" divide="glass">
-            {registeredPasskeys.map((item: any) => (
+            {registeredPasskeys.map((item) => (
               <SecuritySettingRow
                 as="li"
                 data-element-id="user-security-passkey-item"

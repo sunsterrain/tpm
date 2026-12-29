@@ -1,3 +1,4 @@
+import type { OpenRouterModel } from "../../shared/types";
 export const SAMPLE_PDF_DATA_URL =
   "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxNTYgPj4Kc3RyZWFtCnEKMCAwIDAgcmcKMTAgNDUgNSAyNSByZSBmCjEwIDQyIDI1IDUgcmUgZgozMCA0NSA1IDI1IHJlIGYKMzAgMTUgNSAyNSByZSBmCjUwIDcwIDI1IDUgcmUgZgo3MCA0NSA1IDI1IHJlIGYKNTAgNDIgMjUgNSByZSBmCjUwIDE1IDUgMjUgcmUgZgo1MCAxMCAyNSA1IHJlIGYKUQplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA1CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAwIG4gCjAwMDAwMDAyMDIgMDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNSAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNDA5CiUlRU9GCg==";
 
@@ -14,7 +15,7 @@ export const modelInputClasses =
 export const formLabelClasses =
   "block antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white mb-2";
 
-export const mapOpenRouterModel = (openRouterModel: any) => {
+export const mapOpenRouterModel = (openRouterModel: OpenRouterModel) => {
   let pricePerMillionTokens;
   const startsWithPrefix =
     openRouterModel.id.startsWith("anthropic/") || openRouterModel.id.startsWith("~anthropic/");
@@ -30,7 +31,7 @@ export const mapOpenRouterModel = (openRouterModel: any) => {
     openRouterModel.supported_parameters?.includes("reasoning") ||
     openRouterModel.supported_parameters?.includes("include_reasoning");
   if (openRouterModel.pricing) {
-    const getFixed = (completion: boolean) => {
+    const getFixed = (completion?: string) => {
       const completionPrice = Number(completion || 0);
       return completionPrice === -1 ? -1 : Number((1_000_000 * completionPrice).toFixed(4));
     };

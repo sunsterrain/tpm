@@ -11,8 +11,40 @@ import { Row } from "../../../shared/ui/Row.tsx";
 import { FullScreenViewerPanel } from "../../../shared/ui/layout/FullScreenViewerPanel.tsx";
 import { ViewerDialogHeader } from "../../../shared/ui/layout/ViewerDialogHeader.tsx";
 import { ViewerDialogTitle } from "../../../shared/ui/text/ViewerDialogTitle.tsx";
-import { TableDocument, TableViewerBackdropPanel } from "./TableViewerDialogViewElements.tsx";
+import { Stack } from "../../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { ReactNode } from "react";
+
+function TableViewerBackdropPanel(props: StackProps) {
+  return (
+    <Stack
+      layout="row"
+      grow
+      padding="2"
+      paddingSm="6"
+      minHeightZero
+      duration="200"
+      className="pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
+      {...props}
+    />
+  );
+}
+
+function TableDocument(props: StackProps) {
+  return (
+    <Box
+      prose="full"
+      padding="4"
+      rounded="lg"
+      paddingSm="6"
+      overflow="auto"
+      fill="white"
+      maxWidth="full"
+      className="tm-table m-auto max-h-full dark:bg-slate-900"
+      {...props}
+    />
+  );
+}
 
 export function TableViewerDialogView({
   children,

@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import type { Message } from "../../shared/types";
@@ -60,7 +61,7 @@ export function createRecordingTranscriber({
   whisperPrompt: string;
   groqWhisperPrompt: string;
   azureWhisperPrompt: string;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   setErrorMessage: (value: string | Message) => void;
   i18n: I18n;
   setRecordingURL: (value: string) => void;

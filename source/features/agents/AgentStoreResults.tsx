@@ -1,15 +1,11 @@
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ComponentProps } from "react";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import {
-  StoreAgentCard,
-  StoreAgentCardBody,
-  StoreAgentDescription,
-} from "./AgentStoreElements.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
@@ -19,6 +15,18 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import type { Agent } from "../../shared/types";
+
+function StoreAgentCard(props: StackProps) {
+  return <Box line="slate" highlight="glass" rounded="xl" bordered group {...props} />;
+}
+
+function StoreAgentCardBody(props: ComponentProps<typeof Row>) {
+  return <Row padding="4" justify="start" gap="2" fullWidth {...props} />;
+}
+
+function StoreAgentDescription(props: StackProps) {
+  return <Stack weight="normal" textSize="xs" tone="captionGray" lineClamp="2" mt="1" {...props} />;
+}
 
 interface AgentStoreResultsProps {
   searchText: string;

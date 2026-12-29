@@ -69,7 +69,7 @@ export class CustomBlockNode extends (ElementNode as { new (...args: any[]): Ele
   getIDs() {
     return Array.from(this.getLatest().__ids);
   }
-  setIDs(ids: any) {
+  setIDs(ids: unknown[]) {
     const writable = this.getWritable();
     writable.__ids = ids;
     return writable;

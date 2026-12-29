@@ -36,7 +36,7 @@ export function useComposerInput({
   allowUserAPIKey?: boolean;
   applyModelDefaults: (value: { model: string; character: Agent | null }) => void;
   canUseTemporaryChats: boolean;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   closePanel: () => void;
   fallbackCharacter: Agent | null;
   fallbackModel: string;

@@ -1,4 +1,5 @@
-import type { Model } from "../../types"; import { useMemo, useState } from "react";
+import type { Model } from "../../types";
+import { useMemo, useState } from "react";
 import { Combobox } from "@headlessui/react";
 import { CheckIcon } from "../../icons/CheckIcon.tsx";
 import { ChevronUpDownIcon } from "../../icons/ChevronUpDownIcon.tsx";
@@ -11,11 +12,53 @@ import { FieldLeadingOverlay } from "../layout/FieldLeadingOverlay.tsx";
 import { OptionHoverBar } from "../text/OptionHoverBar.tsx";
 import { OptionTitle } from "../text/OptionTitle.tsx";
 import { SelectedOptionMark } from "../text/SelectedOptionMark.tsx";
-import { SelectorOption } from "./SelectorOption.tsx";
-import { SelectorOptionList } from "./SelectorOptionList.tsx";
+import { OptionRow } from "../OptionRow.tsx";
+import { OptionList } from "../OptionList.tsx";
+import type { OptionListProps } from "../OptionList.tsx";
 import type { Agent } from "../../types";
 import type { OptionRowProps } from "../OptionRow.tsx";
 import type { ReactNode } from "react";
+
+const MAX_HEIGHTS: Record<string, any> = {
+  "300px": "[--anchor-max-height:300px]",
+  "388px": "[--anchor-max-height:388px]",
+};
+
+/** Floating list under a selector field, as wide as the field. */
+function SelectorOptionList({
+  maxHeight,
+  ...props
+}: Omit<OptionListProps, "maxHeight"> & { maxHeight: string }) {
+  return (
+    <OptionList
+      surface="popup"
+      layout="column"
+      rounded="xl"
+      padding="2"
+      placement="floating"
+      scroll="hidden"
+      anchor={{ to: "bottom start", gap: 10 }}
+      modal={false}
+      style={{ width: "var(--input-width)" }}
+      className={MAX_HEIGHTS[maxHeight]}
+      {...props}
+    />
+  );
+}
+
+function SelectorOption(props: OptionRowProps) {
+  return (
+    <OptionRow
+      tone="strong"
+      padding="2"
+      cursor="default"
+      noSelect
+      position="relative"
+      className="rounded-xl"
+      {...props}
+    />
+  );
+}
 
 type SelectorChoiceProps = Omit<
   WithDefaults<OptionRowProps, "value">,
@@ -60,7 +103,7 @@ interface SearchableSelectorProps {
   options: Agent[] | Model[];
   selectedOption: Agent;
   onSelect: (agent: Agent) => void;
-  filterOptions: any;
+  filterOptions: (agents: Agent[], query: string) => Agent[];
   renderIcon: (agent: Agent) => ReactNode;
   openLabel: ReactNode;
   placeholder: string;

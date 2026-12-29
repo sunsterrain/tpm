@@ -15,7 +15,7 @@ import { PromptDetailsSection } from "./PromptFormElements.tsx";
 import type { KeyboardEvent } from "react";
 
 interface PromptEditorProps {
-  promptItem: any;
+  promptItem: Record<string, any> | null | undefined;
   onAdd: (...args: any[]) => void;
   onUpdate: (changes: Record<string, any>) => void;
   onCancel: () => void;

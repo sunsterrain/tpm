@@ -1,8 +1,9 @@
+import type { UsageRecord } from "../../shared/types";
 import { modelPricing } from "./catalog/modelPricingTable.ts";
 import { roundTokenUsage } from "../chat/generation/tokenUsageHelpers.ts";
 
 /** Works out what one request cost. */
-export const getModelPrice = (usage: any) => {
+export const getModelPrice = (usage: UsageRecord) => {
   const prompt = usage.modelInfo?.pricePerMillionTokens?.prompt;
   const completion = usage.modelInfo?.pricePerMillionTokens?.completion;
   const cache_creation = usage.modelInfo?.pricePerMillionTokens?.cache_creation;
@@ -40,12 +41,12 @@ export const getModelPrice = (usage: any) => {
     cache_read_input_tokens,
     thinking_tokens,
   }: {
-    prompt_tokens: any;
-    completion_tokens: any;
-    cache_creation_input_tokens: any;
-    extended_cache_creation_input_tokens: any;
-    cache_read_input_tokens: any;
-    thinking_tokens: any;
+    prompt_tokens: number;
+    completion_tokens: number;
+    cache_creation_input_tokens: number;
+    extended_cache_creation_input_tokens: number;
+    cache_read_input_tokens: number;
+    thinking_tokens: number;
   }) => {
     if (modelPricing[usage.model!]?.costFunction) {
       return modelPricing[usage.model!].costFunction({

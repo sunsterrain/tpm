@@ -2876,3 +2876,9 @@ The button had lost three classes when it was rewritten by hand in update 23; pu
 User: they all passed, keep going
 
 All components are now TypeScript (`.tsx`), except the four route files in `source/pages`, which would make Next.js start its own TypeScript setup. Uses of `any` went from 8,196 to 5,389, by typing the sources by hand (reply generator, plugins, prompts, custom models, Claude messages) and then their users. The type check ends at 0 errors, 342 unit tests pass. Packed as `tpm-rebuild-25.zip`; the build and the browser tests are for the owner to run.
+
+User: it said all tests have passed, what is left to be done?
+
+User: keep going
+
+Typed the most-used values, which brought out three mistakes of the rebuild: "Use prompt" on the Prompts page would crash, the browser tab never showed the chat's name, and the licence key dialog could not check a key. All three match the original again. Merged 243 small files into the file that used them (2,930 to 2,688 files). Uses of `any` went from 5,389 to 5,115. Posted as `tpm-rebuild-26.zip`; the build and browser tests are for the owner's machine.

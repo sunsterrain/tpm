@@ -3,7 +3,22 @@ import { ChipIcon } from "../providers/ChipIcon.tsx";
 import { OpenAIModelIcon } from "../providers/OpenAIModelIcon.tsx";
 import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { ProviderLogoTile } from "./ProviderLogoTile.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function ProviderLogoTile(props: StackProps) {
+  return (
+    <Stack
+      layout="row"
+      align="center"
+      justify="center"
+      noShrink
+      overflow="hidden"
+      fill="white"
+      {...props}
+    />
+  );
+}
 
 function AnthropicModelIcon({ className }: { className: string }) {
   return (

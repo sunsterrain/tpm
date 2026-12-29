@@ -1,4 +1,4 @@
-import type { UsageLimitRule } from "../../../shared/types";
+import type { AssignedLimit } from "../../../shared/types";
 import type { Model, Translate } from "../../../shared/types";
 import { prepareTrainingFiles } from "./prepareTrainingFiles.ts";
 import { saveAgent } from "./saveAgent.ts";
@@ -24,11 +24,19 @@ interface UseAgentEditorActionsOptions {
   isGeneratingFields: boolean;
   isAvatarUploading: boolean;
   isLoadingLimits: boolean;
-  getSimpleCompletion: any;
+  getSimpleCompletion: ({
+    modelID,
+    messages,
+    onGeneratorCreated,
+  }: {
+    modelID: string;
+    messages: Message[];
+    onGeneratorCreated: (...args: any[]) => any;
+  }) => Promise<any>;
   i18n: I18n;
   isExistingCharacter: boolean;
   isUpdating: boolean;
-  limits: UsageLimitRule[];
+  limits: AssignedLimit[];
   onAdd: () => void;
   onCancel: () => void;
   onUpdate: (changes: Record<string, any>) => void;

@@ -16,7 +16,7 @@ interface OutputSettingsPopupProps {
   orgModelSettings: any;
   allowChangeModel: boolean;
   fallbackCharacter: Agent;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   orgForcedCharacter: Agent | undefined;
   hasOutputSettings: boolean;
   hiddenInputActions: string[];

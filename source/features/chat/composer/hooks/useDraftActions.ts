@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch } from "react";
 import type { Agent } from "../../../../shared/types";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
@@ -20,17 +21,21 @@ export function useDraftActions({
   draftKey,
   draftAttachments,
 }: {
-  chatController: any;
-  chatFeatures: any;
+  chatController: ChatController;
+  chatFeatures: Record<string, any> | null | undefined;
   editingIndex: number;
   fallbackCharacter: Agent;
-  viewedCharacter: any;
+  viewedCharacter: Agent;
   getMemoriesByEntity: (...args: any[]) => any;
   isTemporaryChat: boolean;
   memorySettings: MemorySettings;
   persisted: boolean;
   setContent: Dispatch<any>;
-  setDraftContent: (nextStateOrUpdater: Record<string, any> | ((previousState: Record<string, any>) => Record<string, any>)) => void;
+  setDraftContent: (
+    nextStateOrUpdater:
+      | Record<string, any>
+      | ((previousState: Record<string, any>) => Record<string, any>),
+  ) => void;
   draftKey: string;
   draftAttachments: any;
 }) {

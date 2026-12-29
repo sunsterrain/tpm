@@ -1,3 +1,4 @@
+import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
 import { WorkspaceNavigationBar } from "./WorkspaceNavigationBar.tsx";
 import { WorkspaceChatSidebar } from "./WorkspaceChatSidebar.tsx";
 import { WorkspaceMain } from "./WorkspaceMain.tsx";
@@ -10,15 +11,15 @@ import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 interface LocalInput {
   sidebarOpen: boolean;
   sidebarWidth: number;
-  setSidebarOpen: any;
+  setSidebarOpen: (value: boolean | ((previousSidebarOpen: boolean) => boolean)) => void;
   closeDesktopSidebar: any;
 }
 
-export function WorkspaceLayout({ workspace }: { workspace: any }) {
+export function WorkspaceLayout({ workspace }: { workspace: ChatWorkspaceView }) {
   const {
     hostConfig,
     showNotification,
-    text: pageTitle,
+    chatTitle,
     currentTab,
     workspaceActions,
     isWorkspaceReady,
@@ -30,13 +31,13 @@ export function WorkspaceLayout({ workspace }: { workspace: any }) {
         <PageMetadata
           showNotification={showNotification}
           hostConfig={hostConfig}
-          title={pageTitle ? `${pageTitle} - ${hostConfig?.name || "TypingMind.com"}` : undefined}
+          title={chatTitle ? `${chatTitle} - ${hostConfig?.name || "TypingMind.com"}` : undefined}
           key="hosted"
         />
       ) : (
         <PageMetadata
           showNotification={showNotification}
-          title={pageTitle ? `${pageTitle} - ${hostConfig?.name || "TypingMind.com"}` : undefined}
+          title={chatTitle ? `${chatTitle} - ${hostConfig?.name || "TypingMind.com"}` : undefined}
           key="cloud"
         />
       )}

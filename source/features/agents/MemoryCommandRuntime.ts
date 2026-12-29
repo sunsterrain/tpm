@@ -1,3 +1,4 @@
+import type { Memory } from "../../shared/types";
 import type { Agent, ContentPart } from "../../shared/types";
 import { saveMemoryPage } from "./saveMemoryPage.ts";
 import { searchMemories } from "./searchMemories.ts";
@@ -119,9 +120,7 @@ export const removeMemory = ({ store, id }: { store: any[] | boolean; id: string
 
 const MEMORY_SCOPES = ["agent", "project", "global"];
 export const getAllowedMemoryScopes = (memoryScopes: any[]) => {
-  const availableScopes = new Set(
-    (memoryScopes || []).map((memoryScope) => memoryScope.scope),
-  );
+  const availableScopes = new Set((memoryScopes || []).map((memoryScope) => memoryScope.scope));
   return MEMORY_SCOPES.filter((item) => availableScopes.has(item));
 };
 
@@ -156,7 +155,7 @@ export const getMemoryScopes = ({
   return scopes;
 };
 
-export const upsertMemory = ({ store, memory }: { store: boolean; memory: any }) => {
+export const upsertMemory = ({ store, memory }: { store: boolean; memory: Memory }) => {
   const clonedStore = cloneMemoryList(store);
   const index = clonedStore.findIndex((item: any) => item.id === memory.id);
   const updatedMemory = {
@@ -208,7 +207,7 @@ description: "User prefers concise responses."
 ---
 - User prefers concise responses.`;
 
-const formatMemoryIndexLine = (memory: any) => {
+const formatMemoryIndexLine = (memory: Memory) => {
   const detail = memory.detail;
   const memoryAttributes = {
     id: memory.id,
@@ -245,10 +244,7 @@ function buildMemoryIndex({
     store,
     scopes,
   })
-    .sort(
-      (left, right) =>
-        Number(new Date(right.updatedAt)) - Number(new Date(left.updatedAt)),
-    )
+    .sort((left, right) => Number(new Date(right.updatedAt)) - Number(new Date(left.updatedAt)))
     .map(formatMemoryIndexLine);
   let output = "";
   let usedLength = 0;

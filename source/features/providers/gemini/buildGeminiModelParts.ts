@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ContentPart, Message, ToolCall } from "../../../shared/types";
 import { buildGeminiMessageParts, resolveMetaBlobText } from "./geminiMessageParts.ts";
 import {
@@ -27,7 +29,7 @@ function sortByGeminiOutputOrder(items: any[], geminiOutputOrder: any[]) {
   return [...items].sort((left, right) => getPosition(left) - getPosition(right));
 }
 
-function getOutputType(part: any) {
+function getOutputType(part: { [name: string]: any }) {
   if (part.toolCall) return "toolCall";
   if (part.toolResponse) return "toolResponse";
   return Object.keys(part).find((partKey) => partKey !== "thoughtSignature") || "unknown";
@@ -40,12 +42,15 @@ export async function buildGeminiModelParts({
   blobStorageController,
 }: {
   message: Message;
-  cacheController: any;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
 }) {
   const storage = { cacheController, blobStorageController };
 
-  const withThoughtSignature = async (part: any, savedSignature: string) => {
+  const withThoughtSignature = async (
+    part: { inlineData: { mimeType: any; data: any } } | { text: any } | { [name: string]: any },
+    savedSignature: string,
+  ) => {
     const thoughtSignature = await resolveMetaBlobText(savedSignature, message.metaBlobs, storage);
     return thoughtSignature ? { ...part, thoughtSignature } : part;
   };
@@ -54,7 +59,7 @@ export async function buildGeminiModelParts({
     Array.isArray(message.content) &&
     message.content.some((block) => block.type === "tm_image_file");
 
-  const buildContentPart = async (block: any) => {
+  const buildContentPart = async (block: ContentPart) => {
     if (block.image_url?.url) {
       const { mimeType, data } = Base64DataUrlParser(block.image_url.url);
       return { type: "inlineData", part: { inlineData: { mimeType, data } } };

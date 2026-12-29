@@ -11,8 +11,13 @@ import { Stack } from "../../../../shared/ui/Stack.tsx";
 import { IconTile } from "../../../../shared/ui/common/IconTile.tsx";
 import { Text } from "../../../../shared/ui/Text.tsx";
 import { ToolCallSummaryRow } from "../../../../shared/ui/layout/ToolCallSummaryRow.tsx";
-import { SearchWebRow } from "./SearchWebRow.tsx";
+import { Row } from "../../../../shared/ui/Row.tsx";
+import type { ComponentProps } from "react";
 import type { I18n } from "@lingui/core";
+
+function SearchWebRow(props: ComponentProps<typeof Row>) {
+  return <Row justify="start" gap="2" fullWidth mb="2" {...props} />;
+}
 
 interface GetSearchStatusLabelInput {
   status: any;

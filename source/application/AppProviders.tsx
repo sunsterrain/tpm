@@ -20,12 +20,27 @@ import { resolveStoredLocale } from "../i18n/LocaleCookie.ts";
 import { useRouter } from "next/router";
 import { Toaster } from "react-hot-toast";
 import { IS_SELF_HOSTED_BUILD } from "../services/storage/ChatStorage.ts";
-import { ServerHostConfigProvider } from "./ServerHostConfigProvider.tsx";
+import type { HostConfig } from "../shared/types";
+import { DEFAULT_HOST_CONFIG, ServerHostConfigContext } from "../services/api/serverHostConfig.ts";
 import { SiteLocationProvider } from "./SiteLocationContext.tsx";
 import { localeLoaders } from "./localeLoaders.ts";
 import { StorageErrorNotice } from "./StorageErrorNotice.tsx";
 import { map } from "./appProvidersHelpers.ts";
 import type { ElementType, ReactNode } from "react";
+
+function ServerHostConfigProvider({
+  children,
+  serverHostConfig,
+}: {
+  children: ReactNode;
+  serverHostConfig: HostConfig;
+}) {
+  return (
+    <ServerHostConfigContext.Provider value={serverHostConfig || DEFAULT_HOST_CONFIG}>
+      {children}
+    </ServerHostConfigContext.Provider>
+  );
+}
 
 function LocaleMessagesLoader({ locale }: { locale: string }) {
   const LocaleLoader = Object.hasOwn(localeLoaders, locale) ? localeLoaders[locale!] : null;
@@ -74,9 +89,7 @@ function activateLocale(locale: string) {
 }
 
 function App({ Component, pageProps = {} }: { Component?: any; pageProps?: any } = {}) {
-  const chatRuntimeContext = pageProps._superjson
-    ? superjson.deserialize(pageProps)
-    : pageProps;
+  const chatRuntimeContext = pageProps._superjson ? superjson.deserialize(pageProps) : pageProps;
   const { siteLocale, siteMessages, appLocale } = pageProps;
   const hasSiteLocale = !!siteLocale;
   const isAppLocaleOnly = !hasSiteLocale && !!appLocale;

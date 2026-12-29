@@ -25,10 +25,22 @@ import { Row } from "../../shared/ui/Row.tsx";
 import { NestedNote } from "./ui/NestedNote.tsx";
 import { DisclosureGroup } from "../../shared/ui/common/DisclosureGroup.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
-import {
-  FinalizeMultiModelResponsesSection,
-  SettingsPanelChevron,
-} from "./SettingsPanelViewElements.tsx";
+import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
+
+function SettingsPanelChevron(props: ComponentProps<typeof ChevronRightIcon>) {
+  return (
+    <ChevronRightIcon
+      className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90 dark:text-slate-400"
+      {...props}
+    />
+  );
+}
+
+function FinalizeMultiModelResponsesSection(props: StackProps) {
+  return <Stack layout="column" tone="strong" gap="0.5" fullWidth leading="5" {...props} />;
+}
 
 export function SettingsPanelView() {
   const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);

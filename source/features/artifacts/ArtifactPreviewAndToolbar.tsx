@@ -1,3 +1,4 @@
+import type { ContentPart } from "../../shared/types";
 import { ArtifactPreviewFrame } from "./ArtifactPreviewFrame.tsx";
 
 import { SidePanelIcon } from "../../shared/icons/SidePanelIcon.tsx";
@@ -26,12 +27,12 @@ import { SmallEyeIcon } from "../../shared/ui/icons/SmallEyeIcon.tsx";
 import { ArtifactCopiedIcon } from "./ArtifactPreviewAndToolbarElements.tsx";
 import type { MouseEvent, ReactNode } from "react";
 
-const presignSyncedAttachments = async (items: any[]) => {
+const presignSyncedAttachments = async (items: ContentPart[]) => {
   const unsignedItems = items.filter(
     (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
   );
   const blobPresignTokens = unsignedItems.length
-    ? await getBlobPresignTokens(unsignedItems.map((item) => item.sync)).catch((error) => {
+    ? await getBlobPresignTokens(unsignedItems.map((item) => item.sync!)).catch((error) => {
         console.error("Failed to presign HTML attachment URLs", error);
         return [];
       })
@@ -44,7 +45,7 @@ const presignSyncedAttachments = async (items: any[]) => {
             const url = item.sync.url.includes("presign_token=")
               ? item.sync.url
               : blobPresignTokens.find(
-                  (blobPresignToken) => blobPresignToken!.blobID === item.sync.blobID,
+                  (blobPresignToken) => blobPresignToken!.blobID === item.sync!.blobID,
                 )?.url;
             return [item.id, url];
           }
@@ -177,7 +178,7 @@ interface ArtifactPreviewAndToolbarProps {
   navbarTrailingActions?: ReactNode;
   onShareArtifact: (value: { source: any; inputParams: any }) => void;
   fillViewport?: boolean;
-  pluginName?: any;
+  pluginName?: string | undefined;
 }
 
 export function ArtifactPreviewAndToolbar({

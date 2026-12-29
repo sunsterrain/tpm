@@ -5,16 +5,62 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { DemoMessageBubble } from "./ui/DemoMessageBubble.tsx";
 import { DemoTextColumn } from "../../shared/ui/text/DemoTextColumn.tsx";
-import {
-  AssistantLogo,
-  AssistantNameRow,
-  DemoUserAvatar,
-  PromptSkeletonLine,
-  PromptSkeletonLineShort,
-  ReplySkeletonLine,
-  ReplySkeletonLineFaint,
-  UserPromptBubble,
-} from "./AlternatingArrowsElements.tsx";
+import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+
+function UserPromptBubble(props: TextProps) {
+  return (
+    <InlineRow
+      gap="2"
+      padding="3"
+      fill="accent"
+      transition="all"
+      className="h-fit rounded-2xl"
+      {...props}
+    />
+  );
+}
+
+function DemoUserAvatar(props: TextProps) {
+  return <Text box="7" overflowHidden rounded="full" noShrink block {...props} />;
+}
+
+function PromptSkeletonLine(props: TextProps) {
+  return <Text rounded="xl" transition="all" pulse className="h-2 bg-white/80" {...props} />;
+}
+
+function PromptSkeletonLineShort(props: TextProps) {
+  return <Text rounded="xl" transition="all" pulse className="h-2 bg-white/90" {...props} />;
+}
+
+function AssistantNameRow(props: TextProps) {
+  return (
+    <InlineRow gap="1" tone="slateStrong" align="start" scale="sm" weight="semibold" {...props} />
+  );
+}
+
+function AssistantLogo(props: TextProps) {
+  return (
+    <Text
+      padding="0.5"
+      box="7"
+      fill="white"
+      rounded="full"
+      extraClassName="overflow-hidden"
+      noShrink
+      block
+      {...props}
+    />
+  );
+}
+
+function ReplySkeletonLineFaint(props: TextProps) {
+  return <Text skeleton rounded="full" fill="inkFaint" className="h-2" {...props} />;
+}
+
+function ReplySkeletonLine(props: TextProps) {
+  return <Text skeleton rounded="full" fill="inkSoft" className="h-2" {...props} />;
+}
 
 export const AlternatingArrows = () => {
   const [side, setSide] = useState("left");

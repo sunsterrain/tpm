@@ -2,7 +2,7 @@ import { captureException } from "@sentry/browser";
 
 interface KeyValueStore {
   get: (key: string) => Promise<any>;
-  set: (key: string, storedValue: any) => Promise<void>;
+  set: (key: string, storedValue: string) => Promise<void>;
   del: (key: string) => Promise<void>;
   getMany: (keys: string[]) => Promise<any[]>;
   setMany: (entries: Array<[string, any]>) => Promise<void>;
@@ -104,7 +104,7 @@ export const isIndexedDbAvailable = async () => {
   }
 };
 
-const retryOnUnknownError = <Result,>(operation: () => Promise<Result>) =>
+const retryOnUnknownError = <Result>(operation: () => Promise<Result>) =>
   operation().catch((error) => {
     if (
       error instanceof DOMException &&

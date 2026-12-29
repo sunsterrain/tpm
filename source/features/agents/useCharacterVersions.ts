@@ -1,3 +1,4 @@
+import type { AgentVersion } from "../../shared/types";
 import { useCallback, useState, useMemo, useEffect } from "react";
 import { getAppStorage } from "../../services/storage/Storage.ts";
 import { v4 as uuidv4 } from "uuid";
@@ -39,7 +40,7 @@ export function useCharacterVersions(editingCharacter: any) {
       await getAppStorage().del("CHARACTER_VERSIONS_" + characterID);
     }, []),
   };
-  const [characterVersions, setCharacterVersions] = useState<any[]>([]);
+  const [characterVersions, setCharacterVersions] = useState<AgentVersion[]>([]);
   const historyVersions = useMemo(
     () =>
       characterVersions?.map((characterVersion) => ({

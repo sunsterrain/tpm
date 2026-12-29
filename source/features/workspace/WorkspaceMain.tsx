@@ -1,3 +1,4 @@
+import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
 import { Column } from "../../shared/ui/Column.tsx";
 import {
   LazyAgents,
@@ -18,7 +19,7 @@ import { WorkspaceSettings } from "./WorkspaceSettings.tsx";
 import { Trans } from "@lingui/react";
 
 interface WorkspaceMainProps {
-  workspace: any;
+  workspace: ChatWorkspaceView;
   sidebarOpen: boolean | null | undefined;
   sidebarWidth: number;
   setSidebarOpen: (value: boolean | ((previousSidebarOpen: boolean) => boolean)) => void;
@@ -47,7 +48,7 @@ export function WorkspaceMain({
     isServerLicenseExpired,
     serverHostConfig,
     setCharacter,
-    list: chatWorkspaceViewList,
+    router,
   } = workspace;
   return (
     <Column
@@ -129,7 +130,7 @@ export function WorkspaceMain({
           <LazyPromptsPage
             usePrompt={(prompt) => {
               workspaceSession.chatActions.updateCurrentTab("chat");
-              chatWorkspaceViewList.replace(
+              router.replace(
                 {
                   pathname: "/",
                   query: {

@@ -82,9 +82,9 @@ export function useWorkspaceActions({
   const openAdminAuthDialog = () => {
     setIsAdminAuthDialogOpen(true);
   };
-  const handleOpenManageSharedLinks = (shareType: string) => {
-    const isShareType = Object.values(shareTypes).includes(shareType);
-    setInitialType(isShareType ? shareType : null);
+  const handleOpenManageSharedLinks = (shareType?: string) => {
+    const isShareType = Object.values(shareTypes).includes(shareType!);
+    setInitialType(isShareType ? shareType! : null);
     if (isShareType) {
       setSharedLinksKey((previousCount: number) => previousCount + 1);
     }

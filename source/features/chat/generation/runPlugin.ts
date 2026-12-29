@@ -17,6 +17,7 @@ export async function runPlugin({
   id: string;
   name: string;
   code: string;
+  libraries?: any[];
   params: string;
   userSettings: Partial<UserSettings>;
   authorizedResources: any;

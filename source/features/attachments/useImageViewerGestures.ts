@@ -8,6 +8,18 @@ import {
   getMidpoint,
 } from "./imageViewerMath.ts";
 
+type Point = { x: number; y: number };
+type ViewerPosition = Point & { scale: number };
+
+/** What the fingers or the mouse are doing: dragging with one pointer or pinching with two. */
+export type ViewerGesture = (
+  | { type: "pan"; start: Point; startView: ViewerPosition }
+  | { type: "pinch"; startDistance: number; startMidpoint: Point; startView: ViewerPosition }
+) & {
+  /** Set while the press can still turn out to be a tap. */
+  tap?: { point: Point; moved: boolean; onImage: boolean } | null;
+};
+
 /** Zooming, panning and double-tapping the picture in the image viewer. */
 export function useImageViewerGestures({
   name,
@@ -21,8 +33,8 @@ export function useImageViewerGestures({
   const divRef = useRef<HTMLDivElement>(null!);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const pointersRef = useRef(new Map<any, any>());
-  const gestureRef = useRef<any>(null);
-  const lastTapRef = useRef<any>(null);
+  const gestureRef = useRef<ViewerGesture | null>(null);
+  const lastTapRef = useRef<{ time: number; point: Point } | null>(null);
   const [view, setView] = useState(INITIAL_VIEW);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -124,7 +136,7 @@ export function useImageViewerGestures({
   useEffect(() => {
     const stage = divRef.current;
     if (!stage) return;
-    const handleWheel = (event: any) => {
+    const handleWheel = (event: WheelEvent) => {
       event.preventDefault();
       if (imageStatus !== "loaded") return;
       const zoomSpeed = event.ctrlKey ? 0.01 : 0.0015;

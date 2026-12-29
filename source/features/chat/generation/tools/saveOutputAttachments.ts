@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import { ATTACHMENT_FILE_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
 import { dataUrlToFile } from "../../../attachments/AttachmentContentBuilders.ts";
 import { metrics } from "@sentry/browser";
@@ -5,8 +6,8 @@ import { createMessageBlock } from "../../../../services/storage/ChatStorage.ts"
 import { toAttachmentReference } from "../../../attachments/AttachmentReferenceResolver.ts";
 
 export async function saveOutputAttachments(
-  this: any,
-  { blocks, source }: { blocks: any; source: { kind: string } },
+  this: ModelResponseGenerator,
+  { blocks, source }: { blocks: any; source: { kind: string; [key: string]: any } },
 ) {
   if (!Array.isArray(blocks))
     return {

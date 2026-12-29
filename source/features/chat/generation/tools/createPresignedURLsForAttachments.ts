@@ -1,9 +1,10 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import { SYNCABLE_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
 import { captureException } from "@sentry/browser";
 
 export async function createPresignedURLsForAttachments(
-  this: any,
-  presignedURLs: string[],
+  this: ModelResponseGenerator,
+  presignedURLs: any[],
   { blobSource }: { blobSource?: any } = {},
 ) {
   if (!this.createPresignedBlobURLs || !presignedURLs.length) return presignedURLs;

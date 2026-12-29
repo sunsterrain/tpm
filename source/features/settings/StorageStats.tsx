@@ -11,7 +11,25 @@ import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.tsx";
 import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { GaugeEndMark } from "./ui/GaugeEndMark.tsx";
 import { StorageGaugeTrack } from "./ui/StorageGaugeTrack.tsx";
-import { DebugPagesSection, StorageStatsDebugPagesButton } from "./StorageStatsElements.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function DebugPagesSection(props: StackProps) {
+  return <Stack mt="6" borderTop line="zinc" pt="4" {...props} />;
+}
+
+function StorageStatsDebugPagesButton(props: ButtonProps) {
+  return (
+    <Button
+      layout="row"
+      tone="gray"
+      scale="sm"
+      className="hover:text-gray-900 dark:hover:text-white"
+      {...props}
+    />
+  );
+}
 
 export function StorageStats() {
   const [storageStats, setStorageStats] = useState<{

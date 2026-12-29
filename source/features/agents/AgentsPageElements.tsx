@@ -1,6 +1,7 @@
 import { PuzzleFilledIcon } from "../../shared/icons/PuzzleFilledIcon.tsx";
 import { LightningFilledIcon } from "../../shared/icons/LightningFilledIcon.tsx";
-import { UsedByLimitsList } from "./UsedByLimitsList.tsx";
+import { List } from "../../shared/ui/List.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
@@ -11,6 +12,24 @@ import { ScrollIcon } from "../../shared/icons/ScrollIcon.tsx";
 import { StackedDocumentsIcon } from "../../shared/icons/StackedDocumentsIcon.tsx";
 import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.tsx";
 import type { Dispatch, SetStateAction } from "react";
+
+function UsedByLimitsList(props: StackProps) {
+  return (
+    <List
+      space="2"
+      textSize="sm"
+      overflow="auto"
+      scrollbar
+      tone="captionSlate"
+      line="slateLight"
+      ps="4"
+      ms="1.5"
+      sideLine="start"
+      className="max-h-60"
+      {...props}
+    />
+  );
+}
 
 export function UsedByLimitsNote({ usedByLimits }: { usedByLimits: any[] }) {
   return (

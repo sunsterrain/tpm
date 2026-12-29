@@ -40,7 +40,7 @@ function isPresetActive({ preset, allPlugins, enabledPluginsMap }: IsPresetActiv
   );
 }
 
-function getNextPresetTitle(presets: any[]) {
+function getNextPresetTitle(presets: Record<string, any>[]) {
   const presetTitles = new Set(presets.map((preset) => preset.title));
   let presetNumber = presets.length + 1;
   while (presetTitles.has(`Preset ${presetNumber}`)) presetNumber += 1;
@@ -64,7 +64,7 @@ function usePluginPresetSelection({
     }).map((plugin) => plugin.uuid),
     nextPresetTitle: getNextPresetTitle(pluginPresets),
     savePreset: (chosenPreset: any) => {
-      setPluginPresets((previousPluginPresets: any[]) =>
+      setPluginPresets((previousPluginPresets) =>
         previousPluginPresets.some(
           (previousPluginPreset) => previousPluginPreset.id === chosenPreset.id,
         )
@@ -75,7 +75,7 @@ function usePluginPresetSelection({
       );
     },
     deletePreset: (previousPluginPresetID: string) => {
-      setPluginPresets((previousPluginPresets: any[]) =>
+      setPluginPresets((previousPluginPresets) =>
         previousPluginPresets.filter(
           (previousPluginPreset) => previousPluginPreset.id !== previousPluginPresetID,
         ),

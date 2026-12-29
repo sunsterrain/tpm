@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
 import { isPluginAllowed } from "./pluginDefinitions.ts";
@@ -13,12 +14,12 @@ import type { Plugin } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
 interface InstalledPluginHeaderProps {
-  enabledPluginsMap: Record<string, { enabled: boolean; }>;
+  enabledPluginsMap: Record<string, { enabled: boolean }>;
   plugin: Plugin;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   setShowUpgradeNotice: Dispatch<SetStateAction<boolean>>;
   setEnabledPluginsMap: (nextStateOrUpdater: (previousEnabledPluginsMap: any) => any) => void;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   onShare: (event: Plugin) => void;
   setIsEditMode: Dispatch<SetStateAction<boolean>>;
   isBulkUpdating: boolean;

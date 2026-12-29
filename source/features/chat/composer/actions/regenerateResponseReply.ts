@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { ModelBranch } from "../../../../shared/types";
 import type { Message } from "../../../../shared/types";
 import { buildFinalizeMessages } from "../../generation/buildFinalizeMessages.ts";
@@ -12,7 +13,7 @@ export function regenerateResponseReply(
   }: {
     persistMessages: (nextMessages: Message[]) => void;
     generateMultiResponse: (value: Record<string, any>) => void;
-    chatController: any;
+    chatController: ChatController;
     messages: Message[];
     finalizeResponsePrompt: any;
   },

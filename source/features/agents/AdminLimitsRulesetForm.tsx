@@ -17,11 +17,29 @@ import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
 import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { LIMIT_RULE_TYPE, normalizeRuleNumbers } from "../account/UsageLimitUtilities.ts";
-import {
-  AdminLimitsRulesetFormSection,
-  RulesetFormTitle,
-} from "./AdminLimitsRulesetFormElements.tsx";
+import { DialogTitleText } from "../../shared/ui/DialogTitleText.tsx";
+import type { DialogTitleTextProps } from "../../shared/ui/DialogTitleText.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { MouseEvent, ReactNode } from "react";
+
+function AdminLimitsRulesetFormSection(props: StackProps) {
+  return (
+    <Stack
+      space="6"
+      padding="4"
+      rounded="xl"
+      bordered
+      antialiased
+      line="slateLight"
+      fill="white"
+      {...props}
+    />
+  );
+}
+
+function RulesetFormTitle(props: DialogTitleTextProps) {
+  return <DialogTitleText tone="strong" scale="xl2" weight="semibold" layout="center" {...props} />;
+}
 
 interface AdminLimitsRulesetFormProps {
   group: any;

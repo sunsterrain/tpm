@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { Attachment, Message } from "../../../shared/types";
 import { documentMimeTypes, mediaMimePrefixes } from "./geminiMessageParts.ts";
 import { formatAttachmentDescription } from "../../attachments/AttachmentPromptFormatter.ts";
@@ -24,7 +26,11 @@ async function buildFilePart(
     acceptsPDF,
     cacheController,
     blobStorageController,
-  }: { acceptsPDF: boolean; cacheController: (value: any) => any; blobStorageController: any },
+  }: {
+    acceptsPDF: boolean;
+    cacheController?: CacheController;
+    blobStorageController?: BlobStorageController;
+  },
 ) {
   const sendsRawPDF =
     acceptsPDF &&
@@ -59,8 +65,8 @@ export async function buildGeminiUserParts({
   multimodalFunctionResponseSupported,
 }: {
   message: Message;
-  cacheController: (value: any) => any;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   pdfSupported: boolean;
   multimodalFunctionResponseSupported: boolean;
 }) {

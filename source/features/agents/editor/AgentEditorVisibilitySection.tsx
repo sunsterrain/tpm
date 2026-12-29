@@ -1,4 +1,4 @@
-import type { UsageLimitRule } from "../../../shared/types";
+import type { AssignedLimit } from "../../../shared/types";
 import { Column } from "../../../shared/ui/Column.tsx";
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
@@ -7,9 +7,22 @@ import { LIMIT_BY } from "../../account/UsageLimitUtilities.ts";
 import { AgentEmbedOptions } from "../AgentEmbedOptions.tsx";
 import { AgentVisibilityFields } from "./AgentVisibilityFields.tsx";
 import { FormGroupCaption } from "../ui/FormGroupCaption.tsx";
-import { VisibilityLoadingText } from "./VisibilityLoadingText.tsx";
+import { Text } from "../../../shared/ui/Text.tsx";
+import type { TextProps } from "../../../shared/ui/Text.tsx";
 import type { Agent, Translate } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+
+function VisibilityLoadingText(props: TextProps) {
+  return (
+    <Text
+      tone="grayMuted"
+      layout="inlineRow"
+      ms="1"
+      className="group-open:hidden sm:ms-2"
+      {...props}
+    />
+  );
+}
 
 interface AgentEditorVisibilitySectionProps {
   _: Translate;
@@ -21,14 +34,14 @@ interface AgentEditorVisibilitySectionProps {
   instanceBaseURL: string;
   isOrgAdmin: boolean;
   isUpdating: boolean;
-  limits: UsageLimitRule[];
+  limits: AssignedLimit[];
   orgUserGroups: any[];
   setIsLoadingLimits: Dispatch<SetStateAction<boolean>>;
   setLimits: (
     fetchedLimits:
-      | ((previousLimits: UsageLimitRule[]) => any[])
-      | ((previousLimits: UsageLimitRule[]) => any)
-      | ((previousLimits: UsageLimitRule[]) => any[]),
+      | ((previousLimits: AssignedLimit[]) => any[])
+      | ((previousLimits: AssignedLimit[]) => any)
+      | ((previousLimits: AssignedLimit[]) => any[]),
   ) => void;
   setIsExcludedForUserTags: Dispatch<SetStateAction<boolean>>;
   setIsLimitedToTags: Dispatch<SetStateAction<boolean>>;

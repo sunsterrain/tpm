@@ -1,10 +1,14 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import { cloneValue } from "../../../../shared/utils/data.ts";
 import { extractPluginInput } from "../../../plugins/pluginExecution.ts";
 import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { parseAttachmentWithCache } from "../../../attachments/AttachmentTextExtraction.ts";
 import type { Attachment, ContentPart } from "../../../../shared/types";
 
-export async function processAuthorizedResourcesBeforeExposing(this: any, resources: any) {
+export async function processAuthorizedResourcesBeforeExposing(
+  this: ModelResponseGenerator,
+  resources: any,
+) {
   if (!resources) return resources;
   const clonedValue = cloneValue(resources);
   const { userMessage, previousRunOutput } = clonedValue;
@@ -18,7 +22,7 @@ export async function processAuthorizedResourcesBeforeExposing(this: any, resour
         if (!attachment.localBlobID) return attachment;
         if (!this.blobStorageController)
           throw Error("Blob file found but blobStorageController is not provided.");
-        const blobBase64 = await this.blobStorageController.getBlobBase64(attachment.localBlobID);
+        const blobBase64 = await this.blobStorageController!.getBlobBase64(attachment.localBlobID);
         attachment.url = blobBase64;
         delete attachment.localBlobID;
         return attachment;

@@ -3,7 +3,12 @@ import { Text } from "../../shared/ui/Text.tsx";
 import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
 import { AccountMenuSection } from "../../shared/ui/layout/AccountMenuSection.tsx";
-import { MyAccountSection } from "./MyAccountSection.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function MyAccountSection(props: StackProps) {
+  return <Stack layout="block" weight="semibold" mb="0.5" tone="whiteSoft" {...props} />;
+}
 
 export function UserSummary({ user }: { user: any }) {
   if (user) {

@@ -1,4 +1,4 @@
-import { PresetModelIcon } from "./ModelPresetListElements.tsx";
+import type { ComponentProps } from "react";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
@@ -14,6 +14,14 @@ import { ModelAndProviderIcons } from "../ModelAndProviderIcons.tsx";
 import { ModelPickerPresetRemoveButton } from "./ModelPickerElements.tsx";
 import { getPresetModels } from "./modelPresets.ts";
 import type { Model } from "../../../shared/types";
+
+type PresetModelIconProps = Omit<ComponentProps<"span">, "overlapping"> & {
+  overlapping: boolean;
+};
+
+function PresetModelIcon({ overlapping, ...props }: PresetModelIconProps) {
+  return <span className={overlapping ? "-ms-2" : ""} {...props} />;
+}
 
 const MAX_PRESET_ICONS = 8;
 interface ModelPresetListProps {

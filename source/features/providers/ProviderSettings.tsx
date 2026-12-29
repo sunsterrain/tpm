@@ -15,9 +15,30 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
 import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { SummaryLine } from "../../shared/ui/SummaryLine.tsx";
-import { ProviderApiKeyNote, ProviderBillingChecklist } from "./ProviderSettingsElements.tsx";
+import { Box } from "../../shared/ui/Box.tsx";
+import { List } from "../../shared/ui/List.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { useProviderSettings } from "./providerPreferences.ts";
 import { couldNotConnectToApiFromMessage } from "../../shared/constants/errorMessages.ts";
+
+function ProviderApiKeyNote(props: StackProps) {
+  return (
+    <Box
+      padding="2"
+      rounded="md"
+      textSize="xs"
+      my="4"
+      tone="white"
+      fill="green"
+      className="shadow"
+      {...props}
+    />
+  );
+}
+
+function ProviderBillingChecklist(props: StackProps) {
+  return <List space="4" textAlign="start" ps="4" marker="disc" {...props} />;
+}
 
 interface HandlePatchSettingsInput {
   providerID?: string;

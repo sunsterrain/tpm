@@ -1,10 +1,13 @@
+import type { ToolParameterSchema } from "../../../shared/types";
 const SUPPORTED_FORMATS: Record<string, string[]> = {
   number: ["float", "double"],
   integer: ["int32", "int64"],
   string: ["enum", "date-time"],
 };
 
-export const normalizeToolParametersSchema = (parameters: any) => {
+export const normalizeToolParametersSchema = (
+  parameters: ToolParameterSchema | null | undefined,
+) => {
   if (
     !parameters ||
     typeof parameters != "object" ||
@@ -102,7 +105,7 @@ export const normalizeToolParametersSchema = (parameters: any) => {
     schema.properties = {};
     Object.keys(parameters.properties || {}).forEach((propertyKey) => {
       const toolParametersSchema = normalizeToolParametersSchema(
-        parameters.properties[propertyKey],
+        parameters.properties![propertyKey],
       );
       if (toolParametersSchema) {
         schema.properties[propertyKey] = toolParametersSchema;

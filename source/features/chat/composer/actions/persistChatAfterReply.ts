@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type {
   Agent,
   Attachment,
@@ -57,7 +58,7 @@ export async function persistChatAfterReply(
     getMainResponse: (...args: any[]) => any;
     getChatTitle: (messages: Message[]) => Promise<any>;
     clearDraft: () => void;
-    chatController: any;
+    chatController: ChatController;
     chatID: string;
     chatTitle: string;
     fallbackCharacter: Agent;
@@ -102,7 +103,7 @@ export async function persistChatAfterReply(
       });
     }
   }
-  await chatController.saveAttachments(attachments);
+  await chatController.saveAttachments(attachments!);
   const pickOutputSettingsResult = pickOutputSettings(activeModelParameters) || {};
   const withOutputSettings = (queuedMessage: any) => ({
     ...queuedMessage,

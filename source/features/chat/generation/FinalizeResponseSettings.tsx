@@ -1,4 +1,5 @@
-import type { Model } from "../../../shared/types"; import { Text } from "../../../shared/ui/Text.tsx";
+import type { Model } from "../../../shared/types";
+import { Text } from "../../../shared/ui/Text.tsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.tsx";
 import { useFinalizeResponseSettings } from "../chatPreferences.ts";
 import { useServerHostConfig } from "../../../services/api/serverHostConfig.ts";
@@ -8,10 +9,29 @@ import { useState } from "react";
 import { ModelSearchInput } from "../../models/ModelSearchInput.tsx";
 import { Stack } from "../../../shared/ui/Stack.tsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
-import {
-  FinalizeInstructionSection,
-  FinalizePromptTextArea,
-} from "./FinalizeResponseSettingsElements.tsx";
+import { TextAreaField } from "../../../shared/ui/TextAreaField.tsx";
+import type { FieldProps } from "../../../shared/ui/Field.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
+function FinalizeInstructionSection(props: StackProps) {
+  return <Stack textSize="sm" weight="medium" tone="strong" spaceX="1" {...props} />;
+}
+
+function FinalizePromptTextArea(props: FieldProps) {
+  return (
+    <TextAreaField
+      variant="soft15"
+      layout="filled"
+      text="fine"
+      rounded="xl"
+      fullWidth
+      font="normal"
+      leading="normal"
+      p="3"
+      {...props}
+    />
+  );
+}
 
 interface FinalizeResponseSettingsProps {
   availableModels: Model[];

@@ -4,8 +4,29 @@ import { FolderDepthLines } from "./FolderDepthLines.tsx";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
 import { i18n } from "@lingui/core";
-import { SidebarChatItemFrame } from "./SidebarChatItemFrame.tsx";
+import { Stack } from "../../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { MouseEvent } from "react";
+
+function SidebarChatItemFrame(props: StackProps) {
+  return (
+    <Stack
+      layout="inline"
+      align="start"
+      justify="start"
+      fullWidth
+      position="relative"
+      textSize="sm"
+      weight="medium"
+      gapX="2"
+      group
+      transition="colors"
+      unselectable
+      className="min-h-full"
+      {...props}
+    />
+  );
+}
 
 interface SidebarChatItemProps {
   chat: any;

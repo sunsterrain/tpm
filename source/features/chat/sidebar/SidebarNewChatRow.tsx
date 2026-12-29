@@ -1,6 +1,8 @@
 import { Button } from "../../../shared/ui/Button.tsx";
 import { NewChatCard } from "./SidebarBeginningPartElements.tsx";
-import { NewChatButton } from "./NewChatButton.tsx";
+import { ChatBubbleIcon } from "../../../shared/icons/ChatBubbleIcon.tsx";
+import { Text } from "../../../shared/ui/Text.tsx";
+import type { TextProps } from "../../../shared/ui/Text.tsx";
 import { i18n } from "@lingui/core";
 import { getHueBackgroundColor } from "../../../shared/utils/colors.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
@@ -10,7 +12,53 @@ import { Trans } from "@lingui/react";
 import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.tsx";
 import { IndentListIcon } from "../../../shared/icons/IndentListIcon.tsx";
 import type { HostConfig } from "../../../shared/types";
-import type { MouseEventHandler } from "react";
+import type { MouseEventHandler, ComponentProps } from "react";
+
+function ButtonHoverLayer() {
+  return (
+    <Text
+      position="absolute"
+      fullWidth
+      edges="all"
+      transition="opacity"
+      behind
+      className="opacity-0 sm:hover:opacity-100 sm:hover:bg-white/20 active:bg-white/25"
+    />
+  );
+}
+
+function NewChatButtonLabel(props: TextProps) {
+  return (
+    <Text
+      tone="white"
+      weight="semibold"
+      layout="center"
+      leading="tight"
+      leadingSm="normal"
+      scale="sm"
+      textSizeSm="base"
+      className="ms-2 hidden @[250px]:inline"
+      {...props}
+    />
+  );
+}
+
+/** Sidebar button that starts a chat; shows only its icon when the sidebar is narrow. */
+function NewChatButton({
+  text,
+  ...props
+}: Omit<ComponentProps<"button">, "text"> & { text: string }) {
+  return (
+    <button
+      className="justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors overflow-hidden relative w-full px-2 ps-3 pe-4 !px-2 @[250px]:!ps-3 @[250px]:!pe-4 h-11 rounded-xl bg-blue-600 text-white"
+      {...props}
+    >
+      <ButtonHoverLayer />
+      <ChatBubbleIcon className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
+      {text && <NewChatButtonLabel>{text}</NewChatButtonLabel>}
+    </button>
+  );
+}
 
 interface SidebarNewChatRowProps {
   startNewChat: MouseEventHandler<HTMLButtonElement>;

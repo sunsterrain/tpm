@@ -30,7 +30,7 @@ export function Navigation({
   const [savedSidebarWidth, setSavedSidebarWidth] = useSavedSidebarWidth(384);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSidebarReady, setIsSidebarReady] = useState(false);
-  const [touchStart, setTouchStart] = useState<any>(null);
+  const [touchStart, setTouchStart] = useState<((value: null) => void) | null | undefined>(null);
   const [isResizing, setIsResizing] = useState(false);
   const sidebarWidthRef = useRef(384);
   const [savedShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
@@ -65,7 +65,7 @@ export function Navigation({
       event.preventDefault();
       setIsResizing(true);
       const navigation = document.getElementById("nav-handler");
-      const handleMousemove = (pointerEvent: any) => {
+      const handleMousemove = (pointerEvent: { clientX: number } | MouseEvent) => {
         const sidebarWidth = Math.min(700, Math.max(280, getDirectionalClientX(pointerEvent)));
         sidebarWidthRef.current = sidebarWidth;
         if (navigation) {

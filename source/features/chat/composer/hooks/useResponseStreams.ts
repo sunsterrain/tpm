@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch, SetStateAction } from "react";
 import type { Agent, Plugin } from "../../../../shared/types";
 import { useCallback } from "react";
@@ -46,7 +47,7 @@ export function useResponseStreams({
   createResponseGenerator: (...args: any[]) => any;
   getActiveModelParameters: (...args: any[]) => any;
   getErrorMessage: (error: any) => string;
-  chatController: any;
+  chatController: ChatController;
   chatID: string;
   currentFolder: Folder;
   enableBackgroundMode: boolean;
@@ -70,7 +71,11 @@ export function useResponseStreams({
   setDeltaMessage: Dispatch<SetStateAction<Record<string, any>>>;
   setInputQueue: Dispatch<SetStateAction<any[]>>;
   setPluginNeedingSignIn: Dispatch<any>;
-  setPluginOAuthTokens: (nextStateOrUpdater: Record<string, any> | ((previousState: Record<string, any>) => Record<string, any>)) => void;
+  setPluginOAuthTokens: (
+    nextStateOrUpdater:
+      | Record<string, any>
+      | ((previousState: Record<string, any>) => Record<string, any>),
+  ) => void;
   setContextResults: Dispatch<SetStateAction<any[]>>;
   setSkippedMessagesCount: Dispatch<SetStateAction<number>>;
   setAgentError: Dispatch<any>;

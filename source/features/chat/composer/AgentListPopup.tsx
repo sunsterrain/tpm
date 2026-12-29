@@ -8,7 +8,12 @@ import type { RefObject } from "react";
 interface AgentListPopupProps {
   characterListRef: RefObject<any> | ((instance: any) => void | (() => void));
   systemCharacters: Agent[];
-  dialogs: any;
+  dialogs: {
+    [k: string]: {
+      isOpen: any;
+      setOpen: (nextOpen: boolean | ((wasOpen: boolean) => boolean)) => void;
+    };
+  };
   focusTextInput: () => void;
   fallbackCharacter: Agent;
   setCharacter: (event: Record<string, any>) => void;

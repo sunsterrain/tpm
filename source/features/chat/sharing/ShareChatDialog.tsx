@@ -7,7 +7,7 @@ import { Button } from "../../../shared/ui/Button.tsx";
 import type { SetStateAction } from "react";
 
 interface ShareChatDialogProps {
-  chatID: string;
+  chatID: string | null;
   onOpenManageSharedLinks: (shareType?: string) => void;
   open: boolean;
   setOpen: (value: boolean | SetStateAction<boolean>) => void;
@@ -33,7 +33,7 @@ export function ShareChatDialog({
           setOpen(false);
           router.push("/share-pdf?id=" + chatID);
         }}
-        chatID={chatID}
+        chatID={chatID!}
         onOpenManageSharedLinks={() => {
           setOpen(false);
           onOpenManageSharedLinks();

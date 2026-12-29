@@ -1,3 +1,4 @@
+import type { Chat } from "../../../shared/types";
 import type { ReactNode } from "react";
 import type { Agent } from "../../../shared/types";
 import { useEffect, useMemo, useState } from "react";
@@ -17,10 +18,12 @@ export function SharedChatMessages({
   children: any;
   userDataStoreRef: { current: any };
   systemCharacters: Agent[];
-  shouldScrollToMessage: boolean;
+  shouldScrollToMessage: string;
 }) {
-  const [preloadChatData, setPreloadChatData] = useState<any>(undefined);
-  const [preloadUserData, setPreloadUserData] = useState<any>(undefined);
+  const [preloadChatData, setPreloadChatData] = useState<Chat | null | undefined>(undefined);
+  const [preloadUserData, setPreloadUserData] = useState<
+    { userCharacters: any[]; installedPlugins: any[] } | null | undefined
+  >(undefined);
   const [userCharacters] = useUserCharacters(null);
   const [installedPlugins] = useInstalledPlugins(null);
   useEffect(() => {

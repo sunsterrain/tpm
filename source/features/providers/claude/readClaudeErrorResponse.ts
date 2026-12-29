@@ -1,3 +1,4 @@
+import type { ProviderErrorBody } from "../../../shared/types";
 import { claudeNetworkErrorMessage } from "./ClaudeRequestAdapter.ts";
 
 /** The message to show when Claude refused or failed the request, or undefined when it went well. */
@@ -15,7 +16,7 @@ export async function readClaudeErrorResponse(response: Response, headers: Recor
     };
   }
   if (response.status >= 400) {
-    let responseData;
+    let responseData: ProviderErrorBody;
     try {
       responseData = await response.clone().json();
     } catch (error) {

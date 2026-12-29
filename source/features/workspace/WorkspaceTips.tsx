@@ -13,7 +13,7 @@ export function WorkspaceTips({
 }) {
   return (
     <TipSlot>
-      {({ requestShowTip }: { requestShowTip: any }) => (
+      {({ requestShowTip }: { requestShowTip: (tipID: string) => boolean }) => (
         <>
           <ReviewWidget requestShowTip={requestShowTip} />
           <MobileAppTip requestShowTip={requestShowTip} />

@@ -70,7 +70,7 @@ export function useImportedSettings() {
       },
       pluginPresets: (presets: any[]) => {
         if (Array.isArray(presets)) {
-          setPluginPresets((previousPluginPresets: any[]) => [
+          setPluginPresets((previousPluginPresets) => [
             ...previousPluginPresets.filter(
               (previousPluginPreset) =>
                 !presets.some((preset) => preset.id === previousPluginPreset.id),

@@ -1,3 +1,5 @@
+import type { ChatRuntime } from "../../ChatRuntimeContext.tsx";
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import type {
@@ -75,9 +77,9 @@ export function useComposerGuards({
     queuedMessages: Message[];
   }) => void;
   subscribeToGenerator: (args: any[], value: { currentMessageCount: number }) => void;
-  chatController: any;
+  chatController: ChatController;
   chatID: string;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   checkProviderConfigured: (...args: any[]) => any;
   currentFolder: Folder;
   enableBackgroundMode: boolean;

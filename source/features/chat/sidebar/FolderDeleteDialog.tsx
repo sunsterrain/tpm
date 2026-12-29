@@ -4,9 +4,14 @@ import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../../shared/ui/Column.tsx";
 import { Text } from "../../../shared/ui/Text.tsx";
-import { FolderDeleteMessage } from "./FolderDeleteMessage.tsx";
+import { Stack } from "../../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Folder } from "../../../shared/types";
 import type { SetStateAction } from "react";
+
+function FolderDeleteMessage(props: StackProps) {
+  return <Stack textAlign="center" textSize="sm" tone="gray" mb="4" {...props} />;
+}
 
 interface FolderDeleteDialogProps {
   open: boolean;

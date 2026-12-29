@@ -3,8 +3,35 @@ import { ChevronDownSmallIcon } from "../../../shared/icons/libraryIcons.ts";
 import { ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { CheckIcon } from "@heroicons/react/20/solid";
 import { Box } from "../../../shared/ui/Box.tsx";
-import { ModelOptionCheck, ModelOptionTitle } from "./AgentsEditorAutoFillModelButtonElements.tsx";
+import { Text } from "../../../shared/ui/Text.tsx";
+import type { TextProps } from "../../../shared/ui/Text.tsx";
 import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
+function ModelOptionTitle(props: TextProps) {
+  return (
+    <Text
+      block
+      truncate
+      weight="normal"
+      className="group-data-[selected]:font-semibold"
+      {...props}
+    />
+  );
+}
+
+function ModelOptionCheck(props: TextProps) {
+  return (
+    <Text
+      layout="row"
+      tone="accentLight"
+      position="absolute"
+      edges="row"
+      ps="1.5"
+      insetTo="start"
+      {...props}
+    />
+  );
+}
 
 type AgentsEditorAutoFillModelButtonProps = Omit<StackProps, "availableModels" | "modelID"> & {
   availableModels: Model[];

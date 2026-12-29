@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { Message } from "../../../shared/types";
 import { claudeMessageFields, sanitizeClaudeContentBlocks } from "./ClaudeMessageConversion.ts";
 import { joinTextParts } from "../../chat/generation/ContextWindowTruncation.ts";
@@ -28,8 +30,8 @@ export const buildClaudeMessages = async ({
   externalImageURLSupported = true,
 }: {
   messages: Message[];
-  cacheController: any;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   pdfSupported: any;
   externalImageURLSupported?: boolean;
 }) => {

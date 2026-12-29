@@ -14,7 +14,12 @@ import { ConversationActions } from "../conversation/ConversationActions.tsx";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { EnabledPlugins } from "../../plugins/EnabledPlugins.tsx";
 import { Box } from "../../../shared/ui/Box.tsx";
-import { ComposerToolbar } from "./ComposerToolbar.tsx";
+import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
+function ComposerToolbar(props: StackProps) {
+  return <WrappingRow align="center" justify="between" gapX="4" gapY="1" pb="1" {...props} />;
+}
 
 export function ChatComposerStack() {
   const { allowChangeModel, chatFeatures, showBuyButton } = useWorkspaceOptions();

@@ -18,7 +18,7 @@ import { SliderParameterField } from "./ResettableParameterField.tsx";
 interface ModelParametersEditorProps {
   modelParameters?: any;
   onPatchModelParameters?: (...args: any[]) => void;
-  supportedParameters?: any[];
+  supportedParameters?: any[] | undefined;
   allowCustomParams?: boolean;
   readOnly?: boolean;
 }

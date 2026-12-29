@@ -10,11 +10,42 @@ import { renderAttachmentFile } from "./actions/renderAttachmentFile.tsx";
 import { InfoCircleIcon } from "../../../shared/icons/InfoCircleIcon.tsx";
 import { Trans } from "@lingui/react";
 import { WrappingAttachmentRow } from "../../../shared/ui/layout/WrappingAttachmentRow.tsx";
-import {
-  ChatInputQueueDisableButton,
-  MessagesWillBeQueuedSection,
-} from "./ChatInputAttachmentListElements.tsx";
+import { Button } from "../../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Key } from "react";
+
+function MessagesWillBeQueuedSection(props: StackProps) {
+  return (
+    <Stack
+      ringLine="slate"
+      tone="strong"
+      fill="main"
+      layout="inline"
+      justify="start"
+      gap="2"
+      fullWidth
+      padding="3"
+      rounded="xl"
+      mb="2"
+      antialiased
+      className="ring-inset"
+      {...props}
+    />
+  );
+}
+
+function ChatInputQueueDisableButton(props: ButtonProps) {
+  return (
+    <Button
+      weight="semibold"
+      tone="red"
+      underlineOnHover
+      className="dark:text-red-500"
+      {...props}
+    />
+  );
+}
 
 export function ChatInputAttachmentList() {
   const { allowToShowCostEstimation, chatFeatures } = useWorkspaceOptions();

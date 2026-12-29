@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { MemorySettings } from "../../../../shared/types";
 import type { Agent, Message, Plugin } from "../../../../shared/types";
 import type { Folder } from "../../../../shared/types";
@@ -23,7 +24,7 @@ export function generateMultiResponse(
     createResponseGenerator: (...args: any[]) => any;
     getActiveModelParameters: (...args: any[]) => any;
     getErrorMessage: (error: any) => string;
-    chatController: any;
+    chatController: ChatController;
     chatID: string;
     currentFolder: Folder;
     enableBackgroundMode: boolean;
@@ -63,7 +64,7 @@ export function generateMultiResponse(
   chatController.setMultiResponseGenerator({
     generator: responseGenerator,
     responseID: response.id,
-    messageUUID,
+    messageUUID: messageUUID!,
     getErrorMessage,
   });
   responseGenerator.run({

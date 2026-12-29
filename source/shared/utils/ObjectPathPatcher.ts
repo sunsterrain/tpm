@@ -1,3 +1,4 @@
+import type { Chat } from "../types";
 type PropertyPath = Array<string | number>;
 
 class InvalidPathError extends Error {}
@@ -20,7 +21,7 @@ const patchObjectAtPath = ({
   path,
   patch,
 }: {
-  object: any;
+  object: Chat | null | undefined;
   path: PropertyPath;
   /** Returns the fields to change on the value found at `path`. */
   patch: (current: any) => object | null | undefined;

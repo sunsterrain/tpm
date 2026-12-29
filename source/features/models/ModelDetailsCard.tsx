@@ -1,4 +1,5 @@
-import { DefaultModelBadge } from "./DefaultModelBadge.tsx";
+import { Trans } from "@lingui/react";
+import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { ModelEditButtons } from "./ModelEditButtons.tsx";
 import { ModelJson } from "./ModelJson.tsx";
 import { SetDefaultModelButtons } from "./SetDefaultModelButtons.tsx";
@@ -14,9 +15,20 @@ import { Row } from "../../shared/ui/Row.tsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 
-import { DefaultCard, PricingSection } from "./ModelDetailsCardElements.tsx";
+import { DefaultCard, PricingSection, DefaultSection } from "./ModelDetailsCardElements.tsx";
 import type { Model, Translate } from "../../shared/types";
 import type { Dispatch, MouseEvent, MouseEventHandler, SetStateAction } from "react";
+
+function DefaultModelBadge() {
+  return (
+    <DefaultSection>
+      <CheckIcon size="4" />
+      <Text scale="xs" weight="semibold">
+        <Trans id="ovBPCi" /* Default */ />
+      </Text>
+    </DefaultSection>
+  );
+}
 
 interface ModelDetailsCardProps {
   modelInfo: Model;

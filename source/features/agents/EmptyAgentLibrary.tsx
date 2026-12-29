@@ -6,8 +6,16 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { EmptyStateHeading } from "../../shared/ui/text/EmptyStateHeading.tsx";
-import { EmptyAgentLibraryFrame, NoAgentsYetSection } from "./EmptyAgentLibraryElements.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { MouseEvent } from "react";
+
+function NoAgentsYetSection(props: StackProps) {
+  return <Stack fullWidth maxWidth="lg" mx="auto" px="4" {...props} />;
+}
+
+function EmptyAgentLibraryFrame(props: StackProps) {
+  return <Stack hidden className="sm:flex" justify="center" mt="10" mb="20" {...props} />;
+}
 
 interface EmptyAgentLibraryProps {
   canAddNew: boolean;

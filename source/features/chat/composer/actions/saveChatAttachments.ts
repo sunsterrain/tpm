@@ -1,8 +1,9 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import { dataUrlToFile } from "../../../attachments/AttachmentContentBuilders.ts";
 import { saveBlob } from "../../../../services/storage/ChatStorage.ts";
 
 export async function saveChatAttachments(
-  { chatController }: { chatController: any },
+  { chatController }: { chatController: ChatController },
   items: any[],
 ) {
   const filesToUpload: any[] = [];

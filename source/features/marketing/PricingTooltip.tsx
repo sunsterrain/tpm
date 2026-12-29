@@ -1,6 +1,15 @@
 import { Tooltip } from "react-tooltip";
-import { FeatureTooltipText } from "./FeatureTooltipText.tsx";
+import type { ComponentProps } from "react";
 import type { I18n } from "@lingui/core";
+
+function FeatureTooltipText(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
+      {...props}
+    />
+  );
+}
 
 export const PRICING_TOOLTIP_ID = "pricing-tooltip";
 export function PricingTooltip() {

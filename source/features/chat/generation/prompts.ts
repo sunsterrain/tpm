@@ -1,3 +1,4 @@
+import type { UserProfile } from "../../../shared/types";
 import type { ContentPart, ModelParameters } from "../../../shared/types";
 export const defaultSystemPrompt =
   "You are a helpful AI assistant. Today is {local_date}, local time is {local_time}.";
@@ -14,7 +15,7 @@ export const buildTrainingFilesPrompt = (trainingFiles: unknown[]) =>
     )
     .join("\n");
 
-export const buildUserProfilePrompt = (userProfile: any) => `
+export const buildUserProfilePrompt = (userProfile: UserProfile) => `
 <USER_PROFILE name="${userProfile?.name}">
 <DESCRIPTION>
 This is the profile of the current user you are talking with. Use the information in this profile to personalize the conversation where needed.

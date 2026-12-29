@@ -3,8 +3,13 @@ import { Stack } from "./Stack.tsx";
 import { Row } from "./Row.tsx";
 import { ToggleDescription } from "./layout/ToggleDescription.tsx";
 import { ToggleSwitchControl } from "./ToggleSwitchControl.tsx";
-import { SwitchLabel } from "./SwitchLabel.tsx";
+import { Label } from "./Label.tsx";
+import type { StackProps } from "./Stack.tsx";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+
+function SwitchLabel(props: StackProps) {
+  return <Label layout="inline" align="center" justify="start" fullWidth shrinkNone {...props} />;
+}
 
 interface LabeledToggleSwitchProps {
   locked?: boolean;

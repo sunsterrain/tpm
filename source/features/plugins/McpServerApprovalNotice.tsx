@@ -1,3 +1,4 @@
+import type { McpStoreServer } from "../../shared/types";
 import type { Translate } from "../../shared/types";
 import {
   RequiresApprovalCard,
@@ -24,7 +25,7 @@ interface McpServerApprovalNoticeProps {
   isExpanded: boolean;
   name: string;
   oauthCallbackURL: string;
-  selectedServer: any;
+  selectedServer: McpStoreServer;
   translate: Translate;
 }
 

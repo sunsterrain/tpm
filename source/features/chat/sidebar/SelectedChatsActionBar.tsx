@@ -1,4 +1,5 @@
-import { SelectionActionLabel } from "./SelectedChatsActionBarElements.tsx";
+import { Text } from "../../../shared/ui/Text.tsx";
+import type { TextProps } from "../../../shared/ui/Text.tsx";
 import { BulkActionMenuItem } from "./BulkActionMenuItem.tsx";
 import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
 import { SidebarBulkActionMenu } from "./SidebarBeginningPartElements.tsx";
@@ -14,6 +15,25 @@ import { ArchiveDownloadIcon } from "../../../shared/icons/ArchiveDownloadIcon.t
 import { DocumentExportIcon } from "../../../shared/icons/DocumentExportIcon.tsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
 import type { Dispatch, SetStateAction } from "react";
+
+function SelectionActionLabel({
+  alwaysDark,
+  ...props
+}: Omit<TextProps, "alwaysDark"> & { alwaysDark: boolean }) {
+  return (
+    <Text
+      scale="sm"
+      weight="medium"
+      leading="tight"
+      className={
+        alwaysDark
+          ? "group-disabled:text-neutral-500 text-slate-400 "
+          : "text-slate-400 group-disabled:text-neutral-300 dark:group-disabled:text-neutral-500 dark:text-slate-400 "
+      }
+      {...props}
+    />
+  );
+}
 
 interface SelectedChatsActionBarProps {
   selectedChatIDs: string[];

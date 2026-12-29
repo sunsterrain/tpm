@@ -1,7 +1,11 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import { SYNCABLE_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
 import { captureException } from "@sentry/browser";
 
-export async function createPresignedURLsForMessageAttachments(this: any, presignedURLs: string[]) {
+export async function createPresignedURLsForMessageAttachments(
+  this: ModelResponseGenerator,
+  presignedURLs: any[],
+) {
   let presignedURLsByBlobID;
   if (!this.createPresignedBlobURLs) return presignedURLs;
   const signedParts = presignedURLs
@@ -10,8 +14,7 @@ export async function createPresignedURLsForMessageAttachments(this: any, presig
       ...(Array.isArray(presignedURL.metaBlobs) ? presignedURL.metaBlobs : []),
     ])
     .filter(
-      (item) =>
-        SYNCABLE_BLOCK_TYPES.includes(item.type) && item.sync?.url && item.sync?.blobID,
+      (item) => SYNCABLE_BLOCK_TYPES.includes(item.type) && item.sync?.url && item.sync?.blobID,
     );
   const blobIDs = signedParts.map((item) => item.sync.blobID);
   if (!blobIDs.length) return presignedURLs;

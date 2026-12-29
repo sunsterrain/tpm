@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Model } from "../../../../shared/types";
 import { tryParseJson } from "../../../../shared/utils/data.ts";
 import {
@@ -7,14 +8,14 @@ import {
 import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.ts";
 
 export async function attachmentCmdHandler(
-  this: any,
+  this: ModelResponseGenerator,
   { callID, params, modelInfo }: { callID: string; params: Record<string, any>; modelInfo: Model },
 ) {
   const parsedJson = typeof params == "string" ? tryParseJson(params) : params;
   try {
     const commandResult = await runAttachmentCommand({
       params: parsedJson,
-      getAttachmentsByIDs: async (attachmentIDs: string[]) =>
+      getAttachmentsByIDs: async (attachmentIDs: any[]) =>
         await this._createPresignedURLsForAttachments(
           await this.getAttachmentsByIDs(attachmentIDs),
         ),

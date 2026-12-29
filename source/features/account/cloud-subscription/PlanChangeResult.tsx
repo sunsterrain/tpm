@@ -1,3 +1,4 @@
+import type { PlanChange } from "../../../shared/types";
 import { useLingui, Trans } from "@lingui/react";
 import { billingIntervalLabels, formatPaddleAmount, resolveI18nLocale } from "../accountHelpers.ts";
 import type { I18n } from "@lingui/core";
@@ -22,7 +23,7 @@ function formatBillingInterval({ i18n, interval, count = 1 }: FormatBillingInter
 }
 
 /** Sentence saying what is charged now and, for a recurring plan, what follows and when. */
-export function PlanChangeResult({ planChange }: { planChange: any }) {
+export function PlanChangeResult({ planChange }: { planChange: PlanChange }) {
   const { i18n } = useLingui();
   const resultCharge = planChange?.updateSummary?.result
     ? formatPaddleAmount(

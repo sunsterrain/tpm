@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { ModelParameters, Plugin, Agent, Model } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { ModelResponseGenerator } from "../../generation/ModelResponseGenerator.ts";
@@ -34,16 +35,30 @@ export function createResponseGenerator(
   }: {
     allPlugins: Plugin[];
     findCharacterByTitle: (title: string) => Agent | undefined;
-    chatController: any;
+    chatController: ChatController;
     chatID: string;
     contextSummarySettings: { enabled: boolean; prompt: string };
     findCharacterByID: (agentID: string) => void;
     getClientSideMCPClient: (...args: any[]) => any;
     getModelInfo: (defaultModel: string) => Model | undefined;
     getProviderWithSettingsByID: (modelID: string, value: { chatID: string }) => void;
-    listKnowledgeDocuments: any;
-    searchKnowledge: any;
-    readKnowledgeDocument: any;
+    listKnowledgeDocuments: ({ tags }?: { tags?: any }) => Promise<string>;
+    searchKnowledge: ({
+      query,
+      tags,
+    }?: {
+      query?: string | undefined;
+      tags?: string[] | undefined;
+    }) => Promise<string>;
+    readKnowledgeDocument: ({
+      documentID,
+      chunkIndex,
+      chunkCount,
+    }?: {
+      documentID?: string | undefined;
+      chunkIndex?: number | undefined;
+      chunkCount?: number | undefined;
+    }) => Promise<string>;
     mcpConnections: any[];
     modelsSettings: Record<string, any>;
     pluginOAuthTokens: Record<string, any>;
@@ -63,7 +78,7 @@ export function createResponseGenerator(
   const { getAttachmentRegistry } = chatController;
   const modelResponseGenerator = useClientSideModel
     ? new ModelResponseGenerator({
-        id: resolvedGeneratorID,
+        id: resolvedGeneratorID as string,
         metadata,
         getModelByID: (modelID: string) => {
           const modelInfo = getModelInfo(modelID);

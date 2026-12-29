@@ -4,6 +4,60 @@ import type { Message } from "./message";
 import type { ModelParameters, ModelSummary } from "./model";
 import type { TokenUsage } from "./usage";
 
+/** A reply that is being written right now. */
+export interface ResponseGenerator {
+  id: string;
+  metadata: {
+    type: "GEN_MAIN_CHAT" | "GEN_MULTI_RESPONSE" | "GEN_CANVAS_RESPONSE" | (string & {});
+    responseID?: string;
+    messageUUID?: string;
+    [key: string]: any;
+  };
+}
+
+/** A saved copy of a chat that can be restored. */
+export interface ChatSnapshot {
+  id: string;
+  createdAt: DateValue;
+  messagesCount?: number;
+  size?: number;
+  [key: string]: any;
+}
+
+/** A question asked beside the chat, in its own small window. */
+export interface SideChat {
+  id: string;
+  question?: string;
+  position?: { x: number; y: number };
+  historyMessages?: Message[];
+  modelID?: string;
+  [key: string]: any;
+}
+
+/** One group of steps, or one message, in the list under a reply. */
+export interface ActivityGroup {
+  kind: "activity-group" | "message" | (string & {});
+  active?: boolean;
+  startedAt?: DateValue | null;
+  finishedAt?: DateValue | null;
+  renderOnly?: boolean;
+  parts: any[];
+  message?: Message;
+  index?: number;
+  [key: string]: any;
+}
+
+/** One page a web search found. */
+export interface WebSearchSource {
+  id?: string;
+  url: string;
+  title?: string;
+  faviconDomain?: string;
+  snippet?: string;
+  snippets?: string[];
+  [key: string]: any;
+}
+
 /** What was removed locally, so cloud sync doesn't bring it back. Each list keeps the most recent entries only. */
 export interface ChatSyncMetadata {
   deletedMessageUUIDs?: string[];
@@ -16,7 +70,7 @@ export interface ChatSyncMetadata {
 export interface SavedControllerState {
   chatID: string;
   isLoading: boolean;
-  activeResponseGenerators: any[];
+  activeResponseGenerators: ResponseGenerator[];
   mainChatGeneratorID: string | null;
 }
 

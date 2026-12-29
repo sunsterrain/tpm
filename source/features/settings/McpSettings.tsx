@@ -8,8 +8,19 @@ import { Trans } from "@lingui/react";
 import { useState } from "react";
 import { McpServerSettings } from "./McpServerSettings.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
-import { GraySmallNoteColumn, SetupMcpConnectorSection } from "./McpSettingsElements.tsx";
+import { Column } from "../../shared/ui/Column.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { MouseEventHandler } from "react";
+
+function GraySmallNoteColumn(props: StackProps) {
+  return <Column align="start" justify="start" gap="4" fullHeight {...props} />;
+}
+
+function SetupMcpConnectorSection(props: StackProps) {
+  return (
+    <Stack growToFill layout="row" align="center" justify="start" fullWidth py="10" {...props} />
+  );
+}
 
 export function McpSettings({
   onPluginShortcutClick,

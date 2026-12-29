@@ -1,11 +1,12 @@
-import type { Prompt } from "../../shared/types"; import {
+import type { Prompt } from "../../shared/types";
+import {
   TEMPLATE_VARIABLE_REGEX,
   MENTION_REGEX,
   HORIZONTAL_RULE_SPLIT_REGEX,
 } from "../../shared/constants/ApplicationConstants.ts";
 
 /** Prompts whose text, description or title contains the search text. */
-export const filterPrompts = (items: any[], text: string) =>
+export const filterPrompts = (items: Prompt[], text: string) =>
   text === ""
     ? items
     : items.filter(

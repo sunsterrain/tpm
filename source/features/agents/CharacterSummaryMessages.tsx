@@ -13,7 +13,7 @@ interface CharacterSummaryMessagesProps {
   lookupPluginByCallParam: (call: { function: { name: string; arguments: string } }) => void;
   getModelInfo: (defaultModel: string) => any;
   collapseArtifacts: boolean | undefined;
-  expandedMessageIDs: any;
+  expandedMessageIDs: Set<unknown>;
   character: AgentSummary | null | undefined;
   hideTrainingMessages: boolean;
   items: any[];

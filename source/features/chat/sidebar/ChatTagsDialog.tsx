@@ -5,15 +5,29 @@ import { PromptTagsInput } from "../../agents/PromptTagsInput.tsx";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
 import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { CurrentTagsRow } from "./CurrentTagsRow.tsx";
+import { Row } from "../../../shared/ui/Row.tsx";
 import type { Chat } from "../../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ComponentProps } from "react";
+
+function CurrentTagsRow(props: ComponentProps<typeof Row>) {
+  return (
+    <Row
+      mt="6"
+      textAlign="start"
+      textSize="sm"
+      align="end"
+      spaceX="2"
+      className="sm:space-x-4"
+      {...props}
+    />
+  );
+}
 
 interface ChatTagsDialogProps {
   chat: Chat;
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
-  onUpdateTags: (id: string, tags: (string | { name: string; id: string; })[]) => void;
+  onUpdateTags: (id: string, tags: (string | { name: string; id: string })[]) => void;
 }
 
 export function ChatTagsDialog({ chat, open, setOpen, onUpdateTags }: ChatTagsDialogProps) {

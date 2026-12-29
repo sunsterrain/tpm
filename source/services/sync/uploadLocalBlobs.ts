@@ -8,6 +8,14 @@ import { SyncUploadError, UnexpectedUploadError } from "./Session.ts";
 import type { Chat } from "../../shared/types";
 import type { Folder } from "../../shared/types";
 
+/** A file kept on this device that still has to be uploaded, and the item it belongs to. */
+interface LocalBlobUpload {
+  localBlobID: string;
+  source?: string;
+  blobLocationDescription?: string;
+  [key: string]: any;
+}
+
 export async function uploadLocalBlobs({
   eventEmitterRef,
   setFolderList,
@@ -21,7 +29,7 @@ export async function uploadLocalBlobs({
   let blobLocationDescription = "";
   try {
     const folderList = tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
-    const items: any[] = [];
+    const items: LocalBlobUpload[] = [];
     await chatStorage.scanAllLocalBlobs(async (localBlob) => {
       items.push(localBlob);
     });
@@ -164,7 +172,7 @@ export async function uploadLocalBlobs({
           }
         } catch (error) {
           uploadError = error;
-          blobLocationDescription = item.blobLocationDescription;
+          blobLocationDescription = item.blobLocationDescription!;
           if (!(error instanceof SyncUploadError)) {
             console.error("upload blob error", error);
             captureException(error, {

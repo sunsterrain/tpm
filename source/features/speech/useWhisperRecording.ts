@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import type { I18n } from "@lingui/core";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -28,7 +29,7 @@ export function useWhisperRecording({
   startRecordOnMount: boolean;
   transcribeService: string;
   openAIAPIKey: boolean;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   i18n: I18n;
   onTextAvailable: () => void;
 }) {

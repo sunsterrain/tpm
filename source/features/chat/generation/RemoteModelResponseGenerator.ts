@@ -1,3 +1,4 @@
+import type { BlobStorageController } from "./generatorTypes.ts";
 import type { Attachment, Message, ToolCall } from "../../../shared/types";
 import { MODEL_RESPONSE_STREAM_DELTA_VERSION, BLOB_CACHE } from "./ModelResponse.ts";
 import { collectLocalBlobAttachments } from "../../../services/storage/chatStorageHelpers.ts";
@@ -11,7 +12,7 @@ import { v4 as uuidv4 } from "uuid";
 
 export class RemoteModelResponseGenerator extends EventEmitter {
   declare abortController: AbortController;
-  declare blobStorageController: any;
+  declare blobStorageController: BlobStorageController;
   declare blobUploader: any;
   declare canQueueDuringGeneration: boolean;
   declare closed: any;

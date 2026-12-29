@@ -11,7 +11,7 @@ function compareDates(date: string | number | Date, otherDate: string | number |
   return new Date(otherDate).getTime() - new Date(date).getTime();
 }
 
-function compareTitles(title: string, otherTitle: any) {
+function compareTitles(title: string, otherTitle: string) {
   return (title || "").localeCompare(otherTitle || "");
 }
 

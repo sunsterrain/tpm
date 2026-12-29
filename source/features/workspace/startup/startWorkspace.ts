@@ -177,7 +177,7 @@ export function startWorkspace({
   exec(() => {
     if (serverHostConfig?.managed && serverHostConfig?.licenseToken) {
       setTimeout(() => {
-        applyLicenseToken(serverHostConfig?.licenseToken);
+        applyLicenseToken(serverHostConfig?.licenseToken!);
       }, 100);
     }
   });

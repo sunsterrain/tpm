@@ -28,7 +28,7 @@ interface CurrentAgentCardProps {
   assignedPluginBadges: ReactNode;
   hasEnforcedVoice: boolean;
   memoryCount: number;
-  memories: any[];
+  memories: any[] | undefined;
 }
 
 export function CurrentAgentCard({

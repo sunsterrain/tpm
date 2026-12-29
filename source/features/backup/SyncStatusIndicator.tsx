@@ -2,7 +2,16 @@ import { Box } from "../../shared/ui/Box.tsx";
 import { useSession } from "../../services/sync/Session.ts";
 import { SyncIcon } from "../../shared/icons/libraryIcons.ts";
 import { PingingDot } from "../../shared/ui/layout/PingingDot.tsx";
-import { SyncedDot } from "./SyncedDot.tsx";
+import type { ComponentProps } from "react";
+
+function SyncedDot(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="bg-green-600 w-3 h-3 rounded-full flex items-center justify-center"
+      {...props}
+    />
+  );
+}
 
 export function SyncStatusIndicator() {
   const { syncStatus } = useSession();

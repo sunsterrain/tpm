@@ -1,10 +1,30 @@
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import {
-  DynamicImportLoading,
-  ImportFailureMessage,
-} from "./DynamicImportReloadButtonElements.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function ImportFailureMessage(props: StackProps) {
+  return (
+    <Stack
+      layout="column"
+      align="center"
+      justify="center"
+      gap="2"
+      padding="8"
+      textAlign="center"
+      textSize="sm"
+      tone="grayMuted"
+      {...props}
+    />
+  );
+}
+
+function DynamicImportLoading(props: StackProps) {
+  return (
+    <Stack layout="row" align="center" justify="center" padding="8" tone="grayFaint" {...props} />
+  );
+}
 
 export function DynamicImportReloadButton({
   error,

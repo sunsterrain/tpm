@@ -6,8 +6,23 @@ import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { RoundedIconSlot } from "../../shared/ui/text/RoundedIconSlot.tsx";
-import { NewVersionAlertSection } from "./NewVersionAlertSection.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { ReactNode } from "react";
+
+function NewVersionAlertSection(props: StackProps) {
+  return (
+    <Stack
+      fill="blue"
+      layout="row"
+      align="center"
+      gap="3"
+      padding="2.5"
+      rounded="xl"
+      className="ring-1 ring-inset ring-blue-100 dark:ring-blue-400/20"
+      {...props}
+    />
+  );
+}
 
 export function NewVersionAlert({ children }: { children?: ReactNode }) {
   const [isReloading, setIsReloading] = useState(false);

@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { ImportLoadingHeading } from "../../shared/ui/text/ImportLoadingHeading.tsx";
@@ -20,7 +21,7 @@ interface ImportAgentsDialogViewProps {
   showHeading: boolean;
   errorText: string | null;
   responseData: any;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   importAgents: (value: { saveForLater: boolean }) => void;
   isImporting: boolean;
 }

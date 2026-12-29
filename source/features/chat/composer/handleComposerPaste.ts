@@ -24,7 +24,7 @@ export async function handleComposerPaste(
         id: string;
       }[],
     ) => void;
-    chatFeatures: any;
+    chatFeatures: Record<string, any> | null | undefined;
     setDraftAttachments: (value: any[]) => void;
     draftAttachments: any;
   },

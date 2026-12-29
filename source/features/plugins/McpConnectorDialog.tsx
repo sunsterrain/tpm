@@ -5,7 +5,12 @@ import { useMcpConnection } from "./useMcpConnection.ts";
 import { useState } from "react";
 import { ConnectorDialog } from "./ConnectorDialog.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
-import { AuthenticatingPleaseWaitRow } from "./AuthenticatingPleaseWaitRow.tsx";
+import { Row } from "../../shared/ui/Row.tsx";
+import type { ComponentProps } from "react";
+
+function AuthenticatingPleaseWaitRow(props: ComponentProps<typeof Row>) {
+  return <Row justify="end" gap="2" textSize="sm" tone="soft" mb="2" {...props} />;
+}
 
 export function McpConnectorDialog({ connectionID }: { connectionID: string }) {
   const [isConnectorDialogOpen, setIsConnectorDialogOpen] = useState(false);

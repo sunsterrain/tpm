@@ -22,7 +22,7 @@ interface PluginEditorSectionsProps {
   sharedOAuthConnections: any[];
   isAdmin: boolean | undefined;
   showTypingMindCustomAds: boolean;
-  runTestHttpAction: any;
+  runTestHttpAction: (httpActionToTest: any, testVariables?: {}) => Promise<string | void>;
   extraHTTPActionVariables: any[];
   draft: any;
 }

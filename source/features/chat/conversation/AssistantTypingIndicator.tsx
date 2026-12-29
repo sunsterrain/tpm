@@ -1,4 +1,5 @@
-import { TypingIndicatorTransition } from "./AssistantTypingIndicatorElements.tsx";
+import { Transition } from "@headlessui/react";
+import type { ComponentProps } from "react";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { AssistantTypingIcon } from "./AssistantTypingIcon.tsx";
 import { AnimatedEllipsis } from "../ui/AnimatedEllipsis.tsx";
@@ -6,6 +7,32 @@ import { useLingui, Trans } from "@lingui/react";
 import { Fragment, useEffect, useState } from "react";
 import { Stack } from "../../../shared/ui/Stack.tsx";
 import { Row } from "../../../shared/ui/Row.tsx";
+
+type TypingIndicatorTransitionProps = Omit<
+  ComponentProps<typeof Transition>,
+  "isAssistantTyping"
+> & {
+  isAssistantTyping: boolean;
+};
+
+function TypingIndicatorTransition({
+  isAssistantTyping,
+  ...props
+}: TypingIndicatorTransitionProps) {
+  return (
+    <Transition
+      appear={true}
+      enter="ease-out duration-300"
+      enterFrom="opacity-0 translate-y-4"
+      enterTo="opacity-100 translate-y-0"
+      leave="ease-in duration-200"
+      leaveFrom="opacity-100 translate-y-0"
+      leaveTo="opacity-0 translate-y-4"
+      className={isAssistantTyping ? "" : "transition delay-500"}
+      {...props}
+    />
+  );
+}
 
 interface AssistantTypingIndicatorProps {
   loading: boolean;

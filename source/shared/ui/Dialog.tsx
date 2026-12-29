@@ -47,7 +47,7 @@ interface AppDialogProps {
   title?: ReactNode;
   position?: "top";
   open: any;
-  setOpen: any;
+  setOpen: (value: boolean) => void;
   hideOverflow?: boolean;
   children: ReactNode;
   size?: "lg" | "3xl" | "xl" | "7xl" | "5xl" | "2xl" | "sm";

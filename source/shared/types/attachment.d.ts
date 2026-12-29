@@ -35,7 +35,7 @@ export interface ContentPart {
   id?: string;
   text?: string;
   metadata?: AttachmentMetadata;
-  image_url?: { url: string; [key: string]: any } | string;
+  image_url?: { url: string; [key: string]: any };
   source?: { kind?: AttachmentSourceKind; [key: string]: any };
   createdAt?: DateValue;
   /** Include the extracted text of the file in the request. */

@@ -29,7 +29,7 @@ import type { Message, ModelBranch } from "../../../shared/types";
 
 interface MultiResponseGroupProps {
   getModelInfo: (defaultModel: string) => any;
-  lookupPluginByCallParam: any;
+  lookupPluginByCallParam: (call: { function: { name: string; arguments: string } }) => void;
   onSetPrimaryResponse?: (value: { messageUUID: string; responseID: string }) => void;
   onDeleteResponseItem?: (value: { messageUUID: string; responseID: string }) => void;
   message: Message;

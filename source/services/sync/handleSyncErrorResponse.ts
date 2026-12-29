@@ -1,10 +1,14 @@
 import Cookies from "js-cookie";
 import { captureException } from "@sentry/browser";
 import { clearAllStorageEntries } from "../storage/legacyStorage.ts";
-import { thisSyncTooMuchDataToMessage } from "./thisSyncTooMuchDataToMessage.ts";
+
 import { thereErrorSyncingDataMessage } from "./thereErrorSyncingDataMessage.ts";
 import type { I18n } from "@lingui/core";
 import type { SyncStats } from "../../shared/types";
+
+const thisSyncTooMuchDataToMessage = {
+  id: "Z8x6z3" /* This sync has too much data to upload at once. Your data is still on this device. Contact... */,
+};
 
 async function readErrorResponse({
   syncEndpoint,

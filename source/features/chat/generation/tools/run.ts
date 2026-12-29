@@ -1,4 +1,5 @@
-import type { Message } from "../../../../shared/types";
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
+import type { Message, Provider } from "../../../../shared/types";
 import { loadRequestedPlugins } from "./loadRequestedPlugins.ts";
 import { choosePluginsForReply } from "./choosePluginsForReply.ts";
 import { buildToolDefinitions } from "./buildToolDefinitions.ts";
@@ -17,7 +18,7 @@ import { getToolCallsFromMessage } from "../../conversation/messages.ts";
 import type { MemorySettings } from "../../../../shared/types";
 
 export async function run(
-  this: any,
+  this: ModelResponseGenerator,
   {
     model,
     agentID,
@@ -67,7 +68,7 @@ export async function run(
     this._memoryRuntimePlugin = null;
     this._memoryAgentID = null;
     this._memoryStore = null;
-    const modelInfo = await this.getModelByID(model || (await this.getDefaultSystemModel?.()));
+    const modelInfo = await this.getModelByID(model || (await this.getDefaultSystemModel?.())!);
     if (!modelInfo) {
       console.error("Model not found", model);
       this._sendEvent("error", {
@@ -77,7 +78,7 @@ export async function run(
       return;
     }
     const isOrgRemoteModel = !!modelInfo.isOrgRemoteModel;
-    const agent = agentID ? await this.getAgentByID(agentID) : null;
+    const agent = agentID ? await this.getAgentByID!(agentID) : null;
     this._rehydrateActivatedSkillsFromHistory(historyMessages);
     if (agentID && !agent) {
       this._sendEvent("error", {
@@ -114,10 +115,10 @@ export async function run(
       const { message, text: lastUserMessage } = getLastHumanMessage(allMessages);
       const inlineCharacterInfo = message?.inlineCharacterInfo;
       const { effectiveAgent, effectiveModelInfo } = await resolveEffectiveAgentAndModel({
-        agent,
+        agent: agent!,
         modelInfo,
         lastUserMessage: message,
-        getAgentByID: this.getAgentByID,
+        getAgentByID: this.getAgentByID!,
         getModelByID: this.getModelByID,
       });
       const characterID = effectiveAgent?.id || null;
@@ -152,7 +153,7 @@ export async function run(
           contextVariables,
           fullNameByShortName,
         });
-      const { messages, activeMessages, priorityModelParams, promptCachingSupported }: any =
+      const { messages, activeMessages, priorityModelParams, promptCachingSupported } =
         await buildRequestMessages(this, {
           allMessages,
           availableAttachments,
@@ -185,7 +186,7 @@ export async function run(
           message: lastRequestMessage,
           plugins,
           agent: effectiveAgent,
-          contextVariables,
+          contextVariables: contextVariables!,
           functionNamePluginMap,
           resources: {
             activeMessages,
@@ -204,7 +205,7 @@ export async function run(
       const { summaryMessage, shouldStop } = await summarizeContextIfNeeded(this, {
         messages,
         effectiveModelInfo,
-        providerInfo,
+        providerInfo: providerInfo as Provider,
         characterID,
       });
       if (summaryMessage) {
@@ -222,7 +223,7 @@ export async function run(
           messages,
           priorityModelParams,
           promptCachingSupported,
-          providerInfo,
+          providerInfo: providerInfo as Provider,
           providerTools,
           runInBackground,
           thinkingOptions,

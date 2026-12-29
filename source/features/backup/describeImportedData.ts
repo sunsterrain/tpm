@@ -1,7 +1,12 @@
+import type { ImportedData } from "../../shared/types";
 import { i18n as CoreI18n } from "@lingui/core";
 
 /** The sentence shown when an import is done: what was imported and what was skipped. */
-export function describeImportedData(allData: any, importedAttachments: any[], failedItems: any[]) {
+export function describeImportedData(
+  allData: ImportedData,
+  importedAttachments: any[],
+  failedItems: any[],
+) {
   const summaryParts = [];
   if (allData.chats?.length) {
     summaryParts.push(

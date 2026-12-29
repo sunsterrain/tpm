@@ -15,7 +15,7 @@ export function useMessageEditor({
   setDraftAttachments,
 }: {
   attachmentRegistry: Record<string, Attachment>;
-  persistMessages: (nextMessages: any) => void;
+  persistMessages: (nextMessages: (items: any[]) => any[]) => void;
   focusTextInput: (forceFocus?: boolean | undefined) => void;
   isSendWaitingRef: { current: any };
   textInputRef: { current: any };

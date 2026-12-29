@@ -92,7 +92,7 @@ function useStaleVersionCheck({
   isFirstParty: boolean;
   loadedSHA: string;
 }) {
-  const [vercelGitSHA, setVercelGitSHA] = useState<any>(null);
+  const [vercelGitSHA, setVercelGitSHA] = useState<string | null | undefined>(null);
   const hasReloadedRef = useRef(false);
   const isCheckingRef = useRef(false);
   const interval = useCallback(async () => {

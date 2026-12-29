@@ -113,7 +113,7 @@ export function ModelHeaders({
   setProxyExpiryHours,
 }: ModelHeadersProps) {
   // Edits change the row object itself and hand React a new list, as the original did.
-  const updateHeaderRow = (index: number, changes: { key: string; } | { value: string; }) => {
+  const updateHeaderRow = (index: number, changes: { key: string } | { value: string }) => {
     const updatedRows = [...headerRows];
     Object.assign(updatedRows[index], changes);
     setHeaderRows(updatedRows);
@@ -123,7 +123,10 @@ export function ModelHeaders({
     updatedRows.splice(index, 1);
     setHeaderRows(updatedRows);
   };
-  const updateBodyRow = (index: number, changes: any) => {
+  const updateBodyRow = (
+    index: number,
+    changes: { type: any } | { key: string } | { value: string },
+  ) => {
     const updatedRows = [...bodyRows];
     Object.assign(updatedRows[index], changes);
     setBodyRows(updatedRows);

@@ -18,14 +18,35 @@ import { getBlockTypeOptions } from "./canvasHelpers.ts";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { TextStyleCard } from "./CanvasFormattingToolbarElements.tsx";
-import { useHiddenToolbarGroups } from "./useHiddenToolbarGroups.ts";
+
 import { createToolbarActionGroups } from "./createToolbarActionGroups.ts";
 import type { ReactNode } from "react";
+
+/** Which button groups are in the overflow menu because the toolbar is too narrow for them. */
+function useHiddenToolbarGroups(divRef: { current: any }) {
+  const [hiddenActions, setHiddenActions] = useState<any[]>([]);
+  useEffect(() => {
+    const toolbar = divRef.current;
+    const updateItems = () => {
+      const hiddenGroupNames = Array.from(toolbar.querySelectorAll("[data-formatting-group]"))
+        .filter((item: any) => getComputedStyle(item).display !== "none")
+        .map((item: any) => item.dataset.formattingGroup);
+      setHiddenActions((previousItems) =>
+        previousItems.join(",") === hiddenGroupNames.join(",") ? previousItems : hiddenGroupNames,
+      );
+    };
+    updateItems();
+    const resizeObserver = new ResizeObserver(updateItems);
+    resizeObserver.observe(toolbar);
+    return () => resizeObserver.disconnect();
+  }, []);
+  return hiddenActions;
+}
 
 interface CanvasFormattingToolbarProps {
   disabled: boolean;
   extraFormatting: ReactNode;
-  rewriteActions?: { label: string; onClick: () => void; }[];
+  rewriteActions?: { label: string; onClick: () => void }[];
   children: ReactNode;
 }
 

@@ -10,7 +10,7 @@ import type { Model } from "../../../shared/types";
 interface MessageCostEstimateProps {
   content: any;
   className?: string;
-  model: Model;
+  model: string;
   showEstimatedCost: boolean;
   modelInfo: Model;
 }

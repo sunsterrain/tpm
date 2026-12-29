@@ -1,3 +1,5 @@
+import type { ChatFeatures } from "../../chatFeatures.ts";
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Agent } from "../../../../shared/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getTextOrContent } from "../../generation/mergeIntoMessageField.ts";
@@ -61,8 +63,8 @@ export function useChatComposerState({
   systemCharacters,
 }: {
   allowChangeModel: boolean;
-  chatController: any;
-  chatFeatures: any;
+  chatController: ChatController;
+  chatFeatures: ChatFeatures;
   chatID: string;
   defaultEditingIndex: number;
   defaultSelectedCharacter: boolean;

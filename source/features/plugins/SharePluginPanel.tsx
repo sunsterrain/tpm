@@ -8,7 +8,7 @@ import { PublicShareLinkPanel } from "../chat/sharing/PublicShareLinkPanel.tsx";
 import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { PluginJsonExport } from "./PluginJsonExport.tsx";
+import { JsonExportView } from "../chat/conversation/JsonExportView.tsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
@@ -17,6 +17,24 @@ import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { BoldCenteredError } from "../../shared/ui/layout/BoldCenteredError.tsx";
 import type { Plugin } from "../../shared/types";
 import type { MouseEventHandler } from "react";
+
+function PluginJsonExport({ plugin }: { plugin: Plugin }) {
+  const getRestJSON = () => {
+    const { system, org, isServerPlugin, deletedAt, syncedAt, ...rest } = plugin;
+    return JSON.stringify(rest, null, 4);
+  };
+  if (plugin) {
+    return (
+      <JsonExportView
+        title={<Trans id="zTGSja" /* Here is your plugin in JSON: */ />}
+        elementIdPrefix="plugins-share-json"
+        getText={getRestJSON}
+        fileName={`plugin-${plugin.uuid}.json`}
+      />
+    );
+  }
+  return null;
+}
 
 interface SharePluginPanelProps {
   plugin: Plugin;

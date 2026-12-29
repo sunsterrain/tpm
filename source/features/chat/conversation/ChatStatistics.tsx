@@ -20,7 +20,7 @@ import type { Message, Model } from "../../../shared/types";
 interface ChatStatisticsProps {
   allMessages: Message[];
   getLocaleString: (count: number | null | undefined) => any;
-  totalTokens: any;
+  totalTokens: number | null | undefined;
   estimatedCost: any;
   modelInfo: Model | undefined;
   promptCachingEnabled: boolean;

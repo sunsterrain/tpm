@@ -1,4 +1,4 @@
-import type { Prompt } from "../../shared/types"; import { EditorToolbarArea } from "./EditorToolbarButtonsElements.tsx";
+import type { Prompt } from "../../shared/types";
 import { RewriteSection } from "./EditorToolbarElements.tsx";
 import { CanvasFormattingToolbar } from "./CanvasFormattingToolbar.tsx";
 import { i18n } from "@lingui/core";
@@ -9,13 +9,25 @@ import { UNDO_COMMAND, REDO_COMMAND } from "lexical";
 import { ReplyIcon } from "../../shared/icons/ReplyIcon.tsx";
 import { EditorOptionsMenu } from "./EditorOptionsMenu.tsx";
 import { CanvasCustomPromptForm } from "./CanvasCustomPromptForm.tsx";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
+import type { Dispatch, MouseEventHandler, SetStateAction, ComponentProps } from "react";
+
+type EditorToolbarAreaProps = Omit<ComponentProps<"div">, "concealed"> & {
+  concealed: { fullyRewrite: boolean } | null;
+};
+
+function EditorToolbarArea({ concealed, ...props }: EditorToolbarAreaProps) {
+  return <div className={concealed ? "invisible" : undefined} {...props} />;
+}
 
 interface EditorToolbarButtonsProps {
   rewriteTarget: { fullyRewrite: boolean } | null;
   loading: boolean;
   isRaw: boolean;
-  onRewrite?: (value: { prompt: Prompt; selectedText: string | undefined; content: string }) => void;
+  onRewrite?: (value: {
+    prompt: Prompt;
+    selectedText: string | undefined;
+    content: string;
+  }) => void;
   requestRewrite: (value?: any) => void;
   toolbarActions: { label: string; prompt: string }[];
   setRewriteTarget: Dispatch<SetStateAction<{ fullyRewrite: boolean } | null>>;

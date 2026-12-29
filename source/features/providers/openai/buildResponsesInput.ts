@@ -1,3 +1,4 @@
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { Attachment, ContentPart, Message } from "../../../shared/types";
 import { responsesItemAllowedFields } from "./responsesItemAllowedFields.ts";
 import { responsesMessageAllowedFields } from "./responsesMessageAllowedFields.ts";
@@ -161,8 +162,8 @@ export const buildResponsesInput = async ({
   externalImageURLSupported = true,
 }: {
   messages: Message[];
-  cacheController: any;
-  blobStorageController: any;
+  cacheController?: (value: any) => any;
+  blobStorageController?: BlobStorageController;
   reasoningSupported: boolean | undefined;
   pdfSupported: boolean | undefined;
   pdfDetail: string | undefined;
@@ -177,7 +178,7 @@ export const buildResponsesInput = async ({
           if (["user", "tool"].includes(message.role) && Array.isArray(message.content)) {
             const convertedParts = (
               await Promise.all(
-                message.content.map(async (attachment: any) => {
+                message.content.map(async (attachment: ContentPart) => {
                   const usableAttachment = omitAnimatedGifImage(attachment);
                   if (usableAttachment) return usableAttachment;
                   if (attachment.type === "tm_image_file") {
@@ -246,7 +247,7 @@ export const buildResponsesInput = async ({
                     }
                     return {
                       type: "text",
-                      text: formatAttachmentDescription(attachment),
+                      text: formatAttachmentDescription(attachment as Attachment),
                     };
                   }
                   return attachment;

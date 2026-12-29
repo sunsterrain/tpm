@@ -33,7 +33,7 @@ export function FavoritePromptButton({
 }
 
 interface OwnPromptActionsProps {
-  prompt: any;
+  prompt: Prompt;
   duplicatePrompt: (promptToCopy: { title: ReactNode }) => void;
   editPrompt: (prompt: Prompt) => void;
   deletePrompt: (prompt: Prompt) => void;

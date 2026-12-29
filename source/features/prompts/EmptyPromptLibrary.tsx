@@ -5,8 +5,16 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { EmptyStateHeading } from "../../shared/ui/text/EmptyStateHeading.tsx";
-import { CreateNewPromptSection, NoPromptsYetSection } from "./EmptyPromptLibraryElements.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { MouseEvent } from "react";
+
+function NoPromptsYetSection(props: StackProps) {
+  return <Stack fullWidth maxWidth="md" mx="auto" px="4" {...props} />;
+}
+
+function CreateNewPromptSection(props: StackProps) {
+  return <Stack hidden className="sm:flex" justify="center" gap="2" mb="6" {...props} />;
+}
 
 interface EmptyPromptLibraryProps {
   canAddNew: boolean;

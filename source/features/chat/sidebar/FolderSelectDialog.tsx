@@ -64,11 +64,11 @@ export function FolderSelectDialog({
               data-element-id="folder-select-item"
               data-element-key={folder.id}
               style={{
-                top: `${40 * folder.depth}px`,
+                top: `${40 * folder.depth!}px`,
               }}
               key={folder.id}
             >
-              <FolderDepthLines depth={folder.depth} />
+              <FolderDepthLines depth={folder.depth!} />
               <FolderChoiceButton
                 data-element-id="folder-select-folder-button"
                 disabled={isDisabled}
@@ -79,7 +79,7 @@ export function FolderSelectDialog({
                   }
                 }}
                 style={{
-                  paddingInlineStart: `calc(0.5rem + ${16 * folder.depth}px)`,
+                  paddingInlineStart: `calc(0.5rem + ${16 * folder.depth!}px)`,
                 }}
               >
                 <InlineRow fullWidth spaceX="2">

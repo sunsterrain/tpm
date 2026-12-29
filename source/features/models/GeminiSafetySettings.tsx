@@ -1,4 +1,6 @@
-import { SafetyThresholdLabel } from "./GeminiSafetySettingsElements.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { SafetySettingLink } from "./ui/SafetySettingLink.tsx";
@@ -11,6 +13,26 @@ import { Row } from "../../shared/ui/Row.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.tsx";
 import { GEMINI_SAFETY_THRESHOLDS } from "./geminiSafetyThresholds.ts";
+
+type SafetyThresholdLabelProps = Omit<StackProps, "first" | "last"> & {
+  first: boolean;
+  last: boolean;
+};
+
+function SafetyThresholdLabel({ first, last, ...props }: SafetyThresholdLabelProps) {
+  return (
+    <Stack
+      minZero
+      textAlign="center"
+      spanCols="2"
+      className={joinClassNames(
+        first && "!text-start !col-span-1",
+        last && "!text-end !col-span-1",
+      )}
+      {...props}
+    />
+  );
+}
 
 interface GeminiSafetySettingsProps {
   safetySettings: any;

@@ -8,7 +8,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface SkillStoreResultsProps {
   visibleSkills: Record<string, any>[];
   installedUUIDs: string[];
-  installingIDs: any;
+  installingIDs: Set<unknown>;
   multiSelectMode: boolean;
   selectedUUIDs: string[];
   allPlugins: Plugin[];

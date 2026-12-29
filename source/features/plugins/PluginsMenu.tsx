@@ -47,8 +47,8 @@ interface PluginsMenuProps {
   enabledPluginUUIDs: string[];
   disableAllPlugins: MouseEventHandler<HTMLButtonElement>;
   startNewPreset: MouseEventHandler<HTMLButtonElement>;
-  pluginPresets: any[];
-  matchingPluginPresets: any[];
+  pluginPresets: Record<string, any>[];
+  matchingPluginPresets: Record<string, any>[];
   getPresetState: (preset: any) => {
     members: Plugin[];
     disabledReason: string | null;

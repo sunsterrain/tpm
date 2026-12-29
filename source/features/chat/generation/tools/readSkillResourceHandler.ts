@@ -1,10 +1,11 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message } from "../../../../shared/types";
 import { SKILL_RESOURCE_TYPE } from "../../../../shared/constants/ApplicationConstants.ts";
 import { READ_SKILL_RESOURCE_FUNCTION, SKILL_PLUGIN_UUID } from "../../../agents/skills.ts";
 
 export async function readSkillResourceHandler(
-  this: any,
-  { callID, params }: { callID: string; params: any },
+  this: ModelResponseGenerator,
+  { callID, params }: { callID: string; params: string },
 ) {
   let skill;
   let path;

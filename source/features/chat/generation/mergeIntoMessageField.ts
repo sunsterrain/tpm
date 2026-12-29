@@ -7,7 +7,7 @@ export const getAttachmentFiles = (draftContentEntry: any) =>
 export const mergeIntoMessageField = (
   previousDraftContent: Record<string, any>,
   draftKey: string,
-  changes: any,
+  changes: { content: string } | { attachmentFiles: any },
 ) => {
   const draft = previousDraftContent?.[draftKey];
   const text =

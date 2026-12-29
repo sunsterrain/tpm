@@ -8,8 +8,8 @@ interface AgentWelcomeMessageProps {
   index: number;
   renderAvatar: (message: Message) => ReactNode;
   modelInfo: Model;
-  fallbackModel: Model;
-  handleWebSearchSourcesClick: any;
+  fallbackModel: string;
+  handleWebSearchSourcesClick: ({ sources }: { sources: boolean }) => void;
   isTextToSpeechEnabled: boolean;
   fontSize: string;
   contentWidth: string | number;

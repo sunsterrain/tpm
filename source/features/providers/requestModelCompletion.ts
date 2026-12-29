@@ -124,7 +124,7 @@ export const requestModelCompletion = async ({
   customLLMDependencies = {},
 }: {
   model: string;
-  modelInfo: any;
+  modelInfo: Partial<Model>;
   providerInfo?: Provider;
   messages: Message[];
   proxyEndpoint?: string;
@@ -133,9 +133,9 @@ export const requestModelCompletion = async ({
 }) => {
   const providerApiType = getProviderApiType({
     providerInfo,
-    apiType: modelInfo.apiType,
+    apiType: modelInfo.apiType!,
   });
-  const apiType = modelInfo.apiType || providerApiType?.type;
+  const apiType = (modelInfo.apiType || providerApiType?.type)!;
   const requestCompletion: any = pickCompletionRequest(apiType);
   if (!requestCompletion) throw Error("Unsupported API Type");
   const storedValue =
@@ -148,7 +148,7 @@ export const requestModelCompletion = async ({
   const useTypingMindProxy =
     modelInfo?.useTypingMindProxy &&
     (modelInfo?.expireTypingMindProxyAt === null ||
-      Date.now() < modelInfo?.expireTypingMindProxyAt!);
+      Date.now() < (modelInfo?.expireTypingMindProxyAt as number));
   const proxyEnabled = providerInfo?.useTypingMindProxy || useTypingMindProxy;
   const activeProxyPath = proxyEnabled ? corsProxyPath : storedValue;
   const customHeaders = Object.fromEntries(
@@ -160,9 +160,7 @@ export const requestModelCompletion = async ({
     messages.some(
       (message: Message) =>
         Array.isArray(message.content) &&
-        message.content.some(
-          (item) => item.type === "image_url" || item.type === "tm_image_file",
-        ),
+        message.content.some((item) => item.type === "image_url" || item.type === "tm_image_file"),
     ) &&
     !modelInfo.visionSupported
   )
@@ -236,7 +234,7 @@ export const requestModelCompletion = async ({
   const supportedParameters =
     modelInfo.supportedParameters ||
     providerApiType?.supportedParameters ||
-    parameterGroups[apiType] ||
+    parameterGroups[apiType!] ||
     parameterGroups.global;
   const allowedParameters = pickAllowedParameters(
     {
@@ -264,7 +262,7 @@ export const requestModelCompletion = async ({
     messages: removeForeignProviderMetadata({
       messages: validMessages,
       providerID: providerInfo?.id || CUSTOM_PROVIDER.id,
-      modelID: modelInfo?.id,
+      modelID: modelInfo?.id!,
     }),
     endpoint: activeProxyPath,
     headers: customHeaders,

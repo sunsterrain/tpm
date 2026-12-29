@@ -1,19 +1,25 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import type { Plugin } from "../../shared/types";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { Trans } from "@lingui/react";
 import { TextLink } from "../../shared/ui/TextLink.tsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { getApiOrigin } from "../../services/api/appUrls.ts";
-import { PluginAlreadyInstalledWarning } from "./PluginImportDialogElements.tsx";
+import { Text } from "../../shared/ui/Text.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { v4 as uuidv4 } from "uuid";
 import type { Dispatch, SetStateAction } from "react";
 
+function PluginAlreadyInstalledWarning(props: TextProps) {
+  return <Text block mt="2" tone="warning" scale="sm" {...props} />;
+}
+
 interface PluginImportConfirmationProps {
   importedPlugin: any;
   sharedPluginID: string | undefined;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   isAlreadyInstalled: boolean;
   onImport?: ((value: any) => void) | undefined;
   setInstalledPlugins: (pluginsOrUpdater: (previousInstalledPlugins?: Plugin[]) => any[]) => void;

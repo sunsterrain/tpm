@@ -1,3 +1,5 @@
+import type { CacheController } from "../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../chat/generation/generatorTypes.ts";
 import type { Attachment } from "../../shared/types";
 import { fetchResourceBlob, fetchPresignedText } from "./PresignedResourceFetch.ts";
 import { extractPdfText } from "./extractPdfText.ts";
@@ -97,7 +99,10 @@ class AttachmentExtractionError extends Error {}
 
 async function extractDocumentText(
   attachment: Attachment,
-  { blobStorageController, rawPDF = false }: { blobStorageController?: any; rawPDF?: boolean } = {},
+  {
+    blobStorageController,
+    rawPDF = false,
+  }: { blobStorageController?: BlobStorageController; rawPDF?: boolean } = {},
 ) {
   let base64 = attachment.metadata?.base64;
   if (attachment.metadata?.localBlobID) {
@@ -105,7 +110,7 @@ async function extractDocumentText(
       throw new AttachmentExtractionError(
         "Blob file found but blobStorageController is not provided",
       );
-    base64 = await blobStorageController.getBlobBase64(attachment.metadata.localBlobID, {
+    base64 = await blobStorageController!.getBlobBase64(attachment.metadata.localBlobID, {
       metadata: attachment.metadata,
     });
     if (!base64)
@@ -245,7 +250,11 @@ export const parseAttachmentWithCache = async (
     cacheController,
     blobStorageController,
     rawPDF = false,
-  }: { cacheController?: (value: any) => any; blobStorageController?: any; rawPDF?: boolean } = {},
+  }: {
+    cacheController?: CacheController;
+    blobStorageController?: BlobStorageController;
+    rawPDF?: boolean;
+  } = {},
 ) => {
   if (
     attachment.type === "tm_blob_file" &&
@@ -309,13 +318,8 @@ const parseAttachmentTextWithCache = (
     cacheController,
     blobStorageController,
   }: {
-    cacheController?: (value: {
-      cacheKey: string;
-      cacheGroup: string;
-      fn: () => Promise<Record<string, any>>;
-      expireInSeconds: number;
-    }) => void;
-    blobStorageController?: any;
+    cacheController?: CacheController;
+    blobStorageController?: BlobStorageController;
   } = {},
 ) => {
   const extractText = async () => {

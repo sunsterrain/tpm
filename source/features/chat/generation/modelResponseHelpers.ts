@@ -1,3 +1,4 @@
+import type { BlobSyncState } from "../../../shared/types";
 import type { Plugin } from "../../../shared/types";
 import { isSkillPlugin } from "../../agents/skills.ts";
 import { getBlob, saveBlob } from "../../../services/storage/ChatStorage.ts";
@@ -38,7 +39,9 @@ export const skillPluginNeedsBlobHydration = async (skillPlugin: Plugin) => {
   return !localBlobID || !(await getBlob(localBlobID));
 };
 
-const getFetchableSkillSyncUrl = async (sync: any) => {
+const getFetchableSkillSyncUrl = async (
+  sync: BlobSyncState | { url: string } | { url: string | undefined },
+) => {
   if (!sync?.url) return sync?.url || null;
   try {
     if (new URL(sync.url).origin === window.location.origin) return sync.url;

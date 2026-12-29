@@ -32,7 +32,7 @@ export function useChatModel({
   systemCharacters,
 }: {
   allowChangeModel: boolean;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   defaultSelectedCharacter: boolean;
   initialChatSystemMessage: string;
   isNewChat: boolean;

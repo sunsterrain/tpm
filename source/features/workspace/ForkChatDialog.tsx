@@ -11,7 +11,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 interface ForkChatDialogProps {
   isForkingChat: boolean;
-  forkError: boolean;
+  forkError: string | null;
   setIsForkingChat: Dispatch<SetStateAction<boolean>>;
   setForkError: (value: null) => void;
 }

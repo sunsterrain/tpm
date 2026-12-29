@@ -1,3 +1,5 @@
+import type { ChatRuntime } from "../../chat/ChatRuntimeContext.tsx";
+import type { AgentVersion } from "../../../shared/types";
 import type { Plugin, Model } from "../../../shared/types";
 import { AgentEditor } from "../AgentEditor.tsx";
 import { defaultExportSelections } from "../../backup/dataTypes.ts";
@@ -11,7 +13,7 @@ interface LibraryAgentEditorProps {
   syncStats: SyncStats | null;
   syncSettingsEnabledMap: Record<string, boolean>;
   editingCharacter: boolean;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   memorySettings: MemorySettings;
   setShowAddCharacter: Dispatch<SetStateAction<boolean>>;
   setEditingCharacter: (character: null) => void;
@@ -21,10 +23,10 @@ interface LibraryAgentEditorProps {
   allPlugins: Plugin[];
   allowSettingModelParameters: boolean;
   knowledgeBaseTags: any;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   historyVersions: { id: string; createdAt: any; revertedFromID: string }[];
   setMatchingCharacterVersion: Dispatch<any>;
-  characterVersions: any[];
+  characterVersions: AgentVersion[];
 }
 
 /** The agent editor with the options that apply inside the agent library. */

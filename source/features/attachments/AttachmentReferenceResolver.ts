@@ -92,7 +92,7 @@ export const resolveMessageAttachments = async ({
   getAttachmentsByIDs,
 }: {
   messages: Message[];
-  getAttachmentsByIDs: (attachmentRefs: (string | undefined)[]) => any;
+  getAttachmentsByIDs: (attachmentIDs: any[]) => any;
 }) => {
   if (!Array.isArray(messages)) return messages;
   const attachmentRefs = [...new Set(messages.flatMap(getMessageAttachmentRefs))];

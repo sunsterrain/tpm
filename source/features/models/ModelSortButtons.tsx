@@ -1,4 +1,5 @@
-import type { Model } from "../../shared/types"; import { tooltip } from "../../shared/ui/tooltip.ts";
+import type { Model } from "../../shared/types";
+import { tooltip } from "../../shared/ui/tooltip.ts";
 import { SortAZSection } from "./ModelListElements.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SortDescendingIcon } from "../../shared/icons/SortDescendingIcon.tsx";
@@ -12,7 +13,7 @@ interface ModelSortButtonsProps {
   allModels: Model[];
   setShowHandle: Dispatch<SetStateAction<boolean>>;
   openedModelOrder: unknown[] | null;
-  onUpdateInstalledModelsOrder: (event: any[]) => void;
+  onUpdateInstalledModelsOrder: (event: unknown[]) => void;
 }
 
 export function ModelSortButtons({

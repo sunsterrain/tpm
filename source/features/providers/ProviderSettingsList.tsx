@@ -8,7 +8,7 @@ import { createProviderSettingsHandlers } from "./createProviderSettingsHandlers
 
 interface ProviderSettingsListProps {
   providers: Provider[];
-  providerSettings: any;
+  providerSettings: Record<string, any>;
   onPatchSettings: (...args: any[]) => void;
   onTestSettings: any;
   onCompleted?: () => void;

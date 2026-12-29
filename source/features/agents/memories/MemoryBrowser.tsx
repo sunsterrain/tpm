@@ -1,3 +1,4 @@
+import type { Memory } from "../../../shared/types";
 import { MemoryResults } from "./MemoryResults.tsx";
 
 import { useDeletedMemoryIDs } from "../agentPreferences.ts";
@@ -32,7 +33,7 @@ export function MemoryBrowser() {
   const chatRuntimeContext = useChatRuntimeContext();
   const [scopeFilter, setScopeFilter] = useState("all");
   const [searchText, setSearchText] = useState("");
-  const [memory, setMemory] = useState<any>(null);
+  const [memory, setMemory] = useState<((item: null) => void) | null | undefined>(null);
   const systemCharacters = useMemo(
     () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
     [chatRuntimeContext?.serverHostConfig?.systemCharacters],
@@ -218,7 +219,7 @@ export function MemoryBrowser() {
     ],
     [],
   );
-  const deleteMemory = async (memoryToDelete: any) => {
+  const deleteMemory = async (memoryToDelete: Memory) => {
     await setUserMemories(
       (previousUserMemories) =>
         removeMemory({

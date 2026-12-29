@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { Message } from "../../../shared/types";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.ts";
 import type { ContentPart } from "../../../shared/types";
@@ -19,7 +21,7 @@ export const resolveMetaBlobText = async (
   {
     cacheController,
     blobStorageController,
-  }: { cacheController: (value: any) => any; blobStorageController: any },
+  }: { cacheController?: CacheController; blobStorageController?: BlobStorageController },
 ) => {
   if (!text) return null;
   if (typeof text == "string") return text;
@@ -39,8 +41,8 @@ export const buildGeminiMessageParts = async ({
   blobStorageController,
 }: {
   message: Message;
-  cacheController: (value: any) => any;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
 }) => {
   const geminiParts = message.reasoning_content?.trim()
     ? [
@@ -51,9 +53,7 @@ export const buildGeminiMessageParts = async ({
       ]
     : [];
   const filteredMessageContent = Array.isArray(message.content)
-    ? message.content.filter(
-        (item) => item.type === "text" && !item.text && item.thoughtSignature,
-      )
+    ? message.content.filter((item) => item.type === "text" && !item.text && item.thoughtSignature)
     : [];
   return [
     ...geminiParts,

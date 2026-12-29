@@ -1,6 +1,25 @@
 import { Trans } from "@lingui/react";
 import { Text } from "../../shared/ui/Text.tsx";
-import { AdminDomainCheckButton } from "./AdminDomainCheckButton.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+
+function AdminDomainCheckButton(props: ButtonProps) {
+  return (
+    <Button
+      hoverFill="gray"
+      rounded="full"
+      transition="all"
+      scale="xs"
+      padding="chip"
+      border
+      overflowHidden
+      line="gray500"
+      ms="2"
+      className="py-0 my-0 max-w-[24px] group-hover:max-w-[100px]"
+      {...props}
+    />
+  );
+}
 
 export function AdminDomainCheck({ domain }: { domain: string }) {
   return (

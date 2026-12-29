@@ -48,7 +48,7 @@ export function SpeechPlayerControls({
   });
   const startSpeaking = async () => {
     try {
-      return new Promise((resolve: any, reject: any) => {
+      return new Promise((resolve: any, reject: (reason?: any) => void) => {
         speechSynthesisUtteranceRef.current = new window.SpeechSynthesisUtterance();
         speechSynthesisUtteranceRef.current.text = content;
         const activeRate = speechSettings?.browserVoiceRate ?? browserVoiceRate;

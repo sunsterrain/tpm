@@ -27,7 +27,7 @@ interface MessageAvatarProps {
   fallbackCharacter: AgentSummary | Agent | null | undefined;
   fallbackModel: string | Model | undefined;
   fallbackAvatarURL: string | boolean | undefined;
-  findCharacterByID: any;
+  findCharacterByID: (((id: string) => any) | ((id: string) => { id: string })) | null | undefined;
   getModelInfo?: (defaultModel: string) => any;
   userProfilePicURL: string | Blob;
   lookupPluginByCallParam: any;

@@ -3,7 +3,26 @@ import { Stack } from "../../../shared/ui/Stack.tsx";
 import { EmbeddedChatInput } from "../../attachments/EmbeddedChatInput.tsx";
 import { ReplyIcon } from "../../../shared/icons/ReplyIcon.tsx";
 import { Trans } from "@lingui/react";
-import { MultiResponseReplyButtonFrame } from "./MultiResponseReplyButtonFrame.tsx";
+import { Button } from "../../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+
+function MultiResponseReplyButtonFrame(props: ButtonProps) {
+  return (
+    <Button
+      weight="semibold"
+      layout="inlineRow"
+      gap="2"
+      scale="sm"
+      disabledCursor
+      tone="captionGray"
+      fadedWhenDisabled
+      justify="start"
+      underlineOnHover
+      className="disabled:hover:no-underline"
+      {...props}
+    />
+  );
+}
 
 export function MultiResponseReplyButton({ onSend }: { onSend: (value: string) => void }) {
   const [showDocumentUploadAndTextInput, setShowDocumentUploadAndTextInput] = useState(false);

@@ -1,4 +1,5 @@
-import { PrimaryResponseButton } from "./ResponseHeaderElements.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import type { IconButton } from "../../../shared/ui/IconButton.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
 import { MultiResponseTitle, DeleteText } from "./ResponseItemElements.tsx";
@@ -19,7 +20,23 @@ import { Trans, useLingui } from "@lingui/react";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
 import { InfoCircleIcon } from "../../../shared/icons/InfoCircleIcon.tsx";
 import type { Model, ModelBranch } from "../../../shared/types";
-import type { MouseEventHandler } from "react";
+import type { MouseEventHandler, ComponentProps } from "react";
+
+type PrimaryResponseButtonProps = Omit<ComponentProps<typeof IconButton>, "isPrimary"> & {
+  isPrimary: boolean;
+};
+
+function PrimaryResponseButton({ isPrimary, ...props }: PrimaryResponseButtonProps) {
+  return (
+    <ResponseToolButton
+      className={joinClassNames(
+        "dark:hover:text-white/80",
+        isPrimary ? "text-green-500" : "text-gray-400 hover:text-gray-500 ",
+      )}
+      {...props}
+    />
+  );
+}
 
 interface ResponseHeaderProps {
   onTitleClick: MouseEventHandler<HTMLButtonElement>;

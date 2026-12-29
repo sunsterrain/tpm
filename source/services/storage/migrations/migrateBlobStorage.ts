@@ -231,7 +231,7 @@ async function migrateAgents() {
 }
 
 /** Write one folder back without touching the changes made to other folders in the meantime. */
-function replaceStoredFolder(updatedFolder: any) {
+function replaceStoredFolder(updatedFolder: Folder) {
   const latestFolders = tryParseJson(getLocalStorage().getItem(FOLDERS_KEY)) || [];
   getLocalStorage().setItem(
     FOLDERS_KEY,

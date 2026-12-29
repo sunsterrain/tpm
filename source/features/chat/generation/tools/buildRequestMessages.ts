@@ -121,9 +121,9 @@ export async function buildRequestMessages(
     generator._resolveSkillResources,
     generator._filterOutEmptySystemMessage,
     generator._createPresignedURLsForMessageAttachments,
-    (requestMessages: any) =>
+    (requestMessages: Message[]) =>
       requestMessages.filter(
-        (requestMessage: any) =>
+        (requestMessage) =>
           !requestMessage.contextClearedAt || requestMessage.type === "training-message",
       ),
     generator._cutOffContextSummaries,

@@ -1,3 +1,4 @@
+import type { ContentPart } from "../../../shared/types";
 import { FileChip } from "./FileChip.tsx";
 import { useLingui } from "@lingui/react";
 import { AttachmentBlobUrlHook } from "../../attachments/AttachmentBlobUrlHook.tsx";
@@ -47,7 +48,13 @@ interface RenderImgInput {
   height: number | undefined;
 }
 
-export function ImageBlock({ block, allowPreview = true }: { block: any; allowPreview?: boolean }) {
+export function ImageBlock({
+  block,
+  allowPreview = true,
+}: {
+  block: ContentPart;
+  allowPreview?: boolean;
+}) {
   const { _ } = useLingui();
   const { getImageProps }: any = useViewableImageProps();
   if (!block) return null;
@@ -76,7 +83,7 @@ export function ImageBlock({ block, allowPreview = true }: { block: any; allowPr
       {block.type === "image_url" ? (
         <Stack fullWidth>
           {renderImg({
-            src: block.image_url?.url,
+            src: block.image_url?.url!,
             alt:
               block.metadata?.alt ||
               block.metadata?.name ||
@@ -100,7 +107,7 @@ export function ImageBlock({ block, allowPreview = true }: { block: any; allowPr
           }
         >
           <AttachmentBlobUrlHook attachment={block}>
-            {({ blobURL }: { blobURL: boolean }) =>
+            {({ blobURL }: { blobURL?: string }) =>
               renderImg({
                 alt:
                   block.metadata?.alt ||
@@ -108,7 +115,7 @@ export function ImageBlock({ block, allowPreview = true }: { block: any; allowPr
                   _({
                     id: "msjSlw" /* Image Attachment */,
                   }),
-                src: blobURL || block.metadata?.base64,
+                src: blobURL || (block.metadata?.base64 as string),
                 width: block.metadata?.width,
                 height: block.metadata?.height,
               })
@@ -182,7 +189,7 @@ export function ImageContentBlock({
   if (renderVideo && classifyPreviewFormat(attachment) === FILE_FORMAT.VIDEO) {
     return (
       <AttachmentBlobUrlHook attachment={attachment}>
-        {({ blobURL }: { blobURL: boolean }) => (
+        {({ blobURL }: { blobURL?: string }) => (
           <MessageVideo
             controls={true}
             playsInline={true}

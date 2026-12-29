@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch, SetStateAction } from "react";
 import type { Attachment, Chat } from "../../../../shared/types";
 import type { Agent, Message, Model, ModelParameters } from "../../../../shared/types";
@@ -90,7 +91,7 @@ export function useMessageSubmission({
   cancelWaitingSend: () => void;
   clearDraft: () => void;
   character: Agent;
-  chatController: any;
+  chatController: ChatController;
   chatID: string;
   chatTitle: string;
   content: any;
@@ -100,7 +101,9 @@ export function useMessageSubmission({
   fallbackModel: string;
   isMessageSplitEnabled: boolean;
   closePanelAndFocus: () => void;
-  handleMessageContentUpdate: (content: string | ((previousContent: any) => any) | null | undefined) => void;
+  handleMessageContentUpdate: (
+    content: string | ((previousContent: any) => any) | null | undefined,
+  ) => void;
   inert: boolean;
   isTemporaryChat: boolean;
   loading: boolean;
@@ -108,7 +111,7 @@ export function useMessageSubmission({
   isMultiModel: boolean;
   isMultiModelResponseShown: boolean;
   messages: Message[];
-  metadata: Record<string, any>;
+  metadata?: Record<string, any> | null;
   modelInfo: Model;
   onNewChatPersisted: (chat: Chat) => void;
   onTemporaryChatStarted: (id: string) => void;

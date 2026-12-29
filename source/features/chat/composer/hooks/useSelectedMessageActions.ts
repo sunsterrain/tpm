@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch, SetStateAction } from "react";
 import type { ModelBranch } from "../../../../shared/types";
 import type { Message, ToolCall } from "../../../../shared/types";
@@ -13,7 +14,7 @@ export function useSelectedMessageActions({
   setSelectedMessageUUIDs,
 }: {
   persistMessages: (nextMessages: any) => void;
-  chatController: any;
+  chatController: ChatController;
   messages: Message[];
   selectedMessageUUIDs: Set<any>;
   dialogs: Record<string, { isOpen: boolean; setOpen: (nextOpen: boolean) => void }>;

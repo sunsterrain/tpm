@@ -1,8 +1,13 @@
-import { AgentLayoutButton } from "./AgentLayoutSwitchElements.tsx";
+import { LayoutSwitchButton } from "../../shared/ui/buttons/LayoutSwitchButton.tsx";
+import type { ComponentProps } from "react";
 import { GridIcon } from "../../shared/icons/GridIcon.tsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.tsx";
 
 import { ViewModeSwitch } from "./StaticCategoryNavigationElements.tsx";
+
+function AgentLayoutButton(props: ComponentProps<typeof LayoutSwitchButton>) {
+  return <LayoutSwitchButton padding="listRow" rounded="sm" {...props} />;
+}
 
 const AGENT_LAYOUTS = [
   { id: "list", icon: ListLayoutIcon },

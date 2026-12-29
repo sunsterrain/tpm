@@ -1,4 +1,4 @@
-import type { Model } from "../../../shared/types";
+import type { Model, ProviderErrorBody } from "../../../shared/types";
 import { responsesNetworkErrorMessage } from "./responsesNetworkErrorMessage.ts";
 
 /** The message to show when the provider refused or failed the request, or undefined when it went well. */
@@ -22,7 +22,7 @@ export async function readResponsesErrorResponse({
         "Could not connect to OpenAI API. Please try again later. This could be because OpenAI's server is experiencing high demand and rejected your request. Go to https://status.openai.com/ to check their status.",
     };
   if (response.status >= 400) {
-    let responseData;
+    let responseData: ProviderErrorBody;
     try {
       responseData = await response.clone().json();
     } catch (error) {

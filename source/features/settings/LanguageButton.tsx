@@ -14,7 +14,33 @@ import { Text } from "../../shared/ui/Text.tsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
 import { SmallGlobeIcon } from "../../shared/ui/icons/SmallGlobeIcon.tsx";
-import { LanguageButtonFrame } from "./LanguageButtonFrame.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+
+function LanguageButtonFrame(props: ButtonProps) {
+  return (
+    <Button
+      rounded="md"
+      weight="medium"
+      layout="rowCenter"
+      gap="1.5"
+      transition="all"
+      scale="sm"
+      padding="mini"
+      cursor="default"
+      outlineOffset
+      ring
+      tone="white"
+      fill="whiteGlassStrong"
+      group
+      outlineColor="white"
+      outlineWidth="2"
+      minWidthNone
+      className="hover:bg-white/40"
+      {...props}
+    />
+  );
+}
 
 interface LanguageButtonProps {
   languages?: boolean;
@@ -106,15 +132,17 @@ export function LanguageButton({ languages, renderTrigger }: LanguageButtonProps
             }}
             gap={2}
           >
-            {visibleLocaleOptions.map((language: { locale: string; name: string; nativeName: any }) => (
-              <LanguageOption
-                language={language}
-                selected={language.locale === storedLocale}
-                switching={language.locale === pendingLocale}
-                onSelect={handleSelect}
-                key={language.locale}
-              />
-            ))}
+            {visibleLocaleOptions.map(
+              (language: { locale: string; name: string; nativeName: any }) => (
+                <LanguageOption
+                  language={language}
+                  selected={language.locale === storedLocale}
+                  switching={language.locale === pendingLocale}
+                  onSelect={handleSelect}
+                  key={language.locale}
+                />
+              ),
+            )}
           </ResponsiveGrid>
         </ContainerBox>
       </AppDialog>

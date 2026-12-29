@@ -1,3 +1,5 @@
+import type { ChatController } from "../../generation/ChatController.ts";
+import type { Chat } from "../../../../shared/types";
 import type { Attachment, CustomModel, Message } from "../../../../shared/types";
 import { createSyncExecutor } from "../../../../shared/utils/asyncTasks.ts";
 import { parseChatHash } from "../../history/chatList.ts";
@@ -52,7 +54,7 @@ export function connectChatController({
   subscribeToGenerator: (...args: any[]) => void;
   checkIsExampleChat: () => any;
   cancelWaitingSend: () => void;
-  chatController: any;
+  chatController: ChatController;
   content: any[];
   customModels: CustomModel[];
   defaultModel: string;
@@ -61,9 +63,9 @@ export function connectChatController({
   generatorCleanupsRef: { current: any };
   canUseOwnKeysInChat: boolean;
   messages: Message[];
-  orgDefaultModel: any;
+  orgDefaultModel: string;
   orgModelSettings: any;
-  preloadChatData: any;
+  preloadChatData: Chat;
   isSendWaitingRef: { current: any };
   chatUploadsRef: { current: any };
   textInputRef: { current: any };
@@ -195,7 +197,7 @@ export function connectChatController({
     });
     if (preloadChatData?.savedControllerState) {
       const { activeResponseGenerators = [] } = preloadChatData.savedControllerState;
-      activeResponseGenerators.map((activeResponseGenerator: any) => {
+      activeResponseGenerators.map((activeResponseGenerator) => {
         if (
           chatController
             .getActiveGenerators()
@@ -212,8 +214,8 @@ export function connectChatController({
         } else if (activeResponseGenerator.metadata?.type === "GEN_MULTI_RESPONSE") {
           chatController.setMultiResponseGenerator({
             generator,
-            responseID: activeResponseGenerator.metadata?.responseID,
-            messageUUID: activeResponseGenerator.metadata?.messageUUID,
+            responseID: activeResponseGenerator.metadata?.responseID!,
+            messageUUID: activeResponseGenerator.metadata?.messageUUID!,
             getErrorMessage,
           });
         }

@@ -1,13 +1,27 @@
 import { Box } from "../../../shared/ui/Box.tsx";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { Stack } from "../../../shared/ui/Stack.tsx";
-import {
-  FolderDropLineBottom,
-  FolderDropLineInside,
-  FolderDropLineTop,
-} from "./FolderRenderHeaderElements.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Folder } from "../../../shared/types";
 import type { ReactNode } from "react";
+
+function FolderDropLineTop(props: StackProps) {
+  return (
+    <Box position="absolute" clickThrough insetTo="top" className="inset-x-0 h-1/4" {...props} />
+  );
+}
+
+function FolderDropLineBottom(props: StackProps) {
+  return (
+    <Box position="absolute" clickThrough insetTo="bottom" className="inset-x-0 h-1/4" {...props} />
+  );
+}
+
+function FolderDropLineInside(props: StackProps) {
+  return (
+    <Box position="absolute" clickThrough insetTo="bottom" className="inset-x-0 h-3" {...props} />
+  );
+}
 
 interface FolderRenderHeaderProps {
   folder: Folder;
@@ -28,7 +42,7 @@ export function FolderRenderHeader({ folder, renderHeader, children }: FolderRen
   });
   const folderActionProps = {
     folderID: folder.id,
-    depth: folder.depth,
+    depth: folder.depth!,
   };
   const droppable = useDroppable({
     id: folder.id,
@@ -88,7 +102,7 @@ export function FolderRenderHeader({ folder, renderHeader, children }: FolderRen
           top={beforeDroppable.isOver ? "0" : undefined}
           bottom={beforeDroppable.isOver ? undefined : "0"}
           style={{
-            marginInlineStart: 16 * folder.depth,
+            marginInlineStart: 16 * folder.depth!,
           }}
           aria-hidden="true"
         />

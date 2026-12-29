@@ -4,9 +4,13 @@ import { useState } from "react";
 import { LandingHero } from "../marketing/LandingHero.tsx";
 import { trackVercelEvent } from "./accountHelpers.ts";
 import { LandingPage } from "../marketing/LandingPage.tsx";
-import { BuyLicenseIntro } from "./BuyLicenseIntro.tsx";
+import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
 import type { LicensePayload } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ComponentProps } from "react";
+
+function BuyLicenseIntro(props: ComponentProps<typeof ContainerBox>) {
+  return <ContainerBox position="relative" antialiased textAlign="center" mx="auto" {...props} />;
+}
 
 interface BuyLicenseDialogViewProps {
   open: boolean;

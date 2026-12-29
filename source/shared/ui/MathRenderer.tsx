@@ -10,8 +10,31 @@ import { MarkdownMathDetector } from "../utils/MarkdownMathDetector.ts";
 import { Stack } from "./Stack.tsx";
 import { CodeBlockButton } from "./buttons/CodeBlockButton.tsx";
 import { PreviewGlyph } from "./icons/PreviewGlyph.tsx";
-import { MathBlockColumn, MathBlockToolbar } from "./MathRendererElements.tsx";
+import { Column } from "./Column.tsx";
+import type { StackProps } from "./Stack.tsx";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
+
+function MathBlockColumn(props: StackProps) {
+  return (
+    <Column align="end" justify="end" gap="2" textAlign="center" mb="2" responsiveRow {...props} />
+  );
+}
+
+function MathBlockToolbar(props: StackProps) {
+  return (
+    <Stack
+      layout="inline"
+      gap="1"
+      padding="0.5"
+      rounded="md"
+      shadow="sm"
+      ms="auto"
+      isolate
+      className="bg-gray-200 dark:bg-gray-800"
+      {...props}
+    />
+  );
+}
 
 let mathPluginsPromise: any;
 interface UseMarkdownPropsOptions {
@@ -21,7 +44,7 @@ interface UseMarkdownPropsOptions {
 }
 
 function useMarkdownProps({ children, remarkPlugins, rehypePlugins }: UseMarkdownPropsOptions) {
-  const [mathPlugins, setMathPlugins] = useState<any>(null);
+  const [mathPlugins, setMathPlugins] = useState<boolean | null | undefined>(null);
   const mathContent = useMemo(() => {
     const result: Record<string, any> = {
       containsMath: false,

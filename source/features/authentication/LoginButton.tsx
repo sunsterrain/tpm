@@ -3,8 +3,34 @@ import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "../organization/OrganizationLogin.tsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { LoginButtonFrame } from "./LoginButtonFrame.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
 import type { HostConfig } from "../../shared/types";
+
+function LoginButtonFrame({ small, ...props }: Omit<ButtonProps, "small"> & { small: boolean }) {
+  return (
+    <Button
+      layout="inlineCenter"
+      fill="ink"
+      rounded="lg"
+      gap="2"
+      padding="chip"
+      noShrink
+      position="relative"
+      outlineOffset
+      tone="white"
+      h="9"
+      w="auto"
+      outlineColor="slate"
+      className={joinClassNames(
+        "hover:bg-slate-900/80 active:bg-slate-900/75 dark:focus-visible:outline-white dark:text-slate-800 dark:hover:bg-slate-200/80 dark:active:bg-slate-200/75 dark:disabled:bg-neutral-700",
+        small ? "!text-sm" : "text-base",
+      )}
+      {...props}
+    />
+  );
+}
 
 interface LoginButtonProps {
   hostConfig: HostConfig;

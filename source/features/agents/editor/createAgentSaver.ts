@@ -1,3 +1,4 @@
+import type { AssignedLimit } from "../../../shared/types";
 import type { I18n } from "@lingui/core";
 import type { Agent, Translate } from "../../../shared/types";
 import { toast } from "react-hot-toast";
@@ -23,10 +24,10 @@ export function createAgentSaver({
   agentTitle: string;
   instruction: string;
   _: Translate;
-  limits: any[];
+  limits: AssignedLimit[];
   avatarURL: string;
   dynamicContextEndpoints: DynamicContextEndpoint[];
-  getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: any[]; }>;
+  getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: ContentPart[] }>;
   onUpdate: (...args: any[]) => any;
   character: Agent;
   releaseBlobURLs: (items: ContentPart[]) => void;

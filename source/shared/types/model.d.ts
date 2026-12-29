@@ -83,6 +83,8 @@ export interface ModelCapabilities {
 
 /** A model in the catalog. */
 export interface Model extends ModelCapabilities {
+  /** True for a model the organisation runs through its own server. */
+  isOrgRemoteModel?: boolean;
   /** Unique in the app. Chats and settings refer to models by this. */
   id: string;
   /** The name the provider knows it by, sent in requests. */

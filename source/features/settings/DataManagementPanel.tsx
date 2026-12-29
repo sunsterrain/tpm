@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { DataActionButtons } from "./DataActionButtons.tsx";
 import { ExportSelectionFields } from "./ExportSelectionFields.tsx";
 
@@ -45,13 +46,17 @@ interface DataManagementPanelProps {
   progressText: string;
   showExportSelections: boolean;
   exportSelections: Record<string, boolean>;
-  setExportSelections: (nextStateOrUpdater: Record<string, boolean> | ((previousState: Record<string, boolean>) => Record<string, boolean>)) => void;
+  setExportSelections: (
+    nextStateOrUpdater:
+      | Record<string, boolean>
+      | ((previousState: Record<string, boolean>) => Record<string, boolean>),
+  ) => void;
   setDownloadLinks: (value: any[]) => void;
   setProgressText: Dispatch<SetStateAction<string>>;
   countStoredData: () => void;
   setExportedData: (exportPayload: { data: Record<string, any> }) => void;
-  chatRuntimeContext: any;
-  exportedData: any;
+  chatRuntimeContext: ChatRuntime;
+  exportedData: { data: Record<string, any> } | null;
   setIsCopied: Dispatch<SetStateAction<boolean>>;
   isCopied: boolean;
   downloadLinks: any[];

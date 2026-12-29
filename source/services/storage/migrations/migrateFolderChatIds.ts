@@ -1,3 +1,4 @@
+import type { Chat } from "../../../shared/types";
 import { tryParseJson } from "../../../shared/utils/data.ts";
 import { chatStorage } from "../ChatStorage.ts";
 import { getLocalStorage } from "../Storage.ts";
@@ -13,7 +14,7 @@ export const migrateFolderChatIds = async () => {
               Object.fromEntries(
                 chatsInFolder[folderID].map((chatID) => [
                   chatID,
-                  (chatInfo: any) =>
+                  (chatInfo: Chat) =>
                     chatInfo?.folderID
                       ? {}
                       : {

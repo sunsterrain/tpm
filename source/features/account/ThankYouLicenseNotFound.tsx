@@ -1,8 +1,13 @@
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import { CloseRow } from "./CloseRow.tsx";
+import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { MouseEvent } from "react";
+
+function CloseRow(props: StackProps) {
+  return <WrappingRow mt="4" align="center" justify="center" gap="2" {...props} />;
+}
 
 export function ThankYouLicenseNotFound({
   onClose,

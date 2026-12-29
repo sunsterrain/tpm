@@ -1,4 +1,5 @@
-import { ResponseTabIcon } from "./ResponseTabElements.tsx";
+import { Text } from "../../../shared/ui/Text.tsx";
+import type { TextProps } from "../../../shared/ui/Text.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MultiResponseTab, UnreadResponseDot } from "./MultiResponseGroupElements.tsx";
 import { ResponseIconBadge } from "../ui/ResponseIconBadge.tsx";
@@ -8,6 +9,16 @@ import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
 import { RedCornerDot } from "../ui/RedCornerDot.tsx";
 import { useLingui } from "@lingui/react";
 import type { Message, ModelBranch } from "../../../shared/types";
+
+function ResponseTabIcon({ primary, ...props }: Omit<TextProps, "primary"> & { primary: boolean }) {
+  return (
+    <Text
+      position="relative"
+      className={primary ? "outline outline-2 outline-green-500 rounded-full outline-offset-2" : ""}
+      {...props}
+    />
+  );
+}
 
 interface ResponseTabProps {
   response: ModelBranch;

@@ -1,3 +1,4 @@
+import type { ConversationStarter } from "../../shared/types";
 import type { Translate } from "../../shared/types";
 import { Column } from "../../shared/ui/Column.tsx";
 import { FormGroupCaption } from "./ui/FormGroupCaption.tsx";
@@ -24,7 +25,7 @@ interface AgentChatExperienceSettingsProps {
   isUpdating: boolean;
   setWelcomeMessage: Dispatch<SetStateAction<string>>;
   handleKeyDown: KeyboardEventHandler<HTMLTextAreaElement>;
-  conversationStarters: any[];
+  conversationStarters: ConversationStarter[];
   setConversationStarters: (value: (previousState: any) => any[]) => void;
 }
 

@@ -3,18 +3,19 @@ import { CreCard } from "../PaddleSubscriptionCardElements.tsx";
 import { Trans } from "@lingui/react";
 import { formatPaddleAmount } from "../accountHelpers.ts";
 import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+import type { PlanChange } from "../../../shared/types";
 
-export function PlanChangeCostSummary({ planChange }: { planChange: any }) {
+export function PlanChangeCostSummary({ planChange }: { planChange: PlanChange }) {
   return (
     <CreCard>
-      {planChange.updateSummary.credit ? (
+      {planChange.updateSummary!.credit ? (
         <p>
           <Trans
             id="4V3XD5"
             /* Credit for unused time on current plan: <0>{0}</0> */ values={{
               0: formatPaddleAmount(
-                planChange.updateSummary.credit.amount,
-                planChange.updateSummary.credit.currencyCode,
+                planChange.updateSummary!.credit.amount,
+                planChange.updateSummary!.credit.currencyCode,
               ),
             }}
             components={{
@@ -23,14 +24,14 @@ export function PlanChangeCostSummary({ planChange }: { planChange: any }) {
           />
         </p>
       ) : null}
-      {planChange.updateSummary.charge ? (
+      {planChange.updateSummary!.charge ? (
         <p>
           <Trans
             id="oo2piC"
             /* Charge for new plan: <0>{0}</0> */ values={{
               0: formatPaddleAmount(
-                planChange.updateSummary.charge.amount,
-                planChange.updateSummary.charge.currencyCode,
+                planChange.updateSummary!.charge.amount,
+                planChange.updateSummary!.charge.currencyCode,
               ),
             }}
             components={{
@@ -39,15 +40,15 @@ export function PlanChangeCostSummary({ planChange }: { planChange: any }) {
           />
         </p>
       ) : null}
-      {planChange.updateSummary.result ? (
+      {planChange.updateSummary!.result ? (
         <Paragraph weight="medium">
-          {planChange.updateSummary.result.action === "credit" ? (
+          {planChange.updateSummary!.result.action === "credit" ? (
             <Trans
               id="7pz1wv"
               /* Result: A credit of <0>{0}</0> will be added to your account. */ values={{
                 0: formatPaddleAmount(
-                  planChange.updateSummary.result.amount,
-                  planChange.updateSummary.result.currencyCode,
+                  planChange.updateSummary!.result.amount,
+                  planChange.updateSummary!.result.currencyCode,
                 ),
               }}
               components={{

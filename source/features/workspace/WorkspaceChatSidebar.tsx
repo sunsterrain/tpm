@@ -1,3 +1,4 @@
+import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
 import { ChatSidebar } from "../chat/sidebar/ChatSidebar.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -6,7 +7,7 @@ export function WorkspaceChatSidebar({
   workspace,
   setSidebarOpen,
 }: {
-  workspace: any;
+  workspace: ChatWorkspaceView;
   setSidebarOpen: Dispatch<SetStateAction<boolean>>;
 }) {
   const {

@@ -1,7 +1,12 @@
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.tsx";
 import { BoltPlusIcon } from "../../shared/icons/BoltPlusIcon.tsx";
 import { LightningBoltIcon } from "../../shared/icons/LightningBoltIcon.tsx";
-import { EffortBadgeBars } from "./EffortBadgeBars.tsx";
+import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+
+function EffortBadgeBars(props: TextProps) {
+  return <InlineRow position="absolute" column className="bottom-0.5 end-0.5" {...props} />;
+}
 
 export function ReasoningEffortBadge({ effort }: { effort: any }) {
   if (!effort) return null;

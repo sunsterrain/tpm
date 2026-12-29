@@ -2,7 +2,7 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { MutedText } from "../../shared/ui/MutedText.tsx";
-import { MfaProofStepTitle } from "./MfaProofStepTitle.tsx";
+
 import { MfaProofFields } from "../account/MfaProofFields.tsx";
 import { Column } from "../../shared/ui/Column.tsx";
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
@@ -12,6 +12,33 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { UserSecurityPasskeyNameForm } from "../account/UserSecurityPasskeyNameForm.tsx";
 import { detectBrowserName } from "./MfaVerificationForm.tsx";
 import type { MouseEvent, ReactNode } from "react";
+
+interface MfaProofStepTitleProps {
+  proofStep: string;
+  isFirstFactor: boolean;
+  domain: any;
+}
+
+function MfaProofStepTitle({ proofStep, isFirstFactor, domain }: MfaProofStepTitleProps) {
+  if (proofStep === "name" && isFirstFactor && domain)
+    return (
+      <Trans
+        id="MYXSnN"
+        /* Name this passkey to turn on 2FA. It works only at {domain}. To log in in the desktop app... */ values={{
+          domain,
+        }}
+      />
+    );
+  if (proofStep === "name")
+    return <Trans id="HLyVK-" /* Name this passkey to finish adding it. */ />;
+  if (proofStep === "code")
+    return <Trans id="O_6Ru0" /* Confirm it's you before you add a passkey. */ />;
+  return (
+    <Trans
+      id="T0RvWL" /* Your browser will ask for your fingerprint, face, screen lock or a security key. */
+    />
+  );
+}
 
 interface AddPasskeyPanelProps {
   inDialog: boolean;

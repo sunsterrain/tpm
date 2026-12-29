@@ -128,7 +128,7 @@ const CALLER_KEYS: Record<string, any> = {
   code_execution_20260120: ["type", "tool_id"],
 };
 
-function sanitizeBlockSource(blockSource: any) {
+function sanitizeBlockSource(blockSource: ContentPart) {
   if (!blockSource || typeof blockSource != "object") return blockSource;
   const message = Lodash.default.pickBy(
     Lodash.default.pick(blockSource, SOURCE_KEYS[blockSource.type] || []),

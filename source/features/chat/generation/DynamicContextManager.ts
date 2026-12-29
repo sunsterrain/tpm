@@ -1,3 +1,4 @@
+import type { WebSearchSource } from "../../../shared/types";
 import { fetchDynamicContextEndpoints } from "../../plugins/dynamicContextEndpoints.ts";
 
 export class DynamicContextManager {
@@ -17,7 +18,7 @@ export class DynamicContextManager {
     status,
     details = {},
   }: {
-    source: any;
+    source: WebSearchSource;
     status: string;
     details?: Record<string, any>;
   }) {
@@ -79,7 +80,7 @@ export class DynamicContextManager {
   clearCallbacks() {
     this.onContextChangeCallback = () => {};
   }
-  onEndpointsChange(onContextChangeCallback: () => void) {
+  onEndpointsChange(onContextChangeCallback: (endpoints: any) => void) {
     this.onContextChangeCallback = onContextChangeCallback;
   }
 }

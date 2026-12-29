@@ -39,7 +39,7 @@ export function LicenseKeyDialog({
       {isLicenseKeyDialogOpen ? (
         <LinkedDeviceManagement
           licenseError={licenseError}
-          verifyLicenseKey={workspaceSession.interval}
+          verifyLicenseKey={workspaceSession.verifyLicense}
           licensePayload={licensePayload}
           onActivated={() => {
             setIsLicenseKeyDialogOpen(false);

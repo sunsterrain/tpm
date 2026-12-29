@@ -149,7 +149,7 @@ export function AdminLimitRuleItem({
                   timeValue,
                 }: {
                   unit: string;
-                  timeValue: any;
+                  timeValue: number;
                 }) => {
                   const numericTimeValue = Number(timeValue);
                   if (unit === LIMIT_TIME_UNIT.HOUR) {

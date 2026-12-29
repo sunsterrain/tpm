@@ -7,7 +7,27 @@ import { InitialSync } from "./InitialSync.tsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
-import { FirstSyncBackdrop, SignedInAsCard } from "./FirstSyncScreenElements.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function FirstSyncBackdrop(props: StackProps) {
+  return <Box position="fixed" fill="white" edges="all" {...props} />;
+}
+
+function SignedInAsCard(props: StackProps) {
+  return (
+    <Box
+      tone="grayMuted"
+      textSize="xs"
+      textAlign="center"
+      mt="8"
+      pt="4"
+      borderTop
+      line="grayFaint"
+      className="dark:border-gray-800"
+      {...props}
+    />
+  );
+}
 
 export function FirstSyncScreen({ open }: { open: boolean }) {
   const { user, logout } = useHostedUser();

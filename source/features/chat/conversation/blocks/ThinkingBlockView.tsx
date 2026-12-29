@@ -5,12 +5,39 @@ import { getMessageText } from "../messageText.ts";
 import { Trans } from "@lingui/react";
 import { Text } from "../../../../shared/ui/Text.tsx";
 import { ThinkingSummary } from "../../ui/ThinkingSummary.tsx";
-import {
-  ThinkingBlockCollapseButton,
-  ThinkingSideLine,
-  ThinkingText,
-} from "./ThinkingBlockViewElements.tsx";
+import { Button } from "../../../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../../../shared/ui/Button.tsx";
+import type { StackProps } from "../../../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../../../shared/ui/Text.tsx";
 import type { Key, ReactNode } from "react";
+
+function ThinkingText(props: StackProps) {
+  return <Box tone="body" position="relative" ps="4" italic sideLine="startThick" {...props} />;
+}
+
+function ThinkingBlockCollapseButton(props: ButtonProps) {
+  return (
+    <Button
+      cursor="pointer"
+      position="absolute"
+      edges="row"
+      className="group/thinking-border -start-2.5 w-4"
+      {...props}
+    />
+  );
+}
+
+function ThinkingSideLine(props: TextProps) {
+  return (
+    <Text
+      position="absolute"
+      edges="row"
+      transition="colors"
+      className="start-2 w-0.5 group-hover/thinking-border:bg-gray-400 dark:group-hover/thinking-border:bg-gray-500"
+      {...props}
+    />
+  );
+}
 
 interface ThinkingBlockViewProps {
   durationSeconds: number;

@@ -8,12 +8,18 @@ import { StyledTextarea } from "../../shared/ui/StyledTextarea.tsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
 import { requestBodyFormatOptions, responseTransformOptions } from "./pluginsHelpers.ts";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
-import {
-  ProcessingEngineColumn,
-  ProcessingEngineSection,
-} from "./PluginHttpActionEditorElements.tsx";
+import { Column } from "../../shared/ui/Column.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import type { HttpAction } from "../../shared/types";
+
+function ProcessingEngineColumn(props: StackProps) {
+  return <Column responsiveRow align="stretch" className="sm:items-start" gap="3" {...props} />;
+}
+
+function ProcessingEngineSection(props: StackProps) {
+  return <Stack noShrink fullWidth className="sm:w-64" space="2" {...props} />;
+}
 
 interface PluginHttpRequestFieldsProps {
   httpAction: HttpAction;

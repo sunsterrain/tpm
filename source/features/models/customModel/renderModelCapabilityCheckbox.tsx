@@ -11,8 +11,12 @@ import { Row } from "../../../shared/ui/Row.tsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Text } from "../../../shared/ui/Text.tsx";
 import { ToggleDescription } from "../../../shared/ui/layout/ToggleDescription.tsx";
-import { ModelEditorTitleGroup } from "./ModelEditorTitleGroup.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Dispatch, Key, ReactNode, SetStateAction } from "react";
+
+function ModelEditorTitleGroup(props: StackProps) {
+  return <Stack layout="inline" align="center" justify="start" shrinkNone fullWidth {...props} />;
+}
 
 interface RenderModelCapabilityCheckboxInput {
   _?: (value: { id: string }) => any;

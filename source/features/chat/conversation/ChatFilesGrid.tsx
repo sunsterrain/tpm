@@ -40,7 +40,7 @@ export function ChatFilesGrid({
       }}
       gap={2}
     >
-      {visibleFiles.map((attachment: any) => (
+      {(visibleFiles as Attachment[]).map((attachment) => (
         <ChatFileCard
           data-element-id="chat-files-item"
           data-element-key={attachment.key}
@@ -59,7 +59,7 @@ export function ChatFilesGrid({
           {renderThumbnail(attachment, {
             iconClassName: "w-8 h-8 text-slate-400 dark:text-slate-500",
           })}
-          {isMediaMimeType(attachment.metadata?.type) ? null : (
+          {isMediaMimeType(attachment.metadata?.type!) ? null : (
             <AttachmentSection>
               <TruncatedCaption weight="medium" tone="heading">
                 {attachment.metadata?.name ||
@@ -68,7 +68,7 @@ export function ChatFilesGrid({
                   })}
               </TruncatedCaption>
               {attachment.internal ? (
-                <TruncatedCaption>{formatBytes(attachment.metadata.size)}</TruncatedCaption>
+                <TruncatedCaption>{formatBytes(attachment.metadata!.size!)}</TruncatedCaption>
               ) : null}
             </AttachmentSection>
           )}

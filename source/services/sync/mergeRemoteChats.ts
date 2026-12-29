@@ -3,8 +3,12 @@ import { getAppStorage } from "../storage/Storage.ts";
 import { withChatLock } from "../storage/ChatStorage.ts";
 import { mergeMessages } from "./mergeMessages.ts";
 import { compareChatsForSync } from "./compareChatsForSync.ts";
-import { logResolvedChatConflict } from "./logResolvedChatConflict.ts";
+
 import type { Chat } from "../../shared/types";
+
+const logResolvedChatConflict = async (remoteChat: Chat, localChat: Chat) => {
+  console.debug("Chat conflict detected and resolved", remoteChat.id);
+};
 
 /** One chat out of the local and the remote version. The version that was changed last wins, attachments are combined. */
 function combineChatVersions({ remoteChat, localChat }: { remoteChat: Chat; localChat: Chat }) {

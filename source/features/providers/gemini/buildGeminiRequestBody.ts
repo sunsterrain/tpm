@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ProviderTool } from "../../../shared/types";
 import type { ContentPart, Message } from "../../../shared/types";
 import { buildGeminiContents } from "./buildGeminiContents.ts";
@@ -26,8 +28,8 @@ export const buildGeminiRequestBody = async ({
   functions: any;
   providerTools: any[] | undefined;
   providerToolDefinitions: ProviderTool[];
-  cacheController: any;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   pdfSupported: boolean | undefined;
   multimodalFunctionResponseSupported: boolean;
   mixedToolsSupported: boolean | undefined;

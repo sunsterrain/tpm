@@ -1,6 +1,22 @@
-import { StorageUsageFill } from "./StorageUsageSummaryElements.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { StorageBreakdownBar } from "./AccountElements.tsx";
+
+type StorageUsageFillProps = Omit<StackProps, "nearlyFull" | "gettingFull"> & {
+  nearlyFull: boolean;
+  gettingFull: boolean;
+};
+
+function StorageUsageFill({ nearlyFull, gettingFull, ...props }: StorageUsageFillProps) {
+  return (
+    <Stack
+      rounded="lg"
+      fullHeight
+      className={nearlyFull ? "bg-red-500" : gettingFull ? "bg-yellow-500" : "bg-green-500"}
+      {...props}
+    />
+  );
+}
 
 interface StorageUsageSummaryProps {
   storageBreakdown: ArrayLike<unknown> | Record<string, unknown>;

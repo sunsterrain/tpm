@@ -28,7 +28,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface ManageSharedLinksProps {
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
-  initialType: boolean;
+  initialType: string | null;
 }
 
 export function ManageSharedLinks({ open, setOpen, initialType }: ManageSharedLinksProps) {

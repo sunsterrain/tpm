@@ -1,8 +1,24 @@
 import { Box } from "../../shared/ui/Box.tsx";
 import { LIMIT_BY } from "../account/UsageLimitUtilities.ts";
 import { useLingui } from "@lingui/react";
-import { GlobalHeaderCell } from "./GlobalHeaderCell.tsx";
+import { TableHeader } from "../../shared/ui/TableHeader.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import type { I18n } from "@lingui/core";
+
+function GlobalHeaderCell(props: TextProps) {
+  return (
+    <TableHeader
+      tone="strong"
+      scale="sm"
+      weight="semibold"
+      layout="start"
+      truncate
+      px="3"
+      py="3"
+      {...props}
+    />
+  );
+}
 
 function getTypeLabel({ entity, i18n }: { entity: any; i18n: I18n }) {
   if (entity === LIMIT_BY.ORG)

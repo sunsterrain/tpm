@@ -29,7 +29,7 @@ interface ResponseTimestampMenuProps {
   createdAtLabel: string | null;
   timestampText: string | null;
   pinMessageToUrl: MouseEventHandler<HTMLButtonElement>;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   showRegenerate: boolean;
   onlyShowActions: string[];
   onRegenerateMessage: (message: Message) => void;

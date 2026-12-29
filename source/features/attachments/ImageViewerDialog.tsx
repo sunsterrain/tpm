@@ -1,3 +1,4 @@
+import type { ViewerGesture } from "./useImageViewerGestures.ts";
 import type { Translate } from "../../shared/types";
 import { Box } from "../../shared/ui/Box.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
@@ -54,7 +55,7 @@ interface ImageViewerDialogViewProps {
   getStagePoint: (event: PointerEvent<any>) => { x: number; y: number };
   pointersRef: RefObject<Map<any, any>>;
   startGesture: () => void;
-  gestureRef: RefObject<any>;
+  gestureRef: RefObject<ViewerGesture | null>;
   imgRef: RefObject<HTMLImageElement | null>;
   getDistance: (point: { x: number; y: number }, otherPoint: any) => number;
   setIsDragging: Dispatch<SetStateAction<boolean>>;

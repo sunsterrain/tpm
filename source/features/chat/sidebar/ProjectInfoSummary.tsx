@@ -1,3 +1,4 @@
+import type { Memory } from "../../../shared/types";
 import { Column } from "../../../shared/ui/Column.tsx";
 import { Text } from "../../../shared/ui/Text.tsx";
 import { Trans } from "@lingui/react";
@@ -22,7 +23,7 @@ interface ProjectInfoSummaryProps {
   modelInfo?: Model | null;
   character: Agent;
   files: any[];
-  visibleMemories: { memory: any; metadata: ReturnType<typeof getMemoryTitleAndDescription> }[];
+  visibleMemories: { memory: Memory; metadata: ReturnType<typeof getMemoryTitleAndDescription> }[];
   setMemory: Dispatch<any>;
   dynamicContextEndpoints: DynamicContextEndpoint[];
 }

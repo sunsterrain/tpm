@@ -2,12 +2,45 @@ import { Row } from "../../shared/ui/Row.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { Trans } from "@lingui/react";
-import {
-  DayMoneyBackGuaranteeCard,
-  GuaranteeCheck,
-  MoneyBackRow,
-} from "./LicenseGuaranteesElements.tsx";
+import { Box } from "../../shared/ui/Box.tsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import type { ReactNode } from "react";
+
+function GuaranteeCheck(props: TextProps) {
+  return (
+    <InlineRow
+      tone="success"
+      noShrink
+      rounded="full"
+      padding="0.5"
+      justify="center"
+      className="bg-green-100 dark:bg-green-900/50 dark:text-green-400"
+      {...props}
+    />
+  );
+}
+
+function DayMoneyBackGuaranteeCard(props: StackProps) {
+  return (
+    <Box
+      from="smallFlex"
+      align="center"
+      justify="center"
+      gap="2"
+      className="flex-row divide-x divide-slate-900/10 dark:divide-white/10"
+      {...props}
+    />
+  );
+}
+
+function MoneyBackRow(props: StackProps) {
+  return (
+    <CenteredRow from="onlyPhone" className="flex-row" wrapItems gapX="2" gapY="1" {...props} />
+  );
+}
 
 function FeatureLabelRow({ children }: { children: ReactNode }) {
   return (

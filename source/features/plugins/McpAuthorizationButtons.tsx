@@ -1,11 +1,29 @@
-import { McpAuthorizationNotice } from "./McpAuthorizationButtonsElements.tsx";
+import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { McpAuthenticationRequired } from "./McpAuthenticationRequired.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SpinningRefreshIcon } from "./ui/SpinningRefreshIcon.tsx";
 import { Trans } from "@lingui/react";
 import { ArrowUpRightIcon } from "../../shared/icons/ArrowUpRightIcon.tsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
-import type { MouseEvent, MouseEventHandler } from "react";
+import type { MouseEvent, MouseEventHandler, ComponentProps } from "react";
+
+type McpAuthorizationNoticeProps = Omit<ComponentProps<typeof SplitRow>, "needsSignIn"> & {
+  needsSignIn: string | null;
+};
+
+function McpAuthorizationNotice({ needsSignIn, ...props }: McpAuthorizationNoticeProps) {
+  return (
+    <SplitRow
+      gap="4"
+      padding="4"
+      rounded="xl"
+      className={
+        needsSignIn ? "bg-yellow-50 dark:bg-yellow-400/20" : "bg-blue-50 dark:bg-blue-400/20"
+      }
+      {...props}
+    />
+  );
+}
 
 interface McpAuthorizationButtonsProps {
   authURL: string | null;

@@ -1,3 +1,4 @@
+import type { Agent } from "../../../shared/types";
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.tsx";
 import { ConversationMessages } from "./blocks/ConversationMessages.tsx";
 import { isHtmlOrMarkdownToolMessage } from "./messages.ts";
@@ -16,7 +17,7 @@ interface HistoryMessageProps {
   message: Message;
   responseID: string | undefined;
   indexInGroup: any;
-  messageCharacter: any;
+  messageCharacter: Agent;
   fontSize: string;
   handlePinArtifact: (value: string) => void;
   contentWidth: string | number;

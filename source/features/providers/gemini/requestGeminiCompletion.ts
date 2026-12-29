@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ProviderTool } from "../../../shared/types";
 import type { Message, Model } from "../../../shared/types";
 import { getMessageText } from "../../chat/conversation/messageText.ts";
@@ -47,7 +49,7 @@ export async function requestGeminiCompletion({
   headers = {},
   proxyEnabled = false,
   onStreamStarted = () => {},
-  onStreamTextChunk = (chunk: any) => {},
+  onStreamTextChunk = (chunk: Record<string, any>) => {},
   onContextSkipped = () => {},
   onAborted = () => {},
   onStreamError = () => {},
@@ -88,8 +90,8 @@ export async function requestGeminiCompletion({
   onStreamError?: (payload: Record<string, any>) => void;
   promptCachingEnabled?: boolean;
   onRequestPrepared?: (...args: any[]) => any;
-  cacheController?: any;
-  blobStorageController?: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   thinkingOptions?: Record<string, any>;
 } = {}) {
   let response;

@@ -1,4 +1,4 @@
-import type { Attachment } from "../../shared/types";
+import type { Attachment, ContentPart } from "../../shared/types";
 const LANGUAGE_BY_EXTENSION: Record<string, any> = {
   js: "javascript",
   mjs: "javascript",
@@ -259,7 +259,7 @@ export const classifyPreviewFormat = (attachment: Attachment) => {
     : FILE_FORMAT_BY_DOCUMENT_FORMAT[fileFormat] || getMediaFileFormat(fileFormatHints) || null;
 };
 
-export const getFileTypeLabel = (attachment: Attachment) => {
+export const getFileTypeLabel = (attachment: ContentPart) => {
   const fileFormat = getFileFormat(attachment);
   const fileExtension =
     getFileExtension(attachment.metadata?.name!) ||
@@ -267,7 +267,7 @@ export const getFileTypeLabel = (attachment: Attachment) => {
   return fileExtension?.toUpperCase() || null;
 };
 
-export const isImageAttachment = (attachment: Attachment) => {
+export const isImageAttachment = (attachment: ContentPart) => {
   if (attachment.type === "tm_image_file" || attachment.type === "image_url") return true;
   const lowercaseText = toLowerCaseText(attachment.metadata?.type!);
   return (

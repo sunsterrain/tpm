@@ -1,4 +1,5 @@
-import type { ReactNode } from "react"; import { PrismAsyncLight } from "react-syntax-highlighter";
+import type { ReactNode } from "react";
+import { PrismAsyncLight } from "react-syntax-highlighter";
 import { oneDark, oneLight } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { useTheme } from "../../../application/useTheme.ts";
 
@@ -10,8 +11,12 @@ interface HighlightProps {
   customStyle?: any;
   showLineNumbers?: boolean;
   wrapLongLines?: boolean;
-  lineNumberStyle?: { minWidth: string; textIndent: number; } | { boxSizing: string; minWidth: string; textIndent: number; };
-  lineProps?: any;
+  lineNumberStyle?:
+    | { minWidth: string; textIndent: number }
+    | { boxSizing: string; minWidth: string; textIndent: number };
+  lineProps?:
+    | { style: { display: string; paddingLeft: string; textIndent: string; overflowWrap: string } }
+    | { style: { display: string; paddingLeft: string; textIndent: string } };
   className?: string;
 }
 

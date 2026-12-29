@@ -1,5 +1,10 @@
 import { Text } from "../../shared/ui/Text.tsx";
-import { CachingPreviewStage } from "./CachingPreviewStage.tsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function CachingPreviewStage(props: StackProps) {
+  return <CenteredRow fullWidth fullHeight padding="6" mt="5" {...props} />;
+}
 
 export const PromptCachingPreview = () => (
   <CachingPreviewStage>

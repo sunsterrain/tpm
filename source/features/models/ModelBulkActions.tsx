@@ -1,3 +1,4 @@
+import type { Model } from "../../shared/types";
 import { Row } from "../../shared/ui/Row.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { Dropdown } from "../../shared/ui/Dropdown.tsx";
@@ -17,7 +18,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 interface ModelBulkActionsProps {
   selectedModelCount: number;
-  listedModels: any[];
+  listedModels: Model[];
   setSelectedModelIDs: Dispatch<SetStateAction<Set<string>>>;
   isDeleting: boolean;
   isConfirmingDelete: boolean;

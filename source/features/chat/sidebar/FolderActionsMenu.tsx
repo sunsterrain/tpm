@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../ChatRuntimeContext.tsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.tsx";
 import { SettingsGearIcon } from "../../../shared/icons/SettingsGearIcon.tsx";
@@ -16,7 +17,7 @@ import type { Folder } from "../../../shared/types";
 interface FolderActionsMenuProps {
   resolvedSidebarTheme: string;
   onAddNewFolder?: () => void;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   onProjectSettingsClick?: (id: string) => void;
   folder: Folder;
   startEditing: () => void;

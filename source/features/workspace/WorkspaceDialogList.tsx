@@ -1,3 +1,4 @@
+import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
 import { ShareAgentDialog } from "./ShareAgentDialog.tsx";
 import { APIKeysDialog } from "./APIKeysDialog.tsx";
 import { DataModeDialog } from "./DataModeDialog.tsx";
@@ -24,7 +25,7 @@ import { SyncErrorDialog } from "../backup/SyncErrorDialog.tsx";
 import { AdminSessionExpiredDialog } from "../authentication/AdminSessionExpiredDialog.tsx";
 
 /** Every dialog of the chat workspace; each one shows itself when its own open flag is set. */
-export function WorkspaceDialogList({ workspace }: { workspace: any }) {
+export function WorkspaceDialogList({ workspace }: { workspace: ChatWorkspaceView }) {
   const {
     character,
     chatIDToShare,

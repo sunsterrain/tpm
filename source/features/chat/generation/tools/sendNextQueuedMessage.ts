@@ -14,7 +14,8 @@ export async function sendNextQueuedMessage(
   };
   const messageText = getMessageText(message.content);
   const mentionedAgentName = messageText.match(/@\[([^\]]+)\]/)?.[1];
-  const mentionedAgent = mentionedAgentName && (await generator.getAgentByName(mentionedAgentName));
+  const mentionedAgent =
+    mentionedAgentName && (await generator.getAgentByName!(mentionedAgentName));
   if (mentionedAgent) {
     message.inlineCharacterInfo = {
       id: mentionedAgent.id,

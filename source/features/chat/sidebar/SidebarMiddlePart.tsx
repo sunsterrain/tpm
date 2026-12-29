@@ -1,5 +1,5 @@
 import { SidebarSectionTitle } from "./SidebarSectionTitle.tsx";
-import { EmptySidebarMessage } from "./SidebarMiddlePartElements.tsx";
+import { Column } from "../../../shared/ui/Column.tsx";
 import { Button } from "../../../shared/ui/Button.tsx";
 import { Box } from "../../../shared/ui/Box.tsx";
 import { FolderCategorySection } from "./FolderCategorySection.tsx";
@@ -17,9 +17,40 @@ import { SortableFolderList } from "./SortableFolderList.tsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-import { NoResultsSection } from "./NoResultsSection.tsx";
+import { Stack } from "../../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Chat, Folder } from "../../../shared/types";
 import type { ReactNode } from "react";
+
+function EmptySidebarMessage({
+  alwaysDark,
+  ...props
+}: Omit<StackProps, "alwaysDark"> & { alwaysDark: boolean }) {
+  return (
+    <Column
+      align="center"
+      justify="center"
+      space="1"
+      padding="4"
+      rounded="lg"
+      textAlign="center"
+      mx="2"
+      my="2"
+      dashed
+      sideLine="thick"
+      className={
+        alwaysDark
+          ? "border-slate-900/20 text-white/70"
+          : "border-slate-900/20 text-slate-900/60 dark:border-white/20 dark:text-white/70"
+      }
+      {...props}
+    />
+  );
+}
+
+function NoResultsSection(props: StackProps) {
+  return <Stack space="1" extraClassName="text-gray-500" textAlign="center" my="2" {...props} />;
+}
 
 interface SidebarMiddlePartProps {
   chatsLoaded: boolean;
@@ -28,7 +59,7 @@ interface SidebarMiddlePartProps {
   setViewArchivedChats: (value: boolean) => void;
   resolvedSidebarTheme: string;
   getChats: Chat[];
-  visibleFolders: any[];
+  visibleFolders: Folder[];
   setFolderCategoryExpanded: (
     nextStateOrUpdater: boolean | ((previousFolderCategoryExpanded: boolean) => boolean),
   ) => void;

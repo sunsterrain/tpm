@@ -3,12 +3,66 @@ import { Fragment, useEffect, useState } from "react";
 import { i18n } from "@lingui/core";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
-import {
-  NavigationCollapsedChevron,
-  NavigationExpandedChevron,
-  SettingsNavItem,
-  SettingsNavigationHeading,
-} from "./SettingsNavigationElements.tsx";
+import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
+import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.tsx";
+import { Heading } from "../../shared/ui/Heading.tsx";
+import { IconButton } from "../../shared/ui/IconButton.tsx";
+import type { ComponentProps, ReactNode } from "react";
+
+function SettingsNavigationHeading(props: ComponentProps<typeof Heading>) {
+  return <Heading tone="soft" scale="xs" weight="semibold" ps="2" {...props} />;
+}
+
+const NAV_ITEM_STATES = {
+  current: "bg-slate-900/15 dark:bg-white/20",
+  closed: "bg-slate-900/5 dark:bg-white/5",
+  idle: "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/20",
+};
+
+/** One entry of the settings menu: a page, or the heading above a group of pages. */
+interface SettingsSection {
+  /** Headings have none. */
+  id?: string;
+  label: string;
+  hideLabel?: boolean;
+  type?: string;
+  icon?: any;
+  renderSection?: () => ReactNode;
+}
+
+type SettingsNavItemProps = Omit<ComponentProps<typeof IconButton>, "state"> & {
+  state?: "current" | "closed" | "idle";
+};
+
+/** Settings section in the menu; `state` is "current", "closed" (phone) or "idle". */
+function SettingsNavItem({ state = "idle", ...props }: SettingsNavItemProps) {
+  return (
+    <IconButton
+      rounded="lg"
+      layout="rowStart"
+      gap="2"
+      fullWidth
+      transition="colors"
+      align="start"
+      cursor="default"
+      tone="strong"
+      className={NAV_ITEM_STATES[state]}
+      {...props}
+    />
+  );
+}
+
+function NavigationExpandedChevron(props: ComponentProps<typeof ChevronDownIcon>) {
+  return (
+    <ChevronDownIcon className="w-3.5 h-3.5 -ms-1 text-slate-600 dark:text-slate-400" {...props} />
+  );
+}
+
+function NavigationCollapsedChevron(props: ComponentProps<typeof ChevronRightIcon>) {
+  return (
+    <ChevronRightIcon className="w-3.5 h-3.5 -ms-1 text-slate-600 dark:text-slate-400" {...props} />
+  );
+}
 
 interface GetNavItemStateInput {
   isMobile: boolean;
@@ -21,7 +75,7 @@ function getNavItemState({ isMobile, isOpen, isActive }: GetNavItemStateInput) {
   return isActive ? "current" : "idle";
 }
 
-export function SettingsNavigation({ sections = [] }: { sections?: any[] }) {
+export function SettingsNavigation({ sections = [] }: { sections?: SettingsSection[] }) {
   const [activeSection, setActiveSection] = useState(
     sections.filter((section) => !section.type)[0],
   );

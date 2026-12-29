@@ -1,3 +1,6 @@
+import type { CacheController } from "./generatorTypes.ts";
+import type { BlobStorageController } from "./generatorTypes.ts";
+import type { UserProfile } from "../../../shared/types";
 import type { Agent, Attachment, Model, Plugin } from "../../../shared/types";
 import { format } from "date-fns";
 import {
@@ -37,7 +40,7 @@ export const SystemInstructionBuilderView = async (
   }: {
     character?: Agent;
     currentProject?: any;
-    currentProfile?: any;
+    currentProfile?: UserProfile;
     contextVariables?: Record<string, any>;
     plugins?: Plugin[];
     dynamicContextManager?: any;
@@ -46,10 +49,10 @@ export const SystemInstructionBuilderView = async (
     getKnowledgeBaseIndex?: (...args: any[]) => any;
     getKnowledgeBaseQueryResult?: (...args: any[]) => any;
     memoryStore?: any[];
-    memoryScopes?: any[];
+    memoryScopes?: string[];
     chatAttachments?: any;
-    cacheController?: (value: any) => any;
-    blobStorageController?: any;
+    cacheController?: CacheController;
+    blobStorageController?: BlobStorageController;
     getPluginSettingValuesByUUID?: (uuid: string) => any;
     timezoneOffset?: any;
     enableEnhancedRendering?: boolean;
@@ -99,8 +102,7 @@ export const SystemInstructionBuilderView = async (
         ? [
             "<FILES>",
             ...trainingFiles.map(
-              (item) =>
-                `<FILE_CONTENT name="${item.metadata?.name}">${item.text}</FILE_CONTENT>`,
+              (item) => `<FILE_CONTENT name="${item.metadata?.name}">${item.text}</FILE_CONTENT>`,
             ),
             "</FILES>",
           ]

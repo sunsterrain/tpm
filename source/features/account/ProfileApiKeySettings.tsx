@@ -1,3 +1,4 @@
+import type { UserProfile } from "../../shared/types";
 import type { Provider } from "../../shared/types";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
@@ -6,7 +7,7 @@ import { ProviderSettingsList } from "../providers/ProviderSettingsList.tsx";
 import { ApiKeyEncryption } from "../providers/ApiKeyEncryption.tsx";
 
 interface ProfileApiKeySettingsProps {
-  selectedProfile: any;
+  selectedProfile: UserProfile;
   updateProfile: (selectedProfileID: string, updater: (profile: any) => any) => void;
   providersNeedingKeys: Provider[];
   handlePatchSettings: (

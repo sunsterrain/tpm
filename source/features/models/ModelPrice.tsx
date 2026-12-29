@@ -1,9 +1,26 @@
-import { PriceLabel } from "./ModelPriceElements.tsx";
+import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import { AddCircleDashedIcon } from "../../shared/icons/AddCircleDashedIcon.tsx";
 import { ArrowUpIcon } from "../../shared/icons/ArrowUpIcon.tsx";
 import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ModelDetailsBackIcon } from "./ModelDetailsBackIcon.tsx";
+
+function PriceLabel({
+  explained,
+  ...props
+}: Omit<TextProps, "explained"> & { explained: boolean | undefined }) {
+  return (
+    <InlineRow
+      gap="1"
+      cursor="default"
+      className={
+        explained ? "underline underline-offset-2 decoration-dashed decoration-slate-400" : ""
+      }
+      {...props}
+    />
+  );
+}
 
 const priceIconClasses = "w-3.5 h-3.5 text-slate-600 dark:text-slate-400";
 

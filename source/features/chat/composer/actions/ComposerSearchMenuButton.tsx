@@ -1,3 +1,4 @@
+import type { Agent } from "../../../../shared/types";
 import { SearchShortcutButton } from "../../search/SearchShortcutButton.tsx";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import { PlusIcon } from "../../../../shared/icons/PlusIcon.tsx";
@@ -5,7 +6,11 @@ import { PlusIcon } from "../../../../shared/icons/PlusIcon.tsx";
 interface ComposerSearchMenuButtonProps {
   setIsOutputSettingsOpen: (value: boolean) => void;
   chatSettings: any;
-  modelSelection: { handleComposerSelection: any; selectModel: any; fallbackCharacter: any };
+  modelSelection: {
+    handleComposerSelection: (() => void) | undefined;
+    selectModel: any;
+    fallbackCharacter: Agent;
+  };
 }
 
 export function ComposerSearchMenuButton({

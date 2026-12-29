@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import { useCallback } from "react";
 import { MessageAvatar } from "../../conversation/MessageAvatar.tsx";
 import { combineResponses } from "../actions/combineResponses.ts";
@@ -30,7 +31,7 @@ interface UseResponseActionsOptions {
   getActiveModelParameters: any;
   getErrorMessage: (error: any[]) => void;
   generateMultiResponse: (args: Record<string, any> | any[]) => void;
-  chatController: any;
+  chatController: ChatController;
   chatID: string;
   currentFolder: Folder;
   enhancedRendering: boolean;
@@ -288,8 +289,8 @@ export function useResponseActions({
   const handleDeleteResponseItem = useCallback(
     ({ messageUUID, responseID }: { messageUUID?: string; responseID?: string }) => {
       chatController.deleteResponseItem({
-        messageUUID,
-        responseID,
+        messageUUID: messageUUID!,
+        responseID: responseID!,
       });
     },
     [chatController],

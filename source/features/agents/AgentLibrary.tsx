@@ -102,7 +102,9 @@ export function AgentLibrary({
   const builtInAgents = useMemo(() => getBuiltInAgents(), []);
   const [characterListLayout, setCharacterListLayout] = useCharacterListLayout("grid");
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
-  const [matchingCharacterVersion, setMatchingCharacterVersion] = useState<any>(null);
+  const [matchingCharacterVersion, setMatchingCharacterVersion] = useState<
+    ((value: null) => void) | null | undefined
+  >(null);
   const [memorySettings] = useMemorySettings({
     ...DEFAULT_MEMORY_SETTINGS,
   });

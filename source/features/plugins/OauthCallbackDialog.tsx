@@ -7,7 +7,12 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import { AuthenticationFailedColumn } from "./AuthenticationFailedColumn.tsx";
+import { Column } from "../../shared/ui/Column.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+
+function AuthenticationFailedColumn(props: StackProps) {
+  return <Column align="center" justify="center" gap="2" padding="4" {...props} />;
+}
 
 export function OauthCallbackDialog() {
   const router = useRouter();

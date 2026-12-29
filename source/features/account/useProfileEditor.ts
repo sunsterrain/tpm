@@ -54,7 +54,7 @@ export function useProfileEditor({
     }
   }, [id]);
   const updateProfile = (selectedProfileID: string, updater: (profile: any) => any) => {
-    setUserProfiles((previousUserProfiles: any[]) =>
+    setUserProfiles((previousUserProfiles) =>
       Array.isArray(previousUserProfiles)
         ? previousUserProfiles.map(updater)
         : previousUserProfiles,

@@ -18,17 +18,25 @@ import {
   UnnamedContextSection,
 } from "./DynamicContextResultsElements.tsx";
 
-function ContextResultStatusIcon({ contextResult }: { contextResult: any }) {
+/** What came back from one of an agent's dynamic context sources. */
+interface DynamicContextResult {
+  status: "pending" | "error" | (string & {});
+  source: { id: string; name?: string; type: string; [key: string]: any };
+  details?: { result?: string; [key: string]: any };
+  [key: string]: any;
+}
+
+function ContextResultStatusIcon({ contextResult }: { contextResult: DynamicContextResult }) {
   if (contextResult.status === "pending") return <LoadingSpinner />;
   if (contextResult.status === "done") return <ContextSuccessIcon />;
   if (contextResult.status === "error") return <FailedMarkIcon />;
   return null;
 }
 
-export function DynamicContextResults({ results }: { results: any[] }) {
+export function DynamicContextResults({ results }: { results: DynamicContextResult[] }) {
   const { i18n } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
-  const [contextResult, setContextResult] = useState<any>(null);
+  const [contextResult, setContextResult] = useState<DynamicContextResult | null>(null);
   const hasMatchingResult = results.some((response) => response.status === "pending");
   const hasFailedResponse = results.some((response) => response.status === "error");
   return (

@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { ModelBranch } from "../../../../shared/types";
 import type { Agent, Message, ModelParameters, Plugin } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
@@ -25,7 +26,7 @@ export function replyToResponse(
     createResponseGenerator: (...args: any[]) => any;
     getActiveModelParameters: (...args: any[]) => any;
     getErrorMessage: (error: any) => string;
-    chatController: any;
+    chatController: ChatController;
     chatID: string;
     currentFolder: Folder;
     enhancedRendering: boolean;

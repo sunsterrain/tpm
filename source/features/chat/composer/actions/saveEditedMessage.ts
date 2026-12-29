@@ -1,3 +1,4 @@
+import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch } from "react";
 import type { ContentPart, Message } from "../../../../shared/types";
 import { replaceFirstTextPart } from "../../generation/replaceFirstTextPart.ts";
@@ -20,8 +21,10 @@ export async function saveEditedMessage(
   }: {
     persistMessages: (nextMessages: Message[]) => void;
     regenerateFromMessage: (value: { index: number; updatedContent: any }) => void;
-    chatController: any;
-    handleMessageContentUpdate: (content: string | ((previousContent: any) => any) | null | undefined) => void;
+    chatController: ChatController;
+    handleMessageContentUpdate: (
+      content: string | ((previousContent: any) => any) | null | undefined,
+    ) => void;
     messages: Message[];
     setEditingIndex: (value: number) => void;
     setDraftAttachments: Dispatch<any>;

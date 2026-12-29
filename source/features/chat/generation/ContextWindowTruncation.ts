@@ -1,4 +1,4 @@
-import type { Message } from "../../../shared/types";
+import type { Message, CompletionChunk, CompletionDelta } from "../../../shared/types";
 import { cutUnitToTokenBudget } from "./cutUnitToTokenBudget.ts";
 import { estimateTextRangeTokens } from "./estimateTextRangeTokens.ts";
 import { isToolMessage, isLetterCode, isDigitCode } from "./contextWindowTruncationHelpers.ts";
@@ -361,7 +361,7 @@ export const ContextWindowTruncation = (
   onDelta: (completionResult: any) => void,
   onStreamError: (payload: Record<string, any>) => void,
 ) => {
-  let parsedJson;
+  let parsedJson: CompletionChunk;
   if (json.trim()) {
     try {
       if (IGNORED_STREAM_LINES.includes(json.trim())) return;
@@ -380,14 +380,14 @@ export const ContextWindowTruncation = (
       if (usage) {
         for (const key in usage) {
           props.usage = props.usage || {};
-          props.usage[key] = parsedJson.usage[key];
+          props.usage[key] = parsedJson.usage![key];
         }
       }
       if (parsedJson?.citations) {
         props.citations = parsedJson?.citations;
       }
       if (!parsedJson.choices || !parsedJson.choices.length) return;
-      const delta = parsedJson?.choices?.[0]?.delta;
+      const delta: CompletionDelta = parsedJson?.choices?.[0]?.delta!;
       if (!(typeof delta.reasoning != "string" || delta.reasoning_content)) {
         delta.reasoning_content = delta.reasoning;
         delete delta.reasoning;

@@ -1,3 +1,4 @@
+import type { Model } from "../../../shared/types";
 import type { I18n } from "@lingui/core";
 import type { BodyRow } from "../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
@@ -16,7 +17,7 @@ export async function addSelectedModels({
   i18n: I18n;
   onAdd: (payload: Record<string, any>) => void;
   onClose: (...args: any[]) => any;
-  selectedOrModels: any[];
+  selectedOrModels: Model[];
   setIsAddingModels: (value: boolean) => void;
   setErrorMessage: (value: string) => void;
   showPricingInput: boolean;

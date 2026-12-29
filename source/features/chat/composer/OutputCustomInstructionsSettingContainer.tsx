@@ -6,7 +6,12 @@ import { i18n } from "@lingui/core";
 import { Column } from "../../../shared/ui/Column.tsx";
 import { Row } from "../../../shared/ui/Row.tsx";
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
-import { OutputCustomInstructionsSettingTitle } from "./OutputCustomInstructionsSettingTitle.tsx";
+import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
+import type { FieldLabelProps } from "../../../shared/ui/FieldLabel.tsx";
+
+function OutputCustomInstructionsSettingTitle(props: FieldLabelProps) {
+  return <FieldLabel tone="strong" scale="base" weight="semibold" leading="normal" {...props} />;
+}
 
 interface OutputCustomInstructionsSettingContainerProps {
   outputCustomInstructions: string;

@@ -49,7 +49,7 @@ export const McpConnectorClient = class {
         },
       });
   };
-  startServers = async (serverConfigs: any) => {
+  startServers = async (serverConfigs: { mcpServers: { [x: number]: any } }) => {
     const url = await fetchUrl(this.url + "/start", {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
@@ -81,7 +81,12 @@ export const McpConnectorClient = class {
     name,
     params,
     serverConfig,
-  }: { serverID?: string; name?: string; params?: Record<string, any>; serverConfig?: any } = {}) => {
+  }: {
+    serverID?: string;
+    name?: string;
+    params?: Record<string, any>;
+    serverConfig?: any;
+  } = {}) => {
     await this.startSingleServer({
       serverID,
       serverConfig,

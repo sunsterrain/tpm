@@ -8,8 +8,13 @@ import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { GrayCountBadge } from "./ui/GrayCountBadge.tsx";
 import { PluginMenuRow } from "./ui/PluginMenuRow.tsx";
-import { PluginErrorDot } from "./PluginErrorDot.tsx";
+import { Text } from "../../shared/ui/Text.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import type { Plugin } from "../../shared/types";
+
+function PluginErrorDot(props: TextProps) {
+  return <Text box="2" rounded="full" fill="redStrong" className="dark:bg-red-500" {...props} />;
+}
 
 interface PluginsNavPluginMenuItemProps {
   plugin: Plugin;

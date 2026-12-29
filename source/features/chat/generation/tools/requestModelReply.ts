@@ -26,11 +26,11 @@ export async function requestModelReply(
     generationParams: Record<string, any>;
     inlineCharacterInfo: any;
     messages: Message[];
-    priorityModelParams: any;
+    priorityModelParams: Record<string, any> | undefined;
     promptCachingSupported: any;
     providerInfo: Provider;
     providerTools: (string | undefined)[];
-    runInBackground: any;
+    runInBackground: ((...args: any[]) => any) | undefined;
     thinkingOptions: Record<string, any> | undefined;
   },
 ) {

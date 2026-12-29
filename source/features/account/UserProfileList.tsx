@@ -1,3 +1,4 @@
+import type { UserProfile } from "../../shared/types";
 import { UserProfileItem } from "./UserProfileItem.tsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -14,7 +15,7 @@ import type { Dispatch, MouseEventHandler, RefObject, SetStateAction } from "rea
 
 interface UserProfileListProps {
   divRef: RefObject<any>;
-  userProfiles: any[];
+  userProfiles: UserProfile[];
   matchingUserProfile: any;
   clearCurrentProfile: MouseEventHandler<HTMLButtonElement>;
   setUserProfiles: (nextStateOrUpdater: any[]) => void;

@@ -347,4 +347,8 @@ Digest `5df713fba3f86c610de5350cca25a3939ac3d046ea7fbd1a13f0e21d3c4ec647`. Owner
 
 ## Components in TypeScript (2026-12-27)
 
-Digest `c7942cf39ef26882904b1ce6f50752f46637f5ba3872e3b4229dc2b60bdb12c8`. Owner's run of `tpm-rebuild-24.zip`: built, all 9 test commands passed. On `tpm-rebuild-25.zip`, here: `typecheck` 0 errors, `test-unit` 342 of 342, the static checks 0 issues, and 2912 of 2930 files equal to update 24 once the types are removed. The build and the browser tests have not been run on it yet.
+Digest `c7942cf39ef26882904b1ce6f50752f46637f5ba3872e3b4229dc2b60bdb12c8`. Owner's run of `tpm-rebuild-24.zip`: built, all 9 test commands passed. On `tpm-rebuild-25.zip`, here: `typecheck` 0 errors, `test-unit` 342 of 342, the static checks 0 issues, and 2911 of 2930 files equal to update 24 once the types are removed. The build and the browser tests have not been run on it yet.
+
+## Small files merged, and three fixes (2026-12-29)
+
+Digest `c099fa1f5951f3d0df1bd696f415995f1f9ebb3e80bcda64f06258eb2807249e`. Owner's run of `tpm-rebuild-25.zip`: built, all 9 test commands passed. On `tpm-rebuild-26.zip`, here: `typecheck` 0 errors, `test-unit` 342 of 342, the static checks 0 issues. The merge kept all 6,329 top-level statements; the typing after it changed no running code (2,689 files compared, 0 different). Three mistakes of the rebuild were found by the type checker and fixed after comparing with the original: "Use prompt" on the Prompts page, the chat name in the browser tab, and the licence key dialog. Not run here: the build and the browser tests. No test covers the three fixes.

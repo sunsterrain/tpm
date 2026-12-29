@@ -11,7 +11,7 @@ import { MCPClientError } from "../chat/generation/ModelResponse.ts";
 import { McpConnectorUpgradeRequiredError } from "./McpConnectorClient.ts";
 
 /** Shows why connecting to an MCP server failed. Unexpected errors are reported as well. */
-export function showMcpConnectError(error: any, mcpConnection: any) {
+export function showMcpConnectError(error: any, mcpConnection: { url: any }) {
   if (error instanceof OAuthClientRequiredError) {
     toast.error(
       i18n._({

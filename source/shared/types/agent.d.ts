@@ -1,5 +1,6 @@
 import type { ContentPart, DateValue } from "./attachment";
 import type { Message } from "./message";
+import type { AssignedLimit } from "./account";
 import type { ModelParameters } from "./model";
 import type { DynamicContextEndpoint } from "./plugin";
 
@@ -14,7 +15,7 @@ export interface Agent {
   /** Replace the general system instruction instead of adding to it. */
   overrideSystemInstruction?: boolean;
   categories?: string[];
-  conversationStarters?: any[];
+  conversationStarters?: ConversationStarter[];
   pinned?: boolean;
   temporaryChatByDefault?: boolean;
   memoryEnabled?: boolean;
@@ -38,11 +39,11 @@ export interface Agent {
 
   userTags?: string[];
   isExcludedForUserTags?: boolean;
-  appliedLimits?: any[];
+  appliedLimits?: AssignedLimit[];
   sourceID?: string;
   createdAt?: DateValue;
   syncedAt?: DateValue | null;
-  deletedAt?: any;
+  deletedAt?: DateValue | null;
   iconUrl?: string;
   name?: string;
   premium?: boolean;
@@ -51,3 +52,26 @@ export interface Agent {
 
 /** The part of an agent that is copied onto a chat. */
 export type AgentSummary = Pick<Agent, "id" | "title" | "avatarURL">;
+
+/** A suggested first message, shown as a button on an empty chat. */
+export interface ConversationStarter {
+  id: string;
+  text: string;
+}
+
+/** A group of agents on the agents page. */
+export interface AgentCategory {
+  id: string;
+  title: string;
+  data?: Record<string, any>;
+}
+
+/** One saved version of an agent. */
+export interface AgentVersion {
+  id: string;
+  createdAt: DateValue;
+  revertedFromID?: string | null;
+  isDeleted?: boolean;
+  userName?: string | null;
+  data?: Agent;
+}

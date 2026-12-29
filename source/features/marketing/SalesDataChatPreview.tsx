@@ -4,12 +4,23 @@ import { Trans } from "@lingui/react";
 import { LandingStatusIcon } from "./LandingStatusIcon.tsx";
 import { SkeletonBar } from "../../shared/ui/common/SkeletonBar.tsx";
 import { DemoPanelColumn } from "../../shared/ui/layout/DemoPanelColumn.tsx";
-import {
-  SalesPreviewAvatar,
-  SalesPreviewColumn,
-  SalesSkeletonFaint,
-  SalesSkeletonLine,
-} from "./SalesDataChatPreviewElements.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
+
+function SalesPreviewAvatar(props: TextProps) {
+  return <Text box="6" block rounded="full" overflowHidden {...props} />;
+}
+
+function SalesPreviewColumn(props: TextProps) {
+  return <Text ps="7" flex extraClassName="flex-col" gap="2" fullWidth {...props} />;
+}
+
+function SalesSkeletonFaint(props: TextProps) {
+  return <Text skeleton rounded="full" fill="inkFaint" w="2/3" className="h-2.5" {...props} />;
+}
+
+function SalesSkeletonLine(props: TextProps) {
+  return <Text skeleton rounded="full" fill="inkSoft" className="w-3/4 h-2.5" {...props} />;
+}
 
 export const SalesDataChatPreview = () => (
   <DemoPanelColumn mt="5">

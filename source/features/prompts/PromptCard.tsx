@@ -63,7 +63,7 @@ export function PromptCard({
           ownActions={ownActions}
           applyPrompt={applyPrompt}
         />
-        {prompt.description || prompt.tags?.length > 0 ? (
+        {prompt.description || prompt.tags?.length! > 0 ? (
           <Row gap="4" justify={promptListLayout === "list" ? undefined : "between"}>
             {prompt.description ? (
               <PromptCardDescription

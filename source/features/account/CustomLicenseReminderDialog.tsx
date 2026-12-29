@@ -8,8 +8,30 @@ import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { PrimaryDialogButton } from "../../shared/ui/buttons/PrimaryDialogButton.tsx";
-import { CustomLicenseReminderBuyButton } from "./CustomLicenseReminderBuyButton.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
 import type { Dispatch, SetStateAction } from "react";
+
+function CustomLicenseReminderBuyButton(props: ButtonProps) {
+  return (
+    <Button
+      rounded="md"
+      weight="medium"
+      layout="inlineRow"
+      gap="space1"
+      focusRing
+      scale="sm"
+      padding="md"
+      border
+      tone="white"
+      line="transparent"
+      fill="greenStrong"
+      shadow="sm"
+      className="hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
+      {...props}
+    />
+  );
+}
 
 interface CustomLicenseReminderDialogProps {
   open: boolean;

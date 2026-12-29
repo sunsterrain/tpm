@@ -11,7 +11,7 @@ export function useDraftInsertions(composer: Composer) {
 
   const selectNextPlaceholder = ({
     promptRange,
-  }: { promptRange?: { start: any; end: any } } = {}) => {
+  }: { promptRange?: { start: number; end: any } } = {}) => {
     const textInput = textInputRef.current;
     const draftText = textInput?.value || "";
     const { start, end } = promptRange || {

@@ -1,3 +1,5 @@
+import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
+import type { Chat } from "../../shared/types";
 import { CustomBrandSectionContainer } from "../organization/CustomBrandSectionContainer.tsx";
 import { ChatController } from "../chat/generation/ChatController.ts";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
@@ -6,17 +8,17 @@ import { ChatComposer } from "../chat/composer/ChatComposer.tsx";
 import type { SetStateAction } from "react";
 
 interface WorkspaceConversationProps {
-  workspace: any;
+  workspace: ChatWorkspaceView;
   sidebarOpen: any;
   sidebarWidth: number;
   setSidebarOpen: (value: (previousSidebarOpen: boolean) => boolean) => void;
-  closeDesktopSidebar: any;
+  closeDesktopSidebar: () => void;
 }
 
 interface LocalInput {
   preloadChatData: any;
   preloadUserData: any;
-  searchTarget: any;
+  searchTarget: { messageIndex: number; matchedResponseID: string | undefined } | null;
 }
 
 /** The open chat: its shared messages (if any) and the composer that owns the conversation. */
@@ -75,7 +77,7 @@ export function WorkspaceConversation({
           preloadChatData,
         }: {
           chatID: string;
-          preloadChatData: any;
+          preloadChatData: Chat;
         }) => {
           mountedChatsRef.current = mountedChatsRef.current || {};
           let chatController = mountedChatsRef.current[requestedChatID];

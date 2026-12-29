@@ -2,7 +2,24 @@ import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useSession } from "../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 import { SyncIcon } from "../../shared/icons/libraryIcons.ts";
-import { WorkspaceQuickSyncButtonFrame } from "./WorkspaceQuickSyncButtonFrame.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+
+function WorkspaceQuickSyncButtonFrame(props: ButtonProps) {
+  return (
+    <Button
+      rounded="md"
+      layout="rowCenter"
+      box="8"
+      cursor="default"
+      tone="whiteMuted"
+      hoverFill="white"
+      hoverTone="white"
+      className="transition"
+      {...props}
+    />
+  );
+}
 
 export function WorkspaceQuickSyncButton() {
   const { sync, syncLoading, syncStatus } = useSession();

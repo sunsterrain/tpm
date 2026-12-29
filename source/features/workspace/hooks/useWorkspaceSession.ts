@@ -201,7 +201,7 @@ export function useWorkspaceSession({
     !isLandingPageOpen &&
     (hostConfig.hosted ? hostConfig.requireLicenseKey : licenseVerified === false);
   const sidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
-    ? hostConfig?.sidebarColorHue
+    ? hostConfig?.sidebarColorHue!
     : storedSidebarColorHue;
   const workspaceData = useWorkspaceData({
     setDeletedMemoryIDs,
@@ -391,7 +391,7 @@ export function useWorkspaceSession({
     }
   };
   const openChat = useCallback(
-    (chat: Chat, historyState: any, { replaceURL = true }: { replaceURL?: boolean } = {}) => {
+    (chat: Chat, historyState?: any, { replaceURL = true }: { replaceURL?: boolean } = {}) => {
       if (replaceURL) {
         window.history.replaceState(historyState, undefined as any, "#chat=" + chat.id);
       }

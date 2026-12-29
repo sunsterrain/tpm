@@ -1,3 +1,4 @@
+import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { SettingsSmallButton } from "./ui/SettingsSmallButton.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import {
@@ -24,7 +25,7 @@ interface ExportSelectionPanelProps {
   countStoredData: () => any;
   exportSelections: Record<string, boolean>;
   setExportedData: (next: any) => void;
-  chatRuntimeContext: any;
+  chatRuntimeContext: ChatRuntime;
   i18n: any;
   isProcessing: boolean;
 }

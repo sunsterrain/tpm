@@ -1,3 +1,4 @@
+import type { PlanChange } from "../../../shared/types";
 import { PlanChangeCostSummary } from "./PlanChangeCostSummary.tsx";
 import { Column } from "../../../shared/ui/Column.tsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
@@ -21,7 +22,7 @@ interface PlanChangePreviewStepProps {
   isPreviewLoading: boolean;
   minHeight: number;
   previewError: string;
-  planChange: any;
+  planChange: PlanChange;
   i18nLocale: string;
   onBack: (event: MouseEvent<any>) => void;
   confirmPlanChange: (event: MouseEvent<any>) => void;

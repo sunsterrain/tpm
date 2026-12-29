@@ -7,10 +7,30 @@ import { Trans } from "@lingui/react";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
 import { Dropdown } from "../../shared/ui/Dropdown.tsx";
-import {
-  ProviderActionsIcon,
-  ProviderSettingsActionsMenuList,
-} from "./ProviderSettingsActionsMenuElements.tsx";
+import { LightningBoltIcon } from "../../shared/icons/LightningBoltIcon.tsx";
+import { MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+import type { MenuPanelProps } from "../../shared/ui/MenuPanel.tsx";
+import type { ComponentProps } from "react";
+
+function ProviderSettingsActionsMenuList(props: MenuPanelProps) {
+  return (
+    <MenuPanel
+      surface="popup"
+      rounded="xl"
+      padding="1"
+      offset="1"
+      layer="20"
+      className="min-w-52"
+      {...props}
+    />
+  );
+}
+
+function ProviderActionsIcon(props: ComponentProps<typeof LightningBoltIcon>) {
+  return (
+    <LightningBoltIcon className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400" {...props} />
+  );
+}
 
 const menuItemClassName =
   "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-base transition-colors disabled:opacity-50";

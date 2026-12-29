@@ -2,8 +2,26 @@ import { Trans } from "@lingui/react";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
 
 import { Text } from "../../shared/ui/Text.tsx";
-import { DeviceKeyRow } from "./DeviceKeyRow.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { MouseEventHandler } from "react";
+
+function DeviceKeyRow(props: StackProps) {
+  return (
+    <Stack
+      tone="strong"
+      fill="slate"
+      layout="row"
+      align="center"
+      gap="3"
+      rounded="xl"
+      textSize="base"
+      px="4"
+      h="11"
+      {...props}
+    />
+  );
+}
 
 interface SavedLicenseKeyRowProps {
   savedLicenseKey: string;

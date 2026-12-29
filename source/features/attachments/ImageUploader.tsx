@@ -7,8 +7,33 @@ import { toast } from "react-hot-toast";
 import { createImageThumbnail } from "../../shared/utils/files.ts";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.tsx";
-import { ImageUploadButton } from "./ImageUploadButton.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
 import type { ChangeEvent, Dispatch, SetStateAction } from "react";
+
+function ImageUploadButton(props: ButtonProps) {
+  return (
+    <Button
+      mutedWhenDisabled
+      rounded="tenPx"
+      weight="normal"
+      layout="row"
+      gap="2"
+      transition="colors"
+      scale="base"
+      padding="chip"
+      noShrink
+      hoverFill="glass"
+      focusRow="glass"
+      w="fit"
+      py="2.5"
+      scaleSm="sm"
+      disabledFill="hoverClear"
+      className="active:bg-slate-900/[15%] dark:active:bg-white/25 disabled:events-none"
+      {...props}
+    />
+  );
+}
 
 interface ImageUploaderProps {
   onUploaded: (value: string) => void;

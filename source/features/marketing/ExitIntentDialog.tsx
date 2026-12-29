@@ -7,19 +7,73 @@ import { Trans } from "@lingui/react";
 import { TurnstileWidget } from "../authentication/TurnstileWidget.tsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  ExitGiftEmoji,
-  ExitIntentEmailInput,
-  ExitIntentSubscribeButton,
-  ExitOfferGradientText,
-  ExitOfferPrivacyNote,
-} from "./ExitIntentDialogElements.tsx";
-import type { Dispatch, SetStateAction, SubmitEvent } from "react";
+import { Box } from "../../shared/ui/Box.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import { Field } from "../../shared/ui/Field.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import type { FieldProps } from "../../shared/ui/Field.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { Dispatch, SetStateAction, SubmitEvent, ComponentProps } from "react";
+
+function ExitGiftEmoji(props: StackProps) {
+  return <Box textAlign="center" my="4" className="text-6xl animate-wave" {...props} />;
+}
+
+function ExitOfferGradientText(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-cyan-600 font-extrabold"
+      {...props}
+    />
+  );
+}
+
+function ExitIntentEmailInput(props: FieldProps) {
+  return (
+    <Field
+      rounded="md"
+      layout="none"
+      padding="x4"
+      fullWidth
+      text="base"
+      weight="semibold"
+      py="2"
+      mt="4"
+      lineColor="gray300"
+      bordered
+      focusRing="blue"
+      className="text-center focus:ring-2 focus:ring-offset-2 text-gray-900"
+      {...props}
+    />
+  );
+}
+
+function ExitIntentSubscribeButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="primaryFlat"
+      rounded="md"
+      weight="semibold"
+      fullWidth
+      focusRing
+      scale="base"
+      padding="md"
+      align="center"
+      focusRingColor="blue"
+      className="mt-4"
+      {...props}
+    />
+  );
+}
+
+function ExitOfferPrivacyNote(props: StackProps) {
+  return <Stack textSize="xs" textAlign="center" my="2" tone="captionGray" {...props} />;
+}
 
 interface ExitIntentDialogProps {
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
-  setOpenBuy?: (value: string) => void;
+  setOpenBuy?: (value: any) => void;
 }
 
 export function ExitIntentDialog({ open, setOpen }: ExitIntentDialogProps) {

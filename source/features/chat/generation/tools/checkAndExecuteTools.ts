@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Agent, Message, Model, Plugin } from "../../../../shared/types";
 import { getToolCallsFromMessage } from "../../conversation/messages.ts";
 import { getPluginResponseData } from "../../../plugins/pluginExecution.ts";
@@ -20,7 +21,7 @@ import {
 } from "../../../agents/skills.ts";
 
 export async function checkAndExecuteTools(
-  this: any,
+  this: ModelResponseGenerator,
   {
     message,
     plugins,
@@ -102,7 +103,8 @@ export async function checkAndExecuteTools(
               },
             };
             const toolHandler =
-              internalToolHandlers[plugin.uuid]?.[originalFuncName] || this._pluginHandler;
+              (internalToolHandlers as Record<string, any>)[plugin.uuid]?.[originalFuncName] ||
+              this._pluginHandler;
             if (this.checkPluginUsageLimit && !(await this.checkPluginUsageLimit(pluginUUID)))
               return this._toolErrorMessage({
                 name: item.function.name,

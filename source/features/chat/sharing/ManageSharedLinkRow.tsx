@@ -1,4 +1,5 @@
-import { SharedLinkRowFrame } from "./ManageSharedLinkRowElements.tsx";
+import { Box } from "../../../shared/ui/Box.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import { RelativePaddedCell } from "../../../shared/ui/common/RelativePaddedCell.tsx";
 import { TableRowCheckbox } from "../ui/TableRowCheckbox.tsx";
 import { GrayTableCell } from "../../../shared/ui/common/GrayTableCell.tsx";
@@ -12,6 +13,22 @@ import { Stack } from "../../../shared/ui/Stack.tsx";
 import { LoadingOverlay } from "../../../shared/ui/layout/LoadingOverlay.tsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
+
+function SharedLinkRowFrame({
+  selected,
+  ...props
+}: Omit<StackProps, "selected"> & { selected: boolean }) {
+  return (
+    <Box
+      as="tr"
+      cursor="pointer"
+      className={
+        selected ? "bg-blue-50 dark:bg-gray-900" : "hover:bg-gray-50 dark:hover:bg-zinc-900"
+      }
+      {...props}
+    />
+  );
+}
 
 interface ManageSharedLinkRowProps {
   links: any[];

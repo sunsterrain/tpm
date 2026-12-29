@@ -7,8 +7,23 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { MiniActionButton } from "../../shared/ui/buttons/MiniActionButton.tsx";
-import { RemindUnsyncedChatsDismissButton } from "./RemindUnsyncedChatsDismissButton.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
 import type { MouseEventHandler } from "react";
+
+function RemindUnsyncedChatsDismissButton(props: ButtonProps) {
+  return (
+    <Button
+      cursor="default"
+      tone="whiteFaint"
+      className="hover:text-red-500"
+      transition="all"
+      layout="rowCenter"
+      noShrink
+      {...props}
+    />
+  );
+}
 
 interface UnsyncedChatsReminderProps {
   cloudTokenPayload: any;

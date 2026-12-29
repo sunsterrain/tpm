@@ -1,3 +1,4 @@
+import type { ProviderTool } from "../../../shared/types";
 import type { Model } from "../../../shared/types";
 import { claudeParameterDefinitions } from "./ClaudeRequestAdapter.ts";
 import { applyModelParameters } from "../applyModelParameters.ts";
@@ -55,7 +56,7 @@ export function buildClaudeRequest({
   promptCachingEnabled: boolean | null | undefined;
   thinkingOptions: Record<string, any> | undefined;
   parameterDefinitions: any[];
-  providerToolDefinitions: any[];
+  providerToolDefinitions: ProviderTool[];
   extras: Record<string, any>;
   extraBodyFields: any;
   thinkingSupported: boolean | string | undefined;

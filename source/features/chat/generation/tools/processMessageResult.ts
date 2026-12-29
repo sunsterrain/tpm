@@ -1,10 +1,11 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Model } from "../../../../shared/types";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
 import { CUSTOM_PROVIDER } from "../../../providers/ProviderCatalog.ts";
 import { v4 as uuidv4 } from "uuid";
 
 export async function processMessageResult(
-  this: any,
+  this: ModelResponseGenerator,
   messageResult: any,
   {
     inlineCharacterInfo,

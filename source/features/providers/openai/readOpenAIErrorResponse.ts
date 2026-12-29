@@ -1,4 +1,4 @@
-import type { Model } from "../../../shared/types";
+import type { Model, ProviderErrorBody } from "../../../shared/types";
 import {
   formatProviderError,
   openAIChatNetworkErrorMessage,
@@ -25,7 +25,7 @@ export async function readOpenAIErrorResponse({
         "Could not connect to OpenAI API. Please try again later. This could be because OpenAI's server is experiencing high demand and rejected your request. Go to https://status.openai.com/ to check their status.",
     };
   if (response.status >= 400) {
-    let responseData;
+    let responseData: ProviderErrorBody;
     try {
       responseData = await response.clone().json();
     } catch (error) {

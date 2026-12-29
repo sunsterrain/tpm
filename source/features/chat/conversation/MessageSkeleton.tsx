@@ -4,7 +4,12 @@ import { Stack } from "../../../shared/ui/Stack.tsx";
 import { Row } from "../../../shared/ui/Row.tsx";
 import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
 import { Text } from "../../../shared/ui/Text.tsx";
-import { ChangelogSkeletonList } from "./ChangelogSkeletonList.tsx";
+import { Box } from "../../../shared/ui/Box.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
+function ChangelogSkeletonList(props: StackProps) {
+  return <Box space="0.5" transition="opacity" clickThrough duration="300" {...props} />;
+}
 
 export function MessageSkeleton({ visible, className }: { visible: boolean; className: string }) {
   const combinedClassName = joinClassNames(

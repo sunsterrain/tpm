@@ -1,3 +1,4 @@
+import type { UserGroup } from "../../../shared/types";
 import type { Translate } from "../../../shared/types";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.tsx";
@@ -10,7 +11,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 interface AgentVisibilityFieldsProps {
   _: Translate;
-  orgUserGroups: any[];
+  orgUserGroups: UserGroup[];
   setIsExcludedForUserTags: Dispatch<SetStateAction<boolean>>;
   setIsLimitedToTags: Dispatch<SetStateAction<boolean>>;
   setTags: (

@@ -1,21 +1,53 @@
-import type { Plugin, Translate } from "../../../shared/types"; import { Text } from "../../../shared/ui/Text.tsx";
+import type { Plugin, Translate } from "../../../shared/types";
+import { Text } from "../../../shared/ui/Text.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Box } from "../../../shared/ui/Box.tsx";
 import { Stack } from "../../../shared/ui/Stack.tsx";
-import {
-  UnavailableCard,
-  AssignedPluginCount,
-  AgentsEditorUnavailablePluginRemoveButton,
-  NoAgentPluginsRow,
-} from "./AgentToolsAndSkillsElements.tsx";
+import { Button } from "../../../shared/ui/Button.tsx";
+import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
+import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../../shared/ui/Text.tsx";
 import { Trans } from "@lingui/react";
 import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import { PluginIcon } from "../../plugins/PluginIcon.tsx";
 import { TextLink } from "../../../shared/ui/TextLink.tsx";
 
+function UnavailableCard(props: StackProps) {
+  return <Box caps textSize="xs" weight="semibold" tone="error" {...props} />;
+}
+
+function AssignedPluginCount(props: TextProps) {
+  return <Text weight="medium" ms="1" className="normal-case tracking-normal" {...props} />;
+}
+
+function AgentsEditorUnavailablePluginRemoveButton(props: ButtonProps) {
+  return <Button weight="semibold" scale="sm" tone="red" underlineOnHover {...props} />;
+}
+
+function NoAgentPluginsRow(props: StackProps) {
+  return (
+    <WrappingRow
+      textSize="sm"
+      align="center"
+      justify="center"
+      gap="1.5"
+      mx="auto"
+      textAlign="center"
+      bordered
+      dashed
+      className="dark:border-zinc-700"
+      padding="3"
+      rounded="md"
+      extraClassName="text-gray-500"
+      {...props}
+    />
+  );
+}
+
 interface AgentPluginChoicesProps {
-  assignedPluginList: any[];
+  assignedPluginList: Plugin[];
   setAssignedPlugins: (value: (previous: any) => any) => void;
   _: Translate;
   allPlugins: Plugin[];

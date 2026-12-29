@@ -1,9 +1,10 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Plugin } from "../../../../shared/types";
 import { getPluginFunctions } from "../../../../services/storage/ChatStorage.ts";
 import { PluginMCPConnectionError, AuthenticationRequiredError } from "../ModelResponse.ts";
 
 export async function extractFunctionsFromPlugin(
-  this: any,
+  this: ModelResponseGenerator,
   { plugin, contextVariables }: { plugin: Plugin; contextVariables?: Record<string, any> },
 ) {
   return (
@@ -29,11 +30,11 @@ export async function extractFunctionsFromPlugin(
               "Remote MCP connection is not supported for this session",
             );
           try {
-            items = await this.cacheController({
+            items = await this.cacheController!({
               cacheKey: `plugin-tool-list-${plugin.id}-${contextVariables?.chatID}`,
               cacheGroup: "plugin-tool-list",
               fn: () =>
-                this.getMCPClientWithLock(
+                this.getMCPClientWithLock!(
                   plugin.id,
                   async (client: any) => await client.getTools(),
                 ),
@@ -75,7 +76,7 @@ export async function extractFunctionsFromPlugin(
               serverConfig: await this._getPluginFunctionMCPServerConfigWithVariables({
                 plugin,
                 pluginFunction,
-                contextVariables,
+                contextVariables: contextVariables!,
                 oauthToken,
               }),
             });

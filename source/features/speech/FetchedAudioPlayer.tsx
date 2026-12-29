@@ -103,7 +103,7 @@ export function FetchedAudioPlayer({
     }
   };
   const playStream = () =>
-    new Promise(async (resolve: any, reject: any) => {
+    new Promise(async (resolve: any, reject: (reason?: any) => void) => {
       try {
         const audio = await fetchAudio();
         if (!audio.ok) {

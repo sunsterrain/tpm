@@ -1,4 +1,4 @@
-import { PluginEnabledSwitch } from "./PluginsDialogElements.tsx";
+import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
 import { useEnabledPluginsMap } from "./pluginPreferences.ts";
 import { PluginDetailsAndSettings } from "./PluginDetailsAndSettings.tsx";
 import { SkillResourcesTree } from "../agents/SkillResourcesTree.tsx";
@@ -17,12 +17,30 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { GrayCountBadge } from "./ui/GrayCountBadge.tsx";
 import { PluginTitleHeading } from "./ui/PluginTitleHeading.tsx";
 import type { Plugin } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ComponentProps } from "react";
+
+type PluginEnabledSwitchProps = Omit<
+  ComponentProps<typeof ConfigurableToggleSwitch>,
+  "spacedBelow"
+> & {
+  spacedBelow: boolean | undefined;
+};
+
+function PluginEnabledSwitch({ spacedBelow, ...props }: PluginEnabledSwitchProps) {
+  return (
+    <ConfigurableToggleSwitch
+      allowShrink={true}
+      labelOrder="last"
+      className={spacedBelow ? "mb-4" : undefined}
+      {...props}
+    />
+  );
+}
 
 interface PluginsDialogProps {
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
-  plugin: Plugin;
+  plugin: Plugin | null;
 }
 
 export function PluginsDialog({ open, setOpen, plugin }: PluginsDialogProps) {
@@ -30,7 +48,7 @@ export function PluginsDialog({ open, setOpen, plugin }: PluginsDialogProps) {
   const [showNotAllowed, setShowNotAllowed] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const internalPlugin = plugin?.internalPlugin && !plugin.userSettings?.length;
-  const isAllowed = isPluginAllowed(plugin, chatRuntimeContext.userCanUse("unlimitedPlugins"));
+  const isAllowed = isPluginAllowed(plugin!, chatRuntimeContext.userCanUse("unlimitedPlugins"));
   return (
     <AppDialog
       data-element-id="plugins-dialog"

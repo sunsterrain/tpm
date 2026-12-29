@@ -7,6 +7,31 @@ import { examplesFolderId } from "../chat/history/chatList.ts";
 import { SYNC_SECTIONS } from "./dataTypes.ts";
 import type { Folder, Prompt } from "../../shared/types";
 
+/** What changed on this device since the last sync, in the shape the server takes. */
+interface SyncChanges {
+  updateHistory: any;
+  deviceInstanceID: any;
+  chats?: any[];
+  deletedChatIDs?: string[];
+  /** Chats that are too large to sync. */
+  ignoredChatIDs?: string[];
+  ignoredCount?: number;
+  changesCount?: number;
+  integrityChecksum?: any;
+  failedChatIDs?: string[];
+  folders?: any[];
+  deletedFolderIDs?: string[];
+  userPrompts?: any[];
+  deletedPromptIDs?: string[];
+  userCharacters?: any[];
+  deletedCharacterIDs?: string[];
+  plugins?: any[];
+  deletedPluginIDs?: string[];
+  userMemories?: any[];
+  deletedMemoryIDs?: string[];
+  userSettings?: Record<string, any>;
+}
+
 export const buildSyncChangeSet = async ({
   resync = false,
   settingsEnabledMap,
@@ -29,7 +54,7 @@ export const buildSyncChangeSet = async ({
   skipChatUploads?: boolean;
 } = {}) => {
   const parsedJson = tryParseJson(localStorage.getItem("TM_useStateUpdateHistory")) || {};
-  const result: any = {
+  const result: SyncChanges = {
     updateHistory: parsedJson,
     deviceInstanceID: await getAppStorage().get("INSTANCE_ID"),
   };
@@ -55,16 +80,16 @@ export const buildSyncChangeSet = async ({
         const chatID = item.chatID || item.id;
         try {
           if (jsonByteLength(item) > 8388608) {
-            result.ignoredChatIDs.push(chatID);
+            result.ignoredChatIDs!.push(chatID);
           } else {
             items.push(item);
           }
         } catch (error) {
-          result.failedChatIDs.push(chatID);
+          result.failedChatIDs!.push(chatID);
           console.error("Unable to serialize chat for sync", chatID, error);
         }
       }
-      result.ignoredCount = result.ignoredChatIDs.length;
+      result.ignoredCount = result.ignoredChatIDs!.length;
       changedChats = items;
     }
     const deletedChatIDs = tryParseJson(localStorage.getItem("TM_useDeletedChatIDs")) || [];
@@ -154,11 +179,11 @@ export const buildSyncChangeSet = async ({
           new Date(parsedJson[userSettingKey]) > new Date(lastSyncBySection)
         ) {
           if (userSetting.localStorageKey)
-            result.userSettings[userSettingKey] = tryParseJson(
+            result.userSettings![userSettingKey] = tryParseJson(
               getLocalStorage().getItem(userSetting.localStorageKey),
             );
           else if (userSetting.indexDBStorageKey)
-            result.userSettings[userSettingKey] = await getAppStorage().get(
+            result.userSettings![userSettingKey] = await getAppStorage().get(
               userSetting.indexDBStorageKey,
             );
           else throw Error(`Setting ${userSettingKey} does not have storage key defined.`);

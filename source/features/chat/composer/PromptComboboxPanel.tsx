@@ -6,15 +6,42 @@ import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import {
-  PromptOptionRow,
-  PromptPreviewCard,
-  PromptLibraryComboboxPreviewButton,
-} from "./PromptComboboxElements.tsx";
+import { IconButton } from "../../../shared/ui/IconButton.tsx";
+import { Row } from "../../../shared/ui/Row.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import { ComboboxOptionTitle } from "../../../shared/ui/layout/ComboboxOptionTitle.tsx";
 import { ComboboxOptionDescription } from "../../../shared/ui/layout/ComboboxOptionDescription.tsx";
 import { SmallEyeIcon } from "../../../shared/ui/icons/SmallEyeIcon.tsx";
-import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { Dispatch, RefObject, SetStateAction, ComponentProps } from "react";
+
+function PromptOptionRow(props: ComponentProps<typeof Row>) {
+  return <Row padding="2" truncate justify="start" textAlign="start" gap="2" {...props} />;
+}
+
+function PromptPreviewCard(props: StackProps) {
+  return (
+    <Box padding="1" opacity="full" className="group-hover:opacity-100 sm:opacity-0" {...props} />
+  );
+}
+
+function PromptLibraryComboboxPreviewButton(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      variant="menu"
+      mutedWhenDisabled
+      slateOutline
+      rounded="lg"
+      layout="inlineCenter"
+      gap="1.5"
+      transition="colors"
+      scale="xs"
+      align="center"
+      antialiased
+      outlineOffset
+      {...props}
+    />
+  );
+}
 
 interface PromptComboboxPanelProps {
   isRestrictedToMembers: boolean;

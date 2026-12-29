@@ -5,14 +5,49 @@ import { Column } from "../../shared/ui/Column.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { CodeText } from "../../shared/ui/CodeText.tsx";
-import {
-  AgentsWidgetApiCopyButton,
-  AgentEmbedOptionsFrame,
-  ApiKeyPlaceholderNote,
-  WidgetCodeBox,
-  WidgetUrlRow,
-} from "./AgentEmbedOptionsElements.tsx";
+import { Anchor } from "../../shared/ui/Anchor.tsx";
+import { Box } from "../../shared/ui/Box.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import type { Agent } from "../../shared/types";
+
+function AgentEmbedOptionsFrame(props: TextProps) {
+  return <Anchor tone="accentLight" ms="7" cursor="pointer" underline {...props} />;
+}
+
+function ApiKeyPlaceholderNote(props: StackProps) {
+  return <Box textSize="sm" mb="2" ms="7" className="text-gray-600" {...props} />;
+}
+
+function WidgetCodeBox(props: StackProps) {
+  return <Box padding="2" overflow="auto" ms="7" nowrap className="bg-gray-200" {...props} />;
+}
+
+function WidgetUrlRow(props: StackProps) {
+  return (
+    <CenteredRow
+      mt="2"
+      rounded="xl"
+      px="2"
+      py="1"
+      bordered
+      line="medium"
+      shadow="sm"
+      fitWidth
+      extraClassName="ms-7"
+      {...props}
+    />
+  );
+}
+
+function AgentsWidgetApiCopyButton(props: ButtonProps) {
+  return (
+    <Button weight="semibold" layout="row" gap="1" scale="sm" align="center" w="24" {...props} />
+  );
+}
 
 interface AgentEmbedOptionsProps {
   character: Agent;

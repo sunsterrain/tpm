@@ -38,7 +38,7 @@ interface PricingPlanCardsProps {
   plans: Record<string, any>[];
   i18n: I18n;
   promotion: ReturnType<typeof getActivePromotion>;
-  handleRememberPageLocale: any;
+  handleRememberPageLocale: (plan: Record<string, any>) => void;
 }
 
 export function PricingPlanCards({

@@ -51,7 +51,7 @@ interface ChatSearchDialogContentProps {
   searchText: string;
   setSearchText: Dispatch<SetStateAction<string>>;
   recordPromptUse: any;
-  chatFeatures: any;
+  chatFeatures: Record<string, any> | null | undefined;
   comboboxInputRef: RefObject<any>;
   chatResults: { filteredChats: Chat[]; highlighted: Record<string, any> };
   libraryResults: { prompts: Prompt[]; characters: Agent[]; highlighted: Record<string, any> };

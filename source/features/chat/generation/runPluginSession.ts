@@ -44,7 +44,7 @@ export async function runPluginSession({
     activeSession.name !== name ||
     activeSession.networkAccess !== networkAccess ||
     !activeSession.sandbox.isConnected() ||
-    (!activeSession.pending && activeSession.expiresAt <= Date.now())
+    (!activeSession.pending && activeSession.expiresAt! <= Date.now())
   )
     throw unavailableSessionError();
   clearTimeout(activeSession.expirationTimer);

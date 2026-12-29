@@ -1,5 +1,6 @@
+import type { UserGroup } from "../../shared/types";
 import { Stack } from "../../shared/ui/Stack.tsx";
-import { AssignedLimitsFrame } from "./AssignedLimitsFrame.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
@@ -15,6 +16,20 @@ import { PromptTagsInput } from "./PromptTagsInput.tsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 
+function AssignedLimitsFrame(props: StackProps) {
+  return (
+    <Box
+      line="grayStrong"
+      padding="4"
+      rounded="md"
+      bordered
+      fill="white"
+      className="dark:bg-zinc-700 shadow"
+      {...props}
+    />
+  );
+}
+
 interface AssignedLimitItemProps {
   limits: any[];
   isLoading: boolean;
@@ -22,7 +37,7 @@ interface AssignedLimitItemProps {
   setLimits: (fetchedLimits: (previousLimits: any[]) => any[]) => void;
   setGroup: (next: any) => void;
   limitGroups: any[];
-  orgUserGroups: any[];
+  orgUserGroups: UserGroup[];
 }
 
 export function AssignedLimitItem({

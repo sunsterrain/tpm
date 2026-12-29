@@ -1,3 +1,4 @@
+import type { ContentPart, RequestUsage } from "../../../shared/types";
 import type { ModelResponseGenerator } from "./ModelResponseGenerator.ts";
 import type {
   Attachment,
@@ -28,7 +29,7 @@ function getCaptureAttributionFromUrl({
   type,
 }: {
   model: string;
-  usage: any;
+  usage: RequestUsage | null | undefined;
   type: any;
 }) {
   if (!usage) return null;
@@ -83,7 +84,7 @@ export class ChatController extends EventEmitter {
     attachmentRegistry = {},
   }: {
     chatID: string;
-    saveChatData: () => void;
+    saveChatData: (chatID: string, fields: any) => any;
     getLatestChatWithLock: (readChat: any) => any;
     createGenerator: (...args: any[]) => any;
     getModelInfo: (modelID: string) => Model | undefined;
@@ -227,14 +228,14 @@ export class ChatController extends EventEmitter {
     generator.on("finished", () => {
       clearLoadingState();
     });
-    generator.on("error", (error: any) => {
+    generator.on("error", (error) => {
       clearLoadingState();
       updateResponseInChat(responseID, (response: Response) => ({
         ...response,
         error: getErrorMessage(error),
       }));
     });
-    generator.on("streamError", (error: any) => {
+    generator.on("streamError", (error) => {
       updateResponseInChat(responseID, (response: Response) => ({
         ...response,
         error: error.message,
@@ -291,7 +292,7 @@ export class ChatController extends EventEmitter {
   }: {
     attachmentID: string;
     localBlobID: string;
-    blobID: string;
+    blobID?: string;
   }) =>
     await this.saveChat((chat: Chat) => {
       const attachment = attachmentID ? chat.attachmentRegistry?.[attachmentID] : null;
@@ -299,7 +300,7 @@ export class ChatController extends EventEmitter {
         [localBlobID, attachment?.metadata?.localBlobID].filter(Boolean),
       );
       const syncedBlobIDs = new Set([blobID, attachment?.sync?.blobID].filter(Boolean));
-      const isRemovedCard = (card: any) =>
+      const isRemovedCard = (card: ContentPart | null | undefined) =>
         (card?.metadata?.localBlobID && localBlobIDs.has(card.metadata.localBlobID)) ||
         (card?.sync?.blobID && syncedBlobIDs.has(card.sync.blobID));
       const clonedData = structuredClone(chat.messages || []);
@@ -429,7 +430,7 @@ export class ChatController extends EventEmitter {
           message._markedForDeletion = true;
           if (message.type === "clear-context") {
             const parentArray = item.parentArray;
-            const index = parentArray.findIndex((parent: any) => parent === message);
+            const index = parentArray.findIndex((parent) => parent === message);
             for (
               let previousIndex = index - 1;
               previousIndex >= 0 && parentArray[previousIndex].type !== "clear-context";
@@ -541,7 +542,7 @@ export class ChatController extends EventEmitter {
         const hasNoResponses = message.responses.length === 0;
         if (hasNoResponses) {
           messageEntry.parentArray.splice(
-            messageEntry.parentArray.findIndex((parent: any) => parent.uuid === messageUUID),
+            messageEntry.parentArray.findIndex((parent) => parent.uuid === messageUUID),
             1,
           );
         }

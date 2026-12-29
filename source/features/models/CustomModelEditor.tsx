@@ -131,7 +131,7 @@ export function CustomModelEditor({
           autoComplete="off"
           value={modelPricingEntry[id as keyof typeof modelPricingEntry]}
           onChange={(event) =>
-            setModelPricingEntry((previousRecord: any) => ({
+            setModelPricingEntry((previousRecord) => ({
               ...previousRecord,
               [id as string]: event.target.value,
             }))

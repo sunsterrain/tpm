@@ -21,9 +21,28 @@ import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 import { MobileOnlyText } from "../../../shared/ui/common/MobileOnlyText.tsx";
 import { CenteredEmptyState } from "../ui/CenteredEmptyState.tsx";
 import { SnapshotLoadingSpinner } from "../ui/SnapshotLoadingSpinner.tsx";
-import { ChatSnapshotColumn, SnapshotLoadingRow } from "./ChatSnapshotViewerDialogElements.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Chat, ToolCall } from "../../../shared/types";
 import type { SetStateAction } from "react";
+
+function ChatSnapshotColumn(props: StackProps) {
+  return (
+    <Column
+      responsiveRow
+      alignSm="center"
+      justify="between"
+      gap="3"
+      pb="4"
+      borderBottom
+      extraClassName="border-slate-200 dark:border-white/10"
+      {...props}
+    />
+  );
+}
+
+function SnapshotLoadingRow(props: StackProps) {
+  return <Stack layout="row" align="center" justify="center" py="16" {...props} />;
+}
 
 interface SnapshotContentProps {
   isLoading: boolean;

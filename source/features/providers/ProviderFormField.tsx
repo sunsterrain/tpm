@@ -30,7 +30,7 @@ interface ProviderFormFieldProps {
   provider: Provider;
   settings: any;
   draftSettings?: Record<string, any>;
-  onSettingFieldChange: (event: any, fieldValue: boolean | null) => void;
+  onSettingFieldChange: (event: string, fieldValue: boolean | null) => void;
   disabled?: boolean;
   showCancelEditButton?: boolean;
   autoFocus?: boolean;

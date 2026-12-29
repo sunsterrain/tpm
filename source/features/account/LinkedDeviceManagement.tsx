@@ -26,7 +26,7 @@ const UPGRADABLE_PLANS = ["standard", "extended"];
 
 interface LinkedDeviceManagementProps {
   licenseError: any;
-  verifyLicenseKey: any;
+  verifyLicenseKey: (savedLicenseKey: string) => void;
   licensePayload: LicensePayload | undefined;
   onLicenseKeyActivated?: () => void;
   onActivated: () => void;

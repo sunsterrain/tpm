@@ -223,7 +223,7 @@ export const collectLocalBlobAttachments = (chat: ChatContent) => {
       });
     }
     if (Array.isArray(message.pluginResponse?.data?.cards)) {
-      message.pluginResponse.data.cards.forEach((card: any, index: number) => {
+      message.pluginResponse.data.cards.forEach((card, index: number) => {
         if (card.metadata?.localBlobID) {
           localBlobAttachments.push({
             localBlobID: card.metadata.localBlobID,

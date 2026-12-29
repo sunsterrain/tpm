@@ -1,10 +1,11 @@
+import type { Chat } from "../../../shared/types";
 import { CopyAndDownloadButtons } from "../../../shared/ui/CopyAndDownloadButtons.tsx";
 import { formatMessagesAsTranscript } from "../conversation/messageText.ts";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.tsx";
 import { BorderedPre } from "../ui/BorderedPre.tsx";
 
-export function TranscriptExport({ chatData }: { chatData: any }) {
+export function TranscriptExport({ chatData }: { chatData: Chat }) {
   const getMessagesAsTranscript = () => formatMessagesAsTranscript(chatData.messages);
   return (
     <div>

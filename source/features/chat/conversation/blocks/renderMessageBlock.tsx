@@ -1,4 +1,5 @@
-import type { ReactNode } from "react"; import type { Attachment } from "../../../../shared/types"; import { ImageContentBlock, ImageBlock } from "../ImageContentBlock.tsx";
+import type { ReactNode } from "react";
+import { ImageContentBlock, ImageBlock } from "../ImageContentBlock.tsx";
 import { ToolCodeBlock } from "../../../artifacts/ArtifactCardsAndSearchSources.tsx";
 import { AttachmentBlobUrlHook } from "../../../attachments/AttachmentBlobUrlHook.tsx";
 import {
@@ -16,11 +17,14 @@ import {
 } from "./ConversationMessagesElements.tsx";
 
 import { annotateTextWithCitations } from "./messageSources.ts";
-import type { Message } from "../../../../shared/types";
+import type { Attachment, ContentPart, Message } from "../../../../shared/types";
 
 interface RenderMessageBlockInput {
   message: Message;
-  renderTextContent: (blockText: string, blockKey: string | number | bigint | symbol | undefined) => ReactNode;
+  renderTextContent: (
+    blockText: string,
+    blockKey: string | number | bigint | symbol | undefined,
+  ) => ReactNode;
   webSearchSources: any[];
   fileAttachments: Attachment[];
   showThinkingBlock: boolean;
@@ -32,7 +36,7 @@ interface RenderMessageBlockInput {
  * the key of each part belongs on the element that is returned.
  */
 export function renderMessageBlock(
-  block: any,
+  block: ContentPart,
   fallbackKey: number,
   {
     message,
@@ -47,11 +51,11 @@ export function renderMessageBlock(
     return renderTextContent(
       block.textAnnotations
         ? annotateTextWithCitations({
-            block,
+            block: block as Attachment,
             webSearchSources,
             fileAttachments,
-          })
-        : block.text,
+          })!
+        : block.text!,
       fallbackKey,
     );
   if (block.type === "thinking")
@@ -82,11 +86,11 @@ export function renderMessageBlock(
     return (
       <Stack fullWidth>
         <AttachmentBlobUrlHook attachment={block}>
-          {({ blobURL }: { blobURL: boolean }) => (
+          {({ blobURL }: { blobURL?: string }) => (
             <img
-              src={blobURL || block.metadata?.base64}
+              src={blobURL || (block.metadata?.base64 as string)}
               {...getImageProps({
-                src: blobURL || block.metadata?.base64,
+                src: blobURL || (block.metadata?.base64 as string),
                 alt: block.metadata?.alt,
                 name: block.metadata?.name,
                 className: "max-w-full rounded-md !my-0",
@@ -97,7 +101,13 @@ export function renderMessageBlock(
       </Stack>
     );
   if (block.type === PROVIDER_TOOL_CALL_TYPE)
-    return <ToolCodeBlock block={block} content={message.content} key={block.id || fallbackKey} />;
+    return (
+      <ToolCodeBlock
+        block={block as Attachment}
+        content={message.content}
+        key={block.id || fallbackKey}
+      />
+    );
   if (block.type === PROVIDER_TOOL_CALL_RESULT_TYPE) return null;
   if (ATTACHMENT_BLOCK_TYPES.includes(block.type))
     return (

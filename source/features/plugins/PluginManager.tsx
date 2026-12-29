@@ -1,3 +1,4 @@
+import type { Plugin } from "../../shared/types";
 import { usePluginGroups } from "./usePluginGroups.ts";
 import { usePluginInstaller } from "./usePluginInstaller.tsx";
 import { usePluginRemoval } from "./usePluginRemoval.ts";
@@ -23,7 +24,7 @@ interface PluginManagerProps {
   onCreatePlugin: () => void;
   onImportPlugin: () => void;
   onLoginCloudSync: any;
-  chatPlugins?: any[];
+  chatPlugins?: Plugin[];
 }
 
 export function PluginManager({

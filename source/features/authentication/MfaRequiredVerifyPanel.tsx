@@ -5,8 +5,14 @@ import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { MfaShieldIcon } from "./ui/MfaShieldIcon.tsx";
 import { WrappingDialogTitle } from "./ui/WrappingDialogTitle.tsx";
-import { TransMutedText } from "./MfaRequiredElements.tsx";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { MutedText } from "../../shared/ui/MutedText.tsx";
+import type { Dispatch, ReactNode, SetStateAction, ComponentProps } from "react";
+
+function TransMutedText(props: ComponentProps<typeof MutedText>) {
+  return (
+    <MutedText className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10" {...props} />
+  );
+}
 
 interface MfaRequiredVerifyPanelProps {
   heading: ReactNode;
@@ -18,7 +24,7 @@ interface MfaRequiredVerifyPanelProps {
   passkeysSupported: boolean;
   passkeyIsOnAnotherDevice: boolean;
   onMethodChange: Dispatch<SetStateAction<string | null>>;
-  onVerify: (body: { method: string; credential: any; } | undefined) => Promise<void>;
+  onVerify: (body: { method: string; credential: any } | undefined) => Promise<void>;
   isLoading: boolean;
   error: ReactNode;
   logOutRow: ReactNode;

@@ -10,7 +10,7 @@ function mergeRemoteItems({
   idKey = "id",
 }: {
   remoteItems: any[];
-  localItems: any[];
+  localItems: Agent[] | Plugin[];
   deletedIDs: string[];
   idKey?: string;
 }) {

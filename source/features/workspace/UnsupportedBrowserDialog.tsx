@@ -6,7 +6,16 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { CenteredTitle } from "../../shared/ui/blocks/CenteredTitle.tsx";
-import { BrowserInstructionList } from "./BrowserInstructionList.tsx";
+import type { ComponentProps } from "react";
+
+function BrowserInstructionList(props: ComponentProps<"ol">) {
+  return (
+    <ol
+      className="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-200 list-decimal list-inside"
+      {...props}
+    />
+  );
+}
 
 export function UnsupportedBrowserDialog() {
   const [isOpen, setIsOpen] = useState(false);

@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { Attachment, Message } from "../../../shared/types";
 import { omitAnimatedGifImage } from "./OpenAIChatCompletionsAdapter.ts";
 import { joinTextParts } from "../../chat/generation/ContextWindowTruncation.ts";
@@ -14,8 +16,8 @@ export const buildChatCompletionsMessages = async ({
   externalImageURLSupported = true,
 }: {
   messages: Message[];
-  cacheController: (value: any) => void;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
   pdfSupported: boolean | undefined;
   externalPDFURLSupported: boolean | undefined;
   externalImageURLSupported?: boolean;

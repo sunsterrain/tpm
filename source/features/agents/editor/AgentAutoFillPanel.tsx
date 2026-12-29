@@ -1,10 +1,28 @@
-import type { Model } from "../../../shared/types"; import { Text } from "../../../shared/ui/Text.tsx";
+import type { Model } from "../../../shared/types";
+import { Text } from "../../../shared/ui/Text.tsx";
 import { Box } from "../../../shared/ui/Box.tsx";
-import { AgentsEditorAutoFillButton } from "./AgentsEditorAutoFillButton.tsx";
+import { Button } from "../../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../../shared/ui/Button.tsx";
 import { SpinnerIcon, MagicWandDuotoneIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 import { Listbox } from "@headlessui/react";
 import { AgentsEditorAutoFillModelButton } from "./AgentsEditorAutoFillModelButton.tsx";
+
+function AgentsEditorAutoFillButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="primaryFlat"
+      weight="medium"
+      layout="row"
+      gap="1"
+      scale="xs"
+      padding="mini"
+      wrap="nowrap"
+      position="relative"
+      {...props}
+    />
+  );
+}
 
 interface AgentAutoFillPanelProps {
   fieldName: string;

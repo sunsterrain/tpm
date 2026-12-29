@@ -15,7 +15,11 @@ import { ReferralErrorBox } from "./ReferralSettingsElements.tsx";
 export function ReferralSettings() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [referral, setReferral] = useState<any>(null);
+  const [referral, setReferral] = useState<
+    | { link: any; friendsPurchased: any; totalGBEarned: any; recentReferrals: any }
+    | null
+    | undefined
+  >(null);
   const [isCopied, setIsCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   useEffect(() => {

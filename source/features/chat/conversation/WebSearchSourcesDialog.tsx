@@ -2,9 +2,13 @@ import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../../shared/ui/Stack.tsx";
 import { WebSearchSourcesList } from "./WebSearchSourcesList.tsx";
-import { NoSourcesAvailableSection } from "./NoSourcesAvailableSection.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { ToolCall } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+
+function NoSourcesAvailableSection(props: StackProps) {
+  return <Stack textSize="sm" tone="grayMuted" textAlign="center" py="8" {...props} />;
+}
 
 interface WebSearchSourcesDialogProps {
   open: boolean | ToolCall;

@@ -30,7 +30,7 @@ import type { MouseEventHandler } from "react";
 
 interface ReferralDialogProps {
   show: boolean;
-  referral: { link: any; friendsPurchased: any; totalGBEarned: any };
+  referral: { link: string; friendsPurchased: any; totalGBEarned: any };
   onSnooze: MouseEventHandler<HTMLButtonElement>;
   onDismissForever: MouseEventHandler<HTMLButtonElement>;
 }

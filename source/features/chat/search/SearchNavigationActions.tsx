@@ -13,7 +13,7 @@ interface SearchNavigationActionsProps {
   i18n: I18n;
   hasOutputEffect: boolean;
   renderShortcut: any;
-  hiddenInputActions: any[];
+  hiddenInputActions: string[];
   setHiddenInputActions: (value: (previousHiddenInputActions: any[]) => any[]) => void;
 }
 

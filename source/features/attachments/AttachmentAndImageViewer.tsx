@@ -17,7 +17,7 @@ import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilitie
 
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useImageViewerGestures } from "./useImageViewerGestures.ts";
-import type { Attachment, Model } from "../../shared/types";
+import type { Attachment, ContentPart, Model } from "../../shared/types";
 import type { KeyboardEvent, MouseEventHandler, ReactNode } from "react";
 
 const AttachmentRegistryContext = createContext({
@@ -214,7 +214,7 @@ export function ImageViewerDialog({
 }
 
 interface AttachmentAndImageViewerProps {
-  attachmentFile: any;
+  attachmentFile: ContentPart;
   onRemove?: MouseEventHandler<HTMLButtonElement>;
   onPasteAsText?: MouseEventHandler<HTMLButtonElement>;
   onRename?: (name: string) => void;
@@ -225,7 +225,7 @@ interface AttachmentAndImageViewerProps {
   allowPreview?: boolean;
   loading?: boolean;
   uploadProgress?: any;
-  model?: Model;
+  model?: string;
   showEstimatedCost?: boolean;
   modelInfo?: Model;
   showError?: boolean;
@@ -308,7 +308,7 @@ export function AttachmentAndImageViewer({
         const response = await fetch(url);
         blob = await response.blob();
       } else
-        blob = new Blob([attachmentFile.text], {
+        blob = new Blob([attachmentFile.text!], {
           type: "text/plain",
         });
       downloadBlob({ blob, fileName: name });
@@ -340,7 +340,7 @@ export function AttachmentAndImageViewer({
           attachmentFile={attachmentFile}
           metadata={metadata}
           isLoading={isLoading}
-          src={src}
+          src={src!}
           attachmentName={attachmentName}
           getImageProps={getImageProps}
           allowPreview={allowPreview}
@@ -401,7 +401,7 @@ export function AttachmentAndImageViewer({
   };
   return attachmentFile.type === "image_url" ? (
     renderAttachmentItem({
-      blobURL: attachmentFile.image_url?.url,
+      blobURL: attachmentFile.image_url?.url!,
     })
   ) : (
     <AttachmentBlobUrlHook

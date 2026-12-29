@@ -8,7 +8,7 @@ import {
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 
 interface ResponseMoreMenuItemsProps {
-  moreMenuItems: any;
+  moreMenuItems: (Record<string, any> | null)[];
   close: () => void;
   inlineStartPlace: string;
 }
@@ -61,7 +61,7 @@ export function ResponseMoreMenuItems({
                   className={joinClassNames(
                     focus
                       ? "bg-slate-900/20 dark:bg-white/20"
-                      : ("text-slate-900 dark:text-white active:bg-slate-900/25 dark:active:bg-white/25"),
+                      : "text-slate-900 dark:text-white active:bg-slate-900/25 dark:active:bg-white/25",
                     item.className,
                   )}
                 >

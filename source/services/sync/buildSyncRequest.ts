@@ -1,4 +1,5 @@
-import type { Attachment } from "../../shared/types"; import Cookies from "js-cookie";
+import type { Attachment } from "../../shared/types";
+import Cookies from "js-cookie";
 import { captureException } from "@sentry/browser";
 import { uploadChatFile } from "../../features/attachments/attachmentUploads.ts";
 import { SYNC_CONTENT_ENCODING_HEADER } from "../../shared/constants/ApplicationConstants.ts";
@@ -85,7 +86,11 @@ export async function buildSyncRequest({
   const maxSyncPayloadSize = serverHostConfig?.maxSyncPayloadSize || 4_000_000;
   const gzipUpload = syncApis?.gzipUpload && typeof CompressionStream !== "undefined";
   const gzipSyncBuffer = syncApis?.gzipSyncBuffer && typeof CompressionStream !== "undefined";
-  const encodeBody = async (content: any) => {
+  const encodeBody = async (
+    content:
+      | { allData: any; lastSyncAt: DateValue | null | undefined }
+      | { allData: any; syncBufferID: string; lastSyncAt: DateValue | null | undefined },
+  ) => {
     const json = JSON.stringify(content);
     return gzipUpload ? gzipText(json) : json;
   };

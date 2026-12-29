@@ -6,11 +6,32 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Row } from "../../../shared/ui/Row.tsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import {
-  PublicChatSessionGateColumn,
-  PublicChatSessionMemberLoginButton,
-} from "./PublicChatGateElements.tsx";
+import { Button } from "../../../shared/ui/Button.tsx";
+import { Column } from "../../../shared/ui/Column.tsx";
+import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { ReactNode } from "react";
+
+function PublicChatSessionGateColumn(props: StackProps) {
+  return (
+    <Column
+      align="center"
+      justify="center"
+      gap="4"
+      textAlign="center"
+      px="6"
+      fill="white"
+      className="min-h-dvh"
+      {...props}
+    />
+  );
+}
+
+function PublicChatSessionMemberLoginButton(props: ButtonProps) {
+  return (
+    <Button scale="sm" tone="captionSlate" underline className="hover:text-slate-900" {...props} />
+  );
+}
 
 interface PublicChatGateProps {
   verifyURL: string;

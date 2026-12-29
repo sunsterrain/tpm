@@ -1,5 +1,7 @@
+import type { Folder } from "../../../shared/types";
 import { SidebarSectionTitle } from "./SidebarSectionTitle.tsx";
-import { FolderCategoryHeader } from "./FolderCategorySectionElements.tsx";
+import { Row } from "../../../shared/ui/Row.tsx";
+import type { ComponentProps } from "react";
 import { Text } from "../../../shared/ui/Text.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.tsx";
@@ -20,13 +22,33 @@ import { asArray } from "../../../shared/utils/data.ts";
 import { ExpandVerticalIcon } from "../../../shared/icons/ExpandVerticalIcon.tsx";
 import { CollapseVerticalIcon } from "../../../shared/icons/CollapseVerticalIcon.tsx";
 
+type FolderCategoryHeaderProps = Omit<ComponentProps<typeof Row>, "alwaysDark"> & {
+  alwaysDark: boolean;
+};
+
+function FolderCategoryHeader({ alwaysDark, ...props }: FolderCategoryHeaderProps) {
+  return (
+    <Row
+      justify="between"
+      rounded="lg"
+      pe="0.5"
+      className={
+        alwaysDark
+          ? "sm:hover:bg-white/10 sm:active:bg-white/15"
+          : "sm:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:sm:hover:bg-white/10 dark:sm:active:bg-white/15"
+      }
+      {...props}
+    />
+  );
+}
+
 interface FolderCategorySectionProps {
   setFolderCategoryExpanded: (
     nextStateOrUpdater: ((previousFolderCategoryExpanded: boolean) => boolean) | boolean,
   ) => void;
   resolvedSidebarTheme: string;
   folderCategoryExpanded: boolean;
-  visibleFolders: any[];
+  visibleFolders: Folder[];
   setFolderList: (nextFolderList: (previousFolderList: any) => any[]) => void;
   setNewFolderIDs: (value: (previousNewFolderIDs: string[]) => Set<string>) => void;
   folderList: unknown[];

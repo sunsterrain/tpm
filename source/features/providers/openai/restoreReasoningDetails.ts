@@ -1,3 +1,5 @@
+import type { CacheController } from "../../chat/generation/generatorTypes.ts";
+import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { ContentPart, Message } from "../../../shared/types";
 import { tryParseJson } from "../../../shared/utils/data.ts";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.ts";
@@ -9,8 +11,8 @@ export const restoreReasoningDetails = async ({
   blobStorageController,
 }: {
   messages: Message[];
-  cacheController: (value: any) => void;
-  blobStorageController: any;
+  cacheController?: CacheController;
+  blobStorageController?: BlobStorageController;
 }) => {
   const restoreMessageReasoning = async (message: any) => {
     const matchingMetaBlob = message.metaBlobs?.find(

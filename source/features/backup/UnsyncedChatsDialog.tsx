@@ -1,3 +1,4 @@
+import type { Chat } from "../../shared/types";
 import { ArrowUpIcon } from "../../shared/icons/ArrowUpIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
@@ -16,17 +17,46 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.tsx";
-import {
-  NewChatText,
-  UnsyncedChatsChatItem,
-  UnsyncedChatsList,
-} from "./UnsyncedChatsDialogElements.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
+import type { TextProps } from "../../shared/ui/Text.tsx";
 import type { Dispatch, SetStateAction } from "react";
+
+function UnsyncedChatsList(props: StackProps) {
+  return (
+    <Stack
+      layout="column"
+      overflow="yAuto"
+      className="max-h-[50vh] overflow-x-hidden -mx-2"
+      {...props}
+    />
+  );
+}
+
+function UnsyncedChatsChatItem(props: ButtonProps) {
+  return (
+    <Button
+      rounded="lg"
+      layout="plainRow"
+      padding="iconMd"
+      align="start"
+      group
+      spaceX="2"
+      className="hover:bg-gray-100 dark:hover:bg-gray-600"
+      {...props}
+    />
+  );
+}
+
+function NewChatText(props: TextProps) {
+  return <Text flex column fullWidth minZero {...props} />;
+}
 
 interface UnsyncedChatsDialogProps {
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
-  onChatSelected: (value: string) => void;
+  onChatSelected: (chat: Chat) => void;
   onExportChats: (chatIDs: string[]) => void;
 }
 

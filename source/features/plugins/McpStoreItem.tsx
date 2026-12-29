@@ -1,5 +1,7 @@
-import type { Plugin } from "../../shared/types"; import { Box } from "../../shared/ui/Box.tsx";
-import { McpsStoreItem, McpStoreItemTitle } from "./McpStoreElements.tsx";
+import type { Plugin } from "../../shared/types";
+import { Box } from "../../shared/ui/Box.tsx";
+import { Heading } from "../../shared/ui/Heading.tsx";
+import type { ComponentProps } from "react";
 import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { Row } from "../../shared/ui/Row.tsx";
 import { Stack } from "../../shared/ui/Stack.tsx";
@@ -9,6 +11,27 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { StoreInstallButton } from "./ui/StoreInstallButton.tsx";
 import { Trans } from "@lingui/react";
 import type { McpStoreServer } from "../../shared/types";
+
+function McpsStoreItem(props: ComponentProps<typeof SplitRow>) {
+  return (
+    <SplitRow
+      fullWidth
+      padding="4"
+      gap="2"
+      rounded="xl"
+      bordered
+      line="slate"
+      highlight="glass"
+      group
+      cursor="pointer"
+      {...props}
+    />
+  );
+}
+
+function McpStoreItemTitle(props: ComponentProps<typeof Heading>) {
+  return <Heading level={3} weight="semibold" scale="sm" lineClamp="2" {...props} />;
+}
 
 interface McpStoreItemProps {
   server: any;

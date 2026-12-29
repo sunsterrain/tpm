@@ -1,4 +1,5 @@
-import type { Plugin } from "../../shared/types"; import { Stack } from "../../shared/ui/Stack.tsx";
+import type { Plugin } from "../../shared/types";
+import { Stack } from "../../shared/ui/Stack.tsx";
 import {
   NoActiveServersNote,
   McpServersPluginsShortcutButton,
@@ -20,7 +21,7 @@ interface ActiveMcpServersProps {
   savedMCPConnectorDetails: any;
   url: string;
   allPlugins: Plugin[];
-  mcpAsPlugins: any[];
+  mcpAsPlugins: Plugin[];
   stopServer: (value: string) => void;
   saveAndStartServers: () => void;
 }

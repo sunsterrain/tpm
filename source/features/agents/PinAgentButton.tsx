@@ -1,4 +1,6 @@
-import { AgentPinToggle } from "./PinAgentButtonElements.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { AgentsCardPinButton } from "./StaticCategoryNavigationElements.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { isAgentPinned } from "./agents.ts";
 import { i18n } from "@lingui/core";
@@ -6,10 +8,28 @@ import { PinFilledIcon } from "../../shared/icons/PinFilledIcon.tsx";
 import { PinOutlineIcon } from "../../shared/icons/PinOutlineIcon.tsx";
 import type { Agent } from "../../shared/types";
 
+function AgentPinToggle({ pinned, ...props }: Omit<ButtonProps, "pinned"> & { pinned: boolean }) {
+  return (
+    <AgentsCardPinButton
+      className={joinClassNames(
+        "disabled:select-none",
+        pinned
+          ? "text-blue-500 opacity-100"
+          : "text-gray-400 hover:text-black dark:hover:text-white",
+      )}
+      {...props}
+    />
+  );
+}
+
 interface PinAgentButtonProps {
   character: Agent;
   characterSettings: Record<string, any>;
-  setCharacterSettings: (nextStateOrUpdater: Record<string, any> | ((previousState: Record<string, any>) => Record<string, any>)) => void;
+  setCharacterSettings: (
+    nextStateOrUpdater:
+      | Record<string, any>
+      | ((previousState: Record<string, any>) => Record<string, any>),
+  ) => void;
   handleUpdate: (character: Agent) => void;
   pinnedCharacterOrder: string[] | null;
   setPinnedCharacterOrder: (

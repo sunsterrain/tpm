@@ -1,4 +1,4 @@
-import type { UsageLimitRule } from "../../shared/types";
+import type { AssignedLimit } from "../../shared/types";
 import { AssignedLimitItem } from "./AssignedLimitItem.tsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
@@ -19,12 +19,12 @@ import { Stack } from "../../shared/ui/Stack.tsx";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
 interface AssignedLimitsProps {
-  limits: UsageLimitRule[];
+  limits: AssignedLimit[];
   setLimits: (
     fetchedLimits:
-      | ((previousLimits: UsageLimitRule[]) => any[])
-      | ((previousLimits: UsageLimitRule[]) => any)
-      | ((previousLimits: UsageLimitRule[]) => any[]),
+      | ((previousLimits: AssignedLimit[]) => any[])
+      | ((previousLimits: AssignedLimit[]) => any)
+      | ((previousLimits: AssignedLimit[]) => any[]),
   ) => void;
   disabled: boolean;
   orgUserGroups: any[];
@@ -88,7 +88,7 @@ export function AssignedLimits({
   }, []);
   const updateLimits = useCallback(
     (eventID?: boolean) => {
-      setLimits((previousLimits: UsageLimitRule[]) => [
+      setLimits((previousLimits: AssignedLimit[]) => [
         ...previousLimits,
         {
           id: uuidv4(),
@@ -169,7 +169,7 @@ export function AssignedLimits({
               loadLimits();
               setGroup(null as any);
               if ((group as any).forLimitID) {
-                setLimits((previousLimits: UsageLimitRule[]) =>
+                setLimits((previousLimits: AssignedLimit[]) =>
                   previousLimits.map((previousLimit: any) =>
                     previousLimit.id !== (group as any).forLimitID
                       ? previousLimit

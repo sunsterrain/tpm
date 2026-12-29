@@ -1,7 +1,11 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { ContentPart } from "../../../../shared/types";
 import { SYNCABLE_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
 
-export async function createPresignedURLsForAgentTrainingFiles(this: any, presignedURLs: any) {
+export async function createPresignedURLsForAgentTrainingFiles(
+  this: ModelResponseGenerator,
+  presignedURLs: any,
+) {
   if (!this.createPresignedBlobURLs || !presignedURLs?.trainingFiles?.length) return presignedURLs;
   let items = [];
   let hostedFiles = [];

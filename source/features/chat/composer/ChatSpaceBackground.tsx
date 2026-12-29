@@ -1,12 +1,14 @@
-import { PinnedMessagesDialog } from "./PinnedMessagesDialog.tsx";
+import { AppDialog } from "../../../shared/ui/Dialog.tsx";
+import { Trans } from "@lingui/react";
+import { PinnedMessages } from "./PinnedMessages.tsx";
 import { ViewedAgentDialog } from "./ViewedAgentDialog.tsx";
 import { ChatOutputSettingsDialog } from "./ChatOutputSettingsDialog.tsx";
-import { ToolCallDialog } from "./ToolCallDialog.tsx";
+import { ToolCallDetails } from "../conversation/ToolCallDetails.tsx";
 import { SelectedTextActions } from "./SelectedTextActions.tsx";
 import { SideChatList } from "./SideChatList.tsx";
 import { PromptPreviewDialog } from "./PromptPreviewDialog.tsx";
 import { ShareArtifactDialog } from "./ShareArtifactDialog.tsx";
-import { ChatResponseStatsDialog } from "./ChatResponseStatsDialog.tsx";
+import { ResponseStatsDialog } from "../conversation/ResponseStatsDialog.tsx";
 import {
   useWorkspaceOptions,
   useChatPageActions,
@@ -14,6 +16,7 @@ import {
   useComposerModel,
   useComposerDraft,
   useChatPanels,
+  useMessageActions,
 } from "./context/composerContexts.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { ModelSettingsDialog } from "../../models/ModelSettingsDialog.tsx";
@@ -25,7 +28,74 @@ import { ImageViewerDialog } from "../../attachments/AttachmentAndImageViewer.ts
 import { ChatComposerChatRightPanel } from "./ChatComposerChatRightPanel.tsx";
 import { ChatConversationColumn } from "./ChatConversationColumn.tsx";
 import { ChatModelInfoDialog } from "./ChatModelInfoDialog.tsx";
-import { ChatSpaceBackgroundCard, InputQueueDock } from "./ChatSpaceBackgroundElements.tsx";
+import {
+  ChatSpaceBackgroundCard,
+  InputQueueDock,
+  PinnedMessagesHeading,
+} from "./ChatSpaceBackgroundElements.tsx";
+
+/** What a plugin was asked and what it answered. */
+function ToolCallDialog() {
+  const { lookupPluginByCallParam } = useComposerModel();
+  const { getToolResultMessage } = useMessageActions();
+  const { openedToolCall, setOpenedToolCall } = useChatPanels();
+  return (
+    <AppDialog
+      data-element-id="chat-tool-call-detail-dialog"
+      open={openedToolCall}
+      setOpen={setOpenedToolCall}
+      size="xl"
+      position="top"
+    >
+      {openedToolCall ? (
+        <ToolCallDetails
+          toolCall={openedToolCall?.toolCall}
+          lookupPluginByCallParam={lookupPluginByCallParam}
+          getToolResultMessage={getToolResultMessage}
+        />
+      ) : null}
+    </AppDialog>
+  );
+}
+
+/** Tokens, cost and speed of one answer. */
+function ChatResponseStatsDialog() {
+  const { allowToShowCostEstimation } = useWorkspaceOptions();
+  const { getModelInfo } = useComposerModel();
+  const { responseInfo, setResponseInfo } = useChatPanels();
+  return (
+    <ResponseStatsDialog
+      open={!!responseInfo}
+      setOpen={(open) => {
+        if (!open) {
+          setResponseInfo(null);
+        }
+      }}
+      response={responseInfo}
+      modelInfo={responseInfo ? getModelInfo(responseInfo.model) : undefined}
+      showCostEstimation={allowToShowCostEstimation}
+    />
+  );
+}
+
+/** The pinned messages of the chat. */
+function PinnedMessagesDialog() {
+  const { messages } = useChatSession();
+  const { dialogs } = useChatPanels();
+  return (
+    <AppDialog
+      data-element-id="chat-pinned-messages-dialog"
+      open={dialogs.pinnedMessages.isOpen}
+      setOpen={dialogs.pinnedMessages.setOpen}
+      size="lg"
+    >
+      <PinnedMessagesHeading>
+        <Trans id="AURbCJ" /* Pinned Messages */ />
+      </PinnedMessagesHeading>
+      <PinnedMessages />
+    </AppDialog>
+  );
+}
 
 export function ChatSpaceBackground() {
   const { allowChangeModel, allowCustomModel, chatFeatures, orgModelSettings, systemModels } =

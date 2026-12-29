@@ -1,3 +1,4 @@
+import type { Plugin } from "../../shared/types";
 import { PluginImportConfirmation } from "./PluginImportConfirmation.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -24,7 +25,7 @@ interface PluginImportDialogProps {
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
   sharedPluginID?: string;
-  chatPlugins?: any[];
+  chatPlugins?: Plugin[];
   onImport?: () => void;
   orgPlugins?: any;
 }

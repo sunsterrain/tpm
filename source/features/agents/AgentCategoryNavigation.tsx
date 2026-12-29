@@ -1,3 +1,4 @@
+import type { Agent } from "../../shared/types";
 import { Root, Viewport } from "@radix-ui/react-scroll-area";
 import { Trans } from "@lingui/react";
 import { Column } from "../../shared/ui/Column.tsx";
@@ -10,7 +11,7 @@ import {
 } from "./StaticCategoryNavigationElements.tsx";
 
 interface AgentCategoryNavigationProps {
-  agentCategories: any[];
+  agentCategories: Agent[];
   selectedCategory: string;
   onSelect: (selectedCategory: string) => void;
 }

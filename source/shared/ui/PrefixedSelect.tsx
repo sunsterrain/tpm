@@ -1,8 +1,13 @@
 import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Text } from "./Text.tsx";
 import { Label } from "./Label.tsx";
-import { SelectSection } from "./SelectSection.tsx";
+import { Stack } from "./Stack.tsx";
+import type { StackProps } from "./Stack.tsx";
 import type { ChangeEventHandler, ComponentProps } from "react";
+
+function SelectSection(props: StackProps) {
+  return <Stack fullWidth minZero position="relative" growToFill {...props} />;
+}
 
 type PrefixedSelectProps = Omit<
   ComponentProps<"select">,

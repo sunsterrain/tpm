@@ -1,3 +1,4 @@
+import type { Memory } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 import type { Chat } from "../../../shared/types";
 import { useCallback, useMemo, useRef } from "react";
@@ -34,7 +35,7 @@ export function useWorkspaceData({
   viewArchivedChats: boolean;
 }) {
   const handleMemoryAction = useCallback(
-    ({ action, memory }: { action?: any; memory?: any } = {}) => {
+    ({ action, memory }: { action?: any; memory?: Memory } = {}) => {
       if (memory?.id) {
         if (action === "delete") {
           setDeletedMemoryIDs((previousDeletedMemoryIDs: string[]) => [

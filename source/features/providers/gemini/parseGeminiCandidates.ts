@@ -1,4 +1,4 @@
-import type { ContentPart } from "../../../shared/types";
+import type { ContentPart, GeminiResponse } from "../../../shared/types";
 import {
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_IDS,
@@ -55,7 +55,7 @@ function getGeminiPartType(part: ContentPart) {
   return Object.keys(part).find((partKey) => partKey !== "thoughtSignature") || "unknown";
 }
 
-export const parseGeminiCandidates = (parsed: any) => {
+export const parseGeminiCandidates = (parsed: GeminiResponse) => {
   const finishReason = parsed.candidates?.[0]?.finishReason;
   const metaBlobs: any[] = [];
   const parts = parsed.candidates?.[0]?.content?.parts || [];
@@ -243,7 +243,7 @@ export const parseGeminiCandidates = (parsed: any) => {
     finish:
       finishReason === "MAX_TOKENS"
         ? "length"
-        : ["SAFETY", "PROHIBITED_CONTENT"].includes(finishReason)
+        : ["SAFETY", "PROHIBITED_CONTENT"].includes(finishReason!)
           ? "incomplete"
           : finishReason,
     reasoning_content: thoughtText,

@@ -12,7 +12,25 @@ import { Trans } from "@lingui/react";
 import { BulkChatActions } from "../sidebar/BulkChatActions.tsx";
 import { ChatComposerSection } from "./ChatComposerSection.tsx";
 import { FloatingColumnFooter } from "../ui/FloatingColumnFooter.tsx";
-import { ChooseCharacterPrompt, ChooseCharacterText } from "./ChatConversationColumnElements.tsx";
+import { Box } from "../../../shared/ui/Box.tsx";
+import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
+function ChooseCharacterPrompt(props: StackProps) {
+  return <Box fullWidth layer="30" transition="all" duration="300" {...props} />;
+}
+
+function ChooseCharacterText(props: StackProps) {
+  return (
+    <Box
+      padding="4"
+      textAlign="center"
+      tone="captionGray"
+      fill="white"
+      className="dark:bg-gray-950"
+      {...props}
+    />
+  );
+}
 
 export function ChatConversationColumn() {
   const { requireSelectCharacterBeforeChat, contentWidth } = useWorkspaceOptions();

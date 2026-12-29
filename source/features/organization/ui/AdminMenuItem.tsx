@@ -1,6 +1,22 @@
 import { MenuItem } from "@headlessui/react";
-import { AdminMenuButton } from "./AdminMenuButton.tsx";
+import { Button } from "../../../shared/ui/Button.tsx";
 import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+
+function AdminMenuButton(props: ButtonProps) {
+  return (
+    <Button
+      rounded="md"
+      weight="medium"
+      layout="row"
+      fullWidth
+      scale="sm"
+      cursor="default"
+      wrap="nowrap"
+      noShrink
+      {...props}
+    />
+  );
+}
 
 /** One entry of the admin account menu, blue while focused. */
 export function AdminMenuItem(props: ButtonProps) {

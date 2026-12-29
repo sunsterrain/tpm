@@ -5,8 +5,27 @@ import { useSession } from "../../services/sync/Session.ts";
 import { Trans } from "@lingui/react";
 import { InitialSync } from "./InitialSync.tsx";
 import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { FirstSyncPopupSection, PutToBackgroundSection } from "./FirstSyncDialogElements.tsx";
+import { Stack } from "../../shared/ui/Stack.tsx";
+import type { StackProps } from "../../shared/ui/Stack.tsx";
 import type { MouseEvent } from "react";
+
+function FirstSyncPopupSection(props: StackProps) {
+  return <Stack px="6" py="8" pxSm="8" pySm="10" {...props} />;
+}
+
+function PutToBackgroundSection(props: StackProps) {
+  return (
+    <Stack
+      mt="8"
+      borderTop
+      line="grayFaint"
+      pt="5"
+      textAlign="center"
+      extraClassName="dark:border-gray-800"
+      {...props}
+    />
+  );
+}
 
 interface FirstSyncDialogProps {
   open: boolean;

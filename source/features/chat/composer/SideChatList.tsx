@@ -32,7 +32,7 @@ export function SideChatList() {
             );
           }}
           onClose={() => {
-            setSideChats((previousItems: any[]) =>
+            setSideChats((previousItems) =>
               previousItems.filter((previousItem) => previousItem.id !== sideChat.id),
             );
           }}

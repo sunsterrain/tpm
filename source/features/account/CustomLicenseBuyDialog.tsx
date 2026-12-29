@@ -8,9 +8,32 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.tsx";
 import { Box } from "../../shared/ui/Box.tsx";
 import { Text } from "../../shared/ui/Text.tsx";
-import { CustomLicenseBuyAnotherButton } from "./CustomLicenseBuyAnotherButton.tsx";
+import type { ButtonProps } from "../../shared/ui/Button.tsx";
 import type { LicensePayload } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+
+function CustomLicenseBuyAnotherButton(props: ButtonProps) {
+  return (
+    <Button
+      rounded="md"
+      weight="medium"
+      layout="inlineRow"
+      focusRing
+      transition="all"
+      scale="base"
+      padding="narrow"
+      border
+      tone="white"
+      line="transparent"
+      fill="greenStrong"
+      shadow="sm"
+      group
+      py="3"
+      className="focus:ring-indigo-500 hover:bg-green-500"
+      {...props}
+    />
+  );
+}
 
 interface CustomLicenseBuyDialogProps {
   open: boolean;

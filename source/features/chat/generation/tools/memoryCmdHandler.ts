@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import {
   runMemoryCommand,
   MEMORY_COMMAND_FUNCTION_ID,
@@ -6,7 +7,7 @@ import {
 import { tryParseJson } from "../../../../shared/utils/data.ts";
 
 export async function memoryCmdHandler(
-  this: any,
+  this: ModelResponseGenerator,
   { callID, params }: { callID: string; params: Record<string, any> },
 ) {
   try {
