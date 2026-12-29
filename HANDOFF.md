@@ -4,7 +4,7 @@
 
 How it was recovered: [docs/history/RECOVERY.md](docs/history/RECOVERY.md). What changed after that: [docs/history/UPDATES.md](docs/history/UPDATES.md) and [worklogchat.md](worklogchat.md). Old and new names: [docs/RENAMES.md](docs/RENAMES.md).
 
-Current tree: update 30, 2026-12-29. Fingerprint of `source/` (`node scripts/digest.mjs source`): `3c31c115b9cbb6e213b21ef8d97ab388a0f95b17c8895cfe755fe728857f8a56`.
+Current tree: update 32, 2026-12-29. Fingerprint of `source/` (`node scripts/digest.mjs source`): `2e0187e311f24bf146065f7066d2450ca2f598828f9a88dcf039bbd85c9c7cfd`.
 
 ## Run
 
@@ -115,7 +115,7 @@ The styles of `katex` and `react-tooltip` come from their packages. `source/page
 |---|---|
 | 1 to 5. Leftovers, styles, single-use components, texts, shared state and types | Done |
 | 6. Clean up files, setup and tests | Done |
-| 7. Riskier library swaps and upgrades | To do |
+| 7. Riskier library swaps and upgrades | Done: unused packages out, code highlighter upgraded (update 31), Markdown and formula packages upgraded (update 32) |
 | Service worker (see above) | To do, on its own |
 
 - **Fewer `any`.** About 3,800 uses are left. Type them from the root: one good type at the source fixes its users.

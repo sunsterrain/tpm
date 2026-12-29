@@ -2940,3 +2940,35 @@ User: all test passed, so continue
 Not built or opened in a browser here; the user runs `build` and `test-all`.
 
 Left: step 7 (library swaps and upgrades, unused packages) and the service worker on its own.
+
+## Update 31: unused packages out, code highlighter upgraded (step 7, first part)
+
+User: "it said all test passed, so continue".
+
+- Removed seven packages the app no longer uses: `@babel/runtime`, `@babel/generator`, `@floating-ui/react`, `prop-types`, `styled-jsx`, `tinycolor2`, `classnames`. The two files that still used `classnames` use a plain string or `joinClassNames`.
+- `react-syntax-highlighter` 15.6.6 to 16.1.2, which drops the old `prismjs` 1.27.0 with its known security issue. Drawn with both versions: 28 languages plus one unknown name, dark without line numbers and light with them. 52 of 58 results are identical. The other six (JavaScript, TypeScript, TSX) differ in class names, and a `+` in a regular expression has its own span. The first difference in each has the same colours. 20 more languages are coloured now, none are gone.
+- Nothing else changed version except the highlighter's own dependencies.
+
+Checks here: typecheck, orphans, architecture, props, calls, source audit, styles and 62 unit tests pass. Not built or opened in a browser; the user runs `build` and `test-all`.
+
+Next, the Markdown group, see update 32.
+
+`tar` 6 is reported as critical. It comes in through `canvas`, an optional package used only while installing, and `npm audit fix` cannot move it. It is not part of the built app.
+
+## Update 32: Markdown and formula packages upgraded (step 7, last part)
+
+User: "continue".
+
+- `react-markdown` 7 to 10, `remark-gfm` 3 to 4, `remark-breaks` 3 to 4, `remark-math` 5 to 6, `rehype-katex` 6 to 7. The type workaround for React 19 (`react-markdown.d.ts`) is gone.
+- One KaTeX version, 0.18.11, for the whole app (`overrides` in `package.json`), as in the original bundle. Until now the stylesheet was 0.18.11 while `rehype-katex` and `mermaid` drew with 0.16.47. 0.18 calls its classes `katex-base` and `katex-strut`, so those layout rules did not apply to our formulas. Now they do.
+- `shared/ui/Markdown.tsx` holds the app's rules, for the chat and for the page with the chat as HTML: addresses stay as written (the new version would drop embedded `data:` pictures), a line instead of the heading "Footnotes", and nothing drawn for content that is not text (the new version would throw).
+- `ElementDetailsPlugin` tells the chat's components which code is inline and where a list item stands; the new version no longer does. `FormulaPlugin` draws a formula inside its `span` or `div`, so the markup is as before, and a block marked `math` stays a code block.
+- New test: `tests/markdown.test.mjs` draws about 40 sample messages in five ways and compares them with `tests/fixtures/markdown.json`. The fixture was first recorded with the old packages. After an intended change: `UPDATE_MARKDOWN=1 node --test tests/markdown.test.mjs`.
+
+Differences from the old packages, all others identical: footnote markup (a footnote used twice has two arrows back), `%zz` in a link stays `%zz` instead of `%25zz`, and the class names in formulas.
+
+Checks here: typecheck, orphans, architecture, props, calls, source audit, styles and the unit tests pass, and the formula code bundles for a browser. Not built or opened in a browser; the user runs `build` and `test-all`.
+
+`npm audit` still reports `tar` (through `canvas`, only used while installing) and `postcss-selector-parser` (through Tailwind, only used while building). Neither is in the built app. The `parse5` and `katex` reports are gone.
+
+Left: the service worker, on its own, because it changes behaviour.

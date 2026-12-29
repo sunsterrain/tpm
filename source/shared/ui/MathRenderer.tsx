@@ -1,7 +1,6 @@
 import { tooltip } from "./tooltip.ts";
 import { RawContentPreview } from "./RawContentPreview.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import ReactMarkdown from "react-markdown";
 import {
   useEffect,
   useMemo,
@@ -13,6 +12,7 @@ import {
 import { joinClassNames } from "../utils/joinClassNames.ts";
 import { EyeFlatIcon, CopySolidIcon } from "../icons/libraryIcons.ts";
 import { CodeSlashIcon } from "../icons/CodeSlashIcon.tsx";
+import { Markdown } from "./Markdown.tsx";
 import { MarkdownMathDetector } from "../utils/MarkdownMathDetector.ts";
 
 import { CodeBlockButton } from "./buttons/CodeBlockButton.tsx";
@@ -62,8 +62,8 @@ function useMarkdownProps({ children, remarkPlugins, rehypePlugins }: UseMarkdow
     if (!mathContent.containsMath || mathPlugins) return;
     let isActive = true;
     if (!mathPluginsPromise) {
-      mathPluginsPromise = import("rehype-katex")
-        .then((rehypeKatex) => rehypeKatex.default)
+      mathPluginsPromise = import("../utils/FormulaPlugin.ts")
+        .then((module) => module.FormulaPlugin)
         .catch((error) => {
           mathPluginsPromise = undefined;
           throw error;
@@ -138,7 +138,7 @@ export const MathRenderer = (props: MathRendererProps) => {
   const [isCopied, setIsCopied] = useState(false);
   const [isRawShown, setIsRawShown] = useState(false);
   const renderedMarkdown = useMemo(
-    () => <ReactMarkdown {...markdownProps} components={components} />,
+    () => <Markdown {...markdownProps} components={components} />,
     [markdownProps, components],
   );
   const rawContentPreview = useMemo(

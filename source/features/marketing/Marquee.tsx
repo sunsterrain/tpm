@@ -1,4 +1,4 @@
-import classNames from "classnames";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import type { ComponentProps, ReactNode } from "react";
 
 type MarqueeProps = Omit<
@@ -25,12 +25,9 @@ export function Marquee({
   return (
     <div
       {...rest}
-      className={classNames(
+      className={joinClassNames(
         "group flex overflow-hidden p-2 marquee-container",
-        {
-          "flex-row": !vertical,
-          "flex-col": vertical,
-        },
+        vertical ? "flex-col" : "flex-row",
         className,
       )}
     >
@@ -38,12 +35,12 @@ export function Marquee({
         .fill(0)
         .map((item, index) => (
           <div
-            className={classNames("flex shrink-0 justify-around marquee-content", {
-              "marquee-horizontal": !vertical,
-              "marquee-vertical": vertical,
-              "hover-pause": pauseOnHover,
-              "marquee-reverse": reverse,
-            })}
+            className={joinClassNames(
+              "flex shrink-0 justify-around marquee-content",
+              vertical ? "marquee-vertical" : "marquee-horizontal",
+              pauseOnHover && "hover-pause",
+              reverse && "marquee-reverse",
+            )}
             key={index}
           >
             {children}

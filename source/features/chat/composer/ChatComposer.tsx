@@ -2,7 +2,6 @@ import type { ChatPage } from "./chatPage.ts";
 import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.tsx";
 import { useActivePromotion } from "../../marketing/useActivePromotion.ts";
-import "react-tooltip";
 import { useCallback, useEffect, useState } from "react";
 import { connectChatController } from "./actions/connectChatController.ts";
 import { useMessageTextGetters } from "./hooks/useMessageTextGetters.ts";

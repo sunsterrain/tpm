@@ -12,7 +12,7 @@ import { TableViewerDialog } from "../TableViewerDialog.tsx";
 
 import { languages, Highlight } from "../Highlight.tsx";
 
-import type { ComponentProps, ReactNode } from "react";
+import { Children, type ComponentProps, type ReactNode } from "react";
 
 type LocalInput = Omit<
   WithDefaults<ComponentProps<typeof TableViewerDialog>, "className" | "children">,
@@ -80,7 +80,7 @@ export const createMarkdownComponents = ({
       </div>
     ),
   li({ node, inline, className, children, ...rest }: LiInput) {
-    const domain = children && children[0];
+    const domain = Children.toArray(children)[0];
     const items = [];
     if (domain && typeof domain == "string") {
       if (
@@ -229,9 +229,10 @@ export const createMarkdownComponents = ({
           {children}
         </code>
       );
+    const code = Children.toArray(children).join("");
     const highlightLanguage = languages.includes(language) ? language : "text";
     return (
-      <CodeBlock code={children![0]} language={language} showOpenInCodePen={showOpenInCodePen}>
+      <CodeBlock code={code} language={language} showOpenInCodePen={showOpenInCodePen}>
         <Highlight
           language={highlightLanguage}
           customStyle={{
@@ -242,7 +243,7 @@ export const createMarkdownComponents = ({
           }}
           {...rest}
         >
-          {String(children).replace(/\n$/, "")}
+          {code.replace(/\n$/, "")}
         </Highlight>
       </CodeBlock>
     );

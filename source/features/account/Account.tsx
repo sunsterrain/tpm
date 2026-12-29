@@ -1,4 +1,3 @@
-import "react-tooltip";
 import { CloudSyncTabList } from "./CloudSyncTabList.tsx";
 import { handlePagehide, TRACKING_FIELD_CODES, TRACKING_EVENT_CODES } from "./accountHelpers.ts";
 import type { LicensePayload } from "../../shared/types";

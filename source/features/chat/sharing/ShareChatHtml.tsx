@@ -1,7 +1,7 @@
 import { CopyAndDownloadButtons } from "../../../shared/ui/CopyAndDownloadButtons.tsx";
 import { Trans } from "@lingui/react";
 import { getMessageText } from "../conversation/messageText.ts";
-import ReactMarkdown from "react-markdown";
+import { Markdown } from "../../../shared/ui/Markdown.tsx";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -14,7 +14,7 @@ function ShareChatHtml({ chatData }: { chatData?: any }) {
       .filter((message: Message) => message.type !== "clear-context")
       .map((message: Message) => {
         const role = message.role;
-        return `<b>${role.charAt(0).toUpperCase() + role.slice(1)}</b>: ${message.role === "assistant" ? renderToStaticMarkup(<ReactMarkdown remarkPlugins={[RemarkGfmRemarkGfm]}>{getMessageText(message.content)}</ReactMarkdown>) : getMessageText(message.content) || ""}<br/>`;
+        return `<b>${role.charAt(0).toUpperCase() + role.slice(1)}</b>: ${message.role === "assistant" ? renderToStaticMarkup(<Markdown remarkPlugins={[RemarkGfmRemarkGfm]}>{getMessageText(message.content)}</Markdown>) : getMessageText(message.content) || ""}<br/>`;
       })
       .join("<br/>");
   return (

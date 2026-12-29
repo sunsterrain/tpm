@@ -4,6 +4,7 @@ import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import RemarkMathRemarkMath from "remark-math";
 import { UnderlinePlugin } from "../ui/UnderlinePlugin.ts";
+import { ElementDetailsPlugin } from "./markdown/ElementDetailsPlugin.ts";
 import { createMarkdownComponents } from "./markdown/createMarkdownComponents.tsx";
 
 export const REMARK_PLUGINS = [
@@ -65,7 +66,7 @@ export const REMARK_PLUGINS = [
   },
 ];
 
-export const REHYPE_PLUGINS = [MarkdownMathDetector, UnderlinePlugin];
+export const REHYPE_PLUGINS = [ElementDetailsPlugin, MarkdownMathDetector, UnderlinePlugin];
 export const MARKDOWN_COMPONENTS = createMarkdownComponents({
   showOpenInCodePen: false,
 });
