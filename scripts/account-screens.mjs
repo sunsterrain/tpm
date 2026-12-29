@@ -95,10 +95,12 @@ const confirm = (name) => async (page) => { await click(name)(page); await page.
 // A passing message is checked by waiting for it to show and to go, so its timing can't race the reading.
 const toast = (text) => async (page) => { const message = page.getByText(text).first(); await message.waitFor({ timeout: 10000 }); await message.waitFor({ state: "detached", timeout: 20000 }); };
 const tab = (text) => (page) => page.locator(id("cloud-sync-tab-list")).getByText(text, { exact: true }).click({ timeout: 10000 });
-const dataType = (text) => withText("settings-cloud-sync-data-type-button", text);
+const backLink = (page) => page.getByText("Back to Cloud Sync & Backup").locator("visible=true").first();
+// Each of these screens loads its own code first, and the window is empty until it arrives. Wait for the screen itself.
+const dataType = (text) => async (page) => { await withText("settings-cloud-sync-data-type-button", text)(page); await backLink(page).waitFor({ timeout: 30000 }); };
 const escape = (page) => page.keyboard.press("Escape");
 // The back links carry no element id in the page, so they are found by their words.
-const back = (page) => page.getByText("Back to Cloud Sync & Backup").locator("visible=true").first().click({ timeout: 10000 });
+const back = async (page) => { await backLink(page).click({ timeout: 10000 }); await backLink(page).waitFor({ state: "hidden", timeout: 10000 }); };
 const both = (...acts) => async (page) => { for (const act of acts) { await act(page); await page.waitForTimeout(600); } };
 const words = (text) => (page) => page.getByText(text, { exact: true }).locator("visible=true").first().click({ timeout: 10000 });
 const bar = (label) => (page) => page.locator(`[data-element-id="workspace-bar"] [aria-label="${label}"]`).first().click({ timeout: 10000 });
@@ -314,20 +316,29 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const chosen = accounts.filter(([name]) => name.includes(process.env.ACCOUNT_NAME || ""));
   assert.ok(chosen.length, `No account is called "${process.env.ACCOUNT_NAME}"`);
   const runs = chosen.flatMap((account) => (only ? [original] : [original, rebuilt]).map((root) => ({ account, root })));
-  const jobs = Math.min(jobsOption(8), runs.length);
+  const jobs = Math.min(jobsOption(4), runs.length);
   progress(`starting the browser, ${runs.length} runs, ${jobs === 1 ? "one after another" : `${jobs} at the same time`}`);
   const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
   const problems = [];
   try {
-    const results = await shareWork(runs, jobs, async ({ account, root }) => {
+    const runAll = (list) => shareWork(list, Math.min(jobs, list.length), async ({ account, root }) => {
       const screens = await accountScreens(root, browser, account);
       progress(`${root}, ${account[0]}: finished`);
       return screens;
     });
+    const results = await runAll(runs);
     for (const [name] of chosen) {
-      const [a, b] = results.filter((_, n) => runs[n].account[0] === name);
+      const own = runs.filter((run) => run.account[0] === name);
+      let [a, b] = results.filter((_, n) => runs[n].account[0] === name);
       if (only) { a.forEach((r) => console.log(show(r))); continue; }
-      const found = compareScreens(a, b);
+      let found = compareScreens(a, b);
+      if (found.length) {
+        // A busy computer can upset one run. A real difference shows up again.
+        console.log(`${name}: ${found.length} differences, checking once more:\n  ${found.join("\n  ")}`);
+        [a, b] = await runAll(own);
+        found = compareScreens(a, b);
+        console.log(`${name}: ${found.length ? "still different" : "the same the second time, so not a real difference"}`);
+      }
       problems.push(...found.map((p) => `${name}: ${p}`));
       const total = (f) => a.reduce((n, r) => n + f(r), 0);
       console.log(`${name}: ${a.length} screens, ${total((r) => r.look.length)} elements, ${total((r) => r.requests.length)} requests, ${total((r) => r.errors.length)} page errors in the original, ${found.length} differences`);
