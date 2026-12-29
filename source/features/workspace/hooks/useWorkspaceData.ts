@@ -1,5 +1,7 @@
+import type { WorkspaceChatState } from "./useWorkspaceChatState.ts";
+import type { WorkspaceAccount } from "./useWorkspaceAccount.ts";
 import type { Memory, Chat } from "../../../shared/types";
-import { type Dispatch, type SetStateAction, useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { removeMemory, upsertMemory } from "../../agents/MemoryCommandRuntime.ts";
 import { hueToColor, getHueBackgroundColor } from "../../../shared/utils/colors.ts";
 import { normalizeChats } from "../../chat/history/chatListHelpers.ts";
@@ -8,30 +10,24 @@ import { uniqueTagsByName } from "../../../shared/utils/data.ts";
 import { captureException } from "@sentry/browser";
 
 export function useWorkspaceData({
+  chatState,
+  account,
   setDeletedMemoryIDs,
-  chatStoreRef,
   isDarkMode,
-  scheduleSync,
-  setChatUniqeTags,
-  setChats,
-  setChatsLoaded,
   setUserMemories,
   sidebarColorHue,
-  viewArchivedChats,
 }: {
+  chatState: WorkspaceChatState;
+  account: WorkspaceAccount;
   setDeletedMemoryIDs: (
     nextStateOrUpdater: string[] | ((previousState: string[]) => string[]),
   ) => void;
-  chatStoreRef: { current: any };
   isDarkMode: boolean;
-  scheduleSync: () => void;
-  setChatUniqeTags: (value: { name: string }[]) => void;
-  setChats: Dispatch<SetStateAction<Chat[]>>;
-  setChatsLoaded: (value: boolean) => void;
   setUserMemories: (value: any) => void;
   sidebarColorHue: number;
-  viewArchivedChats: boolean;
 }) {
+  const { chatStoreRef, setChatUniqeTags, setChats, setChatsLoaded, viewArchivedChats } = chatState;
+  const { scheduleSync } = account;
   const handleMemoryAction = useCallback(
     ({ action, memory }: { action?: any; memory?: Memory } = {}) => {
       if (memory?.id) {
@@ -87,7 +83,7 @@ export function useWorkspaceData({
     [sidebarColorHue, isDarkMode],
   );
   const verifyLicenseKeyRef = useRef(() => {});
-  const mergeUpdatedChats = useCallback((updatedChats: Chat[]) => {
+  const mergeUpdatedChats = useCallback((updatedChats: Record<string, Chat>) => {
     if (updatedChats) {
       setChats((previousChats: any[]) =>
         previousChats.map((previousChat) => {

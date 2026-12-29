@@ -1,13 +1,12 @@
-import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
+import { useWorkspace } from "./WorkspaceContext.ts";
+import { useStableObject } from "../../shared/hooks/useStableObject.ts";
 import { ChatSidebar } from "../chat/sidebar/ChatSidebar.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 /** The list of chats, wired to the workspace state. */
 export function WorkspaceChatSidebar({
-  workspace,
   setSidebarOpen,
 }: {
-  workspace: ChatWorkspaceView;
   setSidebarOpen: Dispatch<SetStateAction<boolean>>;
 }) {
   const {
@@ -32,52 +31,52 @@ export function WorkspaceChatSidebar({
     setViewArchivedChats,
     cloudTokenPayload,
     findCharacterByID,
-  } = workspace;
+  } = useWorkspace();
+  const chatActions = useStableObject({
+    searchChats: workspaceActions.handleSearchChats,
+    moveChatsToFolder: workspaceActions.moveChatsToFolder,
+    onArchiveChat: chatItemActions.archiveChat,
+    onArchiveMultipleChats: workspaceSession.chatActions.archiveChats,
+    onUnarchiveChat: chatItemActions.unarchiveChat,
+    onUnarchiveMultipleChats: chatItemActions.unarchiveChats,
+    onDeleteChats: workspaceSession.chatActions.handleDeleteChatsByIDs,
+    onEditChatTitle: chatItemActions.renameChat,
+    onNewChatRequested: workspaceSession.chatActions.handleNewChatRequested,
+    onCreateNewChatInFolder: workspaceSession.chatActions.startChatInFolder,
+    onChatSelected: workspaceSession.openChat,
+    onToggleFavorite: chatItemActions.handleToggleFavorite,
+    onUpdateChatTags: chatItemActions.updateChatTags,
+    onDuplicateChat: workspaceSession.chatActions.duplicateChat,
+    onProfileClick: chatItemActions.handleProfileClick,
+    onExportChats: workspaceActions.handleExportChats,
+    onProjectSettingsClick: setCurrentOpenProjectSettingsPopup,
+    onOpenShareChatPopup: workspaceActions.updateChatID,
+    getAgentByID: findCharacterByID,
+  });
+  const account = useStableObject({
+    setOpenDecrypt: setIsDecryptKeysDialogOpen,
+    setOpenAPIKeysPopup: setOpenAPIKeysPopup,
+    setOpenCloudLoginPopup: setOpenCloudLoginPopup,
+    licenseVerified: licenseVerified,
+    setOpenBuy: setOpenBuy,
+    licensePlan: licensePayload?.payload?.plan,
+    cloudTokenPayload: cloudTokenPayload,
+    onReviewUnsyncedChats: chatItemActions.openUnsyncedChatsDialog,
+    setOpenSecurityPopup: openAccountSecurity,
+  });
   return (
     <ChatSidebar
-      setOpenSecurityPopup={openAccountSecurity}
-      chatID={chatID}
       chats={chats}
       syncFailureReasonByChatID={unsyncedReasonByChat}
-      searchChats={workspaceActions.handleSearchChats}
-      moveChatsToFolder={workspaceActions.moveChatsToFolder}
       chatsLoaded={chatsLoaded}
-      onArchiveChat={chatItemActions.archiveChat}
-      onArchiveMultipleChats={workspaceSession.chatActions.archiveChats}
-      onUnarchiveChat={chatItemActions.unarchiveChat}
-      onUnarchiveMultipleChats={chatItemActions.unarchiveChats}
-      onDeleteChats={workspaceSession.chatActions.handleDeleteChatsByIDs}
-      onEditChatTitle={chatItemActions.renameChat}
-      onUpdateChatTags={chatItemActions.updateChatTags}
-      onDuplicateChat={workspaceSession.chatActions.duplicateChat}
-      onNewChatRequested={workspaceSession.chatActions.handleNewChatRequested}
-      onCreateNewChatInFolder={workspaceSession.chatActions.startChatInFolder}
-      onChatSelected={workspaceSession.openChat}
+      chatID={chatID}
       setSidebarOpen={setSidebarOpen}
-      setOpenBuy={setOpenBuy}
       hostConfig={hostConfig}
-      onToggleFavorite={chatItemActions.handleToggleFavorite}
       globalLoading={globalLoading}
-      onProfileClick={chatItemActions.handleProfileClick}
-      onExportChats={workspaceActions.handleExportChats}
-      setOpenDecrypt={setIsDecryptKeysDialogOpen}
-      setOpenAPIKeysPopup={setOpenAPIKeysPopup}
-      licenseVerified={licenseVerified}
-      licensePlan={licensePayload?.payload?.plan}
-      setOpenCloudLoginPopup={setOpenCloudLoginPopup}
-      onProjectSettingsClick={setCurrentOpenProjectSettingsPopup}
-      onOpenShareChatPopup={workspaceActions.updateChatID}
-      showBuyButton={workspaceSession.isLicenseRequired}
-      showLicenseUpgradeButton={
-        hostConfig.hosted
-          ? hostConfig.requireLicenseKey
-          : licenseVerified === true && licensePayload?.payload?.plan !== "premium"
-      }
       viewArchivedChats={viewArchivedChats}
       setViewArchivedChats={setViewArchivedChats}
-      cloudTokenPayload={cloudTokenPayload}
-      onReviewUnsyncedChats={chatItemActions.openUnsyncedChatsDialog}
-      getAgentByID={findCharacterByID}
+      chatActions={chatActions}
+      account={account}
     />
   );
 }

@@ -408,3 +408,6 @@ export function useOrganizationSignIn({
     handleCloudLoginCaptchaError,
   };
 }
+
+/** Everything the login screens share: what was typed, which step is open and how to continue. */
+export type OrganizationSignIn = ReturnType<typeof useOrganizationSignIn>;

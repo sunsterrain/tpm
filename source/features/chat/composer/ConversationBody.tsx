@@ -9,6 +9,7 @@ import {
   useChatPanels,
 } from "./context/composerContexts.ts";
 
+import { useStableObject } from "../../../shared/hooks/useStableObject.ts";
 import { MessageHistory } from "../conversation/MessageHistory.tsx";
 
 import { AgentWelcomeMessage } from "./AgentWelcomeMessage.tsx";
@@ -45,7 +46,6 @@ export function ConversationBody() {
     assistantTitle,
     fallbackCharacter,
     findCharacterByID,
-    modelInfo,
     fallbackModel,
     getModelInfo,
     lookupPluginByCallParam,
@@ -83,6 +83,60 @@ export function ConversationBody() {
   } = useMessageSelection();
   const { artifactVersions, selectArtifact, pinArtifacts, setPinArtifacts } = useChatPanels();
 
+  const historyModels = useStableObject({
+    model: fallbackModel,
+    character: fallbackCharacter,
+    allPlugins,
+    installedModels,
+    getModelInfo,
+    findCharacterByID,
+    lookupPluginByCallParam,
+  });
+  const historyDisplay = useStableObject({
+    chatFeatures,
+    showPlayButton,
+    audioEnabled: isTextToSpeechEnabled,
+    showKnowledgeBaseResults,
+    showOpenInCodePen,
+    showMultiResponseInfo: canShowMultiResponseInfo,
+  });
+  const historyArtifacts = useStableObject({
+    artifactsPinned: pinArtifacts,
+    setArtifactsPinned: setPinArtifacts,
+    artifactVersions,
+    selectArtifact,
+    onShareArtifact: isAnonymousUser ? undefined : shareArtifact,
+  });
+  const historySelection = useStableObject({
+    selectMode,
+    selectedMessageUUIDs,
+    setSelectedMessageUUIDs,
+    onToggleSelectMode: canSelectMessages ? toggleSelectMode : undefined,
+  });
+  const historyMessageActions = useStableObject({
+    onDeleteMessage: deleteMessage,
+    onEditMessage: startEditingMessage,
+    onPinMessage: togglePinnedMessage,
+    onForkChat: forkChat,
+    onSpeechSettingClick,
+    onWebSearchSourcesClick: handleWebSearchSourcesClick,
+    onRegenerateMessage: regenerateMessage,
+    onRegenerateResponseMessage: regenerateResponseReply,
+    onSetMessageThreadIndex: setMessageThreadIndex,
+    onExcludeFromContext: excludeFromContext,
+    onToolCallClick: openToolCall,
+    getToolResultMessage,
+  });
+  const historyResponseActions = useStableObject({
+    getGeneratorByResponseID: getActiveGenerator,
+    onDeleteResponseItem: removeResponseItem,
+    onAddFinalizeResponseClicked: combineResponses,
+    onAddNewResponseClicked: addModelResponse,
+    onResponseReplied: replyToResponse,
+    onShowResponseInfo: showResponseInfo,
+    setPrimaryResponse: choosePrimaryResponse,
+  });
+
   return (
     <div
       className="flex-grow overflow-y-auto overflow-x-hidden w-full min-h-0 custom-scrollbar"
@@ -98,7 +152,6 @@ export function ConversationBody() {
                 welcomeMessage={welcomeMessage}
                 index={index}
                 renderAvatar={renderAvatar}
-                modelInfo={modelInfo}
                 fallbackModel={fallbackModel}
                 handleWebSearchSourcesClick={handleWebSearchSourcesClick}
                 isTextToSpeechEnabled={isTextToSpeechEnabled}
@@ -113,54 +166,18 @@ export function ConversationBody() {
           messages={messages}
           loading={loading}
           deltaMessage={deltaMessage}
-          model={fallbackModel}
-          modelInfo={modelInfo}
           renderAvatar={renderAvatar}
-          character={fallbackCharacter}
-          allPlugins={allPlugins}
-          installedModels={installedModels}
-          chatScrollerRef={chatMessagesScrollerRef}
-          chatFeatures={chatFeatures}
+          assistantTitle={assistantTitle}
           editingIndex={editingIndex}
           highlightedMessageIndex={highlightedMessageIndex}
           matchedResponseID={searchTarget?.matchedResponseID}
-          showPlayButton={showPlayButton}
-          audioEnabled={isTextToSpeechEnabled}
-          artifactsPinned={pinArtifacts}
-          artifactVersions={artifactVersions}
-          showKnowledgeBaseResults={showKnowledgeBaseResults}
-          showOpenInCodePen={showOpenInCodePen}
-          assistantTitle={assistantTitle}
-          selectMode={selectMode}
-          selectedMessageUUIDs={selectedMessageUUIDs}
-          setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-          onToggleSelectMode={canSelectMessages ? toggleSelectMode : undefined}
-          getGeneratorByResponseID={getActiveGenerator}
-          getModelInfo={getModelInfo}
-          findCharacterByID={findCharacterByID}
-          lookupPluginByCallParam={lookupPluginByCallParam}
-          onDeleteMessage={deleteMessage}
-          onEditMessage={startEditingMessage}
-          onPinMessage={togglePinnedMessage}
-          onDeleteResponseItem={removeResponseItem}
-          onAddFinalizeResponseClicked={combineResponses}
-          onAddNewResponseClicked={addModelResponse}
-          onResponseReplied={replyToResponse}
-          onWebSearchSourcesClick={handleWebSearchSourcesClick}
-          onForkChat={forkChat}
-          onSpeechSettingClick={onSpeechSettingClick}
-          onRegenerateMessage={regenerateMessage}
-          onRegenerateResponseMessage={regenerateResponseReply}
-          onSetMessageThreadIndex={setMessageThreadIndex}
-          onExcludeFromContext={excludeFromContext}
-          onToolCallClick={openToolCall}
-          getToolResultMessage={getToolResultMessage}
-          onShowResponseInfo={showResponseInfo}
-          showMultiResponseInfo={canShowMultiResponseInfo}
-          setPrimaryResponse={choosePrimaryResponse}
-          selectArtifact={selectArtifact}
-          setArtifactsPinned={setPinArtifacts}
-          onShareArtifact={isAnonymousUser ? undefined : shareArtifact}
+          chatScrollerRef={chatMessagesScrollerRef}
+          models={historyModels}
+          display={historyDisplay}
+          artifacts={historyArtifacts}
+          selection={historySelection}
+          messageActions={historyMessageActions}
+          responseActions={historyResponseActions}
         />
       </div>
       <div

@@ -1,34 +1,35 @@
-import { type Dispatch, useCallback, useRef, useEffect } from "react";
+import type { WorkspaceDialogs } from "./useWorkspaceDialogState.ts";
+import type { WorkspaceLicense } from "./useWorkspaceLicenseState.ts";
+import type { WorkspaceAccount } from "./useWorkspaceAccount.ts";
+import { useCallback, useRef, useEffect } from "react";
 import { verifyLicenseToken } from "../../account/license.ts";
 import { verifyLicense as requestLicenseVerification } from "../actions/verifyLicense.ts";
 import type { HostConfig } from "../../../shared/types";
 
 /** Checks the license key with the server, once an hour and when the user comes back. */
 export function useLicenseCheck({
-  setLastVerifiedToken,
-  setLicensePayload,
+  dialogs,
+  license,
+  account,
   serverHostConfig,
-  user,
-  setLicenseVerified,
-  lastVerifiedToken,
-  setIsServerLicenseExpired,
-  setIsLicenseKeyDialogOpen,
-  setLicenseError,
-  setLicenseKey,
-  licenseKey,
 }: {
-  setLastVerifiedToken: (nextStateOrUpdater: any) => void;
-  setLicensePayload: Dispatch<any>;
+  dialogs: WorkspaceDialogs;
+  license: WorkspaceLicense;
+  account: WorkspaceAccount;
   serverHostConfig: HostConfig;
-  user: Record<string, any> | undefined | null;
-  setLicenseVerified: (value: boolean) => void;
-  lastVerifiedToken: string | Uint8Array<ArrayBufferLike>;
-  setIsServerLicenseExpired: (value: boolean) => void;
-  setIsLicenseKeyDialogOpen: (value: boolean) => void;
-  setLicenseError: (value: string) => void;
-  setLicenseKey: (nextStateOrUpdater: string | ((previousState: string) => string)) => void;
-  licenseKey: string;
 }) {
+  const { setIsLicenseKeyDialogOpen } = dialogs;
+  const {
+    setLastVerifiedToken,
+    setLicensePayload,
+    setLicenseVerified,
+    lastVerifiedToken,
+    setIsServerLicenseExpired,
+    setLicenseError,
+    setLicenseKey,
+    licenseKey,
+  } = license;
+  const { user } = account;
   const applyLicenseToken = async (lastVerifiedToken: string | Uint8Array<ArrayBufferLike>) => {
     setLastVerifiedToken(lastVerifiedToken);
     setLicensePayload(await verifyLicenseToken(lastVerifiedToken));

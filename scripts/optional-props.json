@@ -24,7 +24,6 @@
   "CharacterSummary botAvatar",
   "CharacterSummary collapseArtifacts",
   "CharacterSummary overrideUserAvatar",
-  "CharacterSummary shouldShowInteractiveHTML",
   "CharacterSummary showKnowledgeBaseResults",
   "CharacterSummary showOpenInCodePen",
   "CloudStorageLimitDialog onContinueWithoutSync",

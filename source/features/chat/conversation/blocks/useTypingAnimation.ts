@@ -6,7 +6,7 @@ export function useTypingAnimation({
   messageText,
   setTypedText,
 }: {
-  animateCharacters: boolean;
+  animateCharacters?: boolean;
   messageText: string;
   setTypedText: (value: any) => void;
 }) {

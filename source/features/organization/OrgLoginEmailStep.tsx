@@ -1,3 +1,5 @@
+import type { HostConfig } from "../../shared/types";
+import type { OrganizationSignIn } from "./useOrganizationSignIn.ts";
 import { ExclamationIcon } from "../../shared/icons/ExclamationIcon.tsx";
 import { UnverifiedOrganizationNotice } from "./UnverifiedOrganizationNotice.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -10,72 +12,60 @@ import { Trans } from "@lingui/react";
 import { BackArrowIcon } from "./ui/BackArrowIcon.tsx";
 
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
-import type { Dispatch, MouseEvent, ReactNode, RefObject, SetStateAction } from "react";
 
 interface OrgLoginEmailStepProps {
-  email: string;
-  setEmail: Dispatch<SetStateAction<string>>;
-  emailInputRef: RefObject<any>;
-  useAltLogin: boolean;
-  setUseAltLogin: Dispatch<SetStateAction<boolean>>;
-  passkeySignIn: {
-    available: boolean;
-    signingIn: boolean;
-    error: string;
-    signInWithPasskey: () => Promise<void>;
-    clearError: () => void;
-  };
-  signingIn: boolean;
-  isSubmitting: boolean;
+  hostConfig: HostConfig;
   allowChangeEmail: boolean;
-  cancelQueuedSend: () => void;
-  requestLoginEmail: () => void;
-  isCaptchaRequired: boolean;
-  handleCloudLoginCaptchaVerify: (token: string) => void;
-  handleCloudLoginCaptchaOff: () => void;
-  handleCloudLoginCaptchaError: () => void;
-  refreshKey: number;
-  unverifiedOrg: any;
-  onResendVerification: (event: MouseEvent<any>) => void;
-  loginErrorMessage: ReactNode;
-  isBusy: boolean;
-  isQueued: boolean;
-  hasCaptchaError: boolean;
-  message: ReactNode;
-  emailLoginRequested: boolean;
-  setEmailLoginRequested: Dispatch<SetStateAction<boolean>>;
-  setLoginFailure: (value: string) => void;
+  signIn: OrganizationSignIn;
 }
 
 /** Asks for the email address and sends the login code, or signs in with a passkey. */
 export function OrgLoginEmailStep({
-  email,
-  setEmail,
-  emailInputRef,
-  useAltLogin,
-  setUseAltLogin,
-  passkeySignIn,
-  signingIn,
-  isSubmitting,
+  hostConfig,
   allowChangeEmail,
-  cancelQueuedSend,
-  requestLoginEmail,
-  isCaptchaRequired,
-  handleCloudLoginCaptchaVerify,
-  handleCloudLoginCaptchaOff,
-  handleCloudLoginCaptchaError,
-  refreshKey,
-  unverifiedOrg,
-  onResendVerification,
-  loginErrorMessage,
-  isBusy,
-  isQueued,
-  hasCaptchaError,
-  message,
-  emailLoginRequested,
-  setEmailLoginRequested,
-  setLoginFailure,
+  signIn,
 }: OrgLoginEmailStepProps) {
+  const {
+    loginFailure,
+    setLoginFailure,
+    email,
+    setEmail,
+    isCaptchaRequired,
+    refreshKey,
+    hasCaptchaError,
+    updateTurnstileSkipped,
+    handleCaptchaToken,
+    isVerifyingCode,
+    useAltLogin,
+    setUseAltLogin,
+    emailLoginRequested,
+    setEmailLoginRequested,
+    unverifiedOrg,
+    isSubmitting,
+    emailInputRef,
+    passkeySignIn,
+    resendVerificationEmail,
+    emailRef,
+    isQueued,
+    requestSend,
+    cancelQueuedSend,
+    handleCloudLoginCaptchaError,
+  } = signIn;
+  const signingIn = isVerifyingCode || passkeySignIn.signingIn;
+  const loginErrorMessage = loginFailure || passkeySignIn.error;
+  const allowPublicUse = hostConfig.allowPublicUse && hostConfig.publicModeAllowSignUp;
+  let message = <Trans id="Login with email" />;
+  if (isQueued) {
+    message = <Trans id="Verifying…" />;
+  } else if (allowPublicUse) {
+    message = <Trans id="Login / Signup" />;
+  }
+  const requestLoginEmail = () => {
+    if (email) {
+      emailRef.current = email;
+      requestSend();
+    }
+  };
   return (
     <div>
       {useAltLogin ? (
@@ -113,8 +103,8 @@ export function OrgLoginEmailStep({
       {isCaptchaRequired ? (
         <div className="my-3">
           <CloudLoginCaptcha
-            onVerify={handleCloudLoginCaptchaVerify}
-            onOff={handleCloudLoginCaptchaOff}
+            onVerify={handleCaptchaToken}
+            onOff={updateTurnstileSkipped}
             onError={handleCloudLoginCaptchaError}
             refreshKey={refreshKey}
           />
@@ -123,7 +113,7 @@ export function OrgLoginEmailStep({
       {unverifiedOrg ? (
         <UnverifiedOrganizationNotice
           unverifiedOrg={unverifiedOrg}
-          onResendVerification={onResendVerification}
+          onResendVerification={resendVerificationEmail}
           isSubmitting={isSubmitting}
         />
       ) : null}
@@ -138,7 +128,7 @@ export function OrgLoginEmailStep({
       ) : null}
       <div className="mt-4">
         <ThemedButton
-          loading={isBusy || isQueued}
+          loading={isVerifyingCode || isQueued}
           data-element-id="org-login-send-email-button"
           className="w-full !text-sm !h-11"
           theme="slate"

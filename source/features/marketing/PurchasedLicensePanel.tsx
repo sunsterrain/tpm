@@ -76,12 +76,7 @@ export function PurchasedLicensePanel({
               }}
             />
           </div>
-          {isPaidLicensePlan ? (
-            <UpgradeLicenseButton
-              // @ts-expect-error passed by the site, not used by the button
-              licensePayload={licensePayload}
-            />
-          ) : null}
+          {isPaidLicensePlan ? <UpgradeLicenseButton /> : null}
         </div>
       ) : null}
       <ThemedButton

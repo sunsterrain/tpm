@@ -85,7 +85,7 @@ interface ChatBase {
   character?: AgentSummary | null;
   chatTitle?: string;
   preview?: string;
-  tags?: string[];
+  tags?: { id: string; name: string }[];
   folderID?: string | null;
   createdAt?: DateValue;
   updatedAt?: DateValue;

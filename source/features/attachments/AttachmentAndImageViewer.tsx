@@ -1,39 +1,46 @@
+import type { ComponentProps, MouseEventHandler, ReactNode, KeyboardEvent } from "react";
+import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
+import { DownloadIcon } from "../../shared/icons/DownloadIcon.tsx";
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
+import { MinusIcon } from "../../shared/icons/MinusIcon.tsx";
+import { Transition, Dialog } from "@headlessui/react";
+import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
+import { Trans, useLingui } from "@lingui/react";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
+import { FullScreenViewerPanel } from "../../shared/ui/layout/FullScreenViewerPanel.tsx";
+import { ViewerDialogHeader } from "../../shared/ui/layout/ViewerDialogHeader.tsx";
+import { ViewerDialogTitle } from "../../shared/ui/text/ViewerDialogTitle.tsx";
 import { zoomAtPoint, getDistance, getMidpoint } from "./imageViewerMath.ts";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AttachmentPreviewItem } from "./AttachmentPreviewItem.tsx";
 import { UploadProgressTile } from "./UploadProgressTile.tsx";
-
-import { CollapseDiagonalIcon } from "../../shared/icons/CollapseDiagonalIcon.tsx";
-
-import { ImageViewerDialogView } from "./ImageViewerDialog.tsx";
 import { AttachmentItem } from "./AttachmentItem.tsx";
-import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type MouseEventHandler,
-  type ReactNode,
-} from "react";
-import { AttachmentBlobUrlHook, useAttachmentBlobUrl } from "./AttachmentBlobUrlHook.tsx";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { AttachmentBlobUrlHook } from "./AttachmentBlobUrlHook.tsx";
 import { estimatePromptCostUSD } from "../models/modelPricing.ts";
 import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.ts";
 import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilities.ts";
-
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { useImageViewerGestures } from "./useImageViewerGestures.ts";
 import type { Attachment, ContentPart, Model } from "../../shared/types";
+import { useImageViewerDialog, downloadImage } from "./useImageViewerDialog.ts";
+import type { ImageViewerDialogProps } from "./useImageViewerDialog.ts";
+
+function ImageStage(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center flex-1 relative p-2 sm:p-6 overflow-hidden min-h-0 duration-200 select-none touch-none pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
+      {...props}
+    />
+  );
+}
 
 const AttachmentRegistryContext = createContext({
   attachmentRegistry: {},
 });
 
 export const useAttachmentViewer = () => useContext(AttachmentRegistryContext);
+
 interface AttachmentViewerProviderProps {
   attachmentRegistry: Record<string, Attachment> | undefined;
   onViewAttachment?: (value: { attachment: Attachment }) => void;
@@ -63,20 +70,6 @@ export function AttachmentViewerProvider({
 }
 
 const VIEWABLE_IMAGE_CLASS = "!cursor-zoom-in";
-const VIEWER_ICON_SIZE_CLASS = "h-[18px] w-[18px]";
-const VIEWER_BUTTON_CLASS =
-  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 active:bg-white/25 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
-
-async function downloadImage({ src, name }: { src?: string; name?: string }) {
-  try {
-    const response = await fetch(src!);
-    if (!response.ok) throw Error(`HTTP ${response.status}`);
-    downloadBlob({ blob: await response.blob(), fileName: name || "image" });
-  } catch (error) {
-    console.warn("Failed to download image, opening it instead:", error);
-    window.open(src, "_blank", "noopener,noreferrer");
-  }
-}
 
 interface LocalInput {
   src: any;
@@ -130,90 +123,226 @@ export function useViewableImageProps() {
   };
 }
 
-interface ImageViewerDialogProps {
-  attachment?: Attachment;
-  src: any;
-  alt?: string;
-  name?: string;
-  imageClassName: string;
-  onClose: () => void;
-}
-
-export function ImageViewerDialog({
-  attachment,
-  src,
-  alt = attachment?.metadata?.alt,
-  name = attachment?.metadata?.name,
-  imageClassName,
-  onClose,
-}: ImageViewerDialogProps) {
-  const { _: translate } = useLingui();
-  const { blobURL, loading } = useAttachmentBlobUrl(attachment);
-  const imageURL = attachment ? blobURL || attachment.metadata?.base64 : src;
-  const isImageUnavailable = !loading && !imageURL;
+export function ImageViewerDialog(props: ImageViewerDialogProps) {
   const {
-    divRef,
-    imgRef,
-    pointersRef,
-    gestureRef,
-    view,
-    isAnimating,
-    isDragging,
-    setIsDragging,
-    imageStatus,
-    setImageStatus,
-    isDownloading,
-    setIsDownloading,
+    attachment,
+    onClose,
+    name = attachment?.metadata?.name,
+    alt = attachment?.metadata?.alt,
+    imageClassName,
+  } = props;
+  const {
     show,
     updateShow,
     imageName,
-    isZoomed,
-    getStagePoint,
-    applyView,
+    translate,
     zoomBy,
+    imageStatus,
+    isZoomed,
+    buttonClassName,
+    loadingSpinnerClassName,
+    view,
     resetView,
+    CollapseIcon,
+    setIsDownloading,
+    downloadImage,
+    src,
+    isDownloading,
+    divRef,
+    getStagePoint,
+    pointersRef,
     startGesture,
+    gestureRef,
+    imgRef,
+    getDistance,
+    setIsDragging,
+    applyView,
+    getMidpoint,
+    zoomAtPoint,
     handlePointerEnd,
-  } = useImageViewerGestures({ name, alt, translate });
+    isImageUnavailable,
+    setImageStatus,
+    isAnimating,
+    isDragging,
+  } = useImageViewerDialog(props);
+
   return (
-    <ImageViewerDialogView
-      show={show}
-      onClose={onClose}
-      updateShow={updateShow}
-      imageName={imageName}
-      translate={translate}
-      zoomBy={zoomBy}
-      imageStatus={imageStatus}
-      isZoomed={isZoomed}
-      buttonClassName={VIEWER_BUTTON_CLASS}
-      loadingSpinnerClassName={VIEWER_ICON_SIZE_CLASS}
-      view={view}
-      resetView={resetView}
-      CollapseIcon={CollapseDiagonalIcon}
-      setIsDownloading={setIsDownloading}
-      downloadImage={downloadImage}
-      src={imageURL}
-      name={name}
-      isDownloading={isDownloading}
-      divRef={divRef}
-      getStagePoint={getStagePoint}
-      pointersRef={pointersRef}
-      startGesture={startGesture}
-      gestureRef={gestureRef}
-      imgRef={imgRef}
-      getDistance={getDistance}
-      setIsDragging={setIsDragging}
-      applyView={applyView}
-      getMidpoint={getMidpoint}
-      zoomAtPoint={zoomAtPoint}
-      handlePointerEnd={handlePointerEnd}
-      isImageUnavailable={isImageUnavailable}
-      alt={alt}
-      setImageStatus={setImageStatus}
-      isAnimating={isAnimating}
-      imageClassName={imageClassName}
-      isDragging={isDragging}
-    />
+    <Transition appear={true} show={show} afterLeave={onClose}>
+      <Dialog onClose={updateShow} className="relative z-[90]">
+        <FullScreenViewerPanel data-element-id="image-viewer-dialog" transition={true}>
+          <ViewerDialogHeader>
+            <ViewerDialogTitle title={imageName}>{imageName}</ViewerDialogTitle>
+            <div
+              className="flex items-center shrink-0 rounded-full bg-white/10 p-0.5"
+              role="group"
+              aria-label={translate("Zoom")}
+            >
+              <button
+                data-element-id="image-viewer-zoom-out-button"
+                type="button"
+                onClick={() => zoomBy(1 / 1.5)}
+                disabled={imageStatus !== "loaded" || !isZoomed}
+                aria-label={translate("Zoom out")}
+                className={buttonClassName}
+              >
+                <MinusIcon className={loadingSpinnerClassName} />
+              </button>
+              <button
+                data-element-id="image-viewer-zoom-in-button"
+                type="button"
+                onClick={() => zoomBy(1.5)}
+                disabled={imageStatus !== "loaded" || view.scale >= 8}
+                aria-label={translate("Zoom in")}
+                className={buttonClassName}
+              >
+                <PlusIcon className={loadingSpinnerClassName} />
+              </button>
+              <button
+                data-element-id="image-viewer-reset-zoom-button"
+                type="button"
+                onClick={resetView}
+                disabled={imageStatus !== "loaded" || !isZoomed}
+                aria-label={translate("Fit to screen")}
+                className={buttonClassName}
+              >
+                <CollapseIcon className={loadingSpinnerClassName} />
+              </button>
+            </div>
+            <div className="flex items-center shrink-0 gap-1">
+              <button
+                data-element-id="image-viewer-download-button"
+                type="button"
+                onClick={async () => {
+                  setIsDownloading(true);
+                  await downloadImage({
+                    src,
+                    name,
+                  });
+                  setIsDownloading(false);
+                }}
+                disabled={isDownloading}
+                aria-label={translate("Download image")}
+                className={buttonClassName}
+              >
+                {isDownloading ? (
+                  <LoadingSpinner className={loadingSpinnerClassName} />
+                ) : (
+                  <DownloadIcon className={loadingSpinnerClassName} />
+                )}
+              </button>
+              <button
+                data-element-id="image-viewer-close-button"
+                type="button"
+                onClick={updateShow}
+                aria-label={translate("Close image viewer")}
+                data-autofocus={true}
+                className={buttonClassName}
+              >
+                <CloseIcon className={loadingSpinnerClassName} />
+              </button>
+            </div>
+          </ViewerDialogHeader>
+          <ImageStage
+            ref={divRef}
+            onPointerDown={(event) => {
+              if (event.pointerType === "mouse" && event.button !== 0) return;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              const stagePoint = getStagePoint(event);
+              pointersRef.current.set(event.pointerId, stagePoint);
+              startGesture();
+              const isSinglePointer = pointersRef.current.size === 1;
+              if (gestureRef.current) {
+                gestureRef.current.tap = isSinglePointer
+                  ? {
+                      point: stagePoint,
+                      moved: false,
+                      onImage: event.target === imgRef.current,
+                    }
+                  : null;
+              }
+            }}
+            onPointerMove={(event) => {
+              if (!pointersRef.current.has(event.pointerId)) return;
+              const stagePoint = getStagePoint(event);
+              pointersRef.current.set(event.pointerId, stagePoint);
+              const gesture = gestureRef.current;
+              if (!gesture) return;
+              const activePointers = [...pointersRef.current.values()];
+              if (gesture.tap && getDistance(stagePoint, gesture.tap.point) > 8) {
+                gesture.tap.moved = true;
+              }
+              if (imageStatus === "loaded") {
+                if (gesture.type === "pan") {
+                  const deltaX = stagePoint.x - gesture.start.x;
+                  const deltaY = stagePoint.y - gesture.start.y;
+                  if (gesture.startView.scale <= 1) return;
+                  setIsDragging(true);
+                  applyView({
+                    nextView: {
+                      ...gesture.startView,
+                      x: gesture.startView.x + deltaX,
+                      y: gesture.startView.y + deltaY,
+                    },
+                    animated: false,
+                  });
+                } else if (gesture.type === "pinch" && activePointers.length === 2) {
+                  const U10Result = getMidpoint(activePointers[0], activePointers[1]);
+                  const nextView = zoomAtPoint({
+                    view: gesture.startView,
+                    scale:
+                      (gesture.startView.scale *
+                        getDistance(activePointers[0], activePointers[1])) /
+                      gesture.startDistance,
+                    point: gesture.startMidpoint,
+                  });
+                  applyView({
+                    nextView: {
+                      ...nextView,
+                      x: nextView.x + U10Result.x - gesture.startMidpoint.x,
+                      y: nextView.y + U10Result.y - gesture.startMidpoint.y,
+                    },
+                    animated: false,
+                  });
+                }
+              }
+            }}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
+          >
+            {imageStatus === "error" || isImageUnavailable ? (
+              <div className="px-6 text-center text-sm text-white/80" role="alert">
+                <Trans id="Unable to load this image." />
+              </div>
+            ) : (
+              <img
+                ref={imgRef}
+                src={src}
+                alt={alt || name || ""}
+                draggable={false}
+                onLoad={() => setImageStatus("loaded")}
+                onError={() => setImageStatus("error")}
+                style={{
+                  transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
+                  transition: isAnimating ? "transform 150ms ease-out" : "none",
+                }}
+                className={`max-w-full object-contain max-h-full ${imageStatus === "loaded" ? "" : "opacity-0"} ${joinClassNames(
+                  imageClassName,
+                  isZoomed ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
+                )}`}
+              />
+            )}
+            {imageStatus !== "loading" || isImageUnavailable ? null : (
+              <div role="status" className="flex items-center justify-center absolute inset-0">
+                <LoadingSpinner className="h-6 w-6" />
+                <ScreenReaderText>
+                  <Trans id="Loading image…" />
+                </ScreenReaderText>
+              </div>
+            )}
+          </ImageStage>
+        </FullScreenViewerPanel>
+      </Dialog>
+    </Transition>
   );
 }
 

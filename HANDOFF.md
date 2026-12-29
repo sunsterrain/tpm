@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2463 files, 0 audit issues, 0 orphans, digest `5f408630b26c02fe33250dbed3a514897cb778e83ce849c19c008fc58e9ef7da`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2475 files, 0 audit issues, 0 orphans, digest `0bb70885031fce2be4e204f428bae395f8be4aaf6d0af1fe32acd4c7372f9ff6`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -472,6 +472,10 @@ The owner approved a plan of seven steps. Steps 1 to 6 keep looks and behaviour.
 | 5. Shared state for chat and workspace, then better types and names | To do |
 | 6. Clean up files, setup and tests | To do |
 | 7. Riskier library swaps and upgrades | To do |
+
+### Shared state (update 29)
+
+Wide components take typed groups instead of long lists of inputs: `chat/sidebar/sidebarTypes.ts`, `chat/conversation/messageHistoryProps.ts`, `OrganizationSignIn` and `ChatItemActions`. A group handed to a memoised component has to stay the same object until something in it changes: build it with `shared/hooks/useStableObject.ts`. Still wide: `ConversationMessages` (43) and `AttachmentItem` (33).
 
 ### Styles (update 28)
 

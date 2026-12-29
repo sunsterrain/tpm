@@ -23,7 +23,7 @@ interface RenderMessageBlockInput {
   ) => ReactNode;
   webSearchSources: any[];
   fileAttachments: Attachment[];
-  showThinkingBlock: boolean;
+  showThinkingBlock?: boolean;
   getImageProps: (value: any) => Record<string, any>;
 }
 

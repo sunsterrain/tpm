@@ -1,6 +1,7 @@
 import type { Agent, Message, Plugin } from "../../../shared/types";
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.tsx";
 import { ConversationMessages } from "./blocks/ConversationMessages.tsx";
+import type { MessageHistoryProps } from "./messageHistoryProps.ts";
 import { isHtmlOrMarkdownToolMessage } from "./messages.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 
@@ -23,7 +24,7 @@ interface HistoryMessageProps {
   groupUUID: string;
   showThinkingBlock: boolean;
   handleResponseSelected: (value: { messageUUID: string; selected: boolean }) => void;
-  history: any;
+  history: MessageHistoryProps;
 }
 
 /** One message, or one part of it, as shown in the conversation. */
@@ -48,38 +49,31 @@ export function HistoryMessage({
   handleResponseSelected,
   history,
 }: HistoryMessageProps) {
+  const { editingIndex, renderAvatar, loading } = history;
+  const { allPlugins, lookupPluginByCallParam } = history.models;
   const {
-    editingIndex,
-    renderAvatar,
-    modelInfo,
-    lookupPluginByCallParam,
-    allPlugins,
-    onWebSearchSourcesClick,
-    onDeleteMessage,
-    onEditMessage,
-    onForkChat,
+    chatFeatures,
     showPlayButton,
-    onSpeechSettingClick,
     audioEnabled,
-    onPinMessage,
-    artifactsPinned,
-    selectArtifact,
-    artifactVersions,
-    onShareArtifact,
-    onToolCallClick,
-    getToolResultMessage,
-    onRegenerateResponseMessage,
-    onRegenerateMessage,
-    onSetMessageThreadIndex,
-    loading,
     showKnowledgeBaseResults,
     showOpenInCodePen,
-    chatFeatures,
+  } = history.display;
+  const { artifactsPinned, artifactVersions, selectArtifact, onShareArtifact } = history.artifacts;
+  const { selectMode, selectedMessageUUIDs, onToggleSelectMode } = history.selection;
+  const {
+    onDeleteMessage,
+    onEditMessage,
+    onPinMessage,
+    onForkChat,
+    onSpeechSettingClick,
+    onWebSearchSourcesClick,
+    onRegenerateMessage,
+    onRegenerateResponseMessage,
+    onSetMessageThreadIndex,
     onExcludeFromContext,
-    selectMode,
-    selectedMessageUUIDs,
-    onToggleSelectMode,
-  } = history;
+    onToolCallClick,
+    getToolResultMessage,
+  } = history.messageActions;
   return (
     <ArtifactErrorBoundary>
       <ConversationMessages
@@ -89,9 +83,8 @@ export function HistoryMessage({
         showActions={!isStreaming && !isActivityPart && undefined}
         invisibleAvatar={suppressAvatar}
         index={index}
-        isEditting={!isStreaming && index === editingIndex}
+        isEditing={!isStreaming && index === editingIndex}
         renderAvatar={renderAvatar}
-        modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
         lookupPluginByCallParam={lookupPluginByCallParam}
         functionInfo={
           message.function_call || message.role === "function"

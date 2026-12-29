@@ -23,29 +23,27 @@ import {
   getChatPanels,
 } from "./composerValues.ts";
 import type { ReactNode } from "react";
-
-interface ComposerProvidersProps {
-  children: ReactNode;
-  page?: Record<string, any>;
-  composer?: any;
-  settings?: any;
-  guards?: any;
-  textGetters?: any;
-}
+import type { ComposerSources } from "../composerTypes.ts";
 
 // Shares the composer's state with the chat page, one context per area.
-export function ComposerProviders({ children, ...sources }: ComposerProvidersProps) {
+export function ComposerProviders({
+  sources,
+  children,
+}: {
+  sources: ComposerSources;
+  children: ReactNode;
+}) {
   return (
-    <WorkspaceOptionsContext.Provider value={getWorkspaceOptions(sources as any)}>
-      <ChatPageActionsContext.Provider value={getChatPageActions(sources as any)}>
-        <ChatSessionContext.Provider value={getChatSession(sources as any)}>
-          <ComposerModelContext.Provider value={getComposerModel(sources as any)}>
-            <ComposerDraftContext.Provider value={getComposerDraft(sources as any)}>
-              <ComposerToolsContext.Provider value={getComposerTools(sources as any)}>
-                <MessageActionsContext.Provider value={getMessageActions(sources as any)}>
-                  <ChatHeaderActionsContext.Provider value={getChatHeaderActions(sources as any)}>
-                    <MessageSelectionContext.Provider value={getMessageSelection(sources as any)}>
-                      <ChatPanelsContext.Provider value={getChatPanels(sources as any)}>
+    <WorkspaceOptionsContext.Provider value={getWorkspaceOptions(sources)}>
+      <ChatPageActionsContext.Provider value={getChatPageActions(sources)}>
+        <ChatSessionContext.Provider value={getChatSession(sources)}>
+          <ComposerModelContext.Provider value={getComposerModel(sources)}>
+            <ComposerDraftContext.Provider value={getComposerDraft(sources)}>
+              <ComposerToolsContext.Provider value={getComposerTools(sources)}>
+                <MessageActionsContext.Provider value={getMessageActions(sources)}>
+                  <ChatHeaderActionsContext.Provider value={getChatHeaderActions(sources)}>
+                    <MessageSelectionContext.Provider value={getMessageSelection(sources)}>
+                      <ChatPanelsContext.Provider value={getChatPanels(sources)}>
                         {children}
                       </ChatPanelsContext.Provider>
                     </MessageSelectionContext.Provider>

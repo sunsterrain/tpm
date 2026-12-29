@@ -26,89 +26,45 @@ import { SidebarFooter } from "./SidebarFooter.tsx";
 import { SidebarDialogs } from "./SidebarDialogs.tsx";
 import { useSidebarChatActions } from "./useSidebarChatActions.ts";
 import { createFolderRenderers } from "./createFolderRenderers.tsx";
-import type { Chat, Folder } from "../../../shared/types";
+import type { SidebarAccount, WorkspaceChatActions } from "./sidebarTypes.ts";
+import type { Chat } from "../../../shared/types";
 
 interface ChatSidebarProps {
   chats: Chat[];
   syncFailureReasonByChatID: Map<any, any>;
-  searchChats: any;
-  moveChatsToFolder: (value: any[], value2: any) => void;
   chatsLoaded: any;
   chatID: string;
-  onArchiveChat: (chatID: string) => void;
-  onArchiveMultipleChats: (chatIDs: string[]) => void;
-  onUnarchiveChat: (chatID: string) => void;
-  onUnarchiveMultipleChats: (chatIDs: string[]) => void;
-  onDeleteChats: (chatIDs: string[]) => void;
-  onEditChatTitle: any;
-  onNewChatRequested: () => void;
-  onCreateNewChatInFolder: (folder: Folder) => void;
-  onChatSelected: (chat: Chat) => void;
   setSidebarOpen: Dispatch<SetStateAction<boolean>>;
   hostConfig: any;
-  onToggleFavorite: (chat: any) => void;
   globalLoading?: any;
-  onUpdateChatTags: (chatID: string, tags: any[]) => void;
-  onDuplicateChat: (chatID: string) => void;
-  onProfileClick: () => void;
-  onExportChats: (chatIDs: string[]) => void;
-  setOpenDecrypt: (value: boolean) => void;
-  setOpenAPIKeysPopup: (value: boolean) => void;
-  setOpenCloudLoginPopup: (value: boolean) => void;
-  licenseVerified: boolean | null | undefined;
-  setOpenBuy: (value: boolean) => void;
-  onProjectSettingsClick: (folder: any) => void;
-  onOpenShareChatPopup: (chatID: string) => void;
-  licensePlan: any;
   viewArchivedChats: any;
   setViewArchivedChats: (value: boolean) => void;
-  cloudTokenPayload: any;
-  onReviewUnsyncedChats: () => void;
-  getAgentByID: any;
-  setOpenSecurityPopup: (value: boolean) => void;
-  showBuyButton?: boolean;
-  showLicenseUpgradeButton?: boolean;
+  chatActions: WorkspaceChatActions;
+  account: SidebarAccount;
 }
 
 export const ChatSidebar = memo(function ChatSidebar({
   chats,
   syncFailureReasonByChatID,
-  searchChats,
-  moveChatsToFolder,
   chatsLoaded,
   chatID,
-  onArchiveChat,
-  onArchiveMultipleChats,
-  onUnarchiveChat,
-  onUnarchiveMultipleChats,
-  onDeleteChats,
-  onEditChatTitle,
-  onNewChatRequested,
-  onCreateNewChatInFolder,
-  onChatSelected,
   setSidebarOpen,
   hostConfig,
-  onToggleFavorite,
   globalLoading = {},
-  onUpdateChatTags,
-  onDuplicateChat,
-  onProfileClick,
-  onExportChats,
-  setOpenDecrypt,
-  setOpenAPIKeysPopup,
-  setOpenCloudLoginPopup,
-  licenseVerified,
-  setOpenBuy,
-  onProjectSettingsClick,
-  onOpenShareChatPopup,
-  licensePlan,
   viewArchivedChats,
   setViewArchivedChats,
-  cloudTokenPayload,
-  onReviewUnsyncedChats,
-  getAgentByID,
-  setOpenSecurityPopup,
+  chatActions,
+  account,
 }: ChatSidebarProps) {
+  const {
+    searchChats,
+    moveChatsToFolder,
+    onDeleteChats,
+    onNewChatRequested,
+    onExportChats,
+    onChatSelected,
+    onUpdateChatTags,
+  } = chatActions;
   const [folderCategoryExpanded, setFolderCategoryExpanded] = useFolderCategoryExpanded(true);
   const [isMounted, setIsMounted] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
@@ -143,19 +99,7 @@ export const ChatSidebar = memo(function ChatSidebar({
     getDeletionCounts,
   } = folderActions;
   const search = useChatSearch({ listedChats, searchChats, viewArchivedChats });
-  const {
-    searchText,
-    setSearchText,
-    selectedChatSortOption,
-    setSelectedChatSortOption,
-    tags,
-    setTags,
-    selectedModelIDs,
-    setSelectedModelIDs,
-    models,
-    filteredChats,
-    highlighted,
-  } = search;
+  const { searchText, tags, setTags, selectedModelIDs, filteredChats, highlighted } = search;
   const visibleChats = useVisibleChats({
     filteredChats,
     folderList,
@@ -169,24 +113,7 @@ export const ChatSidebar = memo(function ChatSidebar({
   });
   const { visibleChatIDs, folders, visibleFolders } = visibleChats;
   const selection = useChatSelection(visibleChatIDs);
-  const {
-    isSelecting,
-    setIsSelecting,
-    selectedChatIDs,
-    setSelectedChatIDs,
-    isConfirmingBulkDelete,
-    setIsConfirmingBulkDelete,
-    stopSelecting,
-    onCheck,
-  } = selection;
-  const {
-    startNewChat,
-    handleDelete,
-    handleSelectTag,
-    handleOpenTagsPopup,
-    handleExport,
-    handleSelect,
-  } = useSidebarChatActions({
+  const sidebarActions = useSidebarChatActions({
     onNewChatRequested,
     chatID,
     setSidebarOpen,
@@ -202,29 +129,16 @@ export const ChatSidebar = memo(function ChatSidebar({
     searchText,
     resolvedSidebarTheme,
     compactSidebarLine,
-    onToggleFavorite,
     highlighted,
-    handleSelect,
     chatID,
     syncFailureReasonByChatID,
-    handleDelete,
-    onArchiveChat,
-    onUnarchiveChat,
-    onEditChatTitle,
     globalLoading,
-    selectedChatIDs,
-    onCheck,
     hostConfig,
-    handleSelectTag,
-    handleExport,
-    onDuplicateChat,
-    onOpenShareChatPopup,
-    handleOpenTagsPopup,
-    onProjectSettingsClick,
-    onCreateNewChatInFolder,
-    getAgentByID,
     folderActions,
     visibleChats,
+    chatActions,
+    sidebarActions,
+    selection,
   });
   const isWorkspaceBarHidden = !isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures);
   return (
@@ -253,36 +167,16 @@ export const ChatSidebar = memo(function ChatSidebar({
         >
           <SidebarBeginningPart
             resolvedSidebarTheme={resolvedSidebarTheme}
-            startNewChat={startNewChat}
             hue={hostSidebarColorHue}
             hostConfig={hostConfig}
-            onProfileClick={onProfileClick}
             isWorkspaceBarHidden={isWorkspaceBarHidden}
             setSidebarOpen={setSidebarOpen}
-            searchText={searchText}
-            setSearchText={setSearchText}
-            isSelecting={isSelecting}
-            stopSelecting={stopSelecting}
-            setIsSelecting={setIsSelecting}
-            tags={tags}
-            setTags={setTags}
-            models={models}
-            selectedModelIDs={selectedModelIDs}
-            setSelectedModelIDs={setSelectedModelIDs}
-            selectedChatSortOption={selectedChatSortOption}
-            setSelectedChatSortOption={setSelectedChatSortOption}
-            selectedChatIDs={selectedChatIDs}
-            filteredChats={filteredChats}
-            setSelectedChatIDs={setSelectedChatIDs}
-            moveToFolder={moveToFolder}
-            moveChatsToFolder={moveChatsToFolder}
             viewArchivedChats={viewArchivedChats}
-            onUnarchiveMultipleChats={onUnarchiveMultipleChats}
-            onArchiveMultipleChats={onArchiveMultipleChats}
-            onExportChats={onExportChats}
-            isConfirmingBulkDelete={isConfirmingBulkDelete}
-            onDeleteChats={onDeleteChats}
-            setIsConfirmingBulkDelete={setIsConfirmingBulkDelete}
+            startNewChat={sidebarActions.startNewChat}
+            moveToFolder={moveToFolder}
+            search={search}
+            selection={selection}
+            chatActions={chatActions}
           />
           <SidebarMiddlePart
             chatsLoaded={chatsLoaded}
@@ -306,19 +200,11 @@ export const ChatSidebar = memo(function ChatSidebar({
           />
           <div className="flex-shrink-0">
             <SidebarFooter
-              cloudTokenPayload={cloudTokenPayload}
-              onReviewUnsyncedChats={onReviewUnsyncedChats}
+              {...account}
               hostConfig={hostConfig}
-              setOpenAPIKeysPopup={setOpenAPIKeysPopup}
-              setOpenCloudLoginPopup={setOpenCloudLoginPopup}
-              setOpenBuy={setOpenBuy}
-              licenseVerified={licenseVerified}
               setSidebarOpen={setSidebarOpen}
-              setOpenDecrypt={setOpenDecrypt}
               isWorkspaceBarHidden={isWorkspaceBarHidden}
-              setOpenSecurityPopup={setOpenSecurityPopup}
               resolvedSidebarTheme={resolvedSidebarTheme}
-              licensePlan={licensePlan}
             />
           </div>
         </ChatSidebarPanel>

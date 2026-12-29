@@ -24,7 +24,7 @@ interface MultiResponseGroupProps {
   onSetPrimaryResponse?: (value: { messageUUID: string; responseID: string }) => void;
   onDeleteResponseItem?: (value: { messageUUID: string; responseID: string }) => void;
   message: Message;
-  getGenerator?: (id: string | any[]) => any;
+  getGenerator?: (responseID: string) => any;
   onAddFinalizeResponseClicked?: (value: {
     messageUUID: string;
     modelID: string | null | undefined;
@@ -50,7 +50,7 @@ interface MultiResponseGroupProps {
     iconUrl?: boolean,
   ) => ReactNode;
   showThinkingBlock: boolean;
-  searchMatchedResponseID?: boolean;
+  searchMatchedResponseID?: string;
   readOnly?: boolean;
 }
 

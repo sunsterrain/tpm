@@ -1,4 +1,4 @@
-import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
+import { useWorkspace } from "./WorkspaceContext.ts";
 import { WorkspaceNavigationBar } from "./WorkspaceNavigationBar.tsx";
 import { WorkspaceChatSidebar } from "./WorkspaceChatSidebar.tsx";
 import { WorkspaceMain } from "./WorkspaceMain.tsx";
@@ -8,14 +8,7 @@ import { PageMetadata } from "../marketing/PageMetadata.tsx";
 import { Navigation } from "../marketing/Navigation.tsx";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 
-interface LocalInput {
-  sidebarOpen: boolean;
-  sidebarWidth: number;
-  setSidebarOpen: (value: boolean | ((previousSidebarOpen: boolean) => boolean)) => void;
-  closeDesktopSidebar: any;
-}
-
-export function WorkspaceLayout({ workspace }: { workspace: ChatWorkspaceView }) {
+export function WorkspaceLayout() {
   const {
     hostConfig,
     showNotification,
@@ -23,7 +16,7 @@ export function WorkspaceLayout({ workspace }: { workspace: ChatWorkspaceView })
     currentTab,
     workspaceActions,
     isWorkspaceReady,
-  } = workspace;
+  } = useWorkspace();
 
   return (
     <div className="custom-theme">
@@ -47,34 +40,20 @@ export function WorkspaceLayout({ workspace }: { workspace: ChatWorkspaceView })
         showWorkspaceBar={workspaceActions.isChatFeatureEnabledResult}
         renderWorkspace={
           isWorkspaceReady && workspaceActions.isChatFeatureEnabledResult
-            ? ({ sidebarOpen, setSidebarOpen }: { sidebarOpen: boolean; setSidebarOpen: any }) => (
-                <WorkspaceNavigationBar
-                  workspace={workspace}
-                  sidebarOpen={sidebarOpen}
-                  setSidebarOpen={setSidebarOpen}
-                />
+            ? ({ sidebarOpen, setSidebarOpen }) => (
+                <WorkspaceNavigationBar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
               )
             : null
         }
         renderNav={
           currentTab === "chat"
-            ? ({ setSidebarOpen }: { setSidebarOpen: any }) => (
-                <WorkspaceChatSidebar workspace={workspace} setSidebarOpen={setSidebarOpen} />
-              )
+            ? ({ setSidebarOpen }) => <WorkspaceChatSidebar setSidebarOpen={setSidebarOpen} />
             : null
         }
       >
-        {({ sidebarOpen, sidebarWidth, setSidebarOpen, closeDesktopSidebar }: LocalInput) => (
-          <WorkspaceMain
-            workspace={workspace}
-            sidebarOpen={sidebarOpen}
-            sidebarWidth={sidebarWidth}
-            setSidebarOpen={setSidebarOpen}
-            closeDesktopSidebar={closeDesktopSidebar}
-          />
-        )}
+        {(sidebar) => <WorkspaceMain {...sidebar} />}
       </Navigation>
-      <WorkspaceDialogs workspace={workspace} />
+      <WorkspaceDialogs />
     </div>
   );
 }

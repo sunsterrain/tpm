@@ -1,8 +1,10 @@
-import type { ComponentProps, MouseEvent, MouseEventHandler, ReactNode, RefObject } from "react";
+import type { ComponentProps, MouseEvent, ReactNode } from "react";
 
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChatItemActionsPanel } from "./ChatItemActionsPanel.tsx";
+import type { ChatItemActions } from "./ChatItemMenuActions.tsx";
 import { ChatItemPreview } from "./ChatItemPreview.tsx";
+import type { ChatRenaming } from "./useChatRenaming.ts";
 
 import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.tsx";
@@ -88,7 +90,8 @@ function ChatItemLeadingControl({
 interface ChatItemSelectPanelProps {
   selected: boolean;
   chat: Chat;
-  isRenaming: boolean;
+  renaming: ChatRenaming;
+  actions: ChatItemActions;
   onSelect: (chat: Chat) => void;
   resolvedSidebarTheme: string;
   thin: boolean;
@@ -97,33 +100,18 @@ interface ChatItemSelectPanelProps {
   checked: boolean;
   overrideBotAvatarURL: string;
   fallbackAvatarURL: string;
-  titleInputRef: RefObject<any>;
-  chatTitle: ReactNode;
-  saveTitle: () => void;
-  cancelRename: () => void;
-  setChatTitle: (value: string) => void;
-  highlightedTitle: boolean;
-  syncFailureReason: boolean;
-  getSyncFailureLabel: () => string;
-  onDelete: (id: string) => void;
-  toggleFavorite: MouseEventHandler<HTMLButtonElement>;
-  onUnarchive: (id: string) => void;
-  startRenaming: MouseEventHandler<HTMLButtonElement>;
-  onOpenTagsPopup: (chat: Chat) => void;
-  onMoveToFolder: (chat: Chat) => void;
-  onDuplicate: (id: string) => void;
-  onArchive: (id: string) => void;
-  onExport: (id: string) => void;
-  showShareMenu: boolean;
-  onOpenShareChatPopup: (id: string) => void;
-  onSelectTag: (tag: string) => void;
+  highlightedTitle: ReactNode;
   highlightedPreview: boolean;
+  syncFailureLabel: string | null;
+  showShareMenu: boolean;
+  onSelectTag: (tag: string) => void;
 }
 
 export function ChatItemSelectPanel({
   selected,
   chat,
-  isRenaming,
+  renaming,
+  actions,
   onSelect,
   resolvedSidebarTheme,
   thin,
@@ -132,34 +120,18 @@ export function ChatItemSelectPanel({
   checked,
   overrideBotAvatarURL,
   fallbackAvatarURL,
-  titleInputRef,
-  chatTitle,
-  saveTitle,
-  cancelRename,
-  setChatTitle,
   highlightedTitle,
-  syncFailureReason,
-  getSyncFailureLabel,
-  onDelete,
-  toggleFavorite,
-  onUnarchive,
-  startRenaming,
-  onOpenTagsPopup,
-  onMoveToFolder,
-  onDuplicate,
-  onArchive,
-  onExport,
-  showShareMenu,
-  onOpenShareChatPopup,
-  onSelectTag,
   highlightedPreview,
+  syncFailureLabel,
+  showShareMenu,
+  onSelectTag,
 }: ChatItemSelectPanelProps) {
   return (
     <ChatItemFrame
       data-element-id={`${selected ? "selected" : "custom"}-chat-item`}
       data-element-key={chat.id}
       onClick={() => {
-        if (!isRenaming) {
+        if (!renaming.isRenaming) {
           onSelect?.(chat);
         }
       }}
@@ -186,13 +158,13 @@ export function ChatItemSelectPanel({
       />
       <div className="flex flex-col gap-y-1 text-start w-full min-w-0">
         <div className="flex items-center justify-center gap-2.5">
-          {isRenaming ? (
+          {renaming.isRenaming ? (
             <InlineTitleTextArea
               data-element-id="chat-item-title-textarea"
               dir="auto"
               type="text"
-              ref={titleInputRef}
-              value={chatTitle}
+              ref={renaming.titleInputRef}
+              value={renaming.chatTitle}
               onMouseDown={(event) => {
                 event.stopPropagation();
               }}
@@ -203,14 +175,14 @@ export function ChatItemSelectPanel({
                 event.stopPropagation();
                 if (event.key === "Enter") {
                   event.preventDefault();
-                  saveTitle();
+                  renaming.saveTitle();
                 }
                 if (event.key === "Escape") {
                   event.preventDefault();
-                  cancelRename();
+                  renaming.cancelRename();
                 }
               }}
-              onChange={(event) => setChatTitle(event.target.value)}
+              onChange={(event) => renaming.setChatTitle(event.target.value)}
               className="py-px px-0.5 focus:ring-2 ring-2 ring-blue-600"
               alwaysDark={resolvedSidebarTheme === "always-dark"}
             />
@@ -218,52 +190,43 @@ export function ChatItemSelectPanel({
             <div
               className={`w-full text-sm truncate [unicode-bidi:plaintext] ${selected ? "font-semibold" : "font-normal"} ${!chat.title ? "italic" : ""}`}
             >
-              {highlightedTitle || chatTitle || i18n._("New Chat")}
+              {highlightedTitle || renaming.chatTitle || i18n._("New Chat")}
             </div>
           )}
-          {syncFailureReason ? (
+          {syncFailureLabel ? (
             <span
               className="flex-shrink-0 text-red-500"
               role="img"
-              aria-label={getSyncFailureLabel()}
-              {...tooltip(getSyncFailureLabel())}
+              aria-label={syncFailureLabel}
+              {...tooltip(syncFailureLabel)}
             >
               <SmallWarningTriangleIcon className="w-4 h-4" />
             </span>
           ) : null}
           <div className="flex items-center justify-start gap-1.5">
-            {isRenaming ? (
+            {renaming.isRenaming ? (
               <div className="flex items-center justify-center gap-x-0.5">
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-confirm-button"
                   icon={CheckIcon}
-                  onClick={saveTitle}
+                  onClick={renaming.saveTitle}
                   size="small"
                   aria-label={i18n._("Confirm changes")}
                 />
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-cancel-button"
                   icon={CloseIcon}
-                  onClick={cancelRename}
+                  onClick={renaming.cancelRename}
                   size="small"
                   aria-label={i18n._("Cancel changes")}
                 />
               </div>
             ) : (
               <ChatItemActionsPanel
-                onDelete={onDelete}
                 chat={chat}
+                actions={actions}
                 resolvedSidebarTheme={resolvedSidebarTheme}
-                toggleFavorite={toggleFavorite}
-                onUnarchive={onUnarchive}
-                startRenaming={startRenaming}
-                onOpenTagsPopup={onOpenTagsPopup}
-                onMoveToFolder={onMoveToFolder}
-                onDuplicate={onDuplicate}
-                onArchive={onArchive}
-                onExport={onExport}
                 showShareMenu={showShareMenu}
-                onOpenShareChatPopup={onOpenShareChatPopup}
               />
             )}
           </div>

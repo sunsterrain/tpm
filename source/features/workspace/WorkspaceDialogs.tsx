@@ -1,4 +1,4 @@
-import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
+import { useWorkspace } from "./WorkspaceContext.ts";
 import { FirstMessageSuccessCard } from "./FirstMessageSuccessCard.tsx";
 import { BuyLicenseDialogView } from "../account/BuyLicenseDialog.tsx";
 import { BackupSyncDialog } from "../backup/BackupSyncDialog.tsx";
@@ -29,7 +29,7 @@ import { LicenseKeyDialog } from "./dialogs/LicenseKeyDialog.tsx";
 import { ChangelogDialog } from "./dialogs/ChangelogDialog.tsx";
 
 /** Every dialog and popup that can open on top of the workspace. */
-export function WorkspaceDialogs({ workspace }: { workspace: ChatWorkspaceView }) {
+export function WorkspaceDialogs() {
   const {
     hostConfig,
     isWorkspaceReady,
@@ -81,7 +81,7 @@ export function WorkspaceDialogs({ workspace }: { workspace: ChatWorkspaceView }
     isProfileSettingsOpen,
     setIsProfileSettingsOpen,
     isSidebarColorDialogOpen,
-  } = workspace;
+  } = useWorkspace();
   return (
     <>
       {isWellDoneCardVisible ? (

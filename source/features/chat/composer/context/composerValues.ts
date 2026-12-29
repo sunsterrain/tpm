@@ -1,19 +1,4 @@
-import type {
-  ChatActions,
-  ChatGeneration,
-  ChatView,
-  Composer,
-  ComposerGuards,
-  ComposerPage,
-  ComposerSettings,
-  ComposerSubmission,
-  DraftInsertions,
-  MessageEditing,
-  MessageTextGetters,
-  ModelSelection,
-  ResponseActions,
-  SelectedMessageActions,
-} from "../composerTypes.ts";
+import type { ComposerSources } from "../composerTypes.ts";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 
 export function getWorkspaceOptions({
@@ -21,12 +6,7 @@ export function getWorkspaceOptions({
   composer,
   modelSelection,
   activePromotion,
-}: {
-  page: ComposerPage;
-  composer: Composer;
-  modelSelection: ModelSelection;
-  activePromotion: any;
-}) {
+}: ComposerSources) {
   const { composerState, chatModel, draftActions, composerInput } = composer;
   return {
     allPlugins: composer.allPlugins,
@@ -37,8 +17,6 @@ export function getWorkspaceOptions({
     chatFeatures: page.chatFeatures,
     customBrandSection: page.customBrandSection,
     activePromotion,
-    endDateShort: activePromotion?.endDateShort,
-    percentOff: activePromotion?.percentOff,
     hasSeenPromotion: composerState.hasSeenPromotion,
     setHasSeenPromotion: composerState.setHasSeenPromotion,
     footerMessage: page.footerMessage,
@@ -77,13 +55,7 @@ export function getWorkspaceOptions({
   };
 }
 
-export function getChatPageActions({
-  page,
-  composer,
-}: {
-  page: ComposerPage;
-  composer: { composerInput: any };
-}) {
+export function getChatPageActions({ page, composer }: ComposerSources) {
   const { composerInput } = composer;
   return {
     onCreateNewChatInFolder: page.onCreateNewChatInFolder,
@@ -105,24 +77,11 @@ export function getChatPageActions({
     setOpenCharacterList: page.setOpenCharacterList,
     preloadChatData: page.preloadChatData,
     sidebarOpen: page.sidebarOpen,
-    showNavBar: page.showNavBar,
     router: composerInput.router,
   };
 }
 
-export function getChatSession({
-  page,
-  composer,
-  settings,
-  view,
-  status,
-}: {
-  page: ComposerPage;
-  composer: Composer;
-  settings: ComposerSettings;
-  view: ChatView;
-  status: any;
-}) {
+export function getChatSession({ page, composer, settings, view, status }: ComposerSources) {
   const { chatModel, composerInput, composerState } = composer;
   return {
     chatID: page.chatID,
@@ -169,14 +128,7 @@ export function getComposerModel({
   chatActions,
   modelSelection,
   handleComposerSelection,
-}: {
-  composer: Composer;
-  settings: ComposerSettings;
-  answers: ResponseActions;
-  chatActions: ChatActions;
-  modelSelection: ModelSelection;
-  handleComposerSelection: () => void;
-}) {
+}: ComposerSources) {
   const { composerState, chatModel, composerInput, draftActions } = composer;
   return {
     character: composer.character,
@@ -216,14 +168,7 @@ export function getComposerDraft({
   generation,
   submission,
   draftInsertions,
-}: {
-  composer: Composer;
-  settings: ComposerSettings;
-  guards: ComposerGuards;
-  generation: ChatGeneration;
-  submission: ComposerSubmission;
-  draftInsertions: DraftInsertions;
-}) {
+}: ComposerSources) {
   const { draftActions, composerState, composerInput } = composer;
   return {
     draftContent: composer.content,
@@ -278,15 +223,7 @@ export function getComposerDraft({
   };
 }
 
-export function getComposerTools({
-  composer,
-  settings,
-  chatActions,
-}: {
-  composer: Composer;
-  settings: ComposerSettings;
-  chatActions: ChatActions;
-}) {
+export function getComposerTools({ composer, settings, chatActions }: ComposerSources) {
   const { composerInput, sidePanel, composerState } = composer;
   return {
     hiddenInputActions: composer.hiddenInputActions,
@@ -336,17 +273,7 @@ export function getMessageActions({
   generation,
   editing,
   markCompleted,
-}: {
-  guards: ComposerGuards;
-  textGetters: MessageTextGetters;
-  selection: SelectedMessageActions;
-  answers: ResponseActions;
-  chatActions: ChatActions;
-  view: ChatView;
-  generation: ChatGeneration;
-  editing: MessageEditing;
-  markCompleted: any;
-}) {
+}: ComposerSources) {
   return {
     startEditingMessage: editing.startEditingMessage,
     togglePinnedMessage: selection.togglePinnedMessage,
@@ -382,13 +309,7 @@ export function getChatHeaderActions({
   view,
   editing,
   submission,
-}: {
-  composer: Composer;
-  chatActions: ChatActions;
-  view: ChatView;
-  editing: MessageEditing;
-  submission: ComposerSubmission;
-}) {
+}: ComposerSources) {
   const { sidePanel } = composer;
   return {
     createChatTitle: submission.createChatTitle,
@@ -405,13 +326,7 @@ export function getChatHeaderActions({
   };
 }
 
-export function getMessageSelection({
-  composer,
-  selection,
-}: {
-  composer: Composer;
-  selection: SelectedMessageActions;
-}) {
+export function getMessageSelection({ composer, selection }: ComposerSources) {
   return {
     selectMode: composer.selectMode,
     canSelectMessages: composer.canSelectMessages,
@@ -427,13 +342,7 @@ export function getMessageSelection({
   };
 }
 
-export function getChatPanels({
-  composer,
-  chatActions,
-}: {
-  composer: Composer;
-  chatActions: ChatActions;
-}) {
+export function getChatPanels({ composer, chatActions }: ComposerSources) {
   const { sidePanel, composerInput, draftActions, composerState } = composer;
   return {
     activePanel: sidePanel.activePanel,

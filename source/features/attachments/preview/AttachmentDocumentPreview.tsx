@@ -1,11 +1,13 @@
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 
+import { DocumentPreviewView } from "./DocumentPreviewView.tsx";
+import { HtmlBlobPreviewFrame } from "./HtmlBlobPreviewFrame.tsx";
 import { TextBlobPreview } from "./TextBlobPreview.tsx";
 import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
 
-import type { Dispatch, ElementType, RefObject, SetStateAction } from "react";
+import type { RefObject } from "react";
 
 interface AttachmentDocumentPreviewProps {
   title: string;
@@ -16,14 +18,12 @@ interface AttachmentDocumentPreviewProps {
   isMarkdown: boolean;
   isSourceView: boolean;
   isHtmlPreview: boolean;
-  BlobNameView: ElementType<any>;
-  DocumentPreviewView: ElementType<any>;
   pdfViewerRef: RefObject<any>;
   loadStatus: string;
   onLoad: () => void;
   onError: (...args: any[]) => void;
-  handleDocumentPreviewLoad: (count: SetStateAction<number>) => void;
-  handlePageChange: Dispatch<SetStateAction<number>>;
+  handleDocumentPreviewLoad: (count: number | undefined) => void;
+  handlePageChange: (page: number | undefined) => void;
 }
 
 /** Shows a document as source text, as a web page or in its own viewer. */
@@ -36,8 +36,6 @@ export function AttachmentDocumentPreview({
   isMarkdown,
   isSourceView,
   isHtmlPreview,
-  BlobNameView,
-  DocumentPreviewView,
   pdfViewerRef,
   loadStatus,
   onLoad,
@@ -57,7 +55,9 @@ export function AttachmentDocumentPreview({
           key={language || (isMarkdown ? "markdown" : "text")}
         />
       ) : null}
-      {isHtmlPreview && blob ? <BlobNameView blob={blob} name={title} onLoad={onLoad} /> : null}
+      {isHtmlPreview && blob ? (
+        <HtmlBlobPreviewFrame blob={blob} name={title} onLoad={onLoad} />
+      ) : null}
       {rendererFormat && preview ? (
         <DocumentPreviewView
           ref={pdfViewerRef}

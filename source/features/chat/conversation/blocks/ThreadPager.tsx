@@ -6,7 +6,7 @@ interface ThreadPagerProps {
   message: Message;
   threadIndex: number;
   disabled: any;
-  onSetMessageThreadIndex: (value: { message: Message; threadIndex: number }) => void;
+  onSetMessageThreadIndex?: (value: { message: Message; threadIndex: number }) => void;
 }
 
 /** Steps through the earlier versions of a message. */

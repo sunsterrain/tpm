@@ -10,7 +10,7 @@ export const isWritingText = (streamingDelta: Message) =>
 
 interface StreamingTypingIndicatorProps {
   loading: boolean;
-  assistantTitle: boolean;
+  assistantTitle: string;
   contentWidth: string | number;
 }
 

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
+import { useWorkspace } from "./WorkspaceContext.ts";
 
 import {
   LazyAgents,
@@ -16,26 +16,14 @@ import { isWideViewport } from "../../shared/utils/browser.ts";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { MfaRequiredBanner } from "../authentication/MfaRequiredBanner.tsx";
 
+import type { SidebarControls } from "../marketing/NavigationSidebarLayout.tsx";
 import { WorkspaceConversation } from "./WorkspaceConversation.tsx";
 import { WorkspaceSettings } from "./WorkspaceSettings.tsx";
 import { Trans } from "@lingui/react";
 
-interface WorkspaceMainProps {
-  workspace: ChatWorkspaceView;
-  sidebarOpen: boolean | null | undefined;
-  sidebarWidth: number;
-  setSidebarOpen: (value: boolean | ((previousSidebarOpen: boolean) => boolean)) => void;
-  closeDesktopSidebar: any;
-}
-
 /** The main area next to the sidebar: warnings on top, then the screen of the current tab. */
-export function WorkspaceMain({
-  workspace,
-  sidebarOpen,
-  sidebarWidth,
-  setSidebarOpen,
-  closeDesktopSidebar,
-}: WorkspaceMainProps) {
+export function WorkspaceMain(sidebar: SidebarControls) {
+  const { sidebarOpen, setSidebarOpen } = sidebar;
   const {
     hostConfig,
     currentTab,
@@ -51,7 +39,7 @@ export function WorkspaceMain({
     serverHostConfig,
     setCharacter,
     router,
-  } = workspace;
+  } = useWorkspace();
   return (
     <main
       className={`flex flex-col relative overflow-y-auto ${currentTab === "chat" ? "h-[100svh]" : "h-[calc(100svh-var(--workspace-height))]"} ${currentTab === "chat" ? "" : "sm:h-[100svh]"}`}
@@ -72,15 +60,7 @@ export function WorkspaceMain({
       ) : null}
       {isWorkspaceReady ? (
         <>
-          {currentTab === "chat" && (
-            <WorkspaceConversation
-              workspace={workspace}
-              sidebarOpen={sidebarOpen}
-              sidebarWidth={sidebarWidth}
-              setSidebarOpen={setSidebarOpen}
-              closeDesktopSidebar={closeDesktopSidebar}
-            />
-          )}
+          {currentTab === "chat" && <WorkspaceConversation {...sidebar} />}
           {currentTab === "agents" && (
             <LazyAgents
               onCharacterSelected={(event) => {
@@ -121,7 +101,7 @@ export function WorkspaceMain({
           {currentTab === "memories" && <LazyMemories />}
           {currentTab === "teams" && <LazyTeams />}
           {currentTab === "test" && <LazyTestPanel />}
-          {currentTab === "settings" && <WorkspaceSettings workspace={workspace} />}
+          {currentTab === "settings" && <WorkspaceSettings />}
           {currentTab === "prompts" && (
             <LazyPromptsPage
               usePrompt={(prompt) => {

@@ -4,6 +4,7 @@ import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { ChatFolder } from "./ChatFolder.tsx";
 import { FolderRenderHeader } from "./FolderRenderHeader.tsx";
 import type { Chat, ChatListItem, Folder, HostConfig } from "../../../shared/types";
+import type { ChatSelection, SidebarChatActions, WorkspaceChatActions } from "./sidebarTypes.ts";
 import type { useFolderActions } from "./useFolderActions.ts";
 import type { useVisibleChats } from "./useVisibleChats.ts";
 
@@ -11,29 +12,16 @@ interface CreateFolderRenderersInput {
   searchText: string;
   resolvedSidebarTheme: string;
   compactSidebarLine: boolean;
-  onToggleFavorite: (chat: any) => void;
   highlighted: Record<string, any>;
-  handleSelect: (listedChat: ChatListItem) => void;
   chatID: string;
   syncFailureReasonByChatID: any;
-  handleDelete: (targetChatID: string) => void;
-  onArchiveChat: (chatID: string) => void;
-  onUnarchiveChat: (chatID: string) => void;
-  onEditChatTitle: string;
   globalLoading: any;
-  selectedChatIDs: string[];
-  onCheck: ((listedChat: any, event: any) => void) | null;
   hostConfig: HostConfig;
-  handleSelectTag: (tag: string) => void;
-  handleExport: (targetChatID: string) => void;
-  onDuplicateChat: (chatID: string) => void;
-  onOpenShareChatPopup: (chatID: string) => void;
-  handleOpenTagsPopup: (chat: Chat) => void;
-  onProjectSettingsClick: (id: string) => void;
-  onCreateNewChatInFolder: (folder: Folder) => void;
-  getAgentByID: (assignedAgentID: string) => void;
   folderActions: ReturnType<typeof useFolderActions>;
   visibleChats: ReturnType<typeof useVisibleChats>;
+  chatActions: WorkspaceChatActions;
+  sidebarActions: SidebarChatActions;
+  selection: ChatSelection;
 }
 
 /** How the sidebar draws a folder, its heading and the chats inside it. */
@@ -41,30 +29,31 @@ export function createFolderRenderers({
   searchText,
   resolvedSidebarTheme,
   compactSidebarLine,
-  onToggleFavorite,
   highlighted,
-  handleSelect,
   chatID,
   syncFailureReasonByChatID,
-  handleDelete,
-  onArchiveChat,
-  onUnarchiveChat,
-  onEditChatTitle,
   globalLoading,
-  selectedChatIDs,
-  onCheck,
   hostConfig,
-  handleSelectTag,
-  handleExport,
-  onDuplicateChat,
-  onOpenShareChatPopup,
-  handleOpenTagsPopup,
-  onProjectSettingsClick,
-  onCreateNewChatInFolder,
-  getAgentByID,
   folderActions,
   visibleChats,
+  chatActions,
+  sidebarActions,
+  selection,
 }: CreateFolderRenderersInput) {
+  const {
+    onArchiveChat,
+    onUnarchiveChat,
+    onEditChatTitle,
+    onCreateNewChatInFolder,
+    onToggleFavorite,
+    onDuplicateChat,
+    onProjectSettingsClick,
+    onOpenShareChatPopup,
+    getAgentByID,
+  } = chatActions;
+  const { handleSelect, handleDelete, handleSelectTag, handleExport, handleOpenTagsPopup } =
+    sidebarActions;
+  const { selectedChatIDs, onCheck } = selection;
   const {
     handleMoveToFolder,
     handleEdit,

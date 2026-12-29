@@ -1,205 +1,219 @@
-import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { PromptLibrary } from "./PromptLibrary.tsx";
-import { useLingui } from "@lingui/react";
-import { i18n as sharedI18n } from "@lingui/core";
-import { toast } from "react-hot-toast";
-import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
-import { useSession } from "../../services/sync/Session.ts";
-import { useHostedUser } from "../account/HostedUserProvider.tsx";
-import { useOrganizationUsageMetrics } from "../account/useOrganizationUsageMetrics.ts";
-import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts";
+import type { ComponentProps, ReactNode } from "react";
+import { PromptCard } from "./PromptCard.tsx";
+import { PromptSearchInput } from "./PromptSearchInput.tsx";
+import { PromptStoreDialog } from "./PromptStoreDialog.tsx";
+import { filterPrompts, sortPrompts } from "./promptList.ts";
+import { PromptLibraryHeader } from "./PromptLibraryHeader.tsx";
+import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.tsx";
+import { EmptyPromptLibrary } from "./EmptyPromptLibrary.tsx";
+import { PromptEditor } from "./PromptEditor.tsx";
+import { Trans } from "@lingui/react";
+import { i18n as CoreI18n } from "@lingui/core";
 import { v4 as uuidv4 } from "uuid";
-import {
-  usePromptSettings,
-  useDeletedPromptIDs,
-  usePromptLibrarySortBy,
-  usePromptListLayout,
-} from "./promptPreferences.ts";
-import { getLocalePromptStore } from "./promptsPageHelpers.ts";
-import type { Prompt } from "../../shared/types";
+import { toast } from "react-hot-toast";
+import { usePromptLibrary } from "./usePromptLibrary.ts";
+import type { PromptsPageProps } from "./usePromptLibrary.ts";
 
-interface PromptsPageProps {
-  usePrompt?: (prompt: Prompt) => void;
-  orgPrompts?: Prompt[];
-  canUseCommunityPrompts?: boolean;
+interface LocalInput {
+  title: ReactNode;
+  description: string | null | undefined;
+  prompt: string;
+  tags: any;
+  favoritedAt: any;
 }
 
-function PromptsPage({ usePrompt, orgPrompts, canUseCommunityPrompts }: PromptsPageProps) {
-  const { scheduleSync } = useSession();
-  const organizationUsageMetrics: any = useOrganizationUsageMetrics();
-  const [userPrompts, setStoredUserPrompts] = useStoredUserPrompts(null) as readonly [
-    any[] | null,
-    (next: any) => Promise<void>,
-  ];
-  const [promptItem, setPromptItem] = useState<Prompt | null>(null);
-  const [searchText, setSearchText] = useState("");
-  const [isPromptEditorOpen, setIsPromptEditorOpen] = useState(false);
-  const [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]);
-  const { user, loading } = useHostedUser();
-  const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
-  const { i18n } = useLingui();
-  const [promptLibrarySortBy, setPromptLibrarySortBy] = usePromptLibrarySortBy("title");
-  const [promptSettings, setPromptSettings] = usePromptSettings({});
-  const [promptListLayout, setPromptListLayout] = usePromptListLayout("grid");
-  const [isPromptStoreDialogOpen, setIsPromptStoreDialogOpen] = useState(false);
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [showPrompts, setShowPrompts] = useState(false);
-  const localePromptStore = getLocalePromptStore(i18n.locale);
-  useEffect(() => {
-    const timeoutID = setTimeout(() => {
-      setShowPrompts(true);
-    }, 50);
-    return () => clearTimeout(timeoutID);
-  }, []);
-  const allPrompts = useMemo(
-    () =>
-      userPrompts
-        ? [
-            ...(orgPrompts || []).map((orgPrompt) => ({
-              ...orgPrompt,
-              isOrgPrompt: true,
-              favoritedAt: promptSettings[orgPrompt.id]?.favoritedAt,
-              lastUsedAt: promptSettings[orgPrompt.id]?.lastUsedAt,
-            })),
-            ...userPrompts,
-          ]
-        : [],
-    [userPrompts, orgPrompts, promptSettings],
-  );
-  const toggleFavorite = (promptToToggle: any) => {
-    if (promptToToggle.isOrgPrompt) {
-      setPromptSettings({
-        ...promptSettings,
-        [promptToToggle.id]: {
-          ...(promptSettings[promptToToggle.id] || {}),
-          favoritedAt: promptToToggle.favoritedAt ? undefined : new Date(),
-        },
-      });
-    } else {
-      setStoredUserPrompts(
-        userPrompts!.map((userPrompt) => {
-          if (userPrompt.id === promptToToggle.id) {
-            if (userPrompt.favoritedAt) {
-              delete userPrompt.favoritedAt;
-            } else {
-              userPrompt.favoritedAt = new Date();
-            }
-          }
-          return userPrompt;
-        }),
-      );
-    }
-  };
-  const tagSuggestions = useMemo(() => {
-    const tagsByID = new Map();
-    allPrompts.forEach(({ tags }) => {
-      if (tags) {
-        tags.forEach((tag: any) => {
-          if (!tagsByID.has(tag.id)) {
-            tagsByID.set(tag.id, tag);
-          }
-        });
-      }
-    });
-    return Array.from(tagsByID.values());
-  }, [allPrompts]);
-  const taggedPrompts = useMemo(
-    () =>
-      selectedTags.length === 0
-        ? allPrompts
-        : allPrompts.filter((item) =>
-            item.tags?.some((tag: any) =>
-              selectedTags.find((selectedTag: any) => selectedTag.id === tag.id),
-            ),
-          ),
-    [allPrompts, selectedTags],
-  );
-  const hasSystemPromptsForOnlyMembers = useMemo(
-    () => !!chatFeatures?.systemPromptsForOnlyMembers,
-    [chatFeatures?.systemPromptsForOnlyMembers],
-  );
-  const applyPrompt = (prompt: Prompt) => {
-    if (prompt.isOrgPrompt) {
-      setPromptSettings({
-        ...promptSettings,
-        [prompt.id]: {
-          ...(promptSettings[prompt.id] || {}),
-          lastUsedAt: Date.now(),
-        },
-      });
-    } else {
-      setStoredUserPrompts(
-        userPrompts!.map((userPrompt) => {
-          if (userPrompt.id === prompt.id) {
-            userPrompt.lastUsedAt = Date.now();
-          }
-          return userPrompt;
-        }),
-      );
-    }
-    usePrompt!(prompt);
-    if (prompt.isOrgPrompt) {
-      organizationUsageMetrics({
-        promptID: prompt.id,
-      });
-    }
-  };
-  const duplicatePrompt = (promptToCopy: { title: ReactNode }) => {
-    const { title } = promptToCopy;
-    const copiedPrompt = {
-      ...promptToCopy,
-      id: "pr-" + uuidv4(),
-      title: sharedI18n._("{originalTitle} (New Copy)", {
-        originalTitle: title,
-      }),
-      createdAt: new Date(),
-      lastUsedAt: new Date(),
-      syncedAt: null,
-    };
-    toast.success(sharedI18n._("Prompt cloned successfully"));
-    setStoredUserPrompts([...userPrompts!, copiedPrompt]);
-    scheduleSync();
-  };
-  const deletePrompt = (prompt: Prompt) => {
-    setStoredUserPrompts(userPrompts!.filter((userPrompt) => userPrompt.id !== prompt.id));
-    setDeletedPromptIDs((previousDeletedPromptIDs: string[]) => [
-      ...previousDeletedPromptIDs,
-      prompt.id,
-    ]);
-  };
+function NothingFoundForCard(props: ComponentProps<"div">) {
   return (
-    <PromptLibrary
-      promptItem={promptItem}
-      isPromptEditorOpen={isPromptEditorOpen}
-      showPrompts={showPrompts}
-      allPrompts={allPrompts}
-      setSearchText={setSearchText}
-      setIsPromptEditorOpen={setIsPromptEditorOpen}
-      canUseCommunityPrompts={canUseCommunityPrompts}
-      openPromptStore={setIsPromptStoreDialogOpen}
-      searchText={searchText}
-      tagSuggestions={tagSuggestions}
-      setSelectedTags={setSelectedTags}
-      selectedTags={selectedTags}
-      promptLibrarySortBy={promptLibrarySortBy}
-      setPromptLibrarySortBy={setPromptLibrarySortBy}
-      setPromptListLayout={setPromptListLayout}
-      promptListLayout={promptListLayout}
-      hasSystemPromptsForOnlyMembers={hasSystemPromptsForOnlyMembers}
-      user={user}
-      taggedPrompts={taggedPrompts}
-      setPromptItem={setPromptItem}
-      i18n={i18n}
-      toggleFavorite={toggleFavorite}
-      applyPrompt={applyPrompt}
-      duplicatePrompt={duplicatePrompt}
-      deletePrompt={deletePrompt}
-      setUserPrompts={setStoredUserPrompts}
-      scheduleSync={scheduleSync}
-      userPrompts={userPrompts}
-      isPromptStoreDialogOpen={isPromptStoreDialogOpen}
-      localePromptStore={localePromptStore}
+    <div
+      className="text-gray-700 dark:text-gray-200 border-gray-300 dark:border-zinc-600 p-4 rounded-lg text-center border border-dashed"
+      {...props}
     />
+  );
+}
+
+function PromptsPage(props: PromptsPageProps) {
+  const { canUseCommunityPrompts } = props;
+  const {
+    promptItem,
+    isPromptEditorOpen,
+    showPrompts,
+    allPrompts,
+    setSearchText,
+    setIsPromptEditorOpen,
+    openPromptStore,
+    searchText,
+    tagSuggestions,
+    setSelectedTags,
+    selectedTags,
+    promptLibrarySortBy,
+    setPromptLibrarySortBy,
+    setPromptListLayout,
+    promptListLayout,
+    hasSystemPromptsForOnlyMembers,
+    user,
+    taggedPrompts,
+    setPromptItem,
+    i18n,
+    toggleFavorite,
+    applyPrompt,
+    duplicatePrompt,
+    deletePrompt,
+    setUserPrompts,
+    scheduleSync,
+    userPrompts,
+    isPromptStoreDialogOpen,
+    localePromptStore,
+  } = usePromptLibrary(props);
+
+  return (
+    <div className="@container overflow-y-auto h-screen">
+      {promptItem || isPromptEditorOpen ? null : (
+        <div className="p-6 space-y-4 sm:space-y-6">
+          <PromptLibraryHeader
+            showPrompts={showPrompts}
+            allPrompts={allPrompts}
+            searchInput={
+              <PromptSearchInput searchText={searchText} setSearchText={setSearchText} />
+            }
+            setIsPromptEditorOpen={setIsPromptEditorOpen}
+            canUseCommunityPrompts={canUseCommunityPrompts}
+            openPromptStore={openPromptStore}
+            searchText={searchText}
+            tagSuggestions={tagSuggestions}
+            setSelectedTags={setSelectedTags}
+            selectedTags={selectedTags}
+            promptLibrarySortBy={promptLibrarySortBy}
+            setPromptLibrarySortBy={setPromptLibrarySortBy}
+            setPromptListLayout={setPromptListLayout}
+            promptListLayout={promptListLayout}
+          />
+          {hasSystemPromptsForOnlyMembers && !user && (
+            <div className="flex items-center justify-center gap-2 text-red-500 rounded-lg p-4 bg-red-500/10 w-full">
+              <WarningTriangleIcon className="w-5 h-5" />
+              <Trans id="Please login to see all available prompts" />
+            </div>
+          )}
+          {showPrompts ? (
+            allPrompts.length === 0 ? (
+              <div className="flex items-center justify-center h-[70vh]">
+                <EmptyPromptLibrary
+                  canAddNew={true}
+                  onAddClick={() => setIsPromptEditorOpen(true)}
+                  canBrowse={canUseCommunityPrompts}
+                  onBrowseClick={() => openPromptStore(true)}
+                />
+              </div>
+            ) : filterPrompts(taggedPrompts, searchText).length === 0 ? (
+              <NothingFoundForCard>
+                <Trans
+                  id={'Nothing found for "{0}"'}
+                  values={{
+                    0: searchText || selectedTags.map((selectedTag) => selectedTag.name).join(", "),
+                  }}
+                />
+              </NothingFoundForCard>
+            ) : null
+          ) : null}
+          {promptItem ? null : (
+            <div
+              className={`grid gap-4 grid-cols-1 auto-rows-fr ${promptListLayout === "list" ? "" : "@[1000px]:grid-cols-3"} ${promptListLayout === "list" ? "" : "@[640px]:grid-cols-2"} ${promptListLayout === "list" ? "" : "@[1400px]:grid-cols-4"}`}
+            >
+              {filterPrompts(sortPrompts(taggedPrompts, promptLibrarySortBy), searchText)
+                .filter((item) => item?.prompt)
+                .map((prompt) => (
+                  <PromptCard
+                    prompt={prompt}
+                    promptListLayout={promptListLayout}
+                    i18n={i18n}
+                    setSelectedTags={setSelectedTags}
+                    toggleFavorite={toggleFavorite}
+                    duplicatePrompt={duplicatePrompt}
+                    editPrompt={setPromptItem}
+                    deletePrompt={deletePrompt}
+                    applyPrompt={applyPrompt}
+                    key={prompt.id}
+                  />
+                ))}
+            </div>
+          )}
+        </div>
+      )}
+      {promptItem || isPromptEditorOpen ? (
+        <PromptEditor
+          promptItem={promptItem}
+          onUpdate={(event) => {
+            setUserPrompts((previousPrompts: any) => {
+              const previousPromptIndex = previousPrompts.findIndex(
+                (previousPrompt: any) => previousPrompt.id === event.id,
+              );
+              if (previousPromptIndex === -1) return previousPrompts;
+              const updatedPrompts = [...previousPrompts];
+              updatedPrompts[previousPromptIndex] = event;
+              return updatedPrompts;
+            });
+            setPromptItem(null);
+            scheduleSync();
+          }}
+          isPromptEditorOpen={isPromptEditorOpen}
+          setIsPromptEditorOpen={setIsPromptEditorOpen}
+          onAdd={({ title, description, prompt, tags, favoritedAt }: LocalInput) => {
+            setUserPrompts([
+              {
+                id: "pr-" + uuidv4(),
+                title,
+                description,
+                prompt,
+                tags,
+                createdAt: new Date(),
+                lastUsedAt: new Date(),
+                syncedAt: null,
+                favoritedAt,
+              },
+              ...userPrompts!,
+            ]);
+            setIsPromptEditorOpen(false);
+            scheduleSync();
+          }}
+          onCancel={() => {
+            setIsPromptEditorOpen(false);
+            setPromptItem(null);
+          }}
+          tagSuggestions={tagSuggestions}
+        />
+      ) : null}
+      {canUseCommunityPrompts ? (
+        <PromptStoreDialog
+          open={isPromptStoreDialogOpen}
+          setOpen={openPromptStore}
+          onSelected={(event) => {
+            setUserPrompts([
+              ...(userPrompts || []),
+              ...event
+                .map((item) =>
+                  localePromptStore.find((storePrompt: any) => storePrompt.id === item),
+                )
+                .filter(Boolean)
+                .map((item) => ({
+                  ...item,
+                  id: "pr-" + uuidv4(),
+                  lastUsedAt: new Date(),
+                  syncedAt: null,
+                  tags: item.tag
+                    ? [
+                        {
+                          id: item.tag,
+                          name: item.tag,
+                        },
+                      ]
+                    : [],
+                })),
+            ]);
+            scheduleSync();
+            toast.success(CoreI18n._("Added to your prompt library"));
+          }}
+        />
+      ) : null}
+    </div>
   );
 }
 

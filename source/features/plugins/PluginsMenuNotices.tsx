@@ -13,7 +13,7 @@ interface PluginsMenuNoticesProps {
   allowModifyPlugins: boolean;
   activatePlugins: boolean;
   inactive: boolean;
-  onOpenPluginSettings: () => void;
+  onOpenPluginSettings: (plugin?: any) => void;
   shortcuts: any;
   setActivatePlugins: Dispatch<SetStateAction<boolean>>;
 }
@@ -54,12 +54,7 @@ export function PluginsMenuNotices({
             </span>
             {allowModifyPlugins && shortcuts?.togglePlugins ? (
               <span className="ms-1 text-slate-500 dark:text-slate-400 text-xs">
-                <PlatformShortcut
-                  // @ts-expect-error passed by the site, not used by the shortcut
-                  showBracket={true}
-                >
-                  {"⌘⌥" + shortcuts.togglePlugins}
-                </PlatformShortcut>
+                <PlatformShortcut>{"⌘⌥" + shortcuts.togglePlugins}</PlatformShortcut>
               </span>
             ) : null}
           </div>

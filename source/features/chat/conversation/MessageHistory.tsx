@@ -14,6 +14,7 @@ import { LazyRenderInView } from "../ui/LazyRenderInView.tsx";
 import { LoadMoreMessagesButton } from "./LoadMoreMessagesButton.tsx";
 import { useMessageScrolling } from "./useMessageScrolling.ts";
 import { HistoryMessage } from "./HistoryMessage.tsx";
+import type { MessageHistoryProps } from "./messageHistoryProps.ts";
 import type { Message } from "../../../shared/types";
 
 interface LocalInput {
@@ -35,37 +36,43 @@ interface RenderMessageInput {
 }
 
 export const MessageHistory = memo(
-  forwardRef(function MessageHistory(history: any, ref: Ref<any>) {
+  forwardRef(function MessageHistory(history: MessageHistoryProps, ref: Ref<any>) {
     const {
       messages,
       loading,
       deltaMessage,
-      model,
       renderAvatar,
-      character,
-      installedModels,
       chatScrollerRef,
-      chatFeatures,
       editingIndex,
       highlightedMessageIndex,
       matchedResponseID,
       assistantTitle,
-      selectMode,
-      setSelectedMessageUUIDs,
-      getGeneratorByResponseID,
+      models,
+      display,
+      artifacts,
+      selection,
+      responseActions,
+    } = history;
+    const {
+      model,
+      character,
+      installedModels,
       getModelInfo,
       findCharacterByID,
       lookupPluginByCallParam,
+    } = models;
+    const { chatFeatures, showMultiResponseInfo } = display;
+    const { setArtifactsPinned, selectArtifact } = artifacts;
+    const { selectMode, setSelectedMessageUUIDs } = selection;
+    const {
+      getGeneratorByResponseID,
       onDeleteResponseItem,
       onAddFinalizeResponseClicked,
       onAddNewResponseClicked,
       onResponseReplied,
       onShowResponseInfo,
-      showMultiResponseInfo,
       setPrimaryResponse,
-      selectArtifact,
-      setArtifactsPinned,
-    } = history;
+    } = responseActions;
 
     const [fontSize] = useFontSize("small");
     const [contentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);

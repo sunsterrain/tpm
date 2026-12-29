@@ -1,237 +1,199 @@
-import { type RefObject, useState, type MouseEventHandler } from "react";
-import { DataManagementPanel } from "./DataManagementPanel.tsx";
-import {
-  useDefaultModel,
-  useCustomModels,
-  useUserInstalledModelIDs,
-  useStreaming,
-} from "../models/modelPreferences.ts";
-import { useCharacterSettings } from "../agents/agentPreferences.ts";
-import { useUserProfiles } from "../account/accountPreferences.ts";
-import { useHiddenButtons, useActionButtonsLabel } from "./appearancePreferences.ts";
-import { useKeyboardShortcuts, useLatestSeenUpdate } from "./appPreferences.ts";
-import { useExportSelections } from "../backup/syncPreferences.ts";
-import {
-  useDefaultSystemMessage,
-  useSuggestKeywords,
-  useAutomaticTitle,
-} from "../chat/chatPreferences.ts";
-import { useFolderList } from "../chat/history/chatListPreferences.ts";
-import { usePromptSettings } from "../prompts/promptPreferences.ts";
-import {
-  useCustomSearchEngineID,
-  useCustomSearchAPIKey,
-  useUserPluginSettings,
-  usePluginPresets,
-  useSearchEngine,
-} from "../plugins/pluginPreferences.ts";
-import { chatStorage } from "../../services/storage/ChatStorage.ts";
-import { useHostedUser } from "../account/HostedUserProvider.tsx";
-import { useDefaultModelParameterSettings } from "../models/useDefaultModelParameterSettings.ts";
-import { keyboardShortcuts as defaultKeyboardShortcuts } from "./settingsDefaults.ts";
-import { defaultModelId, suggestedModelIds } from "../models/modelDefaults.ts";
-import { defaultSystemPrompt } from "../chat/generation/prompts.ts";
-import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.ts";
-import { useInstalledPlugins } from "../plugins/useInstalledPlugins.ts";
-import { useUserCharacters } from "../agents/useUserCharacters.ts";
-import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts";
-import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+import { ActionButton } from "../../shared/ui/ActionButton.tsx";
+import { DataActionButtons } from "./DataActionButtons.tsx";
+import { ExportSelectionFields } from "./ExportSelectionFields.tsx";
+import { ArchivedChatsButton } from "./ArchivedChatsButton.tsx";
+import { DELETE_ALL_CONFIRM_TEXT } from "./settingsPanelHelpers.ts";
 import { i18n as CoreI18n } from "@lingui/core";
-import { useLingui } from "@lingui/react";
-import type { Chat } from "../../shared/types";
+import { Trans } from "@lingui/react";
+import { ButtonServerIcon } from "./ui/ButtonServerIcon.tsx";
+import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.tsx";
+import { useDataSettings } from "./useDataSettings.ts";
+import type { DataSettingsProps } from "./useDataSettings.ts";
 
-interface DataSettingsProps {
-  userDataStoreRef: RefObject<any>;
-  title?: string;
-  onImportData: (value: { success: { data: Record<string, any> }; fail: any[] }) => void;
-  allowImportFromOpenAI: boolean;
-  onViewArchivedChats: MouseEventHandler<HTMLButtonElement>;
-}
+export function DataSettings(props: DataSettingsProps) {
+  const {
+    title = CoreI18n._("App Data"),
+    onImportData,
+    allowImportFromOpenAI,
+    onViewArchivedChats,
+  } = props;
+  const {
+    isDataCalculated,
+    storedDataSummary,
+    setIsCalculatingSize,
+    refreshStoredData,
+    isCalculating,
+    setShowExportSelections,
+    isProcessing,
+    setIsProcessing,
+    setErrorMessage,
+    i18n,
+    setShowDeleteConfirmation,
+    setShowOpenAIExportHelp,
+    showOpenAIExportHelp,
+    progressText,
+    showExportSelections,
+    exportSelections,
+    setExportSelections,
+    setDownloadLinks,
+    setProgressText,
+    countStoredData,
+    setExportedData,
+    chatRuntimeContext,
+    exportedData,
+    setIsCopied,
+    isCopied,
+    downloadLinks,
+    showDeleteConfirmation,
+    confirmationText,
+    setConfirmationText,
+    clearAllLocalData,
+    errorMessage,
+  } = useDataSettings(props);
 
-export const DataSettings = ({
-  userDataStoreRef,
-  title = CoreI18n._("App Data"),
-  onImportData,
-  allowImportFromOpenAI,
-  onViewArchivedChats,
-}: DataSettingsProps) => {
-  const chatRuntimeContext = useChatRuntimeContext();
-  const { i18n } = useLingui();
-  const [userPrompts, setStoredUserPrompts] = useStoredUserPrompts([]);
-  const [hasCountedData, setHasCountedData] = useState<boolean | null>(null);
-  const [isCalculatingSize, setIsCalculatingSize] = useState(false);
-  const [storedData, setStoredData] = useState({
-    chats: [],
-    folders: [],
-    userPrompts: [],
-    userCharacters: [],
-  });
-  const [userCharacters, setUserCharacters] = useUserCharacters(null);
-  const [folderList, setFolderList] = useFolderList([]);
-  const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
-  const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);
-  const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
-  const [defaultSystemMessage, setDefaultSystemMessage] =
-    useDefaultSystemMessage(defaultSystemPrompt);
-  const { defaultModelParameters } = useDefaultModelParameterSettings();
-  const [streaming, setStreaming] = useStreaming(true);
-  const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
-  const [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true);
-  const [searchEngine, setSearchEngine] = useSearchEngine("google");
-  const [userProfiles, setUserProfiles] = useUserProfiles([]);
-  const [customModels, setCustomModels] = useCustomModels([]);
-  const [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate();
-  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
-  const [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true);
-  const [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID("");
-  const [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey("");
-  const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
-  const [pluginPresets] = usePluginPresets([]);
-  const [characterSettings, setCharacterSettings] = useCharacterSettings({});
-  const [promptSettings, setPromptSettings] = usePromptSettings({});
-  const [userInstalledModelIDs] = useUserInstalledModelIDs(suggestedModelIds);
-  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
-  const [confirmationText, setConfirmationText] = useState("");
-  const [exportSelections, setExportSelections] = useExportSelections({
-    chats: true,
-    folders: true,
-    characters: true,
-    prompts: true,
-    attachments: true,
-  });
-  const [showExportSelections, setShowExportSelections] = useState(false);
-  const [showOpenAIExportHelp, setShowOpenAIExportHelp] = useState(false);
-  const [exportedData, setExportedData] = useState<{ data: Record<string, any> } | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [downloadLinks, setDownloadLinks] = useState<any[]>([]);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [progressText, setProgressText] = useState("");
-  const { clearAllLocalData } = useHostedUser();
-  const countStoredData = async () => {
-    const allChats = await userDataStoreRef.current.getAllChats({
-      withArchived: true,
-    });
-    return {
-      chats: await chatStorage.getChatsByIDs(allChats.map((chat: Chat) => chat.id)),
-      folders: folderList,
-      userPrompts,
-      userCharacters,
-      installedPlugins,
-      keyboardShortcuts,
-      defaultModel,
-      defaultSystemMessage,
-      defaultModelParameters,
-      streaming,
-      automaticTitle,
-      suggestKeywords,
-      searchEngine,
-      userProfiles,
-      latestSeenUpdate,
-      hiddenButtons,
-      actionButtonsLabel,
-      customSearchEngineID,
-      customSearchAPIKey,
-      userPluginSettings,
-      pluginPresets,
-      customModels,
-      characterSettings,
-      promptSettings,
-      userInstalledModelIDs,
-    };
-  };
-  const refreshStoredData = async () => {
-    setStoredData((await countStoredData()) as any);
-    setHasCountedData(true);
-    setIsCalculatingSize(false);
-  };
-  const totalMessageCount = storedData.chats.reduce(
-    (accumulator, chat: Chat) => accumulator + (chat?.messages?.length || 0),
-    0,
-  );
-  const storedDataSummary = [];
-  if (userPrompts!.length > 0) {
-    storedDataSummary.push(
-      `<b>${CoreI18n._("{0, plural, one {# saved prompt} other {# saved prompts}}", {
-        0: userPrompts!.length,
-      })}</b>`,
-    );
-  }
-  if (installedPlugins?.length! > 0) {
-    storedDataSummary.push(
-      `<b>${CoreI18n._("{0, plural, one {# plugin} other {# plugins}}", {
-        0: installedPlugins!.length,
-      })}</b>`,
-    );
-  }
-  if (customModels.length > 0) {
-    storedDataSummary.push(
-      `<b>${CoreI18n._("{0, plural, one {# custom model} other {# custom models}}", {
-        0: customModels.length,
-      })}</b>`,
-    );
-  }
-  if (userCharacters?.length! > 0) {
-    storedDataSummary.push(
-      `<b>${CoreI18n._("{0, plural, one {# agent} other {# agents}}", {
-        0: userCharacters!.length,
-      })}</b>`,
-    );
-  }
-  if (folderList.length > 0) {
-    storedDataSummary.push(
-      `<b>${CoreI18n._("{0, plural, one {# folder} other {# folders}}", {
-        0: folderList.length,
-      })}</b>`,
-    );
-  }
-  storedDataSummary.push(
-    CoreI18n._(
-      "<b>{0, plural, one {# chat} other {# chats}}</b> ({1} archived) with <b>{messagesCount, plural, one {# message} other {# messages}}</b> on this device.",
-      {
-        0: storedData.chats.length,
-        1: storedData.chats.filter((chat: Chat) => chat.archivedAt).length,
-        messagesCount: totalMessageCount,
-      },
-    ),
-  );
   return (
-    <DataManagementPanel
-      title={title}
-      isDataCalculated={hasCountedData}
-      storedDataSummary={storedDataSummary}
-      setIsCalculatingSize={setIsCalculatingSize}
-      refreshStoredData={refreshStoredData}
-      isCalculating={isCalculatingSize}
-      setShowExportSelections={setShowExportSelections}
-      isProcessing={isProcessing}
-      setIsProcessing={setIsProcessing}
-      setErrorMessage={setErrorMessage}
-      onImportData={onImportData}
-      i18n={i18n}
-      setShowDeleteConfirmation={setShowDeleteConfirmation}
-      allowImportFromOpenAI={allowImportFromOpenAI}
-      setShowOpenAIExportHelp={setShowOpenAIExportHelp}
-      showOpenAIExportHelp={showOpenAIExportHelp}
-      progressText={progressText}
-      showExportSelections={showExportSelections}
-      exportSelections={exportSelections}
-      setExportSelections={setExportSelections}
-      setDownloadLinks={setDownloadLinks}
-      setProgressText={setProgressText}
-      countStoredData={countStoredData}
-      setExportedData={setExportedData}
-      chatRuntimeContext={chatRuntimeContext}
-      exportedData={exportedData}
-      setIsCopied={setIsCopied}
-      isCopied={isCopied}
-      downloadLinks={downloadLinks}
-      showDeleteConfirmation={showDeleteConfirmation}
-      confirmationText={confirmationText}
-      setConfirmationText={setConfirmationText}
-      clearAllLocalData={clearAllLocalData}
-      errorMessage={errorMessage}
-      onViewArchivedChats={onViewArchivedChats}
-    />
+    <div>
+      {title ? <h3 className="text-xl font-bold mb-4">{title}</h3> : null}
+      {isDataCalculated ? (
+        <div
+          className="mb-4"
+          dangerouslySetInnerHTML={{
+            __html: CoreI18n._("You have") + " " + storedDataSummary.join(", "),
+          }}
+        />
+      ) : (
+        <LinkButton
+          className="font-semibold inline-flex items-center gap-2 justify-start disabled:text-gray-500 disabled:hover:no-underline"
+          loading={isCalculating}
+          icon={<span>→</span>}
+          data-element-id="settings-data-calculate-button"
+          onClick={() => {
+            setIsCalculatingSize(true);
+            setTimeout(() => {
+              refreshStoredData();
+            }, 500);
+          }}
+          disabled={isCalculating}
+        >
+          <Trans id="Click to calculate your data usage" />
+        </LinkButton>
+      )}
+      <DataActionButtons
+        setShowExportSelections={setShowExportSelections}
+        isProcessing={isProcessing}
+        setIsProcessing={setIsProcessing}
+        setErrorMessage={setErrorMessage}
+        onImportData={onImportData}
+        i18n={i18n}
+        setShowDeleteConfirmation={setShowDeleteConfirmation}
+        allowImportFromOpenAI={allowImportFromOpenAI}
+        setShowOpenAIExportHelp={setShowOpenAIExportHelp}
+      />
+      {showOpenAIExportHelp && (
+        <div className="my-4">
+          <h3 className="font-bold">
+            <Trans id="Export Data From OpenAI" />
+          </h3>
+          <div className="flex flex-wrap mt-2 items-center gap-x-6 gap-y-2">
+            <img src="/assets/openai-guide/1.png" width={3136} height={1764} />
+            <img src="/assets/openai-guide/2.png" width={3136} height={1764} />
+            <img src="/assets/openai-guide/3.png" width={3136} height={1764} />
+          </div>
+        </div>
+      )}
+      {isProcessing && progressText ? (
+        <div className="my-2 text-sm text-blue-500">{progressText}</div>
+      ) : null}
+      {showExportSelections && (
+        <ExportSelectionFields
+          exportSelections={exportSelections}
+          setExportSelections={setExportSelections}
+          isProcessing={isProcessing}
+          setIsProcessing={setIsProcessing}
+          setItems={setDownloadLinks}
+          setErrorMessage={setErrorMessage}
+          setProgressText={setProgressText}
+          countStoredData={countStoredData}
+          setExportedData={setExportedData}
+          chatRuntimeContext={chatRuntimeContext}
+          i18n={i18n}
+          exportedData={exportedData}
+          setIsCopied={setIsCopied}
+          isCopied={isCopied}
+        />
+      )}
+      {downloadLinks.length ? (
+        <div>
+          <h3 className="font-bold text-orange-500">
+            <Trans id="The data is too large to export in one file. It will be split into multiple files." />
+          </h3>
+          <ul className="mt-2 space-y-2">
+            {downloadLinks.map(({ url, fileName }, index) => (
+              <li key={url}>
+                <a
+                  data-element-id="settings-data-export-part-link"
+                  data-element-key={fileName}
+                  href={url}
+                  download={fileName}
+                  className="hover:underline text-blue-500 hover:text-blue-700"
+                >
+                  <Trans
+                    id="Part {0}"
+                    values={{
+                      0: index + 1,
+                    }}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {showDeleteConfirmation ? (
+        <div className="my-4">
+          <div className="text-sm text-red-500 my-4">
+            <Trans
+              id={
+                'This will delete all of your local data from this device, including your chat messages, prompts, agents, custom models, API keys, license key, and reset everything app setting to default. This action is irreversible. Type "{DELETE_ALL_CONFIRM_TEXT}" to the textbox below to confirm.'
+              }
+              values={{
+                DELETE_ALL_CONFIRM_TEXT,
+              }}
+            />
+          </div>
+          <div className="my-2">
+            <RaisedTextField
+              data-element-id="settings-data-delete-confirm-input"
+              type="text"
+              placeholder={CoreI18n._('Type "{DELETE_ALL_CONFIRM_TEXT}" to confirm', {
+                DELETE_ALL_CONFIRM_TEXT,
+              })}
+              value={confirmationText}
+              onChange={(event) => setConfirmationText(event.target.value)}
+            />
+          </div>
+          <ActionButton
+            variant="danger"
+            className="transition-colors disabled:cursor-default"
+            padding="mini"
+            icon={<ButtonServerIcon />}
+            data-element-id="settings-data-delete-confirm-button"
+            type="button"
+            onClick={async () => {
+              await clearAllLocalData();
+              window.location.reload();
+            }}
+            disabled={confirmationText !== DELETE_ALL_CONFIRM_TEXT}
+          >
+            <Trans id="Delete everything" />
+          </ActionButton>
+        </div>
+      ) : null}
+      {errorMessage && <div className="my-4 text-red-500">{errorMessage}</div>}
+      {onViewArchivedChats ? (
+        <ArchivedChatsButton onViewArchivedChats={onViewArchivedChats} />
+      ) : null}
+    </div>
   );
-};
+}

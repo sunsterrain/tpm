@@ -1,7 +1,8 @@
-import type { ComponentProps, Dispatch, MouseEventHandler, SetStateAction } from "react";
+import type { ComponentProps, MouseEventHandler } from "react";
 import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
 
-import type { Model, Chat, HostConfig } from "../../../shared/types";
+import type { ChatSearch, ChatSelection, WorkspaceChatActions } from "./sidebarTypes.ts";
+import type { HostConfig } from "../../../shared/types";
 
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { SelectedChatsActionBar } from "./SelectedChatsActionBar.tsx";
@@ -28,39 +29,13 @@ interface SidebarBeginningPartProps {
   startNewChat: MouseEventHandler<HTMLButtonElement>;
   hue: number;
   hostConfig: HostConfig;
-  onProfileClick: MouseEventHandler<HTMLButtonElement>;
   isWorkspaceBarHidden: boolean;
   setSidebarOpen: (value: boolean) => void;
-  searchText: string;
-  setSearchText: Dispatch<SetStateAction<string>>;
-  isSelecting: boolean;
-  stopSelecting: MouseEventHandler<HTMLButtonElement>;
-  setIsSelecting: Dispatch<SetStateAction<boolean>>;
-  tags: any[];
-  setTags: (draftTags: ((previousTags: any) => any) | ((previousTags: string[]) => any[])) => void;
-  models: Model[];
-  selectedModelIDs: string[];
-  setSelectedModelIDs: (
-    value:
-      | ((previousSelectedModelIDs: any) => any)
-      | ((previousSelectedModelIDs: string[]) => string[]),
-  ) => void;
-  selectedChatSortOption: string;
-  setSelectedChatSortOption: (
-    nextStateOrUpdater: string | ((previousState: string) => string),
-  ) => void;
-  selectedChatIDs: string[];
-  filteredChats: Chat[];
-  setSelectedChatIDs: (value: string[]) => void;
   moveToFolder: (value: { onFolderSelected: (targetFolderID: string) => Promise<void> }) => void;
-  moveChatsToFolder: (selectedChatIDs: string[], value: string | null) => void;
   viewArchivedChats: boolean;
-  onUnarchiveMultipleChats: (selectedChatIDs: string[]) => void;
-  onArchiveMultipleChats: (selectedChatIDs: string[]) => void;
-  onExportChats: (selectedChatIDs: string[]) => void;
-  isConfirmingBulkDelete: boolean;
-  onDeleteChats: (selectedChatIDs: string[]) => void;
-  setIsConfirmingBulkDelete: Dispatch<SetStateAction<boolean>>;
+  search: ChatSearch;
+  selection: ChatSelection;
+  chatActions: WorkspaceChatActions;
 }
 
 export function SidebarBeginningPart({
@@ -68,34 +43,35 @@ export function SidebarBeginningPart({
   startNewChat,
   hue,
   hostConfig,
-  onProfileClick,
   isWorkspaceBarHidden,
   setSidebarOpen,
-  searchText,
-  setSearchText,
-  isSelecting,
-  stopSelecting,
-  setIsSelecting,
-  tags,
-  setTags,
-  models,
-  selectedModelIDs,
-  setSelectedModelIDs,
-  selectedChatSortOption,
-  setSelectedChatSortOption,
-  selectedChatIDs,
-  filteredChats,
-  setSelectedChatIDs,
   moveToFolder,
-  moveChatsToFolder,
   viewArchivedChats,
-  onUnarchiveMultipleChats,
-  onArchiveMultipleChats,
-  onExportChats,
-  isConfirmingBulkDelete,
-  onDeleteChats,
-  setIsConfirmingBulkDelete,
+  search,
+  selection,
+  chatActions,
 }: SidebarBeginningPartProps) {
+  const {
+    searchText,
+    setSearchText,
+    tags,
+    setTags,
+    models,
+    selectedModelIDs,
+    setSelectedModelIDs,
+    selectedChatSortOption,
+    setSelectedChatSortOption,
+    filteredChats,
+  } = search;
+  const {
+    isSelecting,
+    stopSelecting,
+    setIsSelecting,
+    selectedChatIDs,
+    setSelectedChatIDs,
+    isConfirmingBulkDelete,
+    setIsConfirmingBulkDelete,
+  } = selection;
   return (
     <div className="flex-shrink-0">
       <SidebarTopArea
@@ -106,7 +82,7 @@ export function SidebarBeginningPart({
           startNewChat={startNewChat}
           hue={hue}
           hostConfig={hostConfig}
-          onProfileClick={onProfileClick}
+          onProfileClick={chatActions.onProfileClick}
           resolvedSidebarTheme={resolvedSidebarTheme}
           isWorkspaceBarHidden={isWorkspaceBarHidden}
           setSidebarOpen={setSidebarOpen}
@@ -215,14 +191,14 @@ export function SidebarBeginningPart({
               selectedChatIDs={selectedChatIDs}
               resolvedSidebarTheme={resolvedSidebarTheme}
               moveToFolder={moveToFolder}
-              moveChatsToFolder={moveChatsToFolder}
+              moveChatsToFolder={chatActions.moveChatsToFolder}
               stopSelecting={stopSelecting}
               viewArchivedChats={viewArchivedChats}
-              onUnarchiveMultipleChats={onUnarchiveMultipleChats}
-              onArchiveMultipleChats={onArchiveMultipleChats}
-              onExportChats={onExportChats}
+              onUnarchiveMultipleChats={chatActions.onUnarchiveMultipleChats}
+              onArchiveMultipleChats={chatActions.onArchiveMultipleChats}
+              onExportChats={chatActions.onExportChats}
               isConfirmingBulkDelete={isConfirmingBulkDelete}
-              onDeleteChats={onDeleteChats}
+              onDeleteChats={chatActions.onDeleteChats}
               setIsConfirmingBulkDelete={setIsConfirmingBulkDelete}
             />
           </div>

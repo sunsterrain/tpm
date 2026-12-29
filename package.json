@@ -11,7 +11,7 @@
     "recover": "node scripts/regenerate.mjs",
     "audit-source": "node scripts/check-tree.mjs source",
     "architecture": "node --stack-size=8000 scripts/architecture.mjs",
-    "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 1 --max-props 62 --import-rules",
+    "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 1 --max-props 43 --import-rules",
     "check-props": "node scripts/check-props.mjs source",
     "check-calls": "node scripts/check-calls.mjs",
     "check-missing-props": "node scripts/check-missing-props.mjs",

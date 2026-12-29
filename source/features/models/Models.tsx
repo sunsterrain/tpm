@@ -1,248 +1,185 @@
-import { ModelsTabContent } from "./ModelsTabContent.tsx";
-import { i18n } from "@lingui/core";
-import { useMemo, useState } from "react";
-import { defaultModelId } from "./modelDefaults.ts";
-import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
-import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
-import { useInstalledModels } from "./useInstalledModels.ts";
-import {
-  CUSTOM_PROVIDER,
-  resolveProviderEndpoints,
-  getDefaultProviderSettings,
-  testProviderConnection,
-} from "../providers/ProviderCatalog.ts";
-import { useProviders } from "../providers/useProviders.ts";
-import { useGenerator } from "../chat/generation/useGenerator.ts";
-import { ModelParameterOverrides } from "./ModelParameterOverrides.tsx";
-import { useCustomModels, useModelsSettings, useDefaultModel } from "./modelPreferences.ts";
-import { useProviderSettings } from "../providers/providerPreferences.ts";
-import type { Model, PluginSettingDefinition } from "../../shared/types";
+import type { ComponentProps, Key } from "react";
+import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
+import { ModelProviderColumn } from "./ModelProviderColumn.tsx";
+import { ProviderSettingsProviderList } from "./ProviderSettingsProviderList.tsx";
+import { GlobalModelSettings } from "./GlobalModelSettings.tsx";
+import { Trans } from "@lingui/react";
+import { ProviderSettings } from "../providers/ProviderSettings.tsx";
+import { WideScreenPlaceholder } from "../../shared/ui/layout/WideScreenPlaceholder.tsx";
+import { ModelsTabHeader } from "./ModelsTabHeader.tsx";
+import { SelectedModelDetails } from "./SelectedModelDetails.tsx";
+import { AddCustomModelDialog } from "./AddCustomModelDialog.tsx";
+import { EditCustomModelDialog } from "./EditCustomModelDialog.tsx";
+import { useModelsPage } from "./useModelsPage.ts";
 
-function ModelInfoView({ modelInfo }: { modelInfo?: Model }) {
-  const id = modelInfo!.id;
-  const [modelsSettings, setModelsSettings] = useModelsSettings({});
-  const modelSettings = modelsSettings?.[id];
+function ModelDetailsPlaceholder({
+  wideOnly,
+  ...props
+}: Omit<ComponentProps<"aside">, "wideOnly"> & { wideOnly: Key }) {
   return (
-    <ModelParameterOverrides
-      modelInfo={modelInfo}
-      modelSettings={modelSettings}
-      onUpdate={(event) => {
-        setModelsSettings((previousModelsSettings) => ({
-          ...previousModelsSettings,
-          [id]: {
-            ...previousModelsSettings?.[id],
-            ...event,
-          },
-        }));
-      }}
-      key={id}
+    <aside
+      className={`bg-white dark:bg-[--main-dark-color] lg:bg-transparent dark:lg:bg-transparent w-full sticky -mt-2 pt-2 flex-shrink-0 z-20 -top-6 lg:static lg:z-auto lg:w-[290px] ${wideOnly ? "hidden @[780px]:block" : ""}`}
+      {...props}
     />
   );
 }
 
-interface HandlePatchSettingsInput {
-  providerID?: string;
-  settings?: PluginSettingDefinition[];
-  shouldTest?: boolean;
-}
-
-function Models({}: {}) {
-  const serverHostConfig = useChatRuntimeContext().serverHostConfig;
-  const managed =
-    serverHostConfig.managed && serverHostConfig.externalAuthConfig?.type !== "setapp";
+function Models(props: {}) {
   const {
-    allModels,
-    installedModels,
-    setUserInstalledModelIDs,
-    getAvailableDefaultModel,
-    getModelInfo,
-  } = useInstalledModels();
-  const {
-    providers,
-    getProviderInfoByID,
+    areCustomModelsEnabled,
+    setIsAddModelDialogOpen,
+    tabList,
+    selectedTab,
+    setSelectedTab,
+    selectedModelID,
+    setSelectedModelID,
+    managed,
+    getProviders,
+    selectedProviderID,
+    setSelectedProviderID,
+    modelsCountByProviderID,
+    installedModelsCountByProviderID,
+    providerSettings,
     checkProviderConfigured,
-    getProviderSettingsByID,
-    getProviderWithSettingsByID,
-  } = useProviders();
-  const { createGenerator } = useGenerator();
-  const tabList = useMemo(() => {
-    const items = [
-      {
-        id: "model-list",
-        label: i18n._("Models"),
-      },
-    ];
-    if (!managed) {
-      items.push({
-        id: "api-keys",
-        label: i18n._("API keys"),
-      });
-    }
-    items.push({
-      id: "global-settings",
-      label: i18n._("Global settings"),
-    });
-    return items;
-  }, [managed]);
-  const [providerSettings, setProviderSettings] = useProviderSettings({});
-  const [selectedProviderID, setSelectedProviderID] = useState("all");
-  const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
-  const [modelsSettings, setModelsSettings] = useModelsSettings({});
-  const availableDefaultModel = useMemo(
-    () => getAvailableDefaultModel(),
-    [getAvailableDefaultModel],
-  );
-  const [selectedModelID, setSelectedModelID] = useState(availableDefaultModel);
-  const [customModels, setCustomModels] = useCustomModels([]);
-  const [isAddModelDialogOpen, setIsAddModelDialogOpen] = useState(false);
-  const [customModel, setCustomModel] = useState<any>(null);
-  const [selectedTab, setSelectedTab] = useState(tabList[0]);
-  const areCustomModelsEnabled = isChatFeatureEnabled(
-    "customModels",
-    serverHostConfig.chatFeatures,
-  );
-  const canEditModelParameters = isChatFeatureEnabled(
-    "modelParametersSettings",
-    serverHostConfig.chatFeatures,
-  );
-  const enforceDefaultModel = !!serverHostConfig?.useDefaultModelSettings;
-  const modelIDsWithCustomParams = Object.entries(modelsSettings)
-    .filter(([key, modelsSetting]) => modelsSetting?.overrideGlobalParams)
-    .map(([modelID]) => modelID);
-  const modelsByProvider = useMemo(() => {
-    const matchingModels = allModels.filter((model) => !model.deprecated || model.installed);
-    const countsByProvider = matchingModels.reduce((accumulator: Record<string, Model[]>, item) => {
-      const providerID =
-        item.providerID && getProviderInfoByID(item.providerID)
-          ? item.providerID
-          : CUSTOM_PROVIDER.id;
-      if (!accumulator[providerID]) {
-        accumulator[providerID] = [];
-      }
-      accumulator[providerID].push(item);
-      return accumulator;
-    }, {});
-    countsByProvider.all = matchingModels;
-    return countsByProvider;
-  }, [allModels, getProviderInfoByID]);
-  const modelsCountByProviderID = useMemo(
-    () =>
-      Object.fromEntries(Object.entries(modelsByProvider).map(([key, list]) => [key, list.length])),
-    [modelsByProvider],
-  );
-  const installedModelsCountByProviderID = useMemo(() => {
-    const countsByProvider = installedModels.reduce(
-      (accumulator: Record<string, number>, installedModel) => {
-        const providerID =
-          installedModel.providerID && getProviderInfoByID(installedModel.providerID)
-            ? installedModel.providerID
-            : CUSTOM_PROVIDER.id;
-        accumulator[providerID] = (accumulator[providerID] || 0) + 1;
-        return accumulator;
-      },
-      {},
-    );
-    countsByProvider.all = installedModels.length;
-    return countsByProvider;
-  }, [installedModels, getProviderInfoByID]);
-  const getProviders = useMemo(
-    () =>
-      managed ? providers.filter((provider) => modelsByProvider[provider.id]?.length) : providers,
-    [managed, providers, modelsByProvider],
-  );
-  const handleTestSettings = async ({
-    providerID,
-    settings = {},
-  }: {
-    providerID: string | undefined;
-    settings?: Record<string, any>;
-  }) => {
-    const providerInfoByID = getProviderInfoByID(providerID!);
-    const providerEndpoints = resolveProviderEndpoints({
-      providerInfo: providerInfoByID,
-      settingValues: getDefaultProviderSettings({
-        settingDefinitions: providerInfoByID.settingDefinitions,
-        settingsValues: {
-          ...(getProviderSettingsByID(providerID!) || {}),
-          ...settings,
-        },
-      }),
-    });
-    const generator = createGenerator({
-      getProviderWithSettingsByID: (connectionProviderID) =>
-        connectionProviderID === providerID
-          ? providerEndpoints
-          : getProviderWithSettingsByID(connectionProviderID),
-    });
-    try {
-      await testProviderConnection({
-        providerInfoWithSettings: providerEndpoints,
-        generator,
-      });
-    } catch (error: any) {
-      throw Error(
-        error?.message ||
-          i18n._("Could not connect to the API. Please check your settings and try again."),
-      );
-    }
-  };
-  const handlePatchSettings = async ({
-    providerID,
-    settings,
-    shouldTest,
-  }: HandlePatchSettingsInput) => {
-    if (shouldTest) {
-      await handleTestSettings({
-        providerID,
-        settings,
-      });
-    }
-    setProviderSettings((previousProviderSettings) => ({
-      ...previousProviderSettings,
-      [providerID as string]: {
-        ...previousProviderSettings[providerID!],
-        ...settings,
-      },
-    }));
-  };
+    handlePatchSettings,
+    handleTestSettings,
+    defaultModel,
+    modelsByProvider,
+    setUserInstalledModelIDs,
+    setCustomModels,
+    modelsWithCustomParams,
+    setCustomModel,
+    customModels,
+    setDefaultModel,
+    modelsSettings,
+    setModelsSettings,
+    allModels,
+    enforceDefaultModel,
+    canEditModelParameters,
+    getModelInfo,
+    serverHostConfig,
+    isAddModelDialogOpen,
+    customModel,
+  } = useModelsPage();
+
   return (
-    <ModelsTabContent
-      areCustomModelsEnabled={areCustomModelsEnabled}
-      setIsAddModelDialogOpen={setIsAddModelDialogOpen}
-      tabList={tabList}
-      selectedTab={selectedTab}
-      setSelectedTab={setSelectedTab}
-      selectedModelID={selectedModelID}
-      setSelectedModelID={setSelectedModelID}
-      managed={managed}
-      getProviders={getProviders}
-      selectedProviderID={selectedProviderID}
-      setSelectedProviderID={setSelectedProviderID}
-      modelsCountByProviderID={modelsCountByProviderID}
-      installedModelsCountByProviderID={installedModelsCountByProviderID}
-      providerSettings={providerSettings}
-      checkProviderConfigured={checkProviderConfigured}
-      handlePatchSettings={handlePatchSettings}
-      handleTestSettings={handleTestSettings}
-      defaultModel={defaultModel}
-      modelsByProvider={modelsByProvider}
-      setUserInstalledModelIDs={setUserInstalledModelIDs}
-      setCustomModels={setCustomModels}
-      modelsWithCustomParams={modelIDsWithCustomParams}
-      setCustomModel={setCustomModel}
-      customModels={customModels}
-      setDefaultModel={setDefaultModel}
-      modelsSettings={modelsSettings}
-      setModelsSettings={setModelsSettings}
-      allModels={allModels}
-      enforceDefaultModel={enforceDefaultModel}
-      canEditModelParameters={canEditModelParameters}
-      ModelInfoView={ModelInfoView}
-      getModelInfo={getModelInfo}
-      serverHostConfig={serverHostConfig}
-      isAddModelDialogOpen={isAddModelDialogOpen}
-      customModel={customModel}
-    />
+    <div
+      className="@container pt-6 pb-4 px-4 h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"
+      data-element-id="models-tab-content"
+    >
+      <div className="flex flex-col gap-4 sm:h-full">
+        <ModelsTabHeader
+          areCustomModelsEnabled={areCustomModelsEnabled}
+          setIsAddModelDialogOpen={setIsAddModelDialogOpen}
+          tabList={tabList}
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+        />
+        {selectedTab?.id === "model-list" ? (
+          <div className="flex flex-col flex-grow lg:flex-row gap-6 min-h-0 w-full">
+            {selectedModelID ? (
+              <ThemedButton
+                className="@[780px]:hidden flex dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 w-fit shrink-0"
+                data-element-id="models-back-button"
+                theme="transparent"
+                size="size10"
+                onClick={() => {
+                  setSelectedModelID(null);
+                }}
+              >
+                <span>←</span>
+                <span>
+                  <Trans id="Back to model list" />
+                </span>
+              </ThemedButton>
+            ) : null}
+            {managed ? null : (
+              <ModelDetailsPlaceholder wideOnly={selectedModelID}>
+                <ProviderSettingsProviderList
+                  providers={getProviders}
+                  selectedProviderID={selectedProviderID}
+                  onSelectProvider={setSelectedProviderID}
+                  modelsCountByProviderID={modelsCountByProviderID}
+                  installedModelsCountByProviderID={installedModelsCountByProviderID}
+                  settingsByProviderID={providerSettings}
+                  checkProviderConfigured={checkProviderConfigured}
+                  showConfig={true}
+                  onPatchSettings={handlePatchSettings}
+                  onTestSettings={handleTestSettings}
+                />
+              </ModelDetailsPlaceholder>
+            )}
+            <div className="flex gap-6 flex-grow min-h-0 w-full">
+              <ModelProviderColumn
+                selectedModelID={selectedModelID}
+                setSelectedModelID={setSelectedModelID}
+                defaultModel={defaultModel}
+                modelsByProvider={modelsByProvider}
+                selectedProviderID={selectedProviderID}
+                setUserInstalledModelIDs={setUserInstalledModelIDs}
+                setCustomModels={setCustomModels}
+                managed={managed}
+                modelsWithCustomParams={modelsWithCustomParams}
+              />
+              {selectedModelID ? (
+                <SelectedModelDetails
+                  key={selectedModelID}
+                  selectedModelID={selectedModelID}
+                  setCustomModel={setCustomModel}
+                  customModels={customModels}
+                  setCustomModels={setCustomModels}
+                  setSelectedModelID={setSelectedModelID}
+                  setDefaultModel={setDefaultModel}
+                  setUserInstalledModelIDs={setUserInstalledModelIDs}
+                  defaultModel={defaultModel}
+                  modelsSettings={modelsSettings}
+                  setModelsSettings={setModelsSettings}
+                  allModels={allModels}
+                  managed={managed}
+                  enforceDefaultModel={enforceDefaultModel}
+                  canEditModelParameters={canEditModelParameters}
+                  modelsWithCustomParams={modelsWithCustomParams}
+                  getModelInfo={getModelInfo}
+                />
+              ) : (
+                <WideScreenPlaceholder className="flex-col @[780px]:flex">
+                  <div className="aspect-square w-20 dark:opacity-80">
+                    <img src="/assets/modellist-icon.webp" />
+                  </div>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs antialiased">
+                    <Trans id="Select a model to view its settings" />
+                  </p>
+                </WideScreenPlaceholder>
+              )}
+            </div>
+          </div>
+        ) : null}
+        {selectedTab?.id !== "api-keys" || managed ? null : (
+          <div className="max-w-3xl">
+            <ProviderSettings isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional} />
+          </div>
+        )}
+        {selectedTab?.id === "global-settings" ? (
+          <div className="sm:px-4 custom-scrollbar sm:h-full sm:overflow-y-auto">
+            <GlobalModelSettings />
+          </div>
+        ) : null}
+      </div>
+      <AddCustomModelDialog
+        isAddModelDialogOpen={isAddModelDialogOpen}
+        setIsAddModelDialogOpen={setIsAddModelDialogOpen}
+        setCustomModels={setCustomModels}
+        customModels={customModels}
+        setUserInstalledModelIDs={setUserInstalledModelIDs}
+        serverHostConfig={serverHostConfig}
+      />
+      <EditCustomModelDialog
+        customModel={customModel}
+        setCustomModel={setCustomModel}
+        setCustomModels={setCustomModels}
+        serverHostConfig={serverHostConfig}
+      />
+    </div>
   );
 }
 

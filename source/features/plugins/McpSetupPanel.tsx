@@ -1,223 +1,191 @@
-import { nanoid } from "nanoid";
-import { McpConnectorSetup } from "./McpConnectorSetup.tsx";
-import { useLingui } from "@lingui/react";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.ts";
-import { useMcpConnector } from "./McpConnectorProvider.tsx";
-import { useLastConnectorChecked } from "./pluginPreferences.ts";
+import { McpConnectorSetupForm } from "./McpConnectorSetupForm.tsx";
+import { McpConnectorStatus } from "./McpConnectorStatus.tsx";
+import { McpConnectorTypePicker } from "./McpConnectorTypePicker.tsx";
+import { LocalMcpConnectorSteps } from "./LocalMcpConnectorSteps.tsx";
+import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
+import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
+import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
+import { Trans } from "@lingui/react";
+import { MonoBlock } from "./ui/MonoBlock.tsx";
+import { CommandSnippetRow } from "./ui/CommandSnippetRow.tsx";
+import type { MouseEvent } from "react";
+import { useMcpConnectorSetup, buildConnectorCommand } from "./useMcpConnectorSetup.ts";
 
-const DEFAULT_PORTS = [50880, 50881];
-const ALLOWED_URL_SCHEMES = ["http", "https"];
-const buildConnectorCommand = ({
-  connectorURL,
-  authToken,
-}: {
-  connectorURL?: any;
-  authToken?: string;
-}) => {
-  const parsedURL = new URL(connectorURL);
-  let environmentText = "";
-  if (parsedURL.protocol === "https:") {
-    environmentText += "CERTFILE=cert_file_path KEYFILE=key_file_path ";
-  }
-  if (parsedURL.port) {
-    environmentText += `PORT=${parsedURL.port} `;
-  }
-  return `${environmentText}npx @typingmind/mcp ${authToken}`;
-};
-
-export function McpSetupPanel({ onDoneClick }: { onDoneClick: (event: MouseEvent<any>) => void }) {
-  const { i18n, _: translate } = useLingui();
-  const [selectedConnectorType, setSelectedConnectorType] = useState(false);
-  const [lastConnectorChecked, setLastConnectorChecked] = useLastConnectorChecked();
-  const [isConnecting, setIsConnecting] = useState(false);
-  const [connectorType, setConnectorType] = useState("");
-  const [connectorAuthToken, setConnectorAuthToken] = useState("");
-  const [connectionStatus, setConnectionStatus] = useState("waiting");
-  const [errorMessage, setErrorMessage] = useState("");
-  const [connectorURL, setConnectorURL] = useState("");
-  const [checkedConnectorURL, setCheckedConnectorURL] = useState("");
-  const [connectorCheckError, setConnectorCheckError] = useState("");
-  const { savedMCPConnectorDetails, setSavedMCPConnectorDetails } = useMcpConnector();
-  const pollIntervalRef = useRef<number | null>(null);
-  useEffect(
-    () => () => {
-      stopPolling();
-    },
-    [],
-  );
-  const saveAndConnect = () => {
-    setSavedMCPConnectorDetails({
-      url: checkedConnectorURL,
-      token: connectorAuthToken,
-      lastSetupServerMode: connectorType,
-    });
-    connectToServer({
-      connectorURL: checkedConnectorURL,
-      authToken: connectorAuthToken,
-    });
-  };
-  const connectToServer = async ({
+export function McpSetupPanel(props: { onDoneClick: (event: MouseEvent<any>) => void }) {
+  const { onDoneClick } = props;
+  const {
+    savedMCPConnectorDetails,
+    buildConnectorCommand,
+    isConnecting,
+    connectToServer,
+    lastConnectorChecked,
+    connectorCheckError,
+    lastCheckedTimeAgo,
+    setSavedMCPConnectorDetails,
+    setConnectorType,
+    setConnectorAuthToken,
+    setConnectionStatus,
+    setErrorMessage,
+    stopPolling,
+    connectorType,
+    translate,
+    selectedConnectorType,
+    setSelectedConnectorType,
+    selectConnectorType,
+    checkConnectorURL,
+    npxCommandWithPort,
     connectorURL,
-    authToken,
-  }: {
-    connectorURL: string;
-    authToken: string;
-  }) => {
-    try {
-      setConnectorCheckError("");
-      setIsConnecting(true);
-      await new Promise((resolve) => setTimeout(resolve, 500 + 1500 * Math.random()));
-      const response = await fetch(connectorURL + "/ping", {
-        headers: {
-          Authorization: `Bearer ${authToken}`,
-        },
-        signal: AbortSignal.timeout(1000),
-      });
-      if (!response.ok) {
-        const status = response.status;
-        const responseText = (await response.text()).substring(0, 100);
-        setConnectorCheckError(
-          translate("Server returned status: {status} - {text}", {
-            status,
-            text: responseText,
-          }),
-        );
-        return;
-      }
-      setLastConnectorChecked(new Date());
-      return true;
-    } catch (error: any) {
-      setConnectorCheckError(error.message);
-    } finally {
-      setIsConnecting(false);
-    }
-  };
-  const stopPolling = () => {
-    if (pollIntervalRef.current) {
-      clearInterval(pollIntervalRef.current);
-      pollIntervalRef.current = null;
-    }
-  };
-  const changeConnectorURL = (connectorURL: string) => {
-    setCheckedConnectorURL(connectorURL);
-  };
-  const checkConnectorURL = async () => {
-    if (!connectorURL) {
-      setErrorMessage(translate("Please enter a server URL"));
-      setConnectionStatus("error");
-      return;
-    }
-    try {
-      new URL(connectorURL);
-    } catch (error) {
-      setErrorMessage(translate("Invalid URL format"));
-      setConnectionStatus("error");
-      return;
-    }
-    setConnectionStatus("waiting");
-    await new Promise((resolve) => setTimeout(resolve, 3000 * Math.random() + 2000));
-    try {
-      const url = connectorURL.endsWith("/") ? `${connectorURL}ping` : `${connectorURL}/ping`;
-      const response = await fetch(url, {
-        headers: {
-          Authorization: `Bearer ${connectorAuthToken}`,
-        },
-        signal: AbortSignal.timeout(5000),
-      });
-      if (response.ok) {
-        setConnectionStatus("connected");
-        changeConnectorURL(connectorURL);
-      } else {
-        const { status } = response;
-        setErrorMessage(
-          translate("Server returned status: {status}", {
-            status,
-          }),
-        );
-        setConnectionStatus("error");
-      }
-    } catch (error: any) {
-      const { message } = error;
-      setErrorMessage(
-        translate("Connection failed: {message}", {
-          message,
-        }),
-      );
-      setConnectionStatus("error");
-    }
-  };
-  const selectConnectorType = (selectedType: string) => {
-    const newAuthToken = nanoid();
-    setConnectorType(selectedType);
-    stopPolling();
-    setConnectorAuthToken("");
-    if (selectedType === "local") {
-      setConnectorAuthToken(newAuthToken);
-      setConnectionStatus("waiting");
-      setErrorMessage("");
-      pollIntervalRef.current = setInterval(async () => {
-        for (const item of DEFAULT_PORTS) {
-          for (const scheme of ALLOWED_URL_SCHEMES) {
-            const connectorURL = `${scheme}://localhost:${item}`;
-            if (
-              await connectToServer({
-                connectorURL,
-                authToken: newAuthToken,
-              })
-            ) {
-              setConnectionStatus("connected");
-              changeConnectorURL(connectorURL);
-              stopPolling();
-              break;
-            }
-          }
-        }
-      }, 3000);
-    } else if (selectedType === "remote") {
-      setConnectorAuthToken(newAuthToken);
-      setConnectionStatus("input");
-      setErrorMessage("");
-    }
-  };
-  const DateTimeFormattingResult = lastConnectorChecked
-    ? DateTimeFormatting(lastConnectorChecked, {
-        locale: i18n.locale,
-      })
-    : "";
-  const npxCommand = `npx @typingmind/mcp ${connectorAuthToken}`;
-  const npxCommandWithPort = `PORT=8080 npx @typingmind/mcp ${connectorAuthToken}`;
+    setConnectorURL,
+    connectorAuthToken,
+    connectionStatus,
+    saveAndConnect,
+    errorMessage,
+    npxCommand,
+    checkedConnectorURL,
+  } = useMcpConnectorSetup();
+
   return (
-    <McpConnectorSetup
-      savedMCPConnectorDetails={savedMCPConnectorDetails}
-      buildConnectorCommand={buildConnectorCommand}
-      isConnecting={isConnecting}
-      connectToServer={connectToServer}
-      lastConnectorChecked={lastConnectorChecked}
-      connectorCheckError={connectorCheckError}
-      lastCheckedTimeAgo={DateTimeFormattingResult}
-      setSavedMCPConnectorDetails={setSavedMCPConnectorDetails}
-      setConnectorType={setConnectorType}
-      setConnectorAuthToken={setConnectorAuthToken}
-      setConnectionStatus={setConnectionStatus}
-      setErrorMessage={setErrorMessage}
-      stopPolling={stopPolling}
-      onDoneClick={onDoneClick}
-      connectorType={connectorType}
-      translate={translate}
-      selectedConnectorType={selectedConnectorType}
-      setSelectedConnectorType={setSelectedConnectorType}
-      selectConnectorType={selectConnectorType}
-      checkConnectorURL={checkConnectorURL}
-      npxCommandWithPort={npxCommandWithPort}
-      connectorURL={connectorURL}
-      setConnectorURL={setConnectorURL}
-      connectorAuthToken={connectorAuthToken}
-      connectionStatus={connectionStatus}
-      saveAndConnect={saveAndConnect}
-      errorMessage={errorMessage}
-      npxCommand={npxCommand}
-      checkedConnectorURL={checkedConnectorURL}
-    />
+    <div>
+      <h3 className="text-xl font-semibold">
+        <Trans id="Setup MCP Connector" />
+      </h3>
+      <div className="my-2 text-sm">
+        <Trans id="MCP requires a server to run on. Please choose where you want to run this server." />{" "}
+        <a
+          data-element-id="mcp-setup-learn-more-link"
+          className="hover:underline text-blue-500"
+          href="https://www.typingmind.com/mcp"
+          target="_blank"
+        >
+          <Trans id="(Learn more)" />
+        </a>
+      </div>
+      {savedMCPConnectorDetails ? (
+        <div className="space-y-4 mt-4 border-t border-gray-200 pt-4 dark:border-slate-700">
+          <div className="space-y-2">
+            <label className="font-semibold text-sm">
+              {savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
+                <Trans id="MCP Remote Connector URL" />
+              ) : (
+                <Trans id="MCP Connector URL" />
+              )}
+            </label>
+            <MonoBlock>{savedMCPConnectorDetails.url}</MonoBlock>
+          </div>
+          {savedMCPConnectorDetails.lastSetupServerMode === "local" ? (
+            <div className="space-y-2">
+              <label className="font-semibold text-sm">
+                <Trans id="Last Setup Command" />
+              </label>
+              <CommandSnippetRow>
+                <span className="truncate ps-2">
+                  {buildConnectorCommand({
+                    connectorURL: savedMCPConnectorDetails.url,
+                    authToken: savedMCPConnectorDetails.token,
+                  })}
+                </span>
+                <CopyContentButton
+                  content={buildConnectorCommand({
+                    connectorURL: savedMCPConnectorDetails.url,
+                    authToken: savedMCPConnectorDetails.token,
+                  })}
+                />
+              </CommandSnippetRow>
+            </div>
+          ) : savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
+            <div className="space-y-2">
+              <label className="font-semibold text-sm">
+                <Trans id="Authentication Token" />
+              </label>
+              <MonoBlock>{savedMCPConnectorDetails.token}</MonoBlock>
+            </div>
+          ) : null}
+          <McpConnectorStatus
+            isConnecting={isConnecting}
+            connectToServer={connectToServer}
+            savedMCPConnectorDetails={savedMCPConnectorDetails}
+            lastConnectorChecked={lastConnectorChecked}
+            connectorCheckError={connectorCheckError}
+            lastCheckedTimeAgo={lastCheckedTimeAgo}
+          />
+          <div className="flex justify-between items-center gap-2">
+            <ConfirmationButton
+              data-element-id="mcp-setup-reset-button"
+              confirmText={() => (
+                <span className="text-red-500 hover:underline font-semibold">
+                  <Trans id="Delete and re-setup MCP Connector?" />
+                </span>
+              )}
+              onConfirmed={() => {
+                setSavedMCPConnectorDetails(undefined);
+                setConnectorType("");
+                setConnectorAuthToken("");
+                setConnectionStatus("waiting");
+                setErrorMessage("");
+                stopPolling();
+              }}
+            >
+              <span className="text-red-500 font-semibold hover:underline">
+                <Trans id="Change Connector" />
+              </span>
+            </ConfirmationButton>
+            <ThemedButton
+              data-element-id="mcp-setup-done-button"
+              onClick={onDoneClick}
+              theme="slate"
+            >
+              <Trans id="Done" />
+            </ThemedButton>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div className="flex items-baseline justify-start gap-2">
+            <div className="font-semibold text-sm mb-2">
+              <Trans id="Select where to run MCP servers" />
+            </div>
+            {connectorType ? (
+              <div className="bg-blue-500 px-3 py-1 rounded-lg text-white">
+                {connectorType === "local" ? translate("Local") : translate("Remote")}
+              </div>
+            ) : null}
+          </div>
+          {connectorType === "" ? (
+            <McpConnectorTypePicker
+              translate={translate}
+              selectedConnectorType={selectedConnectorType}
+              setSelectedConnectorType={setSelectedConnectorType}
+              selectConnectorType={selectConnectorType}
+            />
+          ) : null}
+          {connectorType === "remote" ? (
+            <McpConnectorSetupForm
+              checkConnectorURL={checkConnectorURL}
+              npxCommandWithPort={npxCommandWithPort}
+              translate={translate}
+              connectorURL={connectorURL}
+              setConnectorURL={setConnectorURL}
+              connectorAuthToken={connectorAuthToken}
+              setConnectorAuthToken={setConnectorAuthToken}
+              connectorType={connectorType}
+              selectConnectorType={selectConnectorType}
+              connectionStatus={connectionStatus}
+              saveAndConnect={saveAndConnect}
+              errorMessage={errorMessage}
+            />
+          ) : connectorType === "local" ? (
+            <LocalMcpConnectorSteps
+              npxCommand={npxCommand}
+              connectionStatus={connectionStatus}
+              checkedConnectorURL={checkedConnectorURL}
+              errorMessage={errorMessage}
+              connectorType={connectorType}
+              selectConnectorType={selectConnectorType}
+              saveAndConnect={saveAndConnect}
+            />
+          ) : null}
+        </div>
+      )}
+    </div>
   );
 }

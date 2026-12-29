@@ -1,3 +1,4 @@
+import type { OrganizationSignIn } from "./useOrganizationSignIn.ts";
 import { OrgLoginCodeStep } from "./OrgLoginCodeStep.tsx";
 import { SsoConnectionList } from "./SsoConnectionList.tsx";
 import { OrgLoginGoogleButton } from "./OrgLoginGoogleButton.tsx";
@@ -11,97 +12,27 @@ import { Button } from "../../shared/ui/Button.tsx";
 import { OrgLoginEmailStep } from "./OrgLoginEmailStep.tsx";
 import { OrgLoginSsoSwitch } from "./OrgLoginSsoSwitch.tsx";
 import type { HostConfig } from "../../shared/types";
-import type { Dispatch, MouseEvent, ReactNode, RefObject, SetStateAction } from "react";
 
 interface OrgLoginPanelProps {
-  isSsoSelected: boolean;
   hostConfig: HostConfig;
-  canChooseLoginMethod: boolean;
-  showEmailLogin: boolean;
-  isCodeSent: boolean;
-  email: string;
-  loginCodeInputRef: RefObject<HTMLInputElement | null>;
-  isBusy: boolean;
-  loginCode: string;
-  setLoginCode: Dispatch<SetStateAction<string>>;
-  verifyLoginCode: () => void;
-  useAltLogin: boolean;
-  setUseAltLogin: Dispatch<SetStateAction<boolean>>;
-  setIsCodeSent: Dispatch<SetStateAction<boolean>>;
-  organizationLoginFailedMessage: ReactNode;
-  emailInputRef: RefObject<HTMLInputElement | null>;
-  passkeySignIn: {
-    available: boolean;
-    signingIn: boolean;
-    error: string;
-    signInWithPasskey: () => Promise<void>;
-    clearError: () => void;
-  };
-  signingIn: boolean;
   allowChangeEmail: boolean;
-  setEmail: Dispatch<SetStateAction<string>>;
-  cancelQueuedSend: () => void;
-  requestLoginEmail: () => void;
-  isCaptchaRequired: boolean;
-  handleCloudLoginCaptchaVerify: (token: string) => void;
-  handleCloudLoginCaptchaOff: () => void;
-  handleCloudLoginCaptchaError: () => void;
-  refreshKey: number;
-  unverifiedOrg: any;
-  onResendVerification: (event: MouseEvent<any>) => void;
-  isSubmitting: boolean;
-  loginErrorMessage: ReactNode;
-  isQueued: boolean;
-  hasCaptchaError: boolean;
-  message: ReactNode;
-  emailLoginRequested: boolean;
-  setEmailLoginRequested: Dispatch<SetStateAction<boolean>>;
-  setLoginFailure: (value: string) => void;
-  setIsSsoSelected: Dispatch<SetStateAction<boolean>>;
-  isOwnerEmailLinkVisible: boolean;
+  signIn: OrganizationSignIn;
 }
 
-export function OrgLoginPanel({
-  isSsoSelected,
-  hostConfig,
-  canChooseLoginMethod,
-  showEmailLogin,
-  isCodeSent,
-  email,
-  loginCodeInputRef,
-  isBusy,
-  loginCode,
-  setLoginCode,
-  verifyLoginCode,
-  useAltLogin,
-  setUseAltLogin,
-  setIsCodeSent,
-  organizationLoginFailedMessage,
-  emailInputRef,
-  passkeySignIn,
-  signingIn,
-  allowChangeEmail,
-  setEmail,
-  cancelQueuedSend,
-  requestLoginEmail,
-  isCaptchaRequired,
-  handleCloudLoginCaptchaVerify,
-  handleCloudLoginCaptchaOff,
-  handleCloudLoginCaptchaError,
-  refreshKey,
-  unverifiedOrg,
-  onResendVerification,
-  isSubmitting,
-  loginErrorMessage,
-  isQueued,
-  hasCaptchaError,
-  message,
-  emailLoginRequested,
-  setEmailLoginRequested,
-  setLoginFailure,
-  setIsSsoSelected,
-  isOwnerEmailLinkVisible,
-}: OrgLoginPanelProps) {
+export function OrgLoginPanel({ hostConfig, allowChangeEmail, signIn }: OrgLoginPanelProps) {
+  const {
+    setLoginFailure,
+    isCodeSent,
+    useAltLogin,
+    isSsoSelected,
+    setIsSsoSelected,
+    emailLoginRequested,
+    setEmailLoginRequested,
+  } = signIn;
+  const showEmailLogin = hostConfig.allowLoginWithEmail || emailLoginRequested;
+  const canChooseLoginMethod = !useAltLogin && !isCodeSent && !emailLoginRequested;
+  const isOwnerEmailLinkVisible =
+    !hostConfig.allowLoginWithEmail && !emailLoginRequested && !isSsoSelected;
   return (
     <div data-element-id="org-login-panel" className="mx-auto w-full max-w-md">
       {isSsoSelected ? (
@@ -121,47 +52,12 @@ export function OrgLoginPanel({
           {showEmailLogin ? (
             <>
               {isCodeSent ? (
-                <OrgLoginCodeStep
-                  email={email}
-                  loginCodeInputRef={loginCodeInputRef}
-                  isBusy={isBusy}
-                  loginCode={loginCode}
-                  setLoginCode={setLoginCode}
-                  verifyLoginCode={verifyLoginCode}
-                  hostConfig={hostConfig}
-                  useAltLogin={useAltLogin}
-                  setUseAltLogin={setUseAltLogin}
-                  setIsCodeSent={setIsCodeSent}
-                  organizationLoginFailedMessage={organizationLoginFailedMessage}
-                />
+                <OrgLoginCodeStep hostConfig={hostConfig} signIn={signIn} />
               ) : (
                 <OrgLoginEmailStep
-                  email={email}
-                  setEmail={setEmail}
-                  emailInputRef={emailInputRef}
-                  useAltLogin={useAltLogin}
-                  setUseAltLogin={setUseAltLogin}
-                  passkeySignIn={passkeySignIn}
-                  signingIn={signingIn}
-                  isSubmitting={isSubmitting}
+                  hostConfig={hostConfig}
                   allowChangeEmail={allowChangeEmail}
-                  cancelQueuedSend={cancelQueuedSend}
-                  requestLoginEmail={requestLoginEmail}
-                  isCaptchaRequired={isCaptchaRequired}
-                  handleCloudLoginCaptchaVerify={handleCloudLoginCaptchaVerify}
-                  handleCloudLoginCaptchaOff={handleCloudLoginCaptchaOff}
-                  handleCloudLoginCaptchaError={handleCloudLoginCaptchaError}
-                  refreshKey={refreshKey}
-                  unverifiedOrg={unverifiedOrg}
-                  onResendVerification={onResendVerification}
-                  loginErrorMessage={loginErrorMessage}
-                  isBusy={isBusy}
-                  isQueued={isQueued}
-                  hasCaptchaError={hasCaptchaError}
-                  message={message}
-                  emailLoginRequested={emailLoginRequested}
-                  setEmailLoginRequested={setEmailLoginRequested}
-                  setLoginFailure={setLoginFailure}
+                  signIn={signIn}
                 />
               )}
             </>

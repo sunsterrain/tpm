@@ -1,4 +1,7 @@
-import { NavigationSidebarLayout } from "./NavigationSidebarLayout.tsx";
+import {
+  NavigationSidebarLayout,
+  type NavigationSidebarLayoutProps,
+} from "./NavigationSidebarLayout.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useSavedSidebarOpen, useSavedSidebarWidth } from "../settings/appearancePreferences.ts";
 import { useKeyboardShortcuts } from "../settings/appPreferences.ts";
@@ -8,13 +11,11 @@ import { isWideViewport } from "../../shared/utils/browser.ts";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { useKeyboardShortcut } from "../chat/useKeyboardShortcut.ts";
 
-interface NavigationProps {
+interface NavigationProps
+  extends Pick<NavigationSidebarLayoutProps, "renderWorkspace" | "renderNav" | "children"> {
   showNav?: boolean;
   showWorkspaceBar?: boolean;
   currentTab: string;
-  renderWorkspace: any;
-  renderNav: any;
-  children: any;
 }
 
 export function Navigation({
@@ -93,7 +94,9 @@ export function Navigation({
     ? renderNav
       ? savedSidebarWidth
       : 70
-    : 50 * (!!showWorkspaceBar as any);
+    : showWorkspaceBar
+      ? 50
+      : 0;
   return showNav ? (
     <NavigationSidebarLayout
       isSidebarReady={isSidebarReady}
@@ -113,7 +116,6 @@ export function Navigation({
     />
   ) : (
     children({
-      desktopSidebarOpen: false,
       sidebarWidth: 0,
       sidebarOpen: false,
       closeDesktopSidebar,

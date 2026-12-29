@@ -1,3 +1,5 @@
+import type { WorkspaceDialogs } from "./useWorkspaceDialogState.ts";
+import type { WorkspaceLicense } from "./useWorkspaceLicenseState.ts";
 import { useEffect } from "react";
 import { getOrAssignAbVariant } from "../../marketing/getOrAssignAbVariant.ts";
 import { AB_LANDING_CTA_KEY } from "../../marketing/experimentKeys.ts";
@@ -14,18 +16,16 @@ import type { HostConfig } from "../../../shared/types";
 
 /** Decides whether a visitor without a license sees the app or the landing page. */
 export function useLandingPageCheck({
+  dialogs,
+  license,
   hostConfig,
-  setIsSkillUploaderOpen,
-  licenseVerified,
-  setIsLicenseKeyDialogOpen,
-  setIsLandingPageOpen,
 }: {
+  dialogs: WorkspaceDialogs;
+  license: WorkspaceLicense;
   hostConfig: HostConfig;
-  setIsSkillUploaderOpen: (value: boolean) => void;
-  licenseVerified: boolean | null | undefined;
-  setIsLicenseKeyDialogOpen: (value: boolean) => void;
-  setIsLandingPageOpen: (value: boolean) => void;
 }) {
+  const { setIsSkillUploaderOpen, setIsLicenseKeyDialogOpen, setIsLandingPageOpen } = dialogs;
+  const { licenseVerified } = license;
   useEffect(() => {
     if (hostConfig.managed || hostConfig.hosted) {
       setIsSkillUploaderOpen(true);

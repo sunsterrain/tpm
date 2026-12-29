@@ -1,280 +1,101 @@
-import { PluginsMenu } from "./PluginsMenu.tsx";
-import { getEnabledPlugins } from "./getEnabledPlugins.ts";
-import { getPresetPlugins } from "./getPresetPlugins.ts";
-import { enableOnlyPlugins } from "../agents/enableOnlyPlugins.ts";
-import { useKeyboardShortcuts } from "../settings/appPreferences.ts";
-import { usePluginPresets, useEnabledPluginsMap } from "./pluginPreferences.ts";
-import { PluginIcon } from "./PluginIcon.tsx";
-import { keyboardShortcuts } from "../settings/settingsDefaults.ts";
-import { filterByTitleOrDescription } from "../../shared/utils/text.ts";
-import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
-import { i18n } from "@lingui/core";
-import { useMemo, useRef, useState } from "react";
+import { EnabledPluginIcons } from "./EnabledPluginIcons.tsx";
 import { PluginsNavPluginMenuItem } from "./PluginsNavPluginMenuItem.tsx";
-
-import { OverlapRow } from "./ui/OverlapRow.tsx";
-
-import { OverlappingIconBadge } from "./ui/OverlappingIconBadge.tsx";
+import { Menu } from "@headlessui/react";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import type { ComponentProps } from "react";
 import type { Plugin } from "../../shared/types";
-import { usePluginsByKind } from "./usePluginGroups.ts";
+import type { MenuPanelProps } from "../../shared/ui/MenuPanel.tsx";
+import { MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+import { PluginPresetsPanel } from "./PluginPresetsPanel.tsx";
+import { PluginsMenuSearchBar } from "./PluginsMenuSearchBar.tsx";
+import { PluginsMenuNotices } from "./PluginsMenuNotices.tsx";
+import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.tsx";
+import { isTouchDevice } from "../../shared/utils/browser.ts";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { PluginPresetDialog } from "./PluginPresetDialog.tsx";
+import { PopTransition } from "../../shared/ui/PopTransition.tsx";
+import { HeaderMenuTrigger } from "../../shared/ui/buttons/HeaderMenuTrigger.tsx";
+import { MenuChevronDown } from "../../shared/ui/icons/MenuChevronDown.tsx";
+import { MenuEmptyNote } from "../../shared/ui/layout/MenuEmptyNote.tsx";
+import { MenuScrollSection } from "../../shared/ui/layout/MenuScrollSection.tsx";
+import { useEnabledPlugins } from "./useEnabledPlugins.ts";
+import type { EnabledPluginsProps } from "./useEnabledPlugins.ts";
 
-interface IsPresetActiveInput {
-  preset: any;
-  allPlugins: Plugin[];
-  enabledPluginsMap: Record<string, { enabled: boolean }>;
-}
-
-function isPresetActive({ preset, allPlugins, enabledPluginsMap }: IsPresetActiveInput) {
-  const presetPluginUUIDs = getPresetPlugins({
-    preset,
-    allPlugins,
-  }).map((presetPlugin) => presetPlugin.uuid);
-  const enabledPluginUUIDs = getEnabledPlugins({
-    allPlugins,
-    enabledPluginsMap,
-  }).map((plugin) => plugin.uuid);
+function PluginsNavMenu(props: MenuPanelProps) {
   return (
-    presetPluginUUIDs.length > 0 &&
-    presetPluginUUIDs.length === enabledPluginUUIDs.length &&
-    presetPluginUUIDs.every((item) => enabledPluginUUIDs.includes(item))
+    <MenuPanel
+      surface="popup"
+      {...props}
+      className={joinClassNames(
+        "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] absolute top-full rounded-[16px] p-2 [--anchor-gap:4px] z-50 sm:start-auto",
+        props.className,
+      )}
+    />
   );
 }
 
-function getNextPresetTitle(presets: Record<string, any>[]) {
-  const presetTitles = new Set(presets.map((preset) => preset.title));
-  let presetNumber = presets.length + 1;
-  while (presetTitles.has(`Preset ${presetNumber}`)) presetNumber += 1;
-  return `Preset ${presetNumber}`;
-}
-
-function usePluginPresetSelection({
-  allPlugins = [],
-  unavailablePluginUUIDs = [],
-}: { allPlugins?: Plugin[]; unavailablePluginUUIDs?: string[] } = {}) {
-  const [pluginPresets, setPluginPresets] = usePluginPresets([]);
-  const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
-  const matchingPlugins = allPlugins.filter(
-    (plugin) => !unavailablePluginUUIDs.includes(plugin.uuid),
+function PluginsDropdown({
+  hiddenOnMobile,
+  ...props
+}: Omit<ComponentProps<typeof Menu>, "hiddenOnMobile"> & { hiddenOnMobile: boolean | undefined }) {
+  return (
+    <Menu
+      as="div"
+      className={`sm:relative ${hiddenOnMobile ? "hidden sm:block" : ""}`}
+      {...props}
+    />
   );
-  return {
-    pluginPresets,
-    enabledPluginUUIDs: getEnabledPlugins({
-      allPlugins,
-      enabledPluginsMap,
-    }).map((plugin) => plugin.uuid),
-    nextPresetTitle: getNextPresetTitle(pluginPresets),
-    savePreset: (chosenPreset: any) => {
-      setPluginPresets((previousPluginPresets) =>
-        previousPluginPresets.some(
-          (previousPluginPreset) => previousPluginPreset.id === chosenPreset.id,
-        )
-          ? previousPluginPresets.map((previousPluginPreset) =>
-              previousPluginPreset.id === chosenPreset.id ? chosenPreset : previousPluginPreset,
-            )
-          : [...previousPluginPresets, chosenPreset],
-      );
-    },
-    deletePreset: (previousPluginPresetID: string) => {
-      setPluginPresets((previousPluginPresets) =>
-        previousPluginPresets.filter(
-          (previousPluginPreset) => previousPluginPreset.id !== previousPluginPresetID,
-        ),
-      );
-    },
-    applyPreset: (preset: any) => {
-      const presetPluginIDs = getPresetPlugins({
-        preset,
-        allPlugins: matchingPlugins,
-      }).map((presetPlugin) => presetPlugin.id);
-      setEnabledPluginsMap((enabledPluginsMap) =>
-        enableOnlyPlugins({
-          enabledPluginsMap,
-          pluginIDs: presetPluginIDs,
-        }),
-      );
-    },
-    disableAllPlugins: () => {
-      setEnabledPluginsMap((enabledPluginsMap) =>
-        enableOnlyPlugins({
-          enabledPluginsMap,
-          pluginIDs: [],
-        }),
-      );
-    },
-    getPresetState: (preset: any) => {
-      const presetPlugins = getPresetPlugins({
-        preset,
-        allPlugins,
-      });
-      const enabledPresetPlugins = getPresetPlugins({
-        preset,
-        allPlugins: matchingPlugins,
-      });
-      const disabledReason =
-        presetPlugins.length === 0
-          ? i18n._("No installed plugins in this preset")
-          : enabledPresetPlugins.length === 0
-            ? i18n._("Not supported by the selected model")
-            : null;
-      return {
-        members: presetPlugins,
-        disabledReason,
-        active: isPresetActive({
-          preset,
-          allPlugins: matchingPlugins,
-          enabledPluginsMap,
-        }),
-      };
-    },
-  };
 }
 
-interface EnabledPluginsProps {
-  onOpenPluginSettings: (event: Plugin) => void;
-  allowModifyPlugins: boolean;
-  hidePluginsOnMobile?: boolean;
-  characterAssignedPlugins: ArrayLike<unknown> | Record<string, unknown>;
-  inactive: boolean;
-  availableProviderToolIDs: string[];
-  selectedMultimodelIDs: string[];
-  getModelInfo: any;
+function PluginCountBadge({
+  active,
+  ...props
+}: Omit<ComponentProps<"span">, "active"> & { active: boolean }) {
+  return (
+    <span
+      className={`flex items-center rounded-full justify-center p-[4px] ${active ? "bg-blue-600" : "dark:bg-slate-400 bg-slate-900/50"}`}
+      {...props}
+    />
+  );
 }
 
-export function EnabledPlugins({
-  onOpenPluginSettings,
-  allowModifyPlugins,
-  hidePluginsOnMobile,
-  characterAssignedPlugins,
-  inactive,
-  availableProviderToolIDs,
-  selectedMultimodelIDs,
-  getModelInfo,
-}: EnabledPluginsProps) {
+export function EnabledPlugins(props: EnabledPluginsProps) {
+  const { hidePluginsOnMobile, allowModifyPlugins, inactive, onOpenPluginSettings } = props;
   const {
+    preset,
+    setPreset,
     allPlugins,
-    activatePlugins,
-    setActivatePlugins,
-    readyToUsePlugins,
-    userPluginSettings,
-    enabledPluginsMap,
-    setEnabledPluginsMap,
-  } = useAvailablePlugins();
-  const [searchKeyword, setSearchKeyword] = useState("");
-  const [enabledPluginsOnOpen, setEnabledPluginsOnOpen] = useState(enabledPluginsMap);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const [savedShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
-  const [preset, setPreset] = useState<{ title: string; pluginUUIDs: string[] } | null>(null);
-  const matchingPlugins = useMemo(
-    () =>
-      [...filterByTitleOrDescription(allPlugins, searchKeyword)].sort(
-        (left, right) => Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
-      ),
-    [allPlugins, searchKeyword],
-  );
-  const enabledPlugins = useMemo(
-    () => matchingPlugins.filter((item) => enabledPluginsOnOpen[item.id]?.enabled),
-    [matchingPlugins, enabledPluginsOnOpen],
-  );
-  const items = useMemo(
-    () => matchingPlugins.filter((item) => !enabledPluginsOnOpen[item.id]?.enabled),
-    [matchingPlugins, enabledPluginsOnOpen],
-  );
-  const providerPlugins = useMemo(
-    () => items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
-    [items],
-  );
-  const availableToolIDs = useMemo(
-    () =>
-      new Set(
-        Array.isArray(availableProviderToolIDs) ? availableProviderToolIDs.filter(Boolean) : [],
-      ),
-    [availableProviderToolIDs],
-  );
-  const getTitles = (providerToolID: string | undefined) =>
-    selectedMultimodelIDs?.length && getModelInfo && providerToolID
-      ? selectedMultimodelIDs
-          .map((selectedMultimodelID) => getModelInfo(selectedMultimodelID))
-          .filter(Boolean)
-          .filter(
-            (item) =>
-              !(Array.isArray(item.providerTools) ? item.providerTools : []).includes(
-                providerToolID,
-              ),
-          )
-          .map((item) => item.title || item.id)
-      : [];
-  const unavailablePluginUUIDs = allPlugins
-    .filter(
-      (plugin) =>
-        plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
-        getTitles(plugin.providerToolID).length > 0,
-    )
-    .map((plugin) => plugin.uuid);
-  const {
-    pluginPresets,
-    enabledPluginUUIDs,
-    nextPresetTitle,
     savePreset,
     deletePreset,
-    applyPreset,
+    activatePlugins,
+    assignedPlugins,
+    availableToolIDs,
+    readyToUsePlugins,
+    setEnabledPluginsOnOpen,
+    enabledPluginsMap,
+    searchInputRef,
+    searchKeyword,
+    setSearchKeyword,
+    enabledPluginUUIDs,
     disableAllPlugins,
+    startNewPreset,
+    pluginPresets,
+    matchingPluginPresets,
     getPresetState,
-  } = usePluginPresetSelection({
-    allPlugins,
-    unavailablePluginUUIDs,
-  });
-  const startNewPreset = () =>
-    setPreset({
-      title: nextPresetTitle,
-      pluginUUIDs: enabledPluginUUIDs,
-    });
-  const matchingPluginPresets = useMemo(() => {
-    const lowerCased = searchKeyword.trim().toLowerCase();
-    return pluginPresets.filter((pluginPreset) =>
-      pluginPreset.title.toLowerCase().includes(lowerCased),
-    );
-  }, [pluginPresets, searchKeyword]);
-  const { mcpPlugins, skillPlugins, otherPlugins } = usePluginsByKind(items);
-  const shortcuts = {
-    ...keyboardShortcuts,
-    ...savedShortcuts,
-  };
-  const renderPluginGroup = (groupPlugins: unknown[]) => {
-    const previewPlugins = groupPlugins.slice(0, 3).reverse();
-    return (
-      <div
-        data-element="enabled-plugins-indicator"
-        className={`flex items-center gap-x-1.5 ${inactive ? "grayscale" : ""}`}
-      >
-        <OverlapRow>
-          {previewPlugins.map((plugin: any) => {
-            const isUnsupportedProviderTool =
-              plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
-              plugin.providerToolID &&
-              !availableToolIDs.has(plugin.providerToolID);
-            return (
-              <OverlappingIconBadge
-                data-element-id="enabled-plugin-icon"
-                data-element-key={plugin.uuid}
-                className={isUnsupportedProviderTool ? "opacity-50" : ""}
-                key={plugin.uuid}
-              >
-                <PluginIcon plugin={plugin} size="extra-small" />
-              </OverlappingIconBadge>
-            );
-          })}
-        </OverlapRow>
-        {groupPlugins.length > 3 && (
-          <span
-            data-element-id="enabled-plugins-count"
-            className="text-slate-900 dark:text-white text-sm leading-none"
-          >
-            +{groupPlugins.length - 3}
-          </span>
-        )}
-      </div>
-    );
-  };
+    applyPreset,
+    enabledPlugins,
+    getTitles,
+    userPluginSettings,
+    setEnabledPluginsMap,
+    otherPlugins,
+    mcpPlugins,
+    skillPlugins,
+    providerPlugins,
+    plugins,
+    shortcuts,
+    setActivatePlugins,
+  } = useEnabledPlugins(props);
   const renderPluginsNavPluginMenuItem = (plugin: Plugin) => {
     const titles =
       plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ? getTitles(plugin.providerToolID) : [];
@@ -298,45 +119,105 @@ export function EnabledPlugins({
       />
     );
   };
-  const assignedPlugins = (characterAssignedPlugins ? Object.values(characterAssignedPlugins) : [])
-    .filter(Boolean)
-    .filter((item: any) => item.id);
+
   return (
-    <PluginsMenu
-      hidePluginsOnMobile={hidePluginsOnMobile}
-      preset={preset!}
-      setPreset={setPreset}
-      allPlugins={allPlugins}
-      savePreset={savePreset}
-      deletePreset={deletePreset}
-      activatePlugins={activatePlugins}
-      assignedPlugins={assignedPlugins}
-      renderPluginGroup={renderPluginGroup}
-      readyToUsePlugins={readyToUsePlugins}
-      setEnabledPluginsOnOpen={setEnabledPluginsOnOpen}
-      enabledPluginsMap={enabledPluginsMap}
-      searchInputRef={searchInputRef}
-      allowModifyPlugins={allowModifyPlugins}
-      searchKeyword={searchKeyword}
-      setSearchKeyword={setSearchKeyword}
-      enabledPluginUUIDs={enabledPluginUUIDs}
-      disableAllPlugins={disableAllPlugins}
-      startNewPreset={startNewPreset}
-      pluginPresets={pluginPresets}
-      matchingPluginPresets={matchingPluginPresets}
-      getPresetState={getPresetState}
-      applyPreset={applyPreset}
-      enabledPlugins={enabledPlugins}
-      renderPluginsNavPluginMenuItem={renderPluginsNavPluginMenuItem}
-      otherPlugins={otherPlugins}
-      mcpPlugins={mcpPlugins}
-      skillPlugins={skillPlugins}
-      providerPlugins={providerPlugins}
-      plugins={matchingPlugins}
-      inactive={inactive}
-      onOpenPluginSettings={onOpenPluginSettings}
-      shortcuts={shortcuts}
-      setActivatePlugins={setActivatePlugins}
-    />
+    <PluginsDropdown hiddenOnMobile={hidePluginsOnMobile}>
+      {({ open }) => (
+        <>
+          <PluginPresetDialog
+            preset={preset}
+            onClose={() => setPreset(null)}
+            allPlugins={allPlugins}
+            onSave={savePreset}
+            onDelete={deletePreset}
+          />
+          <HeaderMenuTrigger
+            data-element-id="plugins-nav-menu-button"
+            aria-label={i18n._("Plugins and integrations")}
+            variant={open ? "highlighted" : "toolbar"}
+          >
+            {activatePlugins && assignedPlugins?.length > 0 ? (
+              <EnabledPluginIcons
+                plugins={assignedPlugins}
+                inactive={inactive}
+                availableToolIDs={availableToolIDs}
+              />
+            ) : activatePlugins && readyToUsePlugins?.length > 0 ? (
+              <EnabledPluginIcons
+                plugins={readyToUsePlugins}
+                inactive={inactive}
+                availableToolIDs={availableToolIDs}
+              />
+            ) : (
+              <>
+                <PluginCountBadge active={activatePlugins}>
+                  <ModularGridIcon className="w-4 h-4 text-white" />
+                </PluginCountBadge>
+              </>
+            )}
+            <MenuChevronDown />
+          </HeaderMenuTrigger>
+          <PopTransition
+            beforeEnter={() => setEnabledPluginsOnOpen(enabledPluginsMap)}
+            afterEnter={() => {
+              if (open && searchInputRef.current && !isTouchDevice()) {
+                searchInputRef.current.focus();
+              }
+            }}
+          >
+            <PluginsNavMenu
+              data-element-id="plugins-nav-menu"
+              modal={false}
+              anchor="top start"
+              className={`w-[calc(100vw-2rem)] sm:w-[380px] sm:mx-0 ${allPlugins.length > 7 && activatePlugins && allowModifyPlugins ? "h-[calc(100vh-250px)]" : ""} ${!(allPlugins.length > 7 && activatePlugins && allowModifyPlugins) ? "h-auto" : ""}`}
+            >
+              <div className="flex flex-col text-slate-900 dark:text-white h-full gap-2">
+                {activatePlugins && allowModifyPlugins ? (
+                  <MenuScrollSection>
+                    <PluginsMenuSearchBar
+                      searchInputRef={searchInputRef}
+                      searchKeyword={searchKeyword}
+                      setSearchKeyword={setSearchKeyword}
+                      enabledPluginUUIDs={enabledPluginUUIDs}
+                      disableAllPlugins={disableAllPlugins}
+                      startNewPreset={startNewPreset}
+                    />
+                    {allPlugins.length === 0 ? (
+                      <MenuEmptyNote>
+                        <Trans id="No plugins available" />
+                      </MenuEmptyNote>
+                    ) : null}
+                    <PluginPresetsPanel
+                      pluginPresets={pluginPresets}
+                      matchingPluginPresets={matchingPluginPresets}
+                      getPresetState={getPresetState}
+                      activatePlugins={activatePlugins}
+                      applyPreset={applyPreset}
+                      setPreset={setPreset}
+                      enabledPlugins={enabledPlugins}
+                      renderPluginsNavPluginMenuItem={renderPluginsNavPluginMenuItem}
+                      otherPlugins={otherPlugins}
+                      mcpPlugins={mcpPlugins}
+                      skillPlugins={skillPlugins}
+                      providerPlugins={providerPlugins}
+                      searchKeyword={searchKeyword}
+                      plugins={plugins}
+                    />
+                  </MenuScrollSection>
+                ) : null}
+                <PluginsMenuNotices
+                  allowModifyPlugins={allowModifyPlugins}
+                  activatePlugins={activatePlugins}
+                  inactive={inactive}
+                  onOpenPluginSettings={onOpenPluginSettings}
+                  shortcuts={shortcuts}
+                  setActivatePlugins={setActivatePlugins}
+                />
+              </div>
+            </PluginsNavMenu>
+          </PopTransition>
+        </>
+      )}
+    </PluginsDropdown>
   );
 }

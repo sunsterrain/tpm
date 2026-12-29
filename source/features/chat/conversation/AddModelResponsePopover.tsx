@@ -19,7 +19,7 @@ interface AddModelResponsePopoverProps {
     modelID: string | null | undefined;
   }) => any;
   message: Message;
-  setActiveResponseID: Dispatch<SetStateAction<string | true>>;
+  setActiveResponseID: Dispatch<SetStateAction<string>>;
   setLoading: Dispatch<SetStateAction<boolean>>;
   scrollToResponse: (highlightedResponseID: string) => void;
   setHighlightedResponseID: Dispatch<SetStateAction<string | null>>;

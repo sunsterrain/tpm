@@ -1,4 +1,8 @@
-import { type Dispatch, type SetStateAction, useEffect } from "react";
+import type { WorkspaceDialogs } from "./useWorkspaceDialogState.ts";
+import type { WorkspaceLicense } from "./useWorkspaceLicenseState.ts";
+import type { WorkspaceChatState } from "./useWorkspaceChatState.ts";
+import type { WorkspaceAccount } from "./useWorkspaceAccount.ts";
+import { useEffect } from "react";
 import { subscribeToSyncEvents } from "../actions/subscribeToSyncEvents.ts";
 import { isOwnAppUrl } from "../../../services/browser/RuntimeEnvironment.ts";
 import type { Agent, HostConfig } from "../../../shared/types";
@@ -6,46 +10,42 @@ import type { useWorkspaceData } from "./useWorkspaceData.ts";
 
 /** Keep the page itself in step with the workspace: theme, links to an agent, scroll position and the exit question. */
 export function useWorkspacePageEffects({
+  dialogs,
+  license,
+  chatState,
+  account,
   isFirstMessageLink,
   workspaceData,
-  mountedChatsRef,
-  setIsSyncScreenOpen,
-  setIsInitialSyncDone,
-  syncEventRef,
-  syncInitiatedOnDevice,
   hostConfig,
   query,
   characterFromLink,
   findCharacterByID,
   setCharacterFromLink,
   router,
-  currentTab,
   isDarkMode,
-  licenseVerified,
   unsubscribe,
   registerHandler,
-  setIsExitIntentDialogOpen,
 }: {
+  dialogs: WorkspaceDialogs;
+  license: WorkspaceLicense;
+  chatState: WorkspaceChatState;
+  account: WorkspaceAccount;
   isFirstMessageLink: () => void;
   workspaceData: ReturnType<typeof useWorkspaceData>;
-  mountedChatsRef: { current: any };
-  setIsSyncScreenOpen: (value: boolean) => void;
-  setIsInitialSyncDone: Dispatch<SetStateAction<boolean>>;
-  syncEventRef: { current: any };
-  syncInitiatedOnDevice: boolean;
   hostConfig: HostConfig;
   query: any;
   characterFromLink: any;
-  findCharacterByID: (agent: Agent) => any;
+  findCharacterByID: (agentID: string) => any;
   setCharacterFromLink: (value: string) => void;
   router: Record<string, any>;
-  currentTab: string;
   isDarkMode: boolean;
-  licenseVerified: boolean | null | undefined;
   unsubscribe: () => void;
   registerHandler: (handler: { id: string; handler: () => void }) => void;
-  setIsExitIntentDialogOpen: (value: boolean) => void;
 }) {
+  const { setIsSyncScreenOpen, setIsExitIntentDialogOpen } = dialogs;
+  const { licenseVerified } = license;
+  const { mountedChatsRef, currentTab } = chatState;
+  const { setIsInitialSyncDone, syncEventRef, syncInitiatedOnDevice } = account;
   useEffect(
     () =>
       subscribeToSyncEvents({

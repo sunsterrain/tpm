@@ -15,15 +15,15 @@ import type { Message, Attachment } from "../../../../shared/types";
 interface ResponseBlockProps {
   message: Message;
   contentWidth: string | number;
-  isPinned: boolean;
+  isPinned?: boolean;
   isThinkingOnly: boolean;
   showAvatar: boolean;
-  invisibleAvatar: boolean;
+  invisibleAvatar?: boolean;
   avatar: ReactNode;
   actions: ReactNode;
-  selectMode: boolean;
+  selectMode?: boolean;
   selected: boolean;
-  onResponseSelected: (value: { messageUUID: string; selected: boolean }) => void;
+  onResponseSelected?: (value: { messageUUID: string; selected: boolean }) => void;
   contentRef: (node: Element | null | undefined) => any;
   containerRef: RefObject<HTMLDivElement | null>;
   webSearchSources: any[];
@@ -119,9 +119,9 @@ type ResponseBlockCardProps = Omit<
   ComponentProps<"div">,
   "selectMode" | "selected" | "isPinned" | "highlightOnHover" | "style"
 > & {
-  selectMode: boolean;
+  selectMode?: boolean;
   selected: boolean;
-  isPinned: boolean;
+  isPinned?: boolean;
   highlightOnHover: boolean;
   style?: { maxWidth: string | number };
 };

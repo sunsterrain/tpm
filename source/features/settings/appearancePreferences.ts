@@ -1,6 +1,8 @@
 import { createPersistedState } from "../../services/storage/persistedState.ts";
 
-export const useNewBackgroundBadgeClosed = createPersistedState<boolean>("useNewBackgroundBadgeClosed");
+export const useNewBackgroundBadgeClosed = createPersistedState<boolean>(
+  "useNewBackgroundBadgeClosed",
+);
 
 export const useChatRightPanelWidth = createPersistedState<number | null>("useChatRightPanelWidth");
 
@@ -13,7 +15,7 @@ export const useCompactSidebarLine = createPersistedState<boolean>("useCompactSi
 
 export const useSidebarWidth = createPersistedState<number | string>("useSidebarWidth");
 export const useSavedSidebarOpen = createPersistedState<boolean>("usedSavedSidebarOpen");
-export const useSavedSidebarWidth = createPersistedState<number | string>("useSavedSidebarWidth");
+export const useSavedSidebarWidth = createPersistedState<number>("useSavedSidebarWidth");
 
 export const useSidebarTheme = createPersistedState<string>("useSidebarTheme");
 export const useThemeMode = createPersistedState<string>("useThemeMode");

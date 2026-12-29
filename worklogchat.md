@@ -2912,3 +2912,16 @@ Tailwind 3.4.19 now compiles the styles during the build, with a config and read
 User: 2 of 10 tests failed on update 28 (landing page, signed-in screens)
 
 The reported differences came from one unused variable that the original sets on every page and our styles leave out. The comparison skips it now. Behind it was one real mistake: a dashed circle on the landing page was too large, because its width class was put together while the app runs and Tailwind never saw it. The widths are written out now and `check-styles` fails when this happens anywhere. The original with our styles in place of its own matched on the landing page, the chat screen, the dark phone view and the second account's 12 signed-in screens.
+
+User: 1 of 10 failed: the sweep, on "Calculate" in the data settings tab
+
+## Update 29: shared state for the chat and the workspace (step 5, first part)
+
+The sweep failure was the test's timing. The button waits half a second before it shows that it is loading, and the test sometimes read the screen before and sometimes after that. The sweep now waits for it.
+
+- The parts around the chat read the workspace from one typed place instead of receiving dozens of separate inputs. The message list, the sidebar, the login screens and one chat in the sidebar take a few typed groups: `ChatSidebar` went from 39 inputs to 11, `OrgLoginPanel` from 39 to 3, `ChatItemSelectPanel` from 32 to 17. Groups that reach a memoised component are kept stable with `useStableObject`.
+- 11 screens were split in two for no reason: one component held the logic and handed everything to a second one that drew it. Each is one component plus one hook now. (An earlier message in the chat said 13; 11 is right.)
+- Renaming a chat in the sidebar is its own hook, `useChatRenaming`.
+- `ConversationMessages` has real types for its inputs. That showed several wrong ones further down (a font size declared as a number, a yes/no declared as a function), which are corrected. `isEditting` is spelled `isEditing`.
+
+Still wide: `ConversationMessages` (43) and `AttachmentItem` (33). The first is memoised per message, so its groups need care. Then: more types and names, step 6 (files, setup, tests), step 7 (library upgrades), and the service worker on its own.

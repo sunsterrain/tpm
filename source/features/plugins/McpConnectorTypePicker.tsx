@@ -8,9 +8,9 @@ import { Trans } from "@lingui/react";
 
 interface McpConnectorTypePickerProps {
   translate: Translate;
-  selectedConnectorType: boolean;
-  setSelectedConnectorType: Dispatch<SetStateAction<boolean>>;
-  selectConnectorType: (selectedType: boolean) => void;
+  selectedConnectorType: string;
+  setSelectedConnectorType: Dispatch<SetStateAction<string>>;
+  selectConnectorType: (selectedType: string) => void;
 }
 
 export function McpConnectorTypePicker({

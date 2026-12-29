@@ -1,181 +1,237 @@
-import { ChatInfoPanel } from "./ChatInfoPanel.tsx";
-import { useLingui } from "@lingui/react";
-import { i18n as sharedI18n } from "@lingui/core";
-import { useEffect, useMemo, useState } from "react";
-import { useInstalledModels } from "../../models/useInstalledModels.ts";
-import { getAppStorage } from "../../../services/storage/Storage.ts";
-import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.ts";
-import {
-  useShowEstimatedCost,
-  useShowContextLengthIndicator,
-  useShowNextMessageContentTokens,
-} from "../chatPreferences.ts";
-import { useChatFileList } from "./useChatFileList.ts";
-import { createFileDownloader } from "./createFileDownloader.ts";
-import type { Attachment, Folder, Message, Model } from "../../../shared/types";
+import { Button } from "../../../shared/ui/Button.tsx";
+import { ChatInfoDetails } from "./ChatInfoDetails.tsx";
+import { ChatStatistics } from "./ChatStatistics.tsx";
+import { ConfigurableToggleSwitch } from "../../../shared/ui/ConfigurableToggleSwitch.tsx";
+import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
+import { TabBar } from "../../../shared/ui/TabBar.tsx";
+import { ChatSnapshotsList } from "./ChatSnapshotsList.tsx";
+import { ChatFileActions } from "./ChatFileActions.tsx";
+import { i18n as CoreI18n } from "@lingui/core";
+import { listMessageEntries } from "../../../services/storage/chatStorageHelpers.ts";
+import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.ts";
+import { toast } from "react-hot-toast";
+import { Trans } from "@lingui/react";
+import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
+import { DividedColumn } from "../../../shared/ui/common/DividedColumn.tsx";
+import { ScrollingPane } from "../../../shared/ui/layout/ScrollingPane.tsx";
+import { useChatInfo, getLocaleString } from "./useChatInfo.ts";
+import type { ChatFilesPanelProps } from "./useChatInfo.ts";
 
-const getLocaleString = (count: number | null | undefined) =>
-  count == null ? "0" : count.toLocaleString("en-US");
-
-interface ChatFilesPanelProps {
-  chatID?: string;
-  modelInfo?: Model;
-  messages?: Message[];
-  estimatedCost?: any;
-  promptCachingEnabled?: boolean;
-  chatTitle?: string;
-  attachmentRegistry?: Record<string, Attachment>;
-  onDeleteAttachment?: (attachment: any) => void;
-  selectedMultimodelIDs?: string[];
-  isTemporaryChat?: boolean;
-  onRegenerateTitleClicked?: () => void;
-  currentFolder?: Folder;
-  showCostEstimation?: boolean;
-  onMessageSelected?: (messageUUID: string) => void;
-  onRequestCloudLogin?: () => void;
-  onViewSnapshot?: (snapshotID: string) => void;
-  onClose?: () => void;
-}
-
-function ChatFilesPanel({
-  chatID,
-  modelInfo,
-  messages,
-  estimatedCost,
-  promptCachingEnabled,
-  chatTitle,
-  attachmentRegistry,
-  onDeleteAttachment,
-  selectedMultimodelIDs,
-  isTemporaryChat,
-  onRegenerateTitleClicked,
-  currentFolder,
-  showCostEstimation,
-  onMessageSelected,
-  onRequestCloudLogin,
-  onViewSnapshot,
-  onClose,
-}: ChatFilesPanelProps) {
-  const { i18n } = useLingui();
-  const { getModelInfo } = useInstalledModels();
-  const [enabled, setEnabled] = useShowEstimatedCost(false);
-  const [showContextLengthIndicator, setShowContextLengthIndicator] =
-    useShowContextLengthIndicator(true);
-  const [showNextMessageContentTokens, setShowNextMessageContentTokens] =
-    useShowNextMessageContentTokens(false);
+function ChatFilesPanel(props: ChatFilesPanelProps) {
   const {
+    onClose,
+    chatID,
+    onRequestCloudLogin,
+    onViewSnapshot,
+    onDeleteAttachment,
+    messages,
+    onMessageSelected,
+    chatTitle,
+    onRegenerateTitleClicked,
+    currentFolder,
+    selectedMultimodelIDs,
+    estimatedCost,
+    modelInfo,
+    promptCachingEnabled,
+    isTemporaryChat,
+    showCostEstimation,
+  } = props;
+  const {
+    tabs,
+    selectedTab,
+    setSelectedTab,
+    attachments,
+    internalDataSize,
+    downloading,
+    handleDownload,
+    i18n,
+    createdAt,
     lastAssistantMessage,
+    showContextLengthIndicator,
+    contextLengthImage,
     currentContextLength,
     currentContextLengthPercent,
-    contextLengthImage,
-  } = ContextUsageCalculator({
-    messages: messages as any,
-    modelInfo: modelInfo as any,
-    selectedMultimodelIDs: selectedMultimodelIDs as any,
-  });
-  const totalTokens = estimatedCost?.totalTokens || 0;
-  const createdAt = messages!.find((message) => message.role === "user")?.createdAt;
-  const panelTabs = [
-    {
-      label: sharedI18n._("Details"),
-      id: "about-this-chat",
-    },
-    {
-      label: sharedI18n._("Files"),
-      id: "files",
-    },
-    {
-      label: sharedI18n._("Settings"),
-      id: "settings",
-    },
-    {
-      label: sharedI18n._("History"),
-      id: "history",
-    },
-  ];
-  const [selectedTab, setSelectedTab] = useState(panelTabs[0]);
-  const [downloading, setDownloading] = useState(false);
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (chatID) {
-      getAppStorage()
-        .get("CHAT_" + chatID)
-        .then((result) => {
-          if (result) {
-            setCount(JSON.stringify(result).length);
-          }
-        });
-    }
-  }, [chatID]);
-  const allMessages = useMemo(
-    () =>
-      messages!
-        .map((message) =>
-          message.type === "tm_multi_responses"
-            ? message.responses!.map((response) => response.messages).flat()
-            : message,
-        )
-        .flat(),
-    [messages],
-  );
-  const usedModels = useMemo(
-    () =>
-      allMessages
-        .map((item) => item.model)
-        .filter(Boolean)
-        .filter((item, index, list) => list.indexOf(item) === index)
-        .map((item) => getModelInfo(item))
-        .filter(Boolean),
-    [allMessages, getModelInfo],
-  );
-  const { attachments, internalDataSize } = (useChatFileList as any)({
-    messages,
-    attachmentRegistry,
-  });
-  const handleDownload = createFileDownloader({ setDownloading, i18n });
+    allMessages,
+    getLocaleString,
+    totalTokens,
+    count,
+    usedModels,
+    setShowContextLengthIndicator,
+    showNextMessageContentTokens,
+    setShowNextMessageContentTokens,
+    enabled,
+    setEnabled,
+  } = useChatInfo(props);
+
   return (
-    <ChatInfoPanel
-      tabs={panelTabs}
-      selectedTab={selectedTab}
-      setSelectedTab={setSelectedTab}
-      onClose={onClose}
-      chatID={chatID}
-      onRequestCloudLogin={onRequestCloudLogin}
-      onViewSnapshot={onViewSnapshot}
-      attachments={attachments}
-      internalDataSize={internalDataSize}
-      downloading={downloading}
-      handleDownload={handleDownload}
-      onDeleteAttachment={onDeleteAttachment!}
-      messages={messages}
-      onMessageSelected={onMessageSelected}
-      i18n={i18n}
-      chatTitle={chatTitle}
-      onRegenerateTitleClicked={onRegenerateTitleClicked!}
-      currentFolder={currentFolder}
-      createdAt={createdAt}
-      lastAssistantMessage={lastAssistantMessage}
-      selectedMultimodelIDs={selectedMultimodelIDs}
-      showContextLengthIndicator={showContextLengthIndicator}
-      contextLengthImage={contextLengthImage}
-      currentContextLength={currentContextLength}
-      currentContextLengthPercent={currentContextLengthPercent}
-      allMessages={allMessages}
-      getLocaleString={getLocaleString}
-      totalTokens={totalTokens}
-      estimatedCost={estimatedCost}
-      modelInfo={modelInfo}
-      promptCachingEnabled={promptCachingEnabled}
-      isTemporaryChat={isTemporaryChat}
-      count={count}
-      showCostEstimation={showCostEstimation}
-      usedModels={usedModels}
-      setShowContextLengthIndicator={setShowContextLengthIndicator}
-      showNextMessageContentTokens={showNextMessageContentTokens}
-      setShowNextMessageContentTokens={setShowNextMessageContentTokens}
-      enabled={enabled}
-      setEnabled={setEnabled}
-    />
+    <section
+      data-element-id="chat-info-panel"
+      aria-label={CoreI18n._("About this chat")}
+      className="flex flex-col h-full min-h-0 text-slate-900 dark:text-white"
+    >
+      <div className="flex items-center shrink-0 gap-2 px-4 pt-2">
+        <TabBar
+          data-element-id="chat-info-tab-list"
+          tabList={tabs}
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+          className="min-w-0 flex-1"
+        />
+        <Button
+          className="rounded-lg flex items-center justify-center h-9 w-9 shrink-0 hover:bg-slate-900/10 dark:hover:bg-white/10"
+          data-element-id="chat-info-close-button"
+          type="button"
+          onClick={onClose}
+          aria-label={CoreI18n._("Close panel")}
+        >
+          <CloseIcon className="w-5 h-5" />
+        </Button>
+      </div>
+      <ScrollingPane className="p-4">
+        {selectedTab.id === "history" ? (
+          <ChatSnapshotsList
+            chatID={chatID}
+            onRequestCloudLogin={
+              onRequestCloudLogin
+                ? () => {
+                    onClose!();
+                    setTimeout(() => {
+                      onRequestCloudLogin();
+                    }, 300);
+                  }
+                : null
+            }
+            onViewSnapshot={onViewSnapshot!}
+          />
+        ) : selectedTab.id === "files" ? (
+          <ChatFileActions
+            attachments={attachments}
+            internalDataSize={internalDataSize}
+            downloading={downloading}
+            onDownload={handleDownload}
+            onDelete={onDeleteAttachment!}
+            onOpenMessage={(event) => {
+              const messageUUID =
+                event.messageUUID ||
+                listMessageEntries({
+                  messages,
+                }).find(({ message }) =>
+                  [
+                    message.content,
+                    message.pluginResponse?.data?.cards,
+                    message.pluginResponse?.files,
+                    ...(message.threads || []).map((thread: any) => thread.userMessageContent),
+                  ].some(
+                    (item) =>
+                      Array.isArray(item) &&
+                      item.some(
+                        (contentPart) =>
+                          contentPart?.type === ATTACHMENT_REF_TYPE &&
+                          contentPart.id === event.attachmentID,
+                      ),
+                  ),
+                )?.message.uuid;
+              if (messageUUID) {
+                if (onMessageSelected) {
+                  onMessageSelected(messageUUID);
+                  onClose!();
+                }
+              } else
+                toast(i18n._(CoreI18n._("This file is not attached to any message in this chat.")));
+            }}
+          />
+        ) : selectedTab.id === "about-this-chat" ? (
+          <div className="flex flex-col items-start justify-center gap-8">
+            <ChatInfoDetails
+              chatTitle={chatTitle}
+              onRegenerateTitleClicked={onRegenerateTitleClicked!}
+              currentFolder={currentFolder}
+              createdAt={createdAt}
+              lastAssistantMessage={lastAssistantMessage}
+              selectedMultimodelIDs={selectedMultimodelIDs}
+              showContextLengthIndicator={showContextLengthIndicator}
+              contextLengthImage={contextLengthImage}
+              currentContextLength={currentContextLength}
+              currentContextLengthPercent={currentContextLengthPercent}
+            />
+            <ChatStatistics
+              allMessages={allMessages}
+              getLocaleString={getLocaleString}
+              totalTokens={totalTokens}
+              estimatedCost={estimatedCost}
+              modelInfo={modelInfo}
+              promptCachingEnabled={promptCachingEnabled!}
+              isTemporaryChat={isTemporaryChat}
+              count={count}
+              showCostEstimation={showCostEstimation}
+            />
+            {createdAt ? (
+              <div className="w-full space-y-2">
+                <h2 className="tracking-tight font-medium">
+                  <Trans id="Models" />
+                  <span className="ms-1 text-sm text-slate-500 dark:text-slate-400">
+                    ({usedModels?.length})
+                  </span>
+                </h2>
+                <DividedColumn>
+                  {usedModels.map((usedModel: any) => (
+                    <div className="flex items-center p-2 gap-2" key={usedModel.id}>
+                      <ModelAndProviderIcons
+                        model={usedModel.id}
+                        size="size6"
+                        defaultURL={usedModel.iconUrl}
+                      />
+                      <span className="flex-1 min-w-0 flex flex-wrap items-baseline gap-1">
+                        <span className="break-words min-w-0">{usedModel?.title}</span>
+                        <span className="text-sm text-slate-500 dark:text-slate-400 truncate">
+                          ({usedModel?.modelID || usedModel?.id})
+                        </span>
+                      </span>
+                    </div>
+                  ))}
+                </DividedColumn>
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-1">
+              <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
+                <Trans id="Display settings" />
+              </h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                <Trans id="These settings apply to all chats" />
+              </p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <ConfigurableToggleSwitch
+                data-element-id="chat-info-context-indicator-toggle"
+                label={CoreI18n._("Show context length indicator on header")}
+                labelOrder="last"
+                enabled={showContextLengthIndicator}
+                setEnabled={setShowContextLengthIndicator}
+              />
+              <ConfigurableToggleSwitch
+                data-element-id="chat-info-estimated-tokens-toggle"
+                label={CoreI18n._("Show estimated tokens while typing")}
+                labelOrder="last"
+                enabled={showNextMessageContentTokens}
+                setEnabled={setShowNextMessageContentTokens}
+              />
+              {showCostEstimation ? (
+                <ConfigurableToggleSwitch
+                  data-element-id="chat-info-estimated-cost-toggle"
+                  label={CoreI18n._("Show estimated cost on header and while typing")}
+                  labelOrder="last"
+                  enabled={enabled}
+                  setEnabled={setEnabled}
+                />
+              ) : null}
+            </div>
+          </div>
+        )}
+      </ScrollingPane>
+    </section>
   );
 }
 

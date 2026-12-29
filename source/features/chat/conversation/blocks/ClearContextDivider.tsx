@@ -6,7 +6,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface ClearContextDividerProps {
   message: Message;
   contentWidth: string | number;
-  index: number;
+  index?: number;
   setShowRaw: Dispatch<SetStateAction<boolean>>;
   showActions: boolean;
   onDeleteMessage: ((...args: any[]) => void) | undefined;

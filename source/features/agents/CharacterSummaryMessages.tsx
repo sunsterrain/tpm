@@ -14,11 +14,9 @@ interface CharacterSummaryMessagesProps {
   collapseArtifacts: boolean | undefined;
   expandedMessageIDs: Set<unknown>;
   character: AgentSummary | null | undefined;
-  hideTrainingMessages: boolean;
   items: any[];
   getToolResultMessage: (streamedToolCall: ToolCall) => void;
   handleToolCallClick: (value: { toolCall?: ToolCall }) => void;
-  shouldShowInteractiveHTML: boolean | undefined;
   handleArtifactSelect: (messageID: string) => void;
   showKnowledgeBaseResults: boolean | undefined;
   showOpenInCodePen: boolean | undefined;
@@ -48,11 +46,9 @@ export function CharacterSummaryMessages({
   collapseArtifacts,
   expandedMessageIDs,
   character,
-  hideTrainingMessages,
   items,
   getToolResultMessage,
   handleToolCallClick,
-  shouldShowInteractiveHTML,
   handleArtifactSelect,
   showKnowledgeBaseResults,
   showOpenInCodePen,
@@ -85,8 +81,6 @@ export function CharacterSummaryMessages({
                 <ConversationMessages
                   fontSize="small"
                   showSystemMessage={!character}
-                  hideTrainingMessages={hideTrainingMessages}
-                  modelLabel={modelInfo?.title || model}
                   message={repliedMessage}
                   renderOnlyPart={renderOnly}
                   showAvatar={showAvatar}
@@ -113,7 +107,6 @@ export function CharacterSummaryMessages({
                   lookupPluginByCallParam={lookupPluginByCallParam}
                   getToolResultMessage={getToolResultMessage}
                   onToolCallClick={handleToolCallClick}
-                  shouldShowInteractiveHTML={shouldShowInteractiveHTML}
                   artifactsPinned={artifactsPinned}
                   showPinArtifact={artifactsPinned}
                   onArtifactSelect={handleArtifactSelect}

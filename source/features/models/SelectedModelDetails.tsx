@@ -1,3 +1,4 @@
+import { InstalledModelParameters } from "./InstalledModelParameters.tsx";
 import type { CustomModel } from "../../shared/types";
 import { ModelDetails } from "./ModelDetails.tsx";
 import { defaultModelId } from "./modelDefaults.ts";
@@ -38,7 +39,6 @@ interface SelectedModelDetailsProps {
   enforceDefaultModel: boolean;
   canEditModelParameters: boolean;
   modelsWithCustomParams: string[];
-  ModelInfoView: ElementType<any>;
   getModelInfo: (defaultModel: string) => any;
 }
 
@@ -59,7 +59,6 @@ export function SelectedModelDetails({
   enforceDefaultModel,
   canEditModelParameters,
   modelsWithCustomParams,
-  ModelInfoView,
   getModelInfo,
 }: SelectedModelDetailsProps) {
   const ensureInstalled = () =>
@@ -138,7 +137,7 @@ export function SelectedModelDetails({
                 id: "parameters",
                 label: i18n._("Parameters"),
                 hasIndicator: modelsWithCustomParams.includes(selectedModelID),
-                content: <ModelInfoView modelInfo={getModelInfo(selectedModelID)} />,
+                content: <InstalledModelParameters modelInfo={getModelInfo(selectedModelID)} />,
               },
             ]
           : []

@@ -86,3 +86,5 @@ export function useWorkspaceDialogState() {
     setIsWellDoneCardVisible,
   };
 }
+
+export type WorkspaceDialogs = ReturnType<typeof useWorkspaceDialogState>;

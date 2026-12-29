@@ -30,8 +30,6 @@ export function ChatHeader() {
     allowToShowCostEstimation,
     chatFeatures,
     activePromotion,
-    endDateShort,
-    percentOff,
     hasSeenPromotion,
     setHasSeenPromotion,
     currentUserProfile,
@@ -49,7 +47,6 @@ export function ChatHeader() {
     setOpenBuy,
     preloadChatData,
     sidebarOpen,
-    showNavBar,
   } = useChatPageActions();
   const {
     chatID,
@@ -151,39 +148,35 @@ export function ChatHeader() {
           setOpenBuy={setOpenBuy}
           setHasSeenPromotion={setHasSeenPromotion}
           hasSeenPromotion={hasSeenPromotion}
-          percentOff={percentOff}
-          endDateShort={endDateShort}
         />
       ) : null}
-      {showNavBar ? (
-        <ConversationStart
-          isChatInfoOpen={isChatInfoOpen}
-          onToggleChatInfo={toggleChatInfo}
-          onRegenerateTitleClicked={handleRegenerateTitleClicked}
-          modelInfo={modelInfo}
-          showCostEstimation={allowToShowCostEstimation}
-          messages={messages}
-          pinnedMessages={pinnedChatMessages}
-          onOpenPinnedMessages={openPinnedMessages}
-          showBuyButton={showBuyButton}
-          hasSaleBuyButton={!!activePromotion}
-          estimatedCost={estimatedCost}
-          onMessageSelected={handleMessageSelected}
-          chatTitle={chatTitle}
-          userProfilePicURL={currentUserProfile?.picURL}
-          selectedMultimodelIDs={selectedMultimodelIDs}
-          onShareChat={openShareChatPopup}
-          onResetChat={resetChat}
-          onClearContext={clearChatContext}
-          isTemporaryChat={isTemporaryChat}
-          setIsTemporaryChat={changeIsTemporaryChat}
-          showTemporaryChatToggle={canUseTemporaryChats}
-          persisted={persisted}
-          currentFolder={currentFolder}
-          selectMode={selectMode}
-          onToggleSelectMode={canSelectMessages ? toggleSelectMode : undefined}
-        />
-      ) : null}
+      <ConversationStart
+        isChatInfoOpen={isChatInfoOpen}
+        onToggleChatInfo={toggleChatInfo}
+        onRegenerateTitleClicked={handleRegenerateTitleClicked}
+        modelInfo={modelInfo}
+        showCostEstimation={allowToShowCostEstimation}
+        messages={messages}
+        pinnedMessages={pinnedChatMessages}
+        onOpenPinnedMessages={openPinnedMessages}
+        showBuyButton={showBuyButton}
+        hasSaleBuyButton={!!activePromotion}
+        estimatedCost={estimatedCost}
+        onMessageSelected={handleMessageSelected}
+        chatTitle={chatTitle}
+        userProfilePicURL={currentUserProfile?.picURL}
+        selectedMultimodelIDs={selectedMultimodelIDs}
+        onShareChat={openShareChatPopup}
+        onResetChat={resetChat}
+        onClearContext={clearChatContext}
+        isTemporaryChat={isTemporaryChat}
+        setIsTemporaryChat={changeIsTemporaryChat}
+        showTemporaryChatToggle={canUseTemporaryChats}
+        persisted={persisted}
+        currentFolder={currentFolder}
+        selectMode={selectMode}
+        onToggleSelectMode={canSelectMessages ? toggleSelectMode : undefined}
+      />
     </div>
   );
 }

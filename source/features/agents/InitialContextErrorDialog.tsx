@@ -51,7 +51,7 @@ function getInitialMessage(dataURL: string) {
 }
 
 interface InitialContextErrorDialogProps {
-  findCharacterByID: (agent: Agent) => any;
+  findCharacterByID: (agentID: string) => any;
   userCharactersLoaded: boolean;
   onInitialSystemMessageLoaded: Dispatch<SetStateAction<string>>;
   onNewChatRequested: (...args: any[]) => void;

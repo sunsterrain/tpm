@@ -108,7 +108,7 @@ function SpeechSourcePlayer({
 
 interface SpeechPlayerProps {
   content: string;
-  onSettingClick?: () => void;
+  onSettingClick?: (() => void) | null;
   playOnMount?: boolean;
   speechSettings?: Record<string, any>;
   isOrgAdmin?: boolean;

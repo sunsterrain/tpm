@@ -1,4 +1,4 @@
-import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
+import { useWorkspace } from "./WorkspaceContext.ts";
 import { ShareAgentDialog } from "./ShareAgentDialog.tsx";
 import { APIKeysDialog } from "./APIKeysDialog.tsx";
 import { DataModeDialog } from "./DataModeDialog.tsx";
@@ -25,7 +25,7 @@ import { SyncErrorDialog } from "../backup/SyncErrorDialog.tsx";
 import { AdminSessionExpiredDialog } from "../authentication/AdminSessionExpiredDialog.tsx";
 
 /** Every dialog of the chat workspace; each one shows itself when its own open flag is set. */
-export function WorkspaceDialogList({ workspace }: { workspace: ChatWorkspaceView }) {
+export function WorkspaceDialogList() {
   const {
     character,
     chatIDToShare,
@@ -35,7 +35,7 @@ export function WorkspaceDialogList({ workspace }: { workspace: ChatWorkspaceVie
     workspaceActions,
     workspaceSession,
     hostConfig,
-    isOpen: isPluginsDialogOpen,
+    isPluginsOpen,
     isUnsyncedChatsDialogOpen,
     isKbWelcomeDialogOpen,
     isForkingChat,
@@ -60,7 +60,7 @@ export function WorkspaceDialogList({ workspace }: { workspace: ChatWorkspaceVie
     setOpenBuy,
     setIsSyncScreenOpen,
     setIsBackupSyncDialogOpen,
-    setIsOpen,
+    setIsPluginsOpen,
     setIsUnsyncedChatsDialogOpen,
     setIsKbWelcomeDialogOpen,
     setIsForkingChat,
@@ -77,10 +77,10 @@ export function WorkspaceDialogList({ workspace }: { workspace: ChatWorkspaceVie
     target,
     forkError,
     user,
-  } = workspace;
+  } = useWorkspace();
   return (
     <>
-      <PluginsDialog open={isPluginsDialogOpen} setOpen={setIsOpen} plugin={plugin} />
+      <PluginsDialog open={isPluginsOpen} setOpen={setIsPluginsOpen} plugin={plugin} />
       {serverHostConfig?.managed ? (
         <AccountDialog
           target={isInitialSyncPending ? null : target}

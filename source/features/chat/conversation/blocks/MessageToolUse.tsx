@@ -31,9 +31,9 @@ interface MessageToolUseProps {
       };
   toolArgumentsText: ReactNode;
   isToolVisible: any;
-  getToolResultMessage: (toolCall: ToolCall) => any;
-  lookupPluginByCallParam: (toolCall: ToolCall) => any;
-  onToolCallClick: (value: { toolCall: ToolCall; message: Message }) => void;
+  getToolResultMessage?: (toolCall: ToolCall) => any;
+  lookupPluginByCallParam?: (toolCall: ToolCall) => any;
+  onToolCallClick?: (value: { toolCall: ToolCall; message: Message }) => void;
 }
 
 /** The tools the reply called, each opening its details. */

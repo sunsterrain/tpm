@@ -1,8 +1,8 @@
-import type { ChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
+import { useWorkspace } from "./WorkspaceContext.ts";
 import { LazySettingsPanel } from "./lazyWorkspaceTabs.tsx";
 
 /** The settings screen, wired to the workspace state. */
-export function WorkspaceSettings({ workspace }: { workspace: ChatWorkspaceView }) {
+export function WorkspaceSettings() {
   const {
     hostConfig,
     workspaceActions,
@@ -17,7 +17,7 @@ export function WorkspaceSettings({ workspace }: { workspace: ChatWorkspaceView 
     setImportedData,
     setIsSidebarColorDialogOpen,
     licenseError,
-  } = workspace;
+  } = useWorkspace();
   return (
     <LazySettingsPanel
       userDataStoreRef={chatStoreRef}

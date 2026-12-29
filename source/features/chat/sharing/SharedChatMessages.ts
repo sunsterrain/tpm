@@ -1,5 +1,6 @@
 import type { Chat, Agent } from "../../../shared/types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import type { LoadedChat } from "../composer/chatPage.ts";
 import { createSearchRegex } from "../../../services/storage/chatStorageHelpers.ts";
 import { findSearchMatchInChat } from "../../../services/storage/ChatStorage.ts";
 import { useInstalledPlugins } from "../../plugins/useInstalledPlugins.ts";
@@ -13,7 +14,7 @@ export function SharedChatMessages({
   shouldScrollToMessage,
 }: {
   chatID: string;
-  children: any;
+  children: (loadedChat: LoadedChat) => ReactNode;
   userDataStoreRef: { current: any };
   systemCharacters: Agent[];
   shouldScrollToMessage: string;

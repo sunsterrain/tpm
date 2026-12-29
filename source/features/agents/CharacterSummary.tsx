@@ -25,7 +25,6 @@ interface CharacterSummaryProps {
   chat: any;
   overrideUserAvatar?: any;
   botAvatar?: string | boolean;
-  shouldShowInteractiveHTML?: boolean;
   collapseArtifacts?: boolean;
   showKnowledgeBaseResults?: boolean;
   showOpenInCodePen?: boolean;
@@ -36,7 +35,6 @@ export function CharacterSummary({
   chat,
   overrideUserAvatar,
   botAvatar,
-  shouldShowInteractiveHTML,
   collapseArtifacts,
   showKnowledgeBaseResults,
   showOpenInCodePen,
@@ -189,11 +187,9 @@ export function CharacterSummary({
           collapseArtifacts={collapseArtifacts}
           expandedMessageIDs={expandedMessageIDs}
           character={character}
-          hideTrainingMessages={hideTrainingMessages}
           items={linkedPlugins}
           getToolResultMessage={getToolResultMessage}
           handleToolCallClick={handleToolCallClick}
-          shouldShowInteractiveHTML={shouldShowInteractiveHTML}
           handleArtifactSelect={handleArtifactSelect}
           showKnowledgeBaseResults={showKnowledgeBaseResults}
           showOpenInCodePen={showOpenInCodePen}

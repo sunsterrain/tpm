@@ -12,11 +12,11 @@ import type { Message } from "../../../../shared/types";
 
 interface UserMessageContentProps {
   message: Message;
-  index: number;
-  fontSize: number | null | undefined;
-  isEditting: boolean;
+  index?: number;
+  fontSize: string;
+  isEditing?: boolean;
   generalInstructions: any;
-  onForkChat: (index: number, value: { defaultEditting: boolean }) => void;
+  onForkChat?: (index: number | undefined, value: { defaultEditting: boolean }) => void;
 }
 
 /** What the user wrote, with the option to fork the chat while editing. */
@@ -24,7 +24,7 @@ export function UserMessageContent({
   message,
   index,
   fontSize,
-  isEditting,
+  isEditing,
   generalInstructions,
   onForkChat,
 }: UserMessageContentProps) {
@@ -69,12 +69,12 @@ export function UserMessageContent({
       ) : (
         <UserMessageView
           fontSize={fontSize}
-          isEditting={isEditting}
+          isEditing={isEditing}
           generalInstructions={generalInstructions}
           content={message.content}
         />
       )}
-      {isEditting ? (
+      {isEditing ? (
         <>
           <div className="my-2 text-slate-600 dark:text-slate-400 text-xs font-normal">
             <Trans id="If you want to preserve this conversation, you can start a new chat from this point." />
@@ -83,7 +83,7 @@ export function UserMessageContent({
             icon={<BranchSplitIcon className="w-[18px] h-[18px]" />}
             data-element-id="fork-chat-button"
             onClick={() =>
-              onForkChat(index, {
+              onForkChat?.(index, {
                 defaultEditting: true,
               })
             }

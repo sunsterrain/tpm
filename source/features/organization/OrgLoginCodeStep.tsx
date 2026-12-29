@@ -1,4 +1,5 @@
-import type { ComponentProps, Dispatch, ReactNode, RefObject, SetStateAction } from "react";
+import type { ComponentProps } from "react";
+import type { OrganizationSignIn } from "./useOrganizationSignIn.ts";
 import { Button } from "../../shared/ui/Button.tsx";
 
 import { Trans } from "@lingui/react";
@@ -21,32 +22,23 @@ function OrgLoginAccountRow(props: ComponentProps<"div">) {
 }
 
 interface OrgLoginCodeStepProps {
-  email: string;
-  loginCodeInputRef: RefObject<any>;
-  isBusy: boolean;
-  loginCode: string;
-  setLoginCode: Dispatch<SetStateAction<string>>;
-  verifyLoginCode: () => void;
   hostConfig: HostConfig;
-  useAltLogin: boolean;
-  setUseAltLogin: Dispatch<SetStateAction<boolean>>;
-  setIsCodeSent: Dispatch<SetStateAction<boolean>>;
-  organizationLoginFailedMessage: ReactNode;
+  signIn: OrganizationSignIn;
 }
 
-export function OrgLoginCodeStep({
-  email,
-  loginCodeInputRef,
-  isBusy,
-  loginCode,
-  setLoginCode,
-  verifyLoginCode,
-  hostConfig,
-  useAltLogin,
-  setUseAltLogin,
-  setIsCodeSent,
-  organizationLoginFailedMessage,
-}: OrgLoginCodeStepProps) {
+export function OrgLoginCodeStep({ hostConfig, signIn }: OrgLoginCodeStepProps) {
+  const {
+    loginFailure,
+    email,
+    setIsCodeSent,
+    loginCode,
+    setLoginCode,
+    isVerifyingCode,
+    useAltLogin,
+    setUseAltLogin,
+    loginCodeInputRef,
+    verifyLoginCode,
+  } = signIn;
   return (
     <div data-element-id="org-login-code-panel">
       <div className="my-4">
@@ -64,7 +56,7 @@ export function OrgLoginCodeStep({
           data-element-id="org-login-code-input"
           ref={loginCodeInputRef}
           type="text"
-          disabled={isBusy}
+          disabled={isVerifyingCode}
           placeholder="XXXXXXXX"
           value={loginCode}
           onChange={(event) => setLoginCode(event.target.value)}
@@ -95,13 +87,13 @@ export function OrgLoginCodeStep({
           />
         </div>
       )}
-      {organizationLoginFailedMessage ? (
+      {loginFailure ? (
         <div
           role="alert"
           className="flex items-center gap-2 my-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
         >
           <SmallWarningIcon />
-          {organizationLoginFailedMessage}
+          {loginFailure}
         </div>
       ) : null}
       <div className="flex items-center mt-4 gap-2">
@@ -110,9 +102,9 @@ export function OrgLoginCodeStep({
           className="!text-sm !h-11 grow"
           theme="slate"
           onClick={verifyLoginCode}
-          disabled={isBusy || !loginCode}
+          disabled={isVerifyingCode || !loginCode}
         >
-          {isBusy ? <LoadingSpinner /> : null}
+          {isVerifyingCode ? <LoadingSpinner /> : null}
           <Trans id="Submit" />
         </ThemedButton>
         <ThemedButton
@@ -120,7 +112,7 @@ export function OrgLoginCodeStep({
           className="!text-sm !h-11"
           theme="transparent"
           onClick={() => setIsCodeSent(false)}
-          disabled={isBusy}
+          disabled={isVerifyingCode}
         >
           <Trans id="Cancel" />
         </ThemedButton>

@@ -1,23 +1,23 @@
-import { type Dispatch, type SetStateAction, useCallback, useEffect } from "react";
+import type { WorkspaceDialogs } from "./useWorkspaceDialogState.ts";
+import type { WorkspaceChatState } from "./useWorkspaceChatState.ts";
+import type { WorkspaceAccount } from "./useWorkspaceAccount.ts";
+import { useCallback, useEffect } from "react";
 import type { Agent, Chat } from "../../../shared/types";
 import { parseChatHash } from "../../chat/history/chatList.ts";
 
 export function useWorkspaceChatItemActions({
+  dialogs,
+  chatState,
+  account,
   updateChatFields,
   openChat,
   mergeUpdatedChats,
   setChatsArchived,
-  chatID,
-  chatStoreRef,
-  chats,
-  hasOpenedInitialChat,
   handleNewChatRequested,
-  mountedChatsRef,
-  scheduleSync,
-  setHasOpenedInitialChat,
-  setIsProfileSettingsOpen,
-  setIsUnsyncedChatsDialogOpen,
 }: {
+  dialogs: WorkspaceDialogs;
+  chatState: WorkspaceChatState;
+  account: WorkspaceAccount;
   updateChatFields: (
     targetChatID: string,
     fields:
@@ -30,19 +30,20 @@ export function useWorkspaceChatItemActions({
       | { chatTitle: string; syncedAt: null },
   ) => Promise<any>;
   openChat: (...args: any[]) => any;
-  mergeUpdatedChats: (updatedChats: Chat[]) => void;
+  mergeUpdatedChats: (updatedChats: Record<string, Chat>) => void;
   setChatsArchived: (chatIDs: string[], archived: boolean) => any;
-  chatID: string;
-  chatStoreRef: { current: any };
-  chats: Chat[];
-  hasOpenedInitialChat: boolean;
   handleNewChatRequested: (...args: any[]) => any;
-  mountedChatsRef: { current: any };
-  scheduleSync: () => void;
-  setHasOpenedInitialChat: Dispatch<SetStateAction<boolean>>;
-  setIsProfileSettingsOpen: Dispatch<SetStateAction<boolean>>;
-  setIsUnsyncedChatsDialogOpen: Dispatch<SetStateAction<boolean>>;
 }) {
+  const { setIsProfileSettingsOpen, setIsUnsyncedChatsDialogOpen } = dialogs;
+  const {
+    chatID,
+    chatStoreRef,
+    chats,
+    hasOpenedInitialChat,
+    mountedChatsRef,
+    setHasOpenedInitialChat,
+  } = chatState;
+  const { scheduleSync } = account;
   const startCharacterChat = useCallback(
     async (character: Agent) => {
       const chatData = await chatStoreRef.current.getChatData(chatID);

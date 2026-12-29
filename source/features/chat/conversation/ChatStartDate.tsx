@@ -13,7 +13,7 @@ function HistoryDateText(props: ComponentProps<"span">) {
 }
 
 interface ChatStartDateProps {
-  startedAt: string | number | Date;
+  startedAt: string | number | Date | undefined;
   contentWidth: string | number;
 }
 

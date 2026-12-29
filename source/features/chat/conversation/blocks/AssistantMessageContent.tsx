@@ -12,13 +12,13 @@ import type { ReactNode, RefObject } from "react";
 interface AssistantMessageContentProps {
   message: Message;
   containerRef: RefObject<HTMLDivElement | null>;
-  fontSize: number;
+  fontSize: string;
   rawContent: string;
   visibleContent: any[];
   rendersContent: boolean;
   rendersThinking: boolean;
   rendersProviderTools: boolean;
-  showThinkingBlock: boolean;
+  showThinkingBlock?: boolean;
   showActions: boolean;
   renderTextContent: (
     blockText: string,
@@ -29,7 +29,7 @@ interface AssistantMessageContentProps {
   toolUse: ReactNode;
   speechPlayer: ReactNode;
   webSearchSources: any[];
-  onWebSearchSourcesClick: (value: { sources: any[] }) => void;
+  onWebSearchSourcesClick?: (value: { sources: any[] }) => void;
 }
 
 /** The formatted reply: thinking, provider tools, text, tools used, citations and sources. */

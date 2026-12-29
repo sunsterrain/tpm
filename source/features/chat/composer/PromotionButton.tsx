@@ -6,16 +6,15 @@ import { OfferIconBadge } from "../../../shared/ui/text/OfferIconBadge.tsx";
 import { GiftIcon } from "../../../shared/icons/GiftIcon.tsx";
 import { HeaderOfferText } from "../ui/HeaderOfferText.tsx";
 import { SaleCouponButton } from "../../marketing/SaleCouponButton.tsx";
+import type { useActivePromotion } from "../../marketing/useActivePromotion.ts";
 import { Trans } from "@lingui/react";
 import { PhoneOfferCaption } from "../ui/PhoneOfferCaption.tsx";
 
 interface PromotionButtonProps {
-  activePromotion: boolean;
+  activePromotion: ReturnType<typeof useActivePromotion>;
   setOpenBuy: (value: boolean) => void;
   setHasSeenPromotion: (value: boolean) => void;
   hasSeenPromotion: boolean;
-  percentOff: any;
-  endDateShort: any;
 }
 
 export function PromotionButton({
@@ -23,8 +22,6 @@ export function PromotionButton({
   setOpenBuy,
   setHasSeenPromotion,
   hasSeenPromotion,
-  percentOff,
-  endDateShort,
 }: PromotionButtonProps) {
   return (
     <HeaderSaleFrame>
@@ -33,7 +30,7 @@ export function PromotionButton({
         type="button"
         id="nav-buy-button"
         className="isolate sm:h-12 sm:ps-2 sm:pe-3 hover:-translate-y-0.5 active:translate-y-0"
-        activePromotion={activePromotion}
+        hasPromotion={!!activePromotion}
         onClick={() => {
           setOpenBuy(true);
           setHasSeenPromotion(true);
@@ -58,8 +55,8 @@ export function PromotionButton({
               <Trans
                 id="{percentOff}% off · Ends {endDateShort}"
                 values={{
-                  percentOff,
-                  endDateShort,
+                  percentOff: activePromotion.percentOff,
+                  endDateShort: activePromotion.endDateShort,
                 }}
               />
             </span>
@@ -67,7 +64,7 @@ export function PromotionButton({
               <Trans
                 id="Ends {endDateShort}"
                 values={{
-                  endDateShort,
+                  endDateShort: activePromotion.endDateShort,
                 }}
               />
             </PhoneOfferCaption>
@@ -102,16 +99,13 @@ function HeaderSaleFrame(props: ComponentProps<"div">) {
   );
 }
 
-function ChatBuyLicenseButton({
-  activePromotion,
-  ...props
-}: Omit<ButtonProps, "activePromotion"> & { activePromotion: boolean }) {
+function ChatBuyLicenseButton({ hasPromotion, ...props }: ButtonProps & { hasPromotion: boolean }) {
   return (
     <Button
       {...props}
       className={joinClassNames(
         "inline-flex items-center justify-center rounded-2xl gap-1.5 transition-all relative border overflow-hidden focus-visible:outline-offset-2 focus-visible:outline text-white shadow-lg group ps-1.5 pe-2.5 h-11 focus-visible:outline-red-500 focus-visible:outline-2 bg-gradient-to-r shadow-red-500/25 hover:shadow-red-500/35 active:shadow-red-500/20",
-        activePromotion
+        hasPromotion
           ? "border-pink-300/70 from-pink-500 to-red-600"
           : "border-red-300/70 from-red-600 via-rose-600 to-orange-500",
         props.className,

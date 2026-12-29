@@ -1,10 +1,9 @@
-import type { ChatFeatures } from "../chatFeatures.ts";
-import type { ChatController } from "../generation/ChatController.ts";
+import type { ChatPage } from "./chatPage.ts";
 import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.tsx";
 import { useActivePromotion } from "../../marketing/useActivePromotion.ts";
 import "react-tooltip";
-import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { connectChatController } from "./actions/connectChatController.ts";
 import { useMessageTextGetters } from "./hooks/useMessageTextGetters.ts";
 import { useSelectedMessageActions } from "./hooks/useSelectedMessageActions.ts";
@@ -28,107 +27,12 @@ import type {
   READ_KB_DOCUMENT_PLUGIN,
   SEARCH_KB_PLUGIN,
 } from "../../../shared/constants/ApplicationConstants.ts";
-import type { Agent, Chat, Folder, Plugin, Prompt } from "../../../shared/types";
+import type { Plugin } from "../../../shared/types";
 import type { MEMORY_PLUGIN } from "../../agents/MemoryCommandRuntime.ts";
 import type { ATTACHMENTS_PLUGIN } from "../../attachments/attachmentsPlugin.ts";
 import type { TOOLBOX_PLUGIN } from "../../plugins/Toolbox.ts";
 
-const defaultPageProps = {
-  onTemporaryChatStarted: async () => {},
-  onNewChatPersisted: async () => {},
-  onNewChatRequested: () => {},
-  onCreateNewChatInFolder: () => {},
-  onNotification: () => {},
-  onUnauthorized: () => {},
-  sidebarOpen: true,
-  sidebarWidth: 0,
-  useClientSideModel: true,
-  defaultEditingIndex: -1,
-  allowResetCharacter: true,
-  showNavBar: true,
-};
-
-function applyDefaults<Props extends object>(props: Props, defaults: Partial<Props>): Props {
-  const result: any = { ...props };
-  for (const [name, value] of Object.entries(defaults)) {
-    if (result[name] === undefined) {
-      result[name] = value;
-    }
-  }
-  return result;
-}
-
-export interface ChatComposerProps {
-  getChatData: (targetChatID: string) => void;
-  authenticated: any;
-  onUnauthorized: (() => void) | null;
-  setOpenBuy: Dispatch<SetStateAction<boolean>>;
-  chatID: string;
-  onMessagesCountChanged: (count: any) => void;
-  onTemporaryChatStarted: (id: string) => void;
-  onNewChatPersisted: (chat: Chat) => void;
-  onNewChatRequested: (value?: {
-    clonedChat?: Chat;
-    defaultEditting?: boolean;
-    character?: Agent;
-  }) => void;
-  onCreateNewChatInFolder: (folder: Folder) => void;
-  customBrandSection: ((align?: any) => any) | null;
-  useClientSideModel: boolean;
-  onNotification: Dispatch<SetStateAction<boolean>>;
-  preloadChatData: any;
-  preloadUserData: any;
-  defaultEditingIndex: number;
-  overrideBotAvatarURL: string;
-  sidebarOpen: boolean;
-  sidebarWidth: number;
-  onChatSelected: (event: any, historyState: { search: string }) => void;
-  allowChangeModel: boolean;
-  orgDefaultModel: any;
-  welcomeMessage: any;
-  showWelcomeMessage: boolean;
-  chatFeatures: ChatFeatures;
-  orgPrompts: Prompt[];
-  chatController: ChatController;
-  footerMessage: any;
-  onSpeechSettingClick: () => void;
-  allowCustomModel: boolean;
-  showBuyButton: boolean | undefined;
-  showNavBar?: boolean;
-  onSidebarMenuClick: (event: any) => void;
-  onCloseDesktopSidebar: () => void;
-  orgModelSettings: any;
-  systemCharacters: Agent[];
-  systemModels: any;
-  searchTarget: { messageIndex: number; matchedResponseID: string | undefined } | null;
-  onUserProfileClick?: () => void;
-  defaultSelectedCharacter: any;
-  allowResetCharacter: boolean;
-  orgForcedCharacter: Agent | undefined;
-  requireSelectCharacterBeforeChat: any;
-  onGlobalModelSettingsClick: () => void;
-  onOpenPluginsSettings: (plugin?: any) => void;
-  onForkChat: () => void;
-  onOpenManageSharedLinks?: (shareType: string) => void;
-  shouldScrollToMessage: string;
-  setOpenCharacterList: (open: boolean) => void;
-  onOpenShareChatPopup: (chatID: string) => void;
-  onExportChat: (event: string) => void;
-  allowToShowCostEstimation: boolean;
-  showFirstMsgTooltip: boolean;
-  setShowFirstMsgTooltip: Dispatch<SetStateAction<boolean>>;
-  initialChatSystemMessage: string;
-  setIsKbWelcomeDialogOpen: Dispatch<SetStateAction<boolean>>;
-  onRequestCloudLogin: () => void;
-  onRestoreToNewChat: (snapshot: any) => void;
-  onOpenProjectSettings: (folderID?: string) => void;
-  onEditChatTitle: (targetChatID: string, chatTitle: string) => void;
-  onDeleteChat: (items: string[]) => void;
-  setCloudStorageExceedPopupData: (value: any) => void;
-}
-
-export function ChatComposer(props: ChatComposerProps) {
-  const page = applyDefaults(props, defaultPageProps);
+export function ChatComposer({ page }: { page: ChatPage }) {
   const {
     chatID,
     overrideBotAvatarURL,
@@ -416,25 +320,26 @@ export function ChatComposer(props: ChatComposerProps) {
       onViewImage={composer.sidePanel.handleViewImage}
     >
       <ComposerProviders
-        page={page}
-        composer={composer}
-        settings={composerSettings}
-        guards={guards}
-        textGetters={textGetters}
-        // @ts-expect-error passed by the site, not used by any provider
-        selection={selection}
-        answers={answers}
-        chatActions={chatActions}
-        view={view}
-        modelSelection={modelSelection}
-        generation={generation}
-        editing={editing}
-        submission={submission}
-        draftInsertions={draftInsertions}
-        status={{ loading, agentErrorType, agentErrorText }}
-        activePromotion={activePromotion}
-        handleComposerSelection={handleComposerSelection}
-        markCompleted={markCompleted}
+        sources={{
+          page,
+          composer,
+          settings: composerSettings,
+          guards,
+          textGetters,
+          selection,
+          answers,
+          chatActions,
+          view,
+          modelSelection,
+          generation,
+          editing,
+          submission,
+          draftInsertions,
+          status: { loading, agentErrorType, agentErrorText },
+          activePromotion,
+          handleComposerSelection,
+          markCompleted,
+        }}
       >
         <ChatSpaceBackground key={chatID} />
       </ComposerProviders>

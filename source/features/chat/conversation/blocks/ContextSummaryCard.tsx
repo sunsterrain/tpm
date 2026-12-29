@@ -17,7 +17,7 @@ interface ContextSummaryCardProps {
   translate: Translate;
   showRaw: boolean;
   setShowRaw: Dispatch<SetStateAction<boolean>>;
-  index: number;
+  index?: number;
   showActions: boolean;
   onDeleteMessage: ((...args: any[]) => void) | undefined;
   onEditMessage: ((...args: any[]) => void) | undefined;

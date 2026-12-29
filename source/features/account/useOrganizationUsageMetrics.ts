@@ -3,7 +3,7 @@ import { useHostedUser } from "./HostedUserProvider.tsx";
 
 export const useOrganizationUsageMetrics = () => {
   const { user } = useHostedUser();
-  return async ({ characterID, promptID }: { characterID: string; promptID: string }) => {
+  return async ({ characterID, promptID }: { characterID?: string; promptID?: string }) => {
     if (user && (characterID || promptID)) {
       try {
         await fetch("/api/hosted-users/org-metrics", {

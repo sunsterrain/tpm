@@ -29,9 +29,9 @@ export function useResponseScrolling({
   setDeltaMessage: Dispatch<any>;
   showsAllResponses: boolean;
   setShowsAllResponses: Dispatch<SetStateAction<boolean>>;
-  searchMatchedResponseID: boolean | undefined;
+  searchMatchedResponseID: string | undefined;
   setHighlightedResponseID: Dispatch<SetStateAction<string | null>>;
-  setActiveResponseID: Dispatch<SetStateAction<string | true>>;
+  setActiveResponseID: Dispatch<SetStateAction<string>>;
   activeResponseID: string | boolean;
 }) {
   const divRef = useRef<any>(null);

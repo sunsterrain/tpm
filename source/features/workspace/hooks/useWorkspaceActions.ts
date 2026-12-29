@@ -1,63 +1,66 @@
+import type { WorkspaceDialogs } from "./useWorkspaceDialogState.ts";
+import type { WorkspaceLicense } from "./useWorkspaceLicenseState.ts";
+import type { WorkspaceChatState } from "./useWorkspaceChatState.ts";
+import type { WorkspaceAccount } from "./useWorkspaceAccount.ts";
 import { type Dispatch, type SetStateAction, useCallback, useMemo } from "react";
-import type { Agent, Plugin, Chat, HostConfig, LicensePayload } from "../../../shared/types";
+import type { Agent, Plugin, Chat, HostConfig } from "../../../shared/types";
 import { shareTypes } from "../../backup/dataTypes.ts";
 import { hasPlanFeature } from "../../account/license.ts";
 import { isChatFeatureEnabled } from "../../chat/chatFeatures.ts";
 import { exportChats } from "../actions/exportChats.tsx";
 
 export function useWorkspaceActions({
+  dialogs,
+  license,
+  chatState,
+  account,
   isFirstMessageLink,
   clearFirstMessageQuery,
   mergeUpdatedChats,
   updateCurrentTab,
-  chatStoreRef,
-  lastLicenseReminderAt,
   hostConfig,
   systemCharacters,
-  lastVerifiedToken,
-  licensePayload,
-  licenseVerified,
-  scheduleSync,
   serverHostConfig,
   setChatIDToShare,
   setSharedLinksKey,
-  setLastLicenseReminderAt,
-  setIsSpeechSettingsDialogOpen,
-  setIsWellDoneCardVisible,
-  setIsManageSharedLinksOpen,
-  setIsLicenseReminderDialogOpen,
-  setIsAdminAuthDialogOpen,
   setInitialType,
-  setIsOpen,
   setPlugin,
   decryptPassword,
 }: {
+  dialogs: WorkspaceDialogs;
+  license: WorkspaceLicense;
+  chatState: WorkspaceChatState;
+  account: WorkspaceAccount;
   isFirstMessageLink: () => boolean;
   clearFirstMessageQuery: () => void;
-  mergeUpdatedChats: (updatedChats: Chat[]) => void;
+  mergeUpdatedChats: (updatedChats: Record<string, Chat>) => void;
   updateCurrentTab: (currentTab: string) => void;
-  chatStoreRef: { current: any };
-  lastLicenseReminderAt: number;
   hostConfig: HostConfig;
   systemCharacters: Agent[];
-  lastVerifiedToken: any;
-  licensePayload: LicensePayload;
-  licenseVerified: boolean | null;
-  scheduleSync: () => void;
   serverHostConfig: HostConfig;
   setChatIDToShare: (value: string) => void;
   setSharedLinksKey: Dispatch<SetStateAction<number>>;
-  setLastLicenseReminderAt: Dispatch<SetStateAction<number>>;
-  setIsSpeechSettingsDialogOpen: Dispatch<SetStateAction<boolean>>;
-  setIsWellDoneCardVisible: Dispatch<SetStateAction<boolean>>;
-  setIsManageSharedLinksOpen: Dispatch<SetStateAction<boolean>>;
-  setIsLicenseReminderDialogOpen: Dispatch<SetStateAction<boolean>>;
-  setIsAdminAuthDialogOpen: Dispatch<SetStateAction<boolean>>;
   setInitialType: (value: string | null) => void;
-  setIsOpen: Dispatch<SetStateAction<boolean>>;
   setPlugin: (value: Plugin) => void;
   decryptPassword: string;
 }) {
+  const {
+    setIsSpeechSettingsDialogOpen,
+    setIsWellDoneCardVisible,
+    setIsManageSharedLinksOpen,
+    setIsLicenseReminderDialogOpen,
+    setIsAdminAuthDialogOpen,
+    setIsPluginsOpen,
+  } = dialogs;
+  const {
+    lastLicenseReminderAt,
+    lastVerifiedToken,
+    licensePayload,
+    licenseVerified,
+    setLastLicenseReminderAt,
+  } = license;
+  const { chatStoreRef } = chatState;
+  const { scheduleSync } = account;
   const remindUnlicensedUse = useCallback(() => {
     const elapsedSeconds = Math.floor((Date.now() - lastLicenseReminderAt) / 1000);
     if (licenseVerified === false && elapsedSeconds > 120) {
@@ -112,7 +115,7 @@ export function useWorkspaceActions({
   }, []);
   const openPlugins = useCallback((plugin: Plugin) => {
     if (plugin) {
-      setIsOpen(true);
+      setIsPluginsOpen(true);
       setPlugin(plugin);
     } else updateCurrentTab("plugins");
   }, []);

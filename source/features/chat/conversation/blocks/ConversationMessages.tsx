@@ -1,6 +1,7 @@
 import {
   type ComponentProps,
   type Key,
+  type ReactNode,
   memo,
   useCallback,
   useEffect,
@@ -49,59 +50,56 @@ import {
 } from "./messageVisibility.ts";
 import { renderMessageBlock } from "./renderMessageBlock.tsx";
 import { useTypingAnimation } from "./useTypingAnimation.ts";
-import type { Attachment, Message, ContentPart } from "../../../../shared/types";
+import type { Attachment, ContentPart, Message, ToolCall } from "../../../../shared/types";
 
 interface ConversationMessagesProps {
-  index?: any;
+  index?: number;
   message: Message;
   renderOnlyPart?: boolean | string;
-  renderAvatar?: any;
+  renderAvatar?: (message: any) => ReactNode;
   showSystemMessage?: boolean;
   showActions?: boolean;
   onDeleteMessage?: () => void;
   onEditMessage?: () => void;
   generalInstructions?: any;
-  onForkChat?: any;
-  isEditting?: any;
+  onForkChat?: (...args: any[]) => any;
+  isEditing?: boolean;
   defaultShowAudio?: boolean | null | undefined;
-  onSpeechSettingClick?: () => void;
+  onSpeechSettingClick?: (() => void) | null;
   audioEnabled?: boolean;
   functionInfo?: any;
-  lookupPluginByCallParam?: any;
-  animateCharacters?: any;
-  fontSize: any;
+  lookupPluginByCallParam?: (call: any) => any;
+  animateCharacters?: boolean;
+  fontSize: string;
   onPinMessage?: ((...args: any[]) => void) | null | undefined;
-  isPinned?: any;
+  isPinned?: boolean;
   showTimestamp?: boolean | null | undefined;
   speechSettings?: any;
-  artifactsPinned?: any;
-  onArtifactSelect?: any;
+  artifactsPinned?: boolean;
+  onArtifactSelect?: (...args: any[]) => any;
   artifactVersion?: any;
-  onPinArtifact?: any;
-  showPinArtifact?: any;
-  onToolCallClick?: any;
-  getToolResultMessage?: any;
+  onPinArtifact?: (...args: any[]) => any;
+  showPinArtifact?: boolean;
+  onToolCallClick?: (...args: any[]) => any;
+  getToolResultMessage?: (toolCall: ToolCall) => any;
   onlyShowActions?: string[];
   contentWidth?: string | number;
   showAvatar?: boolean;
   onRegenerateMessage?: ((...args: any[]) => void) | null | undefined;
-  changeExcludeContextStatus?: any;
-  onSetMessageThreadIndex?: any;
+  changeExcludeContextStatus?: (...args: any[]) => any;
+  onSetMessageThreadIndex?: (...args: any[]) => any;
   disabled?: boolean;
-  showKnowledgeBaseResults?: any;
+  showKnowledgeBaseResults?: boolean;
   showOpenInCodePen?: boolean;
-  showThinkingBlock?: any;
+  showThinkingBlock?: boolean;
   showContextSummary?: boolean;
-  invisibleAvatar?: any;
-  selectMode?: any;
-  responseSelected?: any;
-  onResponseSelected?: any;
+  invisibleAvatar?: boolean;
+  selectMode?: boolean;
+  responseSelected?: boolean;
+  onResponseSelected?: (...args: any[]) => any;
   onToggleSelectMode?: ((...args: any[]) => void) | null | undefined;
-  onWebSearchSourcesClick?: any;
-  onShareArtifact?: any;
-  hideTrainingMessages?: boolean;
-  modelLabel?: string | null | undefined;
-  shouldShowInteractiveHTML?: boolean;
+  onWebSearchSourcesClick?: (...args: any[]) => any;
+  onShareArtifact?: (...args: any[]) => any;
 }
 
 export const ConversationMessages = memo(function ConversationMessages({
@@ -115,7 +113,7 @@ export const ConversationMessages = memo(function ConversationMessages({
   onEditMessage,
   generalInstructions,
   onForkChat,
-  isEditting,
+  isEditing,
   defaultShowAudio = false,
   onSpeechSettingClick,
   audioEnabled,
@@ -217,7 +215,7 @@ export const ConversationMessages = memo(function ConversationMessages({
     [functionInfo, message],
   );
   const handlePinArtifact = useCallback(() => {
-    onPinArtifact(message.uuid);
+    onPinArtifact?.(message.uuid);
   }, [message.uuid, onPinArtifact]);
   const components = useMemo(
     () =>
@@ -360,7 +358,7 @@ export const ConversationMessages = memo(function ConversationMessages({
       truncationReason={truncationReason}
       isTruncated={isTruncated}
       actions={
-        !isEditting && showActions && !selectMode && inView ? (
+        !isEditing && showActions && !selectMode && inView ? (
           <MessageItem
             key={index}
             index={index}
@@ -406,7 +404,7 @@ export const ConversationMessages = memo(function ConversationMessages({
           message={message}
           index={index}
           fontSize={fontSize}
-          isEditting={isEditting}
+          isEditing={isEditing}
           generalInstructions={generalInstructions}
           onForkChat={onForkChat}
         />

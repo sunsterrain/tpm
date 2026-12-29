@@ -1,3 +1,7 @@
+import type { WorkspaceDialogs } from "../hooks/useWorkspaceDialogState.ts";
+import type { WorkspaceLicense } from "../hooks/useWorkspaceLicenseState.ts";
+import type { WorkspaceChatState } from "../hooks/useWorkspaceChatState.ts";
+import type { WorkspaceAccount } from "../hooks/useWorkspaceAccount.ts";
 import type { Dispatch, SetStateAction } from "react";
 import { createSyncExecutor } from "../../../shared/utils/asyncTasks.ts";
 import { parseChatHash } from "../../chat/history/chatList.ts";
@@ -38,8 +42,10 @@ function listenTo(target: any, eventName: string, listener: (event: any) => void
  * and doesn't stop the others. Returns a function that removes the event listeners.
  */
 export function startWorkspace({
-  autoArchiveOldChats,
-  autoDeleteArchivedChats,
+  dialogs,
+  license,
+  chatState,
+  account,
   archiveChats,
   isFirstMessageLink,
   applyLicenseToken,
@@ -49,38 +55,28 @@ export function startWorkspace({
   openChat,
   refreshChats,
   deleteChatsByIDs,
-  chatStoreRef,
   extensionURLs,
   hostConfig,
-  isManagedSignedInUser,
-  lastOpenedChatID,
-  licenseKey,
   query,
-  reopenPreviousChat,
   resetOpenAIProxyAt,
-  scheduleSync,
   serverHostConfig,
   setActivatePlugins,
-  setChatID,
   setCurrentCompletionEndpoint,
   setEnabledPluginsMap,
   setIsWorkspaceReady,
-  setIsPluginImportDialogOpen,
   setAreThirdPartyCookiesBlocked,
-  setOpenBuy,
   setIsInsecureOrigin,
   setHostConfig,
   setInitialGithubUrl,
-  setIsUnsyncedChatsDialogOpen,
-  setIsImportAgentsDialogOpen,
   setResetOpenAIProxyAt,
   setShowFirstMsgTooltip,
   setShowNotification,
   setThemeMode,
-  hasSyncedBefore,
 }: {
-  autoArchiveOldChats: string | number;
-  autoDeleteArchivedChats: string | number;
+  dialogs: WorkspaceDialogs;
+  license: WorkspaceLicense;
+  chatState: WorkspaceChatState;
+  account: WorkspaceAccount;
   archiveChats: (chatIDs: string[]) => void;
   isFirstMessageLink: () => boolean;
   applyLicenseToken: (lastVerifiedToken: string | Uint8Array<ArrayBufferLike>) => void;
@@ -90,36 +86,40 @@ export function startWorkspace({
   openChat: (...args: any[]) => any;
   refreshChats: () => any;
   deleteChatsByIDs: (items: string[]) => void;
-  chatStoreRef: { current: any };
   extensionURLs: string[];
   hostConfig: HostConfig;
-  isManagedSignedInUser: boolean;
-  lastOpenedChatID: string | null | undefined;
-  licenseKey: string;
   query: any;
-  reopenPreviousChat: boolean;
   resetOpenAIProxyAt: number;
-  scheduleSync: (...args: any[]) => any;
   serverHostConfig: HostConfig;
   setActivatePlugins: (nextStateOrUpdater: boolean | ((previousState: boolean) => boolean)) => void;
-  setChatID: (value: string) => void;
   setCurrentCompletionEndpoint: (value: string) => void;
   setEnabledPluginsMap: (value: string) => void;
   setIsWorkspaceReady: (value: boolean) => void;
-  setIsPluginImportDialogOpen: (value: boolean) => void;
   setAreThirdPartyCookiesBlocked: Dispatch<SetStateAction<boolean>>;
-  setOpenBuy: (value: boolean) => void;
   setIsInsecureOrigin: (value: boolean) => void;
   setHostConfig: (value: string) => void;
   setInitialGithubUrl: (value: string) => void;
-  setIsUnsyncedChatsDialogOpen: (value: boolean) => void;
-  setIsImportAgentsDialogOpen: (value: boolean) => void;
   setResetOpenAIProxyAt: (value: number) => void;
   setShowFirstMsgTooltip: (value: boolean) => void;
   setShowNotification: (value: boolean) => void;
   setThemeMode: (value: string) => void;
-  hasSyncedBefore: boolean;
 }) {
+  const {
+    setIsPluginImportDialogOpen,
+    setOpenBuy,
+    setIsUnsyncedChatsDialogOpen,
+    setIsImportAgentsDialogOpen,
+  } = dialogs;
+  const { licenseKey } = license;
+  const {
+    autoArchiveOldChats,
+    autoDeleteArchivedChats,
+    chatStoreRef,
+    lastOpenedChatID,
+    reopenPreviousChat,
+    setChatID,
+  } = chatState;
+  const { isManagedSignedInUser, scheduleSync, hasSyncedBefore } = account;
   const { exec, returnValues } = createSyncExecutor();
   const firstSyncOptions =
     isManagedSignedInUser && !hasSyncedBefore

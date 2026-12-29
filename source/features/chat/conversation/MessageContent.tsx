@@ -50,7 +50,7 @@ const MESSAGE_ACTIONS = [
 ];
 
 interface MessageItemProps {
-  index: number;
+  index?: number;
   message: Message;
   onDelete: any;
   onEditMessage: any;

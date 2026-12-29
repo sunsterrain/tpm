@@ -19,6 +19,7 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { InitialContextErrorDialog } from "../agents/InitialContextErrorDialog.tsx";
 
+import { WorkspaceContext } from "./WorkspaceContext.ts";
 import { useChatWorkspaceView } from "./hooks/useChatWorkspaceView.ts";
 
 export function ChatWorkspace({ fatalError = false }: { fatalError?: boolean }) {
@@ -51,35 +52,37 @@ export function ChatWorkspace({ fatalError = false }: { fatalError?: boolean }) 
     return <WorkspaceLoginScreen hostConfig={hostConfig} />;
   }
   return (
-    <ChatRuntimeContextProvider licenseContext={workspaceActions.licenseContext}>
-      <InitialContextErrorDialog
-        findCharacterByID={findCharacterByID}
-        userCharactersLoaded={userCharacters !== null}
-        onInitialSystemMessageLoaded={setInitialChatSystemMessage}
-        onNewChatRequested={workspaceSession.chatActions.handleNewChatRequested}
-      />
-      <noscript>
-        <BuyLicensePage />
-      </noscript>
-      <WorkspaceLayout workspace={workspace} />
-      <CustomBodyCode hostConfig={hostConfig} />
-      <Button
-        data-element-id="nav-buy-button"
-        type="button"
-        id="nav-buy-button"
-        className="hidden"
-        onClick={() => {
-          setOpenBuy(true);
-        }}
-      >
-        <Trans id="Buy A License" />
-      </Button>
-      <WorkspaceDialogList workspace={workspace} />
+    <WorkspaceContext.Provider value={workspace}>
+      <ChatRuntimeContextProvider licenseContext={workspaceActions.licenseContext}>
+        <InitialContextErrorDialog
+          findCharacterByID={findCharacterByID}
+          userCharactersLoaded={userCharacters !== null}
+          onInitialSystemMessageLoaded={setInitialChatSystemMessage}
+          onNewChatRequested={workspaceSession.chatActions.handleNewChatRequested}
+        />
+        <noscript>
+          <BuyLicensePage />
+        </noscript>
+        <WorkspaceLayout />
+        <CustomBodyCode hostConfig={hostConfig} />
+        <Button
+          data-element-id="nav-buy-button"
+          type="button"
+          id="nav-buy-button"
+          className="hidden"
+          onClick={() => {
+            setOpenBuy(true);
+          }}
+        >
+          <Trans id="Buy A License" />
+        </Button>
+        <WorkspaceDialogList />
 
-      <WorkspaceTips
-        cloudUserID={cloudTokenPayload?.user?.id}
-        hasSentFirstMessage={sentFirstMessage}
-      />
-    </ChatRuntimeContextProvider>
+        <WorkspaceTips
+          cloudUserID={cloudTokenPayload?.user?.id}
+          hasSentFirstMessage={sentFirstMessage}
+        />
+      </ChatRuntimeContextProvider>
+    </WorkspaceContext.Provider>
   );
 }

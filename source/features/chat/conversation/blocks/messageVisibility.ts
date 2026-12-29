@@ -46,8 +46,8 @@ export function createToolVisibilityCheck({
   lookupPluginByCallParam,
   showKnowledgeBaseResults,
 }: {
-  lookupPluginByCallParam: (plugin: Plugin) => any;
-  showKnowledgeBaseResults: () => any;
+  lookupPluginByCallParam?: (plugin: Plugin) => any;
+  showKnowledgeBaseResults?: boolean;
 }) {
   return (plugin: Plugin, { alwaysShowRichContent }: { alwaysShowRichContent?: boolean } = {}) => {
     if (!plugin) return false;

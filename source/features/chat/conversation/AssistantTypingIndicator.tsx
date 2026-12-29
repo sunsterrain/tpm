@@ -34,7 +34,7 @@ function TypingIndicatorTransition({
 interface AssistantTypingIndicatorProps {
   loading: boolean;
   isAssistantTyping: boolean;
-  assistantTitle?: boolean;
+  assistantTitle?: string;
 }
 
 export function AssistantTypingIndicator({

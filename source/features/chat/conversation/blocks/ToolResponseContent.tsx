@@ -19,12 +19,12 @@ interface ToolResponseContentProps {
   plugin: Plugin;
   rawContent: string;
   components: ReturnType<typeof createMarkdownComponents>;
-  artifactsPinned: any;
+  artifactsPinned?: any;
   artifactVersion: boolean;
-  showPinArtifact: boolean;
-  onArtifactSelect: (uuid: string) => void;
+  showPinArtifact?: boolean;
+  onArtifactSelect?: (uuid: string) => void;
   onPinArtifact: () => void;
-  onShareArtifact: (value: { source: any; inputParams: any }) => void;
+  onShareArtifact?: (value: { source: any; inputParams: any }) => void;
 }
 
 /** A plugin's result: a pinned artifact, markdown, HTML, cards or plain output. */
@@ -45,7 +45,7 @@ export function ToolResponseContent({
       <ArtifactCardsAndSearchSources
         plugin={plugin}
         version={artifactVersion}
-        onClick={() => onArtifactSelect(message.uuid)}
+        onClick={() => onArtifactSelect?.(message.uuid)}
       />
     );
   if (

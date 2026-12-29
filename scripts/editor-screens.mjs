@@ -163,7 +163,10 @@ async function pageText(page) {
       .replace(/(\tdata-element-id=[a-z-]*chat-item\tdata-element-key=)[^\t]+/g, "$1CHAT")
       .replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "ID")
       .replace(/\b\d+d \d+h \d+m \d+s\b/g, "COUNTDOWN");
-    same = text === last ? same + 1 : 0;
+    // A disabled button with a spinner is still working ("Calculate" on the data tab waits half a second
+    // before it starts), so the page isn't finished even if it looks the same for a moment.
+    const working = await page.locator("button:disabled .animate-spin").count();
+    same = text === last && !working ? same + 1 : 0;
     last = text;
   }
   return text;

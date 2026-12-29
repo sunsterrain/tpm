@@ -1,4 +1,4 @@
-import type { ComponentProps, Dispatch, MouseEvent, SetStateAction } from "react";
+import type { ComponentProps, Dispatch, MouseEvent, ReactNode, SetStateAction } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import { isRtlDocument, getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.ts";
@@ -95,34 +95,31 @@ function createSwipeToOpenHandlers({
   };
 }
 
-interface NavigationSidebarLayoutProps {
+/** What the screen next to the sidebar can see and do with it. */
+export interface SidebarControls {
+  sidebarOpen: boolean;
+  setSidebarOpen: Dispatch<SetStateAction<boolean>>;
+  sidebarWidth: number;
+  closeDesktopSidebar: () => void;
+}
+
+export interface NavigationSidebarLayoutProps {
   isSidebarReady: boolean;
-  savedSidebarWidth: string | number;
-  sidebarWidth: string | number;
+  savedSidebarWidth: number;
+  sidebarWidth: number;
   renderWorkspace:
-    | ((value: { sidebarOpen: boolean; setSidebarOpen: Dispatch<SetStateAction<boolean>> }) => any)
+    | ((sidebar: Pick<SidebarControls, "sidebarOpen" | "setSidebarOpen">) => ReactNode)
     | null;
   isSidebarOpen: boolean;
   isResizing: boolean;
-  renderNav:
-    | ((value: {
-        sidebarOpen: boolean;
-        setSidebarOpen: Dispatch<SetStateAction<boolean>>;
-        closeDesktopSidebar: () => void;
-      }) => any)
-    | null;
+  renderNav: ((sidebar: Omit<SidebarControls, "sidebarWidth">) => ReactNode) | null;
   setIsSidebarOpen: Dispatch<SetStateAction<boolean>>;
   currentTab: string;
   closeDesktopSidebar: () => void;
   handleMouseDown: (event: MouseEvent<any>) => void;
   touchStart: any;
   setTouchStart: (value: null) => void;
-  children: (value: {
-    sidebarWidth: string | number;
-    sidebarOpen: boolean;
-    setSidebarOpen: Dispatch<SetStateAction<boolean>>;
-    closeDesktopSidebar: () => void;
-  }) => any;
+  children: (sidebar: SidebarControls) => ReactNode;
 }
 
 export function NavigationSidebarLayout({

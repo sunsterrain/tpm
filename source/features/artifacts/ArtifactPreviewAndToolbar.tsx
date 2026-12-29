@@ -175,7 +175,7 @@ interface ArtifactPreviewAndToolbarProps {
   onUnpinArtifacts?: (event: MouseEvent<HTMLButtonElement>) => void;
   navbarItem?: ReactNode;
   navbarTrailingActions?: ReactNode;
-  onShareArtifact: (value: { source: any; inputParams: any }) => void;
+  onShareArtifact?: (value: { source: any; inputParams: any }) => void;
   fillViewport?: boolean;
   pluginName?: string | undefined;
 }

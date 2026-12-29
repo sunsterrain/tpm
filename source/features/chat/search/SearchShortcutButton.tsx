@@ -9,12 +9,6 @@ import type { ReactNode } from "react";
 interface SearchShortcutButtonProps {
   children: ReactNode;
   setOpen: (value: boolean) => void;
-  canUseCommunityPrompts?: boolean;
-  onSelected?: () => void;
-  controlled?: boolean;
-  systemCharacters?: any;
-  orgPrompts?: any;
-  modelEnabledMap?: any;
 }
 
 export function SearchShortcutButton({ children, setOpen }: SearchShortcutButtonProps) {

@@ -1,4 +1,6 @@
-import { type Dispatch, type SetStateAction, useCallback } from "react";
+import type { WorkspaceChatState } from "./useWorkspaceChatState.ts";
+import type { WorkspaceAccount } from "./useWorkspaceAccount.ts";
+import { useCallback } from "react";
 import { type I18n, i18n } from "@lingui/core";
 import type { Agent, Chat, Folder } from "../../../shared/types";
 import { createShortId } from "../../../shared/utils/text.ts";
@@ -18,56 +20,44 @@ const withCopyTitle = (chatData: any, i18n: I18n) => ({
 });
 
 export function useWorkspaceChatActions({
+  chatState,
+  account,
   mergeUpdatedChats,
   setChatsArchived,
   refreshChats,
   remindBackup,
-  temporaryChatStoreRef,
-  chatID,
-  chatStoreRef,
   findCharacterByID,
-  getChatStore,
-  initialChatIdRef,
   requiresManagedProvider,
-  scheduleSync,
-  setChatID,
-  setCurrentTab,
-  setDefaultEditingIndex,
-  setDeletedChatIDs,
-  setIsForkingChat,
-  setLastOpenedChatID,
-  setSentFirstMessage,
   setCharacterFromLink,
-  setForkError,
-  setChatTitle,
-  setViewArchivedChats,
 }: {
-  mergeUpdatedChats: (updatedChats: Chat[]) => void;
+  chatState: WorkspaceChatState;
+  account: WorkspaceAccount;
+  mergeUpdatedChats: (updatedChats: Record<string, Chat>) => void;
   setChatsArchived: (chatIDs: string[], archived: boolean) => any;
   refreshChats: () => void;
   remindBackup: () => void;
-  temporaryChatStoreRef: { current: any };
-  chatID: string;
-  chatStoreRef: { current: any };
-  findCharacterByID: (agent: Agent) => any;
-  getChatStore: (...args: any[]) => any;
-  initialChatIdRef: { current: any };
+  findCharacterByID: (agentID: string) => any;
   requiresManagedProvider: boolean;
-  scheduleSync: () => void;
-  setChatID: Dispatch<SetStateAction<string>>;
-  setCurrentTab: (value: string) => void;
-  setDefaultEditingIndex: (value: number) => void;
-  setDeletedChatIDs: (
-    nextStateOrUpdater: string[] | ((previousState: string[]) => string[]),
-  ) => void;
-  setIsForkingChat: (value: boolean) => void;
-  setLastOpenedChatID: (value: string) => void;
-  setSentFirstMessage: (value: boolean) => void;
   setCharacterFromLink: (value: Agent | undefined) => void;
-  setForkError: Dispatch<any>;
-  setChatTitle: (value: string) => void;
-  setViewArchivedChats: (value: boolean) => void;
 }) {
+  const {
+    temporaryChatStoreRef,
+    chatID,
+    chatStoreRef,
+    getChatStore,
+    initialChatIdRef,
+    setChatID,
+    setCurrentTab,
+    setDefaultEditingIndex,
+    setDeletedChatIDs,
+    setIsForkingChat,
+    setLastOpenedChatID,
+    setSentFirstMessage,
+    setForkError,
+    setChatTitle,
+    setViewArchivedChats,
+  } = chatState;
+  const { scheduleSync } = account;
   const handleAddChats = useCallback(async (id: string) => {
     initialChatIdRef.current = createShortId();
     await temporaryChatStoreRef.current.addChats([

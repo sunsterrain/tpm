@@ -114,8 +114,8 @@ function getMemoryCommandDetails(toolCall: ToolCall, _: Translate) {
 
 interface ToolCallSummaryProps {
   toolCall: ToolCall;
-  onToolCallClick: MouseEventHandler<HTMLButtonElement>;
-  lookupPluginByCallParam: (toolCall: ToolCall) => any;
+  onToolCallClick?: MouseEventHandler<HTMLButtonElement>;
+  lookupPluginByCallParam?: (toolCall: ToolCall) => any;
   hasError?: boolean;
 }
 

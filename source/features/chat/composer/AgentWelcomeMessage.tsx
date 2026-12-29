@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.tsx";
-import type { Model, Message } from "../../../shared/types";
+import type { Message } from "../../../shared/types";
 
 interface AgentWelcomeMessageProps {
   welcomeMessage: any;
   index: number;
   renderAvatar: (message: Message) => ReactNode;
-  modelInfo: Model;
   fallbackModel: string;
   handleWebSearchSourcesClick: ({ sources }: { sources: boolean }) => void;
   isTextToSpeechEnabled: boolean;
@@ -21,7 +20,6 @@ export function AgentWelcomeMessage({
   welcomeMessage,
   index,
   renderAvatar,
-  modelInfo,
   fallbackModel,
   handleWebSearchSourcesClick,
   isTextToSpeechEnabled,
@@ -34,7 +32,6 @@ export function AgentWelcomeMessage({
       <ConversationMessages
         defaultShowAudio={false}
         renderAvatar={renderAvatar}
-        modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
         showActions={false}
         message={{
           role: "assistant",

@@ -31,14 +31,11 @@ import { ComposerSearchMenuButton } from "./actions/ComposerSearchMenuButton.tsx
 import { ComposerVoiceInput } from "./actions/ComposerVoiceInput.tsx";
 
 export function ComposerActions() {
-  const chatSettings = useWorkspaceOptions();
-  const { allowToShowCostEstimation, chatFeatures } = chatSettings;
+  const { allowToShowCostEstimation, chatFeatures } = useWorkspaceOptions();
   const { messages, loading } = useChatSession();
-  const modelSelection = useComposerModel();
-  const { modelInfo, fallbackModel, modelParameters } = modelSelection;
+  const { modelInfo, fallbackModel, modelParameters } = useComposerModel();
   const draft = useComposerDraft();
   const { draftContent, editingIndex, addDraftAttachments, inert, showEstimatedCost } = draft;
-  const actionSettings = useComposerTools();
   const {
     hiddenInputActions,
     enableBackgroundMode,
@@ -59,18 +56,14 @@ export function ComposerActions() {
     characterListButtonRef,
     setIsOutputSettingsOpen,
     hasOutputSettings,
-  } = actionSettings;
+  } = useComposerTools();
   const { dialogs } = useChatPanels();
 
   return (
     <ComposerActionsRow inert={inert}>
       <OpenAiAgentsSection>
         {editingIndex === -1 ? (
-          <ComposerSearchMenuButton
-            setIsOutputSettingsOpen={setIsOutputSettingsOpen}
-            chatSettings={chatSettings}
-            modelSelection={modelSelection}
-          />
+          <ComposerSearchMenuButton setIsOutputSettingsOpen={setIsOutputSettingsOpen} />
         ) : null}
         {editingIndex === -1 &&
         isChatFeatureEnabled("pickCharacters", chatFeatures) &&

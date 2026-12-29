@@ -33,8 +33,8 @@ interface ResponseTimestampMenuProps {
   onRegenerateMessage: (message: Message) => void;
   showEdit: boolean;
   editDisabled: boolean;
-  onEditMessage: (index: number) => void;
-  index: number;
+  onEditMessage: (index?: number) => void;
+  index?: number;
   showCopy: boolean;
   isCopied: boolean;
   textContent: string;

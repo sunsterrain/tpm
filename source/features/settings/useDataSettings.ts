@@ -1,0 +1,225 @@
+import type { RefObject, MouseEventHandler } from "react";
+import { useState } from "react";
+import {
+  useDefaultModel,
+  useCustomModels,
+  useUserInstalledModelIDs,
+  useStreaming,
+} from "../models/modelPreferences.ts";
+import { useCharacterSettings } from "../agents/agentPreferences.ts";
+import { useUserProfiles } from "../account/accountPreferences.ts";
+import { useHiddenButtons, useActionButtonsLabel } from "./appearancePreferences.ts";
+import { useKeyboardShortcuts, useLatestSeenUpdate } from "./appPreferences.ts";
+import { useExportSelections } from "../backup/syncPreferences.ts";
+import {
+  useDefaultSystemMessage,
+  useSuggestKeywords,
+  useAutomaticTitle,
+} from "../chat/chatPreferences.ts";
+import { useFolderList } from "../chat/history/chatListPreferences.ts";
+import { usePromptSettings } from "../prompts/promptPreferences.ts";
+import {
+  useCustomSearchEngineID,
+  useCustomSearchAPIKey,
+  useUserPluginSettings,
+  usePluginPresets,
+  useSearchEngine,
+} from "../plugins/pluginPreferences.ts";
+import { chatStorage } from "../../services/storage/ChatStorage.ts";
+import { useHostedUser } from "../account/HostedUserProvider.tsx";
+import { useDefaultModelParameterSettings } from "../models/useDefaultModelParameterSettings.ts";
+import { keyboardShortcuts as defaultKeyboardShortcuts } from "./settingsDefaults.ts";
+import { defaultModelId, suggestedModelIds } from "../models/modelDefaults.ts";
+import { defaultSystemPrompt } from "../chat/generation/prompts.ts";
+import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.ts";
+import { useInstalledPlugins } from "../plugins/useInstalledPlugins.ts";
+import { useUserCharacters } from "../agents/useUserCharacters.ts";
+import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
+import { i18n as CoreI18n } from "@lingui/core";
+import { useLingui } from "@lingui/react";
+import type { Chat } from "../../shared/types";
+
+export interface DataSettingsProps {
+  userDataStoreRef: RefObject<any>;
+  title?: string;
+  onImportData: (value: { success: { data: Record<string, any> }; fail: any[] }) => void;
+  allowImportFromOpenAI: boolean;
+  onViewArchivedChats: MouseEventHandler<HTMLButtonElement>;
+}
+
+export function useDataSettings({ userDataStoreRef }: DataSettingsProps) {
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { i18n } = useLingui();
+  const [userPrompts, setStoredUserPrompts] = useStoredUserPrompts([]);
+  const [hasCountedData, setHasCountedData] = useState<boolean | null>(null);
+  const [isCalculatingSize, setIsCalculatingSize] = useState(false);
+  const [storedData, setStoredData] = useState({
+    chats: [],
+    folders: [],
+    userPrompts: [],
+    userCharacters: [],
+  });
+  const [userCharacters, setUserCharacters] = useUserCharacters(null);
+  const [folderList, setFolderList] = useFolderList([]);
+  const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
+  const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);
+  const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
+  const [defaultSystemMessage, setDefaultSystemMessage] =
+    useDefaultSystemMessage(defaultSystemPrompt);
+  const { defaultModelParameters } = useDefaultModelParameterSettings();
+  const [streaming, setStreaming] = useStreaming(true);
+  const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
+  const [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true);
+  const [searchEngine, setSearchEngine] = useSearchEngine("google");
+  const [userProfiles, setUserProfiles] = useUserProfiles([]);
+  const [customModels, setCustomModels] = useCustomModels([]);
+  const [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate();
+  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
+  const [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true);
+  const [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID("");
+  const [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey("");
+  const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
+  const [pluginPresets] = usePluginPresets([]);
+  const [characterSettings, setCharacterSettings] = useCharacterSettings({});
+  const [promptSettings, setPromptSettings] = usePromptSettings({});
+  const [userInstalledModelIDs] = useUserInstalledModelIDs(suggestedModelIds);
+  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
+  const [confirmationText, setConfirmationText] = useState("");
+  const [exportSelections, setExportSelections] = useExportSelections({
+    chats: true,
+    folders: true,
+    characters: true,
+    prompts: true,
+    attachments: true,
+  });
+  const [showExportSelections, setShowExportSelections] = useState(false);
+  const [showOpenAIExportHelp, setShowOpenAIExportHelp] = useState(false);
+  const [exportedData, setExportedData] = useState<{ data: Record<string, any> } | null>(null);
+  const [isCopied, setIsCopied] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [downloadLinks, setDownloadLinks] = useState<any[]>([]);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [progressText, setProgressText] = useState("");
+  const { clearAllLocalData } = useHostedUser();
+  const countStoredData = async () => {
+    const allChats = await userDataStoreRef.current.getAllChats({
+      withArchived: true,
+    });
+    return {
+      chats: await chatStorage.getChatsByIDs(allChats.map((chat: Chat) => chat.id)),
+      folders: folderList,
+      userPrompts,
+      userCharacters,
+      installedPlugins,
+      keyboardShortcuts,
+      defaultModel,
+      defaultSystemMessage,
+      defaultModelParameters,
+      streaming,
+      automaticTitle,
+      suggestKeywords,
+      searchEngine,
+      userProfiles,
+      latestSeenUpdate,
+      hiddenButtons,
+      actionButtonsLabel,
+      customSearchEngineID,
+      customSearchAPIKey,
+      userPluginSettings,
+      pluginPresets,
+      customModels,
+      characterSettings,
+      promptSettings,
+      userInstalledModelIDs,
+    };
+  };
+  const refreshStoredData = async () => {
+    setStoredData((await countStoredData()) as any);
+    setHasCountedData(true);
+    setIsCalculatingSize(false);
+  };
+  const totalMessageCount = storedData.chats.reduce(
+    (accumulator, chat: Chat) => accumulator + (chat?.messages?.length || 0),
+    0,
+  );
+  const storedDataSummary = [];
+  if (userPrompts!.length > 0) {
+    storedDataSummary.push(
+      `<b>${CoreI18n._("{0, plural, one {# saved prompt} other {# saved prompts}}", {
+        0: userPrompts!.length,
+      })}</b>`,
+    );
+  }
+  if (installedPlugins?.length! > 0) {
+    storedDataSummary.push(
+      `<b>${CoreI18n._("{0, plural, one {# plugin} other {# plugins}}", {
+        0: installedPlugins!.length,
+      })}</b>`,
+    );
+  }
+  if (customModels.length > 0) {
+    storedDataSummary.push(
+      `<b>${CoreI18n._("{0, plural, one {# custom model} other {# custom models}}", {
+        0: customModels.length,
+      })}</b>`,
+    );
+  }
+  if (userCharacters?.length! > 0) {
+    storedDataSummary.push(
+      `<b>${CoreI18n._("{0, plural, one {# agent} other {# agents}}", {
+        0: userCharacters!.length,
+      })}</b>`,
+    );
+  }
+  if (folderList.length > 0) {
+    storedDataSummary.push(
+      `<b>${CoreI18n._("{0, plural, one {# folder} other {# folders}}", {
+        0: folderList.length,
+      })}</b>`,
+    );
+  }
+  storedDataSummary.push(
+    CoreI18n._(
+      "<b>{0, plural, one {# chat} other {# chats}}</b> ({1} archived) with <b>{messagesCount, plural, one {# message} other {# messages}}</b> on this device.",
+      {
+        0: storedData.chats.length,
+        1: storedData.chats.filter((chat: Chat) => chat.archivedAt).length,
+        messagesCount: totalMessageCount,
+      },
+    ),
+  );
+  return {
+    isDataCalculated: hasCountedData,
+    storedDataSummary,
+    setIsCalculatingSize,
+    refreshStoredData,
+    isCalculating: isCalculatingSize,
+    setShowExportSelections,
+    isProcessing,
+    setIsProcessing,
+    setErrorMessage,
+    i18n,
+    setShowDeleteConfirmation,
+    setShowOpenAIExportHelp,
+    showOpenAIExportHelp,
+    progressText,
+    showExportSelections,
+    exportSelections,
+    setExportSelections,
+    setDownloadLinks,
+    setProgressText,
+    countStoredData,
+    setExportedData,
+    chatRuntimeContext,
+    exportedData,
+    setIsCopied,
+    isCopied,
+    downloadLinks,
+    showDeleteConfirmation,
+    confirmationText,
+    setConfirmationText,
+    clearAllLocalData,
+    errorMessage,
+  };
+}

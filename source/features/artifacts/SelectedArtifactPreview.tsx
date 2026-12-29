@@ -48,7 +48,7 @@ export function SelectedArtifactPreview({
             navbarItem={navbarItem}
             navbarTrailingActions={navbarTrailingActions}
             onUnpinArtifacts={onUnpinArtifacts}
-            onShareArtifact={onShareArtifact!}
+            onShareArtifact={onShareArtifact}
           />
         ) : selectedArtifact!.format === "markdown" ||
           selectedArtifact!.pluginResponse?.type === "render_markdown" ||

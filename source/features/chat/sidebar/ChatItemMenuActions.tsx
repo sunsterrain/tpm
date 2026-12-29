@@ -14,31 +14,27 @@ import { ShareNodesIcon } from "../../../shared/icons/ShareNodesIcon.tsx";
 import type { Chat } from "../../../shared/types";
 import type { MouseEventHandler } from "react";
 
-interface ChatItemMenuActionsProps {
-  chat: Chat;
-  onUnarchive: (id: string) => void;
-  startRenaming: MouseEventHandler<HTMLButtonElement>;
+/** What the menu and the buttons of one chat in the sidebar can do. */
+export interface ChatItemActions {
+  onDelete: (id: string) => void;
+  toggleFavorite: MouseEventHandler<HTMLButtonElement>;
+  startRenaming: () => void;
   onOpenTagsPopup: (chat: Chat) => void;
   onMoveToFolder: (chat: Chat) => void;
   onDuplicate: (id: string) => void;
   onArchive: (id: string) => void;
+  onUnarchive: (id: string) => void;
   onExport: (id: string) => void;
-  showShareMenu: boolean;
   onOpenShareChatPopup: (id: string) => void;
 }
 
-export function ChatItemMenuActions({
-  chat,
-  onUnarchive,
-  startRenaming,
-  onOpenTagsPopup,
-  onMoveToFolder,
-  onDuplicate,
-  onArchive,
-  onExport,
-  showShareMenu,
-  onOpenShareChatPopup,
-}: ChatItemMenuActionsProps) {
+interface ChatItemMenuActionsProps {
+  chat: Chat;
+  actions: ChatItemActions;
+  showShareMenu: boolean;
+}
+
+export function ChatItemMenuActions({ chat, actions, showShareMenu }: ChatItemMenuActionsProps) {
   return (
     <PopTransition>
       <FolderMenuPanel
@@ -51,7 +47,7 @@ export function ChatItemMenuActions({
           <ConversationMenuItem
             icon={ArchiveBoxIcon}
             data-element-id="chat-item-unarchive-menu-item"
-            onClick={() => onUnarchive(chat.id)}
+            onClick={() => actions.onUnarchive(chat.id)}
             aria-label={i18n._("Unarchive Chat")}
           >
             <Trans id="Unarchive" />
@@ -61,14 +57,14 @@ export function ChatItemMenuActions({
             <ConversationMenuItem
               icon={EditPencilIcon}
               data-element-id="edit-title-button"
-              onClick={startRenaming}
+              onClick={actions.startRenaming}
             >
               <Trans id="Edit Title" />
             </ConversationMenuItem>
             <ConversationMenuItem
               icon={TagIcon}
               data-element-id="chat-item-tags-menu-item"
-              onClick={() => onOpenTagsPopup?.(chat)}
+              onClick={() => actions.onOpenTagsPopup?.(chat)}
             >
               {chat.tags?.length ? <Trans id="Update Tags" /> : <Trans id="Add Tags" />}
             </ConversationMenuItem>
@@ -76,7 +72,7 @@ export function ChatItemMenuActions({
               icon={FolderMoveIcon}
               data-element-id="move-to-folder-button"
               onClick={() => {
-                onMoveToFolder?.(chat);
+                actions.onMoveToFolder?.(chat);
               }}
             >
               <Trans id="Move To Folder" />
@@ -84,14 +80,14 @@ export function ChatItemMenuActions({
             <ConversationMenuItem
               icon={OverlappingSquaresIcon}
               data-element-id="duplicate-chat-button"
-              onClick={() => onDuplicate(chat.id)}
+              onClick={() => actions.onDuplicate(chat.id)}
             >
               <Trans id="Duplicate" />
             </ConversationMenuItem>
             <ConversationMenuItem
               icon={ArchiveDownloadIcon}
               data-element-id="archive-chat-button"
-              onClick={() => onArchive(chat.id)}
+              onClick={() => actions.onArchive(chat.id)}
             >
               <Trans id="Archive" />
             </ConversationMenuItem>
@@ -100,7 +96,7 @@ export function ChatItemMenuActions({
         <ConversationMenuItem
           icon={DocumentExportIcon}
           data-element-id="export-chat-button"
-          onClick={() => onExport(chat.id)}
+          onClick={() => actions.onExport(chat.id)}
         >
           <Trans id="Export" />
         </ConversationMenuItem>
@@ -108,7 +104,7 @@ export function ChatItemMenuActions({
           <ConversationMenuItem
             icon={ShareNodesIcon}
             data-element-id="share-chat-button"
-            onClick={() => onOpenShareChatPopup(chat.id)}
+            onClick={() => actions.onOpenShareChatPopup(chat.id)}
           >
             <Trans id="Share" />
           </ConversationMenuItem>

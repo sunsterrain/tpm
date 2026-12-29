@@ -1,235 +1,197 @@
-import type { Chat, Agent, Prompt } from "../../../shared/types";
-import { highlightChatMatches } from "./highlightChatMatches.tsx";
-import { ChatSearchDialogContent } from "./ChatSearchDialogContent.tsx";
-import { useCustomModels } from "../../models/modelPreferences.ts";
+import type { ComponentProps } from "react";
+import type { ComboboxFieldProps } from "../../../shared/ui/ComboboxField.tsx";
+import { ComboboxField } from "../../../shared/ui/ComboboxField.tsx";
+import { ChatSearchResults } from "./ChatSearchResults.tsx";
+import { SearchNavigationActions } from "./SearchNavigationActions.tsx";
+import { SearchToggleActions } from "./SearchToggleActions.tsx";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
-import { COMPOSER_ACTIONS } from "../chatActions.tsx";
-import { useInstalledModels } from "../../models/useInstalledModels.ts";
-import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
-import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.ts";
-import { useUserCharacters } from "../../agents/useUserCharacters.ts";
-import { useStoredUserPrompts } from "../../../services/sync/SyncResponseParser.ts";
-import { useOrganizationUsageMetrics } from "../../account/useOrganizationUsageMetrics.ts";
-import { useLingui } from "@lingui/react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { filterAndHighlightResults } from "./filterAndHighlightResults.tsx";
+import { Combobox } from "@headlessui/react";
+import { i18n as CoreI18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { KeyboardKey } from "../ui/KeyboardKey.tsx";
+import { OptionList } from "../../../shared/ui/OptionList.tsx";
+import { SearchBarFrame } from "../../../shared/ui/layout/SearchBarFrame.tsx";
+import { SearchFieldIcon } from "../../../shared/ui/icons/SearchFieldIcon.tsx";
+import { useChatSearch } from "./useChatSearch.ts";
+import type { ChatSearchProps } from "./useChatSearch.ts";
 
-interface ChatSearchProps {
-  onEscape: (value: { reset?: boolean | undefined }) => void;
-  onSelected: (event: Record<string, any>, searchText: string) => void;
-  showFooter?: boolean;
-  systemCharacters: Agent[];
-  orgPrompts: Prompt[];
-  allowChangeModel: boolean;
-  showCharacters: boolean;
-  showPromptsLibrary: boolean;
-  showOutputSettings: boolean;
-  hasOutputEffect: boolean;
-  showModel: boolean;
-  showFileUpload: boolean;
-  showVoiceInput: boolean;
-  hiddenInputActions: string[];
-  setHiddenInputActions: (value: (previousHiddenInputActions: any[]) => any[]) => void;
-  showKBToggle: boolean;
-  showThinkingToggle: boolean;
-  showBackgroundModeToggle: boolean | undefined;
-  toggleActions: {
-    "toggle-kb": { enabled: boolean; setEnabled: (enabled: boolean) => void };
-    "toggle-thinking": { enabled: boolean; setEnabled: (enabled: boolean) => void };
-    "toggle-background-mode": { enabled: boolean; setEnabled: (enabled: boolean) => void };
-  };
-  renderShortcut: (shortcutID: string) => any;
-  systemModels?: any;
-  modelEnabledMap?: any;
+function getActiveOptionHint(activeOption: any) {
+  if (activeOption?.prompt) return CoreI18n._("fill");
+  if (activeOption?.instruction) return CoreI18n._("start a new chat");
+  if (activeOption?.preview) return CoreI18n._("go to chat");
+  return CoreI18n._("select");
 }
 
-export function ChatSearch({
-  onEscape,
-  onSelected,
-  showFooter = true,
-  systemCharacters,
-  orgPrompts,
-  allowChangeModel,
-  showCharacters,
-  showPromptsLibrary,
-  showOutputSettings,
-  hasOutputEffect,
-  showModel,
-  showFileUpload,
-  showVoiceInput,
-  hiddenInputActions,
-  setHiddenInputActions,
-  showKBToggle,
-  showThinkingToggle,
-  showBackgroundModeToggle,
-  toggleActions,
-  renderShortcut,
-}: ChatSearchProps) {
-  const usageMetrics = useOrganizationUsageMetrics();
-  const [searchText, setSearchText] = useState("");
-  const [userPrompts] = useStoredUserPrompts([]);
-  const [userCharacters] = useUserCharacters(null);
-  const comboboxInputRef = useRef<any>();
-  const debouncedValue = useDebouncedValue(searchText, 500);
-  const chatRuntimeContext = useChatRuntimeContext();
-  const { chatFeatures } = chatRuntimeContext.serverHostConfig;
-  const { installedModels } = useInstalledModels();
-  const [customModels, setCustomModels] = useCustomModels([]);
-  const userDataStoreRef = chatRuntimeContext.userDataStoreRef;
-  const items = useMemo(
-    () =>
-      allowChangeModel && showModel
-        ? installedModels.map((installedModel) => ({
-            formattedTitle:
-              installedModel.title.toLowerCase() +
-              " " +
-              installedModel.title.split("-").join(" ").toLowerCase(),
-            ...installedModel,
-            type: "model",
-          }))
-        : [],
-    [installedModels, allowChangeModel, showModel],
-  );
-  const matchingChats = useMemo(
-    () =>
-      searchText.length < 2
-        ? []
-        : items.filter((item) => item.formattedTitle.includes(searchText.toLowerCase())),
-    [items, searchText],
-  );
-  const [chatResults, setChatResults] = useState<{
-    filteredChats: Chat[];
-    highlighted: Record<string, any>;
-    searchRegex?: any;
-  }>({
-    filteredChats: [],
-    highlighted: {},
-  });
-  const { i18n } = useLingui();
-  const libraryResults = useMemo(() => {
-    let prompts = [];
-    let searchResults = {};
-    if (showPromptsLibrary) {
-      const { filteredList, highlighted } = filterAndHighlightResults(
-        [
-          ...userPrompts!,
-          ...(orgPrompts || []).map((orgPrompt) => ({
-            ...orgPrompt,
-            isFromOrg: true,
-          })),
-        ],
-        searchText,
-      );
-      prompts = filteredList;
-      searchResults = highlighted;
-    }
-    let characters = [];
-    let characterHighlights = {};
-    if (showCharacters) {
-      const { filteredList, highlighted } = filterAndHighlightResults(
-        [
-          ...(isChatFeatureEnabled("defaultCharacters", chatFeatures)
-            ? userCharacters || []
-            : (userCharacters || []).filter((userCharacter) => userCharacter.type !== "system")),
-          ...(systemCharacters || []).map((systemCharacter) => ({
-            ...systemCharacter,
-            isFromOrg: true,
-          })),
-        ],
-        searchText,
-      );
-      characters = filteredList;
-      characterHighlights = highlighted;
-    }
-    return {
-      prompts,
-      characters,
-      highlighted: {
-        ...searchResults,
-        ...characterHighlights,
-      },
-    };
-  }, [
-    userPrompts,
-    userCharacters,
-    searchText,
-    systemCharacters,
-    orgPrompts,
-    chatFeatures,
-    showPromptsLibrary,
-    showCharacters,
-  ]);
-  const matchingNavItems = useMemo(
-    () =>
-      COMPOSER_ACTIONS.filter(
-        (item) =>
-          !item.isToggle &&
-          (item.id !== "open-prompt-library" || !!showPromptsLibrary) &&
-          (item.id !== "open-ai-characters" || !!showCharacters) &&
-          (item.id !== "open-output-settings" || !!showOutputSettings) &&
-          (item.id !== "upload-files" || !!showFileUpload) &&
-          (item.id !== "voice-input" || !!showVoiceInput) &&
-          true,
-      ),
-    [showPromptsLibrary, showCharacters, showOutputSettings, showFileUpload, showVoiceInput],
-  );
-  const matchingToggleItems = useMemo(
-    () =>
-      COMPOSER_ACTIONS.filter(
-        (item) =>
-          !!item.isToggle &&
-          (item.id !== "toggle-kb" || !!showKBToggle) &&
-          (item.id !== "toggle-thinking" || !!showThinkingToggle) &&
-          (item.id !== "toggle-background-mode" || !!showBackgroundModeToggle),
-      ),
-    [showKBToggle, showThinkingToggle, showBackgroundModeToggle],
-  );
-  function closeSearch({ reset }: { reset?: boolean } = {}) {
-    setSearchText("");
-    if (onEscape) {
-      onEscape({
-        reset,
-      });
-    }
-  }
-  useEffect(() => {
-    (async () => {
-      if (searchText.length >= 2) {
-        setChatResults(
-          highlightChatMatches((await userDataStoreRef.current.searchChats(searchText)) as any),
-        );
-      } else {
-        setChatResults({
-          filteredChats: [],
-          highlighted: {},
-        });
-      }
-    })();
-  }, [debouncedValue]);
-  useEffect(() => {
-    comboboxInputRef.current?.focus();
-  }, []);
+type SearchInputComboboxFieldProps = Omit<ComboboxFieldProps, "type" | "placeholder"> & {
+  type?: string;
+  placeholder?: string;
+};
+
+function SearchInputComboboxField(props: SearchInputComboboxFieldProps) {
   return (
-    <ChatSearchDialogContent
-      closeSearch={closeSearch}
-      onSelected={onSelected}
-      searchText={searchText}
-      setSearchText={setSearchText}
-      recordPromptUse={usageMetrics}
-      chatFeatures={chatFeatures}
-      comboboxInputRef={comboboxInputRef}
-      chatResults={chatResults}
-      libraryResults={libraryResults}
-      matchingChats={matchingChats}
-      matchingNavItems={matchingNavItems}
-      i18n={i18n}
-      hasOutputEffect={hasOutputEffect}
-      renderShortcut={renderShortcut}
-      hiddenInputActions={hiddenInputActions}
-      setHiddenInputActions={setHiddenInputActions}
-      matchingToggleItems={matchingToggleItems}
-      toggleActions={toggleActions}
-      showFooter={showFooter}
+    <ComboboxField
+      variant="insetSelect"
+      layout="plain"
+      className="rounded-xl w-full text-base ps-10 pe-2 h-full"
+      {...props}
     />
+  );
+}
+
+function EscSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hidden md:flex mt-4 text-xs items-center p-4 space-x-4 border-t border-gray-300 dark:border-gray-700"
+      {...props}
+    />
+  );
+}
+
+export function ChatSearch(props: ChatSearchProps) {
+  const {
+    onSelected,
+    hasOutputEffect,
+    renderShortcut,
+    hiddenInputActions,
+    setHiddenInputActions,
+    toggleActions,
+    showFooter = true,
+  } = props;
+  const {
+    closeSearch,
+    searchText,
+    setSearchText,
+    recordPromptUse,
+    chatFeatures,
+    comboboxInputRef,
+    chatResults,
+    libraryResults,
+    matchingChats,
+    matchingNavItems,
+    i18n,
+    matchingToggleItems,
+  } = useChatSearch(props);
+
+  return (
+    <Combobox
+      onChange={(event: any) => {
+        if (event) {
+          closeSearch();
+          setTimeout(() => {
+            onSelected(event, searchText);
+          }, 10);
+          setSearchText("");
+          if (event?.isFromOrg && ["prompt"].includes(event.type)) {
+            recordPromptUse({
+              promptID: event.id,
+            });
+          }
+        }
+      }}
+    >
+      {({ activeOption }) => (
+        <div className="flex flex-col gap-2 max-h-[calc(100vh-200px)]">
+          {isChatFeatureEnabled("commandK", chatFeatures) ? (
+            <SearchBarFrame className="flex-shrink-0">
+              <SearchInputComboboxField
+                data-element-id="search-input"
+                type="search"
+                onChange={(event) => {
+                  setSearchText(event.target.value);
+                }}
+                placeholder={CoreI18n._("Search agents, prompts, chats...")}
+                onKeyDownCapture={(event: any) => {
+                  if (event.key === "Escape") {
+                    closeSearch();
+                  }
+                  if (event.key === "Backspace" && searchText.length === 0) {
+                    closeSearch({
+                      reset: true,
+                    });
+                  }
+                }}
+                ref={comboboxInputRef}
+              />
+              <SearchFieldIcon />
+            </SearchBarFrame>
+          ) : null}
+          <div className="overflow-y-auto custom-scrollbar">
+            <OptionList
+              data-element-id="search-results-list"
+              as="div"
+              static={true}
+              className="text-base sm:text-sm w-full focus:outline-none"
+            >
+              {searchText.length >= 1 ? (
+                <ChatSearchResults
+                  searchText={searchText}
+                  chatResults={chatResults}
+                  libraryResults={libraryResults}
+                  matchingChats={matchingChats}
+                />
+              ) : null}
+              {searchText.length >= 1 ? null : (
+                <>
+                  {matchingNavItems?.length > 0 ? (
+                    <SearchNavigationActions
+                      matchingNavItems={matchingNavItems}
+                      i18n={i18n}
+                      hasOutputEffect={hasOutputEffect}
+                      renderShortcut={renderShortcut}
+                      hiddenInputActions={hiddenInputActions}
+                      setHiddenInputActions={setHiddenInputActions}
+                    />
+                  ) : null}
+                  {matchingNavItems?.length > 0 && matchingToggleItems?.length > 0 ? (
+                    <span
+                      className="border-slate-200 dark:border-slate-700 block my-2 border-t"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  {matchingToggleItems?.length > 0 ? (
+                    <SearchToggleActions
+                      matchingToggleItems={matchingToggleItems}
+                      i18n={i18n}
+                      renderShortcut={renderShortcut}
+                      toggleActions={toggleActions}
+                      hiddenInputActions={hiddenInputActions}
+                      setHiddenInputActions={setHiddenInputActions}
+                    />
+                  ) : null}
+                </>
+              )}
+            </OptionList>
+          </div>
+          {showFooter && (
+            <EscSection>
+              <div className="space-x-1">
+                <KeyboardKey>Esc</KeyboardKey>
+                <span>
+                  <Trans id="to close" />
+                </span>
+              </div>
+              <div className="space-x-1">
+                <KeyboardKey>⬆</KeyboardKey>
+                <KeyboardKey>⬇</KeyboardKey>
+                <span>
+                  <Trans id="to navigate" />
+                </span>
+              </div>
+              <div className="space-x-1">
+                <KeyboardKey>Enter</KeyboardKey>
+                <span>
+                  <Trans
+                    id="to {0}"
+                    values={{
+                      0: getActiveOptionHint(activeOption),
+                    }}
+                  />
+                </span>
+              </div>
+            </EscSection>
+          )}
+        </div>
+      )}
+    </Combobox>
   );
 }

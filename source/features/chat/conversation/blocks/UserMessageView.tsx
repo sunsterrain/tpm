@@ -12,12 +12,12 @@ import type { Key } from "react";
 
 interface UserMessageViewProps {
   content: string | ContentPart[] | null | undefined;
-  isEditting: boolean;
-  fontSize: number | null | undefined;
+  isEditing?: boolean;
+  fontSize: string;
   generalInstructions?: any;
 }
 
-export function UserMessageView({ content, isEditting, fontSize }: UserMessageViewProps) {
+export function UserMessageView({ content, isEditing, fontSize }: UserMessageViewProps) {
   const { attachmentRegistry } = useAttachmentViewer();
   const items = Array.isArray(content)
     ? (
@@ -38,7 +38,7 @@ export function UserMessageView({ content, isEditting, fontSize }: UserMessageVi
       {items.length ? (
         <div className="flex flex-col items-start justify-start gap-2 w-full mb-2 mt-1">
           {items.map((block: Attachment, index: Key) => (
-            <ImageBlock block={block} allowPreview={!isEditting} key={block.id || index} />
+            <ImageBlock block={block} allowPreview={!isEditing} key={block.id || index} />
           ))}
         </div>
       ) : null}
