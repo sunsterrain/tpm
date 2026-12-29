@@ -355,4 +355,4 @@ Digest `c099fa1f5951f3d0df1bd696f415995f1f9ebb3e80bcda64f06258eb2807249e`. Owner
 
 ## Styles in place, readable texts (2026-12-29)
 
-Digest `fcb1dca9ee74624f120991ef6c278e25b5598ad726e32534103a37e7940664a7`. Owner's run of `tpm-rebuild-26.zip`: built, all test commands passed. On `tpm-rebuild-27.zip`, here: `typecheck` 0 errors, `test-unit` 342 of 342, the static checks 0 issues. 1,489 components drawn before and after: 36 still differ, 26 of them because their props changed on purpose, the others looked at one by one (made-up values, or the same menu position written shorter).
+Digest `6ed5a9395695560036f62e30ae15ca399260e28ed464fafd661ade87a794ce65`. Owner's run of `tpm-rebuild-26.zip`: built, all test commands passed. On `tpm-rebuild-27.zip`, here: `typecheck` 0 errors, `test-unit` 342 of 342, the static checks 0 issues. 1,489 components drawn before and after: 36 still differ, 26 of them because their props changed on purpose, the others looked at one by one (made-up values, or the same menu position written shorter).

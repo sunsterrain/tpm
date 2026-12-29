@@ -96,7 +96,7 @@ const confirm = (name) => async (page) => { await click(name)(page); await page.
 const toast = (text) => async (page) => { const message = page.getByText(text).first(); await message.waitFor({ timeout: 10000 }); await message.waitFor({ state: "detached", timeout: 20000 }); };
 const tab = (text) => (page) => page.locator(id("cloud-sync-tab-list")).getByText(text, { exact: true }).click({ timeout: 10000 });
 const backLink = (page) => page.getByText("Back to Cloud Sync & Backup").locator("visible=true").first();
-// Each of these screens loads its own code first, and the window is empty until it arrives. Wait for the screen itself.
+// Wait for the screen itself, so a slow start can't race the reading.
 const dataType = (text) => async (page) => { await withText("settings-cloud-sync-data-type-button", text)(page); await backLink(page).waitFor({ timeout: 30000 }); };
 const escape = (page) => page.keyboard.press("Escape");
 // The back links carry no element id in the page, so they are found by their words.

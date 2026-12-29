@@ -2894,3 +2894,11 @@ Did steps 1, 3 and 4: own helpers replaced by libraries, 945 single-use wrappers
 User: what happened? keep going
 
 A command had been cut off; nothing was lost. Finished the fixes, ran the quick checks and packaged `tpm-rebuild-27.zip`. Not built and not compared in a browser here. Next: the owner's `npm run test-all`, then the Tailwind build (step 2).
+
+## After update 27: knowledge base storage showed two screens
+
+The owner's run of update 27 passed 8 of 9 commands. `test-account` differed on "knowledge base storage", twice in a row, so it was real. The step 3 clean-up had turned the `activeView === ... ? ... : ...` chain in `CloudSyncTabList.tsx` into separate `&&` checks. The last one compares with the variable `dataType`, which is also "KB" on that screen, so the file list was drawn under the knowledge base page. The chain is back.
+
+It was missed here because the sandbox's `source/out` was older than update 27. Rebuild before trusting a browser comparison.
+
+Every other chain changed the same way (CustomModelEditorStack, WorkspaceMain) compares with fixed values only, so it is safe. `tests/one-view-at-a-time.test.mjs` now fails when this mistake is made anywhere. `test-account` also waits for data screens to open and runs an account once more before reporting a difference.

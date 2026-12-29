@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2463 files, 0 audit issues, 0 orphans, digest `fcb1dca9ee74624f120991ef6c278e25b5598ad726e32534103a37e7940664a7`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2463 files, 0 audit issues, 0 orphans, digest `6ed5a9395695560036f62e30ae15ca399260e28ed464fafd661ade87a794ce65`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -672,7 +672,7 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `fcb1dca9ee74624f120991ef6c278e25b5598ad726e32534103a37e7940664a7` (`tpm-rebuild-27.zip`). Run: `typecheck` (0 errors), `test-unit` (342 of 342), `audit-source` (2463 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (34175, 0 lost), `check-props` (22965, 0 lost), `check-missing-props` (2368 components, 0 missing). Not run: `build` and the browser tests, those run on the owner's machine.
+Digest `6ed5a9395695560036f62e30ae15ca399260e28ed464fafd661ade87a794ce65` (`tpm-rebuild-27.zip`). Run: `typecheck` (0 errors), `test-unit` (342 of 342), `audit-source` (2463 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (34175, 0 lost), `check-props` (22965, 0 lost), `check-missing-props` (2368 components, 0 missing). Not run: `build` and the browser tests, those run on the owner's machine.
 
 About `tpm-rebuild-26.zip`:
 

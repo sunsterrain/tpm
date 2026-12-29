@@ -276,7 +276,7 @@ export function CloudSyncTabList({
     <div>
       {cloudTokenPayload ? (
         <div>
-          {activeView === "MAIN" && (
+          {activeView === "MAIN" ? (
             <div className="gap-4 flex flex-col">
               <h3 className="md:block hidden text-xl font-bold">
                 <Trans id={"Cloud Sync & Backup"} />
@@ -314,30 +314,26 @@ export function CloudSyncTabList({
                 allowCloudSubscription={allowCloudSubscription}
               />
             </div>
-          )}
-          {activeView === "SHARED_LINKS" && (
+          ) : activeView === "SHARED_LINKS" ? (
             <SharedLinks
               onBackButtonClicked={() => setActiveView("MAIN")}
               licensePayload={licensePayload}
             />
-          )}
-          {activeView === resourceTypes.KB && (
+          ) : activeView === resourceTypes.KB ? (
             <KnowledgeBaseSyncView
               setActiveView={setActiveView}
               syncStats={syncStats}
               numberFormat={numberFormat}
               onNavigateToKB={onNavigateToKB}
             />
-          )}
-          {activeView === "RECENTLY_DELETED" && (
+          ) : activeView === "RECENTLY_DELETED" ? (
             <CloudFiles
               onBackButtonClicked={() => setActiveView("MAIN")}
               dataType={resourceTypes.RECENTLY_DELETED}
             />
-          )}
-          {activeView === dataType && (
+          ) : activeView === dataType ? (
             <CloudFiles onBackButtonClicked={() => setActiveView("MAIN")} dataType={dataType} />
-          )}
+          ) : null}
         </div>
       ) : (
         <CloudSyncTabPanel
