@@ -1,22 +1,24 @@
+import type { Chat } from "../../shared/types";
+
 export const buildChatUploadFields = ({
   uploads,
   patchesEnabled,
 }: {
-  uploads: any;
+  uploads:
+    | { chat: Chat; chatID: string; revision: null; patch: null; baseUploadsSinceFull: number }[]
+    | Record<string, any>[];
   patchesEnabled: boolean;
 }) =>
   patchesEnabled
     ? {
-        chats: uploads.filter((upload: any) => !upload.patch).map((upload: any) => upload.chat),
-        chatPatches: uploads
-          .filter((upload: any) => upload.patch)
-          .map((upload: any) => upload.patch),
+        chats: uploads.filter((upload) => !upload.patch).map((upload) => upload.chat),
+        chatPatches: uploads.filter((upload) => upload.patch).map((upload) => upload.patch),
         chatRevisions: Object.fromEntries(
           uploads
-            .filter((upload: any) => !upload.patch)
-            .map((upload: any) => [upload.chatID, upload.revision]),
+            .filter((upload) => !upload.patch)
+            .map((upload) => [upload.chatID, upload.revision]),
         ),
       }
     : {
-        chats: uploads.map((upload: any) => upload.chat),
+        chats: uploads.map((upload) => upload.chat),
       };

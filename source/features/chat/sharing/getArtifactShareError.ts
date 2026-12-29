@@ -70,12 +70,12 @@ export async function getArtifactShareError({
       };
     }
     return {
-      message: responseData.userMessage || i18n._(somethingWentWrongMessage),
+      message: responseData.userMessage || i18n._(somethingWentWrongMessage as any),
       isStorageLimitReached,
     };
   }
   if (!response.ok) {
-    return { message: i18n._(somethingWentWrongMessage) };
+    return { message: i18n._(somethingWentWrongMessage as any) };
   }
   return null;
 }

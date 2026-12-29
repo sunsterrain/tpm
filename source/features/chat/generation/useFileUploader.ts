@@ -1,4 +1,4 @@
-import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
+import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
 import { uploadChatFile } from "../../attachments/attachmentUploads.ts";
 
 export const useFileUploader = () => {
@@ -13,7 +13,7 @@ export const useFileUploader = () => {
       temporary?: boolean;
       isPublic?: boolean;
     }) => {
-      let uploadEndpoint: any;
+      let uploadEndpoint;
       if (chatRuntimeContext.isAdminPanel && !temporary) {
         uploadEndpoint = "/api/hosted/blobs";
       }

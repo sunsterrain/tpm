@@ -1,5 +1,5 @@
 export const PENDING_INSTALL_SKILL_URL_KEY = "TM_pendingInstallSkillGithubUrl";
-export const setPendingInstallSkillUrl = (githubSkillUrl: any) => {
+export const setPendingInstallSkillUrl = (githubSkillUrl: string | null) => {
   try {
     if (githubSkillUrl) {
       window.sessionStorage.setItem(PENDING_INSTALL_SKILL_URL_KEY, githubSkillUrl);

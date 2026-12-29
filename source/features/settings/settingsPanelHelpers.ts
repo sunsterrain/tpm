@@ -1,9 +1,11 @@
+import type { Folder } from "../../shared/types";
 import type { Agent, Chat, ContentPart } from "../../shared/types";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import * as Jszip from "jszip";
 import { v4 as uuidv4 } from "uuid";
 import { collectSyncedBlobs } from "../../services/storage/ChatStorage.ts";
 import { getBlobPresignTokens } from "../attachments/getBlobPresignTokens.ts";
+import type { AttachmentMetadata, BlobSyncState } from "../../shared/types";
 
 export const mcpServersConfigExample = `{
   "mcpServers": {
@@ -161,7 +163,13 @@ export class ZipBatchWriter {
       },
     );
   }
-  async download({ filename, onProgress }: { filename: any; onProgress: (...args: any[]) => any }) {
+  async download({
+    filename,
+    onProgress,
+  }: {
+    filename: boolean;
+    onProgress: () => void;
+  }) {
     const blob = await this.generateZipStreaming(onProgress);
     downloadBlob({ blob, fileName: filename || this.filename, revokeDelay: 1000 });
   }
@@ -252,7 +260,7 @@ export const exportSectionDataGroups = [
   },
 ];
 
-export const collectBlobEntries = async (allData: any) => {
+export const collectBlobEntries = async (allData: Record<string, any>) => {
   const blobEntries = new Map<any, any>();
   const addBlobEntry = ({
     blobID,
@@ -260,10 +268,10 @@ export const collectBlobEntries = async (allData: any) => {
     sync,
     path,
   }: {
-    blobID: any;
-    metadata: any;
-    sync: any;
-    path: any;
+    blobID: string;
+    metadata: AttachmentMetadata | undefined;
+    sync: { blobID: string | null | undefined; url: string; at: any } | BlobSyncState;
+    path: (string | number)[];
   }) => {
     const existingEntry = blobEntries.get(blobID);
     if (existingEntry) {
@@ -299,7 +307,7 @@ export const collectBlobEntries = async (allData: any) => {
   }
   if (Array.isArray(allData.userCharacters)) {
     allData.userCharacters.forEach((userCharacter: Agent, index: number) => {
-      (userCharacter.trainingFiles || []).forEach((trainingFile: ContentPart, fileIndex: any) => {
+      (userCharacter.trainingFiles || []).forEach((trainingFile: ContentPart, fileIndex) => {
         if (trainingFile?.sync?.blobID) {
           addBlobEntry({
             blobID: trainingFile.sync.blobID,
@@ -312,8 +320,8 @@ export const collectBlobEntries = async (allData: any) => {
     });
   }
   if (Array.isArray(allData.folders)) {
-    allData.folders.forEach((folder: any, index: number) => {
-      (folder.settings?.files || []).forEach((file: any, fileIndex: any) => {
+    allData.folders.forEach((folder: Folder, index: number) => {
+      (folder.settings?.files || []).forEach((file: any, fileIndex: string | number) => {
         if (file?.sync?.blobID) {
           addBlobEntry({
             blobID: file.sync.blobID,

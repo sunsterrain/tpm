@@ -6,15 +6,15 @@ import { toAttachmentReference } from "../../../attachments/AttachmentReferenceR
 
 export async function saveOutputAttachments(
   this: any,
-  { blocks, source }: { blocks: any; source: any },
+  { blocks, source }: { blocks: any; source: { kind: string } },
 ) {
   if (!Array.isArray(blocks))
     return {
       blocks,
       records: [],
     };
-  const pendingRecords: any[] = [];
-  const remainingBlocks: any[] = [];
+  const pendingRecords = [];
+  const remainingBlocks = [];
   for (const block of blocks) {
     if (!ATTACHMENT_FILE_TYPES.includes(block?.type)) {
       remainingBlocks.push(block);

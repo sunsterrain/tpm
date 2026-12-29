@@ -1,3 +1,4 @@
+import type { DynamicContextEndpoint } from "../../shared/types";
 import md5 from "md5";
 import { fetchUrl, isPublicUrl } from "../../shared/utils/PublicNetworkAddressValidation.ts";
 import { escapeJsonString } from "../../shared/utils/text.ts";
@@ -10,7 +11,7 @@ export const fetchDynamicContextEndpoints = async ({
   extraCacheKey = "",
   signal,
 }: {
-  endpoints: any;
+  endpoints: any[];
   variables: Record<string, any>;
   withCache: any;
   maxLength?: number;
@@ -19,7 +20,7 @@ export const fetchDynamicContextEndpoints = async ({
 }) =>
   (
     await Promise.all(
-      endpoints.slice(0, 10).map(async (endpoint: any) => {
+      endpoints.slice(0, 10).map(async (endpoint) => {
         try {
           if (endpoint.source === "static")
             return {
@@ -46,7 +47,7 @@ export const fetchDynamicContextEndpoints = async ({
     )
   )
     .filter(Boolean)
-    .map(({ name, text }) =>
+    .map(({ name, text }: any) =>
       [
         `<CONTEXT name="${name}">`,
         maxLength ? text.substring(0, maxLength) : text,
@@ -62,10 +63,10 @@ export const requestDynamicContext = async ({
   extraCacheKey,
   signal,
 }: {
-  endpoint: any;
+  endpoint: DynamicContextEndpoint;
   variables?: Record<string, any>;
   withCache: any;
-  extraCacheKey: any;
+  extraCacheKey: string;
   signal: AbortSignal;
 }) => {
   const requestBody = endpoint.hasBody ? endpoint.requestBody : undefined;
@@ -88,7 +89,7 @@ export const requestDynamicContext = async ({
       throw Error(`Invalid JSON in request headers for endpoint ${endpoint.name}`);
     }
   }
-  const endpointURL = interpolateVariables(endpoint.url, variables);
+  const endpointURL = interpolateVariables(endpoint.url!, variables);
   try {
     if (!new URL(endpointURL).hostname) throw Error(`Invalid URL for endpoint ${endpoint.name}`);
   } catch (error: any) {
@@ -132,8 +133,8 @@ export const requestDynamicContext = async ({
   const cache =
     endpoint.enableCache && endpoint.cacheDurationHours && withCache
       ? withCache
-      : ({ fn }: { fn: any }) => fn();
-  const expireInSeconds = endpoint.cacheDurationHours * 3600;
+      : ({ fn }: { fn: () => void }) => fn();
+  const expireInSeconds = endpoint.cacheDurationHours! * 3600;
   return await cache({
     cacheKey,
     cacheGroup: "DCE-" + endpoint.id,
@@ -156,7 +157,7 @@ export const requestDynamicContext = async ({
 
 const interpolateVariables = (text: string, variables: Record<string, any>) =>
   text
-    ? text.replace(/{(.+?)}/g, (match: any, variableName: any) => {
+    ? text.replace(/{(.+?)}/g, (match, variableName) => {
         const escapeJsonStringResult =
           typeof variables[variableName] == "string"
             ? escapeJsonString(variables[variableName])

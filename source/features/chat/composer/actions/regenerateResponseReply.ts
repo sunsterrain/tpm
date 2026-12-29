@@ -10,17 +10,17 @@ export function regenerateResponseReply(
     messages,
     finalizeResponsePrompt,
   }: {
-    persistMessages: (...args: any[]) => any;
-    generateMultiResponse: any;
+    persistMessages: (nextMessages: Message[]) => void;
+    generateMultiResponse: (value: Record<string, any>) => void;
     chatController: any;
-    messages: any;
+    messages: Message[];
     finalizeResponsePrompt: any;
   },
   {
     messageUUID,
     responseID,
     responseMessageUUID,
-  }: { messageUUID: string; responseID: string; responseMessageUUID: any },
+  }: { messageUUID: string; responseID: string; responseMessageUUID: string },
 ) {
   const matchingResponse = messages
     .find((message: Message) => message.uuid === messageUUID)
@@ -57,7 +57,7 @@ export function regenerateResponseReply(
   persistMessages(updatedMessages);
   const responseThread =
     updatedMessages
-      .find((item: any) => item.uuid === messageUUID)
+      .find((item) => item.uuid === messageUUID)
       ?.responses!.find((response: ModelBranch) => response.id === responseID)?.messages || [];
   const historyMessages =
     matchingResponse.combined && !responseThread.some((message: Message) => message.role === "user")

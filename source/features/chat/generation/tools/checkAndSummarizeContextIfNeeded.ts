@@ -38,11 +38,11 @@ export async function checkAndSummarizeContextIfNeeded(
     messages
       .filter((message: Message) => message.role === "system")
       .map((message: Message) => getMessageText(message.content).length)
-      .reduce((accumulator: any, item: any) => accumulator + item, 0) >
+      .reduce((accumulator, item) => accumulator + item, 0) >
       messages
         .filter((message: Message) => message.role !== "system")
         .map((message: Message) => getMessageText(message.content).length)
-        .reduce((accumulator: any, item: any) => accumulator + item, 0)
+        .reduce((accumulator, item) => accumulator + item, 0)
   )
     return {
       result: "no_action_needed",

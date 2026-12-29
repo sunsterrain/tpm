@@ -16,6 +16,7 @@ export interface RequestUsage {
 
 /** One finished request, as passed to `getModelPrice`. */
 export interface UsageRecord {
+  chatID?: string;
   /** Model id. */
   model: string;
   /** "message" for replies. Anything else (titles, summaries, plugins) counts as enhanced usage. */

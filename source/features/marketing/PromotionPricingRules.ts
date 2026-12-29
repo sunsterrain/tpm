@@ -16,18 +16,18 @@ const preparePromotion = ({
   phases = [],
 }: {
   id: string;
-  startsAt: any;
-  endsAt: any;
+  startsAt: DateValue | null;
+  endsAt: DateValue | null;
   advertisedEndDate?: any;
-  premium: any;
-  upgrade?: any;
-  phases?: any;
+  premium: { percentOff: number; paddleDiscountCode: string };
+  upgrade?: Record<string, any> | ArrayLike<any>;
+  phases?: any[];
 }) => ({
   id,
   advertisedEndDate,
   startsAt: getTimestamp(startsAt),
   endsAt: getTimestamp(endsAt),
-  phases: phases.map((phase: any) => ({
+  phases: phases.map((phase) => ({
     ...phase,
     startsAt: getTimestamp(phase.startsAt),
     endsAt: getTimestamp(phase.endsAt),
@@ -101,10 +101,10 @@ const weeklyPromotion = preparePromotion({
 });
 
 function isPromotionRunning(
-  { startsAt, endsAt }: { startsAt: any; endsAt: any },
+  { startsAt, endsAt }: { startsAt: number | null; endsAt: number | null },
   timestamp: number,
 ) {
-  return startsAt <= timestamp && timestamp <= endsAt;
+  return startsAt! <= timestamp && timestamp <= endsAt!;
 }
 
 export const getActivePromotion = (now = Date.now()) => {
@@ -114,7 +114,7 @@ export const getActivePromotion = (now = Date.now()) => {
       ...weeklyPromotion,
       phase: null,
     };
-  const startedPhases = runningPromotion.phases.filter((phase: any) => phase.startsAt <= now);
+  const startedPhases = runningPromotion.phases.filter((phase) => phase.startsAt <= now);
   const currentPhase = startedPhases[startedPhases.length - 1] || null;
   return {
     ...runningPromotion,
@@ -122,7 +122,7 @@ export const getActivePromotion = (now = Date.now()) => {
   };
 };
 
-const getEndOfDay = (date: any) =>
+const getEndOfDay = (date: Date) =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate(), 23, 59, 59, 999).getTime();
 
 function getEndOfAdvertisedDay(advertisedEndDate: any) {
@@ -130,7 +130,10 @@ function getEndOfAdvertisedDay(advertisedEndDate: any) {
   return getEndOfDay(new Date(year, month - 1, dayOfMonth));
 }
 
-export const getPromotionEnd = (activePromotion: any, now = Date.now()) => {
+export const getPromotionEnd = (
+  activePromotion: ReturnType<typeof getActivePromotion> | { endsAt: any; advertisedEndDate: any },
+  now = Date.now(),
+) => {
   if (!activePromotion.endsAt) return null;
   if (!activePromotion.advertisedEndDate) return activePromotion.endsAt;
   const advertisedEnd = getEndOfAdvertisedDay(activePromotion.advertisedEndDate);
@@ -148,7 +151,7 @@ export const getNextPromotionChangeTime = (now = Date.now()) => {
   const changeTimes = promotions.flatMap((item) => [
     item.startsAt,
     item.endsAt! + 1,
-    ...item.phases.map((phase: any) => phase.startsAt),
+    ...item.phases.map((phase) => phase.startsAt),
   ]);
   if (activePromotion.endsAt) {
     changeTimes.push(getPromotionEnd(activePromotion, now) + 1);
@@ -157,8 +160,13 @@ export const getNextPromotionChangeTime = (now = Date.now()) => {
   return upcomingChangeTimes.length ? Math.min(...upcomingChangeTimes) : null;
 };
 
-export const getPromotionUpgradePrice = ({ promotion, plan }: { promotion: any; plan: any }) =>
-  promotion.upgrade[plan] || null;
+export const getPromotionUpgradePrice = ({
+  promotion,
+  plan,
+}: {
+  promotion: ReturnType<typeof getActivePromotion>;
+  plan: any;
+}) => promotion.upgrade[plan] || null;
 
 export const getNextWeeklyPromotionDate = (fromTimestamp = Date.now()) => {
   const date = new Date(fromTimestamp);

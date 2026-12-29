@@ -1,8 +1,9 @@
 import type { Message, PluginFunction } from "../../shared/types";
 import { PLUGIN_VARIABLES_REGEX } from "./PluginVariableInterpolation.ts";
+import type { FunctionSpec } from "../../shared/types";
 
 class PluginFunctionValidationError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "PluginFunctionValidationError";
   }
@@ -14,7 +15,7 @@ const GITHUB_REPOSITORY_PATTERN =
 const regExp = new RegExp(GITHUB_REPOSITORY_PATTERN);
 const pattern = RegExp(`https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${GITHUB_REPOSITORY_PATTERN})`);
 
-const fetchPluginFromGithub = async (githubURL: any, pluginOverrides: any) => {
+const fetchPluginFromGithub = async (githubURL: string, pluginOverrides: { uuid: string }) => {
   const repositoryPath = regExp.test(githubURL) ? githubURL.replace(regExp, "$1/$2") : githubURL;
   regExp.lastIndex = 0;
   const [, , , branchPath, , queryString] = regExp.exec(githubURL) || [];
@@ -23,7 +24,7 @@ const fetchPluginFromGithub = async (githubURL: any, pluginOverrides: any) => {
       ? branchPath.replace("/tree", "")
       : "/main";
   const token = new URLSearchParams(queryString).get("token");
-  const getResponse = async (codeFile: any) =>
+  const getResponse = async (codeFile: string) =>
     token
       ? fetch(
           `https://api.github.com/repos/${repositoryPath}/contents/${codeFile}?ref=${encodeURIComponent(resolvedBranchPath.slice(1))}&time=${Date.now()}`,
@@ -65,7 +66,7 @@ const fetchPluginFromGithub = async (githubURL: any, pluginOverrides: any) => {
   }
   if (pluginFunction.pluginFunctions) {
     pluginFunction.pluginFunctions = await Promise.all(
-      pluginFunction.pluginFunctions.map(async (pluginFunction: any) => {
+      pluginFunction.pluginFunctions.map(async (pluginFunction: PluginFunction) => {
         if (pluginFunction.implementationType !== "javascript" || !pluginFunction.codeFile)
           return pluginFunction;
         const { codeFile, ...rest } = pluginFunction;
@@ -94,8 +95,8 @@ const fetchPluginFromGithub = async (githubURL: any, pluginOverrides: any) => {
   };
 };
 
-const parsedVariablesFromSpec = (openaiSpec: any, json?: any) => {
-  const items: any[] = [];
+const parsedVariablesFromSpec = (openaiSpec: FunctionSpec, json?: string) => {
+  const items = [];
   if (openaiSpec) {
     try {
       const parsedSpec = typeof openaiSpec == "object" ? openaiSpec : JSON.parse(openaiSpec);
@@ -131,7 +132,7 @@ const PluginImportAndValidation = {
   parsedVariablesFromSpec,
   validateHTTPAction,
   PLUGIN_VARIABLES_REGEX,
-  validatePluginFunction: function (pluginFunction: any) {
+  validatePluginFunction: function (pluginFunction: PluginFunction) {
     if (
       pluginFunction.networkAccess !== undefined &&
       typeof pluginFunction.networkAccess != "boolean"
@@ -143,17 +144,17 @@ const PluginImportAndValidation = {
     ) {
       if (!pluginFunction.openaiSpec)
         throw new PluginFunctionValidationError("OpenAI Function Spec is required.");
-      if (!pluginFunction.openaiSpec.name || !pluginFunction.openaiSpec.name.length)
+      if (!pluginFunction.openaiSpec!.name || !pluginFunction.openaiSpec!.name.length)
         throw new PluginFunctionValidationError(
           'OpenAI Function Spec must have a "name" property.',
         );
-      if (!pluginFunction.openaiSpec.description || !pluginFunction.openaiSpec.description.length)
+      if (!pluginFunction.openaiSpec!.description || !pluginFunction.openaiSpec!.description.length)
         throw new PluginFunctionValidationError(
           'OpenAI Function Spec must have a "description" property.',
         );
     }
     if (
-      parsedVariablesFromSpec(pluginFunction.openaiSpec)
+      parsedVariablesFromSpec(pluginFunction.openaiSpec!)
         .map((item) => `{${item}}`)
         .some((item) => !item.match(PLUGIN_VARIABLES_REGEX))
     )
@@ -164,10 +165,10 @@ const PluginImportAndValidation = {
       throw new PluginFunctionValidationError("Code implementation is required.");
     if (
       pluginFunction.implementationType === "javascript" &&
-      !pluginFunction.code!.includes(pluginFunction.openaiSpec.name)
+      !pluginFunction.code!.includes(pluginFunction.openaiSpec!.name)
     )
       throw new PluginFunctionValidationError(
-        `Function name: ${pluginFunction.openaiSpec.name} is not defined in your code. Please check your code.`,
+        `Function name: ${pluginFunction.openaiSpec!.name} is not defined in your code. Please check your code.`,
       );
     if (pluginFunction.implementationType === "http") {
       try {

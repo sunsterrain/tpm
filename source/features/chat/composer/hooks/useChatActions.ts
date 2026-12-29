@@ -1,4 +1,5 @@
-import type { Message } from "../../../../shared/types";
+import type { Dispatch } from "react";
+import type { Message, Model } from "../../../../shared/types";
 import { useCallback, useMemo } from "react";
 import Cookies from "js-cookie";
 import { useModelSelection } from "../../../models/useModelSelection.ts";
@@ -30,27 +31,27 @@ export function useChatActions({
   setUserInstalledModelIDs,
 }: {
   messageHistoryRef: { current: any };
-  selectModel: any;
-  focusTextInput: (...args: any[]) => any;
-  createChatTitle: (...args: any[]) => any;
-  clearDraft: (...args: any[]) => any;
+  selectModel: (fallbackModel: string) => void;
+  focusTextInput: (forceFocus?: boolean | undefined) => void;
+  createChatTitle: (messages: Message[]) => Promise<any>;
+  clearDraft: () => void;
   chatID: string;
   enableKB: boolean;
-  getModelInfo: (...args: any[]) => any;
-  needsDefaultModel: any;
+  getModelInfo: (modelID: string) => Model | undefined;
+  needsDefaultModel: boolean;
   messages: Message[];
   onForkChat: (...args: any[]) => any;
-  onOpenShareChatPopup: (...args: any[]) => any;
+  onOpenShareChatPopup: (chatID: string) => void;
   selectedMultimodelIDs: string[];
   setDefaultModel: (value: any) => void;
-  setEnableKB: (value: any) => void;
-  dialogs: any;
-  setIsTemporaryChat: (value: any) => void;
-  setIsKbWelcomeDialogOpen: (value: any) => void;
+  setEnableKB: (value: boolean) => void;
+  dialogs: Record<string, { isOpen: boolean; setOpen: (nextOpen: boolean) => void }>;
+  setIsTemporaryChat: (value: boolean) => void;
+  setIsKbWelcomeDialogOpen: (value: boolean) => void;
   setWebSearchSources: (value: any) => void;
   setSelectedMultimodelIDs: (value: any) => void;
-  setSnapshotID: (value: any) => void;
-  setPluginInputRequest: (value: any) => void;
+  setSnapshotID: (value: string) => void;
+  setPluginInputRequest: Dispatch<any>;
   setUserInstalledModelIDs: (value: any) => void;
 }) {
   const { responseModels, availableProviderToolIDs, handleModelsSelected } = useModelSelection({
@@ -69,7 +70,7 @@ export function useChatActions({
     },
     [onForkChat],
   );
-  const handleWebSearchSourcesClick = useCallback(({ sources }: { sources: any }) => {
+  const handleWebSearchSourcesClick = useCallback(({ sources }: { sources: boolean }) => {
     setWebSearchSources({
       open: true,
       sources: sources || [],
@@ -113,7 +114,7 @@ export function useChatActions({
     },
     [clearDraft, focusTextInput, setIsTemporaryChat],
   );
-  const handleViewSnapshot = useCallback((snapshotID: any) => {
+  const handleViewSnapshot = useCallback((snapshotID: string) => {
     setSnapshotID(snapshotID);
     dialogs.chatSnapshot.setOpen(true);
   }, []);

@@ -1,4 +1,5 @@
 import * as Lodash from "lodash";
+import type { ContentPart } from "../../../shared/types";
 
 export const responsesContentTypesByRole: Record<string, any> = {
   system: ["input_text"],
@@ -15,7 +16,13 @@ const ALLOWED_PART_KEYS: Record<string, any> = {
   refusal: ["type", "refusal"],
 };
 
-export const filterResponsesContentParts = ({ content, role }: { content: any; role: any }) => {
+export const filterResponsesContentParts = ({
+  content,
+  role,
+}: {
+  content: ContentPart[];
+  role: string;
+}) => {
   if (!Array.isArray(content)) return content;
   const responsesContentTypesByRoleEntry = responsesContentTypesByRole[role] || [];
   return content

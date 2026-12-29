@@ -1,10 +1,21 @@
 import { captureException } from "@sentry/browser";
 
-let database: any = null;
+interface KeyValueStore {
+  get: (key: string) => Promise<any>;
+  set: (key: string, storedValue: any) => Promise<void>;
+  del: (key: string) => Promise<void>;
+  getMany: (keys: string[]) => Promise<any[]>;
+  setMany: (entries: Array<[string, any]>) => Promise<void>;
+  delMany: (keys: string[]) => Promise<void>;
+  entries: () => Promise<Array<[string, any]>>;
+  keys: () => Promise<string[]>;
+}
+
+let database: KeyValueStore | null = null;
 const noop = (...args: any[]) => {};
-const parseJsonOrNull = (json: any) => {
+const parseJsonOrNull = (json: string | null) => {
   try {
-    return JSON.parse(json);
+    return JSON.parse(json!);
   } catch (error) {
     return null;
   }
@@ -15,15 +26,15 @@ const localStorageAdapter = {
   set: (key: string, storedValue: any) =>
     window.localStorage.setItem(key, JSON.stringify(storedValue)),
   del: (key: string) => window.localStorage.removeItem(key),
-  getMany: (items: any) =>
-    items.map((item: any) => parseJsonOrNull(window.localStorage.getItem(item))),
-  setMany(items: any) {
+  getMany: (items: string[]) =>
+    items.map((item) => parseJsonOrNull(window.localStorage.getItem(item))),
+  setMany(items: Array<[string, any]>) {
     items.forEach(([key, storedValue]: [string, any]) =>
       window.localStorage.setItem(key, JSON.stringify(storedValue)),
     );
   },
-  delMany(items: any) {
-    items.forEach((item: any) => window.localStorage.removeItem(item));
+  delMany(items: string[]) {
+    items.forEach((item) => window.localStorage.removeItem(item));
   },
   entries() {
     const storageSnapshot = {
@@ -37,15 +48,15 @@ const localStorageAdapter = {
   keys: () => Object.keys(window.localStorage),
 };
 
-const openDatabase = async () => {
+const openDatabase = async (): Promise<KeyValueStore> => {
   if (!database) {
     if (!("indexedDB" in window)) {
       console.warn("indexDB not supported, falling back to localStorage");
-      database = localStorageAdapter;
+      database = localStorageAdapter as unknown as KeyValueStore;
       return database;
     }
     try {
-      database = await import("idb-keyval");
+      database = (await import("idb-keyval")) as KeyValueStore;
     } catch (error) {
       console.warn("Cannot import idb-keyval, falling back to localStorage", error);
       captureException(error, {
@@ -53,7 +64,7 @@ const openDatabase = async () => {
           source: "indexdb-error",
         },
       });
-      database = localStorageAdapter;
+      database = localStorageAdapter as unknown as KeyValueStore;
       return database;
     }
     try {
@@ -67,7 +78,7 @@ const openDatabase = async () => {
       });
       if (error instanceof DOMException) {
         console.warn("IndexedDB not available, using localStorage", error);
-        database = localStorageAdapter;
+        database = localStorageAdapter as unknown as KeyValueStore;
       } else {
         console.error("IndexedDB error:", error);
         throw error;
@@ -78,7 +89,7 @@ const openDatabase = async () => {
 };
 
 export const isUsingLocalStorageFallback = async () =>
-  (await openDatabase()) === localStorageAdapter;
+  (await openDatabase()) === (localStorageAdapter as unknown);
 
 export const isIndexedDbAvailable = async () => {
   if (!("indexedDB" in window)) return false;
@@ -93,8 +104,8 @@ export const isIndexedDbAvailable = async () => {
   }
 };
 
-const retryOnUnknownError = (operation: any) =>
-  operation().catch((error: any) => {
+const retryOnUnknownError = <Result,>(operation: () => Promise<Result>) =>
+  operation().catch((error) => {
     if (
       error instanceof DOMException &&
       error.name === "UnknownError" &&
@@ -125,7 +136,7 @@ export const getAppStorage = () => ({
   get: (key: string) => {
     noop("get", key);
     return retryOnUnknownError(() => openDatabase().then((result) => result.get(key))).catch(
-      (error: any) => {
+      (error) => {
         reportStorageError({
           error,
           keys: [key],
@@ -141,7 +152,7 @@ export const getAppStorage = () => ({
   getMany: (keys: string[]) => {
     noop("getMany", keys);
     return retryOnUnknownError(() => openDatabase().then((result) => result.getMany(keys))).catch(
-      (error: any) => {
+      (error) => {
         reportStorageError({
           error,
           keys,
@@ -150,7 +161,7 @@ export const getAppStorage = () => ({
       },
     );
   },
-  setMany: (entries: any) => {
+  setMany: (entries: Array<[string, any]>) => {
     noop("setMany", entries);
     return openDatabase().then((result) => result.setMany(entries));
   },

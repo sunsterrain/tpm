@@ -33,7 +33,7 @@ const withResponseMessages = (message: Message) => [
 
 export const joinMessageTexts = (items: Array<Message | undefined>) =>
   items
-    .map((item: any) => getMessageText(item?.content))
+    .map((item) => getMessageText(item?.content))
     .filter(Boolean)
     .join("\n");
 
@@ -65,7 +65,7 @@ function getAttachmentNames(matchedChat: Chat): string[] {
       }
     }
   }
-  return visibleAttachments.map((item: any) => item?.metadata?.name).flatMap((name) => name || []);
+  return visibleAttachments.map((item) => item?.metadata?.name).flatMap((name) => name || []);
 }
 
 /**
@@ -94,10 +94,26 @@ export const getChatSearchMatch = (chat: Chat, searchRegex: RegExp) => {
  * Every message in the chat, including those inside threads and model branches, with its path from the chat.
  *
  */
-export const listMessageEntries = (chat?: ChatContent | null, { includeHistory = false } = {}) => {
+/** One message with its place in the chat (threads and responses included). */
+export interface MessageEntry {
+  message: Message;
+  parentArray: Message[];
+  path: (string | number)[];
+  history?: Message[];
+}
+
+export const listMessageEntries = (
+  chat?: ChatContent | null,
+  { includeHistory = false }: { includeHistory?: boolean } = {},
+) => {
   if (!chat?.messages?.length) return [];
-  const entries: any[] = [];
-  const visit = (messages: Message[], parentPath: any, parentArray: any, history: any) => {
+  const entries: MessageEntry[] = [];
+  const visit = (
+    messages: Message[],
+    parentPath: (string | number)[] | string[],
+    parentArray: Message[],
+    history: Message[],
+  ) => {
     for (let index = 0; index < messages.length; index++) {
       const message = messages[index];
       if (!message) continue;
@@ -120,7 +136,7 @@ export const listMessageEntries = (chat?: ChatContent | null, { includeHistory =
               thread.messages,
               [...path, "threads", index, "messages"],
               thread.messages,
-              historyUpToHere,
+              historyUpToHere!,
             );
           }
         });
@@ -135,7 +151,7 @@ export const listMessageEntries = (chat?: ChatContent | null, { includeHistory =
               response.messages,
               [...path, "responses", index, "messages"],
               response.messages,
-              historyBefore,
+              historyBefore!,
             );
           }
         });
@@ -219,7 +235,7 @@ export const collectLocalBlobAttachments = (chat: ChatContent) => {
     if (Array.isArray(message.threads)) {
       message.threads.forEach((thread: MessageThread, index: number) => {
         if (Array.isArray(thread.userMessageContent)) {
-          thread.userMessageContent.forEach((item: any, partIndex: number) => {
+          thread.userMessageContent.forEach((item, partIndex: number) => {
             if (item.metadata?.localBlobID) {
               localBlobAttachments.push({
                 localBlobID: item.metadata.localBlobID,

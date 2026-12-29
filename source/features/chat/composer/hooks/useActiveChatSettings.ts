@@ -1,4 +1,12 @@
-import type { Agent, Attachment, Message, Model, Plugin } from "../../../../shared/types";
+import type { Dispatch } from "react";
+import type {
+  Agent,
+  Attachment,
+  Message,
+  Model,
+  Plugin,
+  ModelParameters,
+} from "../../../../shared/types";
 import { defaultExportSelections } from "../../../backup/dataTypes.ts";
 import { countOutputSettingsChars } from "../../generation/prompts.ts";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
@@ -9,6 +17,7 @@ import { LIMIT_BY } from "../../../account/UsageLimitUtilities.ts";
 import { getProviderApiType } from "../../../providers/ProviderCatalog.ts";
 import { mergeByName } from "../../../providers/openai/OpenAIChatCompletionsAdapter.ts";
 import * as Lodash from "lodash";
+import type { SyncStats } from "../../../../shared/types";
 
 export function useActiveChatSettings({
   messageHistoryRef,
@@ -54,39 +63,39 @@ export function useActiveChatSettings({
   activatePlugins: any;
   allPlugins: Plugin[];
   attachmentRegistry: Record<string, Attachment>;
-  charactersByMessageLimits: any;
+  charactersByMessageLimits: any[];
   chatFeatures: any;
   enabledPluginsMap: any;
   fallbackCharacter: Agent;
-  getProviderInfoByID: any;
-  numberOfMessagesToLoad: any;
-  usesManagedKeysOnly: any;
+  getProviderInfoByID: (providerID: string) => any;
+  numberOfMessagesToLoad: number;
+  usesManagedKeysOnly?: boolean;
   isNewChat: boolean;
   showOutputSettings: (...args: any[]) => any;
   isTemporaryChat: boolean;
   messages: Message[];
   modelInfo: Model;
-  modelParameters: any;
-  outputCustomInstructions: any;
+  modelParameters: ModelParameters;
+  outputCustomInstructions: string;
   outputFormat: any;
   outputLanguage: any;
   outputStyle: any;
   outputTone: any;
-  overrideBotAvatarURL: any;
+  overrideBotAvatarURL: string;
   preloadChatData: any;
   chatUploadsRef: { current: any };
-  searchTarget: any;
+  searchTarget: { messageIndex: number; matchedResponseID: string | undefined } | null;
   setDefaultModelParameters: (value: any) => void;
-  setModelParameters: (value: any) => void;
-  setActiveThinkingOptions: (value: any) => void;
-  setThinkingOptions: (value: any) => void;
-  draftAttachments: any;
-  pendingUploads: any;
-  failedUploads: any;
+  setModelParameters: Dispatch<any>;
+  setActiveThinkingOptions: (value: { enabled: boolean } | null) => void;
+  setThinkingOptions: (value: { enabled: boolean } | null) => void;
+  draftAttachments: Attachment[];
+  pendingUploads: Set<any>;
+  failedUploads: Set<any>;
   activeThinkingOptions: Record<string, any>;
   isStreaming: boolean;
-  syncSettingsEnabledMap: any;
-  syncStats: any;
+  syncSettingsEnabledMap: Record<string, boolean>;
+  syncStats: SyncStats | null;
   activeSystemMessage: any;
 }) {
   const thinkingSupported =
@@ -111,14 +120,14 @@ export function useActiveChatSettings({
     ) {
       draftAttachments
         .filter(
-          (draftAttachment: any) =>
+          (draftAttachment) =>
             !draftAttachment.sync &&
             draftAttachment.type !== ATTACHMENT_REF_TYPE &&
             !attachmentRegistry[draftAttachment.id] &&
             !pendingUploads.has(draftAttachment.id) &&
             !failedUploads.has(draftAttachment.id),
         )
-        .forEach((draftAttachment: any) => {
+        .forEach((draftAttachment) => {
           chatUploadsRef.current.queueUpload(draftAttachment, {
             temporary: true,
           });
@@ -156,27 +165,27 @@ export function useActiveChatSettings({
   const messageCharacterLimit = useMemo(() => {
     const modelLimits = charactersByMessageLimits
       .filter(
-        (charactersByMessageLimit: any) =>
+        (charactersByMessageLimit) =>
           charactersByMessageLimit.entity === LIMIT_BY.MODEL &&
           charactersByMessageLimit.entityID === modelInfo.id,
       )
-      .map((charactersByMessageLimit: any) => charactersByMessageLimit.rule.quantity);
+      .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity);
     const agentLimits = charactersByMessageLimits
       .filter(
-        (charactersByMessageLimit: any) =>
+        (charactersByMessageLimit) =>
           charactersByMessageLimit.entity === LIMIT_BY.CHARACTER &&
           charactersByMessageLimit.entityID === fallbackCharacter?.id,
       )
-      .map((charactersByMessageLimit: any) => charactersByMessageLimit.rule.quantity);
+      .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity);
     const userLimits = charactersByMessageLimits
-      .filter((charactersByMessageLimit: any) => charactersByMessageLimit.entity === LIMIT_BY.USER)
-      .map((charactersByMessageLimit: any) => charactersByMessageLimit.rule.quantity);
+      .filter((charactersByMessageLimit) => charactersByMessageLimit.entity === LIMIT_BY.USER)
+      .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity);
     const limits = [
       ...modelLimits,
       ...agentLimits,
       ...charactersByMessageLimits
-        .filter((charactersByMessageLimit: any) => charactersByMessageLimit.entity === LIMIT_BY.ORG)
-        .map((charactersByMessageLimit: any) => charactersByMessageLimit.rule.quantity),
+        .filter((charactersByMessageLimit) => charactersByMessageLimit.entity === LIMIT_BY.ORG)
+        .map((charactersByMessageLimit) => charactersByMessageLimit.rule.quantity),
       ...userLimits,
     ];
     return limits.length ? Math.min(...limits) : 0;
@@ -221,7 +230,7 @@ export function useActiveChatSettings({
     (!supportedReasoningEfforts ||
       supportedReasoningEfforts.some((foundOption: any) => foundOption !== "none"));
   const updateThinkingOptions = useCallback(
-    (options: Record<string, any>) => {
+    (options: any) => {
       const reasoningEffort = options?.reasoningEffort || null;
       const thinkingOptions = options?.enabled
         ? {
@@ -253,10 +262,10 @@ export function useActiveChatSettings({
         .filter((message: Message) => message.tool_calls?.length)
         .map((message: Message) => message.tool_calls)
         .flat()
-        .map((item: any) => item?.function?.name)
+        .map((item) => item?.function?.name)
         .filter(Boolean)
-        .map((item: any) => allPlugins.find((plugin: Plugin) => plugin.id === item))
-        .map((item: any) => Lodash.default.pick(item, ["id", "uuid", "title", "emoji", "iconURL"])),
+        .map((item) => allPlugins.find((plugin: Plugin) => plugin.id === item))
+        .map((item) => Lodash.default.pick(item, ["id", "uuid", "title", "emoji", "iconURL"])),
     [messages, allPlugins],
   );
   const activeModelParameters = useMemo(

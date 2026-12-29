@@ -45,12 +45,12 @@ export const SystemInstructionBuilderView = async (
     enableKnowledgeBase?: boolean;
     getKnowledgeBaseIndex?: (...args: any[]) => any;
     getKnowledgeBaseQueryResult?: (...args: any[]) => any;
-    memoryStore?: any;
-    memoryScopes?: any;
+    memoryStore?: any[];
+    memoryScopes?: any[];
     chatAttachments?: any;
-    cacheController?: any;
+    cacheController?: (value: any) => any;
     blobStorageController?: any;
-    getPluginSettingValuesByUUID?: any;
+    getPluginSettingValuesByUUID?: (uuid: string) => any;
     timezoneOffset?: any;
     enableEnhancedRendering?: boolean;
   } = {},
@@ -99,7 +99,7 @@ export const SystemInstructionBuilderView = async (
         ? [
             "<FILES>",
             ...trainingFiles.map(
-              (item: any) =>
+              (item) =>
                 `<FILE_CONTENT name="${item.metadata?.name}">${item.text}</FILE_CONTENT>`,
             ),
             "</FILES>",
@@ -146,7 +146,7 @@ export const SystemInstructionBuilderView = async (
     );
     instruction += (
       await Promise.all(
-        matchingPlugins.map(async (item: any) => {
+        matchingPlugins.map(async (item) => {
           let pluginSettings: Record<string, any> = {};
           if (getPluginSettingValuesByUUID) {
             try {
@@ -177,7 +177,7 @@ export const SystemInstructionBuilderView = async (
         }),
       )
     )
-      .map((item: any) =>
+      .map((item) =>
         ["\n", `<PLUGIN_CONTEXT name="${item.name}">`, item.context, "</PLUGIN_CONTEXT>\n"].join(
           "\n",
         ),

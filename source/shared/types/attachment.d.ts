@@ -43,7 +43,7 @@ export interface ContentPart {
   /** Set while the file is kept in cloud storage. */
   syncURL?: string;
   /** Where the uploaded copy is. */
-  sync?: BlobSyncState;
+  sync?: BlobSyncState | null;
   cache_control?: { type: "ephemeral"; ttl?: string };
   /** Fields of `tool_use` blocks. */
   name?: string;

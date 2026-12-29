@@ -7,7 +7,7 @@ export const startOrQueueSync = ({
 }: {
   syncQueueRef: { current: any };
   rerunRequestedRef: { current: any };
-  runSync: any;
+  runSync: () => Promise<void>;
   onSettled: (...args: any[]) => void;
   startEvenIfRunning?: boolean;
 }) => {
@@ -29,7 +29,7 @@ export const startOrQueueSync = ({
         rerunRequested: wasRerunRequested,
       });
     },
-    (error: any) => {
+    (error) => {
       clearSyncQueue();
       throw error;
     },

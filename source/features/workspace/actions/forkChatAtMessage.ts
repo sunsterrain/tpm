@@ -1,3 +1,4 @@
+import type { Dispatch } from "react";
 import { captureException } from "@sentry/browser";
 
 export async function forkChatAtMessage(
@@ -9,19 +10,19 @@ export async function forkChatAtMessage(
     setIsForkingChat,
     setForkError,
   }: {
-    handleSaveSharedChatCopy: (...args: any[]) => any;
+    handleSaveSharedChatCopy: (sharedChat: any[]) => Promise<any>;
     chatID: string;
     chatStoreRef: { current: any };
     handleNewChatRequested: (...args: any[]) => any;
-    setIsForkingChat: (value: any) => void;
-    setForkError: (value: any) => void;
+    setIsForkingChat: (value: boolean) => void;
+    setForkError: Dispatch<any>;
   },
   args: any,
   {
     defaultEditting,
     responseID,
     responseMessageIndex,
-  }: { defaultEditting?: any; responseID?: string; responseMessageIndex?: any } = {},
+  }: { defaultEditting?: any; responseID?: string; responseMessageIndex?: number } = {},
 ) {
   let timeoutID;
   if (chatID) {
@@ -39,7 +40,7 @@ export async function forkChatAtMessage(
       const messages = responseID
         ? [
             ...chatData.messages.slice(0, args),
-            ...matchingResponse.messages.slice(0, responseMessageIndex + 1),
+            ...matchingResponse.messages.slice(0, responseMessageIndex! + 1),
           ]
         : chatData.messages.slice(0, args + 1);
       const savedCopy = await handleSaveSharedChatCopy({

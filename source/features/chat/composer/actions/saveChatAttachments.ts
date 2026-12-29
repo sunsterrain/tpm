@@ -1,9 +1,12 @@
 import { dataUrlToFile } from "../../../attachments/AttachmentContentBuilders.ts";
 import { saveBlob } from "../../../../services/storage/ChatStorage.ts";
 
-export async function saveChatAttachments({ chatController }: { chatController: any }, items: any) {
+export async function saveChatAttachments(
+  { chatController }: { chatController: any },
+  items: any[],
+) {
   const filesToUpload: any[] = [];
-  const attachments = items.map((item: any) => {
+  const attachments = items.map((item) => {
     if (!item.metadata?.base64) return item;
     const { base64, ...rest } = item.metadata;
     const file = dataUrlToFile(base64, rest.name);

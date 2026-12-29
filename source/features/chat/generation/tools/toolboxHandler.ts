@@ -45,13 +45,13 @@ export async function toolboxHandler(
       inputParams.attachmentIDs !== undefined &&
       (!Array.isArray(inputParams.attachmentIDs) ||
         inputParams.attachmentIDs.some(
-          (attachmentID: any) => typeof attachmentID != "string" || !attachmentID,
+          (attachmentID: string) => typeof attachmentID != "string" || !attachmentID,
         ))
     )
       throw Error("attachmentIDs must be an array of attachment IDs.");
     const pluginSettingValues = await this.getPluginSettingValuesByUUID?.(TOOLBOX_PLUGIN.uuid);
     handleFunctionNameParamsResult = await buildToolboxPayload({
-      functionName: targetPluginFunction.openaiSpec.name,
+      functionName: targetPluginFunction.openaiSpec!.name,
       params: inputParams,
     });
     const { libraries } = handleFunctionNameParamsResult;
@@ -62,10 +62,10 @@ export async function toolboxHandler(
       runsOnServer: false,
     });
     const attachments = await this._resolveAttachmentParamsForPlugin({
-      parameters: targetPluginFunction.openaiSpec.parameters,
+      parameters: targetPluginFunction.openaiSpec!.parameters,
       params: inputParams,
       inlineContent: true,
-      validateInlineContentLength: (attachmentsLength: any) =>
+      validateInlineContentLength: (attachmentsLength: number) =>
         assertInlineContentFits({
           attachmentsLength,
           executionLength: estimatedExecutionPayloadLength,
@@ -74,15 +74,15 @@ export async function toolboxHandler(
     });
     const runResult = await this.pluginRunner.runPlugin({
       id: callID,
-      name: targetPluginFunction.openaiSpec.name,
+      name: targetPluginFunction.openaiSpec!.name,
       code: handleFunctionNameParamsResult.code,
       params: JSON.stringify(handleFunctionNameParamsResult.params),
       userSettings: {},
       libraries,
       authorizedResources: {
         attachments,
-        libraryCode: libraries.map(({ code }: any) => code).join("\n;\n"),
-        libraryEntries: libraries.map(({ name, hash, code }: any) => ({
+        libraryCode: libraries.map(({ code }) => code).join("\n;\n"),
+        libraryEntries: libraries.map(({ name, hash, code }) => ({
           name,
           hash,
           length: code.length,
@@ -127,7 +127,7 @@ export async function toolboxHandler(
     }
     const files: any[] = [];
     return this._toolMessage({
-      name: targetPluginFunction.openaiSpec.name,
+      name: targetPluginFunction.openaiSpec!.name,
       callID,
       content: items,
       pluginUUID: TOOLBOX_PLUGIN.uuid,
@@ -153,7 +153,7 @@ export async function toolboxHandler(
 ${wrapToolboxSession(describeToolboxSessionResult)}`;
     }
     return this._toolErrorMessage({
-      name: targetPluginFunction.openaiSpec.name,
+      name: targetPluginFunction.openaiSpec!.name,
       callID,
       message: ErrorCodeViewResult,
       pluginUUID: TOOLBOX_PLUGIN.uuid,

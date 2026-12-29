@@ -9,9 +9,9 @@ export function describeAssignedPlugins({
   checkPluginsAvailable,
 }: {
   character: Agent;
-  installedPlugins: any;
-  responseModels: any;
-  checkPluginsAvailable: any;
+  installedPlugins: Plugin[];
+  responseModels: any[];
+  checkPluginsAvailable: boolean;
 }) {
   if (!character.isEnforceAssignedPlugins) return [];
   return Object.values(character.assignedPlugins || {})
@@ -28,13 +28,13 @@ export function describeAssignedPlugins({
         matchingInstalledPlugin?.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL";
       const unsupportedModelNames = matchingInstalledPlugin
         ? responseModels
-            .filter((responseModel: any) => {
+            .filter((responseModel) => {
               const isProviderTool = (responseModel.providerTools || []).includes(
                 matchingInstalledPlugin.providerToolID,
               );
               return !responseModel.pluginSupported || (isProviderToolPlugin && !isProviderTool);
             })
-            .map((responseModel: any) => responseModel.title || responseModel.id)
+            .map((responseModel) => responseModel.title || responseModel.id)
             .join(", ")
         : "";
       const available =

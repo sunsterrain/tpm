@@ -7,9 +7,9 @@ export function useRecoveryCodesListener({
   currentUserID,
   onCodes,
 }: {
-  sessionUserID: any;
-  currentUserID: any;
-  onCodes: (...args: any[]) => any;
+  sessionUserID: string;
+  currentUserID: string;
+  onCodes: (recoveryCodesEvent: any) => void;
 }) {
   useEffect(() => {
     const handleRecoveryCodes = (recoveryCodesEvent: any) => {

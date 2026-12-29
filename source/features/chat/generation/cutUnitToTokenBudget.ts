@@ -1,14 +1,15 @@
+import type { Message } from "../../../shared/types";
 import type { ContentPart } from "../../../shared/types";
 import { getTextParts } from "./contextWindowTruncationHelpers.ts";
 import { cutMessageText } from "./cutMessageText.ts";
 
-function getCharacterLimits({ lengths, totalBudget }: { lengths: any; totalBudget: any }) {
+function getCharacterLimits({ lengths, totalBudget }: { lengths: number[]; totalBudget: number }) {
   const allottedLengths = Array(lengths.length);
   let remainingBudget = totalBudget;
   const indexesByLength = lengths
-    .map((length: any, index: number) => index)
-    .sort((left: any, right: any) => lengths[left] - lengths[right]);
-  indexesByLength.forEach((item: any, index: number) => {
+    .map((length, index: number) => index)
+    .sort((left, right) => lengths[left] - lengths[right]);
+  indexesByLength.forEach((item, index: number) => {
     const fairShare = Math.floor(remainingBudget / (indexesByLength.length - index));
     const allottedLength = Math.min(lengths[item], fairShare);
     allottedLengths[item] = allottedLength;
@@ -17,7 +18,7 @@ function getCharacterLimits({ lengths, totalBudget }: { lengths: any; totalBudge
   return allottedLengths;
 }
 
-function getSafeLength({ text, maxCharacters }: { text: string; maxCharacters: any }) {
+function getSafeLength({ text, maxCharacters }: { text: string; maxCharacters: number }) {
   if (text.length <= maxCharacters) return text.length;
   const cutIndex = Math.max(0, maxCharacters);
   const lastCharCode = text.charCodeAt(cutIndex - 1);
@@ -32,17 +33,17 @@ export const cutUnitToTokenBudget = ({
   countUnitTokens,
   keepsShortTexts,
 }: {
-  unitMessages: any;
+  unitMessages: Message[];
   unitTokens: any;
   tokenBudget: any;
   shouldCutMessage: (...args: any[]) => any;
-  countUnitTokens: any;
-  keepsShortTexts: any;
+  countUnitTokens: (emptyMessages: Record<string, any>[]) => any;
+  keepsShortTexts: boolean;
 }) => {
-  const textSlotsByMessage = unitMessages.map((unitMessage: any) => {
+  const textSlotsByMessage = unitMessages.map((unitMessage) => {
     if (!shouldCutMessage(unitMessage)) return [];
     const matchingTextParts = getTextParts(unitMessage).filter(
-      (textPart: any) => !keepsShortTexts || textPart.text.length > 256,
+      (textPart) => !keepsShortTexts || textPart.text.length > 256,
     );
     return matchingTextParts.length &&
       countUnitTokens([
@@ -55,19 +56,19 @@ export const cutUnitToTokenBudget = ({
       ? matchingTextParts
       : [];
   });
-  const textLengths = textSlotsByMessage.flat().map((item: any) => item.text.length);
-  const total = textLengths.reduce((accumulator: any, item: any) => accumulator + item, 0);
+  const textLengths = textSlotsByMessage.flat().map((item) => item.text.length);
+  const total = textLengths.reduce((accumulator, item) => accumulator + item, 0);
   if (total === 0) return unitMessages;
-  const truncateToBudget = (totalBudget: any) => {
+  const truncateToBudget = (totalBudget: number) => {
     const characterLimits = getCharacterLimits({
       lengths: textLengths,
       totalBudget,
     });
     let count = 0;
-    return unitMessages.map((unitMessage: any, index: number) => {
+    return unitMessages.map((unitMessage, index: number) => {
       const slots = textSlotsByMessage[index];
       if (!slots.length) return unitMessage;
-      const keptLengths = slots.map((slot: any) => {
+      const keptLengths = slots.map((slot) => {
         const safeLength = getSafeLength({
           text: slot.text,
           maxCharacters: characterLimits[count],

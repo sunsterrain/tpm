@@ -4,7 +4,7 @@ import SharedLocaleCookieUtilities from "./SharedLocaleCookieUtilities.ts";
 import { isOwnAppUrl } from "../services/browser/RuntimeEnvironment.ts";
 
 const isOwnOrigin = () => isOwnAppUrl(window.location.origin);
-export const syncSiteLocaleCookie = (siteLocale: any) => {
+export const syncSiteLocaleCookie = (siteLocale: string) => {
   const savedLocale = Cookies.get(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE);
   if (
     savedLocale === siteLocale ||
@@ -16,7 +16,7 @@ export const syncSiteLocaleCookie = (siteLocale: any) => {
   }
 };
 
-export const setSharedLocaleCookie = (sharedLocaleCookie: any) => {
+export const setSharedLocaleCookie = (sharedLocaleCookie: string) => {
   const sharedLocale = SharedLocaleCookieUtilities.toSharedLocale(sharedLocaleCookie);
   if (
     sharedLocale &&
@@ -55,7 +55,7 @@ export const detectBrowserLocale = () => {
   return SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
 };
 
-export const resolveStoredLocale = () => {
+export const resolveStoredLocale = (): string | undefined => {
   const hostLocale = Cookies.get(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE);
   return isOwnOrigin()
     ? SharedLocaleCookieUtilities.resolveLocaleChoice({
@@ -65,7 +65,7 @@ export const resolveStoredLocale = () => {
     : hostLocale;
 };
 
-export const setLocaleCookies = (sharedLocaleCookie: any) => {
+export const setLocaleCookies = (sharedLocaleCookie: string) => {
   syncSiteLocaleCookie(sharedLocaleCookie);
   setSharedLocaleCookie(sharedLocaleCookie);
 };

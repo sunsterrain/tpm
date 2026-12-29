@@ -1,4 +1,4 @@
-export const reviewAvatarPositions = {
+export const reviewAvatarPositions: Record<string, any> = {
   AaronAgostini: [0, 0],
   AdamDerstine: [1, 0],
   AlanRistic: [2, 0],

@@ -1,4 +1,4 @@
-const DeepSeekModels: any[] = [
+const DeepSeekModels = [
   {
     id: "deepseek/deepseek-flash",
     providerID: "deepseek",

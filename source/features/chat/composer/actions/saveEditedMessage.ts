@@ -1,3 +1,4 @@
+import type { Dispatch } from "react";
 import type { ContentPart, Message } from "../../../../shared/types";
 import { replaceFirstTextPart } from "../../generation/replaceFirstTextPart.ts";
 import {
@@ -17,20 +18,20 @@ export async function saveEditedMessage(
     setEditingIndex,
     setDraftAttachments,
   }: {
-    persistMessages: (...args: any[]) => any;
-    regenerateFromMessage: any;
+    persistMessages: (nextMessages: Message[]) => void;
+    regenerateFromMessage: (value: { index: number; updatedContent: any }) => void;
     chatController: any;
-    handleMessageContentUpdate: (...args: any[]) => any;
+    handleMessageContentUpdate: (content: string | ((previousContent: any) => any) | null | undefined) => void;
     messages: Message[];
-    setEditingIndex: (value: any) => void;
-    setDraftAttachments: (value: any) => void;
+    setEditingIndex: (value: number) => void;
+    setDraftAttachments: Dispatch<any>;
   },
   {
     editingIndex,
     content,
     attachmentFiles = [],
     regenerate = false,
-  }: { editingIndex: number; content: any; attachmentFiles?: any; regenerate?: boolean },
+  }: { editingIndex: number; content: any; attachmentFiles?: any[]; regenerate?: boolean },
 ) {
   let updatedContent;
   const messagesCopy: any[] = [...messages];
@@ -39,7 +40,7 @@ export async function saveEditedMessage(
     updatedContent = replaceFirstTextPart(item.content, content);
   else {
     const newAttachments: any[] = [];
-    const attachmentParts = attachmentFiles.map((attachmentFile: any) => {
+    const attachmentParts = attachmentFiles.map((attachmentFile) => {
       const existingPart = item.content?.find?.(
         (part: ContentPart) =>
           part === attachmentFile || (attachmentFile.id && part.id === attachmentFile.id),

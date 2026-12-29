@@ -8,6 +8,7 @@ import {
 import { fetchWithTimeout } from "../../services/storage/ChatStorage.ts";
 import { getDeviceInstanceName } from "../../shared/utils/browser.ts";
 import * as jose from "jose";
+import type { LicensePayload } from "../../shared/types";
 
 export const publicKeyBytes = [
   76, 83, 48, 116, 76, 83, 49, 67, 82, 85, 100, 74, 84, 105, 66, 81, 86, 85, 74, 77, 83, 85, 77,
@@ -60,7 +61,7 @@ export const publicKeyBytes = [
 ];
 
 export const verifyLicenseToken = async (
-  licenseToken: any,
+  licenseToken: string | Uint8Array<ArrayBufferLike>,
   { expiredTokenGraceSeconds = 0 }: { expiredTokenGraceSeconds?: number } = {},
 ) => {
   const textDecoder = new TextDecoder();
@@ -142,7 +143,7 @@ export async function requestLicenseActivation({
   );
 }
 
-export const hasPlanFeature = (featureName: any, licensePayload: any) =>
+export const hasPlanFeature = (featureName: string, licensePayload: LicensePayload) =>
   (
     ({
       basic: ["share", "premiumCharacters", "fillContentWithAI", "uploadDocuments"],

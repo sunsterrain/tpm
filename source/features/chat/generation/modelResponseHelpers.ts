@@ -20,7 +20,7 @@ export const redactBodyObject = (parsed: any) => {
   return result;
 };
 
-export function normalizeJSONValue(json: Record<string, any>, jsonKey: any) {
+export function normalizeJSONValue(json: Record<string, any>, jsonKey: string) {
   if (json && typeof json.toJSON == "function") {
     json = json.toJSON(jsonKey);
   }
@@ -30,7 +30,7 @@ export function normalizeJSONValue(json: Record<string, any>, jsonKey: any) {
 
 const INSTALLED_PLUGINS_STORAGE_KEY = "TM_useInstalledPlugins";
 const PLUGINS_UPDATED_EVENT = "update-user-installed-plugins";
-export const skillPluginNeedsBlobHydration = async (skillPlugin: any) => {
+export const skillPluginNeedsBlobHydration = async (skillPlugin: Plugin) => {
   if (!isSkillPlugin(skillPlugin)) return false;
   const sync = skillPlugin?.skill?.sync;
   if (!sync?.url) return false;
@@ -50,7 +50,7 @@ const getFetchableSkillSyncUrl = async (sync: any) => {
   }
 };
 
-export const hydrateSkillPluginBlob = async (skillPlugin: any) => {
+export const hydrateSkillPluginBlob = async (skillPlugin: Plugin) => {
   if (!(await skillPluginNeedsBlobHydration(skillPlugin))) return skillPlugin;
   const fetchableSkillSyncUrl = await getFetchableSkillSyncUrl(skillPlugin.skill!.sync);
   if (!fetchableSkillSyncUrl) {

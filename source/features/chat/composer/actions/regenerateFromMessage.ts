@@ -14,7 +14,7 @@ export function regenerateFromMessage(
     messages,
     activeModelParameters,
   }: {
-    persistMessages: (...args: any[]) => any;
+    persistMessages: (nextMessages: any) => void;
     requestMultiResponses: (...args: any[]) => any;
     getMainResponse: (...args: any[]) => any;
     loading: boolean;

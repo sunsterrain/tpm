@@ -8,3 +8,5 @@ export type * from "./agent";
 export type * from "./chat";
 export type * from "./generation";
 export type * from "./settings";
+export type * from "./account";
+export type * from "./i18n";

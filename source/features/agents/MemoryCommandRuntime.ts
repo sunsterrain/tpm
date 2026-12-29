@@ -7,6 +7,7 @@ import {
   getMemoryTitleAndDescription,
   filterMemoriesByScopes,
 } from "./memoryCommandRuntimeHelpers.ts";
+import type { MemorySettings } from "../../shared/types";
 
 const MAX_MEMORY_OUTPUT_LENGTH = 4000;
 export const MEMORY_COMMAND_FUNCTION_ID = "fn_memory_cmd";
@@ -39,7 +40,7 @@ export const loadMemoriesForScopes = async ({
   getMemoriesByEntity: (...args: any[]) => any;
   scopes: any[];
 }) => {
-  const items: any[] = [];
+  const items = [];
   for (const { scope, entityID } of scopes) {
     const memoriesByEntity = await getMemoriesByEntity({
       entity: scope,
@@ -68,11 +69,11 @@ const updateMemory = ({
   scope,
   entityID,
 }: {
-  store: any;
+  store: any[];
   id: string;
-  detail: any;
+  detail: string;
   scope?: any;
-  entityID?: any;
+  entityID?: string;
 }) => {
   const clonedMemoryList = cloneMemoryList(store);
   const storedMemory = findStoredMemory({
@@ -99,7 +100,7 @@ const updateMemory = ({
   };
 };
 
-export const removeMemory = ({ store, id }: { store: any; id: string }) => {
+export const removeMemory = ({ store, id }: { store: any[] | boolean; id: string }) => {
   const clonedStore = cloneMemoryList(store);
   const storedMemory = findStoredMemory({
     store: clonedStore,
@@ -117,9 +118,9 @@ export const removeMemory = ({ store, id }: { store: any; id: string }) => {
 };
 
 const MEMORY_SCOPES = ["agent", "project", "global"];
-export const getAllowedMemoryScopes = (memoryScopes: any) => {
+export const getAllowedMemoryScopes = (memoryScopes: any[]) => {
   const availableScopes = new Set(
-    (memoryScopes || []).map((memoryScope: any) => memoryScope.scope),
+    (memoryScopes || []).map((memoryScope) => memoryScope.scope),
   );
   return MEMORY_SCOPES.filter((item) => availableScopes.has(item));
 };
@@ -129,11 +130,11 @@ export const getMemoryScopes = ({
   character,
   project,
 }: {
-  memorySettings: any;
+  memorySettings: MemorySettings;
   character: Agent;
   project: any;
 }) => {
-  const scopes: any[] = [];
+  const scopes = [];
   if (memorySettings?.enableGlobal) {
     scopes.push({
       scope: "global",
@@ -155,7 +156,7 @@ export const getMemoryScopes = ({
   return scopes;
 };
 
-export const upsertMemory = ({ store, memory }: { store: any; memory: any }) => {
+export const upsertMemory = ({ store, memory }: { store: boolean; memory: any }) => {
   const clonedStore = cloneMemoryList(store);
   const index = clonedStore.findIndex((item: any) => item.id === memory.id);
   const updatedMemory = {
@@ -236,16 +237,16 @@ function buildMemoryIndex({
   scopes,
   budget = MAX_MEMORY_OUTPUT_LENGTH,
 }: {
-  store: any;
-  scopes: any[];
-  budget?: any;
+  store: any[];
+  scopes: string[];
+  budget?: number;
 }) {
   const scopedMemories = filterMemoriesByScopes({
     store,
     scopes,
   })
     .sort(
-      (left: any, right: any) =>
+      (left, right) =>
         Number(new Date(right.updatedAt)) - Number(new Date(left.updatedAt)),
     )
     .map(formatMemoryIndexLine);
@@ -267,7 +268,7 @@ function buildMemoryIndex({
   return output;
 }
 
-export const buildMemoryScopesPrompt = ({ store, scopes }: { store: any; scopes: any[] }) => {
+export const buildMemoryScopesPrompt = ({ store, scopes }: { store: any; scopes: string[] }) => {
   if (!scopes || scopes.length === 0) return "";
   const allowedMemoryScopes = getAllowedMemoryScopes(scopes);
   const hasAgent = allowedMemoryScopes.includes("agent");
@@ -398,7 +399,7 @@ export const createMemoryPlugin = ({ allowedScopes }: { allowedScopes: any }) =>
   ],
 });
 
-function applyMemoryEdits({ detail, edits }: { detail: any; edits: any }) {
+function applyMemoryEdits({ detail, edits }: { detail: any; edits: any[] }) {
   if (!Array.isArray(edits) || edits.length === 0)
     throw Error("`edits` must be a non-empty array of {oldText, newText} objects.");
   let editedDetail = detail;
@@ -426,7 +427,13 @@ function applyMemoryEdits({ detail, edits }: { detail: any; edits: any }) {
   return editedDetail;
 }
 
-function readMemoryLines({ store, params }: { store: any; params: Record<string, any> }) {
+function readMemoryLines({
+  store,
+  params,
+}: {
+  store: boolean | any[];
+  params: Record<string, any>;
+}) {
   const storedMemory = findStoredMemory({
     store,
     id: params.id,
@@ -463,11 +470,11 @@ export const runMemoryCommand: any = ({
   agentID,
   projectID,
 }: {
-  store: any;
+  store: any[];
   params: Record<string, any>;
-  scopes: any[];
-  allowedScopes: any;
-  sourceChatID: any;
+  scopes: string[];
+  allowedScopes: any[];
+  sourceChatID: string;
   agentID: string;
   projectID: string;
 }) => {

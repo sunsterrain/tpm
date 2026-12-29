@@ -19,7 +19,7 @@ export function useCharacterVersions(editingCharacter: any) {
       }: {
         characterID: string;
         versionData: any;
-        revertedFromID: any;
+        revertedFromID: string;
       }) => {
         const versions = await getAppStorage().get("CHARACTER_VERSIONS_" + characterID);
         const nextVersions = [
@@ -50,7 +50,7 @@ export function useCharacterVersions(editingCharacter: any) {
     [characterVersions],
   );
   const updateItems = useCallback(
-    async (editingCharacterID: any) => {
+    async (editingCharacterID: string) => {
       setCharacterVersions(await getCharacterVersions(editingCharacterID));
     },
     [getCharacterVersions],

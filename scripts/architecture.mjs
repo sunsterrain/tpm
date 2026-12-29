@@ -28,28 +28,31 @@ export function analyse(sourceDir = "source") {
   const known = new Set(files);
   const resolve = (from, spec) => {
     const base = path.normalize(path.join(path.dirname(from), spec));
-    return [base, ...[".jsx", ".js", ".tsx", ".ts", "/index.js", "/index.jsx", "/index.ts"].map((end) => base + end)].find((name) => known.has(name));
+    return [base, ...[".jsx", ".js", ".tsx", ".ts", "/index.js", "/index.jsx", "/index.tsx", "/index.ts"].map((end) => base + end)].find((name) => known.has(name));
   };
   const modules = new Map();
   const calls = [];
   for (const file of files) {
     const code = fs.readFileSync(path.join(root, file), "utf8");
-    const info = { deps: new Set(), importers: new Set(), lines: code.split("\n").length, jsx: false, reExports: 0, factories: [], forwarded: 0 };
-    const link = (spec) => {
+    const info = { deps: new Set(), runtimeDeps: new Set(), importers: new Set(), lines: code.split("\n").length, jsx: false, reExports: 0, factories: [], forwarded: 0 };
+    // `import type` is erased before the code runs, so it cannot make a loop. The import rules still apply to it.
+    const link = (spec, kind) => {
       const target = spec?.startsWith?.(".") && resolve(file, spec);
-      if (target) info.deps.add(target);
+      if (!target) return;
+      info.deps.add(target);
+      if (kind !== "type") info.runtimeDeps.add(target);
     };
     const ast = parse(code, { sourceType: "module", plugins: ["jsx", ...(/\.tsx?$/.test(file) ? ["typescript"] : [])] });
     traverse(ast, {
-      ImportDeclaration: ({ node }) => link(node.source.value),
+      ImportDeclaration: ({ node }) => link(node.source.value, node.importKind),
       ExportNamedDeclaration: ({ node }) => {
         if (node.source) {
-          link(node.source.value);
+          link(node.source.value, node.exportKind);
           info.reExports++;
         }
       },
       ExportAllDeclaration: ({ node }) => {
-        link(node.source.value);
+        link(node.source.value, node.exportKind);
         info.reExports++;
       },
       CallExpression: ({ node }) => node.callee.type === "Import" && link(node.arguments[0].value),
@@ -87,7 +90,7 @@ export function analyse(sourceDir = "source") {
     low.set(file, index.get(file));
     stack.push(file);
     active.add(file);
-    for (const dep of modules.get(file).deps) {
+    for (const dep of modules.get(file).runtimeDeps) {
       if (!index.has(dep)) {
         visit(dep);
         low.set(file, Math.min(low.get(file), low.get(dep)));

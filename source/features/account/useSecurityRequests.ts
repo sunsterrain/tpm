@@ -1,8 +1,9 @@
-import type { Message } from "../../shared/types";
+import type { Message, Translate } from "../../shared/types";
 import { nextRequestID, setPendingUserID, releasePending } from "./recoveryCodesRequestState.ts";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
-import { getMfaErrorMessage } from "../authentication/MfaVerificationForm.jsx";
+import { getMfaErrorMessage } from "../authentication/MfaVerificationForm.tsx";
 import { toast } from "react-hot-toast";
+import type { ReactElement, Dispatch, SetStateAction } from "react";
 
 /** The requests behind the buttons of the security screens. */
 export function useSecurityRequests({
@@ -21,18 +22,18 @@ export function useSecurityRequests({
   json,
   passkey,
 }: {
-  setError: (value: any) => void;
-  showSecurityView: (...args: any[]) => any;
+  setError: Dispatch<any>;
+  showSecurityView: (nextView: string) => void;
   isCurrentUserReady: boolean;
-  setLoading: (value: any) => void;
-  sessionUserID: any;
-  refreshStatus: (...args: any[]) => any;
-  deliverRecoveryCodes: any;
-  entryName: any;
-  setCodes: (value: any) => void;
-  translate: (...args: any[]) => any;
-  setPasskey: (value: any) => void;
-  setNeedsProof: (value: any) => void;
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  sessionUserID: string;
+  refreshStatus: () => Promise<void>;
+  deliverRecoveryCodes: (value: { requestID: number; codes: any; entryName: string }) => boolean;
+  entryName: string;
+  setCodes: Dispatch<any>;
+  translate: Translate;
+  setPasskey: (value: boolean | null) => void;
+  setNeedsProof: Dispatch<SetStateAction<boolean>>;
   json: Record<string, any>;
   passkey: any;
 }) {
@@ -109,12 +110,16 @@ export function useSecurityRequests({
         }),
       );
   };
-  const openPasskeyView = ({ nextView, passkey }: { nextView: string; passkey: any }) => {
+  const openPasskeyView = ({ nextView, passkey }: { nextView: string; passkey: boolean }) => {
     setPasskey(passkey || null);
     setNeedsProof(!json?.canChangePasskeysWithoutCode);
     handleUpdateState(nextView);
   };
-  const showOverviewWithMessage = async ({ message }: { message: any }) => {
+  const showOverviewWithMessage = async ({
+    message,
+  }: {
+    message: string | ReactElement | ((arg: any) => string | ReactElement | null);
+  }) => {
     toast.success(message);
     setLoading(true);
     await refreshStatus();
@@ -136,7 +141,7 @@ export function useSecurityRequests({
     setPasskey(null);
     return true;
   };
-  const renamePasskey = async ({ name }: { name: any }) => {
+  const renamePasskey = async ({ name }: { name: string }) => {
     setLoading(true);
     setError(null);
     const { ok, json } = await requestMfaEndpoint({

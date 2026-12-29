@@ -10,10 +10,10 @@ export function createClaudeThinkingTransformers({
   maxOutputTokens,
   thinkingOptions,
 }: {
-  thinkingSupported: boolean;
-  reasoningEffort: string;
+  thinkingSupported: string | boolean | undefined;
+  reasoningEffort: any;
   maxOutputTokens: any;
-  thinkingOptions: Record<string, any>;
+  thinkingOptions: Record<string, any> | undefined;
 }) {
   return {
     claudeThinkingBudget: () => {
@@ -49,7 +49,7 @@ export function createClaudeThinkingTransformers({
     claudeThinkingAdaptive: ({ parameterDefinition }: { parameterDefinition: any }) => {
       if (!thinkingSupported) return null;
       const parameterDefinitionOptions = parameterDefinition?.options;
-      let supportedEffort: any = reasoningEffort;
+      let supportedEffort = reasoningEffort;
       if (
         Array.isArray(parameterDefinitionOptions) &&
         !parameterDefinitionOptions.includes(reasoningEffort)

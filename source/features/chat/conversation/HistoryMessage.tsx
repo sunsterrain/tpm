@@ -1,0 +1,168 @@
+import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.tsx";
+import { ConversationMessages } from "./blocks/ConversationMessages.tsx";
+import { isHtmlOrMarkdownToolMessage } from "./messages.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import type { Message, Plugin } from "../../../shared/types";
+
+interface HistoryMessageProps {
+  isTmMultiResponses: boolean;
+  visibleActions: string[];
+  showAvatar: boolean | undefined;
+  renderOnly: string;
+  isStreaming: boolean;
+  isActivityPart: boolean;
+  suppressAvatar: boolean;
+  index: number;
+  message: Message;
+  responseID: string | undefined;
+  indexInGroup: any;
+  messageCharacter: any;
+  fontSize: string;
+  handlePinArtifact: (value: string) => void;
+  contentWidth: string | number;
+  groupUUID: string;
+  showThinkingBlock: boolean;
+  handleResponseSelected: (value: { messageUUID: string; selected: boolean }) => void;
+  history: any;
+}
+
+/** One message, or one part of it, as shown in the conversation. */
+export function HistoryMessage({
+  isTmMultiResponses,
+  visibleActions,
+  showAvatar,
+  renderOnly,
+  isStreaming,
+  isActivityPart,
+  suppressAvatar,
+  index,
+  message,
+  responseID,
+  indexInGroup,
+  messageCharacter,
+  fontSize,
+  handlePinArtifact,
+  contentWidth,
+  groupUUID,
+  showThinkingBlock,
+  handleResponseSelected,
+  history,
+}: HistoryMessageProps) {
+  const {
+    editingIndex,
+    renderAvatar,
+    modelInfo,
+    lookupPluginByCallParam,
+    allPlugins,
+    onWebSearchSourcesClick,
+    onDeleteMessage,
+    onEditMessage,
+    onForkChat,
+    showPlayButton,
+    onSpeechSettingClick,
+    audioEnabled,
+    onPinMessage,
+    artifactsPinned,
+    selectArtifact,
+    artifactVersions,
+    onShareArtifact,
+    onToolCallClick,
+    getToolResultMessage,
+    onRegenerateResponseMessage,
+    onRegenerateMessage,
+    onSetMessageThreadIndex,
+    loading,
+    showKnowledgeBaseResults,
+    showOpenInCodePen,
+    chatFeatures,
+    onExcludeFromContext,
+    selectMode,
+    selectedMessageUUIDs,
+    onToggleSelectMode,
+  } = history;
+  return (
+    <ArtifactErrorBoundary>
+      <ConversationMessages
+        onlyShowActions={isTmMultiResponses ? visibleActions : undefined}
+        showAvatar={showAvatar}
+        renderOnlyPart={renderOnly}
+        showActions={!isStreaming && !isActivityPart && undefined}
+        invisibleAvatar={suppressAvatar}
+        index={index}
+        isEditting={!isStreaming && index === editingIndex}
+        renderAvatar={renderAvatar}
+        modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
+        lookupPluginByCallParam={lookupPluginByCallParam}
+        functionInfo={
+          message.function_call || message.role === "function"
+            ? allPlugins.find(
+                (plugin: Plugin) =>
+                  plugin.id === message.function_call?.name || plugin.id === message.name,
+              )
+            : null
+        }
+        message={message}
+        onWebSearchSourcesClick={onWebSearchSourcesClick}
+        onDeleteMessage={onDeleteMessage}
+        onEditMessage={onEditMessage}
+        onForkChat={
+          isTmMultiResponses
+            ? (messageIndex: number, scrollOptions: any) =>
+                onForkChat(messageIndex, {
+                  ...scrollOptions,
+                  responseID,
+                  responseMessageIndex: indexInGroup,
+                })
+            : onForkChat
+        }
+        defaultShowAudio={
+          !isStreaming &&
+          !isActivityPart &&
+          (showPlayButton ||
+            (messageCharacter?.isEnforceSpeechSettings &&
+              messageCharacter?.speechSettings?.autoSpeech))
+        }
+        onSpeechSettingClick={
+          messageCharacter?.isEnforceSpeechSettings ? null : onSpeechSettingClick
+        }
+        speechSettings={messageCharacter?.speechSettings}
+        audioEnabled={audioEnabled}
+        fontSize={fontSize}
+        onPinMessage={onPinMessage}
+        isPinned={message.isPinned}
+        artifactsPinned={artifactsPinned && isHtmlOrMarkdownToolMessage(message)}
+        onPinArtifact={handlePinArtifact}
+        onArtifactSelect={selectArtifact}
+        artifactVersion={artifactVersions.get(message.uuid)}
+        showPinArtifact={!isStreaming}
+        onShareArtifact={onShareArtifact}
+        onToolCallClick={onToolCallClick}
+        getToolResultMessage={getToolResultMessage}
+        contentWidth={contentWidth}
+        onRegenerateMessage={
+          isTmMultiResponses
+            ? responseID
+              ? (response) =>
+                  onRegenerateResponseMessage({
+                    messageUUID: groupUUID,
+                    responseID,
+                    responseMessageUUID: response.uuid,
+                  })
+              : undefined
+            : onRegenerateMessage
+        }
+        onSetMessageThreadIndex={onSetMessageThreadIndex}
+        disabled={!isStreaming && loading}
+        showKnowledgeBaseResults={showKnowledgeBaseResults}
+        showOpenInCodePen={showOpenInCodePen}
+        showThinkingBlock={showThinkingBlock}
+        showContextSummary={isChatFeatureEnabled("showContextSummary", chatFeatures)}
+        changeExcludeContextStatus={onExcludeFromContext}
+        selectMode={!isStreaming && selectMode}
+        responseSelected={selectedMessageUUIDs.has(message.uuid)}
+        onResponseSelected={handleResponseSelected}
+        onToggleSelectMode={onToggleSelectMode}
+      />
+    </ArtifactErrorBoundary>
+  );
+}

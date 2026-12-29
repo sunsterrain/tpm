@@ -1,8 +1,12 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import { getMessageText } from "../../conversation/messageText.ts";
 import { v4 as uuidv4 } from "uuid";
 
 /** Adds the next message the user queued while the reply was running, after the chosen delay. */
-export async function sendNextQueuedMessage(generator: any, queueDelaySeconds: number) {
+export async function sendNextQueuedMessage(
+  generator: ModelResponseGenerator,
+  queueDelaySeconds: number,
+) {
   const message = {
     ...generator.remainingQueuedMessages.shift(),
     uuid: uuidv4(),

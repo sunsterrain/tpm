@@ -1,26 +1,27 @@
-import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.jsx";
-import { UserGroupIcon } from "../../shared/icons/UserGroupIcon.jsx";
-import { BookIcon } from "../../shared/icons/BookIcon.jsx";
-import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.jsx";
-import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
+import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.tsx";
+import { UserGroupIcon } from "../../shared/icons/UserGroupIcon.tsx";
+import { BookIcon } from "../../shared/icons/BookIcon.tsx";
+import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.tsx";
+import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.tsx";
 
-import { BlocksIcon } from "../../shared/icons/BlocksIcon.jsx";
-import { ProcessorChipIcon } from "../../shared/icons/ProcessorChipIcon.jsx";
-import { NetworkNodesIcon } from "../../shared/icons/NetworkNodesIcon.jsx";
-import { NetworkNodesFilledIcon } from "../../shared/icons/NetworkNodesFilledIcon.jsx";
-import { UserGroupFilledIcon } from "../../shared/icons/UserGroupFilledIcon.jsx";
-import { GearIcon } from "../../shared/icons/GearIcon.jsx";
-import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.jsx";
-import { ChipIcon } from "../providers/ChipIcon.jsx";
+import { BlocksIcon } from "../../shared/icons/BlocksIcon.tsx";
+import { ProcessorChipIcon } from "../../shared/icons/ProcessorChipIcon.tsx";
+import { NetworkNodesIcon } from "../../shared/icons/NetworkNodesIcon.tsx";
+import { NetworkNodesFilledIcon } from "../../shared/icons/NetworkNodesFilledIcon.tsx";
+import { UserGroupFilledIcon } from "../../shared/icons/UserGroupFilledIcon.tsx";
+import { GearIcon } from "../../shared/icons/GearIcon.tsx";
+import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.tsx";
+import { ChipIcon } from "../providers/ChipIcon.tsx";
 
-import { BookmarkBookFilledIcon } from "../../shared/icons/BookmarkBookFilledIcon.jsx";
-import { ChatBubbleDotsIcon } from "../../shared/icons/ChatBubbleDotsIcon.jsx";
-import { RobotChatIcon } from "../../shared/icons/RobotChatIcon.jsx";
-import { BookmarkBookIcon } from "../../shared/icons/BookmarkBookIcon.jsx";
-import { PlusIcon } from "../../shared/icons/PlusIcon.jsx";
+import { BookmarkBookFilledIcon } from "../../shared/icons/BookmarkBookFilledIcon.tsx";
+import { ChatBubbleDotsIcon } from "../../shared/icons/ChatBubbleDotsIcon.tsx";
+import { RobotChatIcon } from "../../shared/icons/RobotChatIcon.tsx";
+import { BookmarkBookIcon } from "../../shared/icons/BookmarkBookIcon.tsx";
+import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { i18n as CoreI18n } from "@lingui/core";
-import { ChatBubbleIcon } from "../../shared/icons/ChatBubbleIcon.jsx";
+import { ChatBubbleIcon } from "../../shared/icons/ChatBubbleIcon.tsx";
+import type { HostConfig } from "../../shared/types";
 
 /** The tabs of the workspace bar that this workspace and this user can see, in order. */
 export function getWorkspaceTabs({
@@ -40,21 +41,21 @@ export function getWorkspaceTabs({
   onClickTeams,
   onClickSettings,
 }: {
-  expandedMode: any;
+  expandedMode: boolean;
   currentTab: string;
-  hostConfig: any;
-  showAgentsTab: any;
-  onNewChatRequested: (...args: any[]) => any;
+  hostConfig: HostConfig;
+  showAgentsTab: boolean;
+  onNewChatRequested: () => void;
   onOpenSidebar: (...args: any[]) => any;
   onClickChat: (...args: any[]) => any;
-  setOpenCharacterList: (value: any) => void;
-  setOpenPrompts: (value: any) => void;
+  setOpenCharacterList: (value: boolean) => void;
+  setOpenPrompts: (value: boolean) => void;
   openPluginsSettings: (...args: any[]) => any;
-  setOpenGlobalModelSettings: (value: any) => void;
-  onClickFiles: (...args: any[]) => any;
-  onClickMemories: (...args: any[]) => any;
-  onClickTeams: (...args: any[]) => any;
-  onClickSettings: (...args: any[]) => any;
+  setOpenGlobalModelSettings: (value: boolean) => void;
+  onClickFiles: () => void;
+  onClickMemories: () => void;
+  onClickTeams: () => void;
+  onClickSettings: () => void;
 }) {
   const isMemoryEnabled = isChatFeatureEnabled("useMemory", hostConfig.chatFeatures);
   return [

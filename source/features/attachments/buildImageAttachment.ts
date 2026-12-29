@@ -12,14 +12,14 @@ export const buildImageAttachment = ({
   includeFullText,
 }: {
   id?: string;
-  name: any;
-  type: any;
+  name: string;
+  type: string;
   size?: number;
-  base64: any;
-  localBlobID?: any;
+  base64: string;
+  localBlobID?: string;
   width?: number;
   height?: number;
-  includeFullText?: any;
+  includeFullText?: boolean;
 }) => ({
   id: id || uuidv4(),
   type: "tm_image_file",

@@ -1,3 +1,4 @@
+import type { Translate } from "../../shared/types";
 import { useRef, useState, useCallback, useEffect } from "react";
 import {
   INITIAL_VIEW,
@@ -13,12 +14,12 @@ export function useImageViewerGestures({
   alt,
   translate,
 }: {
-  name: any;
-  alt: any;
-  translate: (...args: any[]) => any;
+  name: string | undefined;
+  alt: string;
+  translate: Translate;
 }) {
-  const divRef = useRef<any>(null);
-  const imgRef = useRef<any>(null);
+  const divRef = useRef<HTMLDivElement>(null!);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const pointersRef = useRef(new Map<any, any>());
   const gestureRef = useRef<any>(null);
   const lastTapRef = useRef<any>(null);
@@ -43,27 +44,30 @@ export function useImageViewerGestures({
       y: clientY - rect.top - rect.height / 2,
     };
   }, []);
-  const applyView = useCallback(({ nextView, animated }: { nextView: any; animated: any }) => {
-    const stage = divRef.current;
-    const img = imgRef.current;
-    if (stage && img) {
-      setIsAnimating(animated);
-      setView(
-        clampPan({
-          view: nextView,
-          imageSize: {
-            width: img.offsetWidth,
-            height: img.offsetHeight,
-          },
-          stageSize: {
-            width: stage.clientWidth,
-            height: stage.clientHeight,
-          },
-        }),
-      );
-    }
-  }, []);
-  const zoomBy = useCallback((scale: any) => {
+  const applyView = useCallback(
+    ({ nextView, animated }: { nextView: ReturnType<typeof zoomAtPoint>; animated: boolean }) => {
+      const stage = divRef.current;
+      const img = imgRef.current;
+      if (stage && img) {
+        setIsAnimating(animated);
+        setView(
+          clampPan({
+            view: nextView,
+            imageSize: {
+              width: img.offsetWidth,
+              height: img.offsetHeight,
+            },
+            stageSize: {
+              width: stage.clientWidth,
+              height: stage.clientHeight,
+            },
+          }),
+        );
+      }
+    },
+    [],
+  );
+  const zoomBy = useCallback((scale: number) => {
     setIsAnimating(true);
     setView((view) => {
       const stage = divRef.current;
@@ -95,7 +99,7 @@ export function useImageViewerGestures({
     setView(INITIAL_VIEW);
   }, []);
   useEffect(() => {
-    const handleKeydown = (event: any) => {
+    const handleKeydown = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey || event.altKey) && imageStatus === "loaded") {
         if (event.key === "+" || event.key === "=") {
           zoomBy(1.5);

@@ -1,7 +1,8 @@
 import { useEffect } from "react";
+import type { useChatComposerState } from "./useChatComposerState.ts";
 
 /** Keeps the last message tall enough for a new prompt to scroll to the top of the chat. */
-export function useLastMessageMinHeight(composer: any) {
+export function useLastMessageMinHeight(composer: ReturnType<typeof useChatComposerState>) {
   const { chatMessagesScrollerRef, messages } = composer;
   const { composerContainerRef } = composer.composerInput;
   const { setLastMessageMinHeight } = composer.composerState;

@@ -1,3 +1,4 @@
+import type { ContentPart } from "../../../../shared/types";
 import { buildImageAttachment } from "../../../attachments/buildImageAttachment.ts";
 import { buildFileAttachment } from "../../../attachments/buildFileAttachment.ts";
 import {
@@ -21,7 +22,7 @@ export async function processToolContentBlocks(
     callID,
     pluginItem,
     source,
-  }: { content: any; callID: string; pluginItem: any; source: any },
+  }: { content: any[]; callID: string; pluginItem: any; source: any },
 ) {
   let blocks;
   let records;
@@ -36,7 +37,7 @@ export async function processToolContentBlocks(
     const extensionFromMimeType = getExtensionFromMimeType(mimeType) || "bin";
     return `mcp-output-${callID}.${extensionFromMimeType}`;
   };
-  const contentBlocks = content.map((item: any) => {
+  const contentBlocks = content.map((item) => {
     if (item.type === "text")
       return {
         type: "text",
@@ -93,7 +94,7 @@ export async function processToolContentBlocks(
       text: `[Unsupported content type: ${item.type}]`,
     };
   });
-  if (!contentBlocks.some((item: any) => ATTACHMENT_FILE_TYPES.includes(item.type)))
+  if (!contentBlocks.some((item) => ATTACHMENT_FILE_TYPES.includes(item.type)))
     return contentBlocks;
   try {
     ({ blocks, records } = await this._saveOutputAttachments({
@@ -106,7 +107,7 @@ export async function processToolContentBlocks(
       `Unable to save tool output for "${pluginItem.title}": ${error.message}`,
     );
   }
-  return blocks.flatMap((block: any) => {
+  return blocks.flatMap((block: ContentPart) => {
     const matchingRecord =
       block.type === ATTACHMENT_REF_TYPE &&
       records.find((attachmentRecord: any) => attachmentRecord.id === block.id);

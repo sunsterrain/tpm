@@ -1,3 +1,4 @@
+import type { Model } from "../../../shared/types";
 import type { Agent, Plugin } from "../../../shared/types";
 import { useLingui } from "@lingui/react";
 import { useGenerator } from "../../chat/generation/useGenerator.ts";
@@ -6,8 +7,8 @@ import { useModelToAutoFillCharacter } from "../../models/modelPreferences.ts";
 import { emptyAgentDefaults, pickRandomAvatarUrl } from "../agentsPageHelpers.ts";
 import { defaultModelParameters } from "../../models/modelDefaults.ts";
 import { DEFAULT_SPEECH_SETTINGS } from "../../settings/settingsDefaults.ts";
-import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
-import { useAgentEditorActions } from "./useAgentEditorActions.jsx";
+import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.tsx";
+import { useAgentEditorActions } from "./useAgentEditorActions.tsx";
 import { useAgentPluginChoices } from "./useAgentPluginChoices.ts";
 
 export function useAgentEditorState({
@@ -24,16 +25,16 @@ export function useAgentEditorState({
   userCategories,
 }: {
   allPlugins: Plugin[];
-  allowSelectModelAutoFill: any;
-  availableModels: any;
+  allowSelectModelAutoFill: boolean;
+  availableModels: Model[];
   character: Agent;
   isUpdating: boolean;
-  onAdd: (...args: any[]) => any;
-  onCancel: (...args: any[]) => any;
-  onUpdate: (...args: any[]) => any;
-  showModelSection: (...args: any[]) => any;
-  showUserTags: any;
-  userCategories: any;
+  onAdd: () => void;
+  onCancel: () => void;
+  onUpdate: (changes: Record<string, any>) => void;
+  showModelSection: () => any;
+  showUserTags: boolean;
+  userCategories: any[];
 }) {
   const { i18n, _ } = useLingui();
   const { getSimpleCompletion } = useGenerator();
@@ -70,12 +71,12 @@ export function useAgentEditorState({
   );
   const [isAvatarUploading, setIsAvatarUploading] = useState(false);
   const [userTags, setUserTags] = useState(
-    character?.userTags?.map((userTag: any) => ({
+    character?.userTags?.map((userTag) => ({
       id: userTag,
     })) || emptyAgentDefaults.userTags,
   );
   const [tags, setTags] = useState(
-    character?.categories?.map?.((category: any) => ({
+    character?.categories?.map?.((category) => ({
       id: category,
       name: category,
     })) || emptyAgentDefaults.categories,
@@ -123,7 +124,7 @@ export function useAgentEditorState({
     character ? character.trainingDataAcessibility : emptyAgentDefaults.trainingDataAcessibility,
   );
   const [trainingDataTags, setTrainingDataTags] = useState(
-    character?.trainingDataTags?.map((trainingDataTag: any) => ({
+    character?.trainingDataTags?.map((trainingDataTag) => ({
       id: trainingDataTag,
       name: trainingDataTag,
     })) || emptyAgentDefaults.trainingDataTags,
@@ -142,14 +143,14 @@ export function useAgentEditorState({
     useModelToAutoFillCharacter("gpt-5-mini");
   const getModelToAutoFillCharacter = useMemo(
     () =>
-      availableModels.find((availableModel: any) => availableModel.id === modelToAutoFillCharacter)
+      availableModels.find((availableModel) => availableModel.id === modelToAutoFillCharacter)
         ? modelToAutoFillCharacter
         : availableModels[0]?.id,
     [availableModels, modelToAutoFillCharacter],
   );
-  const inputRef = useRef<any>(null);
-  const textareaRef = useRef<any>(null);
-  const welcomeMessageRef = useRef<any>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const welcomeMessageRef = useRef<HTMLDivElement | null>(null);
   const canFillWithAI = useChatRuntimeContext().userCanUse("fillContentWithAI");
   const hasModelSection = showModelSection || character?.trainingFiles?.length! > 0;
   useEffect(() => {
@@ -167,20 +168,20 @@ export function useAgentEditorState({
     instruction,
     overrideSystemInstruction,
     trainingExamples: trainingExamples.filter(
-      (trainingExample: any) =>
+      (trainingExample) =>
         !!(trainingExample.assistantText?.trim() && trainingExample.userText?.trim()),
     ),
     conversationStarters: conversationStarters.filter(
-      (conversationStarter: any) => conversationStarter.text,
+      (conversationStarter) => conversationStarter.text,
     ),
     welcomeMessage,
-    userTags: userTags.map((tag: any) => tag.id),
-    categories: tags.map((tag: any) => tag.name),
+    userTags: userTags.map((tag) => tag.id),
+    categories: tags.map((tag) => tag.name),
     isExcludedForUserTags,
     defaultModel,
     isEnforceDefaultModel,
     trainingDataAcessibility,
-    trainingDataTags: trainingDataTags.map((tag: any) => tag.name),
+    trainingDataTags: trainingDataTags.map((tag) => tag.name),
     isEnforceAssignedPlugins,
     assignedPlugins,
     isEnforceSpeechSettings,

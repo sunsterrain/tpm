@@ -1,5 +1,8 @@
+import type { ModelResponseGenerator } from "../generation/ModelResponseGenerator.ts";
+import type { Dispatch, SetStateAction } from "react";
 import type { Message } from "../../../shared/types";
 import { useRef, useEffect } from "react";
+import type { ModelBranch } from "../../../shared/types";
 
 /** Keeps the chosen answer of a multi-model reply in view, and follows the user when they scroll sideways. */
 export function useResponseScrolling({
@@ -19,19 +22,19 @@ export function useResponseScrolling({
   activeResponseID,
 }: {
   message: Message;
-  readOnly: any;
-  responses: any;
+  readOnly: boolean;
+  responses: ModelBranch[];
   getGenerator: (...args: any[]) => any;
-  setStreamingResponses: (value: any) => void;
-  generator: any;
-  setLoading: (value: any) => void;
-  setDeltaMessage: (value: any) => void;
-  showsAllResponses: any;
-  setShowsAllResponses: (value: any) => void;
-  searchMatchedResponseID: any;
-  setHighlightedResponseID: (value: any) => void;
-  setActiveResponseID: (value: any) => void;
-  activeResponseID: any;
+  setStreamingResponses: Dispatch<SetStateAction<Record<string, any>>>;
+  generator: ModelResponseGenerator;
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  setDeltaMessage: Dispatch<any>;
+  showsAllResponses: boolean;
+  setShowsAllResponses: Dispatch<SetStateAction<boolean>>;
+  searchMatchedResponseID: boolean | undefined;
+  setHighlightedResponseID: Dispatch<SetStateAction<string | null>>;
+  setActiveResponseID: Dispatch<SetStateAction<string | true>>;
+  activeResponseID: string | boolean;
 }) {
   const divRef = useRef<any>(null);
   const scrollTimerRef = useRef<any>(null);
@@ -43,12 +46,12 @@ export function useResponseScrolling({
     for (const item of responses) {
       const generator = getGenerator(item.id);
       if (!generator || generator.isClosed()) continue;
-      setStreamingResponses((previousRecord: any) => ({
+      setStreamingResponses((previousRecord) => ({
         ...previousRecord,
         [item.id]: true,
       }));
       const handleStreamChunk = () => {
-        setStreamingResponses((previousRecord: any) => ({
+        setStreamingResponses((previousRecord) => ({
           ...previousRecord,
           [item.id]: false,
         }));
@@ -120,14 +123,14 @@ export function useResponseScrolling({
     }
   }, [searchMatchedResponseID]);
   const scrollToResponse = (
-    highlightedResponseID: any,
+    highlightedResponseID: string | boolean,
     {
       horizontalOnly = false,
       behavior = "smooth",
     }: { horizontalOnly?: boolean; behavior?: string } = {},
   ) => {
     if (!highlightedResponseID) return;
-    const tryScroll = (attemptsLeft: any) => {
+    const tryScroll = (attemptsLeft: number) => {
       const responseElement = document.getElementById("response-" + highlightedResponseID);
       if (!(responseElement && responseElement.getClientRects().length > 0)) {
         if (attemptsLeft > 0) {
@@ -189,7 +192,7 @@ export function useResponseScrolling({
       const viewCenter = rect.left + rect.width / 2;
       let highlightedResponseID = null;
       let closestDistance = Infinity;
-      responses.forEach((item: any) => {
+      responses.forEach((item) => {
         const responseElement = document.getElementById("response-" + item.id);
         if (responseElement) {
           const responseRect = responseElement.getBoundingClientRect();

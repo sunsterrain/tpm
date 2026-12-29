@@ -66,7 +66,7 @@ export const mergeByName = (...args: any[]) => {
 
 export const pickAllowedParameters = (
   parameters: Record<string, any> = {},
-  supportedParameters: any,
+  supportedParameters: any[],
 ) => {
   const result: Record<string, any> = {};
   const toolNames = getToolNames(supportedParameters);
@@ -78,7 +78,7 @@ export const pickAllowedParameters = (
   return result;
 };
 
-export function getEnforcedModelParameters(character: Agent) {
+export function getEnforcedModelParameters(character: Agent | null | undefined) {
   return character?.isEnforceDefaultModel && character?.isEnforceModelParameters
     ? character?.modelParameters
     : null;
@@ -144,14 +144,14 @@ export const resolveProviderTools = ({
   providerToolDefinitions,
   apiType,
 }: {
-  providerTools: any;
-  providerToolDefinitions: any;
+  providerTools: any[] | undefined;
+  providerToolDefinitions: any[];
   apiType: string;
 }) =>
   Array.isArray(providerTools)
     ? providerTools.flatMap((providerTool) => {
         const matchingProviderToolDefinition = providerToolDefinitions?.find(
-          (providerToolDefinition: any) => providerToolDefinition.name === providerTool,
+          (providerToolDefinition) => providerToolDefinition.name === providerTool,
         );
         return matchingProviderToolDefinition?.definition
           ? matchingProviderToolDefinition.definition

@@ -3,9 +3,9 @@ import { SYNCABLE_BLOCK_TYPES } from "../../../../shared/constants/ApplicationCo
 
 export async function createPresignedURLsForAgentTrainingFiles(this: any, presignedURLs: any) {
   if (!this.createPresignedBlobURLs || !presignedURLs?.trainingFiles?.length) return presignedURLs;
-  let items: any[] = [];
-  let hostedFiles: any[] = [];
-  let filteredTrainingFiles: any[] = [];
+  let items = [];
+  let hostedFiles = [];
+  let filteredTrainingFiles = [];
   if (presignedURLs.blobSource === "org") {
     const isSyncableLink = (trainingFile: ContentPart) =>
       SYNCABLE_BLOCK_TYPES.includes(trainingFile.type) &&

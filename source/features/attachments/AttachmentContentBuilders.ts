@@ -190,7 +190,7 @@ export const fileToAttachment = async (
   }
 };
 
-export async function readFileContent(dataUrlToFileResult: any) {
+export async function readFileContent(dataUrlToFileResult: File) {
   return new Promise<any>(
     dataUrlToFileResult.type?.startsWith("text/") ||
     OFFICE_EXTENSIONS.includes(
@@ -229,11 +229,11 @@ export async function readFileContent(dataUrlToFileResult: any) {
 }
 
 export const filesToAttachments = async (
-  source: any,
+  source: unknown[] | FileList | File[] | null,
   { saveBlob }: { saveBlob: (...args: any[]) => any },
 ) =>
   await Promise.all(
-    Array.from(source).map(
+    Array.from(source!).map(
       async (item) =>
         await fileToAttachment(item, {
           saveBlob,
@@ -280,7 +280,7 @@ export const getExtensionFromMimeType = (mimeType: string) => {
   return extensionEntry?.[0];
 };
 
-export const arrayBufferToBase64 = (buffer: any) => {
+export const arrayBufferToBase64 = (buffer: ArrayBuffer) => {
   const uint8Array = new Uint8Array(buffer);
   let binaryText = "";
   for (let index = 0; index < uint8Array.byteLength; index++)
@@ -288,7 +288,7 @@ export const arrayBufferToBase64 = (buffer: any) => {
   return btoa(binaryText);
 };
 
-export function dataUrlToFile(text: string, metadataName = "") {
+export function dataUrlToFile(text: string, metadataName: string = "") {
   const parts = text.split(";base64,");
   const partPart = parts[0].split(":")[1];
   const match = atob(parts[1]);
@@ -303,19 +303,19 @@ export function dataUrlToFile(text: string, metadataName = "") {
   });
 }
 
-function getBase64Text(plainText: any) {
+function getBase64Text(plainText: string) {
   const encoded = new TextEncoder().encode(plainText);
   let binaryText = "";
   for (const item of encoded) binaryText += String.fromCharCode(item);
   return btoa(binaryText);
 }
 
-export const textToBase64 = (thoughtSignature: any, mimeType = "text/plain") => {
+export const textToBase64 = (thoughtSignature: string, mimeType = "text/plain") => {
   if (!thoughtSignature) throw Error("No text provided for base64 conversion");
   const base64Text = getBase64Text(thoughtSignature);
   return `data:${mimeType};base64,${base64Text}`;
 };
 
-export const getMimeTypeFromExtension = (filename: any) =>
-  MIME_TYPES_BY_EXTENSION[(filename || "").split(".").pop()?.toLowerCase()] ||
+export const getMimeTypeFromExtension = (filename: string) =>
+  MIME_TYPES_BY_EXTENSION[(filename || "").split(".").pop()?.toLowerCase()!] ||
   "application/octet-stream";

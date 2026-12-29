@@ -1,4 +1,5 @@
-export function getModelEditorOptions({ _ }: { _: any }) {
+import type { Translate } from "../../../shared/types";
+export function getModelEditorOptions({ _ }: { _: Translate }) {
   const items = [
     {
       id: "input-manually",

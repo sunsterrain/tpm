@@ -12,9 +12,9 @@ export const buildSkillCatalogueEntry = ({
   sourceURL,
 }: {
   frontmatter: any;
-  body: any;
-  resourcesIndex: any;
-  sourceURL?: any;
+  body: string;
+  resourcesIndex: any[];
+  sourceURL?: string;
 }) => {
   const name = frontmatter.name;
   const title = nonEmptyString(frontmatter.metadata?.title);
@@ -77,15 +77,15 @@ export const SKILL_RUNTIME_ID = "tm_skill_runtime";
 export const SKILL_PLUGIN_UUID = "00000000-0000-4000-8000-0000000000sk";
 export const LOAD_SKILL_FUNCTION = "load_skill";
 export const READ_SKILL_RESOURCE_FUNCTION = "read_skill_resource";
-const getNames = (filtered: any) =>
+const getNames = (filtered: any[]) =>
   (filtered || [])
-    .map((item: any) => item?.skill?.name)
+    .map((item) => item?.skill?.name)
     .filter((skillName: string) => typeof skillName == "string" && skillName.length > 0);
 
 const hasSkillResources = (plugin: Plugin) =>
   Array.isArray(plugin?.skill?.resourcesIndex) && plugin.skill.resourcesIndex.length > 0;
 
-export const buildSkillPluginFunctions = (filtered: any) => {
+export const buildSkillPluginFunctions = (filtered: any[]) => {
   if (!Array.isArray(filtered) || filtered.length === 0) return null;
   const names = getNames(filtered);
   const skillNamesWithResources = getNames(filtered.filter(hasSkillResources));
@@ -155,7 +155,7 @@ export const buildSkillPluginFunctions = (filtered: any) => {
   };
 };
 
-export const buildSkillsPrompt = (skillPlugins: any) => {
+export const buildSkillsPrompt = (skillPlugins: Plugin[]) => {
   if (!Array.isArray(skillPlugins) || skillPlugins.length === 0) return "";
   const skillTags = skillPlugins
     .map((skillPlugin) => {

@@ -2872,3 +2872,7 @@ Fixed the orphan test: the script counted type declaration files. It had shown a
 User: 3 of 9 tests failed on update 23 (landing page, New chat button, sweep). Fix them and post the code here to test again.
 
 The button had lost three classes when it was rewritten by hand in update 23; put back. It caused all differences in `test-editors` and the sweep. The landing page test now brings all three looping demos to their first step before it reads the page. Drew nearly all components before and after to look for other lost classes: none found. Packaged `tpm-rebuild-24.zip`. Not built and not compared in a browser. Next: the owner's `npm run test-all`, then components to `.tsx` feature by feature, with real types for `any`.
+
+User: they all passed, keep going
+
+All components are now TypeScript (`.tsx`), except the four route files in `source/pages`, which would make Next.js start its own TypeScript setup. Uses of `any` went from 8,196 to 5,389, by typing the sources by hand (reply generator, plugins, prompts, custom models, Claude messages) and then their users. The type check ends at 0 errors, 342 unit tests pass. Packed as `tpm-rebuild-25.zip`; the build and the browser tests are for the owner to run.

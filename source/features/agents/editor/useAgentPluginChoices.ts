@@ -8,7 +8,7 @@ export function useAgentPluginChoices({
   assignedPlugins,
 }: {
   allPlugins: Plugin[];
-  assignedPlugins: any;
+  assignedPlugins: Record<string, any>;
 }) {
   const assignedPluginList = useMemo(() => {
     const pluginUUIDs = new Set(
@@ -16,7 +16,7 @@ export function useAgentPluginChoices({
     );
     const idSet = new Set((allPlugins || []).map((plugin: Plugin) => plugin.id).filter(Boolean));
     return Object.values(assignedPlugins || {}).filter(
-      (assignedPlugin: any) =>
+      (assignedPlugin) =>
         !!assignedPlugin &&
         (assignedPlugin.uuid
           ? !pluginUUIDs.has(assignedPlugin.uuid)
@@ -26,23 +26,21 @@ export function useAgentPluginChoices({
   const pluginChoices = useMemo(() => {
     const pluginList = allPlugins || [];
     return {
-      modelTools: pluginList.filter((item: any) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
+      modelTools: pluginList.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
       mcp: pluginList.filter(
-        (item: any) =>
+        (item) =>
           item.pluginType === "PLUGIN_TYPE_MCP" || item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
       ),
-      skills: pluginList.filter((item: any) => isSkillPlugin(item)),
+      skills: pluginList.filter((item) => isSkillPlugin(item)),
       plugins: pluginList
         .filter(
-          (item: any) =>
+          (item) =>
             item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
             item.pluginType !== "PLUGIN_TYPE_MCP" &&
             item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
             !isSkillPlugin(item),
         )
-        .sort(
-          (left: any, right: any) => Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
-        ),
+        .sort((left, right) => Number(!!right.internalPlugin) - Number(!!left.internalPlugin)),
     };
   }, [allPlugins]);
   return { assignedPluginList, pluginChoices };

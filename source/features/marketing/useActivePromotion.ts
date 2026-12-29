@@ -11,7 +11,7 @@ import {
 const useLayoutEffect = React.useLayoutEffect;
 export function useActivePromotion() {
   const { i18n } = useLingui();
-  const [startsAt, setStartsAt] = useState<any>(null);
+  const [startsAt, setStartsAt] = useState<number | null>(null);
   useLayoutEffect(() => {
     setStartsAt(Date.now());
   }, []);

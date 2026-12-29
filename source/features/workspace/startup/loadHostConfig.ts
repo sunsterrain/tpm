@@ -1,9 +1,11 @@
+import type { HostConfig } from "../../../shared/types";
+
 /** Load the name and logo of a self-hosted copy of the app. */
 export const loadHostConfig = async ({
   hostConfig,
   setHostConfig,
 }: {
-  hostConfig: any;
+  hostConfig: HostConfig;
   setHostConfig: (value: any) => void;
 }) => {
   if (!hostConfig.hosted && !hostConfig.firstParty) {

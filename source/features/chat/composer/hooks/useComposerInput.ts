@@ -33,28 +33,28 @@ export function useComposerInput({
   setDraftAttachments,
   draftAttachments,
 }: {
-  allowUserAPIKey: any;
-  applyModelDefaults: any;
+  allowUserAPIKey?: boolean;
+  applyModelDefaults: (value: { model: string; character: Agent | null }) => void;
   canUseTemporaryChats: boolean;
   chatFeatures: any;
-  closePanel: (...args: any[]) => any;
-  fallbackCharacter: Agent;
+  closePanel: () => void;
+  fallbackCharacter: Agent | null;
   fallbackModel: string;
   fileUploadMaxTokens: any;
-  inert: any;
+  inert: boolean;
   customShortcuts: any;
-  managed: any;
+  managed?: boolean;
   messages: Message[];
   persisted: boolean;
   selectedMultimodelIDs: string[];
-  setFallbackCharacter: (value: any) => void;
-  setFallbackModel: (value: any) => void;
-  setIsTemporaryChat: (value: any) => void;
-  setSelectedMultimodelIDs: (value: any) => void;
+  setFallbackCharacter: (value: Agent | null) => void;
+  setFallbackModel: (value: string) => void;
+  setIsTemporaryChat: (value: boolean) => void;
+  setSelectedMultimodelIDs: (value: string[]) => void;
   setDraftAttachments: (value: any) => void;
   draftAttachments: any;
 }) {
-  const selectCharacter = (fallbackCharacter: Agent) => {
+  const selectCharacter = (fallbackCharacter: Agent | null) => {
     setFallbackCharacter(fallbackCharacter);
     if (!persisted && canUseTemporaryChats && fallbackCharacter?.temporaryChatByDefault) {
       setIsTemporaryChat(true);
@@ -86,7 +86,7 @@ export function useComposerInput({
   };
   const { getRootProps, isDragActive } = useDropzone({
     onDrop: useCallback(
-      (source: any) =>
+      (source: unknown[]) =>
         attachFiles(
           {
             fileUploadMaxTokens,
@@ -102,15 +102,15 @@ export function useComposerInput({
     disabled: inert || !isChatFeatureEnabled("uploadDocument", chatFeatures),
   });
   const { i18n } = useLingui();
-  const textInputRef = useRef<any>(null);
-  const composerAreaRef = useRef<any>(null);
-  const composerContainerRef = useRef<any>(null);
+  const textInputRef = useRef<HTMLTextAreaElement | null>(null);
+  const composerAreaRef = useRef<HTMLDivElement | null>(null);
+  const composerContainerRef = useRef<HTMLDivElement | null>(null);
   const isFirstRender = useIsFirstRender();
   const textFieldRef = useRef(false);
   const router = useRouter();
   const query = router.query;
   const canShowMultiResponseInfo = isChatFeatureEnabled("communityPrompts", chatFeatures);
-  const focusTextInput = useCallback((forceFocus: any) => {
+  const focusTextInput = useCallback((forceFocus?: boolean) => {
     if (forceFocus || isWideViewport()) {
       textInputRef.current?.focus();
     }

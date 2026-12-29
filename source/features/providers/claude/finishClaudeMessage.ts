@@ -10,7 +10,7 @@ import { downloadClaudeOutputFiles } from "./downloadClaudeOutputFiles.ts";
 export function removeOpenRouterTools(message: Message) {
   if (Array.isArray(message.content)) {
     message.content = message.content.filter(
-      (item: any) =>
+      (item) =>
         !(
           (item.type === "tool_use" || item.type === "server_tool_use") &&
           item.name?.startsWith("openrouter:")
@@ -38,11 +38,11 @@ export async function finishClaudeMessage({
   headers,
 }: {
   message: any;
-  providerTools: any;
-  endpoint: any;
+  providerTools: any[] | undefined;
+  endpoint: string | URL | undefined;
   headers: Record<string, any>;
 }) {
-  const toolUseBlocks: any =
+  const toolUseBlocks =
     Array.isArray(message.content) &&
     message.content.filter((item: any) => item.type === "tool_use");
   if (toolUseBlocks?.length) {

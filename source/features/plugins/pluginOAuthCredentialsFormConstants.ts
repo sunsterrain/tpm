@@ -1,4 +1,4 @@
-export const options = {
+export const options: Record<string, any> = {
   Word: "word",
   Excel: "excel",
   PowerPoint: "powerpoint",

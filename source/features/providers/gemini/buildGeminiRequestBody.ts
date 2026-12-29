@@ -1,3 +1,4 @@
+import type { ProviderTool } from "../../../shared/types";
 import type { ContentPart, Message } from "../../../shared/types";
 import { buildGeminiContents } from "./buildGeminiContents.ts";
 import { normalizeToolParametersSchema } from "./normalizeToolParametersSchema.ts";
@@ -23,13 +24,13 @@ export const buildGeminiRequestBody = async ({
 }: {
   messages: Message[];
   functions: any;
-  providerTools: any;
-  providerToolDefinitions: any;
+  providerTools: any[] | undefined;
+  providerToolDefinitions: ProviderTool[];
   cacheController: any;
   blobStorageController: any;
-  pdfSupported: any;
+  pdfSupported: boolean | undefined;
   multimodalFunctionResponseSupported: boolean;
-  mixedToolsSupported: any;
+  mixedToolsSupported: boolean | undefined;
 }) => {
   const contents = await buildGeminiContents({
     messages: messages.filter((message: Message) => message.role !== "system"),
@@ -51,7 +52,7 @@ export const buildGeminiRequestBody = async ({
             text: message.content,
           },
     );
-  const builtInFunctions = (functions || []).filter(({ name }: { name: any }) =>
+  const builtInFunctions = (functions || []).filter(({ name }: { name: string }) =>
     [
       SEARCH_KB_PLUGIN.id,
       READ_KB_DOCUMENT_PLUGIN.id,

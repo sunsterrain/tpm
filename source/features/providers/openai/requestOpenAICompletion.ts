@@ -1,3 +1,4 @@
+import type { ProviderTool } from "../../../shared/types";
 import type { Message, Model } from "../../../shared/types";
 import { prepareChatHistory } from "./prepareChatHistory.ts";
 import { buildOpenAIRequestMessages } from "./buildOpenAIRequestMessages.ts";
@@ -57,37 +58,37 @@ export async function requestOpenAICompletion({
   cacheController,
   blobStorageController,
 }: {
-  endpoint?: any;
-  model?: any;
+  endpoint?: string | URL;
+  model?: string;
   modelInfo?: Model;
-  temperature?: any;
+  temperature?: number;
   reasoningEffort?: string;
   presencePenalty?: any;
   frequencyPenalty?: any;
-  extraModelParamsEnabled?: any;
-  extraModelParamsJSON?: any;
-  topP?: any;
-  maxTokens?: any;
+  extraModelParamsEnabled?: boolean;
+  extraModelParamsJSON?: string;
+  topP?: number | null | undefined;
+  maxTokens?: string;
   parameterDefinitions?: any[];
   contextLimit?: number;
-  contextLengthOverride?: any;
+  contextLengthOverride?: boolean;
   signal?: AbortSignal;
   stream?: any;
   messages?: Message[];
-  functions?: any;
-  providerTools?: any;
-  providerToolDefinitions?: any[];
+  functions?: any[];
+  providerTools?: any[];
+  providerToolDefinitions?: ProviderTool[];
   extras?: Record<string, any>;
   headers?: Record<string, any>;
-  onStreamStarted?: (...args: any[]) => any;
-  onStreamTextChunk?: (...args: any[]) => any;
-  onModelUnavailable?: (...args: any[]) => any;
+  onStreamStarted?: (payload: Record<string, any>) => void;
+  onStreamTextChunk?: (payload: Record<string, any>) => void;
+  onModelUnavailable?: () => void;
   onContextSkipped?: (...args: any[]) => any;
   onFreeMessagesCountChanged?: (...args: any[]) => any;
-  onAborted?: (...args: any[]) => any;
-  onStreamError?: (...args: any[]) => any;
+  onAborted?: () => void;
+  onStreamError?: (payload: Record<string, any>) => void;
   onRequestPrepared?: (...args: any[]) => any;
-  cacheController?: any;
+  cacheController?: (value: any) => any;
   blobStorageController?: any;
 } = {}) {
   const { contextMessages, skipped } = truncateMessagesToContext({
@@ -141,7 +142,7 @@ export async function requestOpenAICompletion({
         presencePenalty,
         frequencyPenalty,
         topP,
-        maxTokens: parseInt(maxTokens),
+        maxTokens: parseInt(maxTokens!),
         reasoningEffort,
       },
       parameterDefinitions,
@@ -156,7 +157,7 @@ export async function requestOpenAICompletion({
       });
     }
     try {
-      response = await fetchUrl(endpoint, {
+      response = await fetchUrl(endpoint!, {
         method: "POST",
         signal,
         headers: requestHeaders,

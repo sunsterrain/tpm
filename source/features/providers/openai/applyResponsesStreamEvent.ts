@@ -1,4 +1,10 @@
-export const applyResponsesStreamEvent = ({ data, buffer = {} }: { data: any; buffer?: any }) => {
+export const applyResponsesStreamEvent = ({
+  data,
+  buffer = {},
+}: {
+  data: any;
+  buffer?: Record<string, any>;
+}) => {
   switch (data.type) {
     case "response.created":
     case "response.in_progress": {

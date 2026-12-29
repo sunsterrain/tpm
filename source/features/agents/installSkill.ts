@@ -7,7 +7,7 @@ export const installSkill = async ({
   prebuiltZip,
 }: {
   metadata: Record<string, any>;
-  sourceUUID: any;
+  sourceUUID: string;
   prebuiltZip: any;
 }) => {
   if (!metadata?.skill) throw Error("installSkill: missing metadata.");

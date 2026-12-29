@@ -1,3 +1,4 @@
+import type { Folder } from "../../../shared/types";
 import type { Chat } from "../../../shared/types";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { groupChatsByFolder } from "./sidebarFolders.ts";
@@ -16,9 +17,9 @@ export function useVisibleChats({
   chats,
   chatID,
 }: {
-  filteredChats: any;
-  folderList: any;
-  savedFolderOpenState: any;
+  filteredChats: Chat[];
+  folderList: Folder[];
+  savedFolderOpenState: Record<string, boolean>;
   searchText: string;
   tags: string[];
   selectedModelIDs: string[];
@@ -27,14 +28,14 @@ export function useVisibleChats({
   chatID: string;
 }) {
   const [visibleRangeByFolder, setVisibleRangeByFolder] = useState<Record<string, any>>({});
-  const [visibleChatIDs, setVisibleChatIDs] = useState<any[]>([]);
+  const [visibleChatIDs, setVisibleChatIDs] = useState<string[]>([]);
   const chatsByFolder = useMemo(
     () => groupChatsByFolder(filteredChats, folderList),
     [filteredChats, folderList],
   );
   const folders = useMemo(
     () =>
-      buildFolderTree(asArray(folderList)).map((item: any) => {
+      buildFolderTree(asArray(folderList)).map((item) => {
         const childrenCount = (chatsByFolder[item.id] || []).length + (item.children?.length || 0);
         return {
           ...item,
@@ -46,7 +47,7 @@ export function useVisibleChats({
   const areParentsOpen = useCallback(
     (childFolder: any): any => {
       if (!childFolder.parentID) return true;
-      const matchingFolder = folders.find((folder: any) => folder.id === childFolder.parentID);
+      const matchingFolder = folders.find((folder: Folder) => folder.id === childFolder.parentID);
       return (
         !matchingFolder ||
         (!!savedFolderOpenState[matchingFolder.id] && areParentsOpen(matchingFolder))
@@ -57,8 +58,8 @@ export function useVisibleChats({
   const visibleFolders = useMemo(
     () =>
       folders
-        .filter((folder: any) => areParentsOpen(folder))
-        .filter((folder: any) => {
+        .filter((folder: Folder) => areParentsOpen(folder))
+        .filter((folder: Folder) => {
           const folderChats = chatsByFolder[folder.id] || [];
           return (
             (!searchText && !tags.length && !selectedModelIDs.length && !viewArchivedChats) ||
@@ -95,7 +96,7 @@ export function useVisibleChats({
   useEffect(() => {
     setVisibleChatIDs(() =>
       [
-        ...asArray(folderList).map((folder: any) => chatsByFolder[folder.id] || []),
+        ...asArray(folderList).map((folder: Folder) => chatsByFolder[folder.id] || []),
         chatsByFolder.ROOT || [],
       ]
         .flat()

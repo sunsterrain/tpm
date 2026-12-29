@@ -3,6 +3,7 @@ import { createSyncExecutor } from "../../../../shared/utils/asyncTasks.ts";
 import { parseChatHash } from "../../history/chatList.ts";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
+import type { ReactElement, Dispatch, SetStateAction } from "react";
 
 export function connectChatController({
   messageHistoryRef,
@@ -44,15 +45,15 @@ export function connectChatController({
 }: {
   messageHistoryRef: { current: any };
   scrollChatInstantly: (...args: any[]) => any;
-  focusTextInput: (...args: any[]) => any;
-  updateLastMessageMinHeight: (...args: any[]) => any;
+  focusTextInput: (forceFocus?: boolean | undefined) => void;
+  updateLastMessageMinHeight: () => void;
   createResponseGenerator: (...args: any[]) => any;
-  getErrorMessage: (...args: any[]) => any;
-  subscribeToGenerator: any;
-  checkIsExampleChat: (...args: any[]) => any;
-  cancelWaitingSend: any;
+  getErrorMessage: (error: any) => string;
+  subscribeToGenerator: (...args: any[]) => void;
+  checkIsExampleChat: () => any;
+  cancelWaitingSend: () => void;
   chatController: any;
-  content: any;
+  content: any[];
   customModels: CustomModel[];
   defaultModel: string;
   composerAreaRef: { current: any };
@@ -67,17 +68,17 @@ export function connectChatController({
   chatUploadsRef: { current: any };
   textInputRef: { current: any };
   composerInputRef: { current: any };
-  setAttachmentRegistry: (value: any) => void;
-  setChatTitle: (value: any) => void;
-  setCloudStorageExceedPopupData: (value: any) => void;
-  setDefaultModel: (value: any) => void;
-  setEstimatedCost: (value: any) => void;
+  setAttachmentRegistry: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
+  setChatTitle: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
+  setCloudStorageExceedPopupData: (value: { exceededAttachment: Attachment }) => void;
+  setDefaultModel: (value: string) => void;
+  setEstimatedCost: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
   setLoading: (value: any) => void;
-  setMessages: (value: any) => void;
-  setDraftAttachments: (value: any) => void;
-  setPendingUploads: (value: any) => void;
-  setUploadProgressByFile: (value: any) => void;
-  setFailedUploads: (value: any) => void;
+  setMessages: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
+  setDraftAttachments: Dispatch<any>;
+  setPendingUploads: (value: Set<string>) => void;
+  setUploadProgressByFile: Dispatch<SetStateAction<Map<any, any>>>;
+  setFailedUploads: Dispatch<SetStateAction<Set<any>>>;
 }) {
   const { exec, returnValues } = createSyncExecutor();
   exec(() => {
@@ -93,13 +94,13 @@ export function connectChatController({
   exec(() => {
     const chatUploads = chatUploadsRef.current;
     chatUploads.onProgress(setUploadProgressByFile);
-    chatUploads.onPendingAttachmentsChanged((pendingAttachments: any) => {
+    chatUploads.onPendingAttachmentsChanged((pendingAttachments: Iterable<string>) => {
       setPendingUploads(new Set(pendingAttachments));
     });
     chatUploads.onUploaded(
-      ({ attachment, url, blobID }: { attachment: Attachment; url: string; blobID: any }) => {
-        setDraftAttachments((previousState: any) =>
-          previousState.map((item: any) =>
+      ({ attachment, url, blobID }: { attachment: Attachment; url: string; blobID: string }) => {
+        setDraftAttachments((previousState: any[]) =>
+          previousState.map((item) =>
             item.id === attachment.id
               ? {
                   ...item,
@@ -120,20 +121,25 @@ export function connectChatController({
         );
       },
     );
-    chatUploads.onError((errorMessage: any, showToast: any) => {
-      if (showToast) {
-        toast.error(errorMessage);
-      } else {
-        toast.error(
-          i18n._({
-            id: "xC39vd" /* Attachment upload failed due to unexpected error. {errorMessage} */,
-            values: {
-              errorMessage,
-            },
-          }),
-        );
-      }
-    });
+    chatUploads.onError(
+      (
+        errorMessage: string | ReactElement | ((arg: any) => string | ReactElement | null),
+        showToast: boolean,
+      ) => {
+        if (showToast) {
+          toast.error(errorMessage);
+        } else {
+          toast.error(
+            i18n._({
+              id: "xC39vd" /* Attachment upload failed due to unexpected error. {errorMessage} */,
+              values: {
+                errorMessage,
+              },
+            }),
+          );
+        }
+      },
+    );
     chatUploads.onUploadFailed(({ attachment, error }: { attachment: Attachment; error: any }) => {
       cancelWaitingSend();
       if (error === "storage_limit_exceeded") {
@@ -142,13 +148,13 @@ export function connectChatController({
         });
       }
       if (canUseOwnKeysInChat) {
-        setFailedUploads((previousState: any) => {
+        setFailedUploads((previousState) => {
           previousState.add(attachment.id);
           return new Set(previousState);
         });
       } else {
-        setDraftAttachments((previousState: any) =>
-          previousState.filter((item: any) => item.id !== attachment.id),
+        setDraftAttachments((previousState: any[]) =>
+          previousState.filter((item) => item.id !== attachment.id),
         );
       }
     });
@@ -165,23 +171,26 @@ export function connectChatController({
   });
   exec(() => {
     const unsubscribers: any[] = [];
-    const subscribe = (eventName: string, listener: any) => {
+    const subscribe = (
+      eventName: string,
+      listener: (messages: Message[] | Record<string, Attachment> | boolean | string) => void,
+    ) => {
       chatController.on(eventName, listener);
       unsubscribers.push(() => chatController.off(eventName, listener));
     };
-    subscribe("messagesUpdated", (messages: Message[]) => {
+    subscribe("messagesUpdated", (messages) => {
       setMessages(messages);
     });
-    subscribe("attachmentRegistryUpdated", (attachmentRegistry: Record<string, Attachment>) => {
+    subscribe("attachmentRegistryUpdated", (attachmentRegistry) => {
       setAttachmentRegistry(attachmentRegistry);
     });
-    subscribe("loadingStateUpdated", (loading: boolean) => {
+    subscribe("loadingStateUpdated", (loading) => {
       setLoading(loading);
     });
-    subscribe("titleUpdated", (chatTitle: string) => {
+    subscribe("titleUpdated", (chatTitle) => {
       setChatTitle(chatTitle);
     });
-    subscribe("tokenUsageUpdated", (estimatedCost: any) => {
+    subscribe("tokenUsageUpdated", (estimatedCost) => {
       setEstimatedCost(estimatedCost);
     });
     if (preloadChatData?.savedControllerState) {
@@ -224,7 +233,7 @@ export function connectChatController({
   });
   exec(() => {
     let isFirstResize = true;
-    const handleResize = (list: any) => {
+    const handleResize = (list: any[]) => {
       if (list && list.length) {
         if (isFirstResize) {
           isFirstResize = false;
@@ -278,7 +287,7 @@ export function connectChatController({
       focusTextInput();
     }, 300);
   });
-  exec(() => () => generatorCleanupsRef.current.forEach((item: any) => item()));
+  exec(() => () => generatorCleanupsRef.current.forEach((item: () => void) => item()));
   return () => {
     returnValues.forEach((returnValue) => returnValue());
   };

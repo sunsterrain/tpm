@@ -4,7 +4,7 @@ import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
 import { CONNECTION_TRUST_DESTINATION_KEY } from "../authentication/authenticationConstants.ts";
 import { clearAllStorageEntries } from "../../services/storage/legacyStorage.ts";
 import { useQueuedSend } from "../account/useQueuedSend.ts";
-import { isPasskeySupported } from "../authentication/MfaVerificationForm.jsx";
+import { isPasskeySupported } from "../authentication/MfaVerificationForm.tsx";
 import { postPasskeyLogin } from "../authentication/postPasskeyLogin.ts";
 import { getLoginErrorMessage } from "../authentication/getLoginErrorMessage.ts";
 import {
@@ -15,6 +15,7 @@ import {
 import { requestLoginOptions } from "../authentication/requestLoginOptions.ts";
 import { isUserCancelledError } from "../../shared/utils/isUserCancelledError.ts";
 import { createEmailCodeLogin } from "./createEmailCodeLogin.ts";
+import type { HostConfig } from "../../shared/types";
 
 function usePasskeySignIn({
   enabled,
@@ -22,8 +23,8 @@ function usePasskeySignIn({
   onAttemptStart,
 }: {
   enabled: boolean;
-  onSignedIn: (...args: any[]) => any;
-  onAttemptStart: (...args: any[]) => any;
+  onSignedIn: () => Promise<void>;
+  onAttemptStart: () => void;
 }) {
   const [passkeysSupported, setPasskeysSupported] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
@@ -31,7 +32,7 @@ function usePasskeySignIn({
   const [attempt, setAttempt] = useState(0);
   const attemptRef = useRef(0);
   const isSigningInRef = useRef(false);
-  const refreshTimerRef = useRef<any>(null);
+  const refreshTimerRef = useRef<ReturnType<typeof setTimeout>>(null!);
   const onSignedInRef = useRef(onSignedIn);
   onSignedInRef.current = onSignedIn;
   const onAttemptStartRef = useRef(onAttemptStart);
@@ -179,15 +180,15 @@ export function useOrganizationSignIn({
   allowChangeEmail,
   i18n,
 }: {
-  defaultEmail: any;
-  hostConfig: any;
-  user: any;
+  defaultEmail: string;
+  hostConfig: HostConfig;
+  user: Record<string, any> | undefined | null;
   chatRuntimeContext: any;
-  onLoggedIn: (...args: any[]) => any;
-  allowChangeEmail: any;
+  onLoggedIn: () => any;
+  allowChangeEmail: boolean;
   i18n: I18n;
 }) {
-  const [loginFailure, setLoginFailure] = useState<any>(null);
+  const [loginFailure, setLoginFailure] = useState<string | null>(null);
   const [email, setEmail] = useState(defaultEmail);
   const isCaptchaRequired = !!hostConfig.emailLoginCaptchaRequired;
   const [cfToken, setCfToken] = useState("");
@@ -212,8 +213,8 @@ export function useOrganizationSignIn({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [mfaLogin, setMfaLogin] = useState<any>(null);
   const [pendingTrust, setPendingTrust] = useState<any>(null);
-  const loginCodeInputRef = useRef<any>(null);
-  const emailInputRef = useRef<any>(null);
+  const loginCodeInputRef = useRef<HTMLInputElement | null>(null);
+  const emailInputRef = useRef<HTMLInputElement | null>(null);
   useEffect(() => {
     setEmail(defaultEmail);
     setTimeout(() => {
@@ -270,7 +271,7 @@ export function useOrganizationSignIn({
     mfaRequired,
   }: {
     redirectPath: any;
-    mfaRequired: any;
+    mfaRequired: boolean;
   }) => {
     removeConnectionTrustFromURL();
     const destination = redirectPath || readSafeReturnURL();

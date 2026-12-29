@@ -1,4 +1,4 @@
-import type { BodyRow, HeaderRow, Provider } from "../../shared/types";
+import type { BodyRow, HeaderRow, Provider, PluginSettingDefinition } from "../../shared/types";
 import { replaceWithVariables } from "../plugins/PluginVariableInterpolation.ts";
 import { fetchUrl } from "../../shared/utils/PublicNetworkAddressValidation.ts";
 import { isKnownProviderApiUrl } from "../../shared/constants/ApplicationConstants.ts";
@@ -25,19 +25,19 @@ const total = MODEL_CATALOG.filter(
   return accumulator;
 }, new Map<any, any>());
 
-export const splitProviderSettings = (provider: any) => {
+export const splitProviderSettings = (provider: Provider) => {
   const settingDefinitions = provider?.settingDefinitions || [];
   return {
     optionalSettings: settingDefinitions.filter(
-      (settingDefinition: any) => !settingDefinition.required || settingDefinition.defaultValue,
+      (settingDefinition) => !settingDefinition.required || settingDefinition.defaultValue,
     ),
     requiredSettings: settingDefinitions.filter(
-      (settingDefinition: any) => settingDefinition.required && !settingDefinition.defaultValue,
+      (settingDefinition) => settingDefinition.required && !settingDefinition.defaultValue,
     ),
   };
 };
 
-const trimIfString = (text: any) => (typeof text == "string" ? text.trim() : text);
+const trimIfString = (text: string) => (typeof text == "string" ? text.trim() : text);
 async function testProviderAPIKey(providerInfoWithSettings: any) {
   let response;
   if (!providerInfoWithSettings.testAPIKeyEndpoint)
@@ -86,7 +86,7 @@ export async function testProviderConnection({
   testModel,
 }: {
   providerInfoWithSettings: any;
-  testModel: any;
+  testModel: (value: { modelID: string }) => void;
 }) {
   if (!providerInfoWithSettings?.testAPIKeyEndpoint && !providerInfoWithSettings?.testModelID)
     throw Error("No test method defined for this provider");
@@ -813,17 +813,18 @@ export const SETAPP_PROVIDER = {
   modelIcon: "setapp",
 };
 
-export const findProviderInfo = (model: any) => total.get(normalizeAnthropicModelID(model)) || null;
+export const findProviderInfo = (model: string) =>
+  total.get(normalizeAnthropicModelID(model)) || null;
 
 export const getProvidedRequiredSettings = ({
   provider,
   draftSettings,
 }: {
-  provider: any;
-  draftSettings: any;
+  provider: Provider;
+  draftSettings: Record<string, any>;
 }) =>
   splitProviderSettings(provider).requiredSettings.filter(
-    (requiredSetting: any) =>
+    (requiredSetting) =>
       Object.prototype.hasOwnProperty.call(draftSettings || {}, requiredSetting.name) &&
       !trimIfString(draftSettings[requiredSetting.name]),
   );
@@ -832,32 +833,32 @@ export const getProviderApiType = ({
   providerInfo,
   apiType,
 }: {
-  providerInfo: any;
+  providerInfo: Provider | undefined;
   apiType: string;
 }) =>
   apiType
-    ? providerInfo?.apiTypes?.find((candidate: any) => candidate.type === apiType)
+    ? providerInfo?.apiTypes?.find((candidate) => candidate.type === apiType)
     : providerInfo?.apiTypes?.[0];
 
 export const normalizeDraftSettings = ({
   provider,
   draftSettings,
 }: {
-  provider: any;
-  draftSettings: any;
+  provider: Provider;
+  draftSettings: Record<string, any>;
 }) =>
   Object.fromEntries(
     Object.entries(draftSettings || {})
       .map(([key, text]) => [key, trimIfString(text)])
       .filter(([settingName, settingValue]) => {
         const matchingSettingDefinition = provider?.settingDefinitions?.find(
-          (settingDefinition: any) => settingDefinition.name === settingName,
+          (settingDefinition: PluginSettingDefinition) => settingDefinition.name === settingName,
         );
         return matchingSettingDefinition?.type !== "password" || !!settingValue;
       }),
   );
 
-export const maskSecret = (savedValue: any) => {
+export const maskSecret = (savedValue: boolean) => {
   const savedText = String(savedValue || "");
   return savedText.length <= 3
     ? savedText

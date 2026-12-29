@@ -1,4 +1,4 @@
 import catalogData from "./ZaiModels.json";
 
-const ZaiModels: any = catalogData;
+const ZaiModels = catalogData;
 export default ZaiModels;

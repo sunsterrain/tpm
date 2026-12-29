@@ -1,3 +1,4 @@
+import type { Dispatch } from "react";
 import { verifyLicenseToken, requestLicenseActivation } from "../../account/license.ts";
 import { getAppStorage } from "../../../services/storage/Storage.ts";
 
@@ -11,13 +12,13 @@ export async function verifyLicense(
     setLicensePayload,
     setLicenseVerified,
   }: {
-    refreshLicenseStatus: (...args: any[]) => any;
-    setIsLicenseKeyDialogOpen: (value: any) => void;
-    setLastVerifiedToken: (value: any) => void;
+    refreshLicenseStatus: () => Promise<void>;
+    setIsLicenseKeyDialogOpen: (value: boolean) => void;
+    setLastVerifiedToken: (value: string) => void;
     setLicenseError: (value: any) => void;
-    setLicenseKey: (value: any) => void;
-    setLicensePayload: (value: any) => void;
-    setLicenseVerified: (value: any) => void;
+    setLicenseKey: (value: string) => void;
+    setLicensePayload: Dispatch<any>;
+    setLicenseVerified: (value: boolean) => void;
   },
   licenseKey: string,
 ) {

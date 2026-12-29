@@ -5,7 +5,7 @@ import {
 } from "./pluginPreferences.ts";
 import BuiltInPluginCatalog from "./catalog/BuiltInPluginCatalog.ts";
 import { getProviderTools } from "../providers/providerTools.ts";
-import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useInstalledPlugins } from "./useInstalledPlugins.ts";
 import { useEffect } from "react";
 import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
@@ -52,7 +52,7 @@ export function InitializeDefaultPlugins() {
         const defaultPlugins = BuiltInPluginCatalog.filter(
           (item) => item.preInstalled || keys.includes(item.id),
         );
-        setInstalledPlugins((previousInstalledPlugins: any) =>
+        setInstalledPlugins((previousInstalledPlugins) =>
           [...defaultPlugins, ...previousInstalledPlugins].filter(
             (item, index, list) => list.findIndex((plugin) => plugin.uuid === item.uuid) === index,
           ),

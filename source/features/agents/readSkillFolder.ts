@@ -17,9 +17,9 @@ export const readSkillFolder = async ({
   folderName,
 }: {
   inputZip: any;
-  allPaths: any;
-  skillPrefix: any;
-  folderName: any;
+  allPaths: any[];
+  skillPrefix: string;
+  folderName: string;
 }) => {
   const skillFile = inputZip.file(`${skillPrefix}SKILL.md`);
   if (!skillFile)
@@ -37,7 +37,7 @@ export const readSkillFolder = async ({
     throw Error(`SKILL.md is invalid: ${frontmatterCheck.errors.join(" ")}`);
   const skillLabel = folderName ? `Skill "${folderName}"` : "The .zip";
   const resourcesZip = new (await loadJSZip())();
-  const resourcesIndex: any[] = [];
+  const resourcesIndex = [];
   let totalBytes = 0;
   for (const allPath of allPaths) {
     if (!allPath.startsWith(skillPrefix)) continue;
@@ -45,7 +45,7 @@ export const readSkillFolder = async ({
     if (
       !relativePath ||
       relativePath === "SKILL.md" ||
-      relativePath.split("/").some((slicedPart: any) => isInvalidSkillPathSegment(slicedPart)) ||
+      relativePath.split("/").some((slicedPart: string) => isInvalidSkillPathSegment(slicedPart)) ||
       !isValidSkillResourcePath(relativePath)
     )
       continue;

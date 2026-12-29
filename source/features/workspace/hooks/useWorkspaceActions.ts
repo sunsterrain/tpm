@@ -1,9 +1,11 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Agent, Plugin } from "../../../shared/types";
 import { useCallback, useMemo } from "react";
 import { shareTypes } from "../../backup/dataTypes.ts";
 import { hasPlanFeature } from "../../account/license.ts";
 import { isChatFeatureEnabled } from "../../chat/chatFeatures.ts";
-import { exportChats } from "../actions/exportChats.jsx";
+import { exportChats } from "../actions/exportChats.tsx";
+import type { Chat, HostConfig, LicensePayload } from "../../../shared/types";
 
 export function useWorkspaceActions({
   isFirstMessageLink,
@@ -32,31 +34,31 @@ export function useWorkspaceActions({
   setPlugin,
   decryptPassword,
 }: {
-  isFirstMessageLink: (...args: any[]) => any;
-  clearFirstMessageQuery: (...args: any[]) => any;
-  mergeUpdatedChats: any;
-  updateCurrentTab: (...args: any[]) => any;
+  isFirstMessageLink: () => boolean;
+  clearFirstMessageQuery: () => void;
+  mergeUpdatedChats: (updatedChats: Chat[]) => void;
+  updateCurrentTab: (currentTab: string) => void;
   chatStoreRef: { current: any };
-  lastLicenseReminderAt: any;
-  hostConfig: any;
+  lastLicenseReminderAt: number;
+  hostConfig: HostConfig;
   systemCharacters: Agent[];
   lastVerifiedToken: any;
-  licensePayload: any;
-  licenseVerified: any;
-  scheduleSync: (...args: any[]) => any;
-  serverHostConfig: any;
-  setChatIDToShare: (value: any) => void;
-  setSharedLinksKey: (value: any) => void;
-  setLastLicenseReminderAt: (value: any) => void;
-  setIsSpeechSettingsDialogOpen: (value: any) => void;
-  setIsWellDoneCardVisible: (value: any) => void;
-  setIsManageSharedLinksOpen: (value: any) => void;
-  setIsLicenseReminderDialogOpen: (value: any) => void;
-  setIsAdminAuthDialogOpen: (value: any) => void;
-  setInitialType: (value: any) => void;
-  setIsOpen: (value: any) => void;
-  setPlugin: (value: any) => void;
-  decryptPassword: any;
+  licensePayload: LicensePayload;
+  licenseVerified: boolean | null;
+  scheduleSync: () => void;
+  serverHostConfig: HostConfig;
+  setChatIDToShare: (value: string) => void;
+  setSharedLinksKey: Dispatch<SetStateAction<number>>;
+  setLastLicenseReminderAt: Dispatch<SetStateAction<number>>;
+  setIsSpeechSettingsDialogOpen: Dispatch<SetStateAction<boolean>>;
+  setIsWellDoneCardVisible: Dispatch<SetStateAction<boolean>>;
+  setIsManageSharedLinksOpen: Dispatch<SetStateAction<boolean>>;
+  setIsLicenseReminderDialogOpen: Dispatch<SetStateAction<boolean>>;
+  setIsAdminAuthDialogOpen: Dispatch<SetStateAction<boolean>>;
+  setInitialType: (value: string | null) => void;
+  setIsOpen: Dispatch<SetStateAction<boolean>>;
+  setPlugin: (value: Plugin) => void;
+  decryptPassword: string;
 }) {
   const remindUnlicensedUse = useCallback(() => {
     const elapsedSeconds = Math.floor((Date.now() - lastLicenseReminderAt) / 1000);
@@ -80,11 +82,11 @@ export function useWorkspaceActions({
   const openAdminAuthDialog = () => {
     setIsAdminAuthDialogOpen(true);
   };
-  const handleOpenManageSharedLinks = (shareType: any) => {
+  const handleOpenManageSharedLinks = (shareType: string) => {
     const isShareType = Object.values(shareTypes).includes(shareType);
     setInitialType(isShareType ? shareType : null);
     if (isShareType) {
-      setSharedLinksKey((previousCount: any) => previousCount + 1);
+      setSharedLinksKey((previousCount: number) => previousCount + 1);
     }
     setIsManageSharedLinksOpen(true);
   };
@@ -103,7 +105,7 @@ export function useWorkspaceActions({
     [serverHostConfig],
   );
   const handleSearchChats = useCallback(
-    async (query: any, options: Record<string, any>) =>
+    async (query: string, options: Record<string, any>) =>
       await chatStoreRef.current.searchChats(query, options),
     [],
   );
@@ -117,7 +119,7 @@ export function useWorkspaceActions({
     } else updateCurrentTab("plugins");
   }, []);
   const moveChatsToFolder = useCallback(
-    async (items: any, folderID: string) => {
+    async (items: string[], folderID: string) => {
       mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
           items.reduce((accumulator: any, item: any) => {
@@ -135,7 +137,7 @@ export function useWorkspaceActions({
     [scheduleSync, mergeUpdatedChats],
   );
   const hasManaged = useCallback(
-    (feature: any) => !!hostConfig.managed || hasPlanFeature(feature, licensePayload),
+    (feature: string) => !!hostConfig.managed || hasPlanFeature(feature, licensePayload),
     [licensePayload, hostConfig],
   );
   const orgForcedCharacter = hostConfig.defaultCharacterID

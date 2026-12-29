@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from "react";
+import type { Attachment, Chat } from "../../../../shared/types";
 import type { Agent, Message, Model, ModelParameters } from "../../../../shared/types";
 import { submitMessage } from "../actions/submitMessage.ts";
 import { useCallback, useEffect, useEffectEvent } from "react";
@@ -65,24 +67,28 @@ export function useMessageSubmission({
   titleModel,
   clientSideModel,
 }: {
-  automaticTitle: any;
-  persistMessages: (...args: any[]) => any;
-  scrollChatTo: (...args: any[]) => any;
-  scrollChatThrottled: (...args: any[]) => any;
-  focusTextInput: (...args: any[]) => any;
-  showRecentMessages: (...args: any[]) => any;
-  getWelcomeMessages: (...args: any[]) => any;
-  findCharacterByTitle: (...args: any[]) => any;
+  automaticTitle: boolean;
+  persistMessages: (nextMessages: Message[]) => void;
+  scrollChatTo: (
+    scrollTop: number | undefined,
+    isSmooth?: boolean,
+    force?: boolean | undefined,
+  ) => void;
+  scrollChatThrottled: () => any;
+  focusTextInput: () => any;
+  showRecentMessages: () => void;
+  getWelcomeMessages: () => any;
+  findCharacterByTitle: (title: string) => Agent | undefined;
   createResponseGenerator: (...args: any[]) => any;
-  getActiveResponseGenerators: (...args: any[]) => any;
+  getActiveResponseGenerators: () => any;
   requestMultiResponses: (...args: any[]) => any;
   getMainResponse: (...args: any[]) => any;
-  ensureReadyToSend: any;
-  ensureLicensedFeatures: any;
-  splitQueuedContent: any;
-  saveEditedMessage: (...args: any[]) => any;
-  cancelWaitingSend: any;
-  clearDraft: (...args: any[]) => any;
+  ensureReadyToSend: (value: { allowPendingAttachments: boolean }) => any;
+  ensureLicensedFeatures: () => any;
+  splitQueuedContent: (content: any) => any;
+  saveEditedMessage: () => void;
+  cancelWaitingSend: () => void;
+  clearDraft: () => void;
   character: Agent;
   chatController: any;
   chatID: string;
@@ -93,9 +99,9 @@ export function useMessageSubmission({
   fallbackCharacter: Agent;
   fallbackModel: string;
   isMessageSplitEnabled: boolean;
-  closePanelAndFocus: (...args: any[]) => any;
-  handleMessageContentUpdate: (...args: any[]) => any;
-  inert: any;
+  closePanelAndFocus: () => void;
+  handleMessageContentUpdate: (content: string | ((previousContent: any) => any) | null | undefined) => void;
+  inert: boolean;
   isTemporaryChat: boolean;
   loading: boolean;
   isDraftEditorOpen: boolean;
@@ -104,24 +110,24 @@ export function useMessageSubmission({
   messages: Message[];
   metadata: Record<string, any>;
   modelInfo: Model;
-  onNewChatPersisted: (...args: any[]) => any;
-  onTemporaryChatStarted: (...args: any[]) => any;
+  onNewChatPersisted: (chat: Chat) => void;
+  onTemporaryChatStarted: (id: string) => void;
   persisted: boolean;
   isSendWaitingRef: { current: any };
   chatUploadsRef: { current: any };
   selectedMultimodelIDs: string[];
-  setInert: (value: any) => void;
-  setPersisted: (value: any) => void;
-  setShowFirstMsgTooltip: (value: any) => void;
-  setDraftKey: (value: any) => void;
-  setDraftAttachments: (value: any) => void;
-  draftAttachments: any;
-  pendingUploads: any;
+  setInert: (value: boolean) => void;
+  setPersisted: Dispatch<SetStateAction<boolean>>;
+  setShowFirstMsgTooltip: Dispatch<SetStateAction<boolean>>;
+  setDraftKey: Dispatch<SetStateAction<string>>;
+  setDraftAttachments: (value: string) => void;
+  draftAttachments: Attachment[];
+  pendingUploads: Set<any>;
   isStreaming: boolean;
-  titleGenerationSettings: any;
+  titleGenerationSettings: { prompt: string; model: string };
   activeModelParameters: ModelParameters;
   titleModel: any;
-  clientSideModel: any;
+  clientSideModel: boolean;
 }) {
   const handleSubmitMessage = () =>
     submitMessage({

@@ -51,9 +51,12 @@ export const parseSkillFrontmatter = (text: string) => {
 };
 
 const SKILL_NAME_REGEX = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-export const validateSkillFrontmatter = (frontmatter: any, { dirName }: { dirName?: any } = {}) => {
+export const validateSkillFrontmatter = (
+  frontmatter: { name: string; description: string | null | undefined; compatibility: any },
+  { dirName }: { dirName?: string } = {},
+) => {
   const warnings: any[] = [];
-  const errors: any[] = [];
+  const errors = [];
   if (!frontmatter || typeof frontmatter != "object") {
     errors.push("Frontmatter must be an object.");
     return {
@@ -122,7 +125,7 @@ export const readSkillBundleFile = async ({
   zipSource,
   path,
 }: {
-  zipSource: any;
+  zipSource: Blob;
   path: string;
 }) => {
   const JSZip = await loadJSZip();

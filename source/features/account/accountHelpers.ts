@@ -25,7 +25,7 @@ const DATE_PERIODS: Record<string, any> = {
   },
 };
 
-export const billingIntervalLabels = {
+export const billingIntervalLabels: Record<string, any> = {
   day: {
     id: "JkyZo0" /* every {count} days */,
   },
@@ -144,17 +144,17 @@ export const stripeCloudPlanEndsAtEndMessage = {
   id: "b5sUkO" /* Your Stripe Cloud plan ends at the end of its billing period. You can buy storage here aft... */,
 };
 
-export function formatPaddleAmount(total: number, currencyCode: any) {
+export function formatPaddleAmount(total: number, currencyCode: boolean) {
   const fixed = (Number(total) / 100).toFixed(2);
   return `${currencyCode || "USD"} ${fixed}`;
 }
 
-export function formatStripeAmount(subscriptionItemAmount: any, subscriptionItemCurrency: any) {
+export function formatStripeAmount(subscriptionItemAmount: number, subscriptionItemCurrency: any) {
   const fixed = (Number(subscriptionItemAmount) / 100).toFixed(2);
   return `${(subscriptionItemCurrency || "USD").toUpperCase()} ${fixed}`;
 }
 
-export function getCloudStoragePlanName(subscriptionItemProduct: any) {
+export function getCloudStoragePlanName(subscriptionItemProduct: string) {
   if (CLOUD_STORAGE_1GB_PRODUCT_IDS.includes(subscriptionItemProduct)) {
     return CoreI18n._({
       id: "8Y3p3U" /* Add-on: TypingMind Cloud (1 GB) */,
@@ -312,7 +312,7 @@ export const TRACKING_FIELD_CODES = {
   referrer: "f",
 };
 
-const renameKeysDeep = (source: any, keyMap: any): any => {
+const renameKeysDeep = (source: any, keyMap: any) => {
   if (source == null || typeof source != "object") return source;
   if (Array.isArray(source)) return source.map((item): any => renameKeysDeep(item, keyMap));
   const result: Record<string, any> = {};
@@ -338,7 +338,7 @@ const CLIENT_ID_STORAGE_KEY = "tm_tracking_client_id";
 const getUrl = () => `${getTrackingApiOrigin()}/api/track/event`;
 let pendingEvents: any[] = [];
 let timer: any = null;
-function sendAnalyticsBeacon(body: any) {
+function sendAnalyticsBeacon(body: string) {
   try {
     if (navigator.sendBeacon(getUrl(), body)) return;
   } catch {}
@@ -369,20 +369,23 @@ export const handlePagehide = () => {
 };
 
 function omitKey(
-  omittedKey: any,
+  omittedKey: string,
   { [omittedKey]: omittedValue, ...rest }: { omittedKey: any; [name: string]: any },
 ) {
   return rest;
 }
 
-function getTrackData(properties: any, sendOptions: any) {
+function getTrackData(
+  properties: ArrayLike<unknown> | Record<string, unknown>,
+  sendOptions: { strip: boolean },
+) {
   if (!properties) return;
   let cleaned = properties;
-  const invalidKeys: any[] = [];
+  const invalidKeys = [];
   for (const [key, propertyValue] of Object.entries(properties)) {
     if (typeof propertyValue == "object" && propertyValue !== null) {
       if (sendOptions.strip) {
-        cleaned = omitKey(key, cleaned);
+        cleaned = omitKey(key, cleaned as any);
       } else {
         invalidKeys.push(key);
       }
@@ -395,7 +398,10 @@ function getTrackData(properties: any, sendOptions: any) {
   return cleaned;
 }
 
-function trackVercelAnalyticsEvent(name: any, trackedEvent: any) {
+function trackVercelAnalyticsEvent(
+  name: string,
+  trackedEvent: ArrayLike<unknown> | Record<string, unknown> | undefined,
+) {
   if (!isBrowser()) {
     const serverTrackMessage =
       "[Vercel Web Analytics] Please import `track` from `@vercel/analytics/server` when using this function in a server environment";
@@ -426,7 +432,10 @@ function trackVercelAnalyticsEvent(name: any, trackedEvent: any) {
   }
 }
 
-export const trackVercelEvent = (eventName: string, captureAttributionFromUrlResult?: any) => {
+export const trackVercelEvent = (
+  eventName: string,
+  captureAttributionFromUrlResult?: ArrayLike<unknown> | Record<string, unknown>,
+) => {
   if (!IS_SELF_HOSTED_BUILD) {
     trackVercelAnalyticsEvent(eventName, captureAttributionFromUrlResult);
     pendingEvents.push({

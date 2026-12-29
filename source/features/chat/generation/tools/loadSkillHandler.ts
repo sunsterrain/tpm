@@ -6,7 +6,7 @@ export async function loadSkillHandler(
   { callID, params }: { callID: string; params: any },
 ) {
   let name;
-  const returnToolError = (message: any) =>
+  const returnToolError = (message: string) =>
     this._toolErrorMessage({
       name: LOAD_SKILL_FUNCTION,
       callID,
@@ -24,7 +24,7 @@ export async function loadSkillHandler(
     return returnToolError(
       `Skill "${name}" is not available in this conversation. Choose one of the skills listed in the system prompt.`,
     );
-  const returnToolMessage = async (content: any) =>
+  const returnToolMessage = async (content: string) =>
     this._toolMessage({
       name: LOAD_SKILL_FUNCTION,
       callID,

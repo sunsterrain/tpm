@@ -8,7 +8,7 @@ export const DATA_TYPE_LABELS: Record<string, any> = {
   RECENTLY_DELETED: "Recently deleted",
 };
 
-export const DATA_TYPE_LABEL_MESSAGES = {
+export const DATA_TYPE_LABEL_MESSAGES: Record<string, any> = {
   CHAT: {
     id: "8Q-lLG" /* Chats */,
   },
@@ -32,7 +32,7 @@ export const DATA_TYPE_LABEL_MESSAGES = {
   },
 };
 
-export const RESOURCE_TYPE_LABEL_MESSAGES = {
+export const RESOURCE_TYPE_LABEL_MESSAGES: Record<string, any> = {
   CHAT: {
     id: "5j4DOc" /* chats */,
   },
@@ -86,7 +86,7 @@ export const SYNC_SECTIONS = [
   "apiKeys",
 ];
 
-export const defaultExportSelections = {
+export const defaultExportSelections: Record<string, any> = {
   chats: true,
   prompts: true,
   characters: true,
@@ -103,7 +103,7 @@ export const defaultExportSelections = {
 };
 
 /** Public page of a shared chat, agent, artifact or plugin. */
-export function getSharedResourceURL(shareType: any, item: any) {
+export function getSharedResourceURL(shareType: string | boolean, item: any) {
   if (shareType === shareTypes.CHAT) return `/share/${item.id}`;
   if (shareType === shareTypes.CHARACTER) return `/characters/${item.id}`;
   if (shareType === shareTypes.ARTIFACT) return `/artifacts/${item.id}`;

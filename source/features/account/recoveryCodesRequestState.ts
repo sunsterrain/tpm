@@ -20,12 +20,12 @@ export const getCachedRecoveryCodes = (userID: string) => {
 export const recoveryCodesListeners = new Set<any>();
 export const pendingUserListeners = new Set<any>();
 let pendingUserID: any = null;
-export const setPendingUserID = (nextUserID: any) => {
+export const setPendingUserID = (nextUserID: string) => {
   pendingUserID = nextUserID;
   pendingUserListeners.forEach((item) => item(pendingUserID));
 };
 
-export const releasePending = (releasedUserID: any) => {
+export const releasePending = (releasedUserID: string) => {
   if (pendingUserID === releasedUserID) {
     pendingUserID = null;
     pendingUserListeners.forEach((item) => item(pendingUserID));
@@ -43,13 +43,13 @@ export function applyRecoveryCodesFromRequest({
   entryName,
 }: {
   userID: string;
-  requestID: any;
+  requestID: number | undefined;
   codes: any;
-  entryName: any;
+  entryName: string | undefined;
 }) {
-  const isOutdated = requestID <= latestRequestID;
+  const isOutdated = requestID! <= latestRequestID;
   if (!(!!userID && userID === signedInUserID && !isOutdated)) return false;
-  latestRequestID = requestID;
+  latestRequestID = requestID!;
   cachedRecoveryCodes = {
     userID,
     codes,

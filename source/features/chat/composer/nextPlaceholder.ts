@@ -1,5 +1,5 @@
 /** Finds the next `{{placeholder}}` that lies completely between two positions in the text. */
-export function findNextPlaceholder(text: string, start: any, end: any) {
+export function findNextPlaceholder(text: string, start: number, end: any) {
   const opening = text.indexOf("{{", start);
   if (opening === -1) return null;
   const closing = text.indexOf("}}", opening);

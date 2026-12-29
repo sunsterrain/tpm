@@ -75,7 +75,7 @@ export const selectMessagesToSummarize = ({
     .slice(0, messagesToSummarize.length)
     .map((message: Message) => message.appliedContextSummary?.summarizedMessagesCount || 1)
     .reduce(
-      (accumulator: any, summarizedMessagesCount: any) => accumulator + summarizedMessagesCount,
+      (accumulator, summarizedMessagesCount: number) => accumulator + summarizedMessagesCount,
       0,
     );
   return {

@@ -10,10 +10,10 @@ export async function createPresignedURLsForMessageAttachments(this: any, presig
       ...(Array.isArray(presignedURL.metaBlobs) ? presignedURL.metaBlobs : []),
     ])
     .filter(
-      (item: any) =>
+      (item) =>
         SYNCABLE_BLOCK_TYPES.includes(item.type) && item.sync?.url && item.sync?.blobID,
     );
-  const blobIDs = signedParts.map((item: any) => item.sync.blobID);
+  const blobIDs = signedParts.map((item) => item.sync.blobID);
   if (!blobIDs.length) return presignedURLs;
   try {
     const presignedBlobURLs = await this.createPresignedBlobURLs({
@@ -34,8 +34,8 @@ export async function createPresignedURLsForMessageAttachments(this: any, presig
     captureException(error);
     return presignedURLs;
   }
-  const applyPresignedURLs = (presignedURLContent: any) =>
-    presignedURLContent.map((item: any) => {
+  const applyPresignedURLs = (presignedURLContent: any[]) =>
+    presignedURLContent.map((item) => {
       const url = presignedURLsByBlobID.get(item.sync?.blobID);
       return url
         ? {

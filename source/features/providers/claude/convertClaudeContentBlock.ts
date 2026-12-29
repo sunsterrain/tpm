@@ -1,3 +1,4 @@
+import type { ContentPart } from "../../../shared/types";
 import { getAnthropicCodeExecutionOriginalCall } from "./ClaudeMessageConversion.ts";
 import {
   PROVIDER_TOOL_CALL_TYPE,
@@ -19,11 +20,11 @@ export const convertClaudeContentBlock = async ({
   externalImageURLSupported,
 }: {
   block: any;
-  cacheController: any;
+  cacheController: (value: any) => void;
   blobStorageController: any;
   convertSubContent?: boolean;
   pdfSupported: boolean;
-  externalImageURLSupported: any;
+  externalImageURLSupported: boolean;
 }) => {
   if (block.type === "image_url" && block.image_url?.url) {
     let url = block.image_url?.url;
@@ -124,7 +125,7 @@ export const convertClaudeContentBlock = async ({
   }
   if (block.type === "tool_result" && Array.isArray(block.content) && convertSubContent) {
     const content = await Promise.all(
-      block.content.map((block: any) =>
+      block.content.map((block: ContentPart) =>
         convertClaudeContentBlock({
           block,
           cacheController,

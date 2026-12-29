@@ -1,5 +1,5 @@
 import { i18n } from "@lingui/core";
-import { useMcpConnector } from "./McpConnectorProvider.jsx";
+import { useMcpConnector } from "./McpConnectorProvider.tsx";
 import { useCloudToken } from "../account/useCloudToken.ts";
 import { useCallback, useMemo } from "react";
 import { NoMCPConnectorError } from "../chat/generation/ModelResponse.ts";
@@ -8,6 +8,7 @@ import { useUserMcpConnections } from "./useUserMcpConnections.ts";
 import { createOAuthConnection } from "./createOAuthConnection.ts";
 import { useUserPreferredConnectorID } from "./pluginPreferences.ts";
 import { OAuthFlowClient } from "./oAuthClientHelpers.ts";
+import type { MCPClient } from "../chat/generation/MCPClient.ts";
 
 export const needsOAuthAuthorization = ({
   userOauthClient,
@@ -50,7 +51,7 @@ export function useMcpClients() {
     [mcpConnectFetch, getReadyStatus, cloudTokenPayload],
   );
   const getConnectorByID = useCallback(
-    (connectorID: any) =>
+    (connectorID: string) =>
       getAvailableConnectors().find((connector) => connector.id === connectorID),
     [getAvailableConnectors],
   );
@@ -72,7 +73,7 @@ export function useMcpClients() {
     [getConnectorByID, userPreferredConnectorID],
   );
   const getMCPOAuthUtils = useCallback(
-    (mcpConnection: any) =>
+    (mcpConnection: { id: string; url: string; userHeaders: any }) =>
       new OAuthFlowClient({
         fetchFn: getFetchFn(mcpConnection),
       }),
@@ -86,10 +87,10 @@ export function useMcpClients() {
         autoDisconnect = true,
         fn,
       }: {
-        mcpConnection: any;
+        mcpConnection: { id: string; url: string; userHeaders: any };
         key: string;
         autoDisconnect?: boolean;
-        fn: any;
+        fn: (oauthConnection: MCPClient) => any;
       }) => {
         const connectionKey = `k=${key}:c=${mcpConnection.id}`;
         const oAuthClientMetadata = getOAuthClientMetadata();
@@ -100,10 +101,10 @@ export function useMcpClients() {
             (await getLatestConnections()).find((item: any) => item.id === mcpConnection.id),
           clientInfo: oAuthClientMetadata,
           fetchFn,
-          onTokenRefreshed: async (tokenData: any) => {
+          onTokenRefreshed: async (tokenData) => {
             const tokenCreatedAt = new Date().toISOString();
-            await setMCPConnections((previousMCPConnections: any) =>
-              previousMCPConnections.map((previousMCPConnection: any) =>
+            await setMCPConnections((previousMCPConnections: any[]) =>
+              previousMCPConnections.map((previousMCPConnection) =>
                 previousMCPConnection.id === mcpConnection.id
                   ? {
                       ...previousMCPConnection,
@@ -114,7 +115,7 @@ export function useMcpClients() {
               ),
             );
           },
-          saveSessionData: async (sessionData: any) => {
+          saveSessionData: async (sessionData) => {
             oauthSessions[connectionKey] = sessionData;
           },
           getSessionData: async () => oauthSessions[connectionKey],

@@ -1,4 +1,4 @@
-export const messageActionLabels = {
+export const messageActionLabels: Record<string, any> = {
   Regenerate: {
     id: "6exX-8" /* Regenerate */,
   },

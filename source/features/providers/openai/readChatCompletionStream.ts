@@ -11,15 +11,15 @@ export async function readChatCompletionStream({
   onStreamTextChunk,
   onStreamError,
 }: {
-  response: any;
+  response: Response;
   contextMessages: Message[];
   onStreamStarted: (...args: any[]) => any;
-  onStreamTextChunk: (...args: any[]) => any;
-  onStreamError: (...args: any[]) => any;
+  onStreamTextChunk: (payload: Record<string, any>) => void;
+  onStreamError: (payload: Record<string, any>) => void;
 }) {
   let finishReason = null;
   let isAborted = false;
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
   const streamedMessage: any = {
     content: "",
   };
@@ -44,7 +44,7 @@ export async function readChatCompletionStream({
           const truncationFinishReason = ContextWindowTruncation(
             streamedMessage,
             pendingText,
-            (completionResult: any) => {
+            (completionResult) => {
               onStreamTextChunk(
                 mergeImagesIntoContent({
                   ...completionResult,

@@ -1,6 +1,7 @@
 import type { Agent, Message, Plugin } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { buildFinalizeMessages } from "../../generation/buildFinalizeMessages.ts";
+import type { Folder } from "../../../../shared/types";
 
 export function combineResponses(
   {
@@ -23,11 +24,20 @@ export function combineResponses(
     persistMessages: (...args: any[]) => any;
     createResponseGenerator: (...args: any[]) => any;
     getActiveModelParameters: (...args: any[]) => any;
-    getErrorMessage: (...args: any[]) => any;
-    applyPrimaryResponse: any;
+    getErrorMessage: (error: any) => string;
+    applyPrimaryResponse: (
+      value: any,
+      result: {
+        id: string;
+        model: string;
+        messages: Message[];
+        combined: boolean;
+        finalizePrompt: any;
+      },
+    ) => void;
     chatController: any;
     chatID: string;
-    currentFolder: any;
+    currentFolder: Folder;
     enhancedRendering: boolean;
     fallbackCharacter: Agent;
     pluginsInUse: Plugin[];
@@ -51,8 +61,8 @@ export function combineResponses(
     finalizePrompt: combinePrompt,
   };
   chatController.setLoading(true);
-  persistMessages((items: any) =>
-    items.map((item: any) =>
+  persistMessages((items: any[]) =>
+    items.map((item) =>
       item.uuid === messageUUID
         ? applyPrimaryResponse(
             {
@@ -90,7 +100,7 @@ export function combineResponses(
   responseGenerator.run({
     model: result.model,
     agentID: fallbackCharacter?.id,
-    pluginUUIDs: pluginsInUse.map((item: any) => item.uuid),
+    pluginUUIDs: pluginsInUse.map((item) => item.uuid),
     generationParams: activeModelParameters,
     historyMessages,
     contextVariables: {

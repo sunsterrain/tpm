@@ -9,16 +9,16 @@ const getCrypto = () => {
   throw Error("Crypto API not available");
 };
 
-function toBase64Url(source: any) {
+function toBase64Url(source: Uint8Array<ArrayBuffer>) {
   let encoded;
   if (typeof btoa !== "undefined")
-    encoded = btoa(Array.from(source, (item: any) => String.fromCharCode(item)).join(""));
+    encoded = btoa(Array.from(source, (item) => String.fromCharCode(item)).join(""));
   else if (Buffer.Buffer !== undefined) encoded = Buffer.Buffer.from(source).toString("base64");
   else throw Error("No base64 encoding method available");
   return encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 
-async function sha256Digest(codeVerifier: any) {
+async function sha256Digest(codeVerifier: string) {
   const encoded = new TextEncoder().encode(codeVerifier);
   const crypto = getCrypto();
   if (!crypto.subtle) throw Error("Crypto.subtle not available");
@@ -26,21 +26,21 @@ async function sha256Digest(codeVerifier: any) {
 }
 
 export class OAuthClientRequiredError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "OAuthClientRequiredError";
   }
 }
 
 export class OAuthClientRegistrationError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "OAuthClientRegistrationError";
   }
 }
 
 export class OAuthRefreshTokenError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "OAuthRefreshTokenError";
   }
@@ -49,7 +49,7 @@ export class OAuthRefreshTokenError extends Error {
 export class OAuthFlowClient {
   declare fetchFn: (...args: any[]) => any;
 
-  constructor({ fetchFn }: { fetchFn: (...args: any[]) => any }) {
+  constructor({ fetchFn }: { fetchFn: typeof fetch }) {
     this.fetchFn = fetchFn;
   }
   _startOauthFlow = async ({
@@ -63,7 +63,7 @@ export class OAuthFlowClient {
     resource: any;
     scopesSupported: any;
     userOauthClient: any;
-    clientInfo: any;
+    clientInfo: { name: string; title: string; version: string; redirectURI: string; protocolVersion: string; };
   }) => {
     let oauthClient;
     const { authorization_endpoint, registration_endpoint, token_endpoint } = oauthInfo;
@@ -195,11 +195,11 @@ export class OAuthFlowClient {
     userOauthClient,
     clientInfo,
   }: {
-    mcpURL: any;
+    mcpURL: string;
     responseHeaders: any;
     responseBodyText: any;
     userOauthClient: any;
-    clientInfo: any;
+    clientInfo: { name: string; title: string; version: string; redirectURI: string; protocolVersion: string; };
   }) => {
     let authHeader;
     let oauthInfo;
@@ -350,7 +350,7 @@ export class OAuthFlowClient {
     refreshToken,
     oauthConfig,
   }: {
-    refreshToken: (...args: any[]) => any;
+    refreshToken: () => void;
     oauthConfig: any;
   }) => {
     if (!oauthConfig.tokenEndpoint) throw Error("No token endpoint available for refresh");

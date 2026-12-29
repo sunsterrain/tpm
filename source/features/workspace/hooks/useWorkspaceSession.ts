@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Chat } from "../../../shared/types";
 import {
   useResetOpenAIProxyAt,
@@ -15,6 +16,7 @@ import { setUser } from "@sentry/browser";
 import { useLandingPageCheck } from "./useLandingPageCheck.ts";
 import { useLicenseCheck } from "./useLicenseCheck.ts";
 import { useWorkspacePageEffects } from "./useWorkspacePageEffects.ts";
+import type { Agent, HostConfig, LicensePayload } from "../../../shared/types";
 
 export function useWorkspaceSession({
   autoArchiveOldChats,
@@ -100,86 +102,92 @@ export function useWorkspaceSession({
   hasSyncedBefore,
   viewArchivedChats,
 }: {
-  autoArchiveOldChats: any;
-  autoDeleteArchivedChats: any;
-  setDeletedMemoryIDs: (value: any) => void;
+  autoArchiveOldChats: string | number;
+  autoDeleteArchivedChats: string | number;
+  setDeletedMemoryIDs: (
+    nextStateOrUpdater: string[] | ((previousState: string[]) => string[]),
+  ) => void;
   temporaryChatStoreRef: { current: any };
   chatID: string;
   chatStoreRef: { current: any };
-  cloudTokenPayload: any;
+  cloudTokenPayload: Record<string, any> | null;
   currentTab: string;
-  extensionURLs: any;
-  findCharacterByID: any;
+  extensionURLs: string[];
+  findCharacterByID: (agent: Agent) => void;
   isLandingPageOpen: boolean;
   getChatStore: (...args: any[]) => any;
   hasValidActiveProvider: boolean;
-  hostConfig: any;
+  hostConfig: HostConfig;
   initialChatIdRef: { current: any };
   isDarkMode: boolean;
   isManagedSignedInUser: boolean;
-  lastOpenedChatID: any;
-  lastVerifiedToken: any;
+  lastOpenedChatID: string | null | undefined;
+  lastVerifiedToken: string | Uint8Array<ArrayBufferLike>;
   licenseKey: string;
-  licensePayload: any;
-  licenseVerified: any;
-  router: any;
-  loadUser: (...args: any[]) => any;
-  query: any;
+  licensePayload: LicensePayload;
+  licenseVerified: boolean | null;
+  router: Record<string, any>;
+  loadUser: () => Promise<any>;
+  query: string;
   mountedChatsRef: { current: any };
-  registerHandler: any;
-  remindBackupDone: any;
-  reopenPreviousChat: any;
-  requiresManagedProvider: any;
-  scheduleSync: (...args: any[]) => any;
-  serverHostConfig: any;
-  setActivatePlugins: (value: any) => void;
-  setChatID: (value: any) => void;
+  registerHandler: (handler: { id: string; handler: () => void }) => void;
+  remindBackupDone: boolean;
+  reopenPreviousChat: boolean;
+  requiresManagedProvider: boolean;
+  scheduleSync: () => void;
+  serverHostConfig: HostConfig;
+  setActivatePlugins: (nextStateOrUpdater: boolean | ((previousState: boolean) => boolean)) => void;
+  setChatID: Dispatch<SetStateAction<string>>;
   setChatUniqeTags: (value: any) => void;
-  setChats: (value: any) => void;
-  setChatsLoaded: (value: any) => void;
-  setCurrentTab: (value: any) => void;
-  setDefaultEditingIndex: (value: any) => void;
-  setDeletedChatIDs: (value: any) => void;
+  setChats: Dispatch<SetStateAction<Chat[]>>;
+  setChatsLoaded: Dispatch<SetStateAction<boolean>>;
+  setCurrentTab: Dispatch<SetStateAction<string>>;
+  setDefaultEditingIndex: Dispatch<SetStateAction<number>>;
+  setDeletedChatIDs: (
+    nextStateOrUpdater: string[] | ((previousState: string[]) => string[]),
+  ) => void;
   setEnabledPluginsMap: (value: any) => void;
-  setIsWorkspaceReady: (value: any) => void;
-  setIsPluginImportDialogOpen: (value: any) => void;
-  setIsSkillUploaderOpen: (value: any) => void;
-  setIsServerLicenseExpired: (value: any) => void;
-  setAreThirdPartyCookiesBlocked: (value: any) => void;
-  setOpenBuy: (value: any) => void;
-  setIsInsecureOrigin: (value: any) => void;
-  setIsLandingPageOpen: (value: any) => void;
-  setIsSyncScreenOpen: (value: any) => void;
-  setIsInitialSyncDone: (value: any) => void;
-  setIsLicenseKeyDialogOpen: (value: any) => void;
-  setHostConfig: (value: any) => void;
-  setInitialGithubUrl: (value: any) => void;
-  setIsUnsyncedChatsDialogOpen: (value: any) => void;
-  setIsForkingChat: (value: any) => void;
-  setIsBackupReminderOpen: (value: any) => void;
-  setIsImportAgentsDialogOpen: (value: any) => void;
-  setIsExitIntentDialogOpen: (value: any) => void;
-  setLastOpenedChatID: (value: any) => void;
-  setLastVerifiedToken: (value: any) => void;
-  setLicenseError: (value: any) => void;
-  setLicenseKey: (value: any) => void;
-  setLicensePayload: (value: any) => void;
+  setIsWorkspaceReady: Dispatch<SetStateAction<boolean>>;
+  setIsPluginImportDialogOpen: (value: boolean) => void;
+  setIsSkillUploaderOpen: (value: boolean) => void;
+  setIsServerLicenseExpired: Dispatch<SetStateAction<boolean>>;
+  setAreThirdPartyCookiesBlocked: Dispatch<SetStateAction<boolean>>;
+  setOpenBuy: (value: boolean) => void;
+  setIsInsecureOrigin: Dispatch<SetStateAction<boolean>>;
+  setIsLandingPageOpen: (value: boolean) => void;
+  setIsSyncScreenOpen: (value: boolean) => void;
+  setIsInitialSyncDone: Dispatch<SetStateAction<boolean>>;
+  setIsLicenseKeyDialogOpen: (value: boolean) => void;
+  setHostConfig: Dispatch<any>;
+  setInitialGithubUrl: Dispatch<any>;
+  setIsUnsyncedChatsDialogOpen: (value: boolean) => void;
+  setIsForkingChat: Dispatch<SetStateAction<boolean>>;
+  setIsBackupReminderOpen: (value: boolean) => void;
+  setIsImportAgentsDialogOpen: (value: boolean) => void;
+  setIsExitIntentDialogOpen: (value: boolean) => void;
+  setLastOpenedChatID: (value: string) => void;
+  setLastVerifiedToken: (value: string) => void;
+  setLicenseError: Dispatch<any>;
+  setLicenseKey: (nextStateOrUpdater: string | ((previousState: string) => string)) => void;
+  setLicensePayload: Dispatch<any>;
   setLicenseVerified: (value: any) => void;
-  setSentFirstMessage: (value: any) => void;
+  setSentFirstMessage: (
+    nextStateOrUpdater: boolean | ((previousState: boolean) => boolean),
+  ) => void;
   setShouldScrollToMessage: (value: any) => void;
-  setShowFirstMsgTooltip: (value: any) => void;
-  setShowNotification: (value: any) => void;
-  setCharacterFromLink: (value: any) => void;
-  setForkError: (value: any) => void;
+  setShowFirstMsgTooltip: Dispatch<SetStateAction<boolean>>;
+  setShowNotification: Dispatch<SetStateAction<boolean>>;
+  setCharacterFromLink: Dispatch<any>;
+  setForkError: Dispatch<any>;
   setChatTitle: (value: any) => void;
-  setThemeMode: (value: any) => void;
-  setUserMemories: (value: any) => void;
-  setViewArchivedChats: (value: any) => void;
+  setThemeMode: (nextStateOrUpdater: string | ((previousState: string) => string)) => void;
+  setUserMemories: (memoriesOrUpdater: (currentMemories: any[]) => any) => Promise<any>;
+  setViewArchivedChats: Dispatch<SetStateAction<boolean>>;
   characterFromLink: any;
   syncEventRef: { current: any };
-  syncInitiatedOnDevice: any;
-  unsubscribe: any;
-  user: any;
+  syncInitiatedOnDevice: boolean;
+  unsubscribe: () => void;
+  user: Record<string, any> | undefined | null;
   hasSyncedBefore: boolean;
   viewArchivedChats: boolean;
 }) {
@@ -383,7 +391,7 @@ export function useWorkspaceSession({
     }
   };
   const openChat = useCallback(
-    (chat: any, historyState: any, { replaceURL = true }: { replaceURL?: boolean } = {}) => {
+    (chat: Chat, historyState: any, { replaceURL = true }: { replaceURL?: boolean } = {}) => {
       if (replaceURL) {
         window.history.replaceState(historyState, undefined as any, "#chat=" + chat.id);
       }

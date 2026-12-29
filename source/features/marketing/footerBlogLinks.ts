@@ -1,9 +1,9 @@
-import { NewspaperIcon } from "../../shared/icons/NewspaperIcon.jsx";
-import { ScrollIcon } from "../../shared/icons/ScrollIcon.jsx";
-import { DocumentIcon } from "../../shared/icons/DocumentIcon.jsx";
-import { DisconnectedPlugIcon } from "../../shared/icons/DisconnectedPlugIcon.jsx";
-import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.jsx";
-import { ChipIcon } from "../providers/ChipIcon.jsx";
+import { NewspaperIcon } from "../../shared/icons/NewspaperIcon.tsx";
+import { ScrollIcon } from "../../shared/icons/ScrollIcon.tsx";
+import { DocumentIcon } from "../../shared/icons/DocumentIcon.tsx";
+import { DisconnectedPlugIcon } from "../../shared/icons/DisconnectedPlugIcon.tsx";
+import { MagicWandIcon } from "../../shared/icons/MagicWandIcon.tsx";
+import { ChipIcon } from "../providers/ChipIcon.tsx";
 
 export const footerBlogLinks = [
   {

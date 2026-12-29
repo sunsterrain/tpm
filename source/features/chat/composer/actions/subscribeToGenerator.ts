@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Message, Plugin } from "../../../../shared/types";
 import { isHtmlOrMarkdownToolMessage } from "../../conversation/messages.ts";
 import { isSafariBrowser } from "../../../../shared/utils/browser.ts";
@@ -27,35 +28,40 @@ export function subscribeToGenerator(
     showNextLatestArtifact,
     soundMode,
   }: {
-    autoSpeech: any;
-    scrollChatThrottled: (...args: any[]) => any;
-    removeUnansweredMessages: (...args: any[]) => any;
-    getErrorMessage: (...args: any[]) => any;
-    playLatestSpeech: any;
+    autoSpeech: boolean;
+    scrollChatThrottled: () => any;
+    removeUnansweredMessages: () => void;
+    getErrorMessage: (error: any) => string;
+    playLatestSpeech: () => void;
     chatID: string;
     generatorCleanupsRef: { current: any };
-    onMessagesCountChanged: (...args: any[]) => any;
-    onNotification: (...args: any[]) => any;
+    onMessagesCountChanged: (elapsedSeconds: any) => void;
+    onNotification: Dispatch<SetStateAction<boolean>>;
     onUnauthorizedRef: any;
-    setDeltaMessage: (value: any) => void;
+    setDeltaMessage: Dispatch<SetStateAction<Record<string, any>>>;
     setInputQueue: (value: any) => void;
-    setPluginNeedingSignIn: (value: any) => void;
-    setPluginOAuthTokens: (value: any) => void;
+    setPluginNeedingSignIn: Dispatch<any>;
+    setPluginOAuthTokens: (nextStateOrUpdater: Record<string, any> | ((previousState: Record<string, any>) => Record<string, any>)) => void;
     setContextResults: (value: any) => void;
     setSkippedMessagesCount: (value: any) => void;
-    setAgentError: (value: any) => void;
-    setAgentErrorText: (value: any) => void;
-    setAgentErrorType: (value: any) => void;
-    showNextLatestArtifact: (...args: any[]) => any;
-    soundMode: any;
+    setAgentError: Dispatch<any>;
+    setAgentErrorText: Dispatch<SetStateAction<string>>;
+    setAgentErrorType: Dispatch<SetStateAction<string>>;
+    showNextLatestArtifact: () => void;
+    soundMode: boolean;
   },
   args: any,
-  { currentMessageCount }: { currentMessageCount?: any } = {},
+  { currentMessageCount }: { currentMessageCount?: number } = {},
 ) {
   let knownMessageCount = currentMessageCount;
   let hasPlayedAudio = false;
   const unsubscribers: any[] = [];
-  const listen = (eventName: string, handler: any) => {
+  const listen = (
+    eventName: string,
+    handler: (
+      newMessages: Message[] | Plugin | { pluginUUID: string; refreshedTokenPayload: any },
+    ) => void,
+  ) => {
     args.on(eventName, handler);
     unsubscribers.push(() => {
       args.off(eventName, handler);
@@ -82,8 +88,8 @@ export function subscribeToGenerator(
       playLatestSpeech();
     }
   });
-  listen("messagesAdded", (newMessages: Message[]) => {
-    knownMessageCount += newMessages.length;
+  listen("messagesAdded", (newMessages: any) => {
+    knownMessageCount! += newMessages.length;
     if (onMessagesCountChanged) {
       onMessagesCountChanged(knownMessageCount);
     }
@@ -95,25 +101,22 @@ export function subscribeToGenerator(
     hasPlayedAudio = true;
     playLatestSpeech();
   });
-  listen("pluginAuthRequired", (plugin: Plugin) => {
+  listen("pluginAuthRequired", (plugin) => {
     setPluginNeedingSignIn(plugin);
   });
-  listen(
-    "pluginOAuthTokenRefreshed",
-    ({ pluginUUID, refreshedTokenPayload }: { pluginUUID: string; refreshedTokenPayload: any }) => {
-      setPluginOAuthTokens((previousPluginOAuthTokens: any) => ({
-        ...previousPluginOAuthTokens,
-        [pluginUUID]: {
-          ...previousPluginOAuthTokens[pluginUUID],
-          accessToken: refreshedTokenPayload.access_token,
-          expiresIn: refreshedTokenPayload.expires_in,
-          refreshTokenExpiresIn: refreshedTokenPayload.refresh_token_expires_in,
-          createdAtUnixTime: refreshedTokenPayload.createdAtUnixTime,
-        },
-      }));
-    },
-  );
-  listen("streamTextChunk", (delta: any) => {
+  listen("pluginOAuthTokenRefreshed", ({ pluginUUID, refreshedTokenPayload }: any) => {
+    setPluginOAuthTokens((previousPluginOAuthTokens: any) => ({
+      ...previousPluginOAuthTokens,
+      [pluginUUID]: {
+        ...previousPluginOAuthTokens[pluginUUID],
+        accessToken: refreshedTokenPayload.access_token,
+        expiresIn: refreshedTokenPayload.expires_in,
+        refreshTokenExpiresIn: refreshedTokenPayload.refresh_token_expires_in,
+        createdAtUnixTime: refreshedTokenPayload.createdAtUnixTime,
+      },
+    }));
+  });
+  listen("streamTextChunk", (delta) => {
     if (isSafariBrowser() && !delta) {
       setTimeout(() => {
         setDeltaMessage({});
@@ -124,7 +127,7 @@ export function subscribeToGenerator(
       });
     }
   });
-  listen("contextSkipped", (skippedMessagesCount: any) => {
+  listen("contextSkipped", (skippedMessagesCount) => {
     setSkippedMessagesCount(skippedMessagesCount);
   });
   listen("toolAborted", () => {
@@ -153,7 +156,7 @@ export function subscribeToGenerator(
     }
     scrollChatThrottled();
   });
-  listen("clientFetchFailed", (agentError: any) => {
+  listen("clientFetchFailed", (agentError) => {
     setAgentError(agentError);
     scrollChatThrottled();
   });
@@ -169,10 +172,10 @@ export function subscribeToGenerator(
   listen("maxTokensReached", () => {
     scrollChatThrottled();
   });
-  listen("queuedMessagesChanged", (inputQueue: any) => {
+  listen("queuedMessagesChanged", (inputQueue) => {
     setInputQueue(inputQueue);
   });
-  listen("dynamicContextEndpointsUpdated", (results: any) => {
+  listen("dynamicContextEndpointsUpdated", (results) => {
     setContextResults(results);
   });
 }

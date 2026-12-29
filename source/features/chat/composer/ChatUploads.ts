@@ -26,7 +26,7 @@ export class ChatUploads {
     uploadEndpoint,
   }: {
     chatID: string;
-    uploadEndpoint?: (...args: any[]) => any;
+    uploadEndpoint?: () => any;
   }) {
     this.queue = new PQueue({
       concurrency: 3,
@@ -147,24 +147,24 @@ export class ChatUploads {
       }
     });
   }
-  async onUploaded(onAttachmentUploadedCallback: (...args: any[]) => any) {
+  async onUploaded(onAttachmentUploadedCallback: () => void) {
     this.onAttachmentUploadedCallback = onAttachmentUploadedCallback;
   }
-  async onUploadFailed(onUploadFailedCallback: (...args: any[]) => any) {
+  async onUploadFailed(onUploadFailedCallback: () => void) {
     this.onUploadFailedCallback = onUploadFailedCallback;
   }
-  async onError(onErrorCallback: (...args: any[]) => any) {
+  async onError(onErrorCallback: () => void) {
     this.onErrorCallback = onErrorCallback;
   }
-  async onPendingAttachmentsChanged(onPendingCallback: (...args: any[]) => any) {
+  async onPendingAttachmentsChanged(onPendingCallback: () => void) {
     this.onPendingCallback = onPendingCallback;
   }
-  onProgress(onProgressCallback: (...args: any[]) => any) {
+  onProgress(onProgressCallback: () => void) {
     this.onProgressCallback = onProgressCallback;
   }
   async uploadFile(
     attachment: Attachment,
-    { temporary, signal }: { temporary?: any; signal?: AbortSignal } = {},
+    { temporary, signal }: { temporary?: boolean; signal?: AbortSignal } = {},
   ) {
     let blob;
     if (attachment.type === "tm_text_file")
@@ -192,7 +192,7 @@ export class ChatUploads {
       uploadEndpoint: this.uploadEndpoint,
       temporary,
       signal,
-      onProgress: (fraction: any) => {
+      onProgress: (fraction) => {
         if (!signal?.aborted) {
           this.updateProgress({
             attachment,

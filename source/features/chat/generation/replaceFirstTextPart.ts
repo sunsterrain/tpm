@@ -1,4 +1,4 @@
-export function replaceFirstTextPart(messageContent: any, content: any) {
+export function replaceFirstTextPart(messageContent: any[], content: any) {
   if (!Array.isArray(messageContent)) return content;
   const index = messageContent.findIndex((item) => item.type === "text");
   return index === -1

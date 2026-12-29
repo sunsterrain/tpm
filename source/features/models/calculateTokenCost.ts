@@ -13,7 +13,7 @@ export const calculateTokenCost = ({
   cacheReadTokens?: number;
   imageCompletionTokens?: number;
   thinkingTokens?: number;
-  model: any;
+  model: string;
 }) => {
   if (model.startsWith("gemini-4-neon"))
     return (

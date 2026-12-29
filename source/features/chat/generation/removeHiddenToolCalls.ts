@@ -6,7 +6,7 @@ import {
   hasVisibleContent,
   hasReasoningContent,
   isMessageIncomplete,
-} from "../conversation/MessageContent.jsx";
+} from "../conversation/MessageContent.tsx";
 import omit from "lodash/omit";
 
 export const removeHiddenToolCalls = ({

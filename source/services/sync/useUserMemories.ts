@@ -22,7 +22,7 @@ export const useUserMemories = (initialMemories = EMPTY_MEMORIES) => {
     };
   }, []);
   const setUserMemories = useCallback(
-    (memoriesOrUpdater: any) =>
+    (memoriesOrUpdater: (currentMemories: any[]) => any) =>
       serialQueue(async () => {
         const storedMemories = await getAppStorage().get(USER_MEMORIES_STORAGE_KEY);
         const currentMemories = Array.isArray(storedMemories) ? storedMemories : EMPTY_MEMORIES;
@@ -45,7 +45,7 @@ export const useUserMemories = (initialMemories = EMPTY_MEMORIES) => {
     [],
   );
   const getMemoriesByEntity = useCallback(
-    ({ entity, entityID }: { entity: string; entityID: any }) => {
+    ({ entity, entityID }: { entity: string; entityID: string }) => {
       const store = Array.isArray(userMemories) ? userMemories : EMPTY_MEMORIES;
       return filterMemoriesByScopes({
         store,
@@ -56,7 +56,7 @@ export const useUserMemories = (initialMemories = EMPTY_MEMORIES) => {
           },
         ],
       }).sort(
-        (left: any, right: any) =>
+        (left, right) =>
           Number(new Date(right.updatedAt)) - Number(new Date(left.updatedAt)),
       );
     },

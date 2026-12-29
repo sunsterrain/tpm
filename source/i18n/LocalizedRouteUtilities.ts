@@ -22,14 +22,14 @@ function getURL(text: string) {
   }
 }
 
-function localizeChangelogURL({ url, locale }: { url: any; locale: string }) {
+function localizeChangelogURL({ url, locale }: { url: URL; locale: string }) {
   if (!(TYPINGMIND_HOSTS.includes(url.hostname) && CHANGELOG_PATHS.includes(url.pathname)))
     return null;
   const text = url.pathname.endsWith("/") ? "/" : "";
   return `https://feedback.typingmind.com/changelog/${locale}${text}${url.search}${url.hash}`;
 }
 
-function localizeCustomSiteURL({ url, locale }: { url: any; locale: string }) {
+function localizeCustomSiteURL({ url, locale }: { url: URL; locale: string }) {
   const [, firstSegment] = url.pathname.split("/");
   if (items.includes(firstSegment) || toSharedLocale(firstSegment)) return null;
   const text = url.pathname === "/" ? `/${locale}` : `/${locale}${url.pathname}`;
@@ -37,7 +37,7 @@ function localizeCustomSiteURL({ url, locale }: { url: any; locale: string }) {
 }
 
 const LocalizedRouteUtilities = {
-  localizeCrossSiteURL: (crossSiteURL: any, targetLocale: any) => {
+  localizeCrossSiteURL: (crossSiteURL: string, targetLocale: string) => {
     const sharedLocale = toSharedLocale(targetLocale);
     const uRL = getURL(crossSiteURL);
     return (

@@ -15,7 +15,7 @@ import { normalizeJSONValue, REDACTED_PLACEHOLDER } from "./modelResponseHelpers
 
 let sharedWrapper: any;
 export class MCPSessionTerminatedError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "MCPSessionTerminatedError";
   }
@@ -26,8 +26,8 @@ export class AuthenticationRequiredError extends Error {
   declare responseHeaders: any;
 
   constructor(
-    message: any,
-    { responseHeaders, responseBodyText }: { responseHeaders: any; responseBodyText?: any },
+    message: string,
+    { responseHeaders, responseBodyText }: { responseHeaders: Record<string, any> | {}; responseBodyText?: any },
   ) {
     super(message);
     this.responseHeaders = responseHeaders;
@@ -61,7 +61,7 @@ const readServerResponseTextWithinLimit = async (response: Response) => {
   }
 };
 
-export const readResponseText = async (url: any) => await url.text();
+export const readResponseText = async (url: Response) => await url.text();
 export const getOAuthAuthorizeURL = ({
   redirectURI,
   scope,
@@ -72,14 +72,14 @@ export const getOAuthAuthorizeURL = ({
   prompt,
   accessType,
 }: {
-  redirectURI: any;
-  scope: any;
-  state: any;
-  responseType: any;
-  clientID: any;
-  authorizationURL: any;
+  redirectURI: string;
+  scope: string;
+  state: string;
+  responseType: string;
+  clientID: string;
+  authorizationURL: string;
   prompt: string;
-  accessType: any;
+  accessType: string;
 }) => {
   const parsedURL = new URL(authorizationURL);
   parsedURL.searchParams.append("redirect_uri", redirectURI);
@@ -115,7 +115,7 @@ const redactOAuthRequestParams = (requestParams: any) => {
   return result;
 };
 
-export const getOAuthStorageKey = (queryState: any) => `client_oauth_state_${queryState}`;
+export const getOAuthStorageKey = (queryState: string) => `client_oauth_state_${queryState}`;
 
 export const toPluginAuthRequiredDescriptor = (plugin: Plugin) =>
   plugin
@@ -144,13 +144,13 @@ export const toPluginAuthRequiredDescriptor = (plugin: Plugin) =>
     : plugin;
 
 export class PollAbortedError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "PollAbortedError";
   }
 }
 
-export const wait = (delayMs: any, element: any) =>
+export const wait = (delayMs: number, element: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
     const timeoutID = setTimeout(() => {
       element?.removeEventListener("abort", handleReject);
@@ -166,7 +166,7 @@ export const wait = (delayMs: any, element: any) =>
   });
 
 export class NoMCPConnectorError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "NoMCPConnectorError";
   }
@@ -181,9 +181,9 @@ export class MCPConnectionTokenRefreshError extends Error {
     connectionName,
     connectionID,
   }: {
-    message: any;
+    message: string;
     connectionName: any;
-    connectionID: any;
+    connectionID: string | null | undefined;
   }) {
     super(message);
     this.name = "MCPConnectionTokenRefreshError";
@@ -197,7 +197,7 @@ const estimateFileAttachmentCharacters = (attachment: Attachment) => {
   return metadata?.characters || metadata?.size || attachment?.text?.length || 0;
 };
 
-const getFileAttachmentsCharacterLength = (messageContent: any) =>
+const getFileAttachmentsCharacterLength = (messageContent: any[]) =>
   messageContent && Array.isArray(messageContent)
     ? messageContent
         .filter(
@@ -218,7 +218,7 @@ export const getLastHumanMessage = (items: any[] = []) => {
   };
 };
 
-const getLastHumanMessageCharacterLength = (messages: any[] = []) => {
+const getLastHumanMessageCharacterLength = (messages: Message[] = []) => {
   const { message, text } = getLastHumanMessage(messages);
   return (text?.length || 0) + getFileAttachmentsCharacterLength(message?.content);
 };
@@ -232,9 +232,9 @@ export const resolveEffectiveAgentAndModel = async ({
 }: {
   agent: Agent;
   modelInfo: Model;
-  lastUserMessage: any;
-  getAgentByID: any;
-  getModelByID: any;
+  lastUserMessage: Message;
+  getAgentByID: (id: string) => any;
+  getModelByID: (defaultModel: any) => any;
 }) => {
   const inlineCharacterInfo = lastUserMessage?.inlineCharacterInfo;
   const effectiveAgent = inlineCharacterInfo ? await getAgentByID(inlineCharacterInfo.id) : agent;
@@ -249,11 +249,11 @@ export const resolveEffectiveAgentAndModel = async ({
 };
 
 export const MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
-export function completesStream({ event, data }: { event: any; data: any }) {
-  return event === "messagesAdded" && data.some((item: any) => item.role === "assistant");
+export function completesStream({ event, data }: { event: any; data: any[] }) {
+  return event === "messagesAdded" && data.some((item) => item.role === "assistant");
 }
 
-export function encodeFinalMessage(streamEvent: any, previous: any) {
+export function encodeFinalMessage(streamEvent: { event: any; data: any }, previous: string) {
   return previous === null ||
     streamEvent.event !== "messagesAdded" ||
     streamEvent.data.length !== 1 ||
@@ -276,7 +276,7 @@ function toModelResponseStreamWireEvent(streamEvent: any) {
 
 function createModelResponseStreamEncoder() {
   let previous: any = null;
-  return (streamEvent: any) => {
+  return (streamEvent: { event: any; data: any[] }) => {
     if (completesStream(streamEvent)) {
       const encodedFinalMessage = encodeFinalMessage(streamEvent, previous);
       previous = null;
@@ -322,7 +322,7 @@ export class BackgroundRequestTimeoutError extends Error {}
 
 export class UnsupportedPluginModelError extends Error {}
 
-const getCreatedFileRefs = (createdFiles: any) =>
+const getCreatedFileRefs = (createdFiles: any[]) =>
   Array.isArray(createdFiles)
     ? createdFiles
         .filter((createdFile) => createdFile?.type === ATTACHMENT_REF_TYPE)
@@ -332,7 +332,7 @@ const getCreatedFileRefs = (createdFiles: any) =>
         }))
     : [];
 
-export const parseContentBlocksHTTPResponse = (json: any) => {
+export const parseContentBlocksHTTPResponse = (json: string) => {
   try {
     return JSON.parse(json);
   } catch {
@@ -343,7 +343,7 @@ export const parseContentBlocksHTTPResponse = (json: any) => {
 };
 
 export const BLOB_CACHE: Record<string, any> = {};
-export function getPluginSandboxCSP(networkAccess: any) {
+export function getPluginSandboxCSP(networkAccess: boolean) {
   return networkAccess
     ? ""
     : "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; img-src blob: data:; connect-src blob:; base-uri 'none'; form-action 'none'\">";
@@ -374,7 +374,7 @@ export function executionBootstrap() {
   });
 }
 
-export function sandboxError(message: any) {
+export function sandboxError(message: string) {
   const responseError: any = Error(message);
   responseError.code = "SESSION_TERMINATED";
   return responseError;

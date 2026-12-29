@@ -1,4 +1,4 @@
-import type { ModelParameters, Plugin } from "../../../../shared/types";
+import type { ModelParameters, Plugin, Agent, Model } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { ModelResponseGenerator } from "../../generation/ModelResponseGenerator.ts";
 import { runPlugin } from "../../generation/runPlugin.ts";
@@ -33,31 +33,31 @@ export function createResponseGenerator(
     useClientSideModel,
   }: {
     allPlugins: Plugin[];
-    findCharacterByTitle: (...args: any[]) => any;
+    findCharacterByTitle: (title: string) => Agent | undefined;
     chatController: any;
     chatID: string;
-    contextSummarySettings: any;
-    findCharacterByID: any;
+    contextSummarySettings: { enabled: boolean; prompt: string };
+    findCharacterByID: (agentID: string) => void;
     getClientSideMCPClient: (...args: any[]) => any;
-    getModelInfo: (...args: any[]) => any;
-    getProviderWithSettingsByID: any;
+    getModelInfo: (defaultModel: string) => Model | undefined;
+    getProviderWithSettingsByID: (modelID: string, value: { chatID: string }) => void;
     listKnowledgeDocuments: any;
     searchKnowledge: any;
     readKnowledgeDocument: any;
-    mcpConnections: any;
-    modelsSettings: any;
-    pluginOAuthTokens: any;
-    userPluginSettings: any;
+    mcpConnections: any[];
+    modelsSettings: Record<string, any>;
+    pluginOAuthTokens: Record<string, any>;
+    userPluginSettings: Record<string, any>;
     activeModelParameters: ModelParameters;
     getScopedMemories: (...args: any[]) => any;
-    saveChatAttachments: (...args: any[]) => any;
-    useClientSideModel: any;
+    saveChatAttachments: (items: string[]) => Promise<any[]>;
+    useClientSideModel: boolean;
   },
   {
     generatorID,
     metadata = {},
     customSystemPrompt,
-  }: { generatorID?: any; metadata?: Record<string, any>; customSystemPrompt?: any } = {},
+  }: { generatorID?: boolean; metadata?: Record<string, any>; customSystemPrompt?: any } = {},
 ) {
   const resolvedGeneratorID = generatorID || uuidv4();
   const { getAttachmentRegistry } = chatController;
@@ -82,12 +82,12 @@ export function createResponseGenerator(
             chatID,
           }),
         getAgentByID: (agentID: string) => findCharacterByID(agentID),
-        getAgentByName: (agentName: any) => findCharacterByTitle(agentName),
-        getPluginByUUID: (allPluginUUID: any) =>
+        getAgentByName: (agentName: string) => findCharacterByTitle(agentName),
+        getPluginByUUID: (allPluginUUID: string) =>
           allPlugins.find((plugin: Plugin) => plugin.uuid === allPluginUUID),
-        getPluginByFunctionName: (allPluginID: any) =>
+        getPluginByFunctionName: (allPluginID: string) =>
           allPlugins.find((plugin: Plugin) => plugin.id === allPluginID),
-        getPluginSettingValuesByUUID: (allPluginUUID: any) => {
+        getPluginSettingValuesByUUID: (allPluginUUID: string) => {
           const matchingPlugin = allPlugins.find((plugin: Plugin) => plugin.uuid === allPluginUUID);
           return (matchingPlugin && userPluginSettings[matchingPlugin.id]) || {};
         },
@@ -112,9 +112,9 @@ export function createResponseGenerator(
         pluginExecutionTimeout: 0x3b9ac9ff,
         saveChatAttachments,
         backgroundRequestTimeout: 0x3b9ac9ff,
-        getMCPClientWithLock: async (mcpConnectionID: any, task: any) => {
+        getMCPClientWithLock: async (mcpConnectionID: string, task: any) => {
           const matchingMcpConnection = mcpConnections.find(
-            (mcpConnection: any) => mcpConnection.id === mcpConnectionID,
+            (mcpConnection) => mcpConnection.id === mcpConnectionID,
           );
           return await getClientSideMCPClient({
             mcpConnection: matchingMcpConnection,
@@ -122,9 +122,9 @@ export function createResponseGenerator(
             fn: task,
           });
         },
-        createPresignedBlobURLs: async ({ syncedAttachments }: { syncedAttachments: any }) =>
+        createPresignedBlobURLs: async ({ syncedAttachments }: { syncedAttachments: any[] }) =>
           await getBlobPresignTokens(
-            syncedAttachments.map((syncedAttachment: any) => syncedAttachment.sync),
+            syncedAttachments.map((syncedAttachment) => syncedAttachment.sync),
           ),
         getChatAttachmentRegistry: getAttachmentRegistry,
       })

@@ -6,13 +6,14 @@ import PQueue from "p-queue";
 import { captureException } from "@sentry/browser";
 import { SyncUploadError, UnexpectedUploadError } from "./Session.ts";
 import type { Chat } from "../../shared/types";
+import type { Folder } from "../../shared/types";
 
 export async function uploadLocalBlobs({
   eventEmitterRef,
   setFolderList,
 }: {
   eventEmitterRef: { current: any };
-  setFolderList: (value: any) => void;
+  setFolderList: (nextStateOrUpdater: Folder[] | ((previousState: Folder[]) => Folder[])) => void;
 }) {
   let uploadError;
   let total = 0;
@@ -21,7 +22,7 @@ export async function uploadLocalBlobs({
   try {
     const folderList = tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
     const items: any[] = [];
-    await chatStorage.scanAllLocalBlobs(async (localBlob: any) => {
+    await chatStorage.scanAllLocalBlobs(async (localBlob) => {
       items.push(localBlob);
     });
     const asyncPriorityQueue = new PQueue({
@@ -114,7 +115,9 @@ export async function uploadLocalBlobs({
               [agent.id]: agent,
             });
           } else if (item.source === "blob_source_project") {
-            const projectFolder = folderList.find((folder: any) => folder.id === item.project?.id);
+            const projectFolder = folderList.find(
+              (folder: Folder) => folder.id === item.project?.id,
+            );
             const projectFile = (projectFolder?.settings?.files || []).find(
               (file: any) => file.metadata?.localBlobID === localBlobID,
             );

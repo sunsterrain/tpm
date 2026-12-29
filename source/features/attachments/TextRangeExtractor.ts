@@ -17,18 +17,9 @@ export const extractTextRange = ({
   maxCharacters = MAX_TEXT_RANGE_CHARACTERS,
   pattern,
   numbered = false,
-}: {
-  text: string;
-  startLine?: number;
-  endLine?: any;
-  startColumn?: number;
-  maxLines?: any;
-  maxCharacters?: any;
-  pattern: any;
-  numbered?: boolean;
-}) => {
+}: any) => {
   const sourceLines = splitLines(text);
-  const lines: any[] = [];
+  const lines = [];
   let remainingCharacters = maxCharacters;
   let nextStartLine = null;
   let nextStartColumn = null;
@@ -59,7 +50,7 @@ export const extractTextRange = ({
       nextStartColumn = 1;
       break;
     }
-    if (pattern !== undefined && listEntryIndex + pattern.length > lineOffset + columnBudget) {
+    if (pattern !== undefined && listEntryIndex! + pattern.length > lineOffset + columnBudget) {
       lineOffset = listEntryIndex;
     }
     if (lineOffset > 0 && /[\uDC00-\uDFFF]/.test(listEntry[lineOffset])) {
@@ -104,10 +95,10 @@ export const estimateTokenCount = (text: string) =>
     ? Math.max(Math.round(1.33 * text.split(" ").length), Math.round(text.length / 4))
     : 0;
 
-const tokenCountCache = new Map<any, any>();
-export const estimateTokenCountMemoized = (...args: [text: string]) => {
+const tokenCountCache = new Map<string, number>();
+export const estimateTokenCountMemoized = (...args: [text: string]): number => {
   const json = JSON.stringify(args);
-  if (tokenCountCache.has(json)) return tokenCountCache.get(json);
+  if (tokenCountCache.has(json)) return tokenCountCache.get(json)!;
   const estimatedTokenCount = estimateTokenCount(...args);
   tokenCountCache.set(json, estimatedTokenCount);
   return estimatedTokenCount;

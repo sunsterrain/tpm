@@ -1,7 +1,8 @@
-import type { Plugin } from "../../shared/types";
+import type { Plugin, Translate } from "../../shared/types";
 import { PluginValidationError } from "./pluginsHelpers.ts";
 import { validateUserSettings } from "./pluginDefinitions.ts";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
+import type { DynamicContextEndpoint, PluginFunction } from "../../shared/types";
 
 /** Turn the fields of the editor into a plugin. Throws a message for the user when a field is not valid. */
 export function buildPluginFromDraft({
@@ -22,20 +23,20 @@ export function buildPluginFromDraft({
   userSettingsJSON,
 }: {
   tabID: string;
-  pluginJSON: any;
-  _: any;
-  pluginTitle: any;
-  editedIconURL: any;
-  draftOverview: any;
-  dynamicContextEndpoints: any;
-  permissions: any;
-  draftAuthenticationType: any;
-  oauthConfig: any;
-  sharedOAuthConnectionID: any;
-  resolvedFunctions: any;
+  pluginJSON: string;
+  _: Translate;
+  pluginTitle: string;
+  editedIconURL: string | undefined;
+  draftOverview: string | undefined;
+  dynamicContextEndpoints: DynamicContextEndpoint[];
+  permissions: string[];
+  draftAuthenticationType: Record<string, any> | string;
+  oauthConfig: Record<string, any> | null;
+  sharedOAuthConnectionID: string | null;
+  resolvedFunctions: Record<string, any>[];
   plugin: Plugin;
-  draftFunctions: any;
-  userSettingsJSON: any;
+  draftFunctions: PluginFunction[];
+  userSettingsJSON: string | null;
 }) {
   let id;
   let title;
@@ -130,7 +131,7 @@ export function buildPluginFromDraft({
       }),
     );
   if (
-    PluginImportAndValidation.parsedVariablesFromSpec({}, userSettings)
+    PluginImportAndValidation.parsedVariablesFromSpec({} as any, userSettings)
       .map((item) => `{${item}}`)
       .some((item) => !item.match(PluginImportAndValidation.PLUGIN_VARIABLES_REGEX))
   )

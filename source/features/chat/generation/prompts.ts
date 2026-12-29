@@ -5,7 +5,7 @@ export const defaultSystemPrompt =
 export const chatTitlePrompt =
   "Generate a short and relevant title for this chat based on the user message. You must strictly answer with only the title, no other text is allowed. If the chat messages are not sufficient to understand the context, use the first few words of the user message as the title.";
 
-export const buildTrainingFilesPrompt = (trainingFiles: any) =>
+export const buildTrainingFilesPrompt = (trainingFiles: unknown[]) =>
   trainingFiles
     .map((prop: any) =>
       ["", `<TRAINING_FILE name="${prop.metadata?.name}">`, prop.text, "</TRAINING_FILE>\n"].join(

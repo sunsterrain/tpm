@@ -1,4 +1,4 @@
-import type { Agent, CustomModel } from "../../../../shared/types";
+import type { Agent, CustomModel, Model } from "../../../../shared/types";
 import {
   useDefaultModel,
   useStreaming,
@@ -18,6 +18,7 @@ import { useInstalledModels } from "../../../models/useInstalledModels.ts";
 import { useProviders } from "../../../providers/useProviders.ts";
 import { useDefaultModelParameterSettings } from "../../../models/useDefaultModelParameterSettings.ts";
 import { getEnforcedModelParameters } from "../../../providers/openai/OpenAIChatCompletionsAdapter.ts";
+import type { Folder } from "../../../../shared/types";
 
 export function useChatModel({
   allowChangeModel,
@@ -30,10 +31,10 @@ export function useChatModel({
   preloadUserData,
   systemCharacters,
 }: {
-  allowChangeModel: any;
+  allowChangeModel: boolean;
   chatFeatures: any;
-  defaultSelectedCharacter: any;
-  initialChatSystemMessage: any;
+  defaultSelectedCharacter: boolean;
+  initialChatSystemMessage: string;
   isNewChat: boolean;
   orgDefaultModel: any;
   preloadChatData: any;
@@ -42,7 +43,7 @@ export function useChatModel({
 }) {
   const [folderList] = useFolderList([]);
   const currentFolder =
-    preloadChatData && folderList.find((folder: any) => folder.id === preloadChatData.folderID);
+    preloadChatData && folderList.find((folder: Folder) => folder.id === preloadChatData.folderID);
   const model = isChatFeatureEnabled("modelSettings", chatFeatures)
     ? currentFolder?.settings?.model
     : null;
@@ -117,10 +118,10 @@ export function useChatModel({
     [customModels, fallbackModel],
   );
   const modelInfo = useMemo(
-    () =>
-      activeCustomModel ||
+    (): Model & { isUsingFallbackModel?: boolean } =>
+      (activeCustomModel as Model | undefined) ||
       getModelInfo(fallbackModel) || {
-        ...getModelInfo(getAvailableDefaultModel()),
+        ...getModelInfo(getAvailableDefaultModel())!,
         isUsingFallbackModel: true,
       },
     [fallbackModel, getModelInfo, activeCustomModel, getAvailableDefaultModel],
@@ -156,7 +157,7 @@ export function useChatModel({
     ],
   );
   const getModelDefaults = useCallback(
-    (model: any) => {
+    (model: string) => {
       const modelInfo = getModelInfo(model);
       const reasoningSupported = modelInfo?.reasoningSupported || modelInfo?.thinkingSupported;
       return {
@@ -180,7 +181,7 @@ export function useChatModel({
     [getModelInfo],
   );
   const getInitialChatParams = useCallback(
-    ({ model, character }: { model: any; character: Agent }) => {
+    ({ model, character }: { model: string; character: Agent | null }) => {
       const chatParams = preloadChatData?.chatParams;
       const enforcedModelParameters = getEnforcedModelParameters(character);
       const modelParameters = modelsSettings[model]?.overrideGlobalParams

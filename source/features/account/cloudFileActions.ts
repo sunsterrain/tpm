@@ -1,12 +1,18 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
+import type { HostConfig } from "../../shared/types";
 
 /** Sends a request to the cloud storage service. `action` is the last part of the address. */
-export function postCloudStorage(serverHostConfig: any, action: any, body: any) {
+export function postCloudStorage(
+  serverHostConfig: HostConfig,
+  action: string | undefined,
+  body: Record<string, any>,
+) {
   return fetchAsCloudUser(getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage" + action, {
     method: "POST",
     body: body,
@@ -31,21 +37,21 @@ export function createCloudFileActions({
   setDeletingFileID,
   setDeletingItemID,
 }: {
-  dataType: any;
-  selectedDeletedType: any;
-  pageIndex: any;
-  serverHostConfig: any;
+  dataType: string;
+  selectedDeletedType: string;
+  pageIndex: number;
+  serverHostConfig: HostConfig;
   i18n: I18n;
-  scheduleSync: (...args: any[]) => any;
-  loadFiles: (...args: any[]) => any;
-  setIsBusy: (value: any) => void;
-  setErrorMessage: (value: any) => void;
-  setSelectedFiles: (value: any) => void;
-  setPageIndex: (value: any) => void;
-  setIsDeleting: (value: any) => void;
-  setIsDeleteDialogOpen: (value: any) => void;
-  setDeletingFileID: (value: any) => void;
-  setDeletingItemID: (value: any) => void;
+  scheduleSync: () => void;
+  loadFiles: (options?: Record<string, any>) => Promise<any>;
+  setIsBusy: Dispatch<SetStateAction<boolean>>;
+  setErrorMessage: (value: string | null) => void;
+  setSelectedFiles: Dispatch<SetStateAction<Record<string, any>>>;
+  setPageIndex: Dispatch<SetStateAction<number>>;
+  setIsDeleting: Dispatch<SetStateAction<boolean>>;
+  setIsDeleteDialogOpen: Dispatch<SetStateAction<boolean>>;
+  setDeletingFileID: Dispatch<any>;
+  setDeletingItemID: Dispatch<any>;
 }) {
   /** Runs one request. The list is only refreshed when the service accepted the change. */
   const changeFiles = async ({
@@ -55,25 +61,25 @@ export function createCloudFileActions({
     successMessage,
     onFinished,
   }: {
-    action?: any;
+    action?: string;
     body: any;
-    refreshList: (...args: any[]) => any;
-    successMessage?: any;
-    onFinished?: (...args: any[]) => any;
+    refreshList: () => void;
+    successMessage?: () => string;
+    onFinished?: () => void;
   }) => {
     setIsBusy(true);
     setErrorMessage(null);
     try {
       const response = await postCloudStorage(serverHostConfig, action, body);
       if (!response.ok) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+        setErrorMessage(i18n._(somethingWentWrongMessage as any));
         return;
       }
       scheduleSync();
       await refreshList();
-      toast.success(successMessage());
+      toast.success(successMessage!());
     } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
+      setErrorMessage(i18n._(somethingWentWrongMessage as any));
       console.error(error);
     } finally {
       setIsBusy(false);

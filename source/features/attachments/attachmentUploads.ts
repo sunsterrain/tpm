@@ -6,6 +6,7 @@ import { v4 as uuidv4 } from "uuid";
 import { dataUrlToFile } from "./AttachmentContentBuilders.ts";
 import { saveBlob, getBlob } from "../../services/storage/ChatStorage.ts";
 import { fetchPresignedBlob } from "./PresignedResourceFetch.ts";
+import type { Message } from "../../shared/types";
 
 export async function uploadChatFile({
   file,
@@ -18,7 +19,7 @@ export async function uploadChatFile({
   signal,
 }: {
   file: File;
-  onProgress?: (...args: any[]) => any;
+  onProgress?: (fraction: number) => void;
   chatID?: string;
   saveToUser?: boolean;
   uploadEndpoint?: any;
@@ -175,7 +176,7 @@ export const uploadAttachment = async (
   {
     shouldUpload,
     uploadEndpoint,
-  }: { shouldUpload?: boolean; uploadEndpoint?: (...args: any[]) => any } = {},
+  }: { shouldUpload?: boolean; uploadEndpoint?: () => any } = {},
 ) => {
   if (!trainingFile) return null;
   const clonedValue = cloneValue(trainingFile);
@@ -221,7 +222,7 @@ export const uploadAttachment = async (
       clonedValue.sync = null;
     }
     if (shouldUpload) {
-      const blob = await getBlob(clonedValue.metadata!.localBlobID!);
+      const blob = (await getBlob(clonedValue.metadata!.localBlobID!)) as Blob;
       const file = new File(
         [blob],
         clonedValue.metadata?.name || `file_${clonedValue.metadata!.localBlobID}`,
@@ -251,7 +252,7 @@ export const uploadAttachment = async (
   }
 };
 
-const flattenToolResultContent = (content: any): any =>
+const flattenToolResultContent = (content: string | ContentPart[] | null | undefined) =>
   Array.isArray(content)
     ? content.flatMap((item): any =>
         item?.type === "tool_result"
@@ -262,7 +263,7 @@ const flattenToolResultContent = (content: any): any =>
       )
     : [];
 
-export const summarizeAttachmentSizes = (items: any) => {
+export const summarizeAttachmentSizes = (items: Message[]) => {
   let totalSizeInMB = 0;
   let totalSizeInPages = 0;
   for (const item of items) {
@@ -280,5 +281,5 @@ export const summarizeAttachmentSizes = (items: any) => {
 export const exceedsStorageAllowance = ({
   totalUsageBytes,
   limitUsageBytes,
-}: { totalUsageBytes?: any; limitUsageBytes?: any } = {}) =>
-  totalUsageBytes / limitUsageBytes > 1.1;
+}: { totalUsageBytes?: number; limitUsageBytes?: number } = {}) =>
+  totalUsageBytes! / limitUsageBytes! > 1.1;

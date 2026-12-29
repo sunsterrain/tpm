@@ -6,14 +6,14 @@ export function useTypingAnimation({
   messageText,
   setTypedText,
 }: {
-  animateCharacters: any;
-  messageText: any;
+  animateCharacters: boolean;
+  messageText: string;
   setTypedText: (value: any) => void;
 }) {
   useMountEffect(() => {
     if (!animateCharacters) return;
     const intervalID = setInterval(() => {
-      setTypedText((previousText: any) => {
+      setTypedText((previousText: any[]) => {
         if (previousText === null || !(previousText.length < messageText.length)) {
           clearInterval(intervalID);
           return null;

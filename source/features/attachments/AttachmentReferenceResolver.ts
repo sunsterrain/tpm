@@ -12,12 +12,12 @@ const createAttachmentURLPattern = () =>
     "g",
   );
 
-export const extractAttachmentRefIds = (text: any) =>
+export const extractAttachmentRefIds = (text: string) =>
   typeof text == "string"
     ? [...new Set([...text.matchAll(createAttachmentURLPattern())].map((item) => item[1]))]
     : [];
 
-export const replaceAttachmentReferences = ({ html, urls }: { html: any; urls: string[] }) =>
+export const replaceAttachmentReferences = ({ html, urls }: { html: string; urls: string[] }) =>
   typeof html == "string"
     ? html.replace(
         createAttachmentURLPattern(),
@@ -26,9 +26,9 @@ export const replaceAttachmentReferences = ({ html, urls }: { html: any; urls: s
     : html;
 
 export const ATTACHMENT_REF_TYPE = "tm_attachment_ref";
-function resolveAttachmentPart({ part, attachments }: { part: any; attachments: Attachment[] }) {
+function resolveAttachmentPart({ part, attachments }: { part: any; attachments?: Attachment[] }) {
   if (part?.type !== ATTACHMENT_REF_TYPE) return part;
-  const attachment = attachments?.[part.id];
+  const attachment = attachments?.[part.id!];
   if (!attachment) {
     return part;
   }
@@ -45,21 +45,21 @@ export const resolveContentAttachments = ({
   content,
   attachments,
 }: {
-  content: any;
-  attachments: any;
+  content: string | ContentPart[] | null | undefined;
+  attachments: Record<string, Attachment>;
 }) =>
   Array.isArray(content)
     ? content
         .map((part) =>
           resolveAttachmentPart({
             part,
-            attachments,
+            attachments: attachments as any,
           }),
         )
         .filter(Boolean)
     : content;
 
-const getIds = (idList: any) =>
+const getIds = (idList: string | ContentPart[] | null | undefined) =>
   Array.isArray(idList)
     ? idList.filter((item) => item?.type === ATTACHMENT_REF_TYPE && item.id).map((item) => item.id)
     : [];
@@ -69,11 +69,11 @@ const getMessageAttachmentRefs = (message: Message) => [
   ...getIds(message?.metaBlobs),
 ];
 
-export const collectReferencedAttachmentIds = (messages: Message[]): any => [
+export const collectReferencedAttachmentIds = (messages: Message[]) => [
   ...new Set(
-    (messages || []).flatMap((message: any): any =>
+    (messages || []).flatMap((message: any) =>
       message?.type === "tm_multi_responses"
-        ? (message.responses || []).flatMap((response: ModelBranch): any =>
+        ? (message.responses || []).flatMap((response: ModelBranch) =>
             collectReferencedAttachmentIds(response?.messages),
           )
         : [
@@ -92,7 +92,7 @@ export const resolveMessageAttachments = async ({
   getAttachmentsByIDs,
 }: {
   messages: Message[];
-  getAttachmentsByIDs: any;
+  getAttachmentsByIDs: (attachmentRefs: (string | undefined)[]) => any;
 }) => {
   if (!Array.isArray(messages)) return messages;
   const attachmentRefs = [...new Set(messages.flatMap(getMessageAttachmentRefs))];
@@ -128,7 +128,7 @@ export const resolveMessageAttachments = async ({
   );
 };
 
-export const toAttachmentReference = (messageBlock: any) => ({
+export const toAttachmentReference = (messageBlock: Attachment) => ({
   type: ATTACHMENT_REF_TYPE,
   id: messageBlock.id,
 });

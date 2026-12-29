@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 
 /** Selecting several chats at once, with shift-click for a range. */
-export function useChatSelection(visibleChatIDs: any) {
-  const [lastSelectedChatID, setLastSelectedChatID] = useState<any>(null);
+export function useChatSelection(visibleChatIDs: string[]) {
+  const [lastSelectedChatID, setLastSelectedChatID] = useState<string | null>(null);
   const [isSelecting, setIsSelecting] = useState(false);
-  const [selectedChatIDs, setSelectedChatIDs] = useState<any[]>([]);
+  const [selectedChatIDs, setSelectedChatIDs] = useState<string[]>([]);
   const [isConfirmingBulkDelete, setIsConfirmingBulkDelete] = useState(false);
   useEffect(() => {
     let timeoutID: any;

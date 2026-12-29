@@ -5,7 +5,7 @@ import { getAppStorage } from "../storage/Storage.ts";
 
 export const parseSyncResponse = async (
   response: Response,
-  { onItem }: { onItem?: (...args: any[]) => void } = {},
+  { onItem }: { onItem?: (value: string) => void } = {},
 ) => {
   let fastResponseEvent;
   let error;
@@ -64,7 +64,7 @@ export const SYNC_PHASE = {
 };
 
 const clampProgress = (number: number) => Math.min(Math.max(number, 0), 1);
-export const appendProgressSample = (items: any, listEntry: any) =>
+export const appendProgressSample = (items: any[], listEntry: { at: number; fraction: any }) =>
   [...items, listEntry].filter((item) => listEntry.at - item.at <= 10_000);
 
 function formatSyncProgress({
@@ -80,7 +80,7 @@ function formatSyncProgress({
   totalBytes: number;
   number: number;
   totalChats: number;
-  completedChats: any;
+  completedChats: number;
 }) {
   if (preparing === SYNC_PHASE.downloading)
     return {
@@ -130,7 +130,7 @@ export const createSyncProgressReporter = ({
   let totalChats = 0;
   let completedChats = 0;
   let lastReportedAt = 0;
-  const reportProgress = ({ force = false } = {}) => {
+  const reportProgress = ({ force = false }: { force?: boolean } = {}) => {
     const now = Date.now();
     if (force || !(now - lastReportedAt < 200)) {
       lastReportedAt = now;
@@ -160,7 +160,7 @@ export const createSyncProgressReporter = ({
         reportProgress();
       }
     },
-    onSavingStarted: ({ chatsCount }: { chatsCount: any }) => {
+    onSavingStarted: ({ chatsCount }: { chatsCount: number }) => {
       preparing = SYNC_PHASE.saving;
       totalChats = chatsCount;
       reportProgress({
@@ -180,7 +180,7 @@ export const createSyncProgressReporter = ({
   };
 };
 
-export const estimateSyncEta = (list: any) => {
+export const estimateSyncEta = (list: any[]) => {
   if (list.length < 2) return null;
   const firstSample = list[0];
   const lastSample = list[list.length - 1];
@@ -191,7 +191,7 @@ export const estimateSyncEta = (list: any) => {
     : ((1 - lastSample.fraction) * elapsedTime) / fractionGained / 1000;
 };
 
-export const useStoredUserPrompts = (initialPrompts = []) => {
+export const useStoredUserPrompts = (initialPrompts: any[] | null = []) => {
   const [userPrompts, setUserPrompts] = useState(initialPrompts);
   useEffect(() => {
     const updateState = async () => {
@@ -205,7 +205,7 @@ export const useStoredUserPrompts = (initialPrompts = []) => {
   }, []);
   return [
     userPrompts,
-    useCallback(async (promptsOrUpdater: any) => {
+    useCallback(async (promptsOrUpdater: (storedUserPrompts: any) => any) => {
       const storedUserPrompts = (await getAppStorage().get("TM_useUserPrompts")) || [];
       const nextPrompts =
         typeof promptsOrUpdater == "function"
@@ -214,9 +214,9 @@ export const useStoredUserPrompts = (initialPrompts = []) => {
       setUserPrompts(nextPrompts);
       await getAppStorage().set("TM_useUserPrompts", nextPrompts);
       {
-        const event: any = new Event("update-user-prompts");
+        const event = new Event("update-user-prompts");
         window.dispatchEvent(event);
       }
     }, []),
-  ];
+  ] as const;
 };

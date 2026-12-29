@@ -6,7 +6,7 @@ export const getToolCallsFromMessage = (message: Message) => {
   if (!message) return [];
   const function_call = message.function_call || message.tool_calls;
   const toolUseBlock = Array.isArray(message.content)
-    ? message.content.find((item: any) => item.type === "tool_use")
+    ? message.content.find((item) => item.type === "tool_use")
     : undefined;
   if (!function_call && !toolUseBlock) return [];
   if (function_call)
@@ -44,7 +44,7 @@ export const isHtmlOrMarkdownToolMessage = (message: Message) =>
     message.pluginResponse?.type === "render_markdown" ||
     message.pluginResponse?.type === "render_html");
 
-export const latestDate = (items: any) =>
+export const latestDate = (items: (string | number | Date | undefined)[]) =>
   Lodash.default.maxBy(items.filter(Boolean) as DateValue[], (date) => new Date(date).getTime());
 
 export const getLastMessageDate = (message: Message) => {

@@ -1,6 +1,6 @@
-import type { Model } from "../../shared/types";
+import type { Model, Translate } from "../../shared/types";
 // The label and value rows at the top of a model's details; optional facts are left out when unset.
-export function listModelFacts(modelInfo: any, translate: (...args: any[]) => any) {
+export function listModelFacts(modelInfo: Model, translate: Translate) {
   return [
     {
       label: translate({

@@ -15,7 +15,7 @@ export const mcpConnectFetch = async (url: string, requestOptions: Record<string
 };
 
 export const getOAuthCallbackURL = () => `${window.location.origin}`;
-export const computeTokenExpiryDate = (tokenCreatedAt: any, tokenData: any) => {
+export const computeTokenExpiryDate = (tokenCreatedAt: string, tokenData: any) => {
   if (!tokenCreatedAt || !tokenData?.expires_in) return null;
   const expires_in = tokenData.expires_in;
   return expires_in <= 0

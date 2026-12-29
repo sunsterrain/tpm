@@ -1,12 +1,12 @@
-import { GlobeIcon } from "../../shared/icons/GlobeIcon.jsx";
-import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.jsx";
-import { FolderFilledIcon } from "../../shared/icons/FolderFilledIcon.jsx";
+import { GlobeIcon } from "../../shared/icons/GlobeIcon.tsx";
+import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.tsx";
+import { FolderFilledIcon } from "../../shared/icons/FolderFilledIcon.tsx";
 import { i18n } from "@lingui/core";
 
 export const MEMORY_SCOPE_GLOBAL = "global";
 export const MEMORY_SCOPE_AGENT = "agent";
 export const MEMORY_SCOPE_PROJECT = "project";
-export const memoryScopeStyles = {
+export const memoryScopeStyles: Record<string, any> = {
   global: {
     Icon: GlobeIcon,
     className: "bg-green-50 text-green-500 dark:bg-green-500/10",

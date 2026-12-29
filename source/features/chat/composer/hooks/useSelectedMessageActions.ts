@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { ModelBranch } from "../../../../shared/types";
 import type { Message, ToolCall } from "../../../../shared/types";
 import { useCallback, useMemo } from "react";
@@ -11,13 +12,13 @@ export function useSelectedMessageActions({
   setSelectMode,
   setSelectedMessageUUIDs,
 }: {
-  persistMessages: (...args: any[]) => any;
+  persistMessages: (nextMessages: any) => void;
   chatController: any;
   messages: Message[];
-  selectedMessageUUIDs: any;
-  dialogs: any;
-  setSelectMode: (value: any) => void;
-  setSelectedMessageUUIDs: (value: any) => void;
+  selectedMessageUUIDs: Set<any>;
+  dialogs: Record<string, { isOpen: boolean; setOpen: (nextOpen: boolean) => void }>;
+  setSelectMode: (value: (previousSelectMode: boolean) => boolean) => void;
+  setSelectedMessageUUIDs: Dispatch<SetStateAction<Set<any>>>;
 }) {
   const toolResponsesByID = useMemo(
     () =>
@@ -29,7 +30,7 @@ export function useSelectedMessageActions({
               : message,
           )
           .filter((message: Message) => message.role === "tool" && message.tool_call_id)
-          .map((item: any) => [item.tool_call_id, item]),
+          .map((item) => [item.tool_call_id, item]),
       ),
     [messages],
   );
@@ -38,7 +39,7 @@ export function useSelectedMessageActions({
     [toolResponsesByID],
   );
   const togglePinnedMessage = useCallback(
-    (messageIndex: any) => {
+    (messageIndex: number) => {
       persistMessages((items: any) => {
         const nextItems = [...items];
         if (items[messageIndex].isPinned) {
@@ -61,7 +62,7 @@ export function useSelectedMessageActions({
     [persistMessages],
   );
   const toggleSelectMode = useCallback((messageUUID?: string) => {
-    setSelectMode((previousSelectMode: any) => {
+    setSelectMode((previousSelectMode: boolean) => {
       if (previousSelectMode) {
         setSelectedMessageUUIDs(new Set<any>());
       } else if (messageUUID) {
@@ -80,7 +81,7 @@ export function useSelectedMessageActions({
   }, []);
   const invertSelection = useCallback(() => {
     const messageUUIDs = new Set(messages.map((message: Message) => message.uuid).filter(Boolean));
-    setSelectedMessageUUIDs((previousSelectedMessageUUIDs: any) => {
+    setSelectedMessageUUIDs((previousSelectedMessageUUIDs) => {
       const stillSelected = new Set<any>();
       messageUUIDs.forEach((item) => {
         if (!previousSelectedMessageUUIDs.has(item)) {

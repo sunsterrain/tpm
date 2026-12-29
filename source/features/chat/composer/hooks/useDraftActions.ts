@@ -1,7 +1,9 @@
+import type { Dispatch } from "react";
 import type { Agent } from "../../../../shared/types";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import { useCallback, useEffect, useMemo } from "react";
 import { mergeIntoMessageField } from "../../generation/mergeIntoMessageField.ts";
+import type { MemorySettings } from "../../../../shared/types";
 
 export function useDraftActions({
   chatController,
@@ -25,11 +27,11 @@ export function useDraftActions({
   viewedCharacter: any;
   getMemoriesByEntity: (...args: any[]) => any;
   isTemporaryChat: boolean;
-  memorySettings: any;
+  memorySettings: MemorySettings;
   persisted: boolean;
-  setContent: (value: any) => void;
-  setDraftContent: (value: any) => void;
-  draftKey: any;
+  setContent: Dispatch<any>;
+  setDraftContent: (nextStateOrUpdater: Record<string, any> | ((previousState: Record<string, any>) => Record<string, any>)) => void;
+  draftKey: string;
   draftAttachments: any;
 }) {
   const canShowMultiResponseInfo = isChatFeatureEnabled("useMemory", chatFeatures);
@@ -55,7 +57,7 @@ export function useDraftActions({
   );
   const activeMemorySettings = canShowMultiResponseInfo ? memorySettings : null;
   const clearDraft = useCallback(() => {
-    setDraftContent((previousDraftContent: any) => {
+    setDraftContent((previousDraftContent) => {
       if (!previousDraftContent || !(draftKey in previousDraftContent))
         return previousDraftContent || {};
       const { [draftKey]: removedDraft, ...rest } = previousDraftContent;
@@ -63,12 +65,12 @@ export function useDraftActions({
     });
   }, [draftKey, setDraftContent]);
   const handleMessageContentUpdate = useCallback(
-    (content: any) => {
+    (content: string | null | undefined | ((previousContent: any) => any)) => {
       if (typeof content == "function")
         setContent((previousContent: any) => {
           const nextContent = content(previousContent);
           if (!(typeof nextContent != "string" || editingIndex !== -1 || isTemporaryChat)) {
-            setDraftContent((previousDraftContent: any) =>
+            setDraftContent((previousDraftContent) =>
               mergeIntoMessageField(previousDraftContent, draftKey, {
                 content: nextContent,
               }),
@@ -79,7 +81,7 @@ export function useDraftActions({
       else {
         setContent(content);
         if (!(typeof content != "string" || editingIndex !== -1 || isTemporaryChat)) {
-          setDraftContent((previousDraftContent: any) =>
+          setDraftContent((previousDraftContent) =>
             mergeIntoMessageField(previousDraftContent, draftKey, {
               content,
             }),
@@ -91,7 +93,7 @@ export function useDraftActions({
   );
   useEffect(() => {
     if (!(editingIndex !== -1 || isTemporaryChat)) {
-      setDraftContent((previousDraftContent: any) =>
+      setDraftContent((previousDraftContent) =>
         mergeIntoMessageField(previousDraftContent, draftKey, {
           attachmentFiles: draftAttachments,
         }),

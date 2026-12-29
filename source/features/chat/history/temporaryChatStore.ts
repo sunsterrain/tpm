@@ -11,12 +11,12 @@ export const temporaryChatStore = {
       });
   },
   getChatData: async (chatID: string) => temporaryChats.get(chatID),
-  getChatDataWithLock: (chatID: string, readChat: any) => {
+  getChatDataWithLock: (chatID: string, readChat: (value: any) => void) => {
     const task = pendingUpdate.then(() => readChat(temporaryChats.get(chatID)));
     pendingUpdate = task.catch(() => {});
     return task;
   },
-  bulkUpdateChatFields: (updates: any) => {
+  bulkUpdateChatFields: (updates: ArrayLike<unknown> | Record<string, unknown>) => {
     const task = pendingUpdate.then(async () => {
       const result: Record<string, any> = {};
       for (const [key, update] of Object.entries(updates)) {
@@ -35,7 +35,7 @@ export const temporaryChatStore = {
     pendingUpdate = task.catch(() => {});
     return task;
   },
-  deleteChatsByIDs: async (items: any) => {
+  deleteChatsByIDs: async (items: string[]) => {
     for (const item of items) temporaryChats.delete(item);
   },
 };

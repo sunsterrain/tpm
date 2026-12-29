@@ -10,11 +10,11 @@ export const pollBackgroundMessage = async ({
   signal,
   pollProgressCallback,
 }: {
-  modelInfo: any;
+  modelInfo: Model;
   providerInfo: Provider;
-  requestID: any;
+  requestID: string;
   signal: AbortSignal;
-  pollProgressCallback: any;
+  pollProgressCallback: () => void;
 }) => {
   const providerApiType = getProviderApiType({
     providerInfo,

@@ -1,6 +1,8 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { organizationLoginFailedMessage } from "./organizationLoginFailedMessage.ts";
+import type { HostConfig } from "../../shared/types";
 
 /** Send, resend and check the login code of a team member. */
 export function createEmailCodeLogin({
@@ -29,31 +31,37 @@ export function createEmailCodeLogin({
   isCaptchaSolved: boolean;
   email: string;
   isCaptchaRequired: boolean;
-  setCfToken: (value: any) => void;
-  setHasCaptchaError: (value: any) => void;
-  setRefreshKey: (value: any) => void;
-  setIsVerifyingCode: (value: any) => void;
-  setLoginFailure: (value: any) => void;
-  passkeySignIn: any;
-  setUnverifiedOrg: (value: any) => void;
-  hostConfig: any;
-  useAltLogin: any;
-  cfToken: any;
+  setCfToken: Dispatch<SetStateAction<string>>;
+  setHasCaptchaError: Dispatch<SetStateAction<boolean>>;
+  setRefreshKey: Dispatch<SetStateAction<number>>;
+  setIsVerifyingCode: Dispatch<SetStateAction<boolean>>;
+  setLoginFailure: Dispatch<SetStateAction<string | null>>;
+  passkeySignIn: {
+    available: boolean;
+    signingIn: boolean;
+    error: string;
+    signInWithPasskey: () => Promise<void>;
+    clearError: () => void;
+  };
+  setUnverifiedOrg: Dispatch<any>;
+  hostConfig: HostConfig;
+  useAltLogin: boolean;
+  cfToken: string;
   i18n: I18n;
-  setIsCodeSent: (value: any) => void;
+  setIsCodeSent: Dispatch<SetStateAction<boolean>>;
   loginCodeInputRef: { current: any };
-  setIsSubmitting: (value: any) => void;
-  loginCode: any;
-  handleRefreshMethods: (...args: any[]) => any;
-  setMfaLogin: (value: any) => void;
-  onSignedIn: (...args: any[]) => any;
+  setIsSubmitting: Dispatch<SetStateAction<boolean>>;
+  loginCode: string;
+  handleRefreshMethods: () => Promise<boolean>;
+  setMfaLogin: (value: { pending: boolean; }) => void;
+  onSignedIn: () => Promise<void>;
 }) {
   const requestLoginCode = async () => {
     if (isCaptchaSolved && email) {
       if (isCaptchaRequired) {
         setCfToken("");
         setHasCaptchaError(false);
-        setRefreshKey((previousRefreshKey: any) => previousRefreshKey + 1);
+        setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
       }
       try {
         setIsVerifyingCode(true);

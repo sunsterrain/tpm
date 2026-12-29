@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.ts";
 import { resolveApiOrigin } from "../../../services/api/appUrls.ts";
@@ -14,11 +15,11 @@ export async function runSubscriptionRequest({
   onSuccess,
 }: {
   i18n: I18n;
-  action: any;
+  action: string;
   body: any;
-  setIsRunning: (value: any) => void;
-  setErrorMessage: (value: any) => void;
-  onSuccess: (...args: any[]) => any;
+  setIsRunning: Dispatch<SetStateAction<boolean>>;
+  setErrorMessage: Dispatch<SetStateAction<string>>;
+  onSuccess: (response: Response) => void;
 }) {
   setIsRunning(true);
   setErrorMessage("");
@@ -34,7 +35,7 @@ export async function runSubscriptionRequest({
       await onSuccess(response);
     }
   } catch (error) {
-    setErrorMessage(i18n._(somethingWentWrongMessage));
+    setErrorMessage(i18n._(somethingWentWrongMessage as any));
     console.error(error);
   }
   setIsRunning(false);

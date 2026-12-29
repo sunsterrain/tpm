@@ -17,15 +17,15 @@ export const accumulateTokenUsage = (
   try {
     const modelPrice = getModelPrice(message);
     return {
-      totalCostUSD: modelPrice.totalCostUSD + (previousUsage?.totalCostUSD || 0),
-      totalTokens: modelPrice.totalTokens + (previousUsage?.totalTokens || 0),
-      totalCachedTokens: modelPrice.totalCachedTokens + (previousUsage?.totalCachedTokens || 0),
-      enhancedTokens: modelPrice.enhancedTokens + (previousUsage?.enhancedTokens || 0),
-      enhancedCostUSD: modelPrice.enhancedCostUSD + (previousUsage?.enhancedCostUSD || 0),
-      messageTokens: modelPrice.messageTokens + (previousUsage?.messageTokens || 0),
-      messageCostUSD: modelPrice.messageCostUSD + (previousUsage?.messageCostUSD || 0),
+      totalCostUSD: modelPrice!.totalCostUSD + (previousUsage?.totalCostUSD || 0),
+      totalTokens: modelPrice!.totalTokens + (previousUsage?.totalTokens || 0),
+      totalCachedTokens: modelPrice!.totalCachedTokens + (previousUsage?.totalCachedTokens || 0),
+      enhancedTokens: modelPrice!.enhancedTokens + (previousUsage?.enhancedTokens || 0),
+      enhancedCostUSD: modelPrice!.enhancedCostUSD + (previousUsage?.enhancedCostUSD || 0),
+      messageTokens: modelPrice!.messageTokens + (previousUsage?.messageTokens || 0),
+      messageCostUSD: modelPrice!.messageCostUSD + (previousUsage?.messageCostUSD || 0),
       totalReasoningTokens:
-        modelPrice.totalReasoningTokens + (previousUsage?.totalReasoningTokens || 0),
+        modelPrice!.totalReasoningTokens + (previousUsage?.totalReasoningTokens || 0),
       recordedAt: message.recordedAt,
     };
   } catch (error) {

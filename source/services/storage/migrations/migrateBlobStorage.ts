@@ -8,11 +8,12 @@ import { Base64DataUrlParser } from "../../../features/attachments/Base64DataUrl
 import { getLocalStorage } from "../Storage.ts";
 import { captureException } from "@sentry/browser";
 import type { ContentPart, Message, MessageThread } from "../../../shared/types";
+import type { Folder } from "../../../shared/types";
 
 const FOLDERS_KEY = "TM_useFolderList";
 const MIGRATION_KEY = "TM_MIGRATE_BLOB";
 
-const reportConversionFailure = (location: any, error: any, suffix = "") => {
+const reportConversionFailure = (location: string, error: any, suffix = "") => {
   console.warn(`Error converting base64 to file for ${location}:`, error);
   captureException(Error("Migration error: base64 to file conversion failed" + suffix));
 };
@@ -30,8 +31,8 @@ function extractBlobFromContentPart(
     continueOnFailure = false,
     onImageMoved,
   }: {
-    location: any;
-    foundIn?: any;
+    location: string;
+    foundIn?: string;
     continueOnFailure?: boolean;
     onImageMoved?: (...args: any[]) => void;
   },
@@ -56,8 +57,8 @@ function extractBlobFromContentPart(
     turnIntoStoredImage(contentPart, { id, mimeType });
     onImageMoved?.({ url, id, mimeType });
   } else {
-    contentPart.metadata.localBlobID = id;
-    contentPart.metadata.base64 = undefined;
+    contentPart.metadata!.localBlobID = id;
+    contentPart.metadata!.base64 = undefined;
   }
   console.log(`Found base64 content in ${foundIn} (${formatBytes(blob.size || 0)})`, contentPart);
   return { id, blob };
@@ -76,7 +77,7 @@ function turnIntoStoredImage(
 }
 
 /** Take the base64 image out of a card made by a plugin. */
-function extractBlobFromCard(card: any, location: any) {
+function extractBlobFromCard(card: any, location: string) {
   if (card.type !== "image" || !card.image?.url?.startsWith("data:image/")) return;
   let file;
   const url = card.image.url;
@@ -105,7 +106,7 @@ function extractBlobFromCard(card: any, location: any) {
 }
 
 /** Take all base64 data out of a message: its content, plugin results and side threads. */
-function extractBlobsFromMessage(message: Message, path: any[], chatID: string) {
+function extractBlobsFromMessage(message: Message, path: (string | number)[], chatID: string) {
   const blobs = [];
   const messageLocation = `chat ${chatID}, message path ${path}`;
   const pluginResponse = message.pluginResponse?.data;
@@ -133,7 +134,7 @@ function extractBlobsFromMessage(message: Message, path: any[], chatID: string) 
     }
   }
   if (Array.isArray(pluginResponse?.content)) {
-    pluginResponse.content.forEach((contentPart: any, index: number) => {
+    pluginResponse.content.forEach((contentPart, index: number) => {
       const location = `chat ${chatID}, path ${path.join(".")}.pluginResponse.data.content.${index}`;
       blobs.push(
         extractBlobFromContentPart(contentPart, {
@@ -146,7 +147,7 @@ function extractBlobsFromMessage(message: Message, path: any[], chatID: string) 
   if (Array.isArray(message.threads)) {
     message.threads.forEach((thread: MessageThread, threadIndex: number) => {
       if (!Array.isArray(thread.userMessageContent)) return;
-      thread.userMessageContent.forEach((contentPart: any, contentIndex: any) => {
+      thread.userMessageContent.forEach((contentPart, contentIndex: number) => {
         const location = `chat ${chatID}, path ${path.join(".")}.threads.${threadIndex}.userMessageContent.${contentIndex}`;
         blobs.push(
           extractBlobFromContentPart(contentPart, {
@@ -160,8 +161,9 @@ function extractBlobsFromMessage(message: Message, path: any[], chatID: string) 
   return blobs.filter(Boolean);
 }
 
-const saveBlobs = (blobs: any) =>
-  Promise.all(blobs.map(({ id, blob }: { id: string; blob: Blob }) => saveBlob({ id, blob })));
+const saveBlobs = (
+  blobs: ({ id: string; blob: Blob } | undefined)[] | { id: string; blob: Blob }[],
+) => Promise.all(blobs.map(({ id, blob }: any) => saveBlob({ id, blob })));
 
 async function migrateChats() {
   const updatedChatIDs = [];
@@ -170,12 +172,12 @@ async function migrateChats() {
     if (!chatData) continue;
     const blobs = [];
     for (const { message, path } of listMessageEntries(chatData)) {
-      blobs.push(...extractBlobsFromMessage(message, path, chatData.chatID));
+      blobs.push(...extractBlobsFromMessage(message, path, chatData.chatID!));
     }
     if (blobs.length > 0) {
       updatedChatIDs.push(chatData.chatID);
       await chatStorage.bulkUpdateChatFields({
-        [chatData.chatID]: {
+        [chatData.chatID!]: {
           messages: chatData.messages,
           syncedAt: null,
         },
@@ -234,7 +236,9 @@ function replaceStoredFolder(updatedFolder: any) {
   getLocalStorage().setItem(
     FOLDERS_KEY,
     JSON.stringify(
-      latestFolders.map((folder: any) => (folder.id === updatedFolder.id ? updatedFolder : folder)),
+      latestFolders.map((folder: Folder) =>
+        folder.id === updatedFolder.id ? updatedFolder : folder,
+      ),
     ),
   );
 }

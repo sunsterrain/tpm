@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react";
 import { v4 as uuidv4 } from "uuid";
 import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.ts";
-import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useInstalledPlugins } from "../plugins/useInstalledPlugins.ts";
 import { useMemo } from "react";
-import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
+import { useMcpConnector } from "../plugins/McpConnectorProvider.tsx";
 import { parseSkillFrontmatter, validateSkillFrontmatter } from "./skillBundles.ts";
 import { buildSkillCatalogueEntry, isSkillPlugin } from "./skills.ts";
 import { mapServerPlugins } from "../plugins/pluginDefinitions.ts";
@@ -50,7 +50,7 @@ const BUILT_IN_PLUGIN_TITLES: Record<string, any> = {
 
 export const useAvailablePlugins = ({
   preloadedInstalledPlugins = null,
-}: { preloadedInstalledPlugins?: any } = {}) => {
+}: { preloadedInstalledPlugins?: any[] | null } = {}) => {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const hasManaged = !!chatRuntimeContext?.serverHostConfig?.managed;
@@ -174,7 +174,7 @@ export const useAvailablePlugins = ({
               createdAt: new Date(),
             },
       );
-      setInstalledPlugins((previousInstalledPlugins: any) => {
+      setInstalledPlugins((previousInstalledPlugins) => {
         const installedPluginUUIDs = previousInstalledPlugins.flatMap(
           (previousInstalledPlugin: any) =>
             [previousInstalledPlugin.uuid, previousInstalledPlugin.sourceUUID].filter(Boolean),

@@ -15,7 +15,7 @@ export const migrateChatAgentReferences = async () => {
       };
       updatedChatIDs.push(chatData.chatID);
       await chatStorage.bulkUpdateChatFields({
-        [chatData.chatID]: {
+        [chatData.chatID!]: {
           character,
           syncedAt: null,
         },

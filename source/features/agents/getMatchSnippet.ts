@@ -5,7 +5,7 @@ export const getMatchSnippet = ({
   radius = 60,
 }: {
   text: string;
-  query: any;
+  query: string;
   radius?: number;
 }) => {
   const lowerCased = text.toLowerCase();

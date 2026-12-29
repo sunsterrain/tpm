@@ -4,5 +4,5 @@ export const getEnabledPlugins = ({
   enabledPluginsMap,
 }: {
   allPlugins: Plugin[];
-  enabledPluginsMap: any;
+  enabledPluginsMap: Record<string, { enabled: boolean }>;
 }) => allPlugins.filter((plugin: Plugin) => enabledPluginsMap[plugin.id]?.enabled);

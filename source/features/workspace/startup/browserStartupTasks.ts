@@ -2,12 +2,12 @@ import { isInIframe } from "../../../shared/utils/browser.ts";
 import SharedEnvironment from "../../../services/api/SharedEnvironment.ts";
 
 /** Load the extensions the user added, unless the app was opened in safe mode. */
-export function loadExtensions(extensionURLs: any) {
+export function loadExtensions(extensionURLs: string[]) {
   if (new URLSearchParams(window.location.search).get("safe_mode")) {
     console.log("Safe mode enabled. Skip loading extensions.");
   } else {
     if (extensionURLs?.length) {
-      extensionURLs.forEach((extensionURL: any) => {
+      extensionURLs.forEach((extensionURL: string) => {
         const scriptElement = document.createElement("script");
         scriptElement.src = extensionURL;
         scriptElement.async = true;
@@ -20,7 +20,7 @@ export function loadExtensions(extensionURLs: any) {
 }
 
 /** Find out whether the browser blocks cookies while the app runs inside another website. */
-export function detectBlockedThirdPartyCookies(setAreCookiesBlocked: (value: any) => void) {
+export function detectBlockedThirdPartyCookies(setAreCookiesBlocked: (value: boolean) => void) {
   if (!isInIframe()) return;
   if (typeof window.document.hasStorageAccess == "function")
     window.document.hasStorageAccess().then(

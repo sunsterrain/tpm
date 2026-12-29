@@ -61,25 +61,25 @@ export function buildResponsesRequestBody({
   extras,
   promptCachingEnabled,
 }: {
-  model: any;
-  modelInfo: any;
-  thinkingOptions: any;
-  supportsEncryptedReasoning: any;
-  shouldStream: boolean;
+  model: string | undefined;
+  modelInfo: Model | undefined;
+  thinkingOptions: Record<string, any> | undefined;
+  supportsEncryptedReasoning: boolean;
+  shouldStream: boolean | null | undefined;
   requestInput: (...args: any[]) => any;
-  shouldRunInBackground: boolean;
-  runInBackground: (...args: any[]) => any;
-  usesFlexTier: any;
-  functions: any;
-  providerTools: any;
-  providerToolDefinitions: any;
-  temperature: any;
+  shouldRunInBackground: boolean | null | undefined;
+  runInBackground: boolean;
+  usesFlexTier: boolean;
+  functions: any[] | undefined;
+  providerTools: any[] | undefined;
+  providerToolDefinitions: any[];
+  temperature: number | null | undefined;
   presencePenalty: any;
   frequencyPenalty: any;
-  topP: any;
+  topP: number | null | undefined;
   maxTokens: any;
-  reasoningEffort: any;
-  parameterDefinitions: any;
+  reasoningEffort: string | undefined;
+  parameterDefinitions: any[];
   parsedJson: any;
   extras: Record<string, any>;
   promptCachingEnabled: any;
@@ -107,7 +107,7 @@ export function buildResponsesRequestBody({
               providerToolDefinitions,
               apiType: "openai-response-api",
             }),
-            ...(functions || []).map((item: any) => {
+            ...(functions || []).map((item) => {
               const type = item.type || "function";
               return type !== "function"
                 ? {

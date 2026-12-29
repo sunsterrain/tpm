@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2929 files, 0 audit issues, 0 orphans, digest `5df713fba3f86c610de5350cca25a3939ac3d046ea7fbd1a13f0e21d3c4ec647`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2930 files, 0 audit issues, 0 orphans, digest `c7942cf39ef26882904b1ce6f50752f46637f5ba3872e3b4229dc2b60bdb12c8`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -157,10 +157,10 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Build and run every test on `tpm-rebuild-24.zip` with `npm run test-all`.** On `tpm-rebuild-23.zip` 6 of 9 passed. The other three (`test`, `test-editors` and its sweep) had two causes, both fixed: the New chat button had lost three classes, and the landing page test did not wait for the deep research demo (see section 24).
+1. **Build and run every test on `tpm-rebuild-25.zip` with `npm run test-all`.** On `tpm-rebuild-24.zip` all 9 passed.
 2. **Try by hand what no test covers.** First: add a passkey (account security and the two-factor setup form) and passkey autofill on organisation sign-in, see "Bug fixed" below. Then: folders and swipe in the chat sidebar, agent editor, plugin editor, custom model test and save, canvas toolbar, voice recording, provider settings, licence check at startup, pricing table.
 3. **Functions over 250 lines.** Ten are left on purpose because they only wire pieces together or read well from top to bottom: `ConversationMessages`, `useChatComposerState`, `useWorkspaceSession`, `useChatWorkspaceView`, `ChatComposer`, `useAgentEditorState`, `sync`, `ChatSidebar`, `tools/run`, `useCustomModelForm`.
-4. **TypeScript, second half.** All plain logic files are `.ts`. The components and pages are still `.jsx` and are not type-checked. The `.ts` files still have about 4,100 lines that use `any`: replace it with the types in `shared/types` when you work in a file. See "Plain logic in TypeScript" in section 24.
+4. **Fewer `any`.** Every component is `.tsx` and type-checked. The four files in `source/pages` stay `.jsx` on purpose (see "Components in TypeScript" in section 24). 5,389 uses of `any` are left, from 8,196. Type them from the root, by hand: one good type at the source fixes its users. Good roots for next time: the `parameters` of `normalizeToolParametersSchema`, `props`/`parsedJson`/`delta` in `ContextWindowTruncation`, `openRouterModel`, the composer's key `event`, `block` in `renderMessageBlock`, the `result` of `syncChanges`, `workspaceSession` and `serverHostConfig` in `WorkspaceConversation`, `gesture` in `ImageViewerDialog`, `usage` in the model prices, and the return types of `tryParseJson` and the app storage `get`.
 5. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
 ## 10. Promotion record, 2026-12-21
@@ -442,7 +442,7 @@ The owner supplied a conversion plan (`convert.md`: "Architecture & Simplificati
 | 5. Feature folders | Done | `source/modules` is gone. Everything lives in the folders of section 3. |
 | Import loops (from phases 5 and 7) | Done | None left. The last one, in the canvas editor, went when its nodes and Markdown rules got their own files. |
 | 6. UI system | Done | About 310 files used by one feature moved from `shared/ui` to `features/<feature>/ui`; 31 one-line text styles became `Text`; icons live in `shared/icons`. Repeated fields, sliders, dialogs, headers and copy buttons are shared components with parameters. |
-| 7. TypeScript and enforcement | Done as planned | Import rules (no exceptions), loops and prop count are enforced. The core data is described in `shared/types` and checked by `npm run typecheck`. All plain logic files are TypeScript; components are still `.jsx`. |
+| 7. TypeScript and enforcement | Done as planned | Import rules (no exceptions), loops and prop count are enforced. The core data is described in `shared/types` and checked by `npm run typecheck`. All source files are TypeScript except the four route files in `source/pages`. |
 
 | Measure | Baseline | Now |
 |---|---|---|
@@ -458,6 +458,21 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
+
+### Components in TypeScript (2026-12-27, `tpm-rebuild-25.zip`)
+
+- **All components are `.tsx`** and are checked by `npm run typecheck`. Imports name the extension. Types are imported with `import type`.
+- **The four files in `source/pages` stay `.jsx`.** Next.js switches on its own TypeScript setup when it finds a `.ts` or `.tsx` file there: it writes `source/tsconfig.json` and runs a second type check inside the build. The four files are short and hold no logic.
+- **`any` went from 8,196 to 5,389.** 1,743 files have none. Typed by hand: the reply generator (`ModelResponseGenerator`), plugins and their functions, prompts, custom models, Claude's streamed message, chat entries in storage. `composerTypes.ts` is new and holds the composer's shared types.
+- **`check-architecture` skips `import type` when it looks for loops.** Such an import is erased before the code runs. The rules on which folder may import which still count it.
+- **`typecheck` asks for up to 3 GB of memory**; it uses about 1.3 GB, more than Node allows by default on a small machine.
+- **Changes to running code, 18 files, same behaviour:**
+  - Unused imports removed in 10 icon and marketing files, `AgentsPageElements` and `ChatInputActions`.
+  - An object key written twice, of which the first had no effect, removed in `McpConnectorProvider` and `ConnectorSetupDemo`.
+  - `React.default.x` is now `React.x` in `ArtifactCardsAndSearchSources` and `ProviderSettingsProviderList`.
+  - `className` is `undefined` instead of `false` in `TitleWithDescriptionElements`.
+  - `getLastBlock` replaces a repeated expression in `ClaudeMessageConversion`.
+- `scripts/idioms.mjs`, `tidy.mjs`, `alpha-check.mjs`, `literals.mjs`, `give-names.mjs` and `utility-audit.mjs` belong to the recovery and only read `.jsx`. They are not part of any check.
 
 ### Fixes after the owner's run of update 23 (2026-12-26, `tpm-rebuild-24.zip`)
 
@@ -626,13 +641,15 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `5df713fba3f86c610de5350cca25a3939ac3d046ea7fbd1a13f0e21d3c4ec647` (`tpm-rebuild-24.zip`). Run: `typecheck` (0 errors), `audit-source` (2929 files, 0 issues), `orphans --strict` (0), `check-architecture` (0), `check-calls` (48383 names, 0 lost), `check-props` (41282 props, 0 lost), `check-missing-props` (3531 components, 0 missing), and three unit test files (nine ran on `tpm-rebuild-23.zip`).
+Digest `c7942cf39ef26882904b1ce6f50752f46637f5ba3872e3b4229dc2b60bdb12c8` (`tpm-rebuild-25.zip`). Run: `typecheck` (0 errors), `test-unit` (342 of 342), `audit-source` (2930 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (0 lost), `check-props` (41282 props, 0 lost), `check-missing-props` (3531 components, 0 missing). The whole page was bundled and loaded in Node without an error.
 
-Compared with `tpm-rebuild-22.zip`: of the 949 changed components with unchanged props, 776 were rendered to HTML with the same generated props before and after. 14879 renderings, 0 differences (the order of classes is ignored). The other 173 need a provider or a browser. Components whose props changed are not in that comparison.
+The code without its types was compared with `tpm-rebuild-24.zip`: 2912 of 2930 files are the same. The other 18 are listed in "Components in TypeScript".
+
+Older check: compared with `tpm-rebuild-22.zip`: of the 949 changed components with unchanged props, 776 were rendered to HTML with the same generated props before and after. 14879 renderings, 0 differences (the order of classes is ignored). The other 173 need a provider or a browser. Components whose props changed are not in that comparison.
 
 ### Not run on this tree
 
-`build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean install. No test creates a passkey.
+`build`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean install. No test creates a passkey.
 
 ### Faster sweep and account test
 

@@ -1,11 +1,13 @@
-export const omitKeysDeep = (value: any, signatureFieldNames: any): any =>
+import type { ContentPart, ToolCall } from "../../shared/types";
+
+export const omitKeysDeep = (value: ContentPart | ToolCall, signatureFieldNames: string[]): any =>
   Array.isArray(value)
-    ? value.map((item): any => omitKeysDeep(item, signatureFieldNames))
+    ? value.map((item) => omitKeysDeep(item, signatureFieldNames))
     : value && typeof value == "object"
       ? Object.fromEntries(
           Object.entries(value)
             .filter(([key]) => !signatureFieldNames.includes(key))
-            .map(([entryKey, entryValue]): any => [
+            .map(([entryKey, entryValue]) => [
               entryKey,
               omitKeysDeep(entryValue, signatureFieldNames),
             ]),

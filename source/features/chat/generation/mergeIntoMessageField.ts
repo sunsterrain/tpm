@@ -4,7 +4,11 @@ export const getTextOrContent = (text: any) =>
 export const getAttachmentFiles = (draftContentEntry: any) =>
   Array.isArray(draftContentEntry?.attachmentFiles) ? draftContentEntry.attachmentFiles : [];
 
-export const mergeIntoMessageField = (previousDraftContent: any, draftKey: any, changes: any) => {
+export const mergeIntoMessageField = (
+  previousDraftContent: Record<string, any>,
+  draftKey: string,
+  changes: any,
+) => {
   const draft = previousDraftContent?.[draftKey];
   const text =
     draft && typeof draft == "object"

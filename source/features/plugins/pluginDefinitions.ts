@@ -50,8 +50,8 @@ export const createNewFunction = () => ({
   openaiSpec: DEFAULT_FUNCTION_SPEC,
 });
 
-export const mapServerPlugins = (userMcpConnections: any) =>
-  (userMcpConnections || []).map((userMcpConnection: any) => ({
+export const mapServerPlugins = (userMcpConnections: any[]) =>
+  (userMcpConnections || []).map((userMcpConnection) => ({
     id: userMcpConnection.id,
     uuid: userMcpConnection.id,
     sourceUUID: null,
@@ -84,7 +84,10 @@ export const mapServerPlugins = (userMcpConnections: any) =>
 
 export const hasRequiredPluginSettings = (
   plugin: any,
-  { userPluginSettings, idField = "id" }: { userPluginSettings?: any; idField?: string } = {},
+  {
+    userPluginSettings,
+    idField = "id",
+  }: { userPluginSettings?: Record<string, Record<string, any>>; idField?: string } = {},
 ) => {
   if (
     !plugin ||
@@ -148,7 +151,7 @@ export const EXAMPLE_USER_SETTINGS = [
   },
 ];
 
-export function isPluginAllowed(plugin: any, isExtraPluginAllowed: boolean) {
+export function isPluginAllowed(plugin: Plugin, isExtraPluginAllowed: boolean) {
   return (
     !!plugin &&
     (plugin.uuid === TOOLBOX_PLUGIN.uuid ||

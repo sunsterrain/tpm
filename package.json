@@ -15,7 +15,7 @@
     "check-props": "node scripts/check-props.mjs source",
     "check-calls": "node scripts/check-calls.mjs",
     "check-missing-props": "node scripts/check-missing-props.mjs",
-    "typecheck": "tsc -p . && tsc -p tsconfig.types.json",
+    "typecheck": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc -p . && tsc -p tsconfig.types.json",
     "orphans": "node scripts/orphans.mjs source",
     "test-editors": "node scripts/editor-screens.mjs",
     "test-models": "node scripts/model-picker.mjs ../src",

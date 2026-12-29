@@ -1,3 +1,4 @@
+import type { Model } from "../../shared/types";
 import type { CustomModel } from "../../shared/types";
 import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { useCallback, useMemo } from "react";
@@ -45,7 +46,7 @@ export const useInstalledModels = () => {
     return (
       isFullyManaged
         ? installedModelIDs
-            .map((installedModelID: any) => modelsByID[installedModelID])
+            .map((installedModelID: string) => modelsByID[installedModelID])
             .filter((item: any) => item)
         : combined
     ).sort((left: any, right: any) =>
@@ -53,7 +54,7 @@ export const useInstalledModels = () => {
     );
   }, [isFullyManaged, allowsOwnKeys, installedModelIDs, systemModels]);
   const allModels = useMemo(
-    () =>
+    (): Model[] =>
       [...items, ...customModels]
         .map((item) => ({
           ...item,

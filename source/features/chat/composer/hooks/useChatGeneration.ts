@@ -1,3 +1,5 @@
+import type { ComposerPage, ComposerSettings } from "../composerTypes.ts";
+import type { Dispatch, SetStateAction } from "react";
 import { i18n } from "@lingui/core";
 import { useCallback } from "react";
 import { replaceFirstTextPart } from "../../generation/replaceFirstTextPart.ts";
@@ -7,6 +9,8 @@ import { getEnforcedModelParameters } from "../../../providers/openai/OpenAIChat
 import { createResponseGenerator as buildResponseGenerator } from "../actions/createResponseGenerator.ts";
 import { saveChatAttachments } from "../actions/saveChatAttachments.ts";
 import { useResponseStreams } from "./useResponseStreams.ts";
+import type { useChatComposerState } from "./useChatComposerState.ts";
+import type { useMessageTextGetters } from "./useMessageTextGetters.ts";
 
 /** Starts replies, listens to them while they stream, and stops them. */
 export function useChatGeneration({
@@ -18,13 +22,13 @@ export function useChatGeneration({
   setAgentErrorText,
   setAgentErrorType,
 }: {
-  composer: any;
-  page: any;
-  settings: Record<string, any>;
-  textGetters: any;
-  clientSideModel: any;
-  setAgentErrorText: (value: any) => void;
-  setAgentErrorType: (value: any) => void;
+  composer: ReturnType<typeof useChatComposerState>;
+  page: ComposerPage;
+  settings: ComposerSettings;
+  textGetters: ReturnType<typeof useMessageTextGetters>;
+  clientSideModel: boolean;
+  setAgentErrorText: Dispatch<SetStateAction<string>>;
+  setAgentErrorType: Dispatch<SetStateAction<string>>;
 }) {
   const { chatController, chatID, onMessagesCountChanged, onNotification } = page;
   const {
@@ -80,7 +84,7 @@ export function useChatGeneration({
   } = textGetters;
 
   const saveAttachments = useCallback(
-    (items: any) =>
+    (items: string[]) =>
       saveChatAttachments(
         {
           chatController,
@@ -159,9 +163,9 @@ export function useChatGeneration({
     [fallbackCharacter, activeModelParameters, modelsSettings],
   );
   const removeUnansweredMessages = useCallback(() => {
-    persistMessages((items: any) => {
+    persistMessages((items: any[]) => {
       const lastPromptIndex = items.findLastIndex(
-        (item: any) => item.role === "user" || item.role === "tool",
+        (item) => item.role === "user" || item.role === "tool",
       );
       return items.slice(0, lastPromptIndex + 1);
     });
@@ -213,7 +217,7 @@ export function useChatGeneration({
     generatorCleanupsRef,
     onMessagesCountChanged,
     onNotification,
-    onUnauthorizedRef,
+    onUnauthorizedRef: onUnauthorizedRef as any,
     setDeltaMessage,
     setInputQueue,
     setPluginNeedingSignIn,

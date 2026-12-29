@@ -1,8 +1,9 @@
+import type { Plugin, Agent } from "../../shared/types";
 import { chatStorage } from "../storage/ChatStorage.ts";
 import { collectMatchingResourceIds } from "../../features/backup/syncChanges.ts";
 
-const markUnsynced = (list: any, itemID: any, idKey = "id") =>
-  list.map((item: any) =>
+const markUnsynced = (list: any[], itemID: string, idKey = "id") =>
+  list.map((item) =>
     item[idKey] === itemID
       ? {
           ...item,
@@ -39,19 +40,19 @@ export async function resendItemsMissingOnServer(
         },
       });
     } else if (type === "folder") {
-      setFolderList((previousFolderList: any) => markUnsynced(previousFolderList, id));
+      setFolderList((previousFolderList: any[]) => markUnsynced(previousFolderList, id));
     } else if (type === "prompt") {
-      await setUserPrompts((previousPrompts: any) => markUnsynced(previousPrompts, id));
+      await setUserPrompts((previousPrompts: any[]) => markUnsynced(previousPrompts, id));
     } else if (type === "character") {
-      await setUserCharacters((previousUserCharacters: any) =>
+      await setUserCharacters((previousUserCharacters: Agent[]) =>
         markUnsynced(previousUserCharacters, id),
       );
     } else if (type === "plugin") {
-      await setInstalledPlugins((previousInstalledPlugins: any) =>
+      await setInstalledPlugins((previousInstalledPlugins: Plugin[]) =>
         markUnsynced(previousInstalledPlugins, id, "uuid"),
       );
     } else if (type === "memory") {
-      await setUserMemories((previousUserMemories: any) =>
+      await setUserMemories((previousUserMemories: any[]) =>
         markUnsynced(Array.isArray(previousUserMemories) ? previousUserMemories : [], id),
       );
     }

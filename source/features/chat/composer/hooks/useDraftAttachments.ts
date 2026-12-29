@@ -11,17 +11,19 @@ export function useDraftAttachments({
   messages,
 }: {
   attachmentRegistry: Record<string, Attachment>;
-  defaultEditingIndex: any;
+  defaultEditingIndex: number;
   draftContentEntry: any;
   messages: Message[];
 }) {
   const [draftAttachments, setDraftAttachments] = useState(
     (defaultEditingIndex > -1 &&
       Array.isArray(messages[defaultEditingIndex]?.content) &&
-      resolveContentAttachments({
-        content: messages[defaultEditingIndex].content,
-        attachments: attachmentRegistry,
-      }).filter((item: any) => item.type !== "text")) ||
+      (
+        resolveContentAttachments({
+          content: messages[defaultEditingIndex].content,
+          attachments: attachmentRegistry,
+        })! as any
+      ).filter((item: any) => item.type !== "text")) ||
       getAttachmentFiles(draftContentEntry) ||
       [],
   );

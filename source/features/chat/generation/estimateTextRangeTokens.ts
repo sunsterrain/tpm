@@ -8,7 +8,7 @@ import {
   classifyCharCode,
 } from "./contextWindowTruncationHelpers.ts";
 
-function estimateSegmentTokens({ segmentClass, length }: { segmentClass: any; length: any }) {
+function estimateSegmentTokens({ segmentClass, length }: { segmentClass: any; length: number }) {
   switch (segmentClass) {
     case CHAR_DIGIT:
       return Math.ceil(length / 3);
@@ -33,8 +33,8 @@ export const estimateTextRangeTokens = ({
   end,
 }: {
   text: string;
-  start: any;
-  end: any;
+  start: number;
+  end: number;
 }) => {
   let tokenCount = 0;
   let segmentClass: any = null;

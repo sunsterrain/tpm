@@ -46,7 +46,7 @@ const removeSiteLocaleFromPath = (pathWithSuffix: string) => {
 const SITE_LOCALE_QUERY_PARAM = "siteLocale";
 const SiteLocaleAndPathUtilities = {
   SITE_LOCALE_QUERY_PARAM,
-  getPathWithQuery: ({ pathname, query }: { pathname: string; query: any }) => {
+  getPathWithQuery: ({ pathname, query }: { pathname: string; query: string }) => {
     const searchParams = new URLSearchParams();
     Object.entries<any>(query || {})
       .filter(([key]) => key !== SITE_LOCALE_QUERY_PARAM)
@@ -66,7 +66,7 @@ const SiteLocaleAndPathUtilities = {
   SITE_LOCALES: siteLocales,
   SITE_LOCALE_COOKIE: "locale",
   SITE_LOCALE_COOKIE_DAYS: 30,
-  getLocalizedPath: (pathWithSuffix: string, targetLocale: any) => {
+  getLocalizedPath: (pathWithSuffix: string, targetLocale: string) => {
     const [pathname, suffix] = splitPathAndSuffix(removeSiteLocaleFromPath(pathWithSuffix));
     return targetLocale !== "en" && isSiteLocale(targetLocale) && isLocalizedMarketingPath(pathname)
       ? (pathname === text ? `/${targetLocale}` : `/${targetLocale}${pathname}`) + suffix

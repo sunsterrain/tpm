@@ -1,6 +1,7 @@
 import { getLastMessageDate, latestDate } from "../conversation/messages.ts";
 import { getMessageText } from "../conversation/messageText.ts";
 import type { Message } from "../../../shared/types";
+import type { Chat } from "../../../shared/types";
 
 function getChatPreview(messages: Message[]) {
   try {
@@ -18,9 +19,9 @@ function getChatPreview(messages: Message[]) {
 }
 
 /** Reduces saved chats to what the lists need. */
-export const normalizeChats = (items: any) =>
+export const normalizeChats = (items: Chat[]) =>
   items
-    .map((item: any) => {
+    .map((item) => {
       if (!item) return null;
       try {
         const messages = item.messages || [];

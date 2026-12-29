@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Chat } from "../../../shared/types";
 import { useCallback, useMemo, useRef } from "react";
 import { removeMemory, upsertMemory } from "../../agents/MemoryCommandRuntime.ts";
@@ -19,27 +20,29 @@ export function useWorkspaceData({
   sidebarColorHue,
   viewArchivedChats,
 }: {
-  setDeletedMemoryIDs: (value: any) => void;
+  setDeletedMemoryIDs: (
+    nextStateOrUpdater: string[] | ((previousState: string[]) => string[]),
+  ) => void;
   chatStoreRef: { current: any };
   isDarkMode: boolean;
-  scheduleSync: (...args: any[]) => any;
-  setChatUniqeTags: (value: any) => void;
-  setChats: (value: any) => void;
-  setChatsLoaded: (value: any) => void;
+  scheduleSync: () => void;
+  setChatUniqeTags: (value: { name: string }[]) => void;
+  setChats: Dispatch<SetStateAction<Chat[]>>;
+  setChatsLoaded: (value: boolean) => void;
   setUserMemories: (value: any) => void;
-  sidebarColorHue: any;
+  sidebarColorHue: number;
   viewArchivedChats: boolean;
 }) {
   const handleMemoryAction = useCallback(
     ({ action, memory }: { action?: any; memory?: any } = {}) => {
       if (memory?.id) {
         if (action === "delete") {
-          setDeletedMemoryIDs((previousDeletedMemoryIDs: any) => [
+          setDeletedMemoryIDs((previousDeletedMemoryIDs: string[]) => [
             ...previousDeletedMemoryIDs,
             memory.id,
           ]);
         }
-        setUserMemories((previousUserMemories: any) =>
+        setUserMemories((previousUserMemories: boolean) =>
           action === "delete"
             ? removeMemory({
                 store: previousUserMemories,
@@ -87,8 +90,8 @@ export function useWorkspaceData({
   const verifyLicenseKeyRef = useRef(() => {});
   const mergeUpdatedChats = useCallback((updatedChats: Chat[]) => {
     if (updatedChats) {
-      setChats((previousChats: any) =>
-        previousChats.map((previousChat: any) => {
+      setChats((previousChats: any[]) =>
+        previousChats.map((previousChat) => {
           const updatedChat = updatedChats[previousChat.id];
           if (!updatedChat) return previousChat;
           const chat = normalizeChats([updatedChat])[0];
@@ -102,7 +105,7 @@ export function useWorkspaceData({
     }
   }, []);
   const setChatsArchived = useCallback(
-    async (items: any, isArchived = true) => {
+    async (items: string[], isArchived = true) => {
       mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
           items.reduce((accumulator: any, item: any) => {
@@ -119,13 +122,13 @@ export function useWorkspaceData({
     [mergeUpdatedChats, scheduleSync, chatStoreRef],
   );
   const refreshChats = useCallback(
-    async ({ withArchived = viewArchivedChats }: { withArchived?: any } = {}) => {
+    async ({ withArchived = viewArchivedChats }: { withArchived?: boolean } = {}) => {
       try {
         const allChats = await chatStoreRef.current.getAllChats({
           withArchived,
         });
         let didChatsChange = false;
-        setChats((previousChats: any) => {
+        setChats((previousChats: any[]) => {
           if (haveChatsChanged(previousChats, allChats)) {
             didChatsChange = true;
             return allChats;

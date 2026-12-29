@@ -24,7 +24,7 @@ export const useUserMcpConnections = (
   }, []);
   return [
     userConnections,
-    useCallback(async (connectionsOrUpdater: any) => {
+    useCallback(async (connectionsOrUpdater: (storedUserMCPConnections: any) => any) => {
       const storedUserMCPConnections =
         (await getAppStorage().get("TM_useUserMCPConnections")) || [];
       const nextConnections =
@@ -44,5 +44,5 @@ export const useUserMcpConnections = (
     }, []),
     isLoaded,
     useCallback(async () => (await getAppStorage().get("TM_useUserMCPConnections")) || [], []),
-  ];
+  ] as const;
 };

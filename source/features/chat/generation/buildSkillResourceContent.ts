@@ -12,7 +12,7 @@ export const buildSkillResourceContent = ({
   resourcePath,
   extracted,
 }: {
-  skillUUID: any;
+  skillUUID: string;
   skillName: string;
   resourcePath: any;
   extracted: any;

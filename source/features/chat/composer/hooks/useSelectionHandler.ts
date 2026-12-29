@@ -1,12 +1,13 @@
+import type { Composer, ComposerPage } from "../composerTypes.ts";
 /** Acts on what was picked in the composer's search list: a model, action, prompt, agent or chat. */
 export function useSelectionHandler({
   composer,
   page,
   selectPrompt,
 }: {
-  composer: any;
-  page: any;
-  selectPrompt: any;
+  composer: Composer;
+  page: ComposerPage;
+  selectPrompt: (prompt: Record<string, any>) => void;
 }) {
   const { onChatSelected, onNewChatRequested } = page;
   const { focusTextInput, selectModel } = composer.composerInput;
@@ -21,7 +22,7 @@ export function useSelectionHandler({
     "open-editor": () => composer.sidePanel.openDraftEditor(),
   };
 
-  return async (item: any, search: any) => {
+  return async (item: any, search: string) => {
     if (item?.type === "model") {
       selectModel(item.id);
       composer.chatModel.setSelectedMultimodelIDs([item.id]);

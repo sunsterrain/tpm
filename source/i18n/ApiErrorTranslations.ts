@@ -657,10 +657,10 @@ const errorMessages = new Map([
   ],
 ]);
 
-const items: any[] = [
+const items = [
   {
     pattern: /^Create a TypingMind Cloud account with (.+) first, then claim the bonus\.$/,
-    translate: ({ i18n, values: [email] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [email] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "dEHMpH" /* Create a TypingMind Cloud account with {email} first, then claim the bonus. */,
         values: {
@@ -670,7 +670,7 @@ const items: any[] = [
   },
   {
     pattern: /^Too many attempts\. Try again in (\d+) minutes?\.$/,
-    translate: ({ i18n, values: [minutes] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [minutes] }: { i18n: I18n; values: string[] }) =>
       Number(minutes) === 1
         ? i18n._({
             id: "cnkJvp" /* Too many attempts. Try again in 1 minute. */,
@@ -684,7 +684,7 @@ const items: any[] = [
   },
   {
     pattern: /^The uploaded file is too big, max file size is (.+)\.$/,
-    translate: ({ i18n, values: [maxFileSize] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [maxFileSize] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "0O-08f" /* The uploaded file is too big, max file size is {maxFileSize}. */,
         values: {
@@ -694,7 +694,7 @@ const items: any[] = [
   },
   {
     pattern: /^Failed to get pre-signed URL \(Status: (\d+)\)$/,
-    translate: ({ i18n, values: [status] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [status] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "Hl9ufY" /* Failed to get pre-signed URL (Status: {status}) */,
         values: {
@@ -704,7 +704,7 @@ const items: any[] = [
   },
   {
     pattern: /^Upload failed \((\d+)\): (.*)$/s,
-    translate: ({ i18n, values: [status, details] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [status, details] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "iTp2Aw" /* Upload failed ({status}): {details} */,
         values: {
@@ -715,7 +715,7 @@ const items: any[] = [
   },
   {
     pattern: /^Upload failed: ([^\s]+) - (.*)$/s,
-    translate: ({ i18n, values: [code, details] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [code, details] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "qm_OaW" /* Upload failed: {code} - {details} */,
         values: {
@@ -726,7 +726,7 @@ const items: any[] = [
   },
   {
     pattern: /^Could not read the file: (.+)$/,
-    translate: ({ i18n, values: [fileName] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [fileName] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "D26ZGh" /* Could not read the file: {fileName} */,
         values: {
@@ -736,7 +736,7 @@ const items: any[] = [
   },
   {
     pattern: /^File "(.+)" is empty \(zero bytes\)\. Please select a valid file\.$/,
-    translate: ({ i18n, values: [fileName] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [fileName] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "-E5a9P" /* File "{fileName}" is empty (zero bytes). Please select a valid file. */,
         values: {
@@ -747,7 +747,7 @@ const items: any[] = [
   {
     pattern:
       /^Skill has more than (\d+) resource files\. Trim the bundle or split it into multiple skills\.$/,
-    translate: ({ i18n, values: [maxFiles] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [maxFiles] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "4eDmYx" /* Skill has more than {maxFiles} resource files. Trim the bundle or split it into multiple s... */,
         values: {
@@ -763,7 +763,7 @@ const items: any[] = [
       values: [fileName, skillName, fileSize, maxSize],
     }: {
       i18n: I18n;
-      values: any;
+      values: string[];
     }) =>
       i18n._({
         id: "HUc4CH" /* Resource "{fileName}" in skill "{skillName}" is {fileSize} bytes — the per-file limit is {... */,
@@ -778,7 +778,7 @@ const items: any[] = [
   {
     pattern:
       /^Skill "([^"]+)" exceeds the (\d+)-byte total resource limit\. Trim the bundle or split it into multiple skills\.$/,
-    translate: ({ i18n, values: [skillName, maxSize] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [skillName, maxSize] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "zNn4-z" /* Skill "{skillName}" exceeds the {maxSize}-byte total resource limit. Trim the bundle or sp... */,
         values: {
@@ -790,7 +790,7 @@ const items: any[] = [
   {
     pattern:
       /^Skill "([^"]+)" has more than (\d+) resource files\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [skillName, maxFiles] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [skillName, maxFiles] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "-zXUE-" /* Skill "{skillName}" has more than {maxFiles} resource files. Trim the bundle and try again... */,
         values: {
@@ -801,7 +801,7 @@ const items: any[] = [
   },
   {
     pattern: /^The \.zip has more than (\d+) resource files\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [maxFiles] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [maxFiles] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "5LgxYK" /* The .zip has more than {maxFiles} resource files. Trim the bundle and try again. */,
         values: {
@@ -811,7 +811,7 @@ const items: any[] = [
   },
   {
     pattern: /^Resource "([^"]+)" is (\d+) bytes — the per-file limit is (\d+)\.$/,
-    translate: ({ i18n, values: [fileName, fileSize, maxSize] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [fileName, fileSize, maxSize] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "oO-xZO" /* Resource "{fileName}" is {fileSize} bytes — the per-file limit is {maxSize}. */,
         values: {
@@ -824,7 +824,7 @@ const items: any[] = [
   {
     pattern:
       /^Skill "([^"]+)" exceeds the (\d+)-byte total resource limit\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [skillName, maxSize] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [skillName, maxSize] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "31PR1t" /* Skill "{skillName}" exceeds the {maxSize}-byte total resource limit. Trim the bundle and t... */,
         values: {
@@ -836,7 +836,7 @@ const items: any[] = [
   {
     pattern:
       /^The \.zip exceeds the (\d+)-byte total resource limit\. Trim the bundle and try again\.$/,
-    translate: ({ i18n, values: [maxSize] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [maxSize] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "Yf_d0A" /* The .zip exceeds the {maxSize}-byte total resource limit. Trim the bundle and try again. */,
         values: {
@@ -846,7 +846,7 @@ const items: any[] = [
   },
   {
     pattern: /^Missing SKILL\.md at "(.+)"\.$/,
-    translate: ({ i18n, values: [skillPath] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [skillPath] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "ZVIpoR" /* Missing SKILL.md at "{skillPath}". */,
         values: {
@@ -856,7 +856,7 @@ const items: any[] = [
   },
   {
     pattern: /^Could not open the zip file: (.*)$/s,
-    translate: ({ i18n, values: [reason] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [reason] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "23zGo0" /* Could not open the zip file: {reason} */,
         values: {
@@ -866,8 +866,8 @@ const items: any[] = [
   },
   {
     pattern: /^SKILL\.md is invalid: (.*)$/s,
-    translate: ({ i18n, values: [message] }: { i18n: I18n; values: any }) => {
-      const translatedDetails: any = handleI18nMessage({
+    translate: ({ i18n, values: [message] }: { i18n: I18n; values: string[] }) => {
+      const translatedDetails = handleI18nMessage({
         i18n,
         message,
       });
@@ -881,7 +881,7 @@ const items: any[] = [
   },
   {
     pattern: /^Function name: (.+) is not defined in your code\. Please check your code\.$/,
-    translate: ({ i18n, values: [functionName] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [functionName] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "iS-zlW" /* Function name: {functionName} is not defined in your code. Please check your code. */,
         values: {
@@ -891,8 +891,8 @@ const items: any[] = [
   },
   {
     pattern: /^Invalid HTTP Action: (.*)$/s,
-    translate: ({ i18n, values: [message] }: { i18n: I18n; values: any }) => {
-      const translatedReason: any = handleI18nMessage({
+    translate: ({ i18n, values: [message] }: { i18n: I18n; values: string[] }) => {
+      const translatedReason = handleI18nMessage({
         i18n,
         message,
       });
@@ -906,7 +906,7 @@ const items: any[] = [
   },
   {
     pattern: /^Post-processing error: (.*)$/s,
-    translate: ({ i18n, values: [reason] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [reason] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "Bh6s7t" /* Post-processing error: {reason} */,
         values: {
@@ -916,7 +916,7 @@ const items: any[] = [
   },
   {
     pattern: /^Unsupported transform engine: (.*)$/,
-    translate: ({ i18n, values: [engine] }: { i18n: I18n; values: any }) =>
+    translate: ({ i18n, values: [engine] }: { i18n: I18n; values: string[] }) =>
       i18n._({
         id: "kWwe5d" /* Unsupported transform engine: {engine} */,
         values: {
@@ -926,7 +926,7 @@ const items: any[] = [
   },
 ];
 
-export function handleI18nMessage({ i18n, message }: { i18n: I18n; message: any }): any {
+export function handleI18nMessage({ i18n, message }: { i18n: I18n; message: string }): string {
   if (typeof message != "string") return message;
   const errorMessage = errorMessages.get(message);
   if (errorMessage) return i18n._(errorMessage);

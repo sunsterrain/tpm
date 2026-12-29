@@ -17,9 +17,9 @@ export function usePluginFunctionDraft({
   onChange,
   onSaved,
 }: {
-  pluginFunction: any;
+  pluginFunction: PluginFunction;
   onChange: (...args: any[]) => any;
-  onSaved: (...args: any[]) => any;
+  onSaved: () => void;
 }) {
   const { i18n } = useLingui();
   const [name, setName] = useState(pluginFunction.name || "");

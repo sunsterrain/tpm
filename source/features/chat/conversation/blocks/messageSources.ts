@@ -1,5 +1,6 @@
-import { createPrefixedUrlKey } from "../MessageContent.jsx";
+import { createPrefixedUrlKey } from "../MessageContent.tsx";
 import { md5Hash } from "../../../../shared/utils/encryption.ts";
+import type { Attachment, ContentPart } from "../../../../shared/types";
 
 /** Adds link markers to the text where the provider reported a file or web source. */
 export function annotateTextWithCitations({
@@ -7,9 +8,9 @@ export function annotateTextWithCitations({
   webSearchSources,
   fileAttachments,
 }: {
-  block: any;
-  webSearchSources: any;
-  fileAttachments: any;
+  block: Attachment;
+  webSearchSources: any[];
+  fileAttachments: Attachment[];
 }) {
   const text = block.text;
   const textAnnotations = block.textAnnotations || [];
@@ -21,7 +22,7 @@ export function annotateTextWithCitations({
   for (const item of annotationsFromEnd) {
     const startIndex = item.startIndex;
     const endIndex = item.endIndex;
-    if (typeof endIndex == "number" && !(endIndex < 0) && !(endIndex > annotatedText.length)) {
+    if (typeof endIndex == "number" && !(endIndex < 0) && !(endIndex > annotatedText!.length)) {
       if (item.type === "tm_file_attachment") {
         const fileName = item.fileName || "file";
         const fileID = item.fileID || "";
@@ -32,14 +33,16 @@ export function annotateTextWithCitations({
                   fileAttachment.fileID === fileID || fileAttachment.fileName === fileName,
               )
             : -1;
-        const isInsideMarkdownLink = annotatedText.slice(0, startIndex).endsWith("](");
+        const isInsideMarkdownLink = annotatedText!.slice(0, startIndex).endsWith("](");
         let replaceEndIndex = endIndex;
-        if (isInsideMarkdownLink && annotatedText[endIndex] === ")") {
+        if (isInsideMarkdownLink && annotatedText![endIndex] === ")") {
           replaceEndIndex = endIndex + 1;
         }
         const fileLink = `[file](#tm-file:${fileAttachmentIndex}%7C${encodeURIComponent(fileName)})`;
         annotatedText =
-          annotatedText.slice(0, replaceEndIndex) + fileLink + annotatedText.slice(replaceEndIndex);
+          annotatedText!.slice(0, replaceEndIndex) +
+          fileLink +
+          annotatedText!.slice(replaceEndIndex);
         continue;
       }
       if (item.type === "tm_web_search_source") {
@@ -47,17 +50,17 @@ export function annotateTextWithCitations({
           .map((source: any) => {
             const snippet = source.snippet || "";
             const webSearchSourceIndex = (webSearchSources || []).findIndex(
-              (webSearchSource: any) =>
+              (webSearchSource) =>
                 webSearchSource.url === source.url && (webSearchSource.snippet || "") === snippet,
             );
             return webSearchSourceIndex >= 0 ? webSearchSourceIndex : null;
           })
-          .filter((webSearchSourceIndex: any) => webSearchSourceIndex !== null);
+          .filter((webSearchSourceIndex: number) => webSearchSourceIndex !== null);
         if (!sources.length) continue;
         const items = [
           ...new Set(
             sources
-              .map((sourceIndex: any) => {
+              .map((sourceIndex: number) => {
                 const webSearchSource = webSearchSources[sourceIndex];
                 if (webSearchSource?.faviconDomain) return webSearchSource.faviconDomain;
                 try {
@@ -73,9 +76,9 @@ export function annotateTextWithCitations({
         const hostnames = items.join(",");
         const citeLink = `[cite](#tm-cite:${citationIndexes}%7C${hostnames})`;
         const separator =
-          annotatedText.slice(Math.max(0, endIndex - 3), endIndex) === "```" ? "\n" : "";
+          annotatedText!.slice(Math.max(0, endIndex - 3), endIndex) === "```" ? "\n" : "";
         annotatedText =
-          annotatedText.slice(0, endIndex) + separator + citeLink + annotatedText.slice(endIndex);
+          annotatedText!.slice(0, endIndex) + separator + citeLink + annotatedText!.slice(endIndex);
       }
     }
   }
@@ -83,7 +86,11 @@ export function annotateTextWithCitations({
 }
 
 /** Every file the answer refers to, each listed once. */
-export function collectFileAttachments({ contentBlocks }: { contentBlocks: any }) {
+export function collectFileAttachments({
+  contentBlocks,
+}: {
+  contentBlocks: string | any[] | null | undefined;
+}) {
   const blocks = Array.isArray(contentBlocks) ? contentBlocks : [];
   const filesByKey = new Map<any, any>();
   const fileItems = blocks.filter((item) => !!item?.metadata?.fileID);
@@ -129,7 +136,11 @@ export function collectFileAttachments({ contentBlocks }: { contentBlocks: any }
 }
 
 /** Every web page the answer refers to, each listed once. */
-export function collectWebSearchSources({ contentBlocks }: { contentBlocks: any }) {
+export function collectWebSearchSources({
+  contentBlocks,
+}: {
+  contentBlocks: string | ContentPart[] | undefined | null;
+}) {
   const blocks = Array.isArray(contentBlocks) ? contentBlocks : [];
   const sourcesByKey = new Map<any, any>();
   for (const item of blocks) {

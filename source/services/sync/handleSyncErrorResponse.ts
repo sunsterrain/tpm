@@ -4,6 +4,7 @@ import { clearAllStorageEntries } from "../storage/legacyStorage.ts";
 import { thisSyncTooMuchDataToMessage } from "./thisSyncTooMuchDataToMessage.ts";
 import { thereErrorSyncingDataMessage } from "./thereErrorSyncingDataMessage.ts";
 import type { I18n } from "@lingui/core";
+import type { SyncStats } from "../../shared/types";
 
 async function readErrorResponse({
   syncEndpoint,
@@ -43,9 +44,9 @@ export async function handleSyncErrorResponse({
   syncEndpoint: Response;
   userID: string;
   i18n: I18n;
-  syncStats: any;
-  setSyncStats: (value: any) => void;
-  stopWithError: any;
+  syncStats: SyncStats;
+  setSyncStats: (value: string) => void;
+  stopWithError: (message: string) => void;
 }) {
   if (syncEndpoint.status === 503) {
     stopWithError(

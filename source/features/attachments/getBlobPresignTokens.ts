@@ -7,6 +7,7 @@ import {
   isProduction,
 } from "../../services/browser/RuntimeEnvironment.ts";
 import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
+import type { BlobSyncState } from "../../shared/types";
 
 const cachedTokens: Record<string, any> = {};
 const pendingTokens: Record<string, any> = {};
@@ -37,7 +38,7 @@ const isTrustedOrigin = (url: string) => {
   }
 };
 
-const getPresignToken = async (url: any) => {
+const getPresignToken = async (url: string) => {
   let origin = url;
   if (!isTrustedOrigin(url)) {
     origin = window.location.origin;
@@ -67,7 +68,7 @@ const getPresignToken = async (url: any) => {
   return presignToken;
 };
 
-function appendTrustedParameter(url: string, paramName: any, paramValue: any) {
+function appendTrustedParameter(url: string, paramName: string, paramValue: string) {
   const parsedURL = new URL(url);
   if (!isTrustedOrigin(parsedURL.origin)) {
     const sameOriginURL = new URL(
@@ -81,13 +82,15 @@ function appendTrustedParameter(url: string, paramName: any, paramValue: any) {
   return parsedURL.toString();
 }
 
-export const getBlobPresignTokens = async (items: any) => {
+export const getBlobPresignTokens = async (
+  items: (BlobSyncState | { url: string })[] | BlobSyncState[] | { url: string | undefined }[],
+) => {
   const blobOrigins = [
     ...new Set(items.map((item: any) => item.url).map((url: string) => new URL(url).origin)),
   ];
   const presignTokensByOrigin: Record<string, any> = {};
   await Promise.all(
-    blobOrigins.map(async (blobOrigin: any) => {
+    blobOrigins.map(async (blobOrigin) => {
       if (cachedTokens[blobOrigin] && cachedTokens[blobOrigin].expiresAt > new Date())
         presignTokensByOrigin[blobOrigin] = cachedTokens[blobOrigin].token;
       else {

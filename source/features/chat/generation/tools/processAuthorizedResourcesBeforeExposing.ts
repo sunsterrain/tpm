@@ -2,6 +2,7 @@ import { cloneValue } from "../../../../shared/utils/data.ts";
 import { extractPluginInput } from "../../../plugins/pluginExecution.ts";
 import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { parseAttachmentWithCache } from "../../../attachments/AttachmentTextExtraction.ts";
+import type { Attachment, ContentPart } from "../../../../shared/types";
 
 export async function processAuthorizedResourcesBeforeExposing(this: any, resources: any) {
   if (!resources) return resources;
@@ -55,7 +56,7 @@ export async function processAuthorizedResourcesBeforeExposing(this: any, resour
     if (authorizedCards.some((item: any) => item.type === "tm_image_file")) {
       const presignedCards = await this._createPresignedURLsForAttachments(authorizedCards);
       previousRunOutput.cards = await Promise.all(
-        presignedCards.map(async (presignedCard: any) => {
+        presignedCards.map(async (presignedCard: ContentPart | Attachment) => {
           if (presignedCard.type !== "tm_image_file") return presignedCard;
           const { base64 } = await parseAttachmentWithCache(presignedCard, {
             cacheController: this.cacheController,

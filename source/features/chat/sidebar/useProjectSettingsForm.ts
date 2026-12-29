@@ -5,6 +5,7 @@ import { v4 as uuidv4 } from "uuid";
 import { i18n } from "@lingui/core";
 import { saveBlob } from "../../../services/storage/ChatStorage.ts";
 import { toast } from "react-hot-toast";
+import type { DynamicContextEndpoint, Folder, SyncStats } from "../../../shared/types";
 
 /** The project settings being edited: the saved values, the changes, and saving. */
 export function useProjectSettingsForm({
@@ -16,13 +17,13 @@ export function useProjectSettingsForm({
   isModelSettingsEnabled,
   scheduleSync,
 }: {
-  folder: any;
-  syncStats: any;
-  cloudTokenPayload: any;
-  syncSettingsEnabledMap: any;
+  folder: Folder;
+  syncStats: SyncStats | null;
+  cloudTokenPayload: Record<string, any> | null;
+  syncSettingsEnabledMap: Record<string, boolean>;
   onSaved: (...args: any[]) => any;
   isModelSettingsEnabled: boolean;
-  scheduleSync: (...args: any[]) => any;
+  scheduleSync: () => void;
 }) {
   const systemMessage = folder?.settings?.systemMessage || "";
   const savedModel = folder?.settings?.model || null;
@@ -112,7 +113,7 @@ export function useProjectSettingsForm({
   const saveProjectSettings = async () => {
     if (
       (dynamicContextEndpoints || []).some(
-        (dynamicContextEndpoint: any) =>
+        (dynamicContextEndpoint: DynamicContextEndpoint) =>
           !dynamicContextEndpoint.name ||
           (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
       )

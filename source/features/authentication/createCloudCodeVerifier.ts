@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { getAttributionParams } from "../../i18n/Localization.ts";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
@@ -17,14 +18,14 @@ export function createCloudCodeVerifier({
   setIsPasskeySuggested,
   finishPendingSubmit,
 }: {
-  setIsSubmitting: (value: any) => void;
-  setErrorMessage: (value: any) => void;
+  setIsSubmitting: Dispatch<SetStateAction<boolean>>;
+  setErrorMessage: (value: string) => void;
   email: string;
   code: string;
   i18n: I18n;
   isSubmitPendingRef: { current: any };
-  setIsPasskeySuggested: (value: any) => void;
-  finishPendingSubmit: any;
+  setIsPasskeySuggested: Dispatch<SetStateAction<boolean>>;
+  finishPendingSubmit: () => void;
 }) {
   const verifyLogin = async () => {
     try {
@@ -69,7 +70,7 @@ export function createCloudCodeVerifier({
       finishPendingSubmit();
     } catch (error) {
       console.error(error);
-      setErrorMessage(i18n._(somethingWentWrongMessage));
+      setErrorMessage(i18n._(somethingWentWrongMessage as any));
     }
     setIsSubmitting(false);
   };

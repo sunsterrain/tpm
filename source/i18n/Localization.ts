@@ -17,8 +17,8 @@ function readReferrerHost() {
   }
 }
 
-export const resolveLocaleAlias = (locale: string) => options[locale] || locale || "en";
-function createCatalogLoader(entries: any) {
+export const resolveLocaleAlias = (locale: string): string => options[locale] || locale || "en";
+function createCatalogLoader(entries: Record<string, any>) {
   return {
     import: (key: string) => entries[key].module(),
   };
@@ -147,7 +147,7 @@ export async function loadLocale(locale: string) {
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
 const FIRST_TOUCH_PREFIX = "first_";
-const withFirstTouchPrefix = (keys: string[]) => keys.map((item: any) => FIRST_TOUCH_PREFIX + item);
+const withFirstTouchPrefix = (keys: string[]) => keys.map((item) => FIRST_TOUCH_PREFIX + item);
 
 const FIRST_TOUCH_UTM_KEYS = withFirstTouchPrefix(UTM_KEYS);
 const FIRST_TOUCH_REF_KEYS = withFirstTouchPrefix(["ref"]);
@@ -204,7 +204,7 @@ const sanitizeAttribution = (input: any) => {
   return Object.keys(cleanAttribution).length > 0 ? cleanAttribution : null;
 };
 
-const toTrackedPath = (landingPath: any) => {
+const toTrackedPath = (landingPath: string) => {
   if (typeof landingPath != "string" || !landingPath.startsWith("/")) return;
   const replaced = landingPath.split(/[?#]/)[0].replace(/(.)\/+$/, "$1");
   const pathWithoutLocale = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(replaced);
@@ -222,7 +222,13 @@ const isTrackedOrigin = () => isOwnAppUrl(window.location.origin) || isDevelopme
 const LAST_UTM_STORAGE_KEY = "tm_last_utm";
 const FIRST_UTM_STORAGE_KEY = "tm_first_utm";
 const FIRST_TOUCH_REF_KEY = FIRST_TOUCH_REF_KEYS[0];
-const pickAttribution = ({ input, keys }: { input: any; keys: string[] }) =>
+const pickAttribution = ({
+  input,
+  keys,
+}: {
+  input: Record<string, string | null>;
+  keys: string[];
+}) =>
   input === null || typeof input != "object" || Array.isArray(input)
     ? null
     : sanitizeAttribution(Object.fromEntries(keys.map((key: string) => [key, input[key]])));
@@ -231,7 +237,7 @@ const attributionFromSearchParams = ({
   searchParams,
   keys,
 }: {
-  searchParams: any;
+  searchParams: URLSearchParams;
   keys: string[];
 }) =>
   pickAttribution({
@@ -247,7 +253,7 @@ const readStorage = (storageKey: string) => {
   }
 };
 
-const writeStorage = ({ key, json }: { key: string; json: any }) => {
+const writeStorage = ({ key, json }: { key: string; json: string }) => {
   try {
     window.localStorage.setItem(key, json);
   } catch {
@@ -274,7 +280,7 @@ const clearLegacyUtmKeys = () => {
   }
 };
 
-const readStoredParam = (paramName: any) =>
+const readStoredParam = (paramName: string) =>
   pickAttribution({
     input: {
       [paramName]: readStorage(paramName),
@@ -381,7 +387,7 @@ export const getAttributionParams = () => {
   );
 };
 
-function saveLastAttribution(attribution: any) {
+function saveLastAttribution(attribution: Record<string, any> | ArrayLike<any>) {
   writeStorage({
     key: LAST_UTM_STORAGE_KEY,
     json: JSON.stringify(attribution),

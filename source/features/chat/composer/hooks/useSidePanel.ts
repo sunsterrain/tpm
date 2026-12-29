@@ -8,14 +8,20 @@ function useChatSidePanel({
   sidebarWidth,
   onCloseDesktopSidebar,
 }: {
-  sidebarOpen: any;
+  sidebarOpen: boolean;
   sidebarWidth: number;
-  onCloseDesktopSidebar: (...args: any[]) => any;
+  onCloseDesktopSidebar: () => void;
 }) {
   const [activePanel, setActivePanel] = useState<any>(null);
   const closePanel = useCallback(() => setActivePanel(null), []);
   const openPanel = useCallback(
-    (activePanel: any) => {
+    (
+      activePanel:
+        | { type: string; editingIndex: number }
+        | { type: string; attachment: Attachment }
+        | { type: string; maxWidth: number }
+        | { type: string; id: string },
+    ) => {
       if (!hasRoomForSidePanel(activePanel, sidebarWidth)) {
         onCloseDesktopSidebar();
       }
@@ -47,8 +53,8 @@ export function useSidePanel({
   sidebarWidth,
 }: {
   editingIndex: number;
-  onCloseDesktopSidebar: (...args: any[]) => any;
-  sidebarOpen: any;
+  onCloseDesktopSidebar: () => void;
+  sidebarOpen: boolean;
   sidebarWidth: number;
 }) {
   const { activePanel, openPanel, closePanel } = useChatSidePanel({
@@ -70,7 +76,15 @@ export function useSidePanel({
   }, [isDraftEditorOpen, activePanel, editingIndex, closePanel]);
   const [viewedImage, setViewedImage] = useState<any>(null);
   const handleViewImage = useCallback(
-    ({ src, alt, name }: { src: any; alt: any; name: any }) =>
+    ({
+      src,
+      alt,
+      name,
+    }: {
+      src: string | null | undefined;
+      alt: string | null | undefined;
+      name: string;
+    }) =>
       setViewedImage({
         src,
         alt,

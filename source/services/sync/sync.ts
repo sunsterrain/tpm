@@ -30,6 +30,7 @@ import {
   markUploadedChatsSynced,
 } from "./checkChatUploads.ts";
 import type { DateValue, UserSettings } from "../../shared/types";
+import type { HostConfig, SyncStats } from "../../shared/types";
 
 /** Items the server has deleted no longer have to be reported as deleted. */
 function clearAcknowledgedDeletions(allData: any, setters: any) {
@@ -60,7 +61,7 @@ function getSyncStats({
   settingsEnabledMap,
 }: {
   syncResponse: any;
-  syncStats: any;
+  syncStats: SyncStats;
   settingsEnabledMap: any;
 }) {
   return {
@@ -96,12 +97,12 @@ async function collectLocalChanges({
   settingsEnabledMap,
   userSettings,
 }: {
-  exampleChats: any;
+  exampleChats: any[];
   isOverStorageAllowance: boolean;
   lastSyncAt: DateValue | null | undefined;
   lastSyncBySections: any;
   resync: boolean;
-  serverHostConfig: any;
+  serverHostConfig: HostConfig;
   settingsEnabledMap: any;
   userSettings: Partial<UserSettings>;
 }) {
@@ -113,7 +114,7 @@ async function collectLocalChanges({
     lastSyncBySections,
     checkIsExampleChat: (chatID: string) =>
       (exampleChats?.length ? exampleChats : ExampleChatData.chats)
-        .map((exampleChat: any) => exampleChat.chatID)
+        .map((exampleChat) => exampleChat.chatID)
         .includes(chatID),
     skipAPIKeys:
       serverHostConfig?.managed &&
@@ -175,7 +176,7 @@ export async function sync(
     ...defaultExportSelections,
     ...syncSettingsEnabledMap,
   };
-  const userID = (jwtOrNull?.user as any)?.id;
+  const userID = (jwtOrNull?.user)?.id;
   const stopWithError = (message: string) => {
     setSyncError(message);
     setSyncStatus("error");

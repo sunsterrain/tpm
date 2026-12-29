@@ -1,8 +1,8 @@
-export function parseImportedChats(items: any) {
+export function parseImportedChats(items: any[]) {
   if (!items?.length) throw Error("Invalid or empty data");
-  const checkedChats = items.map((item: any) => {
+  const checkedChats = items.map((item) => {
     try {
-      const messages: any[] = [];
+      const messages = [];
       let error = item.mapping[item.current_node];
       do {
         const role = error.message.author.role;
@@ -39,7 +39,7 @@ export function parseImportedChats(items: any) {
     }
   });
   return {
-    failedChats: checkedChats.filter((item: any) => item.failed).map((item: any) => item.item),
-    validChats: checkedChats.filter((item: any) => !item.failed),
+    failedChats: checkedChats.filter((item) => item.failed).map((item) => item.item),
+    validChats: checkedChats.filter((item) => !item.failed),
   };
 }

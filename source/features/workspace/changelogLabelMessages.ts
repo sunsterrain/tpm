@@ -1,4 +1,4 @@
-export const changelogLabelMessages = {
+export const changelogLabelMessages: Record<string, any> = {
   New: {
     id: "isRobC" /* New */,
   },

@@ -1,4 +1,4 @@
-function getHostname(domainOrURL: any) {
+function getHostname(domainOrURL: string) {
   if (domainOrURL) {
     try {
       return new URL(domainOrURL.includes("://") ? domainOrURL : `https://${domainOrURL}`).hostname;

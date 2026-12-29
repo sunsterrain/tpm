@@ -4,13 +4,13 @@ import {
   setMfaVerificationState,
   MFA_STATUS_CHANGED_EVENT,
   getMfaErrorMessage,
-} from "../authentication/MfaVerificationForm.jsx";
+} from "../authentication/MfaVerificationForm.tsx";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
 
 /** Loads the two-step sign-in status of the account. */
 export function useMfaStatus(isMountedRef: { current: any }) {
   const [json, setJson] = useState(MfaVerificationForm);
-  const [mfaErrorMessage, setMfaErrorMessage] = useState<any>(null);
+  const [mfaErrorMessage, setMfaErrorMessage] = useState<string | null>(null);
   const [isStatusLoaded, setIsStatusLoaded] = useState(false);
   const refreshStatus = async () => {
     setMfaErrorMessage(null);

@@ -9,7 +9,7 @@ export function getStreamedUsage(streamedMessage: any, contextMessages: Message[
   const input_tokens =
     streamedMessage.usage?.input_tokens ||
     estimateTokenCountMemoized(
-      contextMessages.map((item: any) => getMessageText(item.content)).join("\n"),
+      contextMessages.map((item) => getMessageText(item.content)).join("\n"),
     );
   const ephemeral_1h_input_tokens =
     streamedMessage.usage?.cache_creation?.ephemeral_1h_input_tokens || 0;

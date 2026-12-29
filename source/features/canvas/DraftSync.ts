@@ -13,8 +13,8 @@ export function DraftSync({
   enabled = true,
   onNormalizationWarning,
 }: {
-  rawContent: any;
-  onChange: (...args: any[]) => any;
+  rawContent: string | undefined;
+  onChange: (inputValue: string | ((prevState: string | undefined) => string | undefined) | undefined) => void;
   maxLength: number;
   enabled?: boolean;
   onNormalizationWarning: (...args: any[]) => any;
@@ -31,7 +31,7 @@ export function DraftSync({
       ) {
         lexicalComposerContext.update(
           () => {
-            $convertFromMarkdownString(rawContent, canvasMarkdownTransformers);
+            $convertFromMarkdownString(rawContent!, canvasMarkdownTransformers);
             $setSelection(null);
           },
           {

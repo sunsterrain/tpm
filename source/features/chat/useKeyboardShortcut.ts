@@ -4,7 +4,7 @@ import { captureException } from "@sentry/browser";
 
 export function useKeyboardShortcut(
   text: string,
-  handler: any,
+  handler: (event: any) => void,
   {
     enabled = true,
     preventDefault = true,
@@ -43,7 +43,7 @@ export function useKeyboardShortcut(
           (!hasAlt || event.altKey) &&
           (!hasShift || event.shiftKey) &&
           pressedKey === mainKey &&
-          (enableOnFormTags || !["INPUT", "TEXTAREA"].includes(event.target.tagName))
+          (enableOnFormTags || !["INPUT", "TEXTAREA"].includes(event.target!.tagName))
         ) {
           if (preventDefault) {
             event.preventDefault();

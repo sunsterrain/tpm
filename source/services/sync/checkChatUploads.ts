@@ -1,4 +1,4 @@
-import { metrics } from "@sentry/browser";
+import type { Attachment } from "../../shared/types"; import { metrics } from "@sentry/browser";
 import { chatStorage } from "../storage/ChatStorage.ts";
 import { getUnackedPatchChatIds } from "./getUnackedPatchChatIds.ts";
 import { compareChatsForSync } from "./compareChatsForSync.ts";
@@ -32,7 +32,7 @@ export function checkChatUploads({
   const ackedChatIDs = new Set<string>(processedChatIDs || []);
   const retryChatIDs = new Set<string>(syncResponse.retryChatIDs || []);
   const unprocessedChatIDs = [];
-  const uploadedChats = chatUploads.uploads.map((upload: any) => upload.chat);
+  const uploadedChats = chatUploads.uploads.map((upload: Attachment) => upload.chat);
   const unackedPatchChatIdSet = new Set<string>(
     getUnackedPatchChatIds({
       chatUploads,
@@ -86,7 +86,7 @@ export async function markUploadedChatsSynced({
   uploadedChats: Chat[];
   ackedChatIDs: Set<string>;
   chatIDsToSync: Set<string>;
-  updatedChatByID: any;
+  updatedChatByID: Map<string, any>;
   syncedAt: DateValue | null | undefined;
 }) {
   const savedChats = uploadedChats.filter(

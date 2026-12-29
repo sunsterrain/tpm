@@ -1,9 +1,11 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { unableToSaveProviderSettingsMessage } from "./providerSettingsConstants.ts";
 import { getProvidedRequiredSettings, normalizeDraftSettings } from "./ProviderCatalog.ts";
 import { translateApiSettingText } from "./translateApiSettingText.ts";
+import type { Provider, Translate } from "../../shared/types";
 
 /** Test, save and discard the settings of a provider. */
 export function createProviderSettingsHandlers({
@@ -18,15 +20,15 @@ export function createProviderSettingsHandlers({
   onCompleted,
   onTestSettings,
 }: {
-  setTestingByProviderID: (value: any) => void;
-  setErrorsByProviderID: (value: any) => void;
-  setDraftSettingsByProviderID: (value: any) => void;
-  testingByProviderID: any;
+  setTestingByProviderID: Dispatch<SetStateAction<Record<string, any>>>;
+  setErrorsByProviderID: Dispatch<SetStateAction<Record<string, any>>>;
+  setDraftSettingsByProviderID: Dispatch<SetStateAction<Record<string, any>>>;
+  testingByProviderID: Record<string, any>;
   onPatchSettings: (...args: any[]) => any;
   i18n: I18n;
-  draftSettingsByProviderID: any;
-  _: any;
-  onCompleted: (...args: any[]) => any;
+  draftSettingsByProviderID: Record<string, any>;
+  _: Translate;
+  onCompleted: () => void;
   onTestSettings: (...args: any[]) => any;
 }) {
   const setProviderTesting = ({
@@ -36,19 +38,19 @@ export function createProviderSettingsHandlers({
     providerID: string;
     loading: boolean;
   }) => {
-    setTestingByProviderID((previousRecord: any) => ({
+    setTestingByProviderID((previousRecord) => ({
       ...previousRecord,
       [providerID]: loading,
     }));
   };
-  const setProviderError = ({ providerID, error }: { providerID: string; error: any }) => {
-    setErrorsByProviderID((previousRecord: any) => ({
+  const setProviderError = ({ providerID, error }: { providerID: string; error: string }) => {
+    setErrorsByProviderID((previousRecord) => ({
       ...previousRecord,
       [providerID]: error,
     }));
   };
   const discardDraft = (providerID: string) => {
-    setDraftSettingsByProviderID((previousRecord: any) => {
+    setDraftSettingsByProviderID((previousRecord) => {
       const result = {
         ...previousRecord,
       };
@@ -60,7 +62,7 @@ export function createProviderSettingsHandlers({
     provider,
     settings,
   }: {
-    provider: any;
+    provider: Provider;
     settings: Record<string, any>;
   }) =>
     !!(provider.testModelID || provider.testAPIKeyEndpoint) &&
@@ -71,10 +73,10 @@ export function createProviderSettingsHandlers({
     shouldTest,
     successMessage,
   }: {
-    provider: any;
+    provider: Provider;
     settings: Record<string, any>;
     shouldTest: boolean;
-    successMessage: any;
+    successMessage: string;
   }) => {
     if (testingByProviderID[provider.id]) return false;
     setProviderError({
@@ -111,7 +113,7 @@ export function createProviderSettingsHandlers({
       });
     }
   };
-  const handleSubmit = async ({ event, provider }: { event: any; provider: any }) => {
+  const handleSubmit = async ({ event, provider }: { event: any; provider: Provider }) => {
     event.preventDefault();
     const draftSetting = draftSettingsByProviderID[provider.id] || {};
     const providedRequiredSetting = getProvidedRequiredSettings({
@@ -162,7 +164,7 @@ export function createProviderSettingsHandlers({
       });
     }
   };
-  const handleTestSettings = async (provider: any) => {
+  const handleTestSettings = async (provider: Provider) => {
     if (!testingByProviderID[provider.id]) {
       setProviderError({
         providerID: provider.id,

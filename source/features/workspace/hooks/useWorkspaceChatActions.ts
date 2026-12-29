@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import type { Agent, Chat } from "../../../shared/types";
 import { useCallback } from "react";
@@ -9,6 +10,7 @@ import { saveSharedChatCopy } from "../actions/saveSharedChatCopy.ts";
 import { forkChatAtMessage } from "../actions/forkChatAtMessage.ts";
 import { restoreChatSnapshot } from "../actions/restoreChatSnapshot.ts";
 import { captureException } from "@sentry/browser";
+import type { Folder } from "../../../shared/types";
 
 /** The same chat with "(Copy)" after its title. */
 const withCopyTitle = (chatData: any, i18n: I18n) => ({
@@ -46,29 +48,31 @@ export function useWorkspaceChatActions({
   setChatTitle,
   setViewArchivedChats,
 }: {
-  mergeUpdatedChats: any;
+  mergeUpdatedChats: (updatedChats: Chat[]) => void;
   setChatsArchived: (chatIDs: string[], archived: boolean) => any;
-  refreshChats: (...args: any[]) => any;
-  remindBackup: any;
+  refreshChats: () => void;
+  remindBackup: () => void;
   temporaryChatStoreRef: { current: any };
   chatID: string;
   chatStoreRef: { current: any };
-  findCharacterByID: any;
+  findCharacterByID: (agent: Agent) => any;
   getChatStore: (...args: any[]) => any;
   initialChatIdRef: { current: any };
-  requiresManagedProvider: any;
-  scheduleSync: (...args: any[]) => any;
-  setChatID: (value: any) => void;
-  setCurrentTab: (value: any) => void;
-  setDefaultEditingIndex: (value: any) => void;
-  setDeletedChatIDs: (value: any) => void;
-  setIsForkingChat: (value: any) => void;
-  setLastOpenedChatID: (value: any) => void;
-  setSentFirstMessage: (value: any) => void;
-  setCharacterFromLink: (value: any) => void;
-  setForkError: (value: any) => void;
-  setChatTitle: (value: any) => void;
-  setViewArchivedChats: (value: any) => void;
+  requiresManagedProvider: boolean;
+  scheduleSync: () => void;
+  setChatID: Dispatch<SetStateAction<string>>;
+  setCurrentTab: (value: string) => void;
+  setDefaultEditingIndex: (value: number) => void;
+  setDeletedChatIDs: (
+    nextStateOrUpdater: string[] | ((previousState: string[]) => string[]),
+  ) => void;
+  setIsForkingChat: (value: boolean) => void;
+  setLastOpenedChatID: (value: string) => void;
+  setSentFirstMessage: (value: boolean) => void;
+  setCharacterFromLink: (value: Agent | undefined) => void;
+  setForkError: Dispatch<any>;
+  setChatTitle: (value: string) => void;
+  setViewArchivedChats: (value: boolean) => void;
 }) {
   const handleAddChats = useCallback(async (id: string) => {
     initialChatIdRef.current = createShortId();
@@ -81,7 +85,7 @@ export function useWorkspaceChatActions({
     ]);
   }, []);
   const addExistingChat = useCallback(
-    async (chat: any) => {
+    async (chat: Chat) => {
       initialChatIdRef.current = createShortId();
       setSentFirstMessage(true);
       await chatStoreRef.current.addChats([chat]);
@@ -111,7 +115,7 @@ export function useWorkspaceChatActions({
       clonedChat,
       defaultEditting,
       character,
-    }: { clonedChat?: any; defaultEditting?: any; character?: Agent } = {}) => {
+    }: { clonedChat?: any; defaultEditting?: boolean; character?: Agent } = {}) => {
       let chatID = initialChatIdRef.current;
       if (clonedChat) {
         if (clonedChat.newID) {
@@ -119,7 +123,7 @@ export function useWorkspaceChatActions({
           delete clonedChat.newID;
         } else chatID = createShortId();
         if (defaultEditting) {
-          setDefaultEditingIndex(clonedChat.messages.length - 1);
+          setDefaultEditingIndex(clonedChat.messages!.length - 1);
         } else {
           setDefaultEditingIndex(-1);
         }
@@ -146,7 +150,7 @@ export function useWorkspaceChatActions({
     [addExistingChat, setLastOpenedChatID],
   );
   const startChatInFolder = useCallback(
-    (folder: any) => {
+    (folder: Folder) => {
       const shortId = createShortId();
       const characterByID = findCharacterByID?.(folder.settings?.assignedAgentID);
       handleNewChatRequested({
@@ -175,18 +179,21 @@ export function useWorkspaceChatActions({
     [handleNewChatRequested, findCharacterByID],
   );
   const handleDeleteChatsByIDs = useCallback(
-    async (items: any) => {
-      await chatStoreRef.current.getChatsByIDs(items).then((result: any) => {
-        result.forEach((item: any) => {
+    async (items: string[]) => {
+      await chatStoreRef.current.getChatsByIDs(items).then((result: any[]) => {
+        result.forEach((item) => {
           collectLocalBlobAttachments(item).forEach((localBlobAttachment) =>
             deleteBlob(localBlobAttachment.localBlobID),
           );
         });
       });
       await chatStoreRef.current.deleteChatsByIDs(items);
-      setDeletedChatIDs((previousDeletedChatIDs: any) => [...previousDeletedChatIDs, ...items]);
+      setDeletedChatIDs((previousDeletedChatIDs: string[]) => [
+        ...previousDeletedChatIDs,
+        ...items,
+      ]);
       await refreshChats();
-      setChatID((previousChatID: any) => {
+      setChatID((previousChatID: string) => {
         if (items.includes(previousChatID)) {
           handleNewChatRequested();
         }
@@ -217,7 +224,7 @@ export function useWorkspaceChatActions({
     [mergeUpdatedChats, scheduleSync],
   );
   const handleSaveSharedChatCopy = useCallback(
-    (sharedChat: any) =>
+    (sharedChat: any[]) =>
       saveSharedChatCopy(
         {
           requiresManagedProvider,

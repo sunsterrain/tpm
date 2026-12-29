@@ -12,13 +12,13 @@ export const buildFileAttachment = ({
   ...rest
 }: {
   id?: string;
-  name: any;
-  type: any;
+  name: string;
+  type: string;
   size?: number;
-  base64: any;
-  localBlobID?: any;
-  fileFormat: any;
-  includeFullText?: any;
+  base64: string;
+  localBlobID?: string;
+  fileFormat: string | null;
+  includeFullText?: boolean;
   [name: string]: any;
 }) => ({
   id: id || uuidv4(),

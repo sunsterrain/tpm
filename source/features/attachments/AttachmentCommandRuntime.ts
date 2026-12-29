@@ -15,8 +15,8 @@ const paramsGetAttachmentsByIDs = ({
   name,
 }: {
   parsedParams: any;
-  allowed: any;
-  name: any;
+  allowed: string[];
+  name: string;
 }) => {
   if (!parsedParams || typeof parsedParams != "object" || Array.isArray(parsedParams))
     throw new AttachmentCommandError(`${name} must be an object.`);
@@ -120,7 +120,12 @@ const readAttachmentLines = async ({
 }: {
   attachment: Attachment;
   params: Record<string, any>;
-  cacheController: any;
+  cacheController: (value: {
+    cacheKey: string;
+    cacheGroup: string;
+    fn: () => Promise<Record<any, any>>;
+    expireInSeconds: number;
+  }) => void;
   blobStorageController: any;
 }) => {
   const isGrepCommand = params.command === ATTACHMENT_COMMANDS.GREP;
@@ -157,7 +162,7 @@ const readAttachmentLines = async ({
     );
   if (typeof includeLineNumbers != "boolean")
     throw new AttachmentCommandError("includeLineNumbers must be a boolean.");
-  const { parseAttachmentTextWithCache } = await import("./AttachmentTextExtraction.ts").then(
+  const { parseAttachmentTextWithCache }: any = await import("./AttachmentTextExtraction.ts").then(
     (module) => module.AttachmentTextExtractionApi,
   );
   try {
@@ -203,9 +208,14 @@ export const runAttachmentCommand = async ({
   blobStorageController,
 }: {
   params: Record<string, any>;
-  getAttachmentsByIDs: any;
+  getAttachmentsByIDs: (attachmentIDs: string[]) => Promise<any>;
   modelInfo: Model;
-  cacheController: any;
+  cacheController: (value: {
+    cacheKey: string;
+    cacheGroup: string;
+    fn: () => Promise<Record<any, any>>;
+    expireInSeconds: number;
+  }) => void;
   blobStorageController: any;
 }) => {
   let parsedParams;
@@ -266,7 +276,7 @@ export const describeAttachmentCommand = ({
   args,
   attachmentRegistry,
 }: {
-  args: any;
+  args: string;
   attachmentRegistry: Record<string, Attachment>;
 }) => {
   let parsedArgs;

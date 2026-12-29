@@ -60,7 +60,7 @@ function createLegacySettingUpdaters({
   updaters.modelIDsOrder = (modelIDsOrder: any) => {
     if (Array.isArray(modelIDsOrder)) {
       appliedRemoteSettingsRef.current.userInstalledModelIDs = true;
-      setUserInstalledModelIDs((previousUserInstalledModelIDs: any) =>
+      setUserInstalledModelIDs((previousUserInstalledModelIDs: string[]) =>
         [...previousUserInstalledModelIDs].sort(
           (left, right) =>
             (modelIDsOrder.indexOf(left) + 1 || 10_000) -
@@ -69,10 +69,10 @@ function createLegacySettingUpdaters({
       );
     }
   };
-  updaters.hiddenModelIDs = (hiddenModelIDs: any) => {
+  updaters.hiddenModelIDs = (hiddenModelIDs: string[]) => {
     if (Array.isArray(hiddenModelIDs)) {
       appliedRemoteSettingsRef.current.userInstalledModelIDs = true;
-      setUserInstalledModelIDs((previousUserInstalledModelIDs: any) => {
+      setUserInstalledModelIDs((previousUserInstalledModelIDs: Iterable<string>) => {
         const previousUserInstalledModelIDSet = new Set(previousUserInstalledModelIDs);
         hiddenModelIDs.forEach((item) => previousUserInstalledModelIDSet.delete(item));
         return Array.from(previousUserInstalledModelIDSet);
@@ -99,10 +99,10 @@ export function applyRemoteUserSettings({
   userSettings: Record<string, any>;
   settingsEnabledMap: any;
   appliedRemoteSettingsRef: { current: any };
-  setDefaultModelParameters: (value: any) => void;
-  setProviderSettings: (value: any) => void;
+  setDefaultModelParameters: (value: string) => void;
+  setProviderSettings: (value: string) => void;
   setStateUpdateHistory: (value: any) => void;
-  setUserInstalledModelIDs: (value: any) => void;
+  setUserInstalledModelIDs: (value: string) => void;
 }) {
   const settingUpdaters = createLegacySettingUpdaters({
     appliedRemoteSettingsRef,

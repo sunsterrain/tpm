@@ -4,7 +4,7 @@ import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import RemarkMathRemarkMath from "remark-math";
 import { UnderlinePlugin } from "../ui/UnderlinePlugin.ts";
-import { createMarkdownComponents } from "./markdown/createMarkdownComponents.jsx";
+import { createMarkdownComponents } from "./markdown/createMarkdownComponents.tsx";
 
 export const REMARK_PLUGINS = [
   RemarkGfmRemarkGfm,
@@ -41,7 +41,7 @@ export const REMARK_PLUGINS = [
             if (childNode.type === "html") {
               const parts = childNode.value.split(/(<br\s*\/?>)/gi);
               if (parts.length > 1) {
-                const replacementNodes = parts.filter(Boolean).map((part: any) =>
+                const replacementNodes = parts.filter(Boolean).map((part: string) =>
                   /<br\s*\/?>/i.test(part)
                     ? {
                         type: "break",

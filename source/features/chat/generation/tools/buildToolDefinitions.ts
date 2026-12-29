@@ -1,9 +1,10 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Model, Plugin } from "../../../../shared/types";
 import { annotateAttachmentParameters } from "../../../plugins/AttachmentParameterUtilities.ts";
 
 /** Turns the plugins into the function list sent to the model, plus the map that leads from a function name back to its plugin. */
 export async function buildToolDefinitions(
-  generator: any,
+  generator: ModelResponseGenerator,
   {
     plugins,
     effectiveModelInfo,
@@ -12,8 +13,8 @@ export async function buildToolDefinitions(
   }: {
     plugins: Plugin[];
     effectiveModelInfo: Model;
-    contextVariables: any;
-    fullNameByShortName: any;
+    contextVariables: Record<string, any> | undefined;
+    fullNameByShortName: Record<string, any>;
   },
 ) {
   const providerTools = (
@@ -32,7 +33,7 @@ export async function buildToolDefinitions(
     )
   )
     .filter(Boolean)
-    .map((item: any) => item!.providerToolID);
+    .map((item) => item!.providerToolID);
   const pluginToolSets = (
     await Promise.all(
       plugins.map(async (plugin: Plugin) => ({

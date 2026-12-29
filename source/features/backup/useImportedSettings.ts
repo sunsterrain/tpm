@@ -63,16 +63,16 @@ export function useImportedSettings() {
       customSearchEngineID: setCustomSearchEngineID,
       customSearchAPIKey: setCustomSearchAPIKey,
       userPluginSettings: (settings: Record<string, any>) => {
-        setUserPluginSettings((previousUserPluginSettings: any) => ({
+        setUserPluginSettings((previousUserPluginSettings) => ({
           ...previousUserPluginSettings,
           ...settings,
         }));
       },
-      pluginPresets: (presets: any) => {
+      pluginPresets: (presets: any[]) => {
         if (Array.isArray(presets)) {
-          setPluginPresets((previousPluginPresets: any) => [
+          setPluginPresets((previousPluginPresets: any[]) => [
             ...previousPluginPresets.filter(
-              (previousPluginPreset: any) =>
+              (previousPluginPreset) =>
                 !presets.some((preset) => preset.id === previousPluginPreset.id),
             ),
             ...presets,
@@ -88,33 +88,33 @@ export function useImportedSettings() {
       defaultModel: setDefaultModel,
       defaultSystemMessage: setDefaultSystemMessage,
       defaultModelParameters: (parameters: any) => {
-        setDefaultModelParameters((previousDefaultModelParameters: any) => ({
+        setDefaultModelParameters((previousDefaultModelParameters) => ({
           ...previousDefaultModelParameters,
           ...parameters,
         }));
       },
       keyboardShortcuts: setKeyboardShortcuts,
       characterSettings: (settings: Record<string, any>) => {
-        setCharacterSettings((previousCharacterSettings: any) => ({
+        setCharacterSettings((previousCharacterSettings) => ({
           ...previousCharacterSettings,
           ...settings,
         }));
       },
       promptSettings: (settings: Record<string, any>) => {
-        setPromptSettings((previousPromptSettings: any) => ({
+        setPromptSettings((previousPromptSettings) => ({
           ...previousPromptSettings,
           ...settings,
         }));
       },
       userInstalledModelIDs: (modelIDs: string[]) => {
-        setUserInstalledModelIDs((previousUserInstalledModelIDs: any) =>
+        setUserInstalledModelIDs((previousUserInstalledModelIDs: string[]) =>
           Array.from(new Set([...previousUserInstalledModelIDs, ...modelIDs])),
         );
       },
     };
     Object.entries(modelParameterNames).forEach(([dataKey, parameterName]) => {
       applySetting[dataKey] = (value: any) => {
-        setDefaultModelParameters((previousDefaultModelParameters: any) => ({
+        setDefaultModelParameters((previousDefaultModelParameters) => ({
           ...previousDefaultModelParameters,
           [parameterName]: value,
         }));

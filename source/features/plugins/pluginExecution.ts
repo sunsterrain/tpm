@@ -3,6 +3,7 @@ import {
   SYNCABLE_BLOCK_TYPES,
   READ_KB_DOCUMENT_PLUGIN_ID,
 } from "../../shared/constants/ApplicationConstants.ts";
+import type { Plugin } from "../../shared/types";
 
 export const extractPluginInput = (message: Message) => {
   let outputText = "";
@@ -11,7 +12,7 @@ export const extractPluginInput = (message: Message) => {
     if (typeof message.content == "string") {
       outputText = message.content;
     } else if (Array.isArray(message.content)) {
-      message.content.forEach((item: any) => {
+      message.content.forEach((item) => {
         if (item.type === "text") {
           outputText += item.text + "\n";
         } else if (item.id && SYNCABLE_BLOCK_TYPES.includes(item.type)) {
@@ -77,7 +78,7 @@ export const resolvePluginOutput = ({
   };
 };
 
-export const formatToolArguments = ({ args, toolInfo }: { args: any; toolInfo: any }) => {
+export const formatToolArguments = ({ args, toolInfo }: { args: string; toolInfo: Plugin }) => {
   let parsedArgs;
   if (!args) return "";
   try {

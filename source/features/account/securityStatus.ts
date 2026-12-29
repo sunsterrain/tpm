@@ -1,9 +1,10 @@
+import type { Translate } from "../../shared/types";
 import type { I18n } from "@lingui/core";
 import {
   getPasskeyDomains,
   LOW_RECOVERY_CODES_THRESHOLD,
   getUsablePasskeys,
-} from "../authentication/MfaVerificationForm.jsx";
+} from "../authentication/MfaVerificationForm.tsx";
 
 const MFA_OK_STATUSES = ["met", "verify_required"];
 
@@ -16,7 +17,7 @@ export function describeSecurityStatus({
 }: {
   json: Record<string, any>;
   canUsePasskeysHere: boolean;
-  translate: (...args: any[]) => any;
+  translate: Translate;
   i18n: I18n;
 }) {
   const isMfaEnabled = !!json?.enabled;

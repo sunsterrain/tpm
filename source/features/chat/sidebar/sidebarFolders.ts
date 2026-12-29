@@ -1,10 +1,11 @@
 import { asArray } from "../../../shared/utils/data.ts";
 import { i18n } from "@lingui/core";
+import type { Chat, Folder } from "../../../shared/types";
 
 // The ids of every folder below the given one.
-export const collectDescendantFolderIDs = (id: string, folders: any) => {
+export const collectDescendantFolderIDs = (id: string, folders: unknown[]) => {
   const folderIDs: any[] = [];
-  for (const folder of folders.filter((childFolder: any) => childFolder.parentID === id)) {
+  for (const folder of folders.filter((childFolder: any) => childFolder.parentID === id) as any[]) {
     folderIDs.push(folder.id);
     folderIDs.push(...collectDescendantFolderIDs(folder.id, folders));
   }
@@ -12,12 +13,12 @@ export const collectDescendantFolderIDs = (id: string, folders: any) => {
 };
 
 // Chats that are in no folder, or in one that no longer exists, end up under ROOT.
-export const groupChatsByFolder = (filteredChats: any, folderList: any) => {
+export const groupChatsByFolder = (filteredChats: Chat[], folderList: unknown[]) => {
   const result: Record<string, any> = {
     ROOT: [],
   };
   for (const folder of asArray(folderList) as any[]) result[folder.id] = [];
-  filteredChats.forEach((filteredChat: any) => {
+  filteredChats.forEach((filteredChat) => {
     if (filteredChat.folderID && result[filteredChat.folderID]) {
       result[filteredChat.folderID].push(filteredChat);
     } else {
@@ -28,7 +29,7 @@ export const groupChatsByFolder = (filteredChats: any, folderList: any) => {
 };
 
 // Puts a new, empty subfolder after the folder's direct children and renumbers the order.
-export const insertSubfolder = (folders: any, parentID: any, newFolderID: any) => {
+export const insertSubfolder = (folders: Folder[], parentID: string, newFolderID: string) => {
   const newFolder = {
     id: newFolderID,
     title: i18n._({

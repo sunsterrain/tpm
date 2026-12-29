@@ -3,7 +3,7 @@ import { captureException } from "@sentry/browser";
 import { resolveApiOrigin } from "../../../services/api/appUrls.ts";
 import { resourceTypes } from "../../backup/dataTypes.ts";
 
-export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }: { blobIDs: any }) => {
+export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }: { blobIDs: string[] }) => {
   const ids = [...new Set((blobIDs || []).filter(Boolean))];
   if (!ids.length || typeof fetch != "function") return;
   const cloudToken = Cookies.get("typingmindcloud_token") || Cookies.get("org_token");

@@ -69,7 +69,7 @@ export function useCopyTable() {
   }, [copied]);
   return {
     copied,
-    copyTable: async (tableElement: any) => {
+    copyTable: async (tableElement: Element) => {
       try {
         await copyTableToClipboard(tableElement);
         setCopied(true);

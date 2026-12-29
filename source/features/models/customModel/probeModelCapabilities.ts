@@ -3,12 +3,15 @@ import { hasProviderTools } from "../../providers/openai/OpenAIChatCompletionsAd
 import { providerToolDefinitions } from "../../providers/providerTools.ts";
 import { SHORT_QUESTION, capabilityProbes, parameterProbeValues } from "./capabilityProbes.ts";
 
-const isServiceProblem = (status: any) => [401, 403, 429].includes(status) || status >= 500;
+const isServiceProblem = (status: number) => [401, 403, 429].includes(status) || status >= 500;
 
 /** Runs `check` for every name at once and returns `{ name: result }`. */
-async function checkAll(names: any, check: any) {
+async function checkAll(
+  names: string[],
+  check: (capability: string) => boolean | Promise<boolean | undefined> | undefined,
+) {
   return Object.fromEntries(
-    await Promise.all(names.map(async (name: any) => [name, await check(name)])),
+    await Promise.all(names.map(async (name) => [name, await check(name)])),
   );
 }
 
@@ -22,7 +25,7 @@ export async function probeModelCapabilities(
     runModelTest,
     setTestResponse,
   }: {
-    getParameterGroup: (...args: any[]) => any;
+    getParameterGroup: (apiType: string) => any;
     runModelTest: (...args: any[]) => any;
     setTestResponse: (value: any) => void;
   },
@@ -34,7 +37,7 @@ export async function probeModelCapabilities(
     options = {},
   }: {
     modelInfo: any;
-    messages: any;
+    messages: { role: string; content: string; }[];
     options?: Record<string, any>;
   }) => {
     try {
@@ -56,7 +59,7 @@ export async function probeModelCapabilities(
 
   const parameterGroup = getParameterGroup(modelInfo.apiType);
 
-  const features = await checkAll(Object.keys(capabilityProbes), (capability: any) => {
+  const features = await checkAll(Object.keys(capabilityProbes), (capability) => {
     const { requiredParameter, ...probe } = capabilityProbes[capability];
     const isApplicable = !requiredParameter || parameterGroup.includes(requiredParameter);
     return isApplicable ? checkSupport(probe) : false;
@@ -66,7 +69,7 @@ export async function probeModelCapabilities(
     const providerToolIDs = providerToolDefinitions.map((definition) => definition.id);
     const supportsProviderTools = hasProviderTools(modelInfo.apiType);
     if (supportsProviderTools && features.pluginSupported) {
-      return checkAll(providerToolIDs, (providerToolID: any) =>
+      return checkAll(providerToolIDs, (providerToolID: string) =>
         checkSupport({
           modelInfo: { pluginSupported: true },
           messages: SHORT_QUESTION,
@@ -87,9 +90,9 @@ export async function probeModelCapabilities(
   };
   const knownNames = Object.keys(knownParameters).filter((name) => parameterGroup.includes(name));
   const testedNames = parameterGroup.filter(
-    (name: any) => !(name in knownParameters) && parameterProbeValues[name],
+    (name: string) => !(name in knownParameters) && parameterProbeValues[name],
   );
-  const testedParameters = await checkAll(testedNames, (name: any) =>
+  const testedParameters = await checkAll(testedNames, (name) =>
     checkSupport({
       modelInfo: { supportedParameters: [name] },
       messages: SHORT_QUESTION,
@@ -98,7 +101,7 @@ export async function probeModelCapabilities(
   );
   const allResults: Record<string, any> = { ...knownParameters, ...testedParameters };
   const supportedParameterResults = Object.fromEntries(
-    parameterGroup.map((name: any) => [name, name in allResults ? allResults[name] : false]),
+    parameterGroup.map((name: string) => [name, name in allResults ? allResults[name] : false]),
   );
 
   setTestResponse({

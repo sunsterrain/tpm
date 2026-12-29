@@ -34,7 +34,8 @@ import {
   $isHorizontalRuleNode,
   HorizontalRuleNode,
 } from "@lexical/react/LexicalHorizontalRuleNode";
-import { $createImageNode, ImageNode } from "./ImageNode.jsx";
+import { $createImageNode, ImageNode } from "./ImageNode.tsx";
+import type { LexicalNode, TextNode } from "lexical";
 
 const TABLE_ROW_REGEX = /^(?:\|)(.+)(?:\|)\s?$/;
 const TABLE_DIVIDER_REGEX = /^\|(?:[: ]*-+[: ]*\|)+\s?$/;
@@ -47,7 +48,7 @@ const createTableCell = (text: string) => {
 
 const parseTableRow = (text: string) => {
   const match = text.match(TABLE_ROW_REGEX);
-  return match && match[1] ? match[1].split("|").map((item: any) => createTableCell(item)) : null;
+  return match && match[1] ? match[1].split("|").map((item) => createTableCell(item)) : null;
 };
 
 /** How each kind of block and text style in the editor is read from Markdown and written back to it. */
@@ -58,11 +59,11 @@ const getColumnCount = (table: any) => {
 export const canvasMarkdownTransformers: any[] = [
   {
     dependencies: [TableNode, TableRowNode, TableCellNode],
-    export: (node: any) => {
+    export: (node: LexicalNode) => {
       if (!$isTableNode(node)) return null;
-      const items: any[] = [];
+      const items = [];
       for (const item of node.getChildren()) {
-        const cells: any[] = [];
+        const cells = [];
         if (!$isTableRowNode(item)) continue;
         let hasHeader = false;
         for (const cell of item.getChildren()) {
@@ -138,7 +139,7 @@ export const canvasMarkdownTransformers: any[] = [
   },
   {
     dependencies: [HorizontalRuleNode],
-    export: (node: any) => ($isHorizontalRuleNode(node) ? "***" : null),
+    export: (node: LexicalNode) => ($isHorizontalRuleNode(node) ? "***" : null),
     regExp: /^(---|\*\*\*|___)\s?$/,
     replace: (text: any, children: ReactNode, match: any) => {
       const horizontalRuleNode = $createHorizontalRuleNode();
@@ -157,7 +158,7 @@ export const canvasMarkdownTransformers: any[] = [
       node instanceof ImageNode ? `![${node.getAltText()}](${node.getSrc()})` : null,
     importRegExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))/,
     regExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))$/,
-    replace: (text: any, match: any) => {
+    replace: (text: any, match: [any, any, any]) => {
       const [, altText, src] = match;
       const imageNode = $createImageNode({
         altText,
@@ -183,7 +184,11 @@ export const canvasMarkdownTransformers: any[] = [
   STRIKETHROUGH,
   {
     dependencies: [],
-    export: (node: any, exportChildren: any, exportFormat: any) =>
+    export: (
+      node: TextNode,
+      exportChildren: any,
+      exportFormat: (node: TextNode, value: string) => any,
+    ) =>
       $isTextNode(node) && node.hasFormat("underline")
         ? node.hasFormat("code")
           ? `<u>${exportFormat(node, node.getTextContent())}</u>`

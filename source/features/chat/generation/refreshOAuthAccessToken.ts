@@ -6,9 +6,9 @@ export const refreshOAuthAccessToken = async ({
   oauthConfig,
   refreshToken,
 }: {
-  oauthCredentials: any;
-  oauthConfig: any;
-  refreshToken: (...args: any[]) => any;
+  oauthCredentials: { clientID: string; clientSecret: any };
+  oauthConfig: Record<string, any> | null | undefined;
+  refreshToken: () => void;
 }) => {
   if (oauthCredentials && oauthConfig) {
     try {

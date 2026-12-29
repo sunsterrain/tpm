@@ -1,10 +1,11 @@
-import Cookies from "js-cookie";
+import type { Attachment } from "../../shared/types"; import Cookies from "js-cookie";
 import { captureException } from "@sentry/browser";
 import { uploadChatFile } from "../../features/attachments/attachmentUploads.ts";
 import { SYNC_CONTENT_ENCODING_HEADER } from "../../shared/constants/ApplicationConstants.ts";
 import { buildChatUploadFields } from "./buildChatUploadFields.ts";
 import { SyncUploadError, UnexpectedUploadError } from "./Session.ts";
 import type { DateValue } from "../../shared/types";
+import type { HostConfig } from "../../shared/types";
 
 const gzipText = (text: string) =>
   new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
@@ -15,7 +16,7 @@ async function uploadSyncBuffer({
   gzipSyncBuffer,
 }: {
   allData: any;
-  gzipSyncBuffer: any;
+  gzipSyncBuffer: boolean;
 }) {
   const json = JSON.stringify({
     chats: allData.chats,
@@ -46,7 +47,7 @@ async function uploadSyncBuffer({
 
 /** Sends every changed chat as a whole instead of only its changed messages. */
 function replacePatchesWithFullChats(chatUploads: any) {
-  const uploads = chatUploads.uploads.map((upload: any) => ({
+  const uploads = chatUploads.uploads.map((upload: Attachment) => ({
     ...upload,
     patch: null,
     messageHashes: undefined,
@@ -77,7 +78,7 @@ export async function buildSyncRequest({
   allData: any;
   chatUploads: any;
   lastSyncAt: DateValue | null | undefined;
-  serverHostConfig: any;
+  serverHostConfig: HostConfig;
   syncApis: any;
   userID: string;
 }) {

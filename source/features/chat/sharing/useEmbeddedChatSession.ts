@@ -14,10 +14,10 @@ export function useEmbeddedChatSession({
   initialAttachmentRegistry,
 }: {
   plugins: Plugin[];
-  pluginsUserSettings: any;
+  pluginsUserSettings: Record<string, Record<string, any>>;
   defaultModel: string;
-  implicitHistoryMessages: any;
-  initialAttachmentRegistry: any;
+  implicitHistoryMessages: Message[];
+  initialAttachmentRegistry: Record<string, any> | (() => Record<string, any>);
 }) {
   const { _ } = useLingui();
   const [model, setModel] = useState(defaultModel);
@@ -26,11 +26,11 @@ export function useEmbeddedChatSession({
   const [attachmentRegistry, setAttachmentRegistry] = useState(initialAttachmentRegistry);
   const attachmentRegistryRef = useRef(attachmentRegistry);
   const [chatID, setChatID] = useState<string>(uuidv4 as () => string);
-  const [errorMessage, setErrorMessage] = useState<any>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   useScreenWakeLock(isResponding);
   const messageListRef = useRef<any>(undefined);
   const generatorRef = useRef<any>(null);
-  const chatInputRef = useRef<any>(null);
+  const chatInputRef = useRef<HTMLTextAreaElement | null>(null);
   const { availableModels, createGenerator } = useGenerator();
   const scrollToBottom = useCallback(() => {
     if (messageListRef.current) {
@@ -51,7 +51,7 @@ export function useEmbeddedChatSession({
       pluginsUserSettings,
       plugins,
       getChatAttachmentRegistry: async () => attachmentRegistryRef.current,
-      saveChatAttachments: async (newAttachments: any) => {
+      saveChatAttachments: async (newAttachments) => {
         if (generatorRef.current !== generator) return newAttachments;
         const attachmentRegistry = {
           ...attachmentRegistryRef.current,
@@ -63,12 +63,12 @@ export function useEmbeddedChatSession({
       },
     });
     generatorRef.current = generator;
-    const cleanUpCallbacks: any[] = [];
-    function subscribe(eventName: string, eventHandler: any) {
+    const cleanUpCallbacks = [];
+    function subscribe(eventName: string, eventHandler: (addedMessages: Message[]) => void) {
       generator.on(eventName, eventHandler);
       cleanUpCallbacks.push(() => generator.off(eventName, eventHandler));
     }
-    subscribe("messagesAdded", (addedMessages: any) => {
+    subscribe("messagesAdded", (addedMessages) => {
       setAddedMessages((previousItems) => [...previousItems, ...addedMessages]);
       scrollToBottom();
     });

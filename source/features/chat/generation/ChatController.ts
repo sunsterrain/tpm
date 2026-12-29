@@ -1,4 +1,12 @@
-import type { Attachment, Chat, Message, MessageThread, ToolCall } from "../../../shared/types";
+import type { ModelResponseGenerator } from "./ModelResponseGenerator.ts";
+import type {
+  Attachment,
+  Chat,
+  Message,
+  MessageThread,
+  ToolCall,
+  Model,
+} from "../../../shared/types";
 import { toPositiveNumber } from "../../../shared/utils/toPositiveNumber.ts";
 import { setChatGenerating } from "./ChatGenerationEvents.ts";
 import {
@@ -12,13 +20,14 @@ import { trackVercelEvent } from "../../account/accountHelpers.ts";
 import { builtInModels } from "../../models/builtInModels.ts";
 import { CUSTOM_PROVIDER } from "../../providers/ProviderCatalog.ts";
 import EventEmitter from "eventemitter3";
+import type { UsageRecord } from "../../../shared/types";
 
 function getCaptureAttributionFromUrl({
   model,
   usage,
   type,
 }: {
-  model: any;
+  model: string;
   usage: any;
   type: any;
 }) {
@@ -74,11 +83,11 @@ export class ChatController extends EventEmitter {
     attachmentRegistry = {},
   }: {
     chatID: string;
-    saveChatData: (...args: any[]) => any;
-    getLatestChatWithLock: (...args: any[]) => any;
+    saveChatData: () => void;
+    getLatestChatWithLock: (readChat: any) => any;
     createGenerator: (...args: any[]) => any;
-    getModelInfo: (...args: any[]) => any;
-    updateMemory: (...args: any[]) => any;
+    getModelInfo: (modelID: string) => Model | undefined;
+    updateMemory: () => void;
     attachmentRegistry?: Record<string, Attachment>;
   }) {
     super();
@@ -103,13 +112,16 @@ export class ChatController extends EventEmitter {
       activeResponseGenerator.on("closed", () => {
         this.removeGenerator(activeResponseGenerator);
       });
-      activeResponseGenerator.on("tokenUsed", (tokenUsedEvent: any) => {
-        const captureAttributionFromUrlResult = getCaptureAttributionFromUrl(tokenUsedEvent);
-        if (captureAttributionFromUrlResult) {
-          trackVercelEvent("token-usage", captureAttributionFromUrlResult);
-        }
-        this.recordChatTokenUsage(tokenUsedEvent);
-      });
+      activeResponseGenerator.on(
+        "tokenUsed",
+        (tokenUsedEvent: { model: string; usage: any; type: any }) => {
+          const captureAttributionFromUrlResult = getCaptureAttributionFromUrl(tokenUsedEvent);
+          if (captureAttributionFromUrlResult) {
+            trackVercelEvent("token-usage", captureAttributionFromUrlResult);
+          }
+          this.recordChatTokenUsage(tokenUsedEvent);
+        },
+      );
       activeResponseGenerator.on("backgroundModeStateChanged", () => {
         this.saveChat((chat: Chat) => ({
           ...chat,
@@ -127,8 +139,8 @@ export class ChatController extends EventEmitter {
   setMainChatGenerator = (mainChatGenerator: any) => {
     if (this._mainChatGenerator) throw Error("Only one main chat generator can be set at a time.");
     this._mainChatGenerator = mainChatGenerator;
-    mainChatGenerator.on("messagesAdded", (items: any) => {
-      this.saveMessages((previousMessages: any) => [...previousMessages, ...items]);
+    mainChatGenerator.on("messagesAdded", (items: string[]) => {
+      this.saveMessages((previousMessages) => [...previousMessages, ...items]);
     });
     mainChatGenerator.on("started", () => {
       this.setLoading(true);
@@ -149,10 +161,10 @@ export class ChatController extends EventEmitter {
     messageUUID,
     getErrorMessage = (error: any) => error.message,
   }: {
-    generator: any;
+    generator: ModelResponseGenerator;
     responseID: string;
     messageUUID: string;
-    getErrorMessage?: (...args: any[]) => any;
+    getErrorMessage?: (error: any) => string;
   }) => {
     this._multiResponseLoadingStates.add(responseID);
     const clearLoadingState = () => {
@@ -162,7 +174,7 @@ export class ChatController extends EventEmitter {
       }
     };
     const updateResponseInChat = (responseID: string, updateResponse: (...args: any[]) => any) => {
-      this.saveMessages((items: any) =>
+      this.saveMessages((items) =>
         items.map((item: any) =>
           item.uuid === messageUUID
             ? {
@@ -176,7 +188,7 @@ export class ChatController extends EventEmitter {
       );
     };
     const markResponseCompleted = (responseID: string) => {
-      updateResponseInChat(responseID, (response: any) => {
+      updateResponseInChat(responseID, (response) => {
         const messageIndex = response.messages.findLastIndex(
           (message: Message) => message.role === "user" || message.role === "tool",
         );
@@ -187,8 +199,8 @@ export class ChatController extends EventEmitter {
         };
       });
     };
-    generator.on("messagesAdded", (items: any) => {
-      updateResponseInChat(responseID, (response: any) => ({
+    generator.on("messagesAdded", (items: string[]) => {
+      updateResponseInChat(responseID, (response) => ({
         ...response,
         messages: [...response.messages, ...items],
       }));
@@ -199,10 +211,10 @@ export class ChatController extends EventEmitter {
         error: undefined,
       }));
     });
-    generator.on("tokenUsed", (tokenUsedEvent: any) => {
+    generator.on("tokenUsed", (tokenUsedEvent: UsageRecord) => {
       const modelInfo = this._getModelInfo(tokenUsedEvent.model);
       if (modelInfo && !modelInfo.system) {
-        updateResponseInChat(responseID, (response: any) => ({
+        updateResponseInChat(responseID, (response) => ({
           ...response,
           tokenUsage: accumulateTokenUsage(response.tokenUsage, {
             ...tokenUsedEvent,
@@ -236,7 +248,7 @@ export class ChatController extends EventEmitter {
       markResponseCompleted(responseID);
     });
   };
-  removeGenerator = (generator: any) => {
+  removeGenerator = (generator: ModelResponseGenerator) => {
     if (generator) {
       if (this._mainChatGenerator?.getID() === generator.getID()) {
         this._mainChatGenerator = null;
@@ -254,9 +266,10 @@ export class ChatController extends EventEmitter {
       _activeResponseGenerator.stop();
     });
   };
-  saveChat = async (chat: any) => await this._saveChatData(this._chatID, chat);
+  saveChat = async (chat: Chat | ((chat: Chat) => any)) =>
+    await this._saveChatData(this._chatID, chat);
   getAttachmentRegistry = async () => this._attachmentRegistry;
-  saveAttachments = async (items: any) => {
+  saveAttachments = async (items: any[]) => {
     if (items?.length)
       return await this.saveChat((chat: Chat) => {
         const attachmentRegistry = {
@@ -276,9 +289,9 @@ export class ChatController extends EventEmitter {
     localBlobID,
     blobID,
   }: {
-    attachmentID: any;
+    attachmentID: string;
     localBlobID: string;
-    blobID: any;
+    blobID: string;
   }) =>
     await this.saveChat((chat: Chat) => {
       const attachment = attachmentID ? chat.attachmentRegistry?.[attachmentID] : null;
@@ -304,7 +317,7 @@ export class ChatController extends EventEmitter {
         message.threads?.forEach((thread: MessageThread) => {
           if (Array.isArray(thread.userMessageContent)) {
             thread.userMessageContent = thread.userMessageContent.filter(
-              (item: any) => !isRemovedCard(item),
+              (item) => !isRemovedCard(item),
             );
           }
         });
@@ -339,11 +352,11 @@ export class ChatController extends EventEmitter {
       };
     });
   clearContext = async () => {
-    this.saveMessages((items: any) =>
+    this.saveMessages((items) =>
       items.length === 0
         ? items
         : [
-            ...items.map((item: any) =>
+            ...items.map((item) =>
               item.role === "system" || item.type === "training-message"
                 ? item
                 : {
@@ -380,7 +393,7 @@ export class ChatController extends EventEmitter {
         return clonedData;
       });
   };
-  saveMessages = async (updater: any) => {
+  saveMessages = async (updater: (messages: Message[]) => any) => {
     this._sendEvent("messagesUpdated", updater);
     const savedChats = await this._saveChatData(
       this._chatID,
@@ -515,16 +528,14 @@ export class ChatController extends EventEmitter {
           );
           return chat;
         }
-        const matchingResponse = message.responses.find(
-          (response: any) => response.id === responseID,
-        );
+        const matchingResponse = message.responses!.find((response) => response.id === responseID);
         if (!matchingResponse) {
           console.error(
             `deleteResponseItem: response ${responseID} not found in message ${messageUUID}`,
           );
           return chat;
         }
-        message.responses = message.responses.filter((response: any) => response.id !== responseID);
+        message.responses = message.responses!.filter((response) => response.id !== responseID);
         message.primaryResponseID =
           responseID === message.primaryResponseID ? null : message.primaryResponseID;
         const hasNoResponses = message.responses.length === 0;
@@ -617,7 +628,7 @@ export class ChatController extends EventEmitter {
             content: [
               "<CHAT_HISTORY>",
               toPlainChatMessages(messages)
-                .map((plainChatMessage: any) =>
+                .map((plainChatMessage) =>
                   [
                     plainChatMessage.role === "user" ? "User: " : "Assistant: ",
                     getMessageText(plainChatMessage.content).trim(),
@@ -659,7 +670,7 @@ export class ChatController extends EventEmitter {
     }));
     this._sendEvent("titleUpdated", chatTitle);
   };
-  recordChatTokenUsage = (usage: any) => {
+  recordChatTokenUsage = (usage: UsageRecord) => {
     const modelInfo = this._getModelInfo(usage.model);
     if (modelInfo && !modelInfo.system) {
       this.saveChat((chat: Chat) => {

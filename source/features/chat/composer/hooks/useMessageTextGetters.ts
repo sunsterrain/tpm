@@ -16,7 +16,7 @@ export function useMessageTextGetters({
   fallbackCharacter: Agent;
   fallbackModel: string;
   firstAssistantMessage: any;
-  getLatestUserMemories: (...args: any[]) => any;
+  getLatestUserMemories: () => Promise<any>;
   systemCharacters: Agent[];
   userCharacters: Agent[];
 }) {
@@ -63,7 +63,10 @@ export function useMessageTextGetters({
     );
     return await response.text();
   };
-  const searchKnowledge = async ({ query, tags = [] }: { query?: any; tags?: string[] } = {}) => {
+  const searchKnowledge = async ({
+    query,
+    tags = [],
+  }: { query?: string; tags?: string[] } = {}) => {
     const cloudToken = Cookies.get("typingmindcloud_token");
     if (!cloudToken) return "Error: Knowledge base is not enabled";
     const apiOrigin = resolveApiOrigin() || window.location.origin;
@@ -84,7 +87,7 @@ export function useMessageTextGetters({
     documentID,
     chunkIndex,
     chunkCount = 1,
-  }: { documentID?: any; chunkIndex?: any; chunkCount?: number } = {}) => {
+  }: { documentID?: string; chunkIndex?: number; chunkCount?: number } = {}) => {
     const cloudToken = Cookies.get("typingmindcloud_token");
     if (!cloudToken) return "Error: Knowledge base is not enabled";
     const apiOrigin = resolveApiOrigin() || window.location.origin;
@@ -103,7 +106,7 @@ export function useMessageTextGetters({
     return await response.text();
   };
   const getScopedMemories = useCallback(
-    async ({ entity, entityID }: { entity: string; entityID: any }) => {
+    async ({ entity, entityID }: { entity: string; entityID: string }) => {
       const latestUserMemories = await getLatestUserMemories();
       return filterMemoriesByScopes({
         store: latestUserMemories,

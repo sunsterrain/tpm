@@ -1,9 +1,9 @@
 import { captureException } from "@sentry/browser";
-import { useHostedUser } from "./HostedUserProvider.jsx";
+import { useHostedUser } from "./HostedUserProvider.tsx";
 
 export const useOrganizationUsageMetrics = () => {
   const { user } = useHostedUser();
-  return async ({ characterID, promptID }: { characterID: string; promptID: any }) => {
+  return async ({ characterID, promptID }: { characterID: string; promptID: string }) => {
     if (user && (characterID || promptID)) {
       try {
         await fetch("/api/hosted-users/org-metrics", {

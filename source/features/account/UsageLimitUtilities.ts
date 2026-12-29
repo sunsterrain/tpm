@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from "uuid";
 export const REFERRAL_BONUS_CAP_TOKENS = 10_000_000_000;
 export const REFERRAL_FRIENDS_PURCHASED_THRESHOLD = 3;
 export const TWO_WEEKS_MS = 1_209_600_000;
-export function roundToBillions(amount: any) {
+export function roundToBillions(amount: number) {
   return amount ? Math.round((amount / 1_000_000_000) * 100) / 100 : 0;
 }
 
@@ -53,7 +53,7 @@ export const UsageLimitReachedError = class UsageLimitReachedError extends Error
   }
 };
 
-export const MAX_TIME_VALUE_BY_UNIT = {
+export const MAX_TIME_VALUE_BY_UNIT: Record<string, any> = {
   hour: 24,
   day: 31,
   month: 12,
@@ -66,11 +66,11 @@ export const createLimitRule = ({
   limitBy,
   limitCheckIn,
 }: {
-  quantity: any;
-  timeUnit: any;
-  timeValue: any;
-  limitBy: any;
-  limitCheckIn: any;
+  quantity: number;
+  timeUnit: string;
+  timeValue: number;
+  limitBy: string;
+  limitCheckIn: string;
 }) => ({
   id: uuidv4(),
   limitBy,
@@ -85,18 +85,18 @@ export const buildLimitGroupOptions = ({
   limit,
   i18n,
 }: {
-  limitGroups: any;
+  limitGroups: any[];
   limit: any;
   i18n: I18n;
 }) =>
   limitGroups
     .filter(
-      (limitGroup: any) =>
+      (limitGroup) =>
         isNamedLimitGroup(limitGroup) ||
         limitGroup.id === limit.limitGroupID ||
         limitGroup.id === limit.id,
     )
-    .map((limitGroup: any) => ({
+    .map((limitGroup) => ({
       value: limitGroup.id,
       label:
         limitGroup.name ||
@@ -105,17 +105,17 @@ export const buildLimitGroupOptions = ({
         }),
     }));
 
-export const getNextRulesetName = (items: any) => {
+export const getNextRulesetName = (items: any[]) => {
   const existingNames = items
     .filter(isNamedLimitGroup)
-    .map((item: any) => item.name.trim().toLowerCase());
+    .map((item) => item.name.trim().toLowerCase());
   let suffixNumber = existingNames.length + 1;
   while (existingNames.includes(`ruleset ${suffixNumber}`)) suffixNumber += 1;
   return `Ruleset ${suffixNumber}`;
 };
 
-export const normalizeRuleNumbers = (items: any) =>
-  items.map((item: any) => ({
+export const normalizeRuleNumbers = (items: any[]) =>
+  items.map((item) => ({
     ...item,
     timeValue: item.timeValue && Number(item.timeValue),
     quantity: Number(item.quantity),

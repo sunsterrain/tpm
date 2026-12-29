@@ -7,9 +7,9 @@ export const createSkillPlugin = ({
   resourcesIndex,
 }: {
   metadata: Record<string, any>;
-  sourceUUID: any;
-  localBlobID: any;
-  resourcesIndex: any;
+  sourceUUID: string;
+  localBlobID: string | undefined;
+  resourcesIndex: { path: any; mimeType: string; size: number }[];
 }) => {
   const pluginUUID = uuidv4();
   return {

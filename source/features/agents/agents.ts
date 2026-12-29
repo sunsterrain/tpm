@@ -4,7 +4,7 @@ export const isAgentPinned = ({
   characterSettings,
 }: {
   character: Agent;
-  characterSettings: any;
+  characterSettings: Record<string, any>;
 }) =>
   characterSettings[character.id] && typeof characterSettings[character.id]?.pinned == "boolean"
     ? characterSettings[character.id].pinned

@@ -1,3 +1,4 @@
+import type { Plugin, Agent } from "../../shared/types";
 import { getLocalStorage } from "../storage/Storage.ts";
 import { tryParseJson } from "../../shared/utils/data.ts";
 
@@ -8,13 +9,13 @@ function mergeRemoteItems({
   deletedIDs,
   idKey = "id",
 }: {
-  remoteItems: any;
-  localItems: any;
+  remoteItems: any[];
+  localItems: any[];
   deletedIDs: string[];
   idKey?: string;
 }) {
   return [
-    ...remoteItems.map((remoteItem: any) => ({
+    ...remoteItems.map((remoteItem) => ({
       ...remoteItem.data,
       deletedAt: remoteItem.deletedAt,
     })),
@@ -31,8 +32,8 @@ function mergeRemoteFolders({
   updatedFolders,
   setFolderList,
 }: {
-  updatedFolders: any;
-  setFolderList: (value: any) => void;
+  updatedFolders: any[];
+  setFolderList: (value: any[]) => void;
 }) {
   const folders = mergeRemoteItems({
     remoteItems: updatedFolders,
@@ -55,11 +56,11 @@ export async function applyRemoteItems(
     updatedPlugins,
     updatedMemories,
   }: {
-    updatedFolders: any;
-    updatedPrompts: any;
-    updatedCharacters: any;
-    updatedPlugins: any;
-    updatedMemories: any;
+    updatedFolders: any[];
+    updatedPrompts: any[];
+    updatedCharacters: any[];
+    updatedPlugins: any[];
+    updatedMemories: any[];
   },
   {
     deletedCharacterIDs,
@@ -72,10 +73,10 @@ export async function applyRemoteItems(
     setUserMemories,
     setUserPrompts,
   }: {
-    deletedCharacterIDs: any;
-    deletedMemoryIDs: any;
-    deletedPluginIDs: any;
-    deletedPromptIDs: any;
+    deletedCharacterIDs: string[];
+    deletedMemoryIDs: string[];
+    deletedPluginIDs: string[];
+    deletedPromptIDs: string[];
     setFolderList: (value: any) => void;
     setInstalledPlugins: (value: any) => void;
     setUserCharacters: (value: any) => void;
@@ -87,7 +88,7 @@ export async function applyRemoteItems(
     mergeRemoteFolders({ updatedFolders, setFolderList });
   }
   if (updatedPrompts && updatedPrompts.length) {
-    await setUserPrompts((previousPrompts: any) =>
+    await setUserPrompts((previousPrompts: any[]) =>
       mergeRemoteItems({
         remoteItems: updatedPrompts,
         localItems: previousPrompts,
@@ -96,7 +97,7 @@ export async function applyRemoteItems(
     );
   }
   if (updatedCharacters && updatedCharacters.length) {
-    await setUserCharacters((previousUserCharacters: any) =>
+    await setUserCharacters((previousUserCharacters: Agent[]) =>
       mergeRemoteItems({
         remoteItems: updatedCharacters,
         localItems: previousUserCharacters,
@@ -105,7 +106,7 @@ export async function applyRemoteItems(
     );
   }
   if (updatedPlugins && updatedPlugins.length) {
-    await setInstalledPlugins((previousInstalledPlugins: any) =>
+    await setInstalledPlugins((previousInstalledPlugins: Plugin[]) =>
       mergeRemoteItems({
         remoteItems: updatedPlugins,
         localItems: previousInstalledPlugins,
@@ -115,7 +116,7 @@ export async function applyRemoteItems(
     );
   }
   if (updatedMemories && updatedMemories.length) {
-    await setUserMemories((previousUserMemories: any) =>
+    await setUserMemories((previousUserMemories: any[]) =>
       mergeRemoteItems({
         remoteItems: updatedMemories,
         localItems: Array.isArray(previousUserMemories) ? previousUserMemories : [],

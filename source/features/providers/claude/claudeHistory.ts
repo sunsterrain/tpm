@@ -3,7 +3,13 @@ import { tryParseJson } from "../../../shared/utils/data.ts";
 import * as Lodash from "lodash";
 
 /** The id of the last code execution container that has not expired, so Claude can go on using it. */
-export function getContainer({ messages, providerTools }: { messages: any; providerTools: any }) {
+export function getContainer({
+  messages,
+  providerTools,
+}: {
+  messages: Message[] | undefined;
+  providerTools: any[] | undefined;
+}) {
   if (!providerTools?.includes("PROVIDER_CODE_EXECUTION") || !Array.isArray(messages)) return null;
   for (const item of [...messages].reverse()) {
     if (item?.role !== "assistant") continue;
@@ -19,9 +25,9 @@ export function getContainer({ messages, providerTools }: { messages: any; provi
 
 /** Claude expects the user to speak first: put a greeting in front when the history starts with the assistant. */
 export function ensureFirstMessageIsFromUser(allMessages: Message[]) {
-  const matchingMessage = allMessages.find((item: any) => item.role !== "system");
+  const matchingMessage = allMessages.find((item) => item.role !== "system");
   if (!matchingMessage) return allMessages;
-  const matchingMessages = allMessages.filter((item: any) => item.role === "system");
+  const matchingMessages = allMessages.filter((item) => item.role === "system");
   return matchingMessage.role === "assistant"
     ? [
         ...matchingMessages,
@@ -29,13 +35,16 @@ export function ensureFirstMessageIsFromUser(allMessages: Message[]) {
           role: "user",
           content: "Hello",
         },
-        ...allMessages.filter((item: any) => item.role !== "system"),
+        ...allMessages.filter((item) => item.role !== "system"),
       ]
     : allMessages;
 }
 
 /** Rewrites tool results, tool calls and earlier thinking the way Claude's API expects them. */
-export function convertToolsAndThinking(contextMessages: Message[], thinkingSupported: any) {
+export function convertToolsAndThinking(
+  contextMessages: Message[],
+  thinkingSupported: boolean | string | undefined,
+) {
   return contextMessages
     .map((contextMessage: Message) => {
       if (contextMessage.role === "tool")
@@ -101,7 +110,7 @@ export function convertToolsAndThinking(contextMessages: Message[], thinkingSupp
 }
 
 /** Claude rejects tool blocks in the history when the request offers no tools. */
-export function removeToolBlocks(claudeMessages: any) {
+export function removeToolBlocks(claudeMessages: Message[]) {
   return claudeMessages
     .map((message: Message) => {
       if (

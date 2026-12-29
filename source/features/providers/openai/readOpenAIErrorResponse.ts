@@ -14,9 +14,9 @@ export async function readOpenAIErrorResponse({
 }: {
   response: Response;
   headers: Record<string, any>;
-  model: any;
-  modelInfo: any;
-  onModelUnavailable: (...args: any[]) => any;
+  model: string | undefined;
+  modelInfo: Model | undefined;
+  onModelUnavailable: () => void;
 }) {
   if (response.status === 500)
     return {

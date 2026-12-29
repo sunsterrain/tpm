@@ -5,6 +5,7 @@ import { Toolbox } from "../plugins/Toolbox.ts";
 import { chatStorage } from "../../services/storage/ChatStorage.ts";
 import { examplesFolderId } from "../chat/history/chatList.ts";
 import { SYNC_SECTIONS } from "./dataTypes.ts";
+import type { Folder, Prompt } from "../../shared/types";
 
 export const buildSyncChangeSet = async ({
   resync = false,
@@ -36,18 +37,18 @@ export const buildSyncChangeSet = async ({
   let changeCount = 0;
   if (settingsEnabledMap.chats) {
     let changedChats = (await chatStorage.getAllChatData())
-      .filter((item: any) => !checkIsExampleChat!(item.chatID) && item.messages)
-      .map((item: any) => {
+      .filter((item) => !checkIsExampleChat!(item.chatID) && item.messages)
+      .map((item) => {
         toolbox.addItemID(item.id || item.chatID);
         return item;
       })
-      .filter((item: any) => resync || !item.syncedAt);
+      .filter((item) => resync || !item.syncedAt);
     const length = skipChatUploads ? changedChats.length : 0;
     if (skipChatUploads) {
       changedChats = [];
     }
     if (skipBigChats) {
-      const items: any[] = [];
+      const items = [];
       result.ignoredChatIDs = [];
       result.failedChatIDs = [];
       for (const item of changedChats) {
@@ -91,11 +92,11 @@ export const buildSyncChangeSet = async ({
     const deletedPromptIDs =
       tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [];
     const changedPrompts = ((await getAppStorage().get("TM_useUserPrompts")) || [])
-      .map((userPrompt: any) => {
+      .map((userPrompt: Prompt) => {
         toolbox.addItemID(userPrompt.id);
         return userPrompt;
       })
-      .filter((userPrompt: any) => resync || !userPrompt.syncedAt);
+      .filter((userPrompt: Prompt) => resync || !userPrompt.syncedAt);
     result.userPrompts = changedPrompts;
     result.deletedPromptIDs = deletedPromptIDs;
     changeCount += changedPrompts.length + deletedPromptIDs.length;
@@ -143,10 +144,10 @@ export const buildSyncChangeSet = async ({
   result.userSettings = {};
   for (const item of SYNC_SECTIONS.filter((section) => section !== "apiKeys" || !skipAPIKeys)) {
     if (settingsEnabledMap[item]) {
-      for (const userSettingKey of Object.keys(userSettings).filter(
-        (userSettingKey) => userSettings[userSettingKey].section === item,
+      for (const userSettingKey of Object.keys(userSettings!).filter(
+        (userSettingKey) => userSettings![userSettingKey].section === item,
       )) {
-        const userSetting = userSettings[userSettingKey];
+        const userSetting = userSettings![userSettingKey];
         const lastSyncBySection = lastSyncBySections ? lastSyncBySections[item] : lastSyncAt;
         if (
           !lastSyncBySection ||
@@ -173,7 +174,7 @@ export const buildSyncChangeSet = async ({
   return result;
 };
 
-export const collectMatchingResourceIds = async (items: any) => {
+export const collectMatchingResourceIds = async (items: string[]) => {
   const allChatIDs = await chatStorage.getAllChatIDs();
   const folders = tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
   const storedUserPrompts = (await getAppStorage().get("TM_useUserPrompts")) || [];
@@ -187,11 +188,11 @@ export const collectMatchingResourceIds = async (items: any) => {
     },
     {
       type: "folder",
-      ids: folders.map((folder: any) => folder.id),
+      ids: folders.map((folder: Folder) => folder.id),
     },
     {
       type: "prompt",
-      ids: storedUserPrompts.map((userPrompt: any) => userPrompt.id),
+      ids: storedUserPrompts.map((userPrompt: Prompt) => userPrompt.id),
     },
     {
       type: "character",
@@ -208,7 +209,7 @@ export const collectMatchingResourceIds = async (items: any) => {
       ),
     },
   ];
-  const matchingResourceIds: any[] = [];
+  const matchingResourceIds = [];
   for (const { type, ids } of resourceGroups) {
     for (const id of ids) {
       if (items.find((prefix: string) => id.startsWith(prefix))) {

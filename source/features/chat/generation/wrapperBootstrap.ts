@@ -20,7 +20,7 @@ export function wrapperBootstrap() {
         loaded: false,
         activeID: null,
       };
-      const handleClosePort = (message?: any) => {
+      const handleClosePort = (message?: string) => {
         sandboxes.delete(iframe.contentWindow);
         iframe.onload = null;
         iframe.onerror = null;

@@ -1,4 +1,4 @@
-export const pricingLocaleMap = {
+export const pricingLocaleMap: Record<string, any> = {
   ar: "ar",
   de: "de",
   dx: "de",

@@ -17,14 +17,14 @@ export function applyLocaleToDocument(locale: string) {
   document.body.setAttribute("lang", locale);
 }
 
-export function getDirectionalClientX({ clientX }: { clientX: any }) {
+export function getDirectionalClientX({ clientX }: { clientX: number }) {
   return isRtlDocument() ? document.documentElement.clientWidth - clientX : clientX;
 }
 
-export function getAbsoluteScrollLeft(current: any) {
+export function getAbsoluteScrollLeft(current: HTMLElement) {
   return Math.abs(current.scrollLeft);
 }
 
-export function RightToLeftLayoutUtilities(props: any) {
+export function RightToLeftLayoutUtilities(props: number) {
   return isRtlDocument() ? -props : props;
 }

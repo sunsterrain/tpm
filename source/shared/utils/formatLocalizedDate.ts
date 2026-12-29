@@ -17,7 +17,7 @@ const dateFnsLocales: Record<string, Locale> = {
 };
 
 export const formatLocalizedDate = (date: Date | number, dateFormat: string) => {
-  const storedLocale = resolveStoredLocale();
+  const storedLocale = resolveStoredLocale()!;
   return format(date, dateFormat, {
     locale: dateFnsLocales[storedLocale?.replace("-", "")],
   });

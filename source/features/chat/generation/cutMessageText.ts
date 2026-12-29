@@ -7,9 +7,9 @@ function getTruncationNotice({
   cutSubject,
   isBlockContent,
 }: {
-  cutCharacters: any;
-  totalCharacters: any;
-  cutSubject: any;
+  cutCharacters: number;
+  totalCharacters: number;
+  cutSubject: string;
   isBlockContent: boolean;
 }) {
   if (cutCharacters >= totalCharacters) {
@@ -29,19 +29,18 @@ export const cutMessageText = ({
   keptLengths,
 }: {
   message: Message;
-  slots: any;
-  keptLengths: any;
+  slots: { text: string }[];
+  keptLengths: number[];
 }) => {
   const total = slots.reduce(
-    (accumulator: any, slot: any, index: number) =>
-      accumulator + slot.text.length - keptLengths[index],
+    (accumulator, slot, index: number) => accumulator + slot.text.length - keptLengths[index],
     0,
   );
   if (total === 0) return message;
   const truncationNotice = getTruncationNotice({
     cutCharacters: total,
     totalCharacters: getTextParts(message).reduce(
-      (accumulator: any, textPart: any) => accumulator + textPart.text.length,
+      (accumulator, textPart) => accumulator + textPart.text.length,
       0,
     ),
     cutSubject: isToolMessage(message) ? "tool output" : "message",

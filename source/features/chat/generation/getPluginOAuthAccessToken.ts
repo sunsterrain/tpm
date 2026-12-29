@@ -6,10 +6,16 @@ export const getPluginOAuthAccessToken = async ({
   pluginCredentials,
   onPluginOAuthTokenRefreshed,
 }: {
-  oauthCredentials: any;
-  oauthConfig: any;
-  pluginCredentials: any;
-  onPluginOAuthTokenRefreshed: (...args: any[]) => any;
+  oauthCredentials: { PLUGIN_OAUTH_CLIENT_ID: string; PLUGIN_OAUTH_CLIENT_SECRET: any };
+  oauthConfig: Record<string, any> | null | undefined;
+  pluginCredentials: {
+    expiresIn: any;
+    accessToken: string | null | undefined;
+    refreshToken: any;
+    refreshTokenExpiresIn: any;
+    createdAtUnixTime: any;
+  };
+  onPluginOAuthTokenRefreshed: (refreshedTokenPayload: any) => void;
 }) => {
   if (!pluginCredentials) return;
   const { expiresIn, accessToken, refreshToken, refreshTokenExpiresIn, createdAtUnixTime } =

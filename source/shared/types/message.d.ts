@@ -1,5 +1,6 @@
 import type { ContentPart, DateValue } from "./attachment";
-import type { RequestUsage } from "./usage";
+import type { Model } from "./model";
+import type { RequestUsage, TokenUsage } from "./usage";
 
 export type MessageRole = "user" | "assistant" | "system" | "tool" | "function";
 
@@ -30,6 +31,7 @@ export interface PluginResponse {
     content?: ContentPart[];
     cards?: Array<{ metadata?: ContentPart["metadata"] }>;
   } & Record<string, any>;
+  files?: ContentPart[];
   options?: Record<string, any>;
   inputParams?: Record<string, any>;
 }
@@ -48,6 +50,11 @@ export interface ModelBranch {
   /** Model id. */
   model: string;
   messages: Message[];
+  combined?: boolean;
+  error?: any;
+  finalizePrompt?: string;
+  modelInfo?: Model;
+  tokenUsage?: TokenUsage;
 }
 
 export interface Message {

@@ -7,7 +7,7 @@ export async function readGeminiErrorResponse({
   modelInfo,
 }: {
   response: Response;
-  modelInfo: any;
+  modelInfo: Model | undefined;
 }) {
   if (response.status === 500)
     return {
@@ -41,7 +41,7 @@ export async function readGeminiErrorResponse({
     return typeof message == "string" && message.includes("not supported for StreamGenerateContent")
       ? {
           status: response.status,
-          error: `Sorry, your API Key does not have access to the model ${modelInfo.title} (${modelInfo.id}). Please select another model.`,
+          error: `Sorry, your API Key does not have access to the model ${modelInfo!.title} (${modelInfo!.id}). Please select another model.`,
         }
       : {
           status: response.status,

@@ -4,8 +4,8 @@ import { CHANGELOG_URL, loadChangelogUpdates } from "./changelogFeed.ts";
 import { loadChangelogFeed } from "./loadChangelogFeed.ts";
 import { fetchFeedOnce } from "./fetchFeedOnce.ts";
 
-export const fetchChangelogFeed = async ({ locale }: { locale?: any } = {}) => {
-  const feedLocaleAlias = FEED_LOCALE_ALIASES[locale] || locale;
+export const fetchChangelogFeed = async ({ locale }: { locale?: string } = {}) => {
+  const feedLocaleAlias = FEED_LOCALE_ALIASES[locale!] || locale;
   const feedLocale = SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(feedLocaleAlias)
     ? feedLocaleAlias
     : null;

@@ -1,5 +1,9 @@
+import type { Composer, ComposerGuards, ComposerPage, ComposerSettings } from "../composerTypes.ts";
 import { saveEditedMessage as applyMessageEdit } from "../actions/saveEditedMessage.ts";
 import { useMessageSubmission } from "./useMessageSubmission.ts";
+import type { useChatGeneration } from "./useChatGeneration.ts";
+import type { useMessageTextGetters } from "./useMessageTextGetters.ts";
+import type { useModelSelection } from "./useModelSelection.ts";
 
 /** Sends the draft, or saves it over the message being edited. */
 export function useComposerSubmission({
@@ -14,16 +18,16 @@ export function useComposerSubmission({
   regenerateFromMessage,
   showRecentMessages,
 }: {
-  composer: any;
-  page: any;
-  settings: Record<string, any>;
-  guards: Record<string, any>;
-  generation: any;
-  modelSelection: any;
-  textGetters: any;
+  composer: Composer;
+  page: ComposerPage;
+  settings: ComposerSettings;
+  guards: ComposerGuards;
+  generation: ReturnType<typeof useChatGeneration>;
+  modelSelection: ReturnType<typeof useModelSelection>;
+  textGetters: ReturnType<typeof useMessageTextGetters>;
   loading: boolean;
-  regenerateFromMessage: any;
-  showRecentMessages: (...args: any[]) => any;
+  regenerateFromMessage: (args: { index: number; updatedContent: any }) => void;
+  showRecentMessages: () => void;
 }) {
   const { chatController } = page;
   const { messages, persistMessages } = composer;

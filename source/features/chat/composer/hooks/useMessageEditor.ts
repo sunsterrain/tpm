@@ -1,3 +1,4 @@
+import type { Dispatch } from "react";
 import type { Attachment, Message, MessageThread } from "../../../../shared/types";
 import { useCallback } from "react";
 import * as Lodash from "lodash";
@@ -14,18 +15,18 @@ export function useMessageEditor({
   setDraftAttachments,
 }: {
   attachmentRegistry: Record<string, Attachment>;
-  persistMessages: (...args: any[]) => any;
-  focusTextInput: (...args: any[]) => any;
+  persistMessages: (nextMessages: any) => void;
+  focusTextInput: (forceFocus?: boolean | undefined) => void;
   isSendWaitingRef: { current: any };
   textInputRef: { current: any };
-  setContent: (value: any) => void;
-  setEditingIndex: (value: any) => void;
-  setDraftAttachments: (value: any) => void;
+  setContent: Dispatch<any>;
+  setEditingIndex: (value: number) => void;
+  setDraftAttachments: Dispatch<any>;
 }) {
   const setMessageThreadIndex = useCallback(
     ({ message, threadIndex }: { message: Message; threadIndex: number }) => {
-      persistMessages((items: any) => {
-        const index = items.findIndex((item: any) => item.uuid === message.uuid);
+      persistMessages((items: any[]) => {
+        const index = items.findIndex((item) => item.uuid === message.uuid);
         const editedMessage = items[index];
         if (!editedMessage?.threads?.length) return items;
         const thread = editedMessage.threads[threadIndex];
@@ -88,10 +89,12 @@ export function useMessageEditor({
                   );
                   if (messageToEdit.role !== "assistant") {
                     setDraftAttachments(
-                      resolveContentAttachments({
-                        content: messageToEdit.content,
-                        attachments: attachmentRegistry,
-                      })?.filter?.((item: any) => item.type !== "text") || [],
+                      (
+                        resolveContentAttachments({
+                          content: messageToEdit.content,
+                          attachments: attachmentRegistry,
+                        }) as any
+                      )?.filter?.((item: any) => item.type !== "text") || [],
                     );
                   }
                 }

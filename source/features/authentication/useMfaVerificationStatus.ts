@@ -4,7 +4,7 @@ import {
   MfaVerificationForm,
   MFA_STATUS_CHANGED_EVENT,
   setMfaVerificationState,
-} from "./MfaVerificationForm.jsx";
+} from "./MfaVerificationForm.tsx";
 
 export function useMfaVerificationStatus({ enabled }: { enabled: boolean }) {
   const [storedValue, setStoredValue] = useState(MfaVerificationForm);

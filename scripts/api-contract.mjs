@@ -36,7 +36,7 @@ export function auditContracts(dir, files, resolveLocal, onAccess) {
   for (const f of files) {
     let ast;
     try {
-      ast = parse(fs.readFileSync(path.join(dir, f), "utf8"), { sourceType: "module", plugins: ["jsx"] });
+      ast = parse(fs.readFileSync(path.join(dir, f), "utf8"), { sourceType: "module", plugins: f.endsWith(".ts") ? ["typescript"] : ["jsx", ...(f.endsWith(".tsx") ? ["typescript"] : [])] });
     } catch {
       continue; // check-tree already reports parse errors
     }
@@ -181,7 +181,7 @@ export function auditSelfCalls(dir, files) {
   for (const f of files) {
     let ast;
     try {
-      ast = parse(fs.readFileSync(path.join(dir, f), "utf8"), { sourceType: "module", plugins: ["jsx"] });
+      ast = parse(fs.readFileSync(path.join(dir, f), "utf8"), { sourceType: "module", plugins: f.endsWith(".ts") ? ["typescript"] : ["jsx", ...(f.endsWith(".tsx") ? ["typescript"] : [])] });
     } catch {
       continue;
     }

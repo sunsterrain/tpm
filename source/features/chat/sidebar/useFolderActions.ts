@@ -8,6 +8,7 @@ import { normalizeFolderOrder } from "./normalizeFolderOrder.ts";
 import { asArray } from "../../../shared/utils/data.ts";
 import { collectDescendantFolderIDs, insertSubfolder } from "./sidebarFolders.ts";
 import { v4 as uuidv4 } from "uuid";
+import type { ChatListItem, Folder, Chat } from "../../../shared/types";
 
 /** The saved folder list and everything the sidebar can do with a folder: move, rename, add, delete. */
 export function useFolderActions({
@@ -15,14 +16,20 @@ export function useFolderActions({
   listedChats,
   onDeleteChats,
 }: {
-  moveChatsToFolder: any;
-  listedChats: any;
+  moveChatsToFolder: (value: string[], value2: string | null) => void;
+  listedChats: Chat[];
   onDeleteChats: (...args: any[]) => any;
 }) {
   const [folderList, setFolderList] = useFolderList([]);
   const updateFolderList = useCallback(
-    (nextFolderList: any) => {
-      setFolderList((previousFolderList: any) =>
+    (
+      nextFolderList:
+        | ((items: any) => any)
+        | ((items: any) => any[])
+        | unknown[]
+        | ((folders: any) => Record<string, any>[]),
+    ) => {
+      setFolderList((previousFolderList) =>
         normalizeFolderOrder(
           typeof nextFolderList == "function" ? nextFolderList(previousFolderList) : nextFolderList,
         ),
@@ -32,16 +39,22 @@ export function useFolderActions({
   );
   const [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]);
   const [savedFolderOpenState, setSavedFolderOpenState] = useSavedFolderOpenState({});
-  const [folderPicker, setFolderPicker] = useState<any>(null);
-  const [folderDeletion, setFolderDeletion] = useState<any>(null);
+  const [folderPicker, setFolderPicker] = useState<{
+    onFolderSelected: (targetFolderID: string) => Promise<void>;
+    excludedFolderIDs: string[];
+  } | null>(null);
+  const [folderDeletion, setFolderDeletion] = useState<{
+    folder: Folder;
+    onConfirmed: () => void;
+  } | null>(null);
   const [newFolderIDs, setNewFolderIDs] = useState(new Set<any>());
   const moveToFolder = useCallback(
     ({
       onFolderSelected,
       excludedFolderIDs = [],
     }: {
-      onFolderSelected: (...args: any[]) => any;
-      excludedFolderIDs?: any;
+      onFolderSelected: (targetFolderID: string) => Promise<void>;
+      excludedFolderIDs?: string[];
     }) => {
       setFolderPicker({
         onFolderSelected,
@@ -51,9 +64,9 @@ export function useFolderActions({
     [],
   );
   const handleMoveToFolder = useCallback(
-    (listedChat: any) => {
+    (listedChat: ChatListItem) => {
       moveToFolder({
-        onFolderSelected: async (targetFolderID: any) => {
+        onFolderSelected: async (targetFolderID: string) => {
           await moveChatsToFolder(
             [listedChat.id],
             targetFolderID === "ROOT" ? null : targetFolderID,
@@ -64,8 +77,8 @@ export function useFolderActions({
     [moveToFolder, moveChatsToFolder],
   );
   const moveFolder = useCallback(
-    (id: string, parentID: any) => {
-      updateFolderList((items: any) => {
+    (id: string, parentID: string) => {
+      updateFolderList((items) => {
         const index = asArray(items).findIndex((item: any) => item.id === id);
         if (index === -1) return items;
         const updatedFolders = [...items];
@@ -81,10 +94,10 @@ export function useFolderActions({
     [updateFolderList],
   );
   const onMoveToFolder = useCallback(
-    (folder: any) => {
+    (folder: Folder) => {
       const descendantIDs = collectDescendantFolderIDs(folder.id, asArray(folderList));
       moveToFolder({
-        onFolderSelected: async (targetFolderID: any) => {
+        onFolderSelected: async (targetFolderID: string) => {
           moveFolder(folder.id, targetFolderID);
         },
         excludedFolderIDs: [folder.id, ...descendantIDs],
@@ -101,8 +114,8 @@ export function useFolderActions({
     },
     [folderPicker],
   );
-  const handleEdit = (folder: any) => {
-    updateFolderList((items: any) => {
+  const handleEdit = (folder: Folder) => {
+    updateFolderList((items) => {
       const index = asArray(items).findIndex((item: any) => item.id === folder.id);
       const updatedFolders = [...items];
       updatedFolders[index] = {
@@ -116,9 +129,7 @@ export function useFolderActions({
   const getDeletionCounts = useCallback(
     (id: string) => {
       const folderIDs = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
-      const visibleChats = listedChats.filter((getChat: any) =>
-        folderIDs.includes(getChat.folderID),
-      );
+      const visibleChats = listedChats.filter((getChat) => folderIDs.includes(getChat.folderID));
       const subfoldersCount = folderIDs.length - 1;
       return {
         chatsCount: visibleChats.length,
@@ -130,14 +141,14 @@ export function useFolderActions({
   const deleteFolder = useCallback(
     (id: string) => {
       const folderIDs = [id, ...collectDescendantFolderIDs(id, asArray(folderList))];
-      setDeletedFolderIDs((previousDeletedFolderIDs: any) => [
+      setDeletedFolderIDs((previousDeletedFolderIDs: string[]) => [
         ...previousDeletedFolderIDs,
         ...folderIDs,
       ]);
-      updateFolderList(asArray(folderList).filter((folder: any) => !folderIDs.includes(folder.id)));
+      updateFolderList(asArray(folderList).filter((folder) => !folderIDs.includes(folder.id)));
       const selectedDeletableChatIDs = listedChats
-        .filter((getChat: any) => folderIDs.includes(getChat.folderID))
-        .map((getChat: any) => getChat.id);
+        .filter((getChat) => folderIDs.includes(getChat.folderID))
+        .map((getChat) => getChat.id);
       if (selectedDeletableChatIDs.length > 0) {
         onDeleteChats(selectedDeletableChatIDs);
       }
@@ -145,7 +156,7 @@ export function useFolderActions({
     [folderList, listedChats, onDeleteChats, setDeletedFolderIDs, updateFolderList],
   );
   const handleDeleteFolder = useCallback(
-    (folder: any) => {
+    (folder: Folder) => {
       const deletionCounts = getDeletionCounts(folder.id);
       if (deletionCounts.chatsCount === 0 && deletionCounts.subfoldersCount === 0) {
         deleteFolder(folder.id);
@@ -160,10 +171,10 @@ export function useFolderActions({
     },
     [getDeletionCounts, deleteFolder],
   );
-  const addSubfolder = (parentID: any) => {
+  const addSubfolder = (parentID: string) => {
     const newFolderID = "fo-" + uuidv4();
-    updateFolderList((folders: any) => insertSubfolder(folders, parentID, newFolderID));
-    setSavedFolderOpenState((previousSavedFolderOpenState: any) => ({
+    updateFolderList((folders) => insertSubfolder(folders, parentID, newFolderID));
+    setSavedFolderOpenState((previousSavedFolderOpenState) => ({
       ...previousSavedFolderOpenState,
       [parentID]: true,
     }));

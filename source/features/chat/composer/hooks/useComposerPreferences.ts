@@ -24,13 +24,13 @@ import {
   FINALIZE_RESPONSES_PROMPT,
 } from "../../../../shared/constants/ApplicationConstants.ts";
 import { useSession } from "../../../../services/sync/Session.ts";
-import { useChatRuntimeContext } from "../../ChatRuntimeContext.jsx";
+import { useChatRuntimeContext } from "../../ChatRuntimeContext.tsx";
 
 /** The chat preferences, host settings and small view switches the composer reads. */
-export function useComposerPreferences({ defaultEditingIndex }: { defaultEditingIndex: any }) {
+export function useComposerPreferences({ defaultEditingIndex }: { defaultEditingIndex: number }) {
   const [userProfiles] = useUserProfiles([]);
   const currentUserProfile = useMemo(
-    () => (userProfiles || []).find((userProfile: any) => userProfile.isCurrent),
+    () => (userProfiles || []).find((userProfile) => userProfile.isCurrent),
     [userProfiles],
   );
   const [enterToSend, setEnterToSend] = useEnterToSend(true);

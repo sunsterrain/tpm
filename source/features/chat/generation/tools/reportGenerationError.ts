@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import {
   PluginTimeoutError,
   PluginAuthRequiredError,
@@ -12,7 +13,7 @@ import { UsageLimitReachedError } from "../../../account/UsageLimitUtilities.ts"
 import { captureException } from "@sentry/browser";
 
 /** Tells the user why a reply failed. A cancelled request is not an error. */
-export function reportGenerationError(generator: any, error: any) {
+export function reportGenerationError(generator: ModelResponseGenerator, error: any) {
   if (error.name === "AbortError") return;
   if (error instanceof PluginTimeoutError) {
     generator._sendEvent("error", {

@@ -20,7 +20,7 @@ import { summarizeAttachmentSizes } from "../../attachments/attachmentUploads.ts
 import { metrics } from "@sentry/browser";
 import * as Lodash from "lodash";
 
-function sortByOutputOrder({ items, outputOrder }: { items: any; outputOrder: any }) {
+function sortByOutputOrder({ items, outputOrder }: { items: any[]; outputOrder: any[] }) {
   if (!Array.isArray(outputOrder) || outputOrder.length === 0) return items;
   const outputIndexes = new Map<any, any>();
   outputOrder.forEach((message, index) => {
@@ -41,8 +41,8 @@ function splitProviderToolBlocks(message: Message) {
     !message.content.some((part: ContentPart) => part.type === PROVIDER_TOOL_CALL_TYPE)
   )
     return [message];
-  const inputItems: any[] = [];
-  let content: any[] = [];
+  const inputItems = [];
+  let content = [];
   for (const block of message.content) {
     if (block.type === PROVIDER_TOOL_CALL_TYPE) {
       if (block.name !== PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION) continue;
@@ -72,7 +72,7 @@ function convertMessageToResponsesItems({
   reasoningSupported,
 }: {
   message: Message;
-  reasoningSupported: any;
+  reasoningSupported: boolean | undefined;
 }) {
   if (message.role === "tool") {
     const { content } = message;
@@ -163,9 +163,9 @@ export const buildResponsesInput = async ({
   messages: Message[];
   cacheController: any;
   blobStorageController: any;
-  reasoningSupported: any;
-  pdfSupported: any;
-  pdfDetail: any;
+  reasoningSupported: boolean | undefined;
+  pdfSupported: boolean | undefined;
+  pdfDetail: string | undefined;
   externalImageURLSupported?: boolean;
 }) => {
   const { totalSizeInMB } = summarizeAttachmentSizes(messages);
@@ -268,7 +268,7 @@ export const buildResponsesInput = async ({
         Array.isArray(item.content)
           ? {
               ...item,
-              content: item.content.map((contentPart: any) => {
+              content: item.content.map((contentPart) => {
                 if (contentPart.type === "text") {
                   const { textAnnotations, ...rest } = contentPart;
                   return {

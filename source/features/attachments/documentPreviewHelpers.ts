@@ -5,7 +5,7 @@ export const VIEWER_READY_EVENT = "tm-document-viewer-ready";
 export const VIEWER_LOADED_EVENT = "tm-document-viewer-loaded";
 export const VIEWER_PAGE_EVENT = "tm-document-viewer-page";
 export const VIEWER_ERROR_EVENT = "tm-document-viewer-error";
-export const toPositivePageCount = (pageCount: any) =>
+export const toPositivePageCount = (pageCount: number) =>
   Number.isSafeInteger(pageCount) && pageCount > 0 ? pageCount : null;
 
 export const COUNT_VALUE_PLACEHOLDER = "{value}";
@@ -15,7 +15,7 @@ export function createCountTemplates({
   renderCount,
 }: {
   locale: string;
-  renderCount: any;
+  renderCount: (count: number) => string;
 }) {
   const pluralRules = new Intl.PluralRules(locale);
   const numberFormat = new Intl.NumberFormat([i18n.locale || "en", "en"]);
@@ -39,5 +39,5 @@ export const postMessageToIframe = ({
 }: {
   iframe: any;
   message: Message;
-  transfer: any;
+  transfer: any[];
 }) => iframe?.contentWindow?.postMessage(message, "*", transfer);

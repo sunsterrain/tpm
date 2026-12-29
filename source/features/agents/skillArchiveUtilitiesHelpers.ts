@@ -1,6 +1,8 @@
 import { loadJSZip, getMimeTypeForPath } from "../../shared/utils/files.ts";
 import { v4 as uuidv4 } from "uuid";
 import { saveBlob } from "../../services/storage/ChatStorage.ts";
+import type { Skill } from "../../shared/types";
+import type { readSkillFolder } from "./readSkillFolder.ts";
 
 export const indexResourcesFromZipBlob = async (prebuiltZip: any) => {
   if (!prebuiltZip || typeof prebuiltZip.arrayBuffer != "function")
@@ -60,8 +62,8 @@ export const readSkillManifest = async (inputZip: any) => {
     if (!Array.isArray(manifest?.skills)) return new Map<any, any>();
     return new Map(
       manifest.skills
-        .filter((skill: any) => skill?.name && typeof skill.sourceURL == "string")
-        .map((skill: any) => [skill.name, skill.sourceURL]),
+        .filter((skill: Skill) => skill?.name && typeof skill.sourceURL == "string")
+        .map((skill: Skill) => [skill.name, skill.sourceURL]),
     );
   } catch (error: any) {
     console.warn("Skill bundle manifest.json is unreadable:", error?.message || error);
@@ -69,7 +71,10 @@ export const readSkillManifest = async (inputZip: any) => {
   }
 };
 
-export const applyManifestOverrides = (preview: any, skillManifest: any) => {
+export const applyManifestOverrides = (
+  preview: Awaited<ReturnType<typeof readSkillFolder>>,
+  skillManifest: Map<any, any>,
+) => {
   const name = preview?.catalogueEntry?.skill?.name;
   const sourceURL = name ? skillManifest.get(name) : null;
   return sourceURL
@@ -87,7 +92,7 @@ export const applyManifestOverrides = (preview: any, skillManifest: any) => {
 };
 
 export const SIGN_IN_REQUIRED_CODE = "sign_in_required";
-export const readResponseUserMessage = async (fetchResult: any, fallbackMessage: any) => {
+export const readResponseUserMessage = async (fetchResult: Response, fallbackMessage: string) => {
   const responseData = await fetchResult.json().catch(() => ({}));
   return responseData?.userMessage || fallbackMessage;
 };

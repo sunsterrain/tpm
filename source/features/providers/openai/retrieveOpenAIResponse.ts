@@ -10,7 +10,7 @@ export const retrieveOpenAIResponse = async ({
   headers = {},
 }: {
   endpoint?: string;
-  requestID: any;
+  requestID: string;
   signal: AbortSignal;
   headers?: Record<string, any>;
 }) => {

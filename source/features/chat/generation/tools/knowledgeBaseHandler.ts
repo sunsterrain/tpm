@@ -10,7 +10,7 @@ import {
 
 export async function knowledgeBaseHandler(
   this: any,
-  { callID, params, agent }: { callID: string; params: any; agent: Agent },
+  { callID, params, agent }: { callID: string; params: string; agent: Agent },
 ) {
   const returnToolError = (message?: Message) =>
     this._toolErrorMessage({

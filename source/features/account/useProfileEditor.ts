@@ -17,16 +17,14 @@ export function useProfileEditor({
   getProviderWithSettingsByID,
   i18n,
 }: {
-  getProviderInfoByID: any;
+  getProviderInfoByID: (providerID: string) => any;
   createGenerator: (...args: any[]) => any;
-  getProviderWithSettingsByID: any;
+  getProviderWithSettingsByID: (providerID: string) => void;
   i18n: I18n;
 }) {
   const [userProfiles, setUserProfiles] = useUserProfiles([]);
   const [isAddingProfile, setIsAddingProfile] = useState(false);
-  const matchingUserProfile = (userProfiles || []).find(
-    (userProfile: any) => userProfile.isCurrent,
-  );
+  const matchingUserProfile = (userProfiles || []).find((userProfile) => userProfile.isCurrent);
   const [selectedProfile, setSelectedProfile] = useState<any>(null);
   const [isUploadingPicture, setIsUploadingPicture] = useState(false);
   const nameInputRef = useRef<any>(null);
@@ -55,8 +53,8 @@ export function useProfileEditor({
       divRef.current?.querySelector("button")?.focus();
     }
   }, [id]);
-  const updateProfile = (selectedProfileID: any, updater: any) => {
-    setUserProfiles((previousUserProfiles: any) =>
+  const updateProfile = (selectedProfileID: string, updater: (profile: any) => any) => {
+    setUserProfiles((previousUserProfiles: any[]) =>
       Array.isArray(previousUserProfiles)
         ? previousUserProfiles.map(updater)
         : previousUserProfiles,
@@ -67,10 +65,10 @@ export function useProfileEditor({
         : previousSelectedProfile,
     );
   };
-  const updateProfileField = (fieldName: any, inputValue: any) => {
+  const updateProfileField = (fieldName: string, inputValue: any) => {
     const selectedProfileID = selectedProfile?.id;
     if (selectedProfileID) {
-      updateProfile(selectedProfileID, (profile: any) =>
+      updateProfile(selectedProfileID, (profile) =>
         profile.id !== selectedProfileID
           ? profile
           : {
@@ -100,7 +98,7 @@ export function useProfileEditor({
         }),
       });
       const generator = createGenerator({
-        getProviderWithSettingsByID: (targetProviderID: any) =>
+        getProviderWithSettingsByID: (targetProviderID: string) =>
           targetProviderID === providerID
             ? providerEndpoints
             : getProviderWithSettingsByID(targetProviderID),
@@ -144,7 +142,7 @@ export function useProfileEditor({
     }
     const selectedProfileID = selectedProfile?.id;
     if (selectedProfileID) {
-      updateProfile(selectedProfileID, (profile: any) =>
+      updateProfile(selectedProfileID, (profile) =>
         profile.id !== selectedProfileID
           ? profile
           : {
@@ -166,7 +164,7 @@ export function useProfileEditor({
     );
   const clearCurrentProfile = () => {
     setUserProfiles(
-      userProfiles.map((userProfile: any) => ({
+      userProfiles.map((userProfile) => ({
         ...userProfile,
         isCurrent: undefined,
       })),

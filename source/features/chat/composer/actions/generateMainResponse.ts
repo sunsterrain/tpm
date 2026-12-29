@@ -1,8 +1,11 @@
+import type { Dispatch } from "react";
+import type { MemorySettings } from "../../../../shared/types";
 import type { I18n } from "@lingui/core";
 import type { Agent, Message, Model, ModelParameters, Plugin } from "../../../../shared/types";
 import { networkTroubleMessage } from "../../../../shared/constants/errorMessages.ts";
 import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
+import type { Folder } from "../../../../shared/types";
 
 export async function generateMainResponse(
   {
@@ -32,26 +35,26 @@ export async function generateMainResponse(
   }: {
     scrollChatTo: (...args: any[]) => any;
     createResponseGenerator: (...args: any[]) => any;
-    subscribeToGenerator: any;
-    clearErrors: (...args: any[]) => any;
+    subscribeToGenerator: (responseGenerator: any, value: { currentMessageCount: number }) => void;
+    clearErrors: () => void;
     chatController: any;
     chatID: string;
-    currentFolder: any;
+    currentFolder: Folder;
     enableBackgroundMode: boolean;
     enableKB: boolean;
     enhancedRendering: boolean;
     fallbackCharacter: Agent;
     i18n: I18n;
-    inputQueue: any;
+    inputQueue: any[];
     canUseOwnKeys: boolean;
-    pluginsInUse: Plugin[];
+    pluginsInUse: (Plugin | undefined)[];
     modelInfo: Model;
     queueDelaySeconds: number;
-    setPluginNeedingSignIn: (value: any) => void;
-    setAgentErrorText: (value: any) => void;
+    setPluginNeedingSignIn: Dispatch<any>;
+    setAgentErrorText: (value: string) => void;
     activeThinkingOptions: Record<string, any>;
     currentUserProfile: any;
-    activeMemorySettings: any;
+    activeMemorySettings: MemorySettings | null;
     activeModelParameters: ModelParameters;
   },
   historyMessages: Message[],

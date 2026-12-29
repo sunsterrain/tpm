@@ -1,4 +1,4 @@
-export function cloneValue<Value>(original: Value): any {
+export function cloneValue<Value>(original: Value): Value {
   return typeof structuredClone !== "undefined"
     ? structuredClone(original)
     : JSON.parse(JSON.stringify(original));
@@ -38,7 +38,7 @@ export function isDeepEqual(left: any, right: any): boolean {
 const textEncoder = new TextEncoder();
 export const jsonByteLength = (data: unknown) => textEncoder.encode(JSON.stringify(data)).length;
 
-export const tryParseJson = (json: string | null | undefined): any => {
+export const tryParseJson = (json: string | null | undefined) => {
   try {
     return JSON.parse(json as string);
   } catch (error) {

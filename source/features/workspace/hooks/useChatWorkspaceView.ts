@@ -1,4 +1,4 @@
-import type { Agent } from "../../../shared/types";
+import type { Agent, Plugin, Chat } from "../../../shared/types";
 import { useServerHostConfig } from "../../../services/api/serverHostConfig.ts";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createShortId } from "../../../shared/utils/text.ts";
@@ -30,7 +30,7 @@ import { useSession } from "../../../services/sync/Session.ts";
 import { useRouter } from "next/router";
 import { useExitIntent } from "use-exit-intent";
 import { useTheme } from "../../../application/useTheme.ts";
-import { useHostedUser } from "../../account/HostedUserProvider.jsx";
+import { useHostedUser } from "../../account/HostedUserProvider.tsx";
 import { useUserCharacters } from "../../agents/useUserCharacters.ts";
 import { useWorkspaceDialogState } from "./useWorkspaceDialogState.ts";
 import { useWorkspaceSession } from "./useWorkspaceSession.ts";
@@ -42,7 +42,7 @@ export function useChatWorkspaceView() {
   const initialChatIdRef = useRef(createShortId());
   const chatStoreRef = useRef(chatStorage);
   const temporaryChatStoreRef = useRef(temporaryChatStore);
-  const getChatStore = (chatController: any) =>
+  const getChatStore = (chatController: string) =>
     temporaryChatStoreRef.current.has(chatController)
       ? temporaryChatStoreRef.current
       : chatStoreRef.current;
@@ -56,12 +56,12 @@ export function useChatWorkspaceView() {
   const [lastOpenedChatID, setLastOpenedChatID] = useLastOpenedChatID();
   const [reopenPreviousChat] = useReopenPreviousChat(false);
   const [chatID, setChatID] = useState(initialChatIdRef.current);
-  const [chats, setChats] = useState<any[]>([]);
+  const [chats, setChats] = useState<Chat[]>([]);
   const [licenseKey, setLicenseKey] = useLicenseKey("");
   const [licenseVerified, setLicenseVerified] = useState(
     (!!serverHostConfig!.managed && !!serverHostConfig!.licenseToken) || null,
   );
-  const [initialType, setInitialType] = useState<any>(null);
+  const [initialType, setInitialType] = useState<string | null>(null);
   const [sharedLinksKey, setSharedLinksKey] = useState(0);
   const [lastLicenseReminderAt, setLastLicenseReminderAt] = useState(0);
   const [hostConfig, setHostConfig] = useState(
@@ -71,7 +71,7 @@ export function useChatWorkspaceView() {
   );
   const [showNotification, setShowNotification] = useState(false);
   const [licensePayload, setLicensePayload] = useState<any>(null);
-  const [licenseError, setLicenseError] = useState<any>(null);
+  const [licenseError, setLicenseError] = useState<string | null>(null);
   const [cloudStorageExceededData, setCloudStorageExceededData] = useState<any>(null);
   const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
   const [defaultEditingIndex, setDefaultEditingIndex] = useState(-1);
@@ -94,7 +94,7 @@ export function useChatWorkspaceView() {
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
   const mountedChatsRef = useRef<Record<string, any>>({});
   const [hasOpenedInitialChat, setHasOpenedInitialChat] = useState(false);
-  const [initialGithubUrl, setInitialGithubUrl] = useState<any>(null);
+  const [initialGithubUrl, setInitialGithubUrl] = useState<string | null>(null);
   const router = useRouter();
   const query = router.query;
   const [importedData, setImportedData] = useState<any>(null);
@@ -112,11 +112,11 @@ export function useChatWorkspaceView() {
   const [chatUniqeTags, setChatUniqeTags] = useChatUniqueTags([]);
   const [areThirdPartyCookiesBlocked, setAreThirdPartyCookiesBlocked] = useState(false);
   const [isInsecureOrigin, setIsInsecureOrigin] = useState(false);
-  const [plugin, setPlugin] = useState<any>(null);
+  const [plugin, setPlugin] = useState<Plugin | null>(null);
   const [extensionURLs] = useExtensionURLs([]);
-  const [target, setTarget] = useState<any>(null);
+  const [target, setTarget] = useState<string | null>(null);
   const openAccountSecurity = useCallback(
-    (nextOpen: any) => setTarget(nextOpen ? "security" : null),
+    (nextOpen: boolean) => setTarget(nextOpen ? "security" : null),
     [],
   );
   const [autoArchiveOldChats] = useAutoArchiveOldChats("");
@@ -134,7 +134,7 @@ export function useChatWorkspaceView() {
   const isInitialSyncPending =
     isManagedSignedInUser && !!cloudTokenPayload?.user && !hasSyncedBefore && !isInitialSyncDone;
   const [decryptPassword, setDecryptPassword] = useState("");
-  const [character, setCharacter] = useState<any>(null);
+  const [character, setCharacter] = useState<Agent | null>(null);
   const [userCharacters] = useUserCharacters(null);
   const systemCharacters = useMemo(
     () => hostConfig.systemCharacters || [],
@@ -143,7 +143,7 @@ export function useChatWorkspaceView() {
   const [currentTab, setCurrentTab] = useState("chat");
   const [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false);
   const [currentOpenProjectSettingsPopup, setCurrentOpenProjectSettingsPopup] = useState<any>(null);
-  const [chatIDToShare, setChatIDToShare] = useState<any>(null);
+  const [chatIDToShare, setChatIDToShare] = useState<string | null>(null);
   const findCharacterByID = useCallback(
     (agent: Agent) =>
       [...(userCharacters || []), ...(systemCharacters || [])].find((item) => item.id === agent),
@@ -156,7 +156,7 @@ export function useChatWorkspaceView() {
   const [showFirstMsgTooltip, setShowFirstMsgTooltip] = useState(false);
   const [initialChatSystemMessage, setInitialChatSystemMessage] = useState("");
   const [isForkingChat, setIsForkingChat] = useState(false);
-  const [forkError, setForkError] = useState<any>(null);
+  const [forkError, setForkError] = useState<string | null>(null);
   const workspaceSession = useWorkspaceSession({
     ...dialogs,
     autoArchiveOldChats,

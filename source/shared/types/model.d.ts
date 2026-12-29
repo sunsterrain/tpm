@@ -111,6 +111,15 @@ export interface Model extends ModelCapabilities {
   availableSoon?: boolean;
   useTypingMindProxy?: boolean;
   expireTypingMindProxyAt?: DateValue;
+  capabilitiesAutoCheck?: any;
+  connectionParams?: any;
+  description?: string;
+  endpoint?: string;
+  headerRows?: any[];
+  installed?: boolean;
+  pricePerMillionTokens?: Partial<TokenPrice>;
+  system?: boolean;
+  useProxy?: boolean;
 }
 
 /** A model the user added, saved by features/models/customModel/saveCustomModel.ts. */
@@ -131,6 +140,10 @@ export interface CustomModel extends ModelCapabilities {
   capabilitiesAutoCheck?: boolean;
   pricePerMillionTokens?: Partial<TokenPrice>;
   createdAt?: DateValue;
+  /** Send requests through TypingMind's proxy until the given time. */
+  useTypingMindProxy?: boolean;
+  expireTypingMindProxyAt?: number | null;
+  useProxy?: boolean;
 }
 
 /** The part of a model that is copied onto a chat, so the chat still shows it after the model is gone. */

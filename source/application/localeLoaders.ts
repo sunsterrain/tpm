@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import { registerLocaleMessages } from "./appProvidersHelpers.ts";
 
-export const localeLoaders = {
+export const localeLoaders: Record<string, any> = {
   de: dynamic(
     () =>
       import("../i18n/messages/GermanFormalTranslations.ts")

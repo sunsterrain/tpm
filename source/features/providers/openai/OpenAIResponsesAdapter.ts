@@ -1,3 +1,4 @@
+import type { ProviderTool } from "../../../shared/types";
 import type { Message, Model } from "../../../shared/types";
 import { getMessageText } from "../../chat/conversation/messageText.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
@@ -58,40 +59,40 @@ export async function requestOpenAIResponsesCompletion({
   runInBackground = false,
 }: {
   endpoint?: string;
-  model?: any;
+  model?: string;
   modelInfo?: Model;
-  temperature?: any;
+  temperature?: number | null | undefined;
   reasoningEffort?: string;
   presencePenalty?: any;
   frequencyPenalty?: any;
-  extraModelParamsEnabled?: any;
-  extraModelParamsJSON?: any;
-  topP?: any;
+  extraModelParamsEnabled?: boolean;
+  extraModelParamsJSON?: string;
+  topP?: number | null | undefined;
   maxTokens?: number;
   parameterDefinitions?: any[];
   contextLimit?: number;
-  contextLengthOverride?: any;
+  contextLengthOverride?: boolean;
   signal?: AbortSignal;
-  stream?: any;
+  stream?: boolean;
   messages?: Message[];
-  functions?: any;
-  providerTools?: any;
-  providerToolDefinitions?: any[];
+  functions?: any[];
+  providerTools?: any[];
+  providerToolDefinitions?: ProviderTool[];
   extras?: Record<string, any>;
   headers?: Record<string, any>;
-  onStreamStarted?: (...args: any[]) => any;
-  onStreamTextChunk?: (...args: any[]) => any;
-  onModelUnavailable?: (...args: any[]) => any;
+  onStreamStarted?: (payload: Record<string, any>) => void;
+  onStreamTextChunk?: (payload: Record<string, any>) => void;
+  onModelUnavailable?: () => void;
   onContextSkipped?: (...args: any[]) => any;
   onFreeMessagesCountChanged?: (...args: any[]) => any;
-  onAborted?: (...args: any[]) => any;
-  onStreamError?: (...args: any[]) => any;
+  onAborted?: () => void;
+  onStreamError?: (payload: Record<string, any>) => void;
   onRequestPrepared?: (...args: any[]) => any;
-  cacheController?: any;
+  cacheController?: (value: any) => any;
   blobStorageController?: any;
-  promptCachingEnabled?: any;
+  promptCachingEnabled?: boolean | null | undefined;
   thinkingOptions?: Record<string, any>;
-  runInBackground?: any;
+  runInBackground?: boolean;
 } = {}) {
   let response;
   let requestInput: any;
@@ -128,7 +129,7 @@ export async function requestOpenAIResponsesCompletion({
       error: error.message,
     };
   }
-  const usesFlexTier = runInBackground && ["o3", "o4-mini"].includes(model);
+  const usesFlexTier = runInBackground && ["o3", "o4-mini"].includes(model!);
   const shouldRunInBackground =
     runInBackground || providerTools?.includes("PROVIDER_CODE_EXECUTION");
   const supportsEncryptedReasoning = model !== "gpt-5-chat-latest";

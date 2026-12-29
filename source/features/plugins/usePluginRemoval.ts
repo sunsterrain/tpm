@@ -16,7 +16,7 @@ const omitPlugins =
     plugins
       .flatMap((plugin: Plugin) => [plugin.id, plugin.uuid])
       .filter(Boolean)
-      .forEach((pluginKey: any) => {
+      .forEach((pluginKey) => {
         delete remaining[pluginKey];
       });
     return remaining;
@@ -32,8 +32,8 @@ export function usePluginRemoval() {
 
   return async ({ pluginUUIDs, plugins }: { pluginUUIDs: string[]; plugins: Plugin[] }) => {
     await deleteSkillPluginBlobsForPlugins({ plugins });
-    setUserMcpConnections((connections: any) =>
-      connections.filter((connection: any) => !pluginUUIDs.includes(connection.id)),
+    setUserMcpConnections((connections: any[]) =>
+      connections.filter((connection) => !pluginUUIDs.includes(connection.id)),
     );
     setInstalledPlugins((installedPlugins: Plugin[]) =>
       installedPlugins.filter((plugin: Plugin) => !pluginUUIDs.includes(plugin.uuid)),
@@ -42,6 +42,6 @@ export function usePluginRemoval() {
       setUserPluginSettings(omitPlugins(plugins));
       setEnabledPluginsMap(omitPlugins(plugins));
     }
-    setDeletedPluginIDs((deletedPluginIDs: any[] = []) => [...deletedPluginIDs, ...pluginUUIDs]);
+    setDeletedPluginIDs((deletedPluginIDs: string[] = []) => [...deletedPluginIDs, ...pluginUUIDs]);
   };
 }

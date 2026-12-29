@@ -8,14 +8,14 @@ export function subscribeToSyncEvents({
   syncEventRef,
   syncInitiatedOnDevice,
 }: {
-  isFirstMessageLink: (...args: any[]) => any;
-  refreshChats: (...args: any[]) => any;
+  isFirstMessageLink: () => any;
+  refreshChats: () => any;
   mountedChatsRef: { current: any };
   verifyLicenseKeyRef: { current: any };
-  setIsSyncScreenOpen: (value: any) => void;
-  setIsInitialSyncDone: (value: any) => void;
+  setIsSyncScreenOpen: (value: boolean) => void;
+  setIsInitialSyncDone: (value: boolean) => void;
   syncEventRef: { current: any };
-  syncInitiatedOnDevice: any;
+  syncInitiatedOnDevice: boolean;
 }) {
   const syncEvents = syncEventRef.current;
   const handleSyncStarted = () => {

@@ -15,13 +15,13 @@ export async function runPlugin({
   timeout,
 }: {
   id: string;
-  name: any;
+  name: string;
   code: string;
-  params: any;
+  params: string;
   userSettings: Partial<UserSettings>;
   authorizedResources: any;
   networkAccess?: boolean;
-  session: any;
+  session: { runtime: any; id: string };
   timeout: number;
 }) {
   const runID = id || name;

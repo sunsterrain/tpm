@@ -1,3 +1,5 @@
+import type { Translate } from "../../../shared/types";
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { saveCustomModel } from "./saveCustomModel.ts";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
@@ -55,57 +57,64 @@ export function createCustomModelSaving({
   capabilitiesAutoCheck,
   testResponse,
 }: {
-  _: any;
-  setModelTitle: (value: any) => void;
-  getParameterGroup: (...args: any[]) => any;
-  hasAWSCredentials: any;
-  modelTitle: any;
+  _: Translate;
+  setModelTitle: Dispatch<any>;
+  getParameterGroup: (apiType: string) => any;
+  hasAWSCredentials: (customModelInfo: any[]) => void;
+  modelTitle: string;
   isAutoCheckInitiallyOn: boolean;
   isExistingModel: boolean;
-  onAdd: (...args: any[]) => any;
-  onClose: (...args: any[]) => any;
-  onUpdate: (...args: any[]) => any;
-  setUsesTypingMindProxy: (value: any) => void;
-  setCapabilitiesAutoCheck: (value: any) => void;
-  setModelPricingEntry: (value: any) => void;
-  setIconUrl: (value: any) => void;
-  setCustomModelID: (value: any) => void;
-  setExternalImageURLSupported: (value: any) => void;
-  setProxyExpiryHours: (value: any) => void;
-  setEndpoint: (value: any) => void;
-  setSupportedParameters: (value: any) => void;
-  setApiType: (value: any) => void;
-  setUseProxy: (value: any) => void;
-  setFilteredHeaderRows: (value: any) => void;
-  setBodyRows: (value: any) => void;
-  setErrorMessage: (value: any) => void;
-  setCustomModelDescription: (value: any) => void;
-  setContextLength: (value: any) => void;
-  setModelID: (value: any) => void;
+  onAdd: () => void;
+  onClose: () => void;
+  onUpdate: (changes: Record<string, any>) => void;
+  setUsesTypingMindProxy: Dispatch<any>;
+  setCapabilitiesAutoCheck: Dispatch<any>;
+  setModelPricingEntry: Dispatch<
+    SetStateAction<{
+      prompt: string;
+      completion: string;
+      cache_creation: string;
+      cache_read: string;
+    }>
+  >;
+  setIconUrl: Dispatch<any>;
+  setCustomModelID: Dispatch<any>;
+  setExternalImageURLSupported: Dispatch<any>;
+  setProxyExpiryHours: Dispatch<SetStateAction<number | null>>;
+  setEndpoint: Dispatch<any>;
+  setSupportedParameters: Dispatch<any>;
+  setApiType: Dispatch<any>;
+  setUseProxy: Dispatch<any>;
+  setFilteredHeaderRows: Dispatch<any>;
+  setBodyRows: Dispatch<any>;
+  setErrorMessage: Dispatch<SetStateAction<string>>;
+  setCustomModelDescription: Dispatch<any>;
+  setContextLength: Dispatch<any>;
+  setModelID: Dispatch<any>;
   entryMethodID: string;
-  endpoint: any;
+  endpoint: string;
   apiType: string;
   modelID: string;
-  setLocked: (value: any) => void;
+  setLocked: (value: boolean) => void;
   i18n: I18n;
-  handleImportModelJson: (...args: any[]) => any;
+  handleImportModelJson: () => Promise<Record<string, any>>;
   handleProbeModelCapabilities: (...args: any[]) => any;
   divRef: { current: any };
-  setTestResponse: (value: any) => void;
-  setVisionSupported: (value: any) => void;
-  setPdfSupported: (value: any) => void;
-  setSystemMessageSupported: (value: any) => void;
-  setStreamOutputSupported: (value: any) => void;
-  setThinkingSupported: (value: any) => void;
-  setPromptCachingSupported: (value: any) => void;
-  setProviderTools: (value: any) => void;
-  setPluginSupported: (value: any) => void;
-  setSelectedTabID: (value: any) => void;
-  customModelTestingOptions: any;
-  capabilitiesAutoCheck: any;
-  testResponse: any;
+  setTestResponse: Dispatch<SetStateAction<{ status: string; result: null }>>;
+  setVisionSupported: Dispatch<any>;
+  setPdfSupported: Dispatch<any>;
+  setSystemMessageSupported: Dispatch<any>;
+  setStreamOutputSupported: Dispatch<any>;
+  setThinkingSupported: Dispatch<any>;
+  setPromptCachingSupported: Dispatch<any>;
+  setProviderTools: Dispatch<any>;
+  setPluginSupported: Dispatch<any>;
+  setSelectedTabID: Dispatch<SetStateAction<string>>;
+  customModelTestingOptions: Record<string, any>;
+  capabilitiesAutoCheck: boolean;
+  testResponse: { status: string; result: null };
 }) {
-  const handleSaveCustomModel = (customModelTestingOptions: any) =>
+  const handleSaveCustomModel = (customModelTestingOptions: Record<string, any>) =>
     saveCustomModel(
       {
         _,
@@ -143,14 +152,14 @@ export function createCustomModelSaving({
       customModelTestingOptions,
     );
   // Locks the form while a save runs and shows the message of anything that goes wrong.
-  const runLockedSave = async (save: any) => {
+  const runLockedSave = async (save: () => void) => {
     setLocked(true);
     setErrorMessage("");
     try {
       await save();
     } catch (error: any) {
       console.error(error);
-      setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
+      setErrorMessage(error.message || i18n._(somethingWentWrongMessage as any));
     } finally {
       setLocked(false);
     }

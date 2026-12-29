@@ -4,12 +4,12 @@ import { useKeyboardShortcuts } from "../settings/appPreferences.ts";
 
 export function useShortcutRenderer() {
   const [keyboardShortcuts] = useKeyboardShortcuts(defaultKeyboardShortcuts);
-  const shortcuts = {
+  const shortcuts: Record<string, string> = {
     ...defaultKeyboardShortcuts,
     ...keyboardShortcuts,
   };
   return {
-    renderShortcut: (shortcutName: any) => {
+    renderShortcut: (shortcutName: string) => {
       let modifierKey = "mod";
       if (!["search", "sidebar"].includes(shortcutName)) {
         modifierKey += "+alt";

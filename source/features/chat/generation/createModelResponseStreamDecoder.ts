@@ -3,7 +3,7 @@ import { completesStream } from "./ModelResponse.ts";
 
 export function createModelResponseStreamDecoder() {
   let lastValue: any = null;
-  return (streamEvent: any) => {
+  return (streamEvent: { event: any; data: any[] }) => {
     if (Array.isArray(streamEvent)) {
       if (
         streamEvent.length !== 2 ||

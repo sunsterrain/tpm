@@ -12,10 +12,10 @@ export function useModelSettings({
   setSelectedModelIDs,
   focusTextInput,
 }: {
-  dialog: any;
-  selectModel: any;
-  setSelectedModelIDs: (value: any) => void;
-  focusTextInput: (...args: any[]) => any;
+  dialog: { isOpen: boolean; setOpen: (nextOpen: boolean) => void };
+  selectModel: (fallbackModel: string) => void;
+  setSelectedModelIDs: (value: string[]) => void;
+  focusTextInput: (forceFocus?: boolean | undefined) => void;
 }) {
   const { isOpen, setOpen } = dialog;
   const openModelSettings = useCallback(() => {

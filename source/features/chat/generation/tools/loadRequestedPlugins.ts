@@ -1,5 +1,9 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 /** Loads the plugins switched on for this chat. Reports an error and returns null when one is disabled or missing. */
-export async function loadRequestedPlugins(generator: any, pluginUUIDs: string[]) {
+export async function loadRequestedPlugins(
+  generator: ModelResponseGenerator,
+  pluginUUIDs: string[],
+) {
   const requestedPlugins = await Promise.all(
     pluginUUIDs.map(async (pluginUUID: string) => await generator.getPluginByUUID(pluginUUID)),
   );

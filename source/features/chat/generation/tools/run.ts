@@ -14,6 +14,7 @@ import {
 } from "../ModelResponse.ts";
 import { getTrainingDataQuery } from "../../../knowledge/knowledgeSources.ts";
 import { getToolCallsFromMessage } from "../../conversation/messages.ts";
+import type { MemorySettings } from "../../../../shared/types";
 
 export async function run(
   this: any,
@@ -37,7 +38,7 @@ export async function run(
     pluginDeadlineAt,
     enableEnhancedRendering = true,
   }: {
-    model?: any;
+    model?: string | null | undefined;
     agentID?: string;
     pluginUUIDs?: string[];
     historyMessages?: any;
@@ -50,10 +51,10 @@ export async function run(
     queueDelaySeconds?: number;
     enableKnowledgeBase?: boolean;
     knowledgeBaseOnlyForAgents?: boolean;
-    memorySettings?: any;
+    memorySettings?: MemorySettings | null;
     runInBackground?: (...args: any[]) => any;
     timezoneOffset?: any;
-    pluginDeadlineAt?: any;
+    pluginDeadlineAt?: string | number | Date;
     enableEnhancedRendering?: boolean;
   } = {},
 ) {

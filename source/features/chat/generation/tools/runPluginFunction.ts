@@ -1,3 +1,4 @@
+import type { FunctionSpec } from "../../../../shared/types";
 import type { Agent, Plugin, PluginFunction } from "../../../../shared/types";
 import { getPasswordVariableNames } from "../../../plugins/Toolbox.ts";
 import { hasRequiredPluginSettings } from "../../../plugins/pluginDefinitions.ts";
@@ -32,7 +33,7 @@ async function runHTTPPlugin(
   }: {
     plugin: Plugin;
     targetPluginFunction: PluginFunction;
-    params: any;
+    params: string;
     pluginSettingValues: any;
     pluginVariables: any;
   },
@@ -54,7 +55,7 @@ async function runHTTPPlugin(
       merge(JSON.parse(params), pluginVariables),
       {
         passwordVariableNames: getPasswordVariableNames(plugin.userSettings),
-        preRunCheck: async (request: any) => {
+        preRunCheck: async (request) => {
           if (!(await isPublicUrl(request.url))) {
             console.error("error checking endpoint run plugins", ToolboxPayloads(request.url));
             throw Error("Invalid endpoint");
@@ -90,8 +91,8 @@ async function runConnectorMCPPlugin(
   }: {
     callID: string;
     plugin: Plugin;
-    targetPluginFunction: any;
-    name: any;
+    targetPluginFunction: { mcpDetails: any };
+    name: string;
     params: Record<string, any>;
     contextVariables: Record<string, any>;
     oauthToken: any;
@@ -141,7 +142,7 @@ async function runRemoteMCPPlugin(
     callID: string;
     plugin: Plugin;
     targetPluginFunction: any;
-    name: any;
+    name: string;
     params: Record<string, any>;
   },
 ) {
@@ -190,11 +191,11 @@ async function runCodePlugin(
   }: {
     callID: string;
     plugin: Plugin;
-    targetPluginFunction: any;
-    params: any;
+    targetPluginFunction: { openaiSpec: FunctionSpec; code: any; networkAccess?: boolean };
+    params: string;
     agent: Agent;
     pluginVariables: any;
-    resources: any;
+    resources: { lastUserMessage: any; previousRunOutput: any };
   },
 ) {
   const { openaiSpec, code, networkAccess = true } = targetPluginFunction;

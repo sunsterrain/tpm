@@ -1,3 +1,4 @@
+import type { Model } from "../../shared/types";
 import { useCallback, useMemo } from "react";
 import {
   getSelectedModels,
@@ -20,13 +21,13 @@ export function useModelSelection({
   focusTextInput,
 }: {
   selectedModelIDs: string[];
-  getModelInfo: (...args: any[]) => any;
-  needsDefaultModel: any;
-  selectModel: any;
-  setSelectedModelIDs: (value: any) => void;
+  getModelInfo: (modelID: string) => Model | undefined;
+  needsDefaultModel: boolean;
+  selectModel: (fallbackModel: string) => void;
+  setSelectedModelIDs: (value: string[]) => void;
   setUserInstalledModelIDs: (value: any) => void;
-  setDefaultModel: (value: any) => void;
-  focusTextInput: (...args: any[]) => any;
+  setDefaultModel: (value: string | string[]) => void;
+  focusTextInput: (forceFocus?: boolean | undefined) => void;
 }) {
   const responseModels = useMemo(
     () => getSelectedModels(selectedModelIDs, getModelInfo),
@@ -37,10 +38,10 @@ export function useModelSelection({
     [responseModels],
   );
   const handleModelsSelected = useCallback(
-    (requestedModelIDs: any) => {
+    (requestedModelIDs: string[]) => {
       const modelIDs = keepKnownModelIDs(requestedModelIDs, getModelInfo);
       if (!modelIDs.length) return;
-      setUserInstalledModelIDs((installedModelIDs: any) =>
+      setUserInstalledModelIDs((installedModelIDs: boolean) =>
         installModelIDs(installedModelIDs, modelIDs),
       );
       setSelectedModelIDs(modelIDs);

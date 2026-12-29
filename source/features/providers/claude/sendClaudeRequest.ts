@@ -9,12 +9,12 @@ export async function sendClaudeRequest({
   signal,
   customLLMDependencies,
 }: {
-  endpoint: any;
+  endpoint: string | URL | undefined;
   headers: Record<string, any>;
-  requestHeaders: any;
+  requestHeaders: HeadersInit;
   body: any;
-  signal: any;
-  customLLMDependencies: any;
+  signal: AbortSignal | undefined;
+  customLLMDependencies: Record<string, any>;
 }) {
   if (endpoint === "tm_internal_bedrock_sdk://") {
     const { getBedrockClaudeResponse } =
@@ -43,7 +43,7 @@ export async function sendClaudeRequest({
       );
   } else {
     try {
-      return await fetchUrl(endpoint, {
+      return await fetchUrl(endpoint!, {
         method: "POST",
         signal,
         headers: requestHeaders,

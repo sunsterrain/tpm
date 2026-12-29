@@ -7,7 +7,7 @@ import { getBlobAsDataURL, getBlobAsFile } from "../../../services/storage/ChatS
 import { useInstalledPlugins } from "../../plugins/useInstalledPlugins.ts";
 import { useProviders } from "../../providers/useProviders.ts";
 import { useInstalledModels } from "../../models/useInstalledModels.ts";
-import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
+import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
 import { useServerHostConfig } from "../../../services/api/serverHostConfig.ts";
 import { useFileUploader } from "./useFileUploader.ts";
 import { useMemo, useCallback } from "react";
@@ -39,9 +39,12 @@ export const useGenerator = () => {
       chatID?: string;
       plugins?: Plugin[];
       pluginsUserSettings?: Record<string, any>;
-      getChatAttachmentRegistry?: (...args: any[]) => any;
+      getChatAttachmentRegistry?: () => any;
       saveChatAttachments?: (...args: any[]) => any;
-      getProviderWithSettingsByID?: any;
+      getProviderWithSettingsByID?: (
+        providerID: string,
+        settingOverrides: { chatID: string },
+      ) => void;
     } = {}) => {
       const uuid = uuidv4();
       return usesServerKeys
@@ -68,7 +71,7 @@ export const useGenerator = () => {
             saveChatAttachments,
             getSystemPrompt: () => "",
             getModelByID: (modelID: string) => getModelInfo(modelID),
-            getProviderWithSettingsByID: (ownProviderID: any) =>
+            getProviderWithSettingsByID: (ownProviderID: string) =>
               lookUpProvider(ownProviderID, {
                 chatID: chatID || uuid,
               }),
@@ -77,7 +80,7 @@ export const useGenerator = () => {
             }),
             getPluginByUUID: (pluginUUID: string) =>
               plugins.find((plugin) => plugin.uuid === pluginUUID) ||
-              items.find((item: any) => item.uuid === pluginUUID && isSkillPlugin(item)),
+              items!.find((item) => item.uuid === pluginUUID && isSkillPlugin(item)),
             loadSkillResource: loadSkillResourceFromLocalBlob,
             ...(plugins.length
               ? {

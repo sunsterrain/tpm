@@ -1,4 +1,4 @@
-import { messageActions } from "./chatActions.jsx";
+import { messageActions } from "./chatActions.tsx";
 
 const defaultChatFeatures: Record<string, any> = {
   navBar: true,
@@ -93,14 +93,14 @@ const defaultChatFeatures: Record<string, any> = {
   useMemory: true,
 };
 
-export const isChatFeatureEnabled = (text: string, chatFeatures: any): any => {
+export const isChatFeatureEnabled = (text: string, chatFeatures: Record<string, any> | null | undefined): boolean => {
   const [featureName, subFeatureName] = text.split(".");
   const chatFeature = subFeatureName
     ? (chatFeatures?.[featureName]?.[subFeatureName] ??
       defaultChatFeatures[featureName]?.[subFeatureName])
     : (chatFeatures?.[featureName] ?? defaultChatFeatures[featureName]);
   return typeof chatFeature == "object"
-    ? Object.keys(chatFeature).some((chatFeatureKey): any =>
+    ? Object.keys(chatFeature).some((chatFeatureKey) =>
         isChatFeatureEnabled(`${text}.${chatFeatureKey}`, chatFeatures),
       )
     : !!chatFeature;

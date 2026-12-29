@@ -12,9 +12,9 @@ function getThinkingBudget({
   maxTokens,
   modelInfo,
 }: {
-  reasoningEffort: string;
+  reasoningEffort: string | undefined;
   maxTokens: any;
-  modelInfo: Model;
+  modelInfo: any;
 }) {
   const effortRatio = reasoningEffort ? REASONING_EFFORT_RATIOS[reasoningEffort] : 0;
   if (effortRatio === 0) return 0;
@@ -80,25 +80,25 @@ export function buildGeminiBody({
   imageSize,
   parameterDefinitions,
 }: {
-  modelInfo: any;
-  systemInstructionOrNone: any;
-  contents: any;
-  tools: any;
-  thinkingOptions: any;
-  safetySettings: any;
+  modelInfo: Model | undefined;
+  systemInstructionOrNone: { parts: { text: string | null | undefined }[] } | undefined;
+  contents: any[];
+  tools: any[] | undefined;
+  thinkingOptions: Record<string, any> | undefined;
+  safetySettings: ArrayLike<unknown> | Record<string, unknown> | undefined;
   parsedJson: any;
   extras: Record<string, any>;
-  temperature: any;
-  topP: any;
-  topK: any;
-  maxTokens: any;
-  reasoningEffort: any;
+  temperature: number | null | undefined;
+  topP: number | null | undefined;
+  topK: number | undefined;
+  maxTokens: number | undefined;
+  reasoningEffort: string | undefined;
   imageSize: any;
-  parameterDefinitions: any;
+  parameterDefinitions: any[];
 }) {
   const body = {
     system_instruction:
-      modelInfo.systemMessageSupported !== false ? systemInstructionOrNone : undefined,
+      modelInfo!.systemMessageSupported !== false ? systemInstructionOrNone : undefined,
     contents,
     tools,
     toolConfig:
@@ -108,12 +108,12 @@ export function buildGeminiBody({
           }
         : undefined,
     generationConfig: {
-      ...(modelInfo.responseModalitiesSupported
+      ...(modelInfo!.responseModalitiesSupported
         ? {
             responseModalities: ["Text", "Image"],
           }
         : {}),
-      ...(modelInfo.thinkingSupported
+      ...(modelInfo!.thinkingSupported
         ? {
             thinkingConfig: {
               includeThoughts: !!thinkingOptions?.enabled,

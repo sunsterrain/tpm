@@ -7,4 +7,4 @@ export const formatFindInPageLabel = ({ pattern, url }: { pattern: any; url: str
 
 export const formatOpenLabel = (url: string) => `Open ${url}`;
 export const formatReadPageLabel = (url: string) => `Read page ${url}`;
-export const formatSearchLabel = (query: any) => `Search "${query}"`;
+export const formatSearchLabel = (query: string) => `Search "${query}"`;

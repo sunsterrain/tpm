@@ -1,13 +1,19 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message, Model, Provider } from "../../../../shared/types";
 /** Summarises the conversation when it no longer fits the context window. Returns the added summary message, or `shouldStop` when the reply cannot go on. */
 export async function summarizeContextIfNeeded(
-  generator: any,
+  generator: ModelResponseGenerator,
   {
     messages,
     effectiveModelInfo,
     providerInfo,
     characterID,
-  }: { messages: any; effectiveModelInfo: Model; providerInfo: Provider; characterID: string },
+  }: {
+    messages: Message[];
+    effectiveModelInfo: Model;
+    providerInfo: Provider;
+    characterID: string;
+  },
 ) {
   const contextSummarySettings = await generator.getContextSummarySettings?.();
   if (contextSummarySettings?.enabled ?? true) {

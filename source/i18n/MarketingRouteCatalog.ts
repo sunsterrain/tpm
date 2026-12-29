@@ -10,7 +10,7 @@ const OTHER_MARKETING_PATHS = [
 ];
 
 export const BUY_PATH = "/buy";
-export const getSaleBannerDismissedKey = (promotionId: any) =>
+export const getSaleBannerDismissedKey = (promotionId: string) =>
   `tm-sale-banner-dismissed:${promotionId}`;
 
 export const isMarketingRoute = (text: string) => {

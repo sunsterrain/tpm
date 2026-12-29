@@ -16,11 +16,11 @@ export async function runPluginSession({
   session,
 }: {
   id: string;
-  name: any;
+  name: string;
   untrustedCode: string;
-  networkAccess: any;
+  networkAccess: boolean;
   timeout?: number;
-  session: any;
+  session: { runtime: any; id: string };
 }) {
   const { runtime, id: sessionID } = session;
   if (

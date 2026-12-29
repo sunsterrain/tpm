@@ -7,9 +7,9 @@ export const applyModelParameters = ({
   parameterDefinitions,
   parameterTransformers,
 }: {
-  body: any;
+  body: Record<string, any>;
   modelParameters: any;
-  parameterDefinitions: any;
+  parameterDefinitions: any[];
   parameterTransformers?: any;
 }) => {
   const definitions = mergeByName(parameterDefinitions);
@@ -22,7 +22,7 @@ export const applyModelParameters = ({
         value: parameterDefinitionOption,
         parameterDefinition,
       }: {
-        value: any;
+        value: string;
         parameterDefinition: any;
       }) => {
         if (!parameterDefinition) return null;

@@ -5,7 +5,7 @@ import {
   OAuthClientRegistrationError,
   OAuthRefreshTokenError,
 } from "./oAuthClientHelpers.ts";
-import { McpConnectorClientNotInitializedError } from "./McpConnectorProvider.jsx";
+import { McpConnectorClientNotInitializedError } from "./McpConnectorProvider.tsx";
 import { toast } from "react-hot-toast";
 import { MCPClientError } from "../chat/generation/ModelResponse.ts";
 import { McpConnectorUpgradeRequiredError } from "./McpConnectorClient.ts";

@@ -8,11 +8,12 @@ import { createShortId } from "../../shared/utils/text.ts";
 import { SKILL_RESOURCE_TYPE } from "../../shared/constants/ApplicationConstants.ts";
 import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.ts";
 import { v4 as uuidv4 } from "uuid";
+import type { Folder, Prompt } from "../../shared/types";
 
 /** Gives every imported item a new id and points all references at the new ids. Changes `allData` in place. */
 export function giveImportedItemsNewIDs(
   allData: any,
-  { restoresAttachments }: { restoresAttachments: any },
+  { restoresAttachments }: { restoresAttachments: boolean },
 ) {
   const promptIDs = new Map<any, any>();
   const agentIDs = new Map<any, any>();
@@ -20,7 +21,7 @@ export function giveImportedItemsNewIDs(
   const pluginUUIDs = new Map<any, any>();
   const pluginIDs = new Map<any, any>();
   const blobIDs = new Map<any, any>();
-  const getNewBlobID = (localBlobID: string, restoredBlobIDs: any) => {
+  const getNewBlobID = (localBlobID: string, restoredBlobIDs: Map<any, any>) => {
     if (!restoredBlobIDs.has(localBlobID)) {
       const restoredBlobID = uuidv4();
       restoredBlobIDs.set(localBlobID, restoredBlobID);
@@ -30,28 +31,28 @@ export function giveImportedItemsNewIDs(
     }
     return restoredBlobIDs.get(localBlobID);
   };
-  allData.userPrompts?.forEach((userPrompt: any) => {
+  allData.userPrompts?.forEach((userPrompt: Prompt) => {
     const newPromptID = "pr-" + uuidv4();
     promptIDs.set(userPrompt.id, newPromptID);
     userPrompt.id = newPromptID;
     userPrompt.syncedAt = null;
     delete userPrompt.deletedAt;
   });
-  (allData.userCharacters || []).forEach((userCharacter: any) => {
+  (allData.userCharacters || []).forEach((userCharacter: Agent) => {
     const newAgentID = "a-" + uuidv4();
     agentIDs.set(userCharacter.id, newAgentID);
     userCharacter.id = newAgentID;
     userCharacter.syncedAt = null;
     delete userCharacter.deletedAt;
   });
-  allData.folders?.forEach((folder: any) => {
+  allData.folders?.forEach((folder: Folder) => {
     const newFolderID = uuidv4();
     folderIDs.set(folder.id, newFolderID);
     folder.id = newFolderID;
     folder.syncedAt = null;
     delete folder.deletedAt;
   });
-  allData.installedPlugins?.forEach((installedPlugin: any) => {
+  allData.installedPlugins?.forEach((installedPlugin: Plugin) => {
     const newPluginUUID = uuidv4();
     pluginUUIDs.set(installedPlugin.uuid, newPluginUUID);
     pluginIDs.set(installedPlugin.id, newPluginUUID);
@@ -94,7 +95,7 @@ export function giveImportedItemsNewIDs(
       });
     }
   });
-  allData.folders?.forEach((folder: any) => {
+  allData.folders?.forEach((folder: Folder) => {
     folder.parentID = folderIDs.get(folder.parentID) || folder.parentID;
     if (folder.settings?.assignedAgentID) {
       folder.settings.assignedAgentID =
@@ -142,11 +143,11 @@ function giveChatNewIDs(
     getNewBlobID,
     restoresAttachments,
   }: {
-    agentIDs: any;
-    folderIDs: any;
-    pluginUUIDs: any;
-    getNewBlobID: any;
-    restoresAttachments: any;
+    agentIDs: Map<any, any>;
+    folderIDs: Map<any, any>;
+    pluginUUIDs: Map<any, any>;
+    getNewBlobID: (localBlobID: string, restoredBlobIDs: Map<any, any>) => any;
+    restoresAttachments: boolean;
   },
 ) {
   const shortId = createShortId();

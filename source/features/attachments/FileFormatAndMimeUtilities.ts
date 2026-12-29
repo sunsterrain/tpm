@@ -68,7 +68,8 @@ const LANGUAGE_BY_EXTENSION: Record<string, any> = {
   tex: "latex",
 };
 
-const getCodeLanguage = (fileExtension: any) => LANGUAGE_BY_EXTENSION[fileExtension] || null;
+const getCodeLanguage = (fileExtension: string | null) =>
+  LANGUAGE_BY_EXTENSION[fileExtension!] || null;
 export const DOCUMENT_FILE_FORMAT = Object.freeze({
   TEXT: "text",
   PDF: "pdf",
@@ -140,14 +141,20 @@ export const getFileFormatFromMimeType = (text: string) => {
 export const getFileExtension = (text: string) =>
   (typeof text == "string" ? text.match(/\.([a-z0-9]{1,12})$/i)?.[1]?.toLowerCase() : null) || null;
 
-export const detectFileFormat = ({ mimeType, name }: { mimeType: any; name: any }) => {
-  const fileFormatFromMimeType = getFileFormatFromMimeType(mimeType);
+export const detectFileFormat = ({
+  mimeType,
+  name,
+}: {
+  mimeType: string | undefined;
+  name: string | undefined;
+}) => {
+  const fileFormatFromMimeType = getFileFormatFromMimeType(mimeType!);
   if (fileFormatFromMimeType) return fileFormatFromMimeType;
-  const fileExtension = getFileExtension(name);
+  const fileExtension = getFileExtension(name!);
   return DOCUMENT_FORMATS.find((item) => item.extensions?.has(fileExtension!))?.fileFormat || null;
 };
 
-export const getFileFormat: any = (attachment: any) => {
+export const getFileFormat = (attachment: any) => {
   const { fileFormat, type, name } = attachment.metadata || {};
   return Object.values(DOCUMENT_FILE_FORMAT).includes(fileFormat) &&
     fileFormat !== DOCUMENT_FILE_FORMAT.TEXT
@@ -209,21 +216,33 @@ const IMAGE_MIME_TYPES = new Set([
 export const hasCodeExtension = (attachment: Attachment) =>
   getCodeLanguage(getFileExtension(attachment.metadata?.name!));
 
-function getMediaFileFormat({ extension, mimeType }: { extension: any; mimeType: string }) {
+function getMediaFileFormat({
+  extension,
+  mimeType,
+}: {
+  extension: string | null;
+  mimeType: string;
+}) {
   if (mimeType.startsWith("audio/")) return FILE_FORMAT.AUDIO;
   if (mimeType.startsWith("video/")) return FILE_FORMAT.VIDEO;
   if (mimeType && mimeType !== "application/octet-stream") return null;
-  if (AUDIO_EXTENSIONS.has(extension)) return FILE_FORMAT.AUDIO;
-  if (VIDEO_EXTENSIONS.has(extension)) return FILE_FORMAT.VIDEO;
+  if (AUDIO_EXTENSIONS.has(extension!)) return FILE_FORMAT.AUDIO;
+  if (VIDEO_EXTENSIONS.has(extension!)) return FILE_FORMAT.VIDEO;
   return null;
 }
 
-function getTextFileFormat({ extension, mimeType }: { extension: any; mimeType: string }) {
-  if (TABLE_EXTENSIONS.has(extension) || TABLE_MIME_TYPES.has(mimeType))
+function getTextFileFormat({
+  extension,
+  mimeType,
+}: {
+  extension: string | null;
+  mimeType: string;
+}) {
+  if (TABLE_EXTENSIONS.has(extension!) || TABLE_MIME_TYPES.has(mimeType))
     return FILE_FORMAT.SPREADSHEET;
-  if (MARKDOWN_EXTENSIONS.has(extension) || MARKDOWN_MIME_TYPES.has(mimeType))
+  if (MARKDOWN_EXTENSIONS.has(extension!) || MARKDOWN_MIME_TYPES.has(mimeType))
     return FILE_FORMAT.MARKDOWN;
-  if (HTML_EXTENSIONS.has(extension) || HTML_MIME_TYPES.has(mimeType)) return FILE_FORMAT.HTML;
+  if (HTML_EXTENSIONS.has(extension!) || HTML_MIME_TYPES.has(mimeType)) return FILE_FORMAT.HTML;
   if (getCodeLanguage(extension)) return FILE_FORMAT.CODE;
   return FILE_FORMAT.TEXT;
 }

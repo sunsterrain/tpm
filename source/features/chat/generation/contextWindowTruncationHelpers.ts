@@ -1,4 +1,4 @@
-import type { Message } from "../../../shared/types";
+import type { Message, ContentPart } from "../../../shared/types";
 export const isToolMessage = (message: Message) =>
   message?.role === "tool" || message?.role === "function";
 
@@ -11,12 +11,12 @@ export const getTextParts = (message: Message) =>
       ]
     : Array.isArray(message.content)
       ? message.content
-          .map((block: any, index: number) => ({
+          .map((block, index: number) => ({
             block,
             blockIndex: index,
           }))
-          .filter(({ block }: { block: any }) => block?.type === "text")
-          .map(({ block, blockIndex }: { block: any; blockIndex: any }) => ({
+          .filter(({ block }: { block: ContentPart }) => block?.type === "text")
+          .map(({ block, blockIndex }: { block: ContentPart; blockIndex: number }) => ({
             text: String(block.text ?? ""),
             blockIndex,
           }))

@@ -7,14 +7,14 @@ export function addExecutedToolCitations({
   citations,
 }: {
   message: Message;
-  citations: any;
+  citations: any[];
 }) {
   if (!message?.executed_tools)
     return {
       message,
       citations,
     };
-  const finishedMessage: any = {
+  const finishedMessage = {
     ...message,
   };
   const searchCitations = finishedMessage.executed_tools
@@ -55,10 +55,10 @@ export function separateCachedTokens(usage: any) {
 }
 
 /** Providers report sources as links, objects or `url_citation` parts; the chat shows a title and a link. */
-export function normalizeCitations(citations: any) {
+export function normalizeCitations(citations: any[]) {
   if (typeof citations?.[0] == "object") {
     citations = citations
-      .map((citation: any) =>
+      .map((citation) =>
         citation.url_citation?.url
           ? {
               title: citation.url_citation.title,
@@ -74,7 +74,7 @@ export function normalizeCitations(citations: any) {
       .filter(Boolean);
   }
   if (typeof citations?.[0] == "string") {
-    citations = citations.map((citation: any) => ({
+    citations = citations.map((citation) => ({
       title: citation,
       url: citation,
     }));
@@ -84,7 +84,7 @@ export function normalizeCitations(citations: any) {
 
 /** Long reasoning details are kept as a separate file, so the chat itself stays small. */
 export function moveLongReasoningDetailsToBlob(message: Message) {
-  const metaBlobs: any[] = [];
+  const metaBlobs = [];
   const json = JSON.stringify(message?.reasoning_details);
   if (message?.reasoning_details && json.length > ApplicationConstants) {
     const metaBlobID = uuidv4();

@@ -12,7 +12,7 @@ import {
   PROVIDER_TOOL_CALL_RESULT_TYPE,
 } from "../ProviderToolConstants.ts";
 
-function getLatestOutputItems(outputItems: any) {
+function getLatestOutputItems(outputItems: any[]) {
   if (!Array.isArray(outputItems)) return [];
   let lastUserMessageIndex = -1;
   outputItems.forEach((outputItem, index) => {
@@ -23,13 +23,17 @@ function getLatestOutputItems(outputItems: any) {
   return lastUserMessageIndex === -1 ? outputItems : outputItems.slice(lastUserMessageIndex + 1);
 }
 
-function extractGeminiProviderToolCalls({ processedResponse }: { processedResponse: any }) {
+function extractGeminiProviderToolCalls({
+  processedResponse,
+}: {
+  processedResponse: Record<string, any>;
+}) {
   if (!processedResponse || typeof processedResponse != "object") return null;
   const functionCalls = (
     Array.isArray(processedResponse.otherOutputs) ? processedResponse.otherOutputs : []
   )
-    .filter((otherOutput: any) => otherOutput?.type === "web_search_call")
-    .map((otherOutput: any, index: number) => {
+    .filter((otherOutput) => otherOutput?.type === "web_search_call")
+    .map((otherOutput, index: number) => {
       let formatSearchLabelResult;
       const id = typeof otherOutput?.id == "string" ? otherOutput.id : undefined;
       const type = otherOutput?.action?.type;
@@ -65,7 +69,7 @@ function extractGeminiProviderToolCalls({ processedResponse }: { processedRespon
     : null;
 }
 
-export const parseResponsesApiOutput: any = (buffer: any) => {
+export const parseResponsesApiOutput: any = (buffer: Record<string, any>) => {
   if (!Array.isArray(buffer?.output)) {
     console.warn("Invalid OpenAI response format:", buffer);
     return {
@@ -83,7 +87,7 @@ export const parseResponsesApiOutput: any = (buffer: any) => {
         text: contentPart.text || contentPart.refusal || "",
         ...(Array.isArray(contentPart.annotations) && contentPart.annotations.length
           ? {
-              textAnnotations: contentPart.annotations.map((annotation: any) =>
+              textAnnotations: contentPart.annotations.map((annotation) =>
                 annotation.type === "url_citation"
                   ? {
                       apiType: "openai",
@@ -119,7 +123,7 @@ export const parseResponsesApiOutput: any = (buffer: any) => {
       }));
     if (originalCall.type === "code_interpreter_call") {
       if (!originalCall || originalCall.type !== "code_interpreter_call") return [];
-      const toolCallBlocks: any[] = [];
+      const toolCallBlocks = [];
       toolCallBlocks.push({
         type: PROVIDER_TOOL_CALL_TYPE,
         id: originalCall.id,

@@ -47,8 +47,8 @@ export const getModelPrice = (usage: any) => {
     cache_read_input_tokens: any;
     thinking_tokens: any;
   }) => {
-    if (modelPricing[usage.model]?.costFunction) {
-      return modelPricing[usage.model].costFunction({
+    if (modelPricing[usage.model!]?.costFunction) {
+      return modelPricing[usage.model!].costFunction({
         promptTokens: prompt_tokens,
         completionTokens: completion_tokens,
         cacheCreationTokens: cache_creation_input_tokens,
@@ -65,7 +65,7 @@ export const getModelPrice = (usage: any) => {
       cache_creation = 0,
       cache_read = 0,
       extended_cache_creation = 0,
-    } = modelPricing[usage.model] || pricePerToken;
+    } = modelPricing[usage.model!] || pricePerToken;
     return (
       (prompt_tokens * prompt) / 1000 +
       (completion_tokens * completion) / 1000 +

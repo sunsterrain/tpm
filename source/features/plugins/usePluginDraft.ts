@@ -1,7 +1,8 @@
+import type { Dispatch } from "react";
 import type { I18n } from "@lingui/core";
-import type { Plugin } from "../../shared/types";
+import type { Plugin, Translate } from "../../shared/types";
 import { useState, useMemo, useCallback } from "react";
-import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { PluginValidationError } from "./pluginsHelpers.ts";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
@@ -23,15 +24,15 @@ export function usePluginDraft({
   setPreviewPlugin,
   setPreviewKey,
 }: {
-  plugin: any;
+  plugin: Plugin;
   tabID: string;
-  _: any;
-  onSaved: (...args: any[]) => any;
+  _: Translate;
+  onSaved: (event: any[]) => void;
   i18n: I18n;
-  extraHTTPActionVariables: any;
+  extraHTTPActionVariables: any[];
   previewPlugin: any;
-  setPreviewPlugin: (value: any) => void;
-  setPreviewKey: (value: any) => void;
+  setPreviewPlugin: Dispatch<any>;
+  setPreviewKey: (value: string) => void;
 }) {
   const [draftFunctions, setDraftFunctions] = useState(plugin.pluginFunctions || []);
   const [permissions, setPermissions] = useState(plugin.permissions || []);
@@ -51,8 +52,8 @@ export function usePluginDraft({
   const [sharedOAuthConnectionID, setSharedOAuthConnectionID] = useState(
     plugin.sharedOAuthConnectionID || null,
   );
-  const [error, setError] = useState<any>(null);
-  const [pluginFunctionID, setPluginFunctionID] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pluginFunctionID, setPluginFunctionID] = useState<string | null>(null);
   const [pluginJSON, setPluginJSON] = useState(plugin ? JSON.stringify(plugin, null, 2) : "");
   const { links } = useChatRuntimeContext().serverHostConfig || {};
   const resolvedFunctions = useMemo(
@@ -119,7 +120,7 @@ export function usePluginDraft({
     }
   };
   const additionalVariables = [
-    ...PluginImportAndValidation.parsedVariablesFromSpec(null, userSettingsJSON),
+    ...PluginImportAndValidation.parsedVariablesFromSpec(null as any, userSettingsJSON!),
     ...extraHTTPActionVariables,
     ...(draftAuthenticationType === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
   ];

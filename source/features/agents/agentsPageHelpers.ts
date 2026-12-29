@@ -11,7 +11,7 @@ export const nameUserGroupTags = ({
   orgUserGroups,
 }: {
   tags: string[];
-  orgUserGroups: any;
+  orgUserGroups: any[];
 }) =>
   (tags || []).map((tag: string) => {
     const options =
@@ -23,7 +23,7 @@ export const nameUserGroupTags = ({
     return {
       ...options,
       name:
-        orgUserGroups?.find((orgUserGroup: any) => orgUserGroup.id === options.id)?.title ||
+        orgUserGroups?.find((orgUserGroup) => orgUserGroup.id === options.id)?.title ||
         "(Deleted Group)",
     };
   });

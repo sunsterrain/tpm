@@ -1,5 +1,6 @@
 import type { Agent, Message, Plugin } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
+import type { Folder } from "../../../../shared/types";
 
 export function addModelResponse(
   {
@@ -20,10 +21,10 @@ export function addModelResponse(
     persistMessages: (...args: any[]) => any;
     createResponseGenerator: (...args: any[]) => any;
     getActiveModelParameters: (...args: any[]) => any;
-    getErrorMessage: (...args: any[]) => any;
+    getErrorMessage: (error: any) => string;
     chatController: any;
     chatID: string;
-    currentFolder: any;
+    currentFolder: Folder;
     enhancedRendering: boolean;
     fallbackCharacter: Agent;
     pluginsInUse: Plugin[];
@@ -39,8 +40,8 @@ export function addModelResponse(
     messages: [],
   };
   chatController.setLoading(true);
-  persistMessages((items: any) =>
-    items.map((item: any) =>
+  persistMessages((items: any[]) =>
+    items.map((item) =>
       item.uuid === messageUUID
         ? {
             ...item,
@@ -66,7 +67,7 @@ export function addModelResponse(
     messageUUID,
     getErrorMessage,
   });
-  const historyMessages: any[] = [];
+  const historyMessages = [];
   for (const message of messages) {
     if (message.uuid === messageUUID) break;
     historyMessages.push(message);
@@ -74,7 +75,7 @@ export function addModelResponse(
   responseGenerator.run({
     model: result.model,
     agentID: fallbackCharacter?.id,
-    pluginUUIDs: pluginsInUse.map((item: any) => item.uuid),
+    pluginUUIDs: pluginsInUse.map((item) => item.uuid),
     generationParams: activeModelParameters,
     historyMessages,
     contextVariables: {

@@ -46,7 +46,13 @@ function formatRelativeOrFullDate({
 }: {
   locale: string;
   date: DateValue | null | undefined;
-  elapsed: any;
+  elapsed: {
+    seconds: number;
+    minutes: number;
+    isToday: boolean;
+    isYesterday: boolean;
+    isThisYear: boolean;
+  };
 }) {
   const cachedFormatter = getCachedFormatter({
     Formatter: Intl.RelativeTimeFormat,

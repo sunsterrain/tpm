@@ -1,3 +1,4 @@
+import type { ProviderTool } from "../../../shared/types";
 import type { Model } from "../../../shared/types";
 import {
   resolveProviderTools,
@@ -21,23 +22,23 @@ export function buildOpenAIRequestBody({
   extraParameters,
   extras,
 }: {
-  endpoint: any;
-  model: any;
-  modelInfo: any;
+  endpoint: string | URL | undefined;
+  model: string | undefined;
+  modelInfo: Model | undefined;
   stream: any;
-  requestMessages: (...args: any[]) => any;
-  functions: any;
-  providerTools: any;
-  providerToolDefinitions: any;
-  modelParameters: any;
-  parameterDefinitions: any;
+  requestMessages: () => any;
+  functions: any[] | undefined;
+  providerTools: any[] | undefined;
+  providerToolDefinitions: ProviderTool[];
+  modelParameters: Record<string, any> | ArrayLike<any>;
+  parameterDefinitions: any[];
   extraParameters: any;
   extras: Record<string, any>;
 }) {
   const body = {
     model,
     stream,
-    ...(modelInfo.hasStreamUsageReport &&
+    ...(modelInfo!.hasStreamUsageReport &&
     stream &&
     endpoint === "https://api.openai.com/v1/chat/completions"
       ? {
@@ -55,7 +56,7 @@ export function buildOpenAIRequestBody({
               providerToolDefinitions,
               apiType: "openai",
             }),
-            ...(functions || []).map((item: any) => {
+            ...(functions || []).map((item) => {
               const { annotations, ...rest } = item;
               return {
                 type: "function",

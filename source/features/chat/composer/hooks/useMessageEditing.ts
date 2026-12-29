@@ -1,3 +1,4 @@
+import type { Composer, ComposerGuards, ComposerPage, ComposerSettings } from "../composerTypes.ts";
 import type { Message } from "../../../../shared/types";
 import { useCallback } from "react";
 import { regenerateFromMessage as regenerateReplies } from "../actions/regenerateFromMessage.ts";
@@ -11,10 +12,10 @@ export function useMessageEditing({
   guards,
   loading,
 }: {
-  composer: any;
-  page: any;
-  settings: Record<string, any>;
-  guards: Record<string, any>;
+  composer: Composer;
+  page: ComposerPage;
+  settings: ComposerSettings;
+  guards: ComposerGuards;
   loading: boolean;
 }) {
   const { chatController } = page;

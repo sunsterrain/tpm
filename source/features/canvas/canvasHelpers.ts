@@ -54,7 +54,7 @@ export const toolbarCollapseClasses = [
   "@[42rem]/editor-toolbar:flex",
 ];
 
-export const emptyCustomBlockData: any[] = [];
+export const emptyCustomBlockData = [];
 export const editorTheme = {
   text: {
     bold: "font-bold",
@@ -102,6 +102,6 @@ export const editorTheme = {
   },
 };
 
-export function logEditorError(error: any) {
+export function logEditorError(error: Error) {
   console.error(error);
 }

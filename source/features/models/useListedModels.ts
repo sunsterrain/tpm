@@ -1,3 +1,4 @@
+import type { Model } from "../../shared/types";
 import { useMemo } from "react";
 import { filterByTitleSearch } from "../../shared/utils/text.ts";
 
@@ -12,21 +13,20 @@ export function useListedModels({
   allModelIDs,
 }: {
   isSelectingMultiple: boolean;
-  matchingModels: any;
+  matchingModels: any[];
   searchText: string;
-  showHandle: any;
-  allModels: any;
-  openedModelOrder: any;
-  allModelIDs: any;
+  showHandle: boolean;
+  allModels: Model[];
+  openedModelOrder: unknown[] | null;
+  allModelIDs: string[];
 }) {
   const listedModels = useMemo(() => {
     if (isSelectingMultiple) return filterByTitleSearch(matchingModels, searchText);
     if (showHandle) {
-      const matchingModels = allModels.filter((model: any) => model.installed);
+      const matchingModels = allModels.filter((model) => model.installed);
       if (openedModelOrder) {
         matchingModels.sort(
-          (left: any, right: any) =>
-            openedModelOrder.indexOf(left.id) - openedModelOrder.indexOf(right.id),
+          (left, right) => openedModelOrder.indexOf(left.id) - openedModelOrder.indexOf(right.id),
         );
       }
       return matchingModels;

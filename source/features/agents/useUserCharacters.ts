@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getAppStorage } from "../../services/storage/Storage.ts";
 
-export const useUserCharacters = (initialCharacters: any = []) => {
+export const useUserCharacters = (initialCharacters: any[] | null = []) => {
   const [userCharacters, setUserCharacters] = useState(initialCharacters);
   useEffect(() => {
     const reloadUserCharacters = async () => {
@@ -15,7 +15,7 @@ export const useUserCharacters = (initialCharacters: any = []) => {
   }, []);
   return [
     userCharacters,
-    useCallback(async (charactersOrUpdater: any) => {
+    useCallback(async (charactersOrUpdater: (storedUserCharacters: any) => any) => {
       const storedUserCharacters = (await getAppStorage().get("TM_useUserCharacters")) || [];
       const nextCharacters =
         typeof charactersOrUpdater == "function"
@@ -28,5 +28,5 @@ export const useUserCharacters = (initialCharacters: any = []) => {
         window.dispatchEvent(event);
       }
     }, []),
-  ];
+  ] as const;
 };

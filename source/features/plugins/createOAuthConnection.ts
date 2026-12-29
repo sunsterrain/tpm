@@ -6,6 +6,7 @@ import {
 import { MCPClient } from "../chat/generation/MCPClient.ts";
 import { MCPConnectionTokenRefreshError } from "../chat/generation/ModelResponse.ts";
 import { dedupePendingCall } from "../../services/api/dedupePendingCall.ts";
+import type { getOAuthClientMetadata } from "./pluginConnections.ts";
 
 function isAccessTokenExpired(mcpConnection: any) {
   const expires_in = mcpConnection.tokenData.expires_in || 0;
@@ -25,13 +26,13 @@ export const createOAuthConnection = async ({
   fetchFn,
   useNumericCommandID = false,
 }: {
-  clientInfo: any;
+  clientInfo: ReturnType<typeof getOAuthClientMetadata>;
   mcpConnection: any;
-  getLatestMCPConnection: (...args: any[]) => any;
-  onTokenRefreshed: (...args: any[]) => any;
-  saveSessionData: (...args: any[]) => any;
-  getSessionData: (...args: any[]) => any;
-  fetchFn: (...args: any[]) => any;
+  getLatestMCPConnection: () => Promise<any>;
+  onTokenRefreshed: (tokenData: any) => Promise<void>;
+  saveSessionData: (sessionData: any) => Promise<void>;
+  getSessionData: () => Promise<any>;
+  fetchFn: typeof fetch;
   useNumericCommandID?: boolean;
 }) => {
   const oAuthFlowClient = new OAuthFlowClient({
@@ -41,7 +42,7 @@ export const createOAuthConnection = async ({
     connection: mcpConnection,
     fetchFn,
     clientInfo,
-    onSessionUpdated: async (nextSessionData: any) => {
+    onSessionUpdated: async (nextSessionData) => {
       await saveSessionData(nextSessionData);
     },
     onDisconnect: async () => {},

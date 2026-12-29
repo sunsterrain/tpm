@@ -9,9 +9,9 @@ export async function runUntrustedCode({
   timeout,
 }: {
   id: string;
-  name: any;
+  name: string;
   untrustedCode: string;
-  networkAccess: any;
+  networkAccess: boolean;
   timeout: number;
 }) {
   const pluginSandbox = createPluginSandbox({

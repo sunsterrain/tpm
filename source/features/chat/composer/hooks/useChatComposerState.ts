@@ -25,7 +25,7 @@ import { chatTitlePrompt } from "../../generation/prompts.ts";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../../history/chatList.ts";
 import { DEFAULT_QUEUE_DELAY_SECONDS } from "../../generation/requestPreparation.ts";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
-import { DEFAULT_HIDDEN_COMPOSER_ACTIONS } from "../../chatActions.jsx";
+import { DEFAULT_HIDDEN_COMPOSER_ACTIONS } from "../../chatActions.tsx";
 import { useChatModel } from "./useChatModel.ts";
 import { useDraftAttachments } from "./useDraftAttachments.ts";
 import { useOutputSettings } from "./useOutputSettings.ts";
@@ -60,19 +60,19 @@ export function useChatComposerState({
   sidebarWidth,
   systemCharacters,
 }: {
-  allowChangeModel: any;
+  allowChangeModel: boolean;
   chatController: any;
   chatFeatures: any;
   chatID: string;
-  defaultEditingIndex: any;
-  defaultSelectedCharacter: any;
-  initialChatSystemMessage: any;
-  onCloseDesktopSidebar: (...args: any[]) => any;
-  onUnauthorized: (...args: any[]) => any;
+  defaultEditingIndex: number;
+  defaultSelectedCharacter: boolean;
+  initialChatSystemMessage: string;
+  onCloseDesktopSidebar: () => void;
+  onUnauthorized: (() => void) | null;
   orgDefaultModel: any;
   preloadChatData: any;
   preloadUserData: any;
-  sidebarOpen: any;
+  sidebarOpen: boolean;
   sidebarWidth: number;
   systemCharacters: Agent[];
 }) {
@@ -143,8 +143,8 @@ export function useChatComposerState({
   const [isInputMultiline, setIsInputMultiline] = useState(false);
   const shouldShowDraftEditorButton = !!content && isInputMultiline;
   const [openEditorClicked, setOpenEditorClicked] = useOpenEditorClicked(false);
-  const [viewedCharacter, setViewedCharacter] = useState(false);
-  const [modelInfoDialogModel, setModelInfoDialogModel] = useState(false);
+  const [viewedCharacter, setViewedCharacter] = useState<any>(false);
+  const [modelInfoDialogModel, setModelInfoDialogModel] = useState<any>(false);
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const [inputQueue, setInputQueue] = useState<any[]>([]);
   const [showEstimatedCost] = useShowEstimatedCost(false);
@@ -234,7 +234,7 @@ export function useChatComposerState({
   const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
   const [enableFloatingToolbar] = useEnableFloatingToolbar(true);
   const [agentError, setAgentError] = useState<any>(null);
-  const [snapshotID, setSnapshotID] = useState<any>(null);
+  const [snapshotID, setSnapshotID] = useState<string | null>(null);
   const draftActions = useDraftActions({
     chatController,
     chatFeatures,

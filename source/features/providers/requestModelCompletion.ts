@@ -20,7 +20,7 @@ function getReasoningEffortParameters({
   providerInfo,
   apiType,
 }: {
-  providerInfo: any;
+  providerInfo: Provider | undefined;
   apiType: string;
 }) {
   const reasoningEffortParamPath = providerInfo ? null : reasoningEffortParamPaths[apiType];
@@ -42,10 +42,10 @@ function isFromSameModel({
   currentProviderID,
   currentModelID,
 }: {
-  messageProviderID: any;
-  messageModelID: any;
-  currentProviderID: any;
-  currentModelID: any;
+  messageProviderID: string;
+  messageModelID: string;
+  currentProviderID: string;
+  currentModelID: string;
 }) {
   return messageProviderID === CUSTOM_PROVIDER.id && currentProviderID === CUSTOM_PROVIDER.id
     ? messageModelID === currentModelID
@@ -123,13 +123,13 @@ export const requestModelCompletion = async ({
   options = {},
   customLLMDependencies = {},
 }: {
-  model: any;
+  model: string;
   modelInfo: any;
   providerInfo?: Provider;
   messages: Message[];
-  proxyEndpoint?: any;
+  proxyEndpoint?: string;
   options?: Record<string, any>;
-  customLLMDependencies?: any;
+  customLLMDependencies?: Record<string, any>;
 }) => {
   const providerApiType = getProviderApiType({
     providerInfo,
@@ -161,7 +161,7 @@ export const requestModelCompletion = async ({
       (message: Message) =>
         Array.isArray(message.content) &&
         message.content.some(
-          (item: any) => item.type === "image_url" || item.type === "tm_image_file",
+          (item) => item.type === "image_url" || item.type === "tm_image_file",
         ),
     ) &&
     !modelInfo.visionSupported
@@ -174,7 +174,7 @@ export const requestModelCompletion = async ({
     console.warn("Some messages have been filtered out due to invalid role.");
   }
   const keptMessages = validRoleMessages.filter(
-    (item: any) =>
+    (item) =>
       (item.role !== "tool" || !!item.tool_call_id) &&
       (!item.tool_call_id ||
         validRoleMessages.some(
@@ -285,7 +285,7 @@ export const requestModelCompletion = async ({
       ...(modelInfo.bodyParams || {}),
       ...Object.fromEntries(
         [...(providerInfo?.bodyRows || []), ...(modelInfo?.bodyRows || [])].map((item) => {
-          let isTrue: any = item.value;
+          let isTrue = item.value;
           if (item.type === "number") {
             isTrue = Number(isTrue);
           }

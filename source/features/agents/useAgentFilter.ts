@@ -14,7 +14,7 @@ export function useAgentFilter({
   userCharacters,
   systemCharacters,
 }: {
-  searchQuery: any;
+  searchQuery: string;
   userCharacters: Agent[];
   systemCharacters: Agent[];
 }) {
@@ -32,7 +32,7 @@ export function useAgentFilter({
       [...(userCharacters || []), ...(systemCharacters || [])]
         .reduce<any[]>((accumulator, item) => {
           if (Array.isArray(item.categories)) {
-            item.categories.forEach((category: any) => {
+            item.categories.forEach((category) => {
               if (!accumulator.includes(category)) {
                 accumulator.push(category);
               }
@@ -41,14 +41,14 @@ export function useAgentFilter({
           return accumulator;
         }, [])
         .filter(Boolean)
-        .sort((left: any, right: any) => left.localeCompare(right)),
+        .sort((left, right) => left.localeCompare(right)),
     [userCharacters, systemCharacters],
   );
   const filteredAgents = useMemo(
     () =>
       matchingAgents
         .reduce(
-          (accumulator: any, item: any) => {
+          (accumulator: any, item) => {
             (item.categories?.length ? item.categories : [UNCATEGORIZED_CATEGORY]).forEach(
               (category: any) => {
                 let categoryGroup = accumulator.find((group: any) => group.id === category);

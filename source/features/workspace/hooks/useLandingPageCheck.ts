@@ -10,6 +10,7 @@ import {
 } from "../../../i18n/LocaleCookie.ts";
 import { i18n } from "@lingui/core";
 import { loadLocale } from "../../../i18n/Localization.ts";
+import type { HostConfig } from "../../../shared/types";
 
 /** Decides whether a visitor without a license sees the app or the landing page. */
 export function useLandingPageCheck({
@@ -19,11 +20,11 @@ export function useLandingPageCheck({
   setIsLicenseKeyDialogOpen,
   setIsLandingPageOpen,
 }: {
-  hostConfig: any;
-  setIsSkillUploaderOpen: (value: any) => void;
-  licenseVerified: boolean;
-  setIsLicenseKeyDialogOpen: (value: any) => void;
-  setIsLandingPageOpen: (value: any) => void;
+  hostConfig: HostConfig;
+  setIsSkillUploaderOpen: (value: boolean) => void;
+  licenseVerified: boolean | null | undefined;
+  setIsLicenseKeyDialogOpen: (value: boolean) => void;
+  setIsLandingPageOpen: (value: boolean) => void;
 }) {
   useEffect(() => {
     if (hostConfig.managed || hostConfig.hosted) {

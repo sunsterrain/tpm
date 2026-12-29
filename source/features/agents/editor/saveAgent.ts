@@ -1,7 +1,10 @@
+import type { UsageLimitRule } from "../../../shared/types";
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { networkTroubleMessage } from "../../../shared/constants/errorMessages.ts";
 import { isRuleMissingUserTags } from "../agentsPageHelpers.ts";
+import type { ContentPart, DynamicContextEndpoint, Translate } from "../../../shared/types";
 
 export async function saveAgent({
   _,
@@ -23,24 +26,24 @@ export async function saveAgent({
   avatarURL,
   instruction,
 }: {
-  _: any;
-  getTrainingFiles: (...args: any[]) => any;
-  releaseBlobURLs: any;
-  dynamicContextEndpoints: any;
+  _: Translate;
+  getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: any[]; }>;
+  releaseBlobURLs: (items: ContentPart[]) => void;
+  dynamicContextEndpoints: DynamicContextEndpoint[];
   i18n: I18n;
-  limits: any;
+  limits: UsageLimitRule[];
   onAdd: (...args: any[]) => any;
-  onCancel: (...args: any[]) => any;
-  setAgentTitle: (value: any) => void;
-  setIsExcludedForUserTags: (value: any) => void;
-  setAvatarURL: (value: any) => void;
-  setCharacterDescription: (value: any) => void;
-  setInstruction: (value: any) => void;
+  onCancel: () => void;
+  setAgentTitle: Dispatch<SetStateAction<string>>;
+  setIsExcludedForUserTags: Dispatch<SetStateAction<boolean>>;
+  setAvatarURL: Dispatch<SetStateAction<string>>;
+  setCharacterDescription: Dispatch<SetStateAction<string>>;
+  setInstruction: Dispatch<SetStateAction<string>>;
   setTrainingExamples: (value: any) => void;
-  setWelcomeMessage: (value: any) => void;
-  agentTitle: any;
-  avatarURL: any;
-  instruction: any;
+  setWelcomeMessage: Dispatch<SetStateAction<string>>;
+  agentTitle: string;
+  avatarURL: string;
+  instruction: string;
 }) {
   if (!agentTitle || !instruction) {
     toast.error(
@@ -68,7 +71,7 @@ export async function saveAgent({
   }
   if (
     (dynamicContextEndpoints || []).some(
-      (dynamicContextEndpoint: any) =>
+      (dynamicContextEndpoint) =>
         !dynamicContextEndpoint.name ||
         (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
     )

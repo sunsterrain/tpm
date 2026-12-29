@@ -1,3 +1,4 @@
+import type { ProviderTool } from "../../../shared/types";
 import type { Message, Model } from "../../../shared/types";
 import { buildClaudeMessages } from "./buildClaudeMessages.ts";
 import { getMessageText } from "../../chat/conversation/messageText.ts";
@@ -66,41 +67,41 @@ export async function requestClaudeCompletion({
   blobStorageController,
   customLLMDependencies = {},
 }: {
-  endpoint?: any;
-  model?: any;
+  endpoint?: string | URL;
+  model?: string;
   modelInfo?: Model;
-  temperature?: any;
+  temperature?: number | null | undefined;
   reasoningEffort?: string;
-  extraModelParamsEnabled?: any;
-  extraModelParamsJSON?: any;
-  topP?: any;
-  topK?: any;
+  extraModelParamsEnabled?: boolean;
+  extraModelParamsJSON?: string;
+  topP?: number | null | undefined;
+  topK?: string;
   maxTokens?: number;
   parameterDefinitions?: any[];
   contextLimit?: number;
-  contextLengthOverride?: any;
+  contextLengthOverride?: boolean;
   stop?: any;
   signal?: AbortSignal;
-  stream?: any;
+  stream?: boolean;
   messages?: Message[];
   functions?: any;
-  providerTools?: any;
-  providerToolDefinitions?: any[];
+  providerTools?: any[];
+  providerToolDefinitions?: ProviderTool[];
   extras?: Record<string, any>;
   headers?: Record<string, any>;
-  onStreamStarted?: (...args: any[]) => any;
-  onStreamTextChunk?: (...args: any[]) => any;
-  onStreamFinished?: (...args: any[]) => any;
-  onAPIStatusChanged?: (...args: any[]) => any;
-  onModelUnavailable?: (...args: any[]) => any;
+  onStreamStarted?: (payload: Record<string, any>) => void;
+  onStreamTextChunk?: (payload: Record<string, any>) => void;
+  onStreamFinished?: () => void;
+  onAPIStatusChanged?: () => void;
+  onModelUnavailable?: () => void;
   onContextSkipped?: (...args: any[]) => any;
   onFreeMessagesCountChanged?: (...args: any[]) => any;
-  onAborted?: (...args: any[]) => any;
-  onStreamError?: (...args: any[]) => any;
-  promptCachingEnabled?: any;
+  onAborted?: () => void;
+  onStreamError?: (payload: Record<string, any>) => void;
+  promptCachingEnabled?: boolean | null | undefined;
   thinkingOptions?: Record<string, any>;
   onRequestPrepared?: (...args: any[]) => any;
-  cacheController?: any;
+  cacheController?: (value: any) => any;
   blobStorageController?: any;
   customLLMDependencies?: Record<string, any>;
 } = {}) {
@@ -122,15 +123,15 @@ export async function requestClaudeCompletion({
   const thinkingSupported =
     modelInfo!.thinkingSupported && reasoningEffort && reasoningEffort !== "none";
   const conversation = convertToolsAndThinking(contextMessages, thinkingSupported);
-  const systemMessage = conversation.find((item: any) => item.role === "system") || {
+  const systemMessage = conversation.find((item) => item.role === "system") || {
     role: "system",
     content: "",
   };
   try {
     claudeMessages = await buildClaudeMessages({
       messages: ensureFirstMessageIsFromUser(
-        conversation.filter((item: any) => item.role !== "system"),
-      ).map((item: any) =>
+        conversation.filter((item) => item.role !== "system"),
+      ).map((item) =>
         Lodash.default.pick(item, [
           "role",
           "content",

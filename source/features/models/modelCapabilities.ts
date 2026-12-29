@@ -1,14 +1,14 @@
-import type { Model } from "../../shared/types";
-import { ClockHistoryIcon } from "../../shared/icons/ClockHistoryIcon.jsx";
-import { RadialIndicatorIcon } from "../../shared/icons/RadialIndicatorIcon.jsx";
-import { PlayIcon } from "../../shared/icons/PlayIcon.jsx";
-import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.jsx";
-import { EyeIcon } from "../../shared/icons/EyeIcon.jsx";
-import { PuzzlePieceIcon } from "../../shared/icons/PuzzlePieceIcon.jsx";
-import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.jsx";
+import type { Model, Translate } from "../../shared/types";
+import { ClockHistoryIcon } from "../../shared/icons/ClockHistoryIcon.tsx";
+import { RadialIndicatorIcon } from "../../shared/icons/RadialIndicatorIcon.tsx";
+import { PlayIcon } from "../../shared/icons/PlayIcon.tsx";
+import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.tsx";
+import { EyeIcon } from "../../shared/icons/EyeIcon.tsx";
+import { PuzzlePieceIcon } from "../../shared/icons/PuzzlePieceIcon.tsx";
+import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.tsx";
 
 // What a model can do, in the order the details card lists it.
-export function describeModelCapabilities(modelInfo: Model, translate: (...args: any[]) => any) {
+export function describeModelCapabilities(modelInfo: Model, translate: Translate) {
   return [
     {
       label: translate({

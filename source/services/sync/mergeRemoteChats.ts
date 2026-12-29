@@ -106,9 +106,9 @@ export async function mergeRemoteChats({
   updatedChats: any[];
   chatIDsToSync: Set<string>;
   eventEmitterRef: { current: any };
-  onChatSaved: (...args: any[]) => void;
+  onChatSaved: () => void;
 }) {
-  const remoteChats = updatedChats.map((updatedChat: any) => ({
+  const remoteChats = updatedChats.map((updatedChat) => ({
     ...updatedChat.data,
     deletedAt: updatedChat.deletedAt,
   }));

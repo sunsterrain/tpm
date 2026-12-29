@@ -2,7 +2,7 @@ import { isRequestPendingFor, pendingUserListeners } from "./recoveryCodesReques
 import { useEffect, useState } from "react";
 
 /** True while this user still has a request running that will bring new recovery codes. */
-export function useRequestPending(currentUserID: any) {
+export function useRequestPending(currentUserID: string) {
   const [isRequestPending, setIsRequestPending] = useState(() =>
     isRequestPendingFor(currentUserID),
   );

@@ -95,17 +95,17 @@ export const stripFileAttachmentTags = (text?: string) =>
 /** Keeps only what was said, with attachments listed by name. */
 export function toPlainChatMessages(items: Message[]) {
   return items
-    .filter((item: any) => ["user", "assistant"].includes(item.role))
-    .filter((item: any) => item.content)
-    .map((item: any) => ({
+    .filter((item) => ["user", "assistant"].includes(item.role))
+    .filter((item) => item.content)
+    .map((item) => ({
       role: item.role,
       content: item.content,
     }))
-    .map((item: any) => {
+    .map((item) => {
       if (Array.isArray(item.content)) {
         const attachmentsText = item.content
           .filter((part: ContentPart) => part.type !== "text")
-          .map((attachmentPart: any) => {
+          .map((attachmentPart) => {
             let attachmentText = "";
             if (attachmentPart.metadata?.name) {
               attachmentText += "File " + attachmentPart.metadata.name;
@@ -117,7 +117,7 @@ export function toPlainChatMessages(items: Message[]) {
             }
             return attachmentText;
           })
-          .map((attachmentLabel: any) => ` - [${attachmentLabel}]`)
+          .map((attachmentLabel: string) => ` - [${attachmentLabel}]`)
           .join("\n");
         return {
           ...item,

@@ -1,6 +1,8 @@
+import type { Dispatch } from "react";
 import { verifyLicenseToken } from "../../account/license.ts";
 import { useCallback, useRef, useEffect } from "react";
 import { verifyLicense as requestLicenseVerification } from "../actions/verifyLicense.ts";
+import type { HostConfig } from "../../../shared/types";
 
 /** Checks the license key with the server, once an hour and when the user comes back. */
 export function useLicenseCheck({
@@ -16,19 +18,19 @@ export function useLicenseCheck({
   setLicenseKey,
   licenseKey,
 }: {
-  setLastVerifiedToken: (value: any) => void;
-  setLicensePayload: (value: any) => void;
-  serverHostConfig: any;
-  user: any;
-  setLicenseVerified: (value: any) => void;
-  lastVerifiedToken: any;
-  setIsServerLicenseExpired: (value: any) => void;
-  setIsLicenseKeyDialogOpen: (value: any) => void;
-  setLicenseError: (value: any) => void;
-  setLicenseKey: (value: any) => void;
+  setLastVerifiedToken: (nextStateOrUpdater: any) => void;
+  setLicensePayload: Dispatch<any>;
+  serverHostConfig: HostConfig;
+  user: Record<string, any> | undefined | null;
+  setLicenseVerified: (value: boolean) => void;
+  lastVerifiedToken: string | Uint8Array<ArrayBufferLike>;
+  setIsServerLicenseExpired: (value: boolean) => void;
+  setIsLicenseKeyDialogOpen: (value: boolean) => void;
+  setLicenseError: (value: string) => void;
+  setLicenseKey: (nextStateOrUpdater: string | ((previousState: string) => string)) => void;
   licenseKey: string;
 }) {
-  const applyLicenseToken = async (lastVerifiedToken: any) => {
+  const applyLicenseToken = async (lastVerifiedToken: string | Uint8Array<ArrayBufferLike>) => {
     setLastVerifiedToken(lastVerifiedToken);
     setLicensePayload(await verifyLicenseToken(lastVerifiedToken));
   };

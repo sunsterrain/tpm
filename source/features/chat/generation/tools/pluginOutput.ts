@@ -1,10 +1,11 @@
-import type { Plugin } from "../../../../shared/types";
+import type { Plugin, ContentPart } from "../../../../shared/types";
 import { PluginOutputUploadError } from "../ModelResponse.ts";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
 import { getExtensionFromMimeType } from "../../../attachments/AttachmentContentBuilders.ts";
 import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { formatAttachmentDescription } from "../../../attachments/AttachmentPromptFormatter.ts";
 import { v4 as uuidv4 } from "uuid";
+import type { PluginImplementation } from "../../../../shared/types";
 
 const getPluginOutputSource = (plugin: Plugin, callID: string) => ({
   kind: BLOCK_SOURCE.PLUGIN_OUTPUT,
@@ -58,7 +59,7 @@ export async function savePluginCardImages(
       blocks: cardBlocks,
       source: getPluginOutputSource(plugin, callID),
     });
-    response.cards = blocks.map((block: any) =>
+    response.cards = blocks.map((block: ContentPart) =>
       block.type === ATTACHMENT_REF_TYPE
         ? {
             ...block,
@@ -93,15 +94,15 @@ export async function describePluginOutput(
     callID,
   }: {
     response: any;
-    outputType: any;
-    resolvedOutputType: any;
-    implementationType: any;
+    outputType: string;
+    resolvedOutputType: string;
+    implementationType: PluginImplementation;
     plugin: Plugin;
     callID: string;
   },
 ) {
   let outputText;
-  let responseText: any = response === undefined ? "[Empty]" : response;
+  let responseText = response === undefined ? "[Empty]" : response;
   if (resolvedOutputType === "render_markdown")
     outputText = "The output has been rendered to the user in markdown format.";
   else if (resolvedOutputType === "render_html")

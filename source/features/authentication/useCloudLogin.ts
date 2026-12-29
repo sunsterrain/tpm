@@ -20,11 +20,11 @@ export function useCloudLogin({
   i18n,
 }: {
   defaultEmail: any;
-  onLoggedIn: (...args: any[]) => any;
+  onLoggedIn: () => any;
   i18n: I18n;
 }) {
   const { notifyTokenChanged } = useCloudToken();
-  const [errorMessage, setErrorMessage] = useState<any>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [email, setEmail] = useState(defaultEmail);
   const [isCodeSent, setIsCodeSent] = useState(false);
   const [code, setCode] = useState("");
@@ -49,8 +49,8 @@ export function useCloudLogin({
     setIsWaitingForCaptcha(false);
     setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
   };
-  const inputRef = useRef<any>(null);
-  const codeInputRef = useRef<any>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const codeInputRef = useRef<HTMLInputElement>(null!);
   const finishPendingSubmit = () => {
     if (isSubmitPendingRef.current) {
       isSubmitPendingRef.current = false;
@@ -110,7 +110,7 @@ export function useCloudLogin({
         }, 100);
       } catch (error: any) {
         console.error(error);
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+        setErrorMessage(i18n._(somethingWentWrongMessage as any));
       }
       resetCaptcha();
       setIsSubmitting(false);

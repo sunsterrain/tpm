@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.ts";
 import { keyboardShortcuts } from "../../settings/settingsDefaults.ts";
 import { useRef, useCallback } from "react";
@@ -13,23 +14,23 @@ export function useHeaderShortcuts({
   onToggleChatInfo,
   onToggleSelectMode,
 }: {
-  setShowChatMinimap: (value: any) => void;
-  onShareChat: (...args: any[]) => any;
-  onResetChat: (...args: any[]) => any;
-  onClearContext: (...args: any[]) => any;
-  onToggleChatInfo: (...args: any[]) => any;
-  onToggleSelectMode: (...args: any[]) => any;
+  setShowChatMinimap: Dispatch<SetStateAction<boolean>>;
+  onShareChat: () => void;
+  onResetChat: () => void;
+  onClearContext: () => void;
+  onToggleChatInfo: () => void;
+  onToggleSelectMode: () => void;
 }) {
   const [savedShortcuts] = useKeyboardShortcuts(keyboardShortcuts);
   const shortcuts = {
     ...keyboardShortcuts,
     ...savedShortcuts,
   };
-  const buttonRef = useRef<any>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const toggleChatMinimap = useCallback((event: any) => {
     event.preventDefault();
     event.stopPropagation();
-    setShowChatMinimap((previousFlag: any) => !previousFlag);
+    setShowChatMinimap((previousFlag: boolean) => !previousFlag);
   }, []);
   const handleClose = useCallback(() => {
     setShowChatMinimap(false);

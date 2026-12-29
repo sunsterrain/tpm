@@ -1,6 +1,9 @@
+import type { Dispatch, SetStateAction } from "react";
 import { useEffect } from "react";
 import { subscribeToSyncEvents } from "../actions/subscribeToSyncEvents.ts";
 import { isOwnAppUrl } from "../../../services/browser/RuntimeEnvironment.ts";
+import type { Agent, HostConfig } from "../../../shared/types";
+import type { useWorkspaceData } from "./useWorkspaceData.ts";
 
 /** Keep the page itself in step with the workspace: theme, links to an agent, scroll position and the exit question. */
 export function useWorkspacePageEffects({
@@ -24,25 +27,25 @@ export function useWorkspacePageEffects({
   registerHandler,
   setIsExitIntentDialogOpen,
 }: {
-  isFirstMessageLink: any;
-  workspaceData: any;
+  isFirstMessageLink: () => void;
+  workspaceData: ReturnType<typeof useWorkspaceData>;
   mountedChatsRef: { current: any };
-  setIsSyncScreenOpen: (value: any) => void;
-  setIsInitialSyncDone: (value: any) => void;
+  setIsSyncScreenOpen: (value: boolean) => void;
+  setIsInitialSyncDone: Dispatch<SetStateAction<boolean>>;
   syncEventRef: { current: any };
-  syncInitiatedOnDevice: any;
-  hostConfig: any;
+  syncInitiatedOnDevice: boolean;
+  hostConfig: HostConfig;
   query: any;
   characterFromLink: any;
-  findCharacterByID: any;
-  setCharacterFromLink: (value: any) => void;
-  router: any;
+  findCharacterByID: (agent: Agent) => any;
+  setCharacterFromLink: (value: string) => void;
+  router: Record<string, any>;
   currentTab: string;
   isDarkMode: boolean;
-  licenseVerified: boolean;
-  unsubscribe: any;
-  registerHandler: any;
-  setIsExitIntentDialogOpen: (value: any) => void;
+  licenseVerified: boolean | null | undefined;
+  unsubscribe: () => void;
+  registerHandler: (handler: { id: string; handler: () => void }) => void;
+  setIsExitIntentDialogOpen: (value: boolean) => void;
 }) {
   useEffect(
     () =>

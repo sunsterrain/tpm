@@ -26,7 +26,7 @@ export function addGeminiChunk({ parsed, message }: { parsed: any; message: Mess
   const responseParts = mergeAdjacentTextParts(
     ((message?.content || []) as any[]).concat(content || []),
     "",
-  ).map((adjacentTextPart: any) =>
+  ).map((adjacentTextPart) =>
     adjacentTextPart.type === "text" && citedParts?.length
       ? {
           ...adjacentTextPart,

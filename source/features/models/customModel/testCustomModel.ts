@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 
@@ -21,24 +22,24 @@ export async function testCustomModel({
   setErrorMessage,
   setSelectedTabID,
 }: {
-  probeCapabilities: any;
-  importModelInfo: any;
+  probeCapabilities: (...args: any[]) => any;
+  importModelInfo: () => any;
   divRef: { current: any };
   i18n: I18n;
-  setLocked: (value: any) => void;
-  setTestResponse: (value: any) => void;
-  setVisionSupported: (value: any) => void;
-  setPdfSupported: (value: any) => void;
-  setExternalImageURLSupported: (value: any) => void;
-  setSystemMessageSupported: (value: any) => void;
-  setStreamOutputSupported: (value: any) => void;
-  setThinkingSupported: (value: any) => void;
-  setPromptCachingSupported: (value: any) => void;
-  setProviderTools: (value: any) => void;
-  setSupportedParameters: (value: any) => void;
-  setPluginSupported: (value: any) => void;
-  setErrorMessage: (value: any) => void;
-  setSelectedTabID: (value: any) => void;
+  setLocked: (value: boolean) => void;
+  setTestResponse: (value: { status: string; result: null; }) => void;
+  setVisionSupported: (value: boolean) => void;
+  setPdfSupported: (value: boolean) => void;
+  setExternalImageURLSupported: (value: boolean) => void;
+  setSystemMessageSupported: (value: boolean) => void;
+  setStreamOutputSupported: (value: boolean) => void;
+  setThinkingSupported: (value: boolean) => void;
+  setPromptCachingSupported: (value: boolean) => void;
+  setProviderTools: (value: string) => void;
+  setSupportedParameters: (value: string) => void;
+  setPluginSupported: (value: boolean) => void;
+  setErrorMessage: Dispatch<SetStateAction<string>>;
+  setSelectedTabID: (value: string) => void;
 }) {
   setLocked(true);
   setErrorMessage("");
@@ -72,7 +73,7 @@ export async function testCustomModel({
       status: "failed",
       result: null,
     });
-    setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
+    setErrorMessage(error.message || i18n._(somethingWentWrongMessage as any));
   } finally {
     setLocked(false);
   }

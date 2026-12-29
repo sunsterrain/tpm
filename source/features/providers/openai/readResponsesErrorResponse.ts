@@ -10,10 +10,10 @@ export async function readResponsesErrorResponse({
   onModelUnavailable,
 }: {
   response: Response;
-  modelInfo: any;
-  model: any;
+  modelInfo: Model | undefined;
+  model: string | undefined;
   headers: Record<string, any>;
-  onModelUnavailable: (...args: any[]) => any;
+  onModelUnavailable: () => void;
 }) {
   if (response.status === 500)
     return {
@@ -85,11 +85,11 @@ export async function readResponsesErrorResponse({
         code: "context_length_exceeded",
         error: responseData.error?.message,
       };
-    if (responseData.error?.code === "model_not_found" && modelInfo.availableSoon)
+    if (responseData.error?.code === "model_not_found" && modelInfo!.availableSoon)
       return {
         status: response.status,
         code: "model_available_soon",
-        error: `${modelInfo?.source} has not released the ${modelInfo.modelID} model for API use yet. Please try again later or check the latest announcement from ${modelInfo?.source}.`,
+        error: `${modelInfo?.source} has not released the ${modelInfo!.modelID} model for API use yet. Please try again later or check the latest announcement from ${modelInfo?.source}.`,
       };
     if (responseData.error && responseData.error.message) {
       let message = responseData.error.message;

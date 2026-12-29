@@ -1,7 +1,7 @@
 import type { Agent } from "../../shared/types";
 import { tryParseJson } from "../../shared/utils/data.ts";
 
-export const buildKnowledgeSourceCards = ({ query, data }: { query: any; data: any }) => {
+export const buildKnowledgeSourceCards = ({ query, data }: { query: string; data: any }) => {
   const parsedJson = tryParseJson(
     data.match(/<KB_QUERY_RESULT>([\s\S]*?)<\/KB_QUERY_RESULT>/)?.[1],
   );
@@ -42,8 +42,8 @@ export const getTrainingDataQuery = (character: Agent) => {
   const usesTags = character.trainingDataAcessibility === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS;
   const list = Array.isArray(character.trainingDataTags)
     ? character.trainingDataTags
-        .filter((trainingDataTag: any) => typeof trainingDataTag == "string")
-        .map((trainingDataTag: any) => trainingDataTag.trim())
+        .filter((trainingDataTag) => typeof trainingDataTag == "string")
+        .map((trainingDataTag) => trainingDataTag.trim())
         .filter(Boolean)
     : [];
   const tags = usesTags ? list : undefined;

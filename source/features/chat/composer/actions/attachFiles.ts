@@ -8,8 +8,8 @@ export async function attachFiles(
     fileUploadMaxTokens,
     setDraftAttachments,
     draftAttachments,
-  }: { fileUploadMaxTokens: any; setDraftAttachments: (value: any) => void; draftAttachments: any },
-  source: any,
+  }: { fileUploadMaxTokens: any; setDraftAttachments: (value: any[]) => void; draftAttachments: any },
+  source: unknown[],
 ) {
   try {
     const newAttachments = await filesToAttachments(source, {

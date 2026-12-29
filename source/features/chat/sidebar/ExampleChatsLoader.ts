@@ -6,9 +6,10 @@ import ExampleChatData from "../history/ExampleChatData.ts";
 import { EXAMPLES_FOLDER_TITLE } from "../history/ExamplesFolderLocalization.ts";
 import { examplesFolderId } from "../history/chatList.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
-import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
+import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
+import type { Folder } from "../../../shared/types";
 
-export function ExampleChatsLoader({ onLoaded }: { onLoaded: (...args: any[]) => any }) {
+export function ExampleChatsLoader({ onLoaded }: { onLoaded: () => void }) {
   const [exampleFilled, setExampleFilled] = useExampleFilled(false);
   const [folderList, setFolderList] = useFolderList([]);
   const chatRuntimeContext = useChatRuntimeContext();
@@ -20,8 +21,8 @@ export function ExampleChatsLoader({ onLoaded }: { onLoaded: (...args: any[]) =>
         try {
           if (exampleFilled) return;
           const date = new Date();
-          if (!folderList.some((folder: any) => folder.id === examplesFolderId)) {
-            setFolderList((previousFolderList: any) =>
+          if (!folderList.some((folder: Folder) => folder.id === examplesFolderId)) {
+            setFolderList((previousFolderList) =>
               [
                 {
                   id: examplesFolderId,

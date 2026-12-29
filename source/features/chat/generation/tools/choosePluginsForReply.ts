@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Model } from "../../../../shared/types";
 import {
   getMemoryScopes,
@@ -16,10 +17,11 @@ import {
   buildSkillPluginFunctions,
 } from "../../../agents/skills.ts";
 import { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.ts";
+import type { Agent, MemorySettings } from "../../../../shared/types";
 
 /** Picks the plugins the next reply may use, and sets up the skills and memory that go with them. Reports an error and returns null when too many skills are on. */
 export async function choosePluginsForReply(
-  generator: any,
+  generator: ModelResponseGenerator,
   {
     requestedPlugins,
     effectiveAgent,
@@ -28,20 +30,20 @@ export async function choosePluginsForReply(
     memorySettings,
     project,
   }: {
-    requestedPlugins: any;
-    effectiveAgent: any;
+    requestedPlugins: any[];
+    effectiveAgent: Agent;
     effectiveModelInfo: Model;
     isKnowledgeBaseActive: boolean;
-    memorySettings: any;
+    memorySettings: MemorySettings | null;
     project: any;
   },
 ) {
   const availablePlugins = effectiveModelInfo.pluginSupported
     ? effectiveAgent?.isEnforceAssignedPlugins
       ? await Promise.all(
-          Object.values(effectiveAgent.assignedPlugins)
+          Object.values(effectiveAgent.assignedPlugins!)
             .filter(Boolean)
-            .map(async (item: any) =>
+            .map(async (item) =>
               item.uuid
                 ? await generator.getPluginByUUID(item.uuid)
                 : await generator.getPluginByFunctionName(item.id),
@@ -57,9 +59,7 @@ export async function choosePluginsForReply(
     });
     return null;
   }
-  generator._advertisedSkillsByName = new Map(
-    skillPlugins.map((item: any) => [item.skill?.name, item]),
-  );
+  generator._advertisedSkillsByName = new Map(skillPlugins.map((item) => [item.skill?.name, item]));
   const memoryScopes =
     effectiveModelInfo.pluginSupported && memorySettings && generator.getMemoriesByEntity
       ? getMemoryScopes({
@@ -89,13 +89,13 @@ export async function choosePluginsForReply(
     ...generator._savedAttachments,
   }).filter((item: any) => item.source?.kind !== BLOCK_SOURCE.INTERNAL);
   const hasToolboxPlugin = availablePlugins.some(
-    (availablePlugin: any) => availablePlugin?.uuid === TOOLBOX_PLUGIN.uuid,
+    (availablePlugin) => availablePlugin?.uuid === TOOLBOX_PLUGIN.uuid,
   );
   const knowledgeBasePluginUUIDs = [SEARCH_KB_PLUGIN.uuid, READ_KB_DOCUMENT_PLUGIN.uuid];
   const plugins = effectiveModelInfo.pluginSupported
     ? [
         ...availablePlugins.filter(
-          (availablePlugin: any) => !knowledgeBasePluginUUIDs.includes(availablePlugin?.uuid),
+          (availablePlugin) => !knowledgeBasePluginUUIDs.includes(availablePlugin?.uuid),
         ),
         ...(isKnowledgeBaseActive ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN] : []),
         ...(hasToolboxPlugin && availableAttachments.length > 0 ? [ATTACHMENTS_PLUGIN] : []),

@@ -6,18 +6,19 @@ import {
 } from "../../attachments/AttachmentContentBuilders.ts";
 import { fetchUrl } from "../../../shared/utils/PublicNetworkAddressValidation.ts";
 import { PROVIDER_TOOL_CALL_RESULT_TYPE } from "../ProviderToolConstants.ts";
+import type { ContentPart } from "../../../shared/types";
 
 export const downloadClaudeOutputFiles = async ({
   content,
   endpoint,
   headers = {},
 }: {
-  content: any;
-  endpoint: any;
+  content: string | ContentPart[] | null | undefined;
+  endpoint: string;
   headers?: Record<string, any>;
 }) => {
   if (!Array.isArray(content)) return [];
-  const outputFiles: any[] = [];
+  const outputFiles = [];
   const seenFileIDs = new Set<any>();
   for (const item of content.filter(
     (block) =>
@@ -41,7 +42,7 @@ export const downloadClaudeOutputFiles = async ({
     }
   }
   if (outputFiles.length === 0) return [];
-  const downloadedFiles: any[] = [];
+  const downloadedFiles = [];
   for (const item of outputFiles) {
     try {
       let response;

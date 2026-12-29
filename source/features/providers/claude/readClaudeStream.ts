@@ -13,7 +13,7 @@ function getDisplayedChunk(message: Message) {
     transformAnthropicCodeExecution(message?.content),
   );
   const filteredContent = Array.isArray(message?.content)
-    ? message.content.filter((item: any) => item.type === "tool_use")
+    ? message.content.filter((item) => item.type === "tool_use")
     : [];
   return {
     ...message,
@@ -29,7 +29,7 @@ function getDisplayedChunk(message: Message) {
       : {}),
     ...(filteredContent.length
       ? {
-          tool_calls: filteredContent.map((item: any, index: number) => ({
+          tool_calls: filteredContent.map((item, index: number) => ({
             index,
             id: item.id,
             type: "function",
@@ -63,14 +63,14 @@ export async function readClaudeStream({
   onStreamTextChunk,
   onStreamError,
 }: {
-  response: any;
-  quiet: any;
+  response: Response;
+  quiet: boolean;
   onStreamStarted: (...args: any[]) => any;
-  onStreamTextChunk: (...args: any[]) => any;
-  onStreamError: (...args: any[]) => any;
+  onStreamTextChunk: (payload: Record<string, any>) => void;
+  onStreamError: (payload: Record<string, any>) => void;
 }) {
   let isAborted = false;
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
   const streamedMessage = {
     content: "",
   };
@@ -78,7 +78,7 @@ export async function readClaudeStream({
     onStreamStarted();
   }
   let error = null;
-  const handleStreamError = (streamError: any) => {
+  const handleStreamError = (streamError: any[]) => {
     if (quiet) {
       error ||= streamError;
       return;

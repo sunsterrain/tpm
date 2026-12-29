@@ -3,7 +3,7 @@ import { READ_KB_DOCUMENT_PLUGIN } from "../../../../shared/constants/Applicatio
 
 export async function knowledgeBaseChunksContentHandler(
   this: any,
-  { callID, params }: { callID: string; params: any },
+  { callID, params }: { callID: string; params: string },
 ) {
   const returnToolError = (message?: Message) =>
     this._toolErrorMessage({

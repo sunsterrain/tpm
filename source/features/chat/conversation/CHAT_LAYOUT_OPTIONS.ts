@@ -1,5 +1,5 @@
-import { ListLayoutIcon } from "../../../shared/icons/ListLayoutIcon.jsx";
-import { GridIcon } from "../../../shared/icons/GridIcon.jsx";
+import { ListLayoutIcon } from "../../../shared/icons/ListLayoutIcon.tsx";
+import { GridIcon } from "../../../shared/icons/GridIcon.tsx";
 
 export const CHAT_LAYOUT_OPTIONS = [
   {

@@ -12,7 +12,7 @@ export function useQueuedSend({
 }: {
   isReady: boolean;
   isBusy: boolean;
-  send: any;
+  send: () => void;
 }) {
   const [isQueued, setIsQueued] = useState(false);
   const isQueuedRef = useRef(false);
@@ -20,7 +20,7 @@ export function useQueuedSend({
     isQueuedRef.current = isQueued;
     setIsQueued(isQueued);
   };
-  const handleUpdateFlag = useEffectEvent((event: any) => {
+  const handleUpdateFlag = useEffectEvent((event: string) => {
     const nextState = reduceQueuedSend({
       isQueued: isQueuedRef.current,
       isReady,

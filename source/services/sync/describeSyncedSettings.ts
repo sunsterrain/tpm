@@ -1,7 +1,7 @@
 import { migrateUserProfileAPIKeys } from "../storage/legacyStorage.ts";
 import type { SyncedSettings, UserSettings } from "../../shared/types";
 
-const localSetting = (section: string, localStorageKey: any, updater: any) => ({
+const localSetting = (section: string, localStorageKey: string, updater: any) => ({
   updater,
   section,
   localStorageKey,
@@ -65,54 +65,54 @@ export function describeSyncedSettings({
   setUserPluginSettings,
   setUserProfiles,
 }: {
-  setQueueDelaySeconds: (value: any) => void;
+  setQueueDelaySeconds: (value: string) => void;
   setUserMcpConnections: (value: any) => void;
-  setActionButtonsLabel: (value: any) => void;
-  setAutoArchiveOldChats: (value: any) => void;
-  setAutoDeleteArchivedChats: (value: any) => void;
-  setAutomaticTitle: (value: any) => void;
+  setActionButtonsLabel: (value: boolean) => void;
+  setAutoArchiveOldChats: (value: string) => void;
+  setAutoDeleteArchivedChats: (value: string) => void;
+  setAutomaticTitle: (value: boolean) => void;
   setCharacterSettings: (value: any) => void;
-  setCompactSidebarLine: (value: any) => void;
-  setContentWidth: (value: any) => void;
+  setCompactSidebarLine: (value: boolean) => void;
+  setContentWidth: (value: string) => void;
   setContextSummarySettings: (value: any) => void;
   setCustomModels: (value: any) => void;
-  setCustomNumberMessagesToLoad: (value: any) => void;
-  setCustomSearchAPIKey: (value: any) => void;
-  setCustomSearchEngineID: (value: any) => void;
-  setDefaultModel: (value: any) => void;
+  setCustomNumberMessagesToLoad: (value: string) => void;
+  setCustomSearchAPIKey: (value: string) => void;
+  setCustomSearchEngineID: (value: string) => void;
+  setDefaultModel: (value: string) => void;
   setDefaultModelParameters: (value: any) => void;
-  setDefaultSystemMessage: (value: any) => void;
+  setDefaultSystemMessage: (value: string) => void;
   setDismissedNewModelIDs: (value: any) => void;
-  setDismissedOnboarding: (value: any) => void;
-  setEnhancedRendering: (value: any) => void;
+  setDismissedOnboarding: (value: boolean) => void;
+  setEnhancedRendering: (value: boolean) => void;
   setExtensionURLs: (value: any) => void;
   setFinalizeResponseSettings: (value: any) => void;
-  setFontSize: (value: any) => void;
+  setFontSize: (value: string) => void;
   setHiddenButtons: (value: any) => void;
   setKeyboardShortcuts: (value: any) => void;
-  setLatestSeenUpdate: (value: any) => void;
-  setLicenseKey: (value: any) => void;
+  setLatestSeenUpdate: (value: string) => void;
+  setLicenseKey: (value: string) => void;
   setMemorySettings: (value: any) => void;
   setModelPresets: (value: any) => void;
   setModelsSettings: (value: any) => void;
-  setPinnedCharacterLayout: (value: any) => void;
+  setPinnedCharacterLayout: (value: string) => void;
   setPinnedCharacterOrder: (value: any) => void;
   setPluginPresets: (value: any) => void;
   setPromptSettings: (value: any) => void;
   setProviderSettings: (value: any) => void;
-  setReopenPreviousChat: (value: any) => void;
-  setSearchEngine: (value: any) => void;
-  setSentFirstMessage: (value: any) => void;
+  setReopenPreviousChat: (value: boolean) => void;
+  setSearchEngine: (value: string) => void;
+  setSentFirstMessage: (value: boolean) => void;
   setSideChatSettings: (value: any) => void;
   setSidebarColorHue: (value: any) => void;
-  setSidebarWidth: (value: any) => void;
-  setSoundMode: (value: any) => void;
-  setStreaming: (value: any) => void;
-  setSuggestKeywords: (value: any) => void;
+  setSidebarWidth: (value: string) => void;
+  setSoundMode: (value: boolean) => void;
+  setStreaming: (value: boolean) => void;
+  setSuggestKeywords: (value: boolean) => void;
   setTitleGenerationSettings: (value: any) => void;
   setUserInstalledModelIDs: (value: any) => void;
   setUserPluginSettings: (value: any) => void;
-  setUserProfiles: (value: any) => void;
+  setUserProfiles: (value: any[]) => void;
 }): SyncedSettings {
   return {
     fontSize: localSetting("preferences", "TM_useFontSize", setFontSize),

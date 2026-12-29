@@ -5,6 +5,7 @@ import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { fileToAttachment } from "../../attachments/AttachmentContentBuilders.ts";
 import { saveBlob } from "../../../services/storage/ChatStorage.ts";
+import type { ClipboardEvent } from "react";
 
 /** Handles text and files pasted into the message box. */
 export async function handleComposerPaste(
@@ -14,16 +15,24 @@ export async function handleComposerPaste(
     setDraftAttachments,
     draftAttachments,
   }: {
-    addDraftAttachments: any;
+    addDraftAttachments: (
+      value: {
+        type: string;
+        includeFullText: boolean;
+        text: string;
+        metadata: { name: string; source: string; characters: number; estimatedTokens: number };
+        id: string;
+      }[],
+    ) => void;
     chatFeatures: any;
-    setDraftAttachments: (value: any) => void;
+    setDraftAttachments: (value: any[]) => void;
     draftAttachments: any;
   },
-  event: any,
+  event: ClipboardEvent<HTMLTextAreaElement>,
 ) {
   if (
     Array.from(event.clipboardData.items).find(
-      (clipboardDataItem: any) => clipboardDataItem.type === "text/plain",
+      (clipboardDataItem) => clipboardDataItem.type === "text/plain",
     )
   ) {
     const pastedText = event.clipboardData.getData("text/plain");

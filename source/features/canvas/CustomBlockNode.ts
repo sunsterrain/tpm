@@ -1,13 +1,14 @@
 import { $applyNodeReplacement, $isRangeSelection, ElementNode } from "lexical";
 import { addClassNamesToElement, removeClassNamesFromElement } from "@lexical/utils";
 import { emptyCustomBlockData } from "./canvasHelpers.ts";
+import type { LexicalUpdateJSON, SerializedElementNode, SerializedLexicalNode } from "lexical";
 
 export function $createCustomBlockNode(ids = emptyCustomBlockData) {
   return $applyNodeReplacement(new CustomBlockNode(ids));
 }
 
 /** A marked stretch of text, carrying the ids of the marks that cover it. Saved as Lexical's "mark" type. */
-export class CustomBlockNode extends ElementNode {
+export class CustomBlockNode extends (ElementNode as { new (...args: any[]): ElementNode }) {
   declare __ids: any;
 
   static getType() {
@@ -19,7 +20,9 @@ export class CustomBlockNode extends ElementNode {
   static importDOM() {
     return null;
   }
-  static importJSON(serializedNode: any) {
+  static importJSON(
+    serializedNode: LexicalUpdateJSON<SerializedElementNode<SerializedLexicalNode>>,
+  ) {
     return $createCustomBlockNode().updateFromJSON(serializedNode);
   }
   updateFromJSON(serializedNode: any) {
@@ -43,7 +46,7 @@ export class CustomBlockNode extends ElementNode {
     }
     return markElement;
   }
-  updateDOM(writable: any, element: any, config: any) {
+  updateDOM(writable: any, element: HTMLElement, config: any) {
     const previousIDs = writable.__ids;
     const currentIDs = this.__ids;
     const previousCount = previousIDs.length;

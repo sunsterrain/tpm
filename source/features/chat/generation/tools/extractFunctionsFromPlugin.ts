@@ -4,7 +4,7 @@ import { PluginMCPConnectionError, AuthenticationRequiredError } from "../ModelR
 
 export async function extractFunctionsFromPlugin(
   this: any,
-  { plugin, contextVariables }: { plugin: Plugin; contextVariables: Record<string, any> },
+  { plugin, contextVariables }: { plugin: Plugin; contextVariables?: Record<string, any> },
 ) {
   return (
     await Promise.all(

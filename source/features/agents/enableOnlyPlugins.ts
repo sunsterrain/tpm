@@ -2,8 +2,8 @@ export const enableOnlyPlugins = ({
   enabledPluginsMap,
   pluginIDs,
 }: {
-  enabledPluginsMap: any;
-  pluginIDs: any;
+  enabledPluginsMap: Record<string, { enabled: boolean }>;
+  pluginIDs: string[];
 }) => ({
   ...Object.fromEntries(
     Object.keys(enabledPluginsMap).map((pluginKey) => [

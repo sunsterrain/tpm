@@ -18,7 +18,7 @@ export function useAgentImport({
 }: {
   userCharacters: Agent[];
   setUserCharacters: (value: any) => void;
-  scheduleSync: (...args: any[]) => any;
+  scheduleSync: () => void;
   recordNewCharacterVersion: any;
   i18n: I18n;
 }) {
@@ -41,7 +41,7 @@ export function useAgentImport({
     });
   };
   const importTrainingFiles = async (trainingFiles: any[] = []) => {
-    const uploadedFiles: any[] = [];
+    const uploadedFiles = [];
     for (const trainingFile of trainingFiles) {
       const uploadedAttachment = await uploadAttachment(trainingFile);
       if (!uploadedAttachment)
@@ -112,7 +112,7 @@ export function useAgentImport({
           );
         } catch (error: any) {
           console.error("Failed to import AI agent from JSON", error);
-          toast.error(error?.userMessage || i18n._(somethingWentWrongMessage));
+          toast.error(error?.userMessage || i18n._(somethingWentWrongMessage as any));
         } finally {
           setIsImportingFile(false);
           toast.dismiss(toastID);

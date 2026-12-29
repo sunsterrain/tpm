@@ -1,14 +1,14 @@
 import sizeof from "object-sizeof";
 
 export function splitIntoExportParts(
-  itemsToChunk: any,
+  itemsToChunk: any[],
   {
     chunkSize = 500,
     maxJSONSize = 100 * 1024 * 1024,
-  }: { chunkSize?: number; maxJSONSize?: any } = {},
+  }: { chunkSize?: number; maxJSONSize?: number } = {},
 ) {
   if (!Array.isArray(itemsToChunk) || itemsToChunk.length === 0) return itemsToChunk;
-  const chunks: any[] = [];
+  const chunks = [];
   let chunkStart = 0;
   while (chunkStart < itemsToChunk.length) {
     let endIndex = Math.min(chunkStart + chunkSize, itemsToChunk.length);

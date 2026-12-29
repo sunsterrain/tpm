@@ -1,4 +1,4 @@
-import type { ContentPart } from "../../../shared/types";
+import type { ContentPart, Translate } from "../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { saveBlob } from "../../../services/storage/ChatStorage.ts";
 
@@ -6,8 +6,8 @@ export async function prepareTrainingFiles({
   _,
   getAgentData,
 }: {
-  _: any;
-  getAgentData: (...args: any[]) => any;
+  _: Translate;
+  getAgentData: () => Record<string, any>;
 }) {
   const agentData = getAgentData();
   const memoryBlobURLs: any[] = [];

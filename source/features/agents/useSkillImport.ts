@@ -6,6 +6,7 @@ import { readSkillMarkdownFile } from "./SkillArchiveUtilities.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { SetStateAction, Dispatch } from "react";
 
 /** Loads skills from GitHub or a file, lets the user pick some, and installs them one by one. */
 export function useSkillImport({
@@ -18,12 +19,12 @@ export function useSkillImport({
   onSignIn,
 }: {
   open: boolean;
-  setOpen: (value: any) => void;
-  onFetchFromGithub: (...args: any[]) => any;
-  onInstallSkill: (...args: any[]) => any;
-  initialGithubUrl: any;
-  signInSessionKey: any;
-  onSignIn: (...args: any[]) => any;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+  onFetchFromGithub: (githubURL: string | any[]) => void;
+  onInstallSkill: (preview: any[]) => void;
+  initialGithubUrl: string | undefined;
+  signInSessionKey: string | null | undefined;
+  onSignIn: () => void;
 }) {
   const { i18n, _ } = useLingui();
   const [selectedSourceID, setSelectedSourceID] = useState(SOURCE_GITHUB);
@@ -33,9 +34,9 @@ export function useSkillImport({
   const [selectedNames, setSelectedNames] = useState(() => new Set<any>());
   const [validating, setValidating] = useState(false);
   const [installing, setInstalling] = useState(false);
-  const [installingName, setInstallingName] = useState<any>(null);
+  const [installingName, setInstallingName] = useState<string | null>(null);
   const [completedNames, setCompletedNames] = useState(() => new Set<any>());
-  const [failedName, setFailedName] = useState<any>(null);
+  const [failedName, setFailedName] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [needsSignIn, setNeedsSignIn] = useState(false);
   useEffect(() => {
@@ -65,7 +66,7 @@ export function useSkillImport({
   };
   const canSubmit =
     !validating && !installing && (selectedSourceID === SOURCE_GITHUB ? !!url.trim() : !!file);
-  const loadPreviews = async (event?: any, { githubUrl = url }: { githubUrl?: any } = {}) => {
+  const loadPreviews = async (event?: any, { githubUrl = url }: { githubUrl?: string } = {}) => {
     event?.preventDefault?.();
     const isGithubSource = selectedSourceID === SOURCE_GITHUB;
     if (!validating && !installing && (isGithubSource ? !!githubUrl.trim() : !!file)) {
@@ -94,9 +95,7 @@ export function useSkillImport({
         setFailedName(null);
         setPreviews(previews);
         setSelectedNames(
-          new Set(
-            previews.map((preview: any) => preview.catalogueEntry?.skill?.name).filter(Boolean),
-          ),
+          new Set(previews.map((preview) => preview.catalogueEntry?.skill?.name).filter(Boolean)),
         );
       } catch (error: any) {
         setPreviews([]);
@@ -220,7 +219,7 @@ export function useSkillImport({
   };
   return {
     selectedSourceID,
-    selectSource: (sourceID: any) => {
+    selectSource: (sourceID: SetStateAction<string>) => {
       setSelectedSourceID(sourceID);
       resetPreviews();
     },

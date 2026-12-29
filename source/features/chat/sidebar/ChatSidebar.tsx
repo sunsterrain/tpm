@@ -1,0 +1,333 @@
+import type { Dispatch, SetStateAction } from "react"; import { ChatSidebarPanel } from "./ChatSidebarElements.tsx";
+import { Box } from "../../../shared/ui/Box.tsx";
+import { SidebarBeginningPart } from "./SidebarBeginningPart.tsx";
+import { SidebarMiddlePart } from "./SidebarMiddlePart.tsx";
+import { memo, useEffect, useMemo, useState } from "react";
+import { useCompactSidebarLine, useSidebarColorHue } from "../../settings/appearancePreferences.ts";
+import { useFolderCategoryExpanded } from "../history/chatListPreferences.ts";
+import { RightToLeftLayoutUtilities } from "../../../i18n/RightToLeftLayoutUtilities.ts";
+import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.ts";
+import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
+import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
+import { Column } from "../../../shared/ui/Column.tsx";
+import { SidebarContentColumn } from "./ChatSidebarElements.tsx";
+import { useFolderActions } from "./useFolderActions.ts";
+import { useChatSearch } from "./useChatSearch.ts";
+import { useVisibleChats } from "./useVisibleChats.ts";
+import { useChatSelection } from "./useChatSelection.ts";
+import { SidebarFooter } from "./SidebarFooter.tsx";
+import { SidebarDialogs } from "./SidebarDialogs.tsx";
+import { useSidebarChatActions } from "./useSidebarChatActions.ts";
+import { createFolderRenderers } from "./createFolderRenderers.tsx";
+import type { Chat } from "../../../shared/types";
+
+interface ChatSidebarProps {
+  chats: Chat[];
+  syncFailureReasonByChatID: string;
+  searchChats: any;
+  moveChatsToFolder: any;
+  chatsLoaded: any;
+  chatID: string;
+  onArchiveChat: () => void;
+  onArchiveMultipleChats: () => void;
+  onUnarchiveChat: () => void;
+  onUnarchiveMultipleChats: () => void;
+  onDeleteChats: () => void;
+  onEditChatTitle: any;
+  onNewChatRequested: () => void;
+  onCreateNewChatInFolder: () => void;
+  onChatSelected: () => void;
+  setSidebarOpen: Dispatch<SetStateAction<boolean>>;
+  hostConfig: any;
+  onToggleFavorite: () => void;
+  globalLoading?: any;
+  onUpdateChatTags: () => void;
+  onDuplicateChat: () => void;
+  onProfileClick: () => void;
+  onExportChats: () => void;
+  setOpenDecrypt: (value: boolean) => void;
+  setOpenAPIKeysPopup: (value: boolean) => void;
+  setOpenCloudLoginPopup: (value: boolean) => void;
+  licenseVerified: boolean | null | undefined;
+  setOpenBuy: (value: boolean) => void;
+  onProjectSettingsClick: () => void;
+  onOpenShareChatPopup: () => void;
+  licensePlan: any;
+  viewArchivedChats: any;
+  setViewArchivedChats: (value: boolean) => void;
+  cloudTokenPayload: any;
+  onReviewUnsyncedChats: () => void;
+  getAgentByID: any;
+  setOpenSecurityPopup: (value: boolean) => void;
+  showBuyButton?: boolean;
+  showLicenseUpgradeButton?: boolean;
+}
+
+export const ChatSidebar = memo(function ChatSidebar({
+  chats,
+  syncFailureReasonByChatID,
+  searchChats,
+  moveChatsToFolder,
+  chatsLoaded,
+  chatID,
+  onArchiveChat,
+  onArchiveMultipleChats,
+  onUnarchiveChat,
+  onUnarchiveMultipleChats,
+  onDeleteChats,
+  onEditChatTitle,
+  onNewChatRequested,
+  onCreateNewChatInFolder,
+  onChatSelected,
+  setSidebarOpen,
+  hostConfig,
+  onToggleFavorite,
+  globalLoading = {},
+  onUpdateChatTags,
+  onDuplicateChat,
+  onProfileClick,
+  onExportChats,
+  setOpenDecrypt,
+  setOpenAPIKeysPopup,
+  setOpenCloudLoginPopup,
+  licenseVerified,
+  setOpenBuy,
+  onProjectSettingsClick,
+  onOpenShareChatPopup,
+  licensePlan,
+  viewArchivedChats,
+  setViewArchivedChats,
+  cloudTokenPayload,
+  onReviewUnsyncedChats,
+  getAgentByID,
+  setOpenSecurityPopup,
+}: ChatSidebarProps) {
+  const [folderCategoryExpanded, setFolderCategoryExpanded] = useFolderCategoryExpanded(true);
+  const [isMounted, setIsMounted] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [compactSidebarLine] = useCompactSidebarLine(false);
+  const [chat, setChat] = useState<any>(null);
+  const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
+  const [sidebarColorHue] = useSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
+  const hostSidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
+    ? hostConfig.sidebarColorHue
+    : sidebarColorHue;
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+  const listedChats = useMemo(
+    () => chats.filter((chat: Chat) => (viewArchivedChats ? chat.archivedAt : !chat.archivedAt)),
+    [chats, viewArchivedChats],
+  );
+  const archivedChats = useMemo(() => chats.filter((chat: Chat) => chat.archivedAt), [chats]);
+  const folderActions = useFolderActions({ moveChatsToFolder, listedChats, onDeleteChats });
+  const {
+    folderList,
+    updateFolderList,
+    savedFolderOpenState,
+    setSavedFolderOpenState,
+    folderPicker,
+    setFolderPicker,
+    folderDeletion,
+    setFolderDeletion,
+    setNewFolderIDs,
+    moveToFolder,
+    handleFolderSelected,
+    getDeletionCounts,
+  } = folderActions;
+  const search = useChatSearch({ listedChats, searchChats, viewArchivedChats });
+  const {
+    searchText,
+    setSearchText,
+    selectedChatSortOption,
+    setSelectedChatSortOption,
+    tags,
+    setTags,
+    selectedModelIDs,
+    setSelectedModelIDs,
+    models,
+    filteredChats,
+    highlighted,
+  } = search;
+  const visibleChats = useVisibleChats({
+    filteredChats,
+    folderList,
+    savedFolderOpenState,
+    searchText,
+    tags,
+    selectedModelIDs,
+    viewArchivedChats,
+    chats,
+    chatID,
+  });
+  const { visibleChatIDs, folders, visibleFolders } = visibleChats;
+  const selection = useChatSelection(visibleChatIDs);
+  const {
+    isSelecting,
+    setIsSelecting,
+    selectedChatIDs,
+    setSelectedChatIDs,
+    isConfirmingBulkDelete,
+    setIsConfirmingBulkDelete,
+    stopSelecting,
+    onCheck,
+  } = selection;
+  const {
+    startNewChat,
+    handleDelete,
+    handleSelectTag,
+    handleOpenTagsPopup,
+    handleExport,
+    handleSelect,
+  } = useSidebarChatActions({
+    onNewChatRequested,
+    chatID,
+    setSidebarOpen,
+    onDeleteChats,
+    setTags,
+    setChat,
+    onExportChats,
+    onChatSelected,
+    searchText,
+  });
+  if (!isMounted) return null;
+  const { renderFolderChildren, renderFolder } = createFolderRenderers({
+    searchText,
+    resolvedSidebarTheme,
+    compactSidebarLine,
+    onToggleFavorite,
+    highlighted,
+    handleSelect,
+    chatID,
+    syncFailureReasonByChatID,
+    handleDelete,
+    onArchiveChat,
+    onUnarchiveChat,
+    onEditChatTitle,
+    globalLoading,
+    selectedChatIDs,
+    onCheck,
+    hostConfig,
+    handleSelectTag,
+    handleExport,
+    onDuplicateChat,
+    onOpenShareChatPopup,
+    handleOpenTagsPopup,
+    onProjectSettingsClick,
+    onCreateNewChatInFolder,
+    getAgentByID,
+    folderActions,
+    visibleChats,
+  });
+  const isWorkspaceBarHidden = !isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures);
+  return (
+    <SidebarContentColumn
+      onTouchMove={(event) => {
+        if (
+          touchStartX &&
+          RightToLeftLayoutUtilities(event.touches[0].clientX - touchStartX) < -100 &&
+          window.getSelection()?.toString?.() === ""
+        ) {
+          setSidebarOpen(false);
+        }
+      }}
+      onTouchStart={(event) => {
+        setTouchStartX(event.touches[0].clientX);
+      }}
+      onTouchEnd={() => {
+        setTouchStartX(null);
+      }}
+    >
+      <Column id="navbar" grow>
+        <ChatSidebarPanel
+          data-element-id="side-bar-background"
+          alwaysDark={resolvedSidebarTheme === "always-dark"}
+        >
+          <SidebarBeginningPart
+            resolvedSidebarTheme={resolvedSidebarTheme}
+            startNewChat={startNewChat}
+            hue={hostSidebarColorHue}
+            hostConfig={hostConfig}
+            onProfileClick={onProfileClick}
+            isWorkspaceBarHidden={isWorkspaceBarHidden}
+            setSidebarOpen={setSidebarOpen}
+            searchText={searchText}
+            setSearchText={setSearchText}
+            isSelecting={isSelecting}
+            stopSelecting={stopSelecting}
+            setIsSelecting={setIsSelecting}
+            tags={tags}
+            setTags={setTags}
+            models={models}
+            selectedModelIDs={selectedModelIDs}
+            setSelectedModelIDs={setSelectedModelIDs}
+            selectedChatSortOption={selectedChatSortOption}
+            setSelectedChatSortOption={setSelectedChatSortOption}
+            selectedChatIDs={selectedChatIDs}
+            filteredChats={filteredChats}
+            setSelectedChatIDs={setSelectedChatIDs}
+            moveToFolder={moveToFolder}
+            moveChatsToFolder={moveChatsToFolder}
+            viewArchivedChats={viewArchivedChats}
+            onUnarchiveMultipleChats={onUnarchiveMultipleChats}
+            onArchiveMultipleChats={onArchiveMultipleChats}
+            onExportChats={onExportChats}
+            isConfirmingBulkDelete={isConfirmingBulkDelete}
+            onDeleteChats={onDeleteChats}
+            setIsConfirmingBulkDelete={setIsConfirmingBulkDelete}
+          />
+          <SidebarMiddlePart
+            chatsLoaded={chatsLoaded}
+            searchKeyword={searchText}
+            viewArchivedChats={viewArchivedChats}
+            setViewArchivedChats={setViewArchivedChats}
+            resolvedSidebarTheme={resolvedSidebarTheme}
+            getChats={archivedChats}
+            visibleFolders={visibleFolders}
+            setFolderCategoryExpanded={setFolderCategoryExpanded}
+            folderCategoryExpanded={folderCategoryExpanded}
+            setFolderList={updateFolderList}
+            setNewFolderIDs={setNewFolderIDs}
+            folderList={folderList}
+            setSavedFolderOpenState={setSavedFolderOpenState}
+            filteredChats={filteredChats}
+            moveChatsToFolder={moveChatsToFolder}
+            renderFolder={renderFolder}
+            compactSidebarLine={compactSidebarLine}
+            renderFolderChildren={renderFolderChildren}
+          />
+          <Box shrinkNone>
+            <SidebarFooter
+              cloudTokenPayload={cloudTokenPayload}
+              onReviewUnsyncedChats={onReviewUnsyncedChats}
+              hostConfig={hostConfig}
+              setOpenAPIKeysPopup={setOpenAPIKeysPopup}
+              setOpenCloudLoginPopup={setOpenCloudLoginPopup}
+              setOpenBuy={setOpenBuy}
+              licenseVerified={licenseVerified}
+              setSidebarOpen={setSidebarOpen}
+              setOpenDecrypt={setOpenDecrypt}
+              isWorkspaceBarHidden={isWorkspaceBarHidden}
+              setOpenSecurityPopup={setOpenSecurityPopup}
+              resolvedSidebarTheme={resolvedSidebarTheme}
+              licensePlan={licensePlan}
+            />
+          </Box>
+        </ChatSidebarPanel>
+      </Column>
+      <SidebarDialogs
+        folderPicker={folderPicker}
+        setFolderPicker={setFolderPicker}
+        folders={folders}
+        handleFolderSelected={handleFolderSelected}
+        folderDeletion={folderDeletion}
+        setFolderDeletion={setFolderDeletion}
+        getDeletionCounts={getDeletionCounts}
+        chat={chat}
+        setChat={setChat}
+        onUpdateChatTags={onUpdateChatTags}
+      />
+    </SidebarContentColumn>
+  );
+});

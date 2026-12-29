@@ -1,4 +1,4 @@
-import { getUnackedPatchChatIds } from "./getUnackedPatchChatIds.ts";
+import type { Attachment } from "../../shared/types"; import { getUnackedPatchChatIds } from "./getUnackedPatchChatIds.ts";
 import { chatStorage, MAX_CHATS_PER_DELTA_UPLOAD, hashMessages } from "../storage/ChatStorage.ts";
 
 export const settleChatUploads = async ({
@@ -22,7 +22,7 @@ export const settleChatUploads = async ({
     ackedChatIDs,
     retryChatIDs,
   });
-  const matchingUploads = chatUploads.uploads.filter((upload: any) =>
+  const matchingUploads = chatUploads.uploads.filter((upload: Attachment) =>
     ackedChatIDs.has(upload.chatID),
   );
   const canUploadChangesOnly =

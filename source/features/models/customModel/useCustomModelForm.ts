@@ -1,16 +1,18 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
-import type { CustomModel, HeaderRow } from "../../../shared/types";
+import type { CustomModel, HeaderRow, Translate } from "../../../shared/types";
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { parameterGroups } from "../modelDefaults.ts";
 import { useCustomModelTesting } from "./useCustomModelTesting.ts";
 import { useOpenRouterImport } from "./useOpenRouterImport.ts";
 import { createCustomModelSaving } from "./createCustomModelSaving.ts";
+import type { TokenPrice } from "../../../shared/types";
 
 const awsCredentialKeys = ["awsAccessKey", "awsSecretKey", "awsRegion"];
 
 /** Which authentication option the saved headers of a model stand for. */
-function getSavedAuthType(savedAuthHeaderRows: any) {
+function getSavedAuthType(savedAuthHeaderRows: any[]) {
   if (savedAuthHeaderRows.length === 0) return "no-auth";
   return savedAuthHeaderRows.some((headerRow: HeaderRow) =>
     awsCredentialKeys.includes(headerRow.key),
@@ -20,8 +22,9 @@ function getSavedAuthType(savedAuthHeaderRows: any) {
 }
 
 /** Saved prices as the text shown in the price fields. */
-function getPricingEntry(savedPrices: any) {
-  const priceText = (name: any) => savedPrices?.[name]?.toString() || "";
+function getPricingEntry(savedPrices: Partial<TokenPrice> | undefined) {
+  const priceText = (name: "prompt" | "completion" | "cache_creation" | "cache_read") =>
+    savedPrices?.[name]?.toString() || "";
   return {
     prompt: priceText("prompt"),
     completion: priceText("completion"),
@@ -44,18 +47,18 @@ export function useCustomModelForm({
   showPricingInput,
   showProxyOptions,
 }: {
-  _: any;
-  customModel: any;
+  _: Translate;
+  customModel?: CustomModel;
   error: any;
   i18n: I18n;
-  items: any;
-  onAdd: (...args: any[]) => any;
+  items: { id: string; title: string }[];
+  onAdd: () => void;
   onClose: (...args: any[]) => any;
-  onUpdate: (...args: any[]) => any;
-  runTestFromServer: (...args: any[]) => any;
-  setLocked: (value: any) => void;
+  onUpdate: (changes: Record<string, any>) => void;
+  runTestFromServer: () => any;
+  setLocked: Dispatch<SetStateAction<boolean>>;
   showPricingInput: (...args: any[]) => any;
-  showProxyOptions: any;
+  showProxyOptions: boolean;
 }) {
   const [customModelID, setCustomModelID] = useState(customModel?.id || uuidv4());
   const [modelTitle, setModelTitle] = useState(customModel?.title || "");
@@ -127,7 +130,7 @@ export function useCustomModelForm({
     status: "idle",
     result: null,
   });
-  const divRef = useRef<any>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
   const isExistingModel = !!customModel;
   const {
     hasAWSCredentials,

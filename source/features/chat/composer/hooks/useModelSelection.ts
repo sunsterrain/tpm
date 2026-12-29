@@ -1,9 +1,10 @@
+import type { Composer, ComposerPage } from "../composerTypes.ts";
 import { useMemo } from "react";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import { chooseSideChatModel, chooseTitleModel } from "./modelChoice.ts";
 
 /** Works out which models the chat, its titles and its side chats run on. */
-export function useModelSelection({ composer, page }: { composer: any; page: any }) {
+export function useModelSelection({ composer, page }: { composer: Composer; page: ComposerPage }) {
   const { chatFeatures, orgModelSettings, useClientSideModel } = page;
   const { chatModel, composerInput, composerState, sideChatSettings, titleGenerationSettings } =
     composer;
@@ -19,7 +20,7 @@ export function useModelSelection({ composer, page }: { composer: any; page: any
     preferredModel: getModelInfo(
       composerState.metadata?.chatTitleGenerationModel || titleGenerationSettings?.model,
     ),
-    cheapFallback: getModelInfo(modelInfo.fastCheapFallback),
+    cheapFallback: getModelInfo(modelInfo.fastCheapFallback!),
     usesManagedKeysOnly,
     availability,
   });

@@ -502,3 +502,7 @@ Functions:
 | `features/agents/ui/smallLabelClasses.ts` | Props of `Box` where it was used |
 | `features/agents/ui/iconButtonClasses.ts` | `features/agents/ui/CardIconButton.jsx` |
 | `secretEditButtonClasses` on two buttons | `features/providers/SecretEditButton.jsx` |
+
+# Renames after `tpm-rebuild-24.zip`
+
+Every component file went from `.jsx` to `.tsx` with the same name and folder, except the four files in `source/pages`. New: `features/chat/composer/composerTypes.ts`.

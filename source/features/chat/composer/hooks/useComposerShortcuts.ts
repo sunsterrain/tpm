@@ -29,15 +29,15 @@ export function useComposerShortcuts({
   usedToolNames,
   activeModelParameters,
 }: {
-  focusTextInput: (...args: any[]) => any;
-  clearDraft: (...args: any[]) => any;
+  focusTextInput: () => any;
+  clearDraft: () => void;
   canUseTemporaryChats: boolean;
   chatController: any;
   chatID: string;
-  currentFolder: any;
+  currentFolder: boolean;
   fallbackCharacter: Agent;
   fallbackModel: string;
-  inert: any;
+  inert: boolean;
   isFirstRender: boolean;
   isTemporaryChat: boolean;
   lastMessage: Message;
@@ -45,11 +45,11 @@ export function useComposerShortcuts({
   options: Record<string, any>;
   persisted: boolean;
   selectedMultimodelIDs: string[];
-  setActivatePlugins: (value: any) => void;
-  dialogs: any;
-  setIsTemporaryChat: (value: any) => void;
+  setActivatePlugins: (value: (previousActivatePlugins: boolean) => boolean) => void;
+  dialogs: Record<string, { isOpen: boolean; setOpen: (nextOpen: boolean) => void }>;
+  setIsTemporaryChat: (value: (previousIsTemporaryChat: boolean) => boolean) => void;
   activeThinkingOptions: Record<string, any>;
-  usedToolNames: any;
+  usedToolNames: any[];
   activeModelParameters: ModelParameters;
 }) {
   useKeyboardShortcut(
@@ -65,7 +65,7 @@ export function useComposerShortcuts({
   useKeyboardShortcut(
     `mod+alt+${options.togglePlugins}`,
     () => {
-      setActivatePlugins((previousActivatePlugins: any) => !previousActivatePlugins);
+      setActivatePlugins((previousActivatePlugins: boolean) => !previousActivatePlugins);
     },
     {
       enabled: !inert && !!options.togglePlugins,
@@ -76,7 +76,7 @@ export function useComposerShortcuts({
   useKeyboardShortcut(
     `mod+alt+${options.toggleTempChat}`,
     () => {
-      setIsTemporaryChat((previousIsTemporaryChat: any) => !previousIsTemporaryChat);
+      setIsTemporaryChat((previousIsTemporaryChat: boolean) => !previousIsTemporaryChat);
       clearDraft();
     },
     {

@@ -13,7 +13,14 @@ export const runHTTPAction = async (
     throwOnError,
     preRunCheck,
     passwordVariableNames = [],
-  }: { throwOnError?: any; preRunCheck?: any; passwordVariableNames?: any[] } = {},
+  }: {
+    throwOnError?: boolean;
+    preRunCheck?: (request: {
+      url: string;
+      params: { method: any; headers: any; body: any };
+    }) => void;
+    passwordVariableNames?: any[];
+  } = {},
 ) => {
   let resolvedHeaders;
   let resolvedRequestBody;

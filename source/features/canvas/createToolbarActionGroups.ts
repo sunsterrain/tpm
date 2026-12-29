@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import { i18n } from "@lingui/core";
 import {
   BoldIcon,
@@ -8,7 +9,7 @@ import {
   BulletListIcon,
   BlockQuoteIcon,
   CodeBlockIcon,
-} from "./CanvasIcons.jsx";
+} from "./CanvasIcons.tsx";
 import {
   $getSelection,
   $isRangeSelection,
@@ -17,8 +18,8 @@ import {
 } from "lexical";
 import { $findMatchingParent } from "@lexical/utils";
 import { $isLinkNode } from "@lexical/link";
-import { LinkIcon } from "../../shared/icons/LinkIcon.jsx";
-import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.jsx";
+import { LinkIcon } from "../../shared/icons/LinkIcon.tsx";
+import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.tsx";
 import {
   REMOVE_LIST_COMMAND,
   INSERT_UNORDERED_LIST_COMMAND,
@@ -27,6 +28,7 @@ import {
 import { $setBlocksType } from "@lexical/selection";
 import { $createQuoteNode } from "@lexical/rich-text";
 import { $createCodeNode } from "@lexical/code";
+import type { LexicalEditor } from "lexical";
 
 /** The groups of formatting buttons, each with its active state and what it does when clicked. */
 export function createToolbarActionGroups({
@@ -38,13 +40,13 @@ export function createToolbarActionGroups({
   setIsLinkEditorOpen,
   blockType,
 }: {
-  toolbarState: any;
-  lexicalComposerContext: any;
+  toolbarState: Record<string, any>;
+  lexicalComposerContext: LexicalEditor;
   savedSelectionRef: { current: any };
-  setLinkURL: (value: any) => void;
-  setLinkError: (value: any) => void;
-  setIsLinkEditorOpen: (value: any) => void;
-  blockType: any;
+  setLinkURL: Dispatch<SetStateAction<string>>;
+  setLinkError: Dispatch<SetStateAction<string>>;
+  setIsLinkEditorOpen: Dispatch<SetStateAction<boolean>>;
+  blockType: string;
 }) {
   const actionGroups = [
     [

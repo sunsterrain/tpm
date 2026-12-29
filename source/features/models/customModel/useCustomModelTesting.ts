@@ -1,10 +1,12 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
-import type { BodyRow, HeaderRow, Message, Model } from "../../../shared/types";
+import type { BodyRow, HeaderRow, Message, Model, Translate } from "../../../shared/types";
 import { useEffect } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 import { requestModelCompletion } from "../../providers/requestModelCompletion.ts";
 import { probeModelCapabilities } from "./probeModelCapabilities.ts";
 import { importModelJson } from "./importModelJson.ts";
+import type { ProviderTool } from "../../../shared/types";
 
 export function useCustomModelTesting({
   _,
@@ -46,44 +48,49 @@ export function useCustomModelTesting({
   modelID,
   jsonText,
 }: {
-  _: any;
-  getParameterGroup: (...args: any[]) => any;
-  modelTitle: any;
-  usesTypingMindProxy: any;
-  capabilitiesAutoCheck: any;
+  _: Translate;
+  getParameterGroup: (apiType: string) => any;
+  modelTitle: string;
+  usesTypingMindProxy: boolean;
+  capabilitiesAutoCheck: boolean;
   error: any;
   i18n: I18n;
-  modelPricingEntry: any;
+  modelPricingEntry: {
+    prompt: string;
+    completion: string;
+    cache_creation: string;
+    cache_read: string;
+  };
   runTestFromServer: any;
-  setTestResponse: (value: any) => void;
-  setErrorMessage: (value: any) => void;
-  setSelectedTabID: (value: any) => void;
+  setTestResponse: Dispatch<SetStateAction<{ status: string; result: null }>>;
+  setErrorMessage: Dispatch<SetStateAction<string>>;
+  setSelectedTabID: Dispatch<SetStateAction<string>>;
   showPricingInput: any;
-  showProxyOptions: any;
-  iconUrl: any;
-  customModelID: any;
+  showProxyOptions: boolean;
+  iconUrl: string;
+  customModelID: string;
   visionSupported: boolean;
   pdfSupported: boolean;
-  externalImageURLSupported: any;
-  systemMessageSupported: any;
-  streamOutputSupported: any;
+  externalImageURLSupported: boolean;
+  systemMessageSupported: boolean;
+  streamOutputSupported: boolean;
   thinkingSupported: boolean;
-  promptCachingSupported: any;
-  providerTools: any;
-  proxyExpiryHours: any;
+  promptCachingSupported: boolean;
+  providerTools: ProviderTool[];
+  proxyExpiryHours: number | null;
   entryMethodID: string;
-  endpoint: any;
+  endpoint: string;
   supportedParameters: any;
   apiType: string;
-  filteredHeaderRows: any;
+  filteredHeaderRows: HeaderRow[];
   bodyRows: BodyRow[];
-  authType: any;
-  authHeaderRows: any;
+  authType: string;
+  authHeaderRows: HeaderRow[] | { id: string; key: string; value: string }[];
   pluginSupported: boolean;
-  customModelDescription: any;
+  customModelDescription: string;
   contextLength: number;
   modelID: string;
-  jsonText: any;
+  jsonText: string;
 }) {
   const tabList = [
     {
@@ -113,7 +120,7 @@ export function useCustomModelTesting({
       }),
     },
   ].filter(Boolean);
-  const getCompletion = (completion: any) =>
+  const getCompletion = (completion: string) =>
     completion.trim() === "" || Number.isNaN(Number(completion)) ? null : Number(completion);
   const customModelTestingOptions = {
     title: modelTitle,
@@ -129,8 +136,8 @@ export function useCustomModelTesting({
         ? filteredHeaderRows
         : [
             ...authHeaderRows
-              .filter((item: any) => item.key && item.value)
-              .map((item: any) => ({
+              .filter((item) => item.key && item.value)
+              .map((item) => ({
                 ...item,
                 isAuthHeader: true,
               })),
@@ -176,7 +183,7 @@ export function useCustomModelTesting({
   }, [error]);
   useEffect(() => {
     if (entryMethodID === "input-manually" && capabilitiesAutoCheck) {
-      setTestResponse((previousRecord: any) => ({
+      setTestResponse((previousRecord) => ({
         status:
           previousRecord.status === "completed" || previousRecord.status === "failed"
             ? "idle"
@@ -237,7 +244,7 @@ export function useCustomModelTesting({
       });
       if (!response.ok) {
         const testError: any = Error(
-          (await response.json()).userMessage || i18n._(somethingWentWrongMessage),
+          (await response.json()).userMessage || i18n._(somethingWentWrongMessage as any),
         );
         testError.status = response.status;
         throw testError;

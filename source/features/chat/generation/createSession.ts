@@ -6,9 +6,9 @@ export function createSession({
   name,
   networkAccess,
 }: {
-  runtime: any;
-  name: any;
-  networkAccess: any;
+  runtime: string;
+  name: string;
+  networkAccess: boolean;
 }) {
   for (const session of sessions.values()) {
     if (!session.sandbox.isConnected() || (!session.pending && session.expiresAt <= Date.now())) {

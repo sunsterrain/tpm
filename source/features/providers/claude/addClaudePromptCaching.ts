@@ -1,9 +1,10 @@
 import { addPromptCacheControl } from "../../chat/generation/requestPreparation.ts";
+import type { Message } from "../../../shared/types";
 function isAnthropicEndpoint({
   endpoint,
   headers,
 }: {
-  endpoint: any;
+  endpoint: string | URL | undefined;
   headers: Record<string, any>;
 }) {
   let parsedUrl;
@@ -27,10 +28,10 @@ export function addClaudePromptCaching({
   requestHeaders,
 }: {
   body: any;
-  systemMessage: any;
-  claudeMessages: any;
+  systemMessage: Message;
+  claudeMessages: Message[];
   promptCachingEnabled: any;
-  endpoint: any;
+  endpoint: string | URL | undefined;
   requestHeaders: (...args: any[]) => any;
 }) {
   const mode = promptCachingEnabled === "extended" ? "1h" : "5m";

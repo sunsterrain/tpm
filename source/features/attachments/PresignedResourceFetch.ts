@@ -41,7 +41,7 @@ export const readCachedFileBlob = async (url: string) => {
   }
 };
 
-const getResponse = async (url: string, abortController: any) => {
+const getResponse = async (url: string, abortController: RequestInit) => {
   if (
     (!abortController.redirect || abortController.redirect === "follow") &&
     !isDirectFetchBlocked
@@ -70,7 +70,7 @@ function isSyncBlobURL(url: string) {
   }
 }
 
-const getUrl = async (url: string, abortController: any = {}) => {
+const getUrl = async (url: string, abortController: Record<string, any> = {}) => {
   abortController.signal?.throwIfAborted();
   const cachedFileBlob = await readCachedFileBlob(url);
   abortController.signal?.throwIfAborted();
@@ -89,9 +89,9 @@ const getUrl = async (url: string, abortController: any = {}) => {
   });
 };
 
-const sleep = (delayMs: any) => new Promise<any>((resolve) => setTimeout(resolve, delayMs));
+const sleep = (delayMs: number) => new Promise<any>((resolve) => setTimeout(resolve, delayMs));
 
-const retry = async (operation: any, maxAttempts = 3, retryDelayMs = 2000) => {
+const retry = async (operation: () => void, maxAttempts = 3, retryDelayMs = 2000) => {
   for (let index = 0; index < maxAttempts; index++) {
     try {
       return await operation();
@@ -159,5 +159,7 @@ export const fetchPresignedBlob = dedupeInFlight(async function (url: string) {
   });
 });
 
-export const fetchResourceBlob = (url: string, requestOptions?: any) =>
-  requestOptions ? downloadPresignedBlob(url, requestOptions) : downloadPresignedBlobOnce(url);
+export const fetchResourceBlob = (
+  url: string,
+  requestOptions?: { signal: AbortSignal; redirect: string },
+) => (requestOptions ? downloadPresignedBlob(url, requestOptions) : downloadPresignedBlobOnce(url));

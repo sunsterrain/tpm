@@ -4,6 +4,8 @@ import { defaultCloudFilesSection } from "./accountHelpers.ts";
 import { DATA_TYPE_LABELS, resourceTypes } from "../backup/dataTypes.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { createCloudFileActions, postCloudStorage } from "./cloudFileActions.ts";
+import type { HostConfig } from "../../shared/types";
+import type { SetStateAction } from "react";
 
 const FILES_PER_PAGE = 50;
 
@@ -14,15 +16,15 @@ export function useCloudFiles({
   i18n,
   scheduleSync,
 }: {
-  dataType: any;
-  serverHostConfig: any;
+  dataType: string;
+  serverHostConfig: HostConfig;
   i18n: I18n;
-  scheduleSync: (...args: any[]) => any;
+  scheduleSync: () => void;
 }) {
   const [isBusy, setIsBusy] = useState(false);
-  const [deletingFileID, setDeletingFileID] = useState<any>(null);
-  const [deletingItemID, setDeletingItemID] = useState<any>(null);
-  const [pendingFileID, setPendingFileID] = useState<any>(null);
+  const [deletingFileID, setDeletingFileID] = useState<string | null>(null);
+  const [deletingItemID, setDeletingItemID] = useState<string | null>(null);
+  const [pendingFileID, setPendingFileID] = useState<string | null>(null);
   const [selectedFiles, setSelectedFiles] = useState<Record<string, any>>({});
   const [sort, setSort] = useState({
     sortBy: "syncedAt",
@@ -31,7 +33,7 @@ export function useCloudFiles({
   const [pageIndex, setPageIndex] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
   const [totalSize, setTotalSize] = useState(0);
-  const [errorMessage, setErrorMessage] = useState<any>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [cloudFiles, setCloudFiles] = useState<any[]>([]);
   const [selectedDeletedType, setSelectedDeletedType] = useState(defaultCloudFilesSection);
   const deletedFilesRef = useRef<Record<string, any>>({});
@@ -68,7 +70,7 @@ export function useCloudFiles({
       ),
     );
   };
-  const toggleSelectedFile = (fileID: any) => {
+  const toggleSelectedFile = (fileID: string) => {
     setSelectedFiles({
       ...selectedFiles,
       [fileID]: !selectedFiles[fileID],
@@ -96,7 +98,7 @@ export function useCloudFiles({
     });
     setIsBusy(false);
   };
-  const changePage = async (page: any) => {
+  const changePage = async (page: SetStateAction<number>) => {
     setIsBusy(true);
     setPageIndex(page);
     setSelectedFiles({});
@@ -171,17 +173,17 @@ export function useCloudFiles({
       }
       return json;
     } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
+      setErrorMessage(i18n._(somethingWentWrongMessage as any));
       console.error("Error on getting storage data", error);
     } finally {
       setSelectedFiles({});
     }
   };
-  const changeDeletedType = async (nextDeletedType: any) => {
+  const changeDeletedType = async (nextDeletedType: string) => {
     if (nextDeletedType === selectedDeletedType) return;
     setSelectedDeletedType(nextDeletedType);
     setSelectedFiles({});
-    const cachedPage = deletedFilesRef.current[nextDeletedType];
+    const cachedPage = deletedFilesRef.current[nextDeletedType!];
     if (cachedPage) {
       setCloudFiles(cachedPage.files);
       setTotalCount(cachedPage.totalResult);

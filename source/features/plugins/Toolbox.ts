@@ -4,6 +4,7 @@ import {
   SYNC_FALLBACK_HEADER,
 } from "../../shared/constants/ApplicationConstants.ts";
 import { getSyncEndpoint } from "./toolbox/getSyncEndpoint.ts";
+import type { PluginSettingDefinition } from "../../shared/types";
 
 export const TOOLBOX_BUILTIN_LIBRARIES = [
   "papaparse",
@@ -86,12 +87,12 @@ const MAX_OUTPUT_CHARACTERS = 20_000;
 const OUTPUT_LIMIT_LABEL = `${MAX_OUTPUT_CHARACTERS.toLocaleString("en-US")} characters`;
 const OUTPUT_FILE_HINT = "Use output.file to hand over large data.";
 const OUTPUT_LIMIT_NOTE = `Text output (returned values, printed text and logs together) is capped at ${OUTPUT_LIMIT_LABEL}: the start and the end are kept and the middle is cut. ${OUTPUT_FILE_HINT}`;
-const isLowSurrogate = (match: any, charIndex: any) => {
+const isLowSurrogate = (match: string, charIndex: number) => {
   const charCode = match.charCodeAt(charIndex);
   return charCode >= 56320 && charCode <= 57343;
 };
 
-function truncateToolOutput(match: any, maxLength = MAX_OUTPUT_CHARACTERS) {
+function truncateToolOutput(match: string, maxLength = MAX_OUTPUT_CHARACTERS) {
   if (typeof match != "string" || match.length <= maxLength) return match;
   let headLength = Math.floor(maxLength / 2);
   if (isLowSurrogate(match, headLength)) {
@@ -109,37 +110,36 @@ function truncateToolOutput(match: any, maxLength = MAX_OUTPUT_CHARACTERS) {
   ].join("\n\n");
 }
 
-export const truncateTextsToBudget = (items: any) => {
+export const truncateTextsToBudget = (items: string[]) => {
   if (
-    items.reduce((accumulator: any, item: any) => accumulator + item.length, 0) <=
-    MAX_OUTPUT_CHARACTERS
+    items.reduce((accumulator, item) => accumulator + item.length, 0) <= MAX_OUTPUT_CHARACTERS
   )
     return items;
   const budgetsByIndex = new Map<any, any>();
   let remainingBudget = MAX_OUTPUT_CHARACTERS;
   const indexesByLength = items
-    .map((item: any, index: number) => index)
-    .sort((left: any, right: any) => items[left].length - items[right].length);
-  indexesByLength.forEach((item: any, index: number) => {
+    .map((item, index: number) => index)
+    .sort((left, right) => items[left].length - items[right].length);
+  indexesByLength.forEach((item, index: number) => {
     const fairShare = Math.floor(remainingBudget / (indexesByLength.length - index));
     const textBudget = Math.min(items[item].length, fairShare);
     budgetsByIndex.set(item, textBudget);
     remainingBudget -= textBudget;
   });
-  return items.map((item: any, index: number) =>
+  return items.map((item, index: number) =>
     truncateToolOutput(item, budgetsByIndex.get(index)),
   );
 };
 
 export const joinTextsWithinBudget = (contentParts: ContentPart[]) => {
-  const textParts = contentParts.filter((prop: any) => prop?.type === "text");
-  const resultTexts = textParts.map((item: any) => String(item.text ?? ""));
+  const textParts = contentParts.filter((prop) => prop?.type === "text");
+  const resultTexts = textParts.map((item) => String(item.text ?? ""));
   const truncatedTexts = truncateTextsToBudget(resultTexts);
   if (truncatedTexts === resultTexts) return contentParts;
   const textByPart = new Map(
-    textParts.map((item: any, index: number) => [item, truncatedTexts[index]]),
+    textParts.map((item, index: number) => [item, truncatedTexts[index]]),
   );
-  return contentParts.map((prop: any) => {
+  return contentParts.map((prop) => {
     const truncatedText = textByPart.get(prop);
     return truncatedText === undefined || truncatedText === prop.text
       ? prop
@@ -619,7 +619,15 @@ ${JS_LIBRARY_LOADER_SOURCE}
   }
 }`;
 
-export function getCodeExcerpt({ code, line, column }: { code: string; line: any; column: any }) {
+export function getCodeExcerpt({
+  code,
+  line,
+  column,
+}: {
+  code: string;
+  line: number;
+  column: any;
+}) {
   const parts = code.split(/\r\n|[\r\n\u2028\u2029]/);
   const firstLine = Math.max(0, line - 2);
   return parts
@@ -706,31 +714,39 @@ const PLUGIN_OAUTH_CREDENTIAL_FIELDS = [
   },
 ];
 
-export const resolveVariableDefaults = (pluginSettingValues: any, userSettings: any = []) => {
+export const resolveVariableDefaults = (
+  pluginSettingValues: Record<string, any>,
+  userSettings: string | PluginSettingDefinition[] = [],
+) => {
   const result: Record<string, any> = {};
   const credentialFieldNames = PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name);
   for (const item of [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS].filter(
-    (field) => !credentialFieldNames.includes(field?.name),
+    (field: any) => !credentialFieldNames.includes(field?.name),
   )) {
-    if (item.name in pluginSettingValues && pluginSettingValues[item.name] !== "") {
-      result[item.name] = pluginSettingValues[item.name];
-    } else if ("defaultValue" in item) {
-      result[item.name] = item.defaultValue;
-    } else if (item.type === "enum") {
-      result[item.name] = item.values?.[0];
-    } else if (item.type === "number") {
-      result[item.name] = 0;
-    } else if (item.type === "text" || item.type === "password") {
-      result[item.name] = "";
+    if (
+      (item as any).name in pluginSettingValues &&
+      pluginSettingValues[(item as any).name] !== ""
+    ) {
+      result[(item as any).name] = pluginSettingValues[(item as any).name];
+    } else if ("defaultValue" in (item as any)) {
+      result[(item as any).name] = (item as any).defaultValue;
+    } else if ((item as any).type === "enum") {
+      result[(item as any).name] = (item as any).values?.[0];
+    } else if ((item as any).type === "number") {
+      result[(item as any).name] = 0;
+    } else if ((item as any).type === "text" || (item as any).type === "password") {
+      result[(item as any).name] = "";
     }
   }
   return result;
 };
 
-export const getPasswordVariableNames = (userSettings: any = []) =>
+export const getPasswordVariableNames = (
+  userSettings: string | PluginSettingDefinition[] | null = [],
+) =>
   [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS]
-    .filter((item) => item?.type === "password")
-    .map((item) => item.name);
+    .filter((item: any) => item?.type === "password")
+    .map((item: any) => item.name);
 
 export const getOverrideSyncEndpoint = () => getSyncEndpoint().endpoint;
 const RETRYABLE_STATUSES = new Set([502, 503, 504]);
@@ -738,13 +754,13 @@ let connectionAttempt = 0;
 class RequestFailureError extends Error {
   declare reason: any;
 
-  constructor(reason: any) {
+  constructor(reason: string) {
     super(reason);
     this.reason = reason;
   }
 }
 
-const pingMcpServer = async (endpoint: any) => {
+const pingMcpServer = async (endpoint: string) => {
   const abortController = new AbortController();
   const timeoutID = setTimeout(() => abortController.abort(), 5000);
   try {
@@ -761,7 +777,15 @@ const pingMcpServer = async (endpoint: any) => {
   }
 };
 
-const fetchSyncFallback = ({ path, init, reason }: { path: string; init: any; reason: any }) => {
+const fetchSyncFallback = ({
+  path,
+  init,
+  reason,
+}: {
+  path: string;
+  init: RequestInit;
+  reason: string;
+}) => {
   const headers = new Headers(init.headers);
   headers.set(SYNC_FALLBACK_HEADER, reason);
   return fetch(path, {
@@ -770,7 +794,13 @@ const fetchSyncFallback = ({ path, init, reason }: { path: string; init: any; re
   });
 };
 
-export const fetchSyncEndpoint = async ({ path, init = {} }: { path: string; init?: any }) => {
+export const fetchSyncEndpoint = async ({
+  path,
+  init = {},
+}: {
+  path: string;
+  init?: RequestInit;
+}) => {
   let reason;
   const { endpoint, canFallBack } = getSyncEndpoint();
   if (!canFallBack) return fetch(endpoint + path, init);
@@ -787,7 +817,7 @@ export const fetchSyncEndpoint = async ({ path, init = {} }: { path: string; ini
       let isSettled = false;
       let timer: any = null;
       let maxWaitTimer: any = null;
-      const settle = (reject: any, requestFailureError: any) => {
+      const settle = (reject: (reason: Response) => void, requestFailureError: any) => {
         if (!isSettled) {
           isSettled = true;
           clearTimeout(timer);
@@ -797,14 +827,14 @@ export const fetchSyncEndpoint = async ({ path, init = {} }: { path: string; ini
         }
       };
       function forwardAbort() {
-        abortController.abort(signal.reason);
+        abortController.abort(signal!.reason);
       }
       if (signal?.aborted) {
         abortController.abort(signal.reason);
       } else {
         signal?.addEventListener("abort", forwardAbort);
       }
-      const handleAbortAbortController = (settleReason: any) => {
+      const handleAbortAbortController = (settleReason: string) => {
         settle(reject, new RequestFailureError(settleReason));
         abortController.abort();
       };
@@ -870,8 +900,8 @@ export const Toolbox = class {
     const parts = previousChecksum.split("\n");
     const shortIDs = this.getShortIDs();
     return {
-      extra: shortIDs.filter((item: any) => !parts.includes(item)),
-      missing: parts.filter((part: any) => !shortIDs.includes(part)),
+      extra: shortIDs.filter((item) => !parts.includes(item)),
+      missing: parts.filter((part: string) => !shortIDs.includes(part)),
     };
   }
 };

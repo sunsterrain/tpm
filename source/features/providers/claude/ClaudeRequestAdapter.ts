@@ -5,6 +5,7 @@ import {
   formatReadPageLabel,
 } from "../../chat/conversation/WebSearchActionLabels.ts";
 import { convertAnthropicCodeExecutionContent } from "./ClaudeMessageConversion.ts";
+import type { ContentPart } from "../../../shared/types";
 
 export const claudeNetworkErrorMessage =
   "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
@@ -38,7 +39,11 @@ export const claudeParameterDefinitions = [
   },
 ];
 
-function extractClaudeProviderToolCalls({ content }: { content: any }) {
+function extractClaudeProviderToolCalls({
+  content,
+}: {
+  content: string | ContentPart[] | null | undefined;
+}) {
   if (!Array.isArray(content)) return null;
   const toolCalls = content
     .filter(
@@ -76,7 +81,9 @@ function extractClaudeProviderToolCalls({ content }: { content: any }) {
     : null;
 }
 
-export const buildAnthropicWebSearchCalls = (content: any) => {
+export const buildAnthropicWebSearchCalls = (
+  content: string | ContentPart[] | null | undefined,
+) => {
   try {
     return extractClaudeProviderToolCalls({
       content,
@@ -88,7 +95,9 @@ export const buildAnthropicWebSearchCalls = (content: any) => {
   }
 };
 
-export const transformAnthropicCodeExecution = (content: any) => {
+export const transformAnthropicCodeExecution = (
+  content: string | ContentPart[] | null | undefined,
+) => {
   try {
     return convertAnthropicCodeExecutionContent({
       content,
@@ -100,10 +109,12 @@ export const transformAnthropicCodeExecution = (content: any) => {
   }
 };
 
-export const mergeTextContentsWithCitations = (textContents: any) => {
+export const mergeTextContentsWithCitations = (
+  textContents: string | ContentPart[] | null | undefined,
+) => {
   try {
     if (!Array.isArray(textContents)) return textContents;
-    const items: any[] = [];
+    const items = [];
     let block: any = null;
     const flushTextBlock = () => {
       if (block && block.text) {

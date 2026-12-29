@@ -41,11 +41,11 @@ export class MCPClient {
     useNumericCommandID = false,
   }: {
     connection: { id: string; url: string; userHeaders: any };
-    fetchFn: (...args: any[]) => any;
-    clientInfo: any;
-    onSessionUpdated: (...args: any[]) => any;
-    onDisconnect: (...args: any[]) => any;
-    getAccessToken: (...args: any[]) => any;
+    fetchFn: typeof fetch;
+    clientInfo: { name: string; title: string; version: string; redirectURI: string; protocolVersion: string; };
+    onSessionUpdated: (nextSessionData: any) => Promise<void>;
+    onDisconnect: () => Promise<void>;
+    getAccessToken: () => Promise<any>;
     useNumericCommandID?: boolean;
   }) {
     this.id = id;
@@ -101,7 +101,7 @@ export class MCPClient {
     const parsedURL = new URL(this.url);
     return new URL(this.sseSessionEndpoint, parsedURL.origin).toString();
   };
-  _sendNotification = async ({ method, params }: { method: any; params: Record<string, any> }) => {
+  _sendNotification = async ({ method, params }: { method: string; params: Record<string, any> }) => {
     if (this.disconnected)
       throw Error(`MCP client is disconnected (tried to send notification: ${method})`);
     const headers = await this._buildHeaders();
@@ -217,7 +217,7 @@ export class MCPClient {
         let rpcResponse: any = null;
         let hasNewEndpoint = false;
         await this._parseSSEStream(reader, {
-          onEvent: (eventName: string, eventData: any, eventID: any) => {
+          onEvent: (eventName: string, eventData, eventID) => {
             if (eventName === "message" && eventData && eventData.id === id)
               rpcResponse = eventData;
             else if (eventName === "endpoint") {
@@ -226,7 +226,7 @@ export class MCPClient {
             }
           },
           onDone: () => {},
-          onError: (streamError: any) => {
+          onError: (streamError) => {
             console.error("SSE stream parsing error:", streamError);
             throw streamError;
           },
@@ -287,8 +287,8 @@ export class MCPClient {
       onDone,
       onError,
     }: {
-      onEvent: (...args: any[]) => any;
-      onDone: (...args: any[]) => any;
+      onEvent: (eventName: string, eventData: any, eventID: string) => void;
+      onDone: () => void;
       onError: (...args: any[]) => any;
     },
   ) => {
@@ -362,7 +362,7 @@ export class MCPClient {
       } catch (error) {}
     }
   };
-  _onSSEEvent = (eventName: string, error: any, lastEventID?: any) => {
+  _onSSEEvent = (eventName: string, error: any, lastEventID?: string) => {
     if (lastEventID != null) {
       this.lastEventID = lastEventID;
     } else if (lastEventID === null) {
@@ -406,7 +406,7 @@ export class MCPClient {
       }
     }
   };
-  _waitForSSEResponse = (pendingSSEResponse: any) =>
+  _waitForSSEResponse = (pendingSSEResponse: string | number) =>
     new Promise<any>((resolve, reject) => {
       const timeoutID = setTimeout(() => {
         if (this.pendingSSEResponses.has(pendingSSEResponse)) {
@@ -425,7 +425,7 @@ export class MCPClient {
         },
       });
     });
-  restoreSession = ({ sessionID, transport }: { sessionID: any; transport: any }) => {
+  restoreSession = ({ sessionID, transport }: { sessionID: string; transport: any }) => {
     this._log("Restoring session", sessionID, transport);
     this.sessionID = sessionID;
     this.transport = transport;
@@ -509,7 +509,7 @@ export class MCPClient {
     this.sseShouldReconnect = true;
     try {
       await this._parseSSEStream(reader, {
-        onEvent: (eventName: string, eventData: any, eventID: any) => {
+        onEvent: (eventName: string, eventData, eventID) => {
           this._log("SSE event received:", eventName, eventData);
           this._onSSEEvent(eventName, eventData, eventID);
         },
@@ -521,7 +521,7 @@ export class MCPClient {
             this._reconnectSSE();
           }
         },
-        onError: (streamError: any) => {
+        onError: (streamError) => {
           this._log("SSE event error", streamError);
           console.error("SSE stream error:", streamError);
           this._onSSEEvent("error", streamError);
@@ -582,12 +582,12 @@ export class MCPClient {
     sessionID: this.sessionID,
     transport: this.transport,
   });
-  _updateSessionID = async (sessionID: any) => {
+  _updateSessionID = async (sessionID: string) => {
     this._log("Updating session ID to", sessionID);
     this.sessionID = sessionID;
     await this.onSessionUpdated?.(this._getSessionData());
   };
-  _updateTransport = async (transport: any) => {
+  _updateTransport = async (transport: string) => {
     this._log("Updating transport to", transport);
     this.transport = transport;
     await this.onSessionUpdated?.(this._getSessionData());
@@ -601,7 +601,7 @@ export class MCPClient {
       throw new MCPClientError("MCP server returned invalid result for tools/list command");
     return result?.tools;
   };
-  runTool = async ({ name, params = {} }: { name: any; params?: Record<string, any> }) => {
+  runTool = async ({ name, params = {} }: { name: string; params?: Record<string, any> }) => {
     const { result } = await this._runCommand({
       method: "tools/call",
       params: {

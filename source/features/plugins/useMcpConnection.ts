@@ -9,10 +9,10 @@ export function useMcpConnection({
   connectionID,
   onConnectorNeeded,
 }: {
-  connectionID: any;
-  onConnectorNeeded: (...args: any[]) => any;
+  connectionID: string;
+  onConnectorNeeded: () => void;
 }) {
-  const [authURL, setAuthURL] = useState<any>(null);
+  const [authURL, setAuthURL] = useState<string | null>(null);
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   const {
     mcpConnections,
@@ -25,15 +25,15 @@ export function useMcpConnection({
   } = useMcpClients();
   const [isConnecting, setIsConnecting] = useState(false);
   const matchingMcpConnection = mcpConnections.find(
-    (mcpConnection: any) => mcpConnection.id === connectionID,
+    (mcpConnection) => mcpConnection.id === connectionID,
   );
   const oAuthClientMetadata = getOAuthClientMetadata();
   const connectorName = matchingMcpConnection?.connectorID
     ? getConnectorByID(matchingMcpConnection.connectorID)?.name
     : null;
   const updateConnection = (id: string, changes: any) =>
-    setMCPConnections((previousMCPConnections: any) =>
-      previousMCPConnections.map((previousMCPConnection: any) =>
+    setMCPConnections((previousMCPConnections: any[]) =>
+      previousMCPConnections.map((previousMCPConnection) =>
         previousMCPConnection.id === id
           ? {
               ...previousMCPConnection,
@@ -54,7 +54,7 @@ export function useMcpConnection({
           const tools = await getClientSideMCPClient({
             mcpConnection,
             key: "test-connection",
-            fn: async (client: any) => await client.getTools(),
+            fn: async (client) => await client.getTools(),
           });
           if (needsOAuthAuthorization(mcpConnection))
             throw new AuthenticationRequiredError("OAuth sign-in required", {
@@ -103,7 +103,7 @@ export function useMcpConnection({
     ],
   );
   const selectConnector = useCallback(
-    async ({ connectorID, rememberChoice }: { connectorID: any; rememberChoice: any }) => {
+    async ({ connectorID, rememberChoice }: { connectorID: string; rememberChoice: boolean }) => {
       if (matchingMcpConnection?.status === "MCP_CONNECTED") {
         updateConnection(connectionID, {
           status: "MCP_NOT_CONNECTED",

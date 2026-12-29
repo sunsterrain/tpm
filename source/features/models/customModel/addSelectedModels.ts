@@ -14,19 +14,19 @@ export async function addSelectedModels({
   openRouterAPIKey,
 }: {
   i18n: I18n;
-  onAdd: (...args: any[]) => any;
+  onAdd: (payload: Record<string, any>) => void;
   onClose: (...args: any[]) => any;
-  selectedOrModels: any;
-  setIsAddingModels: (value: any) => void;
-  setErrorMessage: (value: any) => void;
-  showPricingInput: any;
-  openRouterAPIKey: (...args: any[]) => any;
+  selectedOrModels: any[];
+  setIsAddingModels: (value: boolean) => void;
+  setErrorMessage: (value: string) => void;
+  showPricingInput: boolean;
+  openRouterAPIKey: string;
 }) {
   setIsAddingModels(true);
   setErrorMessage("");
   try {
     await onAdd(
-      selectedOrModels.map((selectedOrModel: any) => ({
+      selectedOrModels.map((selectedOrModel) => ({
         ...selectedOrModel,
         id: uuidv4(),
         bodyRows: selectedOrModel.bodyRows?.map((bodyRow: BodyRow) => ({
@@ -59,7 +59,7 @@ export async function addSelectedModels({
     onClose?.();
   } catch (error: any) {
     console.error(error);
-    setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
+    setErrorMessage(error.message || i18n._(somethingWentWrongMessage as any));
   } finally {
     setIsAddingModels(false);
   }

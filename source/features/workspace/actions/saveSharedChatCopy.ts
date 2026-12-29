@@ -12,13 +12,13 @@ import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.ts"
 import PQueue from "p-queue";
 
 export async function saveSharedChatCopy(
-  { requiresManagedProvider }: { requiresManagedProvider: any },
+  { requiresManagedProvider }: { requiresManagedProvider: boolean },
   sharedChat: any,
 ) {
   let saveError;
   let clonedValue = cloneValue(sharedChat);
   const id = sharedChat.id || sharedChat.chatID;
-  listMessageEntries(clonedValue).forEach((item) => {
+  listMessageEntries(clonedValue).forEach((item: any) => {
     item.uuid = uuidv4();
     item.createdAt = new Date();
     item.updatedAt = undefined;

@@ -14,12 +14,12 @@ export const saveMemoryPage = ({
   source = "runtime_tool",
   sourceChatID = null,
 }: {
-  store: any;
-  detail: any;
+  store: any[];
+  detail: string;
   scope?: string;
-  entityID?: any;
+  entityID?: string | null;
   source?: string;
-  sourceChatID?: any;
+  sourceChatID?: string | null;
 }) => {
   const { title } = parseMemoryPage(detail);
   const clonedStore = cloneMemoryList(store);

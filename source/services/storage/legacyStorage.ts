@@ -8,7 +8,7 @@ export async function clearAllStorageEntries() {
   await getAppStorage().delMany(storedKeys);
 }
 
-export const migrateUserProfileAPIKeys = (userProfiles: any) => {
+export const migrateUserProfileAPIKeys = (userProfiles: any[]) => {
   if (!Array.isArray(userProfiles))
     return {
       userProfiles,

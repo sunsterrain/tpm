@@ -24,7 +24,7 @@ async function buildFilePart(
     acceptsPDF,
     cacheController,
     blobStorageController,
-  }: { acceptsPDF: any; cacheController: any; blobStorageController: any },
+  }: { acceptsPDF: boolean; cacheController: (value: any) => any; blobStorageController: any },
 ) {
   const sendsRawPDF =
     acceptsPDF &&
@@ -59,7 +59,7 @@ export async function buildGeminiUserParts({
   multimodalFunctionResponseSupported,
 }: {
   message: Message;
-  cacheController: any;
+  cacheController: (value: any) => any;
   blobStorageController: any;
   pdfSupported: boolean;
   multimodalFunctionResponseSupported: boolean;

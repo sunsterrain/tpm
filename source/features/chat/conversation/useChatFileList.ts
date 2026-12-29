@@ -16,7 +16,7 @@ export function useChatFileList({
 }) {
   const { attachments, internalDataSize } = useMemo(() => {
     const filesByKey = new Map<any, any>();
-    const internalFiles: any[] = [];
+    const internalFiles = [];
     const chat = {
       messages,
     };

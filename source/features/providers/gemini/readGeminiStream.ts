@@ -9,7 +9,7 @@ function dropUnknownOutputOrder(message: Message) {
     const set = new Set(
       ([] as any[])
         .concat(message.content || [], message.tool_calls || [], message.otherGeminiOutputs || [])
-        .map((item: any) => item?.id)
+        .map((item) => item?.id)
         .filter(Boolean),
     );
     const orderedItems = message.geminiOutputOrder.filter(
@@ -30,15 +30,15 @@ export async function readGeminiStream({
   onStreamTextChunk,
   onStreamError,
 }: {
-  response: any;
+  response: Response;
   onStreamStarted: (...args: any[]) => any;
-  onStreamTextChunk: (...args: any[]) => any;
-  onStreamError: (...args: any[]) => any;
+  onStreamTextChunk: (payload: Record<string, any>) => void;
+  onStreamError: (payload: Record<string, any>) => void;
 }) {
   let message: any = null;
   let isAborted = false;
-  const reader = response.body
-    .pipeThrough(
+  const reader = response
+    .body!.pipeThrough(
       new TextDecoderStream("utf8", {
         fatal: true,
       }),

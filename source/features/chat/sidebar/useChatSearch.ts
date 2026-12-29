@@ -5,7 +5,7 @@ import { SORT_RECENT_FIRST, sortChatsBySelectedOption } from "./sortChatsBySelec
 import { useDebouncedValue, useIsFirstRender } from "../../../shared/hooks/InteractionHooks.ts";
 import { useInstalledModels } from "../../models/useInstalledModels.ts";
 import { listModelsUsedInChats } from "./listModelsUsedInChats.ts";
-import { highlightChatMatches } from "../search/highlightChatMatches.jsx";
+import { highlightChatMatches } from "../search/highlightChatMatches.tsx";
 import { getChatModelIds } from "../generation/getChatModelIds.ts";
 
 /** The search text, the tag and model filters and the sort order, and the chats that are left after them. */
@@ -14,8 +14,11 @@ export function useChatSearch({
   searchChats,
   viewArchivedChats,
 }: {
-  listedChats: any;
-  searchChats: any;
+  listedChats: Chat[];
+  searchChats: (
+    debouncedValue: string,
+    value: { onFilter: (chat: Chat) => string | number | boolean | Date | null | undefined },
+  ) => any;
   viewArchivedChats: boolean;
 }) {
   const [searchText, setSearchText] = useState("");
@@ -50,7 +53,7 @@ export function useChatSearch({
     if (!isFirstRender) {
       (async () => {
         if (debouncedValue.trim().length >= 2) {
-          const searchChatsResult: any = highlightChatMatches(
+          const searchChatsResult = highlightChatMatches(
             await searchChats(debouncedValue, {
               onFilter: (chat: Chat) => (viewArchivedChats ? chat.archivedAt : !chat.archivedAt),
             }),
@@ -75,7 +78,7 @@ export function useChatSearch({
         filteredChat.tags?.find((tag: any) => selectedTagNames.includes(tag.name));
       const matchesModels =
         !selectedModelIDs.length ||
-        getChatModelIds(filteredChat).some((chatModelId: any) =>
+        getChatModelIds(filteredChat)!.some((chatModelId) =>
           selectedModelIDs.includes(chatModelId),
         );
       return matchesTags && matchesModels;

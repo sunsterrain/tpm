@@ -5,7 +5,7 @@ import { createSearchRegex, getChatSearchMatch } from "./chatStorageHelpers.ts";
 export async function searchChats(
   this: any,
   text: string,
-  { limit = 50, onFilter }: { limit?: number; onFilter?: any } = {},
+  { limit = 50, onFilter }: { limit?: number; onFilter?: boolean } = {},
 ) {
   if (!text.trim())
     return {

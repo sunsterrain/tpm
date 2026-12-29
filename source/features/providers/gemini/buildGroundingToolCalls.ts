@@ -7,7 +7,7 @@ export const buildGroundingToolCalls = (groundingMetadata: any) => {
     if (!groundingMetadata || typeof groundingMetadata != "object") return null;
     const functionCalls = (
       Array.isArray(groundingMetadata.webSearchQueries) ? groundingMetadata.webSearchQueries : []
-    ).map((webSearchQuery: any, index: number) => {
+    ).map((webSearchQuery: string, index: number) => {
       const id = `gws_call_${md5Hash(`gemini:${index}:${webSearchQuery}`)}`;
       const formatSearchLabelResult = webSearchQuery
         ? formatSearchLabel(webSearchQuery)

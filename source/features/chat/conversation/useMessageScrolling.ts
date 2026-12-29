@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Message } from "../../../shared/types";
 import { useCallback, useImperativeHandle } from "react";
 
@@ -15,14 +16,14 @@ export function useMessageScrolling({
   ref,
 }: {
   chatScrollerRef: { current: any };
-  setVisibleRange: (value: any) => void;
-  messagesPerLoad: any;
+  setVisibleRange: Dispatch<SetStateAction<{ start: number; end: number; }>>;
+  messagesPerLoad: number;
   messages: Message[];
   setFocusedMessageUUID: (value: any) => void;
-  visibleRange: any;
+  visibleRange: { start: number; end: number };
   setSelectedMessageUUIDs: (value: any) => void;
-  setArtifactsPinned: (value: any) => void;
-  selectArtifact: any;
+  setArtifactsPinned: (value: boolean) => void;
+  selectArtifact: (value: string) => void;
   ref: { current: any };
 }) {
   const showMoreMessages = useCallback(
@@ -33,13 +34,13 @@ export function useMessageScrolling({
         });
       }
       if (direction === "previous") {
-        setVisibleRange((previousVisibleRange: any) => ({
+        setVisibleRange((previousVisibleRange) => ({
           start: Math.max(previousVisibleRange.start - messagesPerLoad, 0),
           end: previousVisibleRange.end,
         }));
       }
       if (direction === "next") {
-        setVisibleRange((previousVisibleRange: any) => ({
+        setVisibleRange((previousVisibleRange) => ({
           start: previousVisibleRange.start,
           end: Math.min(previousVisibleRange.end + messagesPerLoad, messages.length - 1),
         }));
@@ -84,8 +85,8 @@ export function useMessageScrolling({
     [visibleRange, messages, messagesPerLoad],
   );
   const handleResponseSelected = useCallback(
-    ({ messageUUID, selected }: { messageUUID: string; selected: any }) => {
-      setSelectedMessageUUIDs((previousSelectedMessageUUIDs: any) => {
+    ({ messageUUID, selected }: { messageUUID: string; selected: boolean }) => {
+      setSelectedMessageUUIDs((previousSelectedMessageUUIDs: Iterable<string>) => {
         const messageUUIDs = new Set(previousSelectedMessageUUIDs);
         if (selected) {
           messageUUIDs.add(messageUUID);

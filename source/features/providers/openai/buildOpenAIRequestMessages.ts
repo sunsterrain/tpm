@@ -40,9 +40,9 @@ function pickSupportedContentParts({
   role,
   extraSupportedContentTypesByRole,
 }: {
-  content: any;
+  content: any[];
   role: any;
-  extraSupportedContentTypesByRole: any;
+  extraSupportedContentTypesByRole: Record<string, any>;
 }) {
   if (!Array.isArray(content)) return content;
   const allowedContentTypes = [
@@ -61,7 +61,7 @@ function pickSupportedContentParts({
 }
 
 function pickSupportedMessageFields(
-  sourceMessages: any[] = [],
+  sourceMessages: Message[] = [],
   {
     extraSupportedMessageProperties = [],
     extraSupportedContentTypesByRole = {},
@@ -125,9 +125,9 @@ export async function buildOpenAIRequestMessages({
   cacheController,
   blobStorageController,
 }: {
-  endpoint: any;
+  endpoint: string | URL | undefined;
   contextMessages: Message[];
-  modelInfo: any;
+  modelInfo: Model | undefined;
   cacheController: any;
   blobStorageController: any;
 }) {

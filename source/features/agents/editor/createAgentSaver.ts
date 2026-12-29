@@ -1,8 +1,9 @@
 import type { I18n } from "@lingui/core";
-import type { Agent } from "../../../shared/types";
+import type { Agent, Translate } from "../../../shared/types";
 import { toast } from "react-hot-toast";
 import { isRuleMissingUserTags } from "../agentsPageHelpers.ts";
 import { networkTroubleMessage } from "../../../shared/constants/errorMessages.ts";
+import type { ContentPart, DynamicContextEndpoint } from "../../../shared/types";
 
 /** Check the fields of the agent, then save it. */
 export function createAgentSaver({
@@ -19,17 +20,17 @@ export function createAgentSaver({
   onCancel,
   i18n,
 }: {
-  agentTitle: any;
-  instruction: any;
-  _: any;
-  limits: any;
-  avatarURL: any;
-  dynamicContextEndpoints: any;
-  getTrainingFiles: (...args: any[]) => any;
+  agentTitle: string;
+  instruction: string;
+  _: Translate;
+  limits: any[];
+  avatarURL: string;
+  dynamicContextEndpoints: DynamicContextEndpoint[];
+  getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: any[]; }>;
   onUpdate: (...args: any[]) => any;
   character: Agent;
-  releaseBlobURLs: any;
-  onCancel: (...args: any[]) => any;
+  releaseBlobURLs: (items: ContentPart[]) => void;
+  onCancel: () => void;
   i18n: I18n;
 }) {
   const saveEditedAgent = async () => {
@@ -64,7 +65,7 @@ export function createAgentSaver({
     }
     if (
       (dynamicContextEndpoints || []).some(
-        (dynamicContextEndpoint: any) =>
+        (dynamicContextEndpoint) =>
           !dynamicContextEndpoint.name ||
           (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
       )

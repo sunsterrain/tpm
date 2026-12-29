@@ -1,17 +1,18 @@
 import { createPersistedState } from "../../services/storage/persistedState.ts";
+import type { CustomModel, ModelParameters } from "../../shared/types";
 
-export const useModelToAutoFillCharacter = createPersistedState("useModelToAutoFillCharacter");
+export const useModelToAutoFillCharacter = createPersistedState<string>("useModelToAutoFillCharacter");
 
-export const useCustomModels = createPersistedState("useCustomModels");
-export const useModelsSettings = createPersistedState("useModelsSettings");
-export const useDismissedNewModelIDs = createPersistedState("useDismissedNewModelIDs");
+export const useCustomModels = createPersistedState<CustomModel[]>("useCustomModels");
+export const useModelsSettings = createPersistedState<Record<string, any>>("useModelsSettings");
+export const useDismissedNewModelIDs = createPersistedState<string[]>("useDismissedNewModelIDs");
 
-export const useModelPresets = createPersistedState("useModelPresets");
-export const useDefaultModel = createPersistedState("useDefaultModel");
-export const useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
+export const useModelPresets = createPersistedState<Array<Record<string, any>>>("useModelPresets");
+export const useDefaultModel = createPersistedState<any>("useDefaultModel");
+export const useUserInstalledModelIDs = createPersistedState<string[]>("useUserInstalledModelIDs");
 
-export const useDefaultModelParameters = createPersistedState("useDefaultModelParameters");
+export const useDefaultModelParameters = createPersistedState<Partial<ModelParameters>>("useDefaultModelParameters");
 
-export const useStreaming = createPersistedState("useStreaming");
-export const useThinkingOptions = createPersistedState("useThinkingOptions");
-export const useEnableBackgroundMode = createPersistedState("useEnableBackgroundMode");
+export const useStreaming = createPersistedState<boolean>("useStreaming");
+export const useThinkingOptions = createPersistedState<any>("useThinkingOptions");
+export const useEnableBackgroundMode = createPersistedState<boolean>("useEnableBackgroundMode");

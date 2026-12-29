@@ -1,10 +1,11 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message, Model, Provider } from "../../../../shared/types";
 import { createProviderToolTimer } from "../../../providers/createProviderToolTimer.ts";
 import { requestModelCompletion } from "../../../providers/requestModelCompletion.ts";
 
 /** Sends the request to the model and passes on the text as it streams in. */
 export async function requestModelReply(
-  generator: any,
+  generator: ModelResponseGenerator,
   {
     characterID,
     effectiveModelInfo,
@@ -21,16 +22,16 @@ export async function requestModelReply(
   }: {
     characterID: string;
     effectiveModelInfo: Model;
-    functions: any;
+    functions: any[];
     generationParams: Record<string, any>;
     inlineCharacterInfo: any;
-    messages: any;
+    messages: Message[];
     priorityModelParams: any;
     promptCachingSupported: any;
     providerInfo: Provider;
-    providerTools: any;
+    providerTools: (string | undefined)[];
     runInBackground: any;
-    thinkingOptions: any;
+    thinkingOptions: Record<string, any> | undefined;
   },
 ) {
   const providerToolTimer = createProviderToolTimer();
@@ -48,7 +49,7 @@ export async function requestModelReply(
       ...priorityModelParams,
       stream: generationParams.streaming,
       contextLengthOverride: effectiveModelInfo.contextLength,
-      onStreamTextChunk: (chunk: any) => {
+      onStreamTextChunk: (chunk: Message) => {
         const providerToolTiming = providerToolTimer.trackStream(chunk);
         const streamChunk = {
           ...chunk,

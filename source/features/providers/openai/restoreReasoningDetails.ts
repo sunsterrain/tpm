@@ -9,7 +9,7 @@ export const restoreReasoningDetails = async ({
   blobStorageController,
 }: {
   messages: Message[];
-  cacheController: any;
+  cacheController: (value: any) => void;
   blobStorageController: any;
 }) => {
   const restoreMessageReasoning = async (message: any) => {

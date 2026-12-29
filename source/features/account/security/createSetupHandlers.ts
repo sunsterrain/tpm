@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Message } from "../../../shared/types";
 import { releasePending, nextRequestID, setPendingUserID } from "../recoveryCodesRequestState.ts";
 
@@ -14,18 +15,18 @@ export function createSetupHandlers({
   showOverview,
   refreshStatus,
 }: {
-  sessionUserID: any;
-  setIsConfirmingSetup: (value: any) => void;
-  deliverRecoveryCodes: any;
+  sessionUserID: string;
+  setIsConfirmingSetup: Dispatch<SetStateAction<boolean>>;
+  deliverRecoveryCodes: (value: { requestID: any; codes: any; entryName: any }) => boolean;
   requestIDRef: { current: any };
-  setEntryName: (value: any) => void;
-  setCodes: (value: any) => void;
-  showSecurityView: (...args: any[]) => any;
+  setEntryName: (value: string | undefined | null) => void;
+  setCodes: Dispatch<any>;
+  showSecurityView: (nextView: string) => void;
   showOverviewWithMessage: (...args: any[]) => any;
-  showOverview: (...args: any[]) => any;
-  refreshStatus: (...args: any[]) => any;
+  showOverview: () => void;
+  refreshStatus: () => Promise<void>;
 }) {
-  const deliverSetupCodes = ({ codes, name }: { codes: any; name: any }) => {
+  const deliverSetupCodes = ({ codes, name }: { codes: any; name: string | null | undefined }) => {
     releasePending(sessionUserID);
     setIsConfirmingSetup(false);
     if (
@@ -46,7 +47,7 @@ export function createSetupHandlers({
     message,
   }: {
     codes: any;
-    name?: any;
+    name?: string | null | undefined;
     message: Message;
   }) => {
     if (codes) {

@@ -1,4 +1,4 @@
-export const somethingWentWrongMessage = {
+export const somethingWentWrongMessage: Record<string, any> = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 

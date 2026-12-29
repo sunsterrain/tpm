@@ -1,32 +1,32 @@
 import { createPersistedState } from "../../services/storage/persistedState.ts";
 
-export const usePluginPresets = createPersistedState("usePluginPresets");
-export const useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+export const usePluginPresets = createPersistedState<Array<Record<string, any>>>("usePluginPresets");
+export const useEnabledPluginsMap = createPersistedState<Record<string, { enabled: boolean }>>("useEnabledPluginsMap");
 
-export const useSearchEngine = createPersistedState("useSearchEngine");
-export const useActivatePlugins = createPersistedState("useActivatePlugins");
-export const useUserPluginSettings = createPersistedState("useUserPluginSettings");
+export const useSearchEngine = createPersistedState<string>("useSearchEngine");
+export const useActivatePlugins = createPersistedState<boolean>("useActivatePlugins");
+export const useUserPluginSettings = createPersistedState<Record<string, any>>("useUserPluginSettings");
 
-export const usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
+export const usePluginOAuthTokens = createPersistedState<Record<string, any>>("usePluginOAuthTokens");
 
-export const usePluginsFilled = createPersistedState("usePluginsFilled");
-export const useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
+export const usePluginsFilled = createPersistedState<boolean>("usePluginsFilled");
+export const useCustomSearchEngineID = createPersistedState<string>("useCustomSearchEngineID");
 
-export const useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
+export const useCustomSearchAPIKey = createPersistedState<string>("useCustomSearchAPIKey");
 
-export const useCachedPluginPreviewSettings = createPersistedState(
+export const useCachedPluginPreviewSettings = createPersistedState<Record<string, any>>(
   "useCachedPluginPreviewSettings",
 );
 
-export const useDeletedPluginIDs = createPersistedState("useDeletedPluginIDs");
-export const useDraftMCPServersJSON = createPersistedState("useDraftMCPServersJSON");
+export const useDeletedPluginIDs = createPersistedState<string[]>("useDeletedPluginIDs");
+export const useDraftMCPServersJSON = createPersistedState<string>("useDraftMCPServersJSON");
 
-export const useSavedMCPConnectorDetails = createPersistedState("useSavedMCPConnectorDetails");
+export const useSavedMCPConnectorDetails = createPersistedState<any>("useSavedMCPConnectorDetails");
 
-export const useSavedMCPServersJSON = createPersistedState("useSavedMCPServersJSON");
+export const useSavedMCPServersJSON = createPersistedState<string>("useSavedMCPServersJSON");
 
-export const useLastConnectorChecked = createPersistedState("useLastConnectorChecked");
+export const useLastConnectorChecked = createPersistedState<any>("useLastConnectorChecked");
 
-export const useUserPreferredConnectorID = createPersistedState("useUserPreferredConnectorID");
+export const useUserPreferredConnectorID = createPersistedState<string>("useUserPreferredConnectorID");
 
-export const useOAuthStateStore = createPersistedState("useOAuthStateStore");
+export const useOAuthStateStore = createPersistedState<Record<string, any>>("useOAuthStateStore");

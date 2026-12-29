@@ -8,7 +8,7 @@ export async function collectArtifactAttachments({
   source,
   attachmentRegistry,
 }: {
-  source: any;
+  source: string;
   attachmentRegistry: Record<string, Attachment>;
 }) {
   let hasMissingAttachments = false;

@@ -1,3 +1,4 @@
+import type { Dispatch } from "react";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 
@@ -9,11 +10,11 @@ export async function restoreChatSnapshot(
     setIsForkingChat,
     setForkError,
   }: {
-    handleSaveSharedChatCopy: (...args: any[]) => any;
+    handleSaveSharedChatCopy: (sharedChat: any[]) => Promise<any>;
     chatID: string;
     handleNewChatRequested: (...args: any[]) => any;
-    setIsForkingChat: (value: any) => void;
-    setForkError: (value: any) => void;
+    setIsForkingChat: (value: boolean) => void;
+    setForkError: Dispatch<any>;
   },
   snapshot: any,
 ) {

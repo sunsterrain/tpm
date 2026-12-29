@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import type { Attachment } from "../../../shared/types";
 import { toast } from "react-hot-toast";
@@ -11,7 +12,7 @@ export function createFileDownloader({
   setDownloading,
   i18n,
 }: {
-  setDownloading: (value: any) => void;
+  setDownloading: Dispatch<SetStateAction<boolean>>;
   i18n: I18n;
 }) {
   const handleDownload = async (attachment: Attachment) => {
@@ -54,7 +55,7 @@ export function createFileDownloader({
       }
     } catch (error) {
       console.error("Failed to download attachment", error);
-      toast.error(i18n._(somethingWentWrongMessage));
+      toast.error(i18n._(somethingWentWrongMessage as any));
     } finally {
       setDownloading(false);
     }

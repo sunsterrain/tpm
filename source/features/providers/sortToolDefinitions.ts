@@ -1,13 +1,13 @@
 import stableStringify from "fast-json-stable-stringify";
 
-const cleanJsonSchema = (schema: any, parentKey?: any): any => {
+const cleanJsonSchema = (schema: any[], parentKey?: string) => {
   if (Array.isArray(schema)) {
-    const cleanedItems: any = schema.map((item): any => cleanJsonSchema(item));
-    return ["enum", "required", "type"].includes(parentKey) &&
+    const cleanedItems = schema.map((item): any => cleanJsonSchema(item));
+    return ["enum", "required", "type"].includes(parentKey!) &&
       cleanedItems.every(
-        (item: any) => item === null || ["string", "number", "boolean"].includes(typeof item),
+        (item) => item === null || ["string", "number", "boolean"].includes(typeof item),
       )
-      ? cleanedItems.sort((left: any, right: any) => {
+      ? cleanedItems.sort((left, right) => {
           const leftKey = stableStringify(left);
           const rightKey = stableStringify(right);
           return leftKey < rightKey ? -1 : +(leftKey > rightKey);
@@ -23,7 +23,7 @@ const cleanJsonSchema = (schema: any, parentKey?: any): any => {
     : schema;
 };
 
-export const sortToolDefinitions = (functions: any) =>
+export const sortToolDefinitions = (functions: any[]) =>
   Array.isArray(functions)
     ? functions
         .filter(Boolean)

@@ -1,7 +1,7 @@
 import type { Attachment } from "../../shared/types";
 import { TYPINGMIND_ATTACHMENT_TYPE } from "../../shared/constants/ApplicationConstants.ts";
 
-export const getAttachmentParameterNames = (parameters: any) =>
+export const getAttachmentParameterNames = (parameters: Record<string, any> | undefined) =>
   Object.entries<any>(parameters?.properties || {})
     .filter(
       ([, property]) =>
@@ -29,13 +29,13 @@ export const resolveAttachmentParameters = ({
   params,
   attachmentRegistry,
 }: {
-  parameters: any;
+  parameters: Record<string, any> | undefined;
   params: Record<string, any>;
   attachmentRegistry: Record<string, Attachment>;
 }) => {
   const attachmentParameterNames = getAttachmentParameterNames(parameters);
   if (!attachmentParameterNames.length || !params) return params;
-  const getMetadataName = (attachmentID: any) =>
+  const getMetadataName = (attachmentID: string) =>
     attachmentRegistry?.[attachmentID]?.metadata?.name || attachmentID;
   const result = {
     ...params,

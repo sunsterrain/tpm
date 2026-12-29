@@ -74,7 +74,7 @@ export async function formatExecutionError({
     cause?.output ? String(cause.output) : "",
     messageLines.join("\n"),
   ]);
-  const sections: any[] = [];
+  const sections = [];
   if (outputText) {
     sections.push(`<TOOLBOX_OUTPUT>
 ${outputText}

@@ -1,5 +1,6 @@
 import type { Message } from "../../../shared/types";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.ts";
+import type { ContentPart } from "../../../shared/types";
 
 export const mediaMimePrefixes = ["image/", "audio/", "video/"];
 export const documentMimeTypes = new Set([
@@ -14,13 +15,16 @@ export const documentMimeTypes = new Set([
 
 export const resolveMetaBlobText = async (
   text: any,
-  items: any,
-  { cacheController, blobStorageController }: { cacheController: any; blobStorageController: any },
+  items: ContentPart[] | undefined,
+  {
+    cacheController,
+    blobStorageController,
+  }: { cacheController: (value: any) => any; blobStorageController: any },
 ) => {
   if (!text) return null;
   if (typeof text == "string") return text;
   if (typeof text != "object" || !text.metaBlobID) return null;
-  const attachment = items?.find((item: any) => item.id === text.metaBlobID);
+  const attachment = items?.find((item) => item.id === text.metaBlobID);
   if (!attachment) return null;
   const { rawText } = await parseAttachmentWithCache(attachment, {
     cacheController,
@@ -35,7 +39,7 @@ export const buildGeminiMessageParts = async ({
   blobStorageController,
 }: {
   message: Message;
-  cacheController: any;
+  cacheController: (value: any) => any;
   blobStorageController: any;
 }) => {
   const geminiParts = message.reasoning_content?.trim()
@@ -48,14 +52,14 @@ export const buildGeminiMessageParts = async ({
     : [];
   const filteredMessageContent = Array.isArray(message.content)
     ? message.content.filter(
-        (item: any) => item.type === "text" && !item.text && item.thoughtSignature,
+        (item) => item.type === "text" && !item.text && item.thoughtSignature,
       )
     : [];
   return [
     ...geminiParts,
     ...(
       await Promise.all(
-        filteredMessageContent.map(async (item: any) => ({
+        filteredMessageContent.map(async (item) => ({
           text: "",
           thoughtSignature: await resolveMetaBlobText(item.thoughtSignature, message.metaBlobs, {
             cacheController,

@@ -12,10 +12,10 @@ export function useArtifactSelection({
   onClose,
 }: {
   messages: Message[];
-  selectedArtifactID: any;
-  autoOpenEnabled: any;
-  onSelect: (...args: any[]) => any;
-  onClose: (...args: any[]) => any;
+  selectedArtifactID: string;
+  autoOpenEnabled: boolean;
+  onSelect: (id: string) => void;
+  onClose: () => void;
 }) {
   const shouldShowLatest = useRef(false);
   const items = useMemo(
@@ -55,8 +55,8 @@ export function useArtifactSelection({
     return map;
   }, [artifactsGroupsMap]);
   const selectArtifact = useCallback(
-    (uuid: any) => {
-      if (items.some((item: any) => item.uuid === uuid)) {
+    (uuid: string) => {
+      if (items.some((item) => item.uuid === uuid)) {
         onSelect(uuid);
       }
     },
@@ -74,7 +74,7 @@ export function useArtifactSelection({
     }
   }, [items, autoOpenEnabled, onSelect]);
   const selectedArtifact = selectedArtifactID
-    ? items.find((item: any) => item.uuid === selectedArtifactID) || items[items.length - 1]
+    ? items.find((item) => item.uuid === selectedArtifactID) || items[items.length - 1]
     : null;
   useEffect(() => {
     if (selectedArtifactID) {

@@ -1,4 +1,4 @@
 import catalogData from "./XaiModels.json";
 
-const XaiModels: any = catalogData;
+const XaiModels = catalogData;
 export default XaiModels;

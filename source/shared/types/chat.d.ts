@@ -55,6 +55,9 @@ export interface Chat extends ChatBase {
   tokenUsage?: TokenUsage;
   savedControllerState?: SavedControllerState | null;
   syncMetadata?: ChatSyncMetadata;
+  title?: string;
+  newID?: string;
+  userProfilePicURL?: string;
 }
 
 /** The light version used for lists, built by features/chat/history/chatListHelpers.ts. */

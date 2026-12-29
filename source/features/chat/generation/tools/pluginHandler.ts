@@ -22,8 +22,8 @@ export async function pluginHandler(
     callID: string;
     plugin: Plugin;
     targetPluginFunction: PluginFunction;
-    name: any;
-    params: any;
+    name: string;
+    params: string;
     contextVariables: Record<string, any>;
     agent: Agent;
     resources: any;

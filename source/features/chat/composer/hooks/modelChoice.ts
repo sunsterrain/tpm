@@ -1,12 +1,12 @@
 import type { Model } from "../../../../shared/types";
 /** Whether a model is installed and the organisation has not switched it off. */
 export function isModelAvailable(
-  modelInfo: Model,
-  { installedModels, orgModelSettings }: { installedModels: any; orgModelSettings: any },
+  modelInfo: Model | undefined,
+  { installedModels, orgModelSettings }: { installedModels: Model[]; orgModelSettings: any },
 ) {
   return (
     !!modelInfo &&
-    installedModels.some((installedModel: any) => installedModel.id === modelInfo.id) &&
+    installedModels.some((installedModel) => installedModel.id === modelInfo.id) &&
     (!orgModelSettings || !!orgModelSettings[modelInfo.id])
   );
 }
@@ -22,11 +22,11 @@ export function chooseTitleModel({
   usesManagedKeysOnly,
   availability,
 }: {
-  currentModel: any;
-  preferredModel: any;
-  cheapFallback: any;
-  usesManagedKeysOnly: any;
-  availability: any;
+  currentModel: Model & { isUsingFallbackModel?: boolean | undefined; };
+  preferredModel?: Model;
+  cheapFallback?: Model;
+  usesManagedKeysOnly?: boolean;
+  availability: { installedModels: Model[]; orgModelSettings: any };
 }) {
   const fallbackModel = isModelAvailable(cheapFallback, availability)
     ? cheapFallback
@@ -45,11 +45,11 @@ export function chooseSideChatModel({
   usesManagedKeysOnly,
   availability,
 }: {
-  currentModel: any;
-  preferredModel: any;
+  currentModel: Model & { isUsingFallbackModel?: boolean | undefined; };
+  preferredModel?: Model;
   canChooseModel: boolean;
-  usesManagedKeysOnly: any;
-  availability: any;
+  usesManagedKeysOnly?: boolean;
+  availability: { installedModels: Model[]; orgModelSettings: any };
 }) {
   if (!canChooseModel || !preferredModel) return currentModel;
   if (usesManagedKeysOnly && !isModelAvailable(preferredModel, availability)) return currentModel;

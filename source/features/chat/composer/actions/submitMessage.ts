@@ -1,4 +1,4 @@
-import type { Agent } from "../../../../shared/types";
+import type { Attachment, Message } from "../../../../shared/types"; import type { Agent } from "../../../../shared/types";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
 import { createMessageBlock } from "../../../../services/storage/ChatStorage.ts";
 import { toAttachmentReference } from "../../../attachments/AttachmentReferenceResolver.ts";
@@ -29,29 +29,29 @@ export async function submitMessage({
   pendingUploads,
   clientSideModel,
 }: {
-  appendReplyAndSubmit: any;
-  findCharacterByTitle: (...args: any[]) => any;
-  ensureReadyToSend: any;
-  ensureLicensedFeatures: any;
-  splitQueuedContent: any;
-  saveEditedMessage: (...args: any[]) => any;
+  appendReplyAndSubmit: (args: any[], value: { queuedMessages: Message[]; attachments: Attachment[] }) => void;
+  findCharacterByTitle: (title: string) => Agent | undefined;
+  ensureReadyToSend: (value: { allowPendingAttachments: boolean }) => any;
+  ensureLicensedFeatures: () => any;
+  splitQueuedContent: (content: any) => any;
+  saveEditedMessage: (changes: Record<string, any>) => void;
   character: Agent;
   content: any;
   editingIndex: number;
   enableBackgroundMode: boolean;
   isMessageSplitEnabled: boolean;
-  closePanelAndFocus: (...args: any[]) => any;
-  handleMessageContentUpdate: (...args: any[]) => any;
+  closePanelAndFocus: () => void;
+  handleMessageContentUpdate: (value: string) => void;
   loading: boolean;
   isDraftEditorOpen: boolean;
   isSendWaitingRef: { current: any };
   chatUploadsRef: { current: any };
-  setInert: (value: any) => void;
-  setShowFirstMsgTooltip: (value: any) => void;
+  setInert: (value: boolean) => void;
+  setShowFirstMsgTooltip: (value: boolean) => void;
   setDraftAttachments: (value: any) => void;
-  draftAttachments: any;
-  pendingUploads: any;
-  clientSideModel: any;
+  draftAttachments: Attachment[];
+  pendingUploads: Set<any>;
+  clientSideModel: boolean;
 }) {
   let message: any;
   if (
@@ -81,9 +81,9 @@ export async function submitMessage({
     });
     return;
   }
-  let queuedMessages: any[] = [];
+  let queuedMessages = [];
   let callback36ResultContent = content;
-  const attachmentBlocks = draftAttachments.map((block: any) =>
+  const attachmentBlocks = draftAttachments.map((block) =>
     createMessageBlock({
       block,
       source: {

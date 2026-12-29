@@ -12,7 +12,15 @@ export class DynamicContextManager {
     this.withCache = withCache;
     this.signal = signal;
   }
-  upsertToList({ source, status, details = {} }: { source: any; status: any; details?: any }) {
+  upsertToList({
+    source,
+    status,
+    details = {},
+  }: {
+    source: any;
+    status: string;
+    details?: Record<string, any>;
+  }) {
     const index = this.list.findIndex((item: any) => item.source.id === source.id);
     if (index === -1) {
       this.list.push({
@@ -34,7 +42,7 @@ export class DynamicContextManager {
     variables,
     source,
   }: {
-    endpoints: any;
+    endpoints: any[];
     variables: Record<string, any>;
     source: any;
   }) {
@@ -71,7 +79,7 @@ export class DynamicContextManager {
   clearCallbacks() {
     this.onContextChangeCallback = () => {};
   }
-  onEndpointsChange(onContextChangeCallback: (...args: any[]) => any) {
+  onEndpointsChange(onContextChangeCallback: () => void) {
     this.onContextChangeCallback = onContextChangeCallback;
   }
 }

@@ -30,7 +30,7 @@ export const mapOpenRouterModel = (openRouterModel: any) => {
     openRouterModel.supported_parameters?.includes("reasoning") ||
     openRouterModel.supported_parameters?.includes("include_reasoning");
   if (openRouterModel.pricing) {
-    const getFixed = (completion: any) => {
+    const getFixed = (completion: boolean) => {
       const completionPrice = Number(completion || 0);
       return completionPrice === -1 ? -1 : Number((1_000_000 * completionPrice).toFixed(4));
     };

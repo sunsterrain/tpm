@@ -1,4 +1,4 @@
-export const getUnackedPatchChatIds = ({
+import type { Attachment } from "../../shared/types"; export const getUnackedPatchChatIds = ({
   chatUploads,
   ackedChatIDs,
   retryChatIDs,
@@ -9,7 +9,7 @@ export const getUnackedPatchChatIds = ({
 }) =>
   chatUploads.uploads
     .filter(
-      (upload: any) =>
+      (upload: Attachment) =>
         upload.patch && !ackedChatIDs.has(upload.chatID) && !retryChatIDs.has(upload.chatID),
     )
-    .map((upload: any) => upload.chatID);
+    .map((upload: Attachment) => upload.chatID);

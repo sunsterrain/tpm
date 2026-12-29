@@ -9,6 +9,7 @@ import {
 import { findProviderInfo } from "../ProviderCatalog.ts";
 import { createClaudeThinkingTransformers } from "./claudeThinkingTransformers.ts";
 import { addClaudePromptCaching } from "./addClaudePromptCaching.ts";
+import type { Message } from "../../../shared/types";
 
 /**
  * Builds the headers and body of a Claude request, and decides whether it must be streamed.
@@ -39,38 +40,38 @@ export function buildClaudeRequest({
   container,
   hasTools,
 }: {
-  endpoint: any;
-  model: any;
-  modelInfo: any;
-  temperature: any;
-  reasoningEffort: any;
-  topP: any;
-  topK: any;
+  endpoint: string | URL | undefined;
+  model: string | undefined;
+  modelInfo: Model | undefined;
+  temperature: number | null | undefined;
+  reasoningEffort: string | undefined;
+  topP: number | null | undefined;
+  topK: string | undefined;
   maxTokens: any;
-  stream: any;
+  stream: boolean | undefined;
   functions: any;
-  providerTools: any;
+  providerTools: any[] | undefined;
   headers: Record<string, any>;
-  promptCachingEnabled: any;
-  thinkingOptions: any;
-  parameterDefinitions: any;
-  providerToolDefinitions: any;
+  promptCachingEnabled: boolean | null | undefined;
+  thinkingOptions: Record<string, any> | undefined;
+  parameterDefinitions: any[];
+  providerToolDefinitions: any[];
   extras: Record<string, any>;
   extraBodyFields: any;
-  thinkingSupported: any;
-  systemMessage: any;
-  claudeMessages: any;
+  thinkingSupported: boolean | string | undefined;
+  systemMessage: Message;
+  claudeMessages: Message[];
   container: any;
   hasTools: boolean;
 }) {
-  const anthropicBetaHeaderText = (modelInfo.anthropicBetaHeaders || [])
-    .concat(modelInfo.thinkingBindingControls ? ["thinking-binding-controls-2026-08-01"] : [])
+  const anthropicBetaHeaderText = (modelInfo!.anthropicBetaHeaders || [])
+    .concat(modelInfo!.thinkingBindingControls ? ["thinking-binding-controls-2026-08-01"] : [])
     .filter(Boolean)
     .join(",");
   const maxOutputTokens =
     parseInt(maxTokens) ||
     modelInfo?.maxOutputTokens ||
-    findProviderInfo(model) ||
+    findProviderInfo(model!) ||
     DEFAULT_CLAUDE_MAX_TOKENS;
   const canStreamOutput =
     modelInfo?.streamOutputSupported !== false && typeof TextDecoderStream !== "undefined";
@@ -123,7 +124,7 @@ export function buildClaudeRequest({
       modelParameters: {
         temperature,
         topP,
-        topK: parseInt(topK),
+        topK: parseInt(topK!),
         maxTokens: maxOutputTokens,
         reasoningEffort,
       },
@@ -147,7 +148,7 @@ export function buildClaudeRequest({
     ...extraBodyFields,
     ...extras,
   };
-  if (promptCachingEnabled && modelInfo.promptCachingSupported) {
+  if (promptCachingEnabled && modelInfo!.promptCachingSupported) {
     body = addClaudePromptCaching({
       body,
       systemMessage,
@@ -158,7 +159,7 @@ export function buildClaudeRequest({
     });
   }
   if (
-    modelInfo.thinkingBindingControls &&
+    modelInfo!.thinkingBindingControls &&
     (body.thinking?.type === "enabled" || body.thinking?.type === "adaptive")
   ) {
     body.thinking.block_binding = {

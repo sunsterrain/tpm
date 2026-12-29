@@ -41,7 +41,7 @@ export const buildClaudeMessages = async ({
         if (Array.isArray(message.content)) {
           let claudeBlocks = (
             await Promise.all(
-              message.content.map((block: any) =>
+              message.content.map((block) =>
                 convertClaudeContentBlock({
                   block,
                   cacheController,

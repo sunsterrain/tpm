@@ -1,4 +1,4 @@
 import catalogData from "./MistralModels.json";
 
-const MistralModels: any = catalogData;
+const MistralModels = catalogData;
 export default MistralModels;

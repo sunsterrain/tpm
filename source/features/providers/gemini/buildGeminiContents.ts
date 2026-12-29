@@ -9,8 +9,8 @@ function buildFunctionResponse({
   parts,
   multimodalFunctionResponseSupported,
 }: {
-  name: any;
-  parts: any;
+  name: string | undefined;
+  parts: any[];
   multimodalFunctionResponseSupported: boolean;
 }) {
   const mediaParts = multimodalFunctionResponseSupported
@@ -35,9 +35,9 @@ function buildFunctionResponse({
 }
 
 /** Gemini wants the results of tools that ran together in one entry. */
-function joinNeighbouringFunctionResponses(contents: any) {
+function joinNeighbouringFunctionResponses(contents: { role: string; parts: any[] }[]) {
   return contents
-    .map((content: any, index: number) => {
+    .map((content, index: number) => {
       const nextContent = contents[index + 1];
       if (content.parts[0]?.functionResponse && nextContent?.parts[0]?.functionResponse) {
         nextContent.parts.push(...content.parts);
@@ -56,9 +56,9 @@ export async function buildGeminiContents({
   multimodalFunctionResponseSupported,
 }: {
   messages: Message[];
-  cacheController: any;
+  cacheController: (value: any) => any;
   blobStorageController: any;
-  pdfSupported: boolean;
+  pdfSupported: any;
   multimodalFunctionResponseSupported: boolean;
 }) {
   const contents = await Promise.all(

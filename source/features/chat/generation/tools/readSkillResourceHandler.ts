@@ -8,7 +8,7 @@ export async function readSkillResourceHandler(
 ) {
   let skill;
   let path;
-  const returnToolError = (message: any) =>
+  const returnToolError = (message: string) =>
     this._toolErrorMessage({
       name: READ_SKILL_RESOURCE_FUNCTION,
       callID,

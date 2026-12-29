@@ -20,7 +20,7 @@ export function prepareResponsesHistory(messages: Message[], modelInfo: Model) {
       ...message,
       type: undefined,
     }))
-    .map((item: any) =>
+    .map((item) =>
       item.tool_calls
         ? {
             ...item,
@@ -35,7 +35,7 @@ export function prepareResponsesHistory(messages: Message[], modelInfo: Model) {
           }
         : item,
     )
-    .map((item: any) => {
+    .map((item) => {
       if (Array.isArray(item.content)) {
         const supportedParts = item.content.filter((part: ContentPart) =>
           supportedContentTypes.includes(part.type),

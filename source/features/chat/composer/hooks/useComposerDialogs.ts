@@ -22,7 +22,7 @@ const DIALOG_NAMES = [
  * `dialogs.modelSettings.isOpen`, `dialogs.modelSettings.setOpen(true)`. Every `setOpen` stays the same
  * function for as long as the chat is open, so effects and callbacks can leave it out of their dependencies.
  */
-export function useComposerDialogs({ initiallyOpen }: { initiallyOpen: any }) {
+export function useComposerDialogs({ initiallyOpen }: { initiallyOpen: { outputSettings: any } }) {
   const [openByName, setOpenByName] = useState(() => ({
     ...Object.fromEntries(DIALOG_NAMES.map((name) => [name, false])),
     ...initiallyOpen,
@@ -31,7 +31,7 @@ export function useComposerDialogs({ initiallyOpen }: { initiallyOpen: any }) {
     Object.fromEntries(
       DIALOG_NAMES.map((name) => [
         name,
-        (nextOpen: any) =>
+        (nextOpen: boolean | ((wasOpen: boolean) => boolean)) =>
           setOpenByName((previous: any) => {
             const isOpen = typeof nextOpen === "function" ? nextOpen(previous[name]) : nextOpen;
             return Object.is(isOpen, previous[name]) ? previous : { ...previous, [name]: isOpen };
@@ -42,7 +42,10 @@ export function useComposerDialogs({ initiallyOpen }: { initiallyOpen: any }) {
   return useMemo(
     () =>
       Object.fromEntries(
-        DIALOG_NAMES.map((name) => [name, { isOpen: openByName[name], setOpen: setters[name] }]),
+        DIALOG_NAMES.map((name) => [
+          name,
+          { isOpen: (openByName as any)[name], setOpen: setters[name] },
+        ]),
       ),
     [openByName, setters],
   );

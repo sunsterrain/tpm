@@ -1,4 +1,5 @@
-import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import type { PluginSettingDefinition, Provider } from "../../shared/types";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { useCallback, useMemo } from "react";
 import { providers } from "../models/providers.ts";
@@ -12,7 +13,7 @@ import { decryptPayload } from "../../shared/utils/encryption.ts";
 import { useProviderSettings } from "./providerPreferences.ts";
 import { useUserProfiles } from "../account/accountPreferences.ts";
 
-function decryptStoredValue(storedValue: any, encryptionKey: any) {
+function decryptStoredValue(storedValue: string, encryptionKey: string) {
   if (!storedValue.startsWith("encrypted-") || !encryptionKey) return storedValue;
   try {
     return decryptPayload(storedValue, encryptionKey);
@@ -27,7 +28,7 @@ export const useProviders = () => {
   const chatRuntimeContext = useChatRuntimeContext();
   const serverHostConfig = useServerHostConfig();
   const decryptPassword = chatRuntimeContext.decryptPassword;
-  const allProviders = useMemo(() => {
+  const allProviders = useMemo((): Provider[] => {
     const isFullyManaged = serverHostConfig!.managed && !serverHostConfig!.allowUserAPIKey;
     const allowsOwnKeys = serverHostConfig!.managed && serverHostConfig!.allowUserAPIKey;
     return [
@@ -45,9 +46,9 @@ export const useProviders = () => {
           ]
         : []),
       CUSTOM_PROVIDER,
-    ];
+    ] as Provider[];
   }, [serverHostConfig]);
-  const providersByID = useMemo<any>(
+  const providersByID = useMemo<Record<string, Provider>>(
     () => Object.fromEntries(allProviders.map((provider) => [provider.id, provider])),
     [allProviders],
   );
@@ -55,12 +56,12 @@ export const useProviders = () => {
     (providerID: string) => {
       const settingDefinitions = providersByID[providerID]?.settingDefinitions || [];
       const providerSettings = userProfiles?.find?.(
-        (userProfile: any) => userProfile.isCurrent,
+        (userProfile) => userProfile.isCurrent,
       )?.providerSettings;
       const profileSettings = providerSettings?.[providerID] || {};
       return providerSettings &&
         settingDefinitions.every(
-          (settingDefinition: any) =>
+          (settingDefinition: PluginSettingDefinition) =>
             !settingDefinition.required || !!profileSettings[settingDefinition.name],
         )
         ? profileSettings
@@ -80,7 +81,7 @@ export const useProviders = () => {
       const profileSettings = getProfileProviderSettings(providerID);
       const hasProviderSettings = Object.keys(profileSettings).length > 0;
       const hasMatchingSettingDefinition = settingDefinitions.some(
-        (settingDefinition: any) =>
+        (settingDefinition: PluginSettingDefinition) =>
           settingDefinition.name === "useTypingMindProxy" &&
           settingDefinition.defaultValue !== true,
       );
@@ -93,7 +94,7 @@ export const useProviders = () => {
           text &&
           typeof text == "string" &&
           settingDefinitions.some(
-            (settingDefinition: any) =>
+            (settingDefinition: PluginSettingDefinition) =>
               settingDefinition.name === key && settingDefinition.type === "password",
           )
             ? [key, decryptStoredValue(text, decryptPassword)]
@@ -133,7 +134,7 @@ export const useProviders = () => {
       const settingDefinitions = provider.settingDefinitions || [];
       const providerSettingsByID = getProviderSettingsByID(providerID);
       return settingDefinitions.every(
-        (settingDefinition: any) =>
+        (settingDefinition: PluginSettingDefinition) =>
           !settingDefinition.required || !!providerSettingsByID[settingDefinition.name],
       );
     },
@@ -151,13 +152,15 @@ export const useProviders = () => {
       const result = {
         ...previousProviderSettings,
       };
-      allProviders.forEach((provider: any) => {
+      allProviders.forEach((provider) => {
         const updatedSettings = {
           ...(previousProviderSettings[provider.id] || {}),
         };
         const settingNames = (provider.settingDefinitions || [])
-          .filter((settingDefinition: any) => settingDefinition.type === "password")
-          .map((settingDefinition: any) => settingDefinition.name);
+          .filter(
+            (settingDefinition: PluginSettingDefinition) => settingDefinition.type === "password",
+          )
+          .map((settingDefinition: PluginSettingDefinition) => settingDefinition.name);
         if (settingNames.length) {
           settingNames.forEach((settingName: string) => {
             updatedSettings[settingName] = "";
@@ -167,8 +170,8 @@ export const useProviders = () => {
       });
       return result;
     });
-    setUserProfiles((previousUserProfiles: any) =>
-      previousUserProfiles.map((previousUserProfile: any) => ({
+    setUserProfiles((previousUserProfiles: any[]) =>
+      previousUserProfiles.map((previousUserProfile) => ({
         ...previousUserProfile,
         providerSettings: null,
       })),

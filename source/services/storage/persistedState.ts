@@ -74,9 +74,15 @@ function registerInitialState(registeredKey: string, initialValue: any) {
 }
 
 function useSharedPersistedState(
-  initialValue: any,
+  initialValue: () => any,
   sharedStateKey: string,
-  { get, set }: { get: any; set: any },
+  {
+    get,
+    set,
+  }: {
+    get: (itemKey: string, getDefaultValue: () => any) => any;
+    set: (itemKey: string, newValue: any) => void;
+  },
 ) {
   const storeRef = useRef<any>(null);
   const [sharedValue, setSharedValue] = useState(() => get(sharedStateKey, initialValue));
@@ -114,13 +120,15 @@ function useSharedPersistedState(
       emit(nextValue: any) {
         if (sharedStates[sharedStateKey].value !== nextValue) {
           sharedStates[sharedStateKey].value = nextValue;
-          sharedStates[sharedStateKey].callbacks.forEach((notifySubscriber: any) => {
-            if (setSharedValue !== notifySubscriber) {
-              setTimeout(() => {
-                notifySubscriber(nextValue);
-              }, 0);
-            }
-          });
+          sharedStates[sharedStateKey].callbacks.forEach(
+            (notifySubscriber: (nextValue: any) => void) => {
+              if (setSharedValue !== notifySubscriber) {
+                setTimeout(() => {
+                  notifySubscriber(nextValue);
+                }, 0);
+              }
+            },
+          );
         }
       },
     };
@@ -138,7 +146,7 @@ function useSharedPersistedState(
   return [
     sharedValue,
     useCallback(
-      (nextStateOrUpdater: any) => {
+      (nextStateOrUpdater) => {
         {
           const event: any = new Event("local-storage");
           event.key = sharedStateKey;
@@ -191,7 +199,7 @@ function useSharedPersistedState(
   ] as [any, (nextStateOrUpdater: any) => void];
 }
 
-function parseJSONWithFallback(json: any, fallbackValue: any) {
+function parseJSONWithFallback(json: string, fallbackValue: any) {
   try {
     return JSON.parse(json);
   } catch (error) {
@@ -200,15 +208,17 @@ function parseJSONWithFallback(json: any, fallbackValue: any) {
 }
 
 /** Works like `useState`, with the value kept in browser storage and shared between components. */
-type PersistedStateHook = (initialState?: any) => [any, (nextStateOrUpdater: any) => void];
+type PersistedStateHook<Value> = (
+  initialState?: Value | null,
+) => [Value, (nextStateOrUpdater: Value | ((previousState: Value) => Value)) => void];
 
-function createStorageStateHook(
+function createStorageStateHook<Value>(
   storageKey: string,
   storage = getLocalStorage(),
-): PersistedStateHook {
+): PersistedStateHook<Value> {
   if (storage) {
     const jsonStorage = {
-      get(itemKey: string, getDefaultValue: any) {
+      get(itemKey: string, getDefaultValue: () => any) {
         const storedValue = storage.getItem(itemKey);
         const defaultValue =
           typeof getDefaultValue == "function" ? getDefaultValue() : getDefaultValue;
@@ -229,8 +239,8 @@ function createStorageStateHook(
         jsonStorage,
       );
   }
-  return useState;
+  return useState as PersistedStateHook<Value>;
 }
 
-export const createPersistedState = (settingName: string) =>
-  createStorageStateHook("TM_" + settingName);
+export const createPersistedState = <Value,>(settingName: string) =>
+  createStorageStateHook<Value>("TM_" + settingName);

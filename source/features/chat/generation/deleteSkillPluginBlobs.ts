@@ -4,7 +4,7 @@ import { deleteSyncedBlobsViaCloudStorage } from "./deleteSyncedBlobsViaCloudSto
 import { isSkillPlugin } from "../../agents/skills.ts";
 import { deleteBlob } from "../../../services/storage/ChatStorage.ts";
 
-export const deleteSkillPluginBlobs = async ({ plugin }: { plugin: any }) => {
+export const deleteSkillPluginBlobs = async ({ plugin }: { plugin: Plugin }) => {
   if (!isSkillPlugin(plugin)) return;
   const localBlobID = plugin.skill?.localBlobID;
   if (localBlobID) {

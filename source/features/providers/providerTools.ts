@@ -1,6 +1,7 @@
 import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironment.ts";
 import { v5 } from "uuid";
 import { AGENT_UUID_NAMESPACE } from "../agents/skills.ts";
+import type { HostConfig } from "../../shared/types";
 
 export const providerToolDefinitions = [
   {
@@ -45,15 +46,16 @@ This tool is provided directly by the AI model provider (OpenAI, Gemini, Anthrop
   },
 ];
 
-export const getApiKeyButtonVisibility = (serverHostConfig: any) => {
+export const getApiKeyButtonVisibility = (serverHostConfig: HostConfig | undefined) => {
   const showLicenseKeyButton =
-    !serverHostConfig.managed ||
-    (serverHostConfig.managed &&
-      serverHostConfig.allowUserAPIKey &&
-      serverHostConfig.requireLicenseKey);
+    !serverHostConfig!.managed ||
+    (serverHostConfig!.managed &&
+      serverHostConfig!.allowUserAPIKey &&
+      serverHostConfig!.requireLicenseKey);
   return {
     showAPIKeysButton:
-      !serverHostConfig.managed || (serverHostConfig.managed && serverHostConfig.allowUserAPIKey),
+      !serverHostConfig!.managed ||
+      (serverHostConfig!.managed && serverHostConfig!.allowUserAPIKey),
     showLicenseKeyButton,
   };
 };

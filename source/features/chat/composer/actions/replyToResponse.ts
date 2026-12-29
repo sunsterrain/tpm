@@ -2,6 +2,7 @@ import type { ModelBranch } from "../../../../shared/types";
 import type { Agent, Message, ModelParameters, Plugin } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { pickOutputSettings } from "../../generation/prompts.ts";
+import type { Folder } from "../../../../shared/types";
 
 export function replyToResponse(
   {
@@ -23,10 +24,10 @@ export function replyToResponse(
     persistMessages: (...args: any[]) => any;
     createResponseGenerator: (...args: any[]) => any;
     getActiveModelParameters: (...args: any[]) => any;
-    getErrorMessage: (...args: any[]) => any;
+    getErrorMessage: (error: any) => string;
     chatController: any;
     chatID: string;
-    currentFolder: any;
+    currentFolder: Folder;
     enhancedRendering: boolean;
     fallbackCharacter: Agent;
     pluginsInUse: Plugin[];
@@ -55,14 +56,14 @@ export function replyToResponse(
   if (!items) return;
   const matchingResponse = messages
     .find((message: Message) => message.uuid === messageUUID)
-    ?.responses!.find((response: any) => response.id === responseID);
+    ?.responses!.find((response) => response.id === responseID);
   if (!matchingResponse) return;
   chatController.setLoading(true);
   const updatedMessages = messages.map((message: Message) =>
     message.uuid === messageUUID
       ? {
           ...message,
-          responses: message.responses?.map((response: any) =>
+          responses: message.responses?.map((response) =>
             response.id === responseID
               ? {
                   ...response,
@@ -100,11 +101,11 @@ export function replyToResponse(
     messageUUID,
     getErrorMessage,
   });
-  const historyMessages: any[] = [];
+  const historyMessages = [];
   for (const item of updatedMessages) {
     if (item.uuid === messageUUID) {
       historyMessages.push(
-        ...(item.responses?.find((response: any) => response.id === responseID)?.messages || []),
+        ...(item.responses?.find((response) => response.id === responseID)?.messages || []),
       );
       break;
     }
@@ -113,7 +114,7 @@ export function replyToResponse(
   responseGenerator.run({
     model: matchingResponse.model,
     agentID: fallbackCharacter?.id,
-    pluginUUIDs: pluginsInUse.map((item: any) => item.uuid),
+    pluginUUIDs: pluginsInUse.map((item) => item.uuid),
     generationParams: replyModelParameters,
     historyMessages,
     contextVariables: {

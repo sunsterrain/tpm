@@ -14,10 +14,10 @@ export const buildChatCompletionsMessages = async ({
   externalImageURLSupported = true,
 }: {
   messages: Message[];
-  cacheController: any;
+  cacheController: (value: any) => void;
   blobStorageController: any;
-  pdfSupported: any;
-  externalPDFURLSupported: any;
+  pdfSupported: boolean | undefined;
+  externalPDFURLSupported: boolean | undefined;
   externalImageURLSupported?: boolean;
 }) => {
   const { totalSizeInMB } = summarizeAttachmentSizes(messages);
@@ -102,7 +102,7 @@ export const buildChatCompletionsMessages = async ({
               return attachment;
             }),
           )
-        ).filter((item: any) => typeof item.text != "string" || item.text.trim() !== "");
+        ).filter((item) => typeof item.text != "string" || item.text.trim() !== "");
         return {
           ...message,
           content: joinTextParts(convertedParts),

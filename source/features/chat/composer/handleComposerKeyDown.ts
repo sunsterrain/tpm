@@ -1,4 +1,5 @@
-import type { Agent, Message } from "../../../shared/types";
+import type { Dispatch } from "react";
+import type { Agent, Message, Chat } from "../../../shared/types";
 /** Handles the keys that send, edit or open a picker from the message box. */
 export function handleComposerKeyDown(
   {
@@ -24,27 +25,27 @@ export function handleComposerKeyDown(
     stopGenerators,
     selectNextPlaceholder,
   }: {
-    submitMessage: (...args: any[]) => any;
+    submitMessage: () => Promise<void>;
     editingIndex: number;
-    saveEditedMessage: (...args: any[]) => any;
+    saveEditedMessage: (changes: Record<string, any>) => void;
     draftContent: any;
     draftAttachments: any;
-    enterToSend: any;
+    enterToSend: boolean;
     hasDraftContent: boolean;
     loading: boolean;
-    startEditingMessage: (...args: any[]) => any;
+    startEditingMessage: (editingIndex: number) => void;
     messages: Message[];
-    cancelEditing: any;
+    cancelEditing: () => void;
     character: Agent;
-    setCharacter: (value: any) => void;
+    setCharacter: Dispatch<any>;
     fallbackCharacter: Agent;
     isNewChat: boolean;
-    onNewChatRequested: (...args: any[]) => any;
+    onNewChatRequested: (value?: { clonedChat?: Chat | undefined; defaultEditting?: boolean | undefined; character?: Agent | undefined; } | undefined) => void;
     dialogs: any;
     isOutputSettingsOpen: boolean;
-    setIsOutputSettingsOpen: (value: any) => void;
-    stopGenerators: (...args: any[]) => any;
-    selectNextPlaceholder: any;
+    setIsOutputSettingsOpen: (value: boolean) => void;
+    stopGenerators: () => Promise<void>;
+    selectNextPlaceholder: () => any;
   },
   event: any,
 ) {

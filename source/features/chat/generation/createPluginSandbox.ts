@@ -10,9 +10,9 @@ export function createPluginSandbox({
   networkAccess,
   onClose,
 }: {
-  name: any;
-  networkAccess: any;
-  onClose?: (...args: any[]) => any;
+  name: string;
+  networkAccess: boolean;
+  onClose?: () => void;
 }) {
   let options: any;
   let resolveResult: any;

@@ -8,8 +8,8 @@ export function diffValues({
 }: {
   previous: any;
   next: any;
-  path?: any;
-  operations?: any;
+  path?: any[];
+  operations?: any[];
 }) {
   if (previous === next) return operations;
   if (typeof previous == "string" && typeof next == "string" && next.startsWith(previous)) {

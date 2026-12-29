@@ -62,12 +62,12 @@ export const cloneMemoryList = (store: any) =>
 
 export const matchesMemoryScope = (
   memoryScope: any,
-  { scope, entityID }: { scope: any; entityID: any },
+  { scope, entityID }: { scope: string; entityID: string | null },
 ) => memoryScope.scope === scope && (scope === "global" || memoryScope.entityID === entityID);
 
-export const filterMemoriesByScopes = ({ store, scopes }: { store: any; scopes: any }) => {
+export const filterMemoriesByScopes = ({ store, scopes }: { store: any[]; scopes: any }) => {
   const memories = store || [];
   return scopes
-    ? memories.filter((item: any) => scopes.some((scope: any) => matchesMemoryScope(item, scope)))
+    ? memories.filter((item) => scopes.some((scope: any) => matchesMemoryScope(item, scope)))
     : memories;
 };

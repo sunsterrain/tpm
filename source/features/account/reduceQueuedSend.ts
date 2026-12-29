@@ -12,7 +12,7 @@ export function reduceQueuedSend({
   isQueued: boolean;
   isReady: boolean;
   isBusy: boolean;
-  event: any;
+  event: string;
 }) {
   if (event === "cancel") {
     return {

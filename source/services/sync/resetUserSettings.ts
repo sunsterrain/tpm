@@ -1,3 +1,4 @@
+import type { ModelParameters } from "../../shared/types";
 import {
   defaultModelId,
   suggestedModelIds,
@@ -66,51 +67,57 @@ export async function resetUserSettings({
   setUserPluginSettings,
   setUserProfiles,
 }: {
-  setQueueDelaySeconds: (value: any) => void;
+  setQueueDelaySeconds: (value: number) => void;
   setUserMcpConnections: (value: any) => void;
-  setActionButtonsLabel: (value: any) => void;
-  setAutoArchiveOldChats: (value: any) => void;
-  setAutoDeleteArchivedChats: (value: any) => void;
-  setAutomaticTitle: (value: any) => void;
+  setActionButtonsLabel: (value: boolean) => void;
+  setAutoArchiveOldChats: (value: string) => void;
+  setAutoDeleteArchivedChats: (value: string) => void;
+  setAutomaticTitle: (value: boolean) => void;
   setCharacterSettings: (value: any) => void;
-  setCompactSidebarLine: (value: any) => void;
-  setContentWidth: (value: any) => void;
-  setContextSummarySettings: (value: any) => void;
+  setCompactSidebarLine: (value: boolean) => void;
+  setContentWidth: (value: number) => void;
+  setContextSummarySettings: (value: { enabled: boolean; prompt: string }) => void;
   setCustomModels: (value: any) => void;
-  setCustomNumberMessagesToLoad: (value: any) => void;
-  setCustomSearchAPIKey: (value: any) => void;
-  setCustomSearchEngineID: (value: any) => void;
-  setDefaultModel: (value: any) => void;
-  setDefaultModelParameters: (value: any) => void;
-  setDefaultSystemMessage: (value: any) => void;
-  setDeletedMemoryIDs: (value: any) => void;
+  setCustomNumberMessagesToLoad: (value: number) => void;
+  setCustomSearchAPIKey: (value: string) => void;
+  setCustomSearchEngineID: (value: string) => void;
+  setDefaultModel: (value: string) => void;
+  setDefaultModelParameters: (value: ModelParameters) => void;
+  setDefaultSystemMessage: (value: string) => void;
+  setDeletedMemoryIDs: (
+    nextStateOrUpdater: string[] | ((previousState: string[]) => string[]),
+  ) => void;
   setDismissedNewModelIDs: (value: any) => void;
-  setDismissedOnboarding: (value: any) => void;
+  setDismissedOnboarding: (value: boolean) => void;
   setExtensionURLs: (value: any) => void;
-  setFinalizeResponseSettings: (value: any) => void;
-  setFontSize: (value: any) => void;
-  setHiddenButtons: (value: any) => void;
+  setFinalizeResponseSettings: (value: { prompt: string }) => void;
+  setFontSize: (value: string) => void;
+  setHiddenButtons: (value: string[]) => void;
   setKeyboardShortcuts: (value: any) => void;
   setLatestSeenUpdate: (value: any) => void;
-  setLicenseKey: (value: any) => void;
-  setMemorySettings: (value: any) => void;
+  setLicenseKey: (value: string) => void;
+  setMemorySettings: (value: {
+    enableGlobal: boolean;
+    enableAgent: boolean;
+    enableProject: boolean;
+  }) => void;
   setModelPresets: (value: any) => void;
   setModelsSettings: (value: any) => void;
-  setPinnedCharacterLayout: (value: any) => void;
+  setPinnedCharacterLayout: (value: string) => void;
   setPinnedCharacterOrder: (value: any) => void;
   setPromptSettings: (value: any) => void;
   setProviderSettings: (value: any) => void;
-  setReopenPreviousChat: (value: any) => void;
-  setSearchEngine: (value: any) => void;
-  setSentFirstMessage: (value: any) => void;
-  setSideChatSettings: (value: any) => void;
-  setSidebarColorHue: (value: any) => void;
-  setSidebarWidth: (value: any) => void;
-  setSoundMode: (value: any) => void;
-  setStreaming: (value: any) => void;
-  setSuggestKeywords: (value: any) => void;
-  setTitleGenerationSettings: (value: any) => void;
-  setUserInstalledModelIDs: (value: any) => void;
+  setReopenPreviousChat: (value: boolean) => void;
+  setSearchEngine: (value: string) => void;
+  setSentFirstMessage: (value: boolean) => void;
+  setSideChatSettings: (value: { model: string }) => void;
+  setSidebarColorHue: (value: number) => void;
+  setSidebarWidth: (value: string) => void;
+  setSoundMode: (value: boolean) => void;
+  setStreaming: (value: boolean) => void;
+  setSuggestKeywords: (value: boolean) => void;
+  setTitleGenerationSettings: (value: { prompt: string; model: string }) => void;
+  setUserInstalledModelIDs: (value: string[]) => void;
   setUserMemories: (value: any) => void;
   setUserPluginSettings: (value: any) => void;
   setUserProfiles: (value: any) => void;

@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import { createSyncExecutor } from "../../../shared/utils/asyncTasks.ts";
 import { parseChatHash } from "../../chat/history/chatList.ts";
 import { getLocalStorage } from "../../../services/storage/Storage.ts";
@@ -24,9 +25,10 @@ import { turnOnDefaultPlugins } from "./turnOnDefaultPlugins.ts";
 import { cleanUpOldChats } from "./cleanUpOldChats.ts";
 import { loadHostConfig } from "./loadHostConfig.ts";
 import { decodeJwtOrNull } from "../../plugins/toolboxHelpers.ts";
+import type { HostConfig } from "../../../shared/types";
 
 /** Add an event listener and return a function that removes it. */
-function listenTo(target: any, eventName: string, listener: any) {
+function listenTo(target: any, eventName: string, listener: (event: any) => void) {
   target.addEventListener(eventName, listener);
   return () => target.removeEventListener(eventName, listener);
 }
@@ -77,45 +79,45 @@ export function startWorkspace({
   setThemeMode,
   hasSyncedBefore,
 }: {
-  autoArchiveOldChats: any;
-  autoDeleteArchivedChats: any;
-  archiveChats: any;
-  isFirstMessageLink: (...args: any[]) => any;
-  applyLicenseToken: any;
-  refreshLicenseStatus: (...args: any[]) => any;
-  verifyLicense: any;
-  reloadIfSignedOut: any;
+  autoArchiveOldChats: string | number;
+  autoDeleteArchivedChats: string | number;
+  archiveChats: (chatIDs: string[]) => void;
+  isFirstMessageLink: () => boolean;
+  applyLicenseToken: (lastVerifiedToken: string | Uint8Array<ArrayBufferLike>) => void;
+  refreshLicenseStatus: () => Promise<void>;
+  verifyLicense: (licenseKey: string) => void;
+  reloadIfSignedOut: () => void;
   openChat: (...args: any[]) => any;
-  refreshChats: (...args: any[]) => any;
-  deleteChatsByIDs: any;
+  refreshChats: () => any;
+  deleteChatsByIDs: (items: string[]) => void;
   chatStoreRef: { current: any };
-  extensionURLs: any;
-  hostConfig: any;
+  extensionURLs: string[];
+  hostConfig: HostConfig;
   isManagedSignedInUser: boolean;
-  lastOpenedChatID: any;
+  lastOpenedChatID: string | null | undefined;
   licenseKey: string;
   query: any;
-  reopenPreviousChat: any;
-  resetOpenAIProxyAt: any;
+  reopenPreviousChat: boolean;
+  resetOpenAIProxyAt: number;
   scheduleSync: (...args: any[]) => any;
-  serverHostConfig: any;
-  setActivatePlugins: (value: any) => void;
-  setChatID: (value: any) => void;
-  setCurrentCompletionEndpoint: (value: any) => void;
-  setEnabledPluginsMap: (value: any) => void;
-  setIsWorkspaceReady: (value: any) => void;
-  setIsPluginImportDialogOpen: (value: any) => void;
-  setAreThirdPartyCookiesBlocked: (value: any) => void;
-  setOpenBuy: (value: any) => void;
-  setIsInsecureOrigin: (value: any) => void;
-  setHostConfig: (value: any) => void;
-  setInitialGithubUrl: (value: any) => void;
-  setIsUnsyncedChatsDialogOpen: (value: any) => void;
-  setIsImportAgentsDialogOpen: (value: any) => void;
-  setResetOpenAIProxyAt: (value: any) => void;
-  setShowFirstMsgTooltip: (value: any) => void;
-  setShowNotification: (value: any) => void;
-  setThemeMode: (value: any) => void;
+  serverHostConfig: HostConfig;
+  setActivatePlugins: (nextStateOrUpdater: boolean | ((previousState: boolean) => boolean)) => void;
+  setChatID: (value: string) => void;
+  setCurrentCompletionEndpoint: (value: string) => void;
+  setEnabledPluginsMap: (value: string) => void;
+  setIsWorkspaceReady: (value: boolean) => void;
+  setIsPluginImportDialogOpen: (value: boolean) => void;
+  setAreThirdPartyCookiesBlocked: Dispatch<SetStateAction<boolean>>;
+  setOpenBuy: (value: boolean) => void;
+  setIsInsecureOrigin: (value: boolean) => void;
+  setHostConfig: (value: string) => void;
+  setInitialGithubUrl: (value: string) => void;
+  setIsUnsyncedChatsDialogOpen: (value: boolean) => void;
+  setIsImportAgentsDialogOpen: (value: boolean) => void;
+  setResetOpenAIProxyAt: (value: number) => void;
+  setShowFirstMsgTooltip: (value: boolean) => void;
+  setShowNotification: (value: boolean) => void;
+  setThemeMode: (value: string) => void;
   hasSyncedBefore: boolean;
 }) {
   const { exec, returnValues } = createSyncExecutor();
@@ -180,7 +182,7 @@ export function startWorkspace({
     }
   });
   exec(() =>
-    listenTo(window, "storage", (event: any) => {
+    listenTo(window, "storage", (event) => {
       if (event.key === "TM_crossTabLastSynced") {
         refreshChats();
       }

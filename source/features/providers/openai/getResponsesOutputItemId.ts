@@ -4,7 +4,7 @@ export const getResponsesOutputItemId = (message: Message) => {
   return (
     message?.output_item_id ||
     message?.id ||
-    content?.find((item: any) => item.output_item_id)?.output_item_id ||
-    content?.find((item: any) => item.id)?.id
+    content?.find((item) => item.output_item_id)?.output_item_id ||
+    content?.find((item) => item.id)?.id
   );
 };

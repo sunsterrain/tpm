@@ -49,7 +49,16 @@ import { LOAD_SKILL_FUNCTION } from "../../agents/skills.ts";
 import { v4 as uuidv4 } from "uuid";
 import { parseAndReplaceJSON } from "../../plugins/PluginVariableInterpolation.ts";
 
+interface LocalInput {
+  skillUUID: string;
+  skill: string;
+  path: any;
+}
+
 export class ModelResponseGenerator extends EventEmitter {
+  declare _advertisedSkillsByName: any;
+  declare _memoryAgentID: any;
+  declare _memoryAllowedScopes: any;
   declare _memoryRuntimePlugin: any;
   declare _memoryScopes: any;
   declare _memoryStore: any;
@@ -162,16 +171,16 @@ export class ModelResponseGenerator extends EventEmitter {
       : null;
     this.getChatAttachmentRegistry = getChatAttachmentRegistry;
     this._savedAttachments = {};
-    this.getAttachmentsByIDs = async (items: any) => {
+    this.getAttachmentsByIDs = async (items: string[]) => {
       const chatAttachmentRegistry = (await this.getChatAttachmentRegistry?.()) || {};
       return items
-        .map((item: any) => this._savedAttachments[item] || chatAttachmentRegistry[item])
+        .map((item) => this._savedAttachments[item] || chatAttachmentRegistry[item])
         .filter(Boolean);
     };
     this.pluginExecutionTimeout = pluginExecutionTimeout;
     this.backgroundRequestTimeout = backgroundRequestTimeout;
     this.backgroundRequest = null;
-    this.getPluginByUUID = async (uuid: any) => {
+    this.getPluginByUUID = async (uuid: string) => {
       if (uuid === SEARCH_KB_PLUGIN.uuid) return SEARCH_KB_PLUGIN;
       if (uuid === READ_KB_DOCUMENT_PLUGIN.uuid) return READ_KB_DOCUMENT_PLUGIN;
       if (uuid === ATTACHMENTS_PLUGIN.uuid) return ATTACHMENTS_PLUGIN;
@@ -234,12 +243,12 @@ export class ModelResponseGenerator extends EventEmitter {
         this.off(INTERNAL_MESSAGES_ADDED, handleMessagesAdded);
         this.off("error", handleReject);
       };
-      const handleMessagesAdded = (addedMessages: any) => {
+      const handleMessagesAdded = (addedMessages: Message[]) => {
         cleanUp();
         this.stop();
         resolve(addedMessages[0]);
       };
-      const handleReject = (error: any) => {
+      const handleReject = (error: any[]) => {
         cleanUp();
         reject(error);
       };
@@ -306,7 +315,7 @@ export class ModelResponseGenerator extends EventEmitter {
     message,
     pluginUUID,
   }: {
-    name: any;
+    name: string;
     callID: string;
     message: Message;
     pluginUUID: string;
@@ -336,7 +345,7 @@ export class ModelResponseGenerator extends EventEmitter {
     pluginUUID,
     pluginResponse,
   }: {
-    name: any;
+    name: string;
     callID: string;
     content: any;
     pluginUUID: string;
@@ -366,7 +375,7 @@ export class ModelResponseGenerator extends EventEmitter {
     loadSkillHandler.call(this, ...args);
   _readSkillResourceHandler = (...args: Parameters<typeof readSkillResourceHandler>) =>
     readSkillResourceHandler.call(this, ...args);
-  _loadSkillResourceContent = async ({ skillUUID, skill, path }: any) => {
+  _loadSkillResourceContent = async ({ skillUUID, skill, path }: ContentPart) => {
     try {
       const skillPlugin = await this.getPluginByUUID(skillUUID);
       if (skillPlugin?.skill && this.loadSkillResource) {
@@ -386,9 +395,9 @@ export class ModelResponseGenerator extends EventEmitter {
     }
     return `[Skill resource not available: ${skill}/${path}]`;
   };
-  _resolveSkillResources = async (items: any) =>
+  _resolveSkillResources = async (items: any[]) =>
     await Promise.all(
-      items.map(async (item: any) => {
+      items.map(async (item) => {
         if (
           !Array.isArray(item.content) ||
           !item.content.some((part: ContentPart) => part?.type === SKILL_RESOURCE_TYPE)
@@ -440,7 +449,7 @@ export class ModelResponseGenerator extends EventEmitter {
         ? await this.getPluginOAuthConfig(plugin.uuid)
         : plugin.oauthConfig,
       pluginCredentials,
-      onPluginOAuthTokenRefreshed: async (refreshedTokenPayload: any) => {
+      onPluginOAuthTokenRefreshed: async (refreshedTokenPayload) => {
         this._sendEvent("pluginOAuthTokenRefreshed", {
           pluginUUID: plugin.uuid,
           refreshedTokenPayload,
@@ -468,14 +477,20 @@ export class ModelResponseGenerator extends EventEmitter {
       const isTargetMessage = index === messageIndex;
       const isUserMessage = message.role === "user" && !message.type;
       if (!isTargetMessage && !isUserMessage) return message;
-      const outputSettings = message.outputSettings || (isTargetMessage ? generationParams : null);
+      const outputSettings: any =
+        message.outputSettings || (isTargetMessage ? generationParams : null);
       const reminderText = [this._getOutputInstructions(outputSettings || {}), postMessageReminder]
         .filter(Boolean)
         .join("\n\n");
       return appendTextToMessage(message, reminderText);
     });
   };
-  _getOutputInstructions = (chatParams: any) => {
+  _getOutputInstructions = (chatParams: {
+    outputTone: any;
+    outputLanguage: any;
+    outputStyle: any;
+    outputFormat: any;
+  }) => {
     let text = "";
     const { outputTone, outputLanguage, outputStyle, outputFormat } = chatParams;
     if (outputTone || outputLanguage || outputStyle) {
@@ -487,9 +502,9 @@ export class ModelResponseGenerator extends EventEmitter {
     text = [text.trim(), getOutputCustomInstructions(chatParams)].filter(Boolean).join("\n\n");
     return text ? "\n\n" + text : "";
   };
-  _convertMultiResponseMessages = async (items: any, { modelID }: { modelID?: string } = {}) =>
+  _convertMultiResponseMessages = async (items: any[], { modelID }: { modelID?: string } = {}) =>
     items
-      .map((item: any) => {
+      .map((item) => {
         if (item.type === "tm_multi_responses") {
           const primaryResponse = item.responses.find(
             (response: any) => response.id === item.primaryResponseID,
@@ -507,10 +522,10 @@ export class ModelResponseGenerator extends EventEmitter {
       messages,
       getAttachmentsByIDs: this.getAttachmentsByIDs,
     });
-  _subtituteTextFromMessages = async (items: any) => {
+  _subtituteTextFromMessages = async (items: any[]) => {
     if (!this.substituteConcealedTexts) return items;
     const isText = (part: ContentPart) => part.type === "text";
-    const contentTexts = items.flatMap((item: any) =>
+    const contentTexts = items.flatMap((item) =>
       typeof item.content == "string"
         ? [item.content]
         : Array.isArray(item.content)
@@ -520,7 +535,7 @@ export class ModelResponseGenerator extends EventEmitter {
     const revealedTexts = await this.substituteConcealedTexts(contentTexts);
     let count = 0;
     const nextText = () => revealedTexts[count++];
-    return items.map((item: any) =>
+    return items.map((item) =>
       typeof item.content == "string"
         ? {
             ...item,
@@ -541,9 +556,9 @@ export class ModelResponseGenerator extends EventEmitter {
           : item,
     );
   };
-  _filterOutEmptySystemMessage = (items: any) =>
+  _filterOutEmptySystemMessage = (items: any[]) =>
     items.filter(
-      (item: any) =>
+      (item) =>
         item.role !== "system" ||
         (Array.isArray(item.content)
           ? item.content.some((part: ContentPart) => part.text?.trim())
@@ -552,19 +567,19 @@ export class ModelResponseGenerator extends EventEmitter {
   _createPresignedURLsForAttachments = (
     ...args: Parameters<typeof createPresignedURLsForAttachments>
   ) => createPresignedURLsForAttachments.call(this, ...args);
-  _createPresignedURLsForMessageAttachments = (items: any) =>
+  _createPresignedURLsForMessageAttachments = (items: string[]) =>
     createPresignedURLsForMessageAttachments.call(this, items);
-  _cutOffContextSummaries = (items: any) => {
-    const systemMessages = items.filter((item: any) => item.role === "system");
-    const conversationMessages = items.filter((item: any) => item.role !== "system");
+  _cutOffContextSummaries = (items: any[]) => {
+    const systemMessages = items.filter((item) => item.role === "system");
+    const conversationMessages = items.filter((item) => item.role !== "system");
     const summaryMessage = conversationMessages.findLast(
-      (item: any) => item.type === "tm_context_summary",
+      (item) => item.type === "tm_context_summary",
     );
     if (!summaryMessage) return items;
     const contextCutOffAtUUID = summaryMessage.contextSummary?.contextCutOffAtUUID;
     if (!contextCutOffAtUUID) return items;
     const conversationMessageIndex = conversationMessages.findIndex(
-      (item: any) => item.uuid === contextCutOffAtUUID,
+      (item) => item.uuid === contextCutOffAtUUID,
     );
     return conversationMessageIndex === -1
       ? items
@@ -592,7 +607,7 @@ export class ModelResponseGenerator extends EventEmitter {
   };
   _createPresignedURLsForAgentTrainingFiles = (presignedURLs: string[]) =>
     createPresignedURLsForAgentTrainingFiles.call(this, presignedURLs);
-  _sendEvent = (event: any, payload?: any) => {
+  _sendEvent = (event: string, payload?: any) => {
     if (this.emitStreamEvent) {
       this.emitStreamEvent({
         event,
@@ -627,7 +642,7 @@ export class ModelResponseGenerator extends EventEmitter {
         }
       }
     }
-    const duplicates: any[] = [];
+    const duplicates = [];
     for (const [key, titles] of map.entries()) {
       if (titles.length > 1) {
         duplicates.push({
@@ -672,7 +687,7 @@ export class ModelResponseGenerator extends EventEmitter {
     oauthToken,
   }: {
     plugin: Plugin;
-    pluginFunction: any;
+    pluginFunction: PluginFunction;
     contextVariables: Record<string, any>;
     oauthToken: any;
   }) => {

@@ -9,8 +9,8 @@ function insertPromptIntoDraft({
 }: {
   draft: any;
   prompt: string;
-  selectionStart: any;
-  selectionEnd: any;
+  selectionStart: number;
+  selectionEnd: number;
 }) {
   const draftText = draft || "";
   const promptText = prompt || "";
@@ -42,13 +42,13 @@ export function insertPrompt(
     handleMessageContentUpdate,
     textInputRef,
   }: {
-    focusTextInput: (...args: any[]) => any;
-    selectNextPlaceholder: any;
-    content: any;
-    handleMessageContentUpdate: (...args: any[]) => any;
+    focusTextInput: (forceFocus?: boolean | undefined) => void;
+    selectNextPlaceholder: (value: { promptRange: { start: any; end: any } }) => boolean;
+    content: boolean;
+    handleMessageContentUpdate: (content: string | ((previousContent: any) => any) | null | undefined) => void;
     textInputRef: { current: any };
   },
-  selectedPrompt: any,
+  selectedPrompt: Record<string, any>,
 ) {
   const { content, promptStart, promptEnd } = insertPromptIntoDraft({
     draft,

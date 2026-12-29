@@ -1,8 +1,16 @@
-import type { Agent, Attachment, Message, Model, ModelParameters } from "../../../../shared/types";
+import type {
+  Agent,
+  Attachment,
+  Message,
+  Model,
+  ModelParameters,
+  Chat,
+} from "../../../../shared/types";
 import * as Lodash from "lodash";
 import { pickOutputSettings } from "../../generation/prompts.ts";
 import { v4 as uuidv4 } from "uuid";
 import { trackVercelEvent } from "../../../account/accountHelpers.ts";
+import type { ContentPart } from "../../../../shared/types";
 
 export async function persistChatAfterReply(
   {
@@ -37,18 +45,18 @@ export async function persistChatAfterReply(
     isStreaming: streaming,
     activeModelParameters,
   }: {
-    automaticTitle: any;
-    persistMessages: (...args: any[]) => any;
+    automaticTitle: boolean;
+    persistMessages: (nextMessages: Message[]) => void;
     scrollChatTo: (...args: any[]) => any;
-    scrollChatThrottled: (...args: any[]) => any;
-    focusTextInput: (...args: any[]) => any;
-    showRecentMessages: (...args: any[]) => any;
-    getWelcomeMessages: (...args: any[]) => any;
-    getActiveResponseGenerators: (...args: any[]) => any;
+    scrollChatThrottled: () => any;
+    focusTextInput: () => any;
+    showRecentMessages: () => void;
+    getWelcomeMessages: () => any;
+    getActiveResponseGenerators: () => any;
     requestMultiResponses: (...args: any[]) => any;
     getMainResponse: (...args: any[]) => any;
-    getChatTitle: (...args: any[]) => any;
-    clearDraft: (...args: any[]) => any;
+    getChatTitle: (messages: Message[]) => Promise<any>;
+    clearDraft: () => void;
     chatController: any;
     chatID: string;
     chatTitle: string;
@@ -59,16 +67,16 @@ export async function persistChatAfterReply(
     isMultiModelResponseShown: boolean;
     messages: Message[];
     modelInfo: Model;
-    onNewChatPersisted: (...args: any[]) => any;
-    onTemporaryChatStarted: (...args: any[]) => any;
+    onNewChatPersisted: (chat: Chat) => void;
+    onTemporaryChatStarted: (id: string) => void;
     persisted: boolean;
     selectedMultimodelIDs: string[];
-    setPersisted: (value: any) => void;
-    setDraftKey: (value: any) => void;
+    setPersisted: (value: boolean) => void;
+    setDraftKey: (value: string) => void;
     isStreaming: boolean;
     activeModelParameters: ModelParameters;
   },
-  args: any,
+  args: string | ContentPart[],
   { queuedMessages, attachments }: { queuedMessages?: Message[]; attachments?: Attachment[] } = {},
 ) {
   let messagesToSave;
@@ -163,7 +171,7 @@ export async function persistChatAfterReply(
     setTimeout(() => {
       const role = messagesSnapshot[messagesSnapshot.length - 1]?.role;
       if (!(role !== "user" && streaming)) {
-        const scrollToLastResponse = (position = "end", force: any) => {
+        const scrollToLastResponse = (position = "end", force: string) => {
           const elements: any = document.querySelectorAll(".response-block");
           const lastElement = elements[elements.length - 1];
           scrollChatTo(

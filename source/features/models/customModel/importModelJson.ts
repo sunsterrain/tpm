@@ -1,4 +1,4 @@
-import type { BodyRow, HeaderRow } from "../../../shared/types";
+import type { BodyRow, HeaderRow, Translate } from "../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { checkEndpointReachability } from "../../providers/checkEndpointReachability.ts";
 
@@ -14,20 +14,20 @@ export async function importModelJson({
   apiType,
   jsonText,
 }: {
-  _: any;
-  hasAWSCredentials: (...args: any[]) => any;
+  _: Translate;
+  hasAWSCredentials: (customModelInfo: Record<string, any>) => boolean;
   runModelTest: (...args: any[]) => any;
-  customModelTestingOptions: any;
-  runTestFromServer: (...args: any[]) => any;
-  setSelectedTabID: (value: any) => void;
+  customModelTestingOptions: Record<string, any>;
+  runTestFromServer: () => any;
+  setSelectedTabID: (value: string) => void;
   showPricingInput: (...args: any[]) => any;
   entryMethodID: string;
   apiType: string;
-  jsonText: any;
+  jsonText: string;
 }) {
   let modelInfo = customModelTestingOptions;
   if (entryMethodID === "import-json") {
-    const parseModelJSON = (json: any) => {
+    const parseModelJSON = (json: string) => {
       if (!json || json.length < 1)
         throw Error(
           _({

@@ -12,7 +12,7 @@ export function useMcpConnectionForm({
   onSubmit,
 }: {
   connection: any;
-  onSubmit: (...args: any[]) => any;
+  onSubmit: (event: any[]) => void;
 }) {
   const { _: translate } = useLingui();
   const hasConnection = !!connection;
@@ -34,7 +34,7 @@ export function useMcpConnectionForm({
       setConnectionName(connection.name || "");
       setConnectionDescription(connection.description || "");
       setIconURL(connection.iconURL || "");
-      const userHeaderEntries: any = Object.entries(connection.userHeaders || {});
+      const userHeaderEntries = Object.entries(connection.userHeaders || {});
       if (userHeaderEntries.length > 0) {
         setHeaderRows(
           userHeaderEntries.map(([key, headerValue]: any) => ({
@@ -55,7 +55,7 @@ export function useMcpConnectionForm({
       }
     }
   }, [connection]);
-  const updateHeaderRow = (index: number, fieldName: any, inputValue: any) => {
+  const updateHeaderRow = (index: number, fieldName: string, inputValue: any) => {
     const updatedRows: any = [...headerRows];
     updatedRows[index][fieldName] = inputValue;
     setHeaderRows(updatedRows);

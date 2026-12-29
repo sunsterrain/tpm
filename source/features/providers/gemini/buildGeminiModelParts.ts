@@ -8,13 +8,13 @@ import {
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.ts";
 import { Base64DataUrlParser } from "../../attachments/Base64DataUrlParser.ts";
 
-function getCodeExecutionPart(block: any) {
+function getCodeExecutionPart(block: ContentPart) {
   if (block.name !== PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION) return null;
   return block.type === PROVIDER_TOOL_CALL_TYPE ? block.originalCall : block.originalResult;
 }
 
 /** Puts the parts back in the order in which Gemini sent them. */
-function sortByGeminiOutputOrder(items: any, geminiOutputOrder: any) {
+function sortByGeminiOutputOrder(items: any[], geminiOutputOrder: any[]) {
   if (!Array.isArray(geminiOutputOrder) || !geminiOutputOrder.length) return items;
   const positions = new Map<any, any>();
   geminiOutputOrder.forEach((output, index) => {
@@ -45,14 +45,14 @@ export async function buildGeminiModelParts({
 }) {
   const storage = { cacheController, blobStorageController };
 
-  const withThoughtSignature = async (part: any, savedSignature: any) => {
+  const withThoughtSignature = async (part: any, savedSignature: string) => {
     const thoughtSignature = await resolveMetaBlobText(savedSignature, message.metaBlobs, storage);
     return thoughtSignature ? { ...part, thoughtSignature } : part;
   };
 
   const hasImageFile =
     Array.isArray(message.content) &&
-    message.content.some((block: any) => block.type === "tm_image_file");
+    message.content.some((block) => block.type === "tm_image_file");
 
   const buildContentPart = async (block: any) => {
     if (block.image_url?.url) {
@@ -127,7 +127,7 @@ export async function buildGeminiModelParts({
   const orderedParts = sortByGeminiOutputOrder(
     [...contentParts, ...otherOutputParts, ...toolCallParts].filter(Boolean),
     message.geminiOutputOrder,
-  ).map((item: any) => item.part);
+  ).map((item) => item.part);
 
   const isCutOffByLength = message.finish === "length";
   return isCutOffByLength && orderedParts.length === 0

@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from "react";
+import type { Model, Translate } from "../../../shared/types";
 import type { I18n } from "@lingui/core";
 import { getResponseError } from "../../../services/api/responseError.ts";
 import { useState } from "react";
@@ -10,12 +12,12 @@ export function useOpenRouterImport({
   i18n,
   setErrorMessage,
 }: {
-  _: any;
+  _: Translate;
   i18n: I18n;
-  setErrorMessage: (value: any) => void;
+  setErrorMessage: Dispatch<SetStateAction<string>>;
 }) {
   const [openRouterAPIKey, setOpenRouterAPIKey] = useState("");
-  const [models, setModels] = useState<any[]>([]);
+  const [models, setModels] = useState<Model[]>([]);
   const [selectedOrModels, setSelectedOrModels] = useState<any[]>([]);
   const [isDisabled, setIsDisabled] = useState(false);
   const [isAddingModels, setIsAddingModels] = useState(false);
@@ -47,7 +49,7 @@ export function useOpenRouterImport({
       setModels(fetchedModels);
       setSelectedOrModels([]);
     } catch (error) {
-      setErrorMessage(i18n._(somethingWentWrongMessage));
+      setErrorMessage(i18n._(somethingWentWrongMessage as any));
       console.error("or test failed", error);
     } finally {
       setIsDisabled(false);

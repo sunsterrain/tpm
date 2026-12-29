@@ -1,4 +1,4 @@
-import type { Message, Plugin } from "../../../../shared/types";
+import type { Message, Plugin, ContentPart } from "../../../../shared/types";
 import {
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
@@ -13,12 +13,12 @@ import {
 
 /** Leaves out the parts of a message that this view does not show. */
 export function selectVisibleContent(
-  content: any,
+  content: ContentPart[],
   {
     rendersContent,
     rendersThinking,
     rendersProviderTools,
-  }: { rendersContent: any; rendersThinking: any; rendersProviderTools: any },
+  }: { rendersContent: boolean; rendersThinking: boolean; rendersProviderTools: boolean },
 ) {
   if (!Array.isArray(content)) return content;
   return content.filter((item) =>
@@ -46,10 +46,10 @@ export function createToolVisibilityCheck({
   lookupPluginByCallParam,
   showKnowledgeBaseResults,
 }: {
-  lookupPluginByCallParam: any;
-  showKnowledgeBaseResults: (...args: any[]) => any;
+  lookupPluginByCallParam: (plugin: Plugin) => any;
+  showKnowledgeBaseResults: () => any;
 }) {
-  return (plugin: Plugin, { alwaysShowRichContent }: { alwaysShowRichContent?: any } = {}) => {
+  return (plugin: Plugin, { alwaysShowRichContent }: { alwaysShowRichContent?: boolean } = {}) => {
     if (!plugin) return false;
     const toolPlugin = plugin?.uuid ? plugin : lookupPluginByCallParam?.(plugin);
     return (
@@ -75,9 +75,9 @@ export function isMessageHidden({
   plugin: Plugin;
   isToolVisible: (...args: any[]) => any;
   isTruncated: boolean;
-  rendersContent: any;
-  rendersTools: any;
-  rendersProviderTools: any;
+  rendersContent: boolean;
+  rendersTools: boolean;
+  rendersProviderTools: boolean;
 }) {
   return (
     (message.role === "tool" &&

@@ -24,23 +24,23 @@ export function useWhisperRecording({
   i18n,
   onTextAvailable,
 }: {
-  getProviderSettingsByID: any;
-  startRecordOnMount: any;
-  transcribeService: any;
-  openAIAPIKey: any;
+  getProviderSettingsByID: (providerID: string) => any;
+  startRecordOnMount: boolean;
+  transcribeService: string;
+  openAIAPIKey: boolean;
   chatRuntimeContext: any;
   i18n: I18n;
-  onTextAvailable: (...args: any[]) => any;
+  onTextAvailable: () => void;
 }) {
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
-  const [recordingURL, setRecordingURL] = useState<any>(null);
+  const [recordingURL, setRecordingURL] = useState<string | null>(null);
   const [transcript, setTranscript] = useState("");
   const [errorMessage, setErrorMessage] = useState<any>(null);
   const recorderRef = useRef<any>(null);
   const streamRef = useRef<any>(null);
   const isMountedRef = useRef(true);
-  const inputRef = useRef<any>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const [groqAPIKey] = useGroqAPIKey();
   const [whisperPrompt] = useWhisperPrompt("");
   const [groqWhisperPrompt] = useGroqWhisperPrompt("");
@@ -97,10 +97,10 @@ export function useWhisperRecording({
               workerDir: "/lib/audio-recorder/js/",
               encoding: "mp3",
               numChannels: 2,
-              onEncoderLoading: function (recorder: any, encoderName: any) {
+              onEncoderLoading: function (recorder: any, encoderName: string) {
                 console.log("Loading " + encoderName + " encoder...");
               },
-              onEncoderLoaded: function (recorder: any, encoderName: any) {
+              onEncoderLoaded: function (recorder: any, encoderName: string) {
                 console.log(encoderName + " encoder loaded");
               },
             });
@@ -170,7 +170,7 @@ export function useWhisperRecording({
     azureWhisperAPIKey,
     whisperEndpoint,
     groqAPIKey,
-    openAIAPIKey,
+    openAIAPIKey: openAIAPIKey as any,
     onTextAvailable,
     setTranscript,
   });

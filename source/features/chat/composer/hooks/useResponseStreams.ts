@@ -1,7 +1,9 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Agent, Plugin } from "../../../../shared/types";
 import { useCallback } from "react";
 import { generateMultiResponse as runMultiResponse } from "../actions/generateMultiResponse.ts";
 import { subscribeToGenerator as listenToGenerator } from "../actions/subscribeToGenerator.ts";
+import type { Folder, MemorySettings } from "../../../../shared/types";
 
 /** Start several answers at once, and follow an answer while it is written. */
 export function useResponseStreams({
@@ -43,39 +45,39 @@ export function useResponseStreams({
 }: {
   createResponseGenerator: (...args: any[]) => any;
   getActiveModelParameters: (...args: any[]) => any;
-  getErrorMessage: (...args: any[]) => any;
+  getErrorMessage: (error: any) => string;
   chatController: any;
   chatID: string;
-  currentFolder: any;
+  currentFolder: Folder;
   enableBackgroundMode: boolean;
   enableKB: boolean;
   enhancedRendering: boolean;
   fallbackCharacter: Agent;
   canUseOwnKeys: boolean;
-  pluginsInUse: Plugin[];
+  pluginsInUse: (Plugin | undefined)[];
   queueDelaySeconds: number;
   activeThinkingOptions: Record<string, any>;
-  currentUserProfile: any;
-  activeMemorySettings: any;
-  autoSpeech: any;
-  scrollChatThrottled: (...args: any[]) => any;
-  removeUnansweredMessages: (...args: any[]) => any;
-  playLatestSpeech: any;
+  currentUserProfile: Record<string, any> | undefined;
+  activeMemorySettings: MemorySettings | null;
+  autoSpeech: boolean;
+  scrollChatThrottled: () => any;
+  removeUnansweredMessages: () => void;
+  playLatestSpeech: () => void;
   generatorCleanupsRef: { current: any };
-  onMessagesCountChanged: (...args: any[]) => any;
-  onNotification: (...args: any[]) => any;
-  onUnauthorizedRef: (...args: any[]) => any;
-  setDeltaMessage: (value: any) => void;
-  setInputQueue: (value: any) => void;
-  setPluginNeedingSignIn: (value: any) => void;
-  setPluginOAuthTokens: (value: any) => void;
-  setContextResults: (value: any) => void;
-  setSkippedMessagesCount: (value: any) => void;
-  setAgentError: (value: any) => void;
-  setAgentErrorText: (value: any) => void;
-  setAgentErrorType: (value: any) => void;
-  showNextLatestArtifact: (...args: any[]) => any;
-  soundMode: any;
+  onMessagesCountChanged: (value: string) => void;
+  onNotification: Dispatch<SetStateAction<boolean>>;
+  onUnauthorizedRef: () => void;
+  setDeltaMessage: Dispatch<SetStateAction<Record<string, any>>>;
+  setInputQueue: Dispatch<SetStateAction<any[]>>;
+  setPluginNeedingSignIn: Dispatch<any>;
+  setPluginOAuthTokens: (nextStateOrUpdater: Record<string, any> | ((previousState: Record<string, any>) => Record<string, any>)) => void;
+  setContextResults: Dispatch<SetStateAction<any[]>>;
+  setSkippedMessagesCount: Dispatch<SetStateAction<number>>;
+  setAgentError: Dispatch<any>;
+  setAgentErrorText: Dispatch<SetStateAction<string>>;
+  setAgentErrorType: Dispatch<SetStateAction<string>>;
+  showNextLatestArtifact: () => void;
+  soundMode: boolean;
 }) {
   const generateMultiResponse = useCallback(
     (...args: any[]) =>

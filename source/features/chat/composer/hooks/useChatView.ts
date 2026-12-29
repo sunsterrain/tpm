@@ -1,3 +1,4 @@
+import type { Composer, ComposerPage } from "../composerTypes.ts";
 import type { Chat, Message, ToolCall } from "../../../../shared/types";
 import { useCallback } from "react";
 import ExampleChatData from "../../history/ExampleChatData.ts";
@@ -9,8 +10,8 @@ export function useChatView({
   page,
   loading,
 }: {
-  composer: any;
-  page: any;
+  composer: Composer;
+  page: ComposerPage;
   loading: boolean;
 }) {
   const { chatController, chatID } = page;

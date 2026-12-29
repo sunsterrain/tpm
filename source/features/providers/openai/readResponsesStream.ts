@@ -14,15 +14,15 @@ export async function readResponsesStream({
   onStreamTextChunk,
   onStreamError,
 }: {
-  response: any;
+  response: Response;
   contextMessages: Message[];
   onStreamStarted: (...args: any[]) => any;
-  onStreamTextChunk: (...args: any[]) => any;
-  onStreamError: (...args: any[]) => any;
+  onStreamTextChunk: (payload: Record<string, any>) => void;
+  onStreamError: (payload: Record<string, any>) => void;
 }) {
   let isAborted = false;
-  const reader = response.body
-    .pipeThrough(
+  const reader = response
+    .body!.pipeThrough(
       new TextDecoderStream("utf8", {
         fatal: true,
       }),

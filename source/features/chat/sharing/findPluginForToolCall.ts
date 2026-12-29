@@ -7,7 +7,7 @@ export function findPluginForToolCall(plugins: Plugin[], toolCall: ToolCall) {
   const functionName = toolCall.function.name;
   return plugins.find((plugin: Plugin) =>
     Array.isArray(plugin.mcpDetails?.tools)
-      ? plugin.mcpDetails.tools.some((tool: any) => tool === functionName)
+      ? plugin.mcpDetails.tools.some((tool) => tool === functionName)
       : plugin.id === functionName,
   );
 }

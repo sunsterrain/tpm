@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { Agent, Chat } from "../../../shared/types";
 import { useCallback, useEffect } from "react";
 import { parseChatHash } from "../../chat/history/chatList.ts";
@@ -18,9 +19,9 @@ export function useWorkspaceChatItemActions({
   setIsProfileSettingsOpen,
   setIsUnsyncedChatsDialogOpen,
 }: {
-  updateChatFields: (...args: any[]) => any;
+  updateChatFields: (targetChatID: string, fields: any) => Promise<any>;
   openChat: (...args: any[]) => any;
-  mergeUpdatedChats: any;
+  mergeUpdatedChats: (updatedChats: Chat[]) => void;
   setChatsArchived: (chatIDs: string[], archived: boolean) => any;
   chatID: string;
   chatStoreRef: { current: any };
@@ -28,10 +29,10 @@ export function useWorkspaceChatItemActions({
   hasOpenedInitialChat: boolean;
   handleNewChatRequested: (...args: any[]) => any;
   mountedChatsRef: { current: any };
-  scheduleSync: (...args: any[]) => any;
-  setHasOpenedInitialChat: (value: any) => void;
-  setIsProfileSettingsOpen: (value: any) => void;
-  setIsUnsyncedChatsDialogOpen: (value: any) => void;
+  scheduleSync: () => void;
+  setHasOpenedInitialChat: Dispatch<SetStateAction<boolean>>;
+  setIsProfileSettingsOpen: Dispatch<SetStateAction<boolean>>;
+  setIsUnsyncedChatsDialogOpen: Dispatch<SetStateAction<boolean>>;
 }) {
   const startCharacterChat = useCallback(
     async (character: Agent) => {

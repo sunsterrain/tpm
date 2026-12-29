@@ -1,2 +1,7 @@
-export const discountPercentage = ({ price, originalPrice }: { price: any; originalPrice: any }) =>
-  Math.round((1 - price / originalPrice) * 100);
+export const discountPercentage = ({
+  price,
+  originalPrice,
+}: {
+  price: number;
+  originalPrice: number;
+}) => Math.round((1 - price / originalPrice) * 100);

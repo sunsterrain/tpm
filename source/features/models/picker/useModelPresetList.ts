@@ -21,7 +21,7 @@ export function useModelPresetList(selectedModelIDs: string[]) {
   const saveSelectionAsPreset = () => {
     const modelIDs = Array.from(new Set(selectedModelIDs));
     if (modelIDs.length <= 1) return;
-    setSavedPresets((previousPresets: any) => {
+    setSavedPresets((previousPresets: any[]) => {
       const nextPresetNumber = toPresetList(previousPresets).length + 1;
       return addPreset(previousPresets, {
         id: `preset_${Date.now()}`,
@@ -36,16 +36,16 @@ export function useModelPresetList(selectedModelIDs: string[]) {
     });
   };
 
-  const renameActivePreset = (name: any) => {
+  const renameActivePreset = (name: string) => {
     const trimmedName = name.trim();
     if (!activePreset || !trimmedName) return;
-    setSavedPresets((previousPresets: any) =>
+    setSavedPresets((previousPresets: any[]) =>
       renamePreset(previousPresets, activePreset.id, trimmedName),
     );
   };
 
-  const deletePreset = (presetID: any) => {
-    setSavedPresets((previousPresets: any) => removePreset(previousPresets, presetID));
+  const deletePreset = (presetID: string) => {
+    setSavedPresets((previousPresets: any[]) => removePreset(previousPresets, presetID));
   };
 
   return {

@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import type {
   Agent,
@@ -13,6 +14,7 @@ import { v4 as uuidv4 } from "uuid";
 import { setPrimaryResponse } from "../../conversation/messages.ts";
 import { generateMainResponse } from "../actions/generateMainResponse.ts";
 import { i18n as CoreI18n } from "@lingui/core";
+import type { Folder, MemorySettings } from "../../../../shared/types";
 
 /** An empty message that will hold the reply of every chosen model. */
 const createMultiResponseMessage = (modelIDs: string[]) => ({
@@ -62,39 +64,44 @@ export function useComposerGuards({
   activeMemorySettings,
   activeModelParameters,
 }: {
-  authenticated: any;
-  persistMessages: (...args: any[]) => any;
+  authenticated: boolean;
+  persistMessages: (nextMessages: any) => void;
   scrollChatTo: (...args: any[]) => any;
   createResponseGenerator: (...args: any[]) => any;
-  generateMultiResponse: any;
-  subscribeToGenerator: any;
+  generateMultiResponse: (args: {
+    response: Response;
+    messageUUID: string | null | undefined;
+    historyMessages: Message[];
+    queuedMessages: Message[];
+  }) => void;
+  subscribeToGenerator: (args: any[], value: { currentMessageCount: number }) => void;
   chatController: any;
   chatID: string;
   chatRuntimeContext: any;
   checkProviderConfigured: (...args: any[]) => any;
-  currentFolder: any;
+  currentFolder: Folder;
   enableBackgroundMode: boolean;
   enableKB: boolean;
   enhancedRendering: boolean;
-  fallbackCharacter: any;
+  fallbackCharacter: Agent;
   i18n: I18n;
-  inputQueue: any;
+  inputQueue: any[];
   canUseOwnKeys: boolean;
-  pluginsInUse: Plugin[];
+  pluginsInUse: (Plugin | undefined)[];
   modelInfo: Model;
-  onUnauthorized: (...args: any[]) => any;
+  onUnauthorized: (() => void) | null;
   queueDelaySeconds: number;
   selectedMultimodelIDs: string[];
-  setIsLicenseRequired: (value: any) => void;
-  setInputQueue: (value: any) => void;
-  setPluginNeedingSignIn: (value: any) => void;
-  setAgentErrorText: (value: any) => void;
-  setAgentErrorType: (value: any) => void;
-  draftAttachments: any;
-  pendingUploads: any;
+  setIsLicenseRequired: (value: boolean) => void;
+  setInputQueue: Dispatch<SetStateAction<any[]>>;
+  setPluginNeedingSignIn: Dispatch<any>;
+  setAgentErrorText: Dispatch<SetStateAction<string>>;
+  setAgentErrorType: Dispatch<SetStateAction<string>>;
+  draftAttachments: Attachment[];
+  pendingUploads: Set<any>;
   activeThinkingOptions: Record<string, any>;
   currentUserProfile: any;
-  activeMemorySettings: any;
+  activeMemorySettings: MemorySettings | null;
   activeModelParameters: ModelParameters;
 }) {
   const getActiveResponseGenerators = useCallback(
@@ -211,12 +218,12 @@ export function useComposerGuards({
   }: { allowPendingAttachments?: boolean } = {}) => {
     if (!pendingUploads.size || allowPendingAttachments) {
       if (!authenticated && onUnauthorized) {
-        onUnauthorized();
+        onUnauthorized!();
         return;
       }
       if (!!isProviderConfigured) return true;
       if (!authenticated && onUnauthorized) {
-        onUnauthorized();
+        onUnauthorized!();
       } else {
         window.document.getElementById("enter-api-key-btn")?.click();
         setAgentErrorText(
@@ -234,7 +241,7 @@ export function useComposerGuards({
     setAgentErrorType("");
   };
   /** Explain which licence is needed and scroll to that message. Returns false: the message isn't sent. */
-  const askForLicense = (errorText: any, scrollReason: any) => {
+  const askForLicense = (errorText: string, scrollReason: string) => {
     setAgentErrorText(errorText);
     setIsLicenseRequired(true);
     setTimeout(() => {

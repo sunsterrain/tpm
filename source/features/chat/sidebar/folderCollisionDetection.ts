@@ -1,10 +1,16 @@
 import { pointerWithin } from "@dnd-kit/core";
 
-export const folderCollisionDetection = (collisionArgs: any) => {
+export const folderCollisionDetection = (collisionArgs: {
+  active: any;
+  collisionRect: any;
+  droppableRects: Map<string | number, any>;
+  droppableContainers: any[];
+  pointerCoordinates: { x: number; y: number } | null;
+}) => {
   const isDraggingFolder = collisionArgs.active.data.current?.type === "FOLDER";
   const pointerCollision = pointerWithin({
     ...collisionArgs,
-    droppableContainers: collisionArgs.droppableContainers.filter((droppableContainer: any) => {
+    droppableContainers: collisionArgs.droppableContainers.filter((droppableContainer) => {
       const target = droppableContainer.data.current;
       return target?.folderID && (isDraggingFolder || target.position === "inside");
     }),

@@ -1,4 +1,4 @@
-const MoonshotModels: any[] = [
+const MoonshotModels = [
   {
     id: "moonshotai/kimi-k3.1-pro",
     providerID: "moonshotai",

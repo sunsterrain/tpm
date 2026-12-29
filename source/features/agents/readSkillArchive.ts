@@ -5,12 +5,12 @@ import {
 } from "./skillArchiveUtilitiesHelpers.ts";
 import { readSkillFolder } from "./readSkillFolder.ts";
 
-function getSkillPrefix(items: any) {
+function getSkillPrefix(items: string[]) {
   if (items.length === 0) return "";
   const parts = items[0].split("/");
   if (parts.length < 2) return "";
   const rootFolder = parts[0];
-  return items.every((item: any) => item === rootFolder || item.startsWith(rootFolder + "/"))
+  return items.every((item) => item === rootFolder || item.startsWith(rootFolder + "/"))
     ? rootFolder + "/"
     : "";
 }
@@ -59,7 +59,7 @@ export const readSkillArchive = async ({ file }: { file: any }) => {
     throw Error(
       'No SKILL.md found in the zip. Expected a SKILL.md at the root, inside subfolders under a "skills/" folder, or directly in top-level subfolders.',
     );
-  const skillArchive: any[] = [];
+  const skillArchive = [];
   for (const item of skillPaths) {
     try {
       skillArchive.push(

@@ -42,6 +42,11 @@ export interface Agent {
   sourceID?: string;
   createdAt?: DateValue;
   syncedAt?: DateValue | null;
+  deletedAt?: any;
+  iconUrl?: string;
+  name?: string;
+  premium?: boolean;
+  type?: string;
 }
 
 /** The part of an agent that is copied onto a chat. */

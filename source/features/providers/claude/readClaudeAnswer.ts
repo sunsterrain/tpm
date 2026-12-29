@@ -1,5 +1,6 @@
 import { readClaudeStream } from "./readClaudeStream.ts";
 import { getStreamedUsage, getUsage } from "./claudeUsage.ts";
+import type { Message } from "../../../shared/types";
 
 /** Reads the answer, streamed or whole. Returns `{ message, usage }`, `{ error }` or `{ isAborted }`. */
 export async function readClaudeAnswer({
@@ -12,12 +13,12 @@ export async function readClaudeAnswer({
   onStreamError,
 }: {
   response: Response;
-  shouldStream: boolean;
-  stream: any;
-  conversation: any;
-  onStreamStarted: (...args: any[]) => any;
-  onStreamTextChunk: (...args: any[]) => any;
-  onStreamError: (...args: any[]) => any;
+  shouldStream: any;
+  stream: boolean | undefined;
+  conversation: Message[];
+  onStreamStarted: (payload: Record<string, any>) => void;
+  onStreamTextChunk: (payload: Record<string, any>) => void;
+  onStreamError: (payload: Record<string, any>) => void;
 }) {
   // Long answers are streamed even when the caller did not ask for it.
   const streamsOnlyForLength = shouldStream && !stream;

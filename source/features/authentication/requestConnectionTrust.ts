@@ -1,4 +1,4 @@
-export async function requestConnectionTrust({ path, body }: { path: string; body: any }) {
+export async function requestConnectionTrust({ path, body }: { path: string; body: { code: string; } | {} }) {
   const response = await fetch(`/api/hosted-users/connection-trust${path}`, {
     method: "POST",
     headers: {

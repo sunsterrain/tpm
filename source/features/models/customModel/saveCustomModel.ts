@@ -1,3 +1,5 @@
+import type { Translate } from "../../../shared/types";
+import type { Dispatch, SetStateAction } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 export async function saveCustomModel(
@@ -34,39 +36,39 @@ export async function saveCustomModel(
     apiType,
     modelID,
   }: {
-    _: any;
-    setModelTitle: (value: any) => void;
-    getParameterGroup: (...args: any[]) => any;
+    _: Translate;
+    setModelTitle: (value: string) => void;
+    getParameterGroup: (apiType: string) => any;
     hasAWSCredentials: (...args: any[]) => any;
-    modelTitle: any;
+    modelTitle: string;
     isAutoCheckInitiallyOn: boolean;
     isExistingModel: boolean;
-    onAdd: (...args: any[]) => any;
-    onClose: (...args: any[]) => any;
-    onUpdate: (...args: any[]) => any;
-    setUsesTypingMindProxy: (value: any) => void;
-    setCapabilitiesAutoCheck: (value: any) => void;
-    setModelPricingEntry: (value: any) => void;
-    setIconUrl: (value: any) => void;
-    setCustomModelID: (value: any) => void;
-    setExternalImageURLSupported: (value: any) => void;
-    setProxyExpiryHours: (value: any) => void;
-    setEndpoint: (value: any) => void;
-    setSupportedParameters: (value: any) => void;
-    setApiType: (value: any) => void;
-    setUseProxy: (value: any) => void;
-    setFilteredHeaderRows: (value: any) => void;
-    setBodyRows: (value: any) => void;
-    setErrorMessage: (value: any) => void;
-    setCustomModelDescription: (value: any) => void;
-    setContextLength: (value: any) => void;
-    setModelID: (value: any) => void;
+    onAdd: (payload: Record<string, any>) => void;
+    onClose: () => void;
+    onUpdate: (changes: Record<string, any>) => void;
+    setUsesTypingMindProxy: (value: boolean) => void;
+    setCapabilitiesAutoCheck: (value: boolean) => void;
+    setModelPricingEntry: (value: { prompt: string; completion: string; cache_creation: string; cache_read: string; }) => void;
+    setIconUrl: (value: string) => void;
+    setCustomModelID: (value: string) => void;
+    setExternalImageURLSupported: (value: boolean) => void;
+    setProxyExpiryHours: Dispatch<SetStateAction<number | null>>;
+    setEndpoint: (value: string) => void;
+    setSupportedParameters: (value: string) => void;
+    setApiType: (value: string) => void;
+    setUseProxy: (value: boolean) => void;
+    setFilteredHeaderRows: Dispatch<any>;
+    setBodyRows: Dispatch<any>;
+    setErrorMessage: Dispatch<SetStateAction<string>>;
+    setCustomModelDescription: (value: string) => void;
+    setContextLength: (value: number) => void;
+    setModelID: (value: string) => void;
     entryMethodID: string;
-    endpoint: any;
+    endpoint: string;
     apiType: string;
     modelID: string;
   },
-  customModelTestingOptions: any,
+  customModelTestingOptions: Record<string, any>,
 ) {
   if (entryMethodID === "import-json") {
     await onAdd([

@@ -58,7 +58,7 @@ export async function describeEnvironment() {
 }
 
 /** Lists the largest items in local storage, with a readable label for each. */
-export function measureLocalStorage({ localStorageAvailable }: { localStorageAvailable: any }) {
+export function measureLocalStorage({ localStorageAvailable }: { localStorageAvailable: boolean }) {
   let localItems: any[] = [];
   if (localStorageAvailable) {
     Object.keys(localStorage || {}).forEach((key) => {

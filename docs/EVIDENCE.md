@@ -344,3 +344,7 @@ Digest `ea9635cf432608fe8192a734f80d29c7299e2dff0661833737fc0289c6aa9b3d`. Owner
 ## Fixes after the owner's run of update 23 (2026-12-26)
 
 Digest `5df713fba3f86c610de5350cca25a3939ac3d046ea7fbd1a13f0e21d3c4ec647`. Owner's run of `tpm-rebuild-23.zip`: built; 6 of 9 test commands passed. `test` failed on the landing page (5 zero-size elements), `test-editors` and the sweep on the New chat button (2 and 61 differences). Causes and fixes are in section 24 of HANDOFF.md. Run on this tree: the static checks and `typecheck` (0 errors); one pass of the changed `scripts/parity.mjs` over the original site only (54 seconds, 2701, 417 and 2636 entries, the same counts as in earlier runs); the wider drawing check described in section 24. Three unit test files passed (orphans, looks, model selection). Not run: `build`, the other unit tests, every comparison of the rebuilt site in a browser.
+
+## Components in TypeScript (2026-12-27)
+
+Digest `c7942cf39ef26882904b1ce6f50752f46637f5ba3872e3b4229dc2b60bdb12c8`. Owner's run of `tpm-rebuild-24.zip`: built, all 9 test commands passed. On `tpm-rebuild-25.zip`, here: `typecheck` 0 errors, `test-unit` 342 of 342, the static checks 0 issues, and 2912 of 2930 files equal to update 24 once the types are removed. The build and the browser tests have not been run on it yet.

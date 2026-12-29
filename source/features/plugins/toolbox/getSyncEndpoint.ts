@@ -2,6 +2,7 @@ import { isAnonymousCloudUser, readCloudUserFromCookie, clampPercent } from "../
 import { getIndividualAppUrl } from "../../../services/browser/RuntimeEnvironment.ts";
 import SharedEnvironment from "../../../services/api/SharedEnvironment.ts";
 import { IS_SELF_HOSTED_BUILD } from "../../../services/storage/ChatStorage.ts";
+import type { CloudUser } from "../../../shared/types";
 
 function getDedicatedEndpoint(url: string) {
   try {
@@ -14,7 +15,7 @@ function getDedicatedEndpoint(url: string) {
   }
 }
 
-function getRolloutPercentage(cloudUser: any) {
+function getRolloutPercentage(cloudUser: CloudUser) {
   if (!cloudUser.orgID)
     return window.location.origin === getIndividualAppUrl()
       ? clampPercent(SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_SYNC_ROLLOUT_PERCENT)

@@ -1,3 +1,4 @@
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message, Model, Plugin } from "../../../../shared/types";
 import { pipeAsync } from "../../../../shared/utils/asyncTasks.ts";
 import { getAttachmentParameterNames } from "../../../plugins/AttachmentParameterUtilities.ts";
@@ -5,7 +6,7 @@ import { SystemInstructionBuilderView } from "../SystemInstructionBuilder.ts";
 
 /** Builds the full message list for the model: system instruction, prefilled and training messages, then the conversation. */
 export async function buildRequestMessages(
-  generator: any,
+  generator: ModelResponseGenerator,
   {
     allMessages,
     availableAttachments,
@@ -27,17 +28,17 @@ export async function buildRequestMessages(
     userProfile,
   }: {
     allMessages: Message[];
-    availableAttachments: any;
-    contextVariables: any;
+    availableAttachments: unknown[];
+    contextVariables: Record<string, any> | undefined;
     effectiveAgent: any;
     effectiveModelInfo: Model;
     enableEnhancedRendering: boolean;
     generationParams: Record<string, any>;
     hasToolboxPlugin: boolean;
     isKnowledgeBaseActive: boolean;
-    lastUserMessage: any;
+    lastUserMessage: string | undefined;
     modelInfo: Model;
-    pluginToolSets: any;
+    pluginToolSets: { extractedPluginFunctions: any; uuid: string }[];
     plugins: Plugin[];
     postMessageReminder: any;
     prefillMessages: any;
@@ -46,7 +47,7 @@ export async function buildRequestMessages(
     userProfile: any;
   },
 ) {
-  const hasToolboxFunction = pluginToolSets.some((item: any) =>
+  const hasToolboxFunction = pluginToolSets.some((item) =>
     item.extractedPluginFunctions.some((extractedPluginFunction: any) =>
       extractedPluginFunction.extractedOpenaiSpecs.some(
         (extractedOpenaiSpec: any) =>
@@ -114,7 +115,7 @@ export async function buildRequestMessages(
   const activeMessages = await generator._convertMultiResponseMessages(allMessages, {
     modelID: modelInfo.id,
   });
-  const prepareMessages = pipeAsync([
+  const prepareMessages = pipeAsync<any>([
     generator._subtituteTextFromMessages,
     generator._resolveAttachmentRefs,
     generator._resolveSkillResources,

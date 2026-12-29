@@ -12,8 +12,8 @@ export const searchMemories = ({
   scopes,
   limit = DEFAULT_MEMORY_QUERY_LIMIT,
 }: {
-  store: any;
-  query: any;
+  store: any[];
+  query: boolean;
   scope: any;
   scopes?: string[];
   limit?: number;
@@ -25,10 +25,10 @@ export const searchMemories = ({
     scopes,
   });
   if (scope) {
-    memories = memories.filter((item: any) => item.scope === scope);
+    memories = memories.filter((item) => item.scope === scope);
   }
   const lowerCased = trimmed.toLowerCase();
-  const matchingMemories: any[] = [];
+  const matchingMemories = [];
   for (const memory of memories) {
     const { title, description } = getMemoryTitleAndDescription(memory);
     const detail = memory.detail;

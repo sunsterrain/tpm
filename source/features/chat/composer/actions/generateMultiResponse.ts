@@ -1,4 +1,6 @@
+import type { MemorySettings } from "../../../../shared/types";
 import type { Agent, Message, Plugin } from "../../../../shared/types";
+import type { Folder } from "../../../../shared/types";
 export function generateMultiResponse(
   {
     createResponseGenerator,
@@ -20,20 +22,20 @@ export function generateMultiResponse(
   }: {
     createResponseGenerator: (...args: any[]) => any;
     getActiveModelParameters: (...args: any[]) => any;
-    getErrorMessage: (...args: any[]) => any;
+    getErrorMessage: (error: any) => string;
     chatController: any;
     chatID: string;
-    currentFolder: any;
+    currentFolder: Folder;
     enableBackgroundMode: boolean;
     enableKB: boolean;
     enhancedRendering: boolean;
     fallbackCharacter: Agent;
     canUseOwnKeys: boolean;
-    pluginsInUse: Plugin[];
+    pluginsInUse: (Plugin | undefined)[];
     queueDelaySeconds: number;
     activeThinkingOptions: Record<string, any>;
-    currentUserProfile: any;
-    activeMemorySettings: any;
+    currentUserProfile: Record<string, any> | undefined;
+    activeMemorySettings: MemorySettings | null;
   },
   {
     response,

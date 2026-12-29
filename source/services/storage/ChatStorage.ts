@@ -22,6 +22,8 @@ import type {
   Message,
   MessageThread,
   ModelBranch,
+  Plugin,
+  PluginFunction,
 } from "../../shared/types";
 
 export const APP_VERSION = "";
@@ -32,10 +34,10 @@ export const saveBlob = async ({ blob, id }: { blob: Blob; id: string }) => {
 
 export const getAllBlobIDs = async () =>
   (await getAppStorage().keys())
-    .filter((item: any) => item.startsWith("BLOB_"))
-    .map((item: any) => item.replace("BLOB_", ""));
+    .filter((item) => item.startsWith("BLOB_"))
+    .map((item) => item.replace("BLOB_", ""));
 
-export const getBlob = async (localBlobID: string) =>
+export const getBlob = async (localBlobID: string): Promise<Blob | null | undefined> =>
   await getAppStorage().get("BLOB_" + localBlobID);
 
 export const getBlobObjectURL = async (localBlobID: string) => {
@@ -59,7 +61,7 @@ export const getBlobAsDataURL = async (localBlobID: string) => {
     : null;
 };
 
-export const getBlobAsFile = async (localBlobID: string, metadataName: any) => {
+export const getBlobAsFile = async (localBlobID: string, metadataName: string | undefined) => {
   const blob = await getBlob(localBlobID);
   return blob
     ? new File([blob], metadataName || `file_${localBlobID}`, {
@@ -73,7 +75,13 @@ export const deleteBlob = async (localBlobID: string) => {
   await getAppStorage().del("BLOB_" + localBlobID);
 };
 
-export const createMessageBlock = ({ block, source }: { block: any; source: any }) => ({
+export const createMessageBlock = ({
+  block,
+  source,
+}: {
+  block: any;
+  source: { kind: string };
+}) => ({
   ...block,
   id: block.id || uuidv4(),
   createdAt: new Date(),
@@ -82,7 +90,7 @@ export const createMessageBlock = ({ block, source }: { block: any; source: any 
 
 function findMatchingResponse({ message, searchRegex }: { message: Message; searchRegex: RegExp }) {
   const responses = message.responses || [];
-  const handleMatchesPattern = (found: any) =>
+  const handleMatchesPattern = (found: ModelBranch) =>
     matchesPattern(joinMessageTexts(found?.messages || []), searchRegex);
   const matchingResponse = responses.find(
     (response: ModelBranch) => response?.id === message.primaryResponseID,
@@ -106,7 +114,7 @@ export const findSearchMatchInChat = (chat: Chat, searchRegex: RegExp) => {
 };
 
 const chatLocks: Record<string, any> = {};
-const runWithChatLock = async (chatID: string, asyncFn: any) => {
+const runWithChatLock = async (chatID: string, asyncFn: (lock: Lock | null) => void) => {
   if (!chatLocks[chatID]) {
     chatLocks[chatID] = {
       queue: [],
@@ -143,7 +151,7 @@ const runNextLockedTask = async (chatID: string) => {
 
 class InvalidBlobPathError extends Error {}
 
-const getTargetAtPath = (chat: Chat, duplicateBlobPath: any) => {
+const getTargetAtPath = (chat: Chat, duplicateBlobPath: any[]) => {
   let value: any = chat;
   for (let index = 0; index < duplicateBlobPath.length; index++) {
     const duplicateBlobPathEntry = duplicateBlobPath[index];
@@ -166,10 +174,10 @@ export const recordBlobUploadOnChat = ({
 }: {
   chat: Chat;
   localBlobID: string;
-  blobPath: any;
-  duplicateBlobPath: any;
-  blobID: any;
-  blobURL: any;
+  blobPath: any[];
+  duplicateBlobPath: any[];
+  blobID: string;
+  blobURL: string;
 }) => {
   let blobHolder;
   if (!chat || !blobPath?.length || !localBlobID || !blobURL) return false;
@@ -224,7 +232,7 @@ export const recordBlobUploadOnChat = ({
   return true;
 };
 
-export const collectSyncedBlobs = (chat: any) => {
+export const collectSyncedBlobs = (chat: Pick<Chat, "messages">) => {
   const messageEntries = listMessageEntries(chat);
   const syncedBlobs: any[] = [];
   listRegistryAttachments(chat).forEach(({ attachment, path }) => {
@@ -283,7 +291,7 @@ export const collectSyncedBlobs = (chat: any) => {
     if (Array.isArray(message.threads)) {
       message.threads.forEach((thread: MessageThread, index: number) => {
         if (Array.isArray(thread.userMessageContent)) {
-          thread.userMessageContent.forEach((item: any, partIndex: number) => {
+          thread.userMessageContent.forEach((item, partIndex: number) => {
             if (item.sync?.blobID) {
               syncedBlobs.push({
                 blobID: item.sync.blobID,
@@ -324,12 +332,12 @@ const hashString = (text: string) => {
   return 0x100000000 * (2097151 & secondHash) + (firstHash >>> 0);
 };
 
-const getJson = (value: any) => JSON.stringify(value) ?? "null";
-const hashValue = (value: any) => hashString(getJson(value));
-const sumLengths = (items: any) =>
-  items.reduce((accumulator: any, item: any) => accumulator + item.length + 1, 1);
+const getJson = (value: Message) => JSON.stringify(value) ?? "null";
+const hashValue = (value: Message) => hashString(getJson(value));
+const sumLengths = (items: string[]) =>
+  items.reduce((accumulator, item) => accumulator + item.length + 1, 1);
 
-const getUuid = (entity: any) => (typeof entity?.uuid == "string" ? entity.uuid : null);
+const getUuid = (entity: Message) => (typeof entity?.uuid == "string" ? entity.uuid : null);
 
 export const MAX_CHATS_PER_DELTA_UPLOAD = 50;
 export const MAX_PATCHES_PER_EPOCH = 50;
@@ -338,8 +346,8 @@ function getKeepMessages({
   messageHashes,
   baseMessageHashes,
 }: {
-  messageHashes: any;
-  baseMessageHashes: any;
+  messageHashes: number[];
+  baseMessageHashes: any[];
 }) {
   const sharedLength = Math.min(messageHashes.length, baseMessageHashes.length);
   let count = 0;
@@ -355,7 +363,7 @@ export const buildChatPatch = ({
 }: {
   chat: Chat;
   baseRevision: any;
-  baseMessageHashes: any;
+  baseMessageHashes: any[];
   revision: string;
 }) => {
   const messageSnapshots = chat.messages!.map(getJson);
@@ -385,7 +393,7 @@ export const buildChatPatch = ({
   };
 };
 
-export const hashMessages = (items: any) => items.map(hashValue);
+export const hashMessages = (items: any[]) => items.map(hashValue);
 export const isRevisionDerivedFrom = (text: string, epoch: string) =>
   isValidSyncEpoch(epoch) &&
   typeof text == "string" &&
@@ -400,46 +408,52 @@ export const appendRandomHexSuffix = (epoch: string) => {
   return `${epoch}.${randomHex}`;
 };
 
-const withNavigatorLock = async (lockName: any, asyncFn: any) =>
+const withNavigatorLock = async (lockName: string, asyncFn: (lock: Lock | null) => void) =>
   window.navigator.locks
     ? await window.navigator.locks.request(lockName, asyncFn)
     : await runWithChatLock(lockName, asyncFn);
 
-export const withChatLock = (chatID: string, asyncFn: any) =>
+export const withChatLock = (chatID: string, asyncFn: (lock: Lock | null) => void) =>
   withNavigatorLock("CHAT_" + chatID, asyncFn);
 
 export const chatStorage = new (class {
   getAllChatIDs = async () =>
     (await getAppStorage().keys())
-      .filter((item: any) => item.startsWith("CHAT_"))
-      .map((item: any) => item.replace("CHAT_", ""));
+      .filter((item) => item.startsWith("CHAT_"))
+      .map((item) => item.replace("CHAT_", ""));
   searchChats = (...args: Parameters<typeof searchChats>) => searchChats.call(this, ...args);
   getAllChatData = async () => {
     const allChatIDs = await this.getAllChatIDs();
-    return (await getAppStorage().getMany(allChatIDs.map((item: any) => "CHAT_" + item))).filter(
+    return (await getAppStorage().getMany(allChatIDs.map((item) => "CHAT_" + item))).filter(
       Boolean,
     );
   };
-  getAllChats = async ({ withArchived = false } = {}) => {
+  getAllChats = async ({ withArchived = false }: { withArchived?: boolean } = {}) => {
     const allChatData = await this.getAllChatData();
     const visibleChats = normalizeChats(allChatData).filter(
-      (chat: Chat) => !!withArchived || !chat.archivedAt,
+      (chat: any) => !!withArchived || !chat.archivedAt,
     );
-    return Lodash.default.sortBy(visibleChats, (chat: Chat) => -(chat.createdAt as number));
+    return Lodash.default.sortBy(
+      visibleChats as any[],
+      (chat: Chat) => -(chat.createdAt as number),
+    );
   };
-  addChats = async (items: any) =>
+  addChats = async (items: any[]) =>
     await Promise.all(
-      items.map((item: any) =>
+      items.map((item) =>
         getAppStorage().set("CHAT_" + item.id, {
           ...item,
           chatID: item.id,
         }),
       ),
     );
-  getChatData = async (chatID: string) => await getAppStorage().get("CHAT_" + chatID);
-  getChatDataWithLock = async (chatID: string, readChat: any) =>
-    await withChatLock(chatID, async () => readChat(await this.getChatData(chatID)));
-  bulkUpdateChatFields = async (updatesByChatID: any) => {
+  getChatData = async (chatID: string): Promise<Chat | null | undefined> =>
+    await getAppStorage().get("CHAT_" + chatID);
+  getChatDataWithLock = async (
+    chatID: string,
+    readChat: (value: Chat | undefined | null) => void,
+  ) => await withChatLock(chatID, async () => readChat(await this.getChatData(chatID)));
+  bulkUpdateChatFields = async (updatesByChatID: ArrayLike<unknown> | Record<string, unknown>) => {
     const result: Record<string, any> = {};
     for (const [key, update] of Object.entries(updatesByChatID))
       await withChatLock(key, async () => {
@@ -456,23 +470,21 @@ export const chatStorage = new (class {
     return result;
   };
   getChatTags = async () => {};
-  deleteChatsByIDs = async (items: any) => {
-    const results = await Promise.all(
-      items.map((item: any) => getAppStorage().del("CHAT_" + item)),
-    );
+  deleteChatsByIDs = async (items: string[]) => {
+    const results = await Promise.all(items.map((item) => getAppStorage().del("CHAT_" + item)));
     await this.deleteSyncBases(items).catch((error) =>
       console.error("Failed to delete the sync bases of chats", error),
     );
     return results;
   };
-  getSyncBases = async (items: any) => {
+  getSyncBases = async (items: string[]) => {
     if (!items.length) return {};
     const storedBases = await getAppStorage().getMany(items.map(getSyncBaseKey));
     return Object.fromEntries(
-      items.map((item: any, index: number) => [item, storedBases[index] || null]),
+      items.map((item, index: number) => [item, storedBases[index] || null]),
     );
   };
-  setSyncBases = async (syncBases: any) => {
+  setSyncBases = async (syncBases: ArrayLike<unknown> | Record<string, unknown>) => {
     const syncBaseEntries = Object.entries(syncBases);
     if (syncBaseEntries.length) {
       await getAppStorage().setMany(
@@ -480,22 +492,22 @@ export const chatStorage = new (class {
       );
     }
   };
-  deleteSyncBases = async (items: any) => {
+  deleteSyncBases = async (items: string[]) => {
     if (items.length) {
       await getAppStorage().delMany(items.map(getSyncBaseKey));
     }
   };
   deleteAllSyncBases = async () => {
-    const syncBaseKeys = (await getAppStorage().keys()).filter((item: any) =>
+    const syncBaseKeys = (await getAppStorage().keys()).filter((item) =>
       String(item).startsWith(SYNC_BASE_PREFIX),
     );
     if (syncBaseKeys.length) {
       await getAppStorage().delMany(syncBaseKeys);
     }
   };
-  getChatsByIDs = async (items: any) =>
-    (await getAppStorage().getMany(items.map((item: any) => "CHAT_" + item))).filter(Boolean);
-  scanAllChats = async (visit: any) => {
+  getChatsByIDs = async (items: string[]) =>
+    (await getAppStorage().getMany(items.map((item) => "CHAT_" + item))).filter(Boolean);
+  scanAllChats = async (visit: (chatData: Chat) => void) => {
     for (const chatID of await this.getAllChatIDs()) {
       const chatData = await this.getChatData(chatID);
       if (chatData) {
@@ -516,15 +528,23 @@ export const chatStorage = new (class {
     });
     await getAppStorage().set("TM_useUserCharacters", updatedAgents);
   };
-  scanAllAgents = async (visit: any) => {
+  scanAllAgents = async (visit: (userCharacter: any) => void) => {
     for (const userCharacter of (await getAppStorage().get("TM_useUserCharacters")) || [])
       await visit(userCharacter);
   };
-  scanAllProjects = async (visit: any) => {
+  scanAllProjects = async (visit: (item: any) => void) => {
     for (const item of tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [])
       await visit(item);
   };
-  scanDraftLocalBlobs = async (visit: any) => {
+  scanDraftLocalBlobs = async (
+    visit: (value: {
+      source: string;
+      chat: { id: string; chatID: string };
+      localBlobID: string;
+      metadata: any;
+      blobLocationDescription: string;
+    }) => void,
+  ) => {
     const drafts = tryParseJson(getLocalStorage().getItem("TM_useDraftContent"));
     if (drafts && typeof drafts == "object") {
       for (const [chatID, draft] of Object.entries<any>(drafts)) {
@@ -549,7 +569,7 @@ export const chatStorage = new (class {
   };
   getAllInstalledPlugins = async () => (await getAppStorage().get("TM_useInstalledPlugins")) || [];
   bulkUpdateInstalledPlugins = async (updatesByUUID: any) => {
-    const updatedPlugins = (await this.getAllInstalledPlugins()).map((installedPlugin: any) => {
+    const updatedPlugins = (await this.getAllInstalledPlugins()).map((installedPlugin: Plugin) => {
       const update = updatesByUUID[installedPlugin.uuid];
       return update
         ? {
@@ -560,10 +580,11 @@ export const chatStorage = new (class {
     });
     await getAppStorage().set("TM_useInstalledPlugins", updatedPlugins);
   };
-  scanAllInstalledPlugins = async (visit: any) => {
+  scanAllInstalledPlugins = async (visit: (installedPlugin: Plugin) => void) => {
     for (const installedPlugin of await this.getAllInstalledPlugins()) await visit(installedPlugin);
   };
-  scanAllLocalBlobs = (visitBlob: any) => scanAllLocalBlobs.call(this, visitBlob);
+  scanAllLocalBlobs = (visitBlob: ({ localBlobID }: { localBlobID: string }) => Promise<void>) =>
+    scanAllLocalBlobs.call(this, visitBlob);
   cleanupZombieBlobs = async () => {
     const allBlobIDs = await getAllBlobIDs();
     const usedBlobIDs = new Set();
@@ -585,7 +606,7 @@ const LEGACY_ELEVEN_MODEL_IDS = {
   eleven_multilingual_v1: "eleven_multilingual_v2",
 };
 
-export function resolveElevenModelID(elevenModelID: any) {
+export function resolveElevenModelID(elevenModelID: string) {
   return elevenModelID
     ? (LEGACY_ELEVEN_MODEL_IDS[elevenModelID as keyof typeof LEGACY_ELEVEN_MODEL_IDS] ??
         elevenModelID)
@@ -598,9 +619,12 @@ const fetchWithAbortTimeout = async ({
   options,
   timeout,
 }: {
-  fetchFn: any;
+  fetchFn: (
+    input: string,
+    init: { signal: AbortSignal; method?: string; headers?: Record<string, string>; body?: string },
+  ) => Promise<Response>;
   url: string;
-  options: any;
+  options: { method?: string; headers?: Record<string, string>; body?: string };
   timeout: number;
 }) => {
   const abortController = new AbortController();
@@ -609,17 +633,21 @@ const fetchWithAbortTimeout = async ({
     ...options,
     signal: abortController.signal,
   })
-    .then((result: any) => {
+    .then((result) => {
       clearTimeout(timeoutID);
       return result;
     })
-    .catch((error: any) => {
+    .catch((error) => {
       clearTimeout(timeoutID);
       throw error;
     });
 };
 
-export async function fetchWithTimeout(url: string, requestOptions: any, timeout = 7000) {
+export async function fetchWithTimeout(
+  url: string,
+  requestOptions: { method?: string; headers?: Record<string, string>; body?: string },
+  timeout = 7000,
+) {
   return await fetchWithAbortTimeout({
     fetchFn: fetch,
     url,
@@ -634,7 +662,7 @@ export const fetchPublicUrl = ({
   timeout,
 }: {
   url: string;
-  options: any;
+  options: { method?: string; headers?: Record<string, string>; body?: string };
   timeout: number;
 }) =>
   fetchWithAbortTimeout({
@@ -645,12 +673,12 @@ export const fetchPublicUrl = ({
   });
 
 export const IS_SELF_HOSTED_BUILD = false;
-export const getPluginFunctions = (pluginFunction: any) => {
+export const getPluginFunctions = (pluginFunction?: Plugin | null): PluginFunction[] => {
   if (!pluginFunction) return [];
   const hasNoImplementationType = !pluginFunction.implementationType;
   return [
     ...((pluginFunction.pluginFunctions || []).find(
-      (pluginFunction: any) => pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
+      (pluginFunction: PluginFunction) => pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
     ) || hasNoImplementationType
       ? []
       : [
@@ -660,7 +688,7 @@ export const getPluginFunctions = (pluginFunction: any) => {
             implementationType: pluginFunction.implementationType || "javascript",
             openaiSpec: pluginFunction.openaiSpec,
             code: pluginFunction.code || "",
-            networkAccess: pluginFunction.networkAccess,
+            networkAccess: (pluginFunction as Partial<PluginFunction>).networkAccess,
             httpAction: pluginFunction.httpAction,
             mcpDetails: pluginFunction.mcpDetails,
             outputType: pluginFunction.outputType || "respond_to_ai",

@@ -4,6 +4,7 @@ import { extractPdfText } from "./extractPdfText.ts";
 import { dataUrlToFile, readFileContent } from "./AttachmentContentBuilders.ts";
 import { DOCUMENT_FILE_FORMAT, getFileFormat } from "./FileFormatAndMimeUtilities.ts";
 import { extractTextRange } from "./TextRangeExtractor.ts";
+import type { AttachmentMetadata } from "../../shared/types";
 
 const TEXT_DOCUMENT_FORMATS = new Set([
   DOCUMENT_FILE_FORMAT.PPTX,
@@ -21,9 +22,9 @@ export const AttachmentTextExtractionView = (
     includeLineNumbers = false,
     includeFullText = false,
   }: {
-    metadata?: any;
+    metadata?: AttachmentMetadata;
     id?: string;
-    range?: any;
+    range?: { pattern?: any; startLine: any; endLine: any; startColumn: any; maxLines: number };
     command?: string;
     includeLineNumbers?: boolean;
     includeFullText?: boolean;
@@ -36,7 +37,7 @@ export const AttachmentTextExtractionView = (
   )
     ? "Text extraction only. Use other available tools to inspect the original file for images, charts, or layout."
     : null;
-  const textRange = extractTextRange({
+  const textRange: any = extractTextRange({
     text: String(props ?? ""),
     ...range,
     ...(includeFullText && {
@@ -81,7 +82,7 @@ export const AttachmentTextExtractionView = (
     )
     .join(" ");
   const bodyText = textRange.lines
-    .map((line) =>
+    .map((line: any) =>
       includeLineNumbers ? `${line.lineNumber}:${line.startColumn || 1}: ${line.text}` : line.text,
     )
     .join("\n");
@@ -244,7 +245,7 @@ export const parseAttachmentWithCache = async (
     cacheController,
     blobStorageController,
     rawPDF = false,
-  }: { cacheController?: any; blobStorageController?: any; rawPDF?: boolean } = {},
+  }: { cacheController?: (value: any) => any; blobStorageController?: any; rawPDF?: boolean } = {},
 ) => {
   if (
     attachment.type === "tm_blob_file" &&
@@ -307,7 +308,15 @@ const parseAttachmentTextWithCache = (
   {
     cacheController,
     blobStorageController,
-  }: { cacheController?: any; blobStorageController?: any } = {},
+  }: {
+    cacheController?: (value: {
+      cacheKey: string;
+      cacheGroup: string;
+      fn: () => Promise<Record<string, any>>;
+      expireInSeconds: number;
+    }) => void;
+    blobStorageController?: any;
+  } = {},
 ) => {
   const extractText = async () => {
     const { rawText } = await parseAttachmentWithCache(attachment, {

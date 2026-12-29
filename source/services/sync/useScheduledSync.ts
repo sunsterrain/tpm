@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useEffect, useRef } from "react";
 import Cookies from "js-cookie";
 import { startOrQueueSync } from "./startOrQueueSync.ts";
@@ -19,13 +20,17 @@ export function useScheduledSync({
   appliedRemoteSettingsRef: { current: any };
   syncQueueRef: { current: any };
   rerunRequestedRef: { current: any };
-  setStateUpdateHistory: (value: any) => void;
-  setSyncStatus: (value: any) => void;
+  setStateUpdateHistory: (
+    nextStateOrUpdater:
+      | Record<string, any>
+      | ((previousState: Record<string, any>) => Record<string, any>),
+  ) => void;
+  setSyncStatus: Dispatch<SetStateAction<string>>;
 }) {
-  const syncTimerRef = useRef<any>(null);
+  const syncTimerRef = useRef<ReturnType<typeof setTimeout>>(null!);
   const changedDuringSyncRef = useRef<any>(null);
   const scheduleSync = useCallback(
-    ({ debounceMs = 3000 } = {}) => {
+    ({ debounceMs = 3000 }: { debounceMs?: number } = {}) => {
       if (Cookies.get("typingmindcloud_token")) {
         if (syncTimerRef.current) {
           clearTimeout(syncTimerRef.current);
@@ -38,7 +43,7 @@ export function useScheduledSync({
               runSync: () => window.__SYNC_WITH_LATEST_VALUES(),
               onSettled: ({ rerunRequested }: { rerunRequested: boolean }) => {
                 if (changedDuringSyncRef.current) {
-                  setStateUpdateHistory((previousStateUpdateHistory: any) => {
+                  setStateUpdateHistory((previousStateUpdateHistory) => {
                     const updatedHistory = Object.keys(changedDuringSyncRef.current).reduce(
                       (history, settingName) => ({
                         ...history,
@@ -81,7 +86,7 @@ export function useScheduledSync({
         };
         return;
       }
-      setStateUpdateHistory((previousStateUpdateHistory: any) => ({
+      setStateUpdateHistory((previousStateUpdateHistory) => ({
         ...previousStateUpdateHistory,
         [settingName]: new Date().toISOString(),
       }));

@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import type { Folder } from "../../../shared/types"; import type { ReactNode } from "react";
 import { chatStorage } from "../../../services/storage/ChatStorage.ts";
 import ExampleChatData from "./ExampleChatData.ts";
 
-export function haveChatsChanged(items: any, allChats: any) {
+export function haveChatsChanged(items: any[], allChats: any[]) {
   if (items.length !== allChats.length) return true;
   if (items.length === 0) return false;
   const map = new Map<any, any>();
@@ -39,28 +39,28 @@ export const countUserChats = async () =>
   ).length;
 
 export const buildFolderTree = (
-  items: any,
+  items: Folder[],
   { folderOpenState }: { folderOpenState?: any } = {},
 ) => {
   const options: Record<string, any> = {};
-  items.forEach((item: any) => {
+  items.forEach((item) => {
     options[item.id] = {
       ...item,
       children: [],
     };
   });
   const children: any[] = [];
-  items.forEach((item: any) => {
+  items.forEach((item) => {
     if (item.parentID && options[item.parentID]) {
       options[item.parentID].children.push(options[item.id]);
     } else {
       children.push(options[item.id]);
     }
   });
-  const flattenFolders = (children: any, depth = 0) => {
+  const flattenFolders = (children: any[], depth = 0) => {
     let flattened: any[] = [];
     for (const item of children.sort(
-      (left: any, right: any) => (left.order || 0) - (right.order || 0),
+      (left, right) => (left.order || 0) - (right.order || 0),
     )) {
       const folderWithDepth = {
         ...item,

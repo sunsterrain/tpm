@@ -5,6 +5,7 @@ import {
   PROVIDER_TOOL_IDS,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
 } from "../ProviderToolConstants.ts";
+import type { Attachment, ContentPart, Message } from "../../../shared/types";
 
 const CODE_EXECUTION_TOOL_NAMES = ["bash_code_execution", "text_editor_code_execution"];
 const CODE_EXECUTION_RESULT_TYPES = [
@@ -12,7 +13,7 @@ const CODE_EXECUTION_RESULT_TYPES = [
   "text_editor_code_execution_tool_result",
 ];
 
-export const getAnthropicCodeExecutionOriginalCall = ({ block }: { block: any }) =>
+export const getAnthropicCodeExecutionOriginalCall = ({ block }: { block: Attachment }) =>
   block
     ? block.type === PROVIDER_TOOL_CALL_TYPE &&
       block.name === PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION
@@ -23,7 +24,13 @@ export const getAnthropicCodeExecutionOriginalCall = ({ block }: { block: any })
         : block
     : block;
 
-export const buildClaudeFileContentUrl = ({ endpoint, fileID }: { endpoint: any; fileID: any }) => {
+export const buildClaudeFileContentUrl = ({
+  endpoint,
+  fileID,
+}: {
+  endpoint: string | null | undefined;
+  fileID: string;
+}) => {
   const baseURL = endpoint?.replace(/\/messages$/, "") || "https://api.anthropic.com/v1";
   const fileURL = `${baseURL}/files/${fileID}/content`;
   return fileURL.startsWith("https://api.anthropic.com/")
@@ -31,7 +38,7 @@ export const buildClaudeFileContentUrl = ({ endpoint, fileID }: { endpoint: any;
     : fileURL;
 };
 
-function getCodeFromToolCall(toolCallBlock: any) {
+function getCodeFromToolCall(toolCallBlock: ContentPart) {
   const name = toolCallBlock?.name;
   const input = toolCallBlock?.input;
   if (name === "bash_code_execution") return input?.command || "";
@@ -44,12 +51,16 @@ function getCodeFromToolCall(toolCallBlock: any) {
   return "";
 }
 
-export const convertAnthropicCodeExecutionContent = ({ content }: { content: any }) =>
+export const convertAnthropicCodeExecutionContent = ({
+  content,
+}: {
+  content: string | ContentPart[] | null | undefined;
+}) =>
   Array.isArray(content)
     ? content.map((originalCall) => {
         if (
           originalCall?.type === "server_tool_use" &&
-          CODE_EXECUTION_TOOL_NAMES.includes(originalCall?.name)
+          CODE_EXECUTION_TOOL_NAMES.includes(originalCall?.name!)
         )
           return {
             type: PROVIDER_TOOL_CALL_TYPE,
@@ -129,7 +140,7 @@ function sanitizeBlockSource(blockSource: any) {
   return message;
 }
 
-function pickClaudeContentBlock({ block, role }: { block: any; role: any }) {
+function pickClaudeContentBlock({ block, role }: { block: ContentPart; role: any }) {
   let cache_control;
   let caller;
   if (
@@ -182,11 +193,20 @@ export const sanitizeClaudeContentBlocks = (content: any[] = [], { role }: { rol
     .filter(Boolean);
 
 const IGNORED_STREAM_LINES = [": OPENROUTER PROCESSING"];
+/** The answer being built up while Claude's stream comes in. */
+export interface StreamedMessage {
+  content: string | Record<string, any>[];
+  [field: string]: any;
+}
+
+const getLastBlock = ({ content }: StreamedMessage) =>
+  content[content.length - 1] as Record<string, any>;
+
 export const applyClaudeStreamEvent = (
-  eventType: any,
-  streamedMessage: any,
-  json: any,
-  onUpdate: (...args: any[]) => any,
+  eventType: string,
+  streamedMessage: StreamedMessage,
+  json: string,
+  onUpdate: (message: Message) => void,
   onError: (...args: any[]) => any,
 ) => {
   let error;
@@ -220,12 +240,12 @@ export const applyClaudeStreamEvent = (
         if (delta?.type === "text_delta") {
           if (typeof streamedMessage.content == "string") streamedMessage.content += delta.text;
           else {
-            const lastBlock = streamedMessage.content[streamedMessage.content.length - 1];
+            const lastBlock = getLastBlock(streamedMessage);
             lastBlock.text += delta.text;
           }
         } else if (delta?.type === "citations_delta") {
           if (typeof streamedMessage.content != "string") {
-            const lastBlock = streamedMessage.content[streamedMessage.content.length - 1];
+            const lastBlock = getLastBlock(streamedMessage);
             if (!Array.isArray(lastBlock.citations)) {
               lastBlock.citations = [];
             }
@@ -234,17 +254,17 @@ export const applyClaudeStreamEvent = (
             }
           }
         } else if (delta?.type === "input_json_delta") {
-          const lastBlock = streamedMessage.content[streamedMessage.content.length - 1];
+          const lastBlock = getLastBlock(streamedMessage);
           lastBlock.input_json_string = lastBlock.input_json_string || "";
           lastBlock.input_json_string += delta.partial_json;
         } else if (delta?.type === "thinking_delta") {
-          const lastBlock = streamedMessage.content[streamedMessage.content.length - 1];
+          const lastBlock = getLastBlock(streamedMessage);
           lastBlock.thinking += delta.thinking || "";
           if (!lastBlock._reasoning_start) {
             lastBlock._reasoning_start = Date.now();
           }
         } else if (delta?.type === "signature_delta") {
-          const lastBlock = streamedMessage.content[streamedMessage.content.length - 1];
+          const lastBlock = getLastBlock(streamedMessage);
           lastBlock.signature += delta.signature || "";
         }
       } else if (eventType === "content_block_start") {
@@ -260,9 +280,9 @@ export const applyClaudeStreamEvent = (
         ) {
           content_block.citations = [];
         }
-        streamedMessage.content.push(content_block);
+        (streamedMessage.content as Record<string, any>[]).push(content_block);
       } else if (eventType === "content_block_stop") {
-        const message = streamedMessage.content[streamedMessage.content.length - 1];
+        const message = getLastBlock(streamedMessage);
         if (typeof message.input_json_string == "string") {
           try {
             if (message.input_json_string) {
@@ -277,7 +297,7 @@ export const applyClaudeStreamEvent = (
           message._reasoning_finish = Date.now();
         }
       }
-      onUpdate(streamedMessage);
+      onUpdate(streamedMessage as unknown as Message);
       return streamedMessage?.stop_reason;
     } catch (error) {
       console.error("stream error", error);

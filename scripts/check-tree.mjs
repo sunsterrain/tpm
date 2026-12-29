@@ -81,6 +81,8 @@ function resolveLocal(from, spec) {
     base + ".ts",
     base + ".jsx",
     base + ".js",
+    base + "/index.tsx",
+    base + "/index.ts",
     base + "/index.jsx",
     base + "/index.js",
   ])
@@ -133,7 +135,7 @@ for (const f of files) {
   try {
     ast = parse(withoutTypes(f, fs.readFileSync(path.join(dir, f), "utf8")), {
       sourceType: "module",
-      plugins: ["jsx"],
+      plugins: ["jsx", "typescript"],
     });
   } catch (e) {
     errors.push([f, e.message]);

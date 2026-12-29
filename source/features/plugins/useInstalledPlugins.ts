@@ -4,11 +4,12 @@ import BuiltInPluginCatalog from "./catalog/BuiltInPluginCatalog.ts";
 import { isSkillPlugin } from "../agents/skills.ts";
 import { createSerialQueue } from "../../shared/utils/asyncTasks.ts";
 import { isDeepEqual } from "../../shared/utils/data.ts";
+import type { Plugin } from "../../shared/types";
 
 const INSTALLED_PLUGINS_KEY = "TM_useInstalledPlugins";
 const UPDATE_INSTALLED_PLUGINS_EVENT = "update-user-installed-plugins";
 const serialQueue = createSerialQueue();
-export const useInstalledPlugins = (preloadedInstalledPlugins: any = []) => {
+export const useInstalledPlugins = (preloadedInstalledPlugins: any[] | null = []) => {
   const [installedPlugins, setInstalledPlugins] = useState(preloadedInstalledPlugins);
   const [isLoaded, setIsLoaded] = useState(false);
   useEffect(() => {
@@ -19,7 +20,7 @@ export const useInstalledPlugins = (preloadedInstalledPlugins: any = []) => {
       serialQueue(async () => {
         const savedPlugins = await getAppStorage().get(INSTALLED_PLUGINS_KEY);
         const nextPlugins =
-          savedPlugins?.map((item: any) => {
+          savedPlugins?.map((item: Plugin) => {
             if (isSkillPlugin(item)) return item;
             const builtInPlugin = builtInPluginsByUUID[item.sourceUUID || item.uuid];
             return builtInPlugin
@@ -31,7 +32,7 @@ export const useInstalledPlugins = (preloadedInstalledPlugins: any = []) => {
                 }
               : item;
           }) || [];
-        setInstalledPlugins((previousState: any) =>
+        setInstalledPlugins((previousState) =>
           isDeepEqual(previousState, nextPlugins) ? previousState : nextPlugins,
         );
         setIsLoaded(true);
@@ -45,7 +46,7 @@ export const useInstalledPlugins = (preloadedInstalledPlugins: any = []) => {
   return [
     installedPlugins,
     useCallback(
-      (pluginsOrUpdater: any) =>
+      (pluginsOrUpdater: (storedPlugins: any) => any) =>
         serialQueue(async () => {
           const storedPlugins = (await getAppStorage().get(INSTALLED_PLUGINS_KEY)) || [];
           const nextPlugins =
@@ -59,5 +60,5 @@ export const useInstalledPlugins = (preloadedInstalledPlugins: any = []) => {
       [],
     ),
     isLoaded,
-  ];
+  ] as const;
 };

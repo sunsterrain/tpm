@@ -1,1 +1,1 @@
-export const PluginIdentity = (props: any) => props?.pluginUUID || props?.name;
+import type { Message } from "../../shared/types"; export const PluginIdentity = (props: Message | undefined) => props?.pluginUUID || props?.name;

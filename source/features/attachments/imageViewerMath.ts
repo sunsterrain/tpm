@@ -4,10 +4,18 @@ export const INITIAL_VIEW = {
   y: 0,
 };
 
-export const clamp = (value: any, minimum: any, maximum: any) =>
+export const clamp = (value: number, minimum: number, maximum: number) =>
   Math.min(maximum, Math.max(minimum, value));
 
-export function zoomAtPoint({ view, scale, point }: { view: any; scale: any; point: any }) {
+export function zoomAtPoint({
+  view,
+  scale,
+  point,
+}: {
+  view: typeof INITIAL_VIEW;
+  scale: number;
+  point: { x: number; y: number };
+}) {
   const nextScale = clamp(scale, 1, 8);
   const scaleRatio = nextScale / view.scale;
   return {
@@ -22,9 +30,9 @@ export function clampPan({
   imageSize,
   stageSize,
 }: {
-  view: any;
-  imageSize: any;
-  stageSize: any;
+  view: ReturnType<typeof zoomAtPoint>;
+  imageSize: { width: number; height: number };
+  stageSize: { width: number; height: number };
 }) {
   const maxOffsetX = Math.max(0, (imageSize.width * view.scale - stageSize.width) / 2);
   const maxOffsetY = Math.max(0, (imageSize.height * view.scale - stageSize.height) / 2);
@@ -35,7 +43,7 @@ export function clampPan({
   };
 }
 
-export const getDistance = (point: any, otherPoint: any) =>
+export const getDistance = (point: { x: number; y: number }, otherPoint: any) =>
   Math.hypot(point.x - otherPoint.x, point.y - otherPoint.y);
 
 export const getMidpoint = (firstPoint: any, secondPoint: any) => ({

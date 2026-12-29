@@ -11,12 +11,12 @@ export const downloadResponsesOutputFiles = async ({
   headers = {},
 }: {
   content: any;
-  endpoint: any;
+  endpoint: string;
   headers?: Record<string, any>;
 }) => {
   if (!Array.isArray(content)) return [];
   const baseURL = endpoint?.replace(/\/responses$/, "") || "https://api.openai.com/v1";
-  const outputFiles: any[] = [];
+  const outputFiles = [];
   const seenFileIDs = new Set<any>();
   for (const item of content) {
     for (const textAnnotation of item?.textAnnotations || []) {
@@ -34,7 +34,7 @@ export const downloadResponsesOutputFiles = async ({
     }
   }
   if (outputFiles.length === 0) return [];
-  const downloadedFiles: any[] = [];
+  const downloadedFiles = [];
   for (const item of outputFiles) {
     try {
       const fileURL = `${baseURL}/containers/${item.container_id}/files/${item.file_id}/content`;

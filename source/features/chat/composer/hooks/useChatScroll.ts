@@ -1,3 +1,4 @@
+import type { Dispatch } from "react";
 import type { Agent } from "../../../../shared/types";
 import { useCallback, useMemo } from "react";
 import * as Lodash from "lodash";
@@ -24,30 +25,33 @@ export function useChatScroll({
   getInitialChatParams: (...args: any[]) => any;
   chatMessagesScrollerRef: { current: any };
   isNewChat: boolean;
-  setModelParameters: (value: any) => void;
-  setActiveThinkingOptions: (value: any) => void;
-  setIsStreaming: (value: any) => void;
-  setActiveSystemMessage: (value: any) => void;
+  setModelParameters: Dispatch<any>;
+  setActiveThinkingOptions: Dispatch<any>;
+  setIsStreaming: Dispatch<any>;
+  setActiveSystemMessage: Dispatch<any>;
 }) {
-  const scrollChatTo = useCallback((scrollTop: any, isSmooth = true, force: boolean) => {
-    if (!chatMessagesScrollerRef.current) return;
-    let scrollHeight = scrollTop;
-    if (!scrollHeight) {
-      scrollHeight = chatMessagesScrollerRef.current.scrollHeight;
-    }
-    chatMessagesScrollerRef.current.scrollTo({
-      top: scrollHeight,
-      behavior: isInsideIframe() || !isSmooth ? undefined : "smooth",
-    });
-  }, []);
+  const scrollChatTo = useCallback(
+    (scrollTop: number | undefined, isSmooth = true, force?: boolean) => {
+      if (!chatMessagesScrollerRef.current) return;
+      let scrollHeight = scrollTop;
+      if (!scrollHeight) {
+        scrollHeight = chatMessagesScrollerRef.current.scrollHeight;
+      }
+      chatMessagesScrollerRef.current.scrollTo({
+        top: scrollHeight,
+        behavior: isInsideIframe() || !isSmooth ? undefined : "smooth",
+      });
+    },
+    [],
+  );
   const scrollChatInstantly = useCallback(
-    (scrollTop: any, force: any) => {
+    (scrollTop: number | undefined, force: any) => {
       scrollChatTo(scrollTop, false, force);
     },
     [scrollChatTo],
   );
   const scrollToFirstResponse = useCallback(
-    (position = "end", force: boolean) => {
+    (position = "end", force?: boolean) => {
       const firstResponseElement: any = document.querySelectorAll(".response-block")[0];
       scrollChatTo(
         Math.max(
@@ -67,7 +71,7 @@ export function useChatScroll({
     [scrollChatInstantly],
   );
   const applyModelDefaults = useCallback(
-    ({ model, character }: { model: any; character: Agent }) => {
+    ({ model, character }: { model: string | null | undefined; character: Agent | null }) => {
       if (!isNewChat) {
         const { streaming, reasoningEffort, thinkingOptions } = getModelDefaults(model);
         if (streaming !== undefined) {

@@ -2,7 +2,12 @@ import { useState } from "react";
 import { getOutputCustomInstructions } from "../../generation/prompts.ts";
 
 /** Tone, language, style and format asked for in replies, plus the menu that sets them. */
-export function useOutputSettings(chatParams: any) {
+export function useOutputSettings(chatParams: {
+  outputTone: any;
+  outputLanguage: any;
+  outputStyle: any;
+  outputFormat: any;
+}) {
   const [outputTone, setOutputTone] = useState(chatParams?.outputTone || "");
   const [outputLanguage, setOutputLanguage] = useState(chatParams?.outputLanguage || "");
   const [outputStyle, setOutputStyle] = useState(chatParams?.outputStyle || "");

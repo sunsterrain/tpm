@@ -227,7 +227,7 @@ export async function buildToolboxPayload({
   throw Error(`Unsupported Toolbox function: ${functionName}`);
 }
 
-const formatBase64Size = (attachmentsLength: any) =>
+const formatBase64Size = (attachmentsLength: number) =>
   `${((3 * attachmentsLength) / 4 / 1_000_000).toFixed(1)} MB`;
 
 export function assertInlineContentFits({
@@ -235,9 +235,9 @@ export function assertInlineContentFits({
   executionLength,
   maxRequestLength,
 }: {
-  attachmentsLength: any;
+  attachmentsLength: number;
   executionLength: any;
-  maxRequestLength: any;
+  maxRequestLength: number;
 }) {
   if (executionLength + attachmentsLength <= maxRequestLength) return;
   const maxAttachmentsLength = Math.max(0, maxRequestLength - executionLength);
@@ -248,7 +248,7 @@ export function assertInlineContentFits({
   throw toolboxError;
 }
 
-export const estimateBase64Length = (metadataSize: any) => 4 * Math.ceil(metadataSize / 3) + 128;
+export const estimateBase64Length = (metadataSize: number) => 4 * Math.ceil(metadataSize / 3) + 128;
 
 export const estimateExecutionPayloadLength = (payload: Record<string, any>) =>
   payload.code.length +
@@ -258,7 +258,7 @@ export const estimateExecutionPayloadLength = (payload: Record<string, any>) =>
     0,
   );
 
-export const getMaxInlinePayloadLength = ({ runsOnServer }: { runsOnServer: any }) =>
+export const getMaxInlinePayloadLength = ({ runsOnServer }: { runsOnServer: boolean }) =>
   (runsOnServer ? 100 * 1024 * 1024 : 256 * 1024 * 1024) - 4 * 1024 * 1024;
 
 const WEB_PROTOCOLS = new Set(["http:", "https:"]);

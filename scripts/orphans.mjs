@@ -20,7 +20,7 @@ export function findOrphans(sourceDir) {
   const all = new Set([...modules, ...pages]);
   const resolve = (from, spec) => {
     const base = path.normalize(path.join(path.dirname(from), spec));
-    for (const c of [base, base + ".tsx", base + ".ts", base + ".jsx", base + ".js", base + ".d.ts", path.join(base, "index.jsx"), path.join(base, "index.js"), path.join(base, "index.d.ts")])
+    for (const c of [base, base + ".tsx", base + ".ts", base + ".jsx", base + ".js", base + ".d.ts", path.join(base, "index.tsx"), path.join(base, "index.ts"), path.join(base, "index.jsx"), path.join(base, "index.js"), path.join(base, "index.d.ts")])
       if (all.has(c)) return c;
     if (/\.(json|css)$/.test(spec) && fs.existsSync(base)) return null;
     return undefined;

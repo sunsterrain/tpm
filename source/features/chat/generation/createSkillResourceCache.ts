@@ -1,4 +1,4 @@
-export const createSkillResourceCache = ({ maxBytes }: { maxBytes: any }) => {
+export const createSkillResourceCache = ({ maxBytes }: { maxBytes: number }) => {
   const entries = new Map<any, any>();
   let totalBytes = 0;
   const removeEntry = (cacheKey: string) => {

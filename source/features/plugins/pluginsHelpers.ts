@@ -98,7 +98,7 @@ export const authTypeOptions = [
 ];
 
 export class PluginValidationError extends Error {
-  constructor(message: any) {
+  constructor(message: string) {
     super(message);
     this.name = "PluginValidationError";
   }

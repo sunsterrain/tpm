@@ -57,16 +57,16 @@ export const getBuiltInAgents = () =>
       type: "system",
     }));
 
-export const filterAgentsBySearch = (items: any, text: string) =>
+export const filterAgentsBySearch = (items: Agent[] | Record<string, any>[], text: string) =>
   (text === ""
     ? items
     : items.filter(
-        (item: any) =>
+        (item) =>
           item.description?.toLowerCase()?.includes(text.toLowerCase()) ||
           item.title?.toLowerCase()?.includes(text.toLowerCase()),
       )
   ).filter(
-    (item: any, index: number, list: any) =>
+    (item, index: number, list: any) =>
       index === list.findIndex((agent: Agent) => agent.id === item.id),
   );
 
@@ -82,7 +82,7 @@ export const sortAgentCategories = (items: any, agentCategories: any) =>
     return index - rightIndex;
   });
 
-export const sortAgents = (agentsToSort: any, characterListSortBy: any) =>
+export const sortAgents = (agentsToSort: any, characterListSortBy: string | number | string[]) =>
   [...(agentsToSort || [])].sort((left, right) => {
     if (characterListSortBy === "title") return left.title.localeCompare(right.title);
     if (characterListSortBy === "createdAt")

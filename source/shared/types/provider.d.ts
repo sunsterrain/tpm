@@ -37,4 +37,6 @@ export interface Provider {
   testAPIKeyEndpoint?: string;
   testModelID?: string;
   useTypingMindProxy?: string;
+  /** Shipped with the app, as opposed to added by the user. */
+  system?: boolean;
 }

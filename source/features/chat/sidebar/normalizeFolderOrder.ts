@@ -1,9 +1,11 @@
-export const normalizeFolderOrder = (items: any) => {
+import type { Folder } from "../../../shared/types";
+
+export const normalizeFolderOrder = (items: any[]) => {
   if (!items || items.length === 0) return items;
   const orderedItems = [...items].sort((left, right) => (left.order || 0) - (right.order || 0));
   const orderedFolders: any[] = [];
   const visitedFolders = new Set<any>();
-  const visitFolder = (folder: any) => {
+  const visitFolder = (folder: Folder) => {
     if (!visitedFolders.has(folder.id)) {
       orderedFolders.push(folder);
       visitedFolders.add(folder.id);

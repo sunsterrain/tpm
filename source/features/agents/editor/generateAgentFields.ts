@@ -1,4 +1,5 @@
-import type { I18n } from "@lingui/core";
+import type { Dispatch, SetStateAction } from "react";
+import type { Model, Translate } from "../../../shared/types"; import type { I18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { getMessageText } from "../../chat/conversation/messageText.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
@@ -21,22 +22,22 @@ export async function generateAgentFields(
     getModelToAutoFillCharacter,
     canFillWithAI,
   }: {
-    _: any;
+    _: Translate;
     getSimpleCompletion: (...args: any[]) => any;
     i18n: I18n;
-    availableModels: any;
-    setIsGeneratingFields: (value: any) => void;
-    setCharacterDescription: (value: any) => void;
-    setInstruction: (value: any) => void;
-    setWelcomeMessage: (value: any) => void;
-    agentTitle: any;
-    characterDescription: any;
-    instruction: any;
-    welcomeMessage: any;
-    getModelToAutoFillCharacter: (...args: any[]) => any;
+    availableModels: Model[];
+    setIsGeneratingFields: Dispatch<SetStateAction<boolean>>;
+    setCharacterDescription: Dispatch<SetStateAction<string>>;
+    setInstruction: Dispatch<SetStateAction<string>>;
+    setWelcomeMessage: Dispatch<SetStateAction<string>>;
+    agentTitle: string;
+    characterDescription: string;
+    instruction: string;
+    welcomeMessage: string;
+    getModelToAutoFillCharacter: string;
     canFillWithAI: boolean;
   },
-  fieldName: any,
+  fieldName: string,
 ) {
   if (!canFillWithAI) {
     toast.error(

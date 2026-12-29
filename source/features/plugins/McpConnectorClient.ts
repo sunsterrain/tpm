@@ -2,14 +2,14 @@ import { fetchUrl } from "../../shared/utils/PublicNetworkAddressValidation.ts";
 import { fetchPublicUrl } from "../../services/storage/ChatStorage.ts";
 
 export class McpConnectorFetchError extends Error {
-  constructor(errorMessage: any) {
+  constructor(errorMessage: string) {
     super(errorMessage);
     this.name = "MCPConnectorFetchError";
   }
 }
 
 export class McpConnectorUpgradeRequiredError extends Error {
-  constructor(errorMessage: any) {
+  constructor(errorMessage: string) {
     super(errorMessage);
     this.name = "MCPConnectorUpgradeRequiredError";
   }
@@ -19,7 +19,7 @@ export const McpConnectorClient = class {
   declare url: string;
   declare authToken: any;
 
-  constructor({ url, authToken }: { url: string; authToken: any }) {
+  constructor({ url, authToken }: { url: string; authToken: string }) {
     this.url = url;
     this.authToken = authToken;
   }
@@ -64,7 +64,7 @@ export const McpConnectorClient = class {
     }
     return await url.json();
   };
-  getTools = async ({ serverID, serverConfig }: { serverID: any; serverConfig: any }) => {
+  getTools = async ({ serverID, serverConfig }: { serverID: string; serverConfig: any }) => {
     await this.startSingleServer({
       serverID,
       serverConfig,
@@ -81,7 +81,7 @@ export const McpConnectorClient = class {
     name,
     params,
     serverConfig,
-  }: { serverID?: any; name?: any; params?: Record<string, any>; serverConfig?: any } = {}) => {
+  }: { serverID?: string; name?: string; params?: Record<string, any>; serverConfig?: any } = {}) => {
     await this.startSingleServer({
       serverID,
       serverConfig,
@@ -100,7 +100,7 @@ export const McpConnectorClient = class {
     if (!url.ok) throw Error("Failed to call tool: " + (await url.text()));
     return await url.json();
   };
-  stopServer = async (clientID: any) => {
+  stopServer = async (clientID: string) => {
     const url = await fetchUrl(this.url + `/clients/${clientID}`, {
       method: "DELETE",
       headers: {

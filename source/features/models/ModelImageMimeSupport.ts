@@ -15,7 +15,7 @@ export const isImageMimeTypeSupported = ({
   mimeType,
 }: {
   modelInfo: Model;
-  mimeType: any;
+  mimeType: string | undefined;
 }) => {
   switch (modelInfo?.apiType) {
     case "claude":
@@ -23,7 +23,7 @@ export const isImageMimeTypeSupported = ({
     case "openai-response-api":
       return true;
     case "gemini":
-      return isGemini3OrNewer(modelInfo) && SUPPORTED_IMAGE_TYPES.includes(mimeType);
+      return isGemini3OrNewer(modelInfo) && SUPPORTED_IMAGE_TYPES.includes(mimeType!);
     default:
       return false;
   }

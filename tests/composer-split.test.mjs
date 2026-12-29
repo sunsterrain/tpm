@@ -16,7 +16,7 @@ const traverse = traverseModule.default ?? traverseModule;
 const source = fileURLToPath(new URL("../source/", import.meta.url));
 const contextFolder = path.join(source, "features/chat/composer/context");
 const parseFile = (file) =>
-  parse(fs.readFileSync(file, "utf8"), { sourceType: "module", plugins: file.endsWith(".ts") ? ["typescript"] : ["jsx"] });
+  parse(fs.readFileSync(file, "utf8"), { sourceType: "module", plugins: file.endsWith("x") ? ["jsx", "typescript"] : ["typescript"] });
 
 test("a cut-off reply can be continued only while the model has room", () => {
   const cutOff = { role: "assistant", content: "a", finish: "length", usage: { total_tokens: 50 } };
@@ -93,7 +93,7 @@ test("every value read from a composer context is provided by it", () => {
   const missing = [];
   const files = fs
     .readdirSync(path.join(source, "features"), { recursive: true })
-    .filter((file) => /\.(jsx?|ts)$/.test(file));
+    .filter((file) => /\.(jsx?|tsx?)$/.test(file));
   for (const file of files) {
     const fullPath = path.join(source, "features", file);
     if (!fs.readFileSync(fullPath, "utf8").includes("composerContexts.ts")) continue;

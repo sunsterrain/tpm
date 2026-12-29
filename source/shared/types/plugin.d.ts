@@ -6,7 +6,7 @@ export type PluginOutputType =
   | "render_html"
   | "cards"
   | "content_blocks";
-export type PluginImplementation = "javascript" | "http" | "tm_internal";
+export type PluginImplementation = "javascript" | "http" | "tm_internal" | "mcp" | "mcp_http";
 
 /** Function description in the format OpenAI uses for tools. Other providers get a converted copy. */
 export interface FunctionSpec {
@@ -35,11 +35,16 @@ export interface HttpAction {
 export interface PluginFunction {
   id: string;
   name: string;
-  openaiSpec: FunctionSpec;
+  openaiSpec?: FunctionSpec;
   implementationType: PluginImplementation;
   outputType: PluginOutputType;
   code?: string;
   httpAction?: HttpAction;
+  codeFile?: any;
+  disabledToolNames?: string[];
+  mcpDetails?: Record<string, any> | null;
+  networkAccess?: any;
+  title?: string;
 }
 
 export interface PluginSettingDefinition {
@@ -51,6 +56,8 @@ export interface PluginSettingDefinition {
   required?: boolean;
   defaultValue?: any;
   values?: any[];
+  /** Text shown for each entry of `values`. */
+  valueLabels?: string[];
 }
 
 export interface Skill {
@@ -64,6 +71,7 @@ export interface Skill {
   sourceURL?: string;
   metadata?: Record<string, any>;
   resourcesIndex?: any;
+  sync?: any;
 }
 
 export interface DynamicContextEndpoint {
@@ -75,6 +83,11 @@ export interface DynamicContextEndpoint {
   staticContent?: string;
   cacheRefreshPolicy?: string;
   cacheDurationHours?: number;
+  enableCache?: boolean;
+  hasBody?: boolean;
+  hasHeaders?: boolean;
+  requestBody?: string;
+  requestHeaders?: string;
 }
 
 export interface Plugin {
@@ -120,4 +133,30 @@ export interface Plugin {
   outputType?: PluginOutputType;
   code?: string;
   httpAction?: HttpAction;
+  deletedAt?: DateValue | null;
+  deprecatedMessage?: string;
+  hideUsageInUserConversation?: boolean;
+  mcpHttpPlugin?: any;
+  org?: any;
+  oneLiner?: string;
+  providerToolID?: string;
+  sharedOAuthConnectionID?: string | null;
+  sourceUUID?: string;
+}
+
+/** A server listed in the MCP store. */
+export interface McpStoreServer {
+  uuid: string;
+  name: string;
+  url?: string;
+  iconURL?: string;
+  oneLiner?: string;
+  description?: string;
+  author?: { name?: string; url?: string };
+  support?: string;
+  documentation?: string;
+  privacyPolicy?: string;
+  toolNames?: string[];
+  approvedClientsOnly?: boolean;
+  [detail: string]: any;
 }

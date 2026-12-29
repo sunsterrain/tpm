@@ -27,7 +27,7 @@ export const replaceWithVariables = (
 export function parseAndReplaceJSON(text: string, variables: Record<string, any>) {
   const pattern = RegExp(PLUGIN_VARIABLES_REGEX, "g");
   return JSON.parse(
-    text.replace(pattern, (match: any, variableName: any) => {
+    text.replace(pattern, (match, variableName) => {
       const escapedValue =
         typeof variables[variableName] == "string"
           ? variables[variableName].replace(/[\\"\u0000-\u001F\u2028\u2029]/g, function (match) {

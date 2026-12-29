@@ -16,7 +16,7 @@ export async function getResponseError({
   translate?: boolean;
 }): Promise<string | null> {
   if (response.ok) return null;
-  const fallbackMessage = i18n._(somethingWentWrongMessage);
+  const fallbackMessage = i18n._(somethingWentWrongMessage as any);
   if (response.status < 400) return fallbackMessage;
   const { userMessage } = await response.json();
   return (

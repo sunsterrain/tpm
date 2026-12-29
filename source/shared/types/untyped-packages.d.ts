@@ -65,3 +65,17 @@ declare module "jmespath";
 declare module "lodash/merge";
 declare module "lodash/omit";
 declare module "auth-header";
+
+declare module "qrcode";
+declare module "react-color";
+declare module "react-dom";
+declare module "react-dom/server";
+declare module "react-syntax-highlighter";
+declare module "react-syntax-highlighter/dist/esm/styles/prism";
+declare module "react-dom/client";
+declare module "lodash/capitalize";
+declare module "lodash/pick";
+declare module "lodash/range";
+declare module "lodash/snakeCase";
+declare module "lodash/sortBy";
+declare module "lodash/uniqBy";

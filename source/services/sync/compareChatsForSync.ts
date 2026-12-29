@@ -1,7 +1,7 @@
 import stableStringify from "fast-json-stable-stringify";
 import type { Chat } from "../../shared/types";
 
-function trimLongDecimals(inputValue: any, number: number) {
+function trimLongDecimals(inputValue: string, number: number) {
   if (typeof number == "number") {
     const numberText = number.toString();
     if (numberText.includes(".")) {

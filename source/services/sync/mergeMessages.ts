@@ -1,4 +1,5 @@
 import type { Message } from "../../shared/types";
+import type { ModelBranch } from "../../shared/types";
 
 function getRemoteMessagesByID(messages: Message[]) {
   const result: Record<string, any> = {};
@@ -20,8 +21,8 @@ export const mergeMessages = ({
 }: {
   remoteMessages: Message[];
   localMessages: Message[];
-  deletedMessageUUIDs?: any;
-  deletedResponseIDs?: any;
+  deletedMessageUUIDs?: string[];
+  deletedResponseIDs?: string[] | Iterable<string>;
 }) => {
   const resolvedMessages = [...remoteMessages];
   const remoteMessagesByID = getRemoteMessagesByID(remoteMessages);
@@ -75,14 +76,14 @@ export const mergeResponses = ({
   deletedMessageUUIDs,
   deletedResponseIDs,
 }: {
-  remoteResponses: any;
-  localResponses: any;
-  deletedMessageUUIDs: any;
+  remoteResponses: any[];
+  localResponses: ModelBranch[];
+  deletedMessageUUIDs: string[];
   deletedResponseIDs: any;
 }) => {
   const resolvedResponses = [...remoteResponses];
   const remoteResponsesByID = Object.fromEntries(
-    remoteResponses.map((remoteResponse: any) => [remoteResponse.id, remoteResponse]),
+    remoteResponses.map((remoteResponse) => [remoteResponse.id, remoteResponse]),
   );
   const deletedResponseIDsSet = new Set(deletedResponseIDs);
   let anyChanges = false;

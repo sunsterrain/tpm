@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
@@ -16,10 +17,10 @@ export function createCloudPasskeySignIn({
   i18n,
   onLoggedIn,
 }: {
-  setLoginMethod: (value: any) => void;
-  setIsSubmitting: (value: any) => void;
+  setLoginMethod: Dispatch<SetStateAction<string>>;
+  setIsSubmitting: Dispatch<SetStateAction<boolean>>;
   i18n: I18n;
-  onLoggedIn: (...args: any[]) => any;
+  onLoggedIn: () => void;
 }) {
   const signInWithPasskey = async () => {
     try {

@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from "react";
 import { useRef, useLayoutEffect, useEffect } from "react";
 
 const findScrollParent = (current: any) => {
@@ -20,8 +21,8 @@ export function useSecurityViewScroll({
   proofKey,
   hasJson,
 }: {
-  setProofKey: (value: any) => void;
-  proofKey: any;
+  setProofKey: Dispatch<SetStateAction<string>>;
+  proofKey: string;
   hasJson: boolean;
 }) {
   const divRef = useRef<any>(null);
