@@ -110,16 +110,36 @@ async function compileStyles() {
   return compiled.join("\n");
 }
 
-/** The words in each source file; every class name in use is one of them. */
-function readSourceWords() {
+function listSourceFiles() {
   const folders = ["application", "features", "i18n", "pages", "services", "shared"];
   return folders.flatMap((folder) =>
     fs
       .readdirSync(path.join(project, "source", folder), { recursive: true })
       .filter((name) => /\.[jt]sx?$/.test(name))
-      .map((name) => fs.readFileSync(path.join(project, "source", folder, name), "utf8"))
-      .map((code) => new Set(code.split(/[\s"'`<>=;,]+|(?<![\w\]])\{|\}/))),
+      .map((name) => path.join(project, "source", folder, name)),
   );
+}
+
+/** The words in each source file; every class name in use is one of them. */
+function readSourceWords() {
+  return listSourceFiles()
+    .map((file) => fs.readFileSync(file, "utf8"))
+    .map((code) => new Set(code.split(/[\s"'`<>=;,]+|(?<![\w\]])\{|\}/)));
+}
+
+/**
+ * Class names put together while the app runs, like `w-[${size}px]`. Tailwind only finds
+ * names that are written out, so such an element would have no style.
+ */
+function readBuiltClassNames() {
+  const escape = (text) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+  return listSourceFiles()
+    .filter((file) => /\.[jt]sx$/.test(file))
+    .flatMap((file) =>
+      [...fs.readFileSync(file, "utf8").matchAll(/([\w:/.-]+-\[?)\$\{[^{}]*\}([\w%.-]*\]?)/g)].map(
+        ([, start, end]) => ({ file, pattern: new RegExp(`^${escape(start)}.+${escape(end)}$`) }),
+      ),
+    );
 }
 
 const classesIn = (selector) =>
@@ -154,11 +174,21 @@ const describe = ({ declarations }) =>
 
 const problems = [];
 let unused = 0;
+const builtClassNames = readBuiltClassNames();
 for (const [key, style] of shipped) {
   const own = ours.get(key);
   if (!own) {
     if (isUsed(key)) problems.push([key, `missing: ${describe(style)}`]);
-    else unused++;
+    else {
+      unused++;
+      const built = classesIn(key).flatMap((name) =>
+        builtClassNames.filter(({ pattern }) => pattern.test(name)),
+      );
+      for (const { file } of built) {
+        const place = path.relative(project, file);
+        problems.push([key, `missing: ${place} builds this class name, write it out in full`]);
+      }
+    }
   } else if (describe(own) !== describe(style)) {
     problems.push([key, `was: ${describe(style)}\n    now: ${describe(own)}`]);
   }

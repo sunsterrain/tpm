@@ -8,7 +8,9 @@ export function read(page, raw) {
     raw = raw === true;
     const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
     const out = [];
-    const skip = /^(transition|animation)/;
+    // --typing-animation-width is a variable the original sets on every page for an animation that
+    // no code uses. We left it out, and it can't change how anything looks.
+    const skip = /^(transition|animation|--typing-animation-width$)/;
     // The browser reports a custom property exactly as it was typed, while the build rewrites quotes
     // and spaces: 'Inter', 'Inter Fallback' becomes "Inter","Inter Fallback" and 0 / 1 becomes 0/1. Both mean the same, so
     // custom properties are compared with one way of writing them. The properties that use them are

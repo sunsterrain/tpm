@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2463 files, 0 audit issues, 0 orphans, digest `6ed5a9395695560036f62e30ae15ca399260e28ed464fafd661ade87a794ce65`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2463 files, 0 audit issues, 0 orphans, digest `5f408630b26c02fe33250dbed3a514897cb778e83ce849c19c008fc58e9ef7da`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -487,8 +487,9 @@ The owner approved a plan of seven steps. Steps 1 to 6 keep looks and behaviour.
 
 The styles of `katex` and `react-tooltip` come from their packages. `source/pages/_app.jsx` imports everything, and the order matters.
 
-- `npm run check-styles` compiles the styles and compares them with the original's stylesheets, one selector at a time: 0 differences on 2,622 styles. It also checks the order of rules that one element can have at the same time. 1,141 styles that no code uses are left out. Intended differences are listed with a reason in `expected` in `scripts/check-styles.mjs`; add to it when you change the design.
-- Tailwind only finds class names that are written out in full. Never build one from pieces (`"w-" + size`).
+- `npm run check-styles` compiles the styles and compares them with the original's stylesheets, one selector at a time: 0 differences on 3,764 styles. It also checks the order of rules that one element can have at the same time. 1,140 styles that no code uses are left out. Intended differences are listed with a reason in `expected` in `scripts/check-styles.mjs`; add to it when you change the design.
+- `scripts/appearance.mjs` skips one variable, `--typing-animation-width`. The original sets it on every page for an animation no code uses.
+- Tailwind only finds class names that are written out in full. Never build one from pieces (`"w-" + size`). `npm run check-styles` fails when a component does.
 - The texts in `source/i18n/messages` are not scanned (11 MB, no class names).
 - The old compiled files (`site.css`, `app.css`), the hashed fonts in `public/media/` and the reference folder `tailwind/` are gone.
 - `scripts/prepare.mjs` still writes a `site.css`. It belongs to `npm run recover`, which rebuilds the first recovery stage in another folder.

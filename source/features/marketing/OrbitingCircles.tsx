@@ -17,11 +17,12 @@ type OrbitingCirclesProps = Omit<
   children: ReactNode;
   reverse?: boolean;
   duration?: number;
-  radius?: number;
+  radius: number;
   path?: boolean;
   iconSize?: number;
   speed?: number;
-  orbitClassName?: string;
+  /** The circle's width (twice the radius, written out so Tailwind finds it) and its colour. */
+  orbitClassName: string;
 };
 
 export function OrbitingCircles({
@@ -29,19 +30,21 @@ export function OrbitingCircles({
   children,
   reverse = false,
   duration = 20,
-  radius = 160,
+  radius,
   path = true,
   iconSize = 30,
   speed = 1,
-  orbitClassName = "border-slate-300",
+  orbitClassName,
   ...rest
 }: OrbitingCirclesProps) {
   const orbitSeconds = duration / speed;
-  const orbitWidthClass = `w-[${2 * radius}px]`;
   return (
     <>
       <div
-        className={`absolute rounded-full mx-auto border aspect-square z-10 inset-x-0 border-dashed self-center ${joinClassNames(orbitWidthClass, orbitClassName) ?? ""}`}
+        className={joinClassNames(
+          "absolute rounded-full mx-auto border aspect-square z-10 inset-x-0 border-dashed self-center",
+          orbitClassName,
+        )}
       />
       {Children.map(children, (child, index) => {
         const angle = (360 / Children.count(children)) * index;

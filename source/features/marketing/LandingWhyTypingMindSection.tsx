@@ -98,7 +98,7 @@ export function LandingWhyTypingMindSection({
             <span className="h-8 w-8 rounded-lg relative z-10 overflow-hidden">
               <img loading="lazy" decoding="async" src="/logo.png" />
             </span>
-            <OrbitingCircles radius={50} duration={20}>
+            <OrbitingCircles radius={50} duration={20} orbitClassName="w-[100px] border-slate-300">
               <SquareBox>
                 <FullSizeSprite src="/assets/landing-page/openrouter-logo.webp" />
               </SquareBox>
@@ -109,7 +109,7 @@ export function LandingWhyTypingMindSection({
                 <FullSizeSprite src="/assets/landing-page/meta-logo.webp" />
               </SquareBox>
             </OrbitingCircles>
-            <OrbitingCircles radius={100} duration={10} orbitClassName="border-slate-200">
+            <OrbitingCircles radius={100} duration={10} orbitClassName="w-[200px] border-slate-200">
               <SquareBox size="large">
                 <FullSizeSprite src="/assets/landing-page/openai-gpt-logo.webp" />
               </SquareBox>
@@ -123,7 +123,7 @@ export function LandingWhyTypingMindSection({
                 <FullSizeSprite src="/assets/landing-page/deepseek-logo.webp" />
               </SquareBox>
             </OrbitingCircles>
-            <OrbitingCircles radius={150} duration={25} orbitClassName="border-slate-100">
+            <OrbitingCircles radius={150} duration={25} orbitClassName="w-[300px] border-slate-100">
               <SmallSpriteBox>
                 <FullSizeSprite src="/assets/landing-page/replit-logo.webp" />
               </SmallSpriteBox>

@@ -2908,3 +2908,7 @@ User: it said everything matched, continue with the tailwind stuff
 ## Update 28: the styles are built from source
 
 Tailwind 3.4.19 now compiles the styles during the build, with a config and readable CSS files in `source/`. Before, the app shipped the original's compiled CSS. A new check, `npm run check-styles`, compares the result with the original per selector and ends at 0 differences. It found that the forms plugin has to be 0.5.7, not 0.5.6 as recovered earlier (high contrast mode), and two right-to-left rules that were missing. A one-page Next.js build confirmed that Turbopack picks the config up; the whole app was not built here. The compiled CSS, 73 hashed font files and the old `tailwind/` folder are gone. Next: step 5.
+
+User: 2 of 10 tests failed on update 28 (landing page, signed-in screens)
+
+The reported differences came from one unused variable that the original sets on every page and our styles leave out. The comparison skips it now. Behind it was one real mistake: a dashed circle on the landing page was too large, because its width class was put together while the app runs and Tailwind never saw it. The widths are written out now and `check-styles` fails when this happens anywhere. The original with our styles in place of its own matched on the landing page, the chat screen, the dark phone view and the second account's 12 signed-in screens.
